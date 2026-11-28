@@ -357,22 +357,39 @@ function RecipeView({ current }: { current: Ready }) {
   const tips = useTips();
   // Shares the version on screen: its serving size, its diet version, the person's own note and, for a recipe from
   // their own photo, that photo. Android can't send text and a photo together, so it asks which one.
+  // A share that can't start says so (and is logged, so device logs show why) instead of silently doing nothing.
+  const share_failed = (error: unknown) => {
+    console.warn("Sharing the recipe failed", error);
+    Alert.alert("Couldn't share this recipe", "Sharing didn't open on this phone. Please try again.");
+  };
+  // Runs a share and reports a failure, whether the share throws at once or its promise rejects later.
+  const try_share = (start: () => Promise<unknown>) => {
+    try {
+      void start().catch(share_failed);
+    } catch (error) {
+      share_failed(error);
+    }
+  };
   const share_recipe = async () => {
-    tips.mark_seen("share");
-    const rating = await ratings?.get(kind, dishName).catch(() => null);
-    const message = recipe_as_text(recipe, { servings, diet, note: rating?.note, store_url: STORE_URL });
-    const photo = current.localPhoto;
-    const share_text = () => void Share.share({ message }).catch(() => undefined);
-    if (!photo) return share_text();
-    if (Platform.OS === "ios") return void Share.share({ message, url: photo }).catch(() => undefined);
-    Alert.alert("Share", "What would you like to share?", [
-      { text: "The recipe", onPress: share_text },
-      {
-        text: "Your photo",
-        onPress: () => void Sharing.shareAsync(photo, { mimeType: "image/jpeg", dialogTitle: recipe.title }).catch(() => undefined),
-      },
-      { text: "Cancel", style: "cancel" },
-    ]);
+    try {
+      tips.mark_seen("share");
+      const rating = await ratings?.get(kind, dishName).catch(() => null);
+      const message = recipe_as_text(recipe, { servings, diet, note: rating?.note, store_url: STORE_URL });
+      const photo = current.localPhoto;
+      const share_text = () => try_share(() => Share.share({ message }));
+      if (!photo) return share_text();
+      if (Platform.OS === "ios") return try_share(() => Share.share({ message, url: photo }));
+      Alert.alert("Share", "What would you like to share?", [
+        { text: "The recipe", onPress: share_text },
+        {
+          text: "Your photo",
+          onPress: () => try_share(() => Sharing.shareAsync(photo, { mimeType: "image/jpeg", dialogTitle: recipe.title })),
+        },
+        { text: "Cancel", style: "cancel" },
+      ]);
+    } catch (error) {
+      share_failed(error);
+    }
   };
   const [notice, set_notice] = useState<string | null>(
     current.diet ? `Showing the ${current.diet} version, from your diet in Settings.` : null,
