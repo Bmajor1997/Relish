@@ -67,6 +67,8 @@ function Screens() {
             options={{ headerShown: false, presentation: "modal", animation: "slide_from_bottom", gestureEnabled: true }}
           />
           <Stack.Screen name="cook" options={{ title: "Cooking mode" }} />
+          {/* "Report this recipe" slides up over the recipe as its own screen (a pop-up there didn't show on some phones). */}
+          <Stack.Screen name="report" options={{ headerShown: false, presentation: "modal", animation: "slide_from_bottom" }} />
           <Stack.Screen name="settings/[category]" options={{ headerShown: false }} />
           <Stack.Screen name="feedback/[kind]" options={{ headerShown: false }} />
           {/* The paywall draws its own close button. */}

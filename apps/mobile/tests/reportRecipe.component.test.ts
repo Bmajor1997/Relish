@@ -1,10 +1,12 @@
-// "Report this recipe" opens its form in a sheet over the recipe (in view at once, above the keyboard), and keeps its
-// validation, sending and cancel behaviour.
+// "Report this recipe" opens the report form as its own screen (not a pop-up some Android phones never drew), hands it
+// the recipe as the person saw it, checks for a reason, sends once, and shows the thank-you back on the recipe.
 import { createRequire } from "node:module";
 import { createElement, type ComponentType, type ReactElement, type ReactNode } from "react";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { AppProvider } from "../src/AppContext";
+import ReportScreen from "../src/app/report";
 import { ReportRecipe } from "../src/recipes/ReportRecipe";
+import { report_subject, report_was_sent } from "../src/recipes/reportDraft";
 
 type Instance = {
   findByProps: (p: Record<string, unknown>) => Instance;
@@ -15,15 +17,10 @@ type Instance = {
 type Rendered = { root: Instance; toJSON: () => unknown; unmount: () => void };
 const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
   act: (fn: () => void | Promise<void>) => Promise<void>;
-  create: (node: ReactElement, options?: { createNodeMock?: (element: { type: unknown }) => unknown }) => Rendered;
+  create: (node: ReactElement) => Rendered;
 };
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-const { send, keyboard, scroll_to_end } = vi.hoisted(() => ({
-  send: vi.fn(),
-  // The keyboard's listeners, so the test can open and close it like Android does.
-  keyboard: new Map<string, (event: { endCoordinates: { height: number } }) => void>(),
-  scroll_to_end: vi.fn(),
-}));
+const { send, push, back, can_go_back } = vi.hoisted(() => ({ send: vi.fn(), push: vi.fn(), back: vi.fn(), can_go_back: () => true }));
 vi.mock("../src/AppContext", async () => {
   const { createContext: create_context, useContext } = await import("react");
   const Context = create_context<unknown>(null);
@@ -31,23 +28,26 @@ vi.mock("../src/AppContext", async () => {
 });
 const TestProvider = AppProvider as unknown as ComponentType<{ value: unknown; children?: ReactNode }>;
 vi.mock("@expo/vector-icons", () => ({ Ionicons: "Icon" }));
+vi.mock("expo-router", async () => {
+  const { useEffect } = await import("react");
+  return {
+    router: { push, back, canGoBack: can_go_back, replace: vi.fn() },
+    useFocusEffect: (effect: () => void) => useEffect(effect, [effect]),
+  };
+});
 vi.mock("react-native", () => ({
   View: "View",
   Text: "Text",
   Pressable: "Pressable",
   ScrollView: "ScrollView",
   TextInput: "TextInput",
+  KeyboardAvoidingView: "KeyboardAvoidingView",
   Modal: "Modal",
   Platform: { OS: "android" },
-  Keyboard: {
-    addListener: (name: string, listener: (event: { endCoordinates: { height: number } }) => void) => {
-      keyboard.set(name, listener);
-      return { remove: () => keyboard.delete(name) };
-    },
-  },
-  useWindowDimensions: () => ({ width: 320, height: 568 }),
 }));
-vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 20, bottom: 10 }) }));
+vi.mock("../src/settings/SettingsUI", () => ({
+  SettingsScreen: ({ children }: { children: ReactNode }) => createElement("SettingsScreen", null, children),
+}));
 vi.mock("../src/ui/theme", () => ({
   Button: "Button",
   Notice: ({ children }: { children: ReactNode }) => createElement("Notice", null, children),
@@ -55,58 +55,66 @@ vi.mock("../src/ui/theme", () => ({
 }));
 
 let tree: Rendered | undefined;
+beforeEach(() => {
+  send.mockReset();
+  push.mockReset();
+  back.mockReset();
+});
 afterEach(async () => {
   await act(async () => tree?.unmount());
   tree = undefined;
 });
+const render = async (node: ReactElement) => {
+  await act(async () => {
+    tree = create(createElement(TestProvider, { value: { api: { send_feedback: send } } }, node));
+  });
+};
 const tap = async (props: Record<string, unknown>) => {
   await act(async () => {
     await (tree!.root.findByProps(props).props.onPress as () => Promise<void>)();
   });
 };
+const recipe = { title: "Gimlet", servings: 1, ingredients: [{ amount: "2", unit: "oz", item: "gin" }], steps: [], allergens: [] };
 
-it("opens in a sheet that stays above the keyboard, checks for a reason, sends once, and cancels without sending", async () => {
+it("opens the report as its own screen, never a pop-up, with the recipe as it was on screen", async () => {
+  await render(createElement(ReportRecipe, { kind: "cocktail", dish: "Gimlet", recipe: recipe as never, servings: 3 }));
+  await tap({ accessibilityLabel: "Report this recipe" });
+  expect(push).toHaveBeenCalledWith("/report");
+  expect(tree!.root.findAllByType("Modal")).toHaveLength(0);
+  expect(report_subject()).toMatchObject({ kind: "cocktail", dish: "Gimlet", servings: 3 });
+});
+
+it("checks for a reason, sends once with the serving size seen, goes back, and thanks the person on the recipe", async () => {
   send.mockResolvedValue("id-1");
-  await act(async () => {
-    tree = create(
-      createElement(
-        TestProvider,
-        { value: { api: { send_feedback: send } } },
-        createElement(ReportRecipe, { kind: "cocktail", dish: "Gimlet" }),
-      ),
-      // The sheet's scroll view, so it can be asked to scroll the details box into view.
-      { createNodeMock: (element: { type: unknown }) => (element.type === "ScrollView" ? { scrollToEnd: scroll_to_end } : null) },
-    );
-  });
-  expect(tree!.root.findAllByType("Modal")).toHaveLength(0);
-  await tap({ accessibilityLabel: "Report this recipe" });
-  const [sheet] = tree!.root.findAllByType("Modal");
-  expect(sheet.props.visible).toBe(true);
-  // The keyboard opens for the details box: the sheet moves up by its height, fits above it, and scrolls the box and
-  // Send report into view (Android, 568-high phone, 300 of it keyboard).
-  await act(async () => (tree!.root.findByProps({ accessibilityLabel: "Details (optional)" }).props.onFocus as () => void)());
-  await act(async () => keyboard.get("keyboardDidShow")!({ endCoordinates: { height: 300 } }));
-  const moved = tree!.root.findByProps({ testID: "report-sheet" });
-  expect(moved.props.style).toMatchObject({ marginBottom: 300 });
-  const panel = moved.findByProps({ accessibilityViewIsModal: true });
-  expect((panel.props.style as { maxHeight: number }).maxHeight).toBeCloseTo(568 * 0.9 - 20 - 300);
-  expect(scroll_to_end).toHaveBeenCalled();
-  // Closing the keyboard puts the sheet back.
-  await act(async () => keyboard.get("keyboardDidHide")!({ endCoordinates: { height: 0 } }));
-  expect(tree!.root.findByProps({ testID: "report-sheet" }).props.style).toMatchObject({ marginBottom: 0 });
-  expect(sheet.findAllByType("ScrollView")[0].props.keyboardShouldPersistTaps).toBe("handled");
-  // Cancel closes it and sends nothing.
-  await tap({ label: "Cancel" });
-  expect(tree!.root.findAllByType("Modal")).toHaveLength(0);
-  expect(send).not.toHaveBeenCalled();
-  // Again: no reason yet is explained, then a reason sends the report.
-  await tap({ accessibilityLabel: "Report this recipe" });
+  await render(createElement(ReportScreen));
+  // No reason yet is explained, and nothing is sent.
   await tap({ label: "Send report" });
   expect(JSON.stringify(tree!.toJSON())).toContain("Choose why you're reporting this recipe.");
+  expect(send).not.toHaveBeenCalled();
   const reason = tree!.root.findAllByType("Pressable").find((p) => p.props.accessibilityRole === "radio")!;
   await act(async () => (reason.props.onPress as () => void)());
   await tap({ label: "Send report" });
   expect(send).toHaveBeenCalledTimes(1);
+  expect(String(send.mock.calls[0][0].description)).toContain("6 oz gin");
+  expect(back).toHaveBeenCalledTimes(1);
+  expect(report_was_sent({ kind: "cocktail", dish: "Gimlet" })).toBe(true);
+  await act(async () => tree?.unmount());
+  await render(createElement(ReportRecipe, { kind: "cocktail", dish: "Gimlet" }));
   expect(JSON.stringify(tree!.toJSON())).toContain("Thanks for telling us.");
-  expect(tree!.root.findAllByType("Modal")).toHaveLength(0);
+});
+
+it("keeps the answers when sending fails, and Cancel goes back without sending", async () => {
+  await render(createElement(ReportRecipe, { kind: "meal", dish: "Lasagna" }));
+  await tap({ accessibilityLabel: "Report this recipe" });
+  await act(async () => tree?.unmount());
+  send.mockRejectedValue(new Error("offline"));
+  await render(createElement(ReportScreen));
+  const reason = tree!.root.findAllByType("Pressable").find((p) => p.props.accessibilityRole === "radio")!;
+  await act(async () => (reason.props.onPress as () => void)());
+  await tap({ label: "Send report" });
+  expect(JSON.stringify(tree!.toJSON())).toContain("Your report couldn't be sent. Please try again.");
+  expect(back).not.toHaveBeenCalled();
+  expect(report_was_sent({ kind: "meal", dish: "Lasagna" })).toBe(false);
+  await tap({ label: "Cancel" });
+  expect(back).toHaveBeenCalledTimes(1);
 });

@@ -16,6 +16,7 @@ import { PhotoCard } from "../../ui/PhotoCard";
 import { SavedCard } from "../../saved/SavedCard";
 import { useTheme, useThemedStyles, type Palette } from "../../ui/theme";
 import { PhotoWall } from "../../ui/PhotoWall";
+import { useLocalClock } from "../../ui/useLocalClock";
 
 /**
  * A recently viewed recipe's small photo: the bundled one, or for a recipe made with AI its copy in Saved (the same
@@ -39,7 +40,10 @@ export default function HomeScreen() {
   const styles = useThemedStyles(create_styles);
   const { saved, set_current, recent: recently_viewed } = useApp();
   const open = useOpenWallDish();
-  const day = local_day();
+  // Home can stay open overnight, so the greeting and the day's picks follow the clock, not the first render.
+  const clock = useLocalClock();
+  const clock_refresh = clock.refresh;
+  const day = local_day(clock.now);
   const pick = useMemo(() => tonights_pick(day), [day]);
   // More of what the person chose in the first-launch tour: cocktails, meals, or an even mix.
   const mix = useOnboarding().values.interest;
@@ -54,22 +58,24 @@ export default function HomeScreen() {
 
   useFocusEffect(
     useCallback(() => {
+      clock_refresh();
       refresh_allowance();
       recently_viewed?.list().then(
         (entries) => set_viewed(viewed_items(entries).slice(0, 8)),
         () => set_viewed([]),
       );
       saved.list().then(set_all_saved, () => set_all_saved([]));
-    }, [saved, refresh_allowance, recently_viewed]),
+    }, [saved, refresh_allowance, recently_viewed, clock_refresh]),
   );
 
   const allowance = photos_left_text(photosLeft);
-  const evening = new Date().getHours() >= 17;
+  const hour = clock.now.getHours();
+  const evening = hour >= 17;
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: 32 }}>
       <View style={styles.pad}>
-        <Text style={type.muted}>{greeting(new Date().getHours())}</Text>
+        <Text style={type.muted}>{greeting(hour)}</Text>
         <Text style={[type.display, { marginTop: 4 }]} accessibilityRole="header">
           {evening ? "What are you having tonight?" : "What are you having?"}
         </Text>

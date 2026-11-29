@@ -356,12 +356,14 @@ function RecipeView({ current }: { current: Ready }) {
   const [just_saved, set_just_saved] = useState(false);
   const tips = useTips();
   // Shares the version on screen: its serving size, its diet version, the person's own note and, for a recipe from
-  // their own photo, that photo. Android can't send text and a photo together, so it asks which one.
+  // their own photo, that photo. Android can't send text and a photo together, so it asks which one. A bundled recipe's
+  // cover is Relish's own picture, not the person's photo, so its recipe is shared straight away with no question
+  // (that question was a pop-up some Android phones never drew, so Share looked like it did nothing).
   const share_recipe = async () => {
     tips.mark_seen("share");
     const rating = await ratings?.get(kind, dishName).catch(() => null);
     const message = recipe_as_text(recipe, { servings, diet, note: rating?.note, store_url: STORE_URL });
-    const photo = current.localPhoto;
+    const photo = current.bundledId ? null : current.localPhoto;
     const share_text = () => void Share.share({ message }).catch(() => undefined);
     if (!photo) return share_text();
     if (Platform.OS === "ios") return void Share.share({ message, url: photo }).catch(() => undefined);

@@ -4,6 +4,7 @@ import { create_recipe_requests } from "../src/recipes/recipeRequests";
 import { createRequire } from "node:module";
 import { createElement, useCallback, useEffect, useState, type ComponentType, type ReactElement, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { Alert, Share } from "react-native";
 import RecipeScreen from "../src/app/recipe";
 import { AppProvider, type CurrentRecipe } from "../src/AppContext";
 import type { Recipe } from "../src/recipes/types";
@@ -174,7 +175,7 @@ function Harness() {
     set_current: change_current,
     api: { recipe: mocks.recipe, recipe_addition: mocks.addition, allowance: mocks.allowance, image_uri: () => null },
     saved: fake_saved,
-    ratings: {},
+    ratings: { get: async () => null },
     recent: { add: mocks.add_recent },
   };
   return createElement(TestProvider, { value }, createElement(RecipeScreen));
@@ -573,5 +574,34 @@ describe("saving while a version is loading", () => {
       await loading;
     });
     expect(text()).toContain("Requested version");
+  });
+});
+
+// Both share buttons (top right and under the recipe) run the same share.
+async function press_share() {
+  const buttons = tree!.root.findAllByProps({ label: "Share recipe" });
+  expect(buttons.length).toBeGreaterThan(0);
+  await act(async () => {
+    await (buttons[0].props.onPress as () => Promise<void>)();
+  });
+}
+
+describe("sharing", () => {
+  // The "recipe or your photo?" question is an Android pop-up some phones never drew, so Share looked like it did
+  // nothing. A bundled recipe's cover is Relish's own picture, so it skips the question and shares the recipe at once.
+  it("shares a bundled recipe straight away, without asking about a photo that isn't the person's", async () => {
+    vi.mocked(Share.share).mockResolvedValue({ action: "sharedAction", activityType: undefined });
+    await open(ready(GIMLET, "cocktail", { picked: true, bundledId: "gimlet", localPhoto: "file:///bundled/gimlet.jpg" }));
+    await press_share();
+    expect(Alert.alert).not.toHaveBeenCalled();
+    expect(Share.share).toHaveBeenCalledTimes(1);
+    expect(String(vi.mocked(Share.share).mock.calls[0][0].message)).toContain("Gimlet");
+  });
+
+  it("still asks which to share for a recipe made from the person's own photo", async () => {
+    await open(ready(PASTA, "meal", { picked: true, localPhoto: "file:///photos/mine.jpg" }));
+    await press_share();
+    expect(Alert.alert).toHaveBeenCalledTimes(1);
+    expect(Share.share).not.toHaveBeenCalled();
   });
 });
