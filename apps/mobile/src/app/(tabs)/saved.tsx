@@ -12,6 +12,7 @@ import type { SavedRecipe } from "../../recipes/types";
 import { usePremium } from "../../paywall/usePremium";
 import { FolderSheet } from "../../saved/FolderSheet";
 import { SavedCard } from "../../saved/SavedCard";
+import { SyncLimitError } from "../../saved/savedSync";
 import { Button, Chip, useTheme, useThemedStyles, type Palette } from "../../ui/theme";
 
 const FILTERS: { value: SavedFilter; label: string }[] = [
@@ -49,8 +50,9 @@ export default function SavedScreen() {
       await saved_sync.sync();
       set_sync_note("Synced with your account.");
       await reload();
-    } catch {
-      set_sync_note("Couldn't sync right now. Your recipes are safe on this phone.");
+    } catch (error) {
+      await reload();
+      set_sync_note(error instanceof SyncLimitError ? error.message : "Couldn't sync right now. Your recipes are safe on this phone.");
     }
   }, [premium, saved_sync, reload]);
   useFocusEffect(

@@ -3,10 +3,20 @@
 // the copy in between, it merges again. Folders travel with their recipes; photo files stay on the phone that took them.
 import { ApiError, type Api } from "../api/client";
 import { parse_saved_list } from "../recipes/parse";
-import { parse_removed } from "./savedMerge";
+import { MAX_SYNCED, parse_removed } from "./savedMerge";
 import type { SavedRecipes } from "./savedRecipes";
 
 const ATTEMPTS = 3;
+
+/**
+ * This phone and the account's copy hold more recipes together than the account copy can (MAX_SYNCED). Nothing is
+ * dropped: every recipe stays on this phone and the account copy is left as it was until some are removed.
+ */
+export class SyncLimitError extends Error {
+  constructor(readonly count: number) {
+    super(`You have ${count} saved recipes across your phones. Sync holds up to ${MAX_SYNCED}, so remove some to sync again.`);
+  }
+}
 
 export function create_saved_sync({
   api,
@@ -24,6 +34,7 @@ export function create_saved_sync({
     for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
       const remote = await api.saved_sync_get(uid);
       const merged = await saved.apply_sync({ items: parse_saved_list(remote.items), removed: parse_removed(remote.removed) });
+      if (merged.items.length > MAX_SYNCED) throw new SyncLimitError(merged.items.length);
       try {
         await api.saved_sync_put({ base_version: remote.version, items: merged.items, removed: merged.removed }, uid);
         return;

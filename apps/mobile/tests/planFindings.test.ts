@@ -100,3 +100,64 @@ describe("recipes made with AI", () => {
     expect(c.ai).toBe(true);
   });
 });
+
+// Codex review of 1a417d3.
+describe("syncing a very large Saved", () => {
+  it("never drops a recipe to fit the account copy, and doesn't upload over the limit", async () => {
+    const { merge_saved, MAX_SYNCED } = await import("../src/saved/savedMerge");
+    const { create_saved_recipes } = await import("../src/saved/savedRecipes");
+    const { create_saved_sync, SyncLimitError } = await import("../src/saved/savedSync");
+    const entry = (i: number, phone: string) => ({
+      id: `${phone}${i}`,
+      saved_at: new Date(Date.UTC(2026, 10, 1, 0, 0, i)).toISOString(),
+      kind: "meal" as const,
+      recipe: { ...bowl, title: `${phone} dish ${i}` },
+      photo_uri: null,
+    });
+    const local = Array.from({ length: 300 }, (_, i) => entry(i, "here"));
+    const remote = Array.from({ length: 300 }, (_, i) => entry(i, "there"));
+    expect(merge_saved({ local, remote, local_removed: [], remote_removed: [] }).items).toHaveLength(600);
+
+    const storage = memory();
+    await storage.setItem("mealsandmixers.saved.v2.alice", JSON.stringify(local));
+    const saved = create_saved_recipes(storage, "alice");
+    const put = vi.fn();
+    const api = { saved_sync_get: async () => ({ version: 4, items: remote as unknown[], removed: [] }), saved_sync_put: put };
+    const failure = await create_saved_sync({ api, saved, uid: "alice" })
+      .sync()
+      .catch((e: unknown) => e);
+    expect(failure).toBeInstanceOf(SyncLimitError);
+    expect((failure as Error).message).toMatch(/600 saved recipes.*up to 500/);
+    expect(put).not.toHaveBeenCalled();
+    expect(await saved.list()).toHaveLength(600);
+    expect(MAX_SYNCED).toBe(500);
+  });
+});
+
+describe("ingredient forms", () => {
+  it("dried isn't fresh and cooked isn't uncooked, for matches, shopping and the pantry", async () => {
+    const { match_ingredient } = await import("../src/planner/ingredientNames");
+    const { create_pantry, pantry_keys } = await import("../src/planner/pantryInventory");
+    const pantry = create_pantry(memory(), "alice", { new_id: ids });
+    await pantry.add({ name: "dried basil" });
+    const { items } = await pantry.add({ name: "cooked rice" });
+    const added = await pantry.add({ name: "rice" });
+    expect(added.duplicate).toBeUndefined();
+    expect(added.items.map((i) => i.name)).toEqual(["cooked rice", "dried basil", "rice"]);
+    const have = pantry_keys(items);
+    expect(match_ingredient("fresh basil leaves", have).strength).toBe("missing");
+    expect(match_ingredient("1 cup uncooked rice", have).strength).toBe("missing");
+    expect(match_ingredient("2 tsp dried basil", have).strength).toBe("have");
+    // Plain "basil" in the pantry is only a possible match for fresh basil, so the shopping list keeps it.
+    const plain = pantry_keys([{ id: "b", name: "basil", quantity: "", unit: "", updated_at: "" }]);
+    expect(match_ingredient("fresh basil", plain).strength).toBe("maybe");
+    const list = create_shopping_list(memory(), "alice", { new_id: ids });
+    const { skipped } = await list.add_recipes(
+      [{ recipe: { ...bowl, ingredients: [{ amount: "1", unit: "cup", item: "fresh basil" }] } }],
+      {
+        skip: (item) => match_ingredient(item, have).strength === "have",
+      },
+    );
+    expect(skipped).toEqual([]);
+  });
+});

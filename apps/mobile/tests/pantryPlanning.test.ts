@@ -36,7 +36,7 @@ describe("ingredient names", () => {
     expect(ingredient_key("2 Large Eggs, beaten")).toBe("egg");
     expect(ingredient_key("Scallions (thinly sliced)")).toBe("green onion");
     expect(ingredient_key("ripe tomatoes, chopped")).toBe("tomato");
-    expect(ingredient_key("fresh lime juice")).toBe("lime juice");
+    expect(ingredient_key("fresh lime juice")).toBe("fresh lime juice");
     expect(ingredient_key("asparagus")).toBe("asparagus");
     expect(ingredient_key("kosher salt")).toBe("salt");
   });

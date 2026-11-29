@@ -2,13 +2,17 @@
 // onions"). A match is only called certain when the names mean the same thing; a name that only shares a word
 // ("cheese" and "cheddar cheese", "chicken" and "chicken thighs") is a possible match the person should check.
 
-// Words that say how an ingredient is cut, sized or prepared, not what it is.
+// Words that say how an ingredient is cut, sized or prepared, not what it is. Words for a different form of it
+// ("fresh", "dried", "cooked", "uncooked", "frozen", "canned") are kept: dried basil isn't fresh basil, and cooked
+// rice isn't uncooked rice, so those never count as a certain match or the same pantry item.
 const DESCRIPTORS = new Set(
   (
-    "fresh freshly large small medium extra big baby ripe chopped finely roughly coarsely diced minced sliced thinly thickly " +
-    "grated shredded crushed peeled seeded pitted halved quartered cubed trimmed rinsed drained cooked uncooked dried " +
+    "freshly large small medium extra big baby ripe chopped finely roughly coarsely diced minced sliced thinly thickly " +
+    "grated shredded crushed peeled seeded pitted halved quartered cubed trimmed rinsed drained " +
     "softened melted cold warm hot room temperature beaten whole boneless skinless packed loosely lightly heaped level " +
-    "optional plus more about cup cups of to taste for serving garnish juiced zested"
+    "optional plus more about cup cups of to taste for serving garnish juiced zested " +
+    // Units, when a recipe writes them into the ingredient ("2 tsp dried basil").
+    "tsp teaspoon teaspoons tbsp tablespoon tablespoons oz ounce ounces lb lbs pound pounds g gram grams ml pinch dash"
   ).split(" "),
 );
 // The same ingredient by another name. Keys and values are already singular.
@@ -38,8 +42,6 @@ const SYNONYMS: Record<string, string> = {
   "unsalted butter": "butter",
   "salted butter": "butter",
   "large egg": "egg",
-  "fresh lime juice": "lime juice",
-  "fresh lemon juice": "lemon juice",
 };
 // Words whose plural isn't just the singular plus "s".
 const SINGULAR: Record<string, string> = {

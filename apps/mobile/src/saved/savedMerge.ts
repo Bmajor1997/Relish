@@ -5,7 +5,8 @@ import type { SavedRecipe } from "../recipes/types";
 /** A recipe removed from Saved, and when, so a copy elsewhere that is older doesn't bring it back. */
 export type RemovedRecipe = { key: string; at: string };
 
-const MAX_SAVED = 500;
+/** How many recipes the account copy holds (the server refuses more). A merge never drops any to fit. */
+export const MAX_SYNCED = 500;
 const ISO_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
 
 export const saved_key = (item: SavedRecipe): string => item.recipe.title.trim().toLowerCase();
@@ -58,7 +59,8 @@ export function merge_saved({
   }
   items.sort((a, b) => (a.saved_at < b.saved_at ? 1 : a.saved_at > b.saved_at ? -1 : 0));
   return {
-    items: items.slice(0, MAX_SAVED),
+    // Every recipe is kept, however many there are: going over MAX_SYNCED stops the upload (savedSync.ts), never a recipe.
+    items,
     removed: [...removed].map(([key, at]) => ({ key, at })).sort((a, b) => (a.at < b.at ? -1 : 1)),
   };
 }
