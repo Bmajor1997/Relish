@@ -11,7 +11,18 @@ import type { PaywallReason } from "./plans";
 
 type Access = "checking" | "premium" | "free" | "unknown";
 
-export function PremiumGate({ reason, kept, children }: { reason: PaywallReason; kept: string; children?: ReactNode }) {
+export function PremiumGate({
+  reason,
+  kept,
+  children,
+  on_back,
+}: {
+  reason: PaywallReason;
+  kept: string;
+  children?: ReactNode;
+  /** Instead of going back a screen (a section of the Kitchen tab goes back to Saved). */
+  on_back?: () => void;
+}) {
   const { colors } = useTheme();
   const { api } = useApp();
   const { photosLeft, refresh_allowance } = useCamera();
@@ -47,7 +58,11 @@ export function PremiumGate({ reason, kept, children }: { reason: PaywallReason;
         <>
           <Notice>{`This is part of Premium. ${kept}`}</Notice>
           <Button label="See Premium" onPress={() => router.push({ pathname: "/upgrade", params: { reason } })} />
-          <Button label="Go back" variant="secondary" onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} />
+          <Button
+            label="Go back"
+            variant="secondary"
+            onPress={() => (on_back ? on_back() : router.canGoBack() ? router.back() : router.replace("/"))}
+          />
         </>
       )}
       {access === "unknown" && (

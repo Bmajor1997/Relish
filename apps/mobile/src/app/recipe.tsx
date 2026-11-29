@@ -37,7 +37,7 @@ import { ReportRecipe } from "../recipes/ReportRecipe";
 import { curated_version } from "../recipes/curatedVersions";
 import { record_viewed } from "../recipes/recentItems";
 import { ADDITION_HINTS, type Addition, additions_for, is_premium_diet } from "../recipes/premiumVersions";
-import { RecipePlanActions } from "../planner/RecipePlanActions";
+import { useRecipePlanActions } from "../planner/RecipePlanActions";
 import { NutritionPanel } from "../recipes/NutritionPanel";
 import { RateRecipe } from "../recipes/RateRecipe";
 import { DIETS, type Diet, type Guess, type Kind, NO_IMAGE, type Recipe } from "../recipes/types";
@@ -687,37 +687,78 @@ function RecipeView({ current }: { current: Ready }) {
     : DIETS.filter((d) => profile.options.includes(d) || profile.status[d]?.status === "review" || d === diet);
 
   const fixed_yield = recipe.ingredients.length === 0;
+  // "Add to plan" and "Add to list" sit beside Save, always in reach; on a narrow phone Save shows only its icon.
+  const plan_actions = useRecipePlanActions({
+    kind,
+    recipe,
+    servings,
+    saved_id: current.savedId,
+    bundled_id: current.bundledId,
+    ai: current.ai,
+  });
+  const compact_save = width < 400 && plan_actions.buttons !== null;
+  // Below 360 points (a 320-point phone) the whole row shrinks too: smaller stepper buttons and a short servings label,
+  // so Save stays fully on screen. Measured: 2 x 36 + 2 x 8 + 40 (stepper) + 2 x 40 + 6 + 8 + 48 (actions, Save) = 270,
+  // within the 288 points a 320-point screen leaves inside the bar's padding.
+  const tight = width < 360 && plan_actions.buttons !== null;
   const footer = (
     <View style={[styles.bottomBar, { paddingBottom: insets.bottom + 12 }]}>
+      {plan_actions.panel}
       {save_problem && <Notice tone="error">{save_problem}</Notice>}
       <View style={styles.bottomRow}>
-        <View style={styles.stepper}>
+        <View style={[styles.stepper, tight && { gap: 8 }]}>
           {/* A version written as a sentence keeps its amounts in the method, which can't be scaled: its yield is fixed. */}
           {fixed_yield ? null : (
-            <RoundButton icon="remove" label="Fewer servings" small onPress={() => set_servings(Math.max(1, servings - 1))} />
+            <RoundButton
+              icon="remove"
+              label="Fewer servings"
+              small
+              size={tight ? 36 : undefined}
+              onPress={() => set_servings(Math.max(1, servings - 1))}
+            />
           )}
-          <Text style={styles.servings} accessibilityLiveRegion="polite">
-            Serves {servings}
+          <Text
+            style={[styles.servings, tight && styles.servingsTight]}
+            accessibilityLabel={`Serves ${servings}`}
+            accessibilityLiveRegion="polite"
+          >
+            {tight ? `×${servings}` : `Serves ${servings}`}
           </Text>
           {fixed_yield ? null : (
-            <RoundButton icon="add" label="More servings" small onPress={() => set_servings(Math.min(50, servings + 1))} />
+            <RoundButton
+              icon="add"
+              label="More servings"
+              small
+              size={tight ? 36 : undefined}
+              onPress={() => set_servings(Math.min(50, servings + 1))}
+            />
           )}
         </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={current.savedId ? "Saved. Tap to remove from Saved" : "Save recipe"}
-          accessibilityState={{ disabled: preferences.busy || busy }}
-          disabled={preferences.busy || busy}
-          onPress={toggle_save}
-          style={({ pressed }) => [styles.save, current.savedId && styles.saved, pressed && { opacity: 0.8 }]}
-        >
-          <Ionicons
-            name={current.savedId ? "bookmark" : "bookmark-outline"}
-            size={20}
-            color={current.savedId ? colors.text : colors.accentText}
-          />
-          <Text style={[styles.saveText, current.savedId && { color: colors.text }]}>{current.savedId ? "Saved" : "Save"}</Text>
-        </Pressable>
+        <View style={styles.actionsRow}>
+          {plan_actions.buttons}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={current.savedId ? "Saved. Tap to remove from Saved" : "Save recipe"}
+            accessibilityState={{ disabled: preferences.busy || busy }}
+            disabled={preferences.busy || busy}
+            onPress={toggle_save}
+            style={({ pressed }) => [
+              styles.save,
+              compact_save && styles.saveCompact,
+              current.savedId && styles.saved,
+              pressed && { opacity: 0.8 },
+            ]}
+          >
+            <Ionicons
+              name={current.savedId ? "bookmark" : "bookmark-outline"}
+              size={20}
+              color={current.savedId ? colors.text : colors.accentText}
+            />
+            {!compact_save && (
+              <Text style={[styles.saveText, current.savedId && { color: colors.text }]}>{current.savedId ? "Saved" : "Save"}</Text>
+            )}
+          </Pressable>
+        </View>
       </View>
     </View>
   );
@@ -947,14 +988,6 @@ function RecipeView({ current }: { current: Ready }) {
 
           <View style={styles.shareRow}>
             <Button label="Share recipe" variant="secondary" onPress={share_recipe} />
-            <RecipePlanActions
-              kind={kind}
-              recipe={recipe}
-              servings={servings}
-              saved_id={current.savedId}
-              bundled_id={current.bundledId}
-              ai={current.ai}
-            />
           </View>
 
           {current.ai && (
@@ -1125,14 +1158,17 @@ function RoundButton({
   label,
   onPress,
   small,
+  size: wanted,
 }: {
   icon: keyof typeof Ionicons.glyphMap;
   label: string;
   onPress: () => void;
   small?: boolean;
+  /** A smaller button for a narrow phone's recipe bar. */
+  size?: number;
 }) {
   const styles = useThemedStyles(create_styles);
-  const size = small ? 44 : 46;
+  const size = wanted ?? (small ? 44 : 46);
   return (
     <Pressable
       accessibilityRole="button"
@@ -1234,6 +1270,7 @@ const create_styles = (colors: Palette) =>
     statusBand: { position: "absolute", top: 0, left: 0, right: 0, backgroundColor: colors.background },
     stepper: { flexDirection: "row", alignItems: "center", gap: 10 },
     servings: { color: colors.text, fontSize: 15, fontWeight: "600", minWidth: 74, textAlign: "center" },
+    servingsTight: { minWidth: 40 },
     save: {
       flexDirection: "row",
       alignItems: "center",
@@ -1243,6 +1280,8 @@ const create_styles = (colors: Palette) =>
       minHeight: 48,
       paddingHorizontal: 20,
     },
+    saveCompact: { paddingHorizontal: 14 },
+    actionsRow: { flexDirection: "row", alignItems: "center", gap: 8 },
     saved: { backgroundColor: colors.raised },
     saveText: { color: colors.accentText, fontSize: 16, fontWeight: "700" },
   });

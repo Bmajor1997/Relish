@@ -1,25 +1,21 @@
-// "Add to plan" and "Add to shopping list" on a recipe (Premium). The version on screen, at the servings shown, is
-// what gets planned or shopped for; what the pantry certainly has is left off the list.
+// "Add to plan" and "Add to list" on a recipe (Premium), as two small buttons in the recipe's bottom bar beside Save.
+// The version on screen, at the servings shown, is what gets planned or shopped for; what the pantry certainly has is
+// left off the list. Their day-and-meal picker and messages show just above the bar, in place: a pop-up never appears
+// over the recipe screen (see PR #118).
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
-import { useState } from "react";
-import { View } from "react-native";
+import { type ReactNode, useState } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { usePremium } from "../paywall/usePremium";
 import type { Kind, Recipe } from "../recipes/types";
-import { Button, Notice } from "../ui/theme";
+import { Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { match_ingredient } from "./ingredientNames";
 import { day_key, default_meal, type PlanTarget } from "./mealPlan";
 import { pantry_keys } from "./pantryInventory";
 import { PlanSheet } from "./PlanSheet";
 
-export function RecipePlanActions({
-  kind,
-  recipe,
-  servings,
-  saved_id,
-  bundled_id,
-  ai,
-}: {
+type Props = {
   kind: Kind;
   recipe: Recipe;
   servings: number;
@@ -27,14 +23,22 @@ export function RecipePlanActions({
   bundled_id?: string;
   /** Made with AI: kept with the planned copy, so it reopens with its reminder to check it. */
   ai?: boolean;
-}) {
+};
+
+/** The two buttons for the bottom bar, and the panel (picker or message) to show above it. */
+export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled_id, ai }: Props): {
+  buttons: ReactNode;
+  panel: ReactNode;
+} {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(create_styles);
   const { plan, shopping, pantry } = useApp();
   const { premium, require_premium } = usePremium();
   const [planning, set_planning] = useState(false);
   const [busy, set_busy] = useState(false);
   const [note, set_note] = useState<{ text: string; open: "/plan" | "/shopping" } | null>(null);
   const [problem, set_problem] = useState<string | null>(null);
-  const tag = premium === false ? " (Premium)" : "";
+  const locked = premium === false;
 
   // A free account sees the paywall; a plan that can't be checked says so, rather than guessing.
   async function premium_only(work: () => Promise<void> | void) {
@@ -79,42 +83,77 @@ export function RecipePlanActions({
       }
     });
 
-  if (!recipe.ingredients.length) return null;
-  return (
-    <View>
-      <Button
-        label={`Add to meal plan${tag}`}
-        variant="secondary"
-        disabled={busy}
-        onPress={() => void premium_only(() => set_planning(true))}
-      />
-      <Button label={`Add to shopping list${tag}`} variant="secondary" busy={busy && !planning} onPress={() => void add_to_list()} />
-      {note && (
-        <>
-          <Notice>{note.text}</Notice>
-          <Button
-            label={note.open === "/plan" ? "Open meal plan" : "Open shopping list"}
-            variant="secondary"
-            onPress={() => router.push(note.open)}
-          />
-        </>
+  // A written version with no ingredient list has nothing to plan or shop for.
+  if (!recipe.ingredients.length) return { buttons: null, panel: null };
+  const icon = (name: keyof typeof Ionicons.glyphMap, label: string, on_press: () => void, active = false) => (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={locked ? `${label}, part of Premium` : label}
+      accessibilityState={{ disabled: busy, expanded: active }}
+      disabled={busy}
+      hitSlop={4}
+      onPress={on_press}
+      style={({ pressed }) => [styles.icon, active && { borderColor: colors.accentInk }, pressed && { opacity: 0.7 }]}
+    >
+      <Ionicons name={name} size={20} color={colors.text} />
+      {locked && <Ionicons name="lock-closed" size={10} color={colors.muted} style={styles.lock} accessible={false} />}
+    </Pressable>
+  );
+  const buttons = (
+    <View style={styles.row}>
+      {icon(
+        "calendar-outline",
+        "Add to meal plan",
+        () => (planning ? set_planning(false) : void premium_only(() => set_planning(true))),
+        planning,
       )}
-      {problem && !planning && <Notice tone="error">{problem}</Notice>}
-      {planning && (
-        <PlanSheet
-          inline
-          title={recipe.title}
-          action="Add to plan"
-          initial={{ day: day_key(new Date()), meal: default_meal(kind) }}
-          problem={problem}
-          busy={busy}
-          on_choose={(target) => void add_to_plan(target)}
-          on_close={() => {
-            set_planning(false);
-            set_problem(null);
-          }}
-        />
-      )}
+      {icon("cart-outline", "Add to shopping list", () => void add_to_list())}
     </View>
   );
+  const panel = planning ? (
+    <PlanSheet
+      inline
+      title={recipe.title}
+      action="Add to plan"
+      initial={{ day: day_key(new Date()), meal: default_meal(kind) }}
+      problem={problem}
+      busy={busy}
+      on_choose={(target) => void add_to_plan(target)}
+      on_close={() => {
+        set_planning(false);
+        set_problem(null);
+      }}
+    />
+  ) : note ? (
+    <View style={styles.note} accessibilityLiveRegion="polite">
+      <Text style={[styles.noteText, { flex: 1 }]}>{note.text}</Text>
+      <Pressable accessibilityRole="button" hitSlop={8} onPress={() => router.push(note.open)}>
+        <Text style={styles.link}>{note.open === "/plan" ? "Open plan" : "Open list"}</Text>
+      </Pressable>
+      <Pressable accessibilityRole="button" accessibilityLabel="Dismiss" hitSlop={8} onPress={() => set_note(null)}>
+        <Ionicons name="close" size={18} color={colors.muted} />
+      </Pressable>
+    </View>
+  ) : problem ? (
+    <Notice tone="error">{problem}</Notice>
+  ) : null;
+  return { buttons, panel };
 }
+
+const create_styles = (colors: Palette) =>
+  StyleSheet.create({
+    row: { flexDirection: "row", gap: 6 },
+    icon: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      borderWidth: 1,
+      borderColor: colors.border,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    lock: { position: "absolute", right: 3, bottom: 3 },
+    note: { flexDirection: "row", alignItems: "center", gap: 12 },
+    noteText: { color: colors.text, fontSize: 14 },
+    link: { color: colors.accentInk, fontSize: 14, fontWeight: "700" },
+  });

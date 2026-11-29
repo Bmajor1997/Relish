@@ -1,266 +1,110 @@
+// The Kitchen tab (it was Saved): everything personal in one place, as four sections across the top. Saved is free;
+// Plan, List and Pantry are Premium, each checked when shown, with the paywall for a free account. Home's shortcuts
+// open a section with the `section` parameter. The route keeps its name, so links to /saved still work.
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { router, useFocusEffect } from "expo-router";
-import { useCallback, useMemo, useRef, useState } from "react";
-import { FlatList, Pressable, Share, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { useLocalSearchParams } from "expo-router";
+import { useState } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useApp } from "../../AppContext";
-import { useCamera } from "../../camera/CameraProvider";
-import { with_ingredient_allergens } from "../../recipes/allergenRisk";
-import { recipe_as_text } from "../../recipes/format";
-import { filter_saved, type SavedFilter } from "../../recipes/search";
-import type { SavedRecipe } from "../../recipes/types";
+import { PremiumGate } from "../../paywall/PremiumGate";
 import { usePremium } from "../../paywall/usePremium";
-import { FolderSheet } from "../../saved/FolderSheet";
-import { SavedCard } from "../../saved/SavedCard";
-import { SyncLimitError } from "../../saved/savedSync";
-import { Button, Chip, useTheme, useThemedStyles, type Palette } from "../../ui/theme";
+import { KITCHEN_SECTIONS, type KitchenSection } from "../../planner/kitchen";
+import { PantryView } from "../../planner/PantryView";
+import { PlanView } from "../../planner/PlanView";
+import { ShoppingView } from "../../planner/ShoppingView";
+import { SavedView } from "../../saved/SavedView";
+import { useTheme, useThemedStyles, type Palette } from "../../ui/theme";
 
-const FILTERS: { value: SavedFilter; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "meal", label: "Meals" },
-  { value: "cocktail", label: "Drinks" },
-];
+const LABELS: Record<KitchenSection, string> = { saved: "Saved", plan: "Plan", list: "List", pantry: "Pantry" };
+const PREMIUM_SECTIONS: readonly KitchenSection[] = ["plan", "list", "pantry"];
 
-export default function SavedScreen() {
+export default function KitchenScreen() {
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
-  const { saved, saved_sync } = useApp();
-  const { open_camera } = useCamera();
-  const { premium, require_premium } = usePremium();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
-  const [items, set_items] = useState<SavedRecipe[] | null>(null);
-  const [query, set_query] = useState("");
-  const [filter, set_filter] = useState<SavedFilter>("all");
-  const [folder, set_folder] = useState<string | null>(null);
-  const [moving, set_moving] = useState<SavedRecipe | null>(null);
-  const [sync_note, set_sync_note] = useState<string | null>(null);
-  // Folders this account uses, most used first.
-  const folders = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const s of items ?? []) if (s.folder) counts.set(s.folder, (counts.get(s.folder) ?? 0) + 1);
-    return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name]) => name);
-  }, [items]);
-
-  const reload = useCallback(() => saved.list().then(set_items, () => set_items([])), [saved]);
-  // Premium keeps Saved with the account: a sync each time Saved opens brings in what another phone saved.
-  // Without Premium, the recipes kept with the account still come back to this phone (read only, once a visit to
-  // the app and account), so nothing saved is lost when Premium ends or on a new phone.
-  const restored = useRef<object | null>(null);
-  const restore = useCallback(async () => {
-    if (premium !== false || !saved_sync || restored.current === saved_sync) return;
-    restored.current = saved_sync;
-    try {
-      const added = await saved_sync.restore();
-      if (added) {
-        await reload();
-        set_sync_note(
-          `${added} ${added === 1 ? "recipe" : "recipes"} saved with your account ${added === 1 ? "is" : "are"} back on this phone.`,
-        );
-      }
-    } catch {
-      restored.current = null;
-    }
-  }, [premium, saved_sync, reload]);
-  const sync = useCallback(async () => {
-    if (premium === false) return restore();
-    if (premium !== true || !saved_sync) return;
-    try {
-      await saved_sync.sync();
-      set_sync_note("Synced with your account.");
-      await reload();
-    } catch (error) {
-      await reload();
-      set_sync_note(error instanceof SyncLimitError ? error.message : "Couldn't sync right now. Your recipes are safe on this phone.");
-    }
-  }, [premium, saved_sync, reload, restore]);
-  useFocusEffect(
-    useCallback(() => {
-      void reload().then(() => sync());
-    }, [reload, sync]),
-  );
-
-  async function open_tool(path: "/plan" | "/shopping") {
-    try {
-      if (await require_premium("planner")) router.push(path);
-    } catch {
-      set_sync_note("Couldn't check your plan. Please try again.");
-    }
-  }
-  async function start_move(item: SavedRecipe) {
-    try {
-      if (await require_premium("folders")) set_moving(item);
-    } catch {
-      set_sync_note("Couldn't check your plan. Please try again.");
-    }
-  }
-  async function move(item: SavedRecipe, to: string | null) {
-    set_moving(null);
-    await saved.set_folder(item.id, to).catch(() => {});
-    await reload();
-    void sync();
+  const { premium } = usePremium();
+  const params = useLocalSearchParams<{ section?: string; at?: string }>();
+  const asked = KITCHEN_SECTIONS.find((s) => s === params.section);
+  const [section, set_section] = useState<KitchenSection>(asked ?? "saved");
+  const [list_note, set_list_note] = useState<string | null>(null);
+  // A shortcut that names a section opens it, also when the tab is already open (`at` makes each tap a new request).
+  const request = `${params.section ?? ""}|${params.at ?? ""}`;
+  const [seen, set_seen] = useState(request);
+  if (seen !== request) {
+    set_seen(request);
+    if (asked) set_section(asked);
   }
 
-  // Shares the text of every saved recipe (no photos), for example to keep a copy in notes or send to a friend.
-  const sharing = useRef(false);
-  async function share_all() {
-    if (!items?.length || sharing.current) return;
-    sharing.current = true;
-    try {
-      await Share.share({
-        title: "My Relish recipes",
-        message: items.map((item) => recipe_as_text(item.ai ? with_ingredient_allergens(item.recipe) : item.recipe)).join("\n\n—\n\n"),
-      });
-    } catch {
-      // Closing the share sheet isn't a problem worth a message.
-    } finally {
-      sharing.current = false;
-    }
-  }
-
-  const shown_folder = folder !== null && folders.includes(folder) ? folder : null;
-  const shown = useMemo(() => filter_saved(items ?? [], query, filter, shown_folder), [items, query, filter, shown_folder]);
-  const cardWidth = (width - 20 * 2 - 12) / 2;
-
-  const header = (
-    <View style={{ paddingTop: insets.top + 16 }}>
-      <View style={styles.titleRow}>
-        <Text style={type.display} accessibilityRole="header">
-          Saved
-        </Text>
-        <View style={styles.actions}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Meal planner"
-            accessibilityHint={premium ? undefined : "Part of Premium"}
-            hitSlop={8}
-            onPress={() => void open_tool("/plan")}
-            style={styles.shareButton}
-          >
-            <Ionicons name="calendar-outline" size={22} color={colors.accentInk} />
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Shopping list"
-            accessibilityHint={premium ? undefined : "Part of Premium"}
-            hitSlop={8}
-            onPress={() => void open_tool("/shopping")}
-            style={styles.shareButton}
-          >
-            <Ionicons name="cart-outline" size={22} color={colors.accentInk} />
-          </Pressable>
-          {!!items?.length && (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Share all saved recipes"
-              accessibilityHint="Shares the recipe text, without photos"
-              hitSlop={8}
-              onPress={() => void share_all()}
-              style={styles.shareButton}
-            >
-              <Ionicons name="share-outline" size={22} color={colors.accentInk} />
-            </Pressable>
-          )}
-        </View>
-      </View>
-      {!!sync_note && <Text style={[type.muted, { marginTop: 8 }]}>{sync_note}</Text>}
-      {!!items?.length && (
-        <>
-          <View style={styles.search}>
-            <Ionicons name="search" size={20} color={colors.muted} />
-            <TextInput
-              value={query}
-              onChangeText={set_query}
-              placeholder="Search your recipes"
-              placeholderTextColor={colors.muted}
-              style={styles.searchInput}
-              accessibilityLabel="Search your recipes"
-              returnKeyType="search"
-              autoCorrect={false}
-            />
-          </View>
-          <View style={styles.filters} accessibilityRole="tablist">
-            {FILTERS.map((f) => (
-              <Chip key={f.value} label={f.label} selected={filter === f.value} onPress={() => set_filter(f.value)} />
-            ))}
-          </View>
-          {folders.length > 0 && (
-            <View style={styles.filters} accessibilityLabel="Folders">
-              <Chip label="All folders" selected={shown_folder === null} onPress={() => set_folder(null)} />
-              {folders.map((f) => (
-                <Chip key={f} label={f} selected={shown_folder === f} onPress={() => set_folder(f)} />
-              ))}
-            </View>
-          )}
-          {premium === true && !folders.length && <Text style={type.muted}>Hold a recipe to put it in a folder.</Text>}
-        </>
-      )}
-    </View>
-  );
-
-  if (items && !items.length) {
-    return (
-      <View style={[styles.screen, { paddingHorizontal: 20 }]}>
-        {header}
-        <Text style={type.heading}>Start your collection</Text>
-        <Text style={type.muted}>Snap a meal or a cocktail, then tap Save on the recipe. It will show up here with its photo.</Text>
-        <Button label="Open camera" onPress={open_camera} />
-      </View>
-    );
-  }
-
+  const choose = (next: KitchenSection) => {
+    set_list_note(null);
+    set_section(next);
+  };
+  const back = () => choose("saved");
   return (
-    <>
-      <FlatList
-        style={styles.screen}
-        data={shown}
-        keyExtractor={(item) => item.id}
-        numColumns={2}
-        ListHeaderComponent={header}
-        ListEmptyComponent={items ? <Text style={[type.muted, { marginTop: 12 }]}>No saved recipes match that search.</Text> : undefined}
-        columnWrapperStyle={{ gap: 12 }}
-        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32, gap: 12 }}
-        keyboardShouldPersistTaps="handled"
-        renderItem={({ item }) => (
-          <SavedCard item={item} width={cardWidth} height={cardWidth * 1.25} on_long_press={() => void start_move(item)} />
+    <View style={[styles.screen, { paddingTop: insets.top + 16 }]}>
+      <Text style={[type.display, styles.pad]} accessibilityRole="header">
+        Kitchen
+      </Text>
+      <View style={[styles.tabs, styles.pad]} accessibilityRole="tablist">
+        {KITCHEN_SECTIONS.map((s) => {
+          const selected = s === section;
+          const locked = premium === false && PREMIUM_SECTIONS.includes(s);
+          return (
+            <Pressable
+              key={s}
+              accessibilityRole="tab"
+              accessibilityState={{ selected }}
+              accessibilityLabel={locked ? `${LABELS[s]}, part of Premium` : LABELS[s]}
+              onPress={() => choose(s)}
+              style={[styles.tab, selected && { backgroundColor: colors.accent }]}
+            >
+              <Text style={[styles.tabLabel, selected && { color: colors.accentText }]}>{LABELS[s]}</Text>
+              {locked && <Ionicons name="lock-closed" size={11} color={selected ? colors.accentText : colors.muted} accessible={false} />}
+            </Pressable>
+          );
+        })}
+      </View>
+      <View style={{ flex: 1 }}>
+        {section === "saved" && <SavedView />}
+        {section === "plan" && (
+          <PremiumGate reason="planner" kept="Your meal plan stays on this phone and comes back when Premium is on." on_back={back}>
+            <PlanView
+              on_list_ready={(note) => {
+                set_section("list");
+                set_list_note(note);
+              }}
+            />
+          </PremiumGate>
         )}
-      />
-      {moving && (
-        <FolderSheet
-          title={moving.recipe.title}
-          current={moving.folder ?? null}
-          folders={folders}
-          on_choose={(to) => void move(moving, to)}
-          on_close={() => set_moving(null)}
-        />
-      )}
-    </>
+        {section === "list" && (
+          <PremiumGate reason="planner" kept="Your shopping list stays on this phone and comes back when Premium is on." on_back={back}>
+            <ShoppingView key={list_note ?? ""} initial_note={list_note} />
+          </PremiumGate>
+        )}
+        {section === "pantry" && (
+          <PremiumGate reason="pantry" kept="Your pantry stays on this phone and comes back when Premium is on." on_back={back}>
+            <PantryView />
+          </PremiumGate>
+        )}
+      </View>
+    </View>
   );
 }
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
-    titleRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-    shareButton: {
-      width: 44,
-      height: 44,
-      borderRadius: 22,
-      backgroundColor: colors.surface,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    search: {
-      marginTop: 16,
-      minHeight: 50,
-      borderRadius: 14,
+    pad: { paddingHorizontal: 20 },
+    tabs: { flexDirection: "row", gap: 6, marginTop: 12, marginBottom: 6 },
+    tab: {
+      flex: 1,
+      minHeight: 40,
+      borderRadius: 20,
       backgroundColor: colors.surface,
       flexDirection: "row",
       alignItems: "center",
-      paddingHorizontal: 14,
-      gap: 10,
+      justifyContent: "center",
+      gap: 4,
     },
-    searchInput: { flex: 1, color: colors.text, fontSize: 16, paddingVertical: 10 },
-    filters: { flexDirection: "row", flexWrap: "wrap", marginTop: 14, marginBottom: 4 },
-    actions: { flexDirection: "row", gap: 8 },
+    tabLabel: { color: colors.text, fontSize: 15, fontWeight: "600" },
   });

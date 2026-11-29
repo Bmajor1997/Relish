@@ -39,6 +39,7 @@ const mocks = vi.hoisted(() => ({
   restore_cover: vi.fn(async (_id: string, _url: string) => true),
   saved_list: [] as { id: string; kind: string; recipe: Recipe; photo_uri: string | null }[],
   camera: { photosLeft: 3 as number | null | undefined },
+  width: 400,
 }));
 vi.mock("../src/AppContext", async () => {
   const { createContext: create_context, useContext } = await import("react");
@@ -70,7 +71,7 @@ vi.mock("react-native", () => ({
   Share: { share: vi.fn() },
   Platform: { OS: "android" },
   StyleSheet: { create: (value: unknown) => value, absoluteFill: {}, hairlineWidth: 1 },
-  useWindowDimensions: () => ({ width: 400, height: 800 }),
+  useWindowDimensions: () => ({ width: mocks.width, height: 800 }),
 }));
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 vi.mock("../src/camera/CameraProvider", () => ({
@@ -195,6 +196,7 @@ async function press(label: string) {
 
 beforeEach(() => {
   vi.resetAllMocks();
+  mocks.width = 400;
   mocks.camera.photosLeft = 3;
   mocks.saved_list = [];
   mocks.cover_path = null;
@@ -603,5 +605,27 @@ describe("sharing", () => {
     await press_share();
     expect(Alert.alert).toHaveBeenCalledTimes(1);
     expect(Share.share).not.toHaveBeenCalled();
+  });
+});
+
+describe("the recipe bar on a narrow phone (Codex review of PR 119)", () => {
+  it("shrinks the whole row at 320 points so Save stays on screen, and keeps every label for screen readers", async () => {
+    mocks.width = 320;
+    await open(ready(PASTA, "meal", { picked: true }));
+    const label = tree!.root.findAllByProps({ accessibilityLabel: "Serves 4" }).find((n) => n.props.accessibilityLiveRegion)!;
+    expect(label.props.children).toBe("×4");
+    const fewer = tree!.root.findByProps({ accessibilityLabel: "Fewer servings" });
+    const style = (fewer.props.style as (s: { pressed: boolean }) => object[])({ pressed: false }).flat() as { width?: number }[];
+    expect(style.find((s) => s?.width)?.width).toBe(36);
+    expect(tree!.root.findByProps({ accessibilityLabel: "Save recipe" })).toBeTruthy();
+    expect(text()).not.toContain('"Save"');
+    // A free account (3 photos left) sees them marked as Premium.
+    expect(tree!.root.findAllByProps({ accessibilityLabel: "Add to meal plan, part of Premium" }).length).toBeGreaterThan(0);
+  });
+
+  it("keeps the full labels on a normal phone", async () => {
+    await open(ready(PASTA, "meal", { picked: true }));
+    expect(text()).toContain("Serves ");
+    expect(text()).toContain('"Save"');
   });
 });
