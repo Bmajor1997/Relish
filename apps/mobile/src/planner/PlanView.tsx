@@ -2,7 +2,7 @@
 // for the week ahead that leaves out what the pantry already has.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect } from "expo-router";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { open_candidate } from "../planner/candidates";
@@ -77,25 +77,37 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
   const week = new Set(week_ahead(today));
   const this_week = (entries ?? []).filter((e) => week.has(e.day));
 
+  // Set at once (state waits for the next render), so a quick second tap can't start a second add.
+  const making_list = useRef(false);
   async function make_list() {
-    if (!this_week.length || !shopping) return;
+    if (!this_week.length || !shopping || making_list.current) return;
+    making_list.current = true;
     set_busy(true);
     set_problem(null);
     try {
       // Only what the pantry certainly has is left out; a possible match ("chicken" for "chicken thighs") is still listed.
       const have = pantry_keys((await pantry?.list()) ?? []);
-      const { skipped } = await shopping.add_recipes(
-        this_week.map((e) => ({ recipe: e.recipe, servings: e.servings })),
+      // Each planned meal goes on the list once: meals already there are not added again.
+      const { skipped, added, already } = await shopping.add_planned(
+        this_week.map((e) => ({ id: e.id, recipe: e.recipe, servings: e.servings })),
         { skip: (item) => match_ingredient(item, have).strength === "have" },
       );
-      const message = skipped.length
-        ? `Added this week's ingredients. Left out what your pantry has: ${skipped.join(", ")}.`
-        : "Added this week's ingredients.";
+      const recipes = (n: number) => `${n} ${n === 1 ? "recipe" : "recipes"}`;
+      const message = !added
+        ? "This week's recipes are already on your list."
+        : [
+            `Added ingredients for ${recipes(added)}.`,
+            already ? `${recipes(already)} already on your list ${already === 1 ? "was" : "were"} not added again.` : "",
+            skipped.length ? `Left out what your pantry has: ${skipped.join(", ")}.` : "",
+          ]
+            .filter(Boolean)
+            .join(" ");
       if (on_list_ready) on_list_ready(message);
       else router.push({ pathname: "/shopping", params: { note: message } });
     } catch (error) {
       set_problem(error instanceof ShoppingListFullError ? error.message : "Couldn't make the shopping list. Please try again.");
     } finally {
+      making_list.current = false;
       set_busy(false);
     }
   }

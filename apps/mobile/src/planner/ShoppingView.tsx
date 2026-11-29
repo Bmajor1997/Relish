@@ -25,6 +25,8 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
   const [recipes, set_recipes] = useState<SavedRecipe[]>([]);
   const [picking, set_picking] = useState(false);
   const [editing, set_editing] = useState<ShoppingItem | null>(null);
+  // "Clear the list" asks first, in place under the button (no pop-up), and clears only on "Yes, clear the list".
+  const [confirming_clear, set_confirming_clear] = useState(false);
   const [text, set_text] = useState("");
   const [problem, set_problem] = useState<string | null>(null);
   const [note, set_note] = useState<string | null>(initial_note ?? (typeof params.note === "string" ? params.note.slice(0, 400) : null));
@@ -168,7 +170,29 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
         <>
           <Button label="Share list" onPress={() => void share()} />
           {!!done.length && <Button label="Clear ticked items" variant="secondary" onPress={() => void apply(shopping?.clear_checked())} />}
-          <Button label="Clear the list" variant="secondary" onPress={() => void apply(shopping?.clear_all())} />
+          {confirming_clear ? (
+            <View style={styles.confirm} accessibilityLiveRegion="polite">
+              <Text style={type.body} accessibilityRole="alert">
+                {`Remove all ${items.length} ${items.length === 1 ? "item" : "items"} from your shopping list, ticked or not? This can't be undone.`}
+              </Text>
+              <Button label="Cancel" variant="secondary" onPress={() => set_confirming_clear(false)} />
+              <Button
+                label="Yes, clear the list"
+                hint="Removes every item from your shopping list"
+                onPress={() => {
+                  set_confirming_clear(false);
+                  void apply(shopping?.clear_all());
+                }}
+              />
+            </View>
+          ) : (
+            <Button
+              label="Clear the list"
+              variant="secondary"
+              hint="Asks before removing every item"
+              onPress={() => set_confirming_clear(true)}
+            />
+          )}
         </>
       )}
       {picking && (
@@ -272,5 +296,6 @@ const create_styles = (colors: Palette) =>
     },
     addButton: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.accent, alignItems: "center", justifyContent: "center" },
     backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)" },
+    confirm: { marginTop: 12, padding: 14, borderRadius: 16, backgroundColor: colors.surface, gap: 4 },
     sheet: { backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 6 },
   });
