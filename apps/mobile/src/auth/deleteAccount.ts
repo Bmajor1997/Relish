@@ -3,7 +3,10 @@
 // If a step fails, everything before it can safely run again on the next try.
 import { ratings_storage_name } from "../recipes/ratings";
 import { recent_storage_names } from "../recipes/recentlyViewed";
-import { saved_storage_name, type KeyValueStorage } from "../saved/savedRecipes";
+import { removed_storage_name, saved_storage_name, type KeyValueStorage } from "../saved/savedRecipes";
+import { plan_storage_name } from "../planner/mealPlan";
+import { shopping_storage_name } from "../planner/shoppingList";
+import { pantry_storage_name } from "../planner/pantryInventory";
 import { preferences_storage_name } from "../settings/preferences";
 
 export type DeleteAccountSteps = {
@@ -37,7 +40,16 @@ export async function clear_account_device_data(storage: KeyValueStorage, uid: s
   } catch {
     // An unreadable list still gets removed below.
   }
-  for (const name of [saved_name, ratings_storage_name(uid), ...recent_storage_names(uid), preferences_storage_name(uid)])
+  for (const name of [
+    saved_name,
+    removed_storage_name(uid),
+    plan_storage_name(uid),
+    shopping_storage_name(uid),
+    pantry_storage_name(uid),
+    ratings_storage_name(uid),
+    ...recent_storage_names(uid),
+    preferences_storage_name(uid),
+  ])
     await storage.removeItem(name);
 }
 

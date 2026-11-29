@@ -37,6 +37,8 @@ import { ReportRecipe } from "../recipes/ReportRecipe";
 import { curated_version } from "../recipes/curatedVersions";
 import { record_viewed } from "../recipes/recentItems";
 import { ADDITION_HINTS, type Addition, additions_for, is_premium_diet } from "../recipes/premiumVersions";
+import { RecipePlanActions } from "../planner/RecipePlanActions";
+import { NutritionPanel } from "../recipes/NutritionPanel";
 import { RateRecipe } from "../recipes/RateRecipe";
 import { DIETS, type Diet, type Guess, type Kind, NO_IMAGE, type Recipe } from "../recipes/types";
 import { useDishImage } from "../recipes/useDishImage";
@@ -338,7 +340,7 @@ function Problem({ message, source }: { message: string; source: "photo" | "wall
 function RecipeView({ current }: { current: Ready }) {
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
-  const { set_current, api, saved, ratings, recipe_requests } = useApp();
+  const { set_current, api, saved, saved_sync, ratings, recipe_requests } = useApp();
   const preferences = usePreferences();
   const saving = useRef(false);
   const version_pending = useRef(false);
@@ -630,6 +632,7 @@ function RecipeView({ current }: { current: Ready }) {
     try {
       if (current.savedId) {
         await saved.remove(current.savedId);
+        sync_saved();
         if (!active()) return;
         set_current({ ...current, savedId: null });
       } else {
@@ -644,6 +647,7 @@ function RecipeView({ current }: { current: Ready }) {
           bundled_id: current.bundledId,
           image_url: current.image.status === "ready" ? current.image.url : cover.path,
         });
+        sync_saved();
         if (!active()) return;
         set_current({ ...current, savedId: entry.id });
         set_just_saved(true);
@@ -659,6 +663,12 @@ function RecipeView({ current }: { current: Ready }) {
     } finally {
       saving.current = false;
     }
+  }
+
+  // Premium keeps Saved with the account, so a change here reaches the account's other phones. Saved on this phone
+  // already has it; a sync that fails is tried again the next time Saved opens.
+  function sync_saved() {
+    if (photosLeft === null) void saved_sync?.sync().catch(() => {});
   }
 
   async function is_subscriber(): Promise<boolean> {
@@ -927,10 +937,16 @@ function RecipeView({ current }: { current: Ready }) {
             }
           </Text>
 
+          <NutritionPanel
+            key={`${recipe.title}|${recipe.servings}|${recipe.ingredients.map((i) => `${i.amount} ${i.unit} ${i.item}`).join(";")}`}
+            recipe={recipe}
+          />
+
           <RateRecipe key={`${kind}|${dishName}`} kind={kind} dish={dishName} />
 
           <View style={styles.shareRow}>
             <Button label="Share recipe" variant="secondary" onPress={share_recipe} />
+            <RecipePlanActions kind={kind} recipe={recipe} servings={servings} saved_id={current.savedId} bundled_id={current.bundledId} />
           </View>
 
           {current.ai && (

@@ -1,0 +1,55 @@
+// The recipes the planner, pantry matches and picker choose from: the account's Saved recipes and Relish's library.
+import { router } from "expo-router";
+import type { CurrentRecipe } from "../AppContext";
+import { bundled_photo_uri, bundled_recipe } from "../recipes/bundled";
+import { COLLECTION } from "../recipes/collectionPhotos";
+import { NO_IMAGE, type SavedRecipe } from "../recipes/types";
+import { saved_as_current } from "../saved/savedCover";
+import type { Candidate } from "./pantryMatch";
+
+let library: Candidate[] | null = null;
+/** Every library recipe (read once, then kept). */
+export function library_candidates(): Candidate[] {
+  library ??= COLLECTION.flatMap((dish) => {
+    const recipe = bundled_recipe(dish);
+    return recipe ? [{ kind: dish.kind, recipe, bundled_id: dish.id }] : [];
+  });
+  return library;
+}
+
+export const saved_candidates = (items: SavedRecipe[]): Candidate[] =>
+  items.map((s) => ({ kind: s.kind, recipe: s.recipe, saved_id: s.id, ...(s.bundled_id ? { bundled_id: s.bundled_id } : {}) }));
+
+/** Saved recipes first (so a recipe in both opens as saved), then the library. */
+export const all_candidates = (items: SavedRecipe[]): Candidate[] => [...saved_candidates(items), ...library_candidates()];
+
+/**
+ * Opens a planned, matched or picked recipe on the recipe screen: from Saved when it is still there (with its kept
+ * photo), from the library with its photo, or as the copy kept with it.
+ */
+export async function open_candidate(
+  candidate: Candidate,
+  saved: SavedRecipe[],
+  set_current: (value: CurrentRecipe | null) => void,
+): Promise<void> {
+  const kept = candidate.saved_id ? saved.find((s) => s.id === candidate.saved_id) : undefined;
+  if (kept) {
+    set_current(await saved_as_current(kept));
+  } else {
+    const dish = candidate.bundled_id ? COLLECTION.find((d) => d.id === candidate.bundled_id) : undefined;
+    const guesses = [{ name: dish?.name ?? candidate.recipe.title, confidence: "high" as const, image: NO_IMAGE }];
+    set_current({
+      status: "ready",
+      kind: candidate.kind,
+      recipe: candidate.recipe,
+      guesses,
+      selected: 0,
+      image: NO_IMAGE,
+      localPhoto: dish ? await bundled_photo_uri(dish) : null,
+      savedId: null,
+      picked: true,
+      ...(dish ? { bundledId: dish.id } : {}),
+    });
+  }
+  router.push("/recipe");
+}

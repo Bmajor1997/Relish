@@ -1,0 +1,179 @@
+// The meal planner (Premium): recipes put on a day and a meal (breakfast, lunch, dinner, a snack or drinks). Kept on
+// the phone for each account. Each entry keeps a copy of its recipe, so it opens, and makes a shopping list, even if
+// it was never saved or was later removed from Saved; its saved or library id opens it with its own photo.
+import { parse_recipe } from "../recipes/parse";
+import type { Kind, Recipe } from "../recipes/types";
+import type { KeyValueStorage } from "../saved/savedRecipes";
+
+export const MEALS = ["breakfast", "lunch", "dinner", "snack", "drinks"] as const;
+export type Meal = (typeof MEALS)[number];
+export const MEAL_LABELS: Record<Meal, string> = {
+  breakfast: "Breakfast",
+  lunch: "Lunch",
+  dinner: "Dinner",
+  snack: "Snack",
+  drinks: "Drinks",
+};
+
+export type PlannedRecipe = {
+  id: string;
+  day: string;
+  meal: Meal;
+  kind: Kind;
+  recipe: Recipe;
+  /** The Saved recipe it came from, if any. */
+  saved_id?: string;
+  /** The library (bundled) dish it came from, if any. */
+  bundled_id?: string;
+};
+export type PlanTarget = { day: string; meal: Meal };
+
+export const MAX_PER_MEAL = 6;
+const MAX_ENTRIES = 120;
+const KEEP_PAST_DAYS = 14;
+const PLAN_AHEAD_DAYS = 28;
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** The phone's local date as YYYY-MM-DD. */
+export function day_key(date: Date): string {
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}`;
+}
+
+/** `count` days from today, as day keys. */
+export function days_ahead(today: Date, count: number): string[] {
+  return Array.from({ length: count }, (_, i) => day_key(new Date(today.getFullYear(), today.getMonth(), today.getDate() + i)));
+}
+/** Today and the six days after it. */
+export const week_ahead = (today: Date) => days_ahead(today, 7);
+
+/** "Today", "Tomorrow", or the weekday and date ("Wed, Dec 3"). */
+export function day_label(key: string, today: Date): string {
+  const [y, m, d] = key.split("-").map(Number);
+  const date = new Date(y, m - 1, d);
+  const diff = Math.round((date.getTime() - new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime()) / 86400000);
+  if (diff === 0) return "Today";
+  if (diff === 1) return "Tomorrow";
+  if (diff === -1) return "Yesterday";
+  return date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+}
+
+/** A meal that suits the recipe, for the "Add to plan" default: drinks for a cocktail, dinner otherwise. */
+export const default_meal = (kind: Kind): Meal => (kind === "cocktail" ? "drinks" : "dinner");
+
+function parse_entries(v: unknown, oldest: string): PlannedRecipe[] {
+  if (!Array.isArray(v)) return [];
+  return v.flatMap((e): PlannedRecipe[] => {
+    if (!e || typeof e !== "object") return [];
+    const x = e as Record<string, unknown>;
+    if (typeof x.id !== "string" || typeof x.day !== "string" || !DAY.test(x.day) || x.day < oldest) return [];
+    if (!MEALS.includes(x.meal as Meal) || (x.kind !== "meal" && x.kind !== "cocktail")) return [];
+    try {
+      return [
+        {
+          id: x.id,
+          day: x.day,
+          meal: x.meal as Meal,
+          kind: x.kind,
+          recipe: parse_recipe(x.recipe),
+          ...(typeof x.saved_id === "string" ? { saved_id: x.saved_id } : {}),
+          ...(typeof x.bundled_id === "string" ? { bundled_id: x.bundled_id } : {}),
+        },
+      ];
+    } catch {
+      return [];
+    }
+  });
+}
+
+/** Entries in day order, then meal order (breakfast first), then the order they were added. */
+export function sort_plan(entries: PlannedRecipe[]): PlannedRecipe[] {
+  return entries
+    .map((e, i) => ({ e, i }))
+    .sort((a, b) => a.e.day.localeCompare(b.e.day) || MEALS.indexOf(a.e.meal) - MEALS.indexOf(b.e.meal) || a.i - b.i)
+    .map(({ e }) => e);
+}
+
+export const plan_storage_name = (uid: string) => `mealsandmixers.plan.v2.${encodeURIComponent(uid)}`;
+
+export class PlanFullError extends Error {}
+
+export function create_meal_plan(
+  storage: KeyValueStorage,
+  uid: string,
+  { now = () => new Date(), new_id = random_id }: { now?: () => Date; new_id?: () => string } = {},
+) {
+  const name = plan_storage_name(uid);
+  let queue: Promise<unknown> = Promise.resolve();
+  const one_at_a_time = <T>(change: () => Promise<T>): Promise<T> => {
+    const run = queue.then(change);
+    queue = run.catch(() => undefined);
+    return run;
+  };
+  const bounds = () => {
+    const t = now();
+    return {
+      oldest: day_key(new Date(t.getFullYear(), t.getMonth(), t.getDate() - KEEP_PAST_DAYS)),
+      latest: day_key(new Date(t.getFullYear(), t.getMonth(), t.getDate() + PLAN_AHEAD_DAYS)),
+    };
+  };
+  async function read(): Promise<PlannedRecipe[]> {
+    try {
+      return sort_plan(parse_entries(JSON.parse((await storage.getItem(name)) ?? "[]"), bounds().oldest));
+    } catch {
+      return [];
+    }
+  }
+  const change = (fn: (entries: PlannedRecipe[]) => PlannedRecipe[]) =>
+    one_at_a_time(async () => {
+      const next = sort_plan(fn(await read()));
+      await storage.setItem(name, JSON.stringify(next));
+      return next;
+    });
+  const check_target = ({ day, meal }: PlanTarget, entries: PlannedRecipe[], moving?: string) => {
+    const { oldest, latest } = bounds();
+    if (!DAY.test(day) || day < oldest || day > latest) throw new Error("Choose a day in the next four weeks.");
+    if (!MEALS.includes(meal)) throw new Error("Choose a meal.");
+    if (entries.filter((e) => e.day === day && e.meal === meal && e.id !== moving).length >= MAX_PER_MEAL)
+      throw new PlanFullError(`${MEAL_LABELS[meal]} already has ${MAX_PER_MEAL} recipes that day.`);
+  };
+  return {
+    list: () => one_at_a_time(read),
+    /** Adds a recipe to a day and meal. The same recipe twice in one meal is kept once. */
+    add(target: PlanTarget, item: { kind: Kind; recipe: Recipe; saved_id?: string | null; bundled_id?: string | null }) {
+      return change((entries) => {
+        const title = item.recipe.title.trim().toLowerCase();
+        if (entries.some((e) => e.day === target.day && e.meal === target.meal && e.recipe.title.trim().toLowerCase() === title))
+          return entries;
+        check_target(target, entries);
+        if (entries.length >= MAX_ENTRIES) throw new PlanFullError(`The plan can hold up to ${MAX_ENTRIES} recipes. Remove some first.`);
+        return [
+          ...entries,
+          {
+            id: new_id(),
+            ...target,
+            kind: item.kind,
+            recipe: item.recipe,
+            ...(item.saved_id ? { saved_id: item.saved_id } : {}),
+            ...(item.bundled_id ? { bundled_id: item.bundled_id } : {}),
+          },
+        ];
+      });
+    },
+    /** Moves an entry to another day or meal. */
+    move(id: string, target: PlanTarget) {
+      return change((entries) => {
+        if (!entries.some((e) => e.id === id)) return entries;
+        check_target(target, entries, id);
+        return entries.map((e) => (e.id === id ? { ...e, ...target } : e));
+      });
+    },
+    remove: (id: string) => change((entries) => entries.filter((e) => e.id !== id)),
+  };
+}
+
+export type MealPlanStore = ReturnType<typeof create_meal_plan>;
+
+function random_id(): string {
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}

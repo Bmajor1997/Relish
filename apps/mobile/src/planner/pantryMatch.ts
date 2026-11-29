@@ -1,0 +1,69 @@
+// "What can I make?" from the pantry (Premium): saved and library recipes ranked by how much of them the pantry
+// covers. Each ingredient is "have", "maybe" (shares a word with a pantry item, so the person checks) or missing.
+import type { Ingredient, Kind, Recipe } from "../recipes/types";
+import { always_on_hand, match_ingredient, type MatchStrength } from "./ingredientNames";
+
+export type MatchedIngredient = { ingredient: Ingredient; strength: MatchStrength; with?: string };
+export type RecipeMatch = {
+  key: string;
+  kind: Kind;
+  recipe: Recipe;
+  saved_id?: string;
+  bundled_id?: string;
+  have: MatchedIngredient[];
+  maybe: MatchedIngredient[];
+  missing: MatchedIngredient[];
+};
+export type Candidate = { kind: Kind; recipe: Recipe; saved_id?: string; bundled_id?: string };
+
+/** How one recipe's ingredients compare with the pantry. Water and ice are left out: nobody stocks them. */
+export function match_recipe(candidate: Candidate, pantry_keys: Map<string, string>): RecipeMatch {
+  const have: MatchedIngredient[] = [];
+  const maybe: MatchedIngredient[] = [];
+  const missing: MatchedIngredient[] = [];
+  for (const ingredient of candidate.recipe.ingredients) {
+    if (always_on_hand(ingredient.item)) continue;
+    const m = match_ingredient(ingredient.item, pantry_keys);
+    const entry = { ingredient, strength: m.strength, ...(m.with ? { with: m.with } : {}) };
+    (m.strength === "have" ? have : m.strength === "maybe" ? maybe : missing).push(entry);
+  }
+  return { key: `${candidate.kind}|${candidate.recipe.title.toLowerCase()}`, ...candidate, have, maybe, missing };
+}
+
+/**
+ * The recipes the pantry covers best: at least one ingredient certainly on hand, fewest missing first, then the most
+ * already on hand. A recipe in Saved and in the library is listed once (as saved).
+ */
+export function best_matches(
+  candidates: Candidate[],
+  pantry_keys: Map<string, string>,
+  { kind, limit = 30 }: { kind?: Kind | null; limit?: number } = {},
+): RecipeMatch[] {
+  if (!pantry_keys.size) return [];
+  const seen = new Set<string>();
+  const out: RecipeMatch[] = [];
+  for (const c of candidates) {
+    if (kind && c.kind !== kind) continue;
+    const m = match_recipe(c, pantry_keys);
+    if (seen.has(m.key) || !m.have.length) continue;
+    seen.add(m.key);
+    out.push(m);
+  }
+  const total = (m: RecipeMatch) => m.have.length + m.maybe.length + m.missing.length;
+  return out
+    .sort(
+      (a, b) =>
+        a.missing.length - b.missing.length ||
+        b.have.length / total(b) - a.have.length / total(a) ||
+        b.have.length - a.have.length ||
+        a.recipe.title.localeCompare(b.recipe.title),
+    )
+    .slice(0, limit);
+}
+
+/** "Have 5 of 7", counting possible matches separately so nothing uncertain reads as certain. */
+export function coverage_text(m: RecipeMatch): string {
+  const total = m.have.length + m.maybe.length + m.missing.length;
+  const maybe = m.maybe.length ? `, ${m.maybe.length} to check` : "";
+  return `Have ${m.have.length} of ${total}${maybe}`;
+}

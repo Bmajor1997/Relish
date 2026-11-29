@@ -54,4 +54,27 @@ export type SavedRecipe = {
   bundled_id?: string;
   /** The shared library photo's path on the server (/images/….jpg), to recover the cover if the copy is missing. */
   image_url?: string;
+  /** The Saved folder it is in (Premium), such as "Weeknight". */
+  folder?: string;
+  /** When it was last changed (saved again or moved to a folder), so syncing keeps the newest change. */
+  updated_at?: string;
 };
+
+/** Nutrition for one serving, estimated by the server from the ingredients (Premium). */
+export type Nutrition = {
+  calories: number;
+  protein_g: number;
+  carbs_g: number;
+  fat_g: number;
+  fiber_g: number;
+  sugar_g: number;
+  sodium_mg: number;
+  confidence: "high" | "medium" | "low";
+  note: string;
+};
+
+/** "What can I make?": what a fridge or pantry photo shows, and dishes that use it (Premium). */
+export type PantryIdea = { name: string; kind: Kind; uses: string[]; missing: string[] };
+export type PantryIdeas =
+  | { kind: "food"; ingredients: string[]; ideas: PantryIdea[] }
+  | { kind: "not_food"; reason: "not_food" | "unusable"; ingredients: []; ideas: [] };
