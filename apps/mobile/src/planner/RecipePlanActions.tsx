@@ -18,12 +18,15 @@ export function RecipePlanActions({
   servings,
   saved_id,
   bundled_id,
+  ai,
 }: {
   kind: Kind;
   recipe: Recipe;
   servings: number;
   saved_id: string | null;
   bundled_id?: string;
+  /** Made with AI: kept with the planned copy, so it reopens with its reminder to check it. */
+  ai?: boolean;
 }) {
   const { plan, shopping, pantry } = useApp();
   const { premium, require_premium } = usePremium();
@@ -47,7 +50,7 @@ export function RecipePlanActions({
     set_busy(true);
     set_problem(null);
     try {
-      await plan?.add(target, { kind, recipe, saved_id, bundled_id });
+      await plan?.add(target, { kind, recipe, saved_id, bundled_id, servings, ai });
       set_planning(false);
       set_note({ text: "Added to your meal plan.", open: "/plan" });
     } catch (error) {

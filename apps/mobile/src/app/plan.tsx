@@ -8,7 +8,7 @@ import { useApp } from "../AppContext";
 import { PremiumGate } from "../paywall/PremiumGate";
 import { open_candidate } from "../planner/candidates";
 import { match_ingredient } from "../planner/ingredientNames";
-import { day_label, days_ahead, MEAL_LABELS, MEALS, type Meal, type PlannedRecipe, type PlanTarget, week_ahead } from "../planner/mealPlan";
+import { day_label, MEAL_LABELS, MEALS, type Meal, type PlannedRecipe, type PlanTarget, plan_days, week_ahead } from "../planner/mealPlan";
 import { pantry_keys } from "../planner/pantryInventory";
 import type { Candidate } from "../planner/pantryMatch";
 import { PlanSheet } from "../planner/PlanSheet";
@@ -31,7 +31,8 @@ function Planner() {
   const [entries, set_entries] = useState<PlannedRecipe[] | null>(null);
   const [items, set_items] = useState<SavedRecipe[]>([]);
   const today = new Date();
-  const days = days_ahead(today, 14);
+  // Every day a recipe can be planned for, so nothing planned is ever out of reach.
+  const days = plan_days(today);
   const [day, set_day] = useState(days[0]);
   const [adding, set_adding] = useState<Meal | null>(null);
   const [moving, set_moving] = useState<PlannedRecipe | null>(null);
@@ -91,7 +92,7 @@ function Planner() {
       // Only what the pantry certainly has is left out; a possible match ("chicken" for "chicken thighs") is still listed.
       const have = pantry_keys((await pantry?.list()) ?? []);
       const { skipped } = await shopping.add_recipes(
-        this_week.map((e) => ({ recipe: e.recipe })),
+        this_week.map((e) => ({ recipe: e.recipe, servings: e.servings })),
         { skip: (item) => match_ingredient(item, have).strength === "have" },
       );
       const message = skipped.length
@@ -155,6 +156,7 @@ function Planner() {
                     style={{ flex: 1 }}
                   >
                     <Text style={type.body}>{entry.recipe.title}</Text>
+                    {!!entry.servings && <Text style={type.muted}>{`For ${entry.servings}`}</Text>}
                   </Pressable>
                   <Pressable
                     accessibilityRole="button"

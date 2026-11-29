@@ -18,7 +18,13 @@ export function library_candidates(): Candidate[] {
 }
 
 export const saved_candidates = (items: SavedRecipe[]): Candidate[] =>
-  items.map((s) => ({ kind: s.kind, recipe: s.recipe, saved_id: s.id, ...(s.bundled_id ? { bundled_id: s.bundled_id } : {}) }));
+  items.map((s) => ({
+    kind: s.kind,
+    recipe: s.recipe,
+    saved_id: s.id,
+    ...(s.bundled_id ? { bundled_id: s.bundled_id } : {}),
+    ...(s.ai ? { ai: true } : {}),
+  }));
 
 /** Saved recipes first (so a recipe in both opens as saved), then the library. */
 export const all_candidates = (items: SavedRecipe[]): Candidate[] => [...saved_candidates(items), ...library_candidates()];
@@ -49,6 +55,8 @@ export async function open_candidate(
       savedId: null,
       picked: true,
       ...(dish ? { bundledId: dish.id } : {}),
+      // A copy of a recipe made with AI keeps its reminder to check ingredients and allergens, and Report.
+      ...(candidate.ai ? { ai: true } : {}),
     });
   }
   router.push("/recipe");

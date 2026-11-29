@@ -946,7 +946,14 @@ function RecipeView({ current }: { current: Ready }) {
 
           <View style={styles.shareRow}>
             <Button label="Share recipe" variant="secondary" onPress={share_recipe} />
-            <RecipePlanActions kind={kind} recipe={recipe} servings={servings} saved_id={current.savedId} bundled_id={current.bundledId} />
+            <RecipePlanActions
+              kind={kind}
+              recipe={recipe}
+              servings={servings}
+              saved_id={current.savedId}
+              bundled_id={current.bundledId}
+              ai={current.ai}
+            />
           </View>
 
           {current.ai && (

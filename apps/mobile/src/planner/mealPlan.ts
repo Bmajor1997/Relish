@@ -25,13 +25,17 @@ export type PlannedRecipe = {
   saved_id?: string;
   /** The library (bundled) dish it came from, if any. */
   bundled_id?: string;
+  /** The servings chosen when it was planned, used for its shopping list. */
+  servings?: number;
+  /** Made with AI, so it reopens with the reminder to check ingredients and allergens. */
+  ai?: boolean;
 };
 export type PlanTarget = { day: string; meal: Meal };
 
 export const MAX_PER_MEAL = 6;
 const MAX_ENTRIES = 120;
 const KEEP_PAST_DAYS = 14;
-const PLAN_AHEAD_DAYS = 28;
+export const PLAN_AHEAD_DAYS = 28;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 /** The phone's local date as YYYY-MM-DD. */
@@ -46,6 +50,8 @@ export function days_ahead(today: Date, count: number): string[] {
 }
 /** Today and the six days after it. */
 export const week_ahead = (today: Date) => days_ahead(today, 7);
+/** Every day a recipe can be planned for: today and the four weeks after it. The planner shows all of them. */
+export const plan_days = (today: Date) => days_ahead(today, PLAN_AHEAD_DAYS + 1);
 
 /** "Today", "Tomorrow", or the weekday and date ("Wed, Dec 3"). */
 export function day_label(key: string, today: Date): string {
@@ -78,6 +84,10 @@ function parse_entries(v: unknown, oldest: string): PlannedRecipe[] {
           recipe: parse_recipe(x.recipe),
           ...(typeof x.saved_id === "string" ? { saved_id: x.saved_id } : {}),
           ...(typeof x.bundled_id === "string" ? { bundled_id: x.bundled_id } : {}),
+          ...(Number.isInteger(x.servings) && (x.servings as number) >= 1 && (x.servings as number) <= 50
+            ? { servings: x.servings as number }
+            : {}),
+          ...(x.ai === true ? { ai: true } : {}),
         },
       ];
     } catch {
@@ -140,7 +150,10 @@ export function create_meal_plan(
   return {
     list: () => one_at_a_time(read),
     /** Adds a recipe to a day and meal. The same recipe twice in one meal is kept once. */
-    add(target: PlanTarget, item: { kind: Kind; recipe: Recipe; saved_id?: string | null; bundled_id?: string | null }) {
+    add(
+      target: PlanTarget,
+      item: { kind: Kind; recipe: Recipe; saved_id?: string | null; bundled_id?: string | null; servings?: number; ai?: boolean },
+    ) {
       return change((entries) => {
         const title = item.recipe.title.trim().toLowerCase();
         if (entries.some((e) => e.day === target.day && e.meal === target.meal && e.recipe.title.trim().toLowerCase() === title))
@@ -156,6 +169,10 @@ export function create_meal_plan(
             recipe: item.recipe,
             ...(item.saved_id ? { saved_id: item.saved_id } : {}),
             ...(item.bundled_id ? { bundled_id: item.bundled_id } : {}),
+            ...(item.servings && Number.isInteger(item.servings) && item.servings !== item.recipe.servings
+              ? { servings: Math.min(50, Math.max(1, item.servings)) }
+              : {}),
+            ...(item.ai ? { ai: true } : {}),
           },
         ];
       });

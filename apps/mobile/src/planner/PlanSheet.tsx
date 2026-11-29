@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
-import { day_label, days_ahead, MEAL_LABELS, MEALS, type Meal, type PlanTarget } from "./mealPlan";
+import { day_label, MEAL_LABELS, MEALS, plan_days, type Meal, type PlanTarget } from "./mealPlan";
 
 export function PlanSheet({
   title,
@@ -31,7 +31,7 @@ export function PlanSheet({
   const styles = useThemedStyles(create_styles);
   const insets = useSafeAreaInsets();
   const today = new Date();
-  const days = days_ahead(today, 28);
+  const days = plan_days(today);
   const [day, set_day] = useState(days.includes(initial.day) ? initial.day : days[0]);
   const [meal, set_meal] = useState<Meal>(initial.meal);
   const content = (
