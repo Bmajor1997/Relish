@@ -8,6 +8,9 @@ import {
   type Ingredient,
   type Kind,
   NO_IMAGE,
+  type Nutrition,
+  type PantryIdea,
+  type PantryIdeas,
   type Recipe,
   type SavedRecipe,
 } from "./types";
@@ -102,6 +105,40 @@ export function parse_allowance(v: unknown): Allowance {
   };
 }
 
+const ISO_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
+
+const NUTRIENT_LIMITS = { calories: 5000, protein_g: 500, carbs_g: 1000, fat_g: 500, fiber_g: 200, sugar_g: 1000, sodium_mg: 20000 };
+
+/** The server's nutrition estimate for one serving, checked again. */
+export function parse_nutrition(v: unknown): Nutrition {
+  if (!is_object(v) || !["high", "medium", "low"].includes(v.confidence as string)) throw new Error("Invalid reply");
+  const out = { confidence: v.confidence as Nutrition["confidence"], note: typeof v.note === "string" ? v.note.slice(0, 300) : "" };
+  for (const [name, max] of Object.entries(NUTRIENT_LIMITS)) {
+    const n = v[name];
+    if (typeof n !== "number" || !Number.isFinite(n) || n < 0 || n > max) throw new Error("Invalid reply");
+    (out as Record<string, unknown>)[name] = n;
+  }
+  return out as Nutrition;
+}
+
+const words = (v: unknown, max_items: number): string[] =>
+  Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && x.length > 0 && x.length <= 60).slice(0, max_items) : [];
+
+/** "What can I make?" ideas from a pantry photo, checked again. */
+export function parse_pantry(v: unknown): PantryIdeas {
+  if (!is_object(v)) throw new Error("Invalid reply");
+  if (v.kind === "not_food")
+    return { kind: "not_food", reason: v.reason === "unusable" ? "unusable" : "not_food", ingredients: [], ideas: [] };
+  if (v.kind !== "food" || !Array.isArray(v.ideas)) throw new Error("Invalid reply");
+  const ideas = v.ideas.slice(0, 5).flatMap((idea): PantryIdea[] => {
+    if (!is_object(idea) || typeof idea.name !== "string" || !idea.name.trim() || idea.name.length > 120) return [];
+    if (idea.kind !== "meal" && idea.kind !== "cocktail") return [];
+    return [{ name: idea.name.trim(), kind: idea.kind, uses: words(idea.uses, 12), missing: words(idea.missing, 12) }];
+  });
+  if (!ideas.length) throw new Error("Invalid reply");
+  return { kind: "food", ingredients: words(v.ingredients, 20), ideas };
+}
+
 /** Saved data on the phone can be old or damaged; skip anything that doesn't check out rather than crash. */
 /** A shared library photo on the recipe server. */
 export const LIBRARY_IMAGE = /^\/images\/[a-z0-9-]+\.jpg$/;
@@ -124,6 +161,8 @@ export function parse_saved_list(v: unknown): SavedRecipe[] {
           ...(item.ai === true ? { ai: true } : {}),
           ...(typeof item.bundled_id === "string" && /^[a-z0-9-]{1,80}$/.test(item.bundled_id) ? { bundled_id: item.bundled_id } : {}),
           ...(typeof item.image_url === "string" && LIBRARY_IMAGE.test(item.image_url) ? { image_url: item.image_url } : {}),
+          ...(typeof item.folder === "string" && item.folder.trim() && item.folder.length <= 40 ? { folder: item.folder.trim() } : {}),
+          ...(typeof item.updated_at === "string" && ISO_TIME.test(item.updated_at) ? { updated_at: item.updated_at } : {}),
         },
       ];
     } catch {

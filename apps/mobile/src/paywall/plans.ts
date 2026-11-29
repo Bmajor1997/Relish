@@ -28,12 +28,48 @@ export function start_offer(returning: boolean): string {
     : `New accounts get ${FREE_PHOTOS} free photos. No card needed.`;
 }
 
-/** Why the paywall opened: the free photos ran out, Saved is full, or "See Premium" in the first-launch tour. */
-export type PaywallReason = "photos" | "saved" | "versions" | "intro";
+/**
+ * Why the paywall opened: the free photos ran out, Saved is full, a Premium version or tool was tapped, or "See
+ * Premium" in the first-launch tour.
+ */
+export type PaywallReason = "photos" | "saved" | "versions" | "intro" | "folders" | "planner" | "nutrition" | "pantry" | "sync" | "tools";
+export const PAYWALL_REASONS: readonly PaywallReason[] = [
+  "photos",
+  "saved",
+  "versions",
+  "intro",
+  "folders",
+  "planner",
+  "nutrition",
+  "pantry",
+  "sync",
+  "tools",
+];
+
+/** What Premium includes, in the order the paywall lists it. Allergen warnings, cook mode and sharing stay free. */
+export const PREMIUM_FEATURES = [
+  "Unlimited photos and saved recipes",
+  "Vegetarian, vegan, and meat or dairy versions",
+  "Meal planner and shopping lists",
+  "Pantry, with recipes you can make from it",
+  "Nutrition estimates for every recipe",
+  "Saved folders, synced to your account",
+] as const;
+
+const TOOL_EYEBROWS: Partial<Record<PaywallReason, string>> = {
+  folders: "SAVED FOLDERS WITH PREMIUM",
+  planner: "MEAL PLANS AND SHOPPING LISTS WITH PREMIUM",
+  nutrition: "NUTRITION ESTIMATES WITH PREMIUM",
+  pantry: "YOUR PANTRY AND WHAT TO MAKE, WITH PREMIUM",
+  sync: "SYNC SAVED TO YOUR ACCOUNT WITH PREMIUM",
+  tools: "PART OF RELISH PREMIUM",
+};
 
 export function paywall_eyebrow(reason: PaywallReason): string {
   if (reason === "intro") return "RELISH PREMIUM";
   if (reason === "versions") return "MORE DIET VERSIONS WITH PREMIUM";
+  const tool = TOOL_EYEBROWS[reason];
+  if (tool) return tool;
   return reason === "saved" ? `YOU'VE SAVED YOUR ${FREE_SAVED_RECIPES} FREE RECIPES` : `YOU'VE USED YOUR ${FREE_PHOTOS} FREE PHOTOS`;
 }
 

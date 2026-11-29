@@ -67,6 +67,10 @@ function Screens() {
             options={{ headerShown: false, presentation: "modal", animation: "slide_from_bottom", gestureEnabled: true }}
           />
           <Stack.Screen name="cook" options={{ title: "Cooking mode" }} />
+          {/* Premium tools: the meal planner, shopping list and "What can I make?". */}
+          <Stack.Screen name="plan" options={{ title: "Meal plan" }} />
+          <Stack.Screen name="shopping" options={{ title: "Shopping list" }} />
+          <Stack.Screen name="pantry" options={{ title: "Pantry" }} />
           <Stack.Screen name="settings/[category]" options={{ headerShown: false }} />
           <Stack.Screen name="feedback/[kind]" options={{ headerShown: false }} />
           {/* The paywall draws its own close button. */}

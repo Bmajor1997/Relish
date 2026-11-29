@@ -1,5 +1,6 @@
 // Private SQLite ledger for paid AI calls and free photos. Adapted from Votic's app_parts/ai_usage.js.
-// Rows hold counts, costs and identifiers only: never photos, recipes, or authentication tokens.
+// Usage rows hold counts, costs and identifiers only: never photos, recipes, or authentication tokens. A Premium
+// account's Saved list is kept in its own table (saved_sync) so it can follow the account to another phone.
 import { DatabaseSync } from "node:sqlite";
 import { chmodSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
@@ -7,6 +8,7 @@ import { randomUUID } from "node:crypto";
 import { AiLimitError } from "./errors.js";
 import { create_feedback_store } from "./feedback.js";
 import { create_rating_store } from "./recipe_ratings.js";
+import { create_saved_sync_store } from "./premium_tools.js";
 
 export const AI_EXECUTION_TIMEOUT_MS = 60_000;
 const AI_EXECUTION_LEASE_MS = 90_000;
@@ -103,16 +105,20 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
   // Recipe ratings and "I made this" notes, kept for two years.
   const ratings = create_rating_store(db, { now });
   ratings.prune();
+  // A Premium account's Saved list, kept with the account (premium_tools.js).
+  const saved_sync = create_saved_sync_store(db, { now });
 
   return {
     limits,
     feedback,
     ratings,
+    saved_sync,
     account_deleted,
     prune_deleted,
 
     /**
-     * Deletes everything kept about one account: feedback, ratings and the link between it and its usage.
+     * Deletes everything kept about one account: feedback, ratings, its synced Saved list and the link between it and
+     * its usage.
      * Usage rows stay without the account id, because the monthly budgets add up every request's cost.
      */
     delete_account(user_id) {
@@ -121,6 +127,7 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
       try {
         feedback.remove_user(user_id);
         ratings.remove_user(user_id);
+        saved_sync.remove_user(user_id);
         db.prepare("UPDATE ai_usage SET user_id='deleted-account', provider_request_id=NULL WHERE user_id=?").run(user_id);
         db.prepare("INSERT OR REPLACE INTO deleted_accounts (user_id,deleted_at) VALUES (?,?)").run(user_id, now().toISOString());
         db.exec("COMMIT");

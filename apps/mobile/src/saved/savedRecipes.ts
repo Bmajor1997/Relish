@@ -2,6 +2,7 @@
 // see each other's recipes or share one free limit. The lists live on the phone for now (see docs/PROJECT-PLAN.md:
 // account sync comes later). Each recipe can keep its own photo, stored privately on the phone (see photoStore.ts).
 import { parse_saved_list } from "../recipes/parse";
+import { merge_saved, parse_removed, saved_key, type RemovedRecipe } from "./savedMerge";
 import type { Kind, Recipe, SavedRecipe } from "../recipes/types";
 
 export type KeyValueStorage = {
@@ -18,6 +19,9 @@ export type PhotoStore = {
 /** Before 2026-11-15 there was one list for the whole phone. The first account to open Saved after the update takes it over. */
 const DEVICE_WIDE_NAME = "mealsandmixers.saved.v1";
 export const saved_storage_name = (uid: string) => `mealsandmixers.saved.v2.${encodeURIComponent(uid)}`;
+/** Recipes removed from Saved, with when, so a synced copy on another phone doesn't bring them back (Premium sync). */
+export const removed_storage_name = (uid: string) => `mealsandmixers.saved.removed.v1.${encodeURIComponent(uid)}`;
+const MAX_REMOVED = 1000;
 const MAX_SAVED = 500;
 // Account stores are recreated on sign-in. Pending writes must remain ordered across those instances.
 const queues = new WeakMap<KeyValueStorage, Map<string, Promise<unknown>>>();
@@ -66,6 +70,16 @@ export function create_saved_recipes(
     }
   }
   const write = (list: SavedRecipe[]) => storage.setItem(storage_name, JSON.stringify(list));
+  const removed_name = removed_storage_name(uid);
+  async function read_removed(): Promise<RemovedRecipe[]> {
+    const raw = await storage.getItem(removed_name);
+    try {
+      return raw ? parse_removed(JSON.parse(raw)) : [];
+    } catch {
+      return [];
+    }
+  }
+  const write_removed = (list: RemovedRecipe[]) => storage.setItem(removed_name, JSON.stringify(list.slice(-MAX_REMOVED)));
   // Every change reads the list and writes it back, so changes run one at a time: a cover found in the background
   // can't write back a list from before a removal (bringing the recipe back) or a save (dropping it).
   let account_queues = queues.get(storage);
@@ -114,18 +128,26 @@ export function create_saved_recipes(
         // Saving again without a cover on screen keeps the cover it was saved with, rather than losing it.
         const photo_uri = fresh ?? (bundled_id ? null : (replaced.find((s) => s.photo_uri)?.photo_uri ?? null));
         image_url ??= replaced.find((s) => s.image_url)?.image_url ?? null;
+        // Saving again keeps the folder it was in.
+        const folder = replaced.find((s) => s.folder)?.folder;
+        const at = now().toISOString();
         const entry: SavedRecipe = {
           id,
-          saved_at: now().toISOString(),
+          saved_at: at,
+          updated_at: at,
           kind,
           recipe,
           photo_uri,
           ...(ai ? { ai: true } : {}),
           ...(bundled_id ? { bundled_id } : {}),
           ...(image_url ? { image_url } : {}),
+          ...(folder ? { folder } : {}),
         };
         const next = [entry, ...others];
         await write(next);
+        // Saved again after a removal: the removal no longer applies.
+        const removed = await read_removed();
+        if (removed.some((r) => r.key === saved_key(entry))) await write_removed(removed.filter((r) => r.key !== saved_key(entry)));
         for (const old of replaced) if (old.photo_uri) remove_unused(old.photo_uri, next);
         return entry;
       });
@@ -135,7 +157,54 @@ export function create_saved_recipes(
         const list = await read();
         const next = list.filter((s) => s.id !== id);
         await write(next);
-        for (const gone of list.filter((s) => s.id === id)) if (gone.photo_uri) remove_unused(gone.photo_uri, next);
+        const gone = list.filter((s) => s.id === id);
+        if (gone.length) {
+          const keys = new Set(gone.map(saved_key));
+          const at = now().toISOString();
+          await write_removed([...(await read_removed()).filter((r) => !keys.has(r.key)), ...[...keys].map((key) => ({ key, at }))]);
+        }
+        for (const old of gone) if (old.photo_uri) remove_unused(old.photo_uri, next);
+      });
+    },
+    /** Moves a saved recipe into a folder, or out of any folder with null (Premium; the screen checks). */
+    set_folder(id: string, folder: string | null): Promise<void> {
+      const name = folder?.trim().slice(0, 40) || null;
+      return one_at_a_time(async () => {
+        const list = await read();
+        if (!list.some((s) => s.id === id)) return;
+        const at = now().toISOString();
+        await write(
+          list.map((s) => {
+            if (s.id !== id) return s;
+            const { folder: _old, ...rest } = s;
+            return { ...rest, updated_at: at, ...(name ? { folder: name } : {}) };
+          }),
+        );
+      });
+    },
+    /** The account's folder names, most used first. */
+    async folders(): Promise<string[]> {
+      const counts = new Map<string, number>();
+      for (const s of await one_at_a_time(read)) if (s.folder) counts.set(s.folder, (counts.get(s.folder) ?? 0) + 1);
+      return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name]) => name);
+    },
+    /**
+     * Merges the account's synced copy (Premium) into this phone's list, one change at a time like every other, and
+     * returns what to send back. The newest change to each recipe wins; a removal wins over anything older.
+     */
+    apply_sync(remote: { items: SavedRecipe[]; removed: RemovedRecipe[] }): Promise<{ items: SavedRecipe[]; removed: RemovedRecipe[] }> {
+      return one_at_a_time(async () => {
+        const list = await read();
+        const merged = merge_saved({
+          local: list,
+          remote: remote.items,
+          local_removed: await read_removed(),
+          remote_removed: remote.removed,
+        });
+        await write(merged.items);
+        await write_removed(merged.removed);
+        for (const old of list) if (old.photo_uri && !merged.items.some((s) => s.id === old.id)) remove_unused(old.photo_uri, merged.items);
+        return merged;
       });
     },
     /**
@@ -166,6 +235,9 @@ export const SIGNED_OUT_SAVED: SavedRecipes = {
     throw new Error("Sign in to save recipes.");
   },
   remove: async () => {},
+  set_folder: async () => {},
+  folders: async () => [],
+  apply_sync: async () => ({ items: [], removed: [] }),
   restore_cover: async () => false,
   find: async () => undefined,
 };
