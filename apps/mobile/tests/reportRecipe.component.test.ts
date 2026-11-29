@@ -118,3 +118,27 @@ it("keeps the answers when sending fails, and Cancel goes back without sending",
   await tap({ label: "Cancel" });
   expect(back).toHaveBeenCalledTimes(1);
 });
+
+it("doesn't go back from another screen when a report finishes after the person already left", async () => {
+  await render(createElement(ReportRecipe, { kind: "meal", dish: "Gumbo" }));
+  await tap({ accessibilityLabel: "Report this recipe" });
+  await act(async () => tree?.unmount());
+  let finish: (id: string) => void = () => {};
+  send.mockImplementation(() => new Promise((resolve) => (finish = resolve)));
+  await render(createElement(ReportScreen));
+  const reason = tree!.root.findAllByType("Pressable").find((p) => p.props.accessibilityRole === "radio")!;
+  await act(async () => (reason.props.onPress as () => void)());
+  let sending: Promise<void> | undefined;
+  await act(async () => {
+    sending = (tree!.root.findByProps({ label: "Send report" }).props.onPress as () => Promise<void>)();
+  });
+  // They leave the report screen while it is still sending.
+  await act(async () => tree?.unmount());
+  tree = undefined;
+  await act(async () => {
+    finish("id-2");
+    await sending;
+  });
+  expect(back).not.toHaveBeenCalled();
+  expect(report_was_sent({ kind: "meal", dish: "Gumbo" })).toBe(true);
+});

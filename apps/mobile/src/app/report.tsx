@@ -2,7 +2,7 @@
 // (recipes/ReportRecipe.tsx), which hands over the recipe as the person saw it (recipes/reportDraft.ts).
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { useApp } from "../AppContext";
 import { ApiError } from "../api/client";
@@ -25,6 +25,15 @@ export default function ReportScreen() {
   const [problem, set_problem] = useState<string | null>(null);
   // One reference per report, so a retry after a dropped connection is never saved twice.
   const request_id = useRef(new_request_id());
+  // Someone can leave (the back control, Android's back) while a report is still sending. When it finishes, only a
+  // report screen that is still open goes back, so it never closes the recipe or a screen opened since.
+  const open = useRef(true);
+  useEffect(
+    () => () => {
+      open.current = false;
+    },
+    [],
+  );
 
   if (!subject)
     return (
@@ -53,12 +62,12 @@ export default function ReportScreen() {
       const { title, description } = report_text({ reason, details, ...reported });
       await api.send_feedback({ kind: "bug", title, description, request_id: request_id.current, report: reason });
       mark_report_sent(reported);
-      back_to_recipe();
+      if (open.current) back_to_recipe();
     } catch (failure) {
       // Their answers stay, so they can try again without starting over.
-      set_problem(failure instanceof ApiError ? failure.message : "Your report couldn't be sent. Please try again.");
+      if (open.current) set_problem(failure instanceof ApiError ? failure.message : "Your report couldn't be sent. Please try again.");
     } finally {
-      set_busy(false);
+      if (open.current) set_busy(false);
     }
   }
 
