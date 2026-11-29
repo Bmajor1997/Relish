@@ -1,0 +1,284 @@
+// The shopping list (Premium): ingredients from recipes added together, typed items, each one editable, ticked off in
+// the shop and cleared afterwards. What the pantry already has is left out when a recipe is added.
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { useFocusEffect, useLocalSearchParams } from "expo-router";
+import { useCallback, useState } from "react";
+import { ActivityIndicator, Modal, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useApp } from "../AppContext";
+import { PremiumGate } from "../paywall/PremiumGate";
+import { match_ingredient } from "../planner/ingredientNames";
+import { pantry_keys } from "../planner/pantryInventory";
+import type { Candidate } from "../planner/pantryMatch";
+import { RecipePicker } from "../planner/RecipePicker";
+import { shopping_label, shopping_list_text, ShoppingListFullError, type ShoppingItem } from "../planner/shoppingList";
+import { format_quantity } from "../recipes/scale";
+import type { SavedRecipe } from "../recipes/types";
+import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+
+export default function ShoppingScreen() {
+  return (
+    <PremiumGate reason="planner" kept="Your shopping list stays on this phone and comes back when Premium is on.">
+      <Shopping />
+    </PremiumGate>
+  );
+}
+
+function Shopping() {
+  const { colors, type } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  const { shopping, saved, pantry } = useApp();
+  const params = useLocalSearchParams<{ note?: string }>();
+  const [items, set_items] = useState<ShoppingItem[] | null>(null);
+  const [recipes, set_recipes] = useState<SavedRecipe[]>([]);
+  const [picking, set_picking] = useState(false);
+  const [editing, set_editing] = useState<ShoppingItem | null>(null);
+  const [text, set_text] = useState("");
+  const [problem, set_problem] = useState<string | null>(null);
+  const [note, set_note] = useState<string | null>(typeof params.note === "string" ? params.note.slice(0, 400) : null);
+
+  const reload = useCallback(async () => {
+    const [list, kept] = await Promise.all([shopping?.list() ?? [], saved.list()]);
+    set_items(list);
+    set_recipes(kept);
+  }, [shopping, saved]);
+  useFocusEffect(
+    useCallback(() => {
+      reload().catch(() => {
+        set_items([]);
+        set_problem("Couldn't load your shopping list. Please try again.");
+      });
+    }, [reload]),
+  );
+
+  // Every change returns the new list, which replaces the one on screen.
+  const apply = async (change: Promise<ShoppingItem[]> | undefined) => {
+    set_problem(null);
+    try {
+      if (change) set_items(await change);
+      return true;
+    } catch (error) {
+      set_problem((error as Error).message || "Couldn't change the list. Please try again.");
+      return false;
+    }
+  };
+  function add_typed() {
+    if (!text.trim()) return;
+    set_note(null);
+    void apply(shopping?.add_item(text));
+    set_text("");
+  }
+  async function add_recipe(c: Candidate) {
+    set_picking(false);
+    set_note(null);
+    set_problem(null);
+    try {
+      const have = pantry_keys((await pantry?.list()) ?? []);
+      const result = await shopping?.add_recipes([{ recipe: c.recipe }], {
+        skip: (item) => match_ingredient(item, have).strength === "have",
+      });
+      if (!result) return;
+      set_items(result.items);
+      set_note(
+        result.skipped.length
+          ? `Added ${c.recipe.title}. Left out what your pantry has: ${result.skipped.join(", ")}.`
+          : `Added ${c.recipe.title}.`,
+      );
+    } catch (error) {
+      set_problem(error instanceof ShoppingListFullError ? error.message : "Couldn't add that recipe. Please try again.");
+    }
+  }
+  async function share() {
+    try {
+      await Share.share({ title: "Shopping list", message: shopping_list_text(items ?? []) });
+    } catch {
+      // Closing the share sheet isn't a problem worth a message.
+    }
+  }
+
+  if (!items)
+    return (
+      <View style={[styles.screen, { justifyContent: "center" }]}>
+        <ActivityIndicator size="large" color={colors.accentInk} accessibilityLabel="Loading your shopping list" />
+      </View>
+    );
+  const left = items.filter((i) => !i.checked);
+  const done = items.filter((i) => i.checked);
+  const row = (item: ShoppingItem) => (
+    <View key={item.id} style={styles.row}>
+      <Pressable
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: item.checked }}
+        accessibilityLabel={shopping_label(item)}
+        onPress={() => void apply(shopping?.toggle(item.id))}
+        hitSlop={6}
+      >
+        <Ionicons
+          name={item.checked ? "checkbox" : "square-outline"}
+          size={24}
+          color={item.checked ? colors.muted : colors.accentInk}
+          accessible={false}
+        />
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Edit ${shopping_label(item)}`}
+        onPress={() => set_editing(item)}
+        style={{ flex: 1 }}
+      >
+        <Text style={[type.body, item.checked && { textDecorationLine: "line-through", color: colors.muted }]}>{shopping_label(item)}</Text>
+        {!!item.from.length && <Text style={type.muted}>For {item.from.join(", ")}</Text>}
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Remove ${item.name}`}
+        hitSlop={8}
+        onPress={() => void apply(shopping?.remove(item.id))}
+      >
+        <Ionicons name="close" size={20} color={colors.muted} />
+      </Pressable>
+    </View>
+  );
+
+  return (
+    <ScrollView style={styles.screen} contentContainerStyle={{ padding: 20, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+      <Text style={type.muted}>The same ingredient in the same unit is added together. Tap an item to change it.</Text>
+      {problem && <Notice tone="error">{problem}</Notice>}
+      {note && <Notice>{note}</Notice>}
+      <View style={styles.addRow}>
+        <TextInput
+          value={text}
+          onChangeText={set_text}
+          placeholder="Add an item"
+          placeholderTextColor={colors.muted}
+          style={styles.input}
+          accessibilityLabel="Add an item"
+          returnKeyType="done"
+          onSubmitEditing={add_typed}
+          maxLength={120}
+        />
+        <Pressable accessibilityRole="button" accessibilityLabel="Add item" onPress={add_typed} style={styles.addButton}>
+          <Ionicons name="add" size={22} color={colors.accentText} />
+        </Pressable>
+      </View>
+      <Button label="Add a recipe's ingredients" variant="secondary" onPress={() => set_picking(true)} />
+      {!items.length && <Text style={[type.muted, { marginTop: 16 }]}>Your list is empty. Add a recipe, or plan the week first.</Text>}
+      {left.map(row)}
+      {!!done.length && (
+        <>
+          <Text style={type.heading} accessibilityRole="header">
+            In the cart
+          </Text>
+          {done.map(row)}
+        </>
+      )}
+      {!!items.length && (
+        <>
+          <Button label="Share list" onPress={() => void share()} />
+          {!!done.length && <Button label="Clear ticked items" variant="secondary" onPress={() => void apply(shopping?.clear_checked())} />}
+          <Button label="Clear the list" variant="secondary" onPress={() => void apply(shopping?.clear_all())} />
+        </>
+      )}
+      {picking && (
+        <RecipePicker
+          title="Add ingredients from"
+          items={recipes}
+          on_pick={(c) => void add_recipe(c)}
+          on_close={() => set_picking(false)}
+        />
+      )}
+      {editing && (
+        <EditItem
+          item={editing}
+          on_save={async (input) => {
+            if (await apply(shopping?.update(editing.id, input))) set_editing(null);
+          }}
+          on_close={() => set_editing(null)}
+        />
+      )}
+    </ScrollView>
+  );
+}
+
+function EditItem({
+  item,
+  on_save,
+  on_close,
+}: {
+  item: ShoppingItem;
+  on_save: (input: { name: string; amount: string; unit: string }) => void;
+  on_close: () => void;
+}) {
+  const { colors, type } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  const insets = useSafeAreaInsets();
+  const [name, set_name] = useState(item.name);
+  const [amount, set_amount] = useState(
+    item.quantity === null
+      ? (item.extra[0] ?? "")
+      : item.high !== undefined
+        ? `${format_quantity(item.quantity)}-${format_quantity(item.high)}`
+        : format_quantity(item.quantity),
+  );
+  const [unit, set_unit] = useState(item.unit);
+  return (
+    <Modal transparent visible animationType="slide" onRequestClose={on_close} statusBarTranslucent>
+      <Pressable style={styles.backdrop} accessibilityRole="button" accessibilityLabel="Close" onPress={on_close} />
+      <View style={[styles.sheet, { paddingBottom: insets.bottom + 16 }]} accessibilityViewIsModal>
+        <Text style={type.heading} accessibilityRole="header">
+          Change item
+        </Text>
+        <TextInput
+          value={name}
+          onChangeText={set_name}
+          style={styles.input}
+          accessibilityLabel="Item"
+          placeholder="Item"
+          placeholderTextColor={colors.muted}
+          maxLength={120}
+        />
+        <View style={styles.addRow}>
+          <TextInput
+            value={amount}
+            onChangeText={set_amount}
+            style={styles.input}
+            accessibilityLabel="Amount"
+            placeholder="Amount, e.g. 1 1/2"
+            placeholderTextColor={colors.muted}
+            maxLength={40}
+          />
+          <TextInput
+            value={unit}
+            onChangeText={set_unit}
+            style={styles.input}
+            accessibilityLabel="Unit"
+            placeholder="Unit, e.g. cup"
+            placeholderTextColor={colors.muted}
+            maxLength={40}
+          />
+        </View>
+        <Button label="Save" disabled={!name.trim()} onPress={() => on_save({ name, amount, unit })} />
+        <Button label="Cancel" variant="secondary" onPress={on_close} />
+      </View>
+    </Modal>
+  );
+}
+
+const create_styles = (colors: Palette) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: colors.background },
+    row: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 10 },
+    addRow: { flexDirection: "row", gap: 8, marginTop: 14, alignItems: "center" },
+    input: {
+      flex: 1,
+      minHeight: 48,
+      borderRadius: 14,
+      backgroundColor: colors.surface,
+      paddingHorizontal: 14,
+      color: colors.text,
+      fontSize: 16,
+    },
+    addButton: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.accent, alignItems: "center", justifyContent: "center" },
+    backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)" },
+    sheet: { backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 6 },
+  });

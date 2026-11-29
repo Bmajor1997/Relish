@@ -1,0 +1,269 @@
+// The shopping list (Premium): ingredients from saved or planned recipes, with the same ingredient in the same unit
+// added together ("1 cup rice" and "1/2 cup rice" make "1 1/2 cups rice"). Kept on the phone for each account.
+import type { KeyValueStorage } from "../saved/savedRecipes";
+import { format_quantity, parse_quantity, scale_amount } from "../recipes/scale";
+import type { Ingredient, Recipe } from "../recipes/types";
+import { always_on_hand } from "./ingredientNames";
+
+export type ShoppingItem = {
+  id: string;
+  /** The ingredient, without how it is prepared ("onion", from "onion, finely diced"). */
+  name: string;
+  unit: string;
+  /** The total when every amount is a number; null when some aren't ("a pinch"). For a range, its low end. */
+  quantity: number | null;
+  /** The high end when the total is a range ("2-4"): ranges are added end to end, so none is understated. */
+  high?: number;
+  /** Amounts that aren't numbers, as written. */
+  extra: string[];
+  checked: boolean;
+  /** The recipes it is for. */
+  from: string[];
+};
+
+export const MAX_ITEMS = 300;
+
+/** A change would take the list past MAX_ITEMS (ticked items count too). Nothing is added, so nothing is half-added. */
+export class ShoppingListFullError extends Error {
+  constructor() {
+    super(`Your shopping list is full (${MAX_ITEMS} items, counting ticked ones). Clear ticked items to make room.`);
+  }
+}
+const UNITS: Record<string, string> = {
+  tablespoon: "tbsp",
+  tablespoons: "tbsp",
+  tbsp: "tbsp",
+  tbs: "tbsp",
+  teaspoon: "tsp",
+  teaspoons: "tsp",
+  tsp: "tsp",
+  cup: "cup",
+  cups: "cup",
+  ounce: "oz",
+  ounces: "oz",
+  oz: "oz",
+  pound: "lb",
+  pounds: "lb",
+  lb: "lb",
+  lbs: "lb",
+  clove: "clove",
+  cloves: "clove",
+  can: "can",
+  cans: "can",
+};
+const PLURAL = new Set(["cup", "clove", "can"]);
+
+export const shopping_unit = (unit: string): string => {
+  const u = unit.trim().toLowerCase().replace(/\.$/, "");
+  return UNITS[u] ?? u;
+};
+/** "Onion, finely diced (about 1 cup)" → "onion". */
+export const shopping_name = (item: string): string =>
+  item
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, " ")
+    .split(/,|\bfor serving\b|\bto serve\b/)[0]
+    .replace(/\s+/g, " ")
+    .trim();
+const key_of = (name: string, unit: string) => `${name}|${unit}`;
+
+/** An amount as a low and high end: "2" is 2 to 2, "1-2" or "1–2" is 1 to 2; null when it isn't a number. */
+export function parse_amount(text: string): { low: number; high: number } | null {
+  const t = text.trim();
+  const range = /^(.+?)\s*[-–]\s*(.+)$/.exec(t);
+  if (range) {
+    const [low, high] = [parse_quantity(range[1]), parse_quantity(range[2])];
+    if (low !== null && high !== null && high >= low) return { low, high };
+  }
+  const n = parse_quantity(t);
+  return n === null ? null : { low: n, high: n };
+}
+
+/** One line as the list shows it: "1 1/2 cups rice", "2-4 jalapeño slices", "salt (a pinch)". */
+export function shopping_label(item: ShoppingItem): string {
+  const top = item.high ?? item.quantity;
+  const amount =
+    item.quantity === null
+      ? ""
+      : item.high !== undefined
+        ? `${format_quantity(item.quantity)}-${format_quantity(item.high)}`
+        : format_quantity(item.quantity);
+  const unit = item.unit && top !== null && top > 1 && PLURAL.has(item.unit) ? `${item.unit}s` : item.unit;
+  const main = [amount, unit, item.name].filter(Boolean).join(" ");
+  return item.extra.length ? `${main} (${item.extra.join(" + ")})` : main;
+}
+
+/**
+ * Adds a recipe's ingredients to `items`, scaled to `servings`, combining an ingredient already on the list unticked.
+ * Water and ice are never added; `skip` leaves out what the person already has (their pantry), and those are listed
+ * in `skipped` so the screen can say so.
+ */
+export function add_recipe_to_list(
+  items: ShoppingItem[],
+  recipe: Recipe,
+  { servings, new_id, skip }: { servings?: number; new_id: () => string; skip?: (item: string) => boolean },
+  skipped: string[] = [],
+): ShoppingItem[] {
+  const factor = servings && recipe.servings ? servings / recipe.servings : 1;
+  const next = items.map((i) => ({ ...i, extra: [...i.extra], from: [...i.from] }));
+  for (const ingredient of recipe.ingredients) {
+    if (always_on_hand(ingredient.item)) continue;
+    if (skip?.(ingredient.item)) {
+      const name = shopping_name(ingredient.item);
+      if (name && !skipped.includes(name)) skipped.push(name);
+      continue;
+    }
+    add_ingredient(next, ingredient, factor, recipe.title, new_id);
+  }
+  return next;
+}
+
+function add_ingredient(items: ShoppingItem[], { amount, unit, item }: Ingredient, factor: number, title: string, new_id: () => string) {
+  const name = shopping_name(item);
+  if (!name) return;
+  const u = shopping_unit(unit);
+  const scaled = scale_amount(amount, factor).trim();
+  const n = scaled ? parse_amount(scaled) : null;
+  const existing = items.find((i) => !i.checked && key_of(i.name, i.unit) === key_of(name, u));
+  if (existing) {
+    if (n !== null) set_amount(existing, (existing.quantity ?? 0) + n.low, (existing.high ?? existing.quantity ?? 0) + n.high);
+    else if (scaled && !existing.extra.includes(scaled)) existing.extra.push(scaled);
+    if (!existing.from.includes(title)) existing.from.push(title);
+    return;
+  }
+  const added: ShoppingItem = {
+    id: new_id(),
+    name,
+    unit: u,
+    quantity: null,
+    extra: n === null && scaled ? [scaled] : [],
+    checked: false,
+    from: [title],
+  };
+  if (n) set_amount(added, n.low, n.high);
+  items.push(added);
+}
+
+/** Sets an item's total: a single number, or a range when the ends differ. */
+function set_amount(item: ShoppingItem, low: number, high: number) {
+  item.quantity = low;
+  if (high > low) item.high = high;
+  else delete item.high;
+}
+
+/** The list as plain text, for sharing or sending to someone doing the shopping. */
+export function shopping_list_text(items: ShoppingItem[]): string {
+  const left = items.filter((i) => !i.checked);
+  return ["Shopping list", "", ...left.map((i) => `• ${shopping_label(i)}`)].join("\n");
+}
+
+function parse_items(v: unknown): ShoppingItem[] {
+  if (!Array.isArray(v)) return [];
+  return v.flatMap((x): ShoppingItem[] => {
+    if (!x || typeof x !== "object") return [];
+    const i = x as Record<string, unknown>;
+    if (typeof i.id !== "string" || typeof i.name !== "string" || !i.name || typeof i.unit !== "string") return [];
+    const quantity = typeof i.quantity === "number" && Number.isFinite(i.quantity) && i.quantity >= 0 ? i.quantity : null;
+    const high = quantity !== null && typeof i.high === "number" && Number.isFinite(i.high) && i.high > quantity ? i.high : undefined;
+    const strings = (s: unknown) => (Array.isArray(s) ? s.filter((t): t is string => typeof t === "string").slice(0, 20) : []);
+    return [
+      {
+        id: i.id,
+        name: i.name.slice(0, 200),
+        unit: i.unit.slice(0, 40),
+        quantity,
+        ...(high !== undefined ? { high } : {}),
+        extra: strings(i.extra),
+        checked: i.checked === true,
+        from: strings(i.from),
+      },
+    ];
+  });
+}
+
+export const shopping_storage_name = (uid: string) => `mealsandmixers.shopping.v1.${encodeURIComponent(uid)}`;
+
+/** One account's shopping list on this phone. Changes run one at a time, so quick taps never undo each other. */
+export function create_shopping_list(storage: KeyValueStorage, uid: string, { new_id = random_id }: { new_id?: () => string } = {}) {
+  const name = shopping_storage_name(uid);
+  let queue: Promise<unknown> = Promise.resolve();
+  const one_at_a_time = <T>(change: () => Promise<T>): Promise<T> => {
+    const run = queue.then(change);
+    queue = run.catch(() => undefined);
+    return run;
+  };
+  async function read(): Promise<ShoppingItem[]> {
+    // A failed read is passed on, so a change stops instead of saving over the stored data; only data that can't be
+    // parsed (damaged) is read as empty.
+    const raw = await storage.getItem(name);
+    try {
+      return parse_items(JSON.parse(raw ?? "[]"));
+    } catch {
+      return [];
+    }
+  }
+  const change = (fn: (items: ShoppingItem[]) => ShoppingItem[]) =>
+    one_at_a_time(async () => {
+      const items = await read();
+      const next = fn(items);
+      // Checked before saving: a recipe that doesn't fit adds nothing, rather than some of its ingredients.
+      if (next.length > MAX_ITEMS && next.length > items.length) throw new ShoppingListFullError();
+      await storage.setItem(name, JSON.stringify(next));
+      return next;
+    });
+  return {
+    list: () => one_at_a_time(read),
+    /** Adds recipes' ingredients; `skip` leaves out what the person has. Returns the list and what was left out. */
+    async add_recipes(
+      recipes: { recipe: Recipe; servings?: number }[],
+      { skip }: { skip?: (item: string) => boolean } = {},
+    ): Promise<{ items: ShoppingItem[]; skipped: string[] }> {
+      const skipped: string[] = [];
+      const items = await change((list) =>
+        recipes.reduce((acc, r) => add_recipe_to_list(acc, r.recipe, { servings: r.servings, new_id, skip }, skipped), list),
+      );
+      return { items, skipped };
+    },
+    /** Adds only some of a recipe's ingredients (its missing ones), as the recipe lists them. */
+    add_ingredients: (ingredients: Ingredient[], title: string) =>
+      change((items) => add_recipe_to_list(items, { title, servings: 1, ingredients } as Recipe, { new_id })),
+    /** Adds a typed item. One already on the list and not yet ticked isn't added twice. */
+    add_item: (text: string) =>
+      change((items) => {
+        const t = text.replace(/\s+/g, " ").trim().slice(0, 120);
+        if (!t || items.some((i) => !i.checked && i.name.toLowerCase() === t.toLowerCase() && !i.unit && i.quantity === null)) return items;
+        return [...items, { id: new_id(), name: t, unit: "", quantity: null, extra: [], checked: false, from: [] }];
+      }),
+    /** Changes an item's name, amount and unit. An amount that isn't a number ("a handful") is kept as written. */
+    update: (id: string, input: { name: string; amount: string; unit: string }) =>
+      change((items) => {
+        const name = input.name.replace(/\s+/g, " ").trim().slice(0, 120);
+        if (!name) throw new Error("Type an item.");
+        const amount = input.amount.trim().slice(0, 40);
+        const parsed = amount ? parse_amount(amount) : null;
+        return items.map((i) => {
+          if (i.id !== id) return i;
+          const { high: _old, ...rest } = i;
+          const edited: ShoppingItem = {
+            ...rest,
+            name,
+            unit: shopping_unit(input.unit).slice(0, 40),
+            quantity: null,
+            extra: !parsed && amount ? [amount] : [],
+          };
+          if (parsed) set_amount(edited, parsed.low, parsed.high);
+          return edited;
+        });
+      }),
+    toggle: (id: string) => change((items) => items.map((i) => (i.id === id ? { ...i, checked: !i.checked } : i))),
+    remove: (id: string) => change((items) => items.filter((i) => i.id !== id)),
+    clear_checked: () => change((items) => items.filter((i) => !i.checked)),
+    clear_all: () => change(() => []),
+  };
+}
+
+export type ShoppingList = ReturnType<typeof create_shopping_list>;
+
+function random_id(): string {
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}

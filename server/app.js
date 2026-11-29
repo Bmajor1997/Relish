@@ -6,6 +6,10 @@ import { FeedbackError } from "./feedback.js";
 import { readFileSync } from "node:fs";
 import { PremiumVerificationError } from "./premium_access.js";
 import {
+  MAX_SYNC_BODY, nutrition_key, nutrition_payload, pantry_payload, parse_nutrition_request, premium_tools_error, validate_nutrition,
+  validate_pantry,
+} from "./premium_tools.js";
+import {
   DEFAULT_MODEL, MAX_IMAGE_BYTES, PREMIUM_DIETS, addition_payload, adds_what_it_promised, identify_payload, parse_addition_request,
   parse_image, parse_recipe_request, recipe_payload, review_payload, validate_identification, validate_recipe, with_detected_allergens,
 } from "./recipe_ai.js";
@@ -205,6 +209,41 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
     return { premium: is_premium, free_photos_left: is_premium ? null : store.free_photos_left(user.uid), free_photos_total: store.limits.free_photos };
   }
 
+  // ---- Premium tools (premium_tools.js) ----
+  // Nutrition for one serving, estimated from the ingredients. The same recipe gets the same estimate, made once.
+  async function nutrition(user, body, signal) {
+    const request = parse_nutrition_request(body);
+    if (!request) throw new HttpError(400, "Send a recipe with its servings and ingredients.");
+    if (!(await premium(user.uid))) throw premium_tools_error();
+    const key = nutrition_key(request);
+    const kept = store.get_recipe(key);
+    if (kept) return { nutrition: kept };
+    const { text } = await call_openai({ fetch_impl, store, env, user_id: user.uid, feature: "nutrition", premium: true,
+      payload: nutrition_payload(request, model), signal });
+    const made = validate_nutrition(JSON.parse(text));
+    store.set_recipe({ key, kind: "meal", name: request.title, recipe: made });
+    return { nutrition: made };
+  }
+
+  // "What can I make?": ingredients seen in a fridge or pantry photo, and dishes they make. Only names come back; a
+  // recipe is made only when the person opens one (and agrees, as with any AI recipe). The photo isn't kept.
+  async function pantry(user, body, signal) {
+    const image = parse_image(body?.image);
+    if (!image) throw new HttpError(400, "Send a JPEG, PNG or WebP photo under 4 MB.");
+    if (!(await premium(user.uid))) throw premium_tools_error();
+    const { text } = await call_openai({ fetch_impl, store, env, user_id: user.uid, feature: "pantry", premium: true,
+      payload: pantry_payload(image, model), signal });
+    return validate_pantry(JSON.parse(text));
+  }
+
+  // Saved, kept with the account so it follows a Premium account to another phone. Reading it back is allowed after
+  // Premium ends, so nothing saved is ever lost; changing it needs Premium.
+  const saved_sync_get = async (user) => store.saved_sync.get(user.uid);
+  async function saved_sync_put(user, body) {
+    if (!(await premium(user.uid))) throw premium_tools_error();
+    return store.saved_sync.put(user.uid, body);
+  }
+
   // Feature requests and bug reports. Anyone signed in can send one; only the accounts listed in
   // MM_FEEDBACK_ADMIN_UIDS can read and organise them on the dashboard.
   const feedback_admins = new Set(String(env.MM_FEEDBACK_ADMIN_UIDS || "").split(",").map((uid) => uid.trim()).filter(Boolean));
@@ -252,6 +291,10 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
     "POST /api/recipe": { handler: recipe, max_body: 2048 },
     "POST /api/featured-recipe": { handler: featured_recipe, max_body: 2048 },
     "POST /api/recipe-addition": { handler: addition, max_body: 65_536 },
+    "POST /api/nutrition": { handler: nutrition, max_body: 32_768 },
+    "POST /api/pantry": { handler: pantry, max_body: MAX_IDENTIFY_BODY },
+    "GET /api/saved-sync": { handler: saved_sync_get, max_body: 0 },
+    "POST /api/saved-sync": { handler: saved_sync_put, max_body: MAX_SYNC_BODY },
     "GET /api/explore": { handler: async () => ({ dishes: curated_catalog() }), max_body: 0 },
     "GET /api/allowance": { handler: allowance, max_body: 0 },
     "GET /api/dish-image": { handler: dish_image, max_body: 0 },
@@ -348,13 +391,13 @@ async function read_body(request, limit) {
   const chunks = [];
   let size = 0;
   const declared = Number(request.headers["content-length"]);
-  if (Number.isFinite(declared) && declared > limit) throw new HttpError(413, "The photo is too large.");
+  if (Number.isFinite(declared) && declared > limit) throw new HttpError(413, "That is too large to send.");
   let timer;
   const timeout = new Promise((_, reject) => { timer = setTimeout(() => reject(new HttpError(408, "The upload took too long.")), BODY_TIMEOUT_MS); });
   const reading = (async () => {
     for await (const chunk of request) {
       size += chunk.length;
-      if (size > limit) throw new HttpError(413, "The photo is too large.");
+      if (size > limit) throw new HttpError(413, "That is too large to send.");
       chunks.push(chunk);
     }
     return Buffer.concat(chunks);

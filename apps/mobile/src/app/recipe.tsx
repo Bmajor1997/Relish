@@ -37,6 +37,8 @@ import { ReportRecipe } from "../recipes/ReportRecipe";
 import { curated_version } from "../recipes/curatedVersions";
 import { record_viewed } from "../recipes/recentItems";
 import { ADDITION_HINTS, type Addition, additions_for, is_premium_diet } from "../recipes/premiumVersions";
+import { RecipePlanActions } from "../planner/RecipePlanActions";
+import { NutritionPanel } from "../recipes/NutritionPanel";
 import { RateRecipe } from "../recipes/RateRecipe";
 import { DIETS, type Diet, type Guess, type Kind, NO_IMAGE, type Recipe } from "../recipes/types";
 import { useDishImage } from "../recipes/useDishImage";
@@ -338,7 +340,7 @@ function Problem({ message, source }: { message: string; source: "photo" | "wall
 function RecipeView({ current }: { current: Ready }) {
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
-  const { set_current, api, saved, ratings, recipe_requests } = useApp();
+  const { set_current, api, saved, saved_sync, ratings, recipe_requests } = useApp();
   const preferences = usePreferences();
   const saving = useRef(false);
   const version_pending = useRef(false);
@@ -356,12 +358,14 @@ function RecipeView({ current }: { current: Ready }) {
   const [just_saved, set_just_saved] = useState(false);
   const tips = useTips();
   // Shares the version on screen: its serving size, its diet version, the person's own note and, for a recipe from
-  // their own photo, that photo. Android can't send text and a photo together, so it asks which one.
+  // their own photo, that photo. Android can't send text and a photo together, so it asks which one. A bundled recipe's
+  // cover is Relish's own picture, not the person's photo, so its recipe is shared straight away with no question
+  // (that question was a pop-up some Android phones never drew, so Share looked like it did nothing).
   const share_recipe = async () => {
     tips.mark_seen("share");
     const rating = await ratings?.get(kind, dishName).catch(() => null);
     const message = recipe_as_text(recipe, { servings, diet, note: rating?.note, store_url: STORE_URL });
-    const photo = current.localPhoto;
+    const photo = current.bundledId ? null : current.localPhoto;
     const share_text = () => void Share.share({ message }).catch(() => undefined);
     if (!photo) return share_text();
     if (Platform.OS === "ios") return void Share.share({ message, url: photo }).catch(() => undefined);
@@ -377,7 +381,8 @@ function RecipeView({ current }: { current: Ready }) {
   const [notice, set_notice] = useState<string | null>(
     current.diet ? `Showing the ${current.diet} version, from your diet in Settings.` : null,
   );
-  const [servings, set_servings] = useState(recipe.servings || 1);
+  // A recipe opened from the meal plan starts at the servings it was planned for.
+  const [servings, set_servings] = useState(current.servings ?? (recipe.servings || 1));
   const [shownRecipe, set_shown_recipe] = useState(recipe);
   // "Make it non-vegetarian / non-vegan": which one is showing, and the recipe it was made from, so tapping it again
   // goes straight back without asking the server.
@@ -628,6 +633,7 @@ function RecipeView({ current }: { current: Ready }) {
     try {
       if (current.savedId) {
         await saved.remove(current.savedId);
+        sync_saved();
         if (!active()) return;
         set_current({ ...current, savedId: null });
       } else {
@@ -642,6 +648,7 @@ function RecipeView({ current }: { current: Ready }) {
           bundled_id: current.bundledId,
           image_url: current.image.status === "ready" ? current.image.url : cover.path,
         });
+        sync_saved();
         if (!active()) return;
         set_current({ ...current, savedId: entry.id });
         set_just_saved(true);
@@ -657,6 +664,12 @@ function RecipeView({ current }: { current: Ready }) {
     } finally {
       saving.current = false;
     }
+  }
+
+  // Premium keeps Saved with the account, so a change here reaches the account's other phones. Saved on this phone
+  // already has it; a sync that fails is tried again the next time Saved opens.
+  function sync_saved() {
+    if (photosLeft === null) void saved_sync?.sync().catch(() => {});
   }
 
   async function is_subscriber(): Promise<boolean> {
@@ -925,10 +938,23 @@ function RecipeView({ current }: { current: Ready }) {
             }
           </Text>
 
+          <NutritionPanel
+            key={`${recipe.title}|${recipe.servings}|${recipe.ingredients.map((i) => `${i.amount} ${i.unit} ${i.item}`).join(";")}`}
+            recipe={recipe}
+          />
+
           <RateRecipe key={`${kind}|${dishName}`} kind={kind} dish={dishName} />
 
           <View style={styles.shareRow}>
             <Button label="Share recipe" variant="secondary" onPress={share_recipe} />
+            <RecipePlanActions
+              kind={kind}
+              recipe={recipe}
+              servings={servings}
+              saved_id={current.savedId}
+              bundled_id={current.bundledId}
+              ai={current.ai}
+            />
           </View>
 
           {current.ai && (

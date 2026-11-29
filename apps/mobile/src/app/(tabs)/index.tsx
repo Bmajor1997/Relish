@@ -11,11 +11,13 @@ import { type SavedRecipe } from "../../recipes/types";
 import { first_working, generated_as_current, saved_photo_of, type ViewedItem, viewed_items } from "../../recipes/recentItems";
 import { useOpenWallDish } from "../../recipes/useOpenWallDish";
 import { useOnboarding } from "../../onboarding/OnboardingProvider";
+import { usePremium } from "../../paywall/usePremium";
 import { greeting } from "../../ui/greeting";
 import { PhotoCard } from "../../ui/PhotoCard";
 import { SavedCard } from "../../saved/SavedCard";
 import { useTheme, useThemedStyles, type Palette } from "../../ui/theme";
 import { PhotoWall } from "../../ui/PhotoWall";
+import { useLocalClock } from "../../ui/useLocalClock";
 
 /**
  * A recently viewed recipe's small photo: the bundled one, or for a recipe made with AI its copy in Saved (the same
@@ -39,7 +41,10 @@ export default function HomeScreen() {
   const styles = useThemedStyles(create_styles);
   const { saved, set_current, recent: recently_viewed } = useApp();
   const open = useOpenWallDish();
-  const day = local_day();
+  // Home can stay open overnight, so the greeting and the day's picks follow the clock, not the first render.
+  const clock = useLocalClock();
+  const clock_refresh = clock.refresh;
+  const day = local_day(clock.now);
   const pick = useMemo(() => tonights_pick(day), [day]);
   // More of what the person chose in the first-launch tour: cocktails, meals, or an even mix.
   const mix = useOnboarding().values.interest;
@@ -54,22 +59,24 @@ export default function HomeScreen() {
 
   useFocusEffect(
     useCallback(() => {
+      clock_refresh();
       refresh_allowance();
       recently_viewed?.list().then(
         (entries) => set_viewed(viewed_items(entries).slice(0, 8)),
         () => set_viewed([]),
       );
       saved.list().then(set_all_saved, () => set_all_saved([]));
-    }, [saved, refresh_allowance, recently_viewed]),
+    }, [saved, refresh_allowance, recently_viewed, clock_refresh]),
   );
 
   const allowance = photos_left_text(photosLeft);
-  const evening = new Date().getHours() >= 17;
+  const hour = clock.now.getHours();
+  const evening = hour >= 17;
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: 32 }}>
       <View style={styles.pad}>
-        <Text style={type.muted}>{greeting(new Date().getHours())}</Text>
+        <Text style={type.muted}>{greeting(hour)}</Text>
         <Text style={[type.display, { marginTop: 4 }]} accessibilityRole="header">
           {evening ? "What are you having tonight?" : "What are you having?"}
         </Text>
@@ -81,6 +88,8 @@ export default function HomeScreen() {
       </View>
 
       <PhotoWall />
+
+      <PantryCard />
 
       <TonightsPick pairing={pick} on_open={open} />
 
@@ -212,6 +221,40 @@ function SectionHeader({ title, see_all, on_see_all }: { title: string; see_all?
   );
 }
 
+/** The pantry (Premium): what the person has, and the recipes they can make from it. */
+function PantryCard() {
+  const { colors, type } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  const { premium, require_premium } = usePremium();
+  async function open() {
+    // If the plan can't be checked, the screen itself checks again before a photo is sent.
+    const allowed = await require_premium("pantry").catch(() => true);
+    if (allowed) router.push("/pantry");
+  }
+  return (
+    <View style={[styles.pad, { marginTop: 20 }]}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Pantry: what can I make? See recipes that use what you have"
+        accessibilityHint={premium === false ? "Part of Premium" : undefined}
+        onPress={() => void open()}
+        style={({ pressed }) => [styles.pantry, pressed && { opacity: 0.8 }]}
+      >
+        <Ionicons name="nutrition-outline" size={28} color={colors.accentInk} accessible={false} />
+        <View style={{ flex: 1 }}>
+          <Text style={[type.heading, { marginTop: 0, marginBottom: 2 }]}>What can I make?</Text>
+          <Text style={type.muted}>Add what you have, or snap your fridge, and see recipes that use it.</Text>
+        </View>
+        {premium === false && (
+          <View style={styles.premiumTag}>
+            <Text style={styles.premiumTagText}>PREMIUM</Text>
+          </View>
+        )}
+      </Pressable>
+    </View>
+  );
+}
+
 /** Tonight's pick: a meal and a drink that go together, changing every day. Each half opens its own recipe. */
 function TonightsPick({ pairing, on_open }: { pairing: Pairing; on_open: (dish: CollectionDish) => void }) {
   const { type } = useTheme();
@@ -255,6 +298,9 @@ const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     pad: { paddingHorizontal: 20 },
+    pantry: { flexDirection: "row", alignItems: "center", gap: 14, padding: 16, borderRadius: 18, backgroundColor: colors.surface },
+    premiumTag: { borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3, backgroundColor: colors.accent },
+    premiumTagText: { color: colors.accentText, fontSize: 11, fontWeight: "700", letterSpacing: 0.5 },
     badge: {
       alignSelf: "flex-start",
       marginTop: 10,

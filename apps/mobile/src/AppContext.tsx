@@ -8,6 +8,10 @@ import { create_ratings, type Ratings } from "./recipes/ratings";
 import { create_recently_viewed, type RecentlyViewed } from "./recipes/recentlyViewed";
 import { keep_photo, remove_photo } from "./saved/photoStore";
 import { create_saved_recipes, SIGNED_OUT_SAVED, type SavedRecipes } from "./saved/savedRecipes";
+import { create_saved_sync, type SavedSync } from "./saved/savedSync";
+import { create_meal_plan, type MealPlanStore } from "./planner/mealPlan";
+import { create_shopping_list, type ShoppingList } from "./planner/shoppingList";
+import { create_pantry, type Pantry } from "./planner/pantryInventory";
 import { create_recipe_requests, type RecipeRequests } from "./recipes/recipeRequests";
 import { subscriptions } from "./paywall/subscriptions";
 
@@ -42,6 +46,8 @@ export type CurrentRecipe =
       diet?: Diet;
       /** Made with AI for a photo Recipeak didn't have, so the screen says so and asks the cook to check it. */
       ai?: boolean;
+      /** The servings it was planned for (meal planner), so it opens at them rather than the recipe's own yield. */
+      servings?: number;
     };
 
 type AppState = {
@@ -54,6 +60,11 @@ type AppState = {
   ratings: Ratings | null;
   /** Dishes from the collection this account opened lately, or null when signed out. */
   recent: RecentlyViewed | null;
+  /** Premium: keeps Saved with the account; the meal plan and shopping list on this phone. Null when signed out. */
+  saved_sync: SavedSync | null;
+  plan: MealPlanStore | null;
+  shopping: ShoppingList | null;
+  pantry: Pantry | null;
   recipe_requests: RecipeRequests;
   current: CurrentRecipe | null;
   set_current: (value: CurrentRecipe | null) => void;
@@ -106,14 +117,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
     void (uid ? subscriptions.identify(uid) : subscriptions.reset());
   }, [uid]);
   const recent = useMemo(() => (uid ? create_recently_viewed(AsyncStorage, uid) : null), [uid]);
+  const saved_sync = useMemo(() => (uid ? create_saved_sync({ api, saved, uid }) : null), [api, saved, uid]);
+  const plan = useMemo(() => (uid ? create_meal_plan(AsyncStorage, uid) : null), [uid]);
+  const shopping = useMemo(() => (uid ? create_shopping_list(AsyncStorage, uid) : null), [uid]);
+  const pantry = useMemo(() => (uid ? create_pantry(AsyncStorage, uid) : null), [uid]);
   const ratings = useMemo(() => (uid ? create_ratings(AsyncStorage, uid, (input) => api.rate_recipe(input, uid)) : null), [uid, api]);
   // Ratings made while offline are sent the next time the app opens with this account.
   useEffect(() => {
     void ratings?.send_pending();
   }, [ratings]);
   const value = useMemo(
-    () => ({ user, ready, api, saved, ratings, recent, current, set_current, recipe_requests }),
-    [user, ready, api, saved, ratings, recent, current, set_current, recipe_requests],
+    () => ({ user, ready, api, saved, ratings, recent, saved_sync, plan, shopping, pantry, current, set_current, recipe_requests }),
+    [user, ready, api, saved, ratings, recent, saved_sync, plan, shopping, pantry, current, set_current, recipe_requests],
   );
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }

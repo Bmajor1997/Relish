@@ -12,6 +12,7 @@ import {
   DEFAULT_PLAN,
   FREE_TRIAL_DAYS,
   PLANS,
+  PREMIUM_FEATURES,
   type PaywallReason,
   type PlanId,
   paywall_eyebrow,
@@ -64,7 +65,7 @@ export function Paywall({ reason, onClose }: { reason: PaywallReason; onClose: (
     if (outcome.kind === "failed") return set_notice({ text: outcome.message, tone: "error" });
     if (outcome.kind === "purchased" && outcome.premium) {
       set_premium(true);
-      set_notice({ text: "You're Premium. Unlimited photos, saves and recipe versions are on.", tone: "muted" });
+      set_notice({ text: "You're Premium. Unlimited photos and saves, every version, and the planning tools are on.", tone: "muted" });
     }
   }
 
@@ -87,9 +88,14 @@ export function Paywall({ reason, onClose }: { reason: PaywallReason; onClose: (
       <Text style={[type.title, { marginTop: 8 }]} accessibilityRole="header">
         Keep snapping. Keep cooking.
       </Text>
-      <Text style={[type.muted, { marginTop: 8, fontSize: 15, lineHeight: 22 }]}>
-        Unlimited photos, every saved recipe, and vegetarian, vegan, or meat and dairy versions of any dish.
-      </Text>
+      <View style={styles.features} accessibilityRole="list">
+        {PREMIUM_FEATURES.map((feature) => (
+          <View key={feature} style={styles.feature}>
+            <Ionicons name="checkmark-circle" size={20} color={colors.accentInk} accessible={false} />
+            <Text style={[type.body, { flex: 1 }]}>{feature}</Text>
+          </View>
+        ))}
+      </View>
 
       <View accessibilityRole="radiogroup" style={styles.plans}>
         {PLAN_ORDER.map((id) => {
@@ -155,6 +161,8 @@ const create_styles = (colors: Palette) =>
     screen: { flex: 1, backgroundColor: colors.background },
     content: { flexGrow: 1, paddingHorizontal: 24 },
     topBar: { flexDirection: "row", justifyContent: "flex-end" },
+    features: { marginTop: 12, gap: 8 },
+    feature: { flexDirection: "row", alignItems: "center", gap: 10 },
     close: {
       width: 44,
       height: 44,

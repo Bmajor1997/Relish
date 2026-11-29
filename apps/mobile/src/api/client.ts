@@ -1,9 +1,9 @@
 // Talks to the Recipeak backend. The OpenAI key never reaches the phone: only the user's Firebase ID token is sent.
-import { parse_allowance, parse_dish_image, parse_identification, parse_recipe } from "../recipes/parse";
+import { parse_allowance, parse_dish_image, parse_identification, parse_nutrition, parse_pantry, parse_recipe } from "../recipes/parse";
 import type { FeedbackKind } from "../feedback/feedback";
 import type { ReportReason } from "../feedback/recipeReport";
 import type { Addition } from "../recipes/premiumVersions";
-import type { Allowance, Diet, DishImage, Identification, Kind, Recipe } from "../recipes/types";
+import type { Allowance, Diet, DishImage, Identification, Kind, Nutrition, PantryIdeas, Recipe, SavedRecipe } from "../recipes/types";
 
 export class ApiError extends Error {
   constructor(
@@ -15,10 +15,16 @@ export class ApiError extends Error {
   }
   /** A free allowance is used up: show the upgrade screen. */
   get needsUpgrade() {
-    return this.code === "FREE_PHOTOS_USED" || this.code === "FREE_VERSIONS_USED" || this.code === "PREMIUM_VERSIONS";
+    return (
+      this.code === "FREE_PHOTOS_USED" ||
+      this.code === "FREE_VERSIONS_USED" ||
+      this.code === "PREMIUM_VERSIONS" ||
+      this.code === "PREMIUM_TOOLS"
+    );
   }
   /** Which allowance ran out, so the paywall says the right thing. */
-  get upgradeReason(): "photos" | "versions" {
+  get upgradeReason(): "photos" | "versions" | "tools" {
+    if (this.code === "PREMIUM_TOOLS") return "tools";
     return this.code === "FREE_VERSIONS_USED" || this.code === "PREMIUM_VERSIONS" ? "versions" : "photos";
   }
 }
@@ -151,6 +157,32 @@ export function create_api({ baseUrl, id_token, fetch_impl = fetch, timeoutMs = 
     ): Promise<void> {
       await request("/api/recipe-rating", { method: "POST", body: input, expected_uid });
     },
+    /** Nutrition for one serving of the recipe on screen, estimated from its ingredients. Premium only. */
+    async nutrition(recipe: Recipe): Promise<Nutrition> {
+      const body = { title: recipe.title, servings: recipe.servings || 1, ingredients: recipe.ingredients };
+      const json = (await request("/api/nutrition", { method: "POST", body })) as { nutrition?: unknown };
+      return parse_nutrition(json?.nutrition);
+    },
+    /** "What can I make?": ingredients in a fridge or pantry photo and dishes that use them. Premium only. */
+    async pantry(imageDataUrl: string): Promise<PantryIdeas> {
+      return parse_pantry(await request("/api/pantry", { method: "POST", body: { image: imageDataUrl } }));
+    },
+    /** This account's Saved list as kept on the server (Premium), with its version and removed recipes. */
+    async saved_sync_get(expected_uid: string): Promise<SyncedSaved> {
+      const json = (await request("/api/saved-sync", { method: "GET", expected_uid })) as Record<string, unknown> | null;
+      if (!json || !Number.isSafeInteger(json.version) || !Array.isArray(json.items) || !Array.isArray(json.removed))
+        throw new ApiError("Couldn't read your synced recipes. Please try again.", 0);
+      return { version: json.version as number, items: json.items, removed: json.removed };
+    },
+    /** Replaces the account's copy if it is still at base_version; a 409 (SYNC_CONFLICT) means merge again. */
+    async saved_sync_put(
+      input: { base_version: number; items: SavedRecipe[]; removed: { key: string; at: string }[] },
+      expected_uid: string,
+    ): Promise<number> {
+      const json = (await request("/api/saved-sync", { method: "POST", body: input, expected_uid })) as { version?: unknown };
+      if (!Number.isSafeInteger(json?.version)) throw new ApiError("Couldn't sync your recipes. Please try again.", 0);
+      return json!.version as number;
+    },
     /** Deletes everything the recipe server keeps for this account. Needs a sign-in from the last few minutes. */
     async delete_account(expected_uid: string): Promise<void> {
       await request("/api/account/delete", { method: "POST", body: {}, expected_uid });
@@ -181,3 +213,6 @@ export function create_api({ baseUrl, id_token, fetch_impl = fetch, timeoutMs = 
 }
 
 export type Api = ReturnType<typeof create_api>;
+
+/** The account's synced Saved list as the server sends it; the app reads the items through parse_saved_list. */
+export type SyncedSaved = { version: number; items: unknown[]; removed: unknown[] };
