@@ -47,6 +47,18 @@ export function create_saved_sync({
   }
 
   return {
+    /**
+     * Read only, for an account without Premium (it ended, or this is a new phone): brings the recipes kept with the
+     * account onto this phone, as promised when Premium ends, without changing the account's copy. Returns how many
+     * recipes were added here.
+     */
+    async restore(): Promise<number> {
+      const remote = await api.saved_sync_get(uid);
+      if (!remote.version) return 0;
+      const before = (await saved.list()).length;
+      const merged = await saved.apply_sync({ items: parse_saved_list(remote.items), removed: parse_removed(remote.removed) });
+      return Math.max(0, merged.items.length - before);
+    },
     /** Syncs now. A change made while a sync is running is sent by one more sync straight after it. */
     sync(): Promise<void> {
       if (running) {

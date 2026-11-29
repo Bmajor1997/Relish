@@ -161,3 +161,51 @@ describe("ingredient forms", () => {
     expect(skipped).toEqual([]);
   });
 });
+
+// Codex review of 074e4e4.
+describe("opening a planned recipe", () => {
+  it("starts at the servings it was planned for, from the plan copy or from Saved", async () => {
+    const set_current = vi.fn();
+    await open_candidate({ kind: "meal", recipe: bowl, servings: 6 }, [], set_current);
+    expect(set_current.mock.lastCall![0]).toMatchObject({ status: "ready", servings: 6 });
+    await open_candidate(
+      { kind: "meal", recipe: bowl, saved_id: "s1", servings: 6 },
+      [{ id: "s1", saved_at: "2026-11-29T00:00:00.000Z", kind: "meal", recipe: bowl, photo_uri: null }],
+      set_current,
+    );
+    expect(set_current.mock.lastCall![0]).toMatchObject({ status: "ready", servings: 6 });
+    await open_candidate({ kind: "meal", recipe: bowl }, [], set_current);
+    expect(set_current.mock.lastCall![0].servings).toBeUndefined();
+  });
+});
+
+describe("after Premium ends", () => {
+  it("brings the account's synced recipes onto this phone, read only", async () => {
+    const { create_saved_recipes } = await import("../src/saved/savedRecipes");
+    const { create_saved_sync } = await import("../src/saved/savedSync");
+    const saved = create_saved_recipes(memory(), "alice");
+    await saved.save("meal", { ...bowl, title: "Here already" });
+    const kept = [0, 1].map((i) => ({
+      id: `k${i}`,
+      saved_at: `2026-11-2${i}T00:00:00.000Z`,
+      kind: "meal",
+      recipe: { ...bowl, title: `Kept ${i}` },
+      photo_uri: null,
+    }));
+    const put = vi.fn();
+    const sync = create_saved_sync({
+      api: { saved_sync_get: async () => ({ version: 7, items: kept, removed: [] }), saved_sync_put: put },
+      saved,
+      uid: "alice",
+    });
+    expect(await sync.restore()).toBe(2);
+    expect((await saved.list()).map((s) => s.recipe.title).sort()).toEqual(["Here already", "Kept 0", "Kept 1"]);
+    expect(put).not.toHaveBeenCalled();
+    const empty = create_saved_sync({
+      api: { saved_sync_get: async () => ({ version: 0, items: [], removed: [] }), saved_sync_put: put },
+      saved,
+      uid: "alice",
+    });
+    expect(await empty.restore()).toBe(0);
+  });
+});

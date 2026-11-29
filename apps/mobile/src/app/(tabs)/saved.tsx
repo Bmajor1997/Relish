@@ -44,7 +44,26 @@ export default function SavedScreen() {
 
   const reload = useCallback(() => saved.list().then(set_items, () => set_items([])), [saved]);
   // Premium keeps Saved with the account: a sync each time Saved opens brings in what another phone saved.
+  // Without Premium, the recipes kept with the account still come back to this phone (read only, once a visit to
+  // the app and account), so nothing saved is lost when Premium ends or on a new phone.
+  const restored = useRef<object | null>(null);
+  const restore = useCallback(async () => {
+    if (premium !== false || !saved_sync || restored.current === saved_sync) return;
+    restored.current = saved_sync;
+    try {
+      const added = await saved_sync.restore();
+      if (added) {
+        await reload();
+        set_sync_note(
+          `${added} ${added === 1 ? "recipe" : "recipes"} saved with your account ${added === 1 ? "is" : "are"} back on this phone.`,
+        );
+      }
+    } catch {
+      restored.current = null;
+    }
+  }, [premium, saved_sync, reload]);
   const sync = useCallback(async () => {
+    if (premium === false) return restore();
     if (premium !== true || !saved_sync) return;
     try {
       await saved_sync.sync();
@@ -54,7 +73,7 @@ export default function SavedScreen() {
       await reload();
       set_sync_note(error instanceof SyncLimitError ? error.message : "Couldn't sync right now. Your recipes are safe on this phone.");
     }
-  }, [premium, saved_sync, reload]);
+  }, [premium, saved_sync, reload, restore]);
   useFocusEffect(
     useCallback(() => {
       void reload().then(() => sync());

@@ -39,8 +39,10 @@ export async function open_candidate(
   set_current: (value: CurrentRecipe | null) => void,
 ): Promise<void> {
   const kept = candidate.saved_id ? saved.find((s) => s.id === candidate.saved_id) : undefined;
+  // A planned recipe opens at the servings it was planned for (the planner says "For 6" and shops for 6).
+  const planned = candidate.servings ? { servings: candidate.servings } : {};
   if (kept) {
-    set_current(await saved_as_current(kept));
+    set_current({ ...(await saved_as_current(kept)), ...planned });
   } else {
     const dish = candidate.bundled_id ? COLLECTION.find((d) => d.id === candidate.bundled_id) : undefined;
     const guesses = [{ name: dish?.name ?? candidate.recipe.title, confidence: "high" as const, image: NO_IMAGE }];
@@ -57,6 +59,7 @@ export async function open_candidate(
       ...(dish ? { bundledId: dish.id } : {}),
       // A copy of a recipe made with AI keeps its reminder to check ingredients and allergens, and Report.
       ...(candidate.ai ? { ai: true } : {}),
+      ...planned,
     });
   }
   router.push("/recipe");

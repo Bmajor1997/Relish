@@ -381,7 +381,8 @@ function RecipeView({ current }: { current: Ready }) {
   const [notice, set_notice] = useState<string | null>(
     current.diet ? `Showing the ${current.diet} version, from your diet in Settings.` : null,
   );
-  const [servings, set_servings] = useState(recipe.servings || 1);
+  // A recipe opened from the meal plan starts at the servings it was planned for.
+  const [servings, set_servings] = useState(current.servings ?? (recipe.servings || 1));
   const [shownRecipe, set_shown_recipe] = useState(recipe);
   // "Make it non-vegetarian / non-vegan": which one is showing, and the recipe it was made from, so tapping it again
   // goes straight back without asking the server.
