@@ -213,7 +213,13 @@ function EditItem({
   const styles = useThemedStyles(create_styles);
   const insets = useSafeAreaInsets();
   const [name, set_name] = useState(item.name);
-  const [amount, set_amount] = useState(item.quantity !== null ? format_quantity(item.quantity) : (item.extra[0] ?? ""));
+  const [amount, set_amount] = useState(
+    item.quantity === null
+      ? (item.extra[0] ?? "")
+      : item.high !== undefined
+        ? `${format_quantity(item.quantity)}-${format_quantity(item.high)}`
+        : format_quantity(item.quantity),
+  );
   const [unit, set_unit] = useState(item.unit);
   return (
     <Modal transparent visible animationType="slide" onRequestClose={on_close} statusBarTranslucent>

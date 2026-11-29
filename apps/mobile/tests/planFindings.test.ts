@@ -291,3 +291,40 @@ describe("a failed storage read", () => {
     expect(await create_meal_plan(storage, "alice").list()).toEqual([]);
   });
 });
+
+// Codex review of 35c8f45.
+describe("range amounts on the shopping list", () => {
+  const highball = (title: string, amount: string): Recipe => ({
+    ...bowl,
+    title,
+    ingredients: [{ amount, unit: "", item: "thin jalapeño slices" }],
+  });
+  it("adds ranges end to end, and a range and a number together, so the week isn't short", async () => {
+    const list = create_shopping_list(memory(), "alice", { new_id: ids });
+    let items = (await list.add_recipes([{ recipe: highball("Highball", "1–2") }, { recipe: highball("Highball", "1-2") }])).items;
+    expect(items.map(shopping_label)).toEqual(["2-4 thin jalapeño slices"]);
+    items = (await list.add_recipes([{ recipe: highball("Spicy margarita", "1") }])).items;
+    expect(items.map(shopping_label)).toEqual(["3-5 thin jalapeño slices"]);
+    // Scaled to servings like any amount: a 2-serving recipe planned for 4.
+    const fresh = create_shopping_list(memory(), "alice", { new_id: ids });
+    expect((await fresh.add_recipes([{ recipe: highball("Highball", "1-2"), servings: 4 }])).items.map(shopping_label)).toEqual([
+      "2-4 thin jalapeño slices",
+    ]);
+  });
+
+  it("keeps a range when edited, and words like 'a pinch' are listed once", async () => {
+    const list = create_shopping_list(memory(), "alice", { new_id: ids });
+    const [item] = (
+      await list.add_recipes([
+        { recipe: { ...bowl, ingredients: [{ amount: "a pinch", unit: "", item: "salt" }] } },
+        { recipe: { ...bowl, title: "Other", ingredients: [{ amount: "a pinch", unit: "", item: "salt" }] } },
+      ])
+    ).items;
+    expect(shopping_label(item)).toBe("salt (a pinch)");
+    const [edited] = await list.update(item.id, { name: "limes", amount: "2-3", unit: "" });
+    expect(shopping_label(edited)).toBe("2-3 limes");
+    const [single] = await list.update(item.id, { name: "limes", amount: "4", unit: "" });
+    expect(single.high).toBeUndefined();
+    expect(shopping_label(single)).toBe("4 limes");
+  });
+});

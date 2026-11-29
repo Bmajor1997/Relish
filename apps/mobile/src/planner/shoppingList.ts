@@ -10,8 +10,10 @@ export type ShoppingItem = {
   /** The ingredient, without how it is prepared ("onion", from "onion, finely diced"). */
   name: string;
   unit: string;
-  /** The total when every amount is a number; null when some aren't ("a pinch"). */
+  /** The total when every amount is a number; null when some aren't ("a pinch"). For a range, its low end. */
   quantity: number | null;
+  /** The high end when the total is a range ("2-4"): ranges are added end to end, so none is understated. */
+  high?: number;
   /** Amounts that aren't numbers, as written. */
   extra: string[];
   checked: boolean;
@@ -65,10 +67,28 @@ export const shopping_name = (item: string): string =>
     .trim();
 const key_of = (name: string, unit: string) => `${name}|${unit}`;
 
-/** One line as the list shows it: "1 1/2 cups rice", "2 limes", "salt (a pinch)". */
+/** An amount as a low and high end: "2" is 2 to 2, "1-2" or "1–2" is 1 to 2; null when it isn't a number. */
+export function parse_amount(text: string): { low: number; high: number } | null {
+  const t = text.trim();
+  const range = /^(.+?)\s*[-–]\s*(.+)$/.exec(t);
+  if (range) {
+    const [low, high] = [parse_quantity(range[1]), parse_quantity(range[2])];
+    if (low !== null && high !== null && high >= low) return { low, high };
+  }
+  const n = parse_quantity(t);
+  return n === null ? null : { low: n, high: n };
+}
+
+/** One line as the list shows it: "1 1/2 cups rice", "2-4 jalapeño slices", "salt (a pinch)". */
 export function shopping_label(item: ShoppingItem): string {
-  const amount = item.quantity === null ? "" : format_quantity(item.quantity);
-  const unit = item.unit && item.quantity !== null && item.quantity > 1 && PLURAL.has(item.unit) ? `${item.unit}s` : item.unit;
+  const top = item.high ?? item.quantity;
+  const amount =
+    item.quantity === null
+      ? ""
+      : item.high !== undefined
+        ? `${format_quantity(item.quantity)}-${format_quantity(item.high)}`
+        : format_quantity(item.quantity);
+  const unit = item.unit && top !== null && top > 1 && PLURAL.has(item.unit) ? `${item.unit}s` : item.unit;
   const main = [amount, unit, item.name].filter(Boolean).join(" ");
   return item.extra.length ? `${main} (${item.extra.join(" + ")})` : main;
 }
@@ -103,15 +123,32 @@ function add_ingredient(items: ShoppingItem[], { amount, unit, item }: Ingredien
   if (!name) return;
   const u = shopping_unit(unit);
   const scaled = scale_amount(amount, factor).trim();
-  const n = scaled ? parse_quantity(scaled) : null;
+  const n = scaled ? parse_amount(scaled) : null;
   const existing = items.find((i) => !i.checked && key_of(i.name, i.unit) === key_of(name, u));
   if (existing) {
-    if (n !== null) existing.quantity = (existing.quantity ?? 0) + n;
+    if (n !== null) set_amount(existing, (existing.quantity ?? 0) + n.low, (existing.high ?? existing.quantity ?? 0) + n.high);
     else if (scaled && !existing.extra.includes(scaled)) existing.extra.push(scaled);
     if (!existing.from.includes(title)) existing.from.push(title);
     return;
   }
-  items.push({ id: new_id(), name, unit: u, quantity: n, extra: n === null && scaled ? [scaled] : [], checked: false, from: [title] });
+  const added: ShoppingItem = {
+    id: new_id(),
+    name,
+    unit: u,
+    quantity: null,
+    extra: n === null && scaled ? [scaled] : [],
+    checked: false,
+    from: [title],
+  };
+  if (n) set_amount(added, n.low, n.high);
+  items.push(added);
+}
+
+/** Sets an item's total: a single number, or a range when the ends differ. */
+function set_amount(item: ShoppingItem, low: number, high: number) {
+  item.quantity = low;
+  if (high > low) item.high = high;
+  else delete item.high;
 }
 
 /** The list as plain text, for sharing or sending to someone doing the shopping. */
@@ -127,6 +164,7 @@ function parse_items(v: unknown): ShoppingItem[] {
     const i = x as Record<string, unknown>;
     if (typeof i.id !== "string" || typeof i.name !== "string" || !i.name || typeof i.unit !== "string") return [];
     const quantity = typeof i.quantity === "number" && Number.isFinite(i.quantity) && i.quantity >= 0 ? i.quantity : null;
+    const high = quantity !== null && typeof i.high === "number" && Number.isFinite(i.high) && i.high > quantity ? i.high : undefined;
     const strings = (s: unknown) => (Array.isArray(s) ? s.filter((t): t is string => typeof t === "string").slice(0, 20) : []);
     return [
       {
@@ -134,6 +172,7 @@ function parse_items(v: unknown): ShoppingItem[] {
         name: i.name.slice(0, 200),
         unit: i.unit.slice(0, 40),
         quantity,
+        ...(high !== undefined ? { high } : {}),
         extra: strings(i.extra),
         checked: i.checked === true,
         from: strings(i.from),
@@ -201,12 +240,20 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
         const name = input.name.replace(/\s+/g, " ").trim().slice(0, 120);
         if (!name) throw new Error("Type an item.");
         const amount = input.amount.trim().slice(0, 40);
-        const quantity = amount ? parse_quantity(amount) : null;
-        return items.map((i) =>
-          i.id === id
-            ? { ...i, name, unit: shopping_unit(input.unit).slice(0, 40), quantity, extra: quantity === null && amount ? [amount] : [] }
-            : i,
-        );
+        const parsed = amount ? parse_amount(amount) : null;
+        return items.map((i) => {
+          if (i.id !== id) return i;
+          const { high: _old, ...rest } = i;
+          const edited: ShoppingItem = {
+            ...rest,
+            name,
+            unit: shopping_unit(input.unit).slice(0, 40),
+            quantity: null,
+            extra: !parsed && amount ? [amount] : [],
+          };
+          if (parsed) set_amount(edited, parsed.low, parsed.high);
+          return edited;
+        });
       }),
     toggle: (id: string) => change((items) => items.map((i) => (i.id === id ? { ...i, checked: !i.checked } : i))),
     remove: (id: string) => change((items) => items.filter((i) => i.id !== id)),
