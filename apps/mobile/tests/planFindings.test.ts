@@ -209,3 +209,31 @@ describe("after Premium ends", () => {
     expect(await empty.restore()).toBe(0);
   });
 });
+
+// Codex review of c14d9eb.
+describe("a full shopping list", () => {
+  it("refuses a recipe that doesn't fit instead of adding part of it, counting ticked items", async () => {
+    const { MAX_ITEMS, ShoppingListFullError } = await import("../src/planner/shoppingList");
+    const list = create_shopping_list(memory(), "alice", { new_id: ids });
+    for (let i = 0; i < MAX_ITEMS - 1; i += 1) await list.add_item(`item ${i}`);
+    const ticked = (await list.list())[0];
+    await list.toggle(ticked.id);
+    const two = {
+      ...bowl,
+      ingredients: [
+        { amount: "1", unit: "cup", item: "rice" },
+        { amount: "1", unit: "can", item: "beans" },
+      ],
+    };
+    await expect(list.add_recipes([{ recipe: two }])).rejects.toBeInstanceOf(ShoppingListFullError);
+    await expect(list.add_ingredients(two.ingredients, "Rice and beans")).rejects.toBeInstanceOf(ShoppingListFullError);
+    const after = await list.list();
+    expect(after).toHaveLength(MAX_ITEMS - 1);
+    expect(after.some((i) => i.name === "rice")).toBe(false);
+    // One that fits still goes on, and so does one already on the list (added together, no new row).
+    expect((await list.add_recipes([{ recipe: bowl }])).items).toHaveLength(MAX_ITEMS);
+    expect((await list.add_recipes([{ recipe: bowl }])).items).toHaveLength(MAX_ITEMS);
+    await expect(list.add_item("one more")).rejects.toBeInstanceOf(ShoppingListFullError);
+    expect(await list.clear_checked()).toHaveLength(MAX_ITEMS - 1);
+  });
+});

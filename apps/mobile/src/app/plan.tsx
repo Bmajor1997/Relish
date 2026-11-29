@@ -13,6 +13,7 @@ import { pantry_keys } from "../planner/pantryInventory";
 import type { Candidate } from "../planner/pantryMatch";
 import { PlanSheet } from "../planner/PlanSheet";
 import { RecipePicker } from "../planner/RecipePicker";
+import { ShoppingListFullError } from "../planner/shoppingList";
 import type { SavedRecipe } from "../recipes/types";
 import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
@@ -99,8 +100,8 @@ function Planner() {
         ? `Added this week's ingredients. Left out what your pantry has: ${skipped.join(", ")}.`
         : "Added this week's ingredients.";
       router.push({ pathname: "/shopping", params: { note: message } });
-    } catch {
-      set_problem("Couldn't make the shopping list. Please try again.");
+    } catch (error) {
+      set_problem(error instanceof ShoppingListFullError ? error.message : "Couldn't make the shopping list. Please try again.");
     } finally {
       set_busy(false);
     }

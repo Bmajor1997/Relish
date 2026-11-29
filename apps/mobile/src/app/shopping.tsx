@@ -11,7 +11,7 @@ import { match_ingredient } from "../planner/ingredientNames";
 import { pantry_keys } from "../planner/pantryInventory";
 import type { Candidate } from "../planner/pantryMatch";
 import { RecipePicker } from "../planner/RecipePicker";
-import { shopping_label, shopping_list_text, type ShoppingItem } from "../planner/shoppingList";
+import { shopping_label, shopping_list_text, ShoppingListFullError, type ShoppingItem } from "../planner/shoppingList";
 import { format_quantity } from "../recipes/scale";
 import type { SavedRecipe } from "../recipes/types";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
@@ -84,8 +84,8 @@ function Shopping() {
           ? `Added ${c.recipe.title}. Left out what your pantry has: ${result.skipped.join(", ")}.`
           : `Added ${c.recipe.title}.`,
       );
-    } catch {
-      set_problem("Couldn't add that recipe. Please try again.");
+    } catch (error) {
+      set_problem(error instanceof ShoppingListFullError ? error.message : "Couldn't add that recipe. Please try again.");
     }
   }
   async function share() {

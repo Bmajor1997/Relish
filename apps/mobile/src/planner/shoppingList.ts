@@ -19,7 +19,14 @@ export type ShoppingItem = {
   from: string[];
 };
 
-const MAX_ITEMS = 300;
+export const MAX_ITEMS = 300;
+
+/** A change would take the list past MAX_ITEMS (ticked items count too). Nothing is added, so nothing is half-added. */
+export class ShoppingListFullError extends Error {
+  constructor() {
+    super(`Your shopping list is full (${MAX_ITEMS} items, counting ticked ones). Clear ticked items to make room.`);
+  }
+}
 const UNITS: Record<string, string> = {
   tablespoon: "tbsp",
   tablespoons: "tbsp",
@@ -88,7 +95,7 @@ export function add_recipe_to_list(
     }
     add_ingredient(next, ingredient, factor, recipe.title, new_id);
   }
-  return next.slice(0, MAX_ITEMS);
+  return next;
 }
 
 function add_ingredient(items: ShoppingItem[], { amount, unit, item }: Ingredient, factor: number, title: string, new_id: () => string) {
@@ -155,7 +162,10 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
   }
   const change = (fn: (items: ShoppingItem[]) => ShoppingItem[]) =>
     one_at_a_time(async () => {
-      const next = fn(await read());
+      const items = await read();
+      const next = fn(items);
+      // Checked before saving: a recipe that doesn't fit adds nothing, rather than some of its ingredients.
+      if (next.length > MAX_ITEMS && next.length > items.length) throw new ShoppingListFullError();
       await storage.setItem(name, JSON.stringify(next));
       return next;
     });
@@ -180,7 +190,7 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
       change((items) => {
         const t = text.replace(/\s+/g, " ").trim().slice(0, 120);
         if (!t || items.some((i) => !i.checked && i.name.toLowerCase() === t.toLowerCase() && !i.unit && i.quantity === null)) return items;
-        return [...items, { id: new_id(), name: t, unit: "", quantity: null, extra: [], checked: false, from: [] }].slice(0, MAX_ITEMS);
+        return [...items, { id: new_id(), name: t, unit: "", quantity: null, extra: [], checked: false, from: [] }];
       }),
     /** Changes an item's name, amount and unit. An amount that isn't a number ("a handful") is kept as written. */
     update: (id: string, input: { name: string; amount: string; unit: string }) =>
