@@ -1,0 +1,95 @@
+// The Kitchen tab: Saved, Plan, List and Pantry as sections; Plan, List and Pantry behind the Premium gate with a lock
+// for a free account; and a shortcut (Home's row) opening a section, also when the tab is already open.
+import { createRequire } from "node:module";
+import { createElement, type ReactElement, type ReactNode } from "react";
+import { beforeEach, expect, it, vi } from "vitest";
+
+type Instance = { props: Record<string, unknown>; findAllByProps: (p: Record<string, unknown>) => Instance[] };
+type Rendered = { root: Instance; toJSON: () => unknown; update: (n: ReactElement) => void; unmount: () => void };
+const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
+  act: (fn: () => void | Promise<void>) => Promise<void>;
+  create: (node: ReactElement) => Rendered;
+};
+Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+
+const mocks = vi.hoisted(() => ({ params: {} as Record<string, string>, premium: true as boolean | undefined, navigate: vi.fn() }));
+vi.mock("expo-router", () => ({ useLocalSearchParams: () => mocks.params, router: { navigate: mocks.navigate } }));
+vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
+vi.mock("react-native", () => ({
+  View: "View",
+  Text: "Text",
+  Pressable: "Pressable",
+  StyleSheet: { create: (v: unknown) => v },
+}));
+vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
+vi.mock("../src/ui/theme", () => ({ useTheme: () => ({ colors: {}, type: {} }), useThemedStyles: (f: (c: object) => unknown) => f({}) }));
+vi.mock("../src/paywall/usePremium", () => ({ usePremium: () => ({ premium: mocks.premium }) }));
+vi.mock("../src/paywall/PremiumGate", () => ({
+  PremiumGate: ({ reason, children }: { reason: string; children: ReactNode }) => createElement("Gate", { reason }, children),
+}));
+vi.mock("../src/saved/SavedView", () => ({ SavedView: () => createElement("Text", null, "SAVED VIEW") }));
+vi.mock("../src/planner/PlanView", () => ({ PlanView: () => createElement("Text", null, "PLAN VIEW") }));
+vi.mock("../src/planner/ShoppingView", () => ({ ShoppingView: () => createElement("Text", null, "LIST VIEW") }));
+vi.mock("../src/planner/PantryView", () => ({ PantryView: () => createElement("Text", null, "PANTRY VIEW") }));
+const { default: KitchenScreen } = await import("../src/app/(tabs)/saved");
+const { open_kitchen } = await import("../src/planner/kitchen");
+
+let tree: Rendered;
+const shown = () => JSON.stringify(tree.toJSON());
+const tab = (label: string) =>
+  tree.root.findAllByProps({ accessibilityRole: "tab" }).find((t) => String(t.props.accessibilityLabel).startsWith(label))!;
+beforeEach(() => {
+  mocks.params = {};
+  mocks.premium = true;
+});
+
+it("opens on Saved and switches sections, with Plan, List and Pantry behind the Premium gate", async () => {
+  await act(async () => {
+    tree = create(createElement(KitchenScreen));
+  });
+  expect(shown()).toContain("Kitchen");
+  expect(shown()).toContain("SAVED VIEW");
+  await act(async () => (tab("Plan").props.onPress as () => void)());
+  expect(shown()).toContain("PLAN VIEW");
+  expect(tree.root.findAllByProps({ reason: "planner" }).length).toBeGreaterThan(0);
+  await act(async () => (tab("Pantry").props.onPress as () => void)());
+  expect(shown()).toContain("PANTRY VIEW");
+  expect(tree.root.findAllByProps({ reason: "pantry" }).length).toBeGreaterThan(0);
+  await act(async () => (tab("Saved").props.onPress as () => void)());
+  expect(shown()).toContain("SAVED VIEW");
+  expect(shown()).not.toContain("PANTRY VIEW");
+});
+
+it("marks the Premium sections for a free account, never Saved", async () => {
+  mocks.premium = false;
+  await act(async () => {
+    tree = create(createElement(KitchenScreen));
+  });
+  expect(tab("Plan").props.accessibilityLabel).toBe("Plan, part of Premium");
+  expect(tab("List").props.accessibilityLabel).toBe("List, part of Premium");
+  expect(tab("Pantry").props.accessibilityLabel).toBe("Pantry, part of Premium");
+  expect(tab("Saved").props.accessibilityLabel).toBe("Saved");
+});
+
+it("opens the section a shortcut asks for, also when the tab is already open", async () => {
+  mocks.params = { section: "list", at: "1" };
+  await act(async () => {
+    tree = create(createElement(KitchenScreen));
+  });
+  expect(shown()).toContain("LIST VIEW");
+  await act(async () => (tab("Saved").props.onPress as () => void)());
+  mocks.params = { section: "list", at: "2" };
+  await act(async () => tree.update(createElement(KitchenScreen)));
+  expect(shown()).toContain("LIST VIEW");
+  mocks.params = { section: "nonsense", at: "3" };
+  await act(async () => tree.update(createElement(KitchenScreen)));
+  expect(shown()).toContain("LIST VIEW");
+});
+
+it("open_kitchen goes to the Kitchen tab's section, a new request each time", () => {
+  open_kitchen("pantry");
+  open_kitchen("pantry");
+  const [first, second] = mocks.navigate.mock.calls.map((c) => c[0]);
+  expect(first).toMatchObject({ pathname: "/saved", params: { section: "pantry" } });
+  expect(second.params.section).toBe("pantry");
+});

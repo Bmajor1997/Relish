@@ -12,6 +12,7 @@ import { first_working, generated_as_current, saved_photo_of, type ViewedItem, v
 import { useOpenWallDish } from "../../recipes/useOpenWallDish";
 import { useOnboarding } from "../../onboarding/OnboardingProvider";
 import { usePremium } from "../../paywall/usePremium";
+import { type KitchenSection, open_kitchen } from "../../planner/kitchen";
 import { greeting } from "../../ui/greeting";
 import { PhotoCard } from "../../ui/PhotoCard";
 import { SavedCard } from "../../saved/SavedCard";
@@ -85,11 +86,10 @@ export default function HomeScreen() {
             <Text style={styles.badgeText}>{allowance}</Text>
           </View>
         )}
+        <KitchenShortcuts />
       </View>
 
       <PhotoWall />
-
-      <PantryCard />
 
       <TonightsPick pairing={pick} on_open={open} />
 
@@ -185,7 +185,7 @@ export default function HomeScreen() {
             <Text style={[type.heading, { marginTop: 0, marginBottom: 0 }]} accessibilityRole="header">
               Recently saved
             </Text>
-            <Pressable accessibilityRole="link" hitSlop={10} onPress={() => router.navigate("/saved")}>
+            <Pressable accessibilityRole="link" hitSlop={10} onPress={() => open_kitchen("saved")}>
               <Text style={styles.seeAll}>See all</Text>
             </Pressable>
           </View>
@@ -221,36 +221,31 @@ function SectionHeader({ title, see_all, on_see_all }: { title: string; see_all?
   );
 }
 
-/** The pantry (Premium): what the person has, and the recipes they can make from it. */
-function PantryCard() {
-  const { colors, type } = useTheme();
+/** A slim row of shortcuts to the Kitchen tab's Plan, List and Pantry (Premium: a lock shows for a free account). */
+function KitchenShortcuts() {
+  const { colors } = useTheme();
   const styles = useThemedStyles(create_styles);
-  const { premium, require_premium } = usePremium();
-  async function open() {
-    // If the plan can't be checked, the screen itself checks again before a photo is sent.
-    const allowed = await require_premium("pantry").catch(() => true);
-    if (allowed) router.push("/pantry");
-  }
+  const { premium } = usePremium();
+  const items: { section: KitchenSection; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
+    { section: "plan", label: "Plan", icon: "calendar-outline" },
+    { section: "list", label: "List", icon: "cart-outline" },
+    { section: "pantry", label: "Pantry", icon: "nutrition-outline" },
+  ];
   return (
-    <View style={[styles.pad, { marginTop: 20 }]}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Pantry: what can I make? See recipes that use what you have"
-        accessibilityHint={premium === false ? "Part of Premium" : undefined}
-        onPress={() => void open()}
-        style={({ pressed }) => [styles.pantry, pressed && { opacity: 0.8 }]}
-      >
-        <Ionicons name="nutrition-outline" size={28} color={colors.accentInk} accessible={false} />
-        <View style={{ flex: 1 }}>
-          <Text style={[type.heading, { marginTop: 0, marginBottom: 2 }]}>What can I make?</Text>
-          <Text style={type.muted}>Add what you have, or snap your fridge, and see recipes that use it.</Text>
-        </View>
-        {premium === false && (
-          <View style={styles.premiumTag}>
-            <Text style={styles.premiumTagText}>PREMIUM</Text>
-          </View>
-        )}
-      </Pressable>
+    <View style={styles.shortcuts}>
+      {items.map((item) => (
+        <Pressable
+          key={item.section}
+          accessibilityRole="button"
+          accessibilityLabel={premium === false ? `${item.label}, part of Premium` : `Open your ${item.label.toLowerCase()}`}
+          onPress={() => open_kitchen(item.section)}
+          style={({ pressed }) => [styles.shortcut, pressed && { opacity: 0.7 }]}
+        >
+          <Ionicons name={item.icon} size={18} color={colors.accentInk} accessible={false} />
+          <Text style={styles.shortcutText}>{item.label}</Text>
+          {premium === false && <Ionicons name="lock-closed" size={11} color={colors.muted} accessible={false} />}
+        </Pressable>
+      ))}
     </View>
   );
 }
@@ -298,9 +293,18 @@ const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     pad: { paddingHorizontal: 20 },
-    pantry: { flexDirection: "row", alignItems: "center", gap: 14, padding: 16, borderRadius: 18, backgroundColor: colors.surface },
-    premiumTag: { borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3, backgroundColor: colors.accent },
-    premiumTagText: { color: colors.accentText, fontSize: 11, fontWeight: "700", letterSpacing: 0.5 },
+    shortcuts: { flexDirection: "row", gap: 8, marginTop: 12 },
+    shortcut: {
+      flex: 1,
+      minHeight: 40,
+      borderRadius: 20,
+      backgroundColor: colors.surface,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 6,
+    },
+    shortcutText: { color: colors.text, fontSize: 15, fontWeight: "600" },
     badge: {
       alignSelf: "flex-start",
       marginTop: 10,

@@ -1,0 +1,234 @@
+// The Saved section of the Kitchen tab: saved recipes with search, meal/drink filters and folders (Premium), synced
+// with the account for Premium and restored read-only without it.
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { FlatList, Pressable, Share, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { useApp } from "../AppContext";
+import { useCamera } from "../camera/CameraProvider";
+import { with_ingredient_allergens } from "../recipes/allergenRisk";
+import { recipe_as_text } from "../recipes/format";
+import { filter_saved, type SavedFilter } from "../recipes/search";
+import type { SavedRecipe } from "../recipes/types";
+import { usePremium } from "../paywall/usePremium";
+import { FolderSheet } from "./FolderSheet";
+import { SavedCard } from "./SavedCard";
+import { SyncLimitError } from "./savedSync";
+import { Button, Chip, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+
+const FILTERS: { value: SavedFilter; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "meal", label: "Meals" },
+  { value: "cocktail", label: "Drinks" },
+];
+
+export function SavedView() {
+  const { colors, type } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  const { saved, saved_sync } = useApp();
+  const { open_camera } = useCamera();
+  const { premium, require_premium } = usePremium();
+  const { width } = useWindowDimensions();
+  const [items, set_items] = useState<SavedRecipe[] | null>(null);
+  const [query, set_query] = useState("");
+  const [filter, set_filter] = useState<SavedFilter>("all");
+  const [folder, set_folder] = useState<string | null>(null);
+  const [moving, set_moving] = useState<SavedRecipe | null>(null);
+  const [sync_note, set_sync_note] = useState<string | null>(null);
+  // Folders this account uses, most used first.
+  const folders = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const s of items ?? []) if (s.folder) counts.set(s.folder, (counts.get(s.folder) ?? 0) + 1);
+    return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name]) => name);
+  }, [items]);
+
+  const reload = useCallback(() => saved.list().then(set_items, () => set_items([])), [saved]);
+  // Premium keeps Saved with the account: a sync each time Saved opens brings in what another phone saved.
+  // Without Premium, the recipes kept with the account still come back to this phone (read only, once a visit to
+  // the app and account), so nothing saved is lost when Premium ends or on a new phone.
+  const restored = useRef<object | null>(null);
+  const restore = useCallback(async () => {
+    if (premium !== false || !saved_sync || restored.current === saved_sync) return;
+    restored.current = saved_sync;
+    try {
+      const added = await saved_sync.restore();
+      if (added) {
+        await reload();
+        set_sync_note(
+          `${added} ${added === 1 ? "recipe" : "recipes"} saved with your account ${added === 1 ? "is" : "are"} back on this phone.`,
+        );
+      }
+    } catch {
+      restored.current = null;
+    }
+  }, [premium, saved_sync, reload]);
+  const sync = useCallback(async () => {
+    if (premium === false) return restore();
+    if (premium !== true || !saved_sync) return;
+    try {
+      await saved_sync.sync();
+      set_sync_note("Synced with your account.");
+      await reload();
+    } catch (error) {
+      await reload();
+      set_sync_note(error instanceof SyncLimitError ? error.message : "Couldn't sync right now. Your recipes are safe on this phone.");
+    }
+  }, [premium, saved_sync, reload, restore]);
+  useFocusEffect(
+    useCallback(() => {
+      void reload().then(() => sync());
+    }, [reload, sync]),
+  );
+
+  async function start_move(item: SavedRecipe) {
+    try {
+      if (await require_premium("folders")) set_moving(item);
+    } catch {
+      set_sync_note("Couldn't check your plan. Please try again.");
+    }
+  }
+  async function move(item: SavedRecipe, to: string | null) {
+    set_moving(null);
+    await saved.set_folder(item.id, to).catch(() => {});
+    await reload();
+    void sync();
+  }
+
+  // Shares the text of every saved recipe (no photos), for example to keep a copy in notes or send to a friend.
+  const sharing = useRef(false);
+  async function share_all() {
+    if (!items?.length || sharing.current) return;
+    sharing.current = true;
+    try {
+      await Share.share({
+        title: "My Relish recipes",
+        message: items.map((item) => recipe_as_text(item.ai ? with_ingredient_allergens(item.recipe) : item.recipe)).join("\n\n—\n\n"),
+      });
+    } catch {
+      // Closing the share sheet isn't a problem worth a message.
+    } finally {
+      sharing.current = false;
+    }
+  }
+
+  const shown_folder = folder !== null && folders.includes(folder) ? folder : null;
+  const shown = useMemo(() => filter_saved(items ?? [], query, filter, shown_folder), [items, query, filter, shown_folder]);
+  const cardWidth = (width - 20 * 2 - 12) / 2;
+
+  const header = (
+    <View>
+      {!!items?.length && (
+        <View style={styles.titleRow}>
+          <Text style={type.muted}>{`${items.length} saved ${items.length === 1 ? "recipe" : "recipes"}`}</Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Share all saved recipes"
+            accessibilityHint="Shares the recipe text, without photos"
+            hitSlop={8}
+            onPress={() => void share_all()}
+            style={styles.shareButton}
+          >
+            <Ionicons name="share-outline" size={22} color={colors.accentInk} />
+          </Pressable>
+        </View>
+      )}
+      {!!sync_note && <Text style={[type.muted, { marginTop: 8 }]}>{sync_note}</Text>}
+      {!!items?.length && (
+        <>
+          <View style={styles.search}>
+            <Ionicons name="search" size={20} color={colors.muted} />
+            <TextInput
+              value={query}
+              onChangeText={set_query}
+              placeholder="Search your recipes"
+              placeholderTextColor={colors.muted}
+              style={styles.searchInput}
+              accessibilityLabel="Search your recipes"
+              returnKeyType="search"
+              autoCorrect={false}
+            />
+          </View>
+          <View style={styles.filters} accessibilityRole="tablist">
+            {FILTERS.map((f) => (
+              <Chip key={f.value} label={f.label} selected={filter === f.value} onPress={() => set_filter(f.value)} />
+            ))}
+          </View>
+          {folders.length > 0 && (
+            <View style={styles.filters} accessibilityLabel="Folders">
+              <Chip label="All folders" selected={shown_folder === null} onPress={() => set_folder(null)} />
+              {folders.map((f) => (
+                <Chip key={f} label={f} selected={shown_folder === f} onPress={() => set_folder(f)} />
+              ))}
+            </View>
+          )}
+          {premium === true && !folders.length && <Text style={type.muted}>Hold a recipe to put it in a folder.</Text>}
+        </>
+      )}
+    </View>
+  );
+
+  if (items && !items.length) {
+    return (
+      <View style={[styles.screen, { paddingHorizontal: 20 }]}>
+        {header}
+        <Text style={type.heading}>Start your collection</Text>
+        <Text style={type.muted}>Snap a meal or a cocktail, then tap Save on the recipe. It will show up here with its photo.</Text>
+        <Button label="Open camera" onPress={open_camera} />
+      </View>
+    );
+  }
+
+  return (
+    <>
+      <FlatList
+        style={styles.screen}
+        data={shown}
+        keyExtractor={(item) => item.id}
+        numColumns={2}
+        ListHeaderComponent={header}
+        ListEmptyComponent={items ? <Text style={[type.muted, { marginTop: 12 }]}>No saved recipes match that search.</Text> : undefined}
+        columnWrapperStyle={{ gap: 12 }}
+        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32, gap: 12 }}
+        keyboardShouldPersistTaps="handled"
+        renderItem={({ item }) => (
+          <SavedCard item={item} width={cardWidth} height={cardWidth * 1.25} on_long_press={() => void start_move(item)} />
+        )}
+      />
+      {moving && (
+        <FolderSheet
+          title={moving.recipe.title}
+          current={moving.folder ?? null}
+          folders={folders}
+          on_choose={(to) => void move(moving, to)}
+          on_close={() => set_moving(null)}
+        />
+      )}
+    </>
+  );
+}
+
+const create_styles = (colors: Palette) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: colors.background },
+    titleRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 4 },
+    shareButton: {
+      width: 44,
+      height: 44,
+      borderRadius: 22,
+      backgroundColor: colors.surface,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    search: {
+      marginTop: 16,
+      minHeight: 50,
+      borderRadius: 14,
+      backgroundColor: colors.surface,
+      flexDirection: "row",
+      alignItems: "center",
+      paddingHorizontal: 14,
+      gap: 10,
+    },
+    searchInput: { flex: 1, color: colors.text, fontSize: 16, paddingVertical: 10 },
+    filters: { flexDirection: "row", flexWrap: "wrap", marginTop: 14, marginBottom: 4 },
+  });

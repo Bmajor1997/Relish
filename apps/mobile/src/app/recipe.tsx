@@ -37,7 +37,7 @@ import { ReportRecipe } from "../recipes/ReportRecipe";
 import { curated_version } from "../recipes/curatedVersions";
 import { record_viewed } from "../recipes/recentItems";
 import { ADDITION_HINTS, type Addition, additions_for, is_premium_diet } from "../recipes/premiumVersions";
-import { RecipePlanActions } from "../planner/RecipePlanActions";
+import { useRecipePlanActions } from "../planner/RecipePlanActions";
 import { NutritionPanel } from "../recipes/NutritionPanel";
 import { RateRecipe } from "../recipes/RateRecipe";
 import { DIETS, type Diet, type Guess, type Kind, NO_IMAGE, type Recipe } from "../recipes/types";
@@ -687,8 +687,19 @@ function RecipeView({ current }: { current: Ready }) {
     : DIETS.filter((d) => profile.options.includes(d) || profile.status[d]?.status === "review" || d === diet);
 
   const fixed_yield = recipe.ingredients.length === 0;
+  // "Add to plan" and "Add to list" sit beside Save, always in reach; on a narrow phone Save shows only its icon.
+  const plan_actions = useRecipePlanActions({
+    kind,
+    recipe,
+    servings,
+    saved_id: current.savedId,
+    bundled_id: current.bundledId,
+    ai: current.ai,
+  });
+  const compact_save = width < 400 && plan_actions.buttons !== null;
   const footer = (
     <View style={[styles.bottomBar, { paddingBottom: insets.bottom + 12 }]}>
+      {plan_actions.panel}
       {save_problem && <Notice tone="error">{save_problem}</Notice>}
       <View style={styles.bottomRow}>
         <View style={styles.stepper}>
@@ -703,21 +714,31 @@ function RecipeView({ current }: { current: Ready }) {
             <RoundButton icon="add" label="More servings" small onPress={() => set_servings(Math.min(50, servings + 1))} />
           )}
         </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={current.savedId ? "Saved. Tap to remove from Saved" : "Save recipe"}
-          accessibilityState={{ disabled: preferences.busy || busy }}
-          disabled={preferences.busy || busy}
-          onPress={toggle_save}
-          style={({ pressed }) => [styles.save, current.savedId && styles.saved, pressed && { opacity: 0.8 }]}
-        >
-          <Ionicons
-            name={current.savedId ? "bookmark" : "bookmark-outline"}
-            size={20}
-            color={current.savedId ? colors.text : colors.accentText}
-          />
-          <Text style={[styles.saveText, current.savedId && { color: colors.text }]}>{current.savedId ? "Saved" : "Save"}</Text>
-        </Pressable>
+        <View style={styles.actionsRow}>
+          {plan_actions.buttons}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={current.savedId ? "Saved. Tap to remove from Saved" : "Save recipe"}
+            accessibilityState={{ disabled: preferences.busy || busy }}
+            disabled={preferences.busy || busy}
+            onPress={toggle_save}
+            style={({ pressed }) => [
+              styles.save,
+              compact_save && styles.saveCompact,
+              current.savedId && styles.saved,
+              pressed && { opacity: 0.8 },
+            ]}
+          >
+            <Ionicons
+              name={current.savedId ? "bookmark" : "bookmark-outline"}
+              size={20}
+              color={current.savedId ? colors.text : colors.accentText}
+            />
+            {!compact_save && (
+              <Text style={[styles.saveText, current.savedId && { color: colors.text }]}>{current.savedId ? "Saved" : "Save"}</Text>
+            )}
+          </Pressable>
+        </View>
       </View>
     </View>
   );
@@ -947,14 +968,6 @@ function RecipeView({ current }: { current: Ready }) {
 
           <View style={styles.shareRow}>
             <Button label="Share recipe" variant="secondary" onPress={share_recipe} />
-            <RecipePlanActions
-              kind={kind}
-              recipe={recipe}
-              servings={servings}
-              saved_id={current.savedId}
-              bundled_id={current.bundledId}
-              ai={current.ai}
-            />
           </View>
 
           {current.ai && (
@@ -1243,6 +1256,8 @@ const create_styles = (colors: Palette) =>
       minHeight: 48,
       paddingHorizontal: 20,
     },
+    saveCompact: { paddingHorizontal: 14 },
+    actionsRow: { flexDirection: "row", alignItems: "center", gap: 8 },
     saved: { backgroundColor: colors.raised },
     saveText: { color: colors.accentText, fontSize: 16, fontWeight: "700" },
   });

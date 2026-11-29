@@ -62,7 +62,10 @@ export default function TabsLayout() {
         <Tabs.Screen name="camera" options={{ title: "Camera", tabBarButton: () => <SnapTabButton /> }} />
         <Tabs.Screen
           name="saved"
-          options={{ title: "Saved", tabBarIcon: ({ color }) => <Ionicons name="bookmark-outline" size={26} color={color as string} /> }}
+          options={{
+            title: "Kitchen",
+            tabBarIcon: ({ color }) => <Ionicons name="restaurant-outline" size={26} color={color as string} />,
+          }}
         />
         <Tabs.Screen
           name="settings"
