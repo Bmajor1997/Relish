@@ -697,21 +697,41 @@ function RecipeView({ current }: { current: Ready }) {
     ai: current.ai,
   });
   const compact_save = width < 400 && plan_actions.buttons !== null;
+  // Below 360 points (a 320-point phone) the whole row shrinks too: smaller stepper buttons and a short servings label,
+  // so Save stays fully on screen. Measured: 2 x 36 + 2 x 8 + 40 (stepper) + 2 x 40 + 6 + 8 + 48 (actions, Save) = 270,
+  // within the 288 points a 320-point screen leaves inside the bar's padding.
+  const tight = width < 360 && plan_actions.buttons !== null;
   const footer = (
     <View style={[styles.bottomBar, { paddingBottom: insets.bottom + 12 }]}>
       {plan_actions.panel}
       {save_problem && <Notice tone="error">{save_problem}</Notice>}
       <View style={styles.bottomRow}>
-        <View style={styles.stepper}>
+        <View style={[styles.stepper, tight && { gap: 8 }]}>
           {/* A version written as a sentence keeps its amounts in the method, which can't be scaled: its yield is fixed. */}
           {fixed_yield ? null : (
-            <RoundButton icon="remove" label="Fewer servings" small onPress={() => set_servings(Math.max(1, servings - 1))} />
+            <RoundButton
+              icon="remove"
+              label="Fewer servings"
+              small
+              size={tight ? 36 : undefined}
+              onPress={() => set_servings(Math.max(1, servings - 1))}
+            />
           )}
-          <Text style={styles.servings} accessibilityLiveRegion="polite">
-            Serves {servings}
+          <Text
+            style={[styles.servings, tight && styles.servingsTight]}
+            accessibilityLabel={`Serves ${servings}`}
+            accessibilityLiveRegion="polite"
+          >
+            {tight ? `×${servings}` : `Serves ${servings}`}
           </Text>
           {fixed_yield ? null : (
-            <RoundButton icon="add" label="More servings" small onPress={() => set_servings(Math.min(50, servings + 1))} />
+            <RoundButton
+              icon="add"
+              label="More servings"
+              small
+              size={tight ? 36 : undefined}
+              onPress={() => set_servings(Math.min(50, servings + 1))}
+            />
           )}
         </View>
         <View style={styles.actionsRow}>
@@ -1138,14 +1158,17 @@ function RoundButton({
   label,
   onPress,
   small,
+  size: wanted,
 }: {
   icon: keyof typeof Ionicons.glyphMap;
   label: string;
   onPress: () => void;
   small?: boolean;
+  /** A smaller button for a narrow phone's recipe bar. */
+  size?: number;
 }) {
   const styles = useThemedStyles(create_styles);
-  const size = small ? 44 : 46;
+  const size = wanted ?? (small ? 44 : 46);
   return (
     <Pressable
       accessibilityRole="button"
@@ -1247,6 +1270,7 @@ const create_styles = (colors: Palette) =>
     statusBand: { position: "absolute", top: 0, left: 0, right: 0, backgroundColor: colors.background },
     stepper: { flexDirection: "row", alignItems: "center", gap: 10 },
     servings: { color: colors.text, fontSize: 15, fontWeight: "600", minWidth: 74, textAlign: "center" },
+    servingsTight: { minWidth: 40 },
     save: {
       flexDirection: "row",
       alignItems: "center",
