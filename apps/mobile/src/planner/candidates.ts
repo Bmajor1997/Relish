@@ -45,18 +45,24 @@ export async function open_candidate(
     set_current({ ...(await saved_as_current(kept)), ...planned });
   } else {
     const dish = candidate.bundled_id ? COLLECTION.find((d) => d.id === candidate.bundled_id) : undefined;
-    const guesses = [{ name: dish?.name ?? candidate.recipe.title, confidence: "high" as const, image: NO_IMAGE }];
+    // Linked to its library dish only when it is that dish's recipe, as Saved does (savedCover.ts): a diet version or
+    // one with meat or dairy added opens as itself, so its labels and options come from its own ingredients, never
+    // the original's ("Already vegan" on a version with chicken). It still shows the dish's photo.
+    const library = dish ? bundled_recipe(dish) : null;
+    const standard = dish && library && library.title === candidate.recipe.title ? dish : null;
+    const guesses = [{ name: standard?.name ?? candidate.recipe.title, confidence: "high" as const, image: NO_IMAGE }];
     set_current({
       status: "ready",
       kind: candidate.kind,
-      recipe: candidate.recipe,
+      // The library's recipe as it is now, so a later correction (wording, an allergen) reaches a planned copy too.
+      recipe: standard && library ? library : candidate.recipe,
       guesses,
       selected: 0,
       image: NO_IMAGE,
       localPhoto: dish ? await bundled_photo_uri(dish) : null,
       savedId: null,
       picked: true,
-      ...(dish ? { bundledId: dish.id } : {}),
+      ...(standard ? { bundledId: standard.id } : {}),
       // A copy of a recipe made with AI keeps its reminder to check ingredients and allergens, and Report.
       ...(candidate.ai ? { ai: true } : {}),
       ...planned,
