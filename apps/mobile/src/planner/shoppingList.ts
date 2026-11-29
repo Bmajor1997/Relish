@@ -154,8 +154,11 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
     return run;
   };
   async function read(): Promise<ShoppingItem[]> {
+    // A failed read is passed on, so a change stops instead of saving over the stored data; only data that can't be
+    // parsed (damaged) is read as empty.
+    const raw = await storage.getItem(name);
     try {
-      return parse_items(JSON.parse((await storage.getItem(name)) ?? "[]"));
+      return parse_items(JSON.parse(raw ?? "[]"));
     } catch {
       return [];
     }

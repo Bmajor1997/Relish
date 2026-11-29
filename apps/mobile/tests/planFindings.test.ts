@@ -237,3 +237,57 @@ describe("a full shopping list", () => {
     expect(await list.clear_checked()).toHaveLength(MAX_ITEMS - 1);
   });
 });
+
+// Codex review of b0ee02c.
+describe("a failed storage read", () => {
+  const flaky = () => {
+    const data = new Map<string, string>();
+    let fail = false;
+    return {
+      data,
+      fail_reads: (on: boolean) => {
+        fail = on;
+      },
+      getItem: async (k: string) => {
+        if (fail) throw new Error("storage unavailable");
+        return data.get(k) ?? null;
+      },
+      setItem: async (k: string, v: string) => void data.set(k, v),
+      removeItem: async (k: string) => void data.delete(k),
+    };
+  };
+
+  it("stops a plan, pantry or shopping list change instead of overwriting what's stored", async () => {
+    const { create_pantry } = await import("../src/planner/pantryInventory");
+    const storage = flaky();
+    const today = new Date(2026, 10, 29);
+    const plan = create_meal_plan(storage, "alice", { now: () => today, new_id: ids });
+    const pantry = create_pantry(storage, "alice", { new_id: ids });
+    const list = create_shopping_list(storage, "alice", { new_id: ids });
+    await plan.add({ day: day_key(today), meal: "dinner" }, { kind: "meal", recipe: bowl });
+    await pantry.add({ name: "eggs" });
+    await list.add_item("milk");
+    const before = new Map(storage.data);
+
+    storage.fail_reads(true);
+    await expect(plan.remove("no-such-entry")).rejects.toThrow("storage unavailable");
+    await expect(plan.add({ day: day_key(today), meal: "lunch" }, { kind: "meal", recipe: bowl })).rejects.toThrow();
+    await expect(pantry.remove("no-such-item")).rejects.toThrow();
+    await expect(pantry.add({ name: "rice" })).rejects.toThrow();
+    await expect(list.clear_checked()).rejects.toThrow();
+    await expect(list.add_item("bread")).rejects.toThrow();
+    expect(storage.data).toEqual(before);
+
+    // Once reads work again, everything is still there, and the stores keep working.
+    storage.fail_reads(false);
+    expect((await plan.list()).map((e) => e.recipe.title)).toEqual(["Rice bowl"]);
+    expect((await pantry.list()).map((i) => i.name)).toEqual(["eggs"]);
+    expect((await list.add_item("bread")).map((i) => i.name)).toEqual(["milk", "bread"]);
+  });
+
+  it("still reads damaged data as empty rather than failing every time", async () => {
+    const storage = flaky();
+    await storage.setItem("mealsandmixers.plan.v2.alice", "{not json");
+    expect(await create_meal_plan(storage, "alice").list()).toEqual([]);
+  });
+});

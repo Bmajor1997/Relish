@@ -128,8 +128,11 @@ export function create_meal_plan(
     };
   };
   async function read(): Promise<PlannedRecipe[]> {
+    // A failed read is passed on, so a change stops instead of saving over the stored data; only data that can't be
+    // parsed (damaged) is read as empty.
+    const raw = await storage.getItem(name);
     try {
-      return sort_plan(parse_entries(JSON.parse((await storage.getItem(name)) ?? "[]"), bounds().oldest));
+      return sort_plan(parse_entries(JSON.parse(raw ?? "[]"), bounds().oldest));
     } catch {
       return [];
     }

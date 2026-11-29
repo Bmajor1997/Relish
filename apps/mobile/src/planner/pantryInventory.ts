@@ -43,8 +43,11 @@ export function create_pantry(
     return run;
   };
   async function read(): Promise<PantryItem[]> {
+    // A failed read is passed on, so a change stops instead of saving over the stored data; only data that can't be
+    // parsed (damaged) is read as empty.
+    const raw = await storage.getItem(name);
     try {
-      return parse_items(JSON.parse((await storage.getItem(name)) ?? "[]")).sort(by_name);
+      return parse_items(JSON.parse(raw ?? "[]")).sort(by_name);
     } catch {
       return [];
     }
