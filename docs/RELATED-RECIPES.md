@@ -1,5 +1,31 @@
 # Related recipes
 
+## Update 2026-11-30: Related on most recipes, below "Rate this recipe"
+
+The first version only linked 20 recipes in six hand-picked groups, so almost every recipe showed no Related section.
+The section is now called **Related** and sits below "Rate this recipe". It lists up to six other bundled meals and
+cocktails, each with its own photo, its name, and whether it is a meal or a cocktail. The "Related · N recipes" link
+near the title still scrolls to it.
+
+`apps/mobile/src/recipes/related.ts` fills it on the phone from the bundled recipes, with no AI and no cost, in this
+order:
+
+1. **Hand-picked groups** (`RELATED_GROUPS`, unchanged): versions of the same drink or dish, linked both ways.
+2. **Hand-picked meal-and-drink pairings:** the same 30 pairings as Home's "Tonight's pick". This lets a meal show a
+   cocktail and a cocktail show a meal.
+3. **Close matches of the same kind,** from shared key ingredients.
+   - Words for how an ingredient is cut or bought, and staples (salt, oil, garlic, onion, sugar, citrus juice), are
+     ignored.
+   - Rare shared ingredients count for more than common ones.
+   - Cocktails must share a base spirit family (whiskey, gin, rum, agave, vodka, brandy).
+   - A match must reach `MIN_MATCH` (0.30 for cocktails, 0.34 for meals). Below that, nothing is added, so the list
+     is never padded with weak picks.
+
+About 580 of 702 recipes now have at least one related recipe. The rest show no section. Nothing about the
+recipes, photos or catalog records changes.
+
+## Earlier notes
+
 Implemented after the user approved the recipe-page approach. This supersedes the earlier analysis-only status for the Related section; grouped Home cards remain unimplemented.
 
 The complete ingredient list and steps stay in place. A Related section immediately below the steps contains only each linked recipe's own photo and name. A Related link with a recipe count near the title scrolls down to the section. Empty sections are omitted. No comparison descriptions or new “variations” heading were added.

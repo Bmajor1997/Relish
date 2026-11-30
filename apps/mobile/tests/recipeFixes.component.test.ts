@@ -93,7 +93,11 @@ vi.mock("../src/recipes/bundled", () => ({
   bundled_photo_uri: () => mocks.photo(),
 }));
 vi.mock("../src/recipes/useDishImage", () => ({ useDishImage: () => ({ uri: mocks.cover_uri, path: mocks.cover_path, pending: false }) }));
-vi.mock("../src/recipes/RateRecipe", () => ({ RateRecipe: () => null }));
+// Stands in for "Rate this recipe", so tests can check that Related comes after it.
+vi.mock("../src/recipes/RateRecipe", async () => {
+  const { createElement: h } = await import("react");
+  return { RateRecipe: () => h("Text", null, "Rate this recipe") };
+});
 vi.mock("../src/recipes/ReportRecipe", () => ({ ReportRecipe: () => null }));
 vi.mock("../src/tips/TipsProvider", () => ({ useTips: () => ({ is_due: () => false, mark_seen: vi.fn() }) }));
 vi.mock("../src/review/useStoreReviewPrompt", () => ({ useStoreReviewPrompt: () => vi.fn() }));
@@ -238,7 +242,7 @@ describe("Related recipes", () => {
     );
     mocks.bundled_recipe.mockReturnValue({ ...GIMLET, title: "Grand Margarita" });
     await open(ready({ ...GIMLET, title: "Classic Margarita" }, "cocktail", { picked: true, bundledId: "margarita" }));
-    const button = tree!.root.findByProps({ accessibilityLabel: "Open Grand Margarita recipe" });
+    const button = tree!.root.findByProps({ accessibilityLabel: "Open Grand Margarita recipe, cocktail" });
     await act(async () => {
       (button.props.onPress as () => void)();
       (button.props.onPress as () => void)();
@@ -252,7 +256,7 @@ describe("Related recipes", () => {
     expect(mocks.latest).toMatchObject({ bundledId: "margarita" });
   });
 
-  it("keeps ingredients and steps before Related, opens a full recipe and restores the source on return", async () => {
+  it("puts Related after the ingredients, steps and rating, opens a full recipe and restores the source on return", async () => {
     mocks.collection.push(
       { id: "margarita", name: "Classic Margarita", kind: "cocktail", aliases: [], source: 1 },
       { id: "grand-margarita", name: "Grand Margarita", kind: "cocktail", aliases: [], source: 2 },
@@ -265,9 +269,11 @@ describe("Related recipes", () => {
     const shown = text();
     expect(shown.indexOf('"Ingredients"')).toBeLessThan(shown.indexOf('"Related"'));
     expect(shown.indexOf('"Steps"')).toBeLessThan(shown.indexOf('"Related"'));
+    expect(shown.indexOf('"Rate this recipe"')).toBeGreaterThan(-1);
+    expect(shown.indexOf('"Rate this recipe"')).toBeLessThan(shown.indexOf('"Related"'));
     expect(shown).not.toContain("Related variations");
     await act(async () => {
-      await (tree!.root.findByProps({ accessibilityLabel: "Open Grand Margarita recipe" }).props.onPress as () => void)();
+      await (tree!.root.findByProps({ accessibilityLabel: "Open Grand Margarita recipe, cocktail" }).props.onPress as () => void)();
     });
     expect(mocks.push).toHaveBeenCalledWith("/recipe");
     expect(mocks.latest).toMatchObject({ status: "ready", bundledId: "grand-margarita", recipe: grand, savedId: null });
@@ -284,7 +290,7 @@ describe("Related recipes", () => {
     expect(tree!.root.findAllByProps({ accessibilityLabel: "Serves 4" }).length).toBeGreaterThan(0);
   });
 
-  it("omits the section and jump link for a recipe without curated relations", async () => {
+  it("omits the section and jump link for a recipe with nothing related", async () => {
     await open(ready(GIMLET, "cocktail", { picked: true, bundledId: "gimlet" }));
     expect(text()).not.toContain('"Related"');
     expect(text()).not.toContain("Related,");
