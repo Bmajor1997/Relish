@@ -36,11 +36,14 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
   const [removed, set_removed] = useState<{ item: ShoppingItem; index: number } | null>(null);
   // The list couldn't be read: say so with Try again, instead of showing an empty list.
   const [load_failed, set_load_failed] = useState(false);
+  // Planned meals remembered as already added. With an empty list this is the only way to add them again.
+  const [planned_meals, set_planned_meals] = useState(0);
 
   const reload = useCallback(async () => {
     try {
-      const [list, kept] = await Promise.all([shopping?.list() ?? [], saved.list()]);
+      const [list, kept, planned] = await Promise.all([shopping?.list() ?? [], saved.list(), shopping?.planned_meals() ?? 0]);
       set_items(list);
+      set_planned_meals(planned);
       set_recipes(kept);
       set_load_failed(false);
     } catch {
@@ -218,6 +221,23 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
           <Text style={type.muted}>Type an item above, add a recipe&apos;s ingredients, or plan the week and make one list from it.</Text>
           {removed ? undo_row : null}
           <Button label="Plan the week" variant="secondary" onPress={() => open_kitchen("plan")} />
+          {planned_meals > 0 && (
+            <>
+              <Text style={type.muted}>
+                {`${planned_meals} planned ${planned_meals === 1 ? "meal was" : "meals were"} added before, so ${planned_meals === 1 ? "it isn't" : "they aren't"} added again.`}
+              </Text>
+              <Button
+                label="Let planned meals be added again"
+                variant="secondary"
+                onPress={async () => {
+                  if (await apply(shopping?.clear_all())) {
+                    set_planned_meals(0);
+                    set_note('Done. "Shopping list for the next 7 days" in Plan now adds every planned meal again.');
+                  }
+                }}
+              />
+            </>
+          )}
         </View>
       )}
       {with_undo(left, false)}
@@ -244,7 +264,7 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
                 hint="Removes every item from your shopping list"
                 onPress={() => {
                   set_confirming_clear(false);
-                  void apply(shopping?.clear_all());
+                  void apply(shopping?.clear_all()).then((ok) => ok && set_planned_meals(0));
                 }}
               />
             </View>

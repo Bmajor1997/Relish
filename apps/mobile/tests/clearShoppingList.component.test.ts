@@ -1,5 +1,5 @@
 // "Clear the list" asks first: Cancel leaves the list as it was, "Yes, clear the list" empties it, and an empty list
-// offers nothing to clear.
+// offers nothing to clear. An empty list that still remembers planned meals offers to let them be added again.
 import { createRequire } from "node:module";
 import { createElement, type ReactElement } from "react";
 import { beforeEach, expect, it, vi } from "vitest";
@@ -103,4 +103,26 @@ it("offers nothing to clear on an empty list", async () => {
   await render();
   expect(button("Clear the list")).toBeUndefined();
   expect(shown()).toContain("Your list is empty");
+});
+
+it("an empty list that remembers planned meals offers to let them be added again", async () => {
+  const list = create_shopping_list(memory(), "alice");
+  const meal = { title: "Rice bowl", servings: 1, ingredients: [{ amount: "1", unit: "cup", item: "rice" }] };
+  await list.add_planned([{ id: "p1", recipe: meal as never }]);
+  for (const i of await list.list()) await list.toggle(i.id);
+  await list.clear_checked();
+  mocks.shopping = list;
+  await render();
+  expect(shown()).toContain("1 planned meal was added before");
+  await press("Let planned meals be added again");
+  expect(await list.planned_meals()).toBe(0);
+  expect(button("Let planned meals be added again")).toBeUndefined();
+  expect(shown()).toContain("now adds every planned meal again");
+  expect((await list.add_planned([{ id: "p1", recipe: meal as never }])).added).toBe(1);
+});
+
+it("an empty list with no planned meals remembered doesn't offer it", async () => {
+  mocks.shopping = create_shopping_list(memory(), "alice");
+  await render();
+  expect(button("Let planned meals be added again")).toBeUndefined();
 });

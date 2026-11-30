@@ -122,4 +122,26 @@ describe("the week's planned meals on the shopping list", () => {
     const { items } = await list.add_recipes([{ recipe: bowl }]);
     expect(labels(items)).toEqual(["1 cup rice", "2 eggs"]);
   });
+
+  it("a meal the pantry fully covers is not remembered, so it is added later once the pantry no longer has it", async () => {
+    const list = create_shopping_list(memory(), "alice", { new_id: ids });
+    const week = [{ id: "p1", recipe: bowl }];
+    const first = await list.add_planned(week, { skip: () => true });
+    expect(first).toMatchObject({ added: 0, already: 0, covered: 1, items: [] });
+    expect(await list.planned_meals()).toBe(0);
+    const later = await list.add_planned(week);
+    expect(later).toMatchObject({ added: 1, covered: 0 });
+    expect(labels(later.items)).toEqual(["1 cup rice", "2 eggs"]);
+  });
+
+  it("counts the planned meals it remembers, and clearing the list forgets them", async () => {
+    const list = create_shopping_list(memory(), "alice", { new_id: ids });
+    await list.add_planned([
+      { id: "p1", recipe: bowl },
+      { id: "p2", recipe: curry },
+    ]);
+    expect(await list.planned_meals()).toBe(2);
+    await list.clear_all();
+    expect(await list.planned_meals()).toBe(0);
+  });
 });

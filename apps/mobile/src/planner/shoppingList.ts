@@ -208,7 +208,7 @@ function parse_stored(v: unknown): Stored {
 }
 
 /** What adding the week's planned meals did, for the screen to say. */
-export type PlannedResult = { items: ShoppingItem[]; skipped: string[]; added: number; already: number };
+export type PlannedResult = { items: ShoppingItem[]; skipped: string[]; added: number; already: number; covered: number };
 
 /** One account's shopping list on this phone. Changes run one at a time, so quick taps never undo each other. */
 export function create_shopping_list(storage: KeyValueStorage, uid: string, { new_id = random_id }: { new_id?: () => string } = {}) {
@@ -242,10 +242,14 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
     (await change_stored((stored) => ({ ...stored, items: fn(stored.items) }))).items;
   return {
     list: async () => (await one_at_a_time(read)).items,
+    /** How many planned meals are remembered as already added (each is skipped by `add_planned` until the list is cleared). */
+    planned_meals: async () => Object.keys((await one_at_a_time(read)).planned).length,
     /**
      * Adds the meal plan's recipes for the week. Each planned meal is added once: a meal already on the list adds
      * nothing again (tapping twice, coming back later, or after planning one more meal), and one whose servings went
-     * up adds only the extra servings. `skip` leaves out what the person has. Clearing the list starts again.
+     * up adds only the extra servings. `skip` leaves out what the person has. A meal that puts nothing on the list
+     * (the pantry has all of it) is `covered` and not remembered, so it is looked at again next time. Clearing the
+     * list starts again.
      */
     add_planned(
       entries: { id: string; recipe: Recipe; servings?: number }[],
@@ -254,6 +258,7 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
       const skipped: string[] = [];
       let added = 0;
       let already = 0;
+      let covered = 0;
       return change_stored((stored) => {
         const planned = { ...stored.planned };
         let items = stored.items;
@@ -265,13 +270,18 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
             continue;
           }
           // Scaled to the servings not yet on the list (all of them the first time).
-          items = add_recipe_to_list(items, e.recipe, { servings: want - had, new_id, skip }, skipped);
+          const next = add_recipe_to_list(items, e.recipe, { servings: want - had, new_id, skip }, skipped);
+          if (JSON.stringify(next) === JSON.stringify(items)) {
+            covered += 1;
+            continue;
+          }
+          items = next;
           planned[e.id] = want;
           added += 1;
         }
         const kept = Object.entries(planned).slice(-MAX_PLANNED);
         return { items, planned: Object.fromEntries(kept) };
-      }).then((next) => ({ items: next.items, skipped, added, already }));
+      }).then((next) => ({ items: next.items, skipped, added, already, covered }));
     },
     /** Adds recipes' ingredients; `skip` leaves out what the person has. Returns the list and what was left out. */
     async add_recipes(
