@@ -79,6 +79,9 @@ export function vegetable_forward_reason(recipe: RuleRecipe, kind: Kind = "meal"
   let plants = 0;
   let main = 0;
   for (const i of ingredients) {
+    // Serving notes often follow a comma or parenthesis; do not lose them in head().
+    // Vinegar is a dressing/seasoning, including when named after whole fruit.
+    if (/\b(?:garnish|for serving|to serve|vinegar)\b/i.test(i.item)) continue;
     const name = head(i.item);
     if (PLANT.test(name) && !NOT_PLANT.test(name)) {
       plants += 1;

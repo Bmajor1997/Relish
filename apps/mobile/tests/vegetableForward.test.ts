@@ -32,6 +32,22 @@ const LENTIL_STEW = [
 const BUNDLED = recipes as unknown as Record<string, RuleRecipe>;
 
 describe("the vegetable-forward rule", () => {
+  it("excludes serving extras before removing commas or parentheses", () => {
+    for (const item of ["tomato salad, to serve", "tomato salad (to serve)", "tomatoes, for serving", "tomatoes (optional garnish)"]) {
+      const recipe = meal(["1|lb|chicken", "1|cup|rice", "1|cup|spinach", `1|cup|${item}`]);
+      expect(is_vegetable_forward(recipe), item).toBe(false);
+    }
+    expect(is_vegetable_forward(BUNDLED["uzbek-plov"])).toBe(false);
+  });
+
+  it("does not count fruit vinegar as whole fruit", () => {
+    for (const item of ["apple cider vinegar", "pomegranate vinegar", "raspberry vinegar"]) {
+      const recipe = meal(["1|cup|cabbage", "1|cup|noodles", "1||onion", `2|tbsp|${item}`]);
+      expect(is_vegetable_forward(recipe), item).toBe(false);
+    }
+    expect(is_vegetable_forward(BUNDLED["coleslaw"])).toBe(false);
+  });
+
   it("does not count fruit concentrates or sweeteners as whole fruit", () => {
     for (const item of ["pomegranate molasses", "apple concentrate", "concentrated apple puree", "strawberry syrup", "mango nectar"]) {
       const recipe = meal(["1|lb|chicken", "1|cup|walnuts", `1|tbsp|${item}`, "1|tbsp|pomegranate seeds"]);
