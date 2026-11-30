@@ -118,7 +118,9 @@ it("draws 'Vegetable-forward' in a strip under a photo card's photo, and screen 
 
   const drawn = (t: Rendered) => t.root.findAll((i) => i.type === "Text").map((x) => text_of(x));
   expect(drawn(plain)).toEqual(["Chana Masala", "35 min"]);
-  expect(drawn(labelled)).toEqual(["Chana Masala", "35 min", "Vegetable-forward"]);
+  // A zero-width space after the hyphen: on a narrow card or with large text it breaks as "Vegetable-" / "forward",
+  // never in the middle of a word.
+  expect(drawn(labelled)).toEqual(["Chana Masala", "35 min", "Vegetable-​forward"]);
   // The label is its own strip after the photo (not inside it, so it covers nothing), with a leaf and the word.
   const pill = labelled.root.findAll((i) => i.props.testID === "card-label")[0];
   const card_children = labelled.root.findAll((i) => i.type === "Pressable")[0].children as Instance[];

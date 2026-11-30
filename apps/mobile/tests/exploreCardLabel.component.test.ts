@@ -82,7 +82,7 @@ beforeEach(() => {
 it("shows the label on a qualifying meal's card before it is opened, and not on others", async () => {
   await render();
   expect(has_label("chana-masala")).toBe(true);
-  expect(text_of(row("chana-masala"))).toContain("Vegetable-forward");
+  expect(text_of(row("chana-masala"))).toContain("Vegetable-​forward");
   for (const id of ["ropa-vieja", "fish-and-chips", "old-fashioned", "mojito"]) expect(has_label(id), id).toBe(false);
   tree.unmount();
 });

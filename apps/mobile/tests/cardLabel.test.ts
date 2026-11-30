@@ -96,3 +96,11 @@ describe("the Vegetable-forward meals row agrees with the cards", () => {
     expect(home_shelves(20000)).toEqual(home_shelves(20000, 10, "both", vegetable_forward_dishes(null)));
   });
 });
+
+describe("the drawn label", () => {
+  it("can only break after a hyphen, never inside a word", async () => {
+    const { breakable } = await import("../src/ui/breakable");
+    expect(breakable("Vegetable-forward")).toBe("Vegetable-​forward");
+    expect(breakable("Vegetable-forward").replace(/​/g, "")).toBe("Vegetable-forward");
+  });
+});

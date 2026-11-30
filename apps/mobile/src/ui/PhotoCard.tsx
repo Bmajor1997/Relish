@@ -91,8 +91,8 @@ export function PhotoCard({
         </View>
       </View>
       {!!label && (
-        <View style={styles.strip}>
-          <CardLabel label={label} />
+        <View style={[styles.strip, { backgroundColor: colors.accentTint }]}>
+          <CardLabel label={label} bare />
         </View>
       )}
     </Pressable>
@@ -102,7 +102,7 @@ export function PhotoCard({
 const styles = StyleSheet.create({
   card: { borderRadius: 20, overflow: "hidden" },
   photo: { flex: 1, overflow: "hidden" },
-  strip: { paddingHorizontal: 8, paddingVertical: 6 },
+  strip: { paddingHorizontal: 10, paddingVertical: 7 },
   fallback: { flex: 1, alignItems: "center", justifyContent: "center", paddingBottom: 30 },
   footer: { position: "absolute", left: 12, right: 12, bottom: 12 },
   title: { color: "#FFFFFF", fontSize: 15, lineHeight: 19, fontFamily: fonts.display },
