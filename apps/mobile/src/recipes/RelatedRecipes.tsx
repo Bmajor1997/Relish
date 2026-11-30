@@ -1,42 +1,44 @@
-// "Related": other bundled meals and cocktails that go with the recipe on screen (see related.ts), below "Rate this
-// recipe". Each row shows the recipe's own photo, name and whether it is a meal or a cocktail.
-import { Image, Pressable, Text, View } from "react-native";
-import type { CollectionDish } from "./collectionPhotos";
+// "Related": a row of other bundled meals and cocktails that go with the recipe on screen (see related.ts), below
+// "Rate this recipe". Swipe left and right through it. Each card is the same photo card as Home's rows (photo, name
+// and time, and the green "Plant-packed" label when it applies), and opens that recipe.
+import { ScrollView, Text, View } from "react-native";
+import { PhotoCard } from "../ui/PhotoCard";
 import { useTheme } from "../ui/theme";
+import type { CollectionDish } from "./collectionPhotos";
+import { dish_minutes } from "./shelves";
+import { useCardLabel } from "./useOpenWallDish";
 
 export function RelatedRecipes({ dishes, on_open }: { dishes: CollectionDish[]; on_open: (dish: CollectionDish) => void }) {
-  const { colors, type } = useTheme();
+  const { type } = useTheme();
+  const card_label = useCardLabel();
   if (!dishes.length) return null;
   return (
     <View>
       <Text style={type.heading} accessibilityRole="header">
         Related
       </Text>
-      <View style={{ gap: 12 }}>
+      {/* Runs edge to edge, like Home's rows, so the next card peeks in and says "swipe". */}
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={{ marginHorizontal: -20 }}
+        contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}
+      >
         {dishes.map((dish) => (
-          <Pressable
+          <PhotoCard
             key={dish.id}
-            accessibilityRole="button"
-            accessibilityLabel={`Open ${dish.name} recipe, ${dish.kind === "meal" ? "meal" : "cocktail"}`}
+            title={dish.name}
+            kind={dish.kind}
+            minutes={dish_minutes(dish)}
+            photoUri={null}
+            photoSource={dish.source}
+            width={150}
+            height={180}
             onPress={() => on_open(dish)}
-            style={({ pressed }) => ({
-              flexDirection: "row",
-              alignItems: "center",
-              gap: 14,
-              padding: 10,
-              borderRadius: 16,
-              backgroundColor: colors.surface,
-              opacity: pressed ? 0.7 : 1,
-            })}
-          >
-            <Image source={dish.source} style={{ width: 72, height: 72, borderRadius: 10 }} resizeMode="cover" accessible={false} />
-            <View style={{ flex: 1 }}>
-              <Text style={type.body}>{dish.name}</Text>
-              <Text style={type.muted}>{dish.kind === "meal" ? "Meal" : "Cocktail"}</Text>
-            </View>
-          </Pressable>
+            label={card_label(dish)}
+          />
         ))}
-      </View>
+      </ScrollView>
     </View>
   );
 }

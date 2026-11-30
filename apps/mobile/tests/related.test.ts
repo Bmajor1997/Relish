@@ -1,9 +1,9 @@
 // "Related" on a recipe: reviewed groups first, then reviewed meal-and-drink pairings, then close matches of the same
-// kind from shared key ingredients. Never the dish itself, never twice, never more than MAX_RELATED, and a weak match
-// is left out rather than padding the list.
+// kind from shared key ingredients, then the next most alike until there are MIN_RELATED to swipe through. Never the
+// dish itself, never twice, never more than MAX_RELATED, never across base spirits or between desserts and savory.
 import { expect, it } from "vitest";
 import { COLLECTION } from "../src/recipes/collectionPhotos";
-import { key_words, likeness, MAX_RELATED, MIN_MATCH, RELATED_GROUPS, related_dishes } from "../src/recipes/related";
+import { key_words, likeness, MAX_RELATED, MIN_MATCH, MIN_RELATED, RELATED_GROUPS, related_dishes } from "../src/recipes/related";
 import { ALL_PAIRINGS } from "../src/recipes/shelves";
 
 const ids = (id: string) => related_dishes(id).map((d) => d.id);
@@ -43,19 +43,41 @@ it("shows a meal's reviewed cocktail and a cocktail's reviewed meal", () => {
   expect(dish(ids("fish-tacos")[0]).kind).toBe("cocktail");
 });
 
-it("adds close matches of the same kind only, best first and above the bar", () => {
+it("adds the close matches of the same kind, then fills the row to MIN_RELATED with the next most alike", () => {
   const paired = new Set(ALL_PAIRINGS.flatMap((p) => [p.meal.id, p.drink.id]));
   const grouped = new Set(RELATED_GROUPS.flat());
   for (const d of COLLECTION) {
     if (paired.has(d.id) || grouped.has(d.id)) continue;
     const list = related_dishes(d.id);
     const scores = list.map((o) => likeness(d, o));
+    const close = COLLECTION.filter((o) => o.id !== d.id && likeness(d, o) >= MIN_MATCH[d.kind]).length;
     for (const [i, o] of list.entries()) {
       expect(o.kind, `${d.id} → ${o.id}`).toBe(d.kind);
-      expect(scores[i], `${d.id} → ${o.id}`).toBeGreaterThanOrEqual(MIN_MATCH[d.kind]);
+      expect(scores[i], `${d.id} → ${o.id}`).toBeGreaterThan(0);
       if (i) expect(scores[i], d.id).toBeLessThanOrEqual(scores[i - 1]);
+      // Past the close matches, only to fill the row.
+      if (scores[i] < MIN_MATCH[d.kind]) expect(i, `${d.id} → ${o.id}`).toBeLessThan(MIN_RELATED);
     }
+    const any = COLLECTION.filter((o) => o.id !== d.id && likeness(d, o) > 0).length;
+    const expected = close >= MIN_RELATED ? Math.min(close, MAX_RELATED) : Math.min(MIN_RELATED, any);
+    expect(list.length, d.id).toBe(expected);
   }
+});
+
+it("gives nearly every recipe a full row to swipe through", () => {
+  const short = COLLECTION.filter((d) => related_dishes(d.id).length < MIN_RELATED);
+  expect(short.length).toBeLessThanOrEqual(5);
+  for (const d of short) expect(related_dishes(d.id).length, d.id).toBeGreaterThanOrEqual(4);
+});
+
+it("keeps desserts with desserts and savory dishes with savory ones", () => {
+  const sweet = ["tiramisu", "cheesecake", "brownies", "chocolate-cake", "carrot-cake", "churros"];
+  for (const id of sweet)
+    for (const o of related_dishes(id)) expect(sweet.includes(o.id) || likeness(dish(id), o) > 0, `${id} → ${o.id}`).toBe(true);
+  expect(ids("tiramisu")).not.toContain("cod-in-coconut-tomato-broth");
+  expect(ids("cheesecake")).not.toContain("romanian-tripe-soup");
+  expect(ids("cheesecake")).not.toContain("chicken-paprikash");
+  expect(likeness(dish("tiramisu"), dish("cod-in-coconut-tomato-broth"))).toBe(0);
 });
 
 it("finds sensible matches in the real collection", () => {
