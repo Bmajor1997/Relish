@@ -41,6 +41,7 @@ T The smoked paprika oil brings the smoky, rosy flavor that the sausage normally
 @@ vegan = vegetarian
 
 @ cou-cou-and-flying-fish | Cou-Cou and Flying Fish | 4 | 40 | 40 | fish, milk | The national dish of Barbados: lime-marinated flying fish steamed in a tomato, onion and pepper creole sauce, served over cou-cou, a smooth, buttery cornmeal and okra mash.
+W 30 | marinating
 - 8 | | flying fish fillets, or 1 1/2 lb thin white fish fillets
 - 2 | | limes, juiced
 - 3 | tbsp | Bajan seasoning (green onion, thyme, parsley, garlic and hot pepper blended)

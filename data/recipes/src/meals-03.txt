@@ -1,4 +1,5 @@
 @ pad-thai | Shrimp Pad Thai | 4 | 25 | 15 | shellfish, fish, eggs, peanuts | Stir-fried rice noodles with shrimp, egg and bean sprouts in a sweet, sour and savory tamarind sauce.
+W 30 | soaking the noodles
 - 8 | oz | flat rice noodles, soaked in warm water 30 minutes
 - 3 | tbsp | tamarind paste
 - 3 | tbsp | fish sauce
@@ -86,6 +87,7 @@
 # Top with feta and cilantro and serve with bread.
 
 @ falafel-plate | Falafel Plate | 4 | 25 | 15 | sesame, wheat | Crisp herb-packed chickpea falafel with tahini sauce, salad and pita.
+W 480 | soaking the chickpeas
 - 2 | cups | dried chickpeas, soaked overnight (not canned)
 - 1 | | small onion
 - 4 | cloves | garlic
@@ -172,6 +174,7 @@
 # Season with white pepper.
 
 @ dal-makhani | Dal Makhani | 6 | 15 | 120 | milk | Creamy, slow-simmered black lentils and kidney beans with butter, tomato and spices.
+W 480 | soaking the lentils and beans
 - 1 | cup | whole black lentils (urad dal), soaked overnight
 - 1/4 | cup | dried kidney beans, soaked overnight
 - 3 | tbsp | butter
@@ -224,6 +227,7 @@
 # Add the paneer and cream, simmer 3 minutes and season.
 
 @ chicken-satay | Chicken Satay | 4 | 20 | 10 | peanuts, soy, wheat | Grilled turmeric-marinated chicken skewers with peanut sauce.
+W 60 | marinating
 - 1 1/2 | lb | boneless chicken thighs, cut into strips
 - 2 | tbsp | soy sauce
 - 1 | tbsp | brown sugar
@@ -326,6 +330,7 @@ V Top each bowl with a halved hard-boiled egg, the way many Malaysian stalls do.
 # Put the patties in bowls of the broth and serve with noodles, herbs and pickles to dip.
 
 @ cochinita-pibil | Cochinita Pibil | 8 | 20 | 240 | - | Yucatán slow-roasted pork marinated in achiote and citrus, with pickled red onions.
+W 240 | marinating
 - 4 | lb | pork shoulder, cut into large chunks
 - 3 1/2 | oz | achiote paste
 - 1 | cup | orange juice
@@ -583,6 +588,7 @@ T Eggs fried with runny yolks aren't fully cooked. For anyone pregnant, older or
 # Drain and serve with lemon wedges.
 
 @ sauerbraten | Sauerbraten | 6 | 30 | 180 | wheat | German pot roast marinated for days in spiced vinegar, with a sweet-sour gingersnap gravy.
+W 4320 | marinating
 - 3 | lb | beef bottom round roast
 - 1 1/2 | cups | red wine vinegar
 - 1 1/2 | cups | water
@@ -619,6 +625,7 @@ T Eggs fried with runny yolks aren't fully cooked. For anyone pregnant, older or
 # Toss everything with the noodles and the rest of the sauce. Sprinkle with sesame seeds.
 
 @ chicken-shawarma | Chicken Shawarma | 4 | 20 | 20 | milk, sesame, wheat | Spiced, charred chicken thighs wrapped in pita with garlic sauce, pickles and vegetables.
+W 120 | marinating
 - 2 | lb | boneless chicken thighs
 - 1/2 | cup | plain yogurt
 - 3 | tbsp | lemon juice
@@ -660,7 +667,7 @@ T Eggs fried with runny yolks aren't fully cooked. For anyone pregnant, older or
 - 1 | tsp | caraway seeds
 - | | spicy brown mustard
 # Simmer the brats and onion in the beer for 15 minutes.
-# Sear the brats in a hot skillet or grill until browned.
+# Sear the brats in a hot skillet or grill until browned and 160°F in the center.
 # Warm the sauerkraut with the onions, butter and caraway.
 # Serve the brats on the sauerkraut with mustard.
 ! Beer contains barley (gluten).

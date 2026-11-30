@@ -1,4 +1,5 @@
 @ quiche-lorraine | Quiche Lorraine | 6 | 30 | 75 | wheat, eggs, milk | The classic from Lorraine in eastern France: a crisp butter pastry shell filled with smoky bacon and a silky, nutmeg-scented egg and cream custard.
+W 95 | chilling and cooling
 - 1 1/4 | cups | all-purpose flour, plus more for rolling
 - 1/2 | tsp | kosher salt, plus 1/2 tsp for the custard
 - 1/2 | cup | cold unsalted butter, cubed
@@ -24,6 +25,7 @@ V Add 1 cup grated Gruyère with the bacon, the way it's often made outside Fran
 V Use a 9-inch store-bought pie crust to save time.
 
 @ crepes | French Crêpes | 4 | 10 | 25 | wheat, eggs, milk | Thin, tender French pancakes made from a simple rested batter of flour, eggs, milk and melted butter. Serve them with lemon and sugar, jam or chocolate spread.
+W 30 | resting the batter
 - 1 | cup | all-purpose flour
 - 1 | tbsp | sugar
 - 1/4 | tsp | salt
@@ -179,6 +181,7 @@ V Spare ribs or St. Louis ribs: bake for about 30 minutes longer.
 V Finish on a hot grill instead of under the broiler.
 
 @ texas-brisket | Texas-Style Smoked Brisket | 12 | 30 | 720 | - | Central Texas barbecue at its simplest: a whole brisket rubbed with just coarse salt and pepper, smoked low and slow over oak until it's tender, juicy and wrapped in a dark, peppery bark.
+W 60 | resting
 - 1 | | whole packer beef brisket (12 to 14 lb)
 - 1/4 | cup | kosher salt
 - 1/4 | cup | coarsely ground black pepper
@@ -247,6 +250,7 @@ T Gravy too thick? Stir in more milk. Too thin? Simmer a few minutes longer.
 S Freeze unbaked biscuits on the tray, then bag them. Bake from frozen for 2 to 3 minutes longer.
 
 @ poutine | Poutine | 4 | 30 | 40 | milk, wheat | Quebec's late-night classic: crisp, twice-fried fries topped with squeaky fresh cheese curds and drowned in hot, savory brown gravy that just starts to melt them.
+W 30 | soaking the potatoes
 - 2 1/2 | lb | russet potatoes, cut into 1/2-inch-thick fries
 - 2 | quarts | vegetable or canola oil, for frying
 - 3 | tbsp | unsalted butter

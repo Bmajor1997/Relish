@@ -10,6 +10,13 @@ export function format_minutes(total: number): string {
   return minutes ? `${hours} hr ${minutes} min` : `${hours} hr`;
 }
 
+/** "Total 6 hr 50 min, including 6 hr chilling", or just the total when there's no waiting. */
+export function total_time_line(recipe: Recipe): string {
+  const wait = recipe.wait_minutes ?? 0;
+  const total = format_minutes(recipe.prep_minutes + recipe.cook_minutes + wait).replace("No cooking", "Under a minute");
+  return wait ? `Total ${total}, including ${format_minutes(wait)} ${recipe.wait_for ?? "waiting"}` : `Total ${total}`;
+}
+
 export function format_ingredient({ amount, unit, item }: Ingredient): string {
   return [amount, unit, item]
     .map((part) => part.trim())
@@ -37,7 +44,8 @@ export function recipe_as_text(recipe: Recipe, details: ShareDetails = {}): stri
   const lines = [recipe.title];
   if (details.diet) lines.push(`${details.diet[0].toUpperCase()}${details.diet.slice(1)} version`);
   lines.push("", recipe.description, "");
-  lines.push(`Serves ${servings} · Prep ${format_minutes(recipe.prep_minutes)} · Cook ${format_minutes(recipe.cook_minutes)}`, "");
+  const wait = recipe.wait_minutes ? ` · Wait ${format_minutes(recipe.wait_minutes)} (${recipe.wait_for})` : "";
+  lines.push(`Serves ${servings} · Prep ${format_minutes(recipe.prep_minutes)} · Cook ${format_minutes(recipe.cook_minutes)}${wait}`, "");
   if (recipe.cocktail) {
     lines.push(`Glass: ${recipe.cocktail.glass}`);
     if (recipe.cocktail.garnish) lines.push(`Garnish: ${recipe.cocktail.garnish}`);

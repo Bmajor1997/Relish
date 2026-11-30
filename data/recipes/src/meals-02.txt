@@ -312,6 +312,7 @@ T USDA's safe minimum for beef steaks is 145°F with a 3-minute rest. 130°F is 
 # Add the noodles and cook 6 to 8 minutes until tender. Season and add parsley.
 
 @ macaroni-salad | Macaroni Salad | 8 | 20 | 10 | wheat, eggs | Creamy, tangy cold elbow macaroni salad with celery, onion and peppers.
+W 60 | chilling
 - 1 | lb | elbow macaroni
 - 1 | cup | mayonnaise
 - 2 | tbsp | apple cider vinegar
@@ -406,6 +407,7 @@ T USDA's safe minimum for beef steaks is 145°F with a 3-minute rest. 130°F is 
 # Add the clams and cream and heat through without boiling. Season and serve with crackers.
 
 @ french-fries | French Fries | 4 | 20 | 20 | peanuts | Golden, crisp double-fried potatoes.
+W 40 | soaking and cooling
 - 2 | lb | russet potatoes
 - | | peanut or vegetable oil, for frying
 - 1 | tsp | fine salt
@@ -528,6 +530,7 @@ T Soft scrambled eggs are not fully firm. For anyone pregnant, older or with a w
 # Top with the feta and sprinkle with oregano.
 
 @ coleslaw | Creamy Coleslaw | 8 | 15 | 0 | eggs | Crunchy cabbage and carrot slaw in a tangy, creamy dressing.
+W 30 | chilling
 - 6 | cups | shredded green and red cabbage
 - 1 | | carrot, shredded
 - 3/4 | cup | mayonnaise

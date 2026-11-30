@@ -195,6 +195,12 @@ class PhotoDuplicateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             duplicates.unreviewed_pairs(pairs, [{"photos": ["a.jpg", "b.jpg"]}])
 
+    def test_a_further_cropped_copy_is_caught_by_its_crops(self):
+        prints = {"a.jpg": {"phash": "ffffffffffffffff", "crops": ["123456789abcdef0"]},
+                  "b.jpg": {"phash": "0000000000000000", "crops": ["0f0f0f0f0f0f0f0f", "123456789abcdef3"]},
+                  "c.jpg": {"phash": "00000000ffffffff", "crops": ["0f0f0f0f0f0f0fff"]}}
+        self.assertEqual(duplicates.close_pairs(prints), [("a.jpg", "b.jpg", 2), ("b.jpg", "c.jpg", 4)])
+
     def test_stale_fingerprints_are_found(self):
         with tempfile.TemporaryDirectory() as folder:
             photo = Path(folder) / "a.jpg"

@@ -196,5 +196,41 @@
   "reason": "Checked side by side: different dishes in the same generated studio style.",
   "reviewed_by": "Claude, recipe and image audit",
   "expires": "2028-11-27"
+ },
+ {
+  "photos": [
+   "100-year-old-cigar.jpg",
+   "vieux-carre.jpg"
+  ],
+  "reason": "Same photo with a different crop (found by the crop check). Kept until a replacement photo is added (recipe and image audit, 2026-11-29).",
+  "reviewed_by": "Claude, recipe and image audit",
+  "expires": "2027-02-28"
+ },
+ {
+  "photos": [
+   "poet-s-dream.jpg",
+   "vesper.jpg"
+  ],
+  "reason": "Same photo with a different crop (found by the crop check). Kept until a replacement photo is added (recipe and image audit, 2026-11-29).",
+  "reviewed_by": "Claude, recipe and image audit",
+  "expires": "2027-02-28"
+ },
+ {
+  "photos": [
+   "boulevardier.jpg",
+   "m-m.jpg"
+  ],
+  "reason": "Same photo with a different crop (found by eye; too far apart for the check). Kept until a replacement photo is added (recipe and image audit, 2026-11-29).",
+  "reviewed_by": "Claude, recipe and image audit",
+  "expires": "2027-02-28"
+ },
+ {
+  "photos": [
+   "fitzgerald.jpg",
+   "gold-rush.jpg"
+  ],
+  "reason": "Same photo with a different crop (found by eye; too far apart for the check). Kept until a replacement photo is added (recipe and image audit, 2026-11-29).",
+  "reviewed_by": "Claude, recipe and image audit",
+  "expires": "2027-02-28"
  }
 ]

@@ -1,6 +1,7 @@
 // Saved and Recently viewed AI recipes read free-from words as the server does: "dairy-free cheese" isn't milk, but a
 // free-from word never hides another allergen (2026-11-27 E2E regression test of main, finding F2).
 import { expect, it } from "vitest";
+import food_cases from "../../../data/allergen-food-cases.json";
 import { with_ingredient_allergens } from "../src/recipes/allergenRisk";
 import type { Recipe } from "../src/recipes/types";
 
@@ -31,3 +32,7 @@ it.each([
   ["lactose-free milk", ["milk"]],
   ["vegan whole wheat bread", ["wheat"]],
 ])("%s still names %j", (item, expected) => expect(allergens(item)).toEqual(expected));
+
+// Food words the 2026-11-29 recipe audit found missing, and look-alikes (oyster mushrooms, tortilla chips); the server
+// test reads the same cases.
+it.each(food_cases.cases as [string, string[]][])("%s names %j", (item, expected) => expect(allergens(item)).toEqual(expected));

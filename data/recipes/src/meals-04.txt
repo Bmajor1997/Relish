@@ -1,4 +1,5 @@
 @ chicken-adobo | Chicken Adobo | 4 | 10 | 45 | soy, wheat | Filipino chicken braised in vinegar, soy sauce, garlic and bay leaves until glossy.
+W 30 | marinating
 - 2 1/2 | lb | bone-in chicken thighs
 - 1/2 | cup | soy sauce
 - 1/2 | cup | cane or white vinegar
@@ -74,6 +75,7 @@
 # Remove the toothpicks and serve with Dijon.
 
 @ beef-bulgogi | Beef Bulgogi | 4 | 15 | 10 | soy, sesame, wheat | Thin slices of beef in a sweet soy, garlic and sesame marinade, quickly seared.
+W 30 | marinating
 - 1 1/2 | lb | ribeye, very thinly sliced
 - 1/3 | cup | soy sauce
 - 2 | tbsp | brown sugar
@@ -253,6 +255,7 @@ T Sunny-side-up eggs have runny yolks. For anyone pregnant, older or with a weak
 # Bake at 350°F for 45 minutes until golden. Rest 20 minutes before cutting.
 
 @ beef-wellington | Beef Wellington | 6 | 60 | 45 | wheat, eggs, milk | Beef tenderloin wrapped in mushroom duxelles, prosciutto and golden puff pastry.
+W 35 | chilling
 - 2 1/2 | lb | center-cut beef tenderloin
 - 2 | tbsp | olive oil
 - 2 | tbsp | Dijon mustard
@@ -270,6 +273,7 @@ T Sunny-side-up eggs have runny yolks. For anyone pregnant, older or with a weak
 T USDA's safe minimum for beef roasts is 145°F with a 3-minute rest. 125°F out of the oven gives medium-rare after resting.
 
 @ nigerian-suya | Nigerian Suya | 4 | 20 | 12 | peanuts | Spicy grilled beef skewers coated in a peanut and chile spice blend.
+W 60 | marinating
 - 1 1/2 | lb | sirloin, thinly sliced
 - 1/2 | cup | roasted peanuts, finely ground
 - 1 | tbsp | smoked paprika
@@ -390,6 +394,7 @@ T Serve it the classic way, with fried ripe plantain and grilled or fried chicke
 # Bake 35 to 40 minutes until the custard is set and golden.
 
 @ persian-tahdig | Persian Tahdig | 6 | 20 | 70 | milk | Saffron basmati rice with a crunchy golden crust from the bottom of the pot.
+W 60 | soaking the rice
 - 2 | cups | basmati rice, soaked 1 hour
 - 1/2 | cup | plain yogurt
 - 1 | pinch | saffron, ground and steeped in 3 tbsp hot water
@@ -876,6 +881,7 @@ V Tenzaru soba: serve with shrimp and vegetable tempura on the side.
 # Sprinkle with Sichuan pepper and green onions and serve with rice.
 
 @ brazilian-feijoada | Brazilian Feijoada | 8 | 30 | 180 | - | Black bean stew with smoked sausage, pork and bacon, served with rice and orange slices.
+W 480 | soaking the beans
 - 1 | lb | dried black beans, soaked overnight
 - 8 | oz | bacon, chopped
 - 1 | lb | smoked sausage (linguiça), sliced
@@ -892,6 +898,7 @@ V Tenzaru soba: serve with shrimp and vegetable tempura on the side.
 # Serve with rice, greens, farofa and orange slices.
 
 @ chinese-peking-duck | Peking Duck | 4 | 60 | 120 | wheat, soy, sesame | Lacquered roast duck with crisp skin, wrapped in thin pancakes with hoisin, cucumber and green onion.
+W 480 | drying in the fridge
 - 1 | | whole duck (5 to 6 lb)
 - 1 | tbsp | five-spice powder
 - 2 | tsp | salt
@@ -909,6 +916,7 @@ V Tenzaru soba: serve with shrimp and vegetable tempura on the side.
 # Carve and serve in pancakes with hoisin, cucumber and green onion.
 
 @ jamaican-ackee-and-saltfish | Ackee and Saltfish | 4 | 20 | 20 | fish | Jamaica's national breakfast of salt cod sautéed with ackee, peppers and onions.
+W 480 | soaking the salt cod
 - 8 | oz | salt cod
 - 1 | can (19 oz) | ackee, drained
 - 2 | tbsp | oil
@@ -926,6 +934,7 @@ V Tenzaru soba: serve with shrimp and vegetable tempura on the side.
 ! Use only canned or properly ripened ackee; unripe ackee is poisonous.
 
 @ chinese-char-siu | Char Siu | 4 | 15 | 50 | sesame, shellfish, soy, wheat | Cantonese barbecue pork with a sticky, sweet red glaze.
+W 480 | marinating
 - 2 | lb | pork shoulder, cut into long strips
 - 1/4 | cup | hoisin sauce
 - 3 | tbsp | honey, plus more to glaze
@@ -941,6 +950,7 @@ V Tenzaru soba: serve with shrimp and vegetable tempura on the side.
 # Brush with honey and broil 2 to 3 minutes until charred at the edges. Slice.
 
 @ trinidadian-doubles | Trinidadian Doubles | 6 | 60 | 20 | wheat | Two soft fried flatbreads (bara) filled with curried chickpeas and chutneys.
+W 60 | rising
 - 2 | cups | all-purpose flour
 - 1 | tsp | instant yeast
 - 1 | tsp | turmeric
@@ -1025,6 +1035,7 @@ V Tenzaru soba: serve with shrimp and vegetable tempura on the side.
 # Serve the boiled noodles in the curry with chicken, topped with crispy noodles and the garnishes.
 
 @ vietnamese-banh-xeo | Vietnamese Bánh Xèo | 4 | 25 | 20 | shellfish, fish | Crisp turmeric rice-flour crepes filled with pork, shrimp and sprouts, wrapped in lettuce and herbs.
+W 30 | resting the batter
 - 1 | cup | rice flour
 - 1 | cup | coconut milk
 - 1 | cup | water

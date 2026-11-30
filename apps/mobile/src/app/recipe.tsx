@@ -31,7 +31,7 @@ import { possible_allergen_line } from "../recipes/allergenRisk";
 import { COLLECTION } from "../recipes/collectionPhotos";
 import { bundled_diet_profile } from "../recipes/dietProfile";
 import { diet_profile } from "../recipes/diets";
-import { format_ingredient, format_minutes, recipe_as_text } from "../recipes/format";
+import { format_ingredient, format_minutes, recipe_as_text, total_time_line } from "../recipes/format";
 import { scale_amount } from "../recipes/scale";
 import { ReportRecipe } from "../recipes/ReportRecipe";
 import { curated_version } from "../recipes/curatedVersions";
@@ -802,6 +802,12 @@ function RecipeView({ current }: { current: Ready }) {
               <Text style={styles.aiLabelText}>AI-generated image</Text>
             </View>
           )}
+          {/* Diet versions have no photo of their own, so the cover may show meat or fish the version leaves out. */}
+          {coverUri && diet !== null && (
+            <View style={[styles.aiLabel, styles.versionLabel]}>
+              <Text style={styles.aiLabelText}>Photo shows the regular recipe</Text>
+            </View>
+          )}
         </View>
 
         <View style={styles.body}>
@@ -833,8 +839,10 @@ function RecipeView({ current }: { current: Ready }) {
           <View style={styles.stats}>
             <Stat label="Prep" value={format_minutes(recipe.prep_minutes)} />
             <Stat label="Cook" value={format_minutes(recipe.cook_minutes)} />
+            {!!recipe.wait_minutes && <Stat label="Wait" value={format_minutes(recipe.wait_minutes)} />}
             <Stat label="Serves" value={String(servings)} />
           </View>
+          <Text style={styles.totalTime}>{total_time_line(recipe)}</Text>
 
           {busy && <Notice>Getting that version…</Notice>}
           {problem && <Notice tone="error">{problem}</Notice>}
@@ -1209,6 +1217,7 @@ const create_styles = (colors: Palette) =>
       paddingVertical: 3,
     },
     aiLabelText: { color: "#E4E4E7", fontSize: 11 },
+    versionLabel: { right: undefined, left: 10 },
     body: { paddingHorizontal: 20 },
     findingRow: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 20, marginBottom: 18 },
     skeleton: { height: 16, borderRadius: 8, backgroundColor: colors.surface, marginBottom: 12 },
@@ -1229,6 +1238,7 @@ const create_styles = (colors: Palette) =>
     stats: { flexDirection: "row", marginTop: 20, backgroundColor: colors.surface, borderRadius: 18, paddingVertical: 14 },
     stat: { flex: 1, alignItems: "center" },
     statValue: { color: colors.text, fontSize: 16, fontWeight: "600", marginTop: 4 },
+    totalTime: { color: colors.muted, fontSize: 14, marginTop: 8, textAlign: "center" },
     wrap: { flexDirection: "row", flexWrap: "wrap" },
     serve: {
       flexDirection: "row",

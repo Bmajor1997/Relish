@@ -469,6 +469,12 @@ test("the second check gets the recipe as data, and the allergen words add what'
   assert.deepEqual(with_detected_allergens(items(["water"], ["milk"])).allergens, ["milk"], "never removes one");
 });
 
+test("food words the 2026-11-29 audit found missing are read, and look-alikes aren't (app reads the same cases)", () => {
+  const { cases } = JSON.parse(readFileSync(new URL("../data/allergen-food-cases.json", import.meta.url), "utf8"));
+  const found = (item) => with_detected_allergens({ ...KATSU, allergens: [], ingredients: [{ amount: "1", unit: "", item }] }).allergens;
+  for (const [item, expected] of cases) assert.deepEqual(found(item), expected, item);
+});
+
 test("AI recipe instructions keep the wording consistent with the ingredients and flag brand-dependent nuts", () => {
   const instructions = recipe_payload({ kind: "cocktail", name: "Test Pilot" }).instructions;
   assert.match(instructions, /mention only ingredients that are in the ingredient list/);

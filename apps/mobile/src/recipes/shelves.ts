@@ -3,13 +3,18 @@
 import recipes from "./collection.json";
 import { COLLECTION, type CollectionDish } from "./collectionPhotos";
 
-type BundledRecipe = { prep_minutes: number; cook_minutes: number; cocktail: { non_alcoholic_version: string | null } | null };
+type BundledRecipe = {
+  prep_minutes: number;
+  cook_minutes: number;
+  wait_minutes?: number;
+  cocktail: { non_alcoholic_version: string | null } | null;
+};
 const RECIPES = recipes as Record<string, BundledRecipe>;
 const BY_ID = new Map(COLLECTION.map((dish) => [dish.id, dish]));
 
 export const dish_minutes = (dish: CollectionDish): number => {
   const r = RECIPES[dish.id];
-  return r ? r.prep_minutes + r.cook_minutes : 0;
+  return r ? r.prep_minutes + r.cook_minutes + (r.wait_minutes ?? 0) : 0;
 };
 
 /** Days since 1 January 1970 in the phone's own time zone, so picks change at local midnight. */

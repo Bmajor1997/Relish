@@ -10,7 +10,7 @@
 # Soak the cut potatoes in cold water for 15 minutes, then drain and pat very dry.
 # Heat oil to 325°F and fry the potatoes for 5 to 6 minutes until soft but pale. Drain.
 # Whisk the flour, baking powder and salt, then whisk in the cold beer until just smooth.
-# Raise the oil to 375°F. Pat the fish dry, dust with flour, dip in the batter and fry for 5 to 7 minutes until deep golden. Drain on a rack.
+# Raise the oil to 375°F. Pat the fish dry, dust with flour, dip in the batter and fry for 5 to 7 minutes until deep golden and the fish flakes easily (145°F). Drain on a rack.
 # Fry the potatoes again for 2 to 3 minutes until crisp. Salt well.
 # Serve with malt vinegar, lemon and tartar sauce.
 
@@ -151,6 +151,7 @@
 # Pour in the sauce, toss until glossy and stir in the peanuts. Serve with rice.
 
 @ biryani | Chicken Biryani | 6 | 40 | 60 | milk | Fragrant layered rice and spiced chicken, finished with saffron, fried onions and fresh herbs.
+W 30 | marinating
 - 2 | cups | basmati rice, soaked 30 minutes
 - 2 | lb | bone-in chicken pieces
 - 1 | cup | plain yogurt
@@ -225,6 +226,7 @@
 # Serve in warm tortillas with salsa, guacamole and sour cream.
 
 @ butter-chicken | Butter Chicken | 4 | 20 | 35 | milk | Tender chicken in a mild, silky tomato sauce enriched with butter and cream.
+W 30 | marinating
 - 1 1/2 | lb | boneless chicken thighs, cut into pieces
 - 1/2 | cup | plain yogurt
 - 1 | tbsp | ginger-garlic paste
@@ -259,6 +261,7 @@
 # Slice and serve over rice, topped with sesame seeds and green onions.
 
 @ crab-cakes | Maryland Crab Cakes | 4 | 20 | 10 | eggs, fish, milk, shellfish, wheat | Golden, lightly bound lump crab cakes seasoned with Old Bay.
+W 30 | chilling
 - 1 | lb | lump crab meat, picked over
 - 1 | | large egg
 - 1/4 | cup | mayonnaise
@@ -435,7 +438,7 @@ T Check the enchilada sauce label if you avoid wheat: some brands thicken it wit
 - 2 | tbsp | chopped parsley
 - | | salt and pepper
 # Pat the shrimp dry and season with salt and pepper.
-# Melt 2 tbsp butter in a skillet over medium-high heat and cook the shrimp 1 to 2 minutes per side. Remove.
+# Melt 2 tbsp butter in a skillet over medium-high heat and cook the shrimp 1 to 2 minutes per side, until pink and opaque. Remove.
 # Add the remaining butter, garlic and pepper flakes and cook 30 seconds.
 # Return the shrimp with the lemon juice and parsley and toss to coat.
 

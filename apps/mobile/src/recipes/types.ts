@@ -13,6 +13,10 @@ export type Recipe = {
   servings: number;
   prep_minutes: number;
   cook_minutes: number;
+  /** Hands-off waiting the recipe can't skip (marinating, chilling, soaking), counted in the total time. */
+  wait_minutes?: number;
+  /** What the wait is for, e.g. "marinating". */
+  wait_for?: string;
   ingredients: Ingredient[];
   steps: string[];
   allergens: string[];

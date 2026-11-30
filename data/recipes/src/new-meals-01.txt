@@ -288,6 +288,7 @@ V Use swordfish or mahi-mahi if fresh tuna is hard to find.
 @@ vegan = vegetarian
 
 @ haitian-griot | Haitian Griot | 6 | 30 | 105 | - | Haiti's celebration pork: shoulder marinated in citrus and epis, braised until tender, then fried until crisp and caramelized. Served with fiery pikliz and fried plantains.
+W 120 | marinating
 - 3 | lb | pork shoulder, cut into 1 1/2-inch cubes
 - 1/2 | cup | sour orange juice, or half orange and half lime juice
 - 1 | | lime, juiced

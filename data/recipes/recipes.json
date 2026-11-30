@@ -1588,6 +1588,8 @@
     "Bake on the hot baking sheet for 20 minutes, then lower the oven to 375°F and bake for 45 to 50 minutes more, until deep golden and the juices bubble through the slits. Cover the edges with foil if they brown too fast.",
     "Cool for at least 3 hours before slicing, so the filling can set."
    ],
+   "wait_minutes": 255,
+   "wait_for": "chilling and cooling",
    "allergens": [
     "milk",
     "wheat"
@@ -2661,6 +2663,8 @@
     "Bake for 45 to 50 minutes, until deep golden and crisp.",
     "Pour the cooled syrup slowly over the hot baklava. Let it sit uncovered for at least 6 hours, or overnight, before serving."
    ],
+   "wait_minutes": 360,
+   "wait_for": "setting",
    "allergens": [
     "milk",
     "tree nuts",
@@ -3365,6 +3369,8 @@
     "Cook in a very hot skillet in batches 2 to 3 minutes until caramelized.",
     "Top with green onions and sesame seeds and serve with rice and lettuce leaves."
    ],
+   "wait_minutes": 30,
+   "wait_for": "marinating",
    "allergens": [
     "sesame",
     "soy",
@@ -4089,6 +4095,8 @@
     "Wrap in the rolled-out pastry, seal, brush with egg and chill 15 minutes.",
     "Bake at 425°F for 35 to 40 minutes until 125°F inside for medium-rare. Rest 10 minutes before slicing."
    ],
+   "wait_minutes": 35,
+   "wait_for": "chilling",
    "allergens": [
     "eggs",
     "milk",
@@ -4985,6 +4993,8 @@
     "Layer the rice over the chicken, top with the reserved onions, herbs and saffron milk.",
     "Cover tightly and cook on very low heat for 25 minutes, until the chicken reaches 165°F. Gently mix before serving."
    ],
+   "wait_minutes": 30,
+   "wait_for": "marinating",
    "allergens": [
     "milk"
    ],
@@ -7005,7 +7015,7 @@
    ],
    "steps": [
     "Simmer the brats and onion in the beer for 15 minutes.",
-    "Sear the brats in a hot skillet or grill until browned.",
+    "Sear the brats in a hot skillet or grill until browned and 160°F in the center.",
     "Warm the sauerkraut with the onions, butter and caraway.",
     "Serve the brats on the sauerkraut with mustard."
    ],
@@ -7081,6 +7091,8 @@
     "Mash some beans to thicken and season.",
     "Serve with rice, greens, farofa and orange slices."
    ],
+   "wait_minutes": 480,
+   "wait_for": "soaking the beans",
    "allergens": [],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -7788,6 +7800,8 @@
     "Blend the sauce smooth if you like, then add the chicken and simmer 10 minutes, until it reaches 165°F.",
     "Stir in the cream, remaining garam masala, crushed fenugreek, sugar and salt. Top with cilantro and serve with rice or naan."
    ],
+   "wait_minutes": 30,
+   "wait_for": "marinating",
    "allergens": [
     "milk"
    ],
@@ -10350,6 +10364,8 @@
     "Bake for 75 to 85 minutes, until the edges are set and the center still jiggles slightly.",
     "Turn off the oven, prop the door open and leave the cheesecake inside for 1 hour. Then cool on a rack and refrigerate for at least 6 hours, or overnight."
    ],
+   "wait_minutes": 420,
+   "wait_for": "cooling and chilling",
    "allergens": [
     "eggs",
     "milk",
@@ -10597,6 +10613,8 @@
     "Simmer, covered, 30 minutes, then uncovered 10 minutes until the sauce reduces. Stir in the sugar.",
     "Serve with steamed rice."
    ],
+   "wait_minutes": 30,
+   "wait_for": "marinating",
    "allergens": [
     "soy",
     "wheat"
@@ -12140,6 +12158,8 @@
     "Grill the skewers 3 to 4 minutes per side until charred and cooked through (165°F).",
     "Serve with the peanut sauce."
    ],
+   "wait_minutes": 60,
+   "wait_for": "marinating",
    "allergens": [
     "peanuts",
     "soy",
@@ -12223,6 +12243,8 @@
     "Warm the pitas.",
     "Fill with chicken, vegetables, pickles and sauce, and roll up."
    ],
+   "wait_minutes": 120,
+   "wait_for": "marinating",
    "allergens": [
     "milk",
     "sesame",
@@ -12500,6 +12522,8 @@
     "Add the tomatoes, sugar and 1/2 tsp salt. Simmer 15 minutes, stirring now and then, until thick and the oil starts to pool at the edges. For a smooth restaurant-style sauce, blend it now.",
     "Stir in the cream and fenugreek, then add the chicken and any juices. Simmer 8 to 10 minutes until the chicken is cooked through (165°F) and tender. Taste and adjust the salt. Top with cilantro and serve with rice and naan."
    ],
+   "wait_minutes": 60,
+   "wait_for": "marinating",
    "allergens": [
     "milk",
     "wheat"
@@ -12847,6 +12871,8 @@
     "Add the marinade, remaining mustard, chili, bay leaf, stock cube and water. Nestle in the chicken.",
     "Cover and simmer gently for 30 minutes, until the chicken is tender. Add the olives for the last 5 minutes. Serve over rice with plenty of onion sauce."
    ],
+   "wait_minutes": 180,
+   "wait_for": "marinating",
    "allergens": [
     "peanuts"
    ],
@@ -12948,6 +12974,8 @@
      "Add the marinade, remaining mustard, chili, bay leaf, vegetable stock cube and water. Nestle in the tofu and add the chickpeas.",
      "Cover and simmer gently for 15 minutes so the tofu soaks up the sauce. Add the olives for the last 5 minutes. Serve over rice with plenty of onion sauce."
     ],
+    "wait_minutes": 180,
+    "wait_for": "marinating",
     "allergens": [
      "peanuts",
      "soy"
@@ -13047,6 +13075,8 @@
      "Add the marinade, remaining mustard, chili, bay leaf, vegetable stock cube and water. Nestle in the tofu and add the chickpeas.",
      "Cover and simmer gently for 15 minutes so the tofu soaks up the sauce. Add the olives for the last 5 minutes. Serve over rice with plenty of onion sauce."
     ],
+    "wait_minutes": 180,
+    "wait_for": "marinating",
     "allergens": [
      "peanuts",
      "soy"
@@ -13429,6 +13459,8 @@
     "Flip, baste with marinade and roast 20 minutes more.",
     "Brush with honey and broil 2 to 3 minutes until charred at the edges. Slice."
    ],
+   "wait_minutes": 480,
+   "wait_for": "marinating",
    "allergens": [
     "sesame",
     "shellfish",
@@ -13597,6 +13629,8 @@
     "Roast at 350°F for 1 1/2 hours on a rack, then at 425°F for 15 to 20 minutes until the skin is crisp and mahogany.",
     "Carve and serve in pancakes with hoisin, cucumber and green onion."
    ],
+   "wait_minutes": 480,
+   "wait_for": "drying in the fridge",
    "allergens": [
     "sesame",
     "soy",
@@ -14450,6 +14484,8 @@
     "Roast at 325°F for 3 1/2 to 4 hours until it shreds easily.",
     "Shred and serve in tortillas with the pickled onions and salsa."
    ],
+   "wait_minutes": 240,
+   "wait_for": "marinating",
    "allergens": [],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -14891,6 +14927,8 @@
     "Toss with the cabbage and carrot and season.",
     "Chill 30 minutes before serving."
    ],
+   "wait_minutes": 30,
+   "wait_for": "chilling",
    "allergens": [
     "eggs"
    ],
@@ -15351,6 +15389,8 @@
     "Stir in the okra and butter. Press the cou-cou into a buttered bowl, then turn it out onto a plate.",
     "Make a well in the top and spoon over the fish and plenty of sauce. Serve with extra pepper sauce and lime."
    ],
+   "wait_minutes": 30,
+   "wait_for": "marinating",
    "allergens": [
     "fish",
     "milk"
@@ -15470,6 +15510,8 @@
      "Stir in the okra and butter. Press the cou-cou into a buttered bowl, then turn it out onto a plate.",
      "Make a well in the top and spoon over the eggplant and plenty of sauce. Serve with extra pepper sauce and lime."
     ],
+    "wait_minutes": 30,
+    "wait_for": "marinating",
     "allergens": [
      "milk"
     ],
@@ -15585,6 +15627,8 @@
      "Stir in the okra and olive oil. Press the cou-cou into an oiled bowl, then turn it out onto a plate.",
      "Make a well in the top and spoon over the eggplant and plenty of sauce. Serve with extra pepper sauce and lime."
     ],
+    "wait_minutes": 30,
+    "wait_for": "marinating",
     "allergens": [],
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -15665,6 +15709,8 @@
     "Fry in butter over medium heat for 4 to 5 minutes per side until golden.",
     "Serve with lemon and tartar sauce."
    ],
+   "wait_minutes": 30,
+   "wait_for": "chilling",
    "allergens": [
     "eggs",
     "fish",
@@ -16459,6 +16505,8 @@
     "Cool the ramekins on a rack, then cover and refrigerate for at least 4 hours.",
     "Just before serving, sprinkle each with 1 teaspoon sugar and melt it with a kitchen torch until deep golden and bubbling. Let it harden for 1 minute."
    ],
+   "wait_minutes": 240,
+   "wait_for": "chilling",
    "allergens": [
     "eggs",
     "milk"
@@ -16534,6 +16582,8 @@
     "Cook for 1 minute, until the edges lift and the underside is lightly golden. Flip and cook for 20 to 30 seconds more.",
     "Stack the crêpes on a plate. Serve folded into quarters with a squeeze of lemon and a sprinkle of sugar."
    ],
+   "wait_minutes": 30,
+   "wait_for": "resting the batter",
    "allergens": [
     "eggs",
     "milk",
@@ -17402,6 +17452,8 @@
     "Add the lentils with their liquid and simmer gently 45 minutes, mashing some, until creamy.",
     "Stir in the cream and fenugreek and season."
    ],
+   "wait_minutes": 480,
+   "wait_for": "soaking the lentils and beans",
    "allergens": [
     "milk"
    ],
@@ -19992,6 +20044,8 @@
     "Whisk the tahini, lemon juice and water to a pourable sauce with a pinch of salt.",
     "Serve with pita, salad, pickles and tahini sauce."
    ],
+   "wait_minutes": 480,
+   "wait_for": "soaking the chickpeas",
    "allergens": [
     "sesame",
     "wheat"
@@ -20890,7 +20944,7 @@
     "Soak the cut potatoes in cold water for 15 minutes, then drain and pat very dry.",
     "Heat oil to 325°F and fry the potatoes for 5 to 6 minutes until soft but pale. Drain.",
     "Whisk the flour, baking powder and salt, then whisk in the cold beer until just smooth.",
-    "Raise the oil to 375°F. Pat the fish dry, dust with flour, dip in the batter and fry for 5 to 7 minutes until deep golden. Drain on a rack.",
+    "Raise the oil to 375°F. Pat the fish dry, dust with flour, dip in the batter and fry for 5 to 7 minutes until deep golden and the fish flakes easily (145°F). Drain on a rack.",
     "Fry the potatoes again for 2 to 3 minutes until crisp. Salt well.",
     "Serve with malt vinegar, lemon and tartar sauce."
    ],
@@ -21351,6 +21405,8 @@
     "Cool in the water bath for 30 minutes, then refrigerate for at least 6 hours, or overnight.",
     "To serve, run a thin knife around the edge, set a deep plate on top and flip quickly. Let the caramel pour over."
    ],
+   "wait_minutes": 390,
+   "wait_for": "cooling and chilling",
    "allergens": [
     "eggs",
     "milk"
@@ -21602,6 +21658,8 @@
     "Fry again at 375°F for 3 to 4 minutes until golden and crisp.",
     "Drain and toss with salt."
    ],
+   "wait_minutes": 40,
+   "wait_for": "soaking and cooling",
    "allergens": [
     "peanuts"
    ],
@@ -21930,7 +21988,7 @@
    ],
    "steps": [
     "Pat the shrimp dry and season with salt and pepper.",
-    "Melt 2 tbsp butter in a skillet over medium-high heat and cook the shrimp 1 to 2 minutes per side. Remove.",
+    "Melt 2 tbsp butter in a skillet over medium-high heat and cook the shrimp 1 to 2 minutes per side, until pink and opaque. Remove.",
     "Add the remaining butter, garlic and pepper flakes and cook 30 seconds.",
     "Return the shrimp with the lemon juice and parsley and toss to coat."
    ],
@@ -24459,6 +24517,8 @@
     "Heat 1 inch of oil to 350°F. Fry the pork in batches for 4 to 6 minutes, until deep golden and crisp at the edges.",
     "Drain and serve hot with pikliz, fried plantains and rice, with a squeeze of sour orange on top."
    ],
+   "wait_minutes": 120,
+   "wait_for": "marinating",
    "allergens": [],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -24547,6 +24607,8 @@
      "Heat 1 inch of oil to 350°F and fry in batches for 4 to 5 minutes, until deep golden and crisp.",
      "Drain and serve hot with pikliz, plantains and rice, with a squeeze of sour orange on top."
     ],
+    "wait_minutes": 120,
+    "wait_for": "marinating",
     "allergens": [
      "soy"
     ],
@@ -24632,6 +24694,8 @@
      "Heat 1 inch of oil to 350°F and fry in batches for 4 to 5 minutes, until deep golden and crisp.",
      "Drain and serve hot with pikliz, plantains and rice, with a squeeze of sour orange on top."
     ],
+    "wait_minutes": 120,
+    "wait_for": "marinating",
     "allergens": [
      "soy"
     ],
@@ -25808,6 +25872,8 @@
     "Add the warm chickpeas and the cumin, if using, and blend for 3 to 4 minutes, scraping down the sides, until completely smooth. Add more ice water if it's too thick.",
     "Taste for salt and lemon. Spread in a shallow bowl, swirl a groove with the back of a spoon, and fill it with olive oil. Sprinkle with paprika and parsley and serve with warm pita."
    ],
+   "wait_minutes": 480,
+   "wait_for": "soaking the chickpeas",
    "allergens": [
     "sesame",
     "wheat"
@@ -27232,7 +27298,7 @@
     "glass": "coupe",
     "garnish": "apple slice",
     "alcoholic": true,
-    "non_alcoholic_version": "Apple cider with lemon and grenadine."
+    "non_alcoholic_version": "Unfiltered apple juice (non-alcoholic sweet cider) with lemon and grenadine."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -27306,6 +27372,8 @@
     "Add the fish and toss.",
     "Fold in the ackee gently and heat through. Season with pepper."
    ],
+   "wait_minutes": 480,
+   "wait_for": "soaking the salt cod",
    "allergens": [
     "fish"
    ],
@@ -28542,7 +28610,7 @@
     "steps": [
      "Pat the tofu very dry. Season, then coat in flour, beaten egg and panko.",
      "Fry in 1/2 inch of oil at 350°F for 2 to 3 minutes a side, until golden and crisp. Drain on a rack and slice into strips.",
-     "In a small frying pan, simmer the kombu kombu dashi or mushroom broth, soy sauce, mirin and sugar with the onion for 3 to 4 minutes, until the onion is soft.",
+     "In a small frying pan, simmer the kombu dashi or mushroom broth, soy sauce, mirin and sugar with the onion for 3 to 4 minutes, until the onion is soft.",
      "Lay one sliced cutlet on the onions. Pour half the beaten eggs around and over it, cover and cook 1 minute, until the egg is just barely set.",
      "Slide it over a bowl of rice and top with green onion. Repeat for the second bowl."
     ],
@@ -29735,6 +29803,8 @@
     "Heat a grill to high. Grill the skewers for 10 to 12 minutes, turning every few minutes, until charred outside and still pink inside (135°F for medium-rare).",
     "Rest for 5 minutes, then serve with flatbread, tomatoes and sliced onions sprinkled with sumac."
    ],
+   "wait_minutes": 240,
+   "wait_for": "marinating",
    "allergens": [
     "milk",
     "wheat"
@@ -31693,6 +31763,8 @@
     "Toss with the pasta, celery, onion, pepper and eggs. Season.",
     "Chill at least 1 hour and sprinkle with paprika."
    ],
+   "wait_minutes": 60,
+   "wait_for": "chilling",
    "allergens": [
     "eggs",
     "wheat"
@@ -34522,6 +34594,8 @@
     "Add the tofu and wakame and heat gently for 1 to 2 minutes. Do not let the soup boil.",
     "Ladle into bowls and top with the scallions."
    ],
+   "wait_minutes": 30,
+   "wait_for": "soaking the kombu",
    "allergens": [
     "fish",
     "soy"
@@ -34589,6 +34663,8 @@
      "Add the tofu and wakame and heat gently for 1 to 2 minutes. Do not let the soup boil.",
      "Ladle into bowls and top with the scallions."
     ],
+    "wait_minutes": 30,
+    "wait_for": "soaking the kombu",
     "allergens": [
      "soy"
     ],
@@ -34652,6 +34728,8 @@
      "Add the tofu and wakame and heat gently for 1 to 2 minutes. Do not let the soup boil.",
      "Ladle into bowls and top with the scallions."
     ],
+    "wait_minutes": 30,
+    "wait_for": "soaking the kombu",
     "allergens": [
      "soy"
     ],
@@ -37729,6 +37807,8 @@
     "Thread onto skewers and grill 5 to 6 minutes per side.",
     "Dust with more spice and serve with onion, tomato and cabbage."
    ],
+   "wait_minutes": 60,
+   "wait_for": "marinating",
    "allergens": [
     "peanuts"
    ],
@@ -38560,6 +38640,8 @@
     "Add the bean sprouts and green onions for 30 seconds.",
     "Serve topped with peanuts, lime and chili flakes."
    ],
+   "wait_minutes": 30,
+   "wait_for": "soaking the noodles",
    "allergens": [
     "eggs",
     "fish",
@@ -40332,6 +40414,8 @@
     "Mound the rest of the rice on top, poke holes, drizzle with butter and saffron. Wrap the lid in a towel and cover.",
     "Cook 10 minutes on medium, then 50 minutes on low. Turn out onto a plate so the crust is on top."
    ],
+   "wait_minutes": 60,
+   "wait_for": "soaking the rice",
    "allergens": [
     "milk"
    ],
@@ -42342,6 +42426,8 @@
     "Heat a grill or grill pan to medium-high. Grill the skewers for 10 to 12 minutes, turning every few minutes, until charred at the edges and cooked through (145°F).",
     "Serve the pork on warm pita with tzatziki, tomato and onion, or on a plate with lemon wedges."
    ],
+   "wait_minutes": 120,
+   "wait_for": "marinating",
    "allergens": [
     "milk",
     "wheat"
@@ -42724,6 +42810,8 @@
     "Heat the oil to 375°F and fry the potatoes again for 2 to 3 minutes, until deep golden and crisp. Drain and salt right away.",
     "Pile the hot fries into bowls, scatter over the cheese curds and pour the very hot gravy on top. Serve right away."
    ],
+   "wait_minutes": 30,
+   "wait_for": "soaking the potatoes",
    "allergens": [
     "milk",
     "wheat"
@@ -43147,6 +43235,8 @@
     "Scatter the bacon in the warm pastry shell and pour in the custard.",
     "Bake for 35 to 40 minutes, until the edges are set but the center still wobbles slightly. Cool for at least 20 minutes before slicing."
    ],
+   "wait_minutes": 95,
+   "wait_for": "chilling and cooling",
    "allergens": [
     "eggs",
     "milk",
@@ -45693,6 +45783,8 @@
     "Bring to a boil, skim, then simmer, covered, for 50 to 60 minutes, until the meat pulls easily from the bone and the rice is soft.",
     "Serve each hen in a large bowl of broth, scattered with green onion. Season with salt and pepper at the table and eat with kimchi."
    ],
+   "wait_minutes": 60,
+   "wait_for": "soaking the rice",
    "allergens": [],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -45786,6 +45878,8 @@
      "Add the king oyster mushrooms and tofu and simmer 5 minutes more.",
      "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with kimchi."
     ],
+    "wait_minutes": 60,
+    "wait_for": "soaking the rice",
     "allergens": [
      "soy"
     ],
@@ -45876,6 +45970,8 @@
      "Add the king oyster mushrooms and tofu and simmer 5 minutes more.",
      "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with kimchi."
     ],
+    "wait_minutes": 60,
+    "wait_for": "soaking the rice",
     "allergens": [
      "soy"
     ],
@@ -46053,6 +46149,8 @@
     "Cover and chill for at least 4 hours, or overnight.",
     "Just before serving, stir in the sparkling water, if using, and pour over ice with some of the fruit in each glass."
    ],
+   "wait_minutes": 240,
+   "wait_for": "chilling",
    "allergens": [],
    "cocktail": {
     "glass": "wine glass",
@@ -46259,6 +46357,8 @@
     "Remove the beef. Stir the gingersnaps and raisins into the liquid and simmer until thick.",
     "Slice the beef and serve with the gravy."
    ],
+   "wait_minutes": 4320,
+   "wait_for": "marinating",
    "allergens": [
     "wheat"
    ],
@@ -48518,6 +48618,8 @@
     "Fry for 15 to 18 minutes, turning every few minutes, until deep golden and the meat reaches 165°F in the breast and 175°F in the thighs and drumsticks.",
     "Drain on a rack set over a sheet pan and season lightly with salt while hot. Let the oil come back to 350°F between batches."
    ],
+   "wait_minutes": 240,
+   "wait_for": "marinating",
    "allergens": [
     "milk",
     "wheat"
@@ -49389,6 +49491,8 @@
     "Rest the steak for 10 minutes, then slice thinly across the grain.",
     "Serve with plenty of chimichurri spooned over."
    ],
+   "wait_minutes": 30,
+   "wait_for": "bringing the steak to room temperature",
    "allergens": [],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -50310,6 +50414,8 @@
     "Chop the pork and pineapple into small pieces.",
     "Pile into warm tortillas and top with chopped onion, cilantro, a squeeze of lime and salsa."
    ],
+   "wait_minutes": 120,
+   "wait_for": "marinating",
    "allergens": [],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -51243,6 +51349,8 @@
     "Rest the wrapped brisket in an empty cooler or a 150°F oven for at least 1 hour, or up to 4.",
     "Slice across the grain into pencil-thick slices, separating the lean flat from the fattier point, and serve with pickles and onion."
    ],
+   "wait_minutes": 60,
+   "wait_for": "resting",
    "allergens": [],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -51822,6 +51930,8 @@
     "Smooth the top, cover and refrigerate for at least 6 hours, or overnight.",
     "Dust generously with cocoa through a fine sieve just before serving."
    ],
+   "wait_minutes": 360,
+   "wait_for": "chilling",
    "allergens": [
     "eggs",
     "milk",
@@ -52857,6 +52967,8 @@
     "Pat small balls of dough into thin 4-inch rounds and fry 30 seconds per side until puffed.",
     "Put two bara together, top with chickpeas and the sauces."
    ],
+   "wait_minutes": 60,
+   "wait_for": "rising",
    "allergens": [
     "wheat"
    ],
@@ -54127,6 +54239,8 @@
     "Fold in half and slide out.",
     "Wrap pieces in lettuce with herbs and dip in nuoc cham."
    ],
+   "wait_minutes": 30,
+   "wait_for": "resting the batter",
    "allergens": [
     "fish",
     "shellfish"
@@ -55052,6 +55166,8 @@
     "Steam over boiling water for 8 minutes, until the filling is cooked through (160°F).",
     "Serve right away with black vinegar and ginger matchsticks for dipping."
    ],
+   "wait_minutes": 180,
+   "wait_for": "chilling the broth jelly",
    "allergens": [
     "sesame",
     "soy",

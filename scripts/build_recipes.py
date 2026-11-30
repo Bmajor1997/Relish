@@ -10,13 +10,18 @@ Each source file holds recipes in a compact text form:
     T tip: why a step works or what to look for                               (optional, up to 8)
     S make-ahead and storage                                                  (optional)
     V variation                                                               (optional, up to 6)
+    W minutes | what the wait is for, e.g. 240 | marinating                   (optional)
+
+W is hands-off waiting the recipe can't skip (marinating, chilling, soaking, resting, rising). It is counted in the
+recipe's total time. Use the shortest time the steps allow; a required overnight wait counts as 8 hours (480).
+Short waits (under 30 minutes) stay in the prep time.
 
 A recipe can be followed by its vegetarian and vegan versions, which the recipe screen's "Make it" chips show
 without asking the server:
 
     @@ vegan | Title | prep minutes | cook minutes | allergens | Description
     ~ old text => new text      swap applied to the regular recipe's ingredients, steps, tips and notes (any number)
-    - / # / G / T / S / V       optional: any of these lines replace that whole part of the regular recipe
+    - / # / G / T / S / V / W   optional: any of these lines replace that whole part of the regular recipe
     @@ vegetarian = same        the regular recipe already is vegetarian (or vegan)
     @@ vegan = vegetarian       the vegetarian version is already vegan (its title says "Vegan" instead)
 
@@ -98,7 +103,8 @@ for path in sorted(SRC.glob("*.txt")) + sorted(PENDING.glob("*.txt")):
             v = {"variant_of": base["stem"], "stem": f'{base["stem"]}~{diet}', "title": title, "description": desc,
                  "prep_minutes": int(prep), "cook_minutes": int(cook), "swaps": [], "parts": set(),
                  "allergens": [a.strip() for a in allergens.split(",") if a.strip() and a.strip() != "-"],
-                 "ingredients": [], "steps": [], "tips": [], "variations": [], "make_ahead": "", "cocktail": None, "note": None}
+                 "ingredients": [], "steps": [], "tips": [], "variations": [], "make_ahead": "", "cocktail": None, "note": None,
+                 "wait_minutes": 0, "wait_for": ""}
             base.setdefault("variants", {})[diet] = v
             current = v
             continue
@@ -109,7 +115,7 @@ for path in sorted(SRC.glob("*.txt")) + sorted(PENDING.glob("*.txt")):
             else:
                 current["swaps"].append((old.strip(), new.strip()))
             continue
-        if current is not None and current.get("variant_of") and tag in "-#GTSV!":
+        if current is not None and current.get("variant_of") and tag in "-#GTSVW!":
             current["parts"].add(tag)
         if tag == "@":
             if current is not None and current.get("variant_of"):
@@ -123,7 +129,7 @@ for path in sorted(SRC.glob("*.txt")) + sorted(PENDING.glob("*.txt")):
             current = {"stem": stem, "title": title, "description": desc, "servings": int(serv), "prep_minutes": int(prep),
                        "cook_minutes": int(cook), "ingredients": [], "steps": [],
                        "allergens": [a.strip() for a in allergens.split(",") if a.strip() and a.strip() != "-"],
-                       "cocktail": None, "note": None, "tips": [], "make_ahead": "", "variations": []}
+                       "cocktail": None, "note": None, "tips": [], "make_ahead": "", "variations": [], "wait_minutes": 0, "wait_for": ""}
             if stem in recipes:
                 fail(stem, "written twice")
             recipes[stem] = current
@@ -154,6 +160,12 @@ for path in sorted(SRC.glob("*.txt")) + sorted(PENDING.glob("*.txt")):
             current["make_ahead"] = rest
         elif tag == "V":
             current["variations"].append(rest)
+        elif tag == "W":
+            parts = [p.strip() for p in rest.split("|")]
+            if len(parts) != 2 or not parts[0].isdigit() or not parts[1]:
+                fail(current["stem"], f"bad wait line {rest}")
+                continue
+            current["wait_minutes"], current["wait_for"] = int(parts[0]), parts[1]
         else:
             problems.append(f"{path.name}: unknown line {line[:60]}")
 
@@ -184,7 +196,10 @@ def check(stem, r, kind):
         fail(stem, "up to 8 tips, 6 variations and 600 characters of make-ahead")
     if any(len(t) > 300 for t in r["tips"] + r["variations"]):
         fail(stem, "tips and variations must be 300 characters or less")
-    return {k: r[k] for k in FIELDS} | {"allergens": sorted(set(r["allergens"])), "cocktail": r["cocktail"],
+    if not (0 <= r["wait_minutes"] <= 10080) or len(r["wait_for"]) > 60 or bool(r["wait_minutes"]) != bool(r["wait_for"]):
+        fail(stem, "a wait needs 1 to 10080 minutes and up to 60 characters saying what it is for")
+    wait = {"wait_minutes": r["wait_minutes"], "wait_for": r["wait_for"]} if r["wait_minutes"] else {}
+    return {k: r[k] for k in FIELDS} | wait | {"allergens": sorted(set(r["allergens"])), "cocktail": r["cocktail"],
                                         "note": r["note"] or NOTES[kind], "tips": r["tips"], "make_ahead": r["make_ahead"],
                                         "variations": r["variations"]}
 
@@ -205,6 +220,8 @@ def make_version(base, v):
     out["steps"] = v["steps"] if "#" in v["parts"] else [swap(x, sw) for x in base["steps"]]
     out["tips"] = v["tips"] if "T" in v["parts"] else [swap(x, sw) for x in base["tips"]]
     out["variations"] = v["variations"] if "V" in v["parts"] else []
+    w = v if "W" in v["parts"] else base
+    out["wait_minutes"], out["wait_for"] = w["wait_minutes"], swap(w["wait_for"], sw)
     out["make_ahead"] = v["make_ahead"] if "S" in v["parts"] else swap(base["make_ahead"], sw)
     out["note"] = v["note"] if "!" in v["parts"] else (swap(base["note"], sw) if base["note"] else None)
     c = v["cocktail"] if "G" in v["parts"] else base["cocktail"]

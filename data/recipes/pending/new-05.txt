@@ -58,6 +58,7 @@ S The stew tastes even better reheated the next day. Keep it in the fridge for u
 V Use canned tuna or Spam in place of the pork belly.
 
 @ pork-souvlaki | Pork Souvlaki with Tzatziki | 4 | 25 | 12 | milk, wheat | Greece's favorite street food: cubes of pork marinated in lemon, garlic, oregano and olive oil, grilled on skewers and tucked into warm pita with tzatziki, tomato and onion.
+W 120 | marinating
 - 2 | lb | boneless pork shoulder, cut into 1-inch cubes
 - 1/3 | cup | extra-virgin olive oil
 - 3 | tbsp | fresh lemon juice
@@ -109,6 +110,7 @@ S Chop the herbs and vegetables a few hours ahead and keep them in the fridge se
 V Gluten-free: use 1/2 cup cooked quinoa instead of bulgur.
 
 @ lamb-shish-kebab | Lamb Shish Kebab | 4 | 20 | 15 | milk, wheat | Turkish grilled lamb skewers: chunks of leg of lamb marinated in onion juice, yogurt and red pepper paste, grilled with peppers and onion.
+W 240 | marinating
 - 2 | lb | boneless leg of lamb, cut into 1 1/2-inch cubes
 - 1 | | large onion
 - 1/2 | cup | plain whole-milk yogurt

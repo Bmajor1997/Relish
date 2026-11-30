@@ -90,6 +90,7 @@ V Add 1/2 tsp hot paprika for a spicier version.
 ~ stir in the sour cream when reheating. Nokedli can be made a day ahead and warmed in butter. => stir in the cashew cream when reheating. Nokedli can be made a day ahead and warmed in olive oil.
 
 @ chicken-yassa | Chicken Yassa | 6 | 20 | 75 | peanuts | Senegal's beloved braise: chicken marinated in lemon, mustard and garlic, grilled, then simmered with a mountain of slowly caramelized onions, olives and a whole hot pepper.
+W 180 | marinating
 - 3 | lb | bone-in chicken thighs and legs
 - 4 | | lemons, juiced
 - 3 | tbsp | Dijon mustard, divided
@@ -225,7 +226,6 @@ T The egg is served softly set. For anyone pregnant, older or with a weakened im
 ~ dashi => kombu dashi or mushroom broth
 ~ Make a few small cuts in the fat around each chop so it stays flat. Season, then coat in flour, beaten egg and panko. => Pat the tofu very dry. Season, then coat in flour, beaten egg and panko.
 ~ Fry in 1/2 inch of oil at 340°F for 3 to 4 minutes a side, until golden and cooked through. => Fry in 1/2 inch of oil at 350°F for 2 to 3 minutes a side, until golden and crisp.
-~ simmer the dashi, soy sauce => simmer the kombu dashi, soy sauce
 ~ Leftover tonkatsu is perfect here; the sauce brings it back to life. => Press the tofu for 20 minutes so the coating stays crisp.
 ~ Fry the cutlets up to a day ahead => Fry the tofu cutlets up to a day ahead
 @@ vegan | Vegan Tofu Katsudon | 20 | 25 | wheat, soy | A crisp tofu cutlet in sweet-savory kombu dashi with onions, topped with a soft-set silken tofu "egg" over rice.
@@ -343,6 +343,7 @@ V Use canned mackerel or sardines, a favorite shortcut in Burmese homes abroad.
 ~ top with egg, cilantro => top with tofu, cilantro
 
 @ samgyetang | Samgyetang (Korean Ginseng Chicken Soup) | 2 | 20 | 60 | - | Korea's restorative summer soup: a whole small chicken stuffed with sweet rice, ginseng, jujubes and garlic, simmered until falling-off-the-bone tender in a milky broth.
+W 60 | soaking the rice
 - 2 | | Cornish hens (about 1 1/2 lb each)
 - 1/2 | cup | sweet (glutinous) rice, soaked 1 hour
 - 2 | | fresh ginseng roots (or 2 tbsp dried ginseng)
