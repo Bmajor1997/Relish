@@ -2,10 +2,11 @@
 // the shop and cleared afterwards. What the pantry already has is left out when a recipe is added.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
-import { useCallback, useState } from "react";
+import { type ReactNode, useCallback, useState } from "react";
 import { ActivityIndicator, Modal, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../AppContext";
+import { open_kitchen } from "../planner/kitchen";
 import { match_ingredient } from "../planner/ingredientNames";
 import { pantry_keys } from "../planner/pantryInventory";
 import type { Candidate } from "../planner/pantryMatch";
@@ -30,24 +31,33 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
   const [text, set_text] = useState("");
   const [problem, set_problem] = useState<string | null>(null);
   const [note, set_note] = useState<string | null>(initial_note ?? (typeof params.note === "string" ? params.note.slice(0, 400) : null));
+  // The item just removed and where it was, for Undo. Any other change to the list ends the chance to undo it, so
+  // Undo always puts back exactly what was removed, once.
+  const [removed, set_removed] = useState<{ item: ShoppingItem; index: number } | null>(null);
+  // The list couldn't be read: say so with Try again, instead of showing an empty list.
+  const [load_failed, set_load_failed] = useState(false);
 
   const reload = useCallback(async () => {
-    const [list, kept] = await Promise.all([shopping?.list() ?? [], saved.list()]);
-    set_items(list);
-    set_recipes(kept);
+    try {
+      const [list, kept] = await Promise.all([shopping?.list() ?? [], saved.list()]);
+      set_items(list);
+      set_recipes(kept);
+      set_load_failed(false);
+    } catch {
+      set_items((shown) => shown ?? []);
+      set_load_failed(true);
+    }
   }, [shopping, saved]);
   useFocusEffect(
     useCallback(() => {
-      reload().catch(() => {
-        set_items([]);
-        set_problem("Couldn't load your shopping list. Please try again.");
-      });
+      void reload();
     }, [reload]),
   );
 
   // Every change returns the new list, which replaces the one on screen.
   const apply = async (change: Promise<ShoppingItem[]> | undefined) => {
     set_problem(null);
+    set_removed(null);
     try {
       if (change) set_items(await change);
       return true;
@@ -66,6 +76,7 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
     set_picking(false);
     set_note(null);
     set_problem(null);
+    set_removed(null);
     try {
       const have = pantry_keys((await pantry?.list()) ?? []);
       const result = await shopping?.add_recipes([{ recipe: c.recipe }], {
@@ -90,6 +101,16 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
     }
   }
 
+  async function remove(item: ShoppingItem) {
+    const index = (items ?? []).findIndex((i) => i.id === item.id);
+    if (await apply(shopping?.remove(item.id))) set_removed({ item, index });
+  }
+  async function undo() {
+    if (!removed) return;
+    const { item, index } = removed;
+    await apply(shopping?.restore(item, index));
+  }
+
   if (!items)
     return (
       <View style={[styles.screen, { justifyContent: "center" }]}>
@@ -98,45 +119,78 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
     );
   const left = items.filter((i) => !i.checked);
   const done = items.filter((i) => i.checked);
-  const row = (item: ShoppingItem) => (
-    <View key={item.id} style={styles.row}>
-      <Pressable
-        accessibilityRole="checkbox"
-        accessibilityState={{ checked: item.checked }}
-        accessibilityLabel={shopping_label(item)}
-        onPress={() => void apply(shopping?.toggle(item.id))}
-        hitSlop={6}
-      >
-        <Ionicons
-          name={item.checked ? "checkbox" : "square-outline"}
-          size={24}
-          color={item.checked ? colors.muted : colors.accentInk}
-          accessible={false}
-        />
-      </Pressable>
+  // Undo shows where the removed item was, among the items to buy or those in the cart.
+  const undo_row = removed && (
+    <View key={`undo-${removed.item.id}`} style={[styles.row, styles.undo]} accessibilityLiveRegion="polite">
+      <Text style={[type.body, { flex: 1 }]}>{`Removed ${shopping_label(removed.item)}.`}</Text>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`Edit ${shopping_label(item)}`}
-        onPress={() => set_editing(item)}
-        style={{ flex: 1 }}
+        accessibilityLabel={`Undo removing ${removed.item.name}`}
+        onPress={() => void undo()}
+        style={styles.undoButton}
       >
-        <Text style={[type.body, item.checked && { textDecorationLine: "line-through", color: colors.muted }]}>{shopping_label(item)}</Text>
-        {!!item.from.length && <Text style={type.muted}>For {item.from.join(", ")}</Text>}
-      </Pressable>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`Remove ${item.name}`}
-        hitSlop={8}
-        onPress={() => void apply(shopping?.remove(item.id))}
-      >
-        <Ionicons name="close" size={20} color={colors.muted} />
+        <Text style={[type.body, { color: colors.accentInk, fontWeight: "700" }]}>Undo</Text>
       </Pressable>
     </View>
   );
+  const with_undo = (list: ShoppingItem[], checked: boolean) => {
+    const rows: ReactNode[] = list.map(row);
+    if (!removed || !items.length || removed.item.checked !== checked) return rows;
+    const before = items.slice(0, removed.index).filter((i) => i.checked === checked).length;
+    rows.splice(before, 0, undo_row);
+    return rows;
+  };
+  function row(item: ShoppingItem) {
+    return (
+      <View key={item.id} style={styles.row}>
+        <Pressable
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: item.checked }}
+          accessibilityLabel={shopping_label(item)}
+          onPress={() => void apply(shopping?.toggle(item.id))}
+          style={styles.iconButton}
+        >
+          <Ionicons
+            name={item.checked ? "checkbox" : "square-outline"}
+            size={24}
+            color={item.checked ? colors.muted : colors.accentInk}
+            accessible={false}
+          />
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Edit ${shopping_label(item)}`}
+          onPress={() => set_editing(item)}
+          style={{ flex: 1 }}
+        >
+          <Text style={[type.body, item.checked && { textDecorationLine: "line-through", color: colors.muted }]}>
+            {shopping_label(item)}
+          </Text>
+          {!!item.from.length && <Text style={type.muted}>For {item.from.join(", ")}</Text>}
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Remove ${item.name}`}
+          onPress={() => void remove(item)}
+          style={styles.iconButton}
+        >
+          <Ionicons name="close" size={20} color={colors.muted} />
+        </Pressable>
+      </View>
+    );
+  }
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ padding: 20, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
       <Text style={type.muted}>The same ingredient in the same unit is added together. Tap an item to change it.</Text>
+      {load_failed && (
+        <View style={styles.confirm}>
+          <Text style={type.error} accessibilityRole="alert">
+            {"Couldn't load your shopping list. Nothing on it has been removed."}
+          </Text>
+          <Button label="Try again" variant="secondary" onPress={() => void reload()} />
+        </View>
+      )}
       {problem && <Notice tone="error">{problem}</Notice>}
       {note && <Notice>{note}</Notice>}
       <View style={styles.addRow}>
@@ -156,14 +210,23 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
         </Pressable>
       </View>
       <Button label="Add a recipe's ingredients" variant="secondary" onPress={() => set_picking(true)} />
-      {!items.length && <Text style={[type.muted, { marginTop: 16 }]}>Your list is empty. Add a recipe, or plan the week first.</Text>}
-      {left.map(row)}
-      {!!done.length && (
+      {!items.length && !load_failed && (
+        <View style={{ marginTop: 16 }}>
+          <Text style={type.heading} accessibilityRole="header">
+            Your list is empty
+          </Text>
+          <Text style={type.muted}>Type an item above, add a recipe&apos;s ingredients, or plan the week and make one list from it.</Text>
+          {removed ? undo_row : null}
+          <Button label="Plan the week" variant="secondary" onPress={() => open_kitchen("plan")} />
+        </View>
+      )}
+      {with_undo(left, false)}
+      {(!!done.length || (!!items.length && removed?.item.checked)) && (
         <>
           <Text style={type.heading} accessibilityRole="header">
             In the cart
           </Text>
-          {done.map(row)}
+          {with_undo(done, true)}
         </>
       )}
       {!!items.length && (
@@ -283,7 +346,7 @@ function EditItem({
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
-    row: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 10 },
+    row: { flexDirection: "row", alignItems: "center", gap: 4, paddingVertical: 4 },
     addRow: { flexDirection: "row", gap: 8, marginTop: 14, alignItems: "center" },
     input: {
       flex: 1,
@@ -296,6 +359,9 @@ const create_styles = (colors: Palette) =>
     },
     addButton: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.accent, alignItems: "center", justifyContent: "center" },
     backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)" },
+    iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
+    undo: { paddingHorizontal: 12, borderRadius: 14, backgroundColor: colors.surface },
+    undoButton: { minHeight: 44, minWidth: 64, alignItems: "center", justifyContent: "center" },
     confirm: { marginTop: 12, padding: 14, borderRadius: 16, backgroundColor: colors.surface, gap: 4 },
     sheet: { backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 6 },
   });

@@ -287,6 +287,40 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
     /** Adds only some of a recipe's ingredients (its missing ones), as the recipe lists them. */
     add_ingredients: (ingredients: Ingredient[], title: string) =>
       change((items) => add_recipe_to_list(items, { title, servings: 1, ingredients } as Recipe, { new_id })),
+    /**
+     * Adds a recipe's missing ingredients once: one already on the list for this recipe (same name and unit, not yet
+     * ticked) is not added again, so a second tap, or coming back later, never doubles it. Once it is ticked off (bought),
+     * adding it again is a new purchase. Returns the names added and those already on the list.
+     */
+    async add_missing(ingredients: Ingredient[], title: string): Promise<{ items: ShoppingItem[]; added: string[]; already: string[] }> {
+      let added: string[] = [];
+      let already: string[] = [];
+      const items = await change((list) => {
+        added = [];
+        already = [];
+        const fresh = ingredients.filter((ingredient) => {
+          const name = shopping_name(ingredient.item);
+          if (!name || always_on_hand(ingredient.item)) return false;
+          const unit = shopping_unit(ingredient.unit);
+          const on_list = list.some((i) => !i.checked && i.name === name && i.unit === unit && i.from.includes(title));
+          const names = on_list ? already : added;
+          if (!names.includes(name)) names.push(name);
+          return !on_list;
+        });
+        return fresh.length ? add_recipe_to_list(list, { title, servings: 1, ingredients: fresh } as Recipe, { new_id }) : list;
+      });
+      return { items, added, already };
+    },
+    /**
+     * Puts back an item just removed (Undo), as it was and where it was. An item with its id already on the list is
+     * never added a second time.
+     */
+    restore: (item: ShoppingItem, index: number) =>
+      change((items) => {
+        if (items.some((i) => i.id === item.id)) return items;
+        const at = Math.max(0, Math.min(index, items.length));
+        return [...items.slice(0, at), { ...item, extra: [...item.extra], from: [...item.from] }, ...items.slice(at)];
+      }),
     /** Adds a typed item. One already on the list and not yet ticked isn't added twice. */
     add_item: (text: string) =>
       change((items) => {

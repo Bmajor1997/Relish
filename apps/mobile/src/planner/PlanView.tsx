@@ -39,8 +39,9 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
       const [p, list] = await Promise.all([plan?.list() ?? [], saved.list()]);
       set_entries(p);
       set_items(list);
+      set_load_failed(false);
     } catch {
-      set_entries([]);
+      set_entries((shown) => shown ?? []);
       set_load_failed(true);
     }
   }, [plan, saved]);
@@ -132,7 +133,24 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
         ))}
       </ScrollView>
       <View style={styles.pad}>
-        {load_failed && <Notice tone="error">{"Couldn't load your plan. Please try again."}</Notice>}
+        {load_failed && (
+          <View>
+            <Notice tone="error">{"Couldn't load your plan. Nothing planned has been removed."}</Notice>
+            <Button label="Try again" variant="secondary" onPress={() => void reload()} />
+          </View>
+        )}
+        {!entries.length && !load_failed && (
+          <View style={styles.intro}>
+            <Text style={[type.heading, { marginTop: 0 }]} accessibilityRole="header">
+              Plan your week
+            </Text>
+            <Text style={type.muted}>
+              Pick a day, then tap + beside a meal to add a saved recipe or one from Relish. When the week is planned, make one shopping
+              list for it.
+            </Text>
+            <Button label={`Add a dinner for ${day_label(day, today).toLowerCase()}`} onPress={() => set_adding("dinner")} />
+          </View>
+        )}
         {problem && <Notice tone="error">{problem}</Notice>}
         {note && <Notice>{note}</Notice>}
         {MEALS.map((meal) => {
@@ -167,16 +185,16 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={`Move ${entry.recipe.title}`}
-                    hitSlop={8}
                     onPress={() => set_moving(entry)}
+                    style={styles.iconButton}
                   >
                     <Ionicons name="swap-horizontal" size={20} color={colors.muted} />
                   </Pressable>
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={`Remove ${entry.recipe.title} from ${MEAL_LABELS[meal]}`}
-                    hitSlop={8}
                     onPress={() => void run(plan?.remove(entry.id))}
+                    style={styles.iconButton}
                   >
                     <Ionicons name="close" size={20} color={colors.muted} />
                   </Pressable>
@@ -194,9 +212,15 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
           label={this_week.length ? `Shopping list for the next 7 days (${this_week.length})` : "Shopping list for the next 7 days"}
           disabled={!this_week.length}
           busy={busy}
-          hint="Adds the ingredients of everything planned this week, leaving out what your pantry has"
+          hint="Adds to your current shopping list. Meals already on it aren't added again, and nothing on it is removed"
           onPress={() => void make_list()}
         />
+        {!!this_week.length && (
+          <Text style={[type.muted, { marginTop: 6 }]}>
+            Adds to your current list and keeps what&apos;s on it. Meals already added aren&apos;t added again, and what your pantry
+            certainly has is left out.
+          </Text>
+        )}
       </View>
       {adding && (
         <RecipePicker
@@ -231,5 +255,7 @@ const create_styles = (colors: Palette) =>
     meal: { marginTop: 16, paddingBottom: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
     mealHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 4 },
     round: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" },
-    entry: { flexDirection: "row", alignItems: "center", gap: 16, paddingVertical: 8 },
+    entry: { flexDirection: "row", alignItems: "center", gap: 4, paddingVertical: 2 },
+    iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
+    intro: { marginTop: 12, padding: 16, borderRadius: 16, backgroundColor: colors.surface },
   });

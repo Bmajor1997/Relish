@@ -1,0 +1,273 @@
+// Kitchen's List and Plan as a person uses them, with the real shopping list kept in memory: Undo after removing an
+// item, a list that can't be loaded (Try again, never shown as empty), the empty list's next step, Clear still
+// asking first, and "Shopping list for the next 7 days" tapped again (nothing doubled; the same recipe planned twice
+// still counts twice).
+import { createRequire } from "node:module";
+import { createElement, type ReactElement } from "react";
+import { beforeEach, expect, it, vi } from "vitest";
+import { day_key, type PlannedRecipe } from "../src/planner/mealPlan";
+import { create_shopping_list, shopping_label, type ShoppingList } from "../src/planner/shoppingList";
+import type { Recipe } from "../src/recipes/types";
+
+type Instance = { type: unknown; props: Record<string, unknown>; findAllByProps: (p: Record<string, unknown>) => Instance[] };
+type Rendered = { root: Instance; toJSON: () => unknown; unmount: () => void };
+const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
+  act: (fn: () => void | Promise<void>) => Promise<void>;
+  create: (node: ReactElement) => Rendered;
+};
+Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+
+const mocks = vi.hoisted(() => ({
+  shopping: null as unknown,
+  plan: null as unknown,
+  saved: { list: async () => [] },
+  pantry: { list: async () => [] },
+  navigate: vi.fn(),
+  push: vi.fn(),
+}));
+vi.mock("expo-router", async () => {
+  const { useEffect } = await import("react");
+  return {
+    useFocusEffect: (fn: () => void) => useEffect(fn, [fn]),
+    useLocalSearchParams: () => ({}),
+    router: { push: mocks.push, navigate: mocks.navigate },
+  };
+});
+vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
+vi.mock("react-native", () => ({
+  View: "View",
+  Text: "Text",
+  Pressable: "Pressable",
+  ScrollView: "ScrollView",
+  TextInput: "TextInput",
+  Modal: "Modal",
+  ActivityIndicator: "Spinner",
+  Share: { share: vi.fn() },
+  StyleSheet: { create: (v: unknown) => v, hairlineWidth: 1 },
+}));
+vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
+vi.mock("../src/ui/theme", () => ({
+  useTheme: () => ({ colors: {}, type: {} }),
+  useThemedStyles: (f: (c: object) => unknown) => f({}),
+  Button: (props: { label: string }) => createElement("Button", props),
+  Notice: (props: { children: string }) => createElement("Notice", null, props.children),
+  Chip: (props: { label: string }) => createElement("Chip", props),
+}));
+vi.mock("../src/planner/RecipePicker", () => ({ RecipePicker: (props: { title: string }) => createElement("Picker", props) }));
+vi.mock("../src/planner/PlanSheet", () => ({ PlanSheet: () => null }));
+vi.mock("../src/planner/candidates", () => ({ open_candidate: vi.fn() }));
+vi.mock("../src/AppContext", () => ({
+  useApp: () => ({ shopping: mocks.shopping, plan: mocks.plan, saved: mocks.saved, pantry: mocks.pantry, set_current: vi.fn() }),
+}));
+const { ShoppingView } = await import("../src/planner/ShoppingView");
+const { PlanView: Plan } = await import("../src/planner/PlanView");
+const PlanView = Plan as (props: { on_list_ready?: (note: string) => void }) => ReactElement;
+
+const memory = () => {
+  const data = new Map<string, string>();
+  return {
+    getItem: async (k: string) => data.get(k) ?? null,
+    setItem: async (k: string, v: string) => void data.set(k, v),
+    removeItem: async (k: string) => void data.delete(k),
+  };
+};
+let n = 0;
+const ids = () => `k${++n}`;
+const recipe = (title: string, items: [string, string, string][], servings = 2): Recipe => ({
+  title,
+  description: "",
+  servings,
+  prep_minutes: 5,
+  cook_minutes: 10,
+  ingredients: items.map(([amount, unit, item]) => ({ amount, unit, item })),
+  steps: ["Cook."],
+  allergens: [],
+  cocktail: null,
+  note: "",
+});
+
+let tree: Rendered;
+const shown = () => JSON.stringify(tree.toJSON());
+const by_label = (label: string) => tree.root.findAllByProps({ label })[0] ?? tree.root.findAllByProps({ accessibilityLabel: label })[0];
+const press = async (label: string) => {
+  const target = by_label(label);
+  if (!target) throw new Error(`No control "${label}" in ${shown()}`);
+  await act(async () => {
+    await (target.props.onPress as () => Promise<void> | void)();
+  });
+};
+const settle = () => act(async () => new Promise((r) => setTimeout(r, 0)));
+
+let shopping: ShoppingList;
+beforeEach(() => {
+  vi.clearAllMocks();
+  shopping = create_shopping_list(memory(), "a", { new_id: ids });
+  mocks.shopping = shopping;
+});
+
+it("offers Undo after removing an item, and Undo puts back that exact item once", async () => {
+  await shopping.add_ingredients(
+    [
+      { amount: "1", unit: "cup", item: "rice" },
+      { amount: "2", unit: "", item: "limes" },
+      { amount: "1", unit: "", item: "onion" },
+    ],
+    "Rice bowl",
+  );
+  await act(async () => {
+    tree = create(createElement(ShoppingView));
+  });
+  await press("Remove limes");
+  expect(shown()).toContain("Removed 2 limes.");
+  expect((await shopping.list()).map((i) => i.name)).toEqual(["rice", "onion"]);
+  // The Undo row stands where the item was, between rice and onion.
+  const rows = JSON.stringify(tree.toJSON());
+  expect(rows.indexOf("Removed 2 limes.")).toBeGreaterThan(rows.indexOf("Edit 1 cup rice"));
+  expect(rows.indexOf("Removed 2 limes.")).toBeLessThan(rows.indexOf("Edit 1 onion"));
+  await press("Undo removing limes");
+  expect((await shopping.list()).map(shopping_label)).toEqual(["1 cup rice", "2 limes", "1 onion"]);
+  expect(shown()).not.toContain("Removed 2 limes.");
+  expect(tree.root.findAllByProps({ accessibilityLabel: "Undo removing limes" })).toHaveLength(0);
+});
+
+it("ends the chance to undo once the list changes again, so Undo can't bring back a stale copy", async () => {
+  await shopping.add_ingredients([{ amount: "1", unit: "cup", item: "rice" }], "Rice bowl");
+  await shopping.add_item("milk");
+  await act(async () => {
+    tree = create(createElement(ShoppingView));
+  });
+  await press("Remove rice");
+  expect(shown()).toContain("Removed 1 cup rice.");
+  await press("milk");
+  expect(tree.root.findAllByProps({ accessibilityLabel: "Undo removing rice" })).toHaveLength(0);
+  expect((await shopping.list()).map((i) => i.name)).toEqual(["milk"]);
+});
+
+it("keeps Undo when the last item is removed, under the empty list", async () => {
+  await shopping.add_item("milk");
+  await act(async () => {
+    tree = create(createElement(ShoppingView));
+  });
+  await press("Remove milk");
+  expect(shown()).toContain("Your list is empty");
+  expect(tree.root.findAllByProps({ accessibilityLabel: "Undo removing milk" })).toHaveLength(1);
+  await press("Undo removing milk");
+  expect((await shopping.list()).map((i) => i.name)).toEqual(["milk"]);
+});
+
+it("says the list couldn't load (not that it is empty) and loads it with Try again", async () => {
+  const items = [{ id: "x", name: "rice", unit: "", quantity: null, extra: [], checked: false, from: [] }];
+  const list = vi.fn().mockRejectedValueOnce(new Error("disk")).mockResolvedValue(items);
+  mocks.shopping = { ...shopping, list };
+  await act(async () => {
+    tree = create(createElement(ShoppingView));
+  });
+  expect(shown()).toContain("Couldn't load your shopping list");
+  expect(shown()).not.toContain("Your list is empty");
+  expect(tree.root.findAllByProps({ label: "Clear the list" })).toHaveLength(0);
+  await press("Try again");
+  expect(shown()).not.toContain("Couldn't load");
+  expect(shown()).toContain("Edit rice");
+});
+
+it("gives an empty list a next step, and still asks before clearing (Cancel keeps the list)", async () => {
+  await act(async () => {
+    tree = create(createElement(ShoppingView));
+  });
+  expect(shown()).toContain("Your list is empty");
+  await press("Plan the week");
+  expect(mocks.navigate).toHaveBeenCalledWith(expect.objectContaining({ params: expect.objectContaining({ section: "plan" }) }));
+
+  await act(async () => {
+    (by_label("Add an item").props.onChangeText as (t: string) => void)("eggs");
+  });
+  await press("Add item");
+  await press("Clear the list");
+  expect(shown()).toContain("Remove all 1 item from your shopping list");
+  await press("Cancel");
+  expect((await shopping.list()).map((i) => i.name)).toEqual(["eggs"]);
+  await press("Clear the list");
+  await press("Yes, clear the list");
+  expect(await shopping.list()).toEqual([]);
+});
+
+it("gives Remove and the tick box 44-point targets", async () => {
+  await shopping.add_item("milk");
+  await act(async () => {
+    tree = create(createElement(ShoppingView));
+  });
+  for (const label of ["Remove milk", "milk"]) {
+    const style = by_label(label).props.style as { width: number; height: number };
+    expect(style.width).toBeGreaterThanOrEqual(44);
+    expect(style.height).toBeGreaterThanOrEqual(44);
+  }
+});
+
+const today = day_key(new Date());
+const curry = recipe("Curry", [
+  ["1", "cup", "rice"],
+  ["2", "", "onions"],
+]);
+const entry = (id: string, servings?: number): PlannedRecipe => ({ id, day: today, meal: "dinner", kind: "meal", recipe: curry, servings });
+
+it("adds the week once: a repeated tap, or coming back to Plan, adds nothing again", async () => {
+  mocks.plan = { list: async () => [entry("p1")] };
+  const notes: string[] = [];
+  await act(async () => {
+    tree = create(createElement(PlanView, { on_list_ready: (note: string) => void notes.push(note) }));
+  });
+  expect(shown()).toContain("Adds to your current list and keeps what");
+  const make = tree.root.findAllByProps({ label: "Shopping list for the next 7 days (1)" })[0];
+  // Two taps before the first finishes.
+  await act(async () => {
+    void (make.props.onPress as () => void)();
+    void (make.props.onPress as () => void)();
+  });
+  await settle();
+  // Leaving and coming back (a new Plan screen) and tapping again.
+  tree.unmount();
+  await act(async () => {
+    tree = create(createElement(PlanView, { on_list_ready: (note: string) => void notes.push(note) }));
+  });
+  await press("Shopping list for the next 7 days (1)");
+  expect((await shopping.list()).map(shopping_label)).toEqual(["1 cup rice", "2 onions"]);
+  expect(notes[0]).toBe("Added ingredients for 1 recipe.");
+  expect(notes.at(-1)).toBe("This week's recipes are already on your list.");
+});
+
+it("keeps what was already on the list, and counts the same recipe planned on two days twice", async () => {
+  await shopping.add_item("coffee");
+  mocks.plan = { list: async () => [entry("p1"), { ...entry("p2"), day: day_key(new Date(Date.now() + 86400000)) }] };
+  await act(async () => {
+    tree = create(createElement(PlanView, { on_list_ready: () => undefined }));
+  });
+  await press("Shopping list for the next 7 days (2)");
+  expect((await shopping.list()).map(shopping_label)).toEqual(["coffee", "2 cups rice", "4 onions"]);
+  await press("Shopping list for the next 7 days (2)");
+  expect((await shopping.list()).map(shopping_label)).toEqual(["coffee", "2 cups rice", "4 onions"]);
+});
+
+it("explains an empty week with a first step, and offers Try again when the plan can't load", async () => {
+  mocks.plan = { list: async () => [] };
+  await act(async () => {
+    tree = create(createElement(PlanView));
+  });
+  expect(shown()).toContain("Plan your week");
+  await press("Add a dinner for today");
+  expect(shown()).toContain("Add to Dinner, Today");
+
+  const list = vi
+    .fn()
+    .mockRejectedValueOnce(new Error("disk"))
+    .mockResolvedValue([entry("p1")]);
+  mocks.plan = { list };
+  tree.unmount();
+  await act(async () => {
+    tree = create(createElement(PlanView));
+  });
+  expect(shown()).toContain("Couldn't load your plan");
+  expect(shown()).not.toContain("Plan your week");
+  await press("Try again");
+  expect(shown()).not.toContain("Couldn't load your plan");
+  expect(shown()).toContain("Curry");
+});

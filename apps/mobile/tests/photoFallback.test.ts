@@ -76,7 +76,7 @@ describe("photo of a dish Recipeak may not have", () => {
     ]);
     expect(ai.ai).toBe(true);
     expect(plain).not.toHaveProperty("ai");
-    for (const tab of ["../src/saved/SavedView.tsx", "../src/app/(tabs)/index.tsx"]) expect(source(tab)).toMatch(/<SavedCard /);
+    for (const tab of ["../src/saved/SavedView.tsx", "../src/app/(tabs)/index.tsx"]) expect(source(tab)).toMatch(/<SavedCard\s/);
     expect(source("../src/saved/savedCover.ts")).toMatch(/ai: item\.ai/);
     expect(source("../src/app/recipe.tsx")).toMatch(/limit,\s+ai: current\.ai,/);
   });

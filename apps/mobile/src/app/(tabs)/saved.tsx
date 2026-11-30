@@ -58,7 +58,16 @@ export default function KitchenScreen() {
               onPress={() => choose(s)}
               style={[styles.tab, selected && { backgroundColor: colors.accent }]}
             >
-              <Text style={[styles.tabLabel, selected && { color: colors.accentText }]}>{LABELS[s]}</Text>
+              {/* Four tabs share one row: with large text on a narrow phone, the label shrinks a little to stay whole. */}
+              <Text
+                style={[styles.tabLabel, selected && { color: colors.accentText }]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.7}
+                maxFontSizeMultiplier={1.6}
+              >
+                {LABELS[s]}
+              </Text>
               {locked && <Ionicons name="lock-closed" size={11} color={selected ? colors.accentText : colors.muted} accessible={false} />}
             </Pressable>
           );
@@ -98,7 +107,8 @@ const create_styles = (colors: Palette) =>
     tabs: { flexDirection: "row", gap: 6, marginTop: 12, marginBottom: 6 },
     tab: {
       flex: 1,
-      minHeight: 40,
+      minHeight: 44,
+      paddingHorizontal: 4,
       borderRadius: 20,
       backgroundColor: colors.surface,
       flexDirection: "row",
@@ -106,5 +116,5 @@ const create_styles = (colors: Palette) =>
       justifyContent: "center",
       gap: 4,
     },
-    tabLabel: { color: colors.text, fontSize: 15, fontWeight: "600" },
+    tabLabel: { color: colors.text, fontSize: 15, fontWeight: "600", flexShrink: 1 },
   });

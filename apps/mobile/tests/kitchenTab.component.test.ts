@@ -93,3 +93,16 @@ it("open_kitchen goes to the Kitchen tab's section, a new request each time", ()
   expect(first).toMatchObject({ pathname: "/saved", params: { section: "pantry" } });
   expect(second.params.section).toBe("pantry");
 });
+
+it("keeps the four section tabs usable with large text: 44 points tall, each label on one line", async () => {
+  await act(async () => {
+    tree = create(createElement(KitchenScreen));
+  });
+  for (const label of ["Saved", "Plan", "List", "Pantry"]) {
+    const t = tab(label);
+    expect((t.props.style as { minHeight: number }[])[0].minHeight).toBeGreaterThanOrEqual(44);
+    expect(t.props.accessibilityState).toEqual({ selected: label === "Saved" });
+  }
+  const labels = tree.root.findAllByProps({ numberOfLines: 1 });
+  expect(labels.filter((l) => l.props.adjustsFontSizeToFit === true)).toHaveLength(4);
+});
