@@ -105,6 +105,7 @@ V Katsu curry: serve the curry with a crispy breaded pork or chicken cutlet.
 V For a spicier curry, add 1/2 to 1 tsp cayenne pepper with the curry powder.
 
 @ miso-soup | Miso Soup | 4 | 10 | 15 | fish, soy | Japan's everyday soup: a light kombu and bonito broth with miso stirred in at the end, plus soft tofu, wakame seaweed and scallions.
+W 30 | soaking the kombu
 - 4 | cups | water
 - 1 | | 4-inch square of kombu (dried kelp)
 - 1 | cup | loosely packed katsuobushi (bonito flakes)
@@ -229,6 +230,7 @@ T For extra-crisp chicken, fry it a second time at 375°F for 1 minute before to
 V Add steamed broccoli florets with the chicken.
 
 @ xiaolongbao | Xiaolongbao (Soup Dumplings) | 4 | 90 | 15 | wheat, soy, sesame | Shanghai's famous soup dumplings: thin pleated wrappers around a gingery pork filling and a burst of hot broth. Served with black vinegar and ginger.
+W 180 | chilling the broth jelly
 - 1 | cup | low-sodium chicken broth
 - 2 1/4 | tsp | unflavored powdered gelatin (1 packet)
 - 2 | cups | all-purpose flour, plus more for rolling

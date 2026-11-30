@@ -497,6 +497,8 @@
         "Heat 1 inch of oil to 350°F and fry in batches for 4 to 5 minutes, until deep golden and crisp.",
         "Drain and serve hot with pikliz, plantains and rice, with a squeeze of sour orange on top."
       ],
+      "wait_minutes": 30,
+      "wait_for": "marinating",
       "allergens": ["soy"],
       "cocktail": null,
       "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -530,6 +532,8 @@
         "Heat 1 inch of oil to 350°F and fry in batches for 4 to 5 minutes, until deep golden and crisp.",
         "Drain and serve hot with pikliz, plantains and rice, with a squeeze of sour orange on top."
       ],
+      "wait_minutes": 30,
+      "wait_for": "marinating",
       "allergens": ["soy"],
       "cocktail": null,
       "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -1773,6 +1777,8 @@
         "Add the marinade, remaining mustard, chili, bay leaf, vegetable stock cube and water. Nestle in the tofu and add the chickpeas.",
         "Cover and simmer gently for 15 minutes so the tofu soaks up the sauce. Add the olives for the last 5 minutes. Serve over rice with plenty of onion sauce."
       ],
+      "wait_minutes": 60,
+      "wait_for": "marinating",
       "allergens": ["peanuts", "soy"],
       "cocktail": null,
       "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -1813,6 +1819,8 @@
         "Add the marinade, remaining mustard, chili, bay leaf, vegetable stock cube and water. Nestle in the tofu and add the chickpeas.",
         "Cover and simmer gently for 15 minutes so the tofu soaks up the sauce. Add the olives for the last 5 minutes. Serve over rice with plenty of onion sauce."
       ],
+      "wait_minutes": 60,
+      "wait_for": "marinating",
       "allergens": ["peanuts", "soy"],
       "cocktail": null,
       "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -1928,7 +1936,7 @@
       "steps": [
         "Pat the tofu very dry. Season, then coat in flour, beaten egg and panko.",
         "Fry in 1/2 inch of oil at 350°F for 2 to 3 minutes a side, until golden and crisp. Drain on a rack and slice into strips.",
-        "In a small frying pan, simmer the kombu kombu dashi or mushroom broth, soy sauce, mirin and sugar with the onion for 3 to 4 minutes, until the onion is soft.",
+        "In a small frying pan, simmer the kombu dashi or mushroom broth, soy sauce, mirin and sugar with the onion for 3 to 4 minutes, until the onion is soft.",
         "Lay one sliced cutlet on the onions. Pour half the beaten eggs around and over it, cover and cook 1 minute, until the egg is just barely set.",
         "Slide it over a bowl of rice and top with green onion. Repeat for the second bowl."
       ],
@@ -2186,6 +2194,8 @@
         "Add the king oyster mushrooms and tofu and simmer 5 minutes more.",
         "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with kimchi."
       ],
+      "wait_minutes": 60,
+      "wait_for": "soaking the rice",
       "allergens": ["soy"],
       "cocktail": null,
       "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -2220,6 +2230,8 @@
         "Add the king oyster mushrooms and tofu and simmer 5 minutes more.",
         "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with kimchi."
       ],
+      "wait_minutes": 60,
+      "wait_for": "soaking the rice",
       "allergens": ["soy"],
       "cocktail": null,
       "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -2809,6 +2821,8 @@
         "Add the tofu and wakame and heat gently for 1 to 2 minutes. Do not let the soup boil.",
         "Ladle into bowls and top with the scallions."
       ],
+      "wait_minutes": 30,
+      "wait_for": "soaking the kombu",
       "allergens": ["soy"],
       "cocktail": null,
       "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -2842,6 +2856,8 @@
         "Add the tofu and wakame and heat gently for 1 to 2 minutes. Do not let the soup boil.",
         "Ladle into bowls and top with the scallions."
       ],
+      "wait_minutes": 30,
+      "wait_for": "soaking the kombu",
       "allergens": ["soy"],
       "cocktail": null,
       "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",

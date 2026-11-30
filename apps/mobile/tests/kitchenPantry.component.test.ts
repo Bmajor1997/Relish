@@ -1,0 +1,183 @@
+// Kitchen's Pantry: a summary near the top that counts every match and jumps to "What you can make"; match cards that
+// lead with the recipe and an honest coverage line ("to check" is never counted as had), with Have / To check /
+// Missing behind Show ingredients; and "Add missing to my list" that says what happened, offers View list, and never
+// doubles the list when tapped again.
+import { createRequire } from "node:module";
+import { createElement, type ReactElement } from "react";
+import { beforeEach, expect, it, vi } from "vitest";
+import type { PantryItem } from "../src/planner/pantryInventory";
+import { create_shopping_list, shopping_label, type ShoppingList } from "../src/planner/shoppingList";
+import type { SavedRecipe } from "../src/recipes/types";
+
+type Instance = { type: unknown; props: Record<string, unknown>; findAllByProps: (p: Record<string, unknown>) => Instance[] };
+type Rendered = { root: Instance; toJSON: () => unknown; unmount: () => void };
+const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
+  act: (fn: () => void | Promise<void>) => Promise<void>;
+  create: (node: ReactElement, options?: { createNodeMock?: (e: { type: unknown }) => unknown }) => Rendered;
+};
+Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+
+const mocks = vi.hoisted(() => ({ navigate: vi.fn(), scroll_to: vi.fn(), focus: vi.fn() }));
+const app = vi.hoisted(() => ({ value: null as unknown }));
+vi.mock("expo-router", async () => {
+  const { useEffect } = await import("react");
+  return { useFocusEffect: (fn: () => void) => useEffect(fn, [fn]), router: { push: vi.fn(), navigate: mocks.navigate } };
+});
+vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
+vi.mock("react-native", () => ({
+  View: "View",
+  Text: "Text",
+  Pressable: "Pressable",
+  ScrollView: "ScrollView",
+  TextInput: "TextInput",
+  Modal: "Modal",
+  ActivityIndicator: "Spinner",
+  StyleSheet: { create: (v: unknown) => v, hairlineWidth: 1 },
+}));
+vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
+vi.mock("../src/ui/theme", () => ({
+  useTheme: () => ({ colors: {}, type: {} }),
+  useThemedStyles: (f: (c: object) => unknown) => f({}),
+  Button: (props: { label: string }) => createElement("Button", props),
+  Notice: (props: { children: string }) => createElement("Notice", null, props.children),
+  Chip: (props: { label: string }) => createElement("Chip", props),
+}));
+vi.mock("../src/recipes/collectionPhotos", () => ({ COLLECTION: [] }));
+vi.mock("../src/recipes/bundled", () => ({
+  bundled_photo_uri: async () => null,
+  bundled_recipe: () => null,
+  find_bundled_dish: () => null,
+}));
+vi.mock("../src/planner/PantryPhoto", () => ({ PantryPhoto: () => null }));
+vi.mock("../src/AppContext", () => ({ useApp: () => app.value }));
+const { PantryView } = await import("../src/planner/PantryView");
+
+const memory = () => {
+  const data = new Map<string, string>();
+  return {
+    getItem: async (k: string) => data.get(k) ?? null,
+    setItem: async (k: string, v: string) => void data.set(k, v),
+    removeItem: async (k: string) => void data.delete(k),
+  };
+};
+const saved = (title: string, items: [string, string, string][]): SavedRecipe =>
+  ({
+    id: title,
+    kind: "meal",
+    saved_at: "2026-11-30T00:00:00.000Z",
+    recipe: {
+      title,
+      description: "",
+      servings: 2,
+      prep_minutes: 5,
+      cook_minutes: 10,
+      ingredients: items.map(([amount, unit, item]) => ({ amount, unit, item })),
+      steps: ["Cook."],
+      allergens: [],
+      cocktail: null,
+      note: "",
+    },
+  }) as unknown as SavedRecipe;
+const pantry_item = (name: string): PantryItem => ({ id: name, name, quantity: "", unit: "", updated_at: "2026-11-30" });
+
+let tree: Rendered;
+let shopping: ShoppingList;
+let pantry_items: PantryItem[];
+const shown = () => JSON.stringify(tree.toJSON());
+const by = (props: Record<string, unknown>) =>
+  tree.root.findAllByProps(props).filter((n) => typeof n.type !== "function" || n.type === undefined);
+const press = async (props: Record<string, unknown>) => {
+  const [target] = tree.root.findAllByProps(props);
+  if (!target) throw new Error(`No ${JSON.stringify(props)} in ${shown()}`);
+  await act(async () => {
+    await (target.props.onPress as () => Promise<void> | void)();
+  });
+};
+const render = async () =>
+  act(async () => {
+    tree = create(createElement(PantryView), {
+      createNodeMock: (e) =>
+        e.type === "ScrollView" ? { scrollTo: mocks.scroll_to } : e.type === "TextInput" ? { focus: mocks.focus } : null,
+    });
+  });
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  shopping = create_shopping_list(memory(), "a");
+  pantry_items = [pantry_item("rice"), pantry_item("chicken")];
+  const recipes = [
+    saved("Plain rice", [["1", "cup", "rice"]]),
+    saved("Chicken rice", [
+      ["1", "cup", "rice"],
+      ["1", "lb", "chicken thighs"],
+      ["1", "", "onion"],
+    ]),
+    saved("Salad", [["1", "", "lettuce"]]),
+  ];
+  app.value = {
+    pantry: { list: async () => pantry_items },
+    saved: { list: async () => recipes },
+    shopping,
+    set_current: vi.fn(),
+  };
+});
+
+it("sums up the pantry near the top and jumps to What you can make", async () => {
+  await render();
+  expect(shown()).toContain("2 ingredients · 2 recipe matches");
+  // The section reports where it is; the button scrolls there.
+  const section = tree.root.findAllByProps({}).find((n) => typeof n.props.onLayout === "function")!;
+  await act(async () => (section.props.onLayout as (e: unknown) => void)({ nativeEvent: { layout: { y: 640 } } }));
+  await press({ label: "See what you can make" });
+  expect(mocks.scroll_to).toHaveBeenCalledWith({ y: 640, animated: true });
+});
+
+it("leads each match with the recipe and an honest coverage line, with the details behind Show ingredients", async () => {
+  await render();
+  const card = shown();
+  expect(card).toContain("Chicken rice");
+  // A similar name is "to check", never counted as had; quantities aren't claimed.
+  expect(card).toContain("Meal · Have 1 of 3, 1 to check, 1 missing");
+  expect(card).toContain("Meal · Have 1 of 1");
+  expect(card).toContain("Counts compare ingredient names, not amounts");
+  expect(card).not.toContain("Missing: onion");
+  const toggle = tree.root.findAllByProps({ accessibilityLabel: "Show ingredients for Chicken rice" })[0];
+  expect(toggle.props.accessibilityState).toEqual({ expanded: false });
+  await press({ accessibilityLabel: "Show ingredients for Chicken rice" });
+  expect(shown()).toContain("Have: rice");
+  expect(shown()).toContain("To check: chicken thighs (you have chicken)");
+  expect(shown()).toContain("Missing: onion");
+  expect(tree.root.findAllByProps({ accessibilityLabel: "Hide ingredients for Chicken rice" })[0].props.accessibilityState).toEqual({
+    expanded: true,
+  });
+});
+
+it("adds missing ingredients once, says so on the card, and offers View list", async () => {
+  await shopping.add_item("coffee");
+  await render();
+  await press({ label: "Add missing to my list" });
+  expect(shown()).toContain("Added 1 missing ingredient to your shopping list.");
+  await press({ label: "Add missing to my list" });
+  expect(shown()).toContain("The missing ingredient is already on your shopping list.");
+  expect((await shopping.list()).map(shopping_label)).toEqual(["coffee", "1 onion"]);
+  await press({ label: "View list" });
+  expect(mocks.navigate).toHaveBeenCalledWith(expect.objectContaining({ params: expect.objectContaining({ section: "list" }) }));
+});
+
+it("gives an empty pantry its explanation and a first step, without an empty matches section", async () => {
+  pantry_items = [];
+  await render();
+  expect(shown()).toContain("Nothing yet.");
+  expect(shown()).not.toContain("What you can make");
+  expect(shown()).not.toContain("recipe match");
+  await press({ label: "Add your first ingredient" });
+  expect(mocks.focus).toHaveBeenCalled();
+});
+
+it("gives Remove a 44-point target", async () => {
+  await render();
+  const remove = by({ accessibilityLabel: "Remove rice" })[0];
+  const style = remove.props.style as { width: number; height: number };
+  expect(style.width).toBeGreaterThanOrEqual(44);
+  expect(style.height).toBeGreaterThanOrEqual(44);
+});

@@ -1,0 +1,29 @@
+{
+  "about": "Food ingredient lines and every allergen the server (AI recipes) and the app (kept AI recipes) must find in them, from the 2026-11-29 recipe audit. An empty list means no allergen.",
+  "cases": [
+    ["queso fresco, crumbled", ["milk"]],
+    ["cotija cheese", ["milk"]],
+    ["Mexican crema", ["milk"]],
+    ["ziti", ["wheat"]],
+    ["rigatoni", ["wheat"]],
+    ["brioche buns", ["wheat"]],
+    ["challah, sliced thick", ["wheat"]],
+    ["hoagie rolls", ["wheat"]],
+    ["English muffins", ["wheat"]],
+    ["pizza dough", ["wheat"]],
+    ["paratha", ["wheat"]],
+    ["roti", ["wheat"]],
+    ["gingersnaps, crushed", ["wheat"]],
+    ["dashi", ["fish"]],
+    ["kombu dashi", []],
+    ["shrimp paste", ["shellfish"]],
+    ["belacan", ["shellfish"]],
+    ["oyster mushrooms", []],
+    ["oyster sauce", ["shellfish"]],
+    ["tortilla chips", []],
+    ["corn tortilla chips", []],
+    ["flour tortillas", ["wheat"]],
+    ["rotisserie chicken", []],
+    ["spring onions", []]
+  ]
+}

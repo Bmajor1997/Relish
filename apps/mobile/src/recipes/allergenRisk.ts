@@ -61,20 +61,20 @@ export function possible_allergen_line(recipe: Recipe): string {
 // reads a new one.
 const ALLERGEN_ORDER = ["milk", "eggs", "fish", "shellfish", "tree nuts", "peanuts", "wheat", "soy", "sesame"];
 const ALLERGEN_WORDS: Record<string, RegExp> = {
-  milk: /\b(?:milk|butter|buttermilk|cream|cheeses?|parmesan|parmigiano|pecorino|mozzarella|cheddar|feta|ricotta|mascarpone|paneer|halloumi|gruy[eè]re|brie|gouda|yogh?urt|ghee|cr[eè]me fra[iî]che|sour cream|half-and-half|whey|condensed milk|evaporated milk|irish cream)\b/,
+  milk: /\b(?:milk|butter|buttermilk|cream|cheeses?|parmesan|parmigiano|pecorino|mozzarella|cheddar|feta|ricotta|mascarpone|paneer|halloumi|gruy[eè]re|brie|gouda|yogh?urt|ghee|cr[eè]me fra[iî]che|sour cream|half-and-half|whey|condensed milk|evaporated milk|irish cream|queso|cotija|crema)\b/,
   eggs: /\b(?:eggs?|egg (?:yolks?|whites?)|eggnog|mayonnaise|mayo|aioli|meringue)\b/,
-  fish: /\b(?:fish|salmon|tuna|cod|halibut|tilapia|trout|mackerel|sardines?|anchov(?:y|ies)|bonito|haddock|snapper|sea bass|catfish|worcestershire)\b/,
-  shellfish: /\b(?:shrimp|prawns?|crab|lobster|crawfish|crayfish|scallops?|clams?|mussels?|oysters?|langoustines?)\b/,
+  fish: /\b(?:fish|salmon|tuna|cod|halibut|tilapia|trout|mackerel|sardines?|anchov(?:y|ies)|bonito|haddock|snapper|sea bass|catfish|worcestershire|dashi|katsuobushi)\b/,
+  shellfish: /\b(?:shrimp|prawns?|crab|lobster|crawfish|crayfish|scallops?|clams?|mussels?|oysters?|langoustines?|belacan|terasi)\b/,
   "tree nuts":
     /\b(?:almonds?|cashews?|walnuts?|pecans?|pistachios?|hazelnuts?|macadamias?|pine nuts?|brazil nuts?|orgeat|amaretto|frangelico|marzipan|praline|pesto|nutella)\b/,
   peanuts: /\b(?:peanuts?|peanut butter|satay)\b/,
   wheat:
-    /\b(?:wheat(?!-free\b)|flour|bread|breadcrumbs|panko|pasta|spaghetti|penne|linguine|fettuccine|macaroni|lasagna|noodles?|couscous|bulgur|farro|semolina|tortillas?|pitas?|naan|baguette|croutons?|soy sauce|seitan|udon|ramen|dumpling wrappers?|wonton wrappers?|pie crust|puff pastry|phyllo|crackers?|beer|ale|lager|stout|malt|barley)\b/,
+    /\b(?:wheat(?!-free\b)|flour|bread|breadcrumbs|panko|brioche|challah|buns?|(?:dinner|hoagie|sub|kaiser|sandwich|bread|hot dog) rolls?|english muffins?|pizza dough|paratha|roti|chapatis?|gingersnaps?|pasta|spaghetti|penne|linguine|fettuccine|macaroni|lasagna|ziti|rigatoni|orzo|fusilli|rotini|farfalle|bucatini|tagliatelle|pappardelle|orecchiette|noodles?|couscous|bulgur|farro|semolina|tortillas?|pitas?|naan|baguette|croutons?|soy sauce|seitan|udon|ramen|dumpling wrappers?|wonton wrappers?|pie crust|puff pastry|phyllo|crackers?|beer|ale|lager|stout|malt|barley)\b/,
   soy: /\b(?:soy|soya|soybeans?|soymilk|tofu|edamame|miso|tempeh|soy sauce|tamari|shoyu)\b/,
   sesame: /\b(?:sesame|tahini|furikake|za'?atar)\b/,
 };
 const NOT_AN_ALLERGEN =
-  /\b(?:coconut|oat|rice|almond|soy|cashew) (?:milk|cream|yogh?urt)\b|\bcream of (?:coconut|tartar)\b|\b(?:peanut|almond|cashew|sunflower|apple|cocoa|shea|nut|seed) butter\b|\bbutternut\b|\bbutter (?:beans|lettuce)\b|\beggplants?\b|\b(?:gluten-free|rice|glass|cellophane|soba|corn|sweet potato) (?:pasta|noodles|tortillas?|bread|flour|crackers?|panko)\b|\b(?:rice|corn|almond|coconut|chickpea|tapioca|potato|cassava) flour\b|\bcornbread\b|\bfish-free\b|\bwater chestnuts?\b|\bnutmeg\b|\bginger (?:beer|ale)\b|\broot beer\b|\bgluten-free (?:beer|ale|lager)\b|\bcream sherry\b/g;
+  /\b(?:coconut|oat|rice|almond|soy|cashew) (?:milk|cream|yogh?urt)\b|\bcream of (?:coconut|tartar)\b|\b(?:peanut|almond|cashew|sunflower|apple|cocoa|shea|nut|seed) butter\b|\bbutternut\b|\bbutter (?:beans|lettuce)\b|\beggplants?\b|\b(?:gluten-free|rice|glass|cellophane|soba|corn|sweet potato) (?:pasta|noodles|tortillas?|bread|flour|crackers?|panko)\b|\b(?:rice|corn|almond|coconut|chickpea|tapioca|potato|cassava) flour\b|\bcornbread\b|\bfish-free\b|\bwater chestnuts?\b|\bnutmeg\b|\bginger (?:beer|ale)\b|\broot beer\b|\bgluten-free (?:beer|ale|lager)\b|\bcream sherry\b|\boyster mushrooms?\b|\btortilla chips\b|\b(?:kombu|kelp|shiitake|mushroom|vegan) dashi\b/g;
 // "Vegan" rules out dairy, eggs, fish and shellfish, not wheat; a free-from word ("dairy-free", "nut-free") only the
 // allergen it names (as on the server).
 const NOT_THIS_ALLERGEN: Record<string, RegExp> = {

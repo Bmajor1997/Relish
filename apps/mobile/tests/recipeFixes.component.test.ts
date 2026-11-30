@@ -36,6 +36,7 @@ const mocks = vi.hoisted(() => ({
   add_recent: vi.fn(),
   refresh_allowance: vi.fn(),
   cover_path: null as string | null,
+  cover_uri: null as string | null,
   restore_cover: vi.fn(async (_id: string, _url: string) => true),
   saved_list: [] as { id: string; kind: string; recipe: Recipe; photo_uri: string | null }[],
   camera: { photosLeft: 3 as number | null | undefined },
@@ -86,7 +87,7 @@ vi.mock("../src/recipes/bundled", () => ({
   find_bundled_dish: (kind: string, name: string) => mocks.find_bundled_dish(kind, name),
   bundled_photo_uri: async () => null,
 }));
-vi.mock("../src/recipes/useDishImage", () => ({ useDishImage: () => ({ uri: null, path: mocks.cover_path, pending: false }) }));
+vi.mock("../src/recipes/useDishImage", () => ({ useDishImage: () => ({ uri: mocks.cover_uri, path: mocks.cover_path, pending: false }) }));
 vi.mock("../src/recipes/RateRecipe", () => ({ RateRecipe: () => null }));
 vi.mock("../src/recipes/ReportRecipe", () => ({ ReportRecipe: () => null }));
 vi.mock("../src/tips/TipsProvider", () => ({ useTips: () => ({ is_due: () => false, mark_seen: vi.fn() }) }));
@@ -200,6 +201,7 @@ beforeEach(() => {
   mocks.camera.photosLeft = 3;
   mocks.saved_list = [];
   mocks.cover_path = null;
+  mocks.cover_uri = null;
   mocks.restore_cover.mockClear();
   mocks.add_recent.mockResolvedValue(undefined);
   mocks.bundled_version.mockReturnValue(null);
@@ -296,6 +298,19 @@ describe("a dish that opened in the person's diet version", () => {
       expect(text()).toContain("Vegan pasta bake");
     }
     expect(mocks.recipe).not.toHaveBeenCalled();
+  });
+
+  it("says the photo shows the regular recipe only while a diet version is showing", async () => {
+    mocks.camera.photosLeft = null;
+    mocks.cover_uri = "file:///pasta-bake.jpg";
+    const vegan = { ...PASTA, title: "Vegan pasta bake", ingredients: [{ amount: "12", unit: "oz", item: "penne pasta" }] };
+    mocks.bundled_version.mockImplementation((_id: string, diet: string | null) =>
+      diet === null ? { recipe: PASTA, already: false } : diet === "vegan" ? { recipe: vegan, already: false } : null,
+    );
+    await open(ready(vegan, "meal", { picked: true, bundledId: "pasta-bake", diet: "vegan" }));
+    expect(text()).toContain("Photo shows the regular recipe");
+    await press("vegan");
+    expect(text()).not.toContain("Photo shows the regular recipe");
   });
 });
 

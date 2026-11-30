@@ -51,6 +51,7 @@ T Stir gently once the fish is in, so the pieces stay whole.
 V Moqueca capixaba: the Espírito Santo version skips the coconut milk and dendê, using olive oil and annatto instead.
 
 @ steak-chimichurri | Argentine Grilled Steak with Chimichurri | 4 | 20 | 15 | - | Asado-style grilled steak with Argentina's bright green sauce of finely chopped parsley, oregano and garlic in olive oil and red wine vinegar.
+W 30 | bringing the steak to room temperature
 - 2 | lb | skirt, flank or strip steak
 - 2 | tsp | coarse salt
 - 1 | tsp | ground black pepper
@@ -73,6 +74,7 @@ V Serve with grilled chorizo, provoleta (grilled provolone) or grilled vegetable
 T USDA's safe minimum for beef steaks is 145°F with a 3-minute rest. 130°F is the usual medium-rare.
 
 @ apple-pie | Classic Apple Pie | 8 | 45 | 70 | wheat, milk | The all-American double-crust pie: a flaky butter pastry filled with thinly sliced tart apples, cinnamon and a little brown sugar, baked until golden and bubbling.
+W 255 | chilling and cooling
 - 2 1/2 | cups | all-purpose flour
 - 1 | tsp | salt
 - 1 | tbsp | sugar, for the crust
@@ -124,6 +126,7 @@ S Store airtight for up to 4 days, or freeze for up to 3 months.
 V Double the recipe in a 9x13-inch pan and bake for about 30 minutes.
 
 @ flan | Flan | 8 | 20 | 60 | milk, eggs | The Latin American caramel custard: a silky, vanilla-scented egg and milk custard baked in a water bath over a layer of caramel that becomes a golden sauce when you turn it out.
+W 390 | cooling and chilling
 - 3/4 | cup | sugar, for the caramel
 - 3 | tbsp | water, for the caramel
 - 1 | can (14 oz) | sweetened condensed milk
@@ -172,6 +175,7 @@ T Keep the oil near 360°F. Too hot and they brown outside while staying raw ins
 S Make the dough up to a day ahead and refrigerate it in the piping bag; let it warm slightly before piping.
 
 @ creme-brulee | Crème Brûlée | 6 | 20 | 40 | milk, eggs | The French classic: a silky vanilla bean custard baked gently in a water bath, chilled, then topped with a glassy layer of caramelized sugar to crack with your spoon.
+W 240 | chilling
 - 3 | cups | heavy cream
 - 1 | | vanilla bean, split and seeds scraped (or 2 tsp vanilla extract)
 - 6 | | large egg yolks
@@ -192,6 +196,7 @@ S Bake the custards up to 3 days ahead. Caramelize the tops just before serving.
 V Add the zest of an orange or a spoonful of espresso powder to the cream.
 
 @ baklava | Baklava | 24 | 45 | 50 | tree nuts, wheat, milk | Greek layered pastry: sheets of crisp, buttery phyllo filled with cinnamon-spiced walnuts and soaked in a honey and lemon syrup.
+W 360 | setting
 - 1 | cup | sugar, for the syrup
 - 3/4 | cup | water
 - 1/2 | cup | honey

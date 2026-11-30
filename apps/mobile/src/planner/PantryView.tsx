@@ -3,18 +3,23 @@
 // go straight onto the shopping list. Ingredients can also be added from a photo.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useFocusEffect } from "expo-router";
-import { useCallback, useMemo, useState } from "react";
+import { type ComponentRef, useCallback, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../AppContext";
 import { all_candidates, open_candidate } from "../planner/candidates";
+import { open_kitchen } from "../planner/kitchen";
 import { pantry_keys, type PantryItem } from "../planner/pantryInventory";
 import { best_matches, coverage_text, type RecipeMatch } from "../planner/pantryMatch";
+import { ShoppingListFullError } from "../planner/shoppingList";
 import { PantryPhoto } from "../planner/PantryPhoto";
 import type { Kind, SavedRecipe } from "../recipes/types";
 import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
 const ingredient_line = (m: RecipeMatch["have"][number]) => m.ingredient.item;
+// The best matches shown at once; the summary counts every match, so its number is never just the ones shown.
+const MAX_SHOWN = 30;
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 export function PantryView() {
   const { colors, type } = useTheme();
@@ -29,23 +34,37 @@ export function PantryView() {
   const [kind, set_kind] = useState<Kind | null>(null);
   const [problem, set_problem] = useState<string | null>(null);
   const [note, set_note] = useState<string | null>(null);
+  const [load_failed, set_load_failed] = useState(false);
+  // Which matches show their Have / Check / Missing lists, and what "Add missing" just did for a recipe (shown on
+  // that recipe's card, where the person tapped, with View list).
+  const [open_details, set_open_details] = useState<string[]>([]);
+  const [list_note, set_list_note] = useState<{ key: string; text: string } | null>(null);
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const name_input = useRef<ComponentRef<typeof TextInput>>(null);
+  const matches_at = useRef(0);
 
   const reload = useCallback(async () => {
-    const [list, kept] = await Promise.all([pantry?.list() ?? [], saved.list()]);
-    set_items(list);
-    set_recipes(kept);
+    try {
+      const [list, kept] = await Promise.all([pantry?.list() ?? [], saved.list()]);
+      set_items(list);
+      set_recipes(kept);
+      set_load_failed(false);
+    } catch {
+      set_items((shown) => shown ?? []);
+      set_load_failed(true);
+    }
   }, [pantry, saved]);
   useFocusEffect(
     useCallback(() => {
-      reload().catch(() => {
-        set_items([]);
-        set_problem("Couldn't load your pantry. Please try again.");
-      });
+      void reload();
     }, [reload]),
   );
 
   const keys = useMemo(() => pantry_keys(items ?? []), [items]);
-  const matches = useMemo(() => best_matches(all_candidates(recipes), keys, { kind }), [recipes, keys, kind]);
+  // Every match, for the summary; the list below shows the best of them for the chosen kind.
+  const all_matches = useMemo(() => best_matches(all_candidates(recipes), keys, { limit: Infinity }), [recipes, keys]);
+  const kind_matches = useMemo(() => all_matches.filter((m) => !kind || m.kind === kind), [all_matches, kind]);
+  const matches = kind_matches.slice(0, MAX_SHOWN);
 
   const guard = async (work: () => Promise<void>) => {
     set_problem(null);
@@ -67,17 +86,28 @@ export function PantryView() {
       set_quantity("");
       set_unit("");
     });
-  const add_missing = (m: RecipeMatch) =>
-    guard(async () => {
-      if (!shopping) return;
-      await shopping.add_ingredients(
+  // Each missing ingredient goes on the list once for this recipe: tapping again, or coming back later, adds nothing
+  // that is already there (see add_missing). The answer shows on the recipe's card, with View list.
+  const add_missing = async (m: RecipeMatch) => {
+    set_problem(null);
+    set_list_note(null);
+    if (!shopping) return;
+    try {
+      const { added, already } = await shopping.add_missing(
         m.missing.map((x) => x.ingredient),
         m.recipe.title,
       );
-      set_note(
-        `Added ${m.missing.length} missing ${m.missing.length === 1 ? "ingredient" : "ingredients"} for ${m.recipe.title} to your shopping list.`,
-      );
-    });
+      const text = !added.length
+        ? `The missing ${already.length === 1 ? "ingredient is" : "ingredients are"} already on your shopping list.`
+        : `Added ${plural(added.length, "missing ingredient")} to your shopping list.${
+            already.length ? ` ${already.length} ${already.length === 1 ? "was" : "were"} already on it.` : ""
+          }`;
+      set_list_note({ key: m.key, text });
+    } catch (error) {
+      set_problem(error instanceof ShoppingListFullError ? error.message : "Couldn't add to your shopping list. Please try again.");
+    }
+  };
+  const toggle_details = (key: string) => set_open_details((list) => (list.includes(key) ? list.filter((k) => k !== key) : [...list, key]));
 
   if (!items)
     return (
@@ -85,13 +115,43 @@ export function PantryView() {
         <ActivityIndicator size="large" color={colors.accentInk} accessibilityLabel="Loading your pantry" />
       </View>
     );
+  const view_list = <Button label="View list" variant="secondary" hint="Opens your shopping list" onPress={() => open_kitchen("list")} />;
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={{ padding: 20, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+    <ScrollView
+      ref={scroll}
+      style={styles.screen}
+      contentContainerStyle={{ padding: 20, paddingBottom: 40 }}
+      keyboardShouldPersistTaps="handled"
+    >
       <Text style={type.muted}>Keep track of what you have, and see what you can make with it.</Text>
+      {load_failed && (
+        <View>
+          <Notice tone="error">{"Couldn't load your pantry. Nothing in it has been removed."}</Notice>
+          <Button label="Try again" variant="secondary" onPress={() => void reload()} />
+        </View>
+      )}
       {problem && <Notice tone="error">{problem}</Notice>}
       {note && <Notice>{note}</Notice>}
+      {!!items.length && (
+        <View style={styles.summary} accessible={false}>
+          <Text style={[type.body, { fontWeight: "600" }]}>
+            {`${plural(items.length, "ingredient")} · ${
+              all_matches.length ? plural(all_matches.length, "recipe match", "recipe matches") : "no recipe matches yet"
+            }`}
+          </Text>
+          {!!all_matches.length && (
+            <Button
+              label="See what you can make"
+              variant="secondary"
+              hint="Scrolls to the recipes that use your ingredients"
+              onPress={() => scroll.current?.scrollTo({ y: matches_at.current, animated: true })}
+            />
+          )}
+        </View>
+      )}
 
       <TextInput
+        ref={name_input}
         value={name}
         onChangeText={set_name}
         placeholder="Ingredient, e.g. eggs"
@@ -146,7 +206,14 @@ export function PantryView() {
       <Text style={type.heading} accessibilityRole="header">
         {`In your pantry (${items.length})`}
       </Text>
-      {!items.length && <Text style={type.muted}>Nothing yet. Add what you have, and Relish shows recipes you can make.</Text>}
+      {!items.length && !load_failed && (
+        <View>
+          <Text style={type.muted}>
+            Nothing yet. Add what you have, by typing it or from a photo, and Relish shows the recipes you can make with it.
+          </Text>
+          <Button label="Add your first ingredient" variant="secondary" onPress={() => name_input.current?.focus()} />
+        </View>
+      )}
       {items.map((item) => (
         <View key={item.id} style={styles.item}>
           <Pressable
@@ -161,48 +228,97 @@ export function PantryView() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={`Remove ${item.name}`}
-            hitSlop={8}
             onPress={() => void guard(async () => set_items((await pantry?.remove(item.id)) ?? items))}
+            style={styles.iconButton}
           >
             <Ionicons name="close" size={20} color={colors.muted} />
           </Pressable>
         </View>
       ))}
 
-      <Text style={type.heading} accessibilityRole="header">
-        What you can make
-      </Text>
-      <View style={styles.row} accessibilityRole="tablist">
-        <Chip label="All" selected={kind === null} onPress={() => set_kind(null)} />
-        <Chip label="Meals" selected={kind === "meal"} onPress={() => set_kind("meal")} />
-        <Chip label="Drinks" selected={kind === "cocktail"} onPress={() => set_kind("cocktail")} />
-      </View>
-      {!!items.length && !matches.length && (
-        <Text style={type.muted}>{"No recipes use what's in your pantry yet. Add a few more ingredients."}</Text>
-      )}
-      {!!matches.length && (
-        <Text style={type.muted}>
-          {'"Check" means your pantry has something with a similar name; make sure it\'s the same thing before you cook.'}
-        </Text>
-      )}
-      {matches.map((m) => (
-        <View key={m.key} style={styles.match}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`Open ${m.recipe.title}. ${coverage_text(m)}`}
-            onPress={() => void open_candidate(m, recipes, set_current)}
-          >
-            <Text style={[type.body, { fontWeight: "600" }]}>{m.recipe.title}</Text>
-            <Text style={type.muted}>{`${m.kind === "cocktail" ? "Drink" : "Meal"} · ${coverage_text(m)}`}</Text>
-          </Pressable>
-          <Text style={type.body}>{`Have: ${m.have.map(ingredient_line).join(", ")}`}</Text>
-          {!!m.maybe.length && (
-            <Text style={type.body}>{`Check: ${m.maybe.map((x) => `${x.ingredient.item} (you have ${x.with})`).join(", ")}`}</Text>
+      {!!items.length && (
+        <View onLayout={(event) => (matches_at.current = event.nativeEvent.layout.y)}>
+          <Text style={type.heading} accessibilityRole="header">
+            What you can make
+          </Text>
+          <View style={styles.row} accessibilityRole="tablist">
+            <Chip label="All" selected={kind === null} onPress={() => set_kind(null)} />
+            <Chip label="Meals" selected={kind === "meal"} onPress={() => set_kind("meal")} />
+            <Chip label="Drinks" selected={kind === "cocktail"} onPress={() => set_kind("cocktail")} />
+          </View>
+          {!matches.length && (
+            <Text style={type.muted}>
+              {all_matches.length
+                ? `No ${kind === "cocktail" ? "drinks" : "meals"} use what's in your pantry yet.`
+                : "No recipes use what's in your pantry yet. Add a few more ingredients."}
+            </Text>
           )}
-          <Text style={type.body}>{m.missing.length ? `Missing: ${m.missing.map(ingredient_line).join(", ")}` : "Missing: nothing"}</Text>
-          {!!m.missing.length && <Button label="Add missing to my list" variant="secondary" onPress={() => void add_missing(m)} />}
+          {!!matches.length && (
+            <Text style={type.muted}>
+              {
+                'Counts compare ingredient names, not amounts. "To check" means your pantry has something with a similar name; make sure it\'s the same thing before you cook.'
+              }
+            </Text>
+          )}
+          {kind_matches.length > matches.length && (
+            <Text style={type.muted}>{`Showing the best ${matches.length} of ${kind_matches.length}.`}</Text>
+          )}
+          {matches.map((m) => {
+            const total = m.have.length + m.maybe.length + m.missing.length;
+            const open = open_details.includes(m.key);
+            const summary = `${coverage_text(m)}${m.missing.length ? `, ${m.missing.length} missing` : ""}`;
+            return (
+              <View key={m.key} style={styles.match}>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`Open ${m.recipe.title}. ${m.kind === "cocktail" ? "Drink" : "Meal"}. ${summary}`}
+                  onPress={() => void open_candidate(m, recipes, set_current)}
+                >
+                  <Text style={styles.matchTitle}>{m.recipe.title}</Text>
+                  <Text style={[type.body, { marginTop: 2 }]}>{`${m.kind === "cocktail" ? "Drink" : "Meal"} · ${summary}`}</Text>
+                </Pressable>
+                <View style={styles.bar} accessible={false}>
+                  <View style={{ flex: m.have.length, backgroundColor: colors.accentInk }} />
+                  <View style={{ flex: m.maybe.length, backgroundColor: colors.muted }} />
+                  <View style={{ flex: Math.max(total - m.have.length - m.maybe.length, 0), backgroundColor: colors.border }} />
+                </View>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityState={{ expanded: open }}
+                  accessibilityLabel={`${open ? "Hide" : "Show"} ingredients for ${m.recipe.title}`}
+                  onPress={() => toggle_details(m.key)}
+                  style={styles.details}
+                >
+                  <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>
+                    {open ? "Hide ingredients" : "Show ingredients"}
+                  </Text>
+                  <Ionicons name={open ? "chevron-up" : "chevron-down"} size={18} color={colors.accentInk} accessible={false} />
+                </Pressable>
+                {open && (
+                  <View style={{ gap: 4 }}>
+                    <Text style={type.body}>{`Have: ${m.have.map(ingredient_line).join(", ")}`}</Text>
+                    {!!m.maybe.length && (
+                      <Text style={type.body}>
+                        {`To check: ${m.maybe.map((x) => `${x.ingredient.item} (you have ${x.with})`).join(", ")}`}
+                      </Text>
+                    )}
+                    <Text style={type.body}>
+                      {m.missing.length ? `Missing: ${m.missing.map(ingredient_line).join(", ")}` : "Missing: nothing"}
+                    </Text>
+                  </View>
+                )}
+                {!!m.missing.length && <Button label="Add missing to my list" variant="secondary" onPress={() => void add_missing(m)} />}
+                {list_note?.key === m.key && (
+                  <View>
+                    <Notice>{list_note.text}</Notice>
+                    {view_list}
+                  </View>
+                )}
+              </View>
+            );
+          })}
         </View>
-      ))}
+      )}
 
       {editing && (
         <EditPantryItem
@@ -300,6 +416,11 @@ const create_styles = (colors: Palette) =>
       borderBottomColor: colors.border,
     },
     match: { marginTop: 12, padding: 14, borderRadius: 16, backgroundColor: colors.surface, gap: 4 },
+    matchTitle: { color: colors.text, fontSize: 18, lineHeight: 24, fontWeight: "700" },
+    bar: { flexDirection: "row", height: 6, borderRadius: 3, overflow: "hidden", marginTop: 6, gap: 2 },
+    details: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44 },
+    summary: { marginTop: 12, padding: 14, borderRadius: 16, backgroundColor: colors.surface },
+    iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
     backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)" },
     sheet: { backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 6 },
   });

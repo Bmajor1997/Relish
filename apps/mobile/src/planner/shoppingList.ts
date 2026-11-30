@@ -183,6 +183,33 @@ function parse_items(v: unknown): ShoppingItem[] {
 
 export const shopping_storage_name = (uid: string) => `mealsandmixers.shopping.v1.${encodeURIComponent(uid)}`;
 
+/**
+ * The list as stored: its items, and for each planned meal already added from the meal plan, the servings that are on
+ * the list. Both are saved in one write, so a planned meal is never added twice, even after a failed or interrupted
+ * save. (Lists saved before this was kept are a plain array of items.)
+ */
+type Planned = Record<string, number>;
+type Stored = { items: ShoppingItem[]; planned: Planned };
+const MAX_PLANNED = 300;
+
+function parse_planned(v: unknown): Planned {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return {};
+  return Object.fromEntries(
+    Object.entries(v as Record<string, unknown>)
+      .filter((e): e is [string, number] => typeof e[1] === "number" && Number.isFinite(e[1]) && e[1] > 0 && e[0].length <= 80)
+      .slice(-MAX_PLANNED),
+  );
+}
+function parse_stored(v: unknown): Stored {
+  if (Array.isArray(v)) return { items: parse_items(v), planned: {} };
+  if (!v || typeof v !== "object") return { items: [], planned: {} };
+  const o = v as Record<string, unknown>;
+  return { items: parse_items(o.items), planned: parse_planned(o.planned) };
+}
+
+/** What adding the week's planned meals did, for the screen to say. */
+export type PlannedResult = { items: ShoppingItem[]; skipped: string[]; added: number; already: number; covered: number };
+
 /** One account's shopping list on this phone. Changes run one at a time, so quick taps never undo each other. */
 export function create_shopping_list(storage: KeyValueStorage, uid: string, { new_id = random_id }: { new_id?: () => string } = {}) {
   const name = shopping_storage_name(uid);
@@ -192,27 +219,70 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
     queue = run.catch(() => undefined);
     return run;
   };
-  async function read(): Promise<ShoppingItem[]> {
+  async function read(): Promise<Stored> {
     // A failed read is passed on, so a change stops instead of saving over the stored data; only data that can't be
     // parsed (damaged) is read as empty.
     const raw = await storage.getItem(name);
     try {
-      return parse_items(JSON.parse(raw ?? "[]"));
+      return parse_stored(JSON.parse(raw ?? "[]"));
     } catch {
-      return [];
+      return { items: [], planned: {} };
     }
   }
-  const change = (fn: (items: ShoppingItem[]) => ShoppingItem[]) =>
+  const change_stored = (fn: (stored: Stored) => Stored) =>
     one_at_a_time(async () => {
-      const items = await read();
-      const next = fn(items);
+      const stored = await read();
+      const next = fn(stored);
       // Checked before saving: a recipe that doesn't fit adds nothing, rather than some of its ingredients.
-      if (next.length > MAX_ITEMS && next.length > items.length) throw new ShoppingListFullError();
+      if (next.items.length > MAX_ITEMS && next.items.length > stored.items.length) throw new ShoppingListFullError();
       await storage.setItem(name, JSON.stringify(next));
       return next;
     });
+  const change = async (fn: (items: ShoppingItem[]) => ShoppingItem[]) =>
+    (await change_stored((stored) => ({ ...stored, items: fn(stored.items) }))).items;
   return {
-    list: () => one_at_a_time(read),
+    list: async () => (await one_at_a_time(read)).items,
+    /** How many planned meals are remembered as already added (each is skipped by `add_planned` until the list is cleared). */
+    planned_meals: async () => Object.keys((await one_at_a_time(read)).planned).length,
+    /**
+     * Adds the meal plan's recipes for the week. Each planned meal is added once: a meal already on the list adds
+     * nothing again (tapping twice, coming back later, or after planning one more meal), and one whose servings went
+     * up adds only the extra servings. `skip` leaves out what the person has. A meal that puts nothing on the list
+     * (the pantry has all of it) is `covered` and not remembered, so it is looked at again next time. Clearing the
+     * list starts again.
+     */
+    add_planned(
+      entries: { id: string; recipe: Recipe; servings?: number }[],
+      { skip }: { skip?: (item: string) => boolean } = {},
+    ): Promise<PlannedResult> {
+      const skipped: string[] = [];
+      let added = 0;
+      let already = 0;
+      let covered = 0;
+      return change_stored((stored) => {
+        const planned = { ...stored.planned };
+        let items = stored.items;
+        for (const e of entries) {
+          const want = e.servings ?? (e.recipe.servings || 1);
+          const had = planned[e.id] ?? 0;
+          if (want <= had) {
+            already += 1;
+            continue;
+          }
+          // Scaled to the servings not yet on the list (all of them the first time).
+          const next = add_recipe_to_list(items, e.recipe, { servings: want - had, new_id, skip }, skipped);
+          if (JSON.stringify(next) === JSON.stringify(items)) {
+            covered += 1;
+            continue;
+          }
+          items = next;
+          planned[e.id] = want;
+          added += 1;
+        }
+        const kept = Object.entries(planned).slice(-MAX_PLANNED);
+        return { items, planned: Object.fromEntries(kept) };
+      }).then((next) => ({ items: next.items, skipped, added, already, covered }));
+    },
     /** Adds recipes' ingredients; `skip` leaves out what the person has. Returns the list and what was left out. */
     async add_recipes(
       recipes: { recipe: Recipe; servings?: number }[],
@@ -227,6 +297,40 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
     /** Adds only some of a recipe's ingredients (its missing ones), as the recipe lists them. */
     add_ingredients: (ingredients: Ingredient[], title: string) =>
       change((items) => add_recipe_to_list(items, { title, servings: 1, ingredients } as Recipe, { new_id })),
+    /**
+     * Adds a recipe's missing ingredients once: one already on the list for this recipe (same name and unit, not yet
+     * ticked) is not added again, so a second tap, or coming back later, never doubles it. Once it is ticked off (bought),
+     * adding it again is a new purchase. Returns the names added and those already on the list.
+     */
+    async add_missing(ingredients: Ingredient[], title: string): Promise<{ items: ShoppingItem[]; added: string[]; already: string[] }> {
+      let added: string[] = [];
+      let already: string[] = [];
+      const items = await change((list) => {
+        added = [];
+        already = [];
+        const fresh = ingredients.filter((ingredient) => {
+          const name = shopping_name(ingredient.item);
+          if (!name || always_on_hand(ingredient.item)) return false;
+          const unit = shopping_unit(ingredient.unit);
+          const on_list = list.some((i) => !i.checked && i.name === name && i.unit === unit && i.from.includes(title));
+          const names = on_list ? already : added;
+          if (!names.includes(name)) names.push(name);
+          return !on_list;
+        });
+        return fresh.length ? add_recipe_to_list(list, { title, servings: 1, ingredients: fresh } as Recipe, { new_id }) : list;
+      });
+      return { items, added, already };
+    },
+    /**
+     * Puts back an item just removed (Undo), as it was and where it was. An item with its id already on the list is
+     * never added a second time.
+     */
+    restore: (item: ShoppingItem, index: number) =>
+      change((items) => {
+        if (items.some((i) => i.id === item.id)) return items;
+        const at = Math.max(0, Math.min(index, items.length));
+        return [...items.slice(0, at), { ...item, extra: [...item.extra], from: [...item.from] }, ...items.slice(at)];
+      }),
     /** Adds a typed item. One already on the list and not yet ticked isn't added twice. */
     add_item: (text: string) =>
       change((items) => {
@@ -258,7 +362,8 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
     toggle: (id: string) => change((items) => items.map((i) => (i.id === id ? { ...i, checked: !i.checked } : i))),
     remove: (id: string) => change((items) => items.filter((i) => i.id !== id)),
     clear_checked: () => change((items) => items.filter((i) => !i.checked)),
-    clear_all: () => change(() => []),
+    /** Empties the list; planned meals can then be added again. */
+    clear_all: async () => (await change_stored(() => ({ items: [], planned: {} }))).items,
   };
 }
 

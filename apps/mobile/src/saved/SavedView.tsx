@@ -3,7 +3,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useMemo, useRef, useState } from "react";
-import { FlatList, Pressable, Share, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { ActivityIndicator, FlatList, Pressable, Share, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useApp } from "../AppContext";
 import { useCamera } from "../camera/CameraProvider";
 import { with_ingredient_allergens } from "../recipes/allergenRisk";
@@ -14,7 +14,7 @@ import { usePremium } from "../paywall/usePremium";
 import { FolderSheet } from "./FolderSheet";
 import { SavedCard } from "./SavedCard";
 import { SyncLimitError } from "./savedSync";
-import { Button, Chip, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
 const FILTERS: { value: SavedFilter; label: string }[] = [
   { value: "all", label: "All" },
@@ -35,6 +35,9 @@ export function SavedView() {
   const [folder, set_folder] = useState<string | null>(null);
   const [moving, set_moving] = useState<SavedRecipe | null>(null);
   const [sync_note, set_sync_note] = useState<string | null>(null);
+  // Saved couldn't be read from this phone. That is never shown as "no recipes": the screen says so and offers Try
+  // again, and nothing saved is changed because of it.
+  const [load_failed, set_load_failed] = useState(false);
   // Folders this account uses, most used first.
   const folders = useMemo(() => {
     const counts = new Map<string, number>();
@@ -42,7 +45,17 @@ export function SavedView() {
     return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name]) => name);
   }, [items]);
 
-  const reload = useCallback(() => saved.list().then(set_items, () => set_items([])), [saved]);
+  const reload = useCallback(
+    () =>
+      saved.list().then(
+        (list) => {
+          set_items(list);
+          set_load_failed(false);
+        },
+        () => set_load_failed(true),
+      ),
+    [saved],
+  );
   // Premium keeps Saved with the account: a sync each time Saved opens brings in what another phone saved.
   // Without Premium, the recipes kept with the account still come back to this phone (read only, once a visit to
   // the app and account), so nothing saved is lost when Premium ends or on a new phone.
@@ -133,6 +146,12 @@ export function SavedView() {
         </View>
       )}
       {!!sync_note && <Text style={[type.muted, { marginTop: 8 }]}>{sync_note}</Text>}
+      {load_failed && items !== null && (
+        <View>
+          <Notice tone="error">{"Couldn't refresh your saved recipes. What's shown may be out of date."}</Notice>
+          <Button label="Try again" variant="secondary" onPress={() => void reload()} />
+        </View>
+      )}
       {!!items?.length && (
         <>
           <View style={styles.search}>
@@ -161,13 +180,35 @@ export function SavedView() {
               ))}
             </View>
           )}
-          {premium === true && !folders.length && <Text style={type.muted}>Hold a recipe to put it in a folder.</Text>}
+          {premium === true && !folders.length && (
+            <Text style={type.muted}>Tap the folder on a recipe, or hold the recipe, to put it in a folder.</Text>
+          )}
         </>
       )}
     </View>
   );
 
-  if (items && !items.length) {
+  if (!items) {
+    if (load_failed)
+      return (
+        <View style={[styles.screen, { paddingHorizontal: 20, paddingTop: 12 }]}>
+          <Text style={type.heading} accessibilityRole="header">
+            {"Couldn't load your saved recipes"}
+          </Text>
+          <Text style={type.muted} accessibilityRole="alert">
+            {"Your recipes haven't been changed or removed. Please try again."}
+          </Text>
+          <Button label="Try again" onPress={() => void reload().then(() => sync())} />
+        </View>
+      );
+    return (
+      <View style={[styles.screen, { justifyContent: "center" }]}>
+        <ActivityIndicator size="large" color={colors.accentInk} accessibilityLabel="Loading your saved recipes" />
+      </View>
+    );
+  }
+
+  if (!items.length && !load_failed) {
     return (
       <View style={[styles.screen, { paddingHorizontal: 20 }]}>
         {header}
@@ -186,12 +227,20 @@ export function SavedView() {
         keyExtractor={(item) => item.id}
         numColumns={2}
         ListHeaderComponent={header}
-        ListEmptyComponent={items ? <Text style={[type.muted, { marginTop: 12 }]}>No saved recipes match that search.</Text> : undefined}
+        ListEmptyComponent={
+          items.length ? <Text style={[type.muted, { marginTop: 12 }]}>No saved recipes match that search.</Text> : undefined
+        }
         columnWrapperStyle={{ gap: 12 }}
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32, gap: 12 }}
         keyboardShouldPersistTaps="handled"
         renderItem={({ item }) => (
-          <SavedCard item={item} width={cardWidth} height={cardWidth * 1.25} on_long_press={() => void start_move(item)} />
+          <SavedCard
+            item={item}
+            width={cardWidth}
+            height={cardWidth * 1.25}
+            on_long_press={() => void start_move(item)}
+            folders_locked={premium === false}
+          />
         )}
       />
       {moving && (

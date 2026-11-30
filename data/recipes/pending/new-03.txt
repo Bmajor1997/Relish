@@ -1,4 +1,5 @@
 @ sangria | Red Wine Sangria | 6 | 15 | 0 | - | Spain's party punch: fruity red wine soaked overnight with orange, lemon, apple, brandy and a little orange liqueur, then poured over ice.
+W 240 | chilling
 - 1 | bottle (750 ml) | chilled vegan dry red wine (such as Yellow Tail Shiraz)
 - 1/2 | cup | brandy
 - 1/4 | cup | orange liqueur (such as Cointreau)

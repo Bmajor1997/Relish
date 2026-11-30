@@ -164,6 +164,7 @@ T The pinch of turmeric gives the tofu a golden color, and drying it well helps 
 T Cook in two batches if your pan is small. A crowded pan can't stay hot enough to fry.
 
 @ hummus | Hummus | 6 | 15 | 60 | sesame, wheat | Silky, whipped chickpea and tahini dip with lemon and garlic, finished with olive oil. Cooking dried chickpeas until very soft is the secret to its smoothness.
+W 480 | soaking the chickpeas
 - 1 | cup | dried chickpeas
 - 1 | tsp | baking soda, divided
 - 2/3 | cup | tahini, well stirred
@@ -189,6 +190,7 @@ V Quick version: simmer 2 cans of drained chickpeas with 1/2 teaspoon baking sod
 V Hummus with meat: top with spiced ground lamb and toasted pine nuts.
 
 @ tiramisu | Tiramisù | 8 | 30 | 0 | eggs, milk, wheat | The classic Italian no-bake dessert: espresso-dipped ladyfingers layered with a light mascarpone cream and dusted with cocoa. It sets overnight in the fridge.
+W 360 | chilling
 - 4 | | very fresh large eggs, separated
 - 1/2 | cup | sugar, divided
 - 16 | oz | mascarpone, at room temperature
@@ -211,6 +213,7 @@ V Add 3 tablespoons of Marsala, dark rum or coffee liqueur to the espresso.
 V Make it in individual glasses, breaking the ladyfingers to fit.
 
 @ southern-fried-chicken | Southern Fried Chicken | 4 | 30 | 40 | milk, wheat | Bone-in chicken soaked in seasoned buttermilk, double-dredged in spiced flour and fried until deep golden and crackly. Juicy inside, crunchy outside.
+W 240 | marinating
 - 3 1/2 | lb | bone-in, skin-on chicken pieces (drumsticks, thighs and halved breasts)
 - 2 | cups | buttermilk
 - 2 | tbsp | hot sauce

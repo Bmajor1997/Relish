@@ -4,7 +4,7 @@
 // over the recipe screen (see PR #118).
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { usePremium } from "../paywall/usePremium";
@@ -63,9 +63,12 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
       set_busy(false);
     }
   }
+  // Set at once, so a quick second tap can't add the recipe twice.
+  const adding = useRef(false);
   const add_to_list = () =>
     premium_only(async () => {
-      if (!shopping) return;
+      if (!shopping || adding.current) return;
+      adding.current = true;
       set_busy(true);
       try {
         const have = pantry_keys((await pantry?.list()) ?? []);
@@ -79,35 +82,24 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
           open: "/shopping",
         });
       } finally {
+        adding.current = false;
         set_busy(false);
       }
     });
 
   // A written version with no ingredient list has nothing to plan or shop for.
   if (!recipe.ingredients.length) return { buttons: null, panel: null };
-  const icon = (name: keyof typeof Ionicons.glyphMap, label: string, on_press: () => void, active = false) => (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={locked ? `${label}, part of Premium` : label}
-      accessibilityState={{ disabled: busy, expanded: active }}
-      disabled={busy}
-      hitSlop={4}
-      onPress={on_press}
-      style={({ pressed }) => [styles.icon, active && { borderColor: colors.accentInk }, pressed && { opacity: 0.7 }]}
-    >
-      <Ionicons name={name} size={20} color={colors.text} />
-      {locked && <Ionicons name="lock-closed" size={10} color={colors.muted} style={styles.lock} accessible={false} />}
-    </Pressable>
-  );
   const buttons = (
     <View style={styles.row}>
-      {icon(
-        "calendar-outline",
-        "Add to meal plan",
-        () => (planning ? set_planning(false) : void premium_only(() => set_planning(true))),
-        planning,
-      )}
-      {icon("cart-outline", "Add to shopping list", () => void add_to_list())}
+      <BarIcon
+        name="calendar-outline"
+        label="Add to meal plan"
+        locked={locked}
+        busy={busy}
+        active={planning}
+        on_press={() => (planning ? set_planning(false) : void premium_only(() => set_planning(true)))}
+      />
+      <BarIcon name="cart-outline" label="Add to shopping list" locked={locked} busy={busy} on_press={() => void add_to_list()} />
     </View>
   );
   const panel = planning ? (
@@ -157,3 +149,37 @@ const create_styles = (colors: Palette) =>
     noteText: { color: colors.text, fontSize: 14 },
     link: { color: colors.accentInk, fontSize: 14, fontWeight: "700" },
   });
+
+/** One small round button in the recipe's bottom bar, with a lock for a free account. */
+function BarIcon({
+  name,
+  label,
+  locked,
+  busy,
+  active = false,
+  on_press,
+}: {
+  name: keyof typeof Ionicons.glyphMap;
+  label: string;
+  locked: boolean;
+  busy: boolean;
+  active?: boolean;
+  on_press: () => void;
+}) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={locked ? `${label}, part of Premium` : label}
+      accessibilityState={{ disabled: busy, expanded: active }}
+      disabled={busy}
+      hitSlop={4}
+      onPress={on_press}
+      style={({ pressed }) => [styles.icon, active && { borderColor: colors.accentInk }, pressed && { opacity: 0.7 }]}
+    >
+      <Ionicons name={name} size={20} color={colors.text} />
+      {locked && <Ionicons name="lock-closed" size={10} color={colors.muted} style={styles.lock} accessible={false} />}
+    </Pressable>
+  );
+}

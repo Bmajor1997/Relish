@@ -195,6 +195,12 @@ class PhotoDuplicateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             duplicates.unreviewed_pairs(pairs, [{"photos": ["a.jpg", "b.jpg"]}])
 
+    def test_a_further_cropped_copy_is_caught_by_its_crops(self):
+        prints = {"a.jpg": {"phash": "ffffffffffffffff", "crops": ["123456789abcdef0"]},
+                  "b.jpg": {"phash": "0000000000000000", "crops": ["0f0f0f0f0f0f0f0f", "123456789abcdef3"]},
+                  "c.jpg": {"phash": "00000000ffffffff", "crops": ["0f0f0f0f0f0f0fff"]}}
+        self.assertEqual(duplicates.close_pairs(prints), [("a.jpg", "b.jpg", 2), ("b.jpg", "c.jpg", 4)])
+
     def test_stale_fingerprints_are_found(self):
         with tempfile.TemporaryDirectory() as folder:
             photo = Path(folder) / "a.jpg"
@@ -276,6 +282,15 @@ class RecipeConsistencyTests(unittest.TestCase):
         result = subprocess.run([sys.executable, str(self.root / "scripts/build_recipes.py")], capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("ajiaco~vegetarian", result.stdout + result.stderr)
+
+    def test_w_0_is_only_for_a_version(self):
+        path = self.root / "data/recipes/src/new-meals-01.txt"
+        source = path.read_text(encoding="utf-8")
+        self.assertIn("W 120 | marinating", source)
+        path.write_text(source.replace("W 120 | marinating", "W 0", 1), encoding="utf-8")
+        result = subprocess.run([sys.executable, str(self.root / "scripts/build_recipes.py")], capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("W 0 is only for a version", result.stdout + result.stderr)
 
     def test_partly_swapped_tip_with_honey_is_rejected(self):
         path = self.root / "data/recipes/src/expansion-2026-11-27-03.txt"

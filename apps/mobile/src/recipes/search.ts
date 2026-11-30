@@ -1,4 +1,4 @@
-import type { Kind, SavedRecipe } from "./types";
+import type { Kind, Recipe, SavedRecipe } from "./types";
 
 export type SavedFilter = "all" | Kind;
 
@@ -15,4 +15,6 @@ export function filter_saved(list: SavedRecipe[], query: string, filter: SavedFi
   });
 }
 
-export const total_minutes = (s: SavedRecipe) => s.recipe.prep_minutes + s.recipe.cook_minutes;
+/** Prep, cooking and any waiting (marinating, chilling and so on). */
+export const recipe_minutes = (r: Recipe) => r.prep_minutes + r.cook_minutes + (r.wait_minutes ?? 0);
+export const total_minutes = (s: SavedRecipe) => recipe_minutes(s.recipe);

@@ -1,6 +1,9 @@
 """Fails when two dishes in the app share a photo, or when the photo fingerprints are out of date. Standard library only.
 
 A pair of photos whose pHashes differ in 12 bits or fewer is almost always the same picture (often cropped differently).
+A copy cropped further is caught by the crop pHashes: any crop of one within 4 bits of any crop of the other. That is
+kept strict because the studio photos share a style; it found 2 of the 4 further-cropped copies the 2026-11-29 audit
+found by eye, and none that weren't copies. Pairs found only by eye are listed in the review file too.
 Pairs a person has looked at go in data/curated-photos/duplicate-review.json with a reason, a reviewer and an expiry date:
 either "different photos" (they only share the studio style) or a known duplicate waiting for a replacement photo.
 
@@ -18,6 +21,7 @@ PHOTOS = ROOT / "apps" / "mobile" / "assets" / "collection"
 PRINTS = ROOT / "data" / "curated-photos" / "fingerprints.json"
 REVIEW = ROOT / "data" / "curated-photos" / "duplicate-review.json"
 LIMIT = 12
+CROP_LIMIT = 4
 
 
 def stale_fingerprints(prints, photo_dir=PHOTOS):
@@ -28,15 +32,28 @@ def stale_fingerprints(prints, photo_dir=PHOTOS):
     for name in sorted(set(files) & set(prints)):
         if hashlib.sha256(files[name].read_bytes()).hexdigest() != prints[name]["sha256"]:
             problems.append(f"{name}: photo changed since its fingerprint was made")
+        elif not prints[name].get("crops"):
+            problems.append(f"{name}: no crop fingerprints")
     return problems
 
 
-def close_pairs(prints, limit=LIMIT):
+def bits(x, y):
+    return bin(int(x, 16) ^ int(y, 16)).count("1")
+
+
+def close_pairs(prints, limit=LIMIT, crop_limit=CROP_LIMIT):
+    """(a, b, distance) for every pair that looks like the same photo: whole photos within `limit` bits, or any crop of
+    one within `crop_limit` bits of any crop of the other."""
     pairs = []
     for (a, pa), (b, pb) in combinations(sorted(prints.items()), 2):
-        distance = bin(int(pa["phash"], 16) ^ int(pb["phash"], 16)).count("1")
+        distance = bits(pa["phash"], pb["phash"])
         if distance <= limit:
             pairs.append((a, b, distance))
+            continue
+        ha, hb = [pa["phash"], *pa.get("crops", [])], [pb["phash"], *pb.get("crops", [])]
+        crop = min(bits(x, y) for x in ha for y in hb)
+        if crop <= crop_limit:
+            pairs.append((a, b, crop))
     return pairs
 
 

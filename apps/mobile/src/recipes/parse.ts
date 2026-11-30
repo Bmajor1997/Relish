@@ -53,6 +53,9 @@ export function parse_recipe(v: unknown): Recipe {
     servings: whole(v.servings, 100),
     prep_minutes: whole(v.prep_minutes, 2880),
     cook_minutes: whole(v.cook_minutes, 2880),
+    ...(v.wait_minutes === undefined || v.wait_minutes === 0
+      ? {}
+      : { wait_minutes: whole(v.wait_minutes, 10080), wait_for: str(v.wait_for, 60) }),
     ingredients: list(v.ingredients, 40, ingredient),
     steps: list(v.steps, 30, (s) => str(s)),
     allergens: list(v.allergens, 9, (s) => str(s, 20)),

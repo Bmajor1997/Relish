@@ -288,6 +288,7 @@ V Use swordfish or mahi-mahi if fresh tuna is hard to find.
 @@ vegan = vegetarian
 
 @ haitian-griot | Haitian Griot | 6 | 30 | 105 | - | Haiti's celebration pork: shoulder marinated in citrus and epis, braised until tender, then fried until crisp and caramelized. Served with fiery pikliz and fried plantains.
+W 120 | marinating
 - 3 | lb | pork shoulder, cut into 1 1/2-inch cubes
 - 1/2 | cup | sour orange juice, or half orange and half lime juice
 - 1 | | lime, juiced
@@ -312,6 +313,7 @@ T Keep the Scotch bonnet whole for flavor with gentle heat; slit it if you like 
 S Marinate and braise up to 2 days ahead, then fry just before serving.
 V Air fryer: toss the braised pork with a little oil and air-fry at 400°F for 12 to 15 minutes, shaking twice.
 @@ vegetarian | Vegetarian Griot | 30 | 30 | soy | Big oyster mushrooms and tofu soaked in the same sour orange and epis marinade, then fried until crisp, with pikliz and plantains.
+W 30 | marinating
 - 1 | lb | oyster or king oyster mushrooms, torn into large pieces
 - 14 | oz | extra-firm tofu, pressed and cut in 1 1/2-inch cubes
 - 1/2 | cup | sour orange juice, or half orange and half lime juice
