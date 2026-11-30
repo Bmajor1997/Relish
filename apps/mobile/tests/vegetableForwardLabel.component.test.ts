@@ -58,7 +58,7 @@ const render = async (node: ReactElement) => {
 it("shows the label with what it means, and says it isn't a nutrition rating to screen readers", async () => {
   const tree = await render(createElement(VegetableForwardLabel, { recipe: STEW, kind: "meal" }));
   const texts = tree.root.findAll((i) => i.type === "Text").map((t) => text_of(t));
-  expect(texts[0]).toBe("Vegetable-forward · mostly vegetables, beans or whole grains");
+  expect(texts[0]).toBe("Vegetable-forward · ingredient-based selection");
   const spoken = tree.root.findAll((i) => i.type === "Text" && typeof i.props.accessibilityLabel === "string")[0];
   expect(spoken.props.accessibilityLabel).toBe("Vegetable-forward. From the ingredient list. Not a nutrition rating or medical advice.");
   expect(JSON.stringify(tree.toJSON())).not.toMatch(/\bhealthy\b|calorie/i);

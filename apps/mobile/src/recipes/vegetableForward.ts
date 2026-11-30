@@ -16,11 +16,13 @@ export type RuleRecipe = Pick<Recipe, "servings" | "ingredients" | "steps"> & { 
 export const VEGETABLE_FORWARD = "Vegetable-forward";
 export const VEGETABLE_FORWARD_NOTE = "From the ingredient list. Not a nutrition rating or medical advice.";
 export const VEGETABLE_FORWARD_CRITERIA = [
-  "At least half of the main ingredients are vegetables, beans or lentils, fruit, or whole grains (seasonings, oil, onion, garlic and herbs aren't counted).",
+  "At least half of the main ingredient entries are vegetables, beans or lentils, fruit, or whole grains. This counts entries, not portions or weight; seasonings, oil, onion, garlic, herbs and white potatoes don't count as plants.",
+  "Fruit concentrates, molasses, syrups and garnishes don't count as whole fruit.",
   "Not deep-fried.",
   "No processed meat, like bacon, ham or sausage.",
   "Under 2 tablespoons of sugar, honey or syrup a serving.",
   "Under 2 tablespoons of butter, cream, cheese or mayonnaise a serving.",
+  "No label when sweetener or rich-ingredient amounts cannot be checked. These are Relish's ingredient rules, not nutrition guidelines or a measure of half your plate.",
 ];
 
 /** Ingredients that don't count either way: seasonings, fats, liquids and small aromatics. */
@@ -31,7 +33,7 @@ const PLANT =
   /\b(?:tomato(?:es)?|sweet potato(?:es)?|yams?|squash|zucchini|pumpkin|eggplants?|aubergine|bell peppers?|peppers\b|poblanos?|spinach|kale|chard|collards?|cabbage|bok choy|lettuce|arugula|greens|broccoli|cauliflower|brussels|asparagus|green beans|peas\b|snow peas|edamame|corn\b|okra|mushrooms?|beets?|turnips?|parsnips?|radish(?:es)?|cucumbers?|fennel|artichokes?|avocados?|beans?\b|chickpeas?|garbanzo|lentils?|dal\b|split peas|black-eyed|tofu|tempeh|apples?|pears?|berries|blueberries|strawberries|raspberries|bananas?|mangoes|mangos?|pineapple|peaches|plums|cherries|grapes|oranges?|dates|raisins|figs|pomegranate|olives|bean sprouts|sprouts|brown rice|wild rice|quinoa|oats|oatmeal|bulgur|farro|barley|whole[- ]wheat|whole[- ]grain|freekeh|buckwheat|millet|seaweed|nori|wakame|bamboo shoots|water chestnuts|jackfruit|plantains?|cassava|taro|watercress|endive|radicchio|tomatillos?|sauerkraut|kimchi|salsa|ackee|callaloo|moringa|chayote|daikon|lotus|shiitake|nopales)\b/i;
 /** Made from a plant but not counted as one: juices, flours, sauces, fried snacks. */
 const NOT_PLANT =
-  /\b(?:tortillas?|cornmeal|cornbread|masa|polenta|grits|juice|ketchup|bean paste|black bean sauce|refried|chips|fries|sauce\b|powder|flour|starch|oil|noodles|syrup|jam|preserves|candied|crisps)\b/i;
+  /\b(?:tortillas?|cornmeal|cornbread|masa|polenta|grits|juice|ketchup|bean paste|black bean sauce|refried|chips|fries|sauce\b|powder|flour|starch|oil|noodles|syrup|molasses|concentrat(?:e|ed|es)|nectar|jam|preserves|candied|crisps|garnish|for serving|to serve)\b/i;
 const PROCESSED_MEAT =
   /\b(?:bacon|ham\b|hams|prosciutto|pancetta|salami|pepperoni|chorizo|sausages?|hot dogs?|frankfurters?|kielbasa|andouille|mortadella|bologna|corned beef|pastrami|guanciale|lardons?|spam|jerky|deli|luncheon|soppressata|speck|'?nduja|salt pork|salt cod|saltfish|bresaola|cured|smoked (?:pork|ham|turkey|sausage))\b/gi;
 /** "vegan sausage", "plant-based chorizo": not meat. */
@@ -41,18 +43,18 @@ const SWEETENER = /\b(?:sugar|honey|maple syrup|agave|molasses|syrup|condensed m
 const RICH =
   /\b(?:heavy cream|double cream|cream cheese|butter|ghee|mascarpone|cheese|parmesan|cheddar|mozzarella|gruyère|gruyere|ricotta|feta|paneer|crème fraîche|sour cream|coconut cream|lard|shortening|suet|mayonnaise|mayo|aioli|gouda|halloumi|queso|cotija|goat cheese|cream\b)\b/i;
 
-/** About how many cups an ingredient line is, from its amount and unit; 0 when it can't tell (a count, "to taste"). */
-function cups({ amount, unit }: Ingredient): number {
+/** Cups from explicit volume measures; unknown quantities must never be treated as zero. */
+function cups({ amount, unit }: Ingredient): number | null {
   const range = amount.split(/\s*[-–]\s*|\s+to\s+/);
-  const n = parse_quantity(range[range.length - 1] ?? "") ?? 0; // the top of a range, to stay careful
+  const n = parse_quantity(range[range.length - 1] ?? ""); // the top of a range, to stay careful
+  if (n === null || !Number.isFinite(n) || n < 0) return null;
   const u = unit.toLowerCase();
   if (u.startsWith("cup")) return n;
   if (u.startsWith("tbsp") || u.startsWith("tablespoon")) return n / 16;
   if (u.startsWith("tsp") || u.startsWith("teaspoon")) return n / 48;
-  if (u.startsWith("oz") || u.startsWith("ounce")) return n / 8;
-  if (u.startsWith("lb") || u.startsWith("pound")) return n * 2;
+  if (/^(?:fl oz|fluid ounces?)$/.test(u)) return n / 8;
   if (u.startsWith("stick")) return n / 2;
-  return 0;
+  return null;
 }
 
 const has_processed_meat = (item: string) => [...item.matchAll(PROCESSED_MEAT)].some((m) => !PLANT_PREFIX.test(item.slice(0, m.index)));
@@ -69,7 +71,9 @@ export function vegetable_forward_reason(recipe: RuleRecipe, kind: Kind = "meal"
   if (DEEP_FRIED.test(text)) return { ok: false, why: "deep-fried" };
   if (ingredients.some((i) => has_processed_meat(i.item))) return { ok: false, why: "processed meat" };
   const servings = Math.max(1, recipe.servings || 1);
-  const per_serving = (re: RegExp) => ingredients.filter((i) => re.test(i.item)).reduce((sum, i) => sum + cups(i), 0) / servings;
+  const limited = ingredients.filter((i) => SWEETENER.test(i.item) || RICH.test(i.item));
+  if (limited.some((i) => cups(i) === null)) return { ok: false, why: "unknown sweetener or rich-ingredient quantity" };
+  const per_serving = (re: RegExp) => ingredients.filter((i) => re.test(i.item)).reduce((sum, i) => sum + (cups(i) ?? 0), 0) / servings;
   if (per_serving(SWEETENER) >= 1 / 8) return { ok: false, why: "sweet" };
   if (per_serving(RICH) >= 1 / 8) return { ok: false, why: "rich" };
   let plants = 0;

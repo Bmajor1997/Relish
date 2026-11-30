@@ -21,7 +21,7 @@ export function VegetableForwardLabel({ recipe, kind }: { recipe: RuleRecipe; ki
     <View style={{ marginTop: 16 }}>
       <Text style={type.body} accessibilityLabel={`${VEGETABLE_FORWARD}. ${VEGETABLE_FORWARD_NOTE}`}>
         <Text style={{ fontWeight: "700" }}>{VEGETABLE_FORWARD}</Text>
-        {" · mostly vegetables, beans or whole grains"}
+        {" · ingredient-based selection"}
       </Text>
       <Text style={[type.muted, { marginTop: 4 }]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
         {VEGETABLE_FORWARD_NOTE}

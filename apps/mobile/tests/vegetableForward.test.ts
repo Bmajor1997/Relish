@@ -32,6 +32,20 @@ const LENTIL_STEW = [
 const BUNDLED = recipes as unknown as Record<string, RuleRecipe>;
 
 describe("the vegetable-forward rule", () => {
+  it("does not count fruit concentrates or sweeteners as whole fruit", () => {
+    for (const item of ["pomegranate molasses", "apple concentrate", "concentrated apple puree", "strawberry syrup", "mango nectar"]) {
+      const recipe = meal(["1|lb|chicken", "1|cup|walnuts", `1|tbsp|${item}`, "1|tbsp|pomegranate seeds"]);
+      expect(is_vegetable_forward(recipe), item).toBe(false);
+    }
+    expect(is_vegetable_forward(BUNDLED["persian-fesenjan"])).toBe(false);
+  });
+
+  it("withholds the label when a sweetener or rich ingredient has an unknown quantity", () => {
+    for (const ingredient of ["200|g|sugar", "some||honey", "4|pieces|cheese", "|to taste|molasses"]) {
+      expect(is_vegetable_forward(meal([...LENTIL_STEW, ingredient])), ingredient).toBe(false);
+    }
+  });
+
   it("counts vegetables, beans and whole grains, not seasonings, oil, onion or garlic", () => {
     expect(vegetable_forward_reason(meal(LENTIL_STEW))).toEqual({ ok: true, why: "3 of 3 main ingredients are plants" });
   });
