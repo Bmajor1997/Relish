@@ -25,6 +25,10 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 const mocks = vi.hoisted(() => ({
   change_current: null as null | ((next: CurrentRecipe | null) => void),
   blur: () => {},
+  focus: () => {},
+  collection: [] as { id: string; name: string; kind: "cocktail" | "meal"; aliases: string[]; source: number }[],
+  latest: null as CurrentRecipe | null,
+  photo: vi.fn(async (): Promise<string | null> => null),
   recipe: vi.fn(),
   addition: vi.fn(),
   find_bundled_dish: vi.fn(),
@@ -51,6 +55,7 @@ const TestProvider = AppProvider as unknown as ComponentType<{ value: unknown; c
 vi.mock("expo-router", () => ({
   useFocusEffect: (fn: () => () => void) =>
     useEffect(() => {
+      mocks.focus = fn;
       const cleanup = fn();
       mocks.blur = cleanup;
       return cleanup;
@@ -80,12 +85,12 @@ vi.mock("../src/camera/CameraProvider", () => ({
 }));
 vi.mock("../src/onboarding/OnboardingProvider", () => ({ useOnboarding: () => ({ values: { diets: [] } }) }));
 vi.mock("../src/settings/PreferencesProvider", () => ({ usePreferences: () => ({ busy: false, error: null, values: {} }) }));
-vi.mock("../src/recipes/collectionPhotos", () => ({ COLLECTION: [] }));
+vi.mock("../src/recipes/collectionPhotos", () => ({ COLLECTION: mocks.collection }));
 vi.mock("../src/recipes/bundled", () => ({
   bundled_recipe: (dish: unknown) => mocks.bundled_recipe(dish),
   bundled_version: (id: string, diet: string | null) => mocks.bundled_version(id, diet),
   find_bundled_dish: (kind: string, name: string) => mocks.find_bundled_dish(kind, name),
-  bundled_photo_uri: async () => null,
+  bundled_photo_uri: () => mocks.photo(),
 }));
 vi.mock("../src/recipes/useDishImage", () => ({ useDishImage: () => ({ uri: mocks.cover_uri, path: mocks.cover_path, pending: false }) }));
 vi.mock("../src/recipes/RateRecipe", () => ({ RateRecipe: () => null }));
@@ -180,6 +185,9 @@ function Harness() {
     ratings: { get: async () => null },
     recent: { add: mocks.add_recent },
   };
+  useEffect(() => {
+    mocks.latest = current;
+  }, [current]);
   return createElement(TestProvider, { value }, createElement(RecipeScreen));
 }
 const text = () => JSON.stringify(tree!.toJSON());
@@ -197,6 +205,8 @@ async function press(label: string) {
 
 beforeEach(() => {
   vi.resetAllMocks();
+  mocks.collection.length = 0;
+  mocks.photo.mockResolvedValue(null);
   mocks.width = 400;
   mocks.camera.photosLeft = 3;
   mocks.saved_list = [];
@@ -212,6 +222,73 @@ beforeEach(() => {
     recipe: { ...PASTA, title: `${name} (from the server)` },
     image: { status: "unavailable", url: null },
   }));
+});
+
+describe("Related recipes", () => {
+  it("does not open a late result after leaving, or start a second photo load on a double tap", async () => {
+    mocks.collection.push(
+      { id: "margarita", name: "Classic Margarita", kind: "cocktail", aliases: [], source: 1 },
+      { id: "grand-margarita", name: "Grand Margarita", kind: "cocktail", aliases: [], source: 2 },
+    );
+    let finish!: (uri: string | null) => void;
+    mocks.photo.mockReturnValue(
+      new Promise((resolve) => {
+        finish = resolve;
+      }),
+    );
+    mocks.bundled_recipe.mockReturnValue({ ...GIMLET, title: "Grand Margarita" });
+    await open(ready({ ...GIMLET, title: "Classic Margarita" }, "cocktail", { picked: true, bundledId: "margarita" }));
+    const button = tree!.root.findByProps({ accessibilityLabel: "Open Grand Margarita recipe" });
+    await act(async () => {
+      (button.props.onPress as () => void)();
+      (button.props.onPress as () => void)();
+    });
+    expect(mocks.photo).toHaveBeenCalledTimes(1);
+    await act(async () => {
+      mocks.blur();
+      finish(null);
+    });
+    expect(mocks.push).not.toHaveBeenCalled();
+    expect(mocks.latest).toMatchObject({ bundledId: "margarita" });
+  });
+
+  it("keeps ingredients and steps before Related, opens a full recipe and restores the source on return", async () => {
+    mocks.collection.push(
+      { id: "margarita", name: "Classic Margarita", kind: "cocktail", aliases: [], source: 1 },
+      { id: "grand-margarita", name: "Grand Margarita", kind: "cocktail", aliases: [], source: 2 },
+    );
+    const original = { ...GIMLET, title: "Classic Margarita" };
+    const grand = { ...GIMLET, title: "Grand Margarita", ingredients: [{ amount: "1", unit: "oz", item: "Grand Marnier" }] };
+    mocks.bundled_recipe.mockReturnValue(grand);
+    await open(ready(original, "cocktail", { picked: true, bundledId: "margarita", servings: 3 }));
+    await press("More servings");
+    const shown = text();
+    expect(shown.indexOf('"Ingredients"')).toBeLessThan(shown.indexOf('"Related"'));
+    expect(shown.indexOf('"Steps"')).toBeLessThan(shown.indexOf('"Related"'));
+    expect(shown).not.toContain("Related variations");
+    await act(async () => {
+      await (tree!.root.findByProps({ accessibilityLabel: "Open Grand Margarita recipe" }).props.onPress as () => void)();
+    });
+    expect(mocks.push).toHaveBeenCalledWith("/recipe");
+    expect(mocks.latest).toMatchObject({ status: "ready", bundledId: "grand-margarita", recipe: grand, savedId: null });
+    expect(mocks.recipe).not.toHaveBeenCalled();
+    expect(text()).toContain("Classic Margarita");
+    expect(tree!.root.findAllByProps({ accessibilityLabel: "Serves 4" }).length).toBeGreaterThan(0);
+    await act(async () => {
+      mocks.blur();
+    });
+    await act(async () => {
+      mocks.focus();
+    });
+    expect(mocks.latest).toMatchObject({ recipe: original, bundledId: "margarita", servings: 3 });
+    expect(tree!.root.findAllByProps({ accessibilityLabel: "Serves 4" }).length).toBeGreaterThan(0);
+  });
+
+  it("omits the section and jump link for a recipe without curated relations", async () => {
+    await open(ready(GIMLET, "cocktail", { picked: true, bundledId: "gimlet" }));
+    expect(text()).not.toContain('"Related"');
+    expect(text()).not.toContain("Related,");
+  });
 });
 afterEach(async () => {
   await act(async () => tree?.unmount());
