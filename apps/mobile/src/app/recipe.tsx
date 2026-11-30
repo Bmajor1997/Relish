@@ -39,6 +39,7 @@ import { record_viewed } from "../recipes/recentItems";
 import { ADDITION_HINTS, type Addition, additions_for, is_premium_diet } from "../recipes/premiumVersions";
 import { useRecipePlanActions } from "../planner/RecipePlanActions";
 import { NutritionPanel } from "../recipes/NutritionPanel";
+import { VegetableForwardLabel } from "../recipes/VegetableForwardLabel";
 import { RateRecipe } from "../recipes/RateRecipe";
 import { DIETS, type Diet, type Guess, type Kind, NO_IMAGE, type Recipe } from "../recipes/types";
 import { useDishImage } from "../recipes/useDishImage";
@@ -854,6 +855,8 @@ function RecipeView({ current }: { current: Ready }) {
               Offline cover preferences could not load. You can still save recipe text. Retry loading preferences in Settings.
             </Notice>
           )}
+
+          <VegetableForwardLabel recipe={recipe} kind={kind} />
 
           {/* The labels describe the standard recipe, so they're hidden while a meat or dairy version is showing. */}
           {profile.fits.length > 0 && !addition && (

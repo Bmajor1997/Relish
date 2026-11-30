@@ -7,6 +7,7 @@ import { FlatList, Image, Pressable, Text, TextInput, useWindowDimensions, View 
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { COLLECTION } from "../../recipes/collectionPhotos";
 import { is_shelf_id, SHELVES, type ShelfId } from "../../recipes/shelves";
+import { VEGETABLE_FORWARD } from "../../recipes/vegetableForward";
 import type { Kind } from "../../recipes/types";
 import { useOpenWallDish } from "../../recipes/useOpenWallDish";
 import { Chip, useTheme } from "../../ui/theme";
@@ -101,6 +102,7 @@ export default function ExploreScreen() {
           <Chip key={value} label={label} selected={filter === value} onPress={() => set_filter(value)} />
         ))}
       </View>
+      {shelf && !!SHELVES[shelf].note && <Text style={[type.muted, { marginBottom: 8 }]}>{SHELVES[shelf].note}</Text>}
       <FlatList
         data={visible}
         keyExtractor={(item) => item.id}
@@ -114,7 +116,7 @@ export default function ExploreScreen() {
         renderItem={({ item }) => (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`Open ${item.name} recipe`}
+            accessibilityLabel={`Open ${item.name} recipe${shelf === "vegetable-forward" ? `, ${VEGETABLE_FORWARD.toLowerCase()}` : ""}`}
             onPress={() => void open(item)}
             style={({ pressed }) => [
               { width: tile, backgroundColor: colors.surface, borderRadius: 16, overflow: "hidden" },
@@ -124,7 +126,10 @@ export default function ExploreScreen() {
             <Image source={item.source} style={{ width: tile, height: tile }} resizeMode="cover" accessible={false} />
             <View style={{ padding: 12 }}>
               <Text style={type.body}>{item.name}</Text>
-              <Text style={type.muted}>{item.kind === "meal" ? "Meal" : "Cocktail"}</Text>
+              <Text style={type.muted}>
+                {item.kind === "meal" ? "Meal" : "Cocktail"}
+                {shelf === "vegetable-forward" ? ` · ${VEGETABLE_FORWARD}` : ""}
+              </Text>
             </View>
           </Pressable>
         )}

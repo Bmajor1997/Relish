@@ -22,6 +22,7 @@ export function PhotoCard({
   onPress,
   onLongPress,
   longPressHint,
+  spokenNote,
 }: {
   title: string;
   kind: Kind;
@@ -37,6 +38,8 @@ export function PhotoCard({
   /** A second action (Saved: move to a folder), also offered to screen readers as a named action. */
   onLongPress?: () => void;
   longPressHint?: string;
+  /** Extra words for screen readers after "Meal" ("Vegetable-forward"); nothing is drawn over the photo. */
+  spokenNote?: string;
 }) {
   // Said by screen readers only: the photo already shows whether it is a meal or a drink (Ben, 2026-11-20).
   const label = kind === "cocktail" ? "Drink" : "Meal";
@@ -46,7 +49,7 @@ export function PhotoCard({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${title}. ${label}. ${format_minutes(minutes)}.`}
+      accessibilityLabel={`${title}. ${label}.${spokenNote ? ` ${spokenNote}.` : ""} ${format_minutes(minutes)}.`}
       accessibilityHint={longPressHint}
       accessibilityActions={onLongPress ? [{ name: "longpress", label: longPressHint ?? "More" }] : undefined}
       onAccessibilityAction={onLongPress ? (e) => e.nativeEvent.actionName === "longpress" && onLongPress() : undefined}
