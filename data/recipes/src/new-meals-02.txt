@@ -72,6 +72,7 @@ T Flying fish is delicate. Steam it gently in the sauce rather than boiling it.
 S The sauce keeps 3 days; cook the fish in it fresh. Cou-cou firms up as it cools; slice and fry leftovers in butter.
 V Fried flying fish: dip the seasoned fillets in flour, egg and breadcrumbs and fry until golden, then serve the sauce on the side.
 @@ vegetarian | Vegetarian Cou-Cou with Creole Eggplant | 30 | 40 | milk | Silky okra cou-cou topped with seasoned eggplant steamed in the same tomato and pepper creole sauce.
+W 0
 ~ cook the fish in it fresh => cook the eggplant in it fresh
 ~ flying fish fillets, or 1 1/2 lb thin white fish fillets => small eggplants, sliced into thick rounds
 ~ fish or vegetable stock => vegetable stock
@@ -80,6 +81,7 @@ V Fried flying fish: dip the seasoned fillets in flour, egg and breadcrumbs and 
 ~ spoon over the fish and plenty of sauce => spoon over the eggplant and plenty of sauce
 ~ Flying fish is delicate. Steam it gently in the sauce rather than boiling it. => Browning the eggplant first helps it hold its shape in the sauce.
 @@ vegan | Vegan Cou-Cou with Creole Eggplant | 30 | 40 | - | The vegetarian version made with olive oil in place of butter, in both the sauce and the cou-cou.
+W 0
 ~ flying fish fillets, or 1 1/2 lb thin white fish fillets => small eggplants, sliced into thick rounds
 ~ fish or vegetable stock => vegetable stock
 ~ butter, for the sauce => olive oil, for the sauce

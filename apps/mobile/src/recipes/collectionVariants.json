@@ -497,7 +497,7 @@
         "Heat 1 inch of oil to 350°F and fry in batches for 4 to 5 minutes, until deep golden and crisp.",
         "Drain and serve hot with pikliz, plantains and rice, with a squeeze of sour orange on top."
       ],
-      "wait_minutes": 120,
+      "wait_minutes": 30,
       "wait_for": "marinating",
       "allergens": ["soy"],
       "cocktail": null,
@@ -532,7 +532,7 @@
         "Heat 1 inch of oil to 350°F and fry in batches for 4 to 5 minutes, until deep golden and crisp.",
         "Drain and serve hot with pikliz, plantains and rice, with a squeeze of sour orange on top."
       ],
-      "wait_minutes": 120,
+      "wait_minutes": 30,
       "wait_for": "marinating",
       "allergens": ["soy"],
       "cocktail": null,
@@ -889,8 +889,6 @@
         "Stir in the okra and butter. Press the cou-cou into a buttered bowl, then turn it out onto a plate.",
         "Make a well in the top and spoon over the eggplant and plenty of sauce. Serve with extra pepper sauce and lime."
       ],
-      "wait_minutes": 30,
-      "wait_for": "marinating",
       "allergens": ["milk"],
       "cocktail": null,
       "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -936,8 +934,6 @@
         "Stir in the okra and olive oil. Press the cou-cou into an oiled bowl, then turn it out onto a plate.",
         "Make a well in the top and spoon over the eggplant and plenty of sauce. Serve with extra pepper sauce and lime."
       ],
-      "wait_minutes": 30,
-      "wait_for": "marinating",
       "allergens": [],
       "cocktail": null,
       "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -1781,7 +1777,7 @@
         "Add the marinade, remaining mustard, chili, bay leaf, vegetable stock cube and water. Nestle in the tofu and add the chickpeas.",
         "Cover and simmer gently for 15 minutes so the tofu soaks up the sauce. Add the olives for the last 5 minutes. Serve over rice with plenty of onion sauce."
       ],
-      "wait_minutes": 180,
+      "wait_minutes": 60,
       "wait_for": "marinating",
       "allergens": ["peanuts", "soy"],
       "cocktail": null,
@@ -1823,7 +1819,7 @@
         "Add the marinade, remaining mustard, chili, bay leaf, vegetable stock cube and water. Nestle in the tofu and add the chickpeas.",
         "Cover and simmer gently for 15 minutes so the tofu soaks up the sauce. Add the olives for the last 5 minutes. Serve over rice with plenty of onion sauce."
       ],
-      "wait_minutes": 180,
+      "wait_minutes": 60,
       "wait_for": "marinating",
       "allergens": ["peanuts", "soy"],
       "cocktail": null,

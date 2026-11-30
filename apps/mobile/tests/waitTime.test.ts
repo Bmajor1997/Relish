@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import recipes from "../src/recipes/collection.json";
+import versions from "../src/recipes/collectionVariants.json";
 import { recipe_as_text, total_time_line } from "../src/recipes/format";
 import { parse_recipe } from "../src/recipes/parse";
 import { recipe_minutes } from "../src/recipes/search";
@@ -45,5 +46,19 @@ describe("waiting time (marinating, chilling, soaking) counts in the total", () 
     expect(data.sauerbraten.wait_minutes).toBe(4320);
     const dish = COLLECTION.find((d) => d.id === "tiramisu")!;
     expect(dish_minutes(dish)).toBe(data.tiramisu.prep_minutes + data.tiramisu.cook_minutes + 360);
+  });
+
+  it("a diet version keeps the regular wait only when its steps still have it", () => {
+    type Wait = { wait_minutes?: number; wait_for?: string };
+    const v = versions as unknown as Record<string, Record<string, Wait>>;
+    // Shorter marinades in the versions' own steps.
+    expect(v["haitian-griot"].vegetarian).toMatchObject({ wait_minutes: 30, wait_for: "marinating" });
+    expect(v["chicken-yassa"].vegetarian).toMatchObject({ wait_minutes: 60, wait_for: "marinating" });
+    // The eggplant is salted for 15 minutes instead of the fish marinating: no wait ("W 0").
+    expect(v["cou-cou-and-flying-fish"].vegetarian.wait_minutes).toBeUndefined();
+    expect(v["cou-cou-and-flying-fish"].vegan.wait_minutes).toBeUndefined();
+    // Still soaked as in the regular recipe.
+    expect(v.samgyetang.vegetarian).toMatchObject({ wait_minutes: 60, wait_for: "soaking the rice" });
+    expect(v["miso-soup"].vegetarian).toMatchObject({ wait_minutes: 30, wait_for: "soaking the kombu" });
   });
 });

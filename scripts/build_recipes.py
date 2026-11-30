@@ -15,6 +15,7 @@ Each source file holds recipes in a compact text form:
 W is hands-off waiting the recipe can't skip (marinating, chilling, soaking, resting, rising). It is counted in the
 recipe's total time. Use the shortest time the steps allow; a required overnight wait counts as 8 hours (480).
 Short waits (under 30 minutes) stay in the prep time.
+A version (below) keeps the regular recipe's wait unless it has its own W line; "W 0" says the version has no wait.
 
 A recipe can be followed by its vegetarian and vegan versions, which the recipe screen's "Make it" chips show
 without asking the server:
@@ -161,6 +162,11 @@ for path in sorted(SRC.glob("*.txt")) + sorted(PENDING.glob("*.txt")):
         elif tag == "V":
             current["variations"].append(rest)
         elif tag == "W":
+            if rest.strip() == "0":  # a version without the regular recipe's wait
+                if not current.get("variant_of"):
+                    fail(current["stem"], "W 0 is only for a version, to drop the regular recipe's wait")
+                current["wait_minutes"], current["wait_for"] = 0, ""
+                continue
             parts = [p.strip() for p in rest.split("|")]
             if len(parts) != 2 or not parts[0].isdigit() or not parts[1]:
                 fail(current["stem"], f"bad wait line {rest}")

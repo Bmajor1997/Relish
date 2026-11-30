@@ -283,6 +283,15 @@ class RecipeConsistencyTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("ajiaco~vegetarian", result.stdout + result.stderr)
 
+    def test_w_0_is_only_for_a_version(self):
+        path = self.root / "data/recipes/src/new-meals-01.txt"
+        source = path.read_text(encoding="utf-8")
+        self.assertIn("W 120 | marinating", source)
+        path.write_text(source.replace("W 120 | marinating", "W 0", 1), encoding="utf-8")
+        result = subprocess.run([sys.executable, str(self.root / "scripts/build_recipes.py")], capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("W 0 is only for a version", result.stdout + result.stderr)
+
     def test_partly_swapped_tip_with_honey_is_rejected(self):
         path = self.root / "data/recipes/src/expansion-2026-11-27-03.txt"
         source = path.read_text(encoding="utf-8")
