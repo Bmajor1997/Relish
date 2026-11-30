@@ -1,6 +1,6 @@
 // A rounded photo card with the title written over the picture, in the style of CREME's cocktail cards.
 // Without a photo, it shows the app's drink-and-plate art on a warm colour instead. A card with a label
-// ("Vegetable-forward") keeps its size and gives the label its own strip under the photo, so nothing covers the food,
+// ("Plant-packed") keeps its size and gives the label its own strip under the photo, so nothing covers the food,
 // the title or the time.
 import { LinearGradient } from "expo-linear-gradient";
 import { useState } from "react";
@@ -41,7 +41,7 @@ export function PhotoCard({
   /** A second action (Saved: move to a folder), also offered to screen readers as a named action. */
   onLongPress?: () => void;
   longPressHint?: string;
-  /** A label shown in a strip under the photo and said once by screen readers after "Meal" ("Vegetable-forward"). */
+  /** A label shown in a strip under the photo and said once by screen readers after "Meal" ("Plant-packed"). */
   label?: string | null;
 }) {
   const { colors } = useTheme();
@@ -91,7 +91,7 @@ export function PhotoCard({
         </View>
       </View>
       {!!label && (
-        <View style={[styles.strip, { backgroundColor: colors.accentTint }]}>
+        <View style={[styles.strip, { backgroundColor: colors.fresh }]}>
           <CardLabel label={label} bare />
         </View>
       )}

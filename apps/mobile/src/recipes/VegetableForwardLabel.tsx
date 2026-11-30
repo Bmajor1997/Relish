@@ -1,8 +1,9 @@
-// The recipe page's "Vegetable-forward" line: shown only for a meal that meets the rule in vegetableForward.ts,
+// The recipe page's "Plant-packed" label (the same green badge as the cards): shown only for a meal that meets the rule in vegetableForward.ts,
 // worked out from the version on screen (so a vegan version can have it when the regular one doesn't). "What counts?"
 // opens the rules in place: pop-ups don't show over the recipe screen on some Android phones.
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
+import { CardLabel } from "../ui/CardLabel";
 import { useTheme } from "../ui/theme";
 import type { Kind } from "./types";
 import {
@@ -19,17 +20,16 @@ export function VegetableForwardLabel({ recipe, kind }: { recipe: RuleRecipe; ki
   if (!is_vegetable_forward(recipe, kind)) return null;
   return (
     <View style={{ marginTop: 16 }}>
-      <Text style={type.body} accessibilityLabel={`${VEGETABLE_FORWARD}. ${VEGETABLE_FORWARD_NOTE}`}>
-        <Text style={{ fontWeight: "700" }}>{VEGETABLE_FORWARD}</Text>
-        {" · ingredient-based selection"}
-      </Text>
-      <Text style={[type.muted, { marginTop: 4 }]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-        {VEGETABLE_FORWARD_NOTE}
-      </Text>
+      <View accessible accessibilityLabel={`${VEGETABLE_FORWARD}. ${VEGETABLE_FORWARD_NOTE}`}>
+        <CardLabel label={VEGETABLE_FORWARD} />
+        <Text style={[type.muted, { marginTop: 6 }]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+          {`Ingredient-based selection. ${VEGETABLE_FORWARD_NOTE}`}
+        </Text>
+      </View>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
-        accessibilityLabel="What counts as vegetable-forward?"
+        accessibilityLabel="What counts as plant-packed?"
         hitSlop={10}
         onPress={() => set_open((v) => !v)}
         style={{ alignSelf: "flex-start", marginTop: 6, minHeight: 32, justifyContent: "center" }}

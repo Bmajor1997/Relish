@@ -1,8 +1,13 @@
-# The "Vegetable-forward" card label
+# The "Plant-packed" label
 
-Recipe cards on Home (the shelf rows and Tonight's pick) and in Explore show a small **Vegetable-forward** label
+Recipe cards on Home (the shelf rows and Tonight's pick) and in Explore show a small green **Plant-packed** label
 for meals that qualify. It sits directly under the photo, so you can spot these meals without opening them.
-It is the same rule and the same wording as the line on the recipe page.
+
+- **Look:** white bold words and a sparkle on green (`fresh` / `freshText` in `palette.ts`, about 5:1 contrast),
+  the same in light and dark mode.
+- **Same everywhere:** the recipe page shows the same green badge, and the Home row is called "Plant-packed meals".
+- **Earlier name:** the label was first called "Vegetable-forward" (it still is in the code). On 2026-11-30 the owner
+  chose "Plant-packed" instead: it is upbeat, and it says exactly what the rule checks without a health claim.
 
 ## What qualifies
 
@@ -45,7 +50,7 @@ A card is labelled from the recipe it will open, which can differ by person:
   cards are labelled from that version. Ropa vieja, for example, is labelled for a Premium vegan but not for
   anyone else.
 - **Everyone else** opens the regular recipe, and that is what labels their cards.
-- **Rows:** the "Vegetable-forward meals" row on Home and its "See all" in Explore use the same per-person list
+- **Rows:** the "Plant-packed meals" row on Home and its "See all" in Explore use the same per-person list
   (`vegetable_forward_dishes`), so the row and its labels always agree.
 
 How many meals are labelled today (all 346 meals, 356 drinks):
@@ -58,13 +63,15 @@ How many meals are labelled today (all 346 meals, 356 drinks):
 
 ## Accessibility
 
-- **Never colour or icon alone:** the label is a leaf icon and the word together.
+- **Never colour or icon alone:** the label is a sparkle and the words together.
 - **Spoken once:** screen readers hear it once, inside the card's own description, for example "Chana masala.
-  Meal. Vegetable-forward. 35 min." The label itself is hidden from them, so it isn't read twice.
+  Meal. Plant-packed. 35 min." The label itself is hidden from them, so it isn't read twice.
 - **Large text:** the label wraps instead of being cut off. On a Home card its strip grows and the photo gives up
   the space.
 
 ## Why it doesn't say "Healthy choice"
+
+"Healthy choice" was considered on 2026-11-30 and set aside in favour of "Plant-packed", for the reasons below.
 
 "Healthy choice" would be a broad health claim, and the recipe data can't support it today:
 
@@ -111,4 +118,4 @@ That rule is for packaged food labels, but it is the clearest public standard.
    - The vegetable-forward rule stays as a separate, ingredient-only label.
 5. **A person to review the criteria and the wording** before it ships, because it is a health claim.
 
-Until then the cards say **Vegetable-forward**.
+Until then the cards say **Plant-packed**.

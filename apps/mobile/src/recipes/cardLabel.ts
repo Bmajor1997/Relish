@@ -1,4 +1,4 @@
-// The label on a recipe card in Home and Explore, so a person can spot a vegetable-forward meal before opening it.
+// The label on a recipe card in Home and Explore, so a person can spot a plant-packed meal before opening it.
 // It is worked out from the recipe the card will actually open: a Premium member who eats vegetarian or vegan opens
 // that version of a bundled dish (see useOpenWallDish), so the card is labelled from that version, not the regular
 // recipe. The rule itself is vegetableForward.ts; drinks never get a label, and a recipe the rule can't check gets
@@ -23,7 +23,7 @@ export function opening_recipe(dish: CollectionDish, diet: Diet | null): { recip
 // Parsing a recipe and running the rule for every card is wasteful, and the answer never changes while the app runs.
 const answers = new Map<string, boolean>();
 
-/** The card's label ("Vegetable-forward"), or null for a drink, a meal that doesn't qualify, or one that can't be read. */
+/** The card's label ("Plant-packed"), or null for a drink, a meal that doesn't qualify, or one that can't be read. */
 export function card_label(dish: CollectionDish, diet: Diet | null): string | null {
   if (dish.kind !== "meal") return null;
   const key = `${dish.id}|${diet ?? ""}`;
@@ -38,7 +38,7 @@ export function card_label(dish: CollectionDish, diet: Diet | null): string | nu
 
 const shelves = new Map<string, CollectionDish[]>();
 
-/** Every meal whose card shows the label for this diet: the "Vegetable-forward meals" row and its "See all". */
+/** Every meal whose card shows the label for this diet: the "Plant-packed meals" row and its "See all". */
 export function vegetable_forward_dishes(diet: Diet | null): CollectionDish[] {
   const key = diet ?? "";
   let list = shelves.get(key);

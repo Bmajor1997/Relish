@@ -1,4 +1,5 @@
-// "Vegetable-forward": a careful, ingredient-based way to point out meals built mostly around plants. It is
+// "Plant-packed" (the code calls it vegetable-forward): a careful, ingredient-based way to point out meals built
+// mostly around plants. It is
 // worked out on the phone from the recipe as written (no AI and no cost) and makes no health or nutrition claim.
 // Based on public guidance:
 // - USDA MyPlate / Dietary Guidelines for Americans: make half your plate fruits and vegetables, and choose foods
@@ -13,7 +14,7 @@ import type { Ingredient, Kind, Recipe } from "./types";
 export type RuleRecipe = Pick<Recipe, "servings" | "ingredients" | "steps"> & { cocktail: unknown };
 
 /** Shown with the label and read by screen readers. */
-export const VEGETABLE_FORWARD = "Vegetable-forward";
+export const VEGETABLE_FORWARD = "Plant-packed";
 export const VEGETABLE_FORWARD_NOTE = "From the ingredient list. Not a nutrition rating or medical advice.";
 export const VEGETABLE_FORWARD_CRITERIA = [
   "At least half of the main ingredient entries are vegetables, beans or lentils, fruit, or whole grains. This counts entries, not portions or weight; seasonings, oil, onion, garlic, herbs and white potatoes don't count as plants.",

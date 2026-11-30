@@ -83,7 +83,7 @@ export function useOpenWallDish() {
   );
 }
 
-/** A card's label in Home and Explore ("Vegetable-forward" or null), for the recipe that card opens for this person. */
+/** A card's label in Home and Explore ("Plant-packed" or null), for the recipe that card opens for this person. */
 export function useCardLabel(): (dish: CollectionDish) => string | null {
   const opening_diet = useOpeningDiet();
   return useCallback((dish: CollectionDish) => card_label(dish, opening_diet(dish.kind)), [opening_diet]);

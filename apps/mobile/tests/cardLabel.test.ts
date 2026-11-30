@@ -1,6 +1,6 @@
-// The "Vegetable-forward" label on Home and Explore cards: worked out from the recipe the card actually opens (a
+// The "Plant-packed" label on Home and Explore cards: worked out from the recipe the card actually opens (a
 // Premium vegetarian or vegan opens that version), never on a drink, never when the rule can't check the recipe, and
-// the same answer as the recipe page and the "Vegetable-forward meals" row.
+// the same answer as the recipe page and the "Plant-packed meals" row.
 import { describe, expect, it, vi } from "vitest";
 import { card_label, opening_recipe, vegetable_forward_dishes } from "../src/recipes/cardLabel";
 import { COLLECTION } from "../src/recipes/collectionPhotos";
@@ -33,7 +33,7 @@ describe("the card label", () => {
     const labelled = vegetable_forward_dishes(null).length;
     expect(labelled).toBeGreaterThan(30);
     expect(labelled).toBeLessThan(meals.length / 2);
-    expect(VEGETABLE_FORWARD).toBe("Vegetable-forward");
+    expect(VEGETABLE_FORWARD).toBe("Plant-packed");
   });
 
   it("shows nothing when the rule can't check the recipe (amounts it can't measure, too little to go on)", () => {
@@ -82,7 +82,7 @@ describe("dietary versions", () => {
   });
 });
 
-describe("the Vegetable-forward meals row agrees with the cards", () => {
+describe("the Plant-packed meals row agrees with the cards", () => {
   it("has the same meals as the labelled cards", () => {
     expect(vegetable_forward_dishes(null).map((d) => d.id)).toEqual(SHELVES["vegetable-forward"].dishes.map((d) => d.id));
   });
@@ -100,7 +100,7 @@ describe("the Vegetable-forward meals row agrees with the cards", () => {
 describe("the drawn label", () => {
   it("can only break after a hyphen, never inside a word", async () => {
     const { breakable } = await import("../src/ui/breakable");
-    expect(breakable("Vegetable-forward")).toBe("Vegetable-​forward");
-    expect(breakable("Vegetable-forward").replace(/​/g, "")).toBe("Vegetable-forward");
+    expect(breakable("Plant-packed")).toBe("Plant-​packed");
+    expect(breakable("Plant-packed").replace(/​/g, "")).toBe("Plant-packed");
   });
 });

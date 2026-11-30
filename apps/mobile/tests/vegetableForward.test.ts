@@ -1,4 +1,4 @@
-// "Vegetable-forward": a careful, ingredient-based label for meals built mostly around plants. It never comes from a
+// "Plant-packed" (vegetable-forward in the code): a careful, ingredient-based label for meals built mostly around plants. It never comes from a
 // name, photo or cuisine, never goes on a drink (fruit or not), never invents nutrition numbers, and is the same rule
 // for every version of a recipe.
 import { describe, expect, it } from "vitest";
@@ -139,7 +139,7 @@ describe("in the bundled collection", () => {
 
   it("fills a Home row of only labelled meals, with a note saying it isn't a nutrition rating", () => {
     const shelf = SHELVES["vegetable-forward"];
-    expect(shelf.title).toBe("Vegetable-forward meals");
+    expect(shelf.title).toBe("Plant-packed meals");
     expect(shelf.note).toMatch(/Not a nutrition rating/);
     expect(shelf.dishes.length).toBe(labelled.filter((id) => shelf.dishes.some((d) => d.id === id)).length);
     expect(shelf.dishes.every((d) => d.kind === "meal" && is_vegetable_forward(BUNDLED[d.id]))).toBe(true);

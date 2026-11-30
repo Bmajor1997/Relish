@@ -273,7 +273,7 @@ function KitchenShortcuts() {
 
 /**
  * Tonight's pick: a meal and a drink that go together, changing every day. Each half opens its own recipe. The meal's
- * label ("Vegetable-forward") sits right under its photo and is part of what screen readers say for that photo.
+ * label ("Plant-packed") sits right under its photo and is part of what screen readers say for that photo.
  */
 function TonightsPick({
   pairing,

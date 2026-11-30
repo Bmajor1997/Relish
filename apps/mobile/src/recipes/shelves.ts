@@ -104,7 +104,7 @@ export const SHELVES: Record<ShelfId, { title: string; note?: string; dishes: Co
   classics: { title: "Classic cocktails", dishes: CLASSICS },
   // Meals built mostly around vegetables, beans, fruit or whole grains (see vegetableForward.ts). Never drinks.
   "vegetable-forward": {
-    title: "Vegetable-forward meals",
+    title: "Plant-packed meals",
     note: `Selected by ingredient entries, not portion size. ${VEGETABLE_FORWARD_NOTE}`,
     dishes: COLLECTION.filter((d) => d.kind === "meal" && RECIPES[d.id] && is_vegetable_forward(RECIPES[d.id] as unknown as RuleRecipe)),
   },

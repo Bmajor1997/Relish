@@ -1,6 +1,6 @@
-// Explore's cards show "Vegetable-forward" under the photo for qualifying meals, before anything is opened: never on
+// Explore's cards show "Plant-packed" under the photo for qualifying meals, before anything is opened: never on
 // a drink or a meal that doesn't qualify, once for screen readers, and from the version a Premium vegan will open.
-// The "Vegetable-forward meals" filter, search and Meals/Cocktails chips keep working.
+// The "Plant-packed meals" filter, search and Meals/Cocktails chips keep working.
 import { createRequire } from "node:module";
 import { createElement, type ReactElement, type ReactNode } from "react";
 import { beforeEach, expect, it, vi } from "vitest";
@@ -82,7 +82,7 @@ beforeEach(() => {
 it("shows the label on a qualifying meal's card before it is opened, and not on others", async () => {
   await render();
   expect(has_label("chana-masala")).toBe(true);
-  expect(text_of(row("chana-masala"))).toContain("Vegetable-​forward");
+  expect(text_of(row("chana-masala"))).toContain("Plant-​packed");
   for (const id of ["ropa-vieja", "fish-and-chips", "old-fashioned", "mojito"]) expect(has_label(id), id).toBe(false);
   tree.unmount();
 });
@@ -90,8 +90,8 @@ it("shows the label on a qualifying meal's card before it is opened, and not on 
 it("says the label once in the card's spoken label, and the label itself is hidden from screen readers", async () => {
   await render();
   const spoken = card("chana-masala").props.accessibilityLabel as string;
-  expect(spoken).toBe("Open Chana masala recipe, meal, vegetable-forward");
-  expect(spoken.match(/vegetable-forward/gi)).toHaveLength(1);
+  expect(spoken).toBe("Open Chana masala recipe, meal, plant-packed");
+  expect(spoken.match(/plant-packed/gi)).toHaveLength(1);
   const pill = row("chana-masala").findAll((i) => i.props.testID === "card-label")[0];
   expect(pill.props.accessibilityElementsHidden).toBe(true);
   expect(card("old-fashioned").props.accessibilityLabel).toBe("Open Old Fashioned recipe, cocktail");
@@ -114,7 +114,7 @@ it("labels a Premium vegan's card from the vegan version that opens", async () =
   tree.unmount();
 });
 
-it("keeps search, the Meals/Cocktails chips and the Vegetable-forward meals filter working", async () => {
+it("keeps search, the Meals/Cocktails chips and the Plant-packed meals filter working", async () => {
   mocks.params = { shelf: "vegetable-forward" };
   await render();
   const rows = tree.root.findAll((i) => i.type === "Row");
