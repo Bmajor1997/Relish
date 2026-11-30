@@ -145,13 +145,20 @@ const SHELF_SEED: Record<ShelfId, number> = {
   "more-meals": 6,
 };
 
-/** The rows on Home: up to 10 dishes from each shelf, in a new order every day, mixed to the person's taste. */
-export function home_shelves(day = local_day(), size = 10, mix: HomeMix = "both"): Shelf[] {
+/**
+ * The rows on Home: up to 10 dishes from each shelf, in a new order every day, mixed to the person's taste.
+ * `vegetable_forward` replaces that row's dishes with the ones labelled for the recipes this person opens (a Premium
+ * vegetarian or vegan opens those versions; see cardLabel.ts), so the row and its cards always agree.
+ */
+export function home_shelves(day = local_day(), size = 10, mix: HomeMix = "both", vegetable_forward?: CollectionDish[]): Shelf[] {
   return HOME_ROWS[mix].map((id) => ({
     id,
     title: SHELVES[id].title,
     note: SHELVES[id].note,
-    dishes: daily_shuffle(SHELVES[id].dishes, day + SHELF_SEED[id] * 7919).slice(0, size),
+    dishes: daily_shuffle(
+      id === "vegetable-forward" && vegetable_forward ? vegetable_forward : SHELVES[id].dishes,
+      day + SHELF_SEED[id] * 7919,
+    ).slice(0, size),
   }));
 }
 

@@ -7,9 +7,10 @@ import { FlatList, Image, Pressable, Text, TextInput, useWindowDimensions, View 
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { COLLECTION } from "../../recipes/collectionPhotos";
 import { is_shelf_id, SHELVES, type ShelfId } from "../../recipes/shelves";
-import { VEGETABLE_FORWARD } from "../../recipes/vegetableForward";
+import { vegetable_forward_dishes } from "../../recipes/cardLabel";
 import type { Kind } from "../../recipes/types";
-import { useOpenWallDish } from "../../recipes/useOpenWallDish";
+import { useCardLabel, useOpenWallDish, useOpeningDiet } from "../../recipes/useOpenWallDish";
+import { CardLabel } from "../../ui/CardLabel";
 import { Chip, useTheme } from "../../ui/theme";
 
 const by_name = <T extends { name: string }>(list: T[]) => [...list].sort((a, b) => a.name.localeCompare(b.name));
@@ -21,6 +22,9 @@ export default function ExploreScreen() {
   // Photos get an exact size: Android otherwise sizes them from the picture itself and crops them tall.
   const tile = Math.floor((useWindowDimensions().width - 20 * 2 - 12) / 2);
   const open = useOpenWallDish();
+  // Each card's label is for the recipe it opens (a Premium vegetarian or vegan opens that version).
+  const card_label = useCardLabel();
+  const meal_diet = useOpeningDiet()("meal");
   const params = useLocalSearchParams<{ shelf?: string; search?: string }>();
   const [query, set_query] = useState("");
   const [filter, set_filter] = useState<"all" | Kind>("all");
@@ -43,7 +47,7 @@ export default function ExploreScreen() {
     if (params.search) search_box.current?.focus();
   }, [params.search]);
 
-  const source = shelf ? by_name(SHELVES[shelf].dishes) : SORTED;
+  const source = shelf ? by_name(shelf === "vegetable-forward" ? vegetable_forward_dishes(meal_diet) : SHELVES[shelf].dishes) : SORTED;
   const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const visible = source.filter(
     (dish) =>
@@ -113,26 +117,31 @@ export default function ExploreScreen() {
         windowSize={7}
         keyboardShouldPersistTaps="handled"
         ListEmptyComponent={<Text style={type.muted}>No matches. Try another search.</Text>}
-        renderItem={({ item }) => (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`Open ${item.name} recipe${shelf === "vegetable-forward" ? `, ${VEGETABLE_FORWARD.toLowerCase()}` : ""}`}
-            onPress={() => void open(item)}
-            style={({ pressed }) => [
-              { width: tile, backgroundColor: colors.surface, borderRadius: 16, overflow: "hidden" },
-              pressed && { opacity: 0.8 },
-            ]}
-          >
-            <Image source={item.source} style={{ width: tile, height: tile }} resizeMode="cover" accessible={false} />
-            <View style={{ padding: 12 }}>
-              <Text style={type.body}>{item.name}</Text>
-              <Text style={type.muted}>
-                {item.kind === "meal" ? "Meal" : "Cocktail"}
-                {shelf === "vegetable-forward" ? ` · ${VEGETABLE_FORWARD}` : ""}
-              </Text>
-            </View>
-          </Pressable>
-        )}
+        renderItem={({ item }) => {
+          const label = card_label(item);
+          return (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Open ${item.name} recipe, ${item.kind === "meal" ? "meal" : "cocktail"}${label ? `, ${label.toLowerCase()}` : ""}`}
+              onPress={() => void open(item)}
+              style={({ pressed }) => [
+                { width: tile, backgroundColor: colors.surface, borderRadius: 16, overflow: "hidden" },
+                pressed && { opacity: 0.8 },
+              ]}
+            >
+              <Image source={item.source} style={{ width: tile, height: tile }} resizeMode="cover" accessible={false} />
+              <View style={{ padding: 12 }}>
+                <Text style={type.body}>{item.name}</Text>
+                <Text style={type.muted}>{item.kind === "meal" ? "Meal" : "Cocktail"}</Text>
+                {!!label && (
+                  <View style={{ marginTop: 6 }}>
+                    <CardLabel label={label} />
+                  </View>
+                )}
+              </View>
+            </Pressable>
+          );
+        }}
       />
     </View>
   );

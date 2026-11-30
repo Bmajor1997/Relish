@@ -5,8 +5,22 @@ import { useCamera } from "../camera/CameraProvider";
 import { ApiError } from "../api/client";
 import { automatic_diet, diets_for_kind } from "../onboarding/onboarding";
 import { useOnboarding } from "../onboarding/OnboardingProvider";
-import { bundled_photo_uri, bundled_recipe, bundled_version, find_bundled_dish } from "./bundled";
-import { NO_IMAGE, type Kind } from "./types";
+import { bundled_photo_uri, find_bundled_dish } from "./bundled";
+import { card_label, opening_recipe } from "./cardLabel";
+import type { CollectionDish } from "./collectionPhotos";
+import { type Diet, NO_IMAGE, type Kind } from "./types";
+
+/**
+ * The diet a bundled dish of this kind opens in on its own: vegetarian or vegan for a Premium member who chose it,
+ * otherwise none. Vegetarian and vegan versions are Premium, so everyone else sees the standard recipe and its
+ * "Make it…" options. Cards use this too, so their label matches the recipe that opens.
+ */
+export function useOpeningDiet(): (kind: Kind) => Diet | null {
+  const diets = useOnboarding().values.diets;
+  // null means a subscriber (unlimited photos).
+  const subscriber = useCamera().photosLeft === null;
+  return useCallback((kind: Kind) => (subscriber ? automatic_diet(diets_for_kind(diets, kind)) : null), [diets, subscriber]);
+}
 
 /**
  * Opens the recipe for a dish tapped on the Home photo wall or in Explore. It works like taking a photo: the recipe
@@ -15,23 +29,17 @@ import { NO_IMAGE, type Kind } from "./types";
  */
 export function useOpenWallDish() {
   const { api, set_current } = useApp();
-  const diets = useOnboarding().values.diets;
-  // null means a subscriber (unlimited photos). Vegetarian and vegan versions are Premium, so only subscribers
-  // open in their diet's version on their own; everyone else sees the standard recipe and its "Make it…" options.
-  const { photosLeft } = useCamera();
-  const subscriber = photosLeft === null;
+  const opening_diet = useOpeningDiet();
   return useCallback(
     async (dish: { name: string; kind: Kind }) => {
       const bundled = find_bundled_dish(dish.kind, dish.name);
       set_current({ status: "loading", photo: bundled?.source });
       router.push("/recipe");
-      const regular = bundled && bundled_recipe(bundled);
       // A subscriber who eats vegetarian or vegan sees that version straight away: it is built in, so it costs nothing.
       // When the dish already fits, the regular recipe opens as it is.
-      const auto = bundled && subscriber ? automatic_diet(diets_for_kind(diets, dish.kind)) : null;
-      const version = bundled && auto ? bundled_version(bundled.id, auto) : null;
-      const recipe = version && !version.already ? version.recipe : regular;
-      if (bundled && recipe) {
+      const opened = bundled ? opening_recipe(bundled, opening_diet(dish.kind)) : null;
+      if (bundled && opened) {
+        const { recipe, diet } = opened;
         const photo = await bundled_photo_uri(bundled);
         set_current({
           status: "ready",
@@ -44,7 +52,7 @@ export function useOpenWallDish() {
           savedId: null,
           picked: true,
           bundledId: bundled.id,
-          ...(version && !version.already && auto ? { diet: auto } : {}),
+          ...(diet ? { diet } : {}),
         });
         return;
       }
@@ -71,6 +79,12 @@ export function useOpenWallDish() {
         });
       }
     },
-    [api, set_current, diets, subscriber],
+    [api, set_current, opening_diet],
   );
+}
+
+/** A card's label in Home and Explore ("Vegetable-forward" or null), for the recipe that card opens for this person. */
+export function useCardLabel(): (dish: CollectionDish) => string | null {
+  const opening_diet = useOpeningDiet();
+  return useCallback((dish: CollectionDish) => card_label(dish, opening_diet(dish.kind)), [opening_diet]);
 }
