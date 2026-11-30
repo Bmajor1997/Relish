@@ -4,7 +4,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useFocusEffect } from "expo-router";
 import * as Sharing from "expo-sharing";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Alert,
   ActivityIndicator,
@@ -29,6 +29,10 @@ import { FREE_SAVED_RECIPES } from "../paywall/plans";
 import { bundled_photo_uri, bundled_recipe, bundled_version, find_bundled_dish } from "../recipes/bundled";
 import { possible_allergen_line } from "../recipes/allergenRisk";
 import { COLLECTION } from "../recipes/collectionPhotos";
+import type { CollectionDish } from "../recipes/collectionPhotos";
+import { related_dishes } from "../recipes/related";
+import { RelatedRecipes } from "../recipes/RelatedRecipes";
+import { useOpenRelatedRecipe } from "../recipes/useOpenRelatedRecipe";
 import { bundled_diet_profile } from "../recipes/dietProfile";
 import { diet_profile } from "../recipes/diets";
 import { format_ingredient, format_minutes, recipe_as_text, total_time_line } from "../recipes/format";
@@ -39,6 +43,7 @@ import { record_viewed } from "../recipes/recentItems";
 import { ADDITION_HINTS, type Addition, additions_for, is_premium_diet } from "../recipes/premiumVersions";
 import { useRecipePlanActions } from "../planner/RecipePlanActions";
 import { NutritionPanel } from "../recipes/NutritionPanel";
+import { VegetableForwardLabel } from "../recipes/VegetableForwardLabel";
 import { RateRecipe } from "../recipes/RateRecipe";
 import { DIETS, type Diet, type Guess, type Kind, NO_IMAGE, type Recipe } from "../recipes/types";
 import { useDishImage } from "../recipes/useDishImage";
@@ -55,8 +60,38 @@ const heroArt = require("../../assets/hero.png");
 type Ready = Extract<CurrentRecipe, { status: "ready" }>;
 
 export default function RecipeScreen() {
-  const { current, recipe_requests } = useApp();
-  useFocusEffect(useCallback(() => () => recipe_requests.invalidate(), [recipe_requests]));
+  const { current: global_current, set_current, recipe_requests } = useApp();
+  // Keep this route's view mounted while a related recipe uses the shared current recipe.
+  // Returning by the close button, Android Back or iOS gesture restores the original snapshot.
+  const parent = useRef<Ready | null>(null);
+  const returning = useRef(false);
+  const set_current_ref = useRef(set_current);
+  useEffect(() => {
+    set_current_ref.current = set_current;
+  }, [set_current]);
+  const [frozen, set_frozen] = useState<Ready | null>(null);
+  const open_related = useOpenRelatedRecipe(() => {
+    const source = global_current?.status === "ready" ? global_current : null;
+    if (source) {
+      parent.current = source;
+      set_frozen(source);
+    }
+  });
+  useFocusEffect(
+    useCallback(() => {
+      if (returning.current && parent.current) {
+        set_current_ref.current(parent.current);
+        parent.current = null;
+        returning.current = false;
+        set_frozen(null);
+      }
+      return () => {
+        recipe_requests.invalidate();
+        if (parent.current) returning.current = true;
+      };
+    }, [recipe_requests]),
+  );
+  const current = frozen ?? global_current;
   const previous = current?.status === "ai-offer" && current.previous?.status === "ready" ? current.previous : null;
   const ready = current?.status === "ready" ? current : previous;
   return (
@@ -67,7 +102,13 @@ export default function RecipeScreen() {
           accessibilityElementsHidden={!!previous}
           importantForAccessibility={previous ? "no-hide-descendants" : "auto"}
         >
-          <RecipeView current={ready} />
+          <RecipeView
+            current={ready}
+            on_open_related={(dish) => {
+              if (parent.current) return;
+              void open_related(dish);
+            }}
+          />
         </View>
       )}
       {current?.status === "ai-offer" && (
@@ -337,7 +378,7 @@ function Problem({ message, source }: { message: string; source: "photo" | "wall
   );
 }
 
-function RecipeView({ current }: { current: Ready }) {
+function RecipeView({ current, on_open_related }: { current: Ready; on_open_related: (dish: CollectionDish) => void }) {
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const { set_current, api, saved, saved_sync, ratings, recipe_requests } = useApp();
@@ -348,6 +389,10 @@ function RecipeView({ current }: { current: Ready }) {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const { recipe, kind, guesses, selected } = current;
+  const related = related_dishes(current.bundledId);
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const body_at = useRef(0);
+  const related_at = useRef(0);
   const maybeAllergens = possible_allergen_line(recipe);
   const dishName = guesses[selected]?.name ?? recipe.title;
   const [diet, set_diet] = useState<Diet | null>(current.diet ?? null);
@@ -780,7 +825,7 @@ function RecipeView({ current }: { current: Ready }) {
     >
       {/* "handled": with the keyboard up (the name box, or the report sheet, whose touches pass through this screen), a
           tap on a button works first time instead of only closing the keyboard. */}
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 110 + insets.bottom }}>
+      <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 110 + insets.bottom }}>
         {/* Cover photo from the shared library; the app's art shows while it's being created. */}
         <View style={[styles.cover, { width, height: coverHeight }]}>
           {coverUri ? (
@@ -810,11 +855,30 @@ function RecipeView({ current }: { current: Ready }) {
           )}
         </View>
 
-        <View style={styles.body}>
+        <View
+          style={styles.body}
+          onLayout={(event) => {
+            body_at.current = event.nativeEvent.layout.y;
+          }}
+        >
           <Text style={styles.kicker}>{kind === "cocktail" ? "Drink" : "Meal"}</Text>
           <Text style={styles.title} accessibilityRole="header">
             {recipe.title}
           </Text>
+          {!!related.length && (
+            <Pressable
+              accessibilityRole="link"
+              accessibilityLabel={`Related, ${related.length} ${related.length === 1 ? "recipe" : "recipes"}`}
+              onPress={() =>
+                scroll.current?.scrollTo({ y: Math.max(0, body_at.current + related_at.current - 90 - insets.top), animated: true })
+              }
+              style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}
+            >
+              <Text
+                style={[type.body, { color: colors.accentInk }]}
+              >{`Related · ${related.length} ${related.length === 1 ? "recipe" : "recipes"}`}</Text>
+            </Pressable>
+          )}
           <Text style={[type.body, { marginTop: 8 }]}>{recipe.description}</Text>
 
           {guesses.length > 1 && (
@@ -854,6 +918,8 @@ function RecipeView({ current }: { current: Ready }) {
               Offline cover preferences could not load. You can still save recipe text. Retry loading preferences in Settings.
             </Notice>
           )}
+
+          <VegetableForwardLabel recipe={recipe} kind={kind} />
 
           {/* The labels describe the standard recipe, so they're hidden while a meat or dairy version is showing. */}
           {profile.fits.length > 0 && !addition && (
@@ -927,6 +993,16 @@ function RecipeView({ current }: { current: Ready }) {
               <Text style={[type.body, { flex: 1 }]}>{step}</Text>
             </View>
           ))}
+
+          {!!related.length && (
+            <View
+              onLayout={(event) => {
+                related_at.current = event.nativeEvent.layout.y;
+              }}
+            >
+              <RelatedRecipes dishes={related} on_open={on_open_related} />
+            </View>
+          )}
 
           {!!recipe.tips?.length && (
             <>

@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../../AppContext";
 import { photos_left_text, useCamera } from "../../camera/CameraProvider";
 import { COLLECTION, type CollectionDish } from "../../recipes/collectionPhotos";
+import { VEGETABLE_FORWARD } from "../../recipes/vegetableForward";
 import { dish_minutes, explore_collage, home_shelves, local_day, type Pairing, tonights_pick } from "../../recipes/shelves";
 import { type SavedRecipe } from "../../recipes/types";
 import { first_working, generated_as_current, saved_photo_of, type ViewedItem, viewed_items } from "../../recipes/recentItems";
@@ -97,6 +98,7 @@ export default function HomeScreen() {
         <View key={shelf.id}>
           <SectionHeader
             title={shelf.title}
+            note={shelf.note}
             see_all={`See all ${shelf.title.toLowerCase()}`}
             on_see_all={() => router.navigate({ pathname: "/explore", params: { shelf: shelf.id } })}
           />
@@ -116,6 +118,7 @@ export default function HomeScreen() {
                 width={150}
                 height={180}
                 onPress={() => void open(item)}
+                spokenNote={shelf.id === "vegetable-forward" ? VEGETABLE_FORWARD : undefined}
               />
             )}
           />
@@ -204,14 +207,28 @@ export default function HomeScreen() {
 }
 
 /** A section title with an optional "See all" link. */
-function SectionHeader({ title, see_all, on_see_all }: { title: string; see_all?: string; on_see_all?: () => void }) {
+function SectionHeader({
+  title,
+  note,
+  see_all,
+  on_see_all,
+}: {
+  title: string;
+  /** A short line under the title, when the title needs explaining. */
+  note?: string;
+  see_all?: string;
+  on_see_all?: () => void;
+}) {
   const { type } = useTheme();
   const styles = useThemedStyles(create_styles);
   return (
     <View style={[styles.pad, styles.sectionHeader]}>
-      <Text style={[type.heading, { marginTop: 0, marginBottom: 0, flexShrink: 1 }]} accessibilityRole="header">
-        {title}
-      </Text>
+      <View style={{ flexShrink: 1 }}>
+        <Text style={[type.heading, { marginTop: 0, marginBottom: 0 }]} accessibilityRole="header">
+          {title}
+        </Text>
+        {!!note && <Text style={[type.muted, { marginTop: 2 }]}>{note}</Text>}
+      </View>
       {on_see_all && (
         <Pressable accessibilityRole="link" accessibilityLabel={see_all} hitSlop={10} onPress={on_see_all}>
           <Text style={styles.seeAll}>See all</Text>

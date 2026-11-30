@@ -85,8 +85,8 @@ describe("Home mix", () => {
       .flatMap((shelf) => shelf.dishes)
       .reduce((n, d) => ({ ...n, [d.kind]: (n[d.kind] ?? 0) + 1 }), {} as Record<string, number>);
 
-  it("keeps the original even rows when the person chose both", () => {
-    expect(home_shelves(20000).map((s) => s.id)).toEqual(["quick", "classics", "weekend", "alcohol-free", "brunch"]);
+  it("keeps the even rows when the person chose both, with vegetable-forward meals after the classics", () => {
+    expect(home_shelves(20000).map((s) => s.id)).toEqual(["quick", "classics", "vegetable-forward", "weekend", "alcohol-free", "brunch"]);
     expect(home_shelves(20000, 10, "both")).toEqual(home_shelves(20000));
   });
 

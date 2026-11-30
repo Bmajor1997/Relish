@@ -2,8 +2,8 @@
 // the shop and cleared afterwards. What the pantry already has is left out when a recipe is added.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
-import { type ReactNode, useCallback, useState } from "react";
-import { ActivityIndicator, Modal, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from "react-native";
+import { type ComponentRef, type ReactNode, useCallback, useRef, useState } from "react";
+import { ActivityIndicator, BackHandler, Modal, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../AppContext";
 import { open_kitchen } from "../planner/kitchen";
@@ -54,8 +54,23 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
   useFocusEffect(
     useCallback(() => {
       void reload();
+      // Leaving the list (another tab, or the app) closes an unanswered "Clear the list?", so it is never waiting
+      // there on return; nothing is removed unless "Yes, clear the list" is tapped.
+      return () => set_confirming_clear(false);
     }, [reload]),
   );
+  // While "Clear the list?" is open, Android's back button closes it instead of leaving the Kitchen tab.
+  useFocusEffect(
+    useCallback(() => {
+      if (!confirming_clear) return undefined;
+      const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+        set_confirming_clear(false);
+        return true;
+      });
+      return () => sub.remove();
+    }, [confirming_clear]),
+  );
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
 
   // Every change returns the new list, which replaces the one on screen.
   const apply = async (change: Promise<ShoppingItem[]> | undefined) => {
@@ -128,7 +143,7 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
       <Text style={[type.body, { flex: 1 }]}>{`Removed ${shopping_label(removed.item)}.`}</Text>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`Undo removing ${removed.item.name}`}
+        accessibilityLabel={`Undo removing ${removed.item.label ?? removed.item.name}`}
         onPress={() => void undo()}
         style={styles.undoButton}
       >
@@ -173,7 +188,7 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
         </Pressable>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Remove ${item.name}`}
+          accessibilityLabel={`Remove ${item.label ?? item.name}`}
           onPress={() => void remove(item)}
           style={styles.iconButton}
         >
@@ -184,7 +199,12 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
   }
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={{ padding: 20, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+    <ScrollView
+      ref={scroll}
+      style={styles.screen}
+      contentContainerStyle={{ padding: 20, paddingBottom: 40 }}
+      keyboardShouldPersistTaps="handled"
+    >
       <Text style={type.muted}>The same ingredient in the same unit is added together. Tap an item to change it.</Text>
       {load_failed && (
         <View style={styles.confirm}>
@@ -254,7 +274,12 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
           <Button label="Share list" onPress={() => void share()} />
           {!!done.length && <Button label="Clear ticked items" variant="secondary" onPress={() => void apply(shopping?.clear_checked())} />}
           {confirming_clear ? (
-            <View style={styles.confirm} accessibilityLiveRegion="polite">
+            <View
+              style={styles.confirm}
+              accessibilityLiveRegion="polite"
+              // It opens at the end of a long list: scrolled into view, so its buttons aren't left below the screen.
+              onLayout={() => scroll.current?.scrollToEnd({ animated: true })}
+            >
               <Text style={type.body} accessibilityRole="alert">
                 {`Remove all ${items.length} ${items.length === 1 ? "item" : "items"} from your shopping list, ticked or not? This can't be undone.`}
               </Text>
@@ -264,7 +289,13 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
                 hint="Removes every item from your shopping list"
                 onPress={() => {
                   set_confirming_clear(false);
-                  void apply(shopping?.clear_all()).then((ok) => ok && set_planned_meals(0));
+                  // A message about what was added before (the planner's "already on your list") no longer applies.
+                  set_note(null);
+                  void apply(shopping?.clear_all()).then((ok) => {
+                    if (!ok) return;
+                    set_planned_meals(0);
+                    set_note("Cleared your shopping list.");
+                  });
                 }}
               />
             </View>
@@ -311,7 +342,7 @@ function EditItem({
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const insets = useSafeAreaInsets();
-  const [name, set_name] = useState(item.name);
+  const [name, set_name] = useState(item.label ?? item.name);
   const [amount, set_amount] = useState(
     item.quantity === null
       ? (item.extra[0] ?? "")

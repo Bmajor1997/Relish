@@ -64,6 +64,15 @@ export function day_label(key: string, today: Date): string {
   return date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 }
 
+/**
+ * The day inside a sentence: "today" and "tomorrow" in lowercase, a date as a date ("Add a dinner for Wed, Dec 2",
+ * not "wed, dec 2").
+ */
+export function day_in_sentence(key: string, today: Date): string {
+  const label = day_label(key, today);
+  return ["Today", "Tomorrow", "Yesterday"].includes(label) ? label.toLowerCase() : label;
+}
+
 /** A meal that suits the recipe, for the "Add to plan" default: drinks for a cocktail, dinner otherwise. */
 export const default_meal = (kind: Kind): Meal => (kind === "cocktail" ? "drinks" : "dinner");
 

@@ -2,6 +2,7 @@
 // bundled collection, so Home works offline. Picks change once a day and are the same all day.
 import recipes from "./collection.json";
 import { COLLECTION, type CollectionDish } from "./collectionPhotos";
+import { is_vegetable_forward, type RuleRecipe, VEGETABLE_FORWARD_NOTE } from "./vegetableForward";
 
 type BundledRecipe = {
   prep_minutes: number;
@@ -82,8 +83,9 @@ export function tonights_pick(day = local_day()): Pairing {
   return ALL_PAIRINGS[((day % ALL_PAIRINGS.length) + ALL_PAIRINGS.length) % ALL_PAIRINGS.length];
 }
 
-export type ShelfId = "quick" | "classics" | "weekend" | "alcohol-free" | "brunch" | "more-drinks" | "more-meals";
-export type Shelf = { id: ShelfId; title: string; dishes: CollectionDish[] };
+export type ShelfId = "quick" | "classics" | "vegetable-forward" | "weekend" | "alcohol-free" | "brunch" | "more-drinks" | "more-meals";
+/** `note` is a short line under the row's title, when the title needs explaining. */
+export type Shelf = { id: ShelfId; title: string; note?: string; dishes: CollectionDish[] };
 
 const CLASSICS = pick(
   "old-fashioned manhattan martini negroni daiquiri margarita sidecar sazerac whiskey-sour mojito gimlet tom-collins french-75 aviation last-word boulevardier mai-tai moscow-mule mint-julep cosmopolitan".split(
@@ -97,9 +99,15 @@ const BRUNCH = pick(
 );
 
 /** Every dish on a shelf, for Explore's "See all". */
-export const SHELVES: Record<ShelfId, { title: string; dishes: CollectionDish[] }> = {
+export const SHELVES: Record<ShelfId, { title: string; note?: string; dishes: CollectionDish[] }> = {
   quick: { title: "Ready in 30 minutes", dishes: COLLECTION.filter((d) => d.kind === "meal" && dish_minutes(d) <= 30) },
   classics: { title: "Classic cocktails", dishes: CLASSICS },
+  // Meals built mostly around vegetables, beans, fruit or whole grains (see vegetableForward.ts). Never drinks.
+  "vegetable-forward": {
+    title: "Vegetable-forward meals",
+    note: `Selected by ingredient entries, not portion size. ${VEGETABLE_FORWARD_NOTE}`,
+    dishes: COLLECTION.filter((d) => d.kind === "meal" && RECIPES[d.id] && is_vegetable_forward(RECIPES[d.id] as unknown as RuleRecipe)),
+  },
   weekend: { title: "Weekend projects", dishes: COLLECTION.filter((d) => d.kind === "meal" && dish_minutes(d) >= 120) },
   "alcohol-free": {
     title: "Alcohol-free friendly",
@@ -119,9 +127,9 @@ export type HomeMix = "cocktails" | "meals" | "both";
  * rows in three are drinks; "Mostly meals" does the same for meals; "A bit of both" keeps the original even mix.
  */
 const HOME_ROWS: Record<HomeMix, ShelfId[]> = {
-  both: ["quick", "classics", "weekend", "alcohol-free", "brunch"],
-  cocktails: ["classics", "alcohol-free", "more-drinks", "quick", "brunch"],
-  meals: ["quick", "weekend", "more-meals", "brunch", "classics"],
+  both: ["quick", "classics", "vegetable-forward", "weekend", "alcohol-free", "brunch"],
+  cocktails: ["classics", "alcohol-free", "more-drinks", "quick", "vegetable-forward", "brunch"],
+  meals: ["quick", "vegetable-forward", "weekend", "more-meals", "brunch", "classics"],
 };
 
 export const is_shelf_id = (v: unknown): v is ShelfId => typeof v === "string" && v in SHELVES;
@@ -129,6 +137,7 @@ export const is_shelf_id = (v: unknown): v is ShelfId => typeof v === "string" &
 const SHELF_SEED: Record<ShelfId, number> = {
   quick: 0,
   classics: 1,
+  "vegetable-forward": 7,
   weekend: 2,
   "alcohol-free": 3,
   brunch: 4,
@@ -141,6 +150,7 @@ export function home_shelves(day = local_day(), size = 10, mix: HomeMix = "both"
   return HOME_ROWS[mix].map((id) => ({
     id,
     title: SHELVES[id].title,
+    note: SHELVES[id].note,
     dishes: daily_shuffle(SHELVES[id].dishes, day + SHELF_SEED[id] * 7919).slice(0, size),
   }));
 }

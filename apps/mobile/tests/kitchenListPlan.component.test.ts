@@ -44,6 +44,8 @@ vi.mock("react-native", () => ({
   ActivityIndicator: "Spinner",
   Share: { share: vi.fn() },
   StyleSheet: { create: (v: unknown) => v, hairlineWidth: 1 },
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method name
+  BackHandler: { addEventListener: () => ({ remove: () => undefined }) },
 }));
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 vi.mock("../src/ui/theme", () => ({

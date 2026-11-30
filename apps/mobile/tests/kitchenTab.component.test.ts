@@ -20,6 +20,8 @@ vi.mock("react-native", () => ({
   Text: "Text",
   Pressable: "Pressable",
   StyleSheet: { create: (v: unknown) => v },
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method name
+  BackHandler: { addEventListener: () => ({ remove: () => undefined }) },
 }));
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 vi.mock("../src/ui/theme", () => ({ useTheme: () => ({ colors: {}, type: {} }), useThemedStyles: (f: (c: object) => unknown) => f({}) }));
