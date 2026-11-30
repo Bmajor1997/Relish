@@ -7,8 +7,10 @@ import { always_on_hand } from "./ingredientNames";
 
 export type ShoppingItem = {
   id: string;
-  /** The ingredient, without how it is prepared ("onion", from "onion, finely diced"). */
+  /** The ingredient, without how it is prepared ("onion", from "onion, finely diced"), in lowercase for matching. */
   name: string;
+  /** How a recipe wrote the name, keeping its capitals ("Roma tomato"); shown instead of `name` when present. */
+  label?: string;
   unit: string;
   /** The total when every amount is a number; null when some aren't ("a pinch"). For a range, its low end. */
   quantity: number | null;
@@ -57,15 +59,56 @@ export const shopping_unit = (unit: string): string => {
   const u = unit.trim().toLowerCase().replace(/\.$/, "");
   return UNITS[u] ?? u;
 };
-/** "Onion, finely diced (about 1 cup)" → "onion". */
-export const shopping_name = (item: string): string =>
+/** "Roma tomato, diced (about 1 cup)" → "Roma tomato": the ingredient as the recipe wrote it, without its preparation. */
+export const shopping_display_name = (item: string): string =>
   item
-    .toLowerCase()
     .replace(/\([^)]*\)/g, " ")
-    .split(/,|\bfor serving\b|\bto serve\b/)[0]
+    .split(/,|\bfor serving\b|\bto serve\b/i)[0]
     .replace(/\s+/g, " ")
     .trim();
-const key_of = (name: string, unit: string) => `${name}|${unit}`;
+/** "Onion, finely diced (about 1 cup)" → "onion": the name used to match the same ingredient across recipes. */
+export const shopping_name = (item: string): string => shopping_display_name(item).toLowerCase();
+const key_of = (name: string, unit: string) => `${name.toLowerCase()}|${unit}`;
+
+// Ingredients counted by weight or volume, never one by one: "2 salt" is never written, so they are never made plural.
+const UNCOUNTED = new Set(
+  (
+    "salt pepper rice garlic ginger cilantro parsley mint basil dill thyme oregano rosemary sage juice water oil sugar " +
+    "flour cheese butter cream milk yogurt honey syrup vinegar sauce paste broth stock spinach lettuce ice soda tea " +
+    "coffee wine beer rum gin vodka tequila whiskey bourbon brandy vermouth bitters chocolate cocoa"
+  ).split(" "),
+);
+const IRREGULAR: Record<string, string> = {
+  leaf: "leaves",
+  half: "halves",
+  loaf: "loaves",
+  knife: "knives",
+  tomato: "tomatoes",
+  potato: "potatoes",
+  mango: "mangoes",
+};
+/** "jalapeño" → "jalapeños", "lime wedge and lime wheel" → "lime wedges and lime wheels"; plural words stay as they are. */
+export function plural_name(name: string): string {
+  return name
+    .split(/(\s+(?:and|or)\s+)/)
+    .map((part, i) => {
+      if (i % 2 === 1) return part;
+      const m = /^(.*?)([\p{L}'-]+)$/u.exec(part);
+      if (!m) return part;
+      const [, head, word] = m;
+      const lower = word.toLowerCase();
+      if (UNCOUNTED.has(lower) || /(?:s|ss)$/i.test(word)) return part;
+      const plural = IRREGULAR[lower]
+        ? word[0] + IRREGULAR[lower].slice(1)
+        : /(?:ch|sh|x|z)$/i.test(word)
+          ? `${word}es`
+          : /[^aeiou]y$/i.test(word)
+            ? `${word.slice(0, -1)}ies`
+            : `${word}s`;
+      return head + plural;
+    })
+    .join("");
+}
 
 /** An amount as a low and high end: "2" is 2 to 2, "1-2" or "1–2" is 1 to 2; null when it isn't a number. */
 export function parse_amount(text: string): { low: number; high: number } | null {
@@ -89,7 +132,10 @@ export function shopping_label(item: ShoppingItem): string {
         ? `${format_quantity(item.quantity)}-${format_quantity(item.high)}`
         : format_quantity(item.quantity);
   const unit = item.unit && top !== null && top > 1 && PLURAL.has(item.unit) ? `${item.unit}s` : item.unit;
-  const main = [amount, unit, item.name].filter(Boolean).join(" ");
+  const name = item.label ?? item.name;
+  // A count with no unit names the thing counted, so more than one is plural ("5 limes", not "5 lime").
+  const shown = !item.unit && top !== null && top > 1 ? plural_name(name) : name;
+  const main = [amount, unit, shown].filter(Boolean).join(" ");
   return item.extra.length ? `${main} (${item.extra.join(" + ")})` : main;
 }
 
@@ -119,7 +165,8 @@ export function add_recipe_to_list(
 }
 
 function add_ingredient(items: ShoppingItem[], { amount, unit, item }: Ingredient, factor: number, title: string, new_id: () => string) {
-  const name = shopping_name(item);
+  const label = shopping_display_name(item);
+  const name = label.toLowerCase();
   if (!name) return;
   const u = shopping_unit(unit);
   const scaled = scale_amount(amount, factor).trim();
@@ -134,6 +181,7 @@ function add_ingredient(items: ShoppingItem[], { amount, unit, item }: Ingredien
   const added: ShoppingItem = {
     id: new_id(),
     name,
+    ...(label !== name ? { label } : {}),
     unit: u,
     quantity: null,
     extra: n === null && scaled ? [scaled] : [],
@@ -170,6 +218,7 @@ function parse_items(v: unknown): ShoppingItem[] {
       {
         id: i.id,
         name: i.name.slice(0, 200),
+        ...(typeof i.label === "string" && i.label ? { label: i.label.slice(0, 200) } : {}),
         unit: i.unit.slice(0, 40),
         quantity,
         ...(high !== undefined ? { high } : {}),
@@ -312,7 +361,7 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
           const name = shopping_name(ingredient.item);
           if (!name || always_on_hand(ingredient.item)) return false;
           const unit = shopping_unit(ingredient.unit);
-          const on_list = list.some((i) => !i.checked && i.name === name && i.unit === unit && i.from.includes(title));
+          const on_list = list.some((i) => !i.checked && i.name.toLowerCase() === name && i.unit === unit && i.from.includes(title));
           const names = on_list ? already : added;
           if (!names.includes(name)) names.push(name);
           return !on_list;
@@ -347,7 +396,8 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
         const parsed = amount ? parse_amount(amount) : null;
         return items.map((i) => {
           if (i.id !== id) return i;
-          const { high: _old, ...rest } = i;
+          // A typed name is shown as typed, so the recipe's spelling of the old name no longer applies.
+          const { high: _old, label: _label, ...rest } = i;
           const edited: ShoppingItem = {
             ...rest,
             name,

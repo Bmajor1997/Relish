@@ -18,10 +18,26 @@ const mocks = vi.hoisted(() => ({
   // The same objects every render, as the app's context gives them.
   saved: { list: async () => [] },
   pantry: { list: async () => [] },
+  // Android's back button: the handlers listening now, newest last.
+  back: [] as (() => boolean)[],
+  // Cleanups of the screen's focus effects, run when the screen is left (another tab is opened).
+  leave: [] as (() => void)[],
 }));
 vi.mock("expo-router", async () => {
   const { useEffect } = await import("react");
-  return { useFocusEffect: (fn: () => void) => useEffect(fn, [fn]), useLocalSearchParams: () => ({}), router: { push: vi.fn() } };
+  // Like the real one, each focus effect's cleanup runs when the screen loses focus (`leave` below), not only on unmount.
+  const useFocusEffect = (fn: () => void | (() => void)) =>
+    useEffect(() => {
+      const cleanup = fn();
+      if (cleanup) mocks.leave.push(cleanup);
+      return () => {
+        if (cleanup && mocks.leave.includes(cleanup)) {
+          mocks.leave = mocks.leave.filter((c) => c !== cleanup);
+          cleanup();
+        }
+      };
+    }, [fn]);
+  return { useFocusEffect, useLocalSearchParams: () => ({}), router: { push: vi.fn() } };
 });
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("react-native", () => ({
@@ -34,6 +50,13 @@ vi.mock("react-native", () => ({
   ActivityIndicator: "Spinner",
   Share: { share: vi.fn() },
   StyleSheet: { create: (v: unknown) => v },
+  BackHandler: {
+    // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method name
+    addEventListener: (_: string, handler: () => boolean) => {
+      mocks.back.push(handler);
+      return { remove: () => void (mocks.back = mocks.back.filter((h) => h !== handler)) };
+    },
+  },
 }));
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 vi.mock("../src/ui/theme", () => ({
@@ -64,12 +87,14 @@ const press = async (label: string) =>
   act(async () => {
     await (button(label).props.onPress as () => Promise<void> | void)();
   });
-const render = async () =>
+const render = async (initial_note?: string) =>
   act(async () => {
-    tree = create(createElement(ShoppingView));
+    tree = create(createElement(ShoppingView as (props: { initial_note?: string | null }) => ReactElement, { initial_note }));
   });
 
 beforeEach(async () => {
+  mocks.back = [];
+  mocks.leave = [];
   const list = create_shopping_list(memory(), "alice");
   await list.add_item("milk");
   await list.add_item("eggs");
@@ -125,4 +150,43 @@ it("an empty list with no planned meals remembered doesn't offer it", async () =
   mocks.shopping = create_shopping_list(memory(), "alice");
   await render();
   expect(button("Let planned meals be added again")).toBeUndefined();
+});
+
+// Found on the emulator, 2026-11-30: after clearing, the planner's note was still shown over the empty list.
+it("replaces the planner's note when the list is cleared", async () => {
+  await render("This week's recipes are already on your list.");
+  expect(shown()).toContain("already on your list");
+  await press("Clear the list");
+  await press("Yes, clear the list");
+  expect(shown()).not.toContain("already on your list");
+  expect(shown()).toContain("Cleared your shopping list.");
+});
+
+// Found on the emulator: Back left the Kitchen tab with the question still open, and it was still open on return.
+it("lets Android's back button close the question, without clearing anything", async () => {
+  await render();
+  await press("Clear the list");
+  expect(mocks.back).toHaveLength(1);
+  let handled = false;
+  await act(async () => {
+    handled = mocks.back[mocks.back.length - 1]();
+  });
+  expect(handled).toBe(true);
+  expect(shown()).not.toContain("Yes, clear the list");
+  expect(shown()).toContain("milk");
+  expect(mocks.back).toHaveLength(0);
+});
+
+it("closes the question when the list is left, so it isn't waiting on return", async () => {
+  await render();
+  await press("Clear the list");
+  // The Kitchen tab stays loaded when Home is opened: the screen loses focus but isn't unmounted.
+  await act(async () => {
+    const cleanups = mocks.leave;
+    mocks.leave = [];
+    cleanups.forEach((c) => c());
+  });
+  expect(shown()).not.toContain("Yes, clear the list");
+  expect(shown()).toContain("eggs");
+  expect(mocks.back).toHaveLength(0);
 });

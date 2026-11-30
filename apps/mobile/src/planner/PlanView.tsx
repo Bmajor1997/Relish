@@ -7,7 +7,17 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 import { useApp } from "../AppContext";
 import { open_candidate } from "../planner/candidates";
 import { match_ingredient } from "../planner/ingredientNames";
-import { day_label, MEAL_LABELS, MEALS, type Meal, type PlannedRecipe, type PlanTarget, plan_days, week_ahead } from "../planner/mealPlan";
+import {
+  day_in_sentence,
+  day_label,
+  MEAL_LABELS,
+  MEALS,
+  type Meal,
+  type PlannedRecipe,
+  type PlanTarget,
+  plan_days,
+  week_ahead,
+} from "../planner/mealPlan";
 import { pantry_keys } from "../planner/pantryInventory";
 import type { Candidate } from "../planner/pantryMatch";
 import { PlanSheet } from "../planner/PlanSheet";
@@ -150,7 +160,7 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
               Pick a day, then tap + beside a meal to add a saved recipe or one from Relish. When the week is planned, make one shopping
               list for it.
             </Text>
-            <Button label={`Add a dinner for ${day_label(day, today).toLowerCase()}`} onPress={() => set_adding("dinner")} />
+            <Button label={`Add a dinner for ${day_in_sentence(day, today)}`} onPress={() => set_adding("dinner")} />
           </View>
         )}
         {problem && <Notice tone="error">{problem}</Notice>}
@@ -206,9 +216,7 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
           );
         })}
         {!on_day.length && (
-          <Text style={[type.muted, { marginTop: 8 }]}>
-            Nothing planned for {day_label(day, today).toLowerCase()} yet. Tap + to add a recipe.
-          </Text>
+          <Text style={[type.muted, { marginTop: 8 }]}>Nothing planned for {day_in_sentence(day, today)} yet. Tap + to add a recipe.</Text>
         )}
         <Button
           label={this_week.length ? `Shopping list for the next 7 days (${this_week.length})` : "Shopping list for the next 7 days"}

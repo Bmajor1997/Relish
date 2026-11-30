@@ -77,16 +77,20 @@ const tap = async (props: Record<string, unknown>) => {
 const recipe = { title: "Gimlet", servings: 1, ingredients: [{ amount: "2", unit: "oz", item: "gin" }], steps: [], allergens: [] };
 
 it("opens the report as its own screen, never a pop-up, with the recipe as it was on screen", async () => {
-  await render(createElement(ReportRecipe, { kind: "cocktail", dish: "Gimlet", recipe: recipe as never, servings: 3 }));
+  await render(createElement(ReportRecipe, { kind: "cocktail", dish: "gimlet", recipe: recipe as never, servings: 3 }));
   await tap({ accessibilityLabel: "Report this recipe" });
   expect(push).toHaveBeenCalledWith("/report");
   expect(tree!.root.findAllByType("Modal")).toHaveLength(0);
-  expect(report_subject()).toMatchObject({ kind: "cocktail", dish: "Gimlet", servings: 3 });
+  expect(report_subject()).toMatchObject({ kind: "cocktail", dish: "gimlet", servings: 3 });
 });
 
 it("checks for a reason, sends once with the serving size seen, goes back, and thanks the person on the recipe", async () => {
   send.mockResolvedValue("id-1");
   await render(createElement(ReportScreen));
+  // The recipe's own title, not the lowercase dish key the app groups reports by (found on the emulator, 2026-11-30:
+  // "Chicken tikka masala" for "Chicken Tikka Masala").
+  expect(report_subject()?.recipe?.title).toBe("Gimlet");
+  expect(tree!.root.findAllByType("Text").map((t) => t.props.children)).toContain("Gimlet");
   // No reason yet is explained, and nothing is sent.
   await tap({ label: "Send report" });
   expect(JSON.stringify(tree!.toJSON())).toContain("Choose why you're reporting this recipe.");
@@ -97,9 +101,9 @@ it("checks for a reason, sends once with the serving size seen, goes back, and t
   expect(send).toHaveBeenCalledTimes(1);
   expect(String(send.mock.calls[0][0].description)).toContain("6 oz gin");
   expect(back).toHaveBeenCalledTimes(1);
-  expect(report_was_sent({ kind: "cocktail", dish: "Gimlet" })).toBe(true);
+  expect(report_was_sent({ kind: "cocktail", dish: "gimlet" })).toBe(true);
   await act(async () => tree?.unmount());
-  await render(createElement(ReportRecipe, { kind: "cocktail", dish: "Gimlet" }));
+  await render(createElement(ReportRecipe, { kind: "cocktail", dish: "gimlet" }));
   expect(JSON.stringify(tree!.toJSON())).toContain("Thanks for telling us.");
 });
 

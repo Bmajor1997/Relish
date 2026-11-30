@@ -33,6 +33,8 @@ vi.mock("react-native", () => ({
   Modal: "Modal",
   ActivityIndicator: "Spinner",
   StyleSheet: { create: (v: unknown) => v, hairlineWidth: 1 },
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method name
+  BackHandler: { addEventListener: () => ({ remove: () => undefined }) },
 }));
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 vi.mock("../src/ui/theme", () => ({
@@ -122,9 +124,15 @@ beforeEach(() => {
   };
 });
 
-it("sums up the pantry near the top and jumps to What you can make", async () => {
+it("sums up the pantry and jumps to What you can make", async () => {
   await render();
   expect(shown()).toContain("2 ingredients · 2 recipe matches");
+  // Found on the emulator, 2026-11-30: the summary drawn above the form pushed the box and Add button down after the
+  // first item, so the next tap missed. The form now comes first; the summary appears below it.
+  const json = shown();
+  expect(json.indexOf("Ingredient, e.g. eggs")).toBeGreaterThan(-1);
+  expect(json.indexOf("Ingredient, e.g. eggs")).toBeLessThan(json.indexOf("2 ingredients · 2 recipe matches"));
+  expect(json.indexOf("Add to pantry")).toBeLessThan(json.indexOf("2 ingredients · 2 recipe matches"));
   // The section reports where it is; the button scrolls there.
   const section = tree.root.findAllByProps({}).find((n) => typeof n.props.onLayout === "function")!;
   await act(async () => (section.props.onLayout as (e: unknown) => void)({ nativeEvent: { layout: { y: 640 } } }));

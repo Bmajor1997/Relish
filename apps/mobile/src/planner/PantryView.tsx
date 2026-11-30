@@ -130,26 +130,6 @@ export function PantryView() {
           <Button label="Try again" variant="secondary" onPress={() => void reload()} />
         </View>
       )}
-      {problem && <Notice tone="error">{problem}</Notice>}
-      {note && <Notice>{note}</Notice>}
-      {!!items.length && (
-        <View style={styles.summary} accessible={false}>
-          <Text style={[type.body, { fontWeight: "600" }]}>
-            {`${plural(items.length, "ingredient")} · ${
-              all_matches.length ? plural(all_matches.length, "recipe match", "recipe matches") : "no recipe matches yet"
-            }`}
-          </Text>
-          {!!all_matches.length && (
-            <Button
-              label="See what you can make"
-              variant="secondary"
-              hint="Scrolls to the recipes that use your ingredients"
-              onPress={() => scroll.current?.scrollTo({ y: matches_at.current, animated: true })}
-            />
-          )}
-        </View>
-      )}
-
       <TextInput
         ref={name_input}
         value={name}
@@ -202,6 +182,28 @@ export function PantryView() {
           })
         }
       />
+
+      {/* Messages and the summary sit below the form, so adding an ingredient never moves the box or the Add button
+          under the person's finger (the summary appearing above it after the first item made the next tap miss). */}
+      {problem && <Notice tone="error">{problem}</Notice>}
+      {note && <Notice>{note}</Notice>}
+      {!!items.length && (
+        <View style={styles.summary} accessible={false}>
+          <Text style={[type.body, { fontWeight: "600" }]}>
+            {`${plural(items.length, "ingredient")} · ${
+              all_matches.length ? plural(all_matches.length, "recipe match", "recipe matches") : "no recipe matches yet"
+            }`}
+          </Text>
+          {!!all_matches.length && (
+            <Button
+              label="See what you can make"
+              variant="secondary"
+              hint="Scrolls to the recipes that use your ingredients"
+              onPress={() => scroll.current?.scrollTo({ y: matches_at.current, animated: true })}
+            />
+          )}
+        </View>
+      )}
 
       <Text style={type.heading} accessibilityRole="header">
         {`In your pantry (${items.length})`}

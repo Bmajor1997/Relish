@@ -75,7 +75,8 @@ export default function ReportScreen() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
       <SettingsScreen title="Report this recipe" back back_label="Recipe" on_back={back_to_recipe}>
         <View style={{ gap: 12 }}>
-          <Text style={type.body}>{reported.dish}</Text>
+          {/* The title on the recipe screen (its version, e.g. "Vegetarian Larb"), not the lowercase dish key. */}
+          <Text style={type.body}>{reported.recipe?.title ?? reported.dish}</Text>
           <Text style={type.muted}>Your report is private and goes only to the Relish team.</Text>
           <View accessibilityRole="radiogroup" accessibilityLabel="Why are you reporting this recipe?" style={{ gap: 4 }}>
             {REPORT_REASONS.map((option) => {
