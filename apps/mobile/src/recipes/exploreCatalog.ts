@@ -80,7 +80,7 @@ export function explore_entries(diet: Diet | null): ExploreEntry[] {
   return COLLECTION.flatMap((dish) => {
     const key = `${dish.id}|${diet ?? ""}`;
     if (!cache.has(key)) {
-      const opened = opening_recipe(dish, dish.kind === "meal" ? diet : null);
+      const opened = opening_recipe(dish, diet);
       if (!opened) cache.set(key, null);
       else {
         const profile = opened.diet ? diet_profile(opened.recipe, dish.kind) : bundled_diet_profile(dish.id, opened.recipe, dish.kind);
@@ -89,7 +89,7 @@ export function explore_entries(diet: Diet | null): ExploreEntry[] {
           recipe: opened.recipe,
           version: opened.diet,
           minutes: recipe_minutes(opened.recipe),
-          label: card_label(dish, dish.kind === "meal" ? diet : null),
+          label: card_label(dish, diet),
           vegetarian: profile.fits.includes("vegetarian"),
           vegan: profile.fits.includes("vegan"),
           spirits: dish.kind === "cocktail" ? recipe_spirits(opened.recipe) : [],

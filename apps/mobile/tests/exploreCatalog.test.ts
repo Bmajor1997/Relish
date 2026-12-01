@@ -76,6 +76,21 @@ it("filters Plant-packed and diets against the version that opens", () => {
   expect(opened.ingredients).not.toContain("flank");
 });
 
+it("indexes the opening cocktail version and retains regular ingredients when already vegetarian", () => {
+  const vegan = explore_entries("vegan");
+  const sour = vegan.find((entry) => entry.dish.id === "amaretto-sour")!;
+  expect(sour.version).toBe("vegan");
+  expect(sour.names).toContain("vegan amaretto sour");
+  expect(sour.label).toBeNull();
+  expect(ids(filter({ kind: "cocktail" }, "aquafaba", vegan))).toContain("amaretto-sour");
+  expect(ids(filter({ kind: "cocktail" }, "egg white", vegan))).not.toContain("amaretto-sour");
+  expect(ids(filter({ kind: "cocktail" }, "egg white"))).toContain("amaretto-sour");
+  expect(ids(filter({ kind: "cocktail" }, "aquafaba"))).not.toContain("amaretto-sour");
+  const vegetarian = explore_entries("vegetarian");
+  expect(vegetarian.find((entry) => entry.dish.id === "amaretto-sour")!.version).toBeNull();
+  expect(ids(filter({ kind: "cocktail" }, "egg white", vegetarian))).toContain("amaretto-sour");
+});
+
 it("matches listed spirits without treating substitutes, extracts or bitters as spirits", () => {
   const ingredients = ["London dry gin", "white rum", "whiskey bitters", "non-alcoholic tequila", "brandy extract"].map((item) => ({
     item,
