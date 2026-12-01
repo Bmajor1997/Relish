@@ -994,16 +994,6 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             </View>
           ))}
 
-          {!!related.length && (
-            <View
-              onLayout={(event) => {
-                related_at.current = event.nativeEvent.layout.y;
-              }}
-            >
-              <RelatedRecipes dishes={related} on_open={on_open_related} />
-            </View>
-          )}
-
           {!!recipe.tips?.length && (
             <>
               <Text style={type.heading} accessibilityRole="header">
@@ -1069,6 +1059,17 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           />
 
           <RateRecipe key={`${kind}|${dishName}`} kind={kind} dish={dishName} />
+
+          {/* Below the rating: other meals and cocktails that go with this one (related.ts). */}
+          {!!related.length && (
+            <View
+              onLayout={(event) => {
+                related_at.current = event.nativeEvent.layout.y;
+              }}
+            >
+              <RelatedRecipes dishes={related} on_open={on_open_related} />
+            </View>
+          )}
 
           <View style={styles.shareRow}>
             <Button label="Share recipe" variant="secondary" onPress={share_recipe} />

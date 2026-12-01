@@ -1,5 +1,36 @@
 # Related recipes
 
+## Update 2026-11-30: a row to swipe through, below "Rate this recipe"
+
+The section is called **Related** and sits below "Rate this recipe". It is a row of photo cards that you swipe left
+and right, the same cards as Home's rows: photo, name and time, plus the green "Plant-packed" label when it applies.
+The "Related · N recipes" link near the title scrolls to it. Tapping a card opens that recipe.
+
+`apps/mobile/src/recipes/related.ts` fills it on the phone from the bundled recipes, with no AI and no cost, in this
+order:
+
+1. **Hand-picked groups** (`RELATED_GROUPS`, unchanged): versions of the same drink or dish, linked both ways.
+2. **Hand-picked meal-and-drink pairings:** the same 30 pairings as Home's "Tonight's pick". This lets a meal show a
+   cocktail and a cocktail show a meal.
+3. **Close matches of the same kind,** from shared key ingredients (`MIN_MATCH`: 0.30 for cocktails, 0.34 for meals).
+   - Words for how an ingredient is cut or bought, and staples (salt, oil, garlic, onion, sugar, citrus juice), are
+     ignored.
+   - Rare shared ingredients count for more than common ones.
+4. **The next most alike recipes,** added only until the row has `MIN_RELATED` (6) cards. The row holds at most
+   `MAX_RELATED` (10).
+
+Two rules keep the matches sensible:
+
+- **Cocktails never cross base spirit families** (whiskey, gin, rum, agave, vodka, brandy).
+- **Desserts and savory dishes never mix.** A meal counts as sweet when it has at least 1/2 tablespoon of sugar,
+  honey, chocolate and the like per serving, and nothing savory (onion, garlic, meat, fish, soy, chili, stock,
+  cheese, beans, rice and so on). Tiramisu sits with brownies and chocolate cake, not with a fish stew.
+
+**Coverage:** 700 of 702 recipes have at least 6 related cards. The other two have 5, because their spirit or style
+has few matches. Nothing about the recipes, photos or catalog records changes.
+
+## Earlier notes
+
 Implemented after the user approved the recipe-page approach. This supersedes the earlier analysis-only status for the Related section; grouped Home cards remain unimplemented.
 
 The complete ingredient list and steps stay in place. A Related section immediately below the steps contains only each linked recipe's own photo and name. A Related link with a recipe count near the title scrolls down to the section. Empty sections are omitted. No comparison descriptions or new “variations” heading were added.

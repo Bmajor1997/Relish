@@ -20,6 +20,9 @@ export type Palette = {
   control: string;
   danger: string;
   border: string;
+  /** The green behind the "Plant-packed" label, with white text on top (5:1 contrast). */
+  fresh: string;
+  freshText: string;
 };
 
 // "Black and grapefruit": near-black so food photos carry the colour; the accent is the grapefruit in the app icon.
@@ -37,6 +40,8 @@ export const DARK_COLORS: Palette = {
   control: "#5A5A60",
   danger: "#FFB3AB",
   border: "#2E2E33",
+  fresh: "#15803D",
+  freshText: "#FFFFFF",
 };
 
 // The light version: a warm off-white page and white cards, with the same grapefruit.
@@ -54,6 +59,8 @@ export const LIGHT_COLORS: Palette = {
   control: "#8A847F",
   danger: "#B42318",
   border: "#E4DDD8",
+  fresh: "#15803D",
+  freshText: "#FFFFFF",
 };
 
 /** The colour of buttons, links and highlights, chosen in Settings: Recipeak's coral (the default) or blue. */

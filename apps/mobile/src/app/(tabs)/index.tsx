@@ -6,15 +6,16 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../../AppContext";
 import { photos_left_text, useCamera } from "../../camera/CameraProvider";
 import { COLLECTION, type CollectionDish } from "../../recipes/collectionPhotos";
-import { VEGETABLE_FORWARD } from "../../recipes/vegetableForward";
+import { vegetable_forward_dishes } from "../../recipes/cardLabel";
 import { dish_minutes, explore_collage, home_shelves, local_day, type Pairing, tonights_pick } from "../../recipes/shelves";
 import { type SavedRecipe } from "../../recipes/types";
 import { first_working, generated_as_current, saved_photo_of, type ViewedItem, viewed_items } from "../../recipes/recentItems";
-import { useOpenWallDish } from "../../recipes/useOpenWallDish";
+import { useCardLabel, useOpenWallDish, useOpeningDiet } from "../../recipes/useOpenWallDish";
 import { useOnboarding } from "../../onboarding/OnboardingProvider";
 import { usePremium } from "../../paywall/usePremium";
 import { type KitchenSection, open_kitchen } from "../../planner/kitchen";
 import { greeting } from "../../ui/greeting";
+import { CardLabel } from "../../ui/CardLabel";
 import { PhotoCard } from "../../ui/PhotoCard";
 import { SavedCard } from "../../saved/SavedCard";
 import { useTheme, useThemedStyles, type Palette } from "../../ui/theme";
@@ -50,7 +51,10 @@ export default function HomeScreen() {
   const pick = useMemo(() => tonights_pick(day), [day]);
   // More of what the person chose in the first-launch tour: cocktails, meals, or an even mix.
   const mix = useOnboarding().values.interest;
-  const shelves = useMemo(() => home_shelves(day, 10, mix), [day, mix]);
+  // Each card's label is for the recipe it opens (a Premium vegetarian or vegan opens that version).
+  const card_label = useCardLabel();
+  const meal_diet = useOpeningDiet()("meal");
+  const shelves = useMemo(() => home_shelves(day, 10, mix, vegetable_forward_dishes(meal_diet)), [day, mix, meal_diet]);
   const collage = useMemo(() => explore_collage(day, mix), [day, mix]);
   const cell = Math.floor((useWindowDimensions().width - 20 * 2 - 12 * 2 - 8 * 3) / 4);
   const [viewed, set_viewed] = useState<ViewedItem[]>([]);
@@ -92,7 +96,7 @@ export default function HomeScreen() {
 
       <PhotoWall />
 
-      <TonightsPick pairing={pick} on_open={open} />
+      <TonightsPick pairing={pick} on_open={open} meal_label={card_label(pick.meal)} />
 
       {shelves.map((shelf) => (
         <View key={shelf.id}>
@@ -118,7 +122,7 @@ export default function HomeScreen() {
                 width={150}
                 height={180}
                 onPress={() => void open(item)}
-                spokenNote={shelf.id === "vegetable-forward" ? VEGETABLE_FORWARD : undefined}
+                label={card_label(item)}
               />
             )}
           />
@@ -267,8 +271,19 @@ function KitchenShortcuts() {
   );
 }
 
-/** Tonight's pick: a meal and a drink that go together, changing every day. Each half opens its own recipe. */
-function TonightsPick({ pairing, on_open }: { pairing: Pairing; on_open: (dish: CollectionDish) => void }) {
+/**
+ * Tonight's pick: a meal and a drink that go together, changing every day. Each half opens its own recipe. The meal's
+ * label ("Plant-packed") sits right under its photo and is part of what screen readers say for that photo.
+ */
+function TonightsPick({
+  pairing,
+  on_open,
+  meal_label,
+}: {
+  pairing: Pairing;
+  on_open: (dish: CollectionDish) => void;
+  meal_label: string | null;
+}) {
   const { type } = useTheme();
   // Exact sizes: Android otherwise sizes bundled photos from the picture itself, and they spill over the text.
   const half = Math.floor((useWindowDimensions().width - 20 * 2 - 2) / 2);
@@ -284,7 +299,9 @@ function TonightsPick({ pairing, on_open }: { pairing: Pairing; on_open: (dish: 
               <Pressable
                 key={dish.id}
                 accessibilityRole="button"
-                accessibilityLabel={`Open ${dish.name} recipe, ${dish.kind === "meal" ? "meal" : "drink"}`}
+                accessibilityLabel={`Open ${dish.name} recipe, ${dish.kind === "meal" ? "meal" : "drink"}${
+                  dish.kind === "meal" && meal_label ? `, ${meal_label.toLowerCase()}` : ""
+                }`}
                 onPress={() => on_open(dish)}
                 style={({ pressed }) => [{ width: half, height: PICK_HEIGHT, overflow: "hidden" }, pressed && { opacity: 0.8 }]}
               >
@@ -292,6 +309,11 @@ function TonightsPick({ pairing, on_open }: { pairing: Pairing; on_open: (dish: 
               </Pressable>
             ))}
           </View>
+          {!!meal_label && (
+            <View style={{ width: half, paddingHorizontal: 14, paddingTop: 10 }}>
+              <CardLabel label={meal_label} />
+            </View>
+          )}
           <View style={{ padding: 14, gap: 2 }}>
             <Text style={type.title}>
               {meal.name} + {drink.name}

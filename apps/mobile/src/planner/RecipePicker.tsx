@@ -1,6 +1,8 @@
 // Picks one recipe, from Saved or from Relish's whole library, for the meal planner and the shopping list.
+// The sheet rises above the keyboard while you search: Android draws this pop-up edge to edge, so its window doesn't
+// shrink for the keyboard on its own, and the whole sheet used to sit hidden behind it.
 import { useMemo, useState } from "react";
-import { FlatList, Modal, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { FlatList, KeyboardAvoidingView, Modal, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { SavedRecipe } from "../recipes/types";
 import { Button, Chip, useTheme, useThemedStyles, type Palette } from "../ui/theme";
@@ -38,56 +40,60 @@ export function RecipePicker({
   }, [items, query, source]);
   return (
     <Modal transparent visible animationType="slide" onRequestClose={on_close} statusBarTranslucent>
-      <Pressable style={styles.backdrop} accessibilityRole="button" accessibilityLabel="Close" onPress={on_close} />
-      <View style={[styles.sheet, { paddingBottom: insets.bottom + 16 }]} accessibilityViewIsModal>
-        <Text style={type.heading} accessibilityRole="header">
-          {title}
-        </Text>
-        <View style={styles.tabs} accessibilityRole="tablist">
-          <Chip label="Saved" selected={source === "saved"} onPress={() => set_source("saved")} />
-          <Chip label="All recipes" selected={source === "library"} onPress={() => set_source("library")} />
+      <KeyboardAvoidingView style={styles.fill} behavior="padding">
+        <Pressable style={styles.backdrop} accessibilityRole="button" accessibilityLabel="Close" onPress={on_close} />
+        <View style={[styles.sheet, { paddingBottom: insets.bottom + 16 }]} accessibilityViewIsModal>
+          <Text style={type.heading} accessibilityRole="header">
+            {title}
+          </Text>
+          <View style={styles.tabs} accessibilityRole="tablist">
+            <Chip label="Saved" selected={source === "saved"} onPress={() => set_source("saved")} />
+            <Chip label="All recipes" selected={source === "library"} onPress={() => set_source("library")} />
+          </View>
+          <TextInput
+            value={query}
+            onChangeText={set_query}
+            placeholder={source === "saved" ? "Search your recipes" : "Search Relish's recipes"}
+            placeholderTextColor={colors.muted}
+            style={styles.input}
+            accessibilityLabel="Search recipes"
+            autoCorrect={false}
+          />
+          <FlatList
+            data={shown}
+            keyExtractor={(c) => `${c.saved_id ?? c.bundled_id ?? ""}|${c.recipe.title}`}
+            // Shrinks on a short screen or above the keyboard, so the search box and Cancel stay in view.
+            style={{ maxHeight: 340, flexShrink: 1 }}
+            keyboardShouldPersistTaps="handled"
+            renderItem={({ item }) => (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`Choose ${item.recipe.title}`}
+                onPress={() => on_pick(item)}
+                style={({ pressed }) => [styles.row, pressed && { opacity: 0.6 }]}
+              >
+                <Text style={[type.body, { flex: 1 }]}>{item.recipe.title}</Text>
+                <Text style={type.muted}>{item.kind === "cocktail" ? "Drink" : "Meal"}</Text>
+              </Pressable>
+            )}
+            ListEmptyComponent={
+              <Text style={[type.muted, { paddingVertical: 12 }]}>
+                {source === "saved" && !items.length ? "Nothing in Saved yet. Try All recipes." : "No recipes match that search."}
+              </Text>
+            }
+          />
+          <Button label="Cancel" variant="secondary" onPress={on_close} />
         </View>
-        <TextInput
-          value={query}
-          onChangeText={set_query}
-          placeholder={source === "saved" ? "Search your recipes" : "Search Relish's recipes"}
-          placeholderTextColor={colors.muted}
-          style={styles.input}
-          accessibilityLabel="Search recipes"
-          autoCorrect={false}
-        />
-        <FlatList
-          data={shown}
-          keyExtractor={(c) => `${c.saved_id ?? c.bundled_id ?? ""}|${c.recipe.title}`}
-          style={{ maxHeight: 340 }}
-          keyboardShouldPersistTaps="handled"
-          renderItem={({ item }) => (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={`Choose ${item.recipe.title}`}
-              onPress={() => on_pick(item)}
-              style={({ pressed }) => [styles.row, pressed && { opacity: 0.6 }]}
-            >
-              <Text style={[type.body, { flex: 1 }]}>{item.recipe.title}</Text>
-              <Text style={type.muted}>{item.kind === "cocktail" ? "Drink" : "Meal"}</Text>
-            </Pressable>
-          )}
-          ListEmptyComponent={
-            <Text style={[type.muted, { paddingVertical: 12 }]}>
-              {source === "saved" && !items.length ? "Nothing in Saved yet. Try All recipes." : "No recipes match that search."}
-            </Text>
-          }
-        />
-        <Button label="Cancel" variant="secondary" onPress={on_close} />
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
-    backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)" },
-    sheet: { backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 6 },
+    fill: { flex: 1 },
+    backdrop: { flex: 1, minHeight: 24, backgroundColor: "rgba(0,0,0,0.45)" },
+    sheet: { flexShrink: 1, backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 6 },
     tabs: { flexDirection: "row", gap: 8 },
     input: { minHeight: 48, borderRadius: 14, backgroundColor: colors.surface, paddingHorizontal: 14, color: colors.text, fontSize: 16 },
     row: {
