@@ -162,19 +162,4 @@ export function home_shelves(day = local_day(), size = 10, mix: HomeMix = "both"
   }));
 }
 
-/** Four photos for the Explore card, changing daily: two of each, or three of the kind the person prefers. */
-export function explore_collage(day = local_day(), mix: HomeMix = "both"): CollectionDish[] {
-  const meals = daily_shuffle(
-    COLLECTION.filter((d) => d.kind === "meal"),
-    day + 31,
-  );
-  const drinks = daily_shuffle(
-    COLLECTION.filter((d) => d.kind === "cocktail"),
-    day + 37,
-  );
-  if (mix === "cocktails") return [drinks[0], meals[0], drinks[1], drinks[2]];
-  if (mix === "meals") return [meals[0], drinks[0], meals[1], meals[2]];
-  return [meals[0], drinks[0], meals[1], drinks[1]];
-}
-
 export const find_collection_dish = (id: string): CollectionDish | null => BY_ID.get(id) ?? null;
