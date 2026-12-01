@@ -1,9 +1,10 @@
-// "Related" on a recipe: reviewed groups first, then reviewed meal-and-drink pairings, then close matches of the same
+// "Related" on a recipe: up to FAMILY_IN_RELATED of its family first (families.ts), then reviewed meal-and-drink pairings, then close matches of the same
 // kind from shared key ingredients, then the next most alike until there are MIN_RELATED to swipe through. Never the
 // dish itself, never twice, never more than MAX_RELATED, never across base spirits or between desserts and savory.
 import { expect, it } from "vitest";
 import { COLLECTION } from "../src/recipes/collectionPhotos";
-import { key_words, likeness, MAX_RELATED, MIN_MATCH, MIN_RELATED, RELATED_GROUPS, related_dishes } from "../src/recipes/related";
+import { family_of, RECIPE_FAMILIES } from "../src/recipes/families";
+import { FAMILY_IN_RELATED, key_words, likeness, MAX_RELATED, MIN_MATCH, MIN_RELATED, related_dishes } from "../src/recipes/related";
 import { ALL_PAIRINGS } from "../src/recipes/shelves";
 
 const ids = (id: string) => related_dishes(id).map((d) => d.id);
@@ -18,20 +19,25 @@ it("never lists the dish itself or the same recipe twice, and stays short", () =
   }
 });
 
-it("puts the reviewed groups first, linked both ways", () => {
-  for (const group of RELATED_GROUPS) {
-    expect(new Set(group).size).toBe(group.length);
-    for (const id of group) {
-      expect(
-        COLLECTION.find((d) => d.id === id),
-        id,
-      ).toBeDefined();
-      const others = group.filter((x) => x !== id);
-      expect(ids(id).slice(0, others.length).sort(), id).toEqual([...others].sort());
+it("puts the recipe's family first: all of a small family, the nearest few of a big one", () => {
+  for (const family of RECIPE_FAMILIES) {
+    for (const id of family.members) {
+      const others = family.members.filter((x) => x !== id);
+      const shown = Math.min(others.length, FAMILY_IN_RELATED);
+      const first = ids(id).slice(0, shown);
+      for (const x of first) expect(others, `${id} → ${x}`).toContain(x);
+      expect(new Set(first).size, id).toBe(shown);
+      // The nearest in the family's order come first.
+      const at = family.members.indexOf(id);
+      const distance = (x: string) => Math.abs(family.members.indexOf(x) - at);
+      const farthest_shown = Math.max(...first.map(distance));
+      for (const x of others) if (distance(x) < farthest_shown) expect(first, `${id} should show ${x}`).toContain(x);
     }
   }
-  expect(ids("margarita")).toEqual(expect.arrayContaining(["grand-margarita", "tommy-s-margarita"]));
+  expect(ids("margarita").slice(0, 3).sort()).toEqual(["grand-margarita", "mango-chile-margarita", "tommy-s-margarita"]);
   expect(ids("shakshuka")[0]).toBe("chickpea-spinach-shakshuka");
+  // A big family still leaves room for other recipes.
+  expect(ids("strawberry-basil-tequila-sour").filter((x) => family_of(x)?.id === "fruit-herb-sours")).toHaveLength(FAMILY_IN_RELATED);
 });
 
 it("shows a meal's reviewed cocktail and a cocktail's reviewed meal", () => {
@@ -40,12 +46,12 @@ it("shows a meal's reviewed cocktail and a cocktail's reviewed meal", () => {
     expect(ids(p.meal.id), p.meal.id).toContain(p.drink.id);
     expect(ids(p.drink.id), p.drink.id).toContain(p.meal.id);
   }
-  expect(dish(ids("fish-tacos")[0]).kind).toBe("cocktail");
+  expect(ids("fish-tacos")).toContain("margarita");
 });
 
 it("adds the close matches of the same kind, then fills the row to MIN_RELATED with the next most alike", () => {
   const paired = new Set(ALL_PAIRINGS.flatMap((p) => [p.meal.id, p.drink.id]));
-  const grouped = new Set(RELATED_GROUPS.flat());
+  const grouped = new Set(RECIPE_FAMILIES.flatMap((f) => f.members));
   for (const d of COLLECTION) {
     if (paired.has(d.id) || grouped.has(d.id)) continue;
     const list = related_dishes(d.id);

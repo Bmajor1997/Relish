@@ -32,6 +32,7 @@ import { COLLECTION } from "../recipes/collectionPhotos";
 import type { CollectionDish } from "../recipes/collectionPhotos";
 import { related_dishes } from "../recipes/related";
 import { RelatedRecipes } from "../recipes/RelatedRecipes";
+import { FamilySwitcher } from "../recipes/FamilySwitcher";
 import { useOpenRelatedRecipe } from "../recipes/useOpenRelatedRecipe";
 import { bundled_diet_profile } from "../recipes/dietProfile";
 import { diet_profile } from "../recipes/diets";
@@ -865,6 +866,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           <Text style={styles.title} accessibilityRole="header">
             {recipe.title}
           </Text>
+          <FamilySwitcher bundled_id={current.bundledId} on_open={on_open_related} />
           {!!related.length && (
             <Pressable
               accessibilityRole="link"
