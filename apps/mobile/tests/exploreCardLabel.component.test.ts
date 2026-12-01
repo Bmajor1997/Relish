@@ -4,7 +4,7 @@
 import { createRequire } from "node:module";
 import { createElement, type ReactElement, type ReactNode } from "react";
 import { beforeEach, expect, it, vi } from "vitest";
-import type { CollectionDish } from "../src/recipes/collectionPhotos";
+import type { ExploreResult } from "../src/recipes/exploreCatalog";
 
 type Instance = {
   type: unknown;
@@ -24,6 +24,8 @@ const mocks = vi.hoisted(() => ({
   params: {} as Record<string, string>,
   photos_left: 3 as number | null,
   diets: [] as string[],
+  width: 320,
+  font_scale: 1,
 }));
 vi.mock("expo-router", () => ({
   router: { push: vi.fn(), setParams: vi.fn() },
@@ -35,18 +37,26 @@ vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 vi.mock("react-native", async () => {
   const { createElement: h } = await import("react");
-  type ListProps = Record<string, unknown> & { data: CollectionDish[] };
+  type ListProps = Record<string, unknown> & { data: ExploreResult[] };
   return {
     View: "View",
     Text: "Text",
     Pressable: "Pressable",
     TextInput: "TextInput",
     Image: "Image",
+    ScrollView: "ScrollView",
     StyleSheet: { create: (v: unknown) => v, absoluteFill: {} },
-    useWindowDimensions: () => ({ width: 320, height: 568 }),
+    useWindowDimensions: () => ({ width: mocks.width, height: 568, fontScale: mocks.font_scale }),
     FlatList: (p: ListProps) => {
-      const render_item = p["renderItem"] as (x: { item: CollectionDish }) => ReactNode;
-      return h("List", null, ...p.data.map((item) => h("Row", { key: item.id, id: item.id }, render_item({ item }))));
+      const render_item = p["renderItem"] as (x: { item: ExploreResult }) => ReactNode;
+      return h(
+        "List",
+        { columns: p.numColumns },
+        p.ListHeaderComponent as ReactNode,
+        ...(p.data.length
+          ? p.data.map((item) => h("Row", { key: item.dish.id, id: item.dish.id }, render_item({ item })))
+          : [p.ListEmptyComponent as ReactNode]),
+      );
     },
   };
 });
@@ -73,10 +83,26 @@ const search = async (text: string) =>
     (tree.root.findAll((i) => i.type === "TextInput")[0].props.onChangeText as (t: string) => void)(text);
   });
 
+const tap_chip = async (label: string) =>
+  act(async () => {
+    const chip = tree.root.findAll((i) => i.type === "Chip" && i.props.label === label)[0];
+    expect(chip, label).toBeDefined();
+    (chip.props.onPress as () => void)();
+  });
+const tap_action = async (label: string) =>
+  act(async () => {
+    const button = tree.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === label)[0];
+    expect(button, label).toBeDefined();
+    (button.props.onPress as () => void)();
+  });
+const row_ids = () => tree.root.findAll((i) => i.type === "Row").map((r) => r.props.id);
+
 beforeEach(() => {
   mocks.params = {};
   mocks.photos_left = 3;
   mocks.diets = [];
+  mocks.width = 320;
+  mocks.font_scale = 1;
 });
 
 it("shows the label on a qualifying meal's card before it is opened, and not on others", async () => {
@@ -90,11 +116,11 @@ it("shows the label on a qualifying meal's card before it is opened, and not on 
 it("says the label once in the card's spoken label, and the label itself is hidden from screen readers", async () => {
   await render();
   const spoken = card("chana-masala").props.accessibilityLabel as string;
-  expect(spoken).toBe("Open Chana masala recipe, meal, plant-packed");
+  expect(spoken).toBe("Open Chana masala recipe, meal, Total 45 min, plant-packed");
   expect(spoken.match(/plant-packed/gi)).toHaveLength(1);
   const pill = row("chana-masala").findAll((i) => i.props.testID === "card-label")[0];
   expect(pill.props.accessibilityElementsHidden).toBe(true);
-  expect(card("old-fashioned").props.accessibilityLabel).toBe("Open Old Fashioned recipe, cocktail");
+  expect(card("old-fashioned").props.accessibilityLabel).toBe("Open Old Fashioned recipe, cocktail, Total 3 min");
   tree.unmount();
 });
 
@@ -133,5 +159,100 @@ it("keeps search, the Meals/Cocktails chips and the Plant-packed meals filter wo
   const cocktails = tree.root.findAll((i) => i.type === "Chip" && i.props.label === "Cocktails")[0];
   await act(async () => (cocktails.props.onPress as () => void)());
   expect(tree.root.findAll((i) => i.props.testID === "card-label")).toHaveLength(0);
+  tree.unmount();
+});
+
+it("keeps PR 128's rounded search count and shows exact result counts and times", async () => {
+  await render();
+  expect(tree.root.findAll((i) => i.type === "TextInput")[0].props.placeholder).toBe("Search 700+ recipes");
+  expect(tree.root.findAll((i) => i.type === "Text" && i.props.accessibilityLiveRegion === "polite").map(text_of)).toContain("702 recipes");
+  await tap_chip("Meals");
+  expect(row_ids()).toHaveLength(346);
+  expect(text_of(row("chana-masala"))).toContain("Total 45 min");
+  expect(text_of(row("chana-masala"))).not.toContain("Meal ·");
+  tree.unmount();
+});
+
+it("combines meal filters and clears them on an explicit kind change", async () => {
+  await render();
+  await tap_chip("Meals");
+  await tap_chip("30 min or less");
+  await tap_chip("Plant-packed");
+  expect(row_ids().length).toBeGreaterThan(0);
+  expect(row_ids()).not.toContain("chana-masala");
+  expect(row_ids()).not.toContain("old-fashioned");
+  const narrowed = row_ids();
+  await tap_chip("Meals");
+  expect(row_ids()).toEqual(narrowed);
+  await tap_chip("Cocktails");
+  expect(row_ids()).toHaveLength(356);
+  await tap_chip("Gin");
+  expect(row_ids()).toContain("negroni");
+  expect(row_ids()).not.toContain("margarita");
+  tree.unmount();
+});
+
+it("finds ingredients, explains empty results and offers recovery without discarding search", async () => {
+  await render();
+  await tap_chip("Meals");
+  await search("Cointreau");
+  expect(row_ids()).toHaveLength(0);
+  expect(
+    tree.root
+      .findAll((i) => i.type === "Text")
+      .map(text_of)
+      .join(" "),
+  ).toContain("Active filters: Meals");
+  await tap_chip("Search all recipes");
+  expect(row_ids()).toHaveLength(17);
+  expect(text_of(row("margarita"))).toContain("Ingredient match");
+  expect(tree.root.findAll((i) => i.type === "TextInput")[0].props.value).toBe("Cointreau");
+  await tap_action("Clear search");
+  expect(row_ids()).toHaveLength(702);
+  tree.unmount();
+});
+
+it("opens collections directly and resets to the complete catalog with Clear all", async () => {
+  await render();
+  await tap_chip("Classic cocktails");
+  expect(row_ids()).toContain("martini");
+  expect(row_ids()).not.toContain("chana-masala");
+  await tap_action("Sort recipes: A–Z");
+  await tap_chip("Quickest");
+  expect(tree.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === "Sort recipes: Quickest")).toHaveLength(1);
+  await search("gin");
+  await tap_action("Clear search and all filters");
+  expect(row_ids()).toHaveLength(702);
+  expect(tree.root.findAll((i) => i.type === "TextInput")[0].props.value).toBe("");
+  tree.unmount();
+});
+
+it("distinguishes alcohol-free recipes from options and helps recover when no originals exist", async () => {
+  await render();
+  await tap_chip("Cocktails");
+  await tap_chip("Alcohol-free");
+  expect(row_ids()).toHaveLength(0);
+  await tap_chip("Show alcohol-free options");
+  expect(row_ids()).toHaveLength(231);
+  expect(
+    tree.root
+      .findAll((i) => i.type === "Text")
+      .map(text_of)
+      .join(" "),
+  ).toContain("These open the regular drink");
+  tree.unmount();
+});
+
+it("switches to one column for narrow screens and larger accessibility text", async () => {
+  mocks.width = 411;
+  await render();
+  expect(tree.root.findAll((i) => i.type === "List")[0].props.columns).toBe(2);
+  await act(async () => {
+    mocks.font_scale = 1.8;
+    // A state change makes the renderer read the new device setting.
+    (tree.root.findAll((i) => i.type === "TextInput")[0].props.onChangeText as (t: string) => void)("chana");
+  });
+  expect(tree.root.findAll((i) => i.type === "List")[0].props.columns).toBe(1);
+  expect(has_label("chana-masala")).toBe(true);
   tree.unmount();
 });
