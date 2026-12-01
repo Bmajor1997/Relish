@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { create_recently_viewed } from "../src/recipes/recentlyViewed";
-import { ALL_PAIRINGS, dish_minutes, explore_collage, home_shelves, local_day, SHELVES, tonights_pick } from "../src/recipes/shelves";
+import { ALL_PAIRINGS, dish_minutes, home_shelves, local_day, SHELVES, tonights_pick } from "../src/recipes/shelves";
 
 describe("Home shelves", () => {
   it("pairs a real meal with a real drink every day", () => {
@@ -22,10 +22,6 @@ describe("Home shelves", () => {
     expect(SHELVES.weekend.dishes.every((d) => dish_minutes(d) >= 120)).toBe(true);
     expect(SHELVES.classics.dishes.every((d) => d.kind === "cocktail")).toBe(true);
     expect(SHELVES.brunch.dishes.length).toBe(20);
-  });
-
-  it("shows two meals and two drinks in the Explore collage", () => {
-    expect(explore_collage(5).map((d) => d.kind)).toEqual(["meal", "cocktail", "meal", "cocktail"]);
   });
 
   it("changes day at local midnight", () => {

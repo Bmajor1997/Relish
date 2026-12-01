@@ -9,7 +9,7 @@ import {
   tap_diets,
   toggle_diet,
 } from "../src/onboarding/onboarding";
-import { explore_collage, home_shelves, SHELVES } from "../src/recipes/shelves";
+import { home_shelves, SHELVES } from "../src/recipes/shelves";
 
 function memory() {
   const data = new Map<string, string>();
@@ -104,12 +104,5 @@ describe("Home mix", () => {
   it("has a full row of each kind for the extra shelves", () => {
     expect(SHELVES["more-drinks"].dishes.every((d) => d.kind === "cocktail")).toBe(true);
     expect(SHELVES["more-meals"].dishes.every((d) => d.kind === "meal")).toBe(true);
-  });
-
-  it("tilts the Explore collage three to one", () => {
-    const count = (mix: "cocktails" | "meals" | "both", kind: string) => explore_collage(20000, mix).filter((d) => d.kind === kind).length;
-    expect(count("cocktails", "cocktail")).toBe(3);
-    expect(count("meals", "meal")).toBe(3);
-    expect(count("both", "meal")).toBe(2);
   });
 });

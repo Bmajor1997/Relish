@@ -7,7 +7,7 @@ import { useApp } from "../../AppContext";
 import { photos_left_text, useCamera } from "../../camera/CameraProvider";
 import { COLLECTION, type CollectionDish } from "../../recipes/collectionPhotos";
 import { vegetable_forward_dishes } from "../../recipes/cardLabel";
-import { dish_minutes, explore_collage, home_shelves, local_day, type Pairing, tonights_pick } from "../../recipes/shelves";
+import { dish_minutes, home_shelves, local_day, type Pairing, tonights_pick } from "../../recipes/shelves";
 import { type SavedRecipe } from "../../recipes/types";
 import { first_working, generated_as_current, saved_photo_of, type ViewedItem, viewed_items } from "../../recipes/recentItems";
 import { useCardLabel, useOpenWallDish, useOpeningDiet } from "../../recipes/useOpenWallDish";
@@ -55,8 +55,6 @@ export default function HomeScreen() {
   const card_label = useCardLabel();
   const meal_diet = useOpeningDiet()("meal");
   const shelves = useMemo(() => home_shelves(day, 10, mix, vegetable_forward_dishes(meal_diet)), [day, mix, meal_diet]);
-  const collage = useMemo(() => explore_collage(day, mix), [day, mix]);
-  const cell = Math.floor((useWindowDimensions().width - 20 * 2 - 12 * 2 - 8 * 3) / 4);
   const [viewed, set_viewed] = useState<ViewedItem[]>([]);
   const { photosLeft, refresh_allowance } = useCamera();
   const insets = useSafeAreaInsets();
@@ -91,6 +89,17 @@ export default function HomeScreen() {
             <Text style={styles.badgeText}>{allowance}</Text>
           </View>
         )}
+        {/* Search the whole collection, right at the top: it opens Explore with the search box ready. */}
+        <Pressable
+          accessibilityRole="search"
+          accessibilityLabel={`Search ${COLLECTION.length} recipes`}
+          accessibilityHint="Opens Explore with the search box ready"
+          onPress={() => router.navigate({ pathname: "/explore", params: { search: String(Date.now()) } })}
+          style={({ pressed }) => [styles.searchBar, pressed && { opacity: 0.7 }]}
+        >
+          <Ionicons name="search" size={20} color={colors.muted} accessible={false} />
+          <Text style={[type.muted, { fontSize: 16 }]}>Search {COLLECTION.length} recipes</Text>
+        </Pressable>
         <KitchenShortcuts />
       </View>
 
@@ -156,35 +165,6 @@ export default function HomeScreen() {
           </ScrollView>
         </>
       )}
-
-      <SectionHeader title="Explore the collection" />
-      <View style={styles.pad}>
-        <View style={styles.exploreCard}>
-          <View style={styles.collage}>
-            {collage.map((dish) => (
-              <Pressable
-                key={dish.id}
-                accessibilityRole="button"
-                accessibilityLabel={`Open ${dish.name} recipe, ${dish.kind === "meal" ? "meal" : "drink"}`}
-                onPress={() => void open(dish)}
-                style={[styles.collageCell, { width: cell, height: cell }]}
-              >
-                <Image source={dish.source} style={{ width: cell, height: cell }} resizeMode="cover" accessible={false} />
-              </Pressable>
-            ))}
-          </View>
-          <Pressable
-            accessibilityRole="search"
-            accessibilityLabel={`Search ${COLLECTION.length} recipes`}
-            accessibilityHint="Opens Explore with the search box ready"
-            onPress={() => router.navigate({ pathname: "/explore", params: { search: String(Date.now()) } })}
-            style={({ pressed }) => [styles.searchBar, pressed && { opacity: 0.7 }]}
-          >
-            <Ionicons name="search" size={20} color={colors.muted} />
-            <Text style={[type.muted, { fontSize: 16 }]}>Search {COLLECTION.length} recipes</Text>
-          </Pressable>
-        </View>
-      </View>
 
       {recent.length > 0 && (
         <>
@@ -354,10 +334,8 @@ const create_styles = (colors: Palette) =>
     },
     badgeText: { color: colors.accentInk, fontSize: 13, fontWeight: "600" },
     sectionHeader: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", marginTop: 28, marginBottom: 12 },
-    exploreCard: { backgroundColor: colors.surface, borderRadius: 16, padding: 12, gap: 12 },
-    collage: { flexDirection: "row", gap: 8 },
-    collageCell: { borderRadius: 10, overflow: "hidden" },
     searchBar: {
+      marginTop: 14,
       flexDirection: "row",
       alignItems: "center",
       gap: 8,
@@ -366,7 +344,7 @@ const create_styles = (colors: Palette) =>
       borderRadius: 14,
       borderWidth: 1,
       borderColor: colors.border,
-      backgroundColor: colors.background,
+      backgroundColor: colors.surface,
     },
     pickCard: { backgroundColor: colors.surface, borderRadius: 18, overflow: "hidden" },
     pickPhotos: { flexDirection: "row", height: PICK_HEIGHT, gap: 2 },
