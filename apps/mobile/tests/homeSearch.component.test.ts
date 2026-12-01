@@ -68,6 +68,7 @@ vi.mock("../src/onboarding/OnboardingProvider", () => ({ useOnboarding: () => ct
 vi.mock("../src/paywall/usePremium", () => ({ usePremium: () => ({ premium: true }) }));
 const { default: HomeScreen } = await import("../src/app/(tabs)/index");
 const { COLLECTION } = await import("../src/recipes/collectionPhotos");
+const { rounded_count } = await import("../src/recipes/recipeCount");
 
 const text_of = (node: Instance | string): string => (typeof node === "string" ? node : node.children.map((c) => text_of(c)).join(""));
 
@@ -76,7 +77,8 @@ it("puts the search bar at the top, under the title and above the Kitchen shortc
   await act(async () => {
     tree = create(createElement(HomeScreen));
   });
-  const label = `Search ${COLLECTION.length} recipes`;
+  const label = `Search ${rounded_count(COLLECTION.length)} recipes`;
+  expect(label).toBe("Search 700+ recipes");
   const search = tree.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === label);
   expect(search).toHaveLength(1);
   expect(search[0].props.accessibilityRole).toBe("search");

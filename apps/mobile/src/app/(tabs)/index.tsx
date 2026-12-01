@@ -7,6 +7,7 @@ import { useApp } from "../../AppContext";
 import { photos_left_text, useCamera } from "../../camera/CameraProvider";
 import { COLLECTION, type CollectionDish } from "../../recipes/collectionPhotos";
 import { vegetable_forward_dishes } from "../../recipes/cardLabel";
+import { rounded_count } from "../../recipes/recipeCount";
 import { dish_minutes, home_shelves, local_day, type Pairing, tonights_pick } from "../../recipes/shelves";
 import { type SavedRecipe } from "../../recipes/types";
 import { first_working, generated_as_current, saved_photo_of, type ViewedItem, viewed_items } from "../../recipes/recentItems";
@@ -92,13 +93,13 @@ export default function HomeScreen() {
         {/* Search the whole collection, right at the top: it opens Explore with the search box ready. */}
         <Pressable
           accessibilityRole="search"
-          accessibilityLabel={`Search ${COLLECTION.length} recipes`}
+          accessibilityLabel={`Search ${rounded_count(COLLECTION.length)} recipes`}
           accessibilityHint="Opens Explore with the search box ready"
           onPress={() => router.navigate({ pathname: "/explore", params: { search: String(Date.now()) } })}
           style={({ pressed }) => [styles.searchBar, pressed && { opacity: 0.7 }]}
         >
           <Ionicons name="search" size={20} color={colors.muted} accessible={false} />
-          <Text style={[type.muted, { fontSize: 16 }]}>Search {COLLECTION.length} recipes</Text>
+          <Text style={[type.muted, { fontSize: 16 }]}>Search {rounded_count(COLLECTION.length)} recipes</Text>
         </Pressable>
         <KitchenShortcuts />
       </View>

@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { COLLECTION } from "../../recipes/collectionPhotos";
 import { is_shelf_id, SHELVES, type ShelfId } from "../../recipes/shelves";
 import { vegetable_forward_dishes } from "../../recipes/cardLabel";
+import { rounded_count } from "../../recipes/recipeCount";
 import type { Kind } from "../../recipes/types";
 import { useCardLabel, useOpenWallDish, useOpeningDiet } from "../../recipes/useOpenWallDish";
 import { CardLabel } from "../../ui/CardLabel";
@@ -76,7 +77,7 @@ export default function ExploreScreen() {
         <TextInput
           ref={search_box}
           accessibilityLabel="Search meals and cocktails"
-          placeholder={`Search ${COLLECTION.length} recipes`}
+          placeholder={`Search ${rounded_count(COLLECTION.length)} recipes`}
           placeholderTextColor={colors.muted}
           value={query}
           onChangeText={set_query}
