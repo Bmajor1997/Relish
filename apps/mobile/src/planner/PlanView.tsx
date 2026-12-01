@@ -133,7 +133,13 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
     );
   const on_day = entries.filter((e) => e.day === day);
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={{ paddingVertical: 16, paddingBottom: 40 }}>
+    // "handled": the recipe picker below opens inside this view, so without it a tap on a search result while the
+    // keyboard is up only closed the keyboard, and it took a second tap to choose (emulator, 2026-12-01).
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={{ paddingVertical: 16, paddingBottom: 40 }}
+      keyboardShouldPersistTaps="handled"
+    >
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.days} accessibilityLabel="Day">
         {days.map((d) => (
           <Chip
