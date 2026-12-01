@@ -31,6 +31,9 @@ jobs:
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           deny-licenses: AGPL-1.0-only, AGPL-3.0-only, AGPL-3.0-or-later, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, SSPL-1.0
+          # Forge permits either BSD or GPL (node-forge/LICENSE); select BSD-3-Clause for this reviewed patch.
+          # Scope this license-only exception to the exact version; vulnerability checks still apply.
+          allow-dependencies-licenses: pkg:npm/node-forge@1.4.4
 
   # CodeQL searches the code for potential security flaws when GitHub Code Security is available.
   codeql:
