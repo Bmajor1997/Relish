@@ -7,6 +7,7 @@ import { useOpenWallDish } from "../recipes/useOpenWallDish";
 import { fonts, useTheme, useThemedStyles, type Palette } from "./theme";
 import { row_motion, WALL_GAP, WALL_TILE } from "./wallMotion";
 import { CURATED_COUNT, WALL_ROWS, type WallPhoto } from "./wallPhotos";
+import { rounded_count } from "../recipes/recipeCount";
 
 /** Turns on the wall's motion unless the phone's "reduce motion" setting is on. */
 export function useReduceMotion() {
@@ -144,7 +145,7 @@ export function PhotoWall() {
         <TipBubble text="Tap any photo to see its recipe." arrow="up" on_dismiss={() => tips.mark_seen("photo-wall")} style={styles.tip} />
       )}
       <View style={styles.caption}>
-        <Text style={styles.captionTitle}>{CURATED_COUNT} meals and drinks, and counting</Text>
+        <Text style={styles.captionTitle}>{rounded_count(CURATED_COUNT)} meals and drinks, and counting</Text>
         <Text style={type.muted}>Tap one for the recipe, or snap your own</Text>
       </View>
     </View>

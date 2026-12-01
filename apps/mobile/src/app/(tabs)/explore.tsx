@@ -1,59 +1,251 @@
-// Explore: every dish and drink with a hand-picked photo. The collection and its recipes ship inside the app,
-// so this works offline and opens recipes instantly. Home's rows open it on one shelf ("See all").
+// Explore keeps search and kind tabs visible; refinement controls scroll with the catalog on small screens.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useLocalSearchParams } from "expo-router";
-import { type ComponentRef, useEffect, useRef, useState } from "react";
-import { FlatList, Image, Pressable, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { type ComponentRef, useEffect, useMemo, useRef, useState } from "react";
+import { FlatList, Image, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { COLLECTION } from "../../recipes/collectionPhotos";
 import { is_shelf_id, SHELVES, type ShelfId } from "../../recipes/shelves";
-import { vegetable_forward_dishes } from "../../recipes/cardLabel";
-import type { Kind } from "../../recipes/types";
-import { useCardLabel, useOpenWallDish, useOpeningDiet } from "../../recipes/useOpenWallDish";
+import {
+  DEFAULT_EXPLORE_FILTERS,
+  explore_entries,
+  explore_results,
+  filters_for_collection,
+  filters_for_kind,
+  SPIRITS,
+  type ExploreFilters,
+  type ExploreResult,
+} from "../../recipes/exploreCatalog";
+import { rounded_count } from "../../recipes/recipeCount";
+import { format_minutes } from "../../recipes/format";
+import { useOpenWallDish, useOpeningDiet } from "../../recipes/useOpenWallDish";
 import { CardLabel } from "../../ui/CardLabel";
 import { Chip, useTheme } from "../../ui/theme";
 
-const by_name = <T extends { name: string }>(list: T[]) => [...list].sort((a, b) => a.name.localeCompare(b.name));
-const SORTED = by_name(COLLECTION);
+const COLLECTIONS: ShelfId[] = ["quick", "brunch", "vegetable-forward", "classics"];
+const ALCOHOL = [
+  ["alcoholic", "Alcoholic"],
+  ["alcohol-free", "Alcohol-free"],
+  ["adaptable", "Alcohol-free option"],
+] as const;
+const time_text = (minutes: number | null) =>
+  minutes === null ? "Time unavailable" : minutes === 0 ? "Under 1 min" : `Total ${format_minutes(minutes)}`;
 
 export default function ExploreScreen() {
   const { colors, type } = useTheme();
   const insets = useSafeAreaInsets();
-  // Photos get an exact size: Android otherwise sizes them from the picture itself and crops them tall.
-  const tile = Math.floor((useWindowDimensions().width - 20 * 2 - 12) / 2);
+  const { width, fontScale } = useWindowDimensions();
+  const columns = width < 360 || fontScale > 1.3 ? 1 : 2;
+  const tile = Math.floor((width - 40 - (columns === 2 ? 12 : 0)) / columns);
   const open = useOpenWallDish();
-  // Each card's label is for the recipe it opens (a Premium vegetarian or vegan opens that version).
-  const card_label = useCardLabel();
   const meal_diet = useOpeningDiet()("meal");
+  const entries = useMemo(() => explore_entries(meal_diet), [meal_diet]);
   const params = useLocalSearchParams<{ shelf?: string; search?: string }>();
   const [query, set_query] = useState("");
-  const [filter, set_filter] = useState<"all" | Kind>("all");
-  const [shelf, set_shelf] = useState<ShelfId | null>(null);
+  const [filters, set_filters] = useState<ExploreFilters>(DEFAULT_EXPLORE_FILTERS);
+  const [sort_open, set_sort_open] = useState(false);
   const [opened_with, set_opened_with] = useState<string | undefined>(undefined);
   const search_box = useRef<ComponentRef<typeof TextInput>>(null);
-
-  // Opening Explore from a Home row ("See all") shows just that shelf.
+  const list = useRef<FlatList<ExploreResult>>(null);
   const asked = `${params.shelf ?? ""}|${params.search ?? ""}`;
   if (asked !== opened_with) {
     set_opened_with(asked);
     if (is_shelf_id(params.shelf)) {
-      set_shelf(params.shelf);
-      set_filter("all");
+      set_filters(filters_for_collection(filters, params.shelf));
+      set_query("");
+    } else if (params.search) {
+      set_filters({ ...DEFAULT_EXPLORE_FILTERS, sort: filters.sort });
       set_query("");
     }
   }
-  // Opening it from the search bar on Home puts the cursor straight in the search box.
   useEffect(() => {
     if (params.search) search_box.current?.focus();
   }, [params.search]);
+  useEffect(() => {
+    list.current?.scrollToOffset({ offset: 0, animated: false });
+  }, [filters, query, meal_diet]);
 
-  const source = shelf ? by_name(shelf === "vegetable-forward" ? vegetable_forward_dishes(meal_diet) : SHELVES[shelf].dishes) : SORTED;
-  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const visible = source.filter(
-    (dish) =>
-      (filter === "all" || dish.kind === filter) &&
-      words.every((word) => [dish.name, ...dish.aliases].join(" ").toLowerCase().includes(word)),
+  const visible = useMemo(() => explore_results(entries, filters, query), [entries, filters, query]);
+  const patch = (next: Partial<ExploreFilters>) => set_filters((old) => ({ ...old, ...next }));
+  const forget_route_filter = () => router.setParams({ shelf: undefined, search: undefined });
+  const choose_kind = (kind: ExploreFilters["kind"]) => {
+    if (kind === filters.kind && kind !== "all") return;
+    set_filters(filters_for_kind(filters, kind));
+    forget_route_filter();
+  };
+  const clear_filters = (all_recipes = false) => {
+    set_filters({ ...DEFAULT_EXPLORE_FILTERS, kind: all_recipes ? "all" : filters.kind, sort: filters.sort });
+    forget_route_filter();
+  };
+  const active_names = [
+    filters.kind === "meal" ? "Meals" : filters.kind === "cocktail" ? "Cocktails" : null,
+    filters.collection ? SHELVES[filters.collection].title : null,
+    filters.quick ? "30 min or less" : null,
+    filters.plant ? "Plant-packed" : null,
+    filters.diet,
+    filters.spirit,
+    ALCOHOL.find(([value]) => value === filters.alcohol)?.[1],
+  ].filter(Boolean);
+  const refined = !!(filters.collection || filters.quick || filters.plant || filters.diet || filters.spirit || filters.alcohol);
+  const count_noun = filters.kind === "meal" ? "meal" : filters.kind === "cocktail" ? "cocktail" : "recipe";
+  const results_text = `${visible.length} ${count_noun}${visible.length === 1 ? "" : "s"}`;
+  const sort_label = filters.sort === "name" ? "A–Z" : "Quickest";
+
+  const header = (
+    <View style={{ gap: 4 }}>
+      {filters.kind === "meal" && (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" accessibilityLabel="Meal filters">
+          <Chip
+            label={filters.quick ? "30 min or less ×" : "30 min or less"}
+            selected={filters.quick}
+            onPress={() => patch({ quick: !filters.quick })}
+          />
+          <Chip
+            label={filters.plant ? "Plant-packed ×" : "Plant-packed"}
+            selected={filters.plant}
+            onPress={() => patch({ plant: !filters.plant })}
+          />
+          {(["vegetarian", "vegan"] as const).map((diet) => (
+            <Chip
+              key={diet}
+              label={`${diet[0].toUpperCase()}${diet.slice(1)}${filters.diet === diet ? " ×" : ""}`}
+              selected={filters.diet === diet}
+              onPress={() => patch({ diet: filters.diet === diet ? null : diet })}
+            />
+          ))}
+        </ScrollView>
+      )}
+      {filters.kind === "cocktail" && (
+        <>
+          <Text style={type.label}>LISTED SPIRIT</Text>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            accessibilityLabel="Spirit filters"
+          >
+            {SPIRITS.map((spirit) => (
+              <Chip
+                key={spirit}
+                label={`${spirit}${filters.spirit === spirit ? " ×" : ""}`}
+                selected={filters.spirit === spirit}
+                onPress={() => patch({ spirit: filters.spirit === spirit ? null : spirit })}
+              />
+            ))}
+          </ScrollView>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            accessibilityLabel="Alcohol filters"
+          >
+            {ALCOHOL.map(([value, label]) => (
+              <Chip
+                key={value}
+                label={`${label}${filters.alcohol === value ? " ×" : ""}`}
+                selected={filters.alcohol === value}
+                onPress={() => patch({ alcohol: filters.alcohol === value ? null : value })}
+              />
+            ))}
+          </ScrollView>
+          {filters.alcohol === "adaptable" && (
+            <Text style={type.muted}>These open the regular drink. Choose its non-alcoholic version inside the recipe.</Text>
+          )}
+        </>
+      )}
+      <Text style={type.label}>COLLECTIONS</Text>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        accessibilityLabel="Recipe collections"
+      >
+        {COLLECTIONS.map((id) => (
+          <Chip
+            key={id}
+            label={`${SHELVES[id].title}${filters.collection === id ? " ×" : ""}`}
+            selected={filters.collection === id}
+            onPress={() => {
+              set_filters(filters.collection === id ? { ...filters, collection: null } : filters_for_collection(filters, id));
+              forget_route_filter();
+            }}
+          />
+        ))}
+      </ScrollView>
+      {!!filters.collection && !COLLECTIONS.includes(filters.collection) && (
+        <Chip
+          label={`${SHELVES[filters.collection].title} ×`}
+          selected
+          onPress={() => {
+            patch({ collection: null });
+            forget_route_filter();
+          }}
+        />
+      )}
+      {!!active_names.length && (
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <Text style={[type.muted, { flex: 1 }]}>{`Showing: ${active_names.join(" · ")}`}</Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Clear search and all filters"
+            style={{ minHeight: 48, justifyContent: "center" }}
+            onPress={() => {
+              set_query("");
+              clear_filters(true);
+            }}
+          >
+            <Text style={{ color: colors.accentInk, fontWeight: "600" }}>Clear all</Text>
+          </Pressable>
+        </View>
+      )}
+      {!!filters.collection && !!SHELVES[filters.collection].note && <Text style={type.muted}>{SHELVES[filters.collection].note}</Text>}
+      {!!filters.diet && (
+        <Text style={type.muted}>
+          Matches the ingredients in the version that opens. Check packaged labels and allergens before cooking.
+        </Text>
+      )}
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+        <Text style={[type.body, { flex: 1 }]} accessibilityLiveRegion="polite">
+          {results_text}
+        </Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Sort recipes: ${sort_label}`}
+          accessibilityState={{ expanded: sort_open }}
+          onPress={() => set_sort_open(!sort_open)}
+          style={{ minHeight: 48, justifyContent: "center" }}
+        >
+          <Text style={{ color: colors.accentInk, fontWeight: "600" }}>{`Sort: ${sort_label}`}</Text>
+        </Pressable>
+      </View>
+      {sort_open && (
+        <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+          <Chip
+            label="A–Z"
+            selected={filters.sort === "name"}
+            onPress={() => {
+              patch({ sort: "name" });
+              set_sort_open(false);
+            }}
+          />
+          <Chip
+            label="Quickest"
+            selected={filters.sort === "quickest"}
+            onPress={() => {
+              patch({ sort: "quickest" });
+              set_sort_open(false);
+            }}
+          />
+        </View>
+      )}
+      {!!query.trim() && (
+        <Text style={[type.muted, { marginBottom: 8 }]}>
+          Name matches first, then ingredients. Sorting applies within each match group.
+        </Text>
+      )}
+    </View>
   );
+
   return (
     <View style={{ flex: 1, backgroundColor: colors.background, paddingHorizontal: 20, paddingTop: insets.top + 16 }}>
       <Text style={type.display} accessibilityRole="header">
@@ -75,8 +267,8 @@ export default function ExploreScreen() {
         <Ionicons name="search" size={20} color={colors.muted} />
         <TextInput
           ref={search_box}
-          accessibilityLabel="Search meals and cocktails"
-          placeholder={`Search ${COLLECTION.length} recipes`}
+          accessibilityLabel="Search meals, cocktails and ingredients"
+          placeholder={`Search ${rounded_count(COLLECTION.length)} recipes`}
           placeholderTextColor={colors.muted}
           value={query}
           onChangeText={set_query}
@@ -84,18 +276,18 @@ export default function ExploreScreen() {
           autoCorrect={false}
           style={{ flex: 1, minHeight: 48, fontSize: 16, color: colors.text }}
         />
-      </View>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", marginVertical: 8 }}>
-        {shelf && (
-          <Chip
-            label={`${SHELVES[shelf].title}  ✕`}
-            selected
-            onPress={() => {
-              set_shelf(null);
-              router.setParams({ shelf: undefined });
-            }}
-          />
+        {!!query && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Clear search"
+            onPress={() => set_query("")}
+            style={{ minWidth: 44, minHeight: 48, justifyContent: "center", alignItems: "center" }}
+          >
+            <Ionicons name="close" size={20} color={colors.text} />
+          </Pressable>
         )}
+      </View>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 8 }}>
         {(
           [
             ["all", "All"],
@@ -103,38 +295,62 @@ export default function ExploreScreen() {
             ["cocktail", "Cocktails"],
           ] as const
         ).map(([value, label]) => (
-          <Chip key={value} label={label} selected={filter === value} onPress={() => set_filter(value)} />
+          <Chip key={value} label={label} selected={filters.kind === value} onPress={() => choose_kind(value)} />
         ))}
       </View>
-      {shelf && !!SHELVES[shelf].note && <Text style={[type.muted, { marginBottom: 8 }]}>{SHELVES[shelf].note}</Text>}
       <FlatList
+        ref={list}
+        key={columns}
         data={visible}
-        keyExtractor={(item) => item.id}
-        numColumns={2}
-        columnWrapperStyle={{ gap: 12 }}
+        keyExtractor={(item) => item.dish.id}
+        numColumns={columns}
+        columnWrapperStyle={columns === 2 ? { gap: 12 } : undefined}
+        ListHeaderComponent={header}
         contentContainerStyle={{ gap: 12, paddingBottom: 24 }}
         initialNumToRender={8}
         windowSize={7}
         keyboardShouldPersistTaps="handled"
-        ListEmptyComponent={<Text style={type.muted}>No matches. Try another search.</Text>}
+        ListEmptyComponent={
+          <View style={{ paddingVertical: 20, gap: 8 }}>
+            <Text style={type.body} accessibilityRole="header">
+              No recipes match
+            </Text>
+            {filters.alcohol === "alcohol-free" && (
+              <>
+                <Text style={type.muted}>Looking for an adaptation? Some alcoholic recipes include a separate non-alcoholic option.</Text>
+                <Chip label="Show alcohol-free options" onPress={() => patch({ alcohol: "adaptable" })} />
+              </>
+            )}
+            <Text
+              style={type.muted}
+            >{`${query.trim() ? `Search: “${query.trim()}”. ` : ""}${active_names.length ? `Active filters: ${active_names.join(" · ")}.` : "Try a recipe name or an ingredient."}`}</Text>
+            {refined && <Chip label="Clear filters" onPress={() => clear_filters()} />}
+            {(refined || filters.kind !== "all") && <Chip label="Search all recipes" onPress={() => clear_filters(true)} />}
+            {!!query && <Chip label="Clear search" onPress={() => set_query("")} />}
+          </View>
+        }
         renderItem={({ item }) => {
-          const label = card_label(item);
+          const { dish, label, minutes, version, ingredient_match } = item;
           return (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={`Open ${item.name} recipe, ${item.kind === "meal" ? "meal" : "cocktail"}${label ? `, ${label.toLowerCase()}` : ""}`}
-              onPress={() => void open(item)}
+              accessibilityLabel={`Open ${dish.name} recipe, ${dish.kind === "meal" ? "meal" : "cocktail"}, ${time_text(minutes)}${label ? `, ${label.toLowerCase()}` : ""}${version ? `, ${version} version` : ""}`}
+              onPress={() => void open(dish)}
               style={({ pressed }) => [
                 { width: tile, backgroundColor: colors.surface, borderRadius: 16, overflow: "hidden" },
                 pressed && { opacity: 0.8 },
               ]}
             >
-              <Image source={item.source} style={{ width: tile, height: tile }} resizeMode="cover" accessible={false} />
-              <View style={{ padding: 12 }}>
-                <Text style={type.body}>{item.name}</Text>
-                <Text style={type.muted}>{item.kind === "meal" ? "Meal" : "Cocktail"}</Text>
+              <Image source={dish.source} style={{ width: tile, height: tile }} resizeMode="cover" accessible={false} />
+              <View style={{ padding: 12, gap: 4 }}>
+                <Text style={type.body}>{dish.name}</Text>
+                <Text
+                  style={type.muted}
+                >{`${filters.kind === "all" ? `${dish.kind === "meal" ? "Meal" : "Cocktail"} · ` : ""}${time_text(minutes)}`}</Text>
+                {!!version && <Text style={type.muted}>{`${version[0].toUpperCase()}${version.slice(1)} version`}</Text>}
+                {ingredient_match && <Text style={type.muted}>Ingredient match</Text>}
                 {!!label && (
-                  <View style={{ marginTop: 6 }}>
+                  <View style={{ marginTop: 2 }}>
                     <CardLabel label={label} />
                   </View>
                 )}
