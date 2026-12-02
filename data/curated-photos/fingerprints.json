@@ -2975,6 +2975,22 @@
   "phash": "f159070507d2dfc9",
   "sha256": "42b6a4f98a7e737bfcc746c0f05858a022fb74ba6dbce2954da26ab21c0099c6"
  },
+ "coconut-coquito.jpg": {
+  "crops": [
+   "2ef569c0b41e3ac3",
+   "875fa5785e8e0a23",
+   "ca6dc928a4f65457",
+   "910abf69c17c3ac3",
+   "dd60d8b43e1aaac3",
+   "a66c614856feba83",
+   "8a577c50bec7a033",
+   "9cb169224c96d6d7",
+   "ee4950ff0154fa83",
+   "a6ac5eb7ef890103"
+  ],
+  "phash": "872d49e9ac1e54d3",
+  "sha256": "b8d3b3d7ea2bcb134f0d8c2800172b1fa04f26d426b97cf69719b34e76e16456"
+ },
  "coconut-curry-tofu-rice-noodles.jpg": {
   "crops": [
    "22f08b04f793aee5",
@@ -3694,6 +3710,22 @@
   ],
   "phash": "e3c33206c7c5cf13",
   "sha256": "23a828fa036a3e66703702447e5275a11ca310f530ba151a2513a8839bf33c54"
+ },
+ "dominican-inspired-chicken-sancocho.jpg": {
+  "crops": [
+   "93124ccc0fe1e2fd",
+   "4beab42487313f0f",
+   "73769918ff014aa9",
+   "6db312c01e4de0fd",
+   "0c6cbd1627e0f31d",
+   "d9036ccc3fa1c07d",
+   "857b569443991f0f",
+   "e1563879289f5e29",
+   "db24f4324c5ea45d",
+   "dd931326e1c07c5d"
+  ],
+  "phash": "13b65d840f407fad",
+  "sha256": "c519f6113502f8bea95c256e7e62660ab0f300169b86694aefafe09f9a0d76c7"
  },
  "dons-special-daiquiri.jpg": {
   "crops": [
@@ -4622,6 +4654,22 @@
   ],
   "phash": "80fd6ceebc0013eb",
   "sha256": "55b6aa276c824476bb8d220f18ff36bb7998976ab630ac8f495202334b7c84a4"
+ },
+ "gin-pahit.jpg": {
+  "crops": [
+   "a2ea2fd0c27d6a61",
+   "723887fc78058eb9",
+   "4456fbb022b9d6c3",
+   "5dd4822f908d7e63",
+   "592f55d22d5e2661",
+   "e22a2d5842fdeaa3",
+   "d86847fc3c838e59",
+   "7a161bab2629949f",
+   "607b5196bd01bda3",
+   "c012e0abfdfaa643"
+  ],
+  "phash": "f4520dd2a9994e73",
+  "sha256": "cc30c0bacc42e6df48a3d0d5949c1cfe5147e43a0890fd0e24f3919b871ad45f"
  },
  "gin-rickey.jpg": {
   "crops": [
@@ -7422,6 +7470,22 @@
   ],
   "phash": "b11cfa3e0e942b69",
   "sha256": "3928a523292e84a169a2cc1537b51ccf2fe167f60cb3201471b523acb5577367"
+ },
+ "mujadara-lentils-rice.jpg": {
+  "crops": [
+   "40079a4f4ba71f3d",
+   "f09348030303ffff",
+   "05af12179b0fbb0d",
+   "b925259143a3977d",
+   "9b982e0bab913c3d",
+   "0b06d9882f5535fd",
+   "10338505039f3fff",
+   "363462d5ba4b09f9",
+   "0bd9a155114f573d",
+   "2b26277bd01338f5"
+  ],
+  "phash": "65a9f5010303affd",
+  "sha256": "0ff3819f16daec9126820898d13d5b1baf4ad2e6b31eec02934dcfeb53cac665"
  },
  "mulled-wine.jpg": {
   "crops": [
@@ -10271,6 +10335,22 @@
   "phash": "ebc99814244d4fdb",
   "sha256": "7977003deba2348c31b2d93bc366388338b8cb8de7b21f2aaeddf10780f2b6df"
  },
+ "stone-fence-cocktail.jpg": {
+  "crops": [
+   "2e459de90f8dd053",
+   "a5c3463dc3e57829",
+   "4a953d43ff1d0193",
+   "d0a854f53b0fc1d3",
+   "519daa2b0fe5d053",
+   "85af50a1bfcdc04b",
+   "1af3251f41f39c19",
+   "2952651296f96737",
+   "a5d8a0fc503f4d4b",
+   "e12de75e0cc1526b"
+  ],
+  "phash": "6a84ad7d07edd051",
+  "sha256": "d41d0bbd3b3a2cfcba0db12ef7ff67a687b25ae0c3c542a6e822cf04b8fa6b1a"
+ },
  "strawberry-balsamic-bourbon-smash.jpg": {
   "crops": [
    "8bb70748be6f400f",
@@ -10367,6 +10447,22 @@
   "phash": "adba67426c4e3893",
   "sha256": "f6993a49283287925c8383495cb06ddb4bd97d0c43c4e7b05fe27efa2154da4d"
  },
+ "sukiyaki-beef-tofu-hot-pot.jpg": {
+  "crops": [
+   "fed2392854aaa3c3",
+   "0e7a9df4cc82d323",
+   "ba32d158b46a4f17",
+   "054fd77b445c82c7",
+   "812c2c54ffa2a7c7",
+   "3943b1a4dcf28747",
+   "4d79ecf0f4c03391",
+   "132a15986d4adb77",
+   "29278f52a8dcb687",
+   "b96b5372a3a2854b"
+  ],
+  "phash": "871753fc147603c7",
+  "sha256": "bd75e3af8e5353324677569d7d06a48a742b05d7707f8a70109f1e6a23121593"
+ },
  "sweet-and-sour-pork.jpg": {
   "crops": [
    "2257a8c52fd15ba5",
@@ -10398,6 +10494,22 @@
   ],
   "phash": "c03683564baa9dd7",
   "sha256": "e373130dc7b4bd5a9ab0d18745525ac7a6f246da567b10276463c547c0251f93"
+ },
+ "sweet-potato-chickpea-peanut-stew.jpg": {
+  "crops": [
+   "1fb0b45a79e9c185",
+   "871856ea88bd7175",
+   "bae2acb6d1c9015d",
+   "e30fa6861e3ce985",
+   "f0d45b78a9a9c585",
+   "f259823be9ad81c5",
+   "af44ba678494b9b1",
+   "866b9da09359c1dd",
+   "5b858f54167aa595",
+   "935d798485929757"
+  ],
+  "phash": "0b26af960b2aa9ed",
+  "sha256": "d0afc980c17fc9629f0f56e59395bc66a5a9c453015437e1845465fa0fdede85"
  },
  "sweet-potato-kale-black-bean-chili.jpg": {
   "crops": [

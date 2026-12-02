@@ -5229,6 +5229,55 @@
       "names": [
         "Whisky Mac"
       ]
+    },
+    {
+      "file": "mujadara-lentils-rice.jpg",
+      "kind": "meal",
+      "names": [
+        "Mujadara (Lentils and Rice with Onions)"
+      ]
+    },
+    {
+      "file": "dominican-inspired-chicken-sancocho.jpg",
+      "kind": "meal",
+      "names": [
+        "Chicken Sancocho with Yuca and Corn"
+      ]
+    },
+    {
+      "file": "sukiyaki-beef-tofu-hot-pot.jpg",
+      "kind": "meal",
+      "names": [
+        "Sukiyaki-Style Beef and Tofu Hot Pot"
+      ]
+    },
+    {
+      "file": "sweet-potato-chickpea-peanut-stew.jpg",
+      "kind": "meal",
+      "names": [
+        "Sweet Potato Chickpea Peanut Stew"
+      ]
+    },
+    {
+      "file": "stone-fence-cocktail.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Stone Fence"
+      ]
+    },
+    {
+      "file": "gin-pahit.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Gin Pahit"
+      ]
+    },
+    {
+      "file": "coconut-coquito.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Coconut Coquito"
+      ]
     }
   ]
 }
