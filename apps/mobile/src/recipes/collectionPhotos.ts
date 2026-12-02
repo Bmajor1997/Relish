@@ -3816,4 +3816,32 @@ export const COLLECTION: CollectionDish[] = [
     aliases: [],
     source: require("../../assets/collection/widows-kiss-cocktail.jpg"),
   },
+  {
+    id: "panzanella-tomato-bread-salad",
+    name: "Panzanella (Tomato and Bread Salad)",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/panzanella-tomato-bread-salad.jpg"),
+  },
+  {
+    id: "akara-black-eyed-pea-fritters",
+    name: "Akara-Inspired Black-Eyed Pea Fritters",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/akara-black-eyed-pea-fritters.jpg"),
+  },
+  {
+    id: "camerons-kick-cocktail",
+    name: "Cameron's Kick",
+    kind: "cocktail",
+    aliases: [],
+    source: require("../../assets/collection/camerons-kick-cocktail.jpg"),
+  },
+  {
+    id: "port-light-cocktail",
+    name: "Port Light",
+    kind: "cocktail",
+    aliases: [],
+    source: require("../../assets/collection/port-light-cocktail.jpg"),
+  },
 ];

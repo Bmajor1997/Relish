@@ -656,6 +656,86 @@
    }
   }
  },
+ "akara-black-eyed-pea-fritters": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Akara-Inspired Black-Eyed Pea Fritters",
+   "description": "Golden black-eyed pea fritters served with a fresh tomato and onion relish.",
+   "servings": 4,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "cans",
+     "item": "black-eyed peas (15 oz each), drained and rinsed well"
+    },
+    {
+     "amount": "1/2",
+     "unit": "",
+     "item": "onion, finely chopped"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "red bell pepper, finely chopped"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "water, if needed"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "salt"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "black pepper"
+    },
+    {
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "neutral oil, plus more as needed"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "tomatoes, finely diced"
+    },
+    {
+     "amount": "1/4",
+     "unit": "",
+     "item": "red onion, finely diced"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "fresh lime juice"
+    }
+   ],
+   "steps": [
+    "Drain the black-eyed peas thoroughly and pat dry. Pulse them with the chopped onion, bell pepper, salt and black pepper into a thick, coarse paste, adding water only if needed to blend.",
+    "Mix the tomatoes, red onion and lime juice in a small bowl and set aside.",
+    "Heat 1 tablespoon oil in a large skillet over medium heat. Spoon in four small mounds of the pea mixture and flatten slightly. Cook for 3 to 4 minutes per side until golden, firm and hot throughout.",
+    "Repeat with the remaining mixture, adding oil as needed. Serve the fritters hot with the tomato relish."
+   ],
+   "allergens": [],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "This convenient version uses canned peas and pan-frying; traditional akara commonly starts with soaked, peeled dried beans. If the mixture is too wet, drain it well before cooking."
+   ],
+   "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming.",
+   "variations": []
+  },
+  "variants": {
+   "vegetarian": "same",
+   "vegan": "same"
+  }
+ },
  "alabama-slammer": {
   "kind": "cocktail",
   "recipe": {
@@ -8866,6 +8946,67 @@
     "make_ahead": "The potato base keeps 3 days in the fridge or 3 months frozen. Add freshly cut greens and the white beans when reheating.",
     "variations": []
    }
+  }
+ },
+ "camerons-kick-cocktail": {
+  "kind": "cocktail",
+  "recipe": {
+   "title": "Cameron's Kick",
+   "description": "A citrusy Scotch and Irish whiskey sour softened with almond orgeat.",
+   "servings": 1,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "oz",
+     "item": "Scotch whisky"
+    },
+    {
+     "amount": "1",
+     "unit": "oz",
+     "item": "Irish whiskey"
+    },
+    {
+     "amount": "3/4",
+     "unit": "oz",
+     "item": "fresh lemon juice"
+    },
+    {
+     "amount": "1/2",
+     "unit": "oz",
+     "item": "almond orgeat syrup"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "ice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "lemon twist"
+    }
+   ],
+   "steps": [
+    "Shake the Scotch, Irish whiskey, lemon juice and almond orgeat with ice until chilled.",
+    "Fine-strain into a chilled coupe and garnish with the lemon twist."
+   ],
+   "allergens": [
+    "tree nuts"
+   ],
+   "cocktail": {
+    "glass": "coupe",
+    "garnish": "lemon twist",
+    "alcoholic": true,
+    "non_alcoholic_version": "Shake 2 oz chilled unsweetened black tea, lemon juice and almond orgeat with ice; strain and garnish."
+   },
+   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+   "tips": [
+    "Orgeat typically contains almonds; check the label for allergens."
+   ],
+   "make_ahead": "",
+   "variations": []
   }
  },
  "canchanchara": {
@@ -41890,6 +42031,83 @@
    "variations": []
   }
  },
+ "panzanella-tomato-bread-salad": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Panzanella (Tomato and Bread Salad)",
+   "description": "A Tuscan-style salad of tomatoes, toasted bread, cucumber, red onion and basil.",
+   "servings": 4,
+   "prep_minutes": 20,
+   "cook_minutes": 10,
+   "ingredients": [
+    {
+     "amount": "8",
+     "unit": "oz",
+     "item": "day-old crusty wheat bread, cut into 1-inch cubes"
+    },
+    {
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "olive oil, divided"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "lb",
+     "item": "ripe tomatoes, cut into chunks"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "cucumber, diced"
+    },
+    {
+     "amount": "1/2",
+     "unit": "",
+     "item": "red onion, thinly sliced"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "red wine vinegar"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "salt, plus more to taste"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "black pepper"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "fresh basil leaves, torn"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 375°F. Toss the bread with 1 tablespoon olive oil and spread on a baking sheet. Toast for 8 to 10 minutes until lightly crisp, then cool.",
+    "Combine the tomatoes, cucumber and red onion in a large bowl. Whisk the remaining 2 tablespoons oil with the vinegar, salt and pepper.",
+    "Add the bread and dressing to the vegetables and toss. Let stand for 15 minutes so the bread absorbs the juices.",
+    "Fold in the basil, taste for seasoning and serve."
+   ],
+   "allergens": [
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Day-old bread absorbs dressing well without falling apart. Check the bread label for allergens and animal ingredients."
+   ],
+   "make_ahead": "Refrigerate leftovers promptly for up to 2 days; the bread will soften.",
+   "variations": []
+  },
+  "variants": {
+   "vegetarian": "same",
+   "vegan": "same"
+  }
+ },
  "paper-plane": {
   "kind": "cocktail",
   "recipe": {
@@ -45726,6 +45944,70 @@
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
+   "make_ahead": "",
+   "variations": []
+  }
+ },
+ "port-light-cocktail": {
+  "kind": "cocktail",
+  "recipe": {
+   "title": "Port Light",
+   "description": "A bourbon, passionfruit and lemon cocktail with a dash of grenadine, served over crushed ice.",
+   "servings": 1,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "ingredients": [
+    {
+     "amount": "1 1/2",
+     "unit": "oz",
+     "item": "bourbon whiskey"
+    },
+    {
+     "amount": "1",
+     "unit": "oz",
+     "item": "fresh lemon juice"
+    },
+    {
+     "amount": "1/2",
+     "unit": "oz",
+     "item": "passionfruit syrup"
+    },
+    {
+     "amount": "1/4",
+     "unit": "oz",
+     "item": "grenadine"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "fresh passionfruit pulp"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "crushed ice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "lemon wheel"
+    }
+   ],
+   "steps": [
+    "Shake the bourbon, lemon juice and passionfruit syrup with ice until chilled.",
+    "Strain into a rocks glass filled with crushed ice, add the passionfruit pulp and drizzle in the grenadine. Garnish with the lemon wheel."
+   ],
+   "allergens": [],
+   "cocktail": {
+    "glass": "rocks glass",
+    "garnish": "lemon wheel",
+    "alcoholic": true,
+    "non_alcoholic_version": "Shake 1 1/2 oz chilled unsweetened black tea with lemon, passionfruit syrup and grenadine; serve over crushed ice."
+   },
+   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+   "tips": [
+    "Sweetness varies by syrup; adjust the passionfruit syrup to taste and check the label for allergens."
+   ],
    "make_ahead": "",
    "variations": []
   }
