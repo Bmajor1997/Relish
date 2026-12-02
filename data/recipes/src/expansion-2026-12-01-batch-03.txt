@@ -189,7 +189,7 @@ T Taste the grapefruit and adjust the syrup slightly to balance tartness.
 # Fill a highball glass with ice. Add the advocaat and lime juice and stir gently.
 # Top slowly with chilled sparkling lemonade and stir once. Garnish with the cherry.
 G highball glass | cocktail cherry | y | Stir a non-alcoholic egg-free custard-style drink with lime and sparkling lemonade over ice; check its label for allergens.
-T Commercial advocaat contains eggs and may contain dairy; check the bottle label for allergens and use a commercially prepared product.
+T Use commercially prepared advocaat made with pasteurized eggs, and check the bottle label for milk and other allergens.
 @@ vegetarian = same
 @@ vegan | Vegan Snowball-Style Cocktail | 5 | 0 | - | A creamy dairy-free custard-style drink with lime and sparkling lemonade.
 - 2 | oz | vegan non-alcoholic custard-style drink
