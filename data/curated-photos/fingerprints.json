@@ -2143,6 +2143,22 @@
   "phash": "9df845c107b6b1b1",
   "sha256": "801ae2a7fd9fac17a5992aa166eb375c6620c225b6d0d09e15eefe06b77ac516"
  },
+ "chermoula-cauliflower-chickpea-quinoa.jpg": {
+  "crops": [
+   "ecea41eb0aa9a535",
+   "2c0cb83fc0fd9517",
+   "1858890b7aeb6de5",
+   "03079e4deb0bad35",
+   "4351a3be10b53577",
+   "340923e39e11f577",
+   "423d79b9a37c88c3",
+   "0811a5fbc6a9cd6d",
+   "0503f71c698b35f5",
+   "f7045d3041e1e577"
+  ],
+  "phash": "0f14e94bcafb2925",
+  "sha256": "1359717f8084c3a1d5014799805306fd23cc47c71d45bbf12f9c73c12b9475e9"
+ },
  "cherry-cacao-rye-old-fashioned.jpg": {
   "crops": [
    "81e54fb204cfb627",
@@ -7215,6 +7231,22 @@
   "phash": "0b383bb6c1622f9b",
   "sha256": "c590ac7cfec9d20791ddbf9de6952eb82c335f4a9634ec77ecd9ad45d3f13eba"
  },
+ "morning-glory-fizz.jpg": {
+  "crops": [
+   "c0ff63a1a50a72e3",
+   "f82f195015e3ba33",
+   "125f57554dda828b",
+   "1d40df49a1a9eae3",
+   "bf1020dd764a72e3",
+   "c01ffdb0b56a4a23",
+   "9c2307e08ee7f899",
+   "5455ddcdc92a22ab",
+   "383fe80b49c1ebc3",
+   "e04a3f5fea4ae205"
+  ],
+  "phash": "a89fcb89218b3a6b",
+  "sha256": "88060bf0f220e24c25c1f1aa84634b74758dc3ac5d170097b711e593d4a1d170"
+ },
  "moroccan-chicken-apricot-couscous.jpg": {
   "crops": [
    "c356ab4a092b15df",
@@ -7358,6 +7390,22 @@
   ],
   "phash": "430a2beaadea459b",
   "sha256": "3307c6797c94eb6eb4fb5a04859de054f9433bb362f34ef30f402f9f868bbb54"
+ },
+ "mushroom-barley-stuffed-cabbage.jpg": {
+  "crops": [
+   "a3e2d13d9c8d7c21",
+   "71133d854c6f96d1",
+   "4bc69549703bc8e7",
+   "5081d263b39b7f31",
+   "5a1d999e9b4e6701",
+   "756978199e896633",
+   "51d74424a6b74e79",
+   "6b3b3541c2e23a2f",
+   "71599ac3239b0f33",
+   "770de3ce09647513"
+  ],
+  "phash": "22c6730591df2fb1",
+  "sha256": "cbfdd3f40f94675d340885de124b4e67493f5d52d973a201e7014c9d0b76ff5f"
  },
  "mushroom-risotto.jpg": {
   "crops": [
@@ -9039,6 +9087,22 @@
   "phash": "de7cf8fa4101035d",
   "sha256": "17c5aaf54f3fb7a55313ffba6f9b7e51ffb3bead4741da7dd5d994d4ecb3e3aa"
  },
+ "roasted-carrot-halloumi-lentil-salad.jpg": {
+  "crops": [
+   "e3ce88250bddb187",
+   "7166ed95c10e5173",
+   "471a5ae96bb56107",
+   "4a72cae82f19f583",
+   "cc39342752f5f183",
+   "19c8b975f7d81107",
+   "651de5cfc18c0979",
+   "03f2820d2fa5ad5f",
+   "19e8720a2dff9907",
+   "3d63ce8bc8a52707"
+  ],
+  "phash": "26ca5e6b023d31e7",
+  "sha256": "fa8521e4987a6ce37d8959461d075598570277d842ca468277bfe90297458f4d"
+ },
  "roasted-cauliflower-red-lentil-soup.jpg": {
   "crops": [
    "42522b5ee9fa8527",
@@ -9246,6 +9310,22 @@
   ],
   "phash": "3232eab6d6169c4b",
   "sha256": "5e10f9cfd031eec00549e78695327c66bd6421ecc907f869693d2c4a1b38f84e"
+ },
+ "salmon-farro-citrus-salad.jpg": {
+  "crops": [
+   "ae6f8e4a0799cd81",
+   "4f2764fa13692571",
+   "78dd1e10af2b1b15",
+   "519077ae72174f85",
+   "7181907795d9ed91",
+   "9e25471a731569d5",
+   "af69507c4b21d5b1",
+   "ca193c462d8b73cd",
+   "bd2152b5cc324fc5",
+   "d29db0679c69c4d1"
+  ],
+  "phash": "3f071c563703cf15",
+  "sha256": "b163d2b4242e36e501dd8ecce9638289e614794692129eb926614b5f4490c772"
  },
  "salmon-with-orange-fennel-salad.jpg": {
   "crops": [
@@ -10846,6 +10926,22 @@
   ],
   "phash": "0be2b2bca40e59db",
   "sha256": "b23fc70e478e207a2329ef1256af9a2473f075ddc7df4b2699403c85e94acbab"
+ },
+ "twentieth-century-cocktail.jpg": {
+  "crops": [
+   "f7793a348a0bc171",
+   "1f8d88fee0e17131",
+   "25c9f2ec7a5505a3",
+   "02d6fb7c3c0ae1d1",
+   "290ef483eb23f471",
+   "fafdfa140f0b0143",
+   "87ede07e71311919",
+   "3689122c5ad7b52f",
+   "f2bd06e1f8bca901",
+   "6a53b1bbe0754073"
+  ],
+  "phash": "fd523cacea41f0a1",
+  "sha256": "4df5916f16f9f736ca175ff6eac48815fca5cf760f8da51dab12e51f2985817a"
  },
  "uzbek-plov.jpg": {
   "crops": [

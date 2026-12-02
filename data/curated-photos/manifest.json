@@ -5124,6 +5124,48 @@
       "names": [
         "Tamarind Ginger Whiskey Highball"
       ]
+    },
+    {
+      "file": "chermoula-cauliflower-chickpea-quinoa.jpg",
+      "kind": "meal",
+      "names": [
+        "Chermoula Cauliflower and Chickpea Quinoa Bowls"
+      ]
+    },
+    {
+      "file": "mushroom-barley-stuffed-cabbage.jpg",
+      "kind": "meal",
+      "names": [
+        "Mushroom and Barley Stuffed Cabbage"
+      ]
+    },
+    {
+      "file": "roasted-carrot-halloumi-lentil-salad.jpg",
+      "kind": "meal",
+      "names": [
+        "Roasted Carrot Halloumi and Lentil Salad"
+      ]
+    },
+    {
+      "file": "salmon-farro-citrus-salad.jpg",
+      "kind": "meal",
+      "names": [
+        "Salmon Farro and Citrus Salad"
+      ]
+    },
+    {
+      "file": "twentieth-century-cocktail.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Twentieth Century Cocktail"
+      ]
+    },
+    {
+      "file": "morning-glory-fizz.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Morning Glory Fizz"
+      ]
     }
   ]
 }

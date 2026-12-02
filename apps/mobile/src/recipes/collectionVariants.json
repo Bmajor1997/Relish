@@ -3190,5 +3190,141 @@
   "clementine-thyme-vodka-sour": { "vegetarian": "same", "vegan": "same" },
   "mushroom-walnut-lentil-lettuce-wraps": { "vegetarian": "same", "vegan": "same" },
   "georgian-lobio-walnut-beans": { "vegetarian": "same", "vegan": "same" },
-  "tamarind-ginger-whiskey-highball": { "vegetarian": "same", "vegan": "same" }
+  "tamarind-ginger-whiskey-highball": { "vegetarian": "same", "vegan": "same" },
+  "chermoula-cauliflower-chickpea-quinoa": { "vegetarian": "same", "vegan": "same" },
+  "mushroom-barley-stuffed-cabbage": { "vegetarian": "same", "vegan": "same" },
+  "roasted-carrot-halloumi-lentil-salad": {
+    "vegetarian": "same",
+    "vegan": {
+      "title": "Roasted Carrot Lentil Salad with Crispy Tofu",
+      "description": "Roasted carrots and green lentils with lemon, parsley and golden pan-seared tofu.",
+      "servings": 4,
+      "prep_minutes": 15,
+      "cook_minutes": 30,
+      "ingredients": [
+        { "amount": "1 1/2", "unit": "lb", "item": "carrots, cut into batons" },
+        { "amount": "3", "unit": "tbsp", "item": "olive oil, divided" },
+        { "amount": "1/2", "unit": "tsp", "item": "ground cumin" },
+        { "amount": "1/4", "unit": "tsp", "item": "salt, plus more to taste" },
+        { "amount": "2", "unit": "cans", "item": "green or brown lentils (15 oz each), drained and rinsed" },
+        { "amount": "8", "unit": "oz", "item": "firm tofu, drained and sliced" },
+        { "amount": "2", "unit": "tbsp", "item": "fresh lemon juice" },
+        { "amount": "1/4", "unit": "cup", "item": "chopped fresh parsley" },
+        { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+        { "amount": "4", "unit": "", "item": "lemon wedges, to serve" }
+      ],
+      "steps": [
+        "Heat the oven to 425°F. Toss the carrots with 1 tbsp oil, cumin and salt on a baking sheet. Roast for 25 to 30 minutes, turning once, until tender and browned.",
+        "Whisk the lemon juice, remaining 2 tbsp oil and pepper in a large bowl. Add the drained lentils, parsley and warm carrots, and toss.",
+        "Heat a nonstick skillet over medium heat. Cook the tofu slices for 2 to 3 minutes per side until golden.",
+        "Divide the lentil and carrot salad among four plates, top with tofu and serve with lemon wedges. Taste before adding more salt because seasoning needs vary."
+      ],
+      "allergens": ["soy"],
+      "cocktail": null,
+      "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+      "tips": ["Pat the tofu dry before searing for a golden surface."],
+      "make_ahead": "Refrigerate the lentils and carrots for up to 3 days; cook the tofu just before serving.",
+      "variations": []
+    }
+  },
+  "salmon-farro-citrus-salad": {
+    "vegetarian": {
+      "title": "Farro and Citrus Salad with Chickpeas",
+      "description": "A bright farro, orange, cucumber and dill salad topped with chickpeas.",
+      "servings": 4,
+      "prep_minutes": 20,
+      "cook_minutes": 15,
+      "ingredients": [
+        { "amount": "1", "unit": "cup", "item": "dry quick-cooking farro, rinsed" },
+        { "amount": "3", "unit": "cups", "item": "water" },
+        { "amount": "1", "unit": "can", "item": "chickpeas (15 oz), drained and rinsed" },
+        { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+        { "amount": "1/2", "unit": "tsp", "item": "salt" },
+        { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+        { "amount": "2", "unit": "", "item": "oranges, peeled and segmented" },
+        { "amount": "1", "unit": "", "item": "cucumber, diced" },
+        { "amount": "2", "unit": "tbsp", "item": "chopped fresh dill" },
+        { "amount": "2", "unit": "tbsp", "item": "fresh lemon juice" },
+        { "amount": "4", "unit": "", "item": "lemon wedges, to serve" }
+      ],
+      "steps": [
+        "Simmer the farro in the water according to package directions, about 10 to 15 minutes, until tender. Drain.",
+        "Toss the warm farro with the chickpeas, orange segments, cucumber, dill, lemon juice, olive oil, salt and pepper.",
+        "Divide among four bowls and serve with lemon wedges."
+      ],
+      "allergens": ["wheat"],
+      "cocktail": null,
+      "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+      "tips": ["Farro cooking times vary by type; check the package and use quick-cooking farro for the stated timing."],
+      "make_ahead": "Refrigerate leftovers promptly for up to 3 days.",
+      "variations": []
+    },
+    "vegan": {
+      "title": "Farro and Citrus Salad with Chickpeas",
+      "description": "A bright farro, orange, cucumber and dill salad topped with chickpeas.",
+      "servings": 4,
+      "prep_minutes": 20,
+      "cook_minutes": 15,
+      "ingredients": [
+        { "amount": "1", "unit": "cup", "item": "dry quick-cooking farro, rinsed" },
+        { "amount": "3", "unit": "cups", "item": "water" },
+        { "amount": "1", "unit": "can", "item": "chickpeas (15 oz), drained and rinsed" },
+        { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+        { "amount": "1/2", "unit": "tsp", "item": "salt" },
+        { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+        { "amount": "2", "unit": "", "item": "oranges, peeled and segmented" },
+        { "amount": "1", "unit": "", "item": "cucumber, diced" },
+        { "amount": "2", "unit": "tbsp", "item": "chopped fresh dill" },
+        { "amount": "2", "unit": "tbsp", "item": "fresh lemon juice" },
+        { "amount": "4", "unit": "", "item": "lemon wedges, to serve" }
+      ],
+      "steps": [
+        "Simmer the farro in the water according to package directions, about 10 to 15 minutes, until tender. Drain.",
+        "Toss the warm farro with the chickpeas, orange segments, cucumber, dill, lemon juice, olive oil, salt and pepper.",
+        "Divide among four bowls and serve with lemon wedges."
+      ],
+      "allergens": ["wheat"],
+      "cocktail": null,
+      "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+      "tips": ["Farro cooking times vary by type; check the package and use quick-cooking farro for the stated timing."],
+      "make_ahead": "Refrigerate leftovers promptly for up to 3 days.",
+      "variations": []
+    }
+  },
+  "twentieth-century-cocktail": { "vegetarian": "same", "vegan": "same" },
+  "morning-glory-fizz": {
+    "vegetarian": "same",
+    "vegan": {
+      "title": "Vegan Morning Glory Fizz",
+      "description": "A Scotch and citrus fizz with a touch of absinthe and a silky aquafaba foam.",
+      "servings": 1,
+      "prep_minutes": 5,
+      "cook_minutes": 0,
+      "ingredients": [
+        { "amount": "2", "unit": "oz", "item": "blended Scotch whisky" },
+        { "amount": "3/4", "unit": "oz", "item": "fresh lemon juice" },
+        { "amount": "1/2", "unit": "oz", "item": "simple syrup" },
+        { "amount": "1/4", "unit": "oz", "item": "absinthe" },
+        { "amount": "1/2", "unit": "oz", "item": "aquafaba (liquid from canned chickpeas)" },
+        { "amount": "2", "unit": "oz", "item": "chilled soda water" },
+        { "amount": "", "unit": "", "item": "ice" }
+      ],
+      "steps": [
+        "Add the whisky, lemon juice, syrup, absinthe and aquafaba (liquid from canned chickpeas) to a shaker. Shake without ice for 15 seconds.",
+        "Add ice and shake again until chilled. Strain into a chilled highball glass without ice.",
+        "Slowly top with soda water to raise the foam."
+      ],
+      "allergens": [],
+      "cocktail": {
+        "glass": "highball glass",
+        "garnish": "none",
+        "alcoholic": true,
+        "non_alcoholic_version": "Shake chilled strong black tea, lemon juice, simple syrup and aquafaba with ice; strain and top with soda water."
+      },
+      "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+      "tips": ["Shake aquafaba without ice first to help build a stable foam."],
+      "make_ahead": "",
+      "variations": []
+    }
+  }
 }
