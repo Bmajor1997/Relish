@@ -21598,5 +21598,277 @@
     "tips": ["Use pasteurized egg white because this drink is served uncooked."],
     "make_ahead": "",
     "variations": []
+  },
+  "cilbir-turkish-eggs": {
+    "title": "Çılbır (Turkish Eggs)",
+    "description": "Warm poached eggs over garlicky yogurt, finished with Aleppo pepper butter and dill.",
+    "servings": 2,
+    "prep_minutes": 10,
+    "cook_minutes": 10,
+    "ingredients": [
+      { "amount": "1", "unit": "cup", "item": "plain Greek yogurt" },
+      { "amount": "1", "unit": "", "item": "garlic clove, finely grated" },
+      { "amount": "1/4", "unit": "tsp", "item": "salt" },
+      { "amount": "2", "unit": "tbsp", "item": "butter" },
+      { "amount": "1", "unit": "tsp", "item": "Aleppo pepper flakes" },
+      { "amount": "4", "unit": "", "item": "eggs" },
+      { "amount": "1", "unit": "tbsp", "item": "white vinegar" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh dill" },
+      { "amount": "", "unit": "", "item": "wheat flatbread, to serve" }
+    ],
+    "steps": [
+      "Mix the yogurt, garlic and salt and divide between two shallow bowls.",
+      "Melt the butter in a small pan over low heat. Stir in the Aleppo pepper, then take off the heat.",
+      "Bring a wide pan of water to a gentle simmer and add the vinegar. Crack each egg into a small cup and slide it into the water. Poach for 3 to 4 minutes for soft yolks, or longer until both whites and yolks are firm.",
+      "Lift the eggs out with a slotted spoon, drain, and place on the yogurt. Spoon over the pepper butter, scatter with dill and serve with flatbread."
+    ],
+    "allergens": ["eggs", "milk", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["For soft yolks, use pasteurized eggs; fully cook unpasteurized eggs until both yolks and whites are firm."],
+    "make_ahead": "This dish is best assembled just before serving.",
+    "variations": []
+  },
+  "black-bean-avocado-tostadas": {
+    "title": "Black Bean and Avocado Tostadas",
+    "description": "Crispy corn tostadas layered with seasoned black beans, lettuce, tomato, avocado and cilantro.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 10,
+    "ingredients": [
+      { "amount": "8", "unit": "", "item": "corn tostada shells" },
+      { "amount": "2", "unit": "cans", "item": "black beans (15 oz each), drained and rinsed" },
+      { "amount": "1/2", "unit": "cup", "item": "water" },
+      { "amount": "1", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt" },
+      { "amount": "2", "unit": "cups", "item": "shredded lettuce" },
+      { "amount": "2", "unit": "", "item": "tomatoes, diced" },
+      { "amount": "1", "unit": "", "item": "avocado, sliced" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh cilantro" },
+      { "amount": "1", "unit": "", "item": "lime, cut into wedges" }
+    ],
+    "steps": [
+      "Combine the beans, water, cumin and salt in a saucepan. Simmer for 6 to 8 minutes, stirring, then mash some beans to make a spreadable mixture.",
+      "Warm the tostada shells according to the package directions.",
+      "Spread the beans on each shell. Top with lettuce, tomato, avocado and cilantro, then serve with lime wedges."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Assemble just before serving to keep the shells crisp. Check packaged tostada labels for allergens and gluten if needed."],
+    "make_ahead": "Refrigerate the bean mixture separately for up to 3 days; reheat until steaming. Add fresh toppings when serving.",
+    "variations": []
+  },
+  "coconut-curry-tofu-rice-noodles": {
+    "title": "Coconut Curry Tofu Rice Noodle Bowls",
+    "description": "Rice noodles in a creamy coconut curry broth with tofu, red bell pepper, spinach and lime.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "8", "unit": "oz", "item": "dried rice noodles" },
+      { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+      { "amount": "14", "unit": "oz", "item": "firm tofu, drained and cubed" },
+      { "amount": "1", "unit": "", "item": "red bell pepper, thinly sliced" },
+      { "amount": "2", "unit": "tbsp", "item": "vegan red curry paste" },
+      { "amount": "1", "unit": "can", "item": "coconut milk (13.5 oz)" },
+      { "amount": "2", "unit": "cups", "item": "water" },
+      { "amount": "3", "unit": "cups", "item": "baby spinach" },
+      { "amount": "1", "unit": "tbsp", "item": "lime juice" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh cilantro" },
+      { "amount": "4", "unit": "", "item": "lime wedges" }
+    ],
+    "steps": [
+      "Prepare the rice noodles according to package directions, drain and divide among four bowls.",
+      "Heat the oil in a pot over medium heat. Add the tofu and bell pepper and cook for 5 minutes, stirring gently.",
+      "Stir in the curry paste for 30 seconds, then add the coconut milk and water. Bring to a simmer and cook for 8 to 10 minutes until the pepper is tender and the tofu is hot.",
+      "Stir in the spinach until wilted, then add the lime juice and salt. Ladle the broth, tofu and vegetables over the noodles. Finish with cilantro and lime wedges."
+    ],
+    "allergens": ["soy"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the curry paste label for allergens and fish or shrimp ingredients; choose one labeled vegan for this version."],
+    "make_ahead": "Store the broth and noodles separately in the refrigerator for up to 3 days. Reheat the broth until steaming before serving.",
+    "variations": []
+  },
+  "turkey-meatballs-couscous-vegetables": {
+    "title": "Turkey Meatballs with Couscous and Roasted Vegetables",
+    "description": "Seasoned turkey meatballs with couscous, roasted zucchini and bell pepper, finished with lemon and parsley.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 25,
+    "ingredients": [
+      { "amount": "1", "unit": "lb", "item": "ground turkey" },
+      { "amount": "1/4", "unit": "cup", "item": "plain wheat breadcrumbs" },
+      { "amount": "1", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "3/4", "unit": "tsp", "item": "salt, divided" },
+      { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+      { "amount": "1", "unit": "", "item": "zucchini, diced" },
+      { "amount": "1", "unit": "", "item": "red bell pepper, diced" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "cup", "item": "dry couscous" },
+      { "amount": "1", "unit": "cup", "item": "boiling water" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh parsley" },
+      { "amount": "1", "unit": "", "item": "lemon, cut into wedges" }
+    ],
+    "steps": [
+      "Heat the oven to 425°F. Toss the zucchini and bell pepper with the oil and 1/4 tsp salt on a large lined baking sheet.",
+      "Mix the turkey, breadcrumbs, cumin, remaining 1/2 tsp salt and pepper in a bowl. Form 16 small meatballs and place on a separate lined baking sheet. Wash hands and surfaces after handling raw turkey.",
+      "Roast the vegetables and meatballs for 18 to 22 minutes, turning the vegetables once, until the vegetables are tender and every meatball reaches 165°F in the center.",
+      "Meanwhile, pour the boiling water over the couscous in a heatproof bowl, cover and let stand for 5 minutes. Fluff with a fork.",
+      "Divide the couscous, vegetables and meatballs among four plates. Scatter with parsley and serve with lemon wedges."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Use an instant-read thermometer in the thickest meatballs to check doneness."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.",
+    "variations": []
+  },
+  "miso-cod-broccoli-brown-rice": {
+    "title": "Miso Cod with Broccoli and Brown Rice",
+    "description": "Oven-baked miso-glazed cod with roasted broccoli, brown rice and scallions.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 30,
+    "ingredients": [
+      { "amount": "1", "unit": "cup", "item": "instant brown rice" },
+      { "amount": "1 1/2", "unit": "cups", "item": "water, or as directed on the rice package" },
+      { "amount": "4", "unit": "", "item": "cod fillets (about 5 oz each)" },
+      { "amount": "1", "unit": "lb", "item": "broccoli florets" },
+      { "amount": "2", "unit": "tbsp", "item": "white miso paste" },
+      { "amount": "1", "unit": "tbsp", "item": "rice vinegar" },
+      { "amount": "1", "unit": "tbsp", "item": "maple syrup" },
+      { "amount": "1", "unit": "tbsp", "item": "water" },
+      { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+      { "amount": "2", "unit": "", "item": "scallions, thinly sliced" }
+    ],
+    "steps": [
+      "Heat the oven to 425°F. Cook the brown rice with the water according to package directions.",
+      "Toss the broccoli with the oil and spread on a lined baking sheet. Roast for 10 minutes.",
+      "Mix the miso, rice vinegar, maple syrup and 1 tbsp water. Place the cod on a second lined baking sheet and brush with the glaze.",
+      "Add the cod to the oven and roast for 12 to 15 minutes while the broccoli finishes cooking, until the fish reaches 145°F at its thickest point and the broccoli is tender.",
+      "Divide the rice and broccoli among four plates, top with cod and sprinkle with scallions."
+    ],
+    "allergens": ["fish", "soy"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the miso label for allergens; some brands contain wheat or barley."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until hot.",
+    "variations": []
+  },
+  "pink-lady": {
+    "title": "Pink Lady",
+    "description": "A blush-colored gin and applejack sour with grenadine and a pasteurized egg-white foam.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "oz", "item": "London dry gin" },
+      { "amount": "1/2", "unit": "oz", "item": "applejack" },
+      { "amount": "3/4", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "1/2", "unit": "oz", "item": "grenadine" },
+      { "amount": "1/2", "unit": "oz", "item": "pasteurized egg white" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "cocktail cherry, for garnish" }
+    ],
+    "steps": [
+      "Add the gin, applejack, lemon juice, grenadine and pasteurized egg white to a shaker. Shake without ice for 15 seconds.",
+      "Add ice, shake until chilled, and fine-strain into a chilled coupe. Garnish with the cherry."
+    ],
+    "allergens": ["eggs"],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "cocktail cherry",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake chilled apple juice, lemon juice, grenadine and aquafaba with ice; strain into a coupe."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Use pasteurized egg white because this drink is served uncooked."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "blinker": {
+    "title": "Blinker",
+    "description": "A bright rye whiskey sour with grapefruit and raspberry syrup.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "rye whiskey" },
+      { "amount": "1", "unit": "oz", "item": "fresh grapefruit juice" },
+      { "amount": "1/2", "unit": "oz", "item": "raspberry syrup" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "grapefruit twist, for garnish" }
+    ],
+    "steps": [
+      "Shake the rye, grapefruit juice and raspberry syrup with ice until well chilled.",
+      "Fine-strain into a chilled coupe and garnish with the grapefruit twist."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "grapefruit twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake chilled black tea, grapefruit juice and raspberry syrup with ice, then strain into a coupe."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Taste the grapefruit and adjust the syrup slightly to balance tartness."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "snowball-cocktail": {
+    "title": "Snowball Cocktail",
+    "description": "Creamy advocaat and lime topped with sparkling lemonade and garnished with a cherry.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "commercial advocaat liqueur containing egg and milk" },
+      { "amount": "1/2", "unit": "oz", "item": "fresh lime juice" },
+      { "amount": "4", "unit": "oz", "item": "chilled sparkling lemonade" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "cocktail cherry, for garnish" }
+    ],
+    "steps": [
+      "Fill a highball glass with ice. Add the advocaat and lime juice and stir gently.",
+      "Top slowly with chilled sparkling lemonade and stir once. Garnish with the cherry."
+    ],
+    "allergens": ["eggs", "milk"],
+    "cocktail": {
+      "glass": "highball glass",
+      "garnish": "cocktail cherry",
+      "alcoholic": true,
+      "non_alcoholic_version": "Stir a non-alcoholic egg-free custard-style drink with lime and sparkling lemonade over ice; check its label for allergens."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Use commercially prepared advocaat made with pasteurized eggs, and check the bottle label for milk and other allergens."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "whisky-mac": {
+    "title": "Whisky Mac",
+    "description": "A simple Scottish-style combination of whisky and ginger wine, served over ice.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "oz", "item": "blended Scotch whisky" },
+      { "amount": "1 1/2", "unit": "oz", "item": "vegan ginger wine" },
+      { "amount": "", "unit": "", "item": "ice" }
+    ],
+    "steps": ["Fill a rocks glass with ice. Pour in the whisky and ginger wine.", "Stir gently until chilled."],
+    "allergens": [],
+    "cocktail": {
+      "glass": "rocks glass",
+      "garnish": "none",
+      "alcoholic": true,
+      "non_alcoholic_version": "Stir chilled strong black tea with alcohol-free ginger cordial and ice; add soda water to taste."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Choose ginger wine labeled vegan if serving vegans; wine processing varies by producer."],
+    "make_ahead": "",
+    "variations": []
   }
 }
