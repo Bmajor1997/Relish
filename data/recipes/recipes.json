@@ -4584,6 +4584,63 @@
    "vegan": "same"
   }
  },
+ "beet-orange-gin-cocktail": {
+  "kind": "cocktail",
+  "recipe": {
+   "title": "Beet Orange Gin Cocktail",
+   "description": "Beet and orange juices shaken with gin, served over ice.",
+   "servings": 1,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "gin"
+    },
+    {
+     "amount": "1",
+     "unit": "oz",
+     "item": "chilled beet juice"
+    },
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "fresh orange juice"
+    },
+    {
+     "amount": "1/2",
+     "unit": "oz",
+     "item": "fresh lemon juice"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "ice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "orange slice"
+    }
+   ],
+   "steps": [
+    "Shake the gin, beet juice, orange juice and lemon juice with ice until chilled.",
+    "Strain into a rocks glass over fresh ice and garnish with the orange slice."
+   ],
+   "allergens": [],
+   "cocktail": {
+    "glass": "rocks glass",
+    "garnish": "orange slice",
+    "alcoholic": true,
+    "non_alcoholic_version": "Shake 1 oz beet juice, 2 oz orange juice and 1/2 oz lemon juice with ice; strain over fresh ice and garnish with orange."
+   },
+   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+   "tips": [],
+   "make_ahead": "",
+   "variations": []
+  }
+ },
  "belgian-waffles": {
   "kind": "meal",
   "recipe": {
@@ -10489,6 +10546,68 @@
    ],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [],
+   "make_ahead": "",
+   "variations": []
+  }
+ },
+ "carrot-ginger-vodka-cooler": {
+  "kind": "cocktail",
+  "recipe": {
+   "title": "Carrot Ginger Vodka Cooler",
+   "description": "Carrot juice, fresh ginger and lemon with vodka and sparkling water.",
+   "servings": 1,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "vodka"
+    },
+    {
+     "amount": "3",
+     "unit": "oz",
+     "item": "chilled carrot juice"
+    },
+    {
+     "amount": "1/2",
+     "unit": "oz",
+     "item": "fresh lemon juice"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "finely grated fresh ginger"
+    },
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "chilled sparkling water"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "ice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "lemon slice"
+    }
+   ],
+   "steps": [
+    "Shake the vodka, carrot juice, lemon juice and ginger with ice until chilled. Strain into a highball glass over fresh ice.",
+    "Top with sparkling water and garnish with the lemon slice."
+   ],
+   "allergens": [],
+   "cocktail": {
+    "glass": "highball",
+    "garnish": "lemon slice",
+    "alcoholic": true,
+    "non_alcoholic_version": "Shake carrot juice, lemon juice and ginger with ice, strain over fresh ice and top with 2 oz sparkling water; garnish with lemon."
+   },
+   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
    "make_ahead": "",
    "variations": []
@@ -37910,6 +38029,65 @@
    "variations": []
   }
  },
+ "matcha-shochu-oat-latte": {
+  "kind": "cocktail",
+  "recipe": {
+   "title": "Matcha Shochu Oat Latte",
+   "description": "A chilled matcha and oat milk drink with Japanese shochu.",
+   "servings": 1,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "matcha powder"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "warm water"
+    },
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "shochu"
+    },
+    {
+     "amount": "4",
+     "unit": "oz",
+     "item": "unsweetened oat milk"
+    },
+    {
+     "amount": "1/4",
+     "unit": "oz",
+     "item": "simple syrup, optional"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "ice"
+    }
+   ],
+   "steps": [
+    "Whisk the matcha with the warm water until smooth and lump-free.",
+    "Fill a highball glass with ice. Add the shochu, oat milk and optional simple syrup. Pour in the matcha and stir gently."
+   ],
+   "allergens": [],
+   "cocktail": {
+    "glass": "highball",
+    "garnish": "none",
+    "alcoholic": true,
+    "non_alcoholic_version": "Whisk matcha with warm water, then stir with 4 oz oat milk over ice; sweeten to taste."
+   },
+   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+   "tips": [
+    "Check the oat milk label for allergens and gluten-free certification if needed."
+   ],
+   "make_ahead": "",
+   "variations": []
+  }
+ },
  "meatloaf": {
   "kind": "meal",
   "recipe": {
@@ -45027,6 +45205,58 @@
    "vegan": "same"
   }
  },
+ "peach-oolong-bourbon-tea": {
+  "kind": "cocktail",
+  "recipe": {
+   "title": "Peach Oolong Bourbon Tea",
+   "description": "Bourbon and chilled oolong tea with peach nectar.",
+   "servings": 1,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "bourbon"
+    },
+    {
+     "amount": "3",
+     "unit": "oz",
+     "item": "brewed oolong tea, chilled"
+    },
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "peach nectar"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "ice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "fresh peach slice"
+    }
+   ],
+   "steps": [
+    "Fill a highball glass with ice. Add the bourbon, chilled oolong tea and peach nectar, and stir gently.",
+    "Garnish with the peach slice."
+   ],
+   "allergens": [],
+   "cocktail": {
+    "glass": "highball",
+    "garnish": "peach slice",
+    "alcoholic": true,
+    "non_alcoholic_version": "Stir 3 oz chilled oolong tea and 2 oz peach nectar over ice; garnish with peach."
+   },
+   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+   "tips": [],
+   "make_ahead": "",
+   "variations": []
+  }
+ },
  "peach-thyme-vodka-lemonade": {
   "kind": "cocktail",
   "recipe": {
@@ -51982,6 +52212,68 @@
     "garnish": "lemon twist",
     "alcoholic": true,
     "non_alcoholic_version": null
+   },
+   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+   "tips": [],
+   "make_ahead": "",
+   "variations": []
+  }
+ },
+ "saffron-cardamom-gin-tonic": {
+  "kind": "cocktail",
+  "recipe": {
+   "title": "Saffron Cardamom Gin Tonic",
+   "description": "Gin and tonic with saffron, cardamom and orange.",
+   "servings": 1,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "gin"
+    },
+    {
+     "amount": "4",
+     "unit": "oz",
+     "item": "chilled tonic water"
+    },
+    {
+     "amount": "1",
+     "unit": "pinch",
+     "item": "saffron threads"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "cardamom pod, lightly crushed"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "warm water"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "ice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "thin orange slice"
+    }
+   ],
+   "steps": [
+    "Steep the saffron and crushed cardamom pod in the warm water for 5 minutes. Remove the cardamom pod.",
+    "Fill a highball glass with ice. Add the gin and saffron water, top with tonic and stir gently. Garnish with the orange slice."
+   ],
+   "allergens": [],
+   "cocktail": {
+    "glass": "highball",
+    "garnish": "orange slice",
+    "alcoholic": true,
+    "non_alcoholic_version": "Steep saffron and cardamom in warm water for 5 minutes, remove the pod, then add the liquid to 4 oz tonic over ice and garnish with orange."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],

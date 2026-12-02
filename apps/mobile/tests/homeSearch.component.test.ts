@@ -78,7 +78,7 @@ it("puts the search bar at the top, under the title and above the Kitchen shortc
     tree = create(createElement(HomeScreen));
   });
   const label = `Search ${rounded_count(COLLECTION.length)} recipes`;
-  expect(label).toBe("Search 700+ recipes");
+  expect(label).toBe("Search 800+ recipes");
   const search = tree.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === label);
   expect(search).toHaveLength(1);
   expect(search[0].props.accessibilityRole).toBe("search");
