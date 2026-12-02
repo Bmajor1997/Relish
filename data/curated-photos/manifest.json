@@ -5692,6 +5692,76 @@
       "names": [
         "Coconut Rum Iced Coffee"
       ]
+    },
+    {
+      "file": "yaki-onigiri-sesame.jpg",
+      "kind": "meal",
+      "names": [
+        "Sesame Yaki Onigiri"
+      ]
+    },
+    {
+      "file": "ginger-scallion-hiyayakko.jpg",
+      "kind": "meal",
+      "names": [
+        "Ginger Scallion Hiyayakko"
+      ]
+    },
+    {
+      "file": "vegetable-split-pea-soup.jpg",
+      "kind": "meal",
+      "names": [
+        "Vegetable Split Pea Soup"
+      ]
+    },
+    {
+      "file": "butternut-sage-risotto.jpg",
+      "kind": "meal",
+      "names": [
+        "Butternut Sage Risotto"
+      ]
+    },
+    {
+      "file": "sesame-peanut-noodles.jpg",
+      "kind": "meal",
+      "names": [
+        "Sesame Peanut Noodles"
+      ]
+    },
+    {
+      "file": "cranberry-ginger-rye-highball.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Cranberry Ginger Rye Highball"
+      ]
+    },
+    {
+      "file": "cucumber-mint-vodka-lemonade.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Cucumber Mint Vodka Lemonade"
+      ]
+    },
+    {
+      "file": "rum-hibiscus-iced-tea.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Rum Hibiscus Iced Tea"
+      ]
+    },
+    {
+      "file": "bourbon-coffee-old-fashioned.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Bourbon Coffee Old Fashioned"
+      ]
+    },
+    {
+      "file": "tequila-watermelon-basil-cooler.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Tequila Watermelon Basil Cooler"
+      ]
     }
   ]
 }

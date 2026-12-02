@@ -1567,6 +1567,22 @@
   "phash": "856ce13ca4e578e5",
   "sha256": "d932731a3bce9aaa0d62520344287eb0bc265ca53914a2f9f2e78557d014c0da"
  },
+ "bourbon-coffee-old-fashioned.jpg": {
+  "crops": [
+   "6910c39bd649c17f",
+   "a9e069695e25709f",
+   "d3aa333324db03e5",
+   "b66e340b93ce8137",
+   "95836bb66c49303f",
+   "3959138b54ad03f7",
+   "cd7d218d0e1638cf",
+   "a323c5d36c918f8d",
+   "7951b42c1b5e09f3",
+   "bc633816a90352ff"
+  ],
+  "phash": "4ea449b31ecbf017",
+  "sha256": "b9bd2095850f5347c1864191d4cdf51c8b87d451f5b3d61d0c13db79ff1d1192"
+ },
  "bourbon-renewal.jpg": {
   "crops": [
    "01247e3c2449effb",
@@ -1870,6 +1886,22 @@
   ],
   "phash": "9db85ef460400fbd",
   "sha256": "4273ebe123f95842b57de951fa380f9cb09860e4f40e00982320787214012e16"
+ },
+ "butternut-sage-risotto.jpg": {
+  "crops": [
+   "bee47490ce52af41",
+   "d7fef67822004729",
+   "7c8cac22d5977e11",
+   "47be6eb48446a6c5",
+   "40969b8e7b2abf41",
+   "33c3429b4b6b8f49",
+   "ebf818a0d540afd5",
+   "06fa2cc67617ca71",
+   "d64ebe6494c62687",
+   "72b56b6463948fc1"
+  ],
+  "phash": "0f6e25ee55004fd5",
+  "sha256": "756af18572ca492a070f2375e95423049f48083415978a72290c8bb34a1fd1e7"
  },
  "butternut-squash-and-sage-pasta.jpg": {
   "crops": [
@@ -3519,6 +3551,22 @@
   "phash": "d6d68638ce4b198b",
   "sha256": "20c9dfc693d93b2ffb56e6514513687d2f66d604ebd0e5414e5ea4730cf21bf5"
  },
+ "cranberry-ginger-rye-highball.jpg": {
+  "crops": [
+   "26a564f2615afb25",
+   "f315103a10ef1be7",
+   "ce4dc506aef6224d",
+   "595b2d056053fba5",
+   "885152fb0efbb02d",
+   "a79050427b5bdba5",
+   "c3ec80b941e78d73",
+   "9ecd29a62a36c2d9",
+   "b7594b3d0161db85",
+   "2fb31cf51ec99025"
+  ],
+  "phash": "de0dd479a05b3a45",
+  "sha256": "78d9da97c060777723777560aca947bde04f8104d64cf7ff74885b6fae736328"
+ },
  "cranberry-orange-bourbon-sour.jpg": {
   "crops": [
    "86202c4cf429fbef",
@@ -3774,6 +3822,22 @@
   ],
   "phash": "01b7d2aad578607b",
   "sha256": "4e886e2ab5471c910edf9ccc1b00c83a465b53ad502d67c4c793d414e86cf516"
+ },
+ "cucumber-mint-vodka-lemonade.jpg": {
+  "crops": [
+   "af429bb140b9f84b",
+   "f7e0cfd1a07838a1",
+   "cad572ebd421c09b",
+   "dded449f2488f069",
+   "51b9a164cdf07e43",
+   "b60a18f164d9f0af",
+   "2ff02dcd50bc8cb1",
+   "5294454a3ce38fbb",
+   "aa08f5ee3d64d0a9",
+   "35e6238a9bb02eab"
+  ],
+  "phash": "acd49f34c8b87869",
+  "sha256": "83607ad50bd367740dcd3e5f37fd5e978bfe010e6aa073b16a5200ce13bb5219"
  },
  "cynar-julep.jpg": {
   "crops": [
@@ -5102,6 +5166,22 @@
   ],
   "phash": "4314bb54adaa117f",
   "sha256": "4833bf457aac6f7261f578acb354d7d7c4c48a06e29a164eddf42633cd786763"
+ },
+ "ginger-scallion-hiyayakko.jpg": {
+  "crops": [
+   "7833d0ae8959a567",
+   "a8833856e9ec13b7",
+   "f263822c5bb12f55",
+   "c41c3b56ae589567",
+   "87c0dcab5815276f",
+   "a379838c2d49d727",
+   "590db8167174c35f",
+   "9f23966853a16d55",
+   "23d8147bd60959e7",
+   "27295da358d6a627"
+  ],
+  "phash": "0c73b42ada88a57f",
+  "sha256": "c1ae9afc9d2046a431d40884d973a84f94f9b2555fb2dba6bb6e653da424dc2b"
  },
  "ginger-soy-glazed-tofu-and-broccoli.jpg": {
   "crops": [
@@ -10175,6 +10255,22 @@
   "phash": "43031e9ee60d68fb",
   "sha256": "0d9cb74d27ca0f1598972610d00126ff4ef564fb97afe2325d085ff6ab38e9f6"
  },
+ "rum-hibiscus-iced-tea.jpg": {
+  "crops": [
+   "7c6017b59dea5a05",
+   "1c30c75d4f2f0ac7",
+   "a082ee657d0ab27d",
+   "03e96061b5edf985",
+   "82b79df10e7a5a05",
+   "71221f9599ea6a1d",
+   "ed8a63af35848c63",
+   "2b96c6c5c1b236cd",
+   "fb2b816a4595c995",
+   "d1f80a6a2ee11eb5"
+  ],
+  "phash": "e840ea35ad7b9a25",
+  "sha256": "5812dcc3e514a7e7d4da555bf39896c5597d1acac49463466d974e63d19139d1"
+ },
  "rum-runner.jpg": {
   "crops": [
    "c5b524b0ae91c74f",
@@ -10558,6 +10654,22 @@
   ],
   "phash": "75e125710acaeb65",
   "sha256": "7fdbc555278203094b144fae79533ee440fd17cddf21df35d7c6a4a38addeaa3"
+ },
+ "sesame-peanut-noodles.jpg": {
+  "crops": [
+   "462afcbc2cf5b103",
+   "22841e06fe7dd9c3",
+   "ae58986ae8a9a1d7",
+   "da430afaae6cb123",
+   "bbfcd70055f11143",
+   "ee17b8063dc151ab",
+   "9e008e1b7a9de9e1",
+   "ba4bf32a09a96595",
+   "429b43ebea2cc1b3",
+   "a3461fa8c181bfab"
+  ],
+  "phash": "c350464a6eb8fd53",
+  "sha256": "c38f8936221a3f61d0e349e3666f16c97d2793bf960c87c2ba82d38d1895eddd"
  },
  "sesame-tofu-with-snap-peas-and-rice.jpg": {
   "crops": [
@@ -11535,6 +11647,22 @@
   "phash": "d638a5a02e2f7971",
   "sha256": "1b6ee757621ad1ed5b22e5b419a1bbbf63732748a184084db7e8d86c35ffb1dd"
  },
+ "tequila-watermelon-basil-cooler.jpg": {
+  "crops": [
+   "dd001d95f256f30d",
+   "47f0c57c3ba23985",
+   "35ca7d2d029683dd",
+   "3adf021db45ed219",
+   "00ffdce25a42f30d",
+   "75243cd5e26a43ad",
+   "d7786c0799c39961",
+   "6dbd08e5b6362691",
+   "6530cafe1dd652a1",
+   "4fc722637c15d12d"
+  ],
+  "phash": "eaea8dad1e963205",
+  "sha256": "16bf88071e1ce42395e2be076df44d1c0d802c8e5873fa6e4b747aaef40be035"
+ },
  "teriyaki-salmon-rice-bowls.jpg": {
   "crops": [
    "dc122c7b60830ffd",
@@ -12127,6 +12255,22 @@
   "phash": "3c94b755156af80b",
   "sha256": "3292c1390d9318c408a04d12443fe324b011347e6c47c832e9955d0d3957688d"
  },
+ "vegetable-split-pea-soup.jpg": {
+  "crops": [
+   "8d682dc49f50aecd",
+   "f5bef5f403000667",
+   "5bd0cc2c77a54a55",
+   "f6d37a640652628f",
+   "72a4d19a5370abd5",
+   "5c60e6845a73e2dd",
+   "f6dcc6b205008fb7",
+   "681fac68a6a75655",
+   "54e29263e472e2cf",
+   "1a1d2b74a3648f5d"
+  ],
+  "phash": "537eebee03104a55",
+  "sha256": "8e63eab0f8f817e779c3278fb361a9932f7ddcd53a6df010637554b7587c430e"
+ },
  "venezuelan-pabellon-criollo.jpg": {
   "crops": [
    "e454e46ced1193b3",
@@ -12462,6 +12606,22 @@
   ],
   "phash": "a90f138896d47e73",
   "sha256": "33501d4fa73f54617a506679a85556e314e90dffcd62c6c106be0dc75db87045"
+ },
+ "yaki-onigiri-sesame.jpg": {
+  "crops": [
+   "74a6a4038efd816f",
+   "341276414707f9bf",
+   "85466477783d03db",
+   "0a59666602bfd16f",
+   "8f001f09fdd1616f",
+   "858c1619bdfd01ed",
+   "b0362325e707395f",
+   "e5d0cae1c2e9a31b",
+   "8c0efbe602be1d29",
+   "d7e8ff80440322ef"
+  ],
+  "phash": "4770f6c00e05f95f",
+  "sha256": "2af0fa3fcc323eb5d1dc5c25b312798311846d8cc4aafbac7b712a5ca5f622c5"
  },
  "yakitori.jpg": {
   "crops": [
