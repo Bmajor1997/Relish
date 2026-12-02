@@ -14869,6 +14869,152 @@
    "variations": []
   }
  },
+ "coconut-coquito": {
+  "kind": "cocktail",
+  "recipe": {
+   "title": "Coconut Coquito",
+   "description": "A creamy Puerto Rican-style coconut and rum drink with cinnamon, served chilled.",
+   "servings": 6,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "can",
+     "item": "coconut milk (13.5 oz)"
+    },
+    {
+     "amount": "1",
+     "unit": "can",
+     "item": "sweetened condensed milk (14 oz)"
+    },
+    {
+     "amount": "1",
+     "unit": "can",
+     "item": "evaporated milk (12 oz)"
+    },
+    {
+     "amount": "3/4",
+     "unit": "cup",
+     "item": "white rum"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "ground cinnamon, plus more for garnish"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "vanilla extract"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "ice, optional"
+    },
+    {
+     "amount": "6",
+     "unit": "",
+     "item": "cinnamon sticks, optional garnish"
+    }
+   ],
+   "steps": [
+    "Blend the coconut milk, condensed milk, evaporated milk, rum, cinnamon and vanilla until smooth.",
+    "Refrigerate until cold, at least 2 hours, then shake or stir well before serving. Pour into small glasses, over ice if desired.",
+    "Dust lightly with cinnamon and garnish with cinnamon sticks if using."
+   ],
+   "wait_minutes": 120,
+   "wait_for": "chilling",
+   "allergens": [
+    "milk"
+   ],
+   "cocktail": {
+    "glass": "small glass",
+    "garnish": "cinnamon stick",
+    "alcoholic": true,
+    "non_alcoholic_version": "Blend the milks, cinnamon and vanilla without rum; chill and serve."
+   },
+   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+   "tips": [
+    "Keep refrigerated and use clean utensils when serving."
+   ],
+   "make_ahead": "Refrigerate in a covered container for up to 3 days; do not leave at room temperature for more than 2 hours.",
+   "variations": []
+  },
+  "variants": {
+   "vegetarian": "same",
+   "vegan": {
+    "title": "Vegan Coconut Coquito",
+    "description": "A dairy-free coconut and rum drink with cinnamon, served chilled.",
+    "servings": 6,
+    "prep_minutes": 10,
+    "cook_minutes": 0,
+    "ingredients": [
+     {
+      "amount": "1",
+      "unit": "can",
+      "item": "coconut milk (13.5 oz)"
+     },
+     {
+      "amount": "1",
+      "unit": "can",
+      "item": "sweetened condensed coconut milk (about 11 oz)"
+     },
+     {
+      "amount": "1",
+      "unit": "cup",
+      "item": "unsweetened oat milk"
+     },
+     {
+      "amount": "3/4",
+      "unit": "cup",
+      "item": "white rum"
+     },
+     {
+      "amount": "1/2",
+      "unit": "tsp",
+      "item": "ground cinnamon, plus more for garnish"
+     },
+     {
+      "amount": "1",
+      "unit": "tsp",
+      "item": "vanilla extract"
+     },
+     {
+      "amount": "",
+      "unit": "",
+      "item": "ice, optional"
+     },
+     {
+      "amount": "6",
+      "unit": "",
+      "item": "cinnamon sticks, optional garnish"
+     }
+    ],
+    "steps": [
+     "Blend the coconut milk, condensed coconut milk, oat milk, rum, cinnamon and vanilla until smooth.",
+     "Refrigerate until cold, at least 2 hours, then shake or stir well before serving. Pour into small glasses, over ice if desired.",
+     "Dust lightly with cinnamon and garnish with cinnamon sticks if using."
+    ],
+    "wait_minutes": 120,
+    "wait_for": "chilling",
+    "allergens": [],
+    "cocktail": {
+     "glass": "small glass",
+     "garnish": "cinnamon stick",
+     "alcoholic": true,
+     "non_alcoholic_version": "Blend the coconut milk, condensed coconut milk, oat milk, cinnamon and vanilla without rum; chill and serve."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+     "Keep refrigerated and use clean utensils when serving."
+    ],
+    "make_ahead": "Refrigerate in a covered container for up to 3 days; do not leave at room temperature for more than 2 hours.",
+    "variations": []
+   }
+  }
+ },
  "coconut-curry-tofu-rice-noodles": {
   "kind": "meal",
   "recipe": {
@@ -18740,6 +18886,245 @@
    "tips": [],
    "make_ahead": "",
    "variations": []
+  }
+ },
+ "dominican-inspired-chicken-sancocho": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Chicken Sancocho with Yuca and Corn",
+   "description": "A Dominican-inspired chicken and vegetable soup with yuca, pumpkin, corn and cilantro.",
+   "servings": 4,
+   "prep_minutes": 20,
+   "cook_minutes": 55,
+   "ingredients": [
+    {
+     "amount": "4",
+     "unit": "",
+     "item": "chicken drumsticks (about 1 1/2 lb total)"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "olive oil"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "onion, chopped"
+    },
+    {
+     "amount": "3",
+     "unit": "",
+     "item": "garlic cloves, minced"
+    },
+    {
+     "amount": "6",
+     "unit": "cups",
+     "item": "low-sodium chicken broth"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "peeled yuca, cut into chunks, fibrous core removed"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "peeled pumpkin or butternut squash, cubed"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "ears corn, cut into thirds"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "dried oregano"
+    },
+    {
+     "amount": "3/4",
+     "unit": "tsp",
+     "item": "salt, plus more to taste"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "chopped fresh cilantro"
+    }
+   ],
+   "steps": [
+    "Heat the oil in a large pot over medium heat. Cook the onion for 5 minutes until soft, then add the garlic and oregano for 30 seconds.",
+    "Add the broth, chicken, yuca and salt. Bring to a simmer, partially cover and cook for 20 minutes. Wash hands and surfaces after handling raw chicken.",
+    "Add the pumpkin and corn and simmer for another 20 to 25 minutes until the vegetables are tender and the chicken reaches 165°F near the bone. The yuca must be fully cooked and tender; never eat it raw.",
+    "Taste and adjust the salt. Sprinkle with cilantro and serve hot."
+   ],
+   "allergens": [],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Check the broth label for allergens. Use peeled, prepared yuca and discard its tough center."
+   ],
+   "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming.",
+   "variations": []
+  },
+  "variants": {
+   "vegetarian": {
+    "title": "Vegetable Sancocho with Yuca and Corn",
+    "description": "A vegetable soup with yuca, pumpkin, corn and cilantro.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 55,
+    "ingredients": [
+     {
+      "amount": "1",
+      "unit": "tbsp",
+      "item": "olive oil"
+     },
+     {
+      "amount": "1",
+      "unit": "",
+      "item": "onion, chopped"
+     },
+     {
+      "amount": "3",
+      "unit": "",
+      "item": "garlic cloves, minced"
+     },
+     {
+      "amount": "6",
+      "unit": "cups",
+      "item": "vegetable broth"
+     },
+     {
+      "amount": "1",
+      "unit": "lb",
+      "item": "peeled yuca, cut into chunks, fibrous core removed"
+     },
+     {
+      "amount": "2",
+      "unit": "cups",
+      "item": "peeled pumpkin or butternut squash, cubed"
+     },
+     {
+      "amount": "2",
+      "unit": "",
+      "item": "ears corn, cut into thirds"
+     },
+     {
+      "amount": "1",
+      "unit": "can",
+      "item": "chickpeas (15 oz), drained and rinsed"
+     },
+     {
+      "amount": "1",
+      "unit": "tsp",
+      "item": "dried oregano"
+     },
+     {
+      "amount": "3/4",
+      "unit": "tsp",
+      "item": "salt, plus more to taste"
+     },
+     {
+      "amount": "1/4",
+      "unit": "cup",
+      "item": "chopped fresh cilantro"
+     }
+    ],
+    "steps": [
+     "Heat the oil in a large pot over medium heat. Cook the onion for 5 minutes until soft, then add the garlic and oregano for 30 seconds.",
+     "Add the broth, yuca and salt. Bring to a simmer, partially cover and cook for 20 minutes.",
+     "Add the pumpkin, corn and chickpeas and simmer for another 20 to 25 minutes until the vegetables are tender. The yuca must be fully cooked and tender; never eat it raw.",
+     "Taste and adjust the salt. Sprinkle with cilantro and serve hot."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+     "Check the broth label for allergens. Use peeled, prepared yuca and discard its tough center."
+    ],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming.",
+    "variations": []
+   },
+   "vegan": {
+    "title": "Vegetable Sancocho with Yuca and Corn",
+    "description": "A vegetable soup with yuca, pumpkin, corn and cilantro.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 55,
+    "ingredients": [
+     {
+      "amount": "1",
+      "unit": "tbsp",
+      "item": "olive oil"
+     },
+     {
+      "amount": "1",
+      "unit": "",
+      "item": "onion, chopped"
+     },
+     {
+      "amount": "3",
+      "unit": "",
+      "item": "garlic cloves, minced"
+     },
+     {
+      "amount": "6",
+      "unit": "cups",
+      "item": "vegetable broth"
+     },
+     {
+      "amount": "1",
+      "unit": "lb",
+      "item": "peeled yuca, cut into chunks, fibrous core removed"
+     },
+     {
+      "amount": "2",
+      "unit": "cups",
+      "item": "peeled pumpkin or butternut squash, cubed"
+     },
+     {
+      "amount": "2",
+      "unit": "",
+      "item": "ears corn, cut into thirds"
+     },
+     {
+      "amount": "1",
+      "unit": "can",
+      "item": "chickpeas (15 oz), drained and rinsed"
+     },
+     {
+      "amount": "1",
+      "unit": "tsp",
+      "item": "dried oregano"
+     },
+     {
+      "amount": "3/4",
+      "unit": "tsp",
+      "item": "salt, plus more to taste"
+     },
+     {
+      "amount": "1/4",
+      "unit": "cup",
+      "item": "chopped fresh cilantro"
+     }
+    ],
+    "steps": [
+     "Heat the oil in a large pot over medium heat. Cook the onion for 5 minutes until soft, then add the garlic and oregano for 30 seconds.",
+     "Add the broth, yuca and salt. Bring to a simmer, partially cover and cook for 20 minutes.",
+     "Add the pumpkin, corn and chickpeas and simmer for another 20 to 25 minutes until the vegetables are tender. The yuca must be fully cooked and tender; never eat it raw.",
+     "Taste and adjust the salt. Sprinkle with cilantro and serve hot."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+     "Check the broth label for allergens. Use peeled, prepared yuca and discard its tough center."
+    ],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming.",
+    "variations": []
+   }
   }
  },
  "dons-special-daiquiri": {
@@ -23225,6 +23610,59 @@
    "tips": [],
    "make_ahead": "",
    "variations": []
+  }
+ },
+ "gin-pahit": {
+  "kind": "cocktail",
+  "recipe": {
+   "title": "Gin Pahit",
+   "description": "A brisk gin cocktail accented with aromatic bitters and lemon peel.",
+   "servings": 1,
+   "prep_minutes": 3,
+   "cook_minutes": 0,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "London dry gin"
+    },
+    {
+     "amount": "3",
+     "unit": "dashes",
+     "item": "aromatic bitters"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "ice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "lemon twist"
+    }
+   ],
+   "steps": [
+    "Stir the gin and bitters with ice until well chilled.",
+    "Strain into a chilled cocktail glass and garnish with the lemon twist."
+   ],
+   "allergens": [],
+   "cocktail": {
+    "glass": "cocktail glass",
+    "garnish": "lemon twist",
+    "alcoholic": true,
+    "non_alcoholic_version": "Stir a non-alcoholic gin alternative with alcohol-free aromatic bitters and ice; strain into a chilled glass."
+   },
+   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+   "tips": [
+    "Bitters vary in intensity, so start with a few dashes and adjust to taste."
+   ],
+   "make_ahead": "",
+   "variations": []
+  },
+  "variants": {
+   "vegetarian": "same",
+   "vegan": "same"
   }
  },
  "gin-rickey": {
@@ -37297,6 +37735,81 @@
    "variations": []
   }
  },
+ "mujadara-lentils-rice": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Mujadara (Lentils and Rice with Onions)",
+   "description": "A comforting Middle Eastern dish of tender lentils and rice topped with deeply golden onions.",
+   "servings": 4,
+   "prep_minutes": 15,
+   "cook_minutes": 45,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "brown lentils, rinsed"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "long-grain white rice, rinsed"
+    },
+    {
+     "amount": "4",
+     "unit": "cups",
+     "item": "water, divided, plus more as needed"
+    },
+    {
+     "amount": "3",
+     "unit": "",
+     "item": "onions, thinly sliced"
+    },
+    {
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "olive oil"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "ground cumin"
+    },
+    {
+     "amount": "3/4",
+     "unit": "tsp",
+     "item": "salt"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "chopped fresh parsley"
+    },
+    {
+     "amount": "4",
+     "unit": "",
+     "item": "lemon wedges"
+    }
+   ],
+   "steps": [
+    "Simmer the lentils in 3 cups water for 15 to 20 minutes until beginning to soften but still firm. Drain.",
+    "Meanwhile, heat the oil in a wide skillet over medium heat. Cook the onions for 25 to 30 minutes, stirring frequently, until deep golden. Lower the heat if they begin to burn. Set aside half for topping.",
+    "Stir the cumin into the remaining onions for 30 seconds. Add the rice, drained lentils, remaining 1 cup water and salt. Bring to a simmer, cover and cook on low for 15 to 18 minutes, adding a little more water if needed, until the rice and lentils are tender.",
+    "Rest covered for 5 minutes, fluff and serve topped with the reserved onions and parsley, with lemon wedges."
+   ],
+   "allergens": [],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Different lentils cook at different speeds; add a splash of water and cook longer if needed."
+   ],
+   "make_ahead": "Refrigerate leftovers promptly for up to 3 days. Reheat until steaming with a splash of water.",
+   "variations": []
+  },
+  "variants": {
+   "vegetarian": "same",
+   "vegan": "same"
+  }
+ },
  "mulled-wine": {
   "kind": "cocktail",
   "recipe": {
@@ -51198,6 +51711,59 @@
    "variations": []
   }
  },
+ "stone-fence-cocktail": {
+  "kind": "cocktail",
+  "recipe": {
+   "title": "Stone Fence",
+   "description": "Bourbon and apple cider served tall over ice with an apple slice.",
+   "servings": 1,
+   "prep_minutes": 3,
+   "cook_minutes": 0,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "bourbon whiskey"
+    },
+    {
+     "amount": "4",
+     "unit": "oz",
+     "item": "chilled non-alcoholic apple cider"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "ice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "apple slice, for garnish"
+    }
+   ],
+   "steps": [
+    "Fill a highball glass with ice, add the bourbon and apple cider, and stir gently.",
+    "Garnish with the apple slice."
+   ],
+   "allergens": [],
+   "cocktail": {
+    "glass": "highball glass",
+    "garnish": "apple slice",
+    "alcoholic": true,
+    "non_alcoholic_version": "Combine non-alcoholic apple cider and chilled black tea over ice; garnish with an apple slice."
+   },
+   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+   "tips": [
+    "Use fresh non-alcoholic apple cider for this version; hard cider produces a stronger drink."
+   ],
+   "make_ahead": "",
+   "variations": []
+  },
+  "variants": {
+   "vegetarian": "same",
+   "vegan": "same"
+  }
+ },
  "strawberry-balsamic-bourbon-smash": {
   "kind": "cocktail",
   "recipe": {
@@ -51569,6 +52135,217 @@
    "variations": []
   }
  },
+ "sukiyaki-beef-tofu-hot-pot": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Sukiyaki-Style Beef and Tofu Hot Pot",
+   "description": "Thin beef, tofu, napa cabbage and shiitake mushrooms simmered in a savory-sweet Japanese-style broth.",
+   "servings": 4,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "thinly sliced beef"
+    },
+    {
+     "amount": "14",
+     "unit": "oz",
+     "item": "firm tofu, drained and cubed"
+    },
+    {
+     "amount": "4",
+     "unit": "cups",
+     "item": "chopped napa cabbage"
+    },
+    {
+     "amount": "8",
+     "unit": "oz",
+     "item": "shiitake mushrooms, stems removed and caps sliced"
+    },
+    {
+     "amount": "7",
+     "unit": "oz",
+     "item": "shirataki noodles, drained and rinsed"
+    },
+    {
+     "amount": "3",
+     "unit": "",
+     "item": "scallions, cut into lengths"
+    },
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "soy sauce"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "mirin"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "sugar"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "water"
+    }
+   ],
+   "steps": [
+    "Stir the soy sauce, mirin, sugar and water together in a wide pan and bring to a gentle simmer.",
+    "Add the tofu, cabbage, mushrooms and shirataki noodles. Cover and simmer for 8 to 10 minutes until the vegetables are tender.",
+    "Add the beef and scallions, separating the slices. Simmer for 3 to 5 minutes until the beef is fully cooked and hot throughout.",
+    "Divide among four bowls and serve with the broth. This version is served without raw egg."
+   ],
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Check the mirin label for allergens and alcohol content. For gluten-free needs, use certified gluten-free tamari."
+   ],
+   "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.",
+   "variations": []
+  },
+  "variants": {
+   "vegetarian": {
+    "title": "Mushroom and Tofu Sukiyaki-Style Hot Pot",
+    "description": "Tofu, mushrooms and napa cabbage in a savory-sweet broth.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 20,
+    "ingredients": [
+     {
+      "amount": "28",
+      "unit": "oz",
+      "item": "firm tofu, drained and cubed"
+     },
+     {
+      "amount": "4",
+      "unit": "cups",
+      "item": "chopped napa cabbage"
+     },
+     {
+      "amount": "12",
+      "unit": "oz",
+      "item": "shiitake mushrooms, stems removed and caps sliced"
+     },
+     {
+      "amount": "3",
+      "unit": "",
+      "item": "scallions, cut into lengths"
+     },
+     {
+      "amount": "1/3",
+      "unit": "cup",
+      "item": "soy sauce"
+     },
+     {
+      "amount": "1/4",
+      "unit": "cup",
+      "item": "mirin"
+     },
+     {
+      "amount": "1",
+      "unit": "tbsp",
+      "item": "sugar"
+     },
+     {
+      "amount": "1",
+      "unit": "cup",
+      "item": "water"
+     }
+    ],
+    "steps": [
+     "Stir the soy sauce, mirin, sugar and water together in a wide pan and bring to a gentle simmer.",
+     "Add the tofu, cabbage and mushrooms. Cover and simmer for 10 to 12 minutes until the vegetables are tender and the tofu is hot.",
+     "Add the scallions and simmer for 2 minutes. Divide among four bowls with the broth."
+    ],
+    "allergens": [
+     "soy",
+     "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+     "Check the mirin label for allergens and alcohol content. For gluten-free needs, use certified gluten-free tamari."
+    ],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.",
+    "variations": []
+   },
+   "vegan": {
+    "title": "Mushroom and Tofu Sukiyaki-Style Hot Pot",
+    "description": "Tofu, mushrooms and napa cabbage in a savory-sweet broth.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 20,
+    "ingredients": [
+     {
+      "amount": "28",
+      "unit": "oz",
+      "item": "firm tofu, drained and cubed"
+     },
+     {
+      "amount": "4",
+      "unit": "cups",
+      "item": "chopped napa cabbage"
+     },
+     {
+      "amount": "12",
+      "unit": "oz",
+      "item": "shiitake mushrooms, stems removed and caps sliced"
+     },
+     {
+      "amount": "3",
+      "unit": "",
+      "item": "scallions, cut into lengths"
+     },
+     {
+      "amount": "1/3",
+      "unit": "cup",
+      "item": "soy sauce"
+     },
+     {
+      "amount": "1/4",
+      "unit": "cup",
+      "item": "mirin"
+     },
+     {
+      "amount": "1",
+      "unit": "tbsp",
+      "item": "sugar"
+     },
+     {
+      "amount": "1",
+      "unit": "cup",
+      "item": "water"
+     }
+    ],
+    "steps": [
+     "Stir the soy sauce, mirin, sugar and water together in a wide pan and bring to a gentle simmer.",
+     "Add the tofu, cabbage and mushrooms. Cover and simmer for 10 to 12 minutes until the vegetables are tender and the tofu is hot.",
+     "Add the scallions and simmer for 2 minutes. Divide among four bowls with the broth."
+    ],
+    "allergens": [
+     "soy",
+     "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+     "Check the mirin label for allergens and alcohol content. For gluten-free needs, use certified gluten-free tamari."
+    ],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.",
+    "variations": []
+   }
+  }
+ },
  "sweet-and-sour-pork": {
   "kind": "meal",
   "recipe": {
@@ -51789,6 +52566,104 @@
    ],
    "make_ahead": "Refrigerate promptly and use within 2 days. Keep the salad cold and do not leave cooked fish at room temperature for more than 2 hours.",
    "variations": []
+  }
+ },
+ "sweet-potato-chickpea-peanut-stew": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Sweet Potato Chickpea Peanut Stew",
+   "description": "Sweet potatoes, chickpeas and spinach in a rich tomato and peanut sauce, served over rice.",
+   "servings": 4,
+   "prep_minutes": 15,
+   "cook_minutes": 30,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "long-grain white rice"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "water, for the rice"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "neutral oil"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "onion, chopped"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "garlic cloves, minced"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "sweet potatoes, peeled and diced"
+    },
+    {
+     "amount": "1",
+     "unit": "can",
+     "item": "diced tomatoes (14.5 oz)"
+    },
+    {
+     "amount": "1",
+     "unit": "can",
+     "item": "chickpeas (15 oz), drained and rinsed"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "water"
+    },
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "unsweetened peanut butter"
+    },
+    {
+     "amount": "3",
+     "unit": "cups",
+     "item": "baby spinach"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "salt"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "chopped roasted peanuts"
+    }
+   ],
+   "steps": [
+    "Bring the rice and 2 cups water to a boil. Cover and simmer on low for 15 to 18 minutes until tender; rest 5 minutes.",
+    "Meanwhile, heat the oil in a pot over medium heat. Cook the onion for 5 minutes, then add the garlic for 30 seconds.",
+    "Add the sweet potatoes, tomatoes, chickpeas and remaining 2 cups water. Simmer covered for 15 to 20 minutes until the sweet potatoes are tender.",
+    "Whisk a ladleful of hot broth into the peanut butter in a bowl, then stir it into the pot. Add the spinach and salt and simmer for 2 minutes until wilted.",
+    "Serve the stew over rice and sprinkle with the roasted peanuts."
+   ],
+   "allergens": [
+    "peanuts"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Thin the stew with a little water if the peanut sauce becomes too thick. Check peanut butter labels for other allergens."
+   ],
+   "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming hot.",
+   "variations": []
+  },
+  "variants": {
+   "vegetarian": "same",
+   "vegan": "same"
   }
  },
  "sweet-potato-kale-black-bean-chili": {
