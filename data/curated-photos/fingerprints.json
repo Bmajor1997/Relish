@@ -2607,6 +2607,22 @@
   "phash": "5e2df8f4214487a7",
   "sha256": "17021988ee123000813193f46228bbe0e2f3eafc01f990f4eaa215e48b249e30"
  },
+ "chicken-tinola-papaya.jpg": {
+  "crops": [
+   "90d57236b358a7e1",
+   "5a0f9a9f532c1339",
+   "64a5d6e66790cf03",
+   "0b899d5c375a55e1",
+   "7f220f87c8cca5e1",
+   "a7686a2e87c8eda1",
+   "3b1f4b733194d099",
+   "9f211612cb71799b",
+   "814d8ddd361778a3",
+   "85c0ddc0e8fcb7a1"
+  ],
+  "phash": "89a11ca7b7542779",
+  "sha256": "81620811626655512f4ec2dd634b9289c7639e74c39acefb4bbd3b7e4c05943b"
+ },
  "chicken-tortilla-soup.jpg": {
   "crops": [
    "8180efaa3642ff65",
@@ -4447,6 +4463,22 @@
   "phash": "2346dd6430a4ef79",
   "sha256": "4216e8b73f09f6d59b22dae45ba55af23b8ae9b3fd2ab499f17240969917d4ab"
  },
+ "ful-medames-fava-beans.jpg": {
+  "crops": [
+   "37fe7df44001033d",
+   "d70f1f5cf0c0c307",
+   "6fe8a82894a557d5",
+   "42037f7ffc410137",
+   "fcc0e0c64381abfd",
+   "b980e8804e43ff3f",
+   "ad1cdc3c70f0e307",
+   "83e9b0cd74355715",
+   "a1012b2ff444f737",
+   "ba83c02ea3f4ab35"
+  ],
+  "phash": "d30f3f2ef0a14315",
+  "sha256": "8dc92bc591c3cee923e5f3a31e97bbead01c4e7766c082f2d1f9db711c279992"
+ },
  "fuzzy-navel.jpg": {
   "crops": [
    "f8e4ea0485b5ea69",
@@ -4974,6 +5006,22 @@
   ],
   "phash": "e4281e5e5c5ef0e1",
   "sha256": "84f8ae06f5cef05b65eb3a628acea08c0db2812f5709ddba847d03976c0a4dcd"
+ },
+ "greek-beef-stifado.jpg": {
+  "crops": [
+   "28428ba6697fa5a7",
+   "d8a9e140bd0f50f7",
+   "52935a4689ba6d5d",
+   "55b4508ba97995ad",
+   "54adb6657917a107",
+   "ddd10d94e5799505",
+   "e68d1782de07283f",
+   "485768c839abcd5d",
+   "d446944b9be9d985",
+   "5cf1e2491b96918f"
+  ],
+  "phash": "35fb12416b0bb947",
+  "sha256": "fd189b5b0f3dc7f0f7cb4c09e078341c5e25abe75514b86431d2654105b8b534"
  },
  "greek-pastitsio.jpg": {
   "crops": [
@@ -5839,6 +5887,22 @@
   "phash": "ba8aaa5c53740bab",
   "sha256": "f838dbb60e7d00438165bab6c5e158b6d442d57d1fec80230fa694e8a30ab53f"
  },
+ "japanese-slipper.jpg": {
+  "crops": [
+   "04360bdccfe7e039",
+   "f49fa34c27233899",
+   "adf65b381e0f80e1",
+   "5b843e211ccfe179",
+   "3a4bd44ec7e53039",
+   "e5f4ab0cce876071",
+   "9aee073496935c4d",
+   "fd8c92a174ff2901",
+   "443b48f7390f8771",
+   "c444f4efa7217079"
+  ],
+  "phash": "bc432b9887c77839",
+  "sha256": "c8b2e22eaafc4e398ab72fbd7f04132a353fd5818a8fe4180c2d6bc94516383d"
+ },
  "japanese-soba-noodles.jpg": {
   "crops": [
    "128ef384c7cdc693",
@@ -6190,6 +6254,22 @@
   ],
   "phash": "681cd2406236fbdf",
   "sha256": "a2bacc106d4bc6c6abb7e8daa3a8e9cd9e0455c9288052474afe9a3312de1f0f"
+ },
+ "kuku-sabzi-herb-frittata.jpg": {
+  "crops": [
+   "2e25de70fc058795",
+   "07d53e187ef04347",
+   "5aeb0ec13c653535",
+   "d15b09cbf984859d",
+   "b1de70dd8401c79d",
+   "fcbc54f21416139d",
+   "06e23e8e7e3a6127",
+   "bdc8ac548dcd65c1",
+   "bd100bade9f8151d",
+   "61be350c1671cadd"
+  ],
+  "phash": "51cb83199ef58595",
+  "sha256": "381c40594dde325ceed7f18922939611e5aca2d5ae2fcd4ad0f33270bb847ac7"
  },
  "kung-pao-chicken.jpg": {
   "crops": [
@@ -9023,6 +9103,22 @@
   "phash": "a1252736d6dc4979",
   "sha256": "d381d8c37fc5ba7c893ada6b88fd10c1ccd77e54c287a179b1b05c03e3c5b3d9"
  },
+ "presbyterian.jpg": {
+  "crops": [
+   "d910666d1f0fda51",
+   "6dd8b2a0cf8728b9",
+   "11e0464d7fff12a1",
+   "26edb8e0a80fdb51",
+   "04668d1f9f6ed071",
+   "5a19268f9f5fc0c1",
+   "07e07b9327479c99",
+   "64851ef9827d6627",
+   "5825ad51e01f5fd1",
+   "7ad9997a5f60c061"
+  ],
+  "phash": "897ee0708f07dab1",
+  "sha256": "79785720fa8323b9e3ba034366799bbaa7ef2462ecf8a2ac636110793c676b49"
+ },
  "pulled-pork-sandwich.jpg": {
   "crops": [
    "a62a71a92ee531cd",
@@ -9230,6 +9326,22 @@
   ],
   "phash": "8da934c7541195df",
   "sha256": "064727ba8f556a60b80974d2599cd9088de2fffd651a4a1c7553f66e5eb11582"
+ },
+ "red-lion-cocktail.jpg": {
+  "crops": [
+   "304f8270f543bef1",
+   "90a7fafc7d201239",
+   "e1ff1e802dab5641",
+   "de311f0e1c053ef1",
+   "ce8070b5270fbaf1",
+   "27808ee0d587fee1",
+   "0b0cb7fc8f81c38d",
+   "1e11f04fa9ea5655",
+   "30c8713f3e1d1e71",
+   "37312d9f2a7eb041"
+  ],
+  "phash": "0907c0ffed825679",
+  "sha256": "ba4fbde43d122c0efe11b289269d9b80a6e1879366b3286a89c2cf0b828c24f9"
  },
  "remember-the-maine.jpg": {
   "crops": [
@@ -10094,6 +10206,22 @@
   ],
   "phash": "5eb9b7360c6dc061",
   "sha256": "c96c2347727556f6ef91f9cff678ae35d664e2bf432a7615c5d7de2f9f9a4118"
+ },
+ "silver-bullet-cocktail.jpg": {
+  "crops": [
+   "3f30389fc3e37811",
+   "87d8cc4761319ed9",
+   "eae4f0fc1f83c0a1",
+   "c8cf62389ec37a91",
+   "90fccfc3e1723c11",
+   "29be809fc7e3f011",
+   "0563acb79199ce69",
+   "138681e8ff7f8a09",
+   "ab82cf62384fe351",
+   "69ef73a231383c13"
+  ],
+  "phash": "67503c9ec1f23ab1",
+  "sha256": "1e0202d74a1df8caac8a89916b9ee3b709796eb88008908cbaaa50c0d8f7f8d0"
  },
  "silver-fizz.jpg": {
   "crops": [

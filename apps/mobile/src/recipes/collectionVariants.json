@@ -3919,5 +3919,175 @@
   },
   "kalimotxo": { "vegetarian": "same", "vegan": "same" },
   "palmetto-cocktail": { "vegetarian": "same", "vegan": "same" },
-  "bicyclette": { "vegetarian": "same", "vegan": "same" }
+  "bicyclette": { "vegetarian": "same", "vegan": "same" },
+  "ful-medames-fava-beans": { "vegetarian": "same", "vegan": "same" },
+  "kuku-sabzi-herb-frittata": {
+    "vegetarian": "same",
+    "vegan": {
+      "title": "Persian-Style Herb and Chickpea Frittata",
+      "description": "A green herb and chickpea-flour frittata with tomatoes and flatbread.",
+      "servings": 4,
+      "prep_minutes": 20,
+      "cook_minutes": 25,
+      "ingredients": [
+        { "amount": "1", "unit": "cup", "item": "chickpea flour" },
+        { "amount": "1", "unit": "cup", "item": "water" },
+        { "amount": "1", "unit": "cup", "item": "finely chopped parsley" },
+        { "amount": "1", "unit": "cup", "item": "finely chopped cilantro" },
+        { "amount": "1/2", "unit": "cup", "item": "finely chopped dill" },
+        { "amount": "3", "unit": "", "item": "scallions, thinly sliced" },
+        { "amount": "1/2", "unit": "tsp", "item": "ground turmeric" },
+        { "amount": "1/2", "unit": "tsp", "item": "salt" },
+        { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+        { "amount": "2", "unit": "", "item": "tomatoes, sliced" },
+        { "amount": "4", "unit": "", "item": "vegan wheat flatbreads" }
+      ],
+      "steps": [
+        "Heat the oven to 375°F. Whisk the chickpea flour and water until smooth, then stir in the turmeric, salt, herbs and scallions.",
+        "Heat the oil in a 9-inch oven-safe skillet over medium heat. Pour in the mixture and cook for 3 to 4 minutes until the edges begin to set.",
+        "Transfer to the oven and bake for 18 to 22 minutes until firm and cooked through.",
+        "Rest for 5 minutes, cut into wedges and serve with sliced tomatoes and flatbread."
+      ],
+      "allergens": ["wheat"],
+      "cocktail": null,
+      "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+      "tips": ["Dry the washed herbs thoroughly and whisk out any lumps in the batter."],
+      "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until hot.",
+      "variations": []
+    }
+  },
+  "chicken-tinola-papaya": {
+    "vegetarian": {
+      "title": "Ginger Papaya and Tofu Soup",
+      "description": "A ginger broth with tofu, green papaya and spinach.",
+      "servings": 4,
+      "prep_minutes": 15,
+      "cook_minutes": 45,
+      "ingredients": [
+        { "amount": "14", "unit": "oz", "item": "firm tofu, drained and cubed" },
+        { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+        { "amount": "1", "unit": "", "item": "onion, sliced" },
+        { "amount": "3", "unit": "", "item": "garlic cloves, minced" },
+        { "amount": "2", "unit": "tbsp", "item": "fresh ginger, cut into matchsticks" },
+        { "amount": "6", "unit": "cups", "item": "vegetable broth" },
+        { "amount": "1", "unit": "tbsp", "item": "soy sauce" },
+        { "amount": "2", "unit": "cups", "item": "peeled green papaya, seeded and cut into chunks" },
+        { "amount": "3", "unit": "cups", "item": "baby spinach" },
+        { "amount": "1/4", "unit": "tsp", "item": "black pepper" }
+      ],
+      "steps": [
+        "Heat the oil in a pot over medium heat. Cook the onion and ginger for 5 minutes, then add the garlic for 30 seconds.",
+        "Add the broth and green papaya. Bring to a simmer, cover and cook for 15 to 20 minutes until the papaya is tender.",
+        "Add the tofu and soy sauce and simmer for 5 minutes until hot. Stir in the spinach until wilted, season with pepper and serve."
+      ],
+      "allergens": ["soy", "wheat"],
+      "cocktail": null,
+      "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+      "tips": [
+        "Use unripe green papaya; chayote can be substituted. Check the broth label for allergens and choose certified gluten-free tamari if needed."
+      ],
+      "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+      "variations": []
+    },
+    "vegan": {
+      "title": "Ginger Papaya and Tofu Soup",
+      "description": "A ginger broth with tofu, green papaya and spinach.",
+      "servings": 4,
+      "prep_minutes": 15,
+      "cook_minutes": 45,
+      "ingredients": [
+        { "amount": "14", "unit": "oz", "item": "firm tofu, drained and cubed" },
+        { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+        { "amount": "1", "unit": "", "item": "onion, sliced" },
+        { "amount": "3", "unit": "", "item": "garlic cloves, minced" },
+        { "amount": "2", "unit": "tbsp", "item": "fresh ginger, cut into matchsticks" },
+        { "amount": "6", "unit": "cups", "item": "vegetable broth" },
+        { "amount": "1", "unit": "tbsp", "item": "soy sauce" },
+        { "amount": "2", "unit": "cups", "item": "peeled green papaya, seeded and cut into chunks" },
+        { "amount": "3", "unit": "cups", "item": "baby spinach" },
+        { "amount": "1/4", "unit": "tsp", "item": "black pepper" }
+      ],
+      "steps": [
+        "Heat the oil in a pot over medium heat. Cook the onion and ginger for 5 minutes, then add the garlic for 30 seconds.",
+        "Add the broth and green papaya. Bring to a simmer, cover and cook for 15 to 20 minutes until the papaya is tender.",
+        "Add the tofu and soy sauce and simmer for 5 minutes until hot. Stir in the spinach until wilted, season with pepper and serve."
+      ],
+      "allergens": ["soy", "wheat"],
+      "cocktail": null,
+      "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+      "tips": [
+        "Use unripe green papaya; chayote can be substituted. Check the broth label for allergens and choose certified gluten-free tamari if needed."
+      ],
+      "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+      "variations": []
+    }
+  },
+  "greek-beef-stifado": {
+    "vegetarian": {
+      "title": "Mushroom and Pearl Onion Stifado",
+      "description": "Mushrooms and pearl onions slow-simmered in a spiced tomato sauce, served with rustic bread.",
+      "servings": 4,
+      "prep_minutes": 20,
+      "cook_minutes": 45,
+      "ingredients": [
+        { "amount": "1 1/2", "unit": "lb", "item": "mushrooms, halved" },
+        { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+        { "amount": "1", "unit": "lb", "item": "peeled pearl onions" },
+        { "amount": "3", "unit": "", "item": "garlic cloves, minced" },
+        { "amount": "1", "unit": "can", "item": "crushed tomatoes (14.5 oz)" },
+        { "amount": "1", "unit": "cup", "item": "water" },
+        { "amount": "2", "unit": "tbsp", "item": "red wine vinegar" },
+        { "amount": "1/2", "unit": "tsp", "item": "ground cinnamon" },
+        { "amount": "2", "unit": "", "item": "bay leaves" },
+        { "amount": "3/4", "unit": "tsp", "item": "salt" },
+        { "amount": "4", "unit": "", "item": "slices vegan rustic wheat bread" }
+      ],
+      "steps": [
+        "Heat the oil in a heavy pot over medium heat. Cook the pearl onions for 5 minutes, then add the mushrooms and cook for 8 minutes. Add the garlic for 30 seconds.",
+        "Add the tomatoes, water, vinegar, cinnamon, bay leaves and salt. Bring to a simmer, cover and cook for 25 to 30 minutes until the onions are tender. Add water if the sauce gets too thick.",
+        "Remove the bay leaves and serve with the bread."
+      ],
+      "allergens": ["wheat"],
+      "cocktail": null,
+      "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+      "tips": ["Frozen peeled pearl onions save preparation time; check the bread label for allergens and animal ingredients."],
+      "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+      "variations": []
+    },
+    "vegan": {
+      "title": "Mushroom and Pearl Onion Stifado",
+      "description": "Mushrooms and pearl onions slow-simmered in a spiced tomato sauce, served with rustic bread.",
+      "servings": 4,
+      "prep_minutes": 20,
+      "cook_minutes": 45,
+      "ingredients": [
+        { "amount": "1 1/2", "unit": "lb", "item": "mushrooms, halved" },
+        { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+        { "amount": "1", "unit": "lb", "item": "peeled pearl onions" },
+        { "amount": "3", "unit": "", "item": "garlic cloves, minced" },
+        { "amount": "1", "unit": "can", "item": "crushed tomatoes (14.5 oz)" },
+        { "amount": "1", "unit": "cup", "item": "water" },
+        { "amount": "2", "unit": "tbsp", "item": "red wine vinegar" },
+        { "amount": "1/2", "unit": "tsp", "item": "ground cinnamon" },
+        { "amount": "2", "unit": "", "item": "bay leaves" },
+        { "amount": "3/4", "unit": "tsp", "item": "salt" },
+        { "amount": "4", "unit": "", "item": "slices vegan rustic wheat bread" }
+      ],
+      "steps": [
+        "Heat the oil in a heavy pot over medium heat. Cook the pearl onions for 5 minutes, then add the mushrooms and cook for 8 minutes. Add the garlic for 30 seconds.",
+        "Add the tomatoes, water, vinegar, cinnamon, bay leaves and salt. Bring to a simmer, cover and cook for 25 to 30 minutes until the onions are tender. Add water if the sauce gets too thick.",
+        "Remove the bay leaves and serve with the bread."
+      ],
+      "allergens": ["wheat"],
+      "cocktail": null,
+      "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+      "tips": ["Frozen peeled pearl onions save preparation time; check the bread label for allergens and animal ingredients."],
+      "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+      "variations": []
+    }
+  },
+  "japanese-slipper": { "vegetarian": "same", "vegan": "same" },
+  "presbyterian": { "vegetarian": "same", "vegan": "same" },
+  "red-lion-cocktail": { "vegetarian": "same", "vegan": "same" },
+  "silver-bullet-cocktail": { "vegetarian": "same", "vegan": "same" }
 }

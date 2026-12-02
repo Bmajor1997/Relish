@@ -5327,6 +5327,62 @@
       "names": [
         "Bicyclette"
       ]
+    },
+    {
+      "file": "ful-medames-fava-beans.jpg",
+      "kind": "meal",
+      "names": [
+        "Ful Medames"
+      ]
+    },
+    {
+      "file": "kuku-sabzi-herb-frittata.jpg",
+      "kind": "meal",
+      "names": [
+        "Kuku Sabzi (Persian Herb Frittata)"
+      ]
+    },
+    {
+      "file": "chicken-tinola-papaya.jpg",
+      "kind": "meal",
+      "names": [
+        "Chicken Tinola with Green Papaya"
+      ]
+    },
+    {
+      "file": "greek-beef-stifado.jpg",
+      "kind": "meal",
+      "names": [
+        "Greek Beef Stifado"
+      ]
+    },
+    {
+      "file": "japanese-slipper.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Japanese Slipper"
+      ]
+    },
+    {
+      "file": "presbyterian.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Presbyterian"
+      ]
+    },
+    {
+      "file": "red-lion-cocktail.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Red Lion"
+      ]
+    },
+    {
+      "file": "silver-bullet-cocktail.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Silver Bullet"
+      ]
     }
   ]
 }

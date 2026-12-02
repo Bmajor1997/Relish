@@ -22297,5 +22297,247 @@
     "tips": ["Choose a wine labeled vegan if serving vegans."],
     "make_ahead": "",
     "variations": []
+  },
+  "ful-medames-fava-beans": {
+    "title": "Ful Medames",
+    "description": "Warm Egyptian-style fava beans with lemon, cumin, tomatoes and parsley, served with flatbread.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 15,
+    "ingredients": [
+      { "amount": "2", "unit": "cans", "item": "cooked fava beans (15 oz each), drained and rinsed" },
+      { "amount": "1/2", "unit": "cup", "item": "water" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "2", "unit": "tbsp", "item": "fresh lemon juice" },
+      { "amount": "2", "unit": "", "item": "tomatoes, diced" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh parsley" },
+      { "amount": "4", "unit": "", "item": "wheat flatbreads" },
+      { "amount": "4", "unit": "", "item": "lemon wedges" }
+    ],
+    "steps": [
+      "Put the fava beans, water, garlic, cumin and salt in a saucepan. Simmer for 10 to 12 minutes, stirring occasionally, until the beans are hot.",
+      "Mash some of the beans with a fork, leaving plenty whole. Stir in the olive oil and lemon juice and taste for seasoning.",
+      "Divide among four bowls, top with tomatoes and parsley and serve with flatbread and lemon wedges."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check canned fava beans and flatbread labels for allergens."],
+    "make_ahead": "Refrigerate cooked beans promptly for up to 3 days; reheat until steaming before adding fresh toppings.",
+    "variations": []
+  },
+  "kuku-sabzi-herb-frittata": {
+    "title": "Kuku Sabzi (Persian Herb Frittata)",
+    "description": "A green Persian-style herb frittata with parsley, cilantro and dill, served with tomatoes and flatbread.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 25,
+    "ingredients": [
+      { "amount": "6", "unit": "", "item": "eggs" },
+      { "amount": "1", "unit": "cup", "item": "finely chopped parsley" },
+      { "amount": "1", "unit": "cup", "item": "finely chopped cilantro" },
+      { "amount": "1/2", "unit": "cup", "item": "finely chopped dill" },
+      { "amount": "3", "unit": "", "item": "scallions, thinly sliced" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground turmeric" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "2", "unit": "", "item": "tomatoes, sliced" },
+      { "amount": "4", "unit": "", "item": "wheat flatbreads" }
+    ],
+    "steps": [
+      "Heat the oven to 375°F. Whisk the eggs with turmeric and salt, then stir in the herbs and scallions.",
+      "Heat the oil in a 9-inch oven-safe skillet over medium heat. Pour in the egg mixture and cook for 3 to 4 minutes until the edges start to set.",
+      "Transfer to the oven and bake for 15 to 20 minutes until the center is set and reaches 160°F.",
+      "Rest for 5 minutes, cut into wedges and serve with sliced tomatoes and flatbread."
+    ],
+    "allergens": ["eggs", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Dry the washed herbs thoroughly so the frittata sets well."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until hot.",
+    "variations": []
+  },
+  "chicken-tinola-papaya": {
+    "title": "Chicken Tinola with Green Papaya",
+    "description": "A Filipino-style ginger broth with chicken, green papaya and spinach.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 45,
+    "ingredients": [
+      { "amount": "4", "unit": "", "item": "bone-in chicken drumsticks (about 1 1/2 lb)" },
+      { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+      { "amount": "1", "unit": "", "item": "onion, sliced" },
+      { "amount": "3", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "2", "unit": "tbsp", "item": "fresh ginger, cut into matchsticks" },
+      { "amount": "6", "unit": "cups", "item": "low-sodium chicken broth" },
+      { "amount": "1", "unit": "tbsp", "item": "fish sauce" },
+      { "amount": "2", "unit": "cups", "item": "peeled green papaya, seeded and cut into chunks" },
+      { "amount": "3", "unit": "cups", "item": "baby spinach" },
+      { "amount": "1/4", "unit": "tsp", "item": "black pepper" }
+    ],
+    "steps": [
+      "Heat the oil in a pot over medium heat. Cook the onion and ginger for 5 minutes, then add the garlic for 30 seconds.",
+      "Add the chicken and broth. Bring to a simmer, cover and cook for 20 minutes. Wash hands and surfaces after handling raw chicken.",
+      "Add the fish sauce and green papaya and simmer for 15 to 20 minutes until the papaya is tender and the chicken reaches 165°F near the bone.",
+      "Stir in the spinach until wilted. Season with pepper and serve hot."
+    ],
+    "allergens": ["fish"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Use unripe green papaya for its firm texture; chayote can be substituted. Check broth and fish sauce labels for allergens."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+    "variations": []
+  },
+  "greek-beef-stifado": {
+    "title": "Greek Beef Stifado",
+    "description": "A Greek-style slow-simmered beef and pearl onion stew in tomato sauce, served with rustic bread.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 110,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "lb", "item": "beef chuck, cut into cubes" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "lb", "item": "peeled pearl onions" },
+      { "amount": "3", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "can", "item": "crushed tomatoes (14.5 oz)" },
+      { "amount": "1", "unit": "cup", "item": "water" },
+      { "amount": "2", "unit": "tbsp", "item": "red wine vinegar" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground cinnamon" },
+      { "amount": "2", "unit": "", "item": "bay leaves" },
+      { "amount": "3/4", "unit": "tsp", "item": "salt" },
+      { "amount": "4", "unit": "", "item": "slices rustic wheat bread" }
+    ],
+    "steps": [
+      "Heat 1 tbsp oil in a heavy pot over medium-high heat. Brown the beef in batches for 5 to 7 minutes, then transfer to a plate. Wash hands and surfaces after handling raw beef.",
+      "Add the remaining oil and pearl onions to the pot. Cook for 5 minutes, then stir in the garlic for 30 seconds.",
+      "Return the beef to the pot and add the tomatoes, water, vinegar, cinnamon, bay leaves and salt. Bring to a simmer, cover and cook on low for 90 to 100 minutes, stirring occasionally, until the beef is tender. Add water if the sauce gets too thick.",
+      "Remove the bay leaves and serve with the bread."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Slow simmering softens beef chuck and keeps the sauce rich; use frozen peeled pearl onions to save time."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+    "variations": []
+  },
+  "japanese-slipper": {
+    "title": "Japanese Slipper",
+    "description": "A bright melon liqueur, orange liqueur and lemon cocktail served straight up.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1", "unit": "oz", "item": "melon liqueur" },
+      { "amount": "1", "unit": "oz", "item": "orange liqueur" },
+      { "amount": "1", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon twist" }
+    ],
+    "steps": [
+      "Shake the melon liqueur, orange liqueur and lemon juice with ice until chilled.",
+      "Fine-strain into a chilled coupe and garnish with the lemon twist."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "lemon twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake melon juice, non-alcoholic orange syrup and lemon juice with ice; strain into a coupe."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Fresh lemon balances the sweetness of the liqueurs."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "presbyterian": {
+    "title": "Presbyterian",
+    "description": "A refreshing Scotch highball topped with ginger ale and soda water.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "blended Scotch whisky" },
+      { "amount": "2", "unit": "oz", "item": "chilled ginger ale" },
+      { "amount": "2", "unit": "oz", "item": "chilled soda water" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon twist" }
+    ],
+    "steps": [
+      "Fill a highball glass with ice and add the Scotch.",
+      "Top with ginger ale and soda water, stir gently and garnish with the lemon twist."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball glass",
+      "garnish": "lemon twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Mix chilled strong black tea with ginger ale and soda water over ice; garnish with lemon."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Add the mixers slowly to preserve their fizz."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "red-lion-cocktail": {
+    "title": "Red Lion",
+    "description": "Gin and orange liqueur shaken with fresh orange and lemon juices.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1", "unit": "oz", "item": "London dry gin" },
+      { "amount": "1", "unit": "oz", "item": "orange liqueur" },
+      { "amount": "1/2", "unit": "oz", "item": "fresh orange juice" },
+      { "amount": "1/2", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "orange twist" }
+    ],
+    "steps": [
+      "Shake the gin, orange liqueur, orange juice and lemon juice with ice until chilled.",
+      "Fine-strain into a chilled coupe and garnish with the orange twist."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "orange twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake chilled non-alcoholic gin alternative, orange juice, lemon juice and a little orange syrup with ice; strain and garnish."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Fresh citrus gives the drink a brighter flavor than bottled juice."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "silver-bullet-cocktail": {
+    "title": "Silver Bullet",
+    "description": "A crisp gin and Scotch cocktail sharpened with fresh lemon.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "oz", "item": "London dry gin" },
+      { "amount": "3/4", "unit": "oz", "item": "blended Scotch whisky" },
+      { "amount": "1/2", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon twist" }
+    ],
+    "steps": [
+      "Shake the gin, Scotch and lemon juice with ice until well chilled.",
+      "Fine-strain into a chilled cocktail glass and garnish with the lemon twist."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "cocktail glass",
+      "garnish": "lemon twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake chilled non-alcoholic gin alternative, strong black tea and lemon juice with ice; strain and garnish."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["A blended Scotch adds a gentle malt note without overwhelming the gin."],
+    "make_ahead": "",
+    "variations": []
   }
 }
