@@ -4128,5 +4128,7 @@
     }
   },
   "caponata-white-beans": { "vegetarian": "same", "vegan": "same" },
-  "sopa-de-fideo-tomato": { "vegetarian": "same", "vegan": "same" }
+  "sopa-de-fideo-tomato": { "vegetarian": "same", "vegan": "same" },
+  "hoppin-john-black-eyed-peas": { "vegetarian": "same", "vegan": "same" },
+  "vegetable-pajeon-scallion-pancake": { "vegetarian": "same", "vegan": "same" }
 }

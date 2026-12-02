@@ -5489,6 +5489,34 @@
       "names": [
         "Tinto de Verano"
       ]
+    },
+    {
+      "file": "hoppin-john-black-eyed-peas.jpg",
+      "kind": "meal",
+      "names": [
+        "Vegetarian Hoppin' John"
+      ]
+    },
+    {
+      "file": "vegetable-pajeon-scallion-pancake.jpg",
+      "kind": "meal",
+      "names": [
+        "Vegetable Pajeon"
+      ]
+    },
+    {
+      "file": "white-port-and-tonic.jpg",
+      "kind": "cocktail",
+      "names": [
+        "White Port and Tonic"
+      ]
+    },
+    {
+      "file": "absinthe-drip.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Absinthe Drip"
+      ]
     }
   ]
 }
