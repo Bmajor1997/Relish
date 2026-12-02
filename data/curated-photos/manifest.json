@@ -5391,6 +5391,20 @@
         "Mujaddara (Rice and Lentils with Onions)",
         "Mujaddara"
       ]
+    },
+    {
+      "file": "garlic-plantain-mofongo.jpg",
+      "kind": "meal",
+      "names": [
+        "Garlic Plantain Mofongo"
+      ]
+    },
+    {
+      "file": "widows-kiss-cocktail.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Widow's Kiss"
+      ]
     }
   ]
 }

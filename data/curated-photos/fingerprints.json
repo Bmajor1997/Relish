@@ -4527,6 +4527,22 @@
   "phash": "366c546c18b95577",
   "sha256": "b732bdf9f9916cd02f33dba3357696e9c95fcb85228612e74e7e21a6046be3ee"
  },
+ "garlic-plantain-mofongo.jpg": {
+  "crops": [
+   "c2c60e163efec943",
+   "eae2e2868e1e21f3",
+   "161edeece4c09317",
+   "bdf9c10305bef803",
+   "343f34bdf8f88103",
+   "1f7abff0b0b04143",
+   "60f943ca8f0e11fb",
+   "8075998d8d866b77",
+   "1bb191414fbcb84f",
+   "bc8bc08b224f475f"
+  ],
+  "phash": "f9dbc0053e1e01d7",
+  "sha256": "8d6bdb88954750db90ab824f0811455264b5928fce7060a628a463eb55df5414"
+ },
  "garlic-shrimp-with-lemony-white-beans.jpg": {
   "crops": [
    "4316aa6aabbac197",
@@ -11726,6 +11742,22 @@
   ],
   "phash": "146753341e1cdbe3",
   "sha256": "8fef155664b812ef4b0efe62dad3ad12987acfa88ee954c17d944a68b6434608"
+ },
+ "widows-kiss-cocktail.jpg": {
+  "crops": [
+   "626a19559ceba715",
+   "3b368988463f7791",
+   "828ab3b57c534ea5",
+   "9da1e271545ee615",
+   "4d9c5186aaeba715",
+   "c66b1c199ea1a733",
+   "da192625321f9be9",
+   "5e3a80a5ccd3dc2d",
+   "a70906635a5aa6f7",
+   "c683639461e3d673"
+  ],
+  "phash": "60ea7184945ee7b5",
+  "sha256": "2c577f13c5d3de5a5f78354669dc80bf871464ad675a4798439f4a1432f6549a"
  },
  "wonton-soup.jpg": {
   "crops": [

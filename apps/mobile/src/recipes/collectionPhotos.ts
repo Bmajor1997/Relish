@@ -3802,4 +3802,18 @@ export const COLLECTION: CollectionDish[] = [
     aliases: ["Mujaddara"],
     source: require("../../assets/collection/mujaddara-rice-lentils.jpg"),
   },
+  {
+    id: "garlic-plantain-mofongo",
+    name: "Garlic Plantain Mofongo",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/garlic-plantain-mofongo.jpg"),
+  },
+  {
+    id: "widows-kiss-cocktail",
+    name: "Widow's Kiss",
+    kind: "cocktail",
+    aliases: [],
+    source: require("../../assets/collection/widows-kiss-cocktail.jpg"),
+  },
 ];
