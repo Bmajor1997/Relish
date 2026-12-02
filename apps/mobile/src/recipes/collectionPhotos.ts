@@ -4208,4 +4208,18 @@ export const COLLECTION: CollectionDish[] = [
     aliases: [],
     source: require("../../assets/collection/saffron-cardamom-gin-tonic.jpg"),
   },
+  {
+    id: "pandan-coconut-rum",
+    name: "Pandan Coconut Rum",
+    kind: "cocktail",
+    aliases: [],
+    source: require("../../assets/collection/pandan-coconut-rum.jpg"),
+  },
+  {
+    id: "grilled-pineapple-rosemary-mezcal",
+    name: "Grilled Pineapple Rosemary Mezcal",
+    kind: "cocktail",
+    aliases: [],
+    source: require("../../assets/collection/grilled-pineapple-rosemary-mezcal.jpg"),
+  },
 ];

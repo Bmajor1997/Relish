@@ -5797,6 +5797,20 @@
       "names": [
         "Saffron Cardamom Gin Tonic"
       ]
+    },
+    {
+      "file": "pandan-coconut-rum.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Pandan Coconut Rum"
+      ]
+    },
+    {
+      "file": "grilled-pineapple-rosemary-mezcal.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Grilled Pineapple Rosemary Mezcal"
+      ]
     }
   ]
 }
