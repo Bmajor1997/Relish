@@ -16359,6 +16359,91 @@
    "variations": []
   }
  },
+ "corn-potato-chowder": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Corn and Potato Chowder",
+   "description": "A dairy-free corn and potato soup with a creamy texture from blended vegetables.",
+   "servings": 4,
+   "prep_minutes": 15,
+   "cook_minutes": 30,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "olive oil"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "onion, diced"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "celery stalk, diced"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "garlic cloves, minced"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "Yukon Gold potatoes, diced into 1/2-inch pieces"
+    },
+    {
+     "amount": "4",
+     "unit": "cups",
+     "item": "frozen sweet corn kernels"
+    },
+    {
+     "amount": "3",
+     "unit": "cups",
+     "item": "vegetable broth"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "dried thyme"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "salt, plus more to taste"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "black pepper"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "chopped fresh parsley"
+    }
+   ],
+   "steps": [
+    "Heat the olive oil in a large pot over medium heat. Cook the onion and celery for 5 minutes until softened, then stir in the garlic for 30 seconds.",
+    "Add the potatoes, corn, vegetable broth, thyme, salt and pepper. Bring to a boil, then reduce the heat and simmer uncovered for 15 to 20 minutes, until the potatoes are tender.",
+    "Carefully transfer about 2 cups of the soup to a blender and blend until smooth, allowing steam to escape according to the blender manufacturer's instructions. Stir the puree back into the pot and heat through. Alternatively, briefly blend part of the soup in the pot with an immersion blender.",
+    "Taste and adjust the seasoning. Divide among bowls and sprinkle with parsley."
+   ],
+   "allergens": [],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Check the vegetable broth label for allergens and salt content."
+   ],
+   "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+   "variations": []
+  },
+  "variants": {
+   "vegetarian": "same",
+   "vegan": "same"
+  }
+ },
  "corpse-reviver": {
   "kind": "cocktail",
   "recipe": {
