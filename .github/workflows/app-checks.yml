@@ -50,8 +50,24 @@ jobs:
         run: python3 scripts/check_recipe_consistency.py
       - name: Test recipe data checks
         run: python3 -m unittest discover -s code_checks -p 'recipe_ci_test.py'
+      - name: Check food-safety test sensitivity
+        run: python3 scripts/check_safety_mutations.py
       - name: Check food-safety advice and cooking times
         run: python3 scripts/check_recipe_quality.py
+      - name: Install image decoder
+        run: python3 -m pip install --disable-pip-version-check Pillow==13.0.0
+      - name: Test image integrity checks
+        run: python3 -m unittest discover -s code_checks -p 'image_integrity_test.py'
+      - name: Decode and inspect collection photos
+        run: python3 scripts/check_image_integrity.py
+      - name: Generate recipe similarity review
+        run: python3 scripts/check_recipe_quality.py --similar > "$RUNNER_TEMP/recipe-similarity-review.txt"
+      - name: Save recipe similarity review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: recipe-similarity-review
+          path: ${{ runner.temp }}/recipe-similarity-review.txt
+          retention-days: 30
       - name: Check for the same photo on two dishes
         run: python3 scripts/check_photo_duplicates.py
       - name: Require reviewed allergen findings
