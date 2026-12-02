@@ -3723,5 +3723,201 @@
       "make_ahead": "Refrigerate in a covered container for up to 3 days; do not leave at room temperature for more than 2 hours.",
       "variations": []
     }
-  }
+  },
+  "tuscan-ribollita": { "vegetarian": "same", "vegan": "same" },
+  "scotch-broth-lamb-barley": {
+    "vegetarian": {
+      "title": "Vegetable and Barley Broth",
+      "description": "A vegetable and pearl barley soup with carrots, leek and parsley.",
+      "servings": 4,
+      "prep_minutes": 20,
+      "cook_minutes": 60,
+      "ingredients": [
+        { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+        { "amount": "1", "unit": "", "item": "onion, diced" },
+        { "amount": "2", "unit": "", "item": "carrots, diced" },
+        { "amount": "1", "unit": "", "item": "leek, cleaned and sliced" },
+        { "amount": "3/4", "unit": "cup", "item": "pearl barley, rinsed" },
+        { "amount": "6", "unit": "cups", "item": "vegetable broth" },
+        { "amount": "1", "unit": "can", "item": "cannellini beans (15 oz), drained and rinsed" },
+        { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+        { "amount": "2", "unit": "tbsp", "item": "chopped fresh parsley" }
+      ],
+      "steps": [
+        "Heat the oil in a large pot over medium heat. Cook the onion, carrots and leek for 5 minutes.",
+        "Add the barley, broth and salt. Bring to a boil, reduce to a simmer, cover and cook for 40 to 50 minutes until the barley is tender.",
+        "Add the beans and simmer for 5 minutes until hot. Taste and adjust salt, then serve with parsley."
+      ],
+      "allergens": [],
+      "cocktail": null,
+      "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+      "tips": ["Barley contains gluten. Check the broth label for allergens."],
+      "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.",
+      "variations": []
+    },
+    "vegan": {
+      "title": "Vegetable and Barley Broth",
+      "description": "A vegetable and pearl barley soup with carrots, leek and parsley.",
+      "servings": 4,
+      "prep_minutes": 20,
+      "cook_minutes": 60,
+      "ingredients": [
+        { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+        { "amount": "1", "unit": "", "item": "onion, diced" },
+        { "amount": "2", "unit": "", "item": "carrots, diced" },
+        { "amount": "1", "unit": "", "item": "leek, cleaned and sliced" },
+        { "amount": "3/4", "unit": "cup", "item": "pearl barley, rinsed" },
+        { "amount": "6", "unit": "cups", "item": "vegetable broth" },
+        { "amount": "1", "unit": "can", "item": "cannellini beans (15 oz), drained and rinsed" },
+        { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+        { "amount": "2", "unit": "tbsp", "item": "chopped fresh parsley" }
+      ],
+      "steps": [
+        "Heat the oil in a large pot over medium heat. Cook the onion, carrots and leek for 5 minutes.",
+        "Add the barley, broth and salt. Bring to a boil, reduce to a simmer, cover and cook for 40 to 50 minutes until the barley is tender.",
+        "Add the beans and simmer for 5 minutes until hot. Taste and adjust salt, then serve with parsley."
+      ],
+      "allergens": [],
+      "cocktail": null,
+      "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+      "tips": ["Barley contains gluten. Check the broth label for allergens."],
+      "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.",
+      "variations": []
+    }
+  },
+  "greek-pastitsio": {
+    "vegetarian": {
+      "title": "Vegetarian Pastitsio",
+      "description": "Baked pasta layered with lentil tomato sauce and creamy béchamel.",
+      "servings": 6,
+      "prep_minutes": 30,
+      "cook_minutes": 60,
+      "ingredients": [
+        { "amount": "12", "unit": "oz", "item": "dry tubular wheat pasta" },
+        { "amount": "1", "unit": "tbsp", "item": "olive oil" },
+        { "amount": "1", "unit": "", "item": "onion, diced" },
+        { "amount": "2", "unit": "cans", "item": "lentils (15 oz each), drained and rinsed" },
+        { "amount": "2", "unit": "cups", "item": "crushed tomatoes" },
+        { "amount": "1/2", "unit": "tsp", "item": "ground cinnamon" },
+        { "amount": "3/4", "unit": "tsp", "item": "salt, divided" },
+        { "amount": "3", "unit": "tbsp", "item": "butter" },
+        { "amount": "3", "unit": "tbsp", "item": "wheat flour" },
+        { "amount": "2", "unit": "cups", "item": "milk" },
+        { "amount": "1", "unit": "", "item": "egg" },
+        { "amount": "1/4", "unit": "cup", "item": "grated vegetarian cheese" }
+      ],
+      "steps": [
+        "Heat the oven to 375°F. Cook the pasta according to package directions until just tender; drain.",
+        "Heat the oil in a skillet over medium heat. Cook the onion for 5 minutes, then add the lentils, tomatoes, cinnamon and 1/2 tsp salt. Simmer for 10 minutes.",
+        "Melt the butter in a saucepan, whisk in the flour and cook for 1 minute. Gradually whisk in the milk and cook, stirring, until thickened. Remove from heat. Whisk the egg in a small bowl, slowly whisk in a little hot sauce, then stir back into the saucepan with the remaining salt.",
+        "Spread half the pasta in a baking dish, cover with lentil sauce and top with the remaining pasta. Pour the béchamel over and sprinkle with cheese.",
+        "Bake for 30 to 35 minutes until golden and the center reaches 160°F. Rest for 10 minutes before slicing."
+      ],
+      "allergens": ["eggs", "milk", "wheat"],
+      "cocktail": null,
+      "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+      "tips": ["Use a thermometer in the center to confirm the egg-containing sauce has reached 160°F."],
+      "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming hot.",
+      "variations": []
+    },
+    "vegan": {
+      "title": "Vegan Pastitsio",
+      "description": "Baked pasta with lentil tomato sauce and a dairy-free béchamel.",
+      "servings": 6,
+      "prep_minutes": 30,
+      "cook_minutes": 60,
+      "ingredients": [
+        { "amount": "12", "unit": "oz", "item": "dry tubular wheat pasta" },
+        { "amount": "1", "unit": "tbsp", "item": "olive oil" },
+        { "amount": "1", "unit": "", "item": "onion, diced" },
+        { "amount": "2", "unit": "cans", "item": "lentils (15 oz each), drained and rinsed" },
+        { "amount": "2", "unit": "cups", "item": "crushed tomatoes" },
+        { "amount": "1/2", "unit": "tsp", "item": "ground cinnamon" },
+        { "amount": "3/4", "unit": "tsp", "item": "salt, divided" },
+        { "amount": "3", "unit": "tbsp", "item": "olive oil, for the sauce" },
+        { "amount": "3", "unit": "tbsp", "item": "wheat flour" },
+        { "amount": "2", "unit": "cups", "item": "unsweetened soy milk" }
+      ],
+      "steps": [
+        "Heat the oven to 375°F. Cook the pasta according to package directions until just tender; drain.",
+        "Heat 1 tbsp oil in a skillet over medium heat. Cook the onion for 5 minutes, then add the lentils, tomatoes, cinnamon and 1/2 tsp salt. Simmer for 10 minutes.",
+        "Heat 3 tbsp oil in a saucepan, whisk in the flour and cook for 1 minute. Gradually whisk in the soy milk and cook, stirring, until thickened. Season with the remaining salt.",
+        "Spread half the pasta in a baking dish, cover with lentil sauce and top with the remaining pasta. Pour the sauce over.",
+        "Bake for 30 to 35 minutes until the center is hot and the top is lightly golden. Rest for 10 minutes before slicing."
+      ],
+      "allergens": ["soy", "wheat"],
+      "cocktail": null,
+      "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+      "tips": ["Use plain unsweetened soy milk for a savory sauce."],
+      "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming hot.",
+      "variations": []
+    }
+  },
+  "piri-piri-chicken-potatoes": {
+    "vegetarian": {
+      "title": "Piri Piri Chickpeas and Potatoes",
+      "description": "Roasted chickpeas and potatoes with chili, garlic and lemon, served with salad greens.",
+      "servings": 4,
+      "prep_minutes": 20,
+      "cook_minutes": 40,
+      "ingredients": [
+        { "amount": "2", "unit": "cans", "item": "chickpeas (15 oz each), drained and rinsed" },
+        { "amount": "1 1/2", "unit": "lb", "item": "small potatoes, halved" },
+        { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+        { "amount": "2", "unit": "tbsp", "item": "fresh lemon juice" },
+        { "amount": "3", "unit": "", "item": "garlic cloves, minced" },
+        { "amount": "1", "unit": "tsp", "item": "smoked paprika" },
+        { "amount": "1/4", "unit": "tsp", "item": "red pepper flakes, or to taste" },
+        { "amount": "3/4", "unit": "tsp", "item": "salt" },
+        { "amount": "4", "unit": "cups", "item": "mixed salad greens" },
+        { "amount": "4", "unit": "", "item": "lemon wedges" }
+      ],
+      "steps": [
+        "Heat the oven to 425°F. Mix the oil, lemon juice, garlic, paprika, pepper flakes and salt.",
+        "Toss the potatoes with half the mixture on a lined baking sheet. Roast for 20 minutes.",
+        "Toss the chickpeas with the remaining mixture, add to the baking sheet and roast for 15 to 20 minutes until the potatoes are tender and the chickpeas are hot.",
+        "Divide among four plates and serve with salad greens and lemon wedges."
+      ],
+      "allergens": [],
+      "cocktail": null,
+      "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+      "tips": ["Adjust chili flakes to your heat preference."],
+      "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.",
+      "variations": []
+    },
+    "vegan": {
+      "title": "Piri Piri Chickpeas and Potatoes",
+      "description": "Roasted chickpeas and potatoes with chili, garlic and lemon, served with salad greens.",
+      "servings": 4,
+      "prep_minutes": 20,
+      "cook_minutes": 40,
+      "ingredients": [
+        { "amount": "2", "unit": "cans", "item": "chickpeas (15 oz each), drained and rinsed" },
+        { "amount": "1 1/2", "unit": "lb", "item": "small potatoes, halved" },
+        { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+        { "amount": "2", "unit": "tbsp", "item": "fresh lemon juice" },
+        { "amount": "3", "unit": "", "item": "garlic cloves, minced" },
+        { "amount": "1", "unit": "tsp", "item": "smoked paprika" },
+        { "amount": "1/4", "unit": "tsp", "item": "red pepper flakes, or to taste" },
+        { "amount": "3/4", "unit": "tsp", "item": "salt" },
+        { "amount": "4", "unit": "cups", "item": "mixed salad greens" },
+        { "amount": "4", "unit": "", "item": "lemon wedges" }
+      ],
+      "steps": [
+        "Heat the oven to 425°F. Mix the oil, lemon juice, garlic, paprika, pepper flakes and salt.",
+        "Toss the potatoes with half the mixture on a lined baking sheet. Roast for 20 minutes.",
+        "Toss the chickpeas with the remaining mixture, add to the baking sheet and roast for 15 to 20 minutes until the potatoes are tender and the chickpeas are hot.",
+        "Divide among four plates and serve with salad greens and lemon wedges."
+      ],
+      "allergens": [],
+      "cocktail": null,
+      "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+      "tips": ["Adjust chili flakes to your heat preference."],
+      "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.",
+      "variations": []
+    }
+  },
+  "kalimotxo": { "vegetarian": "same", "vegan": "same" },
+  "palmetto-cocktail": { "vegetarian": "same", "vegan": "same" },
+  "bicyclette": { "vegetarian": "same", "vegan": "same" }
 }

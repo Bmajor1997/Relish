@@ -895,6 +895,22 @@
   "phash": "d1ad62174676ab19",
   "sha256": "222bb7a5032cff2fe7d472d45400d90bb2eeb0714ea675f48df9c7d501562503"
  },
+ "bicyclette.jpg": {
+  "crops": [
+   "f385a613715b0e71",
+   "1867164bb98ba63d",
+   "230d6e77c1b2bcc1",
+   "0cd8cd8ee1790f71",
+   "0f305a61fa0f6cf1",
+   "a0d72c3ae1fa0ee1",
+   "8ca366295da362dd",
+   "daef188613a6bc19",
+   "903e68cd16e12fe5",
+   "a0d24f25de1f64e1"
+  ],
+  "phash": "91ed06e578830e7d",
+  "sha256": "a9adaedfba523c2cb2e9ebd245688c88bf82cc3d0ff9a93ed31ca184ef79b93c"
+ },
  "bigos.jpg": {
   "crops": [
    "7473ca6d0f91a345",
@@ -4959,6 +4975,22 @@
   "phash": "e4281e5e5c5ef0e1",
   "sha256": "84f8ae06f5cef05b65eb3a628acea08c0db2812f5709ddba847d03976c0a4dcd"
  },
+ "greek-pastitsio.jpg": {
+  "crops": [
+   "f64655c3561f0ec1",
+   "7206ad332a07e6f9",
+   "24bcad0794fa7e81",
+   "39a3aca5e2dc8ec1",
+   "2b58a346fd2f86c1",
+   "824f7d430a7d3f81",
+   "3a13c4b9120773fd",
+   "b6bab15754614aa5",
+   "8369b3bde1c25e03",
+   "23460f3cfd3f06c1"
+  ],
+  "phash": "63cca9f2540ec6f1",
+  "sha256": "abf6d085b6ede234f3bf3f1d530091942f83f5ab6da6033760ba9f94e3fb3593"
+ },
  "greek-salad.jpg": {
   "crops": [
    "184acfa1b486f9d3",
@@ -5950,6 +5982,22 @@
   ],
   "phash": "640e431e9e96e769",
   "sha256": "241ff5eca736b9494014c9dad9e913b5cabb960560823bb6010073360aeb3c1e"
+ },
+ "kalimotxo.jpg": {
+  "crops": [
+   "2328af7141ebeaa5",
+   "8390d7b8e92f2857",
+   "ef424f81bb1b124d",
+   "dc14aeb71149e9a5",
+   "ecd114408feafaa5",
+   "33e7c5c149cfc095",
+   "49589fb9b0979833",
+   "1f15612523fa72cd",
+   "b3cc587e7129c985",
+   "a27ba44bbe60b295"
+  ],
+  "phash": "240227f1a5fb5ae5",
+  "sha256": "c3c81b5cdace15f719a3b38491f0ffe98f033e8d77e7c047c2dd6440aca7d799"
  },
  "kamikaze.jpg": {
   "crops": [
@@ -7983,6 +8031,22 @@
   "phash": "f451b9464f1e2547",
   "sha256": "5884c47ab8d4a58183053d29d95af2c1b141df10d21b792def66e8c202978186"
  },
+ "palmetto-cocktail.jpg": {
+  "crops": [
+   "d7043e1d1b993c1d",
+   "0f508fcfc9498ccd",
+   "342468f17373e8e9",
+   "62c3c2e60f9b383d",
+   "403b591bf9f47c05",
+   "b81ca9b92901f4fd",
+   "87646ce7212d4ee5",
+   "d5a8dbb39343a829",
+   "b821cb46c61b397d",
+   "da1e000644f6fcfd"
+  ],
+  "phash": "e362e6075b531ca9",
+  "sha256": "1ad4bff078e3c12814244cd980de0badbb073e8c2c4faa88cb735944203a220f"
+ },
  "paloma.jpg": {
   "crops": [
    "6c7e152154c5f0eb",
@@ -8574,6 +8638,22 @@
   ],
   "phash": "c34a58b4269e9db3",
   "sha256": "bac300c939c477891cf37e36eebd16e4cc881290bd763f6aee7b01501ec5e46f"
+ },
+ "piri-piri-chicken-potatoes.jpg": {
+  "crops": [
+   "bc93d50bc5a53a45",
+   "5e435c897511dae5",
+   "6c2721f3150be2bd",
+   "4d28979d1ba53b15",
+   "535c2b6ae5335a45",
+   "9462c928afe57a4d",
+   "f80d914c11dbc977",
+   "5a37a193957922b5",
+   "e2692cd71b89d11d",
+   "81f463d4557a3a4d"
+  ],
+  "phash": "43b4ab9a053b1bd5",
+  "sha256": "efd583010794d8dded5a896d4885d7e3e5df1085f5fa8d639dd88ee31b3bb643"
  },
  "pisco-punch.jpg": {
   "crops": [
@@ -9662,6 +9742,22 @@
   ],
   "phash": "610cc75ff9e005e3",
   "sha256": "2feaa4ae8f378b1aa30406decbec1e9941d5b4306da044789cbb18e5458e8eb4"
+ },
+ "scotch-broth-lamb-barley.jpg": {
+  "crops": [
+   "06cc1ec632176b3f",
+   "c22c86229b43bf9f",
+   "74b87ca5c6558ac9",
+   "e903898dc517cb2f",
+   "d93b07703bc12a3d",
+   "664869b2723be935",
+   "5a04070b5b6f1f4f",
+   "3c2033ac3e57ba1b",
+   "6009a30d8d572f7f",
+   "677648681f8de835"
+  ],
+  "phash": "e1e9c1a103d5eb2d",
+  "sha256": "8def174bfe534a8055bd5cf06c7a69da7d5f25986ba6572a5855e8fe13c77080"
  },
  "scrambled-eggs.jpg": {
   "crops": [
@@ -11150,6 +11246,22 @@
   ],
   "phash": "22e2a55615f257b5",
   "sha256": "937805f7522b6cedfc47da77255dbd333c9d88d1d195e1e4e7f5a16b9e9025ce"
+ },
+ "tuscan-ribollita.jpg": {
+  "crops": [
+   "9d8d3cd2c28ed435",
+   "4de5c60a7a4704fd",
+   "b959aca21454aded",
+   "a2fba93dd0909d15",
+   "2336f3c2a13f2535",
+   "1cfbb6520297c535",
+   "26d5ca4b38ab807f",
+   "90a79c2e56d5f909",
+   "38f3032dfd42bc15",
+   "085889bcbdfc6533"
+  ],
+  "phash": "5b4d2918f816a9bd",
+  "sha256": "a2e9bfcce293ba6b705f1224a40ef53cc94ea717f3b30cfd7cb7ebf4622e7270"
  },
  "tuxedo-no-2.jpg": {
   "crops": [
