@@ -4138,5 +4138,10 @@
   "mung-dal-khichdi": { "vegetarian": "same", "vegan": "same" },
   "carrot-onion-pakora": { "vegetarian": "same", "vegan": "same" },
   "chickpea-vegetable-tagine": { "vegetarian": "same", "vegan": "same" },
-  "mushroom-arroz-caldo": { "vegetarian": "same", "vegan": "same" }
+  "mushroom-arroz-caldo": { "vegetarian": "same", "vegan": "same" },
+  "rustic-ratatouille-bread": { "vegetarian": "same", "vegan": "same" },
+  "pasta-e-ceci-rosemary": { "vegetarian": "same", "vegan": "same" },
+  "fasolakia-green-beans-potato": { "vegetarian": "same", "vegan": "same" },
+  "lemon-dill-spanakorizo": { "vegetarian": "same", "vegan": "same" },
+  "beet-cabbage-borscht": { "vegetarian": "same", "vegan": "same" }
 }

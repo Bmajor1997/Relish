@@ -223,6 +223,22 @@
   "phash": "f7f4c07478795a01",
   "sha256": "96c6666d78125462dc41e4e3485b65a56e0943da4ad6dcac70a40fdda76c70c0"
  },
+ "apple-brandy-black-tea-highball.jpg": {
+  "crops": [
+   "3daf1c156a65f025",
+   "57174455b73718c5",
+   "5549f5a9ca85a26d",
+   "0a00ab9d2d6ff92d",
+   "cb52c56acef1902d",
+   "64ed4a45e3e2d0b5",
+   "5e9111f0d99abc63",
+   "59b5222d7a34e399",
+   "644a189f1dedc1b5",
+   "b4e4adea1ed11835"
+  ],
+  "phash": "0f1a85194f7db82d",
+  "sha256": "929bddf1ff1ed28f5e0314cd4b3d4285f16f7872d1d3393db0960db56799932c"
+ },
  "apple-brandy-maple-sour.jpg": {
   "crops": [
    "fbf4eee8bc910081",
@@ -350,6 +366,22 @@
   ],
   "phash": "adfecaa04d0e1a1b",
   "sha256": "f8cdb6ec06e3f71c2a85482ffa50a3aa353e699680e0296bf724182ae31c6171"
+ },
+ "aquavit-cucumber-cooler.jpg": {
+  "crops": [
+   "cbe8eb40d09e7aa1",
+   "ef7c63a07802aaf1",
+   "5b2a5b94a5bed203",
+   "f434bcafc0d446e1",
+   "f4571450b70f7aa1",
+   "ab41d626c0ffee01",
+   "bf78807098c3cb79",
+   "d22d6e35a56c924b",
+   "d076fedd0606de01",
+   "ee5bc0d9f72f2001"
+  ],
+  "phash": "bcab6ee0f08652e1",
+  "sha256": "87d96e95606748eec3e9ce445dce0ecf20d613e39a7b1e920b794bc8a394966d"
  },
  "arepas.jpg": {
   "crops": [
@@ -862,6 +894,22 @@
   ],
   "phash": "d1973ebc8fd50803",
   "sha256": "a57cfec2c7ebf4c52250bac1868ccc43a5103b1f3a06a747f1fdf56e667d19dc"
+ },
+ "beet-cabbage-borscht.jpg": {
+  "crops": [
+   "f84b522b20df41dd",
+   "3cb9eab5f00120df",
+   "2093b25f557b1555",
+   "16bcd05a2a5acb5d",
+   "0312ada394dfd0dd",
+   "11a43e75255ccdd5",
+   "2df263c2d20780ff",
+   "81d896585d68f5d5",
+   "a53654c86a6c6bd9",
+   "11d4c5ab1aeb20bf"
+  ],
+  "phash": "acbabe53544b5055",
+  "sha256": "27229bff536a355ac9a9a446ed60fe2275b879e4ff805799d2e0ff8a42ebdbce"
  },
  "belgian-waffles.jpg": {
   "crops": [
@@ -3247,6 +3295,22 @@
   "phash": "bced4054c252c9ef",
   "sha256": "1475e736a7e11a4538a14cb6ac97cf4e82054a9cc7c162a6460d678a8e7a3e5e"
  },
+ "coconut-rum-iced-coffee.jpg": {
+  "crops": [
+   "7b94b04857738d8d",
+   "0d4650aceb3ba5c7",
+   "d3344551b7032b7d",
+   "866b9ea05c72e98d",
+   "84216b5ff3e18d0d",
+   "ed1a96210ef34d1d",
+   "863cb81d27d95527",
+   "71a4cc13a06f6be9",
+   "cc12ed54b42af31d",
+   "ede10ad6f1640d1d"
+  ],
+  "phash": "cba470c4d770ab8d",
+  "sha256": "1a18b332c9211adaa2d2b3d3b3e749eec25e45b193983856839034c212466524"
+ },
  "cod-in-coconut-tomato-broth.jpg": {
   "crops": [
    "a74a0e2a8bba31cf",
@@ -4302,6 +4366,22 @@
   ],
   "phash": "ccd3123c6d4f4a71",
   "sha256": "98f64e07305f02f5bd20bcb3d2ebf8913d30c5fb9d620e4b56f2e49fcdbdc7fe"
+ },
+ "fasolakia-green-beans-potato.jpg": {
+  "crops": [
+   "940f50ba58fd515d",
+   "5ae72adae81da125",
+   "26bea056d52b9595",
+   "69a12d752a59a95d",
+   "6b58ab2ac1bd015f",
+   "cb3368b22d41a56f",
+   "b9ebd528701dc1d1",
+   "a70eb116552b59b5",
+   "b3a9a5f5e038416d",
+   "8bd6276ac1b2606f"
+  ],
+  "phash": "69afa956d42b4155",
+  "sha256": "a86f533613d5f801ca6b7236101ee61fc3566bb6be818c587958b3887cd84ff6"
  },
  "fernandito.jpg": {
   "crops": [
@@ -6767,6 +6847,22 @@
   "phash": "66e8c9422b7b2f0d",
   "sha256": "41dec71c94f75957fcdd786839cb83dd52d534288cf037737acdf7597ab5086a"
  },
+ "lemon-dill-spanakorizo.jpg": {
+  "crops": [
+   "96aade0a9a0b41bf",
+   "4af94aa24ae1f157",
+   "3453345a72ab8b6d",
+   "69e5f1c6e2d201a7",
+   "29562f3a9d0165b7",
+   "c611ea6eb91925d5",
+   "926dd452ad21798f",
+   "fc43322ad2ab394d",
+   "55f1679046da0bc7",
+   "c3d631d01527e4d7"
+  ],
+  "phash": "69f5a45616c2e867",
+  "sha256": "d2785c037c1af47ce42017dbb74b51ec575260d887d0c6bae7a31857b2370d8c"
+ },
  "lemon-drop.jpg": {
   "crops": [
    "06b89d84a763f9d1",
@@ -7486,6 +7582,22 @@
   ],
   "phash": "a189c3d03e3cabe9",
   "sha256": "6554c93a6050f824eb13a033250e74ca6be97c0ed63ffc2575ede64bbc450ae4"
+ },
+ "mezcal-grapefruit-cooler.jpg": {
+  "crops": [
+   "9a350aa4f42ff24b",
+   "48d5e2f414d73aa9",
+   "72ed5a4e455f0293",
+   "7eda350ab425e24b",
+   "25ca02f50eefd24b",
+   "5a75670af527424b",
+   "c3f84b3888731db9",
+   "344d5e722d9a3633",
+   "76664abd2ab4226b",
+   "4a4af5f50a434aeb"
+  ],
+  "phash": "ad35ca350465fa53",
+  "sha256": "d7436975295871913f6ca36fa9303bf824ae0d7d06ef2155c1f0be40c7d4f05d"
  },
  "mezcal-negroni.jpg": {
   "crops": [
@@ -8623,6 +8735,22 @@
   "phash": "3da7426c1f950b55",
   "sha256": "1514cb53128aef5487a4017748769c2251a1ab0473aa2fafede5ae2a07872f58"
  },
+ "pasta-e-ceci-rosemary.jpg": {
+  "crops": [
+   "06b883301fd3fe4b",
+   "f25de0f842400fbf",
+   "4f4017e07fa74a53",
+   "fd64fcc02415f24b",
+   "388e403ec3deab4b",
+   "3633185236dba26f",
+   "6bef00f803810f7f",
+   "9cc7816e0ce79a53",
+   "367964f0e056d26b",
+   "36b7319ec3a0256d"
+  ],
+  "phash": "790cf0ec80b472df",
+  "sha256": "12d5c20c45fd912376feda75915f278f912c3bc0f7faad137c4555c50c838d03"
+ },
  "pasta-puttanesca.jpg": {
   "crops": [
    "b05a02478177677f",
@@ -8734,6 +8862,22 @@
   ],
   "phash": "7836a7686cce1693",
   "sha256": "df913f6768ed3d3544c23b199b89f658c162739cc36a0b3ea715f19cb72f0240"
+ },
+ "pear-rosemary-gin-fizz.jpg": {
+  "crops": [
+   "d4f05a20fa3fe0e1",
+   "3e388a3c3f87b039",
+   "b5aad2c952ffc003",
+   "0a85de16f87a38e9",
+   "2a0a25ef7f07e0e1",
+   "6a506af5e87f44c1",
+   "fc1ec0dc1fc35099",
+   "362d125d5a563d53",
+   "581f1f1e9a987ac1",
+   "6af4952a7f35c0c1"
+  ],
+  "phash": "ad9690f05e0e7879",
+  "sha256": "b65bdaa9a6b6d392069cc916beb3bdab2c01ca9ef8df27099b3c2ba32fc900b4"
  },
  "pear-rosemary-vodka-highball.jpg": {
   "crops": [
@@ -10062,6 +10206,22 @@
   ],
   "phash": "006f75e02b851bef",
   "sha256": "14394a5c83a321dd788b6dcb766c165742d42cd4b0dc59e53287244f161230ca"
+ },
+ "rustic-ratatouille-bread.jpg": {
+  "crops": [
+   "f4c1568b3ae58595",
+   "74f9e2c18037417f",
+   "2c83be5ad48d2b35",
+   "1ab8f1d18af3a195",
+   "031eaf3875e581d5",
+   "eb462afe38451555",
+   "e1b26386e01f01ff",
+   "776c02d095ad6b65",
+   "fb3af94193920355",
+   "69f4012247bf1add"
+  ],
+  "phash": "71f1fb125023a1f5",
+  "sha256": "228b938280f252603f1edc52bfb9568dbbf735bf078a62fb936d2dfd93b78c77"
  },
  "rusty-nail.jpg": {
   "crops": [

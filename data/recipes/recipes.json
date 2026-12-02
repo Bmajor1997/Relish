@@ -1492,6 +1492,58 @@
    ]
   }
  },
+ "apple-brandy-black-tea-highball": {
+  "kind": "cocktail",
+  "recipe": {
+   "title": "Apple Brandy Black Tea Highball",
+   "description": "Apple brandy and chilled black tea over ice with lemon.",
+   "servings": 1,
+   "prep_minutes": 3,
+   "cook_minutes": 0,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "apple brandy"
+    },
+    {
+     "amount": "4",
+     "unit": "oz",
+     "item": "brewed black tea, chilled"
+    },
+    {
+     "amount": "1/4",
+     "unit": "oz",
+     "item": "simple syrup, optional"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "ice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "lemon slice"
+    }
+   ],
+   "steps": [
+    "Fill a highball glass with ice. Add the apple brandy, chilled tea and optional simple syrup and stir.",
+    "Garnish with the lemon slice."
+   ],
+   "allergens": [],
+   "cocktail": {
+    "glass": "highball",
+    "garnish": "lemon slice",
+    "alcoholic": true,
+    "non_alcoholic_version": "Stir 2 oz apple juice and 4 oz chilled black tea over ice; sweeten to taste and garnish with lemon."
+   },
+   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+   "tips": [],
+   "make_ahead": "",
+   "variations": []
+  }
+ },
  "apple-brandy-maple-sour": {
   "kind": "cocktail",
   "recipe": {
@@ -2045,6 +2097,68 @@
   "variants": {
    "vegetarian": "same",
    "vegan": "same"
+  }
+ },
+ "aquavit-cucumber-cooler": {
+  "kind": "cocktail",
+  "recipe": {
+   "title": "Aquavit Cucumber Cooler",
+   "description": "Aquavit with fresh cucumber, lime and sparkling water, finished with dill.",
+   "servings": 1,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "aquavit"
+    },
+    {
+     "amount": "3",
+     "unit": "slices",
+     "item": "cucumber, plus a ribbon for garnish"
+    },
+    {
+     "amount": "1/2",
+     "unit": "oz",
+     "item": "fresh lime juice"
+    },
+    {
+     "amount": "1/4",
+     "unit": "oz",
+     "item": "simple syrup"
+    },
+    {
+     "amount": "3",
+     "unit": "oz",
+     "item": "chilled sparkling water"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "ice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "fresh dill sprig"
+    }
+   ],
+   "steps": [
+    "Muddle the cucumber slices gently with lime juice and simple syrup in a shaker. Add the aquavit and ice and shake until cold.",
+    "Pour the mixture including the cucumber into a highball glass, adding fresh ice as needed. Top with sparkling water and garnish with the cucumber ribbon and dill."
+   ],
+   "allergens": [],
+   "cocktail": {
+    "glass": "highball",
+    "garnish": "cucumber ribbon and dill",
+    "alcoholic": true,
+    "non_alcoholic_version": "Muddle cucumber with lime juice and simple syrup, pour over ice, top with 4 oz sparkling water and garnish with cucumber and dill."
+   },
+   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+   "tips": [],
+   "make_ahead": "",
+   "variations": []
   }
  },
  "arepas": {
@@ -4384,6 +4498,90 @@
    "tips": [],
    "make_ahead": "",
    "variations": []
+  }
+ },
+ "beet-cabbage-borscht": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Beet and Cabbage Borscht",
+   "description": "A vegetable-based ruby beet soup with cabbage, potatoes, carrots and dill.",
+   "servings": 4,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "olive oil"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "onion, diced"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "beets, peeled and grated"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "carrots, diced"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "potatoes, diced"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "shredded cabbage"
+    },
+    {
+     "amount": "1",
+     "unit": "can",
+     "item": "diced tomatoes (14 oz)"
+    },
+    {
+     "amount": "5",
+     "unit": "cups",
+     "item": "vegetable broth"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "salt, plus more to taste"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "lemon juice"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "chopped fresh dill"
+    }
+   ],
+   "steps": [
+    "Heat the olive oil in a large pot over medium heat. Cook the onion for 5 minutes. Stir in the beets and carrots and cook for 3 minutes.",
+    "Add the potatoes, cabbage, tomatoes, broth and salt. Bring to a boil, reduce the heat and simmer for 25 to 30 minutes until the potatoes and beets are tender.",
+    "Stir in the lemon juice, adjust the salt and serve topped with dill."
+   ],
+   "allergens": [],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Check the vegetable broth label for allergens and animal-derived ingredients."
+   ],
+   "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+   "variations": []
+  },
+  "variants": {
+   "vegetarian": "same",
+   "vegan": "same"
   }
  },
  "belgian-waffles": {
@@ -16360,6 +16558,60 @@
    "vegan": "same"
   }
  },
+ "coconut-rum-iced-coffee": {
+  "kind": "cocktail",
+  "recipe": {
+   "title": "Coconut Rum Iced Coffee",
+   "description": "Chilled coffee and dark rum with a swirl of coconut milk.",
+   "servings": 1,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "oz",
+     "item": "dark rum"
+    },
+    {
+     "amount": "4",
+     "unit": "oz",
+     "item": "brewed coffee, chilled"
+    },
+    {
+     "amount": "1",
+     "unit": "oz",
+     "item": "unsweetened canned coconut milk, stirred"
+    },
+    {
+     "amount": "1/4",
+     "unit": "oz",
+     "item": "simple syrup, optional"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "ice"
+    }
+   ],
+   "steps": [
+    "Fill a rocks glass with ice. Add the dark rum, chilled coffee and optional simple syrup and stir.",
+    "Slowly pour in the coconut milk and stir lightly to create a swirl."
+   ],
+   "allergens": [],
+   "cocktail": {
+    "glass": "rocks glass",
+    "garnish": "none",
+    "alcoholic": true,
+    "non_alcoholic_version": "Pour 4 oz chilled coffee and 1 oz stirred unsweetened coconut milk over ice; sweeten to taste."
+   },
+   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+   "tips": [
+    "Check the coconut milk label for any declared allergens."
+   ],
+   "make_ahead": "",
+   "variations": []
+  }
+ },
  "cod-in-coconut-tomato-broth": {
   "kind": "meal",
   "recipe": {
@@ -22153,6 +22405,87 @@
    "tips": [],
    "make_ahead": "",
    "variations": []
+  }
+ },
+ "fasolakia-green-beans-potato": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Fasolakia with Potatoes",
+   "description": "Greek-style green beans and potatoes simmered in tomato sauce and served with bread.",
+   "servings": 4,
+   "prep_minutes": 15,
+   "cook_minutes": 40,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "olive oil"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "onion, diced"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "garlic cloves, minced"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "green beans, trimmed"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "potatoes, cut into 1-inch chunks"
+    },
+    {
+     "amount": "1",
+     "unit": "can",
+     "item": "diced tomatoes (14 oz)"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "water"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "salt, plus more to taste"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "chopped fresh parsley"
+    },
+    {
+     "amount": "4",
+     "unit": "slices",
+     "item": "vegan wheat bread"
+    }
+   ],
+   "steps": [
+    "Heat the olive oil in a large pot over medium heat. Cook the onion for 5 minutes, then add the garlic and stir for 30 seconds.",
+    "Add the green beans, potatoes, tomatoes, water and salt. Bring to a boil, reduce the heat, cover and simmer for 30 to 35 minutes until the potatoes and beans are tender, stirring occasionally and adding water if needed.",
+    "Taste, sprinkle with parsley and serve with bread."
+   ],
+   "allergens": [
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Check the bread label for allergens and animal-derived ingredients."
+   ],
+   "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+   "variations": []
+  },
+  "variants": {
+   "vegetarian": "same",
+   "vegan": "same"
   }
  },
  "fernandito": {
@@ -34163,6 +34496,86 @@
    "variations": []
   }
  },
+ "lemon-dill-spanakorizo": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Lemon Dill Spanakorizo",
+   "description": "Greek-inspired spinach and rice with lemon and dill.",
+   "servings": 4,
+   "prep_minutes": 10,
+   "cook_minutes": 30,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "olive oil"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "onion, diced"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "garlic cloves, minced"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "long-grain white rice, rinsed"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "vegetable broth, plus more if needed"
+    },
+    {
+     "amount": "10",
+     "unit": "oz",
+     "item": "fresh spinach, chopped"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "salt, plus more to taste"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "chopped fresh dill"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "fresh lemon juice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "lemon, cut into wedges"
+    }
+   ],
+   "steps": [
+    "Heat the olive oil in a pot over medium heat. Cook the onion for 5 minutes, then add the garlic and stir for 30 seconds.",
+    "Stir in the rice, broth and salt and bring to a boil. Cover, reduce the heat to low and simmer for 15 minutes.",
+    "Fold in the spinach, cover and cook for 5 minutes more until the rice is tender and the spinach has wilted. Add a splash of broth if dry.",
+    "Stir in the dill and lemon juice, adjust the salt and serve with lemon wedges."
+   ],
+   "allergens": [],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Check the broth label for allergens and animal-derived ingredients."
+   ],
+   "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+   "variations": []
+  },
+  "variants": {
+   "vegetarian": "same",
+   "vegan": "same"
+  }
+ },
  "lemon-drop": {
   "kind": "cocktail",
   "recipe": {
@@ -37594,6 +38007,63 @@
     "garnish": "lime wheel",
     "alcoholic": true,
     "non_alcoholic_version": "Lime and grenadine topped with lime soda (such as Jarritos Lime)."
+   },
+   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+   "tips": [],
+   "make_ahead": "",
+   "variations": []
+  }
+ },
+ "mezcal-grapefruit-cooler": {
+  "kind": "cocktail",
+  "recipe": {
+   "title": "Mezcal Grapefruit Cooler",
+   "description": "Smoky mezcal, grapefruit and lime topped with sparkling water.",
+   "servings": 1,
+   "prep_minutes": 4,
+   "cook_minutes": 0,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "mezcal"
+    },
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "fresh grapefruit juice"
+    },
+    {
+     "amount": "1/2",
+     "unit": "oz",
+     "item": "fresh lime juice"
+    },
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "chilled sparkling water"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "ice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "grapefruit wedge"
+    }
+   ],
+   "steps": [
+    "Shake the mezcal, grapefruit juice and lime juice with ice until chilled. Strain into a highball glass over fresh ice.",
+    "Top with sparkling water and garnish with the grapefruit wedge."
+   ],
+   "allergens": [],
+   "cocktail": {
+    "glass": "highball",
+    "garnish": "grapefruit wedge",
+    "alcoholic": true,
+    "non_alcoholic_version": "Combine 2 oz grapefruit juice, 1/2 oz lime juice and 3 oz sparkling water over ice; garnish with grapefruit."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -44058,6 +44528,87 @@
    }
   }
  },
+ "pasta-e-ceci-rosemary": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Pasta e Ceci",
+   "description": "Small pasta and chickpeas simmered in a tomato and rosemary broth.",
+   "servings": 4,
+   "prep_minutes": 10,
+   "cook_minutes": 25,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "olive oil"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "onion, diced"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "garlic cloves, minced"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "chopped fresh rosemary"
+    },
+    {
+     "amount": "1",
+     "unit": "can",
+     "item": "diced tomatoes (14 oz)"
+    },
+    {
+     "amount": "2",
+     "unit": "cans",
+     "item": "chickpeas (15 oz each), drained and rinsed"
+    },
+    {
+     "amount": "4",
+     "unit": "cups",
+     "item": "vegetable broth"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "dry small wheat pasta"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "salt, plus more to taste"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "chopped fresh parsley"
+    }
+   ],
+   "steps": [
+    "Heat the olive oil in a large pot over medium heat. Cook the onion for 5 minutes until soft, then stir in the garlic and rosemary for 30 seconds.",
+    "Add the tomatoes, chickpeas, broth and salt and bring to a boil. Add the pasta and simmer uncovered for 10 to 12 minutes, stirring often, until the pasta is tender; add water if needed.",
+    "Taste and adjust the salt, then serve topped with parsley."
+   ],
+   "allergens": [
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Check the pasta and broth labels for allergens and animal-derived ingredients."
+   ],
+   "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming, adding water if needed.",
+   "variations": []
+  },
+  "variants": {
+   "vegetarian": "same",
+   "vegan": "same"
+  }
+ },
  "pasta-puttanesca": {
   "kind": "meal",
   "recipe": {
@@ -44527,6 +45078,68 @@
   "variants": {
    "vegetarian": "same",
    "vegan": "same"
+  }
+ },
+ "pear-rosemary-gin-fizz": {
+  "kind": "cocktail",
+  "recipe": {
+   "title": "Pear Rosemary Gin Fizz",
+   "description": "Gin, pear juice and lemon topped with soda and rosemary.",
+   "servings": 1,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "gin"
+    },
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "pear juice"
+    },
+    {
+     "amount": "1/2",
+     "unit": "oz",
+     "item": "fresh lemon juice"
+    },
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "chilled sparkling water"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "ice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "thin pear slice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "rosemary sprig"
+    }
+   ],
+   "steps": [
+    "Shake the gin, pear juice and lemon juice with ice until chilled. Strain into a highball glass filled with fresh ice.",
+    "Top with sparkling water and garnish with the pear slice and rosemary."
+   ],
+   "allergens": [],
+   "cocktail": {
+    "glass": "highball",
+    "garnish": "pear slice and rosemary",
+    "alcoholic": true,
+    "non_alcoholic_version": "Combine 2 oz pear juice, 1/2 oz lemon juice and 2 oz sparkling water over ice; garnish with pear and rosemary."
+   },
+   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+   "tips": [],
+   "make_ahead": "",
+   "variations": []
   }
  },
  "pear-rosemary-vodka-highball": {
@@ -50911,6 +51524,97 @@
    ],
    "make_ahead": "For a crowd, mix the vodka, lemon, cassis and syrup in a jug ahead of time and keep it in the fridge. Top each glass with wine as you serve.",
    "variations": []
+  }
+ },
+ "rustic-ratatouille-bread": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Rustic Ratatouille with Bread",
+   "description": "A French-inspired stew of eggplant, zucchini and peppers with tomatoes and basil, served with bread.",
+   "servings": 4,
+   "prep_minutes": 20,
+   "cook_minutes": 35,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "olive oil"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "onion, diced"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "eggplant, diced"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "zucchini, diced"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "red bell pepper, diced"
+    },
+    {
+     "amount": "3",
+     "unit": "",
+     "item": "garlic cloves, minced"
+    },
+    {
+     "amount": "1",
+     "unit": "can",
+     "item": "diced tomatoes (14 oz)"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "dried thyme"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "salt, plus more to taste"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "water, plus more if needed"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "torn fresh basil"
+    },
+    {
+     "amount": "4",
+     "unit": "slices",
+     "item": "vegan crusty wheat bread"
+    }
+   ],
+   "steps": [
+    "Heat the olive oil in a large pot over medium heat. Cook the onion for 4 minutes, then add the eggplant, zucchini and bell pepper. Cook for 8 minutes, stirring occasionally.",
+    "Add the garlic and stir for 30 seconds. Add the tomatoes, thyme, salt and water. Cover and simmer for 15 to 20 minutes until the vegetables are tender, adding water if needed.",
+    "Stir in the basil and adjust the salt. Serve with the bread."
+   ],
+   "allergens": [
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Check the bread label for allergens and animal-derived ingredients."
+   ],
+   "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+   "variations": []
+  },
+  "variants": {
+   "vegetarian": "same",
+   "vegan": "same"
   }
  },
  "rusty-nail": {
