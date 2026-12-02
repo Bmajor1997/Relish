@@ -44,3 +44,19 @@ test("the historical ledger schema upgrades without losing photos or usage", (t)
   assert.equal(store.free_photos_left("alice"), 2);
   assert.deepEqual(store.saved_sync.get("alice"), { version: 0, items: [], removed: [] });
 });
+
+test("saved recipes and removal records survive opening an older sync database", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "relish-old-sync-"));
+  const path = join(dir, "ledger.sqlite");
+  const db = new DatabaseSync(path);
+  db.exec(readFileSync(new URL("./fixtures/saved-sync-1ffc092.sql", import.meta.url), "utf8"));
+  const items = [{ id: "soup", title: "Soup" }];
+  const removed = [{ key: "old", at: "2026-01-01T00:00:00.000Z" }];
+  db.prepare("INSERT INTO saved_sync VALUES (?,?,?,?,?)").run("alice", 7, JSON.stringify(items), JSON.stringify(removed), "2026-01-01");
+  db.close();
+  const store = create_usage_store({}, { path });
+  t.after(() => { store.close(); rmSync(dir, { recursive: true, force: true }); });
+  assert.deepEqual(store.saved_sync.get("alice"), { version: 7, items, removed });
+  assert.throws(() => store.saved_sync.put("alice", { base_version: 6, items: [], removed: [] }), { status: 409 });
+  assert.deepEqual(store.saved_sync.get("alice"), { version: 7, items, removed });
+});
