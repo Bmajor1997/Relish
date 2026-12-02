@@ -5524,6 +5524,34 @@
       "names": [
         "Corn and Potato Chowder"
       ]
+    },
+    {
+      "file": "chickpea-potato-bunny-chow.jpg",
+      "kind": "meal",
+      "names": [
+        "Chickpea and Potato Bunny Chow"
+      ]
+    },
+    {
+      "file": "lentil-pastel-de-choclo.jpg",
+      "kind": "meal",
+      "names": [
+        "Lentil Pastel de Choclo"
+      ]
+    },
+    {
+      "file": "pisco-pineapple-punch.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Pisco Pineapple Punch"
+      ]
+    },
+    {
+      "file": "sake-plum-cooler.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Sake Plum Cooler"
+      ]
     }
   ]
 }

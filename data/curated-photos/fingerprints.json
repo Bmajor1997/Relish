@@ -2751,6 +2751,22 @@
   "phash": "6e21f6217a03add5",
   "sha256": "7076eb1ef12ec291208401e364225c1e2a4c4db90bee4b9c87f17c6d7ad5b024"
  },
+ "chickpea-potato-bunny-chow.jpg": {
+  "crops": [
+   "9615255a5edae81d",
+   "7253d0ea2f2a3cc5",
+   "26a7c552be528a75",
+   "69aab5215a52ea3d",
+   "79005acf3faa6c85",
+   "5277296acae2a8b5",
+   "f84b48fcb7039c25",
+   "661d9552a2dada99",
+   "6aade895355a4a39",
+   "d2d773a534c12595"
+  ],
+  "phash": "8aa534fa97927a15",
+  "sha256": "c22e58f3a2dd716643d97e36b1083e7ebbfa4c9ed5877cc59e9f07314593d752"
+ },
  "chickpea-spinach-shakshuka.jpg": {
   "crops": [
    "165ae9ac131607fb",
@@ -6719,6 +6735,22 @@
   "phash": "04a450541f7ef59f",
   "sha256": "071f6455bb1681a7f22a96080f8836fc1e960fe073d3cbdeb38e77bb159be393"
  },
+ "lentil-pastel-de-choclo.jpg": {
+  "crops": [
+   "b79930856d0be339",
+   "034cd8e785eb33c9",
+   "4339e43dcd1307f1",
+   "f0cbf830c45dc339",
+   "08740bcd1bcbf339",
+   "b019708f4dbbc371",
+   "0e654cb315a39b6d",
+   "0580adbc7996fe07",
+   "babacf18500d8b79",
+   "cdb20d70bac67079"
+  ],
+  "phash": "cb38b2e419c3f319",
+  "sha256": "73fd48127b1914fc7e13a17ae2bbf8ea050243c617cb211017ddca8cee329294"
+ },
  "lion-s-tail.jpg": {
   "crops": [
    "2eeab8b8af21a1b1",
@@ -8959,6 +8991,22 @@
   "phash": "43b4ab9a053b1bd5",
   "sha256": "efd583010794d8dded5a896d4885d7e3e5df1085f5fa8d639dd88ee31b3bb643"
  },
+ "pisco-pineapple-punch.jpg": {
+  "crops": [
+   "17c0e37c0e94faa9",
+   "53f07b1ce7fa0a01",
+   "a51987e8fe24b259",
+   "ea3f01f16f06f209",
+   "e87a3c0f06f0fa29",
+   "df84a0f43e56d0a9",
+   "b388be0f67fa8c01",
+   "fddd920c906cc2d3",
+   "d7a07d05e13e52a9",
+   "5d57840bc0e1ebad"
+  ],
+  "phash": "addbf90bc7b41201",
+  "sha256": "84add32bbd32b7b1d7175fc4150fa16bcf8a360668f173673534c2807bb7c9e3"
+ },
  "pisco-punch.jpg": {
   "crops": [
    "a543791a94abe1e9",
@@ -9902,6 +9950,22 @@
   ],
   "phash": "3232eab6d6169c4b",
   "sha256": "5e10f9cfd031eec00549e78695327c66bd6421ecc907f869693d2c4a1b38f84e"
+ },
+ "sake-plum-cooler.jpg": {
+  "crops": [
+   "48fa97f00fd540e9",
+   "ac7b4798c357a039",
+   "982affa87aa58741",
+   "3760e8d5aa1755e1",
+   "b517f02a07d568e9",
+   "7afe17742a1760a1",
+   "e0e3e3ce70735819",
+   "a5044d2d9aa5bdd3",
+   "fa372088d47e57a1",
+   "c06ee01fd761b8e1"
+  ],
+  "phash": "f8daf5fa02a50079",
+  "sha256": "93976effb31a9443a01184332f39d5a91c9b3f04d1ef72d59d0044e5e9189232"
  },
  "salmon-farro-citrus-salad.jpg": {
   "crops": [
