@@ -3564,4 +3564,18 @@ export const COLLECTION: CollectionDish[] = [
     aliases: [],
     source: require("../../assets/collection/mushroom-walnut-lentil-lettuce-wraps.jpg"),
   },
+  {
+    id: "georgian-lobio-walnut-beans",
+    name: "Georgian Lobio with Walnuts",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/georgian-lobio-walnut-beans.jpg"),
+  },
+  {
+    id: "tamarind-ginger-whiskey-highball",
+    name: "Tamarind Ginger Whiskey Highball",
+    kind: "cocktail",
+    aliases: [],
+    source: require("../../assets/collection/tamarind-ginger-whiskey-highball.jpg"),
+  },
 ];

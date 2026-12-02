@@ -5110,6 +5110,20 @@
       "names": [
         "Mushroom Walnut Lentil Lettuce Wraps"
       ]
+    },
+    {
+      "file": "georgian-lobio-walnut-beans.jpg",
+      "kind": "meal",
+      "names": [
+        "Georgian Lobio with Walnuts"
+      ]
+    },
+    {
+      "file": "tamarind-ginger-whiskey-highball.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Tamarind Ginger Whiskey Highball"
+      ]
     }
   ]
 }

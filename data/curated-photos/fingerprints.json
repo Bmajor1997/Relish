@@ -4431,6 +4431,22 @@
   "phash": "0cc5a7279b5e0bd1",
   "sha256": "de6876c9491b93cb9cb3faec27b500b19f041aa35d34827ca3b3561795cea41c"
  },
+ "georgian-lobio-walnut-beans.jpg": {
+  "crops": [
+   "6c255654d656aaf1",
+   "9496061a4afe3f39",
+   "c86daca436d56a55",
+   "09c9a96d35c52fe1",
+   "92dd5294ca54abd5",
+   "ee06dbfa9a0aab01",
+   "d61aa1cc393e2f19",
+   "3a5ca5e646d59a51",
+   "6183a925fd55af81",
+   "ea64220dabf4ab55"
+  ],
+  "phash": "596d49ad41d54b55",
+  "sha256": "ab162739b0f05172c5fb2c5f4f7705f0598cb67d4da8459183ac6975cf0c0eb1"
+ },
  "ghanaian-red-red.jpg": {
   "crops": [
    "e49c5e6aef468701",
@@ -10286,6 +10302,22 @@
   ],
   "phash": "b594cb2dc4f05c69",
   "sha256": "6a66fd5bbba1a14fef7e7f3153d97cef2c75aa7b1856dac6d2d2aaf98119d1ee"
+ },
+ "tamarind-ginger-whiskey-highball.jpg": {
+  "crops": [
+   "517be106d06f7b05",
+   "50bf39e078178bc5",
+   "d5ca0a35204dd3fd",
+   "cc94fb88c0e47b1d",
+   "ae418449bc6f7b0d",
+   "3366ed56c0247b1d",
+   "0fc087709f0fc177",
+   "15baea756a1817a9",
+   "39cc5ca8cbc0e33d",
+   "150334e9b46fd31d"
+  ],
+  "phash": "d47b34c0f84f138d",
+  "sha256": "8f75c8608734ae88dd742b70f118d93d08c85bdb9fbae4cc4b9a894a5b3b520f"
  },
  "tangerine-ginger-bourbon-highball.jpg": {
   "crops": [
