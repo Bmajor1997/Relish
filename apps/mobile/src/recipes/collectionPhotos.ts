@@ -3844,4 +3844,32 @@ export const COLLECTION: CollectionDish[] = [
     aliases: [],
     source: require("../../assets/collection/port-light-cocktail.jpg"),
   },
+  {
+    id: "misir-wat-red-lentils",
+    name: "Misir Wat (Ethiopian-Style Red Lentils)",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/misir-wat-red-lentils.jpg"),
+  },
+  {
+    id: "gnocchi-alla-sorrentina",
+    name: "Gnocchi alla Sorrentina",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/gnocchi-alla-sorrentina.jpg"),
+  },
+  {
+    id: "gin-espresso-tonic",
+    name: "Gin Espresso Tonic",
+    kind: "cocktail",
+    aliases: [],
+    source: require("../../assets/collection/gin-espresso-tonic.jpg"),
+  },
+  {
+    id: "east-india-cocktail",
+    name: "East India Cocktail",
+    kind: "cocktail",
+    aliases: [],
+    source: require("../../assets/collection/east-india-cocktail.jpg"),
+  },
 ];

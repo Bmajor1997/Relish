@@ -4093,5 +4093,38 @@
   "mujaddara-rice-lentils": { "vegetarian": "same", "vegan": "same" },
   "garlic-plantain-mofongo": { "vegetarian": "same", "vegan": "same" },
   "panzanella-tomato-bread-salad": { "vegetarian": "same", "vegan": "same" },
-  "akara-black-eyed-pea-fritters": { "vegetarian": "same", "vegan": "same" }
+  "akara-black-eyed-pea-fritters": { "vegetarian": "same", "vegan": "same" },
+  "misir-wat-red-lentils": { "vegetarian": "same", "vegan": "same" },
+  "gnocchi-alla-sorrentina": {
+    "vegetarian": "same",
+    "vegan": {
+      "title": "Vegan Gnocchi alla Sorrentina",
+      "description": "Potato gnocchi baked in a tomato and basil sauce with vegan mozzarella.",
+      "servings": 4,
+      "prep_minutes": 15,
+      "cook_minutes": 30,
+      "ingredients": [
+        { "amount": "1", "unit": "tbsp", "item": "olive oil" },
+        { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+        { "amount": "1", "unit": "can", "item": "crushed tomatoes (28 oz)" },
+        { "amount": "1/2", "unit": "tsp", "item": "salt" },
+        { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+        { "amount": "1/4", "unit": "cup", "item": "fresh basil leaves, torn" },
+        { "amount": "1", "unit": "lb", "item": "vegan potato gnocchi" },
+        { "amount": "8", "unit": "oz", "item": "vegan cheese" }
+      ],
+      "steps": [
+        "Heat the oven to 400°F. Warm the oil in an oven-safe skillet over medium heat, add the garlic and cook for 30 seconds.",
+        "Add the tomatoes, salt and pepper. Simmer for 10 minutes, then stir in the basil.",
+        "Meanwhile cook the vegan gnocchi according to the package directions and drain. Gently stir them into the tomato sauce.",
+        "Scatter the vegan cheese on top and bake for 12 to 15 minutes until the sauce bubbles and the topping is hot. Rest for 5 minutes before serving."
+      ],
+      "allergens": ["wheat"],
+      "cocktail": null,
+      "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+      "tips": ["Check the vegan gnocchi and cheese labels for allergens; melting varies by brand."],
+      "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming.",
+      "variations": []
+    }
+  }
 }

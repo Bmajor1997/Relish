@@ -5433,6 +5433,34 @@
       "names": [
         "Port Light"
       ]
+    },
+    {
+      "file": "misir-wat-red-lentils.jpg",
+      "kind": "meal",
+      "names": [
+        "Misir Wat (Ethiopian-Style Red Lentils)"
+      ]
+    },
+    {
+      "file": "gnocchi-alla-sorrentina.jpg",
+      "kind": "meal",
+      "names": [
+        "Gnocchi alla Sorrentina"
+      ]
+    },
+    {
+      "file": "gin-espresso-tonic.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Gin Espresso Tonic"
+      ]
+    },
+    {
+      "file": "east-india-cocktail.jpg",
+      "kind": "cocktail",
+      "names": [
+        "East India Cocktail"
+      ]
     }
   ]
 }
