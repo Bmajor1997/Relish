@@ -3928,4 +3928,11 @@ export const COLLECTION: CollectionDish[] = [
     aliases: [],
     source: require("../../assets/collection/absinthe-drip.jpg"),
   },
+  {
+    id: "corn-potato-chowder",
+    name: "Corn and Potato Chowder",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/corn-potato-chowder.jpg"),
+  },
 ];

@@ -46,8 +46,8 @@ const fixture = (id: string, name: string, ingredients: string, minutes: number 
 });
 
 it("preserves catalog records and filters by kind", () => {
-  expect(regular).toHaveLength(760);
-  expect(filter({ kind: "meal" })).toHaveLength(378);
+  expect(regular).toHaveLength(761);
+  expect(filter({ kind: "meal" })).toHaveLength(379);
   expect(filter({ kind: "cocktail" })).toHaveLength(382);
 });
 

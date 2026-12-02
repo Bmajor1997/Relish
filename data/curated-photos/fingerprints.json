@@ -3263,6 +3263,22 @@
   "phash": "4b3be3b23424887f",
   "sha256": "08af19efdef79de4a4cb8df1044ea454dc646c03ae6e98c5dfb4890174476ab8"
  },
+ "corn-potato-chowder.jpg": {
+  "crops": [
+   "7bfc011ad12a25b7",
+   "0d3ef1ee5da89013",
+   "d1486bf4a9cac52b",
+   "065ef60a5e4a64f5",
+   "800758d4e926e5ff",
+   "7980077a89a3f4d7",
+   "4dbc79e49c38d08b",
+   "1baa8b26a98a15ef",
+   "7206fec27ec828d5",
+   "73e98005217e55df"
+  ],
+  "phash": "54565256b95a7527",
+  "sha256": "1e7ed87bbf019f350f7326e5c1c6fdf1aa5337687593d8e5290d7811a68125f6"
+ },
  "corpse-reviver.jpg": {
   "crops": [
    "4ff0fc96a48f2289",
