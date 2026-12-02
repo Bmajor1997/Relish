@@ -5762,6 +5762,41 @@
       "names": [
         "Tequila Watermelon Basil Cooler"
       ]
+    },
+    {
+      "file": "matcha-shochu-oat-latte.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Matcha Shochu Oat Latte"
+      ]
+    },
+    {
+      "file": "peach-oolong-bourbon-tea.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Peach Oolong Bourbon Tea"
+      ]
+    },
+    {
+      "file": "carrot-ginger-vodka-cooler.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Carrot Ginger Vodka Cooler"
+      ]
+    },
+    {
+      "file": "beet-orange-gin-cocktail.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Beet Orange Gin Cocktail"
+      ]
+    },
+    {
+      "file": "saffron-cardamom-gin-tonic.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Saffron Cardamom Gin Tonic"
+      ]
     }
   ]
 }

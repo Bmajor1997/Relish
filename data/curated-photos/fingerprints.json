@@ -911,6 +911,22 @@
   "phash": "acbabe53544b5055",
   "sha256": "27229bff536a355ac9a9a446ed60fe2275b879e4ff805799d2e0ff8a42ebdbce"
  },
+ "beet-orange-gin-cocktail.jpg": {
+  "crops": [
+   "e146c6602eede9a5",
+   "7b2276b096353955",
+   "879c2c8adc5b136d",
+   "1a331397342fe9a5",
+   "0cbba039afc9ca95",
+   "56c3fc81b88d89d5",
+   "4eb0c63cc03f39e3",
+   "2c75408b92d3f3cd",
+   "51bb3193d6b681c5",
+   "7c03aefb860952d5"
+  ],
+  "phash": "7317a6b026697aa5",
+  "sha256": "a51e39f44d2b7fde3973cbd8816fbe99d5e6e4adfa9c328b59ee645d4240e78d"
+ },
  "belgian-waffles.jpg": {
   "crops": [
    "72b1d85a96856d4d",
@@ -2238,6 +2254,22 @@
   ],
   "phash": "59878106a576737b",
   "sha256": "12b92670e24bb6bc505b87a64bb3232269f2f3308ab6e91f6e008e8910490cce"
+ },
+ "carrot-ginger-vodka-cooler.jpg": {
+  "crops": [
+   "ff010af138f711c5",
+   "05e0ee118cffc9a5",
+   "48f3fa01d083f55d",
+   "c2f70ac7e1eb9105",
+   "00fef5314e370e65",
+   "e07f0ac1f07f130d",
+   "8ce07f0fc8e76131",
+   "52ad326d6b760d91",
+   "fb5e853f01e15305",
+   "a0fff57a0e310c25"
+  ],
+  "phash": "21d2ef21da739165",
+  "sha256": "a0604dfb68bfae5799ca735edbf3d21a28d42c3fd5d133eb71f3cd099de57ae4"
  },
  "carrot-onion-pakora.jpg": {
   "crops": [
@@ -7583,6 +7615,22 @@
   "phash": "26a6d14e8f46278f",
   "sha256": "7b7bdaf4a48e9192fdfc8d3bdf87aa374121432a85366b3d700e6ea7a1dc07ec"
  },
+ "matcha-shochu-oat-latte.jpg": {
+  "crops": [
+   "4a98a5dae01f86e7",
+   "ebe8d12e7d074213",
+   "da706d9241fe2c8d",
+   "f14b010bc0bb9ee7",
+   "a4a57af0a51f8467",
+   "0d5a15ea807f1ea7",
+   "f1c3688f9cc7221b",
+   "c1264db6d948ecad",
+   "4f7d891949895e87",
+   "8c0b4a957f5e8467"
+  ],
+  "phash": "dac188d8791fa4a7",
+  "sha256": "04f772592b8f75bb7e8010553a42ba8ee1b22bc193c18aff67fe746e0833fd06"
+ },
  "meatloaf.jpg": {
   "crops": [
    "f05948399f5163e3",
@@ -8862,6 +8910,22 @@
   ],
   "phash": "8aa04ebe155ef0cb",
   "sha256": "995f1bc980d0222dcc4e059611886050fd6400df853d21bd7e8d548d727f13d9"
+ },
+ "peach-oolong-bourbon-tea.jpg": {
+  "crops": [
+   "baad682d26075b63",
+   "0ef53c14d6c32bb1",
+   "724b80556e7f92c3",
+   "551e8f682c0f5b63",
+   "a5509517971fda23",
+   "4aede0a8175f4b23",
+   "88d7dc8463638dd9",
+   "165ab5950c6a3797",
+   "4a4d1a1fa8b4eba3",
+   "5a7a156b48e9e8a3"
+  ],
+  "phash": "8f9a5855ee075a61",
+  "sha256": "934a3887dc577303016fe7bda90b350a0d8df814dc8582fe695aeb48d71b37fe"
  },
  "peach-thyme-vodka-lemonade.jpg": {
   "crops": [
@@ -10334,6 +10398,22 @@
   ],
   "phash": "3232eab6d6169c4b",
   "sha256": "5e10f9cfd031eec00549e78695327c66bd6421ecc907f869693d2c4a1b38f84e"
+ },
+ "saffron-cardamom-gin-tonic.jpg": {
+  "crops": [
+   "07786e954ad47c39",
+   "47b8b7d7003c1e99",
+   "3dd0ca6dda85b0c3",
+   "e88768250f6c7c79",
+   "788397086ed47eb1",
+   "0ff0e0578ae0f0f9",
+   "71cfdce3008ccec9",
+   "a3959a6d92b5a543",
+   "03f017a8173fe0f9",
+   "0bdfe8a8e411fe11"
+  ],
+  "phash": "d7586fa14ab41e31",
+  "sha256": "2ade591b0898bc6eae94fbc59e7dd536714193ea337791c87f5684b9903dd213"
  },
  "sake-plum-cooler.jpg": {
   "crops": [

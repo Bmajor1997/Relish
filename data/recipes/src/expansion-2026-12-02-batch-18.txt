@@ -1,0 +1,56 @@
+@ matcha-shochu-oat-latte | Matcha Shochu Oat Latte | 1 | 5 | 0 | - | A chilled matcha and oat milk drink with Japanese shochu.
+- 1 | tsp | matcha powder
+- 2 | tbsp | warm water
+- 2 | oz | shochu
+- 4 | oz | unsweetened oat milk
+- 1/4 | oz | simple syrup, optional
+- | | ice
+# Whisk the matcha with the warm water until smooth and lump-free.
+# Fill a highball glass with ice. Add the shochu, oat milk and optional simple syrup. Pour in the matcha and stir gently.
+G highball | none | y | Whisk matcha with warm water, then stir with 4 oz oat milk over ice; sweeten to taste.
+T Check the oat milk label for allergens and gluten-free certification if needed.
+
+@ peach-oolong-bourbon-tea | Peach Oolong Bourbon Tea | 1 | 5 | 0 | - | Bourbon and chilled oolong tea with peach nectar.
+- 2 | oz | bourbon
+- 3 | oz | brewed oolong tea, chilled
+- 2 | oz | peach nectar
+- | | ice
+- 1 | | fresh peach slice
+# Fill a highball glass with ice. Add the bourbon, chilled oolong tea and peach nectar, and stir gently.
+# Garnish with the peach slice.
+G highball | peach slice | y | Stir 3 oz chilled oolong tea and 2 oz peach nectar over ice; garnish with peach.
+
+@ carrot-ginger-vodka-cooler | Carrot Ginger Vodka Cooler | 1 | 5 | 0 | - | Carrot juice, fresh ginger and lemon with vodka and sparkling water.
+- 2 | oz | vodka
+- 3 | oz | chilled carrot juice
+- 1/2 | oz | fresh lemon juice
+- 1/4 | tsp | finely grated fresh ginger
+- 2 | oz | chilled sparkling water
+- | | ice
+- 1 | | lemon slice
+# Shake the vodka, carrot juice, lemon juice and ginger with ice until chilled. Strain into a highball glass over fresh ice.
+# Top with sparkling water and garnish with the lemon slice.
+G highball | lemon slice | y | Shake carrot juice, lemon juice and ginger with ice, strain over fresh ice and top with 2 oz sparkling water; garnish with lemon.
+
+@ beet-orange-gin-cocktail | Beet Orange Gin Cocktail | 1 | 5 | 0 | - | Beet and orange juices shaken with gin, served over ice.
+- 2 | oz | gin
+- 1 | oz | chilled beet juice
+- 2 | oz | fresh orange juice
+- 1/2 | oz | fresh lemon juice
+- | | ice
+- 1 | | orange slice
+# Shake the gin, beet juice, orange juice and lemon juice with ice until chilled.
+# Strain into a rocks glass over fresh ice and garnish with the orange slice.
+G rocks glass | orange slice | y | Shake 1 oz beet juice, 2 oz orange juice and 1/2 oz lemon juice with ice; strain over fresh ice and garnish with orange.
+
+@ saffron-cardamom-gin-tonic | Saffron Cardamom Gin Tonic | 1 | 5 | 0 | - | Gin and tonic with saffron, cardamom and orange.
+- 2 | oz | gin
+- 4 | oz | chilled tonic water
+- 1 | pinch | saffron threads
+- 1 | | cardamom pod, lightly crushed
+- 1 | tbsp | warm water
+- | | ice
+- 1 | | thin orange slice
+# Steep the saffron and crushed cardamom pod in the warm water for 5 minutes. Remove the cardamom pod.
+# Fill a highball glass with ice. Add the gin and saffron water, top with tonic and stir gently. Garnish with the orange slice.
+G highball | orange slice | y | Steep saffron and cardamom in warm water for 5 minutes, remove the pod, then add the liquid to 4 oz tonic over ice and garnish with orange.
