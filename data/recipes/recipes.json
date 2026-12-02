@@ -23225,6 +23225,67 @@
    "variations": []
   }
  },
+ "garlic-plantain-mofongo": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Garlic Plantain Mofongo",
+   "description": "Puerto Rican-inspired mashed green plantains with garlic and olive oil, served with warm vegetable broth.",
+   "servings": 4,
+   "prep_minutes": 15,
+   "cook_minutes": 30,
+   "ingredients": [
+    {
+     "amount": "3",
+     "unit": "",
+     "item": "green plantains"
+    },
+    {
+     "amount": "4",
+     "unit": "tbsp",
+     "item": "olive oil, divided"
+    },
+    {
+     "amount": "4",
+     "unit": "",
+     "item": "garlic cloves, minced"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "salt, plus more to taste"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "chopped fresh parsley"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "vegetable broth"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 425°F. Peel the green plantains and cut into 1-inch chunks. Toss with 3 tablespoons olive oil and spread in a single layer on a baking sheet.",
+    "Roast for 25 to 30 minutes, turning halfway, until tender and lightly golden.",
+    "Warm the remaining olive oil in a small pan over medium-low heat. Add the garlic and cook for about 1 minute, stirring, until fragrant but not browned.",
+    "Warm the vegetable broth until steaming. Mash the plantains with the garlic oil and salt, adding a few tablespoons of broth as needed to make a coarse, moist mash. Taste and adjust the seasoning.",
+    "Shape into four mounds, sprinkle with parsley and serve with the remaining warm broth on the side."
+   ],
+   "allergens": [],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Use firm green plantains, not sweet yellow plantains. Roasting is a lighter adaptation of the traditional fried preparation. Check the broth label for allergens."
+   ],
+   "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming, adding a little water or broth if dry.",
+   "variations": []
+  },
+  "variants": {
+   "vegetarian": "same",
+   "vegan": "same"
+  }
+ },
  "garlic-shrimp-with-lemony-white-beans": {
   "kind": "meal",
   "recipe": {
@@ -59861,6 +59922,65 @@
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
+   "make_ahead": "",
+   "variations": []
+  }
+ },
+ "widows-kiss-cocktail": {
+  "kind": "cocktail",
+  "recipe": {
+   "title": "Widow's Kiss",
+   "description": "An aromatic apple brandy cocktail with herbal liqueurs and aromatic bitters.",
+   "servings": 1,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "ingredients": [
+    {
+     "amount": "1 1/2",
+     "unit": "oz",
+     "item": "apple brandy"
+    },
+    {
+     "amount": "3/4",
+     "unit": "oz",
+     "item": "Bénédictine honey herbal liqueur"
+    },
+    {
+     "amount": "3/4",
+     "unit": "oz",
+     "item": "yellow Chartreuse"
+    },
+    {
+     "amount": "2",
+     "unit": "dashes",
+     "item": "aromatic bitters"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "ice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "brandied cherry, for garnish"
+    }
+   ],
+   "steps": [
+    "Stir the apple brandy, Bénédictine, yellow Chartreuse and bitters with ice until well chilled.",
+    "Strain into a chilled coupe and garnish with the brandied cherry."
+   ],
+   "allergens": [],
+   "cocktail": {
+    "glass": "coupe",
+    "garnish": "brandied cherry",
+    "alcoholic": true,
+    "non_alcoholic_version": "Stir 2 oz chilled apple juice, 1 oz cooled unsweetened herbal tea and a dash of alcohol-free aromatic bitters with ice; strain into a coupe and garnish with a cherry."
+   },
+   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+   "tips": [
+    "Bénédictine contains honey. Check bitters and garnish labels if alcohol-free or specific dietary requirements matter."
+   ],
    "make_ahead": "",
    "variations": []
   }
