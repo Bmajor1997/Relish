@@ -22539,5 +22539,236 @@
     "tips": ["A blended Scotch adds a gentle malt note without overwhelming the gin."],
     "make_ahead": "",
     "variations": []
+  },
+  "shrimp-mofongo": {
+    "title": "Shrimp Mofongo",
+    "description": "Mashed fried green plantains with garlic, topped with sautéed shrimp and parsley.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 25,
+    "ingredients": [
+      { "amount": "4", "unit": "", "item": "green plantains" },
+      { "amount": "1/2", "unit": "cup", "item": "neutral oil, for frying" },
+      { "amount": "4", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, divided" },
+      { "amount": "1", "unit": "lb", "item": "raw shrimp, peeled and deveined" },
+      { "amount": "1/4", "unit": "cup", "item": "water" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh parsley" }
+    ],
+    "steps": [
+      "Peel the plantains and cut into 1-inch rounds. Heat the oil in a wide skillet over medium heat. Fry the plantains in batches for 4 to 5 minutes per side until golden and tender; transfer to paper towels.",
+      "Mash the warm plantains with half the garlic, 1/4 tsp salt and enough water to make a cohesive mash. Shape into four mounds.",
+      "Carefully remove all but 1 tbsp oil from the skillet. Add the shrimp, remaining garlic and remaining salt. Cook for 3 to 5 minutes, turning once, until the shrimp are opaque and cooked through.",
+      "Spoon the shrimp over the plantain mounds and sprinkle with parsley."
+    ],
+    "allergens": ["shellfish"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Use green, unripe plantains for the traditional savory texture. Keep raw shrimp separate from the finished mash."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until hot.",
+    "variations": []
+  },
+  "tunisian-lablabi": {
+    "title": "Tunisian Lablabi",
+    "description": "A warming chickpea and cumin soup with toasted bread, lemon, parsley and fully cooked eggs.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 25,
+    "ingredients": [
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "4", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground coriander" },
+      { "amount": "2", "unit": "cans", "item": "chickpeas (15 oz each), drained and rinsed" },
+      { "amount": "4", "unit": "cups", "item": "vegetable broth" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt" },
+      { "amount": "4", "unit": "", "item": "eggs" },
+      { "amount": "4", "unit": "", "item": "slices rustic wheat bread, toasted and torn" },
+      { "amount": "2", "unit": "tbsp", "item": "fresh lemon juice" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh parsley" }
+    ],
+    "steps": [
+      "Heat the oil in a pot over medium heat. Add the garlic, cumin and coriander and stir for 30 seconds.",
+      "Add the chickpeas, broth and salt. Simmer for 15 minutes, mashing a few chickpeas to thicken the broth.",
+      "Meanwhile, place the eggs in a separate pan, cover with water and bring to a boil. Cover, turn off the heat and let stand for 12 minutes; cool, peel and halve. The whites and yolks should be firm.",
+      "Divide the toasted bread among four bowls, ladle over the soup and top each with an egg. Finish with lemon juice and parsley."
+    ],
+    "allergens": ["eggs", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the broth and bread labels for allergens."],
+    "make_ahead": "Refrigerate soup and cooked eggs promptly for up to 3 days. Reheat the soup until steaming; add freshly toasted bread when serving.",
+    "variations": []
+  },
+  "arroz-con-pollo-chicken-rice": {
+    "title": "Arroz con Pollo",
+    "description": "Golden rice cooked with chicken, peas and bell pepper, finished with parsley.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 45,
+    "ingredients": [
+      { "amount": "4", "unit": "", "item": "bone-in chicken thighs (about 1 1/2 lb total)" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "1", "unit": "", "item": "red bell pepper, diced" },
+      { "amount": "3", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1 1/2", "unit": "cups", "item": "long-grain white rice" },
+      { "amount": "3", "unit": "cups", "item": "low-sodium chicken broth" },
+      { "amount": "1", "unit": "tsp", "item": "ground turmeric" },
+      { "amount": "3/4", "unit": "tsp", "item": "salt" },
+      { "amount": "1", "unit": "cup", "item": "frozen peas" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh parsley" }
+    ],
+    "steps": [
+      "Heat the oil in a large lidded skillet over medium-high heat. Brown the chicken for 4 to 5 minutes per side, then transfer to a clean plate. Wash hands and surfaces after handling raw chicken.",
+      "Cook the onion and bell pepper in the skillet for 5 minutes. Add garlic, turmeric and rice and stir for 1 minute.",
+      "Add the broth and salt, return the chicken to the skillet and bring to a simmer. Cover, reduce heat to low and cook for 20 to 25 minutes until the rice is tender and the chicken reaches 165°F near the bone.",
+      "Scatter the peas over the rice, cover and cook for 3 to 5 minutes until hot. Rest covered for 5 minutes, then sprinkle with parsley and serve."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the broth label for allergens; if the rice needs more time, add a little water and continue cooking."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.",
+    "variations": []
+  },
+  "korean-scallion-pajeon": {
+    "title": "Korean Scallion Pajeon",
+    "description": "A crisp Korean-style scallion pancake served with a simple soy dipping sauce.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 15,
+    "ingredients": [
+      { "amount": "1", "unit": "cup", "item": "wheat flour" },
+      { "amount": "1/4", "unit": "cup", "item": "cornstarch" },
+      { "amount": "1", "unit": "cup", "item": "cold water" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt" },
+      { "amount": "1", "unit": "bunch", "item": "scallions, cut into 5-inch lengths" },
+      { "amount": "3", "unit": "tbsp", "item": "neutral oil" },
+      { "amount": "2", "unit": "tbsp", "item": "soy sauce" },
+      { "amount": "1", "unit": "tbsp", "item": "rice vinegar" },
+      { "amount": "1", "unit": "tsp", "item": "sugar" }
+    ],
+    "steps": [
+      "Whisk the flour, cornstarch, cold water and salt until just combined. Fold in the scallions.",
+      "Heat the oil in a wide nonstick skillet over medium heat. Spread the batter in an even layer and cook for 5 to 6 minutes until golden underneath.",
+      "Carefully flip and cook another 5 to 6 minutes until golden and cooked through.",
+      "Stir the soy sauce, vinegar and sugar together. Cut the pancake into pieces and serve with the dipping sauce."
+    ],
+    "allergens": ["soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Keep the water cold and avoid overmixing to help the pancake crisp."],
+    "make_ahead": "Best served hot; refrigerate leftovers promptly for up to 3 days and reheat in a skillet until hot.",
+    "variations": []
+  },
+  "yellow-parrot": {
+    "title": "Yellow Parrot",
+    "description": "A strong golden cocktail of absinthe, yellow herbal liqueur and apricot liqueur.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "3/4", "unit": "oz", "item": "absinthe" },
+      { "amount": "3/4", "unit": "oz", "item": "yellow herbal liqueur" },
+      { "amount": "3/4", "unit": "oz", "item": "apricot liqueur" },
+      { "amount": "", "unit": "", "item": "ice" }
+    ],
+    "steps": ["Stir the absinthe and liqueurs with ice until well chilled.", "Strain into a chilled coupe."],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "none",
+      "alcoholic": true,
+      "non_alcoholic_version": "Stir chilled apricot nectar, a splash of anise syrup and herbal tea with ice; strain into a coupe."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["A small serving balances this spirit-forward drink."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "flying-dutchman-cocktail": {
+    "title": "Flying Dutchman",
+    "description": "A simple gin and orange liqueur cocktail with a lemon twist.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "London dry gin" },
+      { "amount": "3/4", "unit": "oz", "item": "orange liqueur" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon twist" }
+    ],
+    "steps": [
+      "Stir the gin and orange liqueur with ice until well chilled.",
+      "Strain into a chilled coupe and garnish with the lemon twist."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "lemon twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Stir a non-alcoholic gin alternative with non-alcoholic orange syrup and ice; strain and garnish with lemon."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Express the lemon peel over the glass for a bright aroma."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "ampersand-cocktail": {
+    "title": "Ampersand",
+    "description": "A rich stirred cocktail of gin, cognac, sweet vermouth and orange bitters.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1", "unit": "oz", "item": "London dry gin" },
+      { "amount": "1", "unit": "oz", "item": "cognac" },
+      { "amount": "1", "unit": "oz", "item": "vegan sweet vermouth (such as Dolin Rouge)" },
+      { "amount": "2", "unit": "dashes", "item": "orange bitters" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "orange twist" }
+    ],
+    "steps": [
+      "Stir the gin, cognac, vermouth and bitters with ice until chilled.",
+      "Strain into a chilled coupe and garnish with the orange twist."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "orange twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Stir non-alcoholic gin, brandy and red vermouth alternatives with alcohol-free orange bitters and ice; strain and garnish."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Refrigerate opened vermouth to keep its flavor fresh."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "camerons-kick": {
+    "title": "Cameron's Kick",
+    "description": "A mellow whiskey sour made with Scotch, Irish whiskey, lemon and almond orgeat.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1", "unit": "oz", "item": "blended Scotch whisky" },
+      { "amount": "1", "unit": "oz", "item": "Irish whiskey" },
+      { "amount": "3/4", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "1/2", "unit": "oz", "item": "almond orgeat syrup" },
+      { "amount": "", "unit": "", "item": "ice" }
+    ],
+    "steps": ["Shake both whiskies, lemon juice and orgeat with ice until well chilled.", "Fine-strain into a chilled coupe."],
+    "allergens": ["tree nuts"],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "none",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake chilled strong black tea, lemon juice and almond orgeat with ice; strain into a coupe."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Orgeat commonly contains almonds; check its label for allergens."],
+    "make_ahead": "",
+    "variations": []
   }
 }

@@ -159,6 +159,22 @@
   "phash": "d34048ab3dbc8bd5",
   "sha256": "6747a0b057654d1882879449a39f32184dc447ed24227c391bb1f02eecf78e90"
  },
+ "ampersand-cocktail.jpg": {
+  "crops": [
+   "a6645e1b93615a5b",
+   "f6944ecb41f12a2b",
+   "4c4cb4b22b8796d7",
+   "59ada57c1d015a5b",
+   "595b1b83e160da5b",
+   "c6655b5b03a36a4b",
+   "9af2456521f9de05",
+   "541d23270b9db637",
+   "a67919a45c55635b",
+   "a286a5e5e6685a5b"
+  ],
+  "phash": "6d6c3c9ca1a1d653",
+  "sha256": "460a61801ca0de353915cd158679cc177c18b5a11355c0d2564a6926206251e7"
+ },
  "angel-face.jpg": {
   "crops": [
    "6be9bcf43c5b0111",
@@ -350,6 +366,22 @@
   ],
   "phash": "8cc89a1e26c27f3b",
   "sha256": "8f3a3c88ca650ad43b02961fa6098b008337c0e99022be8d50f1332b2ffe3af0"
+ },
+ "arroz-con-pollo-chicken-rice.jpg": {
+  "crops": [
+   "d181565aee8e47c9",
+   "1b790a880f65ff29",
+   "ab53a4b2da1aaf11",
+   "2e65a11513ae0fd7",
+   "2a746bacaf84a3d1",
+   "6369fe78ad0d0741",
+   "7d05c2c65716791d",
+   "3b31d4325a18bf35",
+   "6d6c2705b2bc0f4b",
+   "036d09965df2f349"
+  ],
+  "phash": "6be401340f8eafd5",
+  "sha256": "dfe25824bdf3d002bf161b89d7f8a107394ca1805d44184a456a81056ca414e3"
  },
  "aviation.jpg": {
   "crops": [
@@ -1918,6 +1950,22 @@
   ],
   "phash": "a8f8d1a80385f6f5",
   "sha256": "62bfce27093a011cffbabc9509a6b9326092e2da970dcacd1fb5ead6dfe7f670"
+ },
+ "camerons-kick.jpg": {
+  "crops": [
+   "a1c69a1f9ef81839",
+   "7802fe07077efc81",
+   "410efabd7e22e0d1",
+   "4fe163c057de5039",
+   "5f1abd5faae00829",
+   "1e183e5cffa0e039",
+   "f604e767833cdc41",
+   "aa00a2a5fedab993",
+   "2e6ae341565ed079",
+   "cff047ea20e03e39"
+  ],
+  "phash": "71f2f08787beb801",
+  "sha256": "91a2060e0e41132a690c0463bb2e0dd60f160f9fb9d736768206bee52705d1d8"
  },
  "canchanchara.jpg": {
   "crops": [
@@ -4351,6 +4399,22 @@
   "phash": "21108f854ffe1a3f",
   "sha256": "198e4cdc4ba19cc463a93c8dfaef21874cd80a62131fd1ca81a8baee0bfa949a"
  },
+ "flying-dutchman-cocktail.jpg": {
+  "crops": [
+   "e6089b9e96a1783d",
+   "7680ef4e42f19c8d",
+   "8ef8713c2e4550f9",
+   "01e763cb1687aa3d",
+   "19db46a621e9783d",
+   "a60c195ed6a1e8f9",
+   "6f2425f680f9ccc5",
+   "dc800174ecdf52bb",
+   "bc19e7a30b1603f9",
+   "a7a624312929f8fd"
+  ],
+  "phash": "6223db8686e77e09",
+  "sha256": "48697f0b553e85df59e22797c154684a1cadfc86fd5a1845a81c5c7ea15e2756"
+ },
  "fog-cutter.jpg": {
   "crops": [
    "6a92295f152f0bf1",
@@ -6222,6 +6286,22 @@
   ],
   "phash": "1fa86422670db5e7",
   "sha256": "4a924abf608d067b46450d624240e5c6478125be5f53c483807b8a0b4adc1cca"
+ },
+ "korean-scallion-pajeon.jpg": {
+  "crops": [
+   "6da045da95f5341d",
+   "05f0a1625c5796df",
+   "894a8b2a29add5f5",
+   "131f214b8a65b57d",
+   "8354df9435423d5b",
+   "e0c12f5a90f5b2b9",
+   "8e9870072e4f2aef",
+   "3dea32a285ad9595",
+   "e20b5aa16b15e5b9",
+   "eff091a06d42396b"
+  ],
+  "phash": "13514bc2a9ab3d1f",
+  "sha256": "683ed34982cf3e10d82d8c32c77b293ae41a27836f5b39f37a7c6a0fe246118b"
  },
  "korean-sundubu-jjigae.jpg": {
   "crops": [
@@ -10159,6 +10239,22 @@
   "phash": "e1b601fa0589e5dd",
   "sha256": "f4289339417cd9914c0dac35c99f727706a6a79c85652d117c9cb95bca58b76a"
  },
+ "shrimp-mofongo.jpg": {
+  "crops": [
+   "fea16461f8f14117",
+   "1ef0f6b01cb9f083",
+   "f449dc8b62a381f5",
+   "cb9fbd0428f94117",
+   "a15a53f89f411717",
+   "eb25268b9159435f",
+   "cb50f8018d6ff163",
+   "9e18bab3ab232555",
+   "270f9b5d2ca06177",
+   "217e65206761a67f"
+  ],
+  "phash": "01fc45683ff9b115",
+  "sha256": "2ade505e5d1c39d91732ee98eaf6f2ce8bd8456dee35e670a044f0568df7ae52"
+ },
  "shrimp-scampi-pasta.jpg": {
   "crops": [
    "563abe3a18085f1f",
@@ -11311,6 +11407,22 @@
   "phash": "17c80c2bbdad258f",
   "sha256": "69822452876acbb48fc32c924b27a675a8b866c9b7a4fa6322127377eb296f35"
  },
+ "tunisian-lablabi.jpg": {
+  "crops": [
+   "187a1abba54c65b3",
+   "cd99cf0331f69449",
+   "7ac272530d9c5573",
+   "c585231bb32e6db1",
+   "f3c6c5e5644c3193",
+   "bcf0425d852ce5d3",
+   "ae0c5d079a7ed0a9",
+   "904777618db8b547",
+   "b45087b35b872cf1",
+   "ae9ce120587ad1db"
+  ],
+  "phash": "a3f29b136bee4111",
+  "sha256": "ce1531a2792294c1166bc0ef695afe598c076f31608a491947f8f6500de194dd"
+ },
  "turkey-and-black-bean-stuffed-sweet-potatoes.jpg": {
   "crops": [
    "89153df6047d4dc9",
@@ -11790,6 +11902,22 @@
   ],
   "phash": "63cbf3b1262cd053",
   "sha256": "6bcc720b6eee8add3dd1ea0f4aae5d51ee87afc897e82d50bf5f16280f8fdaa8"
+ },
+ "yellow-parrot.jpg": {
+  "crops": [
+   "f6f477141141f0f1",
+   "3e1a9fc0e0f93839",
+   "d4c5e5f4f5550283",
+   "0b0eeaff1c11d0f1",
+   "3f1d0708e1e0faf1",
+   "d2f27b7f1d818061",
+   "8ec8ede0f0b99c19",
+   "e4076520e1d5fa1f",
+   "f27b0fa1725dc0c1",
+   "cee2e2d0e3e0e271"
+  ],
+  "phash": "4a783f8495d1f871",
+  "sha256": "81860d0bf93e51d6c2e215cb2e6141bea690b0d6a790fea5190a6b5e7bf04248"
  },
  "yuzu-honey-gin-sour.jpg": {
   "crops": [

@@ -5383,6 +5383,62 @@
       "names": [
         "Silver Bullet"
       ]
+    },
+    {
+      "file": "shrimp-mofongo.jpg",
+      "kind": "meal",
+      "names": [
+        "Shrimp Mofongo"
+      ]
+    },
+    {
+      "file": "tunisian-lablabi.jpg",
+      "kind": "meal",
+      "names": [
+        "Tunisian Lablabi"
+      ]
+    },
+    {
+      "file": "arroz-con-pollo-chicken-rice.jpg",
+      "kind": "meal",
+      "names": [
+        "Arroz con Pollo"
+      ]
+    },
+    {
+      "file": "korean-scallion-pajeon.jpg",
+      "kind": "meal",
+      "names": [
+        "Korean Scallion Pajeon"
+      ]
+    },
+    {
+      "file": "yellow-parrot.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Yellow Parrot"
+      ]
+    },
+    {
+      "file": "flying-dutchman-cocktail.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Flying Dutchman"
+      ]
+    },
+    {
+      "file": "ampersand-cocktail.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Ampersand"
+      ]
+    },
+    {
+      "file": "camerons-kick.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Cameron's Kick"
+      ]
     }
   ]
 }
