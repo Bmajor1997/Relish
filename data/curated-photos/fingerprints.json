@@ -5583,6 +5583,22 @@
   "phash": "87fca1b860f086eb",
   "sha256": "10319f856c17b95bcd51034d013e82a696f41d85aa836d35da4ca610d4fdcb17"
  },
+ "grilled-pineapple-rosemary-mezcal.jpg": {
+  "crops": [
+   "e50ff5481ff0d281",
+   "bfa021acef586a51",
+   "0bdb8599ff443605",
+   "12b02ff549fdd281",
+   "08f7b81ab6f29781",
+   "6a7f5e503e921293",
+   "07f7707c670a38a9",
+   "3273350f12cce6cd",
+   "6ad2b0b7e9691253",
+   "a8e33d4f94425fc1"
+  ],
+  "phash": "7cc325d90df093b1",
+  "sha256": "8db390d08a2469a967b4f1269db8e9cb5f4371b66a3569b66ddd716b470031ec"
+ },
  "grilled-salmon.jpg": {
   "crops": [
    "9972448916797ed5",
@@ -8750,6 +8766,22 @@
   ],
   "phash": "ca7ea52aa425f06b",
   "sha256": "8531faa336e04687ba412fc1e57366132587f3c2267739edf5f9b6e07b82768f"
+ },
+ "pandan-coconut-rum.jpg": {
+  "crops": [
+   "3e2c687cfc7e9003",
+   "96d4acac5e8e58e1",
+   "ceecd8d8ac9024b7",
+   "d193a76aecfc7001",
+   "ddd1fa94f6129103",
+   "ecec69e854f2d203",
+   "d6dc548c9e88f871",
+   "b83931326da647a7",
+   "ec49d397adec2803",
+   "9ee2fc07a9aa012f"
+  ],
+  "phash": "0f254f0c7f1ef0c1",
+  "sha256": "227d8052644db4e90f1796df3ad2f9b1fda1eb436e498c72ceac77bac1f30abd"
  },
  "panzanella-tomato-bread-salad.jpg": {
   "crops": [

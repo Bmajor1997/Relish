@@ -27971,6 +27971,66 @@
    "variations": []
   }
  },
+ "grilled-pineapple-rosemary-mezcal": {
+  "kind": "cocktail",
+  "recipe": {
+   "title": "Grilled Pineapple Rosemary Mezcal",
+   "description": "Smoky mezcal, grilled pineapple and rosemary with fresh lime.",
+   "servings": 1,
+   "prep_minutes": 8,
+   "cook_minutes": 5,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "pineapple wedge, plus a small wedge for garnish"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "small rosemary sprig, plus a small sprig for garnish"
+    },
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "mezcal"
+    },
+    {
+     "amount": "3/4",
+     "unit": "oz",
+     "item": "fresh lime juice"
+    },
+    {
+     "amount": "1/2",
+     "unit": "oz",
+     "item": "simple syrup"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "ice"
+    }
+   ],
+   "steps": [
+    "Heat a grill pan over medium-high heat. Grill the pineapple wedge for about 2 minutes per side until lightly marked, then let cool. Reserve the garnish wedge.",
+    "Muddle the cooled grilled pineapple and rosemary sprig in a shaker. Add mezcal, lime juice, simple syrup and ice; shake until cold.",
+    "Double-strain into a rocks glass over fresh ice. Garnish with the reserved pineapple wedge and rosemary sprig."
+   ],
+   "allergens": [],
+   "cocktail": {
+    "glass": "rocks glass",
+    "garnish": "pineapple wedge and rosemary sprig",
+    "alcoholic": true,
+    "non_alcoholic_version": "Muddle grilled pineapple and rosemary, shake with lime, simple syrup, 2 oz chilled water and ice, and double-strain over fresh ice."
+   },
+   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+   "tips": [
+    "Adjust syrup to the sweetness of the pineapple. Use a separate clean grill pan if avoiding cross-contact."
+   ],
+   "make_ahead": "",
+   "variations": []
+  }
+ },
  "grilled-salmon": {
   "kind": "meal",
   "recipe": {
@@ -44459,6 +44519,60 @@
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
+   "make_ahead": "",
+   "variations": []
+  }
+ },
+ "pandan-coconut-rum": {
+  "kind": "cocktail",
+  "recipe": {
+   "title": "Pandan Coconut Rum",
+   "description": "A creamy rum cocktail scented with pandan and coconut.",
+   "servings": 1,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "pandan leaf, plus a small knotted leaf for garnish"
+    },
+    {
+     "amount": "3",
+     "unit": "oz",
+     "item": "unsweetened coconut milk"
+    },
+    {
+     "amount": "2",
+     "unit": "oz",
+     "item": "white rum"
+    },
+    {
+     "amount": "1/2",
+     "unit": "oz",
+     "item": "simple syrup"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "ice"
+    }
+   ],
+   "steps": [
+    "Cut the pandan leaf into short pieces and gently bruise them. Blend with the coconut milk until fragrant, then strain through a fine sieve, pressing gently; discard the solids.",
+    "Shake the strained coconut milk, rum and simple syrup with ice until chilled. Strain into a rocks glass over fresh ice and garnish with the knotted pandan leaf."
+   ],
+   "allergens": [],
+   "cocktail": {
+    "glass": "rocks glass",
+    "garnish": "knotted pandan leaf",
+    "alcoholic": true,
+    "non_alcoholic_version": "Blend and strain the pandan and coconut milk as above; shake with 2 oz chilled water, simple syrup and ice, then strain over fresh ice."
+   },
+   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+   "tips": [
+    "Use culinary pandan leaves and discard the fibrous pieces after straining. Shake canned coconut milk before measuring."
+   ],
    "make_ahead": "",
    "variations": []
   }
