@@ -3871,6 +3871,22 @@
   "phash": "0d4aded47864b3d1",
   "sha256": "15557adaa27e36c9f24c49de7b39bb9f217afd0379d7a1e710ac5222d0e52541"
  },
+ "east-india-cocktail.jpg": {
+  "crops": [
+   "0c58343eb4b4eaeb",
+   "c62e1e0e567e3a29",
+   "7c54f4ecace85213",
+   "b307401e3634fee3",
+   "d3353f81214b6b4b",
+   "ee4a72ff0501ab83",
+   "d2140fc77f391919",
+   "147625a9ab9b9393",
+   "e3432722fe747423",
+   "eeaa6900a9ebe28b"
+  ],
+  "phash": "ebd01416a4be7a53",
+  "sha256": "63fe190ab5dfcaf7d9133660ad8f4c918bd38d1ae0873bbe21ef12696c7462d6"
+ },
  "eastside-cocktail.jpg": {
   "crops": [
    "4b6b1e1c94a5e9b1",
@@ -4719,6 +4735,22 @@
   "phash": "e5edd38c1544da49",
   "sha256": "7b11d143e68514078b3993ec1afe8d50117388659c333c076ca027395741d5d2"
  },
+ "gin-espresso-tonic.jpg": {
+  "crops": [
+   "c15ae0d351d1fe25",
+   "796afc79193b0605",
+   "a9b68933a1b5cc8d",
+   "2e2d1c8cd151ff25",
+   "9e60d95331ef2e05",
+   "e141e241f365bea5",
+   "d9bd481dc9db0683",
+   "5323162b672ddc99",
+   "e1f4fd3c045145e5",
+   "ee419efa240eb48d"
+  ],
+  "phash": "0d04edfbb1fb2405",
+  "sha256": "e2013dd9a1546538368368b8005ceb483215cf2ec71ea2ca5dc3efd498596b7c"
+ },
  "gin-fizz.jpg": {
   "crops": [
    "f42ef86ef15ca009",
@@ -4830,6 +4862,22 @@
   ],
   "phash": "624287191daf7a75",
   "sha256": "8ebfb2020fedafb43f73d1874a4e6c51ac714b80ce5cd015a41ca39b259c96ca"
+ },
+ "gnocchi-alla-sorrentina.jpg": {
+  "crops": [
+   "c725bcdcb4720a4b",
+   "62964c2eda1aa7e9",
+   "1f6d781c6684ba53",
+   "39db01ddcc707a0b",
+   "343ed236337e0b0b",
+   "cbe7388832b2eb0b",
+   "b5db0e1e08c8d5f1",
+   "e2fd82b00e8ef253",
+   "cb310b33cd10fa6b",
+   "0acfe335a9fc0949"
+  ],
+  "phash": "d101db8cfa3eca51",
+  "sha256": "a218881f175c12778ebe035a5362911945250539b6b23ac98f19aee22313b7bf"
  },
  "gochujang-beef-lettuce-wraps.jpg": {
   "crops": [
@@ -7342,6 +7390,22 @@
   ],
   "phash": "b57787d58d287089",
   "sha256": "0aad2c289884979eb763862cb4240955c5ff106a617482141541ccb05c66e736"
+ },
+ "misir-wat-red-lentils.jpg": {
+  "crops": [
+   "31a03135f3d3073f",
+   "d9f0d1de1b00c3c7",
+   "e16103a543152fff",
+   "fe7ca06035f12327",
+   "16435ceffa020b1f",
+   "425602fe0f428fbf",
+   "107a1bc70790f3e7",
+   "646c76ad1a55aa95",
+   "466eec25f1710337",
+   "46691403c84fbf7d"
+  ],
+  "phash": "3cf1f0a57d712305",
+  "sha256": "2804b78e66dd1de76936e0b21ed80230f1bd045ec86e16eb5d85fe5dce3c578a"
  },
  "miso-cod-broccoli-brown-rice.jpg": {
   "crops": [
