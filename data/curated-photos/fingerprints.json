@@ -7615,6 +7615,22 @@
   "phash": "65a9f5010303affd",
   "sha256": "0ff3819f16daec9126820898d13d5b1baf4ad2e6b31eec02934dcfeb53cac665"
  },
+ "mujaddara-rice-lentils.jpg": {
+  "crops": [
+   "57434a0b8e03ef75",
+   "8af3aae0420177df",
+   "a48f962a5a472bad",
+   "a9f961518a83c3f5",
+   "01aa81ad27e1fe75",
+   "c3a20b99d5674575",
+   "91db31e4a2011fdf",
+   "a5b4d2435a556b2d",
+   "e9a1f1e18b8b8355",
+   "41fc67ae22099e75"
+  ],
+  "phash": "297fd0ea42412bbd",
+  "sha256": "3d238947ca18d0eabf102c5eed4137801ba4c67a894a419999dc45abfc7ec8c3"
+ },
  "mulled-wine.jpg": {
   "crops": [
    "dd4cd616069de1c3",

@@ -3795,4 +3795,11 @@ export const COLLECTION: CollectionDish[] = [
     aliases: [],
     source: require("../../assets/collection/silver-bullet-cocktail.jpg"),
   },
+  {
+    id: "mujaddara-rice-lentils",
+    name: "Mujaddara (Rice and Lentils with Onions)",
+    kind: "meal",
+    aliases: ["Mujaddara"],
+    source: require("../../assets/collection/mujaddara-rice-lentils.jpg"),
+  },
 ];
