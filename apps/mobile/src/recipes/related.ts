@@ -1,6 +1,7 @@
 // "Related" at the bottom of a recipe: other bundled meals and cocktails that go with the one on screen. Worked out
 // on the phone from the bundled recipes (no AI, no cost), in this order:
-// 1. Reviewed groups (RELATED_GROUPS): versions of the same drink or dish, linked both ways.
+// 1. The recipe's family (families.ts): other versions of the same drink or dish, up to FAMILY_IN_RELATED of them,
+//    nearest in the family's order first. The recipe page's family switcher lists the whole family.
 // 2. Reviewed meal-and-drink pairings (the same ones as Home's "Tonight's pick"), so a meal can show a cocktail and
 //    a cocktail a meal.
 // 3. Close matches of the same kind: recipes that share their key ingredients (a cocktail's spirit and citrus, a
@@ -12,17 +13,11 @@
 import recipes from "./collection.json";
 import { COLLECTION, type CollectionDish } from "./collectionPhotos";
 import { parse_quantity } from "./scale";
+import { family_members, family_of } from "./families";
 import { ALL_PAIRINGS } from "./shelves";
 
-// Reviewed relationships.
-export const RELATED_GROUPS: readonly (readonly string[])[] = [
-  ["margarita", "grand-margarita", "tommy-s-margarita", "mango-chile-margarita"],
-  ["tom-collins", "john-collins", "blueberry-lemon-gin-collins", "pear-green-tea-gin-collins"],
-  ["daiquiri", "hemingway-daiquiri", "dons-special-daiquiri"],
-  ["shakshuka", "chickpea-spinach-shakshuka"],
-  ["mushroom-risotto", "green-pea-spinach-risotto"],
-  ["chili-con-carne", "sweet-potato-kale-black-bean-chili", "roasted-red-pepper-turkey-chili"],
-];
+/** How many of a recipe's own family Related shows, so pairings and similar recipes still get room. */
+export const FAMILY_IN_RELATED = 5;
 
 /** Related is a row to swipe through: at least MIN_RELATED when the collection has them, at most MAX_RELATED. */
 export const MIN_RELATED = 6;
@@ -171,7 +166,16 @@ export function related_dishes(id: string | undefined): CollectionDish[] {
   const add = (dish: CollectionDish | undefined) => {
     if (dish && dish.id !== id && !out.some((d) => d.id === dish.id) && out.length < MAX_RELATED) out.push(dish);
   };
-  for (const group of RELATED_GROUPS) if (group.includes(id)) for (const other of group) add(by_id.get(other));
+  const family = family_of(id);
+  if (family) {
+    const members = family_members(family).filter((d) => d.id !== id);
+    // The ones next to this recipe in the family's order first, so a big family shows its closest versions.
+    const at = family.members.indexOf(id);
+    const near = members
+      .map((d) => ({ d, distance: Math.abs(family.members.indexOf(d.id) - at) }))
+      .sort((a, b) => a.distance - b.distance || family.members.indexOf(a.d.id) - family.members.indexOf(b.d.id));
+    for (const { d } of near.slice(0, FAMILY_IN_RELATED)) add(d);
+  }
   for (const p of ALL_PAIRINGS) {
     if (p.meal.id === id) add(p.drink);
     if (p.drink.id === id) add(p.meal);

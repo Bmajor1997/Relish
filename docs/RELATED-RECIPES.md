@@ -1,5 +1,13 @@
 # Related recipes
 
+## Update 2026-12-01: recipe families
+
+Related's six hand-picked groups are replaced by **recipe families**: 30 reviewed groups of separate recipes that are versions of the same drink or dish (Margaritas, Old Fashioneds, Classic sours, Tacos…).
+- **Where the list lives:** `apps/mobile/src/recipes/families.ts`, approved by the owner on 2026-12-01.
+- **Nothing is merged:** each recipe keeps its own ID, photo, ingredients, allergens, labels and place in Saved and Plan.
+- **The switcher:** a recipe in a family shows a row of its versions under the title, for example "MARGARITAS · 4: Classic · Tommy's · Grand · Mango Chile". Tapping one opens that recipe, the same way a Related card does.
+- **Tests:** `tests/families.test.ts` checks every ID exists, each family has one kind, no recipe is in two families, and what was left out on review stays out.
+
 ## Update 2026-11-30: a row to swipe through, below "Rate this recipe"
 
 The section is called **Related** and sits below "Rate this recipe". It is a row of photo cards that you swipe left
@@ -9,7 +17,7 @@ The "Related · N recipes" link near the title scrolls to it. Tapping a card ope
 `apps/mobile/src/recipes/related.ts` fills it on the phone from the bundled recipes, with no AI and no cost, in this
 order:
 
-1. **Hand-picked groups** (`RELATED_GROUPS`, unchanged): versions of the same drink or dish, linked both ways.
+1. **The recipe's family** (`apps/mobile/src/recipes/families.ts`, 30 reviewed families since 2026-12-01): up to 5 other versions, the nearest in the family's order first. The family switcher under the recipe's title lists the whole family.
 2. **Hand-picked meal-and-drink pairings:** the same 30 pairings as Home's "Tonight's pick". This lets a meal show a
    cocktail and a cocktail show a meal.
 3. **Close matches of the same kind,** from shared key ingredients (`MIN_MATCH`: 0.30 for cocktails, 0.34 for meals).

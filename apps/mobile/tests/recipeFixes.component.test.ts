@@ -278,9 +278,10 @@ describe("Related recipes", () => {
     expect(shown.indexOf('"Rate this recipe"')).toBeGreaterThan(-1);
     expect(shown.indexOf('"Rate this recipe"')).toBeLessThan(shown.indexOf('"Related"'));
     // A row to swipe through, left and right.
-    const row = tree!.root.findAll((i) => i.type === "ScrollView" && i.props.horizontal === true);
-    expect(row).toHaveLength(1);
-    expect(row[0].findAll((i) => i === related_card("Grand Margarita"))).toHaveLength(1);
+    // Two rows to swipe: the family switcher under the title, and Related.
+    const rows = tree!.root.findAll((i) => i.type === "ScrollView" && i.props.horizontal === true);
+    expect(rows).toHaveLength(2);
+    expect(rows.filter((r) => r.findAll((i) => i === related_card("Grand Margarita")).length === 1)).toHaveLength(1);
     expect(related_card("Grand Margarita").props.accessibilityLabel).toMatch(/^Grand Margarita\. Drink\. /);
     expect(shown).not.toContain("Related variations");
     await act(async () => {
@@ -299,6 +300,28 @@ describe("Related recipes", () => {
     });
     expect(mocks.latest).toMatchObject({ recipe: original, bundledId: "margarita", servings: 3 });
     expect(tree!.root.findAllByProps({ accessibilityLabel: "Serves 4" }).length).toBeGreaterThan(0);
+  });
+
+  it("shows the family switcher under the title, and a chip opens that version the same way as Related", async () => {
+    mocks.collection.push(
+      { id: "margarita", name: "Margarita", kind: "cocktail", aliases: [], source: 1 },
+      { id: "grand-margarita", name: "Grand Margarita", kind: "cocktail", aliases: [], source: 2 },
+    );
+    const grand = { ...GIMLET, title: "Grand Margarita", ingredients: [{ amount: "1", unit: "oz", item: "Grand Marnier" }] };
+    mocks.bundled_recipe.mockReturnValue(grand);
+    await open(ready({ ...GIMLET, title: "Margarita" }, "cocktail", { picked: true, bundledId: "margarita" }));
+    const shown = text();
+    expect(shown).toContain("MARGARITAS · 2");
+    expect(shown.indexOf("MARGARITAS · 2")).toBeLessThan(shown.indexOf('"Ingredients"'));
+    const chips = tree!.root.findAllByProps({ accessibilityRole: "button" }).filter((c) => c.props.accessibilityState !== undefined);
+    const current = chips.filter((c) => String(c.props.accessibilityLabel).endsWith("Margarita, showing now"));
+    expect(current.length).toBeGreaterThan(0);
+    expect(current[0].props.accessibilityState).toEqual({ selected: true });
+    await act(async () => {
+      await (tree!.root.findByProps({ accessibilityLabel: "Open Grand Margarita" }).props.onPress as () => void)();
+    });
+    expect(mocks.push).toHaveBeenCalledWith("/recipe");
+    expect(mocks.latest).toMatchObject({ status: "ready", bundledId: "grand-margarita", recipe: grand });
   });
 
   it("omits the section and jump link for a recipe with nothing related", async () => {
