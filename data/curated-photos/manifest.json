@@ -5278,6 +5278,55 @@
       "names": [
         "Coconut Coquito"
       ]
+    },
+    {
+      "file": "tuscan-ribollita.jpg",
+      "kind": "meal",
+      "names": [
+        "Tuscan Ribollita"
+      ]
+    },
+    {
+      "file": "scotch-broth-lamb-barley.jpg",
+      "kind": "meal",
+      "names": [
+        "Scotch Broth with Lamb and Barley"
+      ]
+    },
+    {
+      "file": "greek-pastitsio.jpg",
+      "kind": "meal",
+      "names": [
+        "Greek Pastitsio"
+      ]
+    },
+    {
+      "file": "piri-piri-chicken-potatoes.jpg",
+      "kind": "meal",
+      "names": [
+        "Piri Piri Chicken and Potatoes"
+      ]
+    },
+    {
+      "file": "kalimotxo.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Kalimotxo"
+      ]
+    },
+    {
+      "file": "palmetto-cocktail.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Palmetto"
+      ]
+    },
+    {
+      "file": "bicyclette.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Bicyclette"
+      ]
     }
   ]
 }
