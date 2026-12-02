@@ -21402,5 +21402,201 @@
     "tips": ["Tamarind concentrates vary in strength and sweetness; taste and adjust the syrup or lime to balance the drink."],
     "make_ahead": "",
     "variations": []
+  },
+  "chermoula-cauliflower-chickpea-quinoa": {
+    "title": "Chermoula Cauliflower and Chickpea Quinoa Bowls",
+    "description": "Roasted cauliflower and chickpeas over quinoa with a fresh lemon, garlic and herb chermoula.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 30,
+    "ingredients": [
+      { "amount": "1", "unit": "", "item": "large cauliflower, cut into florets" },
+      { "amount": "1", "unit": "can", "item": "chickpeas (15 oz), drained and rinsed" },
+      { "amount": "3", "unit": "tbsp", "item": "olive oil, divided" },
+      { "amount": "1", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "1/2", "unit": "tsp", "item": "paprika" },
+      { "amount": "3/4", "unit": "tsp", "item": "salt, divided" },
+      { "amount": "1", "unit": "cup", "item": "dry quinoa, rinsed" },
+      { "amount": "2", "unit": "cups", "item": "water" },
+      { "amount": "1/2", "unit": "cup", "item": "chopped fresh parsley" },
+      { "amount": "1/2", "unit": "cup", "item": "chopped fresh cilantro" },
+      { "amount": "1", "unit": "", "item": "garlic clove, minced" },
+      { "amount": "2", "unit": "tbsp", "item": "fresh lemon juice" },
+      { "amount": "1/4", "unit": "tsp", "item": "ground coriander" },
+      { "amount": "4", "unit": "", "item": "lemon wedges, to serve" }
+    ],
+    "steps": [
+      "Heat the oven to 425°F. Toss the cauliflower and chickpeas with 1 tbsp oil, the cumin, paprika and 1/2 tsp salt. Spread on a large baking sheet.",
+      "Roast for 25 to 30 minutes, turning once, until the cauliflower is tender and browned.",
+      "Meanwhile, bring the quinoa and water to a boil. Cover, reduce the heat and simmer for 15 minutes until the water is absorbed. Let stand covered for 5 minutes, then fluff.",
+      "Mix the parsley, cilantro, garlic, lemon juice, coriander, remaining 2 tbsp oil and 1/4 tsp salt. Add a spoonful of water if needed for a spoonable sauce.",
+      "Divide the quinoa among four bowls. Top with cauliflower and chickpeas, spoon over the chermoula and serve with lemon wedges."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Drying the chickpeas before roasting helps them brown."],
+    "make_ahead": "Refrigerate the cooked components and sauce separately for up to 3 days. Reheat the quinoa and vegetables until steaming, then add the sauce.",
+    "variations": []
+  },
+  "mushroom-barley-stuffed-cabbage": {
+    "title": "Mushroom and Barley Stuffed Cabbage",
+    "description": "Tender cabbage leaves wrapped around mushrooms, barley and onion, baked in a simple tomato sauce.",
+    "servings": 4,
+    "prep_minutes": 25,
+    "cook_minutes": 50,
+    "ingredients": [
+      { "amount": "8", "unit": "", "item": "large green cabbage leaves" },
+      { "amount": "3/4", "unit": "cup", "item": "quick-cooking barley" },
+      { "amount": "1 1/2", "unit": "cups", "item": "water" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, finely chopped" },
+      { "amount": "8", "unit": "oz", "item": "mushrooms, finely chopped" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "tsp", "item": "dried thyme" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt" },
+      { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+      { "amount": "2", "unit": "cups", "item": "crushed tomatoes" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh parsley" }
+    ],
+    "steps": [
+      "Heat the oven to 375°F. Bring a large pot of water to a boil. Add the cabbage leaves and cook for 3 to 4 minutes until pliable; drain and cool. Trim the thickest part of each center rib without cutting through the leaf.",
+      "Simmer the barley in the water according to package directions, about 10 to 12 minutes, until tender; drain any excess water.",
+      "Heat the oil in a skillet over medium heat. Cook the onion and mushrooms for 8 to 10 minutes until the mushrooms release their liquid and begin to brown. Stir in the garlic and thyme for 1 minute. Mix in the barley, salt and pepper.",
+      "Spread 1 cup crushed tomatoes in a baking dish. Place a spoonful of filling near the stem end of each cabbage leaf, fold in the sides and roll up. Arrange seam-side down in the dish.",
+      "Spoon the remaining tomatoes over the rolls. Cover and bake for 25 minutes until the cabbage is tender and the filling is hot. Sprinkle with parsley."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Use quick-cooking barley for the stated timing; regular pearl barley needs longer cooking."],
+    "make_ahead": "Refrigerate leftovers in a covered container for up to 3 days and reheat until steaming hot.",
+    "variations": []
+  },
+  "roasted-carrot-halloumi-lentil-salad": {
+    "title": "Roasted Carrot Halloumi and Lentil Salad",
+    "description": "Roasted carrots, green lentils and golden halloumi with a lemon and parsley dressing.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 30,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "lb", "item": "carrots, cut into batons" },
+      { "amount": "3", "unit": "tbsp", "item": "olive oil, divided" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "1/4", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "2", "unit": "cans", "item": "green or brown lentils (15 oz each), drained and rinsed" },
+      { "amount": "8", "unit": "oz", "item": "vegetarian halloumi cheese, sliced" },
+      { "amount": "2", "unit": "tbsp", "item": "fresh lemon juice" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh parsley" },
+      { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+      { "amount": "4", "unit": "", "item": "lemon wedges, to serve" }
+    ],
+    "steps": [
+      "Heat the oven to 425°F. Toss the carrots with 1 tbsp oil, cumin and salt on a baking sheet. Roast for 25 to 30 minutes, turning once, until tender and browned.",
+      "Whisk the lemon juice, remaining 2 tbsp oil and pepper in a large bowl. Add the drained lentils, parsley and warm carrots, and toss.",
+      "Heat a nonstick skillet over medium heat. Cook the halloumi slices for 2 to 3 minutes per side until golden.",
+      "Divide the lentil and carrot salad among four plates, top with halloumi and serve with lemon wedges. Taste before adding more salt because halloumi is salty."
+    ],
+    "allergens": ["milk"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Choose a halloumi made with vegetarian rennet if serving vegetarians."],
+    "make_ahead": "Refrigerate the lentils and carrots for up to 3 days; cook the halloumi just before serving.",
+    "variations": []
+  },
+  "salmon-farro-citrus-salad": {
+    "title": "Salmon Farro and Citrus Salad",
+    "description": "Flaky baked salmon over farro with orange, cucumber and fresh dill.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 30,
+    "ingredients": [
+      { "amount": "1", "unit": "cup", "item": "dry quick-cooking farro, rinsed" },
+      { "amount": "3", "unit": "cups", "item": "water" },
+      { "amount": "4", "unit": "", "item": "salmon fillets (about 5 oz each)" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil, divided" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, divided" },
+      { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+      { "amount": "2", "unit": "", "item": "oranges, peeled and segmented" },
+      { "amount": "1", "unit": "", "item": "cucumber, diced" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh dill" },
+      { "amount": "2", "unit": "tbsp", "item": "fresh lemon juice" },
+      { "amount": "4", "unit": "", "item": "lemon wedges, to serve" }
+    ],
+    "steps": [
+      "Heat the oven to 400°F. Simmer the farro in the water according to package directions, about 10 to 15 minutes, until tender. Drain.",
+      "Place the salmon on a lined baking sheet. Rub with 1 tbsp oil and season with 1/4 tsp salt and the pepper. Bake for 12 to 15 minutes, until the fish reaches 145°F in its thickest part.",
+      "Toss the warm farro with the orange segments, cucumber, dill, lemon juice, remaining 1 tbsp oil and 1/4 tsp salt.",
+      "Divide the farro salad among four bowls, top each with a salmon fillet and serve with a lemon wedge."
+    ],
+    "allergens": ["fish", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Farro cooking times vary by type; check the package and use quick-cooking farro for the stated timing."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat fish gently until hot.",
+    "variations": []
+  },
+  "twentieth-century-cocktail": {
+    "title": "Twentieth Century Cocktail",
+    "description": "A bright gin sour with blanc aromatized wine, white crème de cacao and lemon, served straight up.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "oz", "item": "London dry gin" },
+      { "amount": "3/4", "unit": "oz", "item": "vegan blanc aromatized wine" },
+      { "amount": "1/2", "unit": "oz", "item": "white crème de cacao" },
+      { "amount": "3/4", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon twist, for garnish" }
+    ],
+    "steps": [
+      "Add the gin, blanc aromatized wine, white crème de cacao and lemon juice to a shaker filled with ice.",
+      "Shake until well chilled and fine-strain into a chilled coupe.",
+      "Express the lemon twist over the drink and use it as garnish."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "lemon twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake 2 oz chilled white grape juice, 1/2 oz lemon juice and 1/4 oz alcohol-free chocolate syrup with ice; strain into a coupe."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["White crème de cacao brings a light chocolate note while keeping the cocktail pale."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "morning-glory-fizz": {
+    "title": "Morning Glory Fizz",
+    "description": "A lively Scotch and citrus fizz with a touch of absinthe and a silky pasteurized egg-white foam.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "blended Scotch whisky" },
+      { "amount": "3/4", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "1/2", "unit": "oz", "item": "simple syrup" },
+      { "amount": "1/4", "unit": "oz", "item": "absinthe" },
+      { "amount": "1/2", "unit": "oz", "item": "pasteurized egg white" },
+      { "amount": "2", "unit": "oz", "item": "chilled soda water" },
+      { "amount": "", "unit": "", "item": "ice" }
+    ],
+    "steps": [
+      "Add the whisky, lemon juice, syrup, absinthe and pasteurized egg white to a shaker. Shake without ice for 15 seconds.",
+      "Add ice and shake again until chilled. Strain into a chilled highball glass without ice.",
+      "Slowly top with soda water to raise the foam."
+    ],
+    "allergens": ["eggs"],
+    "cocktail": {
+      "glass": "highball glass",
+      "garnish": "none",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake chilled strong black tea, lemon juice, simple syrup and aquafaba with ice; strain and top with soda water."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Use pasteurized egg white because this drink is served uncooked."],
+    "make_ahead": "",
+    "variations": []
   }
 }
