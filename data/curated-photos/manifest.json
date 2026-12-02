@@ -5622,6 +5622,76 @@
       "names": [
         "Apple Brandy Maple Sour"
       ]
+    },
+    {
+      "file": "rustic-ratatouille-bread.jpg",
+      "kind": "meal",
+      "names": [
+        "Rustic Ratatouille with Bread"
+      ]
+    },
+    {
+      "file": "pasta-e-ceci-rosemary.jpg",
+      "kind": "meal",
+      "names": [
+        "Pasta e Ceci"
+      ]
+    },
+    {
+      "file": "fasolakia-green-beans-potato.jpg",
+      "kind": "meal",
+      "names": [
+        "Fasolakia with Potatoes"
+      ]
+    },
+    {
+      "file": "lemon-dill-spanakorizo.jpg",
+      "kind": "meal",
+      "names": [
+        "Lemon Dill Spanakorizo"
+      ]
+    },
+    {
+      "file": "beet-cabbage-borscht.jpg",
+      "kind": "meal",
+      "names": [
+        "Beet and Cabbage Borscht"
+      ]
+    },
+    {
+      "file": "pear-rosemary-gin-fizz.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Pear Rosemary Gin Fizz"
+      ]
+    },
+    {
+      "file": "mezcal-grapefruit-cooler.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Mezcal Grapefruit Cooler"
+      ]
+    },
+    {
+      "file": "aquavit-cucumber-cooler.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Aquavit Cucumber Cooler"
+      ]
+    },
+    {
+      "file": "apple-brandy-black-tea-highball.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Apple Brandy Black Tea Highball"
+      ]
+    },
+    {
+      "file": "coconut-rum-iced-coffee.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Coconut Rum Iced Coffee"
+      ]
     }
   ]
 }
