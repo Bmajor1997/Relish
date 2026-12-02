@@ -1,0 +1,170 @@
+@ mujadara-lentils-rice | Mujadara (Lentils and Rice with Onions) | 4 | 15 | 45 | - | A comforting Middle Eastern dish of tender lentils and rice topped with deeply golden onions.
+- 1 | cup | brown lentils, rinsed
+- 1 | cup | long-grain white rice, rinsed
+- 4 | cups | water, divided, plus more as needed
+- 3 | | onions, thinly sliced
+- 3 | tbsp | olive oil
+- 1 | tsp | ground cumin
+- 3/4 | tsp | salt
+- 2 | tbsp | chopped fresh parsley
+- 4 | | lemon wedges
+# Simmer the lentils in 3 cups water for 15 to 20 minutes until beginning to soften but still firm. Drain.
+# Meanwhile, heat the oil in a wide skillet over medium heat. Cook the onions for 25 to 30 minutes, stirring frequently, until deep golden. Lower the heat if they begin to burn. Set aside half for topping.
+# Stir the cumin into the remaining onions for 30 seconds. Add the rice, drained lentils, remaining 1 cup water and salt. Bring to a simmer, cover and cook on low for 15 to 18 minutes, adding a little more water if needed, until the rice and lentils are tender.
+# Rest covered for 5 minutes, fluff and serve topped with the reserved onions and parsley, with lemon wedges.
+T Different lentils cook at different speeds; add a splash of water and cook longer if needed.
+S Refrigerate leftovers promptly for up to 3 days. Reheat until steaming with a splash of water.
+@@ vegetarian = same
+@@ vegan = same
+
+@ dominican-inspired-chicken-sancocho | Chicken Sancocho with Yuca and Corn | 4 | 20 | 55 | - | A Dominican-inspired chicken and vegetable soup with yuca, pumpkin, corn and cilantro.
+- 4 | | chicken drumsticks (about 1 1/2 lb total)
+- 1 | tbsp | olive oil
+- 1 | | onion, chopped
+- 3 | | garlic cloves, minced
+- 6 | cups | low-sodium chicken broth
+- 1 | lb | peeled yuca, cut into chunks, fibrous core removed
+- 2 | cups | peeled pumpkin or butternut squash, cubed
+- 2 | | ears corn, cut into thirds
+- 1 | tsp | dried oregano
+- 3/4 | tsp | salt, plus more to taste
+- 1/4 | cup | chopped fresh cilantro
+# Heat the oil in a large pot over medium heat. Cook the onion for 5 minutes until soft, then add the garlic and oregano for 30 seconds.
+# Add the broth, chicken, yuca and salt. Bring to a simmer, partially cover and cook for 20 minutes. Wash hands and surfaces after handling raw chicken.
+# Add the pumpkin and corn and simmer for another 20 to 25 minutes until the vegetables are tender and the chicken reaches 165°F near the bone. The yuca must be fully cooked and tender; never eat it raw.
+# Taste and adjust the salt. Sprinkle with cilantro and serve hot.
+T Check the broth label for allergens. Use peeled, prepared yuca and discard its tough center.
+S Refrigerate leftovers promptly for up to 3 days; reheat until steaming.
+@@ vegetarian | Vegetable Sancocho with Yuca and Corn | 20 | 55 | - | A vegetable soup with yuca, pumpkin, corn and cilantro.
+- 1 | tbsp | olive oil
+- 1 | | onion, chopped
+- 3 | | garlic cloves, minced
+- 6 | cups | vegetable broth
+- 1 | lb | peeled yuca, cut into chunks, fibrous core removed
+- 2 | cups | peeled pumpkin or butternut squash, cubed
+- 2 | | ears corn, cut into thirds
+- 1 | can | chickpeas (15 oz), drained and rinsed
+- 1 | tsp | dried oregano
+- 3/4 | tsp | salt, plus more to taste
+- 1/4 | cup | chopped fresh cilantro
+# Heat the oil in a large pot over medium heat. Cook the onion for 5 minutes until soft, then add the garlic and oregano for 30 seconds.
+# Add the broth, yuca and salt. Bring to a simmer, partially cover and cook for 20 minutes.
+# Add the pumpkin, corn and chickpeas and simmer for another 20 to 25 minutes until the vegetables are tender. The yuca must be fully cooked and tender; never eat it raw.
+# Taste and adjust the salt. Sprinkle with cilantro and serve hot.
+T Check the broth label for allergens. Use peeled, prepared yuca and discard its tough center.
+S Refrigerate leftovers promptly for up to 3 days; reheat until steaming.
+@@ vegan = vegetarian
+
+@ sukiyaki-beef-tofu-hot-pot | Sukiyaki-Style Beef and Tofu Hot Pot | 4 | 20 | 20 | soy, wheat | Thin beef, tofu, napa cabbage and shiitake mushrooms simmered in a savory-sweet Japanese-style broth.
+- 1 | lb | thinly sliced beef
+- 14 | oz | firm tofu, drained and cubed
+- 4 | cups | chopped napa cabbage
+- 8 | oz | shiitake mushrooms, stems removed and caps sliced
+- 7 | oz | shirataki noodles, drained and rinsed
+- 3 | | scallions, cut into lengths
+- 1/3 | cup | soy sauce
+- 1/4 | cup | mirin
+- 1 | tbsp | sugar
+- 1 | cup | water
+# Stir the soy sauce, mirin, sugar and water together in a wide pan and bring to a gentle simmer.
+# Add the tofu, cabbage, mushrooms and shirataki noodles. Cover and simmer for 8 to 10 minutes until the vegetables are tender.
+# Add the beef and scallions, separating the slices. Simmer for 3 to 5 minutes until the beef is fully cooked and hot throughout.
+# Divide among four bowls and serve with the broth. This version is served without raw egg.
+T Check the mirin label for allergens and alcohol content. For gluten-free needs, use certified gluten-free tamari.
+S Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.
+@@ vegetarian | Mushroom and Tofu Sukiyaki-Style Hot Pot | 20 | 20 | soy, wheat | Tofu, mushrooms and napa cabbage in a savory-sweet broth.
+- 28 | oz | firm tofu, drained and cubed
+- 4 | cups | chopped napa cabbage
+- 12 | oz | shiitake mushrooms, stems removed and caps sliced
+- 3 | | scallions, cut into lengths
+- 1/3 | cup | soy sauce
+- 1/4 | cup | mirin
+- 1 | tbsp | sugar
+- 1 | cup | water
+# Stir the soy sauce, mirin, sugar and water together in a wide pan and bring to a gentle simmer.
+# Add the tofu, cabbage and mushrooms. Cover and simmer for 10 to 12 minutes until the vegetables are tender and the tofu is hot.
+# Add the scallions and simmer for 2 minutes. Divide among four bowls with the broth.
+T Check the mirin label for allergens and alcohol content. For gluten-free needs, use certified gluten-free tamari.
+S Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.
+@@ vegan = vegetarian
+
+@ sweet-potato-chickpea-peanut-stew | Sweet Potato Chickpea Peanut Stew | 4 | 15 | 30 | peanuts | Sweet potatoes, chickpeas and spinach in a rich tomato and peanut sauce, served over rice.
+- 1 | cup | long-grain white rice
+- 2 | cups | water, for the rice
+- 1 | tbsp | neutral oil
+- 1 | | onion, chopped
+- 2 | | garlic cloves, minced
+- 1 | lb | sweet potatoes, peeled and diced
+- 1 | can | diced tomatoes (14.5 oz)
+- 1 | can | chickpeas (15 oz), drained and rinsed
+- 2 | cups | water
+- 1/3 | cup | unsweetened peanut butter
+- 3 | cups | baby spinach
+- 1/2 | tsp | salt
+- 2 | tbsp | chopped roasted peanuts
+# Bring the rice and 2 cups water to a boil. Cover and simmer on low for 15 to 18 minutes until tender; rest 5 minutes.
+# Meanwhile, heat the oil in a pot over medium heat. Cook the onion for 5 minutes, then add the garlic for 30 seconds.
+# Add the sweet potatoes, tomatoes, chickpeas and remaining 2 cups water. Simmer covered for 15 to 20 minutes until the sweet potatoes are tender.
+# Whisk a ladleful of hot broth into the peanut butter in a bowl, then stir it into the pot. Add the spinach and salt and simmer for 2 minutes until wilted.
+# Serve the stew over rice and sprinkle with the roasted peanuts.
+T Thin the stew with a little water if the peanut sauce becomes too thick. Check peanut butter labels for other allergens.
+S Refrigerate leftovers promptly for up to 3 days; reheat until steaming hot.
+@@ vegetarian = same
+@@ vegan = same
+
+@ stone-fence-cocktail | Stone Fence | 1 | 3 | 0 | - | Bourbon and apple cider served tall over ice with an apple slice.
+- 2 | oz | bourbon whiskey
+- 4 | oz | chilled non-alcoholic apple cider
+- | | ice
+- 1 | | apple slice, for garnish
+# Fill a highball glass with ice, add the bourbon and apple cider, and stir gently.
+# Garnish with the apple slice.
+G highball glass | apple slice | y | Combine non-alcoholic apple cider and chilled black tea over ice; garnish with an apple slice.
+T Use fresh non-alcoholic apple cider for this version; hard cider produces a stronger drink.
+@@ vegetarian = same
+@@ vegan = same
+
+@ gin-pahit | Gin Pahit | 1 | 3 | 0 | - | A brisk gin cocktail accented with aromatic bitters and lemon peel.
+- 2 | oz | London dry gin
+- 3 | dashes | aromatic bitters
+- | | ice
+- 1 | | lemon twist
+# Stir the gin and bitters with ice until well chilled.
+# Strain into a chilled cocktail glass and garnish with the lemon twist.
+G cocktail glass | lemon twist | y | Stir a non-alcoholic gin alternative with alcohol-free aromatic bitters and ice; strain into a chilled glass.
+T Bitters vary in intensity, so start with a few dashes and adjust to taste.
+@@ vegetarian = same
+@@ vegan = same
+
+@ coconut-coquito | Coconut Coquito | 6 | 10 | 0 | milk | A creamy Puerto Rican-style coconut and rum drink with cinnamon, served chilled.
+- 1 | can | coconut milk (13.5 oz)
+- 1 | can | sweetened condensed milk (14 oz)
+- 1 | can | evaporated milk (12 oz)
+- 3/4 | cup | white rum
+- 1/2 | tsp | ground cinnamon, plus more for garnish
+- 1 | tsp | vanilla extract
+- | | ice, optional
+- 6 | | cinnamon sticks, optional garnish
+# Blend the coconut milk, condensed milk, evaporated milk, rum, cinnamon and vanilla until smooth.
+# Refrigerate until cold, at least 2 hours, then shake or stir well before serving. Pour into small glasses, over ice if desired.
+# Dust lightly with cinnamon and garnish with cinnamon sticks if using.
+G small glass | cinnamon stick | y | Blend the milks, cinnamon and vanilla without rum; chill and serve.
+W 120 | chilling
+T Keep refrigerated and use clean utensils when serving.
+S Refrigerate in a covered container for up to 3 days; do not leave at room temperature for more than 2 hours.
+@@ vegetarian = same
+@@ vegan | Vegan Coconut Coquito | 10 | 0 | - | A dairy-free coconut and rum drink with cinnamon, served chilled.
+- 1 | can | coconut milk (13.5 oz)
+- 1 | can | sweetened condensed coconut milk (about 11 oz)
+- 1 | cup | unsweetened oat milk
+- 3/4 | cup | white rum
+- 1/2 | tsp | ground cinnamon, plus more for garnish
+- 1 | tsp | vanilla extract
+- | | ice, optional
+- 6 | | cinnamon sticks, optional garnish
+# Blend the coconut milk, condensed coconut milk, oat milk, rum, cinnamon and vanilla until smooth.
+# Refrigerate until cold, at least 2 hours, then shake or stir well before serving. Pour into small glasses, over ice if desired.
+# Dust lightly with cinnamon and garnish with cinnamon sticks if using.
+G small glass | cinnamon stick | y | Blend the coconut milk, condensed coconut milk, oat milk, cinnamon and vanilla without rum; chill and serve.
+T Keep refrigerated and use clean utensils when serving.
+S Refrigerate in a covered container for up to 3 days; do not leave at room temperature for more than 2 hours.

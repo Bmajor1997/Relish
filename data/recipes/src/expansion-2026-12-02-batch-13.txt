@@ -1,0 +1,20 @@
+@ corn-potato-chowder | Corn and Potato Chowder | 4 | 15 | 30 | - | A dairy-free corn and potato soup with a creamy texture from blended vegetables.
+- 1 | tbsp | olive oil
+- 1 | | onion, diced
+- 1 | | celery stalk, diced
+- 2 | | garlic cloves, minced
+- 1 | lb | Yukon Gold potatoes, diced into 1/2-inch pieces
+- 4 | cups | frozen sweet corn kernels
+- 3 | cups | vegetable broth
+- 1/2 | tsp | dried thyme
+- 1/2 | tsp | salt, plus more to taste
+- 1/4 | tsp | black pepper
+- 2 | tbsp | chopped fresh parsley
+# Heat the olive oil in a large pot over medium heat. Cook the onion and celery for 5 minutes until softened, then stir in the garlic for 30 seconds.
+# Add the potatoes, corn, vegetable broth, thyme, salt and pepper. Bring to a boil, then reduce the heat and simmer uncovered for 15 to 20 minutes, until the potatoes are tender.
+# Carefully transfer about 2 cups of the soup to a blender and blend until smooth, allowing steam to escape according to the blender manufacturer's instructions. Stir the puree back into the pot and heat through. Alternatively, briefly blend part of the soup in the pot with an immersion blender.
+# Taste and adjust the seasoning. Divide among bowls and sprinkle with parsley.
+T Check the vegetable broth label for allergens and salt content.
+S Refrigerate leftovers promptly for up to 3 days and reheat until steaming.
+@@ vegetarian = same
+@@ vegan = same
