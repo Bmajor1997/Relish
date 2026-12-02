@@ -3872,4 +3872,32 @@ export const COLLECTION: CollectionDish[] = [
     aliases: [],
     source: require("../../assets/collection/east-india-cocktail.jpg"),
   },
+  {
+    id: "caponata-white-beans",
+    name: "Caponata with White Beans",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/caponata-white-beans.jpg"),
+  },
+  {
+    id: "sopa-de-fideo-tomato",
+    name: "Sopa de Fideo",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/sopa-de-fideo-tomato.jpg"),
+  },
+  {
+    id: "fish-house-punch",
+    name: "Fish House Punch",
+    kind: "cocktail",
+    aliases: [],
+    source: require("../../assets/collection/fish-house-punch.jpg"),
+  },
+  {
+    id: "tinto-de-verano",
+    name: "Tinto de Verano",
+    kind: "cocktail",
+    aliases: [],
+    source: require("../../assets/collection/tinto-de-verano.jpg"),
+  },
 ];

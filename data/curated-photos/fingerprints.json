@@ -2031,6 +2031,22 @@
   "phash": "853b16694c2b6de5",
   "sha256": "82b78c9749bd3d0753d3f18136e8f21f9adbe5498ad779165b6365f1529d9661"
  },
+ "caponata-white-beans.jpg": {
+  "crops": [
+   "5a91da4a2a2b8fd5",
+   "2af902a085df477d",
+   "902552d7da5b2ab5",
+   "a674d452523a97d5",
+   "a1af6825b807dad5",
+   "ac09b72a35339f45",
+   "c601a3026ecfb39f",
+   "da32ca96895aea65",
+   "a4b4f452c272b35d",
+   "e46a4197ca9fca45"
+  ],
+  "phash": "fcb7d28412278ab5",
+  "sha256": "9b1ba86a8a24fe118250d39a61b6465043cc0a75f37a720f4edb2592f73e1f77"
+ },
  "cardinale.jpg": {
   "crops": [
    "666674434725a0ff",
@@ -4302,6 +4318,22 @@
   ],
   "phash": "a91c19d6a4e08ebf",
   "sha256": "e22cb908c675e8abf3e41a78c106df87bae8d36d77e5060257cfe0d363c3b1de"
+ },
+ "fish-house-punch.jpg": {
+  "crops": [
+   "d482a89e9cac9ead",
+   "707b70cf4604ced5",
+   "a516587e5c786aa9",
+   "2b75c1819eac9cad",
+   "aa2e3d566c3a38a5",
+   "df1cac7c1ea41a25",
+   "a736e6e66684261d",
+   "e9e0d2f8b4b82aa9",
+   "ffbc35010b1c9c1d",
+   "ff541982a1db13c5"
+  ],
+  "phash": "b5e0e9974c0c8ead",
+  "sha256": "deb9d83a480c4b977cf16f2d4ff9dfe688f0c9e1b52bb73846ecb03982d0590f"
  },
  "fish-pie.jpg": {
   "crops": [
@@ -10479,6 +10511,22 @@
   "phash": "5f8a1c20ec63a55f",
   "sha256": "9720c272cc13c73391e42da84656a57121804ab7dbdf4e0e25d2e0e1dcd41a25"
  },
+ "sopa-de-fideo-tomato.jpg": {
+  "crops": [
+   "2c2824dcb7ac765d",
+   "948df66c52149b6d",
+   "c8daec386548e6b9",
+   "d3d36b0993a47a15",
+   "d986d996b148535d",
+   "f4f0968057b46b99",
+   "c2cdba3c015c9fa5",
+   "8c57cced455876a1",
+   "b0130b69ab55765b",
+   "a974b976a8aa138d"
+  ],
+  "phash": "1953f9c3254c378d",
+  "sha256": "d2b3acc8d066628c8a944e9afe5b7b74c5a5d94d1d4c0a358f3b8b430bd36a2a"
+ },
  "south-african-bobotie.jpg": {
   "crops": [
    "b3111fe7fa0201ed",
@@ -11214,6 +11262,22 @@
   ],
   "phash": "a9d6ad1e5d91212d",
   "sha256": "7dcba72585a7daa69cbafa0f5c99e04a9af85ec3de4cb7668fc7f7e5466ff062"
+ },
+ "tinto-de-verano.jpg": {
+  "crops": [
+   "6f5305dbe8f99005",
+   "07a9a10f3c7958d7",
+   "beb3ddb21113214d",
+   "b0fe620f5ce9d105",
+   "90b1fef0ec933407",
+   "fb7931fd8081d0a5",
+   "c06d78af1c398c73",
+   "320b17c2c5d3e799",
+   "7830d86e7e68c1b5",
+   "dafd40012f7b3427"
+  ],
+  "phash": "ae504e1a4cdbb8e5",
+  "sha256": "1ea34e6c24674a662ff87e477cfac9d6feed7be9ada5af3991435b2cd65f89c6"
  },
  "tipperary.jpg": {
   "crops": [
