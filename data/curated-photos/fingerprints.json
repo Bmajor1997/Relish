@@ -223,6 +223,22 @@
   "phash": "f7f4c07478795a01",
   "sha256": "96c6666d78125462dc41e4e3485b65a56e0943da4ad6dcac70a40fdda76c70c0"
  },
+ "apple-brandy-maple-sour.jpg": {
+  "crops": [
+   "fbf4eee8bc910081",
+   "295c263c5ef9e071",
+   "97259c0aec2b6b2b",
+   "0ecafecaeedc8081",
+   "f56eebbc950203c1",
+   "dd98bc0bf41b8383",
+   "153cd235ee69e0b1",
+   "e1c3f8320c8f8bcb",
+   "9bbaeece8e4c0681",
+   "d50bd1b48baa27c9"
+  ],
+  "phash": "9b04534efceae0e1",
+  "sha256": "deda4117204e9aab1fe0e6d7c05496e213f844c30db88e7ba53abf0fc5247a38"
+ },
  "apple-cinnamon-whiskey-highball.jpg": {
   "crops": [
    "7f5182b5ea6a6143",
@@ -590,6 +606,22 @@
   ],
   "phash": "b69f87d6c6416191",
   "sha256": "7bca021a35ec4f8dc03f8e409da1236f4dcf09c5a9b1ff0f1d3b0c8182e97da6"
+ },
+ "batanga-tequila-cola.jpg": {
+  "crops": [
+   "0175ea45df2dd0a5",
+   "d01339e12f8568f7",
+   "6f850a9dbc49136d",
+   "fa1131a351edd1a5",
+   "f5ca045fbc51d0a5",
+   "3f45c8cd5ca452b5",
+   "625917f4460ec87f",
+   "9e6d7270258a67c9",
+   "23c1bab1cbfd4115",
+   "be733522a04bd2b5"
+  ],
+  "phash": "25336ad16f09b0ed",
+  "sha256": "674fb21df115234ceabadd513c57badc9e6f974d23cbca198b9163865c68dd03"
  },
  "bay-breeze.jpg": {
   "crops": [
@@ -2127,6 +2159,22 @@
   "phash": "59878106a576737b",
   "sha256": "12b92670e24bb6bc505b87a64bb3232269f2f3308ab6e91f6e008e8910490cce"
  },
+ "carrot-onion-pakora.jpg": {
+  "crops": [
+   "a787433e4d633961",
+   "03f32b8e25bb19b1",
+   "2f0f975a9d836191",
+   "78bc85932f473961",
+   "48db7ead40b139c5",
+   "df0d0b7824e3f1c1",
+   "c776354616994d99",
+   "e9783712383f4339",
+   "dc48f087bb0f6361",
+   "f6d504876b997905"
+  ],
+  "phash": "2ca1d30fc7573961",
+  "sha256": "10133ca6f716c001dcddc3c4e7ca62314cea19ec6556f476b6f5a60c5dd0fc83"
+ },
  "casino-cocktail.jpg": {
   "crops": [
    "595c9e0eac484bf9",
@@ -2782,6 +2830,22 @@
   ],
   "phash": "06910de9b38607ff",
   "sha256": "c10efa49c69de63f4c2f442d8b0dfd66caebb25850b575e416c1b6b53f36099c"
+ },
+ "chickpea-vegetable-tagine.jpg": {
+  "crops": [
+   "1d6edca656d82495",
+   "85823ef6fa08b4d5",
+   "a9de944c34b2cd65",
+   "c3a90bd9a6da6895",
+   "e3d0a722d9ea2595",
+   "fda2425636d825d5",
+   "cf3a1efe6a0450e1",
+   "ad8e744c16a21bed",
+   "f3023fa94f9a6815",
+   "6db0a70ac96455d7"
+  ],
+  "phash": "0b409d66975a6db5",
+  "sha256": "2697829917b7505ffd75309913851daf0d31627f9c4ec40380f1ba2d48b60481"
  },
  "chilaquiles.jpg": {
   "crops": [
@@ -3662,6 +3726,22 @@
   ],
   "phash": "aa26959596b23759",
   "sha256": "fdde575f5d2a5803d35c87925dfefb5da1eb4c1f731ef2526eac6452ca3b9cec"
+ },
+ "cynar-orange-spritz.jpg": {
+  "crops": [
+   "f89fa0f90b0b5c15",
+   "0847f01dcfe9ce43",
+   "a03c0a497abbbc3d",
+   "637116e1ea0b5d17",
+   "af60f91f03555487",
+   "0b8c07a1bf6b445f",
+   "61067b0de7e116e3",
+   "d2d05a9bd2ab2c65",
+   "89a5e3d700a92b5f",
+   "1ff8de1e00051cdf"
+  ],
+  "phash": "1386706f4beb9c85",
+  "sha256": "c7251e3fd66c79f030410c891e940f99e6a5c6f8be4be113d697c91733f569de"
  },
  "daiquiri.jpg": {
   "crops": [
@@ -4622,6 +4702,22 @@
   ],
   "phash": "8c885ecea5ac7a69",
   "sha256": "cf670b09f81c4e7155662f9ea6e27121125c2c1a185ce50ceab678ceb7cc6ec5"
+ },
+ "gallo-pinto-avocado.jpg": {
+  "crops": [
+   "1a059a6f8b17a5d5",
+   "090f0b3f03df1575",
+   "72a9325d7a67092d",
+   "62aa40da6a9ba7d5",
+   "74ab74ab9025e1d5",
+   "98ecc6a6a353e515",
+   "a4868b5fa3e91935",
+   "c2e8ec549a47b92d",
+   "b8c6220a6abbf785",
+   "b4d9e49f50e5c01d"
+  ],
+  "phash": "fc82d44b122b6bad",
+  "sha256": "e8ac25f0b4b8cb7951ec779b8e310a71c33bc243825a98dda9a04e097b84be78"
  },
  "garibaldi.jpg": {
   "crops": [
@@ -7871,6 +7967,22 @@
   "phash": "eb5388a6be0801ff",
   "sha256": "a2eb03d3161a83d4c0d7275eda86faec04b2eb8c1b81091d080426bf6ebfb1f0"
  },
+ "mung-dal-khichdi.jpg": {
+  "crops": [
+   "fd187335e18145c7",
+   "0dee9ad13171e427",
+   "29b8a1e9013ddd8f",
+   "e2edca1871e1056f",
+   "42f3a5e8c18c47cf",
+   "f978f2a5058d1c47",
+   "c5eec90899b076d3",
+   "6121558dd9d5147f",
+   "7ca285d870e11d6f",
+   "c958096a9b3c77c3"
+  ],
+  "phash": "eb5ab82a31a8c5c7",
+  "sha256": "80905dc78590526aad95834050ea5af36a329ba8853484300c71a72248c3a304"
+ },
  "mushroom-and-spinach-orzo.jpg": {
   "crops": [
    "d849ab53083d7bc9",
@@ -7886,6 +7998,22 @@
   ],
   "phash": "d44227d3822b7f59",
   "sha256": "0d46c9b93a7c7db15c35e932e140c84113b74683274771b445fe18290d532ce9"
+ },
+ "mushroom-arroz-caldo.jpg": {
+  "crops": [
+   "3c9e1008b7cb2ef5",
+   "8f4a9a805729b65f",
+   "5836a2ca6733dc65",
+   "616dde4826934af5",
+   "036029a6fb4a6ef5",
+   "f81c4265978b2eb5",
+   "cf275841ab81d61f",
+   "de002ebbcde3908d",
+   "fc03e5186236cbb5",
+   "f1bc1d92596c7415"
+  ],
+  "phash": "4dd48b6437826f35",
+  "sha256": "e4b1bd2d897c1e4e66343d226d5ed479cf120c0d6129b66dcd4ae1474f87b7bc"
  },
  "mushroom-barley-soup.jpg": {
   "crops": [
@@ -10447,6 +10575,22 @@
   "phash": "bce4c42128eb697b",
   "sha256": "27a02dd78e1e95429419b75a6e6c564ae143c0c9b985a361683789676544536a"
  },
+ "shochu-lemon-highball.jpg": {
+  "crops": [
+   "70274e4b01afabe3",
+   "f8d3a7af40870939",
+   "416f9ed2257f4a03",
+   "de78946e480dabe1",
+   "0f5b4811a4bfe8e3",
+   "7055cfe8d1b5a981",
+   "d85993dfe0070f19",
+   "0d49fab245c95a5b",
+   "554fd8146a5dada1",
+   "a2715557a67b80e3"
+  ],
+  "phash": "f4a0eed3c00f4a73",
+  "sha256": "d4630fad52810f78c3ce288e99d8d2be2d65ecee0f7811a1141c92ef3ca22813"
+ },
  "shrimp-and-grits.jpg": {
   "crops": [
    "25d67e60a609c1df",
@@ -11246,6 +11390,22 @@
   ],
   "phash": "a3a40f0c7ca28f3f",
   "sha256": "62d37ba7093af964de4314420cd34d016f21eb83fbe6be7cd8b9b8f258964c2c"
+ },
+ "terremoto-pineapple-wine.jpg": {
+  "crops": [
+   "4aa9519bbe85626b",
+   "a2e0694b5f74b8a3",
+   "944ba1776a5d528b",
+   "f15ee8419ba5c06b",
+   "a114dbaea5446a6f",
+   "52b9b1dab4a4aa2b",
+   "7c2829af2e32387b",
+   "25538b65ca9d923b",
+   "51f17e254b9d80ab",
+   "5a2eada4412e6a6f"
+  ],
+  "phash": "4268d152abc57aeb",
+  "sha256": "0e02c85c4bb03b9a2c304c824016af7ddf9a6c9fd4ba0a703631a27cc68a347d"
  },
  "test-pilot.jpg": {
   "crops": [
