@@ -3935,4 +3935,32 @@ export const COLLECTION: CollectionDish[] = [
     aliases: [],
     source: require("../../assets/collection/corn-potato-chowder.jpg"),
   },
+  {
+    id: "chickpea-potato-bunny-chow",
+    name: "Chickpea and Potato Bunny Chow",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/chickpea-potato-bunny-chow.jpg"),
+  },
+  {
+    id: "lentil-pastel-de-choclo",
+    name: "Lentil Pastel de Choclo",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/lentil-pastel-de-choclo.jpg"),
+  },
+  {
+    id: "pisco-pineapple-punch",
+    name: "Pisco Pineapple Punch",
+    kind: "cocktail",
+    aliases: [],
+    source: require("../../assets/collection/pisco-pineapple-punch.jpg"),
+  },
+  {
+    id: "sake-plum-cooler",
+    name: "Sake Plum Cooler",
+    kind: "cocktail",
+    aliases: [],
+    source: require("../../assets/collection/sake-plum-cooler.jpg"),
+  },
 ];

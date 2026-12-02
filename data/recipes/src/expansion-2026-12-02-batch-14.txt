@@ -1,0 +1,63 @@
+@ chickpea-potato-bunny-chow | Chickpea and Potato Bunny Chow | 4 | 15 | 35 | wheat | A South African-inspired chickpea and potato curry served in hollowed bread.
+- 1 | tbsp | neutral oil
+- 1 | | onion, diced
+- 2 | | garlic cloves, minced
+- 1 | tbsp | curry powder
+- 1 | lb | potatoes, diced into 1/2-inch pieces
+- 1 | can | diced tomatoes (14 oz)
+- 1 | cup | water, plus more if needed
+- 2 | cans | chickpeas (15 oz each), drained and rinsed
+- 1/2 | tsp | salt, plus more to taste
+- 1 | loaf | unsliced vegan wheat bread, about 1 lb
+- 2 | tbsp | chopped fresh cilantro
+# Heat the oil in a pot over medium heat. Cook the onion for 5 minutes until soft. Add the garlic and curry powder and stir for 30 seconds.
+# Add the potatoes, tomatoes, water and salt. Bring to a boil, reduce the heat and simmer covered for 15 minutes. Stir in the chickpeas and simmer uncovered for 10 to 15 minutes until the potatoes are tender and the sauce is thick. Add a splash of water if the pot becomes dry.
+# Cut the bread loaf into four thick sections. Carefully remove some of the soft center of each piece to make a bowl, leaving a sturdy base and sides. Reserve the bread centers for dipping.
+# Spoon the curry into the bread bowls, scatter with cilantro and serve with the reserved bread.
+T Check the bread and curry powder labels for allergens and animal-derived ingredients if needed.
+S Refrigerate leftover curry promptly for up to 3 days, separately from the bread, and reheat until steaming.
+@@ vegetarian = same
+@@ vegan = same
+
+@ lentil-pastel-de-choclo | Lentil Pastel de Choclo | 4 | 20 | 40 | - | A plant-based take on Chilean pastel de choclo with a savory lentil filling under a sweetcorn topping.
+- 1 | tbsp | olive oil
+- 1 | | onion, diced
+- 1 | | red bell pepper, diced
+- 2 | | garlic cloves, minced
+- 1/2 | tsp | ground cumin
+- 2 | cans | brown lentils (15 oz each), drained and rinsed
+- 1/2 | tsp | salt, divided
+- 1/4 | tsp | black pepper
+- 4 | cups | frozen sweetcorn kernels, thawed
+- 1/4 | cup | water
+- 2 | tbsp | chopped fresh basil
+# Heat the oven to 400°F. Heat the olive oil in a skillet over medium heat. Cook the onion and bell pepper for 6 to 8 minutes until softened. Add the garlic and cumin and stir for 30 seconds.
+# Stir in the lentils, 1/4 teaspoon salt and pepper. Heat for 3 minutes, then spread the filling in a lightly oiled 8-inch baking dish.
+# Blend the corn with the water and remaining 1/4 teaspoon salt to a thick, spoonable puree. Stir in the basil and spread the corn mixture over the lentils.
+# Bake uncovered for 25 to 30 minutes until the topping is set and lightly golden at the edges. Let stand for 5 minutes before serving.
+T This is a lentil-based adaptation; the traditional filling often contains meat, olives or egg.
+S Refrigerate leftovers promptly for up to 3 days and reheat until steaming.
+@@ vegetarian = same
+@@ vegan = same
+
+@ pisco-pineapple-punch | Pisco Pineapple Punch | 1 | 5 | 0 | - | Pisco shaken with pineapple, lemon and a little syrup for a bright, fruity punch.
+- 2 | oz | pisco
+- 2 | oz | pineapple juice
+- 1/2 | oz | fresh lemon juice
+- 1/4 | oz | simple syrup, or to taste
+- | | ice
+- 1 | | pineapple wedge
+# Shake the pisco, pineapple juice, lemon juice and simple syrup with ice until chilled.
+# Strain into a rocks glass filled with fresh ice and garnish with the pineapple wedge.
+G rocks glass | pineapple wedge | y | Shake 2 oz pineapple juice, 1 oz white grape juice, 1/2 oz lemon juice and simple syrup to taste with ice. Strain over fresh ice and garnish with pineapple.
+
+@ sake-plum-cooler | Sake Plum Cooler | 1 | 3 | 0 | - | A light sake and plum-juice cooler topped with sparkling water.
+- 2 | oz | sake
+- 2 | oz | unsweetened plum juice
+- 2 | oz | chilled sparkling water
+- | | ice
+- 1 | | thin plum slice
+# Fill a highball glass with ice. Add the sake and plum juice and stir briefly.
+# Top with sparkling water, stir gently and garnish with the plum slice.
+G highball | plum slice | y | Combine 2 oz unsweetened plum juice, 2 oz white grape juice and 2 oz sparkling water over ice. Garnish with a plum slice.
+T Check the sake label if a particular dietary certification is needed.

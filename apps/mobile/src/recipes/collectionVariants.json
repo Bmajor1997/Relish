@@ -4131,5 +4131,7 @@
   "sopa-de-fideo-tomato": { "vegetarian": "same", "vegan": "same" },
   "hoppin-john-black-eyed-peas": { "vegetarian": "same", "vegan": "same" },
   "vegetable-pajeon-scallion-pancake": { "vegetarian": "same", "vegan": "same" },
-  "corn-potato-chowder": { "vegetarian": "same", "vegan": "same" }
+  "corn-potato-chowder": { "vegetarian": "same", "vegan": "same" },
+  "chickpea-potato-bunny-chow": { "vegetarian": "same", "vegan": "same" },
+  "lentil-pastel-de-choclo": { "vegetarian": "same", "vegan": "same" }
 }

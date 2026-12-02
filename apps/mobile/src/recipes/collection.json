@@ -23157,5 +23157,128 @@
     "tips": ["Check the vegetable broth label for allergens and salt content."],
     "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
     "variations": []
+  },
+  "chickpea-potato-bunny-chow": {
+    "title": "Chickpea and Potato Bunny Chow",
+    "description": "A South African-inspired chickpea and potato curry served in hollowed bread.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 35,
+    "ingredients": [
+      { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "tbsp", "item": "curry powder" },
+      { "amount": "1", "unit": "lb", "item": "potatoes, diced into 1/2-inch pieces" },
+      { "amount": "1", "unit": "can", "item": "diced tomatoes (14 oz)" },
+      { "amount": "1", "unit": "cup", "item": "water, plus more if needed" },
+      { "amount": "2", "unit": "cans", "item": "chickpeas (15 oz each), drained and rinsed" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "1", "unit": "loaf", "item": "unsliced vegan wheat bread, about 1 lb" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh cilantro" }
+    ],
+    "steps": [
+      "Heat the oil in a pot over medium heat. Cook the onion for 5 minutes until soft. Add the garlic and curry powder and stir for 30 seconds.",
+      "Add the potatoes, tomatoes, water and salt. Bring to a boil, reduce the heat and simmer covered for 15 minutes. Stir in the chickpeas and simmer uncovered for 10 to 15 minutes until the potatoes are tender and the sauce is thick. Add a splash of water if the pot becomes dry.",
+      "Cut the bread loaf into four thick sections. Carefully remove some of the soft center of each piece to make a bowl, leaving a sturdy base and sides. Reserve the bread centers for dipping.",
+      "Spoon the curry into the bread bowls, scatter with cilantro and serve with the reserved bread."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the bread and curry powder labels for allergens and animal-derived ingredients if needed."],
+    "make_ahead": "Refrigerate leftover curry promptly for up to 3 days, separately from the bread, and reheat until steaming.",
+    "variations": []
+  },
+  "lentil-pastel-de-choclo": {
+    "title": "Lentil Pastel de Choclo",
+    "description": "A plant-based take on Chilean pastel de choclo with a savory lentil filling under a sweetcorn topping.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 40,
+    "ingredients": [
+      { "amount": "1", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "1", "unit": "", "item": "red bell pepper, diced" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "2", "unit": "cans", "item": "brown lentils (15 oz each), drained and rinsed" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, divided" },
+      { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+      { "amount": "4", "unit": "cups", "item": "frozen sweetcorn kernels, thawed" },
+      { "amount": "1/4", "unit": "cup", "item": "water" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh basil" }
+    ],
+    "steps": [
+      "Heat the oven to 400°F. Heat the olive oil in a skillet over medium heat. Cook the onion and bell pepper for 6 to 8 minutes until softened. Add the garlic and cumin and stir for 30 seconds.",
+      "Stir in the lentils, 1/4 teaspoon salt and pepper. Heat for 3 minutes, then spread the filling in a lightly oiled 8-inch baking dish.",
+      "Blend the corn with the water and remaining 1/4 teaspoon salt to a thick, spoonable puree. Stir in the basil and spread the corn mixture over the lentils.",
+      "Bake uncovered for 25 to 30 minutes until the topping is set and lightly golden at the edges. Let stand for 5 minutes before serving."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["This is a lentil-based adaptation; the traditional filling often contains meat, olives or egg."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+    "variations": []
+  },
+  "pisco-pineapple-punch": {
+    "title": "Pisco Pineapple Punch",
+    "description": "Pisco shaken with pineapple, lemon and a little syrup for a bright, fruity punch.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "pisco" },
+      { "amount": "2", "unit": "oz", "item": "pineapple juice" },
+      { "amount": "1/2", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "1/4", "unit": "oz", "item": "simple syrup, or to taste" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "pineapple wedge" }
+    ],
+    "steps": [
+      "Shake the pisco, pineapple juice, lemon juice and simple syrup with ice until chilled.",
+      "Strain into a rocks glass filled with fresh ice and garnish with the pineapple wedge."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "rocks glass",
+      "garnish": "pineapple wedge",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake 2 oz pineapple juice, 1 oz white grape juice, 1/2 oz lemon juice and simple syrup to taste with ice. Strain over fresh ice and garnish with pineapple."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [],
+    "make_ahead": "",
+    "variations": []
+  },
+  "sake-plum-cooler": {
+    "title": "Sake Plum Cooler",
+    "description": "A light sake and plum-juice cooler topped with sparkling water.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "sake" },
+      { "amount": "2", "unit": "oz", "item": "unsweetened plum juice" },
+      { "amount": "2", "unit": "oz", "item": "chilled sparkling water" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "thin plum slice" }
+    ],
+    "steps": [
+      "Fill a highball glass with ice. Add the sake and plum juice and stir briefly.",
+      "Top with sparkling water, stir gently and garnish with the plum slice."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "plum slice",
+      "alcoholic": true,
+      "non_alcoholic_version": "Combine 2 oz unsweetened plum juice, 2 oz white grape juice and 2 oz sparkling water over ice. Garnish with a plum slice."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Check the sake label if a particular dietary certification is needed."],
+    "make_ahead": "",
+    "variations": []
   }
 }
