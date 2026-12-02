@@ -4126,5 +4126,7 @@
       "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming.",
       "variations": []
     }
-  }
+  },
+  "caponata-white-beans": { "vegetarian": "same", "vegan": "same" },
+  "sopa-de-fideo-tomato": { "vegetarian": "same", "vegan": "same" }
 }

@@ -5461,6 +5461,34 @@
       "names": [
         "East India Cocktail"
       ]
+    },
+    {
+      "file": "caponata-white-beans.jpg",
+      "kind": "meal",
+      "names": [
+        "Caponata with White Beans"
+      ]
+    },
+    {
+      "file": "sopa-de-fideo-tomato.jpg",
+      "kind": "meal",
+      "names": [
+        "Sopa de Fideo"
+      ]
+    },
+    {
+      "file": "fish-house-punch.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Fish House Punch"
+      ]
+    },
+    {
+      "file": "tinto-de-verano.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Tinto de Verano"
+      ]
     }
   ]
 }
