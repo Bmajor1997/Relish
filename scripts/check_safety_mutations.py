@@ -17,6 +17,10 @@ MUTATIONS = (
      'test_raw_fish_needs_freezing_advice'),
     ('poultry', 'if raw_poultry and not reaches(steps, 165)', 'if False and raw_poultry and not reaches(steps, 165)',
      'test_briefly_cooked_poultry_and_ground_meat_need_temperatures'),
+    ('ground meat', 'if ground and not reaches(steps, 160)', 'if False and ground and not reaches(steps, 160)',
+     'test_briefly_cooked_poultry_and_ground_meat_need_temperatures'),
+    ('cooking time', 'if longest > allowed:', 'if False and longest > allowed:',
+     'test_step_longer_than_the_cook_time'),
 )
 
 
