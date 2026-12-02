@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -25,4 +25,22 @@ test("initialization preserves existing recipe data and saved sync survives rest
   assert.deepEqual(store.saved_sync.get("alice"), { version: 1, items: [], removed: [] });
   assert.throws(() => store.saved_sync.put("alice", { base_version: 0, items: [], removed: [] }), { status: 409 });
   assert.equal(store.saved_sync.get("alice").version, 1);
+});
+
+test("the historical ledger schema upgrades without losing photos or usage", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "relish-old-db-"));
+  const path = join(dir, "ledger.sqlite");
+  const db = new DatabaseSync(path);
+  db.exec(readFileSync(new URL("./fixtures/usage-store-df510e8.sql", import.meta.url), "utf8"));
+  db.exec(`INSERT INTO dish_images VALUES ('soup','meal','Soup','ready','2026-01-01','2026-01-01');
+    INSERT INTO ai_usage (request_id,user_id,feature,model,started_at,status,reserved_tokens,reserved_cost,
+      estimated_cost_usd,pricing_json,free_photo,photo_counted)
+      VALUES ('r1','alice','identify','gpt-6-luna','2026-01-01','completed',0,0,0,'{}',1,1);`);
+  db.close();
+  const store = create_usage_store({}, { path });
+  t.after(() => { store.close(); rmSync(dir, { recursive: true, force: true }); });
+  assert.equal(store.get_image("soup").status, "ready");
+  assert.equal(store.records()[0].request_id, "r1");
+  assert.equal(store.free_photos_left("alice"), 2);
+  assert.deepEqual(store.saved_sync.get("alice"), { version: 0, items: [], removed: [] });
 });

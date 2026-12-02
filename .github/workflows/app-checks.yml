@@ -60,13 +60,27 @@ jobs:
         run: python3 -m unittest discover -s code_checks -p 'image_integrity_test.py'
       - name: Decode and inspect collection photos
         run: python3 scripts/check_image_integrity.py
+      - name: Test normalized recipe similarity
+        run: python3 -m unittest discover -s code_checks -p 'similar_recipes_test.py'
       - name: Generate recipe similarity review
-        run: python3 scripts/check_recipe_quality.py --similar > "$RUNNER_TEMP/recipe-similarity-review.txt"
+        run: |
+          python3 scripts/check_recipe_quality.py --similar > "$RUNNER_TEMP/recipe-similarity-review.txt"
+          python3 scripts/review_similar_recipes.py >> "$RUNNER_TEMP/recipe-similarity-review.txt"
       - name: Save recipe similarity review
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: recipe-similarity-review
           path: ${{ runner.temp }}/recipe-similarity-review.txt
+          retention-days: 30
+      - name: Test ingredient and instruction review
+        run: python3 -m unittest discover -s code_checks -p 'recipe_instruction_review_test.py'
+      - name: Generate ingredient and instruction review
+        run: python3 scripts/review_recipe_instructions.py > "$RUNNER_TEMP/recipe-instruction-review.txt"
+      - name: Save ingredient and instruction review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: recipe-instruction-review
+          path: ${{ runner.temp }}/recipe-instruction-review.txt
           retention-days: 30
       - name: Check for the same photo on two dishes
         run: python3 scripts/check_photo_duplicates.py
