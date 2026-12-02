@@ -5552,6 +5552,76 @@
       "names": [
         "Sake Plum Cooler"
       ]
+    },
+    {
+      "file": "gallo-pinto-avocado.jpg",
+      "kind": "meal",
+      "names": [
+        "Gallo Pinto with Avocado"
+      ]
+    },
+    {
+      "file": "mung-dal-khichdi.jpg",
+      "kind": "meal",
+      "names": [
+        "Mung Dal Khichdi"
+      ]
+    },
+    {
+      "file": "carrot-onion-pakora.jpg",
+      "kind": "meal",
+      "names": [
+        "Carrot and Onion Pakora"
+      ]
+    },
+    {
+      "file": "chickpea-vegetable-tagine.jpg",
+      "kind": "meal",
+      "names": [
+        "Chickpea Vegetable Tagine with Couscous"
+      ]
+    },
+    {
+      "file": "mushroom-arroz-caldo.jpg",
+      "kind": "meal",
+      "names": [
+        "Mushroom Arroz Caldo"
+      ]
+    },
+    {
+      "file": "terremoto-pineapple-wine.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Terremoto"
+      ]
+    },
+    {
+      "file": "batanga-tequila-cola.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Batanga"
+      ]
+    },
+    {
+      "file": "shochu-lemon-highball.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Shochu Lemon Highball"
+      ]
+    },
+    {
+      "file": "cynar-orange-spritz.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Cynar Spritz"
+      ]
+    },
+    {
+      "file": "apple-brandy-maple-sour.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Apple Brandy Maple Sour"
+      ]
     }
   ]
 }
