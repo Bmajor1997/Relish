@@ -50,8 +50,32 @@ jobs:
         run: python3 scripts/check_recipe_consistency.py
       - name: Test recipe data checks
         run: python3 -m unittest discover -s code_checks -p 'recipe_ci_test.py'
+      - name: Test offline AI recipe review
+        run: python3 -m unittest discover -s code_checks -p 'offline_ai_recipe_test.py'
+      - name: Check food-safety test sensitivity
+        run: python3 scripts/check_safety_mutations.py
       - name: Check food-safety advice and cooking times
         run: python3 scripts/check_recipe_quality.py
+      - name: Install image decoder
+        run: python3 -m pip install --disable-pip-version-check Pillow==13.0.0
+      - name: Test image integrity checks
+        run: python3 -m unittest discover -s code_checks -p 'image_integrity_test.py'
+      - name: Decode and inspect collection photos
+        run: python3 scripts/check_image_integrity.py
+      - name: Test normalized recipe similarity
+        run: python3 -m unittest discover -s code_checks -p 'similar_recipes_test.py'
+      - name: Generate recipe similarity review
+        run: |
+          python3 scripts/check_recipe_quality.py --similar > "$RUNNER_TEMP/recipe-similarity-review.txt"
+          python3 scripts/review_similar_recipes.py >> "$RUNNER_TEMP/recipe-similarity-review.txt"
+      - name: Publish recipe similarity review
+        run: cat "$RUNNER_TEMP/recipe-similarity-review.txt" >> "$GITHUB_STEP_SUMMARY"
+      - name: Test ingredient and instruction review
+        run: python3 -m unittest discover -s code_checks -p 'recipe_instruction_review_test.py'
+      - name: Generate ingredient and instruction review
+        run: python3 scripts/review_recipe_instructions.py > "$RUNNER_TEMP/recipe-instruction-review.txt"
+      - name: Publish ingredient and instruction review
+        run: cat "$RUNNER_TEMP/recipe-instruction-review.txt" >> "$GITHUB_STEP_SUMMARY"
       - name: Check for the same photo on two dishes
         run: python3 scripts/check_photo_duplicates.py
       - name: Require reviewed allergen findings

@@ -113,6 +113,7 @@ it("draws 'Plant-packed' in a strip under a photo card's photo, and screen reade
   const plain = await card();
   const none = await card(null);
   const labelled = await card("Plant-packed");
+  expect(labelled.toJSON()).toMatchSnapshot();
   const spoken = (t: Rendered) => t.root.findAll((i) => i.type === "Pressable")[0].props.accessibilityLabel as string;
   expect(spoken(plain)).toBe("Chana Masala. Meal. 35 min.");
   expect(spoken(none)).toBe("Chana Masala. Meal. 35 min.");
