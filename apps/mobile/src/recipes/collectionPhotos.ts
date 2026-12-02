@@ -3900,4 +3900,32 @@ export const COLLECTION: CollectionDish[] = [
     aliases: [],
     source: require("../../assets/collection/tinto-de-verano.jpg"),
   },
+  {
+    id: "hoppin-john-black-eyed-peas",
+    name: "Vegetarian Hoppin' John",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/hoppin-john-black-eyed-peas.jpg"),
+  },
+  {
+    id: "vegetable-pajeon-scallion-pancake",
+    name: "Vegetable Pajeon",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/vegetable-pajeon-scallion-pancake.jpg"),
+  },
+  {
+    id: "white-port-and-tonic",
+    name: "White Port and Tonic",
+    kind: "cocktail",
+    aliases: [],
+    source: require("../../assets/collection/white-port-and-tonic.jpg"),
+  },
+  {
+    id: "absinthe-drip",
+    name: "Absinthe Drip",
+    kind: "cocktail",
+    aliases: [],
+    source: require("../../assets/collection/absinthe-drip.jpg"),
+  },
 ];

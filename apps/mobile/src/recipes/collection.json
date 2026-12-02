@@ -23002,5 +23002,128 @@
     "tips": ["Wine fining practices vary, so check with the producer if a vegan drink is needed."],
     "make_ahead": "",
     "variations": []
+  },
+  "hoppin-john-black-eyed-peas": {
+    "title": "Vegetarian Hoppin' John",
+    "description": "A Southern-inspired bowl of black-eyed peas and rice with vegetables, served with collard greens.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 30,
+    "ingredients": [
+      { "amount": "1", "unit": "cup", "item": "long-grain white rice, rinsed" },
+      { "amount": "2", "unit": "cups", "item": "water" },
+      { "amount": "1", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "1/2", "unit": "", "item": "green bell pepper, diced" },
+      { "amount": "1/2", "unit": "", "item": "red bell pepper, diced" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "2", "unit": "cans", "item": "black-eyed peas (15 oz each), drained and rinsed" },
+      { "amount": "1/2", "unit": "tsp", "item": "smoked paprika" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "4", "unit": "cups", "item": "chopped collard greens, tough stems removed" },
+      { "amount": "1/2", "unit": "cup", "item": "water, for greens" },
+      { "amount": "2", "unit": "", "item": "scallions, sliced" }
+    ],
+    "steps": [
+      "Bring the rice and 2 cups water to a boil in a saucepan. Cover, reduce the heat to low and simmer for 15 to 20 minutes until the rice is tender and the water is absorbed. Let stand covered for 5 minutes.",
+      "Meanwhile heat the olive oil in a large skillet over medium heat. Cook the onion and bell pepper for 6 to 8 minutes until softened. Stir in the garlic for 30 seconds.",
+      "Add the black-eyed peas, smoked paprika and salt. Cook for 5 minutes until hot, then fold in the cooked rice.",
+      "Put the collard greens and 1/2 cup water in a covered saucepan. Simmer for 10 to 15 minutes until tender, adding a little water if needed. Drain if necessary.",
+      "Divide the rice and peas among bowls, serve the greens alongside and top with scallions."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["This meat-free adaptation uses smoked paprika for depth. Check canned peas for added salt and allergens."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+    "variations": []
+  },
+  "vegetable-pajeon-scallion-pancake": {
+    "title": "Vegetable Pajeon",
+    "description": "Korean-inspired savory scallion pancakes with carrot and a sesame-soy dipping sauce.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "1", "unit": "cup", "item": "all-purpose wheat flour" },
+      { "amount": "2", "unit": "tbsp", "item": "cornstarch" },
+      { "amount": "3/4", "unit": "cup", "item": "cold water, plus more if needed" },
+      { "amount": "1/4", "unit": "tsp", "item": "salt" },
+      { "amount": "1", "unit": "bunch", "item": "scallions, trimmed and cut into 4-inch lengths" },
+      { "amount": "1", "unit": "", "item": "carrot, cut into thin matchsticks" },
+      { "amount": "2", "unit": "tbsp", "item": "neutral oil, divided" },
+      { "amount": "2", "unit": "tbsp", "item": "soy sauce" },
+      { "amount": "1", "unit": "tbsp", "item": "rice vinegar" },
+      { "amount": "1/2", "unit": "tsp", "item": "sesame oil" },
+      { "amount": "1", "unit": "tsp", "item": "sesame seeds" }
+    ],
+    "steps": [
+      "Whisk the flour, cornstarch, cold water and salt into a pourable batter. Add a little more water if it is too thick.",
+      "Stir the scallions and carrot into the batter. Mix the soy sauce, rice vinegar, sesame oil and sesame seeds in a small bowl for dipping.",
+      "Heat 1 tablespoon neutral oil in a large nonstick skillet over medium heat. Spread half the batter and vegetables into a thin pancake. Cook for 4 to 5 minutes until the bottom is golden, then flip and cook for 4 to 5 minutes until cooked through and crisp.",
+      "Repeat with the remaining oil and batter. Cut into wedges and serve with the dipping sauce."
+    ],
+    "allergens": ["sesame", "soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Keep the pancakes thin so the flour cooks through. Check soy sauce labels for wheat and soy."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until hot in a skillet.",
+    "variations": []
+  },
+  "white-port-and-tonic": {
+    "title": "White Port and Tonic",
+    "description": "A sparkling, lightly bitter white port and tonic served over ice.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "3", "unit": "oz", "item": "white port" },
+      { "amount": "3", "unit": "oz", "item": "chilled tonic water" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon slice" },
+      { "amount": "1", "unit": "", "item": "fresh mint sprig" }
+    ],
+    "steps": [
+      "Fill a highball glass with ice. Add the white port and tonic water and stir gently.",
+      "Garnish with the lemon slice and mint sprig."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "lemon slice and mint sprig",
+      "alcoholic": true,
+      "non_alcoholic_version": "Pour 3 oz white grape juice and 3 oz tonic water over ice; garnish with lemon and mint."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Port production varies by producer; check fining practices if a vegan drink is needed."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "absinthe-drip": {
+    "title": "Absinthe Drip",
+    "description": "An anise-forward absinthe served the traditional way, diluted slowly with ice-cold water and optional sugar.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1", "unit": "oz", "item": "absinthe" },
+      { "amount": "3", "unit": "oz", "item": "ice-cold water, plus more to taste" },
+      { "amount": "1", "unit": "", "item": "sugar cube (optional)" }
+    ],
+    "steps": [
+      "Pour the absinthe into a small sturdy glass. If using sugar, place the cube on a slotted spoon set across the rim.",
+      "Slowly drip the ice-cold water over the sugar and into the glass, or directly into the glass if omitting sugar. Stir gently and add a little more cold water to taste."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "small stemmed glass",
+      "garnish": "none",
+      "alcoholic": true,
+      "non_alcoholic_version": "Pour 3 oz chilled unsweetened anise tea into a small glass and sweeten to taste with sugar."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Dilution turns the drink cloudy, a traditional effect called the louche. Do not heat or ignite the drink."],
+    "make_ahead": "",
+    "variations": []
   }
 }
