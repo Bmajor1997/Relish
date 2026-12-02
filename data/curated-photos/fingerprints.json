@@ -79,6 +79,22 @@
   "phash": "042fec7e8abc21ab",
   "sha256": "c4fb372338b16ce890ec8f18e0065614b099fd6a79dea35c9e54f720243dbdf0"
  },
+ "akara-black-eyed-pea-fritters.jpg": {
+  "crops": [
+   "326bd20fca8d871d",
+   "5a815a852be5e3cd",
+   "a6d3b27b52492a71",
+   "ecbc70507aca8f19",
+   "c996ad83e485b61d",
+   "a3f1c99d0f052d59",
+   "390d9427133ef2cd",
+   "9fcbf3c852498945",
+   "f1c41e507a6a0fb9",
+   "0b96e9c200bdfad9"
+  ],
+  "phash": "6df4b41252cfca15",
+  "sha256": "707272d16c27b21ece4ea2cef23b508c152c0da7b9f64545252604663b6f3057"
+ },
  "alabama-slammer.jpg": {
   "crops": [
    "908f5e850b056bfb",
@@ -1918,6 +1934,22 @@
   ],
   "phash": "a8f8d1a80385f6f5",
   "sha256": "62bfce27093a011cffbabc9509a6b9326092e2da970dcacd1fb5ead6dfe7f670"
+ },
+ "camerons-kick-cocktail.jpg": {
+  "crops": [
+   "f21f06947443eae9",
+   "1887d2dcf6f10e29",
+   "c2fd7c2cec174a03",
+   "07e87b9a14466af9",
+   "1d84c47443ebbae9",
+   "53fd9e04e483eb41",
+   "6d81f23c7e39850d",
+   "4769e508bdb75243",
+   "518d48fb5e54a671",
+   "5201f9ab0bf9fc41"
+  ],
+  "phash": "1a1382bcb4f61e79",
+  "sha256": "c5a11b2cdff98412e419408f362cebf2cc94cef11d1ba74b8419cc72d9ad5716"
  },
  "canchanchara.jpg": {
   "crops": [
@@ -8175,6 +8207,22 @@
   "phash": "ca7ea52aa425f06b",
   "sha256": "8531faa336e04687ba412fc1e57366132587f3c2267739edf5f9b6e07b82768f"
  },
+ "panzanella-tomato-bread-salad.jpg": {
+  "crops": [
+   "738818c57f95a731",
+   "b9fde060024195ff",
+   "8278b22d8e754bd5",
+   "b6f23850e473a571",
+   "8846c56e3bb5233d",
+   "37491e476639a539",
+   "6bc46290032f7b6f",
+   "1e71f0ed1c05db15",
+   "7668e2b0c2e2f7a1",
+   "336b997c19d50339"
+  ],
+  "phash": "7b7ef8e050056355",
+  "sha256": "e7b67fd18cc2047bf76c741c74aaa12f5c353df052b1ff49cfb25f3d2cc0df93"
+ },
  "paper-plane.jpg": {
   "crops": [
    "6b49fcbea429a0a3",
@@ -9038,6 +9086,22 @@
   ],
   "phash": "2beec4dc9c1e3243",
   "sha256": "b5b89c1ae2cf734f9bb04745093337b8e5f058dda1438d4697e35ad248836725"
+ },
+ "port-light-cocktail.jpg": {
+  "crops": [
+   "48a67f68b46cf145",
+   "a0608fb854beb8f5",
+   "994efcd0e4d881ad",
+   "bfc3826fa23e6025",
+   "f67f60b00c6bf105",
+   "9ce9fc6950bc8155",
+   "34c4c74d387f1971",
+   "e8f34c334db02b69",
+   "c9db838fbf362021",
+   "860982d7ec23d17f"
+  ],
+  "phash": "f2834f125c5ef861",
+  "sha256": "75ee37bacac490da465f7943b18f7b3372c1168ae734a700deab7a5828aeb140"
  },
  "port-of-spain-cocktail.jpg": {
   "crops": [

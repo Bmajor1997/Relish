@@ -165,9 +165,9 @@ it("keeps search, the Meals/Cocktails chips and the Plant-packed meals filter wo
 it("keeps PR 128's rounded search count and shows exact result counts and times", async () => {
   await render();
   expect(tree.root.findAll((i) => i.type === "TextInput")[0].props.placeholder).toBe("Search 700+ recipes");
-  expect(tree.root.findAll((i) => i.type === "Text" && i.props.accessibilityLiveRegion === "polite").map(text_of)).toContain("744 recipes");
+  expect(tree.root.findAll((i) => i.type === "Text" && i.props.accessibilityLiveRegion === "polite").map(text_of)).toContain("748 recipes");
   await tap_chip("Meals");
-  expect(row_ids()).toHaveLength(370);
+  expect(row_ids()).toHaveLength(372);
   expect(text_of(row("chana-masala"))).toContain("Total 45 min");
   expect(text_of(row("chana-masala"))).not.toContain("Meal ·");
   tree.unmount();
@@ -185,7 +185,7 @@ it("combines meal filters and clears them on an explicit kind change", async () 
   await tap_chip("Meals");
   expect(row_ids()).toEqual(narrowed);
   await tap_chip("Cocktails");
-  expect(row_ids()).toHaveLength(374);
+  expect(row_ids()).toHaveLength(376);
   await tap_chip("Gin");
   expect(row_ids()).toContain("negroni");
   expect(row_ids()).not.toContain("margarita");
@@ -208,7 +208,7 @@ it("finds ingredients, explains empty results and offers recovery without discar
   expect(text_of(row("margarita"))).toContain("Ingredient match");
   expect(tree.root.findAll((i) => i.type === "TextInput")[0].props.value).toBe("Cointreau");
   await tap_action("Clear search");
-  expect(row_ids()).toHaveLength(744);
+  expect(row_ids()).toHaveLength(748);
   tree.unmount();
 });
 
@@ -222,7 +222,7 @@ it("opens collections directly and resets to the complete catalog with Clear all
   expect(tree.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === "Sort recipes: Quickest")).toHaveLength(1);
   await search("gin");
   await tap_action("Clear search and all filters");
-  expect(row_ids()).toHaveLength(744);
+  expect(row_ids()).toHaveLength(748);
   expect(tree.root.findAll((i) => i.type === "TextInput")[0].props.value).toBe("");
   tree.unmount();
 });
@@ -233,7 +233,7 @@ it("distinguishes alcohol-free recipes from options and helps recover when no or
   await tap_chip("Alcohol-free");
   expect(row_ids()).toHaveLength(0);
   await tap_chip("Show alcohol-free options");
-  expect(row_ids()).toHaveLength(249);
+  expect(row_ids()).toHaveLength(251);
   expect(
     tree.root
       .findAll((i) => i.type === "Text")

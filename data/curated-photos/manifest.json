@@ -5405,6 +5405,34 @@
       "names": [
         "Widow's Kiss"
       ]
+    },
+    {
+      "file": "panzanella-tomato-bread-salad.jpg",
+      "kind": "meal",
+      "names": [
+        "Panzanella (Tomato and Bread Salad)"
+      ]
+    },
+    {
+      "file": "akara-black-eyed-pea-fritters.jpg",
+      "kind": "meal",
+      "names": [
+        "Akara-Inspired Black-Eyed Pea Fritters"
+      ]
+    },
+    {
+      "file": "camerons-kick-cocktail.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Cameron's Kick"
+      ]
+    },
+    {
+      "file": "port-light-cocktail.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Port Light"
+      ]
     }
   ]
 }
