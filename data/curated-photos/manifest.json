@@ -5166,6 +5166,69 @@
       "names": [
         "Morning Glory Fizz"
       ]
+    },
+    {
+      "file": "cilbir-turkish-eggs.jpg",
+      "kind": "meal",
+      "names": [
+        "Çılbır (Turkish Eggs)"
+      ]
+    },
+    {
+      "file": "black-bean-avocado-tostadas.jpg",
+      "kind": "meal",
+      "names": [
+        "Black Bean and Avocado Tostadas"
+      ]
+    },
+    {
+      "file": "coconut-curry-tofu-rice-noodles.jpg",
+      "kind": "meal",
+      "names": [
+        "Coconut Curry Tofu Rice Noodle Bowls"
+      ]
+    },
+    {
+      "file": "turkey-meatballs-couscous-vegetables.jpg",
+      "kind": "meal",
+      "names": [
+        "Turkey Meatballs with Couscous and Roasted Vegetables"
+      ]
+    },
+    {
+      "file": "miso-cod-broccoli-brown-rice.jpg",
+      "kind": "meal",
+      "names": [
+        "Miso Cod with Broccoli and Brown Rice"
+      ]
+    },
+    {
+      "file": "pink-lady.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Pink Lady"
+      ]
+    },
+    {
+      "file": "blinker.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Blinker"
+      ]
+    },
+    {
+      "file": "snowball-cocktail.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Snowball Cocktail"
+      ]
+    },
+    {
+      "file": "whisky-mac.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Whisky Mac"
+      ]
     }
   ]
 }
