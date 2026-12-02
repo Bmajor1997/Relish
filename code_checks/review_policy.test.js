@@ -42,3 +42,33 @@ test("the trusted workflow runs the same policy covered by these tests", async (
   assert.ok(inline.includes(source));
   assert.doesNotMatch(workflow, /uses: actions\/checkout/);
 });
+
+test("workflow publishes a commit status and fails closed when review evidence cannot be read", async () => {
+  const { readFileSync } = await import("node:fs");
+  const workflow = readFileSync(new URL("../.github/workflows/review-readiness.yml", import.meta.url), "utf8");
+  const script = workflow.split("          script: |\n")[1].split("\n").map((line) => line.slice(12)).join("\n");
+  assert.match(workflow, /statuses: write/);
+  assert.doesNotMatch(workflow, /github\.rest\.checks\.(create|update)/);
+  assert.doesNotMatch(workflow, /^  pull_request:\s*$/m, "untrusted PR workflow code must not get a status token");
+  const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+  const run = new AsyncFunction("github", "context", "core", script);
+  const head = "abc123", statuses = [];
+  const pr = { number: 7, state: "open", draft: false, head: { sha: head } };
+  const rest = {
+    pulls: { get: async () => ({ data: pr }), listReviews: async () => [], listCommentsForReview: async () => [] },
+    issues: { listComments: async () => [], createComment: async () => {}, updateComment: async () => {} },
+    checks: { listForRef: async () => ({ data: { check_runs: [] } }) },
+    repos: { createCommitStatus: async (data) => { statuses.push(data); } },
+  };
+  const github = { rest, paginate: async (fn) => fn === rest.issues.listComments ? [summary(head)] : [],
+    graphql: async () => ({ repository: { pullRequest: { reviewThreads: { nodes: [], pageInfo: { hasNextPage: false } } } } }) };
+  const context = { repo: { owner: "a", repo: "b" }, payload: { pull_request: { number: 7 } }, serverUrl: "https://github.com", runId: 9 };
+  const core = { error: () => {}, summary: { addHeading() { return this; }, addRaw() { return this; }, async write() {} } };
+  await run(github, context, core);
+  assert.deepEqual(statuses.map((status) => status.state), ["pending", "success"]);
+  assert.ok(statuses.every((status) => status.sha === head && status.context === "Review readiness"));
+  statuses.length = 0;
+  github.graphql = async () => { throw new Error("API unavailable"); };
+  await assert.rejects(run(github, context, core), /API unavailable/);
+  assert.deepEqual(statuses.map((status) => status.state), ["pending", "failure"]);
+});
