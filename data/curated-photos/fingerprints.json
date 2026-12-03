@@ -8175,22 +8175,6 @@
   "phash": "b11cfa3e0e942b69",
   "sha256": "3928a523292e84a169a2cc1537b51ccf2fe167f60cb3201471b523acb5577367"
  },
- "mujadara-lentils-rice.jpg": {
-  "crops": [
-   "40079a4f4ba71f3d",
-   "f09348030303ffff",
-   "05af12179b0fbb0d",
-   "b925259143a3977d",
-   "9b982e0bab913c3d",
-   "0b06d9882f5535fd",
-   "10338505039f3fff",
-   "363462d5ba4b09f9",
-   "0bd9a155114f573d",
-   "2b26277bd01338f5"
-  ],
-  "phash": "65a9f5010303affd",
-  "sha256": "0ff3819f16daec9126820898d13d5b1baf4ad2e6b31eec02934dcfeb53cac665"
- },
  "mujaddara-rice-lentils.jpg": {
   "crops": [
    "57434a0b8e03ef75",
@@ -10766,22 +10750,6 @@
   ],
   "phash": "75e125710acaeb65",
   "sha256": "7fdbc555278203094b144fae79533ee440fd17cddf21df35d7c6a4a38addeaa3"
- },
- "sesame-peanut-noodles.jpg": {
-  "crops": [
-   "462afcbc2cf5b103",
-   "22841e06fe7dd9c3",
-   "ae58986ae8a9a1d7",
-   "da430afaae6cb123",
-   "bbfcd70055f11143",
-   "ee17b8063dc151ab",
-   "9e008e1b7a9de9e1",
-   "ba4bf32a09a96595",
-   "429b43ebea2cc1b3",
-   "a3461fa8c181bfab"
-  ],
-  "phash": "c350464a6eb8fd53",
-  "sha256": "c38f8936221a3f61d0e349e3666f16c97d2793bf960c87c2ba82d38d1895eddd"
  },
  "sesame-tofu-with-snap-peas-and-rice.jpg": {
   "crops": [

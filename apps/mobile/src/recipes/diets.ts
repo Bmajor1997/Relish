@@ -52,6 +52,13 @@ const MEAT_CORE_EXTRA = /\b(?:seafood|carne)/i;
 const EGG_CORE = /\b(?:eggs?\b|omelet(?:te)?|frittata|huevos|quiche)/i;
 const MEAT_UNSURE = /\b(?:broth|stock\b|stock cubes?|bouillon|kimchi|curry paste|laksa paste|nam prik pao|chili paste|sinigang|fish-free)/i;
 // Kombu dashi, vegetable broth and the like are plant-based; "or" alternatives are handled separately.
+// Plant milks, creams and yogurts aren't dairy. Cleaning keeps their source ("oat milk" → "oat drink"), because
+// oat and rice drinks can hold gluten (oats are often grown and milled with wheat; some rice drinks are made with
+// barley enzymes), and a nut milk is still a nut (the nut check reads the words as written). "Dairy-free yogurt" and
+// "dairy-free sour cream" clear only the dairy word, never an egg or honey on the same line. "Non-dairy" doesn't
+// count: in the US a non-dairy creamer may hold casein from milk.
+const PLANT_MILK =
+  /\b(oat|soy|soya|almond|rice|cashew|hemp|pea|flax|macadamia|hazelnut|pistachio|dairy-free)[- ]?(?:milk|cream|creamer|yogh?urt|sour cream)\b/g;
 const PLANT_WORDS =
   /\b(vegetable (?:broth|stock)|kombu dashi|mushroom dashi|eggplant|butter beans|butter lettuce|butternut|cocoa butter|peanut butter|cream of coconut|coconut (?:cream|milk)|honeydew|crème de [a-zûé]+|creme de [a-z]+|cream sherry|ginger beer|root beer)\b/g;
 
@@ -70,13 +77,15 @@ const HONEY = /\b(?:honey(?!dew|comb)|gardenia mix)/i;
 const FINED = /\b(?:wine|champagne|prosecco|vermouth|sherry|port\b|beer|lager|stout|dubonnet|marsala|sake|shaoxing)/i;
 
 const GLUTEN =
-  /\b(?:wheat(?!-free\b)|flour|atta|semolina|couscous|bulgur|bread|breadcrumbs|panko|croutons|pitas?|pide|naan|roti|paratha|rougag|flatbread|baguettes?|rolls|buns|pav|brioche|challah|english muffins|cornbread|injera|dough|pastry|pie crusts?|wrappers|mandarin pancakes|gingersnap|saltine|crackers|pasta|spaghetti|fettuccine|linguine|macaroni|ziti|rigatoni|penne|trofie|lasagna|noodles|ramen|udon|soba|lo mein|vermicelli|tortillas?|oats|soy sauce|maggi|hoisin|oyster sauce|kecap manis|sweet soy|sweet bean sauce|doubanjiang|gochujang|black vinegar|malt vinegar|shaoxing|tempura|tonkatsu sauce|okonomiyaki sauce|takoyaki sauce|beer|lager|stout|guinness|split pea fritters|ladyfingers|savoiardi|biscuits|cookies|cake|graham|wafers|phyllo|filo|croissants?|bagels?|muffins?|matzo|barley|farro|spelt|orzo|gnocchi|seitan|churros?|cr[eê]pes?|dumplings?|wontons?|gyoza|bao|pancakes?|waffles?|brownies?|shortcrust)/i;
+  /\b(?:wheat(?!-free\b)|flour|atta|semolina|couscous|bulgur|bread|breadcrumbs|panko|croutons|pitas?|pide|naan|roti|paratha|rougag|flatbread|baguettes?|rolls|buns|pav|brioche|challah|english muffins|cornbread|injera|dough|pastry|pie crusts?|wrappers|mandarin pancakes|gingersnap|saltine|crackers|pasta|spaghetti|fettuccine|linguine|macaroni|ziti|rigatoni|penne|trofie|lasagna|noodles|ramen|udon|soba|lo mein|vermicelli|tortillas?|oats|oatmeal|oat (?:flakes|bran|groats)|soy sauce|maggi|hoisin|oyster sauce|kecap manis|sweet soy|sweet bean sauce|doubanjiang|gochujang|black vinegar|malt vinegar|shaoxing|tempura|tonkatsu sauce|okonomiyaki sauce|takoyaki sauce|beer|lager|stout|guinness|split pea fritters|ladyfingers|savoiardi|biscuits|cookies|cake|graham|wafers|phyllo|filo|croissants?|bagels?|muffins?|matzo|barley|farro|spelt|orzo|gnocchi|seitan|churros?|cr[eê]pes?|dumplings?|wontons?|gyoza|bao|pancakes?|waffles?|brownies?|shortcrust)/i;
 // Not wheat, barley or rye, though their names look like it.
 const GLUTEN_FREE_WORDS =
   /\b(rice (?:flour|noodles|vermicelli|paper|cakes)|chickpea flour|corn (?:tortillas?|flour)|taco shells or corn tortillas|tortilla (?:chips|strips)|glass noodles|sweet potato starch noodles|flat rice noodles|fresh (?:flat|wide) rice noodles|rice vermicelli|thin rice vermicelli|dried flat rice noodles|tamari|ginger beer|root beer|bread and butter pickles|masa harina|cylindrical rice cakes|prawn crackers)\b/g;
 // Miso is usually made with rice or soybeans alone, but barley (mugi) miso and some blends contain barley or wheat.
+// Oat and rice drinks (after cleaning: "oat drink", "rice drink") and seasoning blends that can hold wheat as a filler,
+// like taco seasoning, depend on the brand too: "gluten-free oat milk" or "gluten-free Cajun seasoning" settles it.
 const GLUTEN_UNSURE =
-  /\b(?:miso|worcestershire|bouillon|stock cubes?|barbecue sauce|taco seasoning|fried onions|fermented black beans|fish cakes|sausages?|kielbasa|andouille|bratwurst|lap cheong|chinese sausage|sambar powder|prawn crackers|chocolate syrup)/i;
+  /\b(?:oat drink|rice drink|oat[- ]?(?:milk|cream|creamer|yogh?urt)|cajun seasoning|creole seasoning|miso|worcestershire|bouillon|stock cubes?|barbecue sauce|taco seasoning|fried onions|fermented black beans|fish cakes|sausages?|kielbasa|andouille|bratwurst|lap cheong|chinese sausage|sambar powder|prawn crackers|chocolate syrup)/i;
 
 const NUTS =
   /\b(?:peanuts?|almonds?|walnuts?|pecans?|cashews?|pistachios?|pine nuts|hazelnuts?|macadamia|brazil nuts?|orgeat|frangelico|nocino|praline|marzipan|pesto|satay|coconut|kerisik|malibu)/i;
@@ -90,10 +99,10 @@ const NUTS_UNSURE = /\b(?:amaretto|noyaux|falernum|nougat|mole paste|nut liqueur
 const STARCH =
   /\b(?:wheat(?!-free\b)|flour|atta|semolina|couscous|bulgur|bread|breadcrumbs|panko|croutons|pitas?|pide|naan|roti|paratha|rougag|flatbread|baguettes?|rolls|buns|pav|brioche|challah|english muffins|cornbread|injera|dough|pastry|pie crusts?|wrappers|mandarin pancakes|gingersnap|saltine|crackers|pasta|spaghetti|fettuccine|linguine|macaroni|ziti|rigatoni|penne|trofie|lasagna|noodles|ramen|udon|soba|lo mein|vermicelli|tortillas?|oats|tempura|split pea fritters|rice|potato(?:es)?|hash browns|french fries|plantains?|yams?\b|cassava|yuca|taro|corn\b|cornmeal|masarepa|masa|grits|hominy|polenta|beans|black-eyed peas|chickpeas|lentils|dal\b|split peas|quinoa|farofa|dosa batter|idli batter|tortilla chips|tortilla strips|taco shells|tteok|rice cakes|plantain chips|injera|ladyfingers|savoiardi|biscuits|cookies|cake|graham|phyllo|filo|croissants?|bagels?|barley|farro|orzo|gnocchi|churros?|cr[eê]pes?|wontons?|gyoza|bao)/i;
 const SUGAR =
-  /\b(?:sugar|honey|syrup|molasses|jam\b|marmalade|chutney|ketchup|hoisin|kecap manis|sweet soy|sweet chili sauce|barbecue sauce|mirin|raisins|dates|prunes|apricots|jujubes|grenadine|cola|soda\b(?! water)|club soda|ginger ale|ginger beer|tonic|lemonade|falernum|beer|lager|stout|guinness)/i;
+  /\b(?:sugar|honey|syrup|molasses|condensed (?:coconut )?milk|preserves|jam\b|marmalade|chutney|ketchup|hoisin|kecap manis|sweet soy|sweet chili sauce|barbecue sauce|mirin|raisins|dates|prunes|apricots|jujubes|grenadine|cola|soda\b(?! water)|club soda|ginger ale|ginger beer|tonic|lemonade|falernum|beer|lager|stout|guinness)/i;
 // In a drink, these carry the flavor, so a low-carb version would be a different drink.
 const DRINK_CARB_CORE =
-  /\b(?:liqueur|cura[cç]ao|triple sec|cointreau|grand marnier|chambord|kahl[uú]a|drambuie|galliano|b[eé]n[eé]dictine|chartreuse|st-germain|aperol|campari|amaro|amer picon|cynar|fernet|j[aä]germeister|southern comfort|irish cream|amaretto|cr[eè]me de|schnapps|sloe gin|allspice dram|pernod|sweet vermouth|blanc vermouth|dubonnet|lillet|port\b|cream sherry|beer|lager|stout|guinness|juice(?<!lime juice|lemon juice)|puree|cream of coconut|coconut rum|spiced rum|vanilla vodka|chocolate(?! bitters)|strawberries|blackberries|raspberries|berries|banana|pineapple|peach|grapes|sake|orgeat|sangrita|lemonade|midori|maraschino|absinthe|apricot brandy|peach brandy|cherry heering)/i;
+  /\b(?:liqueur|ginger wine|cura[cç]ao|triple sec|cointreau|grand marnier|chambord|kahl[uú]a|drambuie|galliano|b[eé]n[eé]dictine|chartreuse|st-germain|aperol|campari|amaro|amer picon|cynar|fernet|j[aä]germeister|southern comfort|irish cream|amaretto|cr[eè]me de|schnapps|sloe gin|allspice dram|pernod|sweet vermouth|blanc vermouth|dubonnet|lillet|port\b|cream sherry|beer|lager|stout|guinness|juice(?<!lime juice|lemon juice)|puree|cream of coconut|coconut rum|spiced rum|vanilla vodka|chocolate(?! bitters)|strawberries|blackberries|raspberries|berries|banana|pineapple|peach|grapes|sake|orgeat|sangrita|lemonade|midori|maraschino|absinthe|apricot brandy|peach brandy|cherry heering)/i;
 const STARCH_CORE_TITLE =
   /\b(?:rice|risotto|paella|biryani|pilaf|polo|jollof|pasta|spaghetti|lasagna|macaroni|noodles?|ramen|pho|udon|lo mein|pad|bread|toast|sandwich|burger|pizza|potato(?:es)?|fries|tacos?|burrito|quesadilla|enchiladas?|tamales?|empanadas?|dumplings?|pancakes?|waffles?|beans|dal|lentils?|chickpeas?)/i;
 
@@ -123,7 +132,9 @@ const clean = (text: string) =>
   text
     .toLowerCase()
     .normalize("NFC")
-    .replace(PLANT_WORDS, (m) => (/vegan|plant-based/.test(m) ? " plant " : " ok "));
+    .replace(PLANT_MILK, (_m, source: string) => ` ${source} drink `)
+    // Cream sherry is sherry, not cream: it keeps the sherry, which may be fined with egg or milk (see FINED).
+    .replace(PLANT_WORDS, (m) => (m === "cream sherry" ? " sherry " : /vegan|plant-based/.test(m) ? " plant " : " ok "));
 
 /** An ingredient's own wording says it can be left out. */
 const REMOVABLE =

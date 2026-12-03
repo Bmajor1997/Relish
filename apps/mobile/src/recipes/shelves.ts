@@ -3,6 +3,7 @@
 import recipes from "./collection.json";
 import { COLLECTION, type CollectionDish } from "./collectionPhotos";
 import { is_vegetable_forward, type RuleRecipe, VEGETABLE_FORWARD_NOTE } from "./vegetableForward";
+import { dish_by_id } from "./dishById";
 
 type BundledRecipe = {
   prep_minutes: number;
@@ -162,4 +163,4 @@ export function home_shelves(day = local_day(), size = 10, mix: HomeMix = "both"
   }));
 }
 
-export const find_collection_dish = (id: string): CollectionDish | null => BY_ID.get(id) ?? null;
+export const find_collection_dish = (id: string): CollectionDish | null => dish_by_id(id);

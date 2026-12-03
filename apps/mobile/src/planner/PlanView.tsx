@@ -133,8 +133,8 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
     );
   const on_day = entries.filter((e) => e.day === day);
   return (
-    // "handled": the recipe picker below opens inside this view, so without it a tap on a search result while the
-    // keyboard is up only closed the keyboard, and it took a second tap to choose (emulator, 2026-12-01).
+    // "handled" lets a tap on Plan's own buttons through while a keyboard is up. The recipe picker is a separate
+    // pop-up (a Modal) and sets this on its own result list (RecipePicker.tsx); this setting doesn't reach it.
     <ScrollView
       style={styles.screen}
       contentContainerStyle={{ paddingVertical: 16, paddingBottom: 40 }}

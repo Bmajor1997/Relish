@@ -28,7 +28,6 @@ import { useOnboarding } from "../onboarding/OnboardingProvider";
 import { FREE_SAVED_RECIPES } from "../paywall/plans";
 import { bundled_photo_uri, bundled_recipe, bundled_version, find_bundled_dish } from "../recipes/bundled";
 import { possible_allergen_line } from "../recipes/allergenRisk";
-import { COLLECTION } from "../recipes/collectionPhotos";
 import type { CollectionDish } from "../recipes/collectionPhotos";
 import { related_dishes } from "../recipes/related";
 import { RelatedRecipes } from "../recipes/RelatedRecipes";
@@ -55,6 +54,7 @@ import { FocusedCover } from "../ui/FocusedCover";
 import { TipBubble } from "../ui/TipBubble";
 import { Button, Chip, fonts, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { useStoreReviewPrompt } from "../review/useStoreReviewPrompt";
+import { dish_by_id } from "../recipes/dishById";
 
 const heroArt = require("../../assets/hero.png");
 type Ready = Extract<CurrentRecipe, { status: "ready" }>;
@@ -498,7 +498,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   const myDiets = diets_for_kind(useOnboarding().values.diets, kind);
   // Only diets that need a real change are offered; diets the recipe already meets are shown as labels instead.
   const profile = useMemo(() => {
-    const dish = current.bundledId ? COLLECTION.find((d) => d.id === current.bundledId) : undefined;
+    const dish = dish_by_id(current.bundledId) ?? undefined;
     const regular = dish && bundled_recipe(dish);
     return diet === null && dish && regular ? bundled_diet_profile(dish.id, regular, kind) : diet_profile(base, kind);
   }, [current.bundledId, kind, diet, base]);

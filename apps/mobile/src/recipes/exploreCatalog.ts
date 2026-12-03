@@ -3,10 +3,11 @@ import { COLLECTION, type CollectionDish } from "./collectionPhotos";
 import { bundled_diet_profile } from "./dietProfile";
 import { diet_profile } from "./diets";
 import { SHELVES, type ShelfId } from "./shelves";
+import { filter_spirits, type Spirit } from "./spirits";
+import { search_words, type SearchIndex, type Term, query_terms, term_matches, terms_match, word_root } from "./textSearch";
 import type { Diet, Kind, Recipe } from "./types";
 
-export const SPIRITS = ["Gin", "Rum", "Vodka", "Tequila", "Mezcal", "Whiskey", "Brandy", "Other"] as const;
-export type Spirit = (typeof SPIRITS)[number];
+export { SPIRITS, type Spirit } from "./spirits";
 export type AlcoholFilter = "alcoholic" | "alcohol-free" | "adaptable";
 export type ExploreFilters = {
   kind: "all" | Kind;
@@ -39,6 +40,9 @@ export type ExploreEntry = {
   spirits: Spirit[];
   names: string[];
   ingredients: string;
+  /** The words of each name and alias, and of the ingredient list, for word-aware search (textSearch.ts). */
+  name_words: string[][];
+  ingredient_words: string[];
 };
 export type ExploreResult = ExploreEntry & { rank: number; ingredient_match: boolean };
 
@@ -56,22 +60,9 @@ export function recipe_minutes(recipe: Recipe): number | null {
   return parts.every((n) => Number.isFinite(n) && n >= 0) ? parts.reduce((a, b) => a + b, 0) : null;
 }
 
-/** Match listed spirits, never a drink's name. Multi-spirit drinks may match more than one filter. */
+/** Match listed spirits, never a drink's name (spirits.ts, shared with Related). Multi-spirit drinks match each. */
 export function recipe_spirits(recipe: Recipe): Spirit[] {
-  const rules: [Spirit, RegExp][] = [
-    ["Gin", /\bgin\b/],
-    ["Rum", /\brum\b/],
-    ["Vodka", /\bvodka\b/],
-    ["Tequila", /\btequila\b/],
-    ["Mezcal", /\bmezcal\b/],
-    ["Whiskey", /\b(?:whiskey|whisky|bourbon|rye|scotch)\b/],
-    ["Brandy", /\b(?:brandy|cognac|armagnac|pisco|calvados)\b/],
-  ];
-  const ingredients = recipe.ingredients
-    .map((i) => search_text(i.item))
-    .filter((text) => !/\b(?:non alcoholic|alcohol free|zero proof|extract|syrup|bitters|liqueur|flavou?r)\b/.test(text));
-  const found = rules.filter(([, rule]) => ingredients.some((text) => rule.test(text))).map(([spirit]) => spirit);
-  return found.length ? found : ["Other"];
+  return filter_spirits(recipe.ingredients.map((i) => i.item));
 }
 
 const cache = new Map<string, ExploreEntry | null>();
@@ -95,6 +86,8 @@ export function explore_entries(diet: Diet | null): ExploreEntry[] {
           spirits: dish.kind === "cocktail" ? recipe_spirits(opened.recipe) : [],
           names: [dish.name, ...dish.aliases, opened.recipe.title].map(search_text),
           ingredients: search_text(opened.recipe.ingredients.map((i) => i.item).join(" ")),
+          name_words: [dish.name, ...dish.aliases, opened.recipe.title].map(search_words),
+          ingredient_words: opened.recipe.ingredients.flatMap((i) => search_words(i.item)),
         });
       }
     }
@@ -105,9 +98,39 @@ export function explore_entries(diet: Diet | null): ExploreEntry[] {
 
 const shelf_ids = new Map(Object.entries(SHELVES).map(([id, shelf]) => [id, new Set(shelf.dishes.map((dish) => dish.id))]));
 
+// Every word in the entries, to tell a word typed in full from part of one. Built once per list of entries.
+const indexes = new WeakMap<ExploreEntry[], SearchIndex>();
+function index_of(entries: ExploreEntry[]): SearchIndex {
+  let index = indexes.get(entries);
+  if (!index) {
+    const roots = new Set<string>();
+    for (const e of entries) for (const w of [...e.name_words.flat(), ...e.ingredient_words]) roots.add(word_root(w));
+    index = { roots };
+    indexes.set(entries, index);
+  }
+  return index;
+}
+
+/**
+ * How a name matches the query: 0 the whole name, word for word; 1 the name starts with the query (a partly typed
+ * last word matching the start of a word: "marg" → Margarita, "old fash" → Old Fashioned); 2 has the words; or null.
+ */
+function name_rank(terms: Term[], name: string[], prefix: boolean): 0 | 1 | 2 | null {
+  const at = (t: Term, i: number, allow_prefix: boolean) => i < name.length && term_matches(t, [name[i]], allow_prefix);
+  if (terms.length === name.length && terms.every((t, i) => at(t, i, false))) return 0;
+  if (terms.every((t, i) => at(t, i, prefix || !t.whole))) return 1;
+  return terms_match(terms, name, prefix || undefined) ? 2 : null;
+}
+
 export function explore_results(entries: ExploreEntry[], filters: ExploreFilters, query: string): ExploreResult[] {
-  const normalized = search_text(query);
-  const words = normalized.split(" ").filter(Boolean);
+  const terms = query_terms(query, index_of(entries));
+  const run = (prefix: boolean) => filtered(entries, filters, terms, prefix);
+  // Whole words first ("gin" never matches "ginger"); if they find nothing, try them as the start of words.
+  const results = run(false);
+  return results.length || !terms.length ? results : run(true);
+}
+
+function filtered(entries: ExploreEntry[], filters: ExploreFilters, terms: Term[], prefix: boolean): ExploreResult[] {
   const results: ExploreResult[] = [];
   for (const entry of entries) {
     const { dish, recipe } = entry;
@@ -130,18 +153,15 @@ export function explore_results(entries: ExploreEntry[], filters: ExploreFilters
       if (filters.alcohol === "alcohol-free" && recipe.cocktail.alcoholic) continue;
       if (filters.alcohol === "adaptable" && (!recipe.cocktail.alcoholic || !recipe.cocktail.non_alcoholic_version?.trim())) continue;
     }
-    const name_words = entry.names.join(" ");
-    const name_match = words.every((word) => name_words.includes(word));
-    if (!name_match && !words.every((word) => `${name_words} ${entry.ingredients}`.includes(word))) continue;
-    const rank = !normalized
-      ? 0
-      : entry.names.includes(normalized)
-        ? 0
-        : entry.names.some((name) => name.startsWith(normalized))
-          ? 1
-          : name_match
-            ? 2
-            : 3;
+    if (!terms.length) {
+      results.push({ ...entry, rank: 0, ingredient_match: false });
+      continue;
+    }
+    const ranks = entry.name_words.map((name) => name_rank(terms, name, prefix)).filter((r): r is 0 | 1 | 2 => r !== null);
+    const all_name_words = entry.name_words.flat();
+    const name_match = ranks.length > 0 || terms_match(terms, all_name_words, prefix || undefined);
+    if (!name_match && !terms_match(terms, [...all_name_words, ...entry.ingredient_words], prefix || undefined)) continue;
+    const rank = ranks.length ? Math.min(...ranks) : name_match ? 2 : 3;
     results.push({ ...entry, rank, ingredient_match: !name_match });
   }
   return results.sort(

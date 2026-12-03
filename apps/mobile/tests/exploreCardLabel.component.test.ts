@@ -13,7 +13,7 @@ type Instance = {
   // eslint-disable-next-line @typescript-eslint/naming-convention -- react-test-renderer's own method name
   findAll: (f: (i: Instance) => boolean) => Instance[];
 };
-type Rendered = { root: Instance; unmount: () => void };
+type Rendered = { root: Instance; unmount: () => void; update: (node: ReactElement) => void };
 const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
   act: (fn: () => void | Promise<void>) => Promise<void>;
   create: (node: ReactElement) => Rendered;
@@ -165,9 +165,9 @@ it("keeps search, the Meals/Cocktails chips and the Plant-packed meals filter wo
 it("keeps PR 128's rounded search count and shows exact result counts and times", async () => {
   await render();
   expect(tree.root.findAll((i) => i.type === "TextInput")[0].props.placeholder).toBe("Search 800+ recipes");
-  expect(tree.root.findAll((i) => i.type === "Text" && i.props.accessibilityLiveRegion === "polite").map(text_of)).toContain("802 recipes");
+  expect(tree.root.findAll((i) => i.type === "Text" && i.props.accessibilityLiveRegion === "polite").map(text_of)).toContain("800 recipes");
   await tap_chip("Meals");
-  expect(row_ids()).toHaveLength(396);
+  expect(row_ids()).toHaveLength(394);
   expect(text_of(row("chana-masala"))).toContain("Total 45 min");
   expect(text_of(row("chana-masala"))).not.toContain("Meal ·");
   tree.unmount();
@@ -206,9 +206,11 @@ it("finds ingredients, explains empty results and offers recovery without discar
   await tap_chip("Search all recipes");
   expect(row_ids()).toHaveLength(17);
   expect(text_of(row("margarita"))).toContain("Ingredient match");
+  // Screen readers hear why it matched, as sighted people see it.
+  expect(card("margarita").props.accessibilityLabel).toMatch(/matched by ingredient/);
   expect(tree.root.findAll((i) => i.type === "TextInput")[0].props.value).toBe("Cointreau");
   await tap_action("Clear search");
-  expect(row_ids()).toHaveLength(802);
+  expect(row_ids()).toHaveLength(800);
   tree.unmount();
 });
 
@@ -222,7 +224,7 @@ it("opens collections directly and resets to the complete catalog with Clear all
   expect(tree.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === "Sort recipes: Quickest")).toHaveLength(1);
   await search("gin");
   await tap_action("Clear search and all filters");
-  expect(row_ids()).toHaveLength(802);
+  expect(row_ids()).toHaveLength(800);
   expect(tree.root.findAll((i) => i.type === "TextInput")[0].props.value).toBe("");
   tree.unmount();
 });
@@ -254,5 +256,55 @@ it("switches to one column for narrow screens and larger accessibility text", as
   });
   expect(tree.root.findAll((i) => i.type === "List")[0].props.columns).toBe(1);
   expect(has_label("chana-masala")).toBe(true);
+  tree.unmount();
+});
+
+it("selected filter chips give screen readers their name, not a ×, and are marked removable", async () => {
+  await render();
+  await tap_chip("Meals");
+  for (const name of ["30 min or less", "Plant-packed", "Vegetarian"]) await tap_chip(name);
+  await tap_chip("Classic cocktails");
+  await tap_chip("Cocktails");
+  await tap_chip("Gin");
+  await tap_chip("Alcoholic");
+  const chips = tree.root.findAll((i) => i.type === "Chip");
+  const selected = chips.filter((c) => c.props.selected);
+  expect(selected.length).toBeGreaterThanOrEqual(3);
+  for (const c of chips) expect(String(c.props.label), String(c.props.label)).not.toContain("×");
+  for (const c of selected.filter((c) => !["All", "Meals", "Cocktails"].includes(String(c.props.label))))
+    expect(c.props.removable, String(c.props.label)).toBe(true);
+  tree.unmount();
+});
+
+it("a second See all of the same row starts afresh; coming back by the tab keeps the filters", async () => {
+  const selected = () =>
+    tree.root
+      .findAll((i) => i.type === "Chip" && Boolean(i.props.selected))
+      .map((c) => String(c.props.label))
+      .sort();
+  const query = () => tree.root.findAll((i) => i.type === "TextInput")[0].props.value;
+  const show = async () => act(async () => tree.update(createElement(ExploreScreen)));
+  mocks.params = { shelf: "quick", open: "1" };
+  await render();
+  expect(selected()).toEqual(["Meals", "Ready in 30 minutes"]);
+  await tap_chip("Plant-packed");
+  await search("lentil");
+  // Back to Explore by the tab bar: the same link, so the person's filters and search stay.
+  await show();
+  expect(selected()).toEqual(["Meals", "Plant-packed", "Ready in 30 minutes"]);
+  expect(query()).toBe("lentil");
+  // Home's See all again, for the same row: it opens that row afresh.
+  mocks.params = { shelf: "quick", open: "2" };
+  await show();
+  expect(selected()).toEqual(["Meals", "Ready in 30 minutes"]);
+  expect(query()).toBe("");
+  // Another row: only that row.
+  await tap_chip("Vegetarian");
+  mocks.params = { shelf: "brunch", open: "3" };
+  await show();
+  expect(selected()).toContain("Brunch");
+  expect(selected()).not.toContain("Vegetarian");
+  expect(selected()).not.toContain("Ready in 30 minutes");
+  mocks.params = {};
   tree.unmount();
 });

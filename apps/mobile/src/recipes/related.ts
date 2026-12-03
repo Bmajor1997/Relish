@@ -13,6 +13,8 @@ import recipes from "./collection.json";
 import { COLLECTION, type CollectionDish } from "./collectionPhotos";
 import { parse_quantity } from "./scale";
 import { ALL_PAIRINGS } from "./shelves";
+import { dish_by_id } from "./dishById";
+import { spirit_families } from "./spirits";
 
 // Reviewed relationships.
 export const RELATED_GROUPS: readonly (readonly string[])[] = [
@@ -30,30 +32,8 @@ export const MAX_RELATED = 10;
 /** How alike two recipes must be (0 to 1) to count as a close match. */
 export const MIN_MATCH = { cocktail: 0.3, meal: 0.34 } as const;
 
-// A cocktail's base spirit family. Two cocktails with base spirits from different families (a bourbon Old Fashioned
-// and a vodka Cosmopolitan) are never a close match, however much else they share.
-const SPIRITS: Record<string, string> = {
-  bourbon: "whiskey",
-  rye: "whiskey",
-  whiskey: "whiskey",
-  whisky: "whiskey",
-  scotch: "whiskey",
-  gin: "gin",
-  genever: "gin",
-  rum: "rum",
-  rhum: "rum",
-  cachaça: "rum",
-  cachaca: "rum",
-  tequila: "agave",
-  mezcal: "agave",
-  vodka: "vodka",
-  brandy: "brandy",
-  cognac: "brandy",
-  armagnac: "brandy",
-  calvado: "brandy",
-  pisco: "brandy",
-  applejack: "brandy",
-};
+// A cocktail's base spirit family comes from spirits.ts. Two cocktails with base spirits from different families (a
+// bourbon Old Fashioned and a vodka Cosmopolitan) are never a close match, however much else they share.
 
 type Bundled = { servings: number; ingredients: { amount: string; unit: string; item: string }[] };
 
@@ -125,7 +105,8 @@ function build_index() {
     const words = new Set(r.ingredients.flatMap((i) => key_words(i.item)));
     words_of.set(dish.id, words);
     if (dish.kind === "meal" && is_sweet(r)) sweet.add(dish.id);
-    if (dish.kind === "cocktail") spirits_of.set(dish.id, new Set([...words].flatMap((w) => (SPIRITS[w] ? [SPIRITS[w]] : []))));
+    // The same base-spirit list as Explore's spirit filters (spirits.ts), so the two agree.
+    if (dish.kind === "cocktail") spirits_of.set(dish.id, spirit_families(r.ingredients.map((i) => i.item)));
   }
   for (const kind of ["meal", "cocktail"] as const) {
     const dishes = COLLECTION.filter((d) => d.kind === kind && words_of.has(d.id));
@@ -163,25 +144,27 @@ export function likeness(a: CollectionDish, b: CollectionDish): number {
 export function related_dishes(id: string | undefined): CollectionDish[] {
   if (!id) return [];
   build_index();
-  const source = by_id.get(id);
+  // A retired id (a duplicate consolidated into another dish) shows the kept dish's Related row.
+  const source = dish_by_id(id);
   if (!source) return [];
-  const kept = cache.get(id);
+  const key = source.id;
+  const kept = cache.get(key);
   if (kept) return kept;
   const out: CollectionDish[] = [];
   const add = (dish: CollectionDish | undefined) => {
-    if (dish && dish.id !== id && !out.some((d) => d.id === dish.id) && out.length < MAX_RELATED) out.push(dish);
+    if (dish && dish.id !== key && !out.some((d) => d.id === dish.id) && out.length < MAX_RELATED) out.push(dish);
   };
-  for (const group of RELATED_GROUPS) if (group.includes(id)) for (const other of group) add(by_id.get(other));
+  for (const group of RELATED_GROUPS) if (group.includes(key)) for (const other of group) add(by_id.get(other));
   for (const p of ALL_PAIRINGS) {
-    if (p.meal.id === id) add(p.drink);
-    if (p.drink.id === id) add(p.meal);
+    if (p.meal.id === key) add(p.drink);
+    if (p.drink.id === key) add(p.meal);
   }
-  const alike = COLLECTION.filter((d) => d.kind === source.kind && d.id !== id)
+  const alike = COLLECTION.filter((d) => d.kind === source.kind && d.id !== key)
     .map((d) => ({ d, score: likeness(source, d) }))
     .filter((m) => m.score > 0)
     .sort((x, y) => y.score - x.score || x.d.name.localeCompare(y.d.name));
   for (const m of alike) if (m.score >= MIN_MATCH[source.kind]) add(m.d);
   for (const m of alike) if (out.length < MIN_RELATED) add(m.d);
-  cache.set(id, out);
+  cache.set(key, out);
   return out;
 }

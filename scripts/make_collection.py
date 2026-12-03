@@ -64,6 +64,13 @@ for p, stem in zip(photos, stems):
     json.dumps({s: recipes[s]["recipe"] for s in stems}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
 )
 
+# Dishes removed as duplicates of another, in "retired_ids" (old id -> kept id) in data/curated-photos/manifest.json.
+# Saved recipes, meal plans and Recently viewed may still hold an old id, so the app follows it to the kept dish.
+retired = dict(manifest.get("retired_ids", {}))
+broken = {old: new for old, new in retired.items() if new not in stems}
+if broken:
+    raise SystemExit(f"retired_ids must point at a dish in the app: {broken}")
+
 entries = "".join(
     f'  {{ id: {json.dumps(s)}, name: {json.dumps(p["names"][0])}, kind: "{p["kind"]}", aliases: {json.dumps(p["names"][1:], ensure_ascii=False)}, '
     f'source: require("../../assets/collection/{s}.jpg") }},\n'
@@ -74,7 +81,9 @@ entries = "".join(
     'import type { Kind } from "./types";\n\n'
     "/** One dish in the bundled collection: its id (the photo's file name), names and photo. */\n"
     "export type CollectionDish = { id: string; name: string; kind: Kind; aliases: string[]; source: number };\n\n"
-    f"export const COLLECTION: CollectionDish[] = [\n{entries}];\n",
+    f"export const COLLECTION: CollectionDish[] = [\n{entries}];\n\n"
+    "/** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */\n"
+    f"export const RETIRED_IDS: Record<string, string> = {json.dumps(dict(sorted(retired.items())), indent=2)};\n",
     encoding="utf-8",
 )
 

@@ -94,17 +94,41 @@ export function Button({
   );
 }
 
-export function Chip({ label, selected, onPress }: { label: string; selected?: boolean; onPress: () => void }) {
+/**
+ * A choice or filter chip. `removable` marks a filter that a second tap turns off: when selected it shows a ×, which
+ * screen readers skip (they hear the name, "selected", and a hint that tapping removes it).
+ */
+export function Chip({
+  label,
+  selected,
+  removable = false,
+  onPress,
+}: {
+  label: string;
+  selected?: boolean;
+  removable?: boolean;
+  onPress: () => void;
+}) {
   const { colors } = useTheme();
   const styles = useThemedStyles(create_styles);
+  const can_remove = removable && Boolean(selected);
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label}
       accessibilityState={{ selected: Boolean(selected) }}
+      accessibilityHint={can_remove ? "Double-tap to remove this filter" : undefined}
       onPress={onPress}
       style={[styles.chip, selected && { backgroundColor: colors.accent, borderColor: colors.accent }]}
     >
-      <Text style={[styles.chipLabel, selected && { color: colors.accentText }]}>{label}</Text>
+      <Text style={[styles.chipLabel, selected && { color: colors.accentText }]}>
+        {label}
+        {can_remove && (
+          <Text accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            {" ×"}
+          </Text>
+        )}
+      </Text>
     </Pressable>
   );
 }

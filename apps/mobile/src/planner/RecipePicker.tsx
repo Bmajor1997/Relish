@@ -4,6 +4,7 @@
 import { useMemo, useState } from "react";
 import { FlatList, KeyboardAvoidingView, Modal, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { filter_by_words } from "../recipes/textSearch";
 import type { SavedRecipe } from "../recipes/types";
 import { Button, Chip, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { library_candidates, saved_candidates } from "./candidates";
@@ -29,14 +30,9 @@ export function RecipePicker({
   const [query, set_query] = useState("");
   const [source, set_source] = useState<"saved" | "library">(items.length ? "saved" : "library");
   const shown = useMemo(() => {
-    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
     const list = source === "saved" ? saved_candidates(items) : library_candidates();
-    return list
-      .filter((c) => {
-        const text = [c.recipe.title, ...c.recipe.ingredients.map((i) => i.item)].join(" ").toLowerCase();
-        return words.every((w) => text.includes(w));
-      })
-      .slice(0, MAX_SHOWN);
+    // Word-aware, as in Explore and Saved (textSearch.ts): "gin" finds gin, not ginger.
+    return filter_by_words(list, query, (c) => [c.recipe.title, ...c.recipe.ingredients.map((i) => i.item)].join(" ")).slice(0, MAX_SHOWN);
   }, [items, query, source]);
   return (
     <Modal transparent visible animationType="slide" onRequestClose={on_close} statusBarTranslucent>

@@ -13,7 +13,6 @@ Rules (USDA safe minimum temperatures and FDA egg and seafood advice):
 import json
 import re
 import sys
-from itertools import combinations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -156,24 +155,17 @@ def find_problems(recipes):
     return found
 
 
-def ingredient_words(r):
-    words = set()
-    for i in r["ingredients"]:
-        item = re.sub(r"\(.*?\)|,.*$", "", i["item"].lower())
-        words.add(re.sub(r"\b(fresh|chilled|vegan|large|small|to serve|to garnish)\b", "", item).strip())
-    return {w for w in words if w}
+def similar_pairs(recipes, threshold=None):
+    """Recipes of the same kind that look alike: candidates for a person to compare, not errors.
 
+    The comparison lives in recipe_similarity.py (shared with review_similar_recipes.py, which fails CI on an
+    unreviewed duplicate). Returns (ingredient score, a, b), duplicates first. `threshold` is kept for old callers.
+    """
+    # Imported here, from this script's own folder: tests load this file directly, without scripts/ on the path.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from recipe_similarity import similar
 
-def similar_pairs(recipes, threshold=0.75):
-    """Recipes of the same kind whose ingredient lists mostly overlap: candidates for a person to compare, not errors."""
-    rows = [(stem, e["kind"], ingredient_words(e["recipe"])) for stem, e in sorted(recipes.items())]
-    pairs = []
-    for (a, ka, wa), (b, kb, wb) in combinations(rows, 2):
-        if ka == kb and wa and wb:
-            score = len(wa & wb) / len(wa | wb)
-            if score >= threshold:
-                pairs.append((round(score, 2), a, b))
-    return sorted(pairs, reverse=True)
+    return [(scores["ingredients"], a, b) for _, scores, a, b in similar(recipes)]
 
 
 def main():
