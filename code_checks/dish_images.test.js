@@ -290,22 +290,24 @@ test("a photo's guesses get the library photo if there is one, never a new one, 
   assert.equal((await fetch(`${base}/api/dish-image?kind=cocktail&name=Kamikaze`)).status, 401, "asking for a photo needs sign-in");
 });
 
+test("a removed duplicate's old id points at a dish that is shown, and is no longer a photo of its own", () => {
+  const manifest = JSON.parse(readFileSync(new URL("../data/curated-photos/manifest.json", import.meta.url), "utf8"));
+  const shown = new Set(manifest.photos.filter((p) => !p.hidden).map((p) => p.file.replace(/\.jpg$/, "")));
+  for (const [old, kept] of Object.entries(manifest.retired_ids ?? {})) {
+    assert.ok(shown.has(kept), `${old} points at ${kept}, a dish that is shown`);
+    assert.ok(!manifest.photos.some((p) => p.file === `${old}.jpg`), `${old} has no photo entry of its own`);
+    assert.equal(manifest.retired_ids[kept], undefined, `${kept} is not itself retired`);
+  }
+});
+
 test("every hand-picked photo in the repo exists, is a JPEG, and no drink name is claimed twice", () => {
   const curated = new URL("../data/curated-photos/", import.meta.url);
   const manifest = JSON.parse(readFileSync(new URL("manifest.json", curated), "utf8"));
   const seen = new Map();
-  const files = new Set(manifest.photos.map((photo) => photo.file.replace(/\.jpg$/, "")));
   for (const photo of manifest.photos) {
     assert.match(photo.file, /^[a-z0-9-]+\.jpg$/, photo.file);
     if (photo.hidden) {
-      // A hidden photo says why, and a merged one points at a shown dish; its names now belong to that dish.
       assert.ok(photo.hidden_reason, `${photo.file} says why it is hidden`);
-      if (photo.merged_into) {
-        assert.ok(files.has(photo.merged_into), `${photo.file} is merged into a dish that exists`);
-        const into = manifest.photos.find((p) => p.file === `${photo.merged_into}.jpg`);
-        assert.ok(!into.hidden, `${photo.file} is merged into a dish that is shown`);
-        for (const name of photo.names) assert.ok(into.names.includes(name), `${into.file} takes the name "${name}"`);
-      }
       continue;
     }
     const bytes = readFileSync(new URL(photo.file, curated));

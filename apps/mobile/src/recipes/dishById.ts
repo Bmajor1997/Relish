@@ -1,5 +1,5 @@
 // Finds a bundled dish by the id a saved recipe, meal plan, Recently viewed entry or open recipe kept. A dish that was
-// consolidated into another (a duplicate hidden with "merged_into" in data/curated-photos/manifest.json) is followed to
+// removed as a duplicate of another ("retired_ids" in data/curated-photos/manifest.json) is followed to
 // the dish that was kept, so its photo, Related row and versions still work. Use this, not COLLECTION.find, for ids.
 import { COLLECTION, type CollectionDish, RETIRED_IDS } from "./collectionPhotos";
 

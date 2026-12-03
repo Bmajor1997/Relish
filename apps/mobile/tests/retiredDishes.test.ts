@@ -1,5 +1,5 @@
-// Duplicate recipes consolidated after the 2026-12-02 audit: one dish stays, the other is hidden from the app with
-// "merged_into" in data/curated-photos/manifest.json. A saved recipe, meal plan or Recently viewed entry that kept the
+// Duplicate recipes consolidated after the 2026-12-02 audit: one dish stays, the other is removed and its id mapped in
+// "retired_ids" in data/curated-photos/manifest.json. A saved recipe, meal plan or Recently viewed entry that kept the
 // retired id still finds a dish and its photo, and the retired name still finds the recipe in search.
 import { describe, expect, it, vi } from "vitest";
 import { find_bundled_dish } from "../src/recipes/bundled";

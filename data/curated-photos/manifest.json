@@ -5232,16 +5232,6 @@
       ]
     },
     {
-      "file": "mujadara-lentils-rice.jpg",
-      "kind": "meal",
-      "names": [
-        "Mujadara (Lentils and Rice with Onions)"
-      ],
-      "hidden": true,
-      "hidden_reason": "The same recipe as Mujaddara (Rice and Lentils with Onions), added twice in #151. Mujaddara is kept: it cooks the rice in 3 cups of water rather than 1, adds black pepper, and its photo shows the browned onions both describe. Consolidated 2026-12-02.",
-      "merged_into": "mujaddara-rice-lentils"
-    },
-    {
       "file": "dominican-inspired-chicken-sancocho.jpg",
       "kind": "meal",
       "names": [
@@ -5728,16 +5718,6 @@
       ]
     },
     {
-      "file": "sesame-peanut-noodles.jpg",
-      "kind": "meal",
-      "names": [
-        "Sesame Peanut Noodles"
-      ],
-      "hidden": true,
-      "hidden_reason": "The same dish as Peanut Sesame Noodles with Cucumber (in the app since 2026-11-22), differing only by a little maple syrup and ginger in one sauce and a carrot and peanut topping on the other; that topping is now a listed variation. Consolidated 2026-12-02.",
-      "merged_into": "peanut-sesame-noodles-with-cucumber"
-    },
-    {
       "file": "cranberry-ginger-rye-highball.jpg",
       "kind": "cocktail",
       "names": [
@@ -5821,5 +5801,9 @@
         "Grilled Pineapple Rosemary Mezcal"
       ]
     }
-  ]
+  ],
+  "retired_ids": {
+    "mujadara-lentils-rice": "mujaddara-rice-lentils",
+    "sesame-peanut-noodles": "peanut-sesame-noodles-with-cucumber"
+  }
 }

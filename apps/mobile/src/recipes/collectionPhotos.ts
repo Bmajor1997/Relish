@@ -4210,7 +4210,7 @@ export const COLLECTION: CollectionDish[] = [
   },
 ];
 
-/** Ids of dishes consolidated into another (a duplicate hidden with "merged_into"), and the dish they became. */
+/** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */
 export const RETIRED_IDS: Record<string, string> = {
   "mujadara-lentils-rice": "mujaddara-rice-lentils",
   "sesame-peanut-noodles": "peanut-sesame-noodles-with-cucumber",

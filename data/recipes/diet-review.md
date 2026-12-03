@@ -8,16 +8,16 @@ or add a decision for it to `dietReview.json` (`fits`, `option` or `none`, with 
 
 ## Totals
 
-Options shown before the audit: 5218 (every diet on every recipe). Now: 1704.
+Options shown before the audit: 5206 (every diet on every recipe). Now: 1702.
 
 | Diet | Already fits | Option | Can't be adapted | Needs review |
 |---|---|---|---|---|
-| vegetarian | 534 | 268 | 0 | 0 |
-| vegan | 414 | 374 | 0 | 14 |
-| gluten-free | 564 | 228 | 0 | 10 |
-| dairy-free | 608 | 172 | 0 | 22 |
-| nut-free | 721 | 71 | 0 | 10 |
-| low-carb | 47 | 185 | 570 | 0 |
+| vegetarian | 532 | 268 | 0 | 0 |
+| vegan | 412 | 374 | 0 | 14 |
+| gluten-free | 563 | 227 | 0 | 10 |
+| dairy-free | 606 | 172 | 0 | 22 |
+| nut-free | 720 | 70 | 0 | 10 |
+| low-carb | 47 | 185 | 568 | 0 |
 | non-alcoholic | 0 | 406 | 0 | 0 |
 
 ## Rules used

@@ -116,8 +116,8 @@ export function image_prompt(kind, name, details = {}) {
 }
 
 /**
- * The photos the app shows. A hidden one (a wrong photo, or a duplicate dish consolidated into another with
- * "merged_into") is left out everywhere, as the app leaves it out: its names belong to the dish it became.
+ * The photos the app shows. A hidden one (a wrong photo waiting to be replaced) is left out everywhere, as the app
+ * leaves it out.
  */
 function shown(manifest) {
   return (manifest.photos || []).filter((photo) => !photo.hidden);

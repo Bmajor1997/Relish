@@ -3,8 +3,9 @@
     python3 scripts/review_similar_recipes.py
 
 Prints a Markdown report for the CI job summary and fails (exit 1) when two recipes in the app are the same recipe
-and nobody has decided what to do about it. Either consolidate them (hide one in data/curated-photos/manifest.json
-with "merged_into", and add its name to the other's names), or, if they are really different, record that in
+and nobody has decided what to do about it. Either consolidate them (remove one recipe and its photo, add its names
+to the other's, and map its id to the kept one in "retired_ids" in data/curated-photos/manifest.json, so saved
+recipes and plans still find it), or, if they are really different, record that in
 data/recipes/duplicate-review.json with a reason. "Review" pairs are listed but never fail: most are real variations.
 
 Only recipes in the app count, plus recipes waiting in data/recipes/pending/ for a photo; hidden photos don't.
