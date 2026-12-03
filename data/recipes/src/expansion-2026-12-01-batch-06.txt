@@ -167,15 +167,15 @@ T Fresh citrus gives the drink a brighter flavor than bottled juice.
 @@ vegetarian = same
 @@ vegan = same
 
-@ silver-bullet-cocktail | Silver Bullet | 1 | 5 | 0 | - | A crisp gin and Scotch cocktail sharpened with fresh lemon.
+@ silver-bullet-cocktail | Silver Bullet | 1 | 5 | 0 | - | A crisp gin sour sweetened and spiced with caraway-flavored kümmel and sharpened with fresh lemon.
 - 1 1/2 | oz | London dry gin
-- 3/4 | oz | blended Scotch whisky
-- 1/2 | oz | fresh lemon juice
+- 3/4 | oz | kümmel (caraway liqueur)
+- 3/4 | oz | fresh lemon juice
 - | | ice
 - 1 | | lemon twist
-# Shake the gin, Scotch and lemon juice with ice until well chilled.
+# Shake the gin, kümmel and lemon juice with ice until well chilled.
 # Fine-strain into a chilled cocktail glass and garnish with the lemon twist.
-G cocktail glass | lemon twist | y | Shake chilled non-alcoholic gin alternative, strong black tea and lemon juice with ice; strain and garnish.
-T A blended Scotch adds a gentle malt note without overwhelming the gin.
+G cocktail glass | lemon twist | y | Shake 2 oz chilled non-alcoholic gin alternative, 3/4 oz lemon juice, 1/2 oz simple syrup and a pinch of lightly crushed caraway seeds with ice; fine-strain and garnish.
+T Kümmel is sweet, so the drink needs no extra syrup. Add a little more lemon if your kümmel is very sweet.
 @@ vegetarian = same
 @@ vegan = same

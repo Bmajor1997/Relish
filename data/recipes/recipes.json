@@ -27650,7 +27650,7 @@
      "Heat the oven to 375°F. Cook the pasta according to package directions until just tender; drain.",
      "Heat 1 tbsp oil in a skillet over medium heat. Cook the onion for 5 minutes, then add the lentils, tomatoes, cinnamon and 1/2 tsp salt. Simmer for 10 minutes.",
      "Heat 3 tbsp oil in a saucepan, whisk in the flour and cook for 1 minute. Gradually whisk in the soy milk and cook, stirring, until thickened. Season with the remaining salt.",
-     "Spread half the pasta in a baking dish, cover with lentil sauce and top with the remaining pasta. Pour the sauce over.",
+     "Spread half the pasta in a baking dish, cover with lentil sauce and top with the remaining pasta. Pour the white sauce over.",
      "Bake for 30 to 35 minutes until the center is hot and the top is lightly golden. Rest for 10 minutes before slicing."
     ],
     "allergens": [
@@ -39019,7 +39019,7 @@
     {
      "amount": "4",
      "unit": "",
-     "item": "vegan wheat-containing injera flatbreads"
+     "item": "injera flatbreads (teff, often mixed with wheat)"
     },
     {
      "amount": "2",
@@ -55186,7 +55186,7 @@
   "kind": "cocktail",
   "recipe": {
    "title": "Silver Bullet",
-   "description": "A crisp gin and Scotch cocktail sharpened with fresh lemon.",
+   "description": "A crisp gin sour sweetened and spiced with caraway-flavored kümmel and sharpened with fresh lemon.",
    "servings": 1,
    "prep_minutes": 5,
    "cook_minutes": 0,
@@ -55199,10 +55199,10 @@
     {
      "amount": "3/4",
      "unit": "oz",
-     "item": "blended Scotch whisky"
+     "item": "kümmel (caraway liqueur)"
     },
     {
-     "amount": "1/2",
+     "amount": "3/4",
      "unit": "oz",
      "item": "fresh lemon juice"
     },
@@ -55218,7 +55218,7 @@
     }
    ],
    "steps": [
-    "Shake the gin, Scotch and lemon juice with ice until well chilled.",
+    "Shake the gin, kümmel and lemon juice with ice until well chilled.",
     "Fine-strain into a chilled cocktail glass and garnish with the lemon twist."
    ],
    "allergens": [],
@@ -55226,11 +55226,11 @@
     "glass": "cocktail glass",
     "garnish": "lemon twist",
     "alcoholic": true,
-    "non_alcoholic_version": "Shake chilled non-alcoholic gin alternative, strong black tea and lemon juice with ice; strain and garnish."
+    "non_alcoholic_version": "Shake 2 oz chilled non-alcoholic gin alternative, 3/4 oz lemon juice, 1/2 oz simple syrup and a pinch of lightly crushed caraway seeds with ice; fine-strain and garnish."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [
-    "A blended Scotch adds a gentle malt note without overwhelming the gin."
+    "Kümmel is sweet, so the drink needs no extra syrup. Add a little more lemon if your kümmel is very sweet."
    ],
    "make_ahead": "",
    "variations": []
@@ -55580,8 +55580,8 @@
   "variants": {
    "vegetarian": "same",
    "vegan": {
-    "title": "Vegan Snowball-Style Cocktail",
-    "description": "A creamy dairy-free custard-style drink with lime and sparkling lemonade.",
+    "title": "Vegan Snowball",
+    "description": "Creamy vegan advocaat-style liqueur and lime topped with sparkling lemonade and garnished with a cherry.",
     "servings": 1,
     "prep_minutes": 5,
     "cook_minutes": 0,
@@ -55589,7 +55589,7 @@
      {
       "amount": "2",
       "unit": "oz",
-      "item": "vegan non-alcoholic custard-style drink"
+      "item": "vegan plant-based advocaat-style liqueur"
      },
      {
       "amount": "1/2",
@@ -55613,19 +55613,19 @@
      }
     ],
     "steps": [
-     "Fill a highball glass with ice. Add the vegan custard-style drink and lime juice and stir gently.",
+     "Fill a highball glass with ice. Add the vegan advocaat-style liqueur and lime juice and stir gently.",
      "Top slowly with chilled sparkling lemonade and stir once. Garnish with the cherry."
     ],
     "allergens": [],
     "cocktail": {
      "glass": "highball glass",
      "garnish": "cocktail cherry",
-     "alcoholic": false,
-     "non_alcoholic_version": null
+     "alcoholic": true,
+     "non_alcoholic_version": "Stir a vegan non-alcoholic custard-style drink with lime and sparkling lemonade over ice; check its label for allergens."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [
-     "Check the drink label for allergens and choose one marked vegan."
+     "Vegan advocaat-style liqueurs are made with plant milk. Check the label for nuts, soy and other allergens."
     ],
     "make_ahead": "",
     "variations": []
@@ -62094,7 +62094,7 @@
   "kind": "cocktail",
   "recipe": {
    "title": "Twentieth Century Cocktail",
-   "description": "A bright gin sour with blanc aromatized wine, white crème de cacao and lemon, served straight up.",
+   "description": "A bright gin sour with Lillet Blanc, white crème de cacao and lemon, served straight up.",
    "servings": 1,
    "prep_minutes": 5,
    "cook_minutes": 0,
@@ -62107,7 +62107,7 @@
     {
      "amount": "3/4",
      "unit": "oz",
-     "item": "vegan blanc aromatized wine"
+     "item": "Lillet Blanc"
     },
     {
      "amount": "1/2",
@@ -62131,7 +62131,7 @@
     }
    ],
    "steps": [
-    "Add the gin, blanc aromatized wine, white crème de cacao and lemon juice to a shaker filled with ice.",
+    "Add the gin, Lillet Blanc, white crème de cacao and lemon juice to a shaker filled with ice.",
     "Shake until well chilled and fine-strain into a chilled coupe.",
     "Express the lemon twist over the drink and use it as garnish."
    ],
@@ -63718,7 +63718,7 @@
     {
      "amount": "3/4",
      "unit": "oz",
-     "item": "Bénédictine honey herbal liqueur"
+     "item": "Bénédictine (herbal liqueur made with honey)"
     },
     {
      "amount": "3/4",
