@@ -40,14 +40,16 @@ export default function ExploreScreen() {
   const open = useOpenWallDish();
   const meal_diet = useOpeningDiet()("meal");
   const entries = useMemo(() => explore_entries(meal_diet), [meal_diet]);
-  const params = useLocalSearchParams<{ shelf?: string; search?: string }>();
+  const params = useLocalSearchParams<{ shelf?: string; search?: string; open?: string }>();
   const [query, set_query] = useState("");
   const [filters, set_filters] = useState<ExploreFilters>(DEFAULT_EXPLORE_FILTERS);
   const [sort_open, set_sort_open] = useState(false);
   const [opened_with, set_opened_with] = useState<string | undefined>(undefined);
   const search_box = useRef<ComponentRef<typeof TextInput>>(null);
   const list = useRef<FlatList<ExploreResult>>(null);
-  const asked = `${params.shelf ?? ""}|${params.search ?? ""}`;
+  // Home's "See all" and search bar send a fresh "open" or "search" value every tap, so each tap starts afresh; coming
+  // back to Explore by the tab bar keeps the same link, and the person's filters and search stay as they left them.
+  const asked = `${params.shelf ?? ""}|${params.search ?? ""}|${params.open ?? ""}`;
   if (asked !== opened_with) {
     set_opened_with(asked);
     if (is_shelf_id(params.shelf)) {
@@ -67,7 +69,7 @@ export default function ExploreScreen() {
 
   const visible = useMemo(() => explore_results(entries, filters, query), [entries, filters, query]);
   const patch = (next: Partial<ExploreFilters>) => set_filters((old) => ({ ...old, ...next }));
-  const forget_route_filter = () => router.setParams({ shelf: undefined, search: undefined });
+  const forget_route_filter = () => router.setParams({ shelf: undefined, search: undefined, open: undefined });
   const choose_kind = (kind: ExploreFilters["kind"]) => {
     if (kind === filters.kind && kind !== "all") return;
     set_filters(filters_for_kind(filters, kind));
@@ -95,20 +97,13 @@ export default function ExploreScreen() {
     <View style={{ gap: 4 }}>
       {filters.kind === "meal" && (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" accessibilityLabel="Meal filters">
-          <Chip
-            label={filters.quick ? "30 min or less ×" : "30 min or less"}
-            selected={filters.quick}
-            onPress={() => patch({ quick: !filters.quick })}
-          />
-          <Chip
-            label={filters.plant ? "Plant-packed ×" : "Plant-packed"}
-            selected={filters.plant}
-            onPress={() => patch({ plant: !filters.plant })}
-          />
+          <Chip label="30 min or less" removable selected={filters.quick} onPress={() => patch({ quick: !filters.quick })} />
+          <Chip label="Plant-packed" removable selected={filters.plant} onPress={() => patch({ plant: !filters.plant })} />
           {(["vegetarian", "vegan"] as const).map((diet) => (
             <Chip
               key={diet}
-              label={`${diet[0].toUpperCase()}${diet.slice(1)}${filters.diet === diet ? " ×" : ""}`}
+              label={`${diet[0].toUpperCase()}${diet.slice(1)}`}
+              removable
               selected={filters.diet === diet}
               onPress={() => patch({ diet: filters.diet === diet ? null : diet })}
             />
@@ -127,7 +122,8 @@ export default function ExploreScreen() {
             {SPIRITS.map((spirit) => (
               <Chip
                 key={spirit}
-                label={`${spirit}${filters.spirit === spirit ? " ×" : ""}`}
+                label={spirit}
+                removable
                 selected={filters.spirit === spirit}
                 onPress={() => patch({ spirit: filters.spirit === spirit ? null : spirit })}
               />
@@ -142,7 +138,8 @@ export default function ExploreScreen() {
             {ALCOHOL.map(([value, label]) => (
               <Chip
                 key={value}
-                label={`${label}${filters.alcohol === value ? " ×" : ""}`}
+                label={label}
+                removable
                 selected={filters.alcohol === value}
                 onPress={() => patch({ alcohol: filters.alcohol === value ? null : value })}
               />
@@ -163,7 +160,8 @@ export default function ExploreScreen() {
         {COLLECTIONS.map((id) => (
           <Chip
             key={id}
-            label={`${SHELVES[id].title}${filters.collection === id ? " ×" : ""}`}
+            label={SHELVES[id].title}
+            removable
             selected={filters.collection === id}
             onPress={() => {
               set_filters(filters.collection === id ? { ...filters, collection: null } : filters_for_collection(filters, id));
@@ -174,7 +172,8 @@ export default function ExploreScreen() {
       </ScrollView>
       {!!filters.collection && !COLLECTIONS.includes(filters.collection) && (
         <Chip
-          label={`${SHELVES[filters.collection].title} ×`}
+          label={SHELVES[filters.collection].title}
+          removable
           selected
           onPress={() => {
             patch({ collection: null });
@@ -334,7 +333,7 @@ export default function ExploreScreen() {
           return (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={`Open ${dish.name} recipe, ${dish.kind === "meal" ? "meal" : "cocktail"}, ${time_text(minutes)}${label ? `, ${label.toLowerCase()}` : ""}${version ? `, ${version} version` : ""}`}
+              accessibilityLabel={`Open ${dish.name} recipe, ${dish.kind === "meal" ? "meal" : "cocktail"}, ${time_text(minutes)}${label ? `, ${label.toLowerCase()}` : ""}${version ? `, ${version} version` : ""}${ingredient_match ? ", matched by ingredient" : ""}`}
               onPress={() => void open(dish)}
               style={({ pressed }) => [
                 { width: tile, backgroundColor: colors.surface, borderRadius: 16, overflow: "hidden" },

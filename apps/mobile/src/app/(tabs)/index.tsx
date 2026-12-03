@@ -40,6 +40,10 @@ function RecentPhoto({ item, saved_photo, style }: { item: ViewedItem; saved_pho
 
 const HERO_ART = require("../../../assets/hero.png");
 
+// Tells Explore a "See all" was tapped again: the same row twice still opens it afresh (see explore.tsx).
+let see_all_taps = 0;
+const fresh_open = () => `${Date.now()}-${(see_all_taps += 1)}`;
+
 export default function HomeScreen() {
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
@@ -114,7 +118,8 @@ export default function HomeScreen() {
             title={shelf.title}
             note={shelf.note}
             see_all={`See all ${shelf.title.toLowerCase()}`}
-            on_see_all={() => router.navigate({ pathname: "/explore", params: { shelf: shelf.id } })}
+            // A fresh "open" each time, so Explore shows the row afresh even if it last showed the same one.
+            on_see_all={() => router.navigate({ pathname: "/explore", params: { shelf: shelf.id, open: fresh_open() } })}
           />
           <FlatList
             horizontal

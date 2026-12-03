@@ -107,3 +107,23 @@ it("no longer has the Explore the collection card or its photo collage", async (
   expect(JSON.stringify(tree.toJSON())).not.toContain("Explore the collection");
   tree.unmount();
 });
+
+it("each See all opens its row afresh, even the same row twice, so earlier Explore filters never carry over", async () => {
+  mocks.navigate.mockClear();
+  let tree!: Rendered;
+  await act(async () => {
+    tree = create(createElement(HomeScreen));
+  });
+  const see_all = tree.root.findAll((i) => i.type === "Pressable" && String(i.props.accessibilityLabel).startsWith("See all "));
+  expect(see_all.length).toBeGreaterThan(1);
+  for (const link of [see_all[0], see_all[0], see_all[1]]) {
+    await act(async () => (link.props.onPress as () => void)());
+    await new Promise((resolve) => setTimeout(resolve, 2));
+  }
+  const calls = mocks.navigate.mock.calls.map(([to]) => to as { pathname: string; params: { shelf: string; open: string } });
+  expect(calls.map((c) => c.pathname)).toEqual(["/explore", "/explore", "/explore"]);
+  expect(calls[0].params.shelf).toBe(calls[1].params.shelf);
+  expect(calls[2].params.shelf).not.toBe(calls[0].params.shelf);
+  expect(new Set(calls.map((c) => c.params.open)).size).toBe(3);
+  tree.unmount();
+});
