@@ -3,14 +3,15 @@
 // then the shared library photo on the server if that copy is missing. The app's art shows only when neither exists.
 import type { CurrentRecipe } from "../AppContext";
 import { bundled_photo_uri, bundled_recipe, find_bundled_dish } from "../recipes/bundled";
-import { COLLECTION, type CollectionDish } from "../recipes/collectionPhotos";
+import type { CollectionDish } from "../recipes/collectionPhotos";
+import { dish_by_id } from "../recipes/dishById";
 import { with_ingredient_allergens } from "../recipes/allergenRisk";
 import { curated_non_alcoholic } from "../recipes/curatedVersions";
 import { NO_IMAGE, type SavedRecipe } from "../recipes/types";
 
 /** The bundled dish a saved recipe came from, or null for one made with AI. */
 export function saved_bundled_dish(item: SavedRecipe): CollectionDish | null {
-  if (item.bundled_id) return COLLECTION.find((dish) => dish.id === item.bundled_id) ?? null;
+  if (item.bundled_id) return dish_by_id(item.bundled_id);
   // Saved before the dish id was kept: recipes made with AI never take a bundled dish's photo.
   return item.ai ? null : find_bundled_dish(item.kind, item.recipe.title);
 }

@@ -2665,7 +2665,7 @@ export const COLLECTION: CollectionDish[] = [
     id: "peanut-sesame-noodles-with-cucumber",
     name: "Peanut Sesame Noodles with Cucumber",
     kind: "meal",
-    aliases: [],
+    aliases: ["Sesame Peanut Noodles"],
     source: require("../../assets/collection/peanut-sesame-noodles-with-cucumber.jpg"),
   },
   {
@@ -3666,13 +3666,6 @@ export const COLLECTION: CollectionDish[] = [
   },
   { id: "whisky-mac", name: "Whisky Mac", kind: "cocktail", aliases: [], source: require("../../assets/collection/whisky-mac.jpg") },
   {
-    id: "mujadara-lentils-rice",
-    name: "Mujadara (Lentils and Rice with Onions)",
-    kind: "meal",
-    aliases: [],
-    source: require("../../assets/collection/mujadara-lentils-rice.jpg"),
-  },
-  {
     id: "dominican-inspired-chicken-sancocho",
     name: "Chicken Sancocho with Yuca and Corn",
     kind: "meal",
@@ -3799,7 +3792,7 @@ export const COLLECTION: CollectionDish[] = [
     id: "mujaddara-rice-lentils",
     name: "Mujaddara (Rice and Lentils with Onions)",
     kind: "meal",
-    aliases: ["Mujaddara"],
+    aliases: ["Mujaddara", "Mujadara (Lentils and Rice with Onions)", "Mujadara"],
     source: require("../../assets/collection/mujaddara-rice-lentils.jpg"),
   },
   {
@@ -4132,13 +4125,6 @@ export const COLLECTION: CollectionDish[] = [
     source: require("../../assets/collection/butternut-sage-risotto.jpg"),
   },
   {
-    id: "sesame-peanut-noodles",
-    name: "Sesame Peanut Noodles",
-    kind: "meal",
-    aliases: [],
-    source: require("../../assets/collection/sesame-peanut-noodles.jpg"),
-  },
-  {
     id: "cranberry-ginger-rye-highball",
     name: "Cranberry Ginger Rye Highball",
     kind: "cocktail",
@@ -4223,3 +4209,9 @@ export const COLLECTION: CollectionDish[] = [
     source: require("../../assets/collection/grilled-pineapple-rosemary-mezcal.jpg"),
   },
 ];
+
+/** Ids of dishes consolidated into another (a duplicate hidden with "merged_into"), and the dish they became. */
+export const RETIRED_IDS: Record<string, string> = {
+  "mujadara-lentils-rice": "mujaddara-rice-lentils",
+  "sesame-peanut-noodles": "peanut-sesame-noodles-with-cucumber",
+};

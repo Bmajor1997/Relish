@@ -3558,7 +3558,6 @@
     }
   },
   "whisky-mac": { "vegetarian": "same", "vegan": "same" },
-  "mujadara-lentils-rice": { "vegetarian": "same", "vegan": "same" },
   "dominican-inspired-chicken-sancocho": {
     "vegetarian": {
       "title": "Vegetable Sancocho with Yuca and Corn",
@@ -4147,6 +4146,5 @@
   "yaki-onigiri-sesame": { "vegetarian": "same", "vegan": "same" },
   "ginger-scallion-hiyayakko": { "vegetarian": "same", "vegan": "same" },
   "vegetable-split-pea-soup": { "vegetarian": "same", "vegan": "same" },
-  "butternut-sage-risotto": { "vegetarian": "same", "vegan": "same" },
-  "sesame-peanut-noodles": { "vegetarian": "same", "vegan": "same" }
+  "butternut-sage-risotto": { "vegetarian": "same", "vegan": "same" }
 }

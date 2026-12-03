@@ -17277,7 +17277,7 @@
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "tips": [],
     "make_ahead": "",
-    "variations": []
+    "variations": ["Add a carrot cut into matchsticks with the cucumber, and top with 2 tbsp chopped roasted peanuts."]
   },
   "cajun-shrimp-and-corn-rice-skillet": {
     "title": "Cajun Shrimp and Corn Rice Skillet",
@@ -21871,36 +21871,6 @@
     "make_ahead": "",
     "variations": []
   },
-  "mujadara-lentils-rice": {
-    "title": "Mujadara (Lentils and Rice with Onions)",
-    "description": "A comforting Middle Eastern dish of tender lentils and rice topped with deeply golden onions.",
-    "servings": 4,
-    "prep_minutes": 15,
-    "cook_minutes": 45,
-    "ingredients": [
-      { "amount": "1", "unit": "cup", "item": "brown lentils, rinsed" },
-      { "amount": "1", "unit": "cup", "item": "long-grain white rice, rinsed" },
-      { "amount": "4", "unit": "cups", "item": "water, divided, plus more as needed" },
-      { "amount": "3", "unit": "", "item": "onions, thinly sliced" },
-      { "amount": "3", "unit": "tbsp", "item": "olive oil" },
-      { "amount": "1", "unit": "tsp", "item": "ground cumin" },
-      { "amount": "3/4", "unit": "tsp", "item": "salt" },
-      { "amount": "2", "unit": "tbsp", "item": "chopped fresh parsley" },
-      { "amount": "4", "unit": "", "item": "lemon wedges" }
-    ],
-    "steps": [
-      "Simmer the lentils in 3 cups water for 15 to 20 minutes until beginning to soften but still firm. Drain.",
-      "Meanwhile, heat the oil in a wide skillet over medium heat. Cook the onions for 25 to 30 minutes, stirring frequently, until deep golden. Lower the heat if they begin to burn. Set aside half for topping.",
-      "Stir the cumin into the remaining onions for 30 seconds. Add the rice, drained lentils, remaining 1 cup water and salt. Bring to a simmer, cover and cook on low for 15 to 18 minutes, adding a little more water if needed, until the rice and lentils are tender.",
-      "Rest covered for 5 minutes, fluff and serve topped with the reserved onions and parsley, with lemon wedges."
-    ],
-    "allergens": [],
-    "cocktail": null,
-    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-    "tips": ["Different lentils cook at different speeds; add a splash of water and cook longer if needed."],
-    "make_ahead": "Refrigerate leftovers promptly for up to 3 days. Reheat until steaming with a splash of water.",
-    "variations": []
-  },
   "dominican-inspired-chicken-sancocho": {
     "title": "Chicken Sancocho with Yuca and Corn",
     "description": "A Dominican-inspired chicken and vegetable soup with yuca, pumpkin, corn and cilantro.",
@@ -23993,37 +23963,6 @@
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "tips": ["Check the broth label for allergens and animal-derived ingredients."],
     "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming, adding water if needed.",
-    "variations": []
-  },
-  "sesame-peanut-noodles": {
-    "title": "Sesame Peanut Noodles",
-    "description": "Cool wheat noodles with a peanut-sesame sauce, crisp cucumber, carrots and scallions.",
-    "servings": 4,
-    "prep_minutes": 15,
-    "cook_minutes": 10,
-    "ingredients": [
-      { "amount": "8", "unit": "oz", "item": "dry wheat noodles" },
-      { "amount": "1/3", "unit": "cup", "item": "smooth peanut butter" },
-      { "amount": "2", "unit": "tbsp", "item": "soy sauce" },
-      { "amount": "1", "unit": "tbsp", "item": "sesame oil" },
-      { "amount": "2", "unit": "tbsp", "item": "rice vinegar" },
-      { "amount": "1/4", "unit": "cup", "item": "warm water, plus more if needed" },
-      { "amount": "1", "unit": "", "item": "cucumber, cut into matchsticks" },
-      { "amount": "1", "unit": "", "item": "carrot, cut into matchsticks" },
-      { "amount": "2", "unit": "", "item": "scallions, sliced" },
-      { "amount": "2", "unit": "tbsp", "item": "chopped roasted peanuts" },
-      { "amount": "1", "unit": "tsp", "item": "sesame seeds" }
-    ],
-    "steps": [
-      "Cook the noodles according to package directions. Drain and rinse under cold running water, then drain well.",
-      "Whisk the peanut butter, soy sauce, sesame oil, rice vinegar and warm water until smooth. Thin with a little more water if needed.",
-      "Toss the noodles with the sauce, cucumber, carrot and scallions. Serve topped with peanuts and sesame seeds."
-    ],
-    "allergens": ["peanuts", "sesame", "soy", "wheat"],
-    "cocktail": null,
-    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-    "tips": ["Check noodle and sauce labels for allergens, including peanuts, sesame, soy and wheat."],
-    "make_ahead": "Refrigerate leftovers promptly for up to 3 days.",
     "variations": []
   },
   "cranberry-ginger-rye-highball": {

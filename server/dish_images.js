@@ -115,6 +115,14 @@ export function image_prompt(kind, name, details = {}) {
     .join(" ");
 }
 
+/**
+ * The photos the app shows. A hidden one (a wrong photo, or a duplicate dish consolidated into another with
+ * "merged_into") is left out everywhere, as the app leaves it out: its names belong to the dish it became.
+ */
+function shown(manifest) {
+  return (manifest.photos || []).filter((photo) => !photo.hidden);
+}
+
 /** Every dish and drink that has a hand-picked photo, as library keys. Only these can be opened from the Home photo wall. */
 export function curated_keys(curated_dir = CURATED_DIR) {
   let manifest;
@@ -124,7 +132,7 @@ export function curated_keys(curated_dir = CURATED_DIR) {
     return new Set();
   }
   const keys = new Set();
-  for (const photo of manifest.photos || []) for (const name of photo.names || []) {
+  for (const photo of shown(manifest)) for (const name of photo.names || []) {
     const key = image_key(photo.kind, name);
     if (key) keys.add(key);
   }
@@ -143,7 +151,7 @@ export function curated_catalog(curated_dir = CURATED_DIR) {
 function read_catalog(curated_dir) {
   try {
     const manifest = JSON.parse(readFileSync(join(curated_dir, "manifest.json"), "utf8"));
-    return (manifest.photos || []).flatMap((photo) => {
+    return shown(manifest).flatMap((photo) => {
       const names = Array.isArray(photo.names) ? photo.names.filter((name) => typeof name === "string" && image_key(photo.kind, name)) : [];
       if (!names.length || !/^[a-z0-9-]+\.jpg$/.test(photo.file)) return [];
       return [{ name: names[0], kind: photo.kind, aliases: names.slice(1), image: `/images/${image_key(photo.kind, names[0])}.jpg` }];
@@ -162,7 +170,7 @@ export function install_curated(dir, curated_dir = CURATED_DIR) {
     return 0;
   }
   let installed = 0;
-  for (const photo of manifest.photos || []) {
+  for (const photo of shown(manifest)) {
     if (!/^[a-z0-9-]+\.jpg$/.test(photo.file)) continue;
     for (const name of photo.names || []) {
       const key = image_key(photo.kind, name);

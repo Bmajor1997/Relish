@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { create_app } from "../server/app.js";
-import { create_image_library, curated_catalog, image_diet_note, image_key, image_prompt, install_curated, normalize_dish_name } from "../server/dish_images.js";
+import { create_image_library, curated_catalog, curated_keys, image_diet_note, image_key, image_prompt, install_curated, normalize_dish_name } from "../server/dish_images.js";
 import { create_usage_store } from "../server/usage_store.js";
 
 const JPEG = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(4000, 9)]);
@@ -186,6 +186,23 @@ test("installing hand-picked photos is safe to repeat and ignores bad entries", 
   assert.deepEqual(readdirSync(dir), [`${image_key("cocktail", "Kamikaze")}.jpg`]);
 });
 
+test("a hidden photo (a retired duplicate) is never installed, listed or matched; its names go to the dish it became", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "mm-curated-"));
+  const curated = mkdtempSync(join(tmpdir(), "mm-curated-src-"));
+  t.after(() => [dir, curated].forEach((d) => rmSync(d, { recursive: true, force: true })));
+  writeFileSync(join(curated, "old.jpg"), Buffer.concat([JPEG, Buffer.from("old")]));
+  writeFileSync(join(curated, "kept.jpg"), Buffer.concat([JPEG, Buffer.from("kept")]));
+  writeFileSync(join(curated, "manifest.json"), JSON.stringify({ photos: [
+    // Listed first, so if hidden photos were installed, the old photo would win the shared name.
+    { file: "old.jpg", kind: "meal", names: ["Mujadara"], hidden: true, hidden_reason: "duplicate", merged_into: "kept" },
+    { file: "kept.jpg", kind: "meal", names: ["Mujaddara", "Mujadara"] },
+  ] }));
+  assert.equal(install_curated(dir, curated), 2);
+  assert.ok(readFileSync(join(dir, `${image_key("meal", "Mujadara")}.jpg`)).toString().endsWith("kept"));
+  assert.deepEqual(curated_catalog(curated).map((c) => [c.name, c.aliases]), [["Mujaddara", ["Mujadara"]]]);
+  assert.deepEqual([...curated_keys(curated)].sort(), [image_key("meal", "Mujaddara"), image_key("meal", "Mujadara")].sort());
+});
+
 test("a missing photo is created once in the background, then served to everyone", async (t) => {
   const { images, store, calls, dir } = library(t, { delay: 30 });
   assert.deepEqual(images.status({ kind: "cocktail", name: "Imaginary Test Cocktail", user_id: "alice" }), { status: "pending", url: null });
@@ -277,8 +294,20 @@ test("every hand-picked photo in the repo exists, is a JPEG, and no drink name i
   const curated = new URL("../data/curated-photos/", import.meta.url);
   const manifest = JSON.parse(readFileSync(new URL("manifest.json", curated), "utf8"));
   const seen = new Map();
+  const files = new Set(manifest.photos.map((photo) => photo.file.replace(/\.jpg$/, "")));
   for (const photo of manifest.photos) {
     assert.match(photo.file, /^[a-z0-9-]+\.jpg$/, photo.file);
+    if (photo.hidden) {
+      // A hidden photo says why, and a merged one points at a shown dish; its names now belong to that dish.
+      assert.ok(photo.hidden_reason, `${photo.file} says why it is hidden`);
+      if (photo.merged_into) {
+        assert.ok(files.has(photo.merged_into), `${photo.file} is merged into a dish that exists`);
+        const into = manifest.photos.find((p) => p.file === `${photo.merged_into}.jpg`);
+        assert.ok(!into.hidden, `${photo.file} is merged into a dish that is shown`);
+        for (const name of photo.names) assert.ok(into.names.includes(name), `${into.file} takes the name "${name}"`);
+      }
+      continue;
+    }
     const bytes = readFileSync(new URL(photo.file, curated));
     assert.deepEqual([...bytes.subarray(0, 3)], [0xff, 0xd8, 0xff], `${photo.file} is a JPEG`);
     assert.ok(photo.names.length > 0, `${photo.file} covers at least one name`);
@@ -295,7 +324,8 @@ test("every hand-picked photo in the repo exists, is a JPEG, and no drink name i
 test("explore catalog exposes one entry per curated image with searchable aliases and matching image URLs", () => {
   const catalog = curated_catalog();
   const manifest = JSON.parse(readFileSync(new URL("../data/curated-photos/manifest.json", import.meta.url), "utf8"));
-  assert.equal(catalog.length, manifest.photos.length);
+  // Hidden photos (retired duplicates) stay out, as they do in the app.
+  assert.equal(catalog.length, manifest.photos.filter((photo) => !photo.hidden).length);
   const margarita = catalog.find((item) => item.kind === "cocktail" && item.name === "Margarita");
   assert.ok(margarita);
   assert.ok(margarita.aliases.includes("Classic Margarita"));

@@ -13,6 +13,7 @@ import recipes from "./collection.json";
 import { COLLECTION, type CollectionDish } from "./collectionPhotos";
 import { parse_quantity } from "./scale";
 import { ALL_PAIRINGS } from "./shelves";
+import { dish_by_id } from "./dishById";
 
 // Reviewed relationships.
 export const RELATED_GROUPS: readonly (readonly string[])[] = [
@@ -163,25 +164,27 @@ export function likeness(a: CollectionDish, b: CollectionDish): number {
 export function related_dishes(id: string | undefined): CollectionDish[] {
   if (!id) return [];
   build_index();
-  const source = by_id.get(id);
+  // A retired id (a duplicate consolidated into another dish) shows the kept dish's Related row.
+  const source = dish_by_id(id);
   if (!source) return [];
-  const kept = cache.get(id);
+  const key = source.id;
+  const kept = cache.get(key);
   if (kept) return kept;
   const out: CollectionDish[] = [];
   const add = (dish: CollectionDish | undefined) => {
-    if (dish && dish.id !== id && !out.some((d) => d.id === dish.id) && out.length < MAX_RELATED) out.push(dish);
+    if (dish && dish.id !== key && !out.some((d) => d.id === dish.id) && out.length < MAX_RELATED) out.push(dish);
   };
-  for (const group of RELATED_GROUPS) if (group.includes(id)) for (const other of group) add(by_id.get(other));
+  for (const group of RELATED_GROUPS) if (group.includes(key)) for (const other of group) add(by_id.get(other));
   for (const p of ALL_PAIRINGS) {
-    if (p.meal.id === id) add(p.drink);
-    if (p.drink.id === id) add(p.meal);
+    if (p.meal.id === key) add(p.drink);
+    if (p.drink.id === key) add(p.meal);
   }
-  const alike = COLLECTION.filter((d) => d.kind === source.kind && d.id !== id)
+  const alike = COLLECTION.filter((d) => d.kind === source.kind && d.id !== key)
     .map((d) => ({ d, score: likeness(source, d) }))
     .filter((m) => m.score > 0)
     .sort((x, y) => y.score - x.score || x.d.name.localeCompare(y.d.name));
   for (const m of alike) if (m.score >= MIN_MATCH[source.kind]) add(m.d);
   for (const m of alike) if (out.length < MIN_RELATED) add(m.d);
-  cache.set(id, out);
+  cache.set(key, out);
   return out;
 }

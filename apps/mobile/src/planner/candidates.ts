@@ -6,6 +6,7 @@ import { COLLECTION } from "../recipes/collectionPhotos";
 import { NO_IMAGE, type SavedRecipe } from "../recipes/types";
 import { saved_as_current } from "../saved/savedCover";
 import type { Candidate } from "./pantryMatch";
+import { dish_by_id } from "../recipes/dishById";
 
 let library: Candidate[] | null = null;
 /** Every library recipe (read once, then kept). */
@@ -44,7 +45,7 @@ export async function open_candidate(
   if (kept) {
     set_current({ ...(await saved_as_current(kept)), ...planned });
   } else {
-    const dish = candidate.bundled_id ? COLLECTION.find((d) => d.id === candidate.bundled_id) : undefined;
+    const dish = dish_by_id(candidate.bundled_id) ?? undefined;
     // Linked to its library dish only when it is that dish's recipe, as Saved does (savedCover.ts): a diet version or
     // one with meat or dairy added opens as itself, so its labels and options come from its own ingredients, never
     // the original's ("Already vegan" on a version with chicken). It still shows the dish's photo.
