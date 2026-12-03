@@ -62,6 +62,15 @@ describe("what still works", () => {
     expect(search("old fashioned")[0].dish.name).toBe("Old Fashioned");
   });
 
+  it("a name that starts with a partly typed query comes first (Codex, PR #152)", () => {
+    expect(search("marg")[0].dish.name).toBe("Margarita");
+    expect(search("old fash")[0].dish.name).toBe("Old Fashioned");
+    expect(search("grand marg")[0].dish.name).toBe("Grand Margarita");
+    // A partly typed word is never an exact name match: "marg" is not the name "Margarita".
+    expect(search("marg")[0].rank).toBe(1);
+    expect(search("margarita")[0].rank).toBe(0);
+  });
+
   it("several words, in any order, across the name and the ingredients", () => {
     expect(names("chicken lemon").length).toBeGreaterThan(0);
     for (const r of search("chicken lemon")) {

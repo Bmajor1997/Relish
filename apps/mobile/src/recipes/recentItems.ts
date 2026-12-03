@@ -11,12 +11,15 @@ export type ViewedItem = { key: string; name: string; kind: Kind; dish: Collecti
 
 /** Bundled ids that no longer exist are skipped. */
 export function viewed_items(entries: RecentEntry[]): ViewedItem[] {
-  return entries.flatMap((entry): ViewedItem[] => {
+  // Each dish once, newest first: a retired id and the id it became are the same dish.
+  const seen = new Set<string>();
+  const items = entries.flatMap((entry): ViewedItem[] => {
     if (entry.type === "generated")
       return [{ key: `g|${entry.kind}|${entry.name}`, name: entry.name, kind: entry.kind, dish: null, entry }];
     const dish = find_collection_dish(entry.id);
     return dish ? [{ key: `b|${dish.id}`, name: dish.name, kind: dish.kind, dish, entry: null }] : [];
   });
+  return items.filter((item) => !seen.has(item.key) && Boolean(seen.add(item.key)));
 }
 
 /** The kept cover of a recipe made with AI that is also in Saved, so Recently viewed shows the same photo as Saved. */

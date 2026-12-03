@@ -111,11 +111,14 @@ function index_of(entries: ExploreEntry[]): SearchIndex {
   return index;
 }
 
-/** How a name matches the query: 0 the whole name, 1 the name starts with the query words, 2 has them, or null. */
+/**
+ * How a name matches the query: 0 the whole name, word for word; 1 the name starts with the query (a partly typed
+ * last word matching the start of a word: "marg" → Margarita, "old fash" → Old Fashioned); 2 has the words; or null.
+ */
 function name_rank(terms: Term[], name: string[], prefix: boolean): 0 | 1 | 2 | null {
-  const in_order = terms.every((t, i) => i < name.length && term_matches(t, [name[i]], prefix && !t.whole));
-  if (in_order && terms.length === name.length) return 0;
-  if (in_order) return 1;
+  const at = (t: Term, i: number, allow_prefix: boolean) => i < name.length && term_matches(t, [name[i]], allow_prefix);
+  if (terms.length === name.length && terms.every((t, i) => at(t, i, false))) return 0;
+  if (terms.every((t, i) => at(t, i, prefix || !t.whole))) return 1;
   return terms_match(terms, name, prefix || undefined) ? 2 : null;
 }
 

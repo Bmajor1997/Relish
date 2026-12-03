@@ -7,6 +7,7 @@ import { COLLECTION, RETIRED_IDS } from "../src/recipes/collectionPhotos";
 import { current_dish_id, dish_by_id } from "../src/recipes/dishById";
 import { DEFAULT_EXPLORE_FILTERS, explore_entries, explore_results } from "../src/recipes/exploreCatalog";
 import { viewed_items } from "../src/recipes/recentItems";
+import { create_recently_viewed, recent_storage_name } from "../src/recipes/recentlyViewed";
 import { related_dishes } from "../src/recipes/related";
 import { find_collection_dish } from "../src/recipes/shelves";
 import { saved_bundled_dish } from "../src/saved/savedCover";
@@ -73,5 +74,38 @@ describe("consolidated duplicates", () => {
   it("Related never lists a retired dish", () => {
     const retired = new Set(Object.keys(RETIRED_IDS));
     for (const dish of COLLECTION) for (const r of related_dishes(dish.id)) expect(retired.has(r.id), `${dish.id} -> ${r.id}`).toBe(false);
+  });
+});
+
+describe("Recently viewed with a retired id (Codex, PR #152)", () => {
+  const memory = () => {
+    const data = new Map<string, string>();
+    return {
+      data,
+      getItem: async (k: string) => data.get(k) ?? null,
+      setItem: async (k: string, v: string) => void data.set(k, v),
+      removeItem: async (k: string) => void data.delete(k),
+    };
+  };
+  const old = { type: "bundled" as const, id: "mujadara-lentils-rice" };
+  const kept = { type: "bundled" as const, id: "mujaddara-rice-lentils" };
+
+  it("shows a dish once when history holds both its retired id and its kept id, newest first", async () => {
+    const storage = memory();
+    storage.data.set(recent_storage_name("u"), JSON.stringify([kept, { type: "bundled", id: "margarita" }, old]));
+    const list = await create_recently_viewed(storage, "u").list();
+    expect(list.map((e) => (e.type === "bundled" ? e.id : ""))).toEqual(["mujaddara-rice-lentils", "margarita"]);
+    const shown = viewed_items([old, kept, { type: "bundled", id: "margarita" }]).map((v) => v.key);
+    expect(shown).toEqual(["b|mujaddara-rice-lentils", "b|margarita"]);
+  });
+
+  it("opening the dish again keeps one entry, under the kept id", async () => {
+    const storage = memory();
+    storage.data.set(recent_storage_name("u"), JSON.stringify([{ type: "bundled", id: "margarita" }, old]));
+    const recent = create_recently_viewed(storage, "u");
+    await recent.add(old);
+    expect((await recent.list()).map((e) => (e.type === "bundled" ? e.id : ""))).toEqual(["mujaddara-rice-lentils", "margarita"]);
+    await recent.add(kept);
+    expect((await recent.list()).map((e) => (e.type === "bundled" ? e.id : ""))).toEqual(["mujaddara-rice-lentils", "margarita"]);
   });
 });
