@@ -108,14 +108,14 @@ S Refrigerate leftovers promptly for up to 3 days; reheat fish gently until hot.
 S Refrigerate leftovers promptly for up to 3 days.
 @@ vegan = vegetarian
 
-@ twentieth-century-cocktail | Twentieth Century Cocktail | 1 | 5 | 0 | - | A bright gin sour with blanc aromatized wine, white crème de cacao and lemon, served straight up.
+@ twentieth-century-cocktail | Twentieth Century Cocktail | 1 | 5 | 0 | - | A bright gin sour with Lillet Blanc, white crème de cacao and lemon, served straight up.
 - 1 1/2 | oz | London dry gin
-- 3/4 | oz | vegan blanc aromatized wine
+- 3/4 | oz | Lillet Blanc
 - 1/2 | oz | white crème de cacao
 - 3/4 | oz | fresh lemon juice
 - | | ice
 - 1 | | lemon twist, for garnish
-# Add the gin, blanc aromatized wine, white crème de cacao and lemon juice to a shaker filled with ice.
+# Add the gin, Lillet Blanc, white crème de cacao and lemon juice to a shaker filled with ice.
 # Shake until well chilled and fine-strain into a chilled coupe.
 # Express the lemon twist over the drink and use it as garnish.
 G coupe | lemon twist | y | Shake 2 oz chilled white grape juice, 1/2 oz lemon juice and 1/4 oz alcohol-free chocolate syrup with ice; strain into a coupe.

@@ -17,7 +17,7 @@ Options shown before the audit: 5206 (every diet on every recipe). Now: 1702.
 | gluten-free | 563 | 227 | 0 | 10 |
 | dairy-free | 606 | 172 | 0 | 22 |
 | nut-free | 720 | 70 | 0 | 10 |
-| low-carb | 47 | 185 | 568 | 0 |
+| low-carb | 46 | 185 | 569 | 0 |
 | non-alcoholic | 0 | 406 | 0 | 0 |
 
 ## Rules used

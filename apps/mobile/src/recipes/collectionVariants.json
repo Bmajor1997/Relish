@@ -3533,26 +3533,31 @@
   "snowball-cocktail": {
     "vegetarian": "same",
     "vegan": {
-      "title": "Vegan Snowball-Style Cocktail",
-      "description": "A creamy dairy-free custard-style drink with lime and sparkling lemonade.",
+      "title": "Vegan Snowball",
+      "description": "Creamy vegan advocaat-style liqueur and lime topped with sparkling lemonade and garnished with a cherry.",
       "servings": 1,
       "prep_minutes": 5,
       "cook_minutes": 0,
       "ingredients": [
-        { "amount": "2", "unit": "oz", "item": "vegan non-alcoholic custard-style drink" },
+        { "amount": "2", "unit": "oz", "item": "vegan plant-based advocaat-style liqueur" },
         { "amount": "1/2", "unit": "oz", "item": "fresh lime juice" },
         { "amount": "4", "unit": "oz", "item": "chilled sparkling lemonade" },
         { "amount": "", "unit": "", "item": "ice" },
         { "amount": "1", "unit": "", "item": "cocktail cherry, for garnish" }
       ],
       "steps": [
-        "Fill a highball glass with ice. Add the vegan custard-style drink and lime juice and stir gently.",
+        "Fill a highball glass with ice. Add the vegan advocaat-style liqueur and lime juice and stir gently.",
         "Top slowly with chilled sparkling lemonade and stir once. Garnish with the cherry."
       ],
       "allergens": [],
-      "cocktail": { "glass": "highball glass", "garnish": "cocktail cherry", "alcoholic": false, "non_alcoholic_version": null },
+      "cocktail": {
+        "glass": "highball glass",
+        "garnish": "cocktail cherry",
+        "alcoholic": true,
+        "non_alcoholic_version": "Stir a vegan non-alcoholic custard-style drink with lime and sparkling lemonade over ice; check its label for allergens."
+      },
       "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
-      "tips": ["Check the drink label for allergens and choose one marked vegan."],
+      "tips": ["Vegan advocaat-style liqueurs are made with plant milk. Check the label for nuts, soy and other allergens."],
       "make_ahead": "",
       "variations": []
     }
@@ -3841,7 +3846,7 @@
         "Heat the oven to 375°F. Cook the pasta according to package directions until just tender; drain.",
         "Heat 1 tbsp oil in a skillet over medium heat. Cook the onion for 5 minutes, then add the lentils, tomatoes, cinnamon and 1/2 tsp salt. Simmer for 10 minutes.",
         "Heat 3 tbsp oil in a saucepan, whisk in the flour and cook for 1 minute. Gradually whisk in the soy milk and cook, stirring, until thickened. Season with the remaining salt.",
-        "Spread half the pasta in a baking dish, cover with lentil sauce and top with the remaining pasta. Pour the sauce over.",
+        "Spread half the pasta in a baking dish, cover with lentil sauce and top with the remaining pasta. Pour the white sauce over.",
         "Bake for 30 to 35 minutes until the center is hot and the top is lightly golden. Rest for 10 minutes before slicing."
       ],
       "allergens": ["soy", "wheat"],

@@ -21538,20 +21538,20 @@
   },
   "twentieth-century-cocktail": {
     "title": "Twentieth Century Cocktail",
-    "description": "A bright gin sour with blanc aromatized wine, white crème de cacao and lemon, served straight up.",
+    "description": "A bright gin sour with Lillet Blanc, white crème de cacao and lemon, served straight up.",
     "servings": 1,
     "prep_minutes": 5,
     "cook_minutes": 0,
     "ingredients": [
       { "amount": "1 1/2", "unit": "oz", "item": "London dry gin" },
-      { "amount": "3/4", "unit": "oz", "item": "vegan blanc aromatized wine" },
+      { "amount": "3/4", "unit": "oz", "item": "Lillet Blanc" },
       { "amount": "1/2", "unit": "oz", "item": "white crème de cacao" },
       { "amount": "3/4", "unit": "oz", "item": "fresh lemon juice" },
       { "amount": "", "unit": "", "item": "ice" },
       { "amount": "1", "unit": "", "item": "lemon twist, for garnish" }
     ],
     "steps": [
-      "Add the gin, blanc aromatized wine, white crème de cacao and lemon juice to a shaker filled with ice.",
+      "Add the gin, Lillet Blanc, white crème de cacao and lemon juice to a shaker filled with ice.",
       "Shake until well chilled and fine-strain into a chilled coupe.",
       "Express the lemon twist over the drink and use it as garnish."
     ],
@@ -22483,19 +22483,19 @@
   },
   "silver-bullet-cocktail": {
     "title": "Silver Bullet",
-    "description": "A crisp gin and Scotch cocktail sharpened with fresh lemon.",
+    "description": "A crisp gin sour sweetened and spiced with caraway-flavored kümmel and sharpened with fresh lemon.",
     "servings": 1,
     "prep_minutes": 5,
     "cook_minutes": 0,
     "ingredients": [
       { "amount": "1 1/2", "unit": "oz", "item": "London dry gin" },
-      { "amount": "3/4", "unit": "oz", "item": "blended Scotch whisky" },
-      { "amount": "1/2", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "3/4", "unit": "oz", "item": "kümmel (caraway liqueur)" },
+      { "amount": "3/4", "unit": "oz", "item": "fresh lemon juice" },
       { "amount": "", "unit": "", "item": "ice" },
       { "amount": "1", "unit": "", "item": "lemon twist" }
     ],
     "steps": [
-      "Shake the gin, Scotch and lemon juice with ice until well chilled.",
+      "Shake the gin, kümmel and lemon juice with ice until well chilled.",
       "Fine-strain into a chilled cocktail glass and garnish with the lemon twist."
     ],
     "allergens": [],
@@ -22503,10 +22503,10 @@
       "glass": "cocktail glass",
       "garnish": "lemon twist",
       "alcoholic": true,
-      "non_alcoholic_version": "Shake chilled non-alcoholic gin alternative, strong black tea and lemon juice with ice; strain and garnish."
+      "non_alcoholic_version": "Shake 2 oz chilled non-alcoholic gin alternative, 3/4 oz lemon juice, 1/2 oz simple syrup and a pinch of lightly crushed caraway seeds with ice; fine-strain and garnish."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
-    "tips": ["A blended Scotch adds a gentle malt note without overwhelming the gin."],
+    "tips": ["Kümmel is sweet, so the drink needs no extra syrup. Add a little more lemon if your kümmel is very sweet."],
     "make_ahead": "",
     "variations": []
   },
@@ -22579,7 +22579,7 @@
     "cook_minutes": 0,
     "ingredients": [
       { "amount": "1 1/2", "unit": "oz", "item": "apple brandy" },
-      { "amount": "3/4", "unit": "oz", "item": "Bénédictine honey herbal liqueur" },
+      { "amount": "3/4", "unit": "oz", "item": "Bénédictine (herbal liqueur made with honey)" },
       { "amount": "3/4", "unit": "oz", "item": "yellow Chartreuse" },
       { "amount": "2", "unit": "dashes", "item": "aromatic bitters" },
       { "amount": "", "unit": "", "item": "ice" },
@@ -22741,7 +22741,7 @@
       { "amount": "1", "unit": "can", "item": "diced tomatoes (14.5 oz)" },
       { "amount": "2 1/2", "unit": "cups", "item": "water, plus more as needed" },
       { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
-      { "amount": "4", "unit": "", "item": "vegan wheat-containing injera flatbreads" },
+      { "amount": "4", "unit": "", "item": "injera flatbreads (teff, often mixed with wheat)" },
       { "amount": "2", "unit": "tbsp", "item": "chopped fresh parsley" }
     ],
     "steps": [
