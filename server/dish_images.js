@@ -45,6 +45,7 @@ const detail = (text, max = 40) => {
 const RENNET = /\b(?:parmesan|parmigiano|pecorino|grana padano|cotija)/i;
 const MEAT = /\b(?:chicken|beef|pork|lamb|mutton|goat(?! cheese)|veal|duck|turkey|cornish hens?|oxtail|tripe|brisket|chuck|sirloin|ribeye|tenderloin|flank steak|steaks?|short ribs|spareribs|shank|bacon|pancetta|guanciale|prosciutto|ham\b|pepperoni|salami|chorizo|chouri[cç]o|lingui[cç]a|sausages?|kielbasa|andouille|bratwurst|lap cheong|lard|suet|marrow|bones?\b|doner|meat|gelatin|fish|salmon|trout|tuna|albacore|yellowfin|cod\b|haddock|catfish|tilapia|halibut|mahi|anchov|sardine|mackerel|eel\b|unagi|bonito|katsuobushi|dashi|saltfish|shrimp|prawn|crab|clams?\b|clamato|mussels?|lobster|scallops?|oyster sauce|squid|octopus|conch|crayfish|bagoong|belacan|terasi|ikan bilis|worcestershire|nuoc cham|ham hocks?)/i;
 const MEAT_UNSURE = /\b(?:broth|stock\b|stock cubes?|bouillon|kimchi|curry paste|laksa paste|nam prik pao|chili paste|sinigang|fish-free)/i;
+const PLANT_MILK = /\b(oat|soy|soya|almond|rice|cashew|hemp|pea|flax|macadamia|hazelnut|pistachio|dairy-free)[- ]?(?:milk|cream|creamer|yogh?urt|sour cream)\b/g;
 const PLANT_WORDS = /\b(vegetable (?:broth|stock)|kombu dashi|mushroom dashi|eggplant|butter beans|butter lettuce|butternut|cocoa butter|peanut butter|cream of coconut|coconut (?:cream|milk)|honeydew|crème de [a-zûé]+|creme de [a-z]+|cream sherry|ginger beer|root beer)\b/g;
 const DAIRY = /\b(?:butter|buttermilk|ghee|smen|kibbeh|milk|cream|crema|cheese|cheddar|mozzarella|parmesan|pecorino|kefalotyri|ricotta|feta|paneer|queso|quesillo|oaxaca|monterey jack|gruy[eè]re|provolone|swiss|yogh?urt|irish cream|mashed potatoes|naan|brioche|mascarpone|cr[eè]me fra[iî]che|kefir|quark|labneh|halloumi|burrata|custard|ice cream|dulce de leche|queso fresco|cotija|cheese curds)/i;
 const DAIRY_UNSURE = /\b(?:bread|rolls|buns|pav|english muffins|puff pastry|pie crusts?|empanada dough|paratha|roti|cornbread|gingersnap|chocolate(?! bitters))/i;
@@ -59,7 +60,12 @@ const VEGAN_OK = /\b(?:vegan|plant-based)(?: (?!and\b|or\b|with\b|plus\b)[a-z'-]
 export function image_diet_note(ingredients = []) {
   const items = ingredients.map((i) => String(i ?? "").toLowerCase().normalize("NFC"));
   if (!items.length) return "";
-  const read = (text, qualified) => text.replace(qualified, " ok ").replace(PLANT_WORDS, " ok ");
+  // As the app's clean(): plant milks keep their source word, and cream sherry is still sherry (it may be fined).
+  const read = (text, qualified) =>
+    text
+      .replace(qualified, " ok ")
+      .replace(PLANT_MILK, (_m, source) => ` ${source} drink `)
+      .replace(PLANT_WORDS, (m) => (m === "cream sherry" ? " sherry " : " ok "));
   const vegetarian = items.every((i) => {
     const t = read(i, VEGETARIAN_OK);
     return !MEAT.test(t) && !RENNET.test(t) && !MEAT_UNSURE.test(t);

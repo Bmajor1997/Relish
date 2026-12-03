@@ -8,17 +8,17 @@ or add a decision for it to `dietReview.json` (`fits`, `option` or `none`, with 
 
 ## Totals
 
-Options shown before the audit: 4568 (every diet on every recipe). Now: 1564.
+Options shown before the audit: 5218 (every diet on every recipe). Now: 1704.
 
 | Diet | Already fits | Option | Can't be adapted | Needs review |
 |---|---|---|---|---|
-| vegetarian | 444 | 258 | 0 | 0 |
-| vegan | 343 | 355 | 0 | 4 |
-| gluten-free | 495 | 202 | 0 | 5 |
-| dairy-free | 518 | 166 | 0 | 18 |
-| nut-free | 629 | 63 | 0 | 10 |
-| low-carb | 42 | 164 | 496 | 0 |
-| non-alcoholic | 0 | 356 | 0 | 0 |
+| vegetarian | 534 | 268 | 0 | 0 |
+| vegan | 414 | 374 | 0 | 14 |
+| gluten-free | 564 | 228 | 0 | 10 |
+| dairy-free | 608 | 172 | 0 | 22 |
+| nut-free | 721 | 71 | 0 | 10 |
+| low-carb | 47 | 185 | 570 | 0 |
+| non-alcoholic | 0 | 406 | 0 | 0 |
 
 ## Rules used
 
@@ -58,22 +58,37 @@ Options shown before the audit: 4568 (every diet on every recipe). Now: 1564.
 | Ibarra Mexican chocolate | dairy-free | ingredients: sugar, cacao, soy lecithin, cinnamon |
 | Kikkoman panko (plain) | dairy-free | Kikkoman ingredients: wheat flour, sugar, yeast, salt |
 
-## Still to check: Vegan (4)
+## Still to check: Vegan (14)
 
+- **Caponata with White Beans**: check "red wine vinegar"
+- **Cynar Spritz**: check "chilled sparkling wine"
+- **Fog Cutter**: check "cream sherry, to float"
 - **Fried Spring Rolls**: check "spring roll wrappers"
+- **Georgian Lobio with Walnuts**: check "red wine vinegar"
 - **Hummus**: check "warm pita bread, to serve"
+- **Panzanella (Tomato and Bread Salad)**: check "day-old crusty wheat bread, cut into 1-inch cubes", "red wine vinegar"
+- **Sake Plum Cooler**: check "sake"
 - **Shawarma-Spiced Chickpea Pitas**: check "wheat pita breads"
+- **Terremoto**: check "chilled sweet white wine"
+- **Tinto de Verano**: check "red wine"
+- **Tuscan Ribollita**: check "slices rustic wheat bread"
+- **White Port and Tonic**: check "white port"
 - **Zaza**: check "Dubonnet Rouge"
 
-## Still to check: Gluten-free (5)
+## Still to check: Gluten-free (10)
 
 - **Brazilian Feijoada**: check "smoked sausage (linguiça), sliced"
+- **Cajun Shrimp and Corn Rice Skillet**: check "salt-free Cajun seasoning"
 - **Idli Sambar**: check "sambar powder"
+- **Jambalaya**: check "Creole seasoning"
+- **Matcha Shochu Oat Latte**: check "unsweetened oat milk"
+- **Miso Cod with Broccoli and Brown Rice**: check "white miso paste"
 - **Miso Soup**: check "miso paste (white or red), plus more to taste"
 - **Miso-Glazed Eggplant Rice Bowls**: check "white miso"
 - **Oven-Baked BBQ Ribs**: check "barbecue sauce"
+- **Shrimp and Grits**: check "Cajun seasoning"
 
-## Still to check: Dairy-free (18)
+## Still to check: Dairy-free (22)
 
 - **BLT Sandwich**: check "sandwich bread, toasted"
 - **Beef Empanadas**: check "empanada dough rounds"
@@ -82,9 +97,11 @@ Options shown before the audit: 4568 (every diet on every recipe). Now: 1564.
 - **Chickpea Spinach Shakshuka**: check "wheat pita breads"
 - **Choripán**: check "crusty rolls"
 - **Crispy Coconut Fish with Mango Salsa**: check "panko breadcrumbs"
+- **Greek Beef Stifado**: check "slices rustic wheat bread"
 - **Hummus**: check "warm pita bread, to serve"
 - **Lemon Garlic Turkey Meatballs and Bulgur**: check "plain wheat breadcrumbs"
 - **Mole Poblano**: check "bread, torn"
+- **Panzanella (Tomato and Bread Salad)**: check "day-old crusty wheat bread, cut into 1-inch cubes"
 - **Pork Banh Mi**: check "Vietnamese baguettes or soft French rolls"
 - **Pork Meatballs with Ginger Broth**: check "plain wheat breadcrumbs"
 - **Pork Schnitzel**: check "fine dry breadcrumbs"
@@ -93,6 +110,8 @@ Options shown before the audit: 4568 (every diet on every recipe). Now: 1564.
 - **Shawarma-Spiced Chickpea Pitas**: check "wheat pita breads"
 - **Sri Lankan Kottu Roti**: check "paratha or roti, cut into thin strips"
 - **Turkey Club Sandwich**: check "sandwich bread, toasted"
+- **Turkey Meatballs with Couscous and Roasted Vegetables**: check "plain wheat breadcrumbs"
+- **Tuscan Ribollita**: check "slices rustic wheat bread"
 
 ## Still to check: Nut-free (10)
 

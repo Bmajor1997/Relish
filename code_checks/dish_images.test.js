@@ -83,12 +83,17 @@ test("a vegetarian or vegan recipe's photo prompt shows what the recipe makes, a
   assert.match(image_diet_note(["rice", "vegetable broth"]), /It is vegan/);
   assert.match(image_diet_note(["udon", "kombu dashi", "scallions"]), /vegetarian|vegan/);
   assert.equal(image_diet_note(["udon", "dashi"]), "", "plain dashi is usually bonito");
+  // Plant milks aren't dairy; cream sherry is still sherry, which may be fined with egg or milk.
+  assert.match(image_diet_note(["rum", "unsweetened oat milk", "cinnamon"]), /It is vegan/);
+  assert.match(image_diet_note(["rum", "dairy-free yogurt"]), /It is vegan/);
+  assert.match(image_diet_note(["rum", "whole milk"]), /It is vegetarian:/);
+  assert.match(image_diet_note(["rum", "cream sherry, to float"]), /It is vegetarian:/);
 });
 
 test("the photo's diet words are the app's own, copied exactly", () => {
   const app = readFileSync(new URL("../apps/mobile/src/recipes/diets.ts", import.meta.url), "utf8");
   const server = readFileSync(new URL("../server/dish_images.js", import.meta.url), "utf8");
-  for (const name of ["RENNET", "MEAT", "MEAT_UNSURE", "PLANT_WORDS", "DAIRY", "DAIRY_UNSURE", "EGG", "EGG_UNSURE", "HONEY", "FINED", "VEGETARIAN_OK", "VEGAN_OK"]) {
+  for (const name of ["RENNET", "MEAT", "MEAT_UNSURE", "PLANT_MILK", "PLANT_WORDS", "DAIRY", "DAIRY_UNSURE", "EGG", "EGG_UNSURE", "HONEY", "FINED", "VEGETARIAN_OK", "VEGAN_OK"]) {
     const literal = (source) => source.match(new RegExp(`const ${name} =\\s*(/.*?/[gi]*);`, "s"))?.[1].replace(/\s+/g, " ");
     assert.ok(literal(app), name);
     assert.equal(literal(server), literal(app), name);
