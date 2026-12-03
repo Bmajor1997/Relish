@@ -14,6 +14,7 @@ import { COLLECTION, type CollectionDish } from "./collectionPhotos";
 import { parse_quantity } from "./scale";
 import { ALL_PAIRINGS } from "./shelves";
 import { dish_by_id } from "./dishById";
+import { spirit_families } from "./spirits";
 
 // Reviewed relationships.
 export const RELATED_GROUPS: readonly (readonly string[])[] = [
@@ -31,30 +32,8 @@ export const MAX_RELATED = 10;
 /** How alike two recipes must be (0 to 1) to count as a close match. */
 export const MIN_MATCH = { cocktail: 0.3, meal: 0.34 } as const;
 
-// A cocktail's base spirit family. Two cocktails with base spirits from different families (a bourbon Old Fashioned
-// and a vodka Cosmopolitan) are never a close match, however much else they share.
-const SPIRITS: Record<string, string> = {
-  bourbon: "whiskey",
-  rye: "whiskey",
-  whiskey: "whiskey",
-  whisky: "whiskey",
-  scotch: "whiskey",
-  gin: "gin",
-  genever: "gin",
-  rum: "rum",
-  rhum: "rum",
-  cachaça: "rum",
-  cachaca: "rum",
-  tequila: "agave",
-  mezcal: "agave",
-  vodka: "vodka",
-  brandy: "brandy",
-  cognac: "brandy",
-  armagnac: "brandy",
-  calvado: "brandy",
-  pisco: "brandy",
-  applejack: "brandy",
-};
+// A cocktail's base spirit family comes from spirits.ts. Two cocktails with base spirits from different families (a
+// bourbon Old Fashioned and a vodka Cosmopolitan) are never a close match, however much else they share.
 
 type Bundled = { servings: number; ingredients: { amount: string; unit: string; item: string }[] };
 
@@ -126,7 +105,8 @@ function build_index() {
     const words = new Set(r.ingredients.flatMap((i) => key_words(i.item)));
     words_of.set(dish.id, words);
     if (dish.kind === "meal" && is_sweet(r)) sweet.add(dish.id);
-    if (dish.kind === "cocktail") spirits_of.set(dish.id, new Set([...words].flatMap((w) => (SPIRITS[w] ? [SPIRITS[w]] : []))));
+    // The same base-spirit list as Explore's spirit filters (spirits.ts), so the two agree.
+    if (dish.kind === "cocktail") spirits_of.set(dish.id, spirit_families(r.ingredients.map((i) => i.item)));
   }
   for (const kind of ["meal", "cocktail"] as const) {
     const dishes = COLLECTION.filter((d) => d.kind === kind && words_of.has(d.id));
