@@ -1,51 +1,65 @@
-"""Find near-duplicate recipe candidates using normalized ingredient vocabulary.
+"""Finds duplicate recipes, and recipes alike enough for a person to compare (scripts/recipe_similarity.py).
 
-This lexical heuristic is not an embedding model; results require human review.
+    python3 scripts/review_similar_recipes.py
+
+Prints a Markdown report for the CI job summary and fails (exit 1) when two recipes in the app are the same recipe
+and nobody has decided what to do about it. Either consolidate them (hide one in data/curated-photos/manifest.json
+with "merged_into", and add its name to the other's names), or, if they are really different, record that in
+data/recipes/duplicate-review.json with a reason. "Review" pairs are listed but never fail: most are real variations.
+
+Only recipes in the app count, plus recipes waiting in data/recipes/pending/ for a photo; hidden photos don't.
+Standard library only: offline, free and deterministic.
 """
 import json
-import re
-from itertools import combinations
+import sys
 from pathlib import Path
 
+from recipe_similarity import compare, similar
+
 ROOT = Path(__file__).resolve().parent.parent
-SYNONYMS = {'garbanzo': 'chickpea', 'garbanzos': 'chickpea', 'chickpeas': 'chickpea',
-            'scallions': 'scallion', 'cilantro': 'coriander', 'courgette': 'zucchini',
-            'aubergine': 'eggplant', 'prawns': 'shrimp', 'prawn': 'shrimp'}
-STOP = {'fresh', 'dried', 'ground', 'chopped', 'diced', 'sliced', 'minced', 'crushed', 'optional',
-        'large', 'small', 'medium', 'extra', 'virgin', 'to', 'taste', 'for', 'and', 'or', 'the',
-        'plus', 'more', 'serving', 'such', 'as', 'of', 'with', 'use', 'about', 'into'}
+REVIEW = ROOT / "data/recipes/duplicate-review.json"
 
 
-def tokens(recipe):
-    words = set()
-    for item in recipe['ingredients']:
-        for word in re.findall(r'[a-z]+', item['item'].lower()):
-            if word not in STOP and len(word) > 2:
-                words.add(SYNONYMS.get(word, word))
-    return words
+def candidates(recipes, threshold=None):
+    """Every flagged pair as (ingredient score, a, b), duplicates first. `threshold` is kept for old callers."""
+    return [(scores["ingredients"], a, b) for _, scores, a, b in similar(recipes)]
 
 
-def candidates(recipes, threshold=0.8):
-    rows = [(name, data['kind'], tokens(data['recipe'])) for name, data in sorted(recipes.items())]
-    found = []
-    for (a, kind_a, words_a), (b, kind_b, words_b) in combinations(rows, 2):
-        if kind_a != kind_b or min(len(words_a), len(words_b)) < 3:
-            continue
-        score = len(words_a & words_b) / len(words_a | words_b)
-        if score >= threshold:
-            found.append((score, a, b))
-    return sorted(found, reverse=True)
+def decided(decisions, a, b):
+    return any(set(d.get("recipes", [])) == {a, b} for d in decisions)
+
+
+def unresolved(recipes, decisions, hidden):
+    """Duplicate pairs among the recipes in the app that nobody has consolidated or recorded as distinct."""
+    shown = {k: v for k, v in recipes.items() if k not in hidden}
+    return [(a, b) for verdict, _, a, b in similar(shown) if verdict == "duplicate" and not decided(decisions, a, b)]
 
 
 def main():
-    recipes = json.loads((ROOT / 'data/recipes/recipes.json').read_text(encoding='utf8'))
-    pairs = candidates(recipes)
-    print('# Similar recipe candidates (manual review)\n')
-    print('Normalized ingredient words and a small synonym list; variations can be intentional.\n')
-    for score, a, b in pairs:
-        print(f'- {score:.2f} {a} / {b}')
-    print(f'\n{len(pairs)} candidate pairs.')
+    recipes = json.loads((ROOT / "data/recipes/recipes.json").read_text(encoding="utf8"))
+    manifest = json.loads((ROOT / "data/curated-photos/manifest.json").read_text(encoding="utf8"))
+    hidden = {p["file"][:-4] for p in manifest["photos"] if p.get("hidden")}
+    decisions = json.loads(REVIEW.read_text(encoding="utf8")) if REVIEW.exists() else []
+    stale = [d for d in decisions if any(r not in recipes for r in d.get("recipes", []))]
+    shown = {k: v for k, v in recipes.items() if k not in hidden}
+    pairs = similar(shown)
+    print("# Similar recipe candidates\n")
+    print("Ingredients are compared without amounts or preparation words; names and steps are compared too.\n")
+    open_pairs = [(a, b, s) for v, s, a, b in pairs if v == "duplicate" and not decided(decisions, a, b)]
+    print(f"## Duplicates to consolidate ({len(open_pairs)})\n")
+    for a, b, s in open_pairs:
+        print(f"- **{a}** / **{b}**: {s}")
+    print(f"\n## Alike: review by hand, often real variations ({sum(1 for v, *_ in pairs if v == 'review')})\n")
+    for v, s, a, b in pairs:
+        if v == "review":
+            print(f"- {a} / {b}: ingredients {s['ingredients']}, name {s['name']}, steps {s['steps']}")
+    for d in stale:
+        print(f"\nStale decision in {REVIEW.name}: {d.get('recipes')} names a recipe that no longer exists.")
+    if open_pairs or stale:
+        print(f"\n{len(open_pairs)} duplicate(s) need consolidating or a decision in {REVIEW.relative_to(ROOT)}.")
+        return 1
+    return 0
 
 
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    sys.exit(main())

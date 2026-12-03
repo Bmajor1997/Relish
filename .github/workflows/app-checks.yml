@@ -64,11 +64,12 @@ jobs:
         run: python3 scripts/check_image_integrity.py
       - name: Test normalized recipe similarity
         run: python3 -m unittest discover -s code_checks -p 'similar_recipes_test.py'
-      - name: Generate recipe similarity review
-        run: |
-          python3 scripts/check_recipe_quality.py --similar > "$RUNNER_TEMP/recipe-similarity-review.txt"
-          python3 scripts/review_similar_recipes.py >> "$RUNNER_TEMP/recipe-similarity-review.txt"
+      # Fails on two recipes that are the same recipe until one is consolidated or recorded as distinct
+      # (data/recipes/duplicate-review.json); pairs that only look alike are listed for review.
+      - name: Check for duplicate recipes
+        run: python3 scripts/review_similar_recipes.py > "$RUNNER_TEMP/recipe-similarity-review.txt"
       - name: Publish recipe similarity review
+        if: always()
         run: cat "$RUNNER_TEMP/recipe-similarity-review.txt" >> "$GITHUB_STEP_SUMMARY"
       - name: Test ingredient and instruction review
         run: python3 -m unittest discover -s code_checks -p 'recipe_instruction_review_test.py'
