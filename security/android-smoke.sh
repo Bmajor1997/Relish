@@ -28,4 +28,12 @@ for attempt in $(seq 1 30); do
   sleep 2
 done
 echo 'Recipeak did not render its first-launch screen within 60 seconds.' >&2
+# Say why in the job log too, so a failure can be read without downloading the evidence: the app's own errors,
+# whether it is still running, and the words on screen.
+echo '--- app errors (ReactNativeJS, AndroidRuntime) ---' >&2
+adb logcat -d -s ReactNativeJS:W ReactNative:E AndroidRuntime:E 2>/dev/null | tail -n 60 >&2 || true
+echo '--- running ---' >&2
+adb shell pidof "$package" >&2 || echo 'not running' >&2
+echo '--- on screen ---' >&2
+grep -o 'text="[^"]*"' android-smoke-ui.xml 2>/dev/null | head -n 40 >&2 || echo 'no screen dump' >&2
 exit 1
