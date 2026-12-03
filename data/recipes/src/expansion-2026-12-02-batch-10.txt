@@ -1,0 +1,75 @@
+@ misir-wat-red-lentils | Misir Wat (Ethiopian-Style Red Lentils) | 4 | 15 | 35 | wheat | A warming Ethiopian-style red lentil stew with berbere, tomatoes and ginger, served with injera.
+- 1 | cup | dried red lentils, rinsed
+- 2 | tbsp | olive oil
+- 1 | | onion, finely chopped
+- 3 | | garlic cloves, minced
+- 1 | tbsp | fresh ginger, minced
+- 1 | tbsp | berbere spice blend
+- 1 | can | diced tomatoes (14.5 oz)
+- 2 1/2 | cups | water, plus more as needed
+- 1/2 | tsp | salt, plus more to taste
+- 4 | | vegan wheat-containing injera flatbreads
+- 2 | tbsp | chopped fresh parsley
+# Heat the oil in a saucepan over medium heat. Cook the onion, stirring occasionally, for 7 to 8 minutes until soft.
+# Stir in the garlic, ginger and berbere and cook for 1 minute. Add the tomatoes and cook for 5 minutes, stirring.
+# Add the rinsed lentils, water and salt. Bring to a simmer, cover partly and cook for 20 to 25 minutes, stirring occasionally, until the lentils are soft. Add water if the stew gets too thick.
+# Taste for seasoning. Serve with injera and sprinkle with parsley.
+T Berbere heat varies by blend; adjust to taste. Check spice blend and injera labels for allergens and animal ingredients.
+S Refrigerate leftovers promptly for up to 3 days; reheat until steaming, adding water if needed.
+@@ vegetarian = same
+@@ vegan = same
+
+@ gnocchi-alla-sorrentina | Gnocchi alla Sorrentina | 4 | 15 | 30 | wheat, milk | Potato gnocchi baked in a tomato and basil sauce with melted mozzarella.
+- 1 | tbsp | olive oil
+- 2 | | garlic cloves, minced
+- 1 | can | crushed tomatoes (28 oz)
+- 1/2 | tsp | salt
+- 1/4 | tsp | black pepper
+- 1/4 | cup | fresh basil leaves, torn
+- 1 | lb | vegan potato gnocchi
+- 8 | oz | vegetarian mozzarella, torn
+# Heat the oven to 400°F. Warm the oil in an oven-safe skillet over medium heat, add the garlic and cook for 30 seconds.
+# Add the tomatoes, salt and pepper. Simmer for 10 minutes, then stir in the basil.
+# Meanwhile cook the gnocchi according to the package directions and drain. Gently stir them into the tomato sauce.
+# Scatter the mozzarella on top and bake for 12 to 15 minutes until the sauce bubbles and the cheese melts. Rest for 5 minutes before serving.
+T Gnocchi ingredients vary by brand; check the package for eggs, milk and other allergens and use a vegetarian cheese if needed.
+S Refrigerate leftovers promptly for up to 3 days; reheat until steaming.
+@@ vegetarian = same
+@@ vegan | Vegan Gnocchi alla Sorrentina | 15 | 30 | wheat | Potato gnocchi baked in a tomato and basil sauce with vegan mozzarella.
+- 1 | tbsp | olive oil
+- 2 | | garlic cloves, minced
+- 1 | can | crushed tomatoes (28 oz)
+- 1/2 | tsp | salt
+- 1/4 | tsp | black pepper
+- 1/4 | cup | fresh basil leaves, torn
+- 1 | lb | vegan potato gnocchi
+- 8 | oz | vegan cheese
+# Heat the oven to 400°F. Warm the oil in an oven-safe skillet over medium heat, add the garlic and cook for 30 seconds.
+# Add the tomatoes, salt and pepper. Simmer for 10 minutes, then stir in the basil.
+# Meanwhile cook the vegan gnocchi according to the package directions and drain. Gently stir them into the tomato sauce.
+# Scatter the vegan cheese on top and bake for 12 to 15 minutes until the sauce bubbles and the topping is hot. Rest for 5 minutes before serving.
+T Check the vegan gnocchi and cheese labels for allergens; melting varies by brand.
+S Refrigerate leftovers promptly for up to 3 days; reheat until steaming.
+
+@ east-india-cocktail | East India Cocktail | 1 | 5 | 0 | - | A cognac cocktail with pineapple, orange liqueur and aromatic bitters.
+- 2 | oz | cognac
+- 3/4 | oz | pineapple juice
+- 1/2 | oz | orange liqueur
+- 1 | dash | aromatic bitters
+- | | ice
+- 1 | | orange twist
+# Shake the cognac, pineapple juice, orange liqueur and bitters with ice until well chilled.
+# Fine-strain into a chilled coupe and garnish with the orange twist.
+G coupe | orange twist | y | Shake 2 oz chilled unsweetened black tea, pineapple juice and 1/2 oz non-alcoholic orange syrup with ice; strain and garnish. Use alcohol-free bitters if desired.
+T Check bitters and syrup labels when choosing an alcohol-free version.
+
+@ gin-espresso-tonic | Gin Espresso Tonic | 1 | 5 | 0 | - | A tall, refreshing drink of gin, tonic and freshly brewed espresso over ice.
+- 1 | oz | gin
+- 3 | oz | chilled tonic water
+- 1 | oz | freshly brewed espresso, cooled briefly
+- | | ice
+- 1 | | orange wheel
+# Fill a tall glass with ice and add the gin and tonic water.
+# Slowly pour the espresso over the ice and garnish with the orange wheel. Stir before drinking if desired.
+G highball | orange wheel | y | Leave out the gin and use 1 oz extra tonic water; pour the cooled espresso over the ice as above.
+T Let the espresso cool briefly before pouring it over the ice. Use decaffeinated espresso if preferred.
