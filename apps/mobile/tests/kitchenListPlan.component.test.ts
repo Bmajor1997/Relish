@@ -274,31 +274,23 @@ it("explains an empty week with a first step, and offers Try again when the plan
   expect(shown()).toContain("Curry");
 });
 
-it("lets a tap on a picker result through while the keyboard is up, on Plan and on the List", async () => {
-  // The picker opens inside these views. A scroll view around it that closes the keyboard on any tap took the first
-  // tap on a search result, so choosing a recipe took two taps (emulator, 2026-12-01).
-  // eslint-disable-next-line @typescript-eslint/naming-convention -- react-test-renderer's own method name
-  type Node = { type: unknown; props: Record<string, unknown>; parent: Node | null; findAll: (f: (n: Node) => boolean) => Node[] };
-  const persists_around_picker = () => {
-    const root = tree.root as unknown as Node;
-    const picker = root.findAll((n) => n.type === "Picker")[0];
-    expect(picker).toBeDefined();
-    const scrolls: Node[] = [];
-    for (let n = picker.parent; n; n = n.parent) if (n.type === "ScrollView" && !n.props.horizontal) scrolls.push(n);
-    expect(scrolls.length).toBeGreaterThan(0);
-    for (const s of scrolls) expect(["handled", "always"]).toContain(s.props.keyboardShouldPersistTaps);
-  };
-  mocks.plan = { list: async () => [] };
+it("choosing one picker result plans it and closes the picker in one step", async () => {
+  // The picker is its own pop-up (RecipePicker, a Modal): whether a tap reaches a result while the keyboard is up is
+  // set on the list inside it, and tested in recipePicker.component.test.ts. Here: one choice does the whole job.
+  const candidate = { kind: "meal", recipe: { title: "Chana Masala", ingredients: [] }, bundled_id: "chana-masala" };
+  const add = vi.fn(async () => []);
+  mocks.plan = { list: async () => [], add };
   await act(async () => {
     tree = create(createElement(PlanView));
   });
   await press("Add a dinner for today");
-  persists_around_picker();
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- react-test-renderer's own method name
+  type Node = { type: unknown; props: Record<string, unknown>; findAll: (f: (n: Node) => boolean) => Node[] };
+  const picker = () => (tree.root as unknown as Node).findAll((n) => n.type === "Picker");
+  expect(picker()).toHaveLength(1);
+  await act(async () => (picker()[0].props.on_pick as (c: unknown) => void)(candidate));
+  expect(add).toHaveBeenCalledTimes(1);
+  expect(add).toHaveBeenCalledWith(expect.objectContaining({ meal: "dinner" }), candidate);
+  expect(picker()).toHaveLength(0);
   tree.unmount();
-
-  await act(async () => {
-    tree = create(createElement(ShoppingView));
-  });
-  await press("Add a recipe's ingredients");
-  persists_around_picker();
 });

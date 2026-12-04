@@ -1,0 +1,63 @@
+@ panzanella-tomato-bread-salad | Panzanella (Tomato and Bread Salad) | 4 | 20 | 10 | wheat | A Tuscan-style salad of tomatoes, toasted bread, cucumber, red onion and basil.
+- 8 | oz | day-old crusty wheat bread, cut into 1-inch cubes
+- 3 | tbsp | olive oil, divided
+- 1 1/2 | lb | ripe tomatoes, cut into chunks
+- 1 | | cucumber, diced
+- 1/2 | | red onion, thinly sliced
+- 2 | tbsp | red wine vinegar
+- 1/2 | tsp | salt, plus more to taste
+- 1/4 | tsp | black pepper
+- 1/2 | cup | fresh basil leaves, torn
+# Heat the oven to 375°F. Toss the bread with 1 tablespoon olive oil and spread on a baking sheet. Toast for 8 to 10 minutes until lightly crisp, then cool.
+# Combine the tomatoes, cucumber and red onion in a large bowl. Whisk the remaining 2 tablespoons oil with the vinegar, salt and pepper.
+# Add the bread and dressing to the vegetables and toss. Let stand for 15 minutes so the bread absorbs the juices.
+# Fold in the basil, taste for seasoning and serve.
+T Day-old bread absorbs dressing well without falling apart. Check the bread label for allergens and animal ingredients.
+S Refrigerate leftovers promptly for up to 2 days; the bread will soften.
+@@ vegetarian = same
+@@ vegan = same
+
+@ akara-black-eyed-pea-fritters | Akara-Inspired Black-Eyed Pea Fritters | 4 | 20 | 20 | - | Golden black-eyed pea fritters served with a fresh tomato and onion relish.
+- 2 | cans | black-eyed peas (15 oz each), drained and rinsed well
+- 1/2 | | onion, finely chopped
+- 1 | | red bell pepper, finely chopped
+- 2 | tbsp | water, if needed
+- 1/2 | tsp | salt
+- 1/4 | tsp | black pepper
+- 3 | tbsp | neutral oil, plus more as needed
+- 2 | | tomatoes, finely diced
+- 1/4 | | red onion, finely diced
+- 1 | tbsp | fresh lime juice
+# Drain the black-eyed peas thoroughly and pat dry. Pulse them with the chopped onion, bell pepper, salt and black pepper into a thick, coarse paste, adding water only if needed to blend.
+# Mix the tomatoes, red onion and lime juice in a small bowl and set aside.
+# Heat 1 tablespoon oil in a large skillet over medium heat. Spoon in four small mounds of the pea mixture and flatten slightly. Cook for 3 to 4 minutes per side until golden, firm and hot throughout.
+# Repeat with the remaining mixture, adding oil as needed. Serve the fritters hot with the tomato relish.
+T This convenient version uses canned peas and pan-frying; traditional akara commonly starts with soaked, peeled dried beans. If the mixture is too wet, drain it well before cooking.
+S Refrigerate leftovers promptly for up to 3 days; reheat until steaming.
+@@ vegetarian = same
+@@ vegan = same
+
+@ camerons-kick-cocktail | Cameron's Kick | 1 | 5 | 0 | tree nuts | A citrusy Scotch and Irish whiskey sour softened with almond orgeat.
+- 1 | oz | Scotch whisky
+- 1 | oz | Irish whiskey
+- 3/4 | oz | fresh lemon juice
+- 1/2 | oz | almond orgeat syrup
+- | | ice
+- 1 | | lemon twist
+# Shake the Scotch, Irish whiskey, lemon juice and almond orgeat with ice until chilled.
+# Fine-strain into a chilled coupe and garnish with the lemon twist.
+G coupe | lemon twist | y | Shake 2 oz chilled unsweetened black tea, lemon juice and almond orgeat with ice; strain and garnish.
+T Orgeat typically contains almonds; check the label for allergens.
+
+@ port-light-cocktail | Port Light | 1 | 5 | 0 | - | A bourbon, passionfruit and lemon cocktail with a dash of grenadine, served over crushed ice.
+- 1 1/2 | oz | bourbon whiskey
+- 1 | oz | fresh lemon juice
+- 1/2 | oz | passionfruit syrup
+- 1/4 | oz | grenadine
+- 1 | tsp | fresh passionfruit pulp
+- | | crushed ice
+- 1 | | lemon wheel
+# Shake the bourbon, lemon juice and passionfruit syrup with ice until chilled.
+# Strain into a rocks glass filled with crushed ice, add the passionfruit pulp and drizzle in the grenadine. Garnish with the lemon wheel.
+G rocks glass | lemon wheel | y | Shake 1 1/2 oz chilled unsweetened black tea with lemon, passionfruit syrup and grenadine; serve over crushed ice.
+T Sweetness varies by syrup; adjust the passionfruit syrup to taste and check the label for allergens.

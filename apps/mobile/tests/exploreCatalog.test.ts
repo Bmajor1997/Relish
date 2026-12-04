@@ -12,6 +12,7 @@ import {
   type ExploreFilters,
 } from "../src/recipes/exploreCatalog";
 import { SHELVES } from "../src/recipes/shelves";
+import { search_words } from "../src/recipes/textSearch";
 import type { Recipe } from "../src/recipes/types";
 // eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset interface
 vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
@@ -43,12 +44,14 @@ const fixture = (id: string, name: string, ingredients: string, minutes: number 
   spirits: [],
   names: [name, ...aliases].map(search_text),
   ingredients: search_text(ingredients),
+  name_words: [name, ...aliases].map(search_words),
+  ingredient_words: search_words(ingredients),
 });
 
 it("preserves catalog records and filters by kind", () => {
-  expect(regular).toHaveLength(702);
-  expect(filter({ kind: "meal" })).toHaveLength(346);
-  expect(filter({ kind: "cocktail" })).toHaveLength(356);
+  expect(regular).toHaveLength(800);
+  expect(filter({ kind: "meal" })).toHaveLength(394);
+  expect(filter({ kind: "cocktail" })).toHaveLength(406);
 });
 
 it("uses total elapsed time, includes 30 minutes, and sorts unknown times last", () => {

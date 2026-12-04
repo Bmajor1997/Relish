@@ -1,0 +1,187 @@
+@ tuscan-ribollita | Tuscan Ribollita | 4 | 20 | 40 | wheat | A hearty Tuscan-style soup of cannellini beans, kale and vegetables with toasted rustic bread.
+- 2 | tbsp | olive oil
+- 1 | | onion, diced
+- 2 | | carrots, diced
+- 2 | | celery stalks, diced
+- 3 | | garlic cloves, minced
+- 1 | can | diced tomatoes (14.5 oz)
+- 2 | cans | cannellini beans (15 oz each), drained and rinsed
+- 4 | cups | vegetable broth
+- 4 | cups | chopped kale, stems removed
+- 1 | tsp | dried thyme
+- 1/2 | tsp | salt, plus more to taste
+- 4 | | slices rustic wheat bread
+# Heat the oil in a pot over medium heat. Cook the onion, carrots and celery for 8 minutes until softened. Add the garlic and thyme and stir for 30 seconds.
+# Add the tomatoes, beans, broth and salt. Simmer for 15 minutes, then mash some beans against the side of the pot to thicken it.
+# Add the kale and simmer for 10 to 15 minutes until tender. Taste and adjust seasoning.
+# Toast the bread and place a slice on each serving of soup.
+T Check the broth and bread labels for allergens and animal ingredients.
+S Refrigerate soup promptly for up to 3 days and reheat until steaming; toast the bread just before serving.
+@@ vegetarian = same
+@@ vegan = same
+
+@ scotch-broth-lamb-barley | Scotch Broth with Lamb and Barley | 4 | 20 | 80 | - | A comforting Scottish-style lamb soup with barley, carrots, leek and parsley.
+- 1 | lb | boneless lamb shoulder, diced
+- 1 | tbsp | neutral oil
+- 1 | | onion, diced
+- 2 | | carrots, diced
+- 1 | | leek, cleaned and sliced
+- 3/4 | cup | pearl barley, rinsed
+- 6 | cups | low-sodium lamb or beef broth
+- 1/2 | tsp | salt, plus more to taste
+- 2 | tbsp | chopped fresh parsley
+# Heat the oil in a large pot over medium heat. Brown the lamb in batches for 5 to 6 minutes. Transfer to a plate; wash hands and surfaces after handling raw lamb.
+# Add the onion, carrots and leek to the pot and cook for 5 minutes. Return the lamb and add the barley, broth and salt.
+# Bring to a boil, reduce to a simmer, cover and cook for 60 to 70 minutes until the lamb and barley are tender. Add water if the soup becomes too thick.
+# Taste and adjust salt, then serve with parsley.
+T Barley contains gluten. Check the broth label for allergens.
+S Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.
+@@ vegetarian | Vegetable and Barley Broth | 20 | 60 | - | A vegetable and pearl barley soup with carrots, leek and parsley.
+- 1 | tbsp | neutral oil
+- 1 | | onion, diced
+- 2 | | carrots, diced
+- 1 | | leek, cleaned and sliced
+- 3/4 | cup | pearl barley, rinsed
+- 6 | cups | vegetable broth
+- 1 | can | cannellini beans (15 oz), drained and rinsed
+- 1/2 | tsp | salt, plus more to taste
+- 2 | tbsp | chopped fresh parsley
+# Heat the oil in a large pot over medium heat. Cook the onion, carrots and leek for 5 minutes.
+# Add the barley, broth and salt. Bring to a boil, reduce to a simmer, cover and cook for 40 to 50 minutes until the barley is tender.
+# Add the beans and simmer for 5 minutes until hot. Taste and adjust salt, then serve with parsley.
+T Barley contains gluten. Check the broth label for allergens.
+S Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.
+@@ vegan = vegetarian
+
+@ greek-pastitsio | Greek Pastitsio | 6 | 30 | 60 | wheat, milk, eggs | Baked pasta layered with tomato-spiced beef and a creamy béchamel topping.
+- 12 | oz | dry tubular wheat pasta
+- 1 | tbsp | olive oil
+- 1 | | onion, diced
+- 1 | lb | lean ground beef
+- 2 | cups | crushed tomatoes
+- 1/2 | tsp | ground cinnamon
+- 3/4 | tsp | salt, divided
+- 3 | tbsp | butter
+- 3 | tbsp | wheat flour
+- 2 | cups | milk
+- 1 | | egg
+- 1/4 | cup | grated cheese
+# Heat the oven to 375°F. Cook the pasta according to package directions until just tender; drain.
+# Heat the oil in a skillet over medium heat. Cook the onion for 5 minutes, then add the beef and cook, breaking it up, until it reaches 160°F. Drain excess fat. Stir in the tomatoes, cinnamon and 1/2 tsp salt and simmer for 10 minutes.
+# In a saucepan melt the butter, whisk in the flour and cook for 1 minute. Gradually whisk in the milk and cook, stirring, until thickened. Remove from heat. Whisk the egg in a small bowl, slowly whisk in a little hot sauce, then stir the mixture back into the saucepan with the remaining salt.
+# Spread half the pasta in a baking dish, cover with the beef sauce and top with the remaining pasta. Pour the béchamel over and sprinkle with the cheese.
+# Bake for 30 to 35 minutes until golden and the center reaches 160°F. Rest for 10 minutes before slicing.
+T Use a thermometer in the center to confirm the egg-containing sauce has reached 160°F.
+S Refrigerate leftovers promptly for up to 3 days; reheat until steaming hot.
+@@ vegetarian | Vegetarian Pastitsio | 30 | 60 | wheat, milk, eggs | Baked pasta layered with lentil tomato sauce and creamy béchamel.
+- 12 | oz | dry tubular wheat pasta
+- 1 | tbsp | olive oil
+- 1 | | onion, diced
+- 2 | cans | lentils (15 oz each), drained and rinsed
+- 2 | cups | crushed tomatoes
+- 1/2 | tsp | ground cinnamon
+- 3/4 | tsp | salt, divided
+- 3 | tbsp | butter
+- 3 | tbsp | wheat flour
+- 2 | cups | milk
+- 1 | | egg
+- 1/4 | cup | grated vegetarian cheese
+# Heat the oven to 375°F. Cook the pasta according to package directions until just tender; drain.
+# Heat the oil in a skillet over medium heat. Cook the onion for 5 minutes, then add the lentils, tomatoes, cinnamon and 1/2 tsp salt. Simmer for 10 minutes.
+# Melt the butter in a saucepan, whisk in the flour and cook for 1 minute. Gradually whisk in the milk and cook, stirring, until thickened. Remove from heat. Whisk the egg in a small bowl, slowly whisk in a little hot sauce, then stir back into the saucepan with the remaining salt.
+# Spread half the pasta in a baking dish, cover with lentil sauce and top with the remaining pasta. Pour the béchamel over and sprinkle with cheese.
+# Bake for 30 to 35 minutes until golden and the center reaches 160°F. Rest for 10 minutes before slicing.
+T Use a thermometer in the center to confirm the egg-containing sauce has reached 160°F.
+S Refrigerate leftovers promptly for up to 3 days; reheat until steaming hot.
+@@ vegan | Vegan Pastitsio | 30 | 60 | wheat, soy | Baked pasta with lentil tomato sauce and a dairy-free béchamel.
+- 12 | oz | dry tubular wheat pasta
+- 1 | tbsp | olive oil
+- 1 | | onion, diced
+- 2 | cans | lentils (15 oz each), drained and rinsed
+- 2 | cups | crushed tomatoes
+- 1/2 | tsp | ground cinnamon
+- 3/4 | tsp | salt, divided
+- 3 | tbsp | olive oil, for the sauce
+- 3 | tbsp | wheat flour
+- 2 | cups | unsweetened soy milk
+# Heat the oven to 375°F. Cook the pasta according to package directions until just tender; drain.
+# Heat 1 tbsp oil in a skillet over medium heat. Cook the onion for 5 minutes, then add the lentils, tomatoes, cinnamon and 1/2 tsp salt. Simmer for 10 minutes.
+# Heat 3 tbsp oil in a saucepan, whisk in the flour and cook for 1 minute. Gradually whisk in the soy milk and cook, stirring, until thickened. Season with the remaining salt.
+# Spread half the pasta in a baking dish, cover with lentil sauce and top with the remaining pasta. Pour the white sauce over.
+# Bake for 30 to 35 minutes until the center is hot and the top is lightly golden. Rest for 10 minutes before slicing.
+T Use plain unsweetened soy milk for a savory sauce.
+S Refrigerate leftovers promptly for up to 3 days; reheat until steaming hot.
+
+@ piri-piri-chicken-potatoes | Piri Piri Chicken and Potatoes | 4 | 20 | 40 | - | Roasted chicken thighs and potatoes with a lively chili, garlic and lemon marinade.
+- 4 | | bone-in chicken thighs (about 1 1/2 lb total)
+- 1 1/2 | lb | small potatoes, halved
+- 2 | tbsp | olive oil
+- 2 | tbsp | fresh lemon juice
+- 3 | | garlic cloves, minced
+- 1 | tsp | smoked paprika
+- 1/4 | tsp | red pepper flakes, or to taste
+- 3/4 | tsp | salt
+- 4 | cups | mixed salad greens
+- 4 | | lemon wedges
+# Heat the oven to 425°F. Mix the oil, lemon juice, garlic, paprika, pepper flakes and salt.
+# Toss the potatoes with half the mixture on a lined baking sheet. Rub the remaining mixture over the chicken and place it on a separate lined baking sheet. Wash hands and surfaces after handling raw chicken.
+# Roast for 35 to 40 minutes, turning the potatoes once, until the potatoes are tender and the chicken reaches 165°F at its thickest point near the bone.
+# Divide among four plates and serve with salad greens and lemon wedges.
+T Use a thermometer without touching the bone to check the chicken. Adjust chili flakes to your heat preference.
+S Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.
+@@ vegetarian | Piri Piri Chickpeas and Potatoes | 20 | 40 | - | Roasted chickpeas and potatoes with chili, garlic and lemon, served with salad greens.
+- 2 | cans | chickpeas (15 oz each), drained and rinsed
+- 1 1/2 | lb | small potatoes, halved
+- 2 | tbsp | olive oil
+- 2 | tbsp | fresh lemon juice
+- 3 | | garlic cloves, minced
+- 1 | tsp | smoked paprika
+- 1/4 | tsp | red pepper flakes, or to taste
+- 3/4 | tsp | salt
+- 4 | cups | mixed salad greens
+- 4 | | lemon wedges
+# Heat the oven to 425°F. Mix the oil, lemon juice, garlic, paprika, pepper flakes and salt.
+# Toss the potatoes with half the mixture on a lined baking sheet. Roast for 20 minutes.
+# Toss the chickpeas with the remaining mixture, add to the baking sheet and roast for 15 to 20 minutes until the potatoes are tender and the chickpeas are hot.
+# Divide among four plates and serve with salad greens and lemon wedges.
+T Adjust chili flakes to your heat preference.
+S Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.
+@@ vegan = vegetarian
+
+@ kalimotxo | Kalimotxo | 1 | 3 | 0 | - | A Basque-style combination of red wine and cola over ice with lemon.
+- 3 | oz | vegan red wine
+- 3 | oz | chilled cola
+- | | ice
+- 1 | | lemon wedge
+# Fill a highball glass with ice. Pour in the red wine and cola and stir gently.
+# Garnish with the lemon wedge.
+G highball glass | lemon wedge | y | Mix non-alcoholic red wine and cola over ice and garnish with lemon.
+T Choose a wine labeled vegan if serving vegans.
+@@ vegetarian = same
+@@ vegan = same
+
+@ palmetto-cocktail | Palmetto | 1 | 3 | 0 | - | A spirit-forward mix of aged rum, sweet vermouth and orange bitters.
+- 1 1/2 | oz | aged rum
+- 1 1/2 | oz | vegan sweet vermouth (such as Dolin Rouge)
+- 2 | dashes | orange bitters
+- | | ice
+- 1 | | orange twist
+# Stir the rum, sweet vermouth and bitters with ice until well chilled.
+# Strain into a chilled coupe and garnish with the orange twist.
+G coupe | orange twist | y | Stir non-alcoholic dark rum alternative, non-alcoholic red vermouth alternative and alcohol-free orange bitters with ice; strain and garnish.
+T Keep opened vermouth refrigerated to preserve its flavor.
+@@ vegetarian = same
+@@ vegan = same
+
+@ bicyclette | Bicyclette | 1 | 3 | 0 | - | A light Italian-style aperitif of white wine, Campari and soda water.
+- 2 | oz | vegan dry white wine
+- 1 | oz | Campari
+- 2 | oz | chilled soda water
+- | | ice
+- 1 | | orange wheel
+# Fill a wine glass with ice. Add the white wine and Campari.
+# Top with soda water, stir gently and garnish with the orange wheel.
+G wine glass | orange wheel | y | Mix non-alcoholic white wine, a non-alcoholic bitter aperitif and soda over ice; garnish with orange.
+T Choose a wine labeled vegan if serving vegans.
+@@ vegetarian = same
+@@ vegan = same

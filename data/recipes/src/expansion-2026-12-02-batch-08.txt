@@ -1,0 +1,28 @@
+@ garlic-plantain-mofongo | Garlic Plantain Mofongo | 4 | 15 | 30 | - | Puerto Rican-inspired mashed green plantains with garlic and olive oil, served with warm vegetable broth.
+- 3 | | green plantains
+- 4 | tbsp | olive oil, divided
+- 4 | | garlic cloves, minced
+- 1/2 | tsp | salt, plus more to taste
+- 2 | tbsp | chopped fresh parsley
+- 2 | cups | vegetable broth
+# Heat the oven to 425°F. Peel the green plantains and cut into 1-inch chunks. Toss with 3 tablespoons olive oil and spread in a single layer on a baking sheet.
+# Roast for 25 to 30 minutes, turning halfway, until tender and lightly golden.
+# Warm the remaining olive oil in a small pan over medium-low heat. Add the garlic and cook for about 1 minute, stirring, until fragrant but not browned.
+# Warm the vegetable broth until steaming. Mash the plantains with the garlic oil and salt, adding a few tablespoons of broth as needed to make a coarse, moist mash. Taste and adjust the seasoning.
+# Shape into four mounds, sprinkle with parsley and serve with the remaining warm broth on the side.
+T Use firm green plantains, not sweet yellow plantains. Roasting is a lighter adaptation of the traditional fried preparation. Check the broth label for allergens.
+S Refrigerate leftovers promptly for up to 3 days; reheat until steaming, adding a little water or broth if dry.
+@@ vegetarian = same
+@@ vegan = same
+
+@ widows-kiss-cocktail | Widow's Kiss | 1 | 5 | 0 | - | An aromatic apple brandy cocktail with herbal liqueurs and aromatic bitters.
+- 1 1/2 | oz | apple brandy
+- 3/4 | oz | Bénédictine (herbal liqueur made with honey)
+- 3/4 | oz | yellow Chartreuse
+- 2 | dashes | aromatic bitters
+- | | ice
+- 1 | | brandied cherry, for garnish
+# Stir the apple brandy, Bénédictine, yellow Chartreuse and bitters with ice until well chilled.
+# Strain into a chilled coupe and garnish with the brandied cherry.
+G coupe | brandied cherry | y | Stir 2 oz chilled apple juice, 1 oz cooled unsweetened herbal tea and a dash of alcohol-free aromatic bitters with ice; strain into a coupe and garnish with a cherry.
+T Bénédictine contains honey. Check bitters and garnish labels if alcohol-free or specific dietary requirements matter.

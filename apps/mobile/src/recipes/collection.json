@@ -17277,7 +17277,7 @@
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "tips": [],
     "make_ahead": "",
-    "variations": []
+    "variations": ["Add a carrot cut into matchsticks with the cucumber, and top with 2 tbsp chopped roasted peanuts."]
   },
   "cajun-shrimp-and-corn-rice-skillet": {
     "title": "Cajun Shrimp and Corn Rice Skillet",
@@ -21333,6 +21333,2995 @@
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "tips": ["Walnuts are part of the filling and the recipe is not nut-free. Butter lettuce is a vegetable, not a dairy ingredient."],
     "make_ahead": "Refrigerate filling promptly for up to 3 days and keep lettuce and toppings separate. Reheat filling to 165 F (74 C) before assembling.",
+    "variations": []
+  },
+  "georgian-lobio-walnut-beans": {
+    "title": "Georgian Lobio with Walnuts",
+    "description": "A comforting Georgian-inspired kidney bean stew with coriander, walnuts and fresh herbs, finished with pomegranate.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 30,
+    "ingredients": [
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, finely chopped" },
+      { "amount": "3", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "tsp", "item": "ground coriander" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground fenugreek" },
+      { "amount": "2", "unit": "cans", "item": "kidney beans (15 oz each), drained and rinsed" },
+      { "amount": "1", "unit": "cup", "item": "water, plus more as needed" },
+      { "amount": "1/2", "unit": "cup", "item": "walnuts, finely chopped" },
+      { "amount": "2", "unit": "tbsp", "item": "red wine vinegar" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh cilantro" },
+      { "amount": "1/4", "unit": "cup", "item": "pomegranate seeds" }
+    ],
+    "steps": [
+      "Heat the oil in a saucepan over medium heat. Cook the onion for 7 to 8 minutes, stirring, until softened.",
+      "Add the garlic, coriander and fenugreek and stir for 1 minute.",
+      "Add the drained beans and water. Bring to a simmer and cook uncovered for 15 minutes, stirring occasionally.",
+      "Mash about one-third of the beans against the side of the pan to thicken the stew. Stir in the walnuts and cook for 5 more minutes, adding water if it becomes too thick.",
+      "Stir in the vinegar and salt. Taste and adjust the seasoning. Serve topped with cilantro and pomegranate seeds."
+    ],
+    "allergens": ["tree nuts"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Canned beans make this a practical weeknight version; mashing some gives the stew its creamy texture."],
+    "make_ahead": "Refrigerate leftovers promptly in a covered container for up to 3 days; reheat until steaming hot.",
+    "variations": []
+  },
+  "tamarind-ginger-whiskey-highball": {
+    "title": "Tamarind Ginger Whiskey Highball",
+    "description": "A bright, tart whiskey highball with tamarind, fresh ginger, lime and sparkling water.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "bourbon whiskey" },
+      { "amount": "1/2", "unit": "oz", "item": "seedless tamarind concentrate" },
+      { "amount": "1/2", "unit": "oz", "item": "fresh lime juice" },
+      { "amount": "1/2", "unit": "oz", "item": "simple syrup" },
+      { "amount": "2", "unit": "", "item": "thin slices fresh ginger, plus one for garnish" },
+      { "amount": "3", "unit": "oz", "item": "chilled soda water" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lime wheel, for garnish" }
+    ],
+    "steps": [
+      "Muddle the ginger slices gently with the simple syrup in a cocktail shaker.",
+      "Add the whiskey, tamarind concentrate, lime juice and ice. Shake until chilled.",
+      "Fine-strain into an ice-filled highball glass and top with soda water. Stir gently.",
+      "Garnish with the ginger slice and lime wheel."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball glass",
+      "garnish": "ginger slice and lime wheel",
+      "alcoholic": true,
+      "non_alcoholic_version": "Replace the whiskey with 2 oz chilled unsweetened black tea and prepare the same way."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Tamarind concentrates vary in strength and sweetness; taste and adjust the syrup or lime to balance the drink."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "chermoula-cauliflower-chickpea-quinoa": {
+    "title": "Chermoula Cauliflower and Chickpea Quinoa Bowls",
+    "description": "Roasted cauliflower and chickpeas over quinoa with a fresh lemon, garlic and herb chermoula.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 30,
+    "ingredients": [
+      { "amount": "1", "unit": "", "item": "large cauliflower, cut into florets" },
+      { "amount": "1", "unit": "can", "item": "chickpeas (15 oz), drained and rinsed" },
+      { "amount": "3", "unit": "tbsp", "item": "olive oil, divided" },
+      { "amount": "1", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "1/2", "unit": "tsp", "item": "paprika" },
+      { "amount": "3/4", "unit": "tsp", "item": "salt, divided" },
+      { "amount": "1", "unit": "cup", "item": "dry quinoa, rinsed" },
+      { "amount": "2", "unit": "cups", "item": "water" },
+      { "amount": "1/2", "unit": "cup", "item": "chopped fresh parsley" },
+      { "amount": "1/2", "unit": "cup", "item": "chopped fresh cilantro" },
+      { "amount": "1", "unit": "", "item": "garlic clove, minced" },
+      { "amount": "2", "unit": "tbsp", "item": "fresh lemon juice" },
+      { "amount": "1/4", "unit": "tsp", "item": "ground coriander" },
+      { "amount": "4", "unit": "", "item": "lemon wedges, to serve" }
+    ],
+    "steps": [
+      "Heat the oven to 425°F. Toss the cauliflower and chickpeas with 1 tbsp oil, the cumin, paprika and 1/2 tsp salt. Spread on a large baking sheet.",
+      "Roast for 25 to 30 minutes, turning once, until the cauliflower is tender and browned.",
+      "Meanwhile, bring the quinoa and water to a boil. Cover, reduce the heat and simmer for 15 minutes until the water is absorbed. Let stand covered for 5 minutes, then fluff.",
+      "Mix the parsley, cilantro, garlic, lemon juice, coriander, remaining 2 tbsp oil and 1/4 tsp salt. Add a spoonful of water if needed for a spoonable sauce.",
+      "Divide the quinoa among four bowls. Top with cauliflower and chickpeas, spoon over the chermoula and serve with lemon wedges."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Drying the chickpeas before roasting helps them brown."],
+    "make_ahead": "Refrigerate the cooked components and sauce separately for up to 3 days. Reheat the quinoa and vegetables until steaming, then add the sauce.",
+    "variations": []
+  },
+  "mushroom-barley-stuffed-cabbage": {
+    "title": "Mushroom and Barley Stuffed Cabbage",
+    "description": "Tender cabbage leaves wrapped around mushrooms, barley and onion, baked in a simple tomato sauce.",
+    "servings": 4,
+    "prep_minutes": 25,
+    "cook_minutes": 50,
+    "ingredients": [
+      { "amount": "8", "unit": "", "item": "large green cabbage leaves" },
+      { "amount": "3/4", "unit": "cup", "item": "quick-cooking barley" },
+      { "amount": "1 1/2", "unit": "cups", "item": "water" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, finely chopped" },
+      { "amount": "8", "unit": "oz", "item": "mushrooms, finely chopped" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "tsp", "item": "dried thyme" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt" },
+      { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+      { "amount": "2", "unit": "cups", "item": "crushed tomatoes" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh parsley" }
+    ],
+    "steps": [
+      "Heat the oven to 375°F. Bring a large pot of water to a boil. Add the cabbage leaves and cook for 3 to 4 minutes until pliable; drain and cool. Trim the thickest part of each center rib without cutting through the leaf.",
+      "Simmer the barley in the water according to package directions, about 10 to 12 minutes, until tender; drain any excess water.",
+      "Heat the oil in a skillet over medium heat. Cook the onion and mushrooms for 8 to 10 minutes until the mushrooms release their liquid and begin to brown. Stir in the garlic and thyme for 1 minute. Mix in the barley, salt and pepper.",
+      "Spread 1 cup crushed tomatoes in a baking dish. Place a spoonful of filling near the stem end of each cabbage leaf, fold in the sides and roll up. Arrange seam-side down in the dish.",
+      "Spoon the remaining tomatoes over the rolls. Cover and bake for 25 minutes until the cabbage is tender and the filling is hot. Sprinkle with parsley."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Use quick-cooking barley for the stated timing; regular pearl barley needs longer cooking."],
+    "make_ahead": "Refrigerate leftovers in a covered container for up to 3 days and reheat until steaming hot.",
+    "variations": []
+  },
+  "roasted-carrot-halloumi-lentil-salad": {
+    "title": "Roasted Carrot Halloumi and Lentil Salad",
+    "description": "Roasted carrots, green lentils and golden halloumi with a lemon and parsley dressing.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 30,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "lb", "item": "carrots, cut into batons" },
+      { "amount": "3", "unit": "tbsp", "item": "olive oil, divided" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "1/4", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "2", "unit": "cans", "item": "green or brown lentils (15 oz each), drained and rinsed" },
+      { "amount": "8", "unit": "oz", "item": "vegetarian halloumi cheese, sliced" },
+      { "amount": "2", "unit": "tbsp", "item": "fresh lemon juice" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh parsley" },
+      { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+      { "amount": "4", "unit": "", "item": "lemon wedges, to serve" }
+    ],
+    "steps": [
+      "Heat the oven to 425°F. Toss the carrots with 1 tbsp oil, cumin and salt on a baking sheet. Roast for 25 to 30 minutes, turning once, until tender and browned.",
+      "Whisk the lemon juice, remaining 2 tbsp oil and pepper in a large bowl. Add the drained lentils, parsley and warm carrots, and toss.",
+      "Heat a nonstick skillet over medium heat. Cook the halloumi slices for 2 to 3 minutes per side until golden.",
+      "Divide the lentil and carrot salad among four plates, top with halloumi and serve with lemon wedges. Taste before adding more salt because halloumi is salty."
+    ],
+    "allergens": ["milk"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Choose a halloumi made with vegetarian rennet if serving vegetarians."],
+    "make_ahead": "Refrigerate the lentils and carrots for up to 3 days; cook the halloumi just before serving.",
+    "variations": []
+  },
+  "salmon-farro-citrus-salad": {
+    "title": "Salmon Farro and Citrus Salad",
+    "description": "Flaky baked salmon over farro with orange, cucumber and fresh dill.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 30,
+    "ingredients": [
+      { "amount": "1", "unit": "cup", "item": "dry quick-cooking farro, rinsed" },
+      { "amount": "3", "unit": "cups", "item": "water" },
+      { "amount": "4", "unit": "", "item": "salmon fillets (about 5 oz each)" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil, divided" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, divided" },
+      { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+      { "amount": "2", "unit": "", "item": "oranges, peeled and segmented" },
+      { "amount": "1", "unit": "", "item": "cucumber, diced" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh dill" },
+      { "amount": "2", "unit": "tbsp", "item": "fresh lemon juice" },
+      { "amount": "4", "unit": "", "item": "lemon wedges, to serve" }
+    ],
+    "steps": [
+      "Heat the oven to 400°F. Simmer the farro in the water according to package directions, about 10 to 15 minutes, until tender. Drain.",
+      "Place the salmon on a lined baking sheet. Rub with 1 tbsp oil and season with 1/4 tsp salt and the pepper. Bake for 12 to 15 minutes, until the fish reaches 145°F in its thickest part.",
+      "Toss the warm farro with the orange segments, cucumber, dill, lemon juice, remaining 1 tbsp oil and 1/4 tsp salt.",
+      "Divide the farro salad among four bowls, top each with a salmon fillet and serve with a lemon wedge."
+    ],
+    "allergens": ["fish", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Farro cooking times vary by type; check the package and use quick-cooking farro for the stated timing."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat fish gently until hot.",
+    "variations": []
+  },
+  "twentieth-century-cocktail": {
+    "title": "Twentieth Century Cocktail",
+    "description": "A bright gin sour with Lillet Blanc, white crème de cacao and lemon, served straight up.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "oz", "item": "London dry gin" },
+      { "amount": "3/4", "unit": "oz", "item": "Lillet Blanc" },
+      { "amount": "1/2", "unit": "oz", "item": "white crème de cacao" },
+      { "amount": "3/4", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon twist, for garnish" }
+    ],
+    "steps": [
+      "Add the gin, Lillet Blanc, white crème de cacao and lemon juice to a shaker filled with ice.",
+      "Shake until well chilled and fine-strain into a chilled coupe.",
+      "Express the lemon twist over the drink and use it as garnish."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "lemon twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake 2 oz chilled white grape juice, 1/2 oz lemon juice and 1/4 oz alcohol-free chocolate syrup with ice; strain into a coupe."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["White crème de cacao brings a light chocolate note while keeping the cocktail pale."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "morning-glory-fizz": {
+    "title": "Morning Glory Fizz",
+    "description": "A lively Scotch and citrus fizz with a touch of absinthe and a silky pasteurized egg-white foam.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "blended Scotch whisky" },
+      { "amount": "3/4", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "1/2", "unit": "oz", "item": "simple syrup" },
+      { "amount": "1/4", "unit": "oz", "item": "absinthe" },
+      { "amount": "1/2", "unit": "oz", "item": "pasteurized egg white" },
+      { "amount": "2", "unit": "oz", "item": "chilled soda water" },
+      { "amount": "", "unit": "", "item": "ice" }
+    ],
+    "steps": [
+      "Add the whisky, lemon juice, syrup, absinthe and pasteurized egg white to a shaker. Shake without ice for 15 seconds.",
+      "Add ice and shake again until chilled. Strain into a chilled highball glass without ice.",
+      "Slowly top with soda water to raise the foam."
+    ],
+    "allergens": ["eggs"],
+    "cocktail": {
+      "glass": "highball glass",
+      "garnish": "none",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake chilled strong black tea, lemon juice, simple syrup and aquafaba with ice; strain and top with soda water."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Use pasteurized egg white because this drink is served uncooked."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "cilbir-turkish-eggs": {
+    "title": "Çılbır (Turkish Eggs)",
+    "description": "Warm poached eggs over garlicky yogurt, finished with Aleppo pepper butter and dill.",
+    "servings": 2,
+    "prep_minutes": 10,
+    "cook_minutes": 10,
+    "ingredients": [
+      { "amount": "1", "unit": "cup", "item": "plain Greek yogurt" },
+      { "amount": "1", "unit": "", "item": "garlic clove, finely grated" },
+      { "amount": "1/4", "unit": "tsp", "item": "salt" },
+      { "amount": "2", "unit": "tbsp", "item": "butter" },
+      { "amount": "1", "unit": "tsp", "item": "Aleppo pepper flakes" },
+      { "amount": "4", "unit": "", "item": "eggs" },
+      { "amount": "1", "unit": "tbsp", "item": "white vinegar" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh dill" },
+      { "amount": "", "unit": "", "item": "wheat flatbread, to serve" }
+    ],
+    "steps": [
+      "Mix the yogurt, garlic and salt and divide between two shallow bowls.",
+      "Melt the butter in a small pan over low heat. Stir in the Aleppo pepper, then take off the heat.",
+      "Bring a wide pan of water to a gentle simmer and add the vinegar. Crack each egg into a small cup and slide it into the water. Poach for 3 to 4 minutes for soft yolks, or longer until both whites and yolks are firm.",
+      "Lift the eggs out with a slotted spoon, drain, and place on the yogurt. Spoon over the pepper butter, scatter with dill and serve with flatbread."
+    ],
+    "allergens": ["eggs", "milk", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["For soft yolks, use pasteurized eggs; fully cook unpasteurized eggs until both yolks and whites are firm."],
+    "make_ahead": "This dish is best assembled just before serving.",
+    "variations": []
+  },
+  "black-bean-avocado-tostadas": {
+    "title": "Black Bean and Avocado Tostadas",
+    "description": "Crispy corn tostadas layered with seasoned black beans, lettuce, tomato, avocado and cilantro.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 10,
+    "ingredients": [
+      { "amount": "8", "unit": "", "item": "corn tostada shells" },
+      { "amount": "2", "unit": "cans", "item": "black beans (15 oz each), drained and rinsed" },
+      { "amount": "1/2", "unit": "cup", "item": "water" },
+      { "amount": "1", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt" },
+      { "amount": "2", "unit": "cups", "item": "shredded lettuce" },
+      { "amount": "2", "unit": "", "item": "tomatoes, diced" },
+      { "amount": "1", "unit": "", "item": "avocado, sliced" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh cilantro" },
+      { "amount": "1", "unit": "", "item": "lime, cut into wedges" }
+    ],
+    "steps": [
+      "Combine the beans, water, cumin and salt in a saucepan. Simmer for 6 to 8 minutes, stirring, then mash some beans to make a spreadable mixture.",
+      "Warm the tostada shells according to the package directions.",
+      "Spread the beans on each shell. Top with lettuce, tomato, avocado and cilantro, then serve with lime wedges."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Assemble just before serving to keep the shells crisp. Check packaged tostada labels for allergens and gluten if needed."],
+    "make_ahead": "Refrigerate the bean mixture separately for up to 3 days; reheat until steaming. Add fresh toppings when serving.",
+    "variations": []
+  },
+  "coconut-curry-tofu-rice-noodles": {
+    "title": "Coconut Curry Tofu Rice Noodle Bowls",
+    "description": "Rice noodles in a creamy coconut curry broth with tofu, red bell pepper, spinach and lime.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "8", "unit": "oz", "item": "dried rice noodles" },
+      { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+      { "amount": "14", "unit": "oz", "item": "firm tofu, drained and cubed" },
+      { "amount": "1", "unit": "", "item": "red bell pepper, thinly sliced" },
+      { "amount": "2", "unit": "tbsp", "item": "vegan red curry paste" },
+      { "amount": "1", "unit": "can", "item": "coconut milk (13.5 oz)" },
+      { "amount": "2", "unit": "cups", "item": "water" },
+      { "amount": "3", "unit": "cups", "item": "baby spinach" },
+      { "amount": "1", "unit": "tbsp", "item": "lime juice" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh cilantro" },
+      { "amount": "4", "unit": "", "item": "lime wedges" }
+    ],
+    "steps": [
+      "Prepare the rice noodles according to package directions, drain and divide among four bowls.",
+      "Heat the oil in a pot over medium heat. Add the tofu and bell pepper and cook for 5 minutes, stirring gently.",
+      "Stir in the curry paste for 30 seconds, then add the coconut milk and water. Bring to a simmer and cook for 8 to 10 minutes until the pepper is tender and the tofu is hot.",
+      "Stir in the spinach until wilted, then add the lime juice and salt. Ladle the broth, tofu and vegetables over the noodles. Finish with cilantro and lime wedges."
+    ],
+    "allergens": ["soy"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the curry paste label for allergens and fish or shrimp ingredients; choose one labeled vegan for this version."],
+    "make_ahead": "Store the broth and noodles separately in the refrigerator for up to 3 days. Reheat the broth until steaming before serving.",
+    "variations": []
+  },
+  "turkey-meatballs-couscous-vegetables": {
+    "title": "Turkey Meatballs with Couscous and Roasted Vegetables",
+    "description": "Seasoned turkey meatballs with couscous, roasted zucchini and bell pepper, finished with lemon and parsley.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 25,
+    "ingredients": [
+      { "amount": "1", "unit": "lb", "item": "ground turkey" },
+      { "amount": "1/4", "unit": "cup", "item": "plain wheat breadcrumbs" },
+      { "amount": "1", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "3/4", "unit": "tsp", "item": "salt, divided" },
+      { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+      { "amount": "1", "unit": "", "item": "zucchini, diced" },
+      { "amount": "1", "unit": "", "item": "red bell pepper, diced" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "cup", "item": "dry couscous" },
+      { "amount": "1", "unit": "cup", "item": "boiling water" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh parsley" },
+      { "amount": "1", "unit": "", "item": "lemon, cut into wedges" }
+    ],
+    "steps": [
+      "Heat the oven to 425°F. Toss the zucchini and bell pepper with the oil and 1/4 tsp salt on a large lined baking sheet.",
+      "Mix the turkey, breadcrumbs, cumin, remaining 1/2 tsp salt and pepper in a bowl. Form 16 small meatballs and place on a separate lined baking sheet. Wash hands and surfaces after handling raw turkey.",
+      "Roast the vegetables and meatballs for 18 to 22 minutes, turning the vegetables once, until the vegetables are tender and every meatball reaches 165°F in the center.",
+      "Meanwhile, pour the boiling water over the couscous in a heatproof bowl, cover and let stand for 5 minutes. Fluff with a fork.",
+      "Divide the couscous, vegetables and meatballs among four plates. Scatter with parsley and serve with lemon wedges."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Use an instant-read thermometer in the thickest meatballs to check doneness."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.",
+    "variations": []
+  },
+  "miso-cod-broccoli-brown-rice": {
+    "title": "Miso Cod with Broccoli and Brown Rice",
+    "description": "Oven-baked miso-glazed cod with roasted broccoli, brown rice and scallions.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 30,
+    "ingredients": [
+      { "amount": "1", "unit": "cup", "item": "instant brown rice" },
+      { "amount": "1 1/2", "unit": "cups", "item": "water, or as directed on the rice package" },
+      { "amount": "4", "unit": "", "item": "cod fillets (about 5 oz each)" },
+      { "amount": "1", "unit": "lb", "item": "broccoli florets" },
+      { "amount": "2", "unit": "tbsp", "item": "white miso paste" },
+      { "amount": "1", "unit": "tbsp", "item": "rice vinegar" },
+      { "amount": "1", "unit": "tbsp", "item": "maple syrup" },
+      { "amount": "1", "unit": "tbsp", "item": "water" },
+      { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+      { "amount": "2", "unit": "", "item": "scallions, thinly sliced" }
+    ],
+    "steps": [
+      "Heat the oven to 425°F. Cook the brown rice with the water according to package directions.",
+      "Toss the broccoli with the oil and spread on a lined baking sheet. Roast for 10 minutes.",
+      "Mix the miso, rice vinegar, maple syrup and 1 tbsp water. Place the cod on a second lined baking sheet and brush with the glaze.",
+      "Add the cod to the oven and roast for 12 to 15 minutes while the broccoli finishes cooking, until the fish reaches 145°F at its thickest point and the broccoli is tender.",
+      "Divide the rice and broccoli among four plates, top with cod and sprinkle with scallions."
+    ],
+    "allergens": ["fish", "soy"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the miso label for allergens; some brands contain wheat or barley."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until hot.",
+    "variations": []
+  },
+  "pink-lady": {
+    "title": "Pink Lady",
+    "description": "A blush-colored gin and applejack sour with grenadine and a pasteurized egg-white foam.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "oz", "item": "London dry gin" },
+      { "amount": "1/2", "unit": "oz", "item": "applejack" },
+      { "amount": "3/4", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "1/2", "unit": "oz", "item": "grenadine" },
+      { "amount": "1/2", "unit": "oz", "item": "pasteurized egg white" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "cocktail cherry, for garnish" }
+    ],
+    "steps": [
+      "Add the gin, applejack, lemon juice, grenadine and pasteurized egg white to a shaker. Shake without ice for 15 seconds.",
+      "Add ice, shake until chilled, and fine-strain into a chilled coupe. Garnish with the cherry."
+    ],
+    "allergens": ["eggs"],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "cocktail cherry",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake chilled apple juice, lemon juice, grenadine and aquafaba with ice; strain into a coupe."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Use pasteurized egg white because this drink is served uncooked."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "blinker": {
+    "title": "Blinker",
+    "description": "A bright rye whiskey sour with grapefruit and raspberry syrup.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "rye whiskey" },
+      { "amount": "1", "unit": "oz", "item": "fresh grapefruit juice" },
+      { "amount": "1/2", "unit": "oz", "item": "raspberry syrup" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "grapefruit twist, for garnish" }
+    ],
+    "steps": [
+      "Shake the rye, grapefruit juice and raspberry syrup with ice until well chilled.",
+      "Fine-strain into a chilled coupe and garnish with the grapefruit twist."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "grapefruit twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake chilled black tea, grapefruit juice and raspberry syrup with ice, then strain into a coupe."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Taste the grapefruit and adjust the syrup slightly to balance tartness."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "snowball-cocktail": {
+    "title": "Snowball Cocktail",
+    "description": "Creamy advocaat and lime topped with sparkling lemonade and garnished with a cherry.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "commercial advocaat liqueur containing egg and milk" },
+      { "amount": "1/2", "unit": "oz", "item": "fresh lime juice" },
+      { "amount": "4", "unit": "oz", "item": "chilled sparkling lemonade" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "cocktail cherry, for garnish" }
+    ],
+    "steps": [
+      "Fill a highball glass with ice. Add the advocaat and lime juice and stir gently.",
+      "Top slowly with chilled sparkling lemonade and stir once. Garnish with the cherry."
+    ],
+    "allergens": ["eggs", "milk"],
+    "cocktail": {
+      "glass": "highball glass",
+      "garnish": "cocktail cherry",
+      "alcoholic": true,
+      "non_alcoholic_version": "Stir a non-alcoholic egg-free custard-style drink with lime and sparkling lemonade over ice; check its label for allergens."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Use commercially prepared advocaat made with pasteurized eggs, and check the bottle label for milk and other allergens."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "whisky-mac": {
+    "title": "Whisky Mac",
+    "description": "A simple Scottish-style combination of whisky and ginger wine, served over ice.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "oz", "item": "blended Scotch whisky" },
+      { "amount": "1 1/2", "unit": "oz", "item": "vegan ginger wine" },
+      { "amount": "", "unit": "", "item": "ice" }
+    ],
+    "steps": ["Fill a rocks glass with ice. Pour in the whisky and ginger wine.", "Stir gently until chilled."],
+    "allergens": [],
+    "cocktail": {
+      "glass": "rocks glass",
+      "garnish": "none",
+      "alcoholic": true,
+      "non_alcoholic_version": "Stir chilled strong black tea with alcohol-free ginger cordial and ice; add soda water to taste."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Choose ginger wine labeled vegan if serving vegans; wine processing varies by producer."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "dominican-inspired-chicken-sancocho": {
+    "title": "Chicken Sancocho with Yuca and Corn",
+    "description": "A Dominican-inspired chicken and vegetable soup with yuca, pumpkin, corn and cilantro.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 55,
+    "ingredients": [
+      { "amount": "4", "unit": "", "item": "chicken drumsticks (about 1 1/2 lb total)" },
+      { "amount": "1", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, chopped" },
+      { "amount": "3", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "6", "unit": "cups", "item": "low-sodium chicken broth" },
+      { "amount": "1", "unit": "lb", "item": "peeled yuca, cut into chunks, fibrous core removed" },
+      { "amount": "2", "unit": "cups", "item": "peeled pumpkin or butternut squash, cubed" },
+      { "amount": "2", "unit": "", "item": "ears corn, cut into thirds" },
+      { "amount": "1", "unit": "tsp", "item": "dried oregano" },
+      { "amount": "3/4", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh cilantro" }
+    ],
+    "steps": [
+      "Heat the oil in a large pot over medium heat. Cook the onion for 5 minutes until soft, then add the garlic and oregano for 30 seconds.",
+      "Add the broth, chicken, yuca and salt. Bring to a simmer, partially cover and cook for 20 minutes. Wash hands and surfaces after handling raw chicken.",
+      "Add the pumpkin and corn and simmer for another 20 to 25 minutes until the vegetables are tender and the chicken reaches 165°F near the bone. The yuca must be fully cooked and tender; never eat it raw.",
+      "Taste and adjust the salt. Sprinkle with cilantro and serve hot."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the broth label for allergens. Use peeled, prepared yuca and discard its tough center."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming.",
+    "variations": []
+  },
+  "sukiyaki-beef-tofu-hot-pot": {
+    "title": "Sukiyaki-Style Beef and Tofu Hot Pot",
+    "description": "Thin beef, tofu, napa cabbage and shiitake mushrooms simmered in a savory-sweet Japanese-style broth.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "1", "unit": "lb", "item": "thinly sliced beef" },
+      { "amount": "14", "unit": "oz", "item": "firm tofu, drained and cubed" },
+      { "amount": "4", "unit": "cups", "item": "chopped napa cabbage" },
+      { "amount": "8", "unit": "oz", "item": "shiitake mushrooms, stems removed and caps sliced" },
+      { "amount": "7", "unit": "oz", "item": "shirataki noodles, drained and rinsed" },
+      { "amount": "3", "unit": "", "item": "scallions, cut into lengths" },
+      { "amount": "1/3", "unit": "cup", "item": "soy sauce" },
+      { "amount": "1/4", "unit": "cup", "item": "mirin" },
+      { "amount": "1", "unit": "tbsp", "item": "sugar" },
+      { "amount": "1", "unit": "cup", "item": "water" }
+    ],
+    "steps": [
+      "Stir the soy sauce, mirin, sugar and water together in a wide pan and bring to a gentle simmer.",
+      "Add the tofu, cabbage, mushrooms and shirataki noodles. Cover and simmer for 8 to 10 minutes until the vegetables are tender.",
+      "Add the beef and scallions, separating the slices. Simmer for 3 to 5 minutes until the beef is fully cooked and hot throughout.",
+      "Divide among four bowls and serve with the broth. This version is served without raw egg."
+    ],
+    "allergens": ["soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the mirin label for allergens and alcohol content. For gluten-free needs, use certified gluten-free tamari."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.",
+    "variations": []
+  },
+  "sweet-potato-chickpea-peanut-stew": {
+    "title": "Sweet Potato Chickpea Peanut Stew",
+    "description": "Sweet potatoes, chickpeas and spinach in a rich tomato and peanut sauce, served over rice.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 30,
+    "ingredients": [
+      { "amount": "1", "unit": "cup", "item": "long-grain white rice" },
+      { "amount": "2", "unit": "cups", "item": "water, for the rice" },
+      { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+      { "amount": "1", "unit": "", "item": "onion, chopped" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "lb", "item": "sweet potatoes, peeled and diced" },
+      { "amount": "1", "unit": "can", "item": "diced tomatoes (14.5 oz)" },
+      { "amount": "1", "unit": "can", "item": "chickpeas (15 oz), drained and rinsed" },
+      { "amount": "2", "unit": "cups", "item": "water" },
+      { "amount": "1/3", "unit": "cup", "item": "unsweetened peanut butter" },
+      { "amount": "3", "unit": "cups", "item": "baby spinach" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped roasted peanuts" }
+    ],
+    "steps": [
+      "Bring the rice and 2 cups water to a boil. Cover and simmer on low for 15 to 18 minutes until tender; rest 5 minutes.",
+      "Meanwhile, heat the oil in a pot over medium heat. Cook the onion for 5 minutes, then add the garlic for 30 seconds.",
+      "Add the sweet potatoes, tomatoes, chickpeas and remaining 2 cups water. Simmer covered for 15 to 20 minutes until the sweet potatoes are tender.",
+      "Whisk a ladleful of hot broth into the peanut butter in a bowl, then stir it into the pot. Add the spinach and salt and simmer for 2 minutes until wilted.",
+      "Serve the stew over rice and sprinkle with the roasted peanuts."
+    ],
+    "allergens": ["peanuts"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Thin the stew with a little water if the peanut sauce becomes too thick. Check peanut butter labels for other allergens."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming hot.",
+    "variations": []
+  },
+  "stone-fence-cocktail": {
+    "title": "Stone Fence",
+    "description": "Bourbon and apple cider served tall over ice with an apple slice.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "bourbon whiskey" },
+      { "amount": "4", "unit": "oz", "item": "chilled non-alcoholic apple cider" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "apple slice, for garnish" }
+    ],
+    "steps": ["Fill a highball glass with ice, add the bourbon and apple cider, and stir gently.", "Garnish with the apple slice."],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball glass",
+      "garnish": "apple slice",
+      "alcoholic": true,
+      "non_alcoholic_version": "Combine non-alcoholic apple cider and chilled black tea over ice; garnish with an apple slice."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Use fresh non-alcoholic apple cider for this version; hard cider produces a stronger drink."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "gin-pahit": {
+    "title": "Gin Pahit",
+    "description": "A brisk gin cocktail accented with aromatic bitters and lemon peel.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "London dry gin" },
+      { "amount": "3", "unit": "dashes", "item": "aromatic bitters" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon twist" }
+    ],
+    "steps": [
+      "Stir the gin and bitters with ice until well chilled.",
+      "Strain into a chilled cocktail glass and garnish with the lemon twist."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "cocktail glass",
+      "garnish": "lemon twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Stir a non-alcoholic gin alternative with alcohol-free aromatic bitters and ice; strain into a chilled glass."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Bitters vary in intensity, so start with a few dashes and adjust to taste."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "coconut-coquito": {
+    "title": "Coconut Coquito",
+    "description": "A creamy Puerto Rican-style coconut and rum drink with cinnamon, served chilled.",
+    "servings": 6,
+    "prep_minutes": 10,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1", "unit": "can", "item": "coconut milk (13.5 oz)" },
+      { "amount": "1", "unit": "can", "item": "sweetened condensed milk (14 oz)" },
+      { "amount": "1", "unit": "can", "item": "evaporated milk (12 oz)" },
+      { "amount": "3/4", "unit": "cup", "item": "white rum" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground cinnamon, plus more for garnish" },
+      { "amount": "1", "unit": "tsp", "item": "vanilla extract" },
+      { "amount": "", "unit": "", "item": "ice, optional" },
+      { "amount": "6", "unit": "", "item": "cinnamon sticks, optional garnish" }
+    ],
+    "steps": [
+      "Blend the coconut milk, condensed milk, evaporated milk, rum, cinnamon and vanilla until smooth.",
+      "Refrigerate until cold, at least 2 hours, then shake or stir well before serving. Pour into small glasses, over ice if desired.",
+      "Dust lightly with cinnamon and garnish with cinnamon sticks if using."
+    ],
+    "wait_minutes": 120,
+    "wait_for": "chilling",
+    "allergens": ["milk"],
+    "cocktail": {
+      "glass": "small glass",
+      "garnish": "cinnamon stick",
+      "alcoholic": true,
+      "non_alcoholic_version": "Blend the milks, cinnamon and vanilla without rum; chill and serve."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Keep refrigerated and use clean utensils when serving."],
+    "make_ahead": "Refrigerate in a covered container for up to 3 days; do not leave at room temperature for more than 2 hours.",
+    "variations": []
+  },
+  "tuscan-ribollita": {
+    "title": "Tuscan Ribollita",
+    "description": "A hearty Tuscan-style soup of cannellini beans, kale and vegetables with toasted rustic bread.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 40,
+    "ingredients": [
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "2", "unit": "", "item": "carrots, diced" },
+      { "amount": "2", "unit": "", "item": "celery stalks, diced" },
+      { "amount": "3", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "can", "item": "diced tomatoes (14.5 oz)" },
+      { "amount": "2", "unit": "cans", "item": "cannellini beans (15 oz each), drained and rinsed" },
+      { "amount": "4", "unit": "cups", "item": "vegetable broth" },
+      { "amount": "4", "unit": "cups", "item": "chopped kale, stems removed" },
+      { "amount": "1", "unit": "tsp", "item": "dried thyme" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "4", "unit": "", "item": "slices rustic wheat bread" }
+    ],
+    "steps": [
+      "Heat the oil in a pot over medium heat. Cook the onion, carrots and celery for 8 minutes until softened. Add the garlic and thyme and stir for 30 seconds.",
+      "Add the tomatoes, beans, broth and salt. Simmer for 15 minutes, then mash some beans against the side of the pot to thicken it.",
+      "Add the kale and simmer for 10 to 15 minutes until tender. Taste and adjust seasoning.",
+      "Toast the bread and place a slice on each serving of soup."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the broth and bread labels for allergens and animal ingredients."],
+    "make_ahead": "Refrigerate soup promptly for up to 3 days and reheat until steaming; toast the bread just before serving.",
+    "variations": []
+  },
+  "scotch-broth-lamb-barley": {
+    "title": "Scotch Broth with Lamb and Barley",
+    "description": "A comforting Scottish-style lamb soup with barley, carrots, leek and parsley.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 80,
+    "ingredients": [
+      { "amount": "1", "unit": "lb", "item": "boneless lamb shoulder, diced" },
+      { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "2", "unit": "", "item": "carrots, diced" },
+      { "amount": "1", "unit": "", "item": "leek, cleaned and sliced" },
+      { "amount": "3/4", "unit": "cup", "item": "pearl barley, rinsed" },
+      { "amount": "6", "unit": "cups", "item": "low-sodium lamb or beef broth" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh parsley" }
+    ],
+    "steps": [
+      "Heat the oil in a large pot over medium heat. Brown the lamb in batches for 5 to 6 minutes. Transfer to a plate; wash hands and surfaces after handling raw lamb.",
+      "Add the onion, carrots and leek to the pot and cook for 5 minutes. Return the lamb and add the barley, broth and salt.",
+      "Bring to a boil, reduce to a simmer, cover and cook for 60 to 70 minutes until the lamb and barley are tender. Add water if the soup becomes too thick.",
+      "Taste and adjust salt, then serve with parsley."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Barley contains gluten. Check the broth label for allergens."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.",
+    "variations": []
+  },
+  "greek-pastitsio": {
+    "title": "Greek Pastitsio",
+    "description": "Baked pasta layered with tomato-spiced beef and a creamy béchamel topping.",
+    "servings": 6,
+    "prep_minutes": 30,
+    "cook_minutes": 60,
+    "ingredients": [
+      { "amount": "12", "unit": "oz", "item": "dry tubular wheat pasta" },
+      { "amount": "1", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "1", "unit": "lb", "item": "lean ground beef" },
+      { "amount": "2", "unit": "cups", "item": "crushed tomatoes" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground cinnamon" },
+      { "amount": "3/4", "unit": "tsp", "item": "salt, divided" },
+      { "amount": "3", "unit": "tbsp", "item": "butter" },
+      { "amount": "3", "unit": "tbsp", "item": "wheat flour" },
+      { "amount": "2", "unit": "cups", "item": "milk" },
+      { "amount": "1", "unit": "", "item": "egg" },
+      { "amount": "1/4", "unit": "cup", "item": "grated cheese" }
+    ],
+    "steps": [
+      "Heat the oven to 375°F. Cook the pasta according to package directions until just tender; drain.",
+      "Heat the oil in a skillet over medium heat. Cook the onion for 5 minutes, then add the beef and cook, breaking it up, until it reaches 160°F. Drain excess fat. Stir in the tomatoes, cinnamon and 1/2 tsp salt and simmer for 10 minutes.",
+      "In a saucepan melt the butter, whisk in the flour and cook for 1 minute. Gradually whisk in the milk and cook, stirring, until thickened. Remove from heat. Whisk the egg in a small bowl, slowly whisk in a little hot sauce, then stir the mixture back into the saucepan with the remaining salt.",
+      "Spread half the pasta in a baking dish, cover with the beef sauce and top with the remaining pasta. Pour the béchamel over and sprinkle with the cheese.",
+      "Bake for 30 to 35 minutes until golden and the center reaches 160°F. Rest for 10 minutes before slicing."
+    ],
+    "allergens": ["eggs", "milk", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Use a thermometer in the center to confirm the egg-containing sauce has reached 160°F."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming hot.",
+    "variations": []
+  },
+  "piri-piri-chicken-potatoes": {
+    "title": "Piri Piri Chicken and Potatoes",
+    "description": "Roasted chicken thighs and potatoes with a lively chili, garlic and lemon marinade.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 40,
+    "ingredients": [
+      { "amount": "4", "unit": "", "item": "bone-in chicken thighs (about 1 1/2 lb total)" },
+      { "amount": "1 1/2", "unit": "lb", "item": "small potatoes, halved" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "2", "unit": "tbsp", "item": "fresh lemon juice" },
+      { "amount": "3", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "tsp", "item": "smoked paprika" },
+      { "amount": "1/4", "unit": "tsp", "item": "red pepper flakes, or to taste" },
+      { "amount": "3/4", "unit": "tsp", "item": "salt" },
+      { "amount": "4", "unit": "cups", "item": "mixed salad greens" },
+      { "amount": "4", "unit": "", "item": "lemon wedges" }
+    ],
+    "steps": [
+      "Heat the oven to 425°F. Mix the oil, lemon juice, garlic, paprika, pepper flakes and salt.",
+      "Toss the potatoes with half the mixture on a lined baking sheet. Rub the remaining mixture over the chicken and place it on a separate lined baking sheet. Wash hands and surfaces after handling raw chicken.",
+      "Roast for 35 to 40 minutes, turning the potatoes once, until the potatoes are tender and the chicken reaches 165°F at its thickest point near the bone.",
+      "Divide among four plates and serve with salad greens and lemon wedges."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Use a thermometer without touching the bone to check the chicken. Adjust chili flakes to your heat preference."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.",
+    "variations": []
+  },
+  "kalimotxo": {
+    "title": "Kalimotxo",
+    "description": "A Basque-style combination of red wine and cola over ice with lemon.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "3", "unit": "oz", "item": "vegan red wine" },
+      { "amount": "3", "unit": "oz", "item": "chilled cola" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon wedge" }
+    ],
+    "steps": ["Fill a highball glass with ice. Pour in the red wine and cola and stir gently.", "Garnish with the lemon wedge."],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball glass",
+      "garnish": "lemon wedge",
+      "alcoholic": true,
+      "non_alcoholic_version": "Mix non-alcoholic red wine and cola over ice and garnish with lemon."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Choose a wine labeled vegan if serving vegans."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "palmetto-cocktail": {
+    "title": "Palmetto",
+    "description": "A spirit-forward mix of aged rum, sweet vermouth and orange bitters.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "oz", "item": "aged rum" },
+      { "amount": "1 1/2", "unit": "oz", "item": "vegan sweet vermouth (such as Dolin Rouge)" },
+      { "amount": "2", "unit": "dashes", "item": "orange bitters" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "orange twist" }
+    ],
+    "steps": [
+      "Stir the rum, sweet vermouth and bitters with ice until well chilled.",
+      "Strain into a chilled coupe and garnish with the orange twist."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "orange twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Stir non-alcoholic dark rum alternative, non-alcoholic red vermouth alternative and alcohol-free orange bitters with ice; strain and garnish."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Keep opened vermouth refrigerated to preserve its flavor."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "bicyclette": {
+    "title": "Bicyclette",
+    "description": "A light Italian-style aperitif of white wine, Campari and soda water.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "vegan dry white wine" },
+      { "amount": "1", "unit": "oz", "item": "Campari" },
+      { "amount": "2", "unit": "oz", "item": "chilled soda water" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "orange wheel" }
+    ],
+    "steps": [
+      "Fill a wine glass with ice. Add the white wine and Campari.",
+      "Top with soda water, stir gently and garnish with the orange wheel."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "wine glass",
+      "garnish": "orange wheel",
+      "alcoholic": true,
+      "non_alcoholic_version": "Mix non-alcoholic white wine, a non-alcoholic bitter aperitif and soda over ice; garnish with orange."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Choose a wine labeled vegan if serving vegans."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "ful-medames-fava-beans": {
+    "title": "Ful Medames",
+    "description": "Warm Egyptian-style fava beans with lemon, cumin, tomatoes and parsley, served with flatbread.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 15,
+    "ingredients": [
+      { "amount": "2", "unit": "cans", "item": "cooked fava beans (15 oz each), drained and rinsed" },
+      { "amount": "1/2", "unit": "cup", "item": "water" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "2", "unit": "tbsp", "item": "fresh lemon juice" },
+      { "amount": "2", "unit": "", "item": "tomatoes, diced" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh parsley" },
+      { "amount": "4", "unit": "", "item": "wheat flatbreads" },
+      { "amount": "4", "unit": "", "item": "lemon wedges" }
+    ],
+    "steps": [
+      "Put the fava beans, water, garlic, cumin and salt in a saucepan. Simmer for 10 to 12 minutes, stirring occasionally, until the beans are hot.",
+      "Mash some of the beans with a fork, leaving plenty whole. Stir in the olive oil and lemon juice and taste for seasoning.",
+      "Divide among four bowls, top with tomatoes and parsley and serve with flatbread and lemon wedges."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check canned fava beans and flatbread labels for allergens."],
+    "make_ahead": "Refrigerate cooked beans promptly for up to 3 days; reheat until steaming before adding fresh toppings.",
+    "variations": []
+  },
+  "kuku-sabzi-herb-frittata": {
+    "title": "Kuku Sabzi (Persian Herb Frittata)",
+    "description": "A green Persian-style herb frittata with parsley, cilantro and dill, served with tomatoes and flatbread.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 25,
+    "ingredients": [
+      { "amount": "6", "unit": "", "item": "eggs" },
+      { "amount": "1", "unit": "cup", "item": "finely chopped parsley" },
+      { "amount": "1", "unit": "cup", "item": "finely chopped cilantro" },
+      { "amount": "1/2", "unit": "cup", "item": "finely chopped dill" },
+      { "amount": "3", "unit": "", "item": "scallions, thinly sliced" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground turmeric" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "2", "unit": "", "item": "tomatoes, sliced" },
+      { "amount": "4", "unit": "", "item": "wheat flatbreads" }
+    ],
+    "steps": [
+      "Heat the oven to 375°F. Whisk the eggs with turmeric and salt, then stir in the herbs and scallions.",
+      "Heat the oil in a 9-inch oven-safe skillet over medium heat. Pour in the egg mixture and cook for 3 to 4 minutes until the edges start to set.",
+      "Transfer to the oven and bake for 15 to 20 minutes until the center is set and reaches 160°F.",
+      "Rest for 5 minutes, cut into wedges and serve with sliced tomatoes and flatbread."
+    ],
+    "allergens": ["eggs", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Dry the washed herbs thoroughly so the frittata sets well."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until hot.",
+    "variations": []
+  },
+  "chicken-tinola-papaya": {
+    "title": "Chicken Tinola with Green Papaya",
+    "description": "A Filipino-style ginger broth with chicken, green papaya and spinach.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 45,
+    "ingredients": [
+      { "amount": "4", "unit": "", "item": "bone-in chicken drumsticks (about 1 1/2 lb)" },
+      { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+      { "amount": "1", "unit": "", "item": "onion, sliced" },
+      { "amount": "3", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "2", "unit": "tbsp", "item": "fresh ginger, cut into matchsticks" },
+      { "amount": "6", "unit": "cups", "item": "low-sodium chicken broth" },
+      { "amount": "1", "unit": "tbsp", "item": "fish sauce" },
+      { "amount": "2", "unit": "cups", "item": "peeled green papaya, seeded and cut into chunks" },
+      { "amount": "3", "unit": "cups", "item": "baby spinach" },
+      { "amount": "1/4", "unit": "tsp", "item": "black pepper" }
+    ],
+    "steps": [
+      "Heat the oil in a pot over medium heat. Cook the onion and ginger for 5 minutes, then add the garlic for 30 seconds.",
+      "Add the chicken and broth. Bring to a simmer, cover and cook for 20 minutes. Wash hands and surfaces after handling raw chicken.",
+      "Add the fish sauce and green papaya and simmer for 15 to 20 minutes until the papaya is tender and the chicken reaches 165°F near the bone.",
+      "Stir in the spinach until wilted. Season with pepper and serve hot."
+    ],
+    "allergens": ["fish"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Use unripe green papaya for its firm texture; chayote can be substituted. Check broth and fish sauce labels for allergens."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+    "variations": []
+  },
+  "greek-beef-stifado": {
+    "title": "Greek Beef Stifado",
+    "description": "A Greek-style slow-simmered beef and pearl onion stew in tomato sauce, served with rustic bread.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 110,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "lb", "item": "beef chuck, cut into cubes" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "lb", "item": "peeled pearl onions" },
+      { "amount": "3", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "can", "item": "crushed tomatoes (14.5 oz)" },
+      { "amount": "1", "unit": "cup", "item": "water" },
+      { "amount": "2", "unit": "tbsp", "item": "red wine vinegar" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground cinnamon" },
+      { "amount": "2", "unit": "", "item": "bay leaves" },
+      { "amount": "3/4", "unit": "tsp", "item": "salt" },
+      { "amount": "4", "unit": "", "item": "slices rustic wheat bread" }
+    ],
+    "steps": [
+      "Heat 1 tbsp oil in a heavy pot over medium-high heat. Brown the beef in batches for 5 to 7 minutes, then transfer to a plate. Wash hands and surfaces after handling raw beef.",
+      "Add the remaining oil and pearl onions to the pot. Cook for 5 minutes, then stir in the garlic for 30 seconds.",
+      "Return the beef to the pot and add the tomatoes, water, vinegar, cinnamon, bay leaves and salt. Bring to a simmer, cover and cook on low for 90 to 100 minutes, stirring occasionally, until the beef is tender. Add water if the sauce gets too thick.",
+      "Remove the bay leaves and serve with the bread."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Slow simmering softens beef chuck and keeps the sauce rich; use frozen peeled pearl onions to save time."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+    "variations": []
+  },
+  "japanese-slipper": {
+    "title": "Japanese Slipper",
+    "description": "A bright melon liqueur, orange liqueur and lemon cocktail served straight up.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1", "unit": "oz", "item": "melon liqueur" },
+      { "amount": "1", "unit": "oz", "item": "orange liqueur" },
+      { "amount": "1", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon twist" }
+    ],
+    "steps": [
+      "Shake the melon liqueur, orange liqueur and lemon juice with ice until chilled.",
+      "Fine-strain into a chilled coupe and garnish with the lemon twist."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "lemon twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake melon juice, non-alcoholic orange syrup and lemon juice with ice; strain into a coupe."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Fresh lemon balances the sweetness of the liqueurs."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "presbyterian": {
+    "title": "Presbyterian",
+    "description": "A refreshing Scotch highball topped with ginger ale and soda water.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "blended Scotch whisky" },
+      { "amount": "2", "unit": "oz", "item": "chilled ginger ale" },
+      { "amount": "2", "unit": "oz", "item": "chilled soda water" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon twist" }
+    ],
+    "steps": [
+      "Fill a highball glass with ice and add the Scotch.",
+      "Top with ginger ale and soda water, stir gently and garnish with the lemon twist."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball glass",
+      "garnish": "lemon twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Mix chilled strong black tea with ginger ale and soda water over ice; garnish with lemon."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Add the mixers slowly to preserve their fizz."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "red-lion-cocktail": {
+    "title": "Red Lion",
+    "description": "Gin and orange liqueur shaken with fresh orange and lemon juices.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1", "unit": "oz", "item": "London dry gin" },
+      { "amount": "1", "unit": "oz", "item": "orange liqueur" },
+      { "amount": "1/2", "unit": "oz", "item": "fresh orange juice" },
+      { "amount": "1/2", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "orange twist" }
+    ],
+    "steps": [
+      "Shake the gin, orange liqueur, orange juice and lemon juice with ice until chilled.",
+      "Fine-strain into a chilled coupe and garnish with the orange twist."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "orange twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake chilled non-alcoholic gin alternative, orange juice, lemon juice and a little orange syrup with ice; strain and garnish."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Fresh citrus gives the drink a brighter flavor than bottled juice."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "silver-bullet-cocktail": {
+    "title": "Silver Bullet",
+    "description": "A crisp gin sour sweetened and spiced with caraway-flavored kümmel and sharpened with fresh lemon.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "oz", "item": "London dry gin" },
+      { "amount": "3/4", "unit": "oz", "item": "kümmel (caraway liqueur)" },
+      { "amount": "3/4", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon twist" }
+    ],
+    "steps": [
+      "Shake the gin, kümmel and lemon juice with ice until well chilled.",
+      "Fine-strain into a chilled cocktail glass and garnish with the lemon twist."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "cocktail glass",
+      "garnish": "lemon twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake 2 oz chilled non-alcoholic gin alternative, 3/4 oz lemon juice, 1/2 oz simple syrup and a pinch of lightly crushed caraway seeds with ice; fine-strain and garnish."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Kümmel is sweet, so the drink needs no extra syrup. Add a little more lemon if your kümmel is very sweet."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "mujaddara-rice-lentils": {
+    "title": "Mujaddara (Rice and Lentils with Onions)",
+    "description": "A comforting Middle Eastern dish of lentils and rice topped with deeply browned onions, parsley and lemon.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 55,
+    "ingredients": [
+      { "amount": "1", "unit": "cup", "item": "dried brown lentils, rinsed and picked over" },
+      { "amount": "1", "unit": "cup", "item": "long-grain white rice, rinsed" },
+      { "amount": "3", "unit": "cups", "item": "water, plus more for boiling lentils" },
+      { "amount": "3", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "2", "unit": "", "item": "large onions, thinly sliced" },
+      { "amount": "1", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh parsley" },
+      { "amount": "4", "unit": "", "item": "lemon wedges" }
+    ],
+    "steps": [
+      "Place the lentils in a saucepan and cover with plenty of water. Bring to a boil, then simmer for 15 to 20 minutes until just beginning to soften but still firm. Drain.",
+      "Meanwhile heat the olive oil in a large skillet over medium heat. Add the onions and cook, stirring often, for 20 to 25 minutes until deeply golden; lower the heat if they brown too quickly. Set aside half for topping.",
+      "Add the cumin, rice, drained lentils, 3 cups water, salt and pepper to the remaining onions. Bring to a boil, cover, reduce the heat to low and simmer for 18 to 20 minutes until the rice and lentils are tender and the water is absorbed.",
+      "Remove from the heat and let stand covered for 10 minutes. Fluff with a fork and serve topped with the reserved onions and parsley, with lemon wedges alongside."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Brown or green lentils hold their shape; cooking time can vary with age. Add a little water and cook longer if needed."],
+    "make_ahead": "Refrigerate leftovers promptly in a covered container for up to 3 days; reheat until steaming hot.",
+    "variations": []
+  },
+  "garlic-plantain-mofongo": {
+    "title": "Garlic Plantain Mofongo",
+    "description": "Puerto Rican-inspired mashed green plantains with garlic and olive oil, served with warm vegetable broth.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 30,
+    "ingredients": [
+      { "amount": "3", "unit": "", "item": "green plantains" },
+      { "amount": "4", "unit": "tbsp", "item": "olive oil, divided" },
+      { "amount": "4", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh parsley" },
+      { "amount": "2", "unit": "cups", "item": "vegetable broth" }
+    ],
+    "steps": [
+      "Heat the oven to 425°F. Peel the green plantains and cut into 1-inch chunks. Toss with 3 tablespoons olive oil and spread in a single layer on a baking sheet.",
+      "Roast for 25 to 30 minutes, turning halfway, until tender and lightly golden.",
+      "Warm the remaining olive oil in a small pan over medium-low heat. Add the garlic and cook for about 1 minute, stirring, until fragrant but not browned.",
+      "Warm the vegetable broth until steaming. Mash the plantains with the garlic oil and salt, adding a few tablespoons of broth as needed to make a coarse, moist mash. Taste and adjust the seasoning.",
+      "Shape into four mounds, sprinkle with parsley and serve with the remaining warm broth on the side."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Use firm green plantains, not sweet yellow plantains. Roasting is a lighter adaptation of the traditional fried preparation. Check the broth label for allergens."
+    ],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming, adding a little water or broth if dry.",
+    "variations": []
+  },
+  "widows-kiss-cocktail": {
+    "title": "Widow's Kiss",
+    "description": "An aromatic apple brandy cocktail with herbal liqueurs and aromatic bitters.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "oz", "item": "apple brandy" },
+      { "amount": "3/4", "unit": "oz", "item": "Bénédictine (herbal liqueur made with honey)" },
+      { "amount": "3/4", "unit": "oz", "item": "yellow Chartreuse" },
+      { "amount": "2", "unit": "dashes", "item": "aromatic bitters" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "brandied cherry, for garnish" }
+    ],
+    "steps": [
+      "Stir the apple brandy, Bénédictine, yellow Chartreuse and bitters with ice until well chilled.",
+      "Strain into a chilled coupe and garnish with the brandied cherry."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "brandied cherry",
+      "alcoholic": true,
+      "non_alcoholic_version": "Stir 2 oz chilled apple juice, 1 oz cooled unsweetened herbal tea and a dash of alcohol-free aromatic bitters with ice; strain into a coupe and garnish with a cherry."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Bénédictine contains honey. Check bitters and garnish labels if alcohol-free or specific dietary requirements matter."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "panzanella-tomato-bread-salad": {
+    "title": "Panzanella (Tomato and Bread Salad)",
+    "description": "A Tuscan-style salad of tomatoes, toasted bread, cucumber, red onion and basil.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 10,
+    "ingredients": [
+      { "amount": "8", "unit": "oz", "item": "day-old crusty wheat bread, cut into 1-inch cubes" },
+      { "amount": "3", "unit": "tbsp", "item": "olive oil, divided" },
+      { "amount": "1 1/2", "unit": "lb", "item": "ripe tomatoes, cut into chunks" },
+      { "amount": "1", "unit": "", "item": "cucumber, diced" },
+      { "amount": "1/2", "unit": "", "item": "red onion, thinly sliced" },
+      { "amount": "2", "unit": "tbsp", "item": "red wine vinegar" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+      { "amount": "1/2", "unit": "cup", "item": "fresh basil leaves, torn" }
+    ],
+    "steps": [
+      "Heat the oven to 375°F. Toss the bread with 1 tablespoon olive oil and spread on a baking sheet. Toast for 8 to 10 minutes until lightly crisp, then cool.",
+      "Combine the tomatoes, cucumber and red onion in a large bowl. Whisk the remaining 2 tablespoons oil with the vinegar, salt and pepper.",
+      "Add the bread and dressing to the vegetables and toss. Let stand for 15 minutes so the bread absorbs the juices.",
+      "Fold in the basil, taste for seasoning and serve."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Day-old bread absorbs dressing well without falling apart. Check the bread label for allergens and animal ingredients."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 2 days; the bread will soften.",
+    "variations": []
+  },
+  "akara-black-eyed-pea-fritters": {
+    "title": "Akara-Inspired Black-Eyed Pea Fritters",
+    "description": "Golden black-eyed pea fritters served with a fresh tomato and onion relish.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "2", "unit": "cans", "item": "black-eyed peas (15 oz each), drained and rinsed well" },
+      { "amount": "1/2", "unit": "", "item": "onion, finely chopped" },
+      { "amount": "1", "unit": "", "item": "red bell pepper, finely chopped" },
+      { "amount": "2", "unit": "tbsp", "item": "water, if needed" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt" },
+      { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+      { "amount": "3", "unit": "tbsp", "item": "neutral oil, plus more as needed" },
+      { "amount": "2", "unit": "", "item": "tomatoes, finely diced" },
+      { "amount": "1/4", "unit": "", "item": "red onion, finely diced" },
+      { "amount": "1", "unit": "tbsp", "item": "fresh lime juice" }
+    ],
+    "steps": [
+      "Drain the black-eyed peas thoroughly and pat dry. Pulse them with the chopped onion, bell pepper, salt and black pepper into a thick, coarse paste, adding water only if needed to blend.",
+      "Mix the tomatoes, red onion and lime juice in a small bowl and set aside.",
+      "Heat 1 tablespoon oil in a large skillet over medium heat. Spoon in four small mounds of the pea mixture and flatten slightly. Cook for 3 to 4 minutes per side until golden, firm and hot throughout.",
+      "Repeat with the remaining mixture, adding oil as needed. Serve the fritters hot with the tomato relish."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "This convenient version uses canned peas and pan-frying; traditional akara commonly starts with soaked, peeled dried beans. If the mixture is too wet, drain it well before cooking."
+    ],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming.",
+    "variations": []
+  },
+  "camerons-kick-cocktail": {
+    "title": "Cameron's Kick",
+    "description": "A citrusy Scotch and Irish whiskey sour softened with almond orgeat.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1", "unit": "oz", "item": "Scotch whisky" },
+      { "amount": "1", "unit": "oz", "item": "Irish whiskey" },
+      { "amount": "3/4", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "1/2", "unit": "oz", "item": "almond orgeat syrup" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon twist" }
+    ],
+    "steps": [
+      "Shake the Scotch, Irish whiskey, lemon juice and almond orgeat with ice until chilled.",
+      "Fine-strain into a chilled coupe and garnish with the lemon twist."
+    ],
+    "allergens": ["tree nuts"],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "lemon twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake 2 oz chilled unsweetened black tea, lemon juice and almond orgeat with ice; strain and garnish."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Orgeat typically contains almonds; check the label for allergens."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "port-light-cocktail": {
+    "title": "Port Light",
+    "description": "A bourbon, passionfruit and lemon cocktail with a dash of grenadine, served over crushed ice.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "oz", "item": "bourbon whiskey" },
+      { "amount": "1", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "1/2", "unit": "oz", "item": "passionfruit syrup" },
+      { "amount": "1/4", "unit": "oz", "item": "grenadine" },
+      { "amount": "1", "unit": "tsp", "item": "fresh passionfruit pulp" },
+      { "amount": "", "unit": "", "item": "crushed ice" },
+      { "amount": "1", "unit": "", "item": "lemon wheel" }
+    ],
+    "steps": [
+      "Shake the bourbon, lemon juice and passionfruit syrup with ice until chilled.",
+      "Strain into a rocks glass filled with crushed ice, add the passionfruit pulp and drizzle in the grenadine. Garnish with the lemon wheel."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "rocks glass",
+      "garnish": "lemon wheel",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake 1 1/2 oz chilled unsweetened black tea with lemon, passionfruit syrup and grenadine; serve over crushed ice."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Sweetness varies by syrup; adjust the passionfruit syrup to taste and check the label for allergens."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "misir-wat-red-lentils": {
+    "title": "Misir Wat (Ethiopian-Style Red Lentils)",
+    "description": "A warming Ethiopian-style red lentil stew with berbere, tomatoes and ginger, served with injera.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 35,
+    "ingredients": [
+      { "amount": "1", "unit": "cup", "item": "dried red lentils, rinsed" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, finely chopped" },
+      { "amount": "3", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "tbsp", "item": "fresh ginger, minced" },
+      { "amount": "1", "unit": "tbsp", "item": "berbere spice blend" },
+      { "amount": "1", "unit": "can", "item": "diced tomatoes (14.5 oz)" },
+      { "amount": "2 1/2", "unit": "cups", "item": "water, plus more as needed" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "4", "unit": "", "item": "injera flatbreads (teff, often mixed with wheat)" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh parsley" }
+    ],
+    "steps": [
+      "Heat the oil in a saucepan over medium heat. Cook the onion, stirring occasionally, for 7 to 8 minutes until soft.",
+      "Stir in the garlic, ginger and berbere and cook for 1 minute. Add the tomatoes and cook for 5 minutes, stirring.",
+      "Add the rinsed lentils, water and salt. Bring to a simmer, cover partly and cook for 20 to 25 minutes, stirring occasionally, until the lentils are soft. Add water if the stew gets too thick.",
+      "Taste for seasoning. Serve with injera and sprinkle with parsley."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Berbere heat varies by blend; adjust to taste. Check spice blend and injera labels for allergens and animal ingredients."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming, adding water if needed.",
+    "variations": []
+  },
+  "gnocchi-alla-sorrentina": {
+    "title": "Gnocchi alla Sorrentina",
+    "description": "Potato gnocchi baked in a tomato and basil sauce with melted mozzarella.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 30,
+    "ingredients": [
+      { "amount": "1", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "can", "item": "crushed tomatoes (28 oz)" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt" },
+      { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+      { "amount": "1/4", "unit": "cup", "item": "fresh basil leaves, torn" },
+      { "amount": "1", "unit": "lb", "item": "vegan potato gnocchi" },
+      { "amount": "8", "unit": "oz", "item": "vegetarian mozzarella, torn" }
+    ],
+    "steps": [
+      "Heat the oven to 400°F. Warm the oil in an oven-safe skillet over medium heat, add the garlic and cook for 30 seconds.",
+      "Add the tomatoes, salt and pepper. Simmer for 10 minutes, then stir in the basil.",
+      "Meanwhile cook the gnocchi according to the package directions and drain. Gently stir them into the tomato sauce.",
+      "Scatter the mozzarella on top and bake for 12 to 15 minutes until the sauce bubbles and the cheese melts. Rest for 5 minutes before serving."
+    ],
+    "allergens": ["milk", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Gnocchi ingredients vary by brand; check the package for eggs, milk and other allergens and use a vegetarian cheese if needed."
+    ],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming.",
+    "variations": []
+  },
+  "gin-espresso-tonic": {
+    "title": "Gin Espresso Tonic",
+    "description": "A tall, refreshing drink of gin, tonic and freshly brewed espresso over ice.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1", "unit": "oz", "item": "gin" },
+      { "amount": "3", "unit": "oz", "item": "chilled tonic water" },
+      { "amount": "1", "unit": "oz", "item": "freshly brewed espresso, cooled briefly" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "orange wheel" }
+    ],
+    "steps": [
+      "Fill a tall glass with ice and add the gin and tonic water.",
+      "Slowly pour the espresso over the ice and garnish with the orange wheel. Stir before drinking if desired."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "orange wheel",
+      "alcoholic": true,
+      "non_alcoholic_version": "Leave out the gin and use 1 oz extra tonic water; pour the cooled espresso over the ice as above."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Let the espresso cool briefly before pouring it over the ice. Use decaffeinated espresso if preferred."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "east-india-cocktail": {
+    "title": "East India Cocktail",
+    "description": "A cognac cocktail with pineapple, orange liqueur and aromatic bitters.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "cognac" },
+      { "amount": "3/4", "unit": "oz", "item": "pineapple juice" },
+      { "amount": "1/2", "unit": "oz", "item": "orange liqueur" },
+      { "amount": "1", "unit": "dash", "item": "aromatic bitters" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "orange twist" }
+    ],
+    "steps": [
+      "Shake the cognac, pineapple juice, orange liqueur and bitters with ice until well chilled.",
+      "Fine-strain into a chilled coupe and garnish with the orange twist."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "orange twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake 2 oz chilled unsweetened black tea, pineapple juice and 1/2 oz non-alcoholic orange syrup with ice; strain and garnish. Use alcohol-free bitters if desired."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Check bitters and syrup labels when choosing an alcohol-free version."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "caponata-white-beans": {
+    "title": "Caponata with White Beans",
+    "description": "Sicilian-inspired sweet and sour eggplant with tomatoes, olives, capers and white beans, served with toast.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 35,
+    "ingredients": [
+      { "amount": "1", "unit": "lb", "item": "eggplant, cut into 3/4-inch cubes" },
+      { "amount": "3", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "2", "unit": "", "item": "celery stalks, diced" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "can", "item": "diced tomatoes (14.5 oz)" },
+      { "amount": "1", "unit": "can", "item": "white beans (15 oz), drained and rinsed" },
+      { "amount": "1/3", "unit": "cup", "item": "pitted green olives, sliced" },
+      { "amount": "2", "unit": "tbsp", "item": "drained capers" },
+      { "amount": "2", "unit": "tbsp", "item": "red wine vinegar" },
+      { "amount": "1", "unit": "tsp", "item": "sugar" },
+      { "amount": "1/4", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh parsley" },
+      { "amount": "4", "unit": "", "item": "slices vegan wheat bread, toasted" }
+    ],
+    "steps": [
+      "Heat the oven to 425°F. Toss the eggplant with 2 tablespoons oil, spread on a baking sheet and roast for 25 to 30 minutes, turning once, until tender and golden.",
+      "Meanwhile heat the remaining oil in a large skillet over medium heat. Cook the onion and celery for 8 minutes until soft; add the garlic and stir for 30 seconds.",
+      "Add the tomatoes, white beans, olives, capers, vinegar, sugar and salt. Simmer for 10 minutes, stirring occasionally.",
+      "Fold in the roasted eggplant and cook for 3 minutes until hot. Taste and adjust the vinegar or salt. Sprinkle with parsley and serve with toast."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Olives and capers add salt, so taste before adding more. Check bread and canned ingredient labels for allergens."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming and toast bread separately.",
+    "variations": []
+  },
+  "sopa-de-fideo-tomato": {
+    "title": "Sopa de Fideo",
+    "description": "Toasted short noodles simmered in a tomato broth, finished with cilantro, avocado and lime.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+      { "amount": "6", "unit": "oz", "item": "dry vegan wheat fideo or broken thin vegan wheat vermicelli" },
+      { "amount": "1/2", "unit": "", "item": "onion, chopped" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "can", "item": "crushed tomatoes (14.5 oz)" },
+      { "amount": "4", "unit": "cups", "item": "vegetable broth" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "1/4", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "1", "unit": "", "item": "avocado, sliced" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh cilantro" },
+      { "amount": "4", "unit": "", "item": "lime wedges" }
+    ],
+    "steps": [
+      "Heat the oil in a saucepan over medium heat. Add the dry noodles and stir for 3 to 4 minutes until lightly golden, watching closely so they do not burn.",
+      "Add the onion and cook for 3 minutes; stir in the garlic for 30 seconds.",
+      "Add the tomatoes, broth, cumin and salt. Bring to a simmer and cook for 8 to 10 minutes, stirring occasionally, until the noodles are tender.",
+      "Taste and adjust seasoning. Divide among bowls and top with avocado and cilantro; serve with lime wedges."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the broth and noodles for allergens. Add a little water when reheating because the noodles absorb broth."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming.",
+    "variations": []
+  },
+  "fish-house-punch": {
+    "title": "Fish House Punch",
+    "description": "A single-serving rum and cognac punch with peach and lemon, served over ice.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1", "unit": "oz", "item": "dark rum" },
+      { "amount": "1", "unit": "oz", "item": "cognac" },
+      { "amount": "1/2", "unit": "oz", "item": "peach liqueur" },
+      { "amount": "3/4", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "1/2", "unit": "oz", "item": "simple syrup" },
+      { "amount": "2", "unit": "oz", "item": "chilled water" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon wheel" }
+    ],
+    "steps": [
+      "Shake the rum, cognac, peach liqueur, lemon juice, syrup and water with ice until chilled.",
+      "Strain into an ice-filled punch cup or rocks glass and garnish with the lemon wheel."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "rocks glass",
+      "garnish": "lemon wheel",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake 2 oz chilled unsweetened black tea, 1 oz peach nectar, lemon juice and syrup with ice; add water to taste and garnish."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "The name refers to a historic Philadelphia club; the drink contains no fish. Adjust syrup for the sweetness of the peach liqueur."
+    ],
+    "make_ahead": "",
+    "variations": []
+  },
+  "tinto-de-verano": {
+    "title": "Tinto de Verano",
+    "description": "A refreshing Spanish mix of red wine and lemon soda served over ice.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "3", "unit": "oz", "item": "red wine" },
+      { "amount": "3", "unit": "oz", "item": "chilled lemon soda" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "orange slice" }
+    ],
+    "steps": ["Fill a tall glass with ice. Add the red wine and lemon soda, stir gently and garnish with the orange slice."],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "orange slice",
+      "alcoholic": true,
+      "non_alcoholic_version": "Mix 3 oz red grape juice with 3 oz chilled lemon soda and serve over ice with an orange slice."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Wine fining practices vary, so check with the producer if a vegan drink is needed."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "hoppin-john-black-eyed-peas": {
+    "title": "Vegetarian Hoppin' John",
+    "description": "A Southern-inspired bowl of black-eyed peas and rice with vegetables, served with collard greens.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 30,
+    "ingredients": [
+      { "amount": "1", "unit": "cup", "item": "long-grain white rice, rinsed" },
+      { "amount": "2", "unit": "cups", "item": "water" },
+      { "amount": "1", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "1/2", "unit": "", "item": "green bell pepper, diced" },
+      { "amount": "1/2", "unit": "", "item": "red bell pepper, diced" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "2", "unit": "cans", "item": "black-eyed peas (15 oz each), drained and rinsed" },
+      { "amount": "1/2", "unit": "tsp", "item": "smoked paprika" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "4", "unit": "cups", "item": "chopped collard greens, tough stems removed" },
+      { "amount": "1/2", "unit": "cup", "item": "water, for greens" },
+      { "amount": "2", "unit": "", "item": "scallions, sliced" }
+    ],
+    "steps": [
+      "Bring the rice and 2 cups water to a boil in a saucepan. Cover, reduce the heat to low and simmer for 15 to 20 minutes until the rice is tender and the water is absorbed. Let stand covered for 5 minutes.",
+      "Meanwhile heat the olive oil in a large skillet over medium heat. Cook the onion and bell pepper for 6 to 8 minutes until softened. Stir in the garlic for 30 seconds.",
+      "Add the black-eyed peas, smoked paprika and salt. Cook for 5 minutes until hot, then fold in the cooked rice.",
+      "Put the collard greens and 1/2 cup water in a covered saucepan. Simmer for 10 to 15 minutes until tender, adding a little water if needed. Drain if necessary.",
+      "Divide the rice and peas among bowls, serve the greens alongside and top with scallions."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["This meat-free adaptation uses smoked paprika for depth. Check canned peas for added salt and allergens."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+    "variations": []
+  },
+  "vegetable-pajeon-scallion-pancake": {
+    "title": "Vegetable Pajeon",
+    "description": "Korean-inspired savory scallion pancakes with carrot and a sesame-soy dipping sauce.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "1", "unit": "cup", "item": "all-purpose wheat flour" },
+      { "amount": "2", "unit": "tbsp", "item": "cornstarch" },
+      { "amount": "3/4", "unit": "cup", "item": "cold water, plus more if needed" },
+      { "amount": "1/4", "unit": "tsp", "item": "salt" },
+      { "amount": "1", "unit": "bunch", "item": "scallions, trimmed and cut into 4-inch lengths" },
+      { "amount": "1", "unit": "", "item": "carrot, cut into thin matchsticks" },
+      { "amount": "2", "unit": "tbsp", "item": "neutral oil, divided" },
+      { "amount": "2", "unit": "tbsp", "item": "soy sauce" },
+      { "amount": "1", "unit": "tbsp", "item": "rice vinegar" },
+      { "amount": "1/2", "unit": "tsp", "item": "sesame oil" },
+      { "amount": "1", "unit": "tsp", "item": "sesame seeds" }
+    ],
+    "steps": [
+      "Whisk the flour, cornstarch, cold water and salt into a pourable batter. Add a little more water if it is too thick.",
+      "Stir the scallions and carrot into the batter. Mix the soy sauce, rice vinegar, sesame oil and sesame seeds in a small bowl for dipping.",
+      "Heat 1 tablespoon neutral oil in a large nonstick skillet over medium heat. Spread half the batter and vegetables into a thin pancake. Cook for 4 to 5 minutes until the bottom is golden, then flip and cook for 4 to 5 minutes until cooked through and crisp.",
+      "Repeat with the remaining oil and batter. Cut into wedges and serve with the dipping sauce."
+    ],
+    "allergens": ["sesame", "soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Keep the pancakes thin so the flour cooks through. Check soy sauce labels for wheat and soy."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until hot in a skillet.",
+    "variations": []
+  },
+  "white-port-and-tonic": {
+    "title": "White Port and Tonic",
+    "description": "A sparkling, lightly bitter white port and tonic served over ice.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "3", "unit": "oz", "item": "white port" },
+      { "amount": "3", "unit": "oz", "item": "chilled tonic water" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon slice" },
+      { "amount": "1", "unit": "", "item": "fresh mint sprig" }
+    ],
+    "steps": [
+      "Fill a highball glass with ice. Add the white port and tonic water and stir gently.",
+      "Garnish with the lemon slice and mint sprig."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "lemon slice and mint sprig",
+      "alcoholic": true,
+      "non_alcoholic_version": "Pour 3 oz white grape juice and 3 oz tonic water over ice; garnish with lemon and mint."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Port production varies by producer; check fining practices if a vegan drink is needed."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "absinthe-drip": {
+    "title": "Absinthe Drip",
+    "description": "An anise-forward absinthe served the traditional way, diluted slowly with ice-cold water and optional sugar.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1", "unit": "oz", "item": "absinthe" },
+      { "amount": "3", "unit": "oz", "item": "ice-cold water, plus more to taste" },
+      { "amount": "1", "unit": "", "item": "sugar cube (optional)" }
+    ],
+    "steps": [
+      "Pour the absinthe into a small sturdy glass. If using sugar, place the cube on a slotted spoon set across the rim.",
+      "Slowly drip the ice-cold water over the sugar and into the glass, or directly into the glass if omitting sugar. Stir gently and add a little more cold water to taste."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "small stemmed glass",
+      "garnish": "none",
+      "alcoholic": true,
+      "non_alcoholic_version": "Pour 3 oz chilled unsweetened anise tea into a small glass and sweeten to taste with sugar."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Dilution turns the drink cloudy, a traditional effect called the louche. Do not heat or ignite the drink."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "corn-potato-chowder": {
+    "title": "Corn and Potato Chowder",
+    "description": "A dairy-free corn and potato soup with a creamy texture from blended vegetables.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 30,
+    "ingredients": [
+      { "amount": "1", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "1", "unit": "", "item": "celery stalk, diced" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "lb", "item": "Yukon Gold potatoes, diced into 1/2-inch pieces" },
+      { "amount": "4", "unit": "cups", "item": "frozen sweet corn kernels" },
+      { "amount": "3", "unit": "cups", "item": "vegetable broth" },
+      { "amount": "1/2", "unit": "tsp", "item": "dried thyme" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh parsley" }
+    ],
+    "steps": [
+      "Heat the olive oil in a large pot over medium heat. Cook the onion and celery for 5 minutes until softened, then stir in the garlic for 30 seconds.",
+      "Add the potatoes, corn, vegetable broth, thyme, salt and pepper. Bring to a boil, then reduce the heat and simmer uncovered for 15 to 20 minutes, until the potatoes are tender.",
+      "Carefully transfer about 2 cups of the soup to a blender and blend until smooth, allowing steam to escape according to the blender manufacturer's instructions. Stir the puree back into the pot and heat through. Alternatively, briefly blend part of the soup in the pot with an immersion blender.",
+      "Taste and adjust the seasoning. Divide among bowls and sprinkle with parsley."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the vegetable broth label for allergens and salt content."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+    "variations": []
+  },
+  "chickpea-potato-bunny-chow": {
+    "title": "Chickpea and Potato Bunny Chow",
+    "description": "A South African-inspired chickpea and potato curry served in hollowed bread.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 35,
+    "ingredients": [
+      { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "tbsp", "item": "curry powder" },
+      { "amount": "1", "unit": "lb", "item": "potatoes, diced into 1/2-inch pieces" },
+      { "amount": "1", "unit": "can", "item": "diced tomatoes (14 oz)" },
+      { "amount": "1", "unit": "cup", "item": "water, plus more if needed" },
+      { "amount": "2", "unit": "cans", "item": "chickpeas (15 oz each), drained and rinsed" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "1", "unit": "loaf", "item": "unsliced vegan wheat bread, about 1 lb" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh cilantro" }
+    ],
+    "steps": [
+      "Heat the oil in a pot over medium heat. Cook the onion for 5 minutes until soft. Add the garlic and curry powder and stir for 30 seconds.",
+      "Add the potatoes, tomatoes, water and salt. Bring to a boil, reduce the heat and simmer covered for 15 minutes. Stir in the chickpeas and simmer uncovered for 10 to 15 minutes until the potatoes are tender and the sauce is thick. Add a splash of water if the pot becomes dry.",
+      "Cut the bread loaf into four thick sections. Carefully remove some of the soft center of each piece to make a bowl, leaving a sturdy base and sides. Reserve the bread centers for dipping.",
+      "Spoon the curry into the bread bowls, scatter with cilantro and serve with the reserved bread."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the bread and curry powder labels for allergens and animal-derived ingredients if needed."],
+    "make_ahead": "Refrigerate leftover curry promptly for up to 3 days, separately from the bread, and reheat until steaming.",
+    "variations": []
+  },
+  "lentil-pastel-de-choclo": {
+    "title": "Lentil Pastel de Choclo",
+    "description": "A plant-based take on Chilean pastel de choclo with a savory lentil filling under a sweetcorn topping.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 40,
+    "ingredients": [
+      { "amount": "1", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "1", "unit": "", "item": "red bell pepper, diced" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "2", "unit": "cans", "item": "brown lentils (15 oz each), drained and rinsed" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, divided" },
+      { "amount": "1/4", "unit": "tsp", "item": "black pepper" },
+      { "amount": "4", "unit": "cups", "item": "frozen sweetcorn kernels, thawed" },
+      { "amount": "1/4", "unit": "cup", "item": "water" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh basil" }
+    ],
+    "steps": [
+      "Heat the oven to 400°F. Heat the olive oil in a skillet over medium heat. Cook the onion and bell pepper for 6 to 8 minutes until softened. Add the garlic and cumin and stir for 30 seconds.",
+      "Stir in the lentils, 1/4 teaspoon salt and pepper. Heat for 3 minutes, then spread the filling in a lightly oiled 8-inch baking dish.",
+      "Blend the corn with the water and remaining 1/4 teaspoon salt to a thick, spoonable puree. Stir in the basil and spread the corn mixture over the lentils.",
+      "Bake uncovered for 25 to 30 minutes until the topping is set and lightly golden at the edges. Let stand for 5 minutes before serving."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["This is a lentil-based adaptation; the traditional filling often contains meat, olives or egg."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+    "variations": []
+  },
+  "pisco-pineapple-punch": {
+    "title": "Pisco Pineapple Punch",
+    "description": "Pisco shaken with pineapple, lemon and a little syrup for a bright, fruity punch.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "pisco" },
+      { "amount": "2", "unit": "oz", "item": "pineapple juice" },
+      { "amount": "1/2", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "1/4", "unit": "oz", "item": "simple syrup, or to taste" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "pineapple wedge" }
+    ],
+    "steps": [
+      "Shake the pisco, pineapple juice, lemon juice and simple syrup with ice until chilled.",
+      "Strain into a rocks glass filled with fresh ice and garnish with the pineapple wedge."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "rocks glass",
+      "garnish": "pineapple wedge",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake 2 oz pineapple juice, 1 oz white grape juice, 1/2 oz lemon juice and simple syrup to taste with ice. Strain over fresh ice and garnish with pineapple."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [],
+    "make_ahead": "",
+    "variations": []
+  },
+  "sake-plum-cooler": {
+    "title": "Sake Plum Cooler",
+    "description": "A light sake and plum-juice cooler topped with sparkling water.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "sake" },
+      { "amount": "2", "unit": "oz", "item": "unsweetened plum juice" },
+      { "amount": "2", "unit": "oz", "item": "chilled sparkling water" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "thin plum slice" }
+    ],
+    "steps": [
+      "Fill a highball glass with ice. Add the sake and plum juice and stir briefly.",
+      "Top with sparkling water, stir gently and garnish with the plum slice."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "plum slice",
+      "alcoholic": true,
+      "non_alcoholic_version": "Combine 2 oz unsweetened plum juice, 2 oz white grape juice and 2 oz sparkling water over ice. Garnish with a plum slice."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Check the sake label if a particular dietary certification is needed."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "gallo-pinto-avocado": {
+    "title": "Gallo Pinto with Avocado",
+    "description": "Costa Rican-inspired rice and black beans with sweet pepper, cilantro and avocado.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 15,
+    "ingredients": [
+      { "amount": "1", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "1", "unit": "", "item": "red bell pepper, diced" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "2", "unit": "cans", "item": "black beans (15 oz each), drained and rinsed" },
+      { "amount": "3", "unit": "cups", "item": "cooked long-grain rice" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "1/4", "unit": "cup", "item": "water" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh cilantro" },
+      { "amount": "1", "unit": "", "item": "avocado, sliced" }
+    ],
+    "steps": [
+      "Heat the oil in a large skillet over medium heat. Cook the onion and bell pepper for 5 to 6 minutes until softened. Add the garlic and stir for 30 seconds.",
+      "Add the beans, rice, cumin, salt and water. Cook, stirring, for 5 to 7 minutes until the rice and beans are hot throughout. Add a splash of water if dry.",
+      "Stir in the cilantro, taste for salt and serve topped with avocado."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Use promptly chilled cooked rice. Refrigerate rice within 1 hour of cooking and reheat until steaming; do not leave it at room temperature."
+    ],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+    "variations": []
+  },
+  "mung-dal-khichdi": {
+    "title": "Mung Dal Khichdi",
+    "description": "A comforting Indian-inspired rice and yellow mung dal dish with ginger and turmeric.",
+    "servings": 4,
+    "prep_minutes": 10,
+    "cook_minutes": 35,
+    "ingredients": [
+      { "amount": "3/4", "unit": "cup", "item": "basmati rice, rinsed" },
+      { "amount": "3/4", "unit": "cup", "item": "split yellow mung dal, rinsed" },
+      { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+      { "amount": "1", "unit": "tsp", "item": "cumin seeds" },
+      { "amount": "1", "unit": "tbsp", "item": "grated fresh ginger" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground turmeric" },
+      { "amount": "4", "unit": "cups", "item": "water, plus more if needed" },
+      { "amount": "3/4", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh cilantro" }
+    ],
+    "steps": [
+      "Heat the oil in a pot over medium heat. Add the cumin seeds and cook for 30 seconds; stir in the ginger and turmeric.",
+      "Add the rinsed rice, mung dal, water and salt. Bring to a boil, reduce the heat, cover and simmer for 25 to 30 minutes, stirring occasionally, until the rice and dal are soft. Add hot water if needed for a porridge-like consistency.",
+      "Taste and adjust the salt. Serve hot, topped with cilantro."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Split yellow mung dal cooks faster than whole mung beans; check the package and allow extra cooking time if needed."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+    "variations": []
+  },
+  "carrot-onion-pakora": {
+    "title": "Carrot and Onion Pakora",
+    "description": "Crisp chickpea-flour vegetable fritters with a bright mint and lemon dip.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "1", "unit": "cup", "item": "chickpea flour" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt" },
+      { "amount": "1/2", "unit": "cup", "item": "water, plus more if needed" },
+      { "amount": "1", "unit": "", "item": "onion, thinly sliced" },
+      { "amount": "1", "unit": "", "item": "carrot, grated" },
+      { "amount": "1/4", "unit": "cup", "item": "neutral oil, for shallow frying" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh mint" },
+      { "amount": "1/2", "unit": "cup", "item": "chopped fresh cilantro" },
+      { "amount": "2", "unit": "tbsp", "item": "lemon juice" },
+      { "amount": "2", "unit": "tbsp", "item": "water, for dip" }
+    ],
+    "steps": [
+      "Whisk the chickpea flour, cumin, salt and 1/2 cup water into a thick batter. Fold in the onion and carrot, adding a little water only if necessary to coat.",
+      "Blend the mint, cilantro, lemon juice and 2 tablespoons water to make a green dip, adding a little water if needed.",
+      "Heat half the oil in a large skillet over medium heat. Drop spoonfuls of batter into the oil and flatten slightly, without crowding. Cook for 3 to 4 minutes per side until golden and cooked through. Transfer to paper towels.",
+      "Repeat with the remaining batter and oil. Serve hot with the mint dip."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Keep the fritters small so the chickpea batter cooks through; cut one open to check that the center is not wet or raw."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until hot.",
+    "variations": []
+  },
+  "chickpea-vegetable-tagine": {
+    "title": "Chickpea Vegetable Tagine with Couscous",
+    "description": "Chickpeas and vegetables simmered with warming spices and apricots, served over couscous.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 35,
+    "ingredients": [
+      { "amount": "1", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "2", "unit": "", "item": "carrots, sliced" },
+      { "amount": "1", "unit": "", "item": "zucchini, diced" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground cinnamon" },
+      { "amount": "1", "unit": "can", "item": "diced tomatoes (14 oz)" },
+      { "amount": "2", "unit": "cans", "item": "chickpeas (15 oz each), drained and rinsed" },
+      { "amount": "1/3", "unit": "cup", "item": "chopped dried apricots" },
+      { "amount": "1", "unit": "cup", "item": "water" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "1", "unit": "cup", "item": "dry wheat couscous" },
+      { "amount": "1", "unit": "cup", "item": "boiling water, for couscous" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh cilantro" }
+    ],
+    "steps": [
+      "Heat the oil in a large pot over medium heat. Cook the onion and carrots for 5 minutes. Add the zucchini and garlic and cook for 2 minutes, then stir in the cumin and cinnamon.",
+      "Add the tomatoes, chickpeas, apricots, 1 cup water and salt. Simmer uncovered for 20 to 25 minutes, stirring occasionally, until the carrots are tender and the sauce has thickened.",
+      "Put the couscous in a heatproof bowl, pour over the boiling water, cover and let stand for 5 minutes. Fluff with a fork.",
+      "Serve the chickpea stew over couscous and top with cilantro."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check dried apricot packaging for allergens and sulfites if sensitive."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+    "variations": []
+  },
+  "mushroom-arroz-caldo": {
+    "title": "Mushroom Arroz Caldo",
+    "description": "A Filipino-inspired ginger rice porridge with mushrooms, scallions and lime.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 35,
+    "ingredients": [
+      { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "2", "unit": "tbsp", "item": "grated fresh ginger" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "8", "unit": "oz", "item": "mushrooms, sliced" },
+      { "amount": "1", "unit": "cup", "item": "uncooked long-grain white rice, rinsed" },
+      { "amount": "5", "unit": "cups", "item": "vegetable broth, plus more as needed" },
+      { "amount": "1", "unit": "tbsp", "item": "soy sauce" },
+      { "amount": "2", "unit": "", "item": "scallions, sliced" },
+      { "amount": "1", "unit": "", "item": "lime, cut into wedges" }
+    ],
+    "steps": [
+      "Heat the oil in a large pot over medium heat. Cook the onion for 4 minutes; add the ginger and garlic and stir for 30 seconds.",
+      "Add the mushrooms and cook for 4 to 5 minutes until lightly browned. Set aside half for topping. Stir the rice and broth into the pot and bring to a boil.",
+      "Reduce the heat and simmer uncovered for 25 to 30 minutes, stirring often, until the rice is very soft and the soup is thick. Add more broth if needed.",
+      "Stir in the soy sauce. Serve topped with the reserved mushrooms and scallions, with lime wedges alongside."
+    ],
+    "allergens": ["soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the broth and soy sauce labels for allergens; use gluten-free tamari if avoiding wheat."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming, adding water as needed.",
+    "variations": []
+  },
+  "terremoto-pineapple-wine": {
+    "title": "Terremoto",
+    "description": "A Chilean-inspired white wine drink topped with pineapple sorbet and a splash of grenadine.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "4", "unit": "oz", "item": "chilled sweet white wine" },
+      { "amount": "1", "unit": "scoop", "item": "dairy-free pineapple sorbet" },
+      { "amount": "1/2", "unit": "oz", "item": "grenadine" }
+    ],
+    "steps": ["Pour the wine into a tall glass. Add the pineapple sorbet and drizzle the grenadine over it. Serve immediately."],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "none",
+      "alcoholic": true,
+      "non_alcoholic_version": "Pour 4 oz chilled white grape juice into a tall glass, add a scoop of dairy-free pineapple sorbet and drizzle with grenadine."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Check the wine fining process if a vegan drink is needed, and confirm the sorbet is dairy-free."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "batanga-tequila-cola": {
+    "title": "Batanga",
+    "description": "Tequila, lime and cola in a salt-rimmed glass.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "blanco tequila" },
+      { "amount": "1/2", "unit": "oz", "item": "fresh lime juice" },
+      { "amount": "4", "unit": "oz", "item": "chilled cola" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "", "unit": "", "item": "salt, for rim" },
+      { "amount": "1", "unit": "", "item": "lime wedge" }
+    ],
+    "steps": [
+      "Moisten the rim of a highball glass with the lime wedge and dip it lightly in salt. Fill the glass with ice.",
+      "Add the tequila and lime juice, top with cola and stir gently. Garnish with the lime wedge."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "lime wedge",
+      "alcoholic": true,
+      "non_alcoholic_version": "Add 1/2 oz lime juice and 4 oz cola to a salt-rimmed glass of ice, top with 2 oz sparkling water and garnish with lime."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [],
+    "make_ahead": "",
+    "variations": []
+  },
+  "shochu-lemon-highball": {
+    "title": "Shochu Lemon Highball",
+    "description": "A crisp Japanese-inspired shochu and sparkling water highball with lemon.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "shochu" },
+      { "amount": "4", "unit": "oz", "item": "chilled sparkling water" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon wedge" }
+    ],
+    "steps": [
+      "Fill a highball glass with ice. Add the shochu and sparkling water and stir gently.",
+      "Squeeze the lemon wedge over the drink and add it to the glass."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "lemon wedge",
+      "alcoholic": true,
+      "non_alcoholic_version": "Pour 2 oz white grape juice and 4 oz sparkling water over ice and squeeze in the lemon wedge."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [],
+    "make_ahead": "",
+    "variations": []
+  },
+  "cynar-orange-spritz": {
+    "title": "Cynar Spritz",
+    "description": "Bittersweet artichoke amaro topped with sparkling wine and soda, with orange.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "Cynar" },
+      { "amount": "3", "unit": "oz", "item": "chilled sparkling wine" },
+      { "amount": "1", "unit": "oz", "item": "chilled sparkling water" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "orange slice" }
+    ],
+    "steps": [
+      "Fill a wine glass with ice. Add the Cynar, sparkling wine and sparkling water and stir gently.",
+      "Garnish with the orange slice."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "wine glass",
+      "garnish": "orange slice",
+      "alcoholic": true,
+      "non_alcoholic_version": "Combine 2 oz unsweetened cranberry juice, 3 oz sparkling white grape juice and 1 oz sparkling water over ice; garnish with orange."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Check the sparkling wine's fining practices if a vegan drink is needed."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "apple-brandy-maple-sour": {
+    "title": "Apple Brandy Maple Sour",
+    "description": "Apple brandy shaken with lemon and maple syrup, served over ice.",
+    "servings": 1,
+    "prep_minutes": 4,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "apple brandy" },
+      { "amount": "3/4", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "1/2", "unit": "oz", "item": "pure maple syrup" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "thin apple slice" }
+    ],
+    "steps": [
+      "Shake the apple brandy, lemon juice and maple syrup with ice until chilled.",
+      "Strain into a rocks glass over fresh ice and garnish with the apple slice."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "rocks glass",
+      "garnish": "apple slice",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake 2 oz unsweetened apple juice, 3/4 oz lemon juice and 1/2 oz maple syrup with ice. Strain over fresh ice and garnish with apple."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [],
+    "make_ahead": "",
+    "variations": []
+  },
+  "rustic-ratatouille-bread": {
+    "title": "Rustic Ratatouille with Bread",
+    "description": "A French-inspired stew of eggplant, zucchini and peppers with tomatoes and basil, served with bread.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 35,
+    "ingredients": [
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "1", "unit": "", "item": "eggplant, diced" },
+      { "amount": "1", "unit": "", "item": "zucchini, diced" },
+      { "amount": "1", "unit": "", "item": "red bell pepper, diced" },
+      { "amount": "3", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "can", "item": "diced tomatoes (14 oz)" },
+      { "amount": "1/2", "unit": "tsp", "item": "dried thyme" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "1/4", "unit": "cup", "item": "water, plus more if needed" },
+      { "amount": "1/4", "unit": "cup", "item": "torn fresh basil" },
+      { "amount": "4", "unit": "slices", "item": "vegan crusty wheat bread" }
+    ],
+    "steps": [
+      "Heat the olive oil in a large pot over medium heat. Cook the onion for 4 minutes, then add the eggplant, zucchini and bell pepper. Cook for 8 minutes, stirring occasionally.",
+      "Add the garlic and stir for 30 seconds. Add the tomatoes, thyme, salt and water. Cover and simmer for 15 to 20 minutes until the vegetables are tender, adding water if needed.",
+      "Stir in the basil and adjust the salt. Serve with the bread."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the bread label for allergens and animal-derived ingredients."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+    "variations": []
+  },
+  "pasta-e-ceci-rosemary": {
+    "title": "Pasta e Ceci",
+    "description": "Small pasta and chickpeas simmered in a tomato and rosemary broth.",
+    "servings": 4,
+    "prep_minutes": 10,
+    "cook_minutes": 25,
+    "ingredients": [
+      { "amount": "1", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "tsp", "item": "chopped fresh rosemary" },
+      { "amount": "1", "unit": "can", "item": "diced tomatoes (14 oz)" },
+      { "amount": "2", "unit": "cans", "item": "chickpeas (15 oz each), drained and rinsed" },
+      { "amount": "4", "unit": "cups", "item": "vegetable broth" },
+      { "amount": "1", "unit": "cup", "item": "dry small wheat pasta" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh parsley" }
+    ],
+    "steps": [
+      "Heat the olive oil in a large pot over medium heat. Cook the onion for 5 minutes until soft, then stir in the garlic and rosemary for 30 seconds.",
+      "Add the tomatoes, chickpeas, broth and salt and bring to a boil. Add the pasta and simmer uncovered for 10 to 12 minutes, stirring often, until the pasta is tender; add water if needed.",
+      "Taste and adjust the salt, then serve topped with parsley."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the pasta and broth labels for allergens and animal-derived ingredients."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming, adding water if needed.",
+    "variations": []
+  },
+  "fasolakia-green-beans-potato": {
+    "title": "Fasolakia with Potatoes",
+    "description": "Greek-style green beans and potatoes simmered in tomato sauce and served with bread.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 40,
+    "ingredients": [
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "lb", "item": "green beans, trimmed" },
+      { "amount": "1", "unit": "lb", "item": "potatoes, cut into 1-inch chunks" },
+      { "amount": "1", "unit": "can", "item": "diced tomatoes (14 oz)" },
+      { "amount": "1", "unit": "cup", "item": "water" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh parsley" },
+      { "amount": "4", "unit": "slices", "item": "vegan wheat bread" }
+    ],
+    "steps": [
+      "Heat the olive oil in a large pot over medium heat. Cook the onion for 5 minutes, then add the garlic and stir for 30 seconds.",
+      "Add the green beans, potatoes, tomatoes, water and salt. Bring to a boil, reduce the heat, cover and simmer for 30 to 35 minutes until the potatoes and beans are tender, stirring occasionally and adding water if needed.",
+      "Taste, sprinkle with parsley and serve with bread."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the bread label for allergens and animal-derived ingredients."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+    "variations": []
+  },
+  "lemon-dill-spanakorizo": {
+    "title": "Lemon Dill Spanakorizo",
+    "description": "Greek-inspired spinach and rice with lemon and dill.",
+    "servings": 4,
+    "prep_minutes": 10,
+    "cook_minutes": 30,
+    "ingredients": [
+      { "amount": "1", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1", "unit": "cup", "item": "long-grain white rice, rinsed" },
+      { "amount": "2", "unit": "cups", "item": "vegetable broth, plus more if needed" },
+      { "amount": "10", "unit": "oz", "item": "fresh spinach, chopped" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh dill" },
+      { "amount": "2", "unit": "tbsp", "item": "fresh lemon juice" },
+      { "amount": "1", "unit": "", "item": "lemon, cut into wedges" }
+    ],
+    "steps": [
+      "Heat the olive oil in a pot over medium heat. Cook the onion for 5 minutes, then add the garlic and stir for 30 seconds.",
+      "Stir in the rice, broth and salt and bring to a boil. Cover, reduce the heat to low and simmer for 15 minutes.",
+      "Fold in the spinach, cover and cook for 5 minutes more until the rice is tender and the spinach has wilted. Add a splash of broth if dry.",
+      "Stir in the dill and lemon juice, adjust the salt and serve with lemon wedges."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the broth label for allergens and animal-derived ingredients."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+    "variations": []
+  },
+  "beet-cabbage-borscht": {
+    "title": "Beet and Cabbage Borscht",
+    "description": "A vegetable-based ruby beet soup with cabbage, potatoes, carrots and dill.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 40,
+    "ingredients": [
+      { "amount": "1", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "2", "unit": "", "item": "beets, peeled and grated" },
+      { "amount": "2", "unit": "", "item": "carrots, diced" },
+      { "amount": "1", "unit": "lb", "item": "potatoes, diced" },
+      { "amount": "2", "unit": "cups", "item": "shredded cabbage" },
+      { "amount": "1", "unit": "can", "item": "diced tomatoes (14 oz)" },
+      { "amount": "5", "unit": "cups", "item": "vegetable broth" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "1", "unit": "tbsp", "item": "lemon juice" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh dill" }
+    ],
+    "steps": [
+      "Heat the olive oil in a large pot over medium heat. Cook the onion for 5 minutes. Stir in the beets and carrots and cook for 3 minutes.",
+      "Add the potatoes, cabbage, tomatoes, broth and salt. Bring to a boil, reduce the heat and simmer for 25 to 30 minutes until the potatoes and beets are tender.",
+      "Stir in the lemon juice, adjust the salt and serve topped with dill."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the vegetable broth label for allergens and animal-derived ingredients."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+    "variations": []
+  },
+  "pear-rosemary-gin-fizz": {
+    "title": "Pear Rosemary Gin Fizz",
+    "description": "Gin, pear juice and lemon topped with soda and rosemary.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "gin" },
+      { "amount": "2", "unit": "oz", "item": "pear juice" },
+      { "amount": "1/2", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "2", "unit": "oz", "item": "chilled sparkling water" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "thin pear slice" },
+      { "amount": "1", "unit": "", "item": "rosemary sprig" }
+    ],
+    "steps": [
+      "Shake the gin, pear juice and lemon juice with ice until chilled. Strain into a highball glass filled with fresh ice.",
+      "Top with sparkling water and garnish with the pear slice and rosemary."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "pear slice and rosemary",
+      "alcoholic": true,
+      "non_alcoholic_version": "Combine 2 oz pear juice, 1/2 oz lemon juice and 2 oz sparkling water over ice; garnish with pear and rosemary."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [],
+    "make_ahead": "",
+    "variations": []
+  },
+  "mezcal-grapefruit-cooler": {
+    "title": "Mezcal Grapefruit Cooler",
+    "description": "Smoky mezcal, grapefruit and lime topped with sparkling water.",
+    "servings": 1,
+    "prep_minutes": 4,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "mezcal" },
+      { "amount": "2", "unit": "oz", "item": "fresh grapefruit juice" },
+      { "amount": "1/2", "unit": "oz", "item": "fresh lime juice" },
+      { "amount": "2", "unit": "oz", "item": "chilled sparkling water" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "grapefruit wedge" }
+    ],
+    "steps": [
+      "Shake the mezcal, grapefruit juice and lime juice with ice until chilled. Strain into a highball glass over fresh ice.",
+      "Top with sparkling water and garnish with the grapefruit wedge."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "grapefruit wedge",
+      "alcoholic": true,
+      "non_alcoholic_version": "Combine 2 oz grapefruit juice, 1/2 oz lime juice and 3 oz sparkling water over ice; garnish with grapefruit."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [],
+    "make_ahead": "",
+    "variations": []
+  },
+  "aquavit-cucumber-cooler": {
+    "title": "Aquavit Cucumber Cooler",
+    "description": "Aquavit with fresh cucumber, lime and sparkling water, finished with dill.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "aquavit" },
+      { "amount": "3", "unit": "slices", "item": "cucumber, plus a ribbon for garnish" },
+      { "amount": "1/2", "unit": "oz", "item": "fresh lime juice" },
+      { "amount": "1/4", "unit": "oz", "item": "simple syrup" },
+      { "amount": "3", "unit": "oz", "item": "chilled sparkling water" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "fresh dill sprig" }
+    ],
+    "steps": [
+      "Muddle the cucumber slices gently with lime juice and simple syrup in a shaker. Add the aquavit and ice and shake until cold.",
+      "Pour the mixture including the cucumber into a highball glass, adding fresh ice as needed. Top with sparkling water and garnish with the cucumber ribbon and dill."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "cucumber ribbon and dill",
+      "alcoholic": true,
+      "non_alcoholic_version": "Muddle cucumber with lime juice and simple syrup, pour over ice, top with 4 oz sparkling water and garnish with cucumber and dill."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [],
+    "make_ahead": "",
+    "variations": []
+  },
+  "apple-brandy-black-tea-highball": {
+    "title": "Apple Brandy Black Tea Highball",
+    "description": "Apple brandy and chilled black tea over ice with lemon.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "apple brandy" },
+      { "amount": "4", "unit": "oz", "item": "brewed black tea, chilled" },
+      { "amount": "1/4", "unit": "oz", "item": "simple syrup, optional" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon slice" }
+    ],
+    "steps": [
+      "Fill a highball glass with ice. Add the apple brandy, chilled tea and optional simple syrup and stir.",
+      "Garnish with the lemon slice."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "lemon slice",
+      "alcoholic": true,
+      "non_alcoholic_version": "Stir 2 oz apple juice and 4 oz chilled black tea over ice; sweeten to taste and garnish with lemon."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [],
+    "make_ahead": "",
+    "variations": []
+  },
+  "coconut-rum-iced-coffee": {
+    "title": "Coconut Rum Iced Coffee",
+    "description": "Chilled coffee and dark rum with a swirl of coconut milk.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1", "unit": "oz", "item": "dark rum" },
+      { "amount": "4", "unit": "oz", "item": "brewed coffee, chilled" },
+      { "amount": "1", "unit": "oz", "item": "unsweetened canned coconut milk, stirred" },
+      { "amount": "1/4", "unit": "oz", "item": "simple syrup, optional" },
+      { "amount": "", "unit": "", "item": "ice" }
+    ],
+    "steps": [
+      "Fill a rocks glass with ice. Add the dark rum, chilled coffee and optional simple syrup and stir.",
+      "Slowly pour in the coconut milk and stir lightly to create a swirl."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "rocks glass",
+      "garnish": "none",
+      "alcoholic": true,
+      "non_alcoholic_version": "Pour 4 oz chilled coffee and 1 oz stirred unsweetened coconut milk over ice; sweeten to taste."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Check the coconut milk label for any declared allergens."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "yaki-onigiri-sesame": {
+    "title": "Sesame Yaki Onigiri",
+    "description": "Japanese-inspired pan-grilled rice triangles brushed with soy sauce and wrapped with nori.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 15,
+    "ingredients": [
+      { "amount": "2", "unit": "cups", "item": "uncooked short-grain rice, rinsed" },
+      { "amount": "2 1/4", "unit": "cups", "item": "water" },
+      { "amount": "2", "unit": "tbsp", "item": "soy sauce" },
+      { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+      { "amount": "1", "unit": "sheet", "item": "nori, cut into 4 strips" },
+      { "amount": "2", "unit": "tsp", "item": "sesame seeds" }
+    ],
+    "steps": [
+      "Bring the rice and water to a boil in a covered pot. Reduce the heat to low and simmer for 15 minutes until the water is absorbed; let stand covered for 10 minutes.",
+      "When the rice is cool enough to handle, wet your hands and firmly shape the warm rice into four compact triangles.",
+      "Heat the oil in a nonstick skillet over medium heat. Cook the triangles for 4 to 5 minutes per side until lightly crisp. Brush both sides with soy sauce and cook for another minute per side.",
+      "Wrap each triangle with a nori strip and sprinkle with sesame seeds. Serve immediately."
+    ],
+    "allergens": ["sesame", "soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Handle hot rice carefully. Refrigerate cooked rice within 1 hour, and reheat leftovers until steaming."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+    "variations": []
+  },
+  "ginger-scallion-hiyayakko": {
+    "title": "Ginger Scallion Hiyayakko",
+    "description": "Japanese chilled silken tofu with ginger, scallions, soy sauce and sesame.",
+    "servings": 4,
+    "prep_minutes": 10,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "14", "unit": "oz", "item": "silken tofu, chilled and drained" },
+      { "amount": "1", "unit": "tbsp", "item": "grated fresh ginger" },
+      { "amount": "2", "unit": "", "item": "scallions, thinly sliced" },
+      { "amount": "2", "unit": "tbsp", "item": "soy sauce" },
+      { "amount": "2", "unit": "tsp", "item": "sesame seeds" }
+    ],
+    "steps": [
+      "Carefully cut the drained silken tofu into four portions and place on plates.",
+      "Top each portion with ginger and scallions. Drizzle with soy sauce, sprinkle with sesame seeds and serve chilled."
+    ],
+    "allergens": ["sesame", "soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Keep tofu refrigerated until serving and check the label for allergens."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 2 days.",
+    "variations": []
+  },
+  "vegetable-split-pea-soup": {
+    "title": "Vegetable Split Pea Soup",
+    "description": "A hearty green split pea soup with carrots, celery and parsley.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 60,
+    "ingredients": [
+      { "amount": "1", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "onion, diced" },
+      { "amount": "2", "unit": "", "item": "carrots, diced" },
+      { "amount": "2", "unit": "", "item": "celery stalks, diced" },
+      { "amount": "2", "unit": "", "item": "garlic cloves, minced" },
+      { "amount": "1 1/2", "unit": "cups", "item": "dried green split peas, rinsed and picked over" },
+      { "amount": "6", "unit": "cups", "item": "vegetable broth, plus more as needed" },
+      { "amount": "1/2", "unit": "tsp", "item": "dried thyme" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh parsley" }
+    ],
+    "steps": [
+      "Heat the olive oil in a large pot over medium heat. Cook the onion, carrots and celery for 6 to 8 minutes until softened. Add the garlic and stir for 30 seconds.",
+      "Add the split peas, broth, thyme and salt. Bring to a boil, reduce the heat and simmer partially covered for 45 to 55 minutes, stirring occasionally, until the peas are soft. Add broth or water as needed.",
+      "Mash some peas against the side of the pot to thicken the soup. Adjust salt and serve with parsley."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Cooking time varies with the age of the dried peas; simmer longer if they are still firm."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming.",
+    "variations": []
+  },
+  "butternut-sage-risotto": {
+    "title": "Butternut Sage Risotto",
+    "description": "Creamy arborio rice with roasted butternut squash and sage, without dairy.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 45,
+    "ingredients": [
+      { "amount": "3", "unit": "cups", "item": "butternut squash, cut into 1/2-inch cubes" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil, divided" },
+      { "amount": "1/2", "unit": "tsp", "item": "salt, divided" },
+      { "amount": "4", "unit": "cups", "item": "vegetable broth, plus more as needed" },
+      { "amount": "1", "unit": "", "item": "onion, finely diced" },
+      { "amount": "1", "unit": "cup", "item": "arborio rice" },
+      { "amount": "1", "unit": "tbsp", "item": "chopped fresh sage" }
+    ],
+    "steps": [
+      "Heat the oven to 425°F. Toss the squash with 1 tablespoon olive oil and 1/4 teaspoon salt on a baking sheet. Roast for 25 to 30 minutes until tender and lightly browned, turning once.",
+      "Meanwhile, warm the broth in a saucepan and keep it hot over low heat. Heat the remaining olive oil in a wide pot over medium heat and cook the onion for 5 minutes.",
+      "Stir in the rice and sage for 1 minute. Add the hot broth a ladleful at a time, stirring often and allowing most liquid to absorb before adding more. Continue for about 20 to 25 minutes until the rice is tender but still slightly firm; add hot water if needed.",
+      "Fold in the squash and remaining salt. Taste and serve hot."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Check the broth label for allergens and animal-derived ingredients."],
+    "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until steaming, adding water if needed.",
+    "variations": []
+  },
+  "cranberry-ginger-rye-highball": {
+    "title": "Cranberry Ginger Rye Highball",
+    "description": "Rye whiskey with tart cranberry juice and ginger ale over ice.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "rye whiskey" },
+      { "amount": "2", "unit": "oz", "item": "unsweetened cranberry juice" },
+      { "amount": "3", "unit": "oz", "item": "chilled ginger ale" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "orange slice" }
+    ],
+    "steps": [
+      "Fill a highball glass with ice. Add the whiskey, cranberry juice and ginger ale and stir gently.",
+      "Garnish with the orange slice."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "orange slice",
+      "alcoholic": true,
+      "non_alcoholic_version": "Combine 2 oz cranberry juice, 3 oz ginger ale and 2 oz sparkling water over ice; garnish with orange."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [],
+    "make_ahead": "",
+    "variations": []
+  },
+  "cucumber-mint-vodka-lemonade": {
+    "title": "Cucumber Mint Vodka Lemonade",
+    "description": "Vodka and lemonade with fresh cucumber and mint.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "vodka" },
+      { "amount": "4", "unit": "oz", "item": "chilled lemonade" },
+      { "amount": "3", "unit": "slices", "item": "cucumber" },
+      { "amount": "4", "unit": "", "item": "fresh mint leaves" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon slice" }
+    ],
+    "steps": [
+      "Gently muddle the cucumber and mint in a highball glass. Fill with ice.",
+      "Add the vodka and lemonade, stir gently and garnish with the lemon slice."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "lemon slice",
+      "alcoholic": true,
+      "non_alcoholic_version": "Muddle cucumber and mint, add ice and 4 oz lemonade, and top with 2 oz sparkling water. Garnish with lemon."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [],
+    "make_ahead": "",
+    "variations": []
+  },
+  "rum-hibiscus-iced-tea": {
+    "title": "Rum Hibiscus Iced Tea",
+    "description": "Dark rum and chilled hibiscus tea with a slice of orange.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "dark rum" },
+      { "amount": "4", "unit": "oz", "item": "brewed unsweetened hibiscus tea, chilled" },
+      { "amount": "1/2", "unit": "oz", "item": "simple syrup, or to taste" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "orange slice" }
+    ],
+    "steps": [
+      "Fill a highball glass with ice. Add the rum, chilled hibiscus tea and simple syrup and stir.",
+      "Garnish with the orange slice."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "orange slice",
+      "alcoholic": true,
+      "non_alcoholic_version": "Stir 4 oz chilled hibiscus tea and simple syrup to taste over ice; garnish with orange."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [],
+    "make_ahead": "",
+    "variations": []
+  },
+  "bourbon-coffee-old-fashioned": {
+    "title": "Bourbon Coffee Old Fashioned",
+    "description": "Bourbon and chilled espresso, lightly sweetened and finished with orange peel.",
+    "servings": 1,
+    "prep_minutes": 4,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "bourbon" },
+      { "amount": "1", "unit": "oz", "item": "brewed espresso, cooled" },
+      { "amount": "1/4", "unit": "oz", "item": "simple syrup" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "orange peel twist" }
+    ],
+    "steps": [
+      "Add the bourbon, cooled espresso and simple syrup to a mixing glass with ice and stir until chilled.",
+      "Strain into a rocks glass over a large ice cube. Twist the orange peel over the drink and drop it in."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "rocks glass",
+      "garnish": "orange twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Stir 2 oz chilled black tea, 1 oz cooled espresso and simple syrup to taste over ice; garnish with orange peel."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [],
+    "make_ahead": "",
+    "variations": []
+  },
+  "tequila-watermelon-basil-cooler": {
+    "title": "Tequila Watermelon Basil Cooler",
+    "description": "Tequila, watermelon, lime and soda with fresh basil.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "blanco tequila" },
+      { "amount": "3", "unit": "oz", "item": "strained fresh watermelon juice" },
+      { "amount": "1/2", "unit": "oz", "item": "fresh lime juice" },
+      { "amount": "2", "unit": "oz", "item": "chilled sparkling water" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "small watermelon wedge" },
+      { "amount": "1", "unit": "", "item": "fresh basil leaf" }
+    ],
+    "steps": [
+      "Shake the tequila, watermelon juice and lime juice with ice until cold. Strain into a highball glass over fresh ice.",
+      "Top with sparkling water and garnish with the watermelon wedge and basil."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "watermelon wedge and basil",
+      "alcoholic": true,
+      "non_alcoholic_version": "Combine 3 oz watermelon juice, 1/2 oz lime juice and 2 oz sparkling water over ice; garnish with watermelon and basil."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [],
+    "make_ahead": "",
+    "variations": []
+  },
+  "matcha-shochu-oat-latte": {
+    "title": "Matcha Shochu Oat Latte",
+    "description": "A chilled matcha and oat milk drink with Japanese shochu.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1", "unit": "tsp", "item": "matcha powder" },
+      { "amount": "2", "unit": "tbsp", "item": "warm water" },
+      { "amount": "2", "unit": "oz", "item": "shochu" },
+      { "amount": "4", "unit": "oz", "item": "unsweetened oat milk" },
+      { "amount": "1/4", "unit": "oz", "item": "simple syrup, optional" },
+      { "amount": "", "unit": "", "item": "ice" }
+    ],
+    "steps": [
+      "Whisk the matcha with the warm water until smooth and lump-free.",
+      "Fill a highball glass with ice. Add the shochu, oat milk and optional simple syrup. Pour in the matcha and stir gently."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "none",
+      "alcoholic": true,
+      "non_alcoholic_version": "Whisk matcha with warm water, then stir with 4 oz oat milk over ice; sweeten to taste."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Check the oat milk label for allergens and gluten-free certification if needed."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "peach-oolong-bourbon-tea": {
+    "title": "Peach Oolong Bourbon Tea",
+    "description": "Bourbon and chilled oolong tea with peach nectar.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "bourbon" },
+      { "amount": "3", "unit": "oz", "item": "brewed oolong tea, chilled" },
+      { "amount": "2", "unit": "oz", "item": "peach nectar" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "fresh peach slice" }
+    ],
+    "steps": [
+      "Fill a highball glass with ice. Add the bourbon, chilled oolong tea and peach nectar, and stir gently.",
+      "Garnish with the peach slice."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "peach slice",
+      "alcoholic": true,
+      "non_alcoholic_version": "Stir 3 oz chilled oolong tea and 2 oz peach nectar over ice; garnish with peach."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [],
+    "make_ahead": "",
+    "variations": []
+  },
+  "carrot-ginger-vodka-cooler": {
+    "title": "Carrot Ginger Vodka Cooler",
+    "description": "Carrot juice, fresh ginger and lemon with vodka and sparkling water.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "vodka" },
+      { "amount": "3", "unit": "oz", "item": "chilled carrot juice" },
+      { "amount": "1/2", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "1/4", "unit": "tsp", "item": "finely grated fresh ginger" },
+      { "amount": "2", "unit": "oz", "item": "chilled sparkling water" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "lemon slice" }
+    ],
+    "steps": [
+      "Shake the vodka, carrot juice, lemon juice and ginger with ice until chilled. Strain into a highball glass over fresh ice.",
+      "Top with sparkling water and garnish with the lemon slice."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "lemon slice",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake carrot juice, lemon juice and ginger with ice, strain over fresh ice and top with 2 oz sparkling water; garnish with lemon."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [],
+    "make_ahead": "",
+    "variations": []
+  },
+  "beet-orange-gin-cocktail": {
+    "title": "Beet Orange Gin Cocktail",
+    "description": "Beet and orange juices shaken with gin, served over ice.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "gin" },
+      { "amount": "1", "unit": "oz", "item": "chilled beet juice" },
+      { "amount": "2", "unit": "oz", "item": "fresh orange juice" },
+      { "amount": "1/2", "unit": "oz", "item": "fresh lemon juice" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "orange slice" }
+    ],
+    "steps": [
+      "Shake the gin, beet juice, orange juice and lemon juice with ice until chilled.",
+      "Strain into a rocks glass over fresh ice and garnish with the orange slice."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "rocks glass",
+      "garnish": "orange slice",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake 1 oz beet juice, 2 oz orange juice and 1/2 oz lemon juice with ice; strain over fresh ice and garnish with orange."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [],
+    "make_ahead": "",
+    "variations": []
+  },
+  "saffron-cardamom-gin-tonic": {
+    "title": "Saffron Cardamom Gin Tonic",
+    "description": "Gin and tonic with saffron, cardamom and orange.",
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "2", "unit": "oz", "item": "gin" },
+      { "amount": "4", "unit": "oz", "item": "chilled tonic water" },
+      { "amount": "1", "unit": "pinch", "item": "saffron threads" },
+      { "amount": "1", "unit": "", "item": "cardamom pod, lightly crushed" },
+      { "amount": "1", "unit": "tbsp", "item": "warm water" },
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "thin orange slice" }
+    ],
+    "steps": [
+      "Steep the saffron and crushed cardamom pod in the warm water for 5 minutes. Remove the cardamom pod.",
+      "Fill a highball glass with ice. Add the gin and saffron water, top with tonic and stir gently. Garnish with the orange slice."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "highball",
+      "garnish": "orange slice",
+      "alcoholic": true,
+      "non_alcoholic_version": "Steep saffron and cardamom in warm water for 5 minutes, remove the pod, then add the liquid to 4 oz tonic over ice and garnish with orange."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [],
+    "make_ahead": "",
+    "variations": []
+  },
+  "pandan-coconut-rum": {
+    "title": "Pandan Coconut Rum",
+    "description": "A creamy rum cocktail scented with pandan and coconut.",
+    "servings": 1,
+    "prep_minutes": 10,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "amount": "1", "unit": "", "item": "pandan leaf, plus a small knotted leaf for garnish" },
+      { "amount": "3", "unit": "oz", "item": "unsweetened coconut milk" },
+      { "amount": "2", "unit": "oz", "item": "white rum" },
+      { "amount": "1/2", "unit": "oz", "item": "simple syrup" },
+      { "amount": "", "unit": "", "item": "ice" }
+    ],
+    "steps": [
+      "Cut the pandan leaf into short pieces and gently bruise them. Blend with the coconut milk until fragrant, then strain through a fine sieve, pressing gently; discard the solids.",
+      "Shake the strained coconut milk, rum and simple syrup with ice until chilled. Strain into a rocks glass over fresh ice and garnish with the knotted pandan leaf."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "rocks glass",
+      "garnish": "knotted pandan leaf",
+      "alcoholic": true,
+      "non_alcoholic_version": "Blend and strain the pandan and coconut milk as above; shake with 2 oz chilled water, simple syrup and ice, then strain over fresh ice."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Use culinary pandan leaves and discard the fibrous pieces after straining. Shake canned coconut milk before measuring."],
+    "make_ahead": "",
+    "variations": []
+  },
+  "grilled-pineapple-rosemary-mezcal": {
+    "title": "Grilled Pineapple Rosemary Mezcal",
+    "description": "Smoky mezcal, grilled pineapple and rosemary with fresh lime.",
+    "servings": 1,
+    "prep_minutes": 8,
+    "cook_minutes": 5,
+    "ingredients": [
+      { "amount": "1", "unit": "", "item": "pineapple wedge, plus a small wedge for garnish" },
+      { "amount": "1", "unit": "", "item": "small rosemary sprig, plus a small sprig for garnish" },
+      { "amount": "2", "unit": "oz", "item": "mezcal" },
+      { "amount": "3/4", "unit": "oz", "item": "fresh lime juice" },
+      { "amount": "1/2", "unit": "oz", "item": "simple syrup" },
+      { "amount": "", "unit": "", "item": "ice" }
+    ],
+    "steps": [
+      "Heat a grill pan over medium-high heat. Grill the pineapple wedge for about 2 minutes per side until lightly marked, then let cool. Reserve the garnish wedge.",
+      "Muddle the cooled grilled pineapple and rosemary sprig in a shaker. Add mezcal, lime juice, simple syrup and ice; shake until cold.",
+      "Double-strain into a rocks glass over fresh ice. Garnish with the reserved pineapple wedge and rosemary sprig."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "rocks glass",
+      "garnish": "pineapple wedge and rosemary sprig",
+      "alcoholic": true,
+      "non_alcoholic_version": "Muddle grilled pineapple and rosemary, shake with lime, simple syrup, 2 oz chilled water and ice, and double-strain over fresh ice."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": ["Adjust syrup to the sweetness of the pineapple. Use a separate clean grill pan if avoiding cross-contact."],
+    "make_ahead": "",
     "variations": []
   }
 }

@@ -45,6 +45,7 @@ const detail = (text, max = 40) => {
 const RENNET = /\b(?:parmesan|parmigiano|pecorino|grana padano|cotija)/i;
 const MEAT = /\b(?:chicken|beef|pork|lamb|mutton|goat(?! cheese)|veal|duck|turkey|cornish hens?|oxtail|tripe|brisket|chuck|sirloin|ribeye|tenderloin|flank steak|steaks?|short ribs|spareribs|shank|bacon|pancetta|guanciale|prosciutto|ham\b|pepperoni|salami|chorizo|chouri[cç]o|lingui[cç]a|sausages?|kielbasa|andouille|bratwurst|lap cheong|lard|suet|marrow|bones?\b|doner|meat|gelatin|fish|salmon|trout|tuna|albacore|yellowfin|cod\b|haddock|catfish|tilapia|halibut|mahi|anchov|sardine|mackerel|eel\b|unagi|bonito|katsuobushi|dashi|saltfish|shrimp|prawn|crab|clams?\b|clamato|mussels?|lobster|scallops?|oyster sauce|squid|octopus|conch|crayfish|bagoong|belacan|terasi|ikan bilis|worcestershire|nuoc cham|ham hocks?)/i;
 const MEAT_UNSURE = /\b(?:broth|stock\b|stock cubes?|bouillon|kimchi|curry paste|laksa paste|nam prik pao|chili paste|sinigang|fish-free)/i;
+const PLANT_MILK = /\b(oat|soy|soya|almond|rice|cashew|hemp|pea|flax|macadamia|hazelnut|pistachio|dairy-free)[- ]?(?:milk|cream|creamer|yogh?urt|sour cream)\b/g;
 const PLANT_WORDS = /\b(vegetable (?:broth|stock)|kombu dashi|mushroom dashi|eggplant|butter beans|butter lettuce|butternut|cocoa butter|peanut butter|cream of coconut|coconut (?:cream|milk)|honeydew|crème de [a-zûé]+|creme de [a-z]+|cream sherry|ginger beer|root beer)\b/g;
 const DAIRY = /\b(?:butter|buttermilk|ghee|smen|kibbeh|milk|cream|crema|cheese|cheddar|mozzarella|parmesan|pecorino|kefalotyri|ricotta|feta|paneer|queso|quesillo|oaxaca|monterey jack|gruy[eè]re|provolone|swiss|yogh?urt|irish cream|mashed potatoes|naan|brioche|mascarpone|cr[eè]me fra[iî]che|kefir|quark|labneh|halloumi|burrata|custard|ice cream|dulce de leche|queso fresco|cotija|cheese curds)/i;
 const DAIRY_UNSURE = /\b(?:bread|rolls|buns|pav|english muffins|puff pastry|pie crusts?|empanada dough|paratha|roti|cornbread|gingersnap|chocolate(?! bitters))/i;
@@ -59,7 +60,12 @@ const VEGAN_OK = /\b(?:vegan|plant-based)(?: (?!and\b|or\b|with\b|plus\b)[a-z'-]
 export function image_diet_note(ingredients = []) {
   const items = ingredients.map((i) => String(i ?? "").toLowerCase().normalize("NFC"));
   if (!items.length) return "";
-  const read = (text, qualified) => text.replace(qualified, " ok ").replace(PLANT_WORDS, " ok ");
+  // As the app's clean(): plant milks keep their source word, and cream sherry is still sherry (it may be fined).
+  const read = (text, qualified) =>
+    text
+      .replace(qualified, " ok ")
+      .replace(PLANT_MILK, (_m, source) => ` ${source} drink `)
+      .replace(PLANT_WORDS, (m) => (m === "cream sherry" ? " sherry " : " ok "));
   const vegetarian = items.every((i) => {
     const t = read(i, VEGETARIAN_OK);
     return !MEAT.test(t) && !RENNET.test(t) && !MEAT_UNSURE.test(t);
@@ -109,6 +115,14 @@ export function image_prompt(kind, name, details = {}) {
     .join(" ");
 }
 
+/**
+ * The photos the app shows. A hidden one (a wrong photo waiting to be replaced) is left out everywhere, as the app
+ * leaves it out.
+ */
+function shown(manifest) {
+  return (manifest.photos || []).filter((photo) => !photo.hidden);
+}
+
 /** Every dish and drink that has a hand-picked photo, as library keys. Only these can be opened from the Home photo wall. */
 export function curated_keys(curated_dir = CURATED_DIR) {
   let manifest;
@@ -118,7 +132,7 @@ export function curated_keys(curated_dir = CURATED_DIR) {
     return new Set();
   }
   const keys = new Set();
-  for (const photo of manifest.photos || []) for (const name of photo.names || []) {
+  for (const photo of shown(manifest)) for (const name of photo.names || []) {
     const key = image_key(photo.kind, name);
     if (key) keys.add(key);
   }
@@ -137,7 +151,7 @@ export function curated_catalog(curated_dir = CURATED_DIR) {
 function read_catalog(curated_dir) {
   try {
     const manifest = JSON.parse(readFileSync(join(curated_dir, "manifest.json"), "utf8"));
-    return (manifest.photos || []).flatMap((photo) => {
+    return shown(manifest).flatMap((photo) => {
       const names = Array.isArray(photo.names) ? photo.names.filter((name) => typeof name === "string" && image_key(photo.kind, name)) : [];
       if (!names.length || !/^[a-z0-9-]+\.jpg$/.test(photo.file)) return [];
       return [{ name: names[0], kind: photo.kind, aliases: names.slice(1), image: `/images/${image_key(photo.kind, names[0])}.jpg` }];
@@ -156,7 +170,7 @@ export function install_curated(dir, curated_dir = CURATED_DIR) {
     return 0;
   }
   let installed = 0;
-  for (const photo of manifest.photos || []) {
+  for (const photo of shown(manifest)) {
     if (!/^[a-z0-9-]+\.jpg$/.test(photo.file)) continue;
     for (const name of photo.names || []) {
       const key = image_key(photo.kind, name);

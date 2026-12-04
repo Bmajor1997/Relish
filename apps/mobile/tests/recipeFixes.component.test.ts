@@ -88,7 +88,7 @@ vi.mock("../src/camera/CameraProvider", () => ({
 }));
 vi.mock("../src/onboarding/OnboardingProvider", () => ({ useOnboarding: () => ({ values: { diets: [] } }) }));
 vi.mock("../src/settings/PreferencesProvider", () => ({ usePreferences: () => ({ busy: false, error: null, values: {} }) }));
-vi.mock("../src/recipes/collectionPhotos", () => ({ COLLECTION: mocks.collection }));
+vi.mock("../src/recipes/collectionPhotos", () => ({ COLLECTION: mocks.collection, RETIRED_IDS: {} }));
 vi.mock("../src/recipes/bundled", () => ({
   bundled_recipe: (dish: unknown) => mocks.bundled_recipe(dish),
   bundled_version: (id: string, diet: string | null) => mocks.bundled_version(id, diet),

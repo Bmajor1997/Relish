@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { create_app } from "../server/app.js";
-import { create_image_library, curated_catalog, image_diet_note, image_key, image_prompt, install_curated, normalize_dish_name } from "../server/dish_images.js";
+import { create_image_library, curated_catalog, curated_keys, image_diet_note, image_key, image_prompt, install_curated, normalize_dish_name } from "../server/dish_images.js";
 import { create_usage_store } from "../server/usage_store.js";
 
 const JPEG = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(4000, 9)]);
@@ -83,12 +83,17 @@ test("a vegetarian or vegan recipe's photo prompt shows what the recipe makes, a
   assert.match(image_diet_note(["rice", "vegetable broth"]), /It is vegan/);
   assert.match(image_diet_note(["udon", "kombu dashi", "scallions"]), /vegetarian|vegan/);
   assert.equal(image_diet_note(["udon", "dashi"]), "", "plain dashi is usually bonito");
+  // Plant milks aren't dairy; cream sherry is still sherry, which may be fined with egg or milk.
+  assert.match(image_diet_note(["rum", "unsweetened oat milk", "cinnamon"]), /It is vegan/);
+  assert.match(image_diet_note(["rum", "dairy-free yogurt"]), /It is vegan/);
+  assert.match(image_diet_note(["rum", "whole milk"]), /It is vegetarian:/);
+  assert.match(image_diet_note(["rum", "cream sherry, to float"]), /It is vegetarian:/);
 });
 
 test("the photo's diet words are the app's own, copied exactly", () => {
   const app = readFileSync(new URL("../apps/mobile/src/recipes/diets.ts", import.meta.url), "utf8");
   const server = readFileSync(new URL("../server/dish_images.js", import.meta.url), "utf8");
-  for (const name of ["RENNET", "MEAT", "MEAT_UNSURE", "PLANT_WORDS", "DAIRY", "DAIRY_UNSURE", "EGG", "EGG_UNSURE", "HONEY", "FINED", "VEGETARIAN_OK", "VEGAN_OK"]) {
+  for (const name of ["RENNET", "MEAT", "MEAT_UNSURE", "PLANT_MILK", "PLANT_WORDS", "DAIRY", "DAIRY_UNSURE", "EGG", "EGG_UNSURE", "HONEY", "FINED", "VEGETARIAN_OK", "VEGAN_OK"]) {
     const literal = (source) => source.match(new RegExp(`const ${name} =\\s*(/.*?/[gi]*);`, "s"))?.[1].replace(/\s+/g, " ");
     assert.ok(literal(app), name);
     assert.equal(literal(server), literal(app), name);
@@ -181,6 +186,23 @@ test("installing hand-picked photos is safe to repeat and ignores bad entries", 
   assert.deepEqual(readdirSync(dir), [`${image_key("cocktail", "Kamikaze")}.jpg`]);
 });
 
+test("a hidden photo (a retired duplicate) is never installed, listed or matched; its names go to the dish it became", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "mm-curated-"));
+  const curated = mkdtempSync(join(tmpdir(), "mm-curated-src-"));
+  t.after(() => [dir, curated].forEach((d) => rmSync(d, { recursive: true, force: true })));
+  writeFileSync(join(curated, "old.jpg"), Buffer.concat([JPEG, Buffer.from("old")]));
+  writeFileSync(join(curated, "kept.jpg"), Buffer.concat([JPEG, Buffer.from("kept")]));
+  writeFileSync(join(curated, "manifest.json"), JSON.stringify({ photos: [
+    // Listed first, so if hidden photos were installed, the old photo would win the shared name.
+    { file: "old.jpg", kind: "meal", names: ["Mujadara"], hidden: true, hidden_reason: "duplicate", merged_into: "kept" },
+    { file: "kept.jpg", kind: "meal", names: ["Mujaddara", "Mujadara"] },
+  ] }));
+  assert.equal(install_curated(dir, curated), 2);
+  assert.ok(readFileSync(join(dir, `${image_key("meal", "Mujadara")}.jpg`)).toString().endsWith("kept"));
+  assert.deepEqual(curated_catalog(curated).map((c) => [c.name, c.aliases]), [["Mujaddara", ["Mujadara"]]]);
+  assert.deepEqual([...curated_keys(curated)].sort(), [image_key("meal", "Mujaddara"), image_key("meal", "Mujadara")].sort());
+});
+
 test("a missing photo is created once in the background, then served to everyone", async (t) => {
   const { images, store, calls, dir } = library(t, { delay: 30 });
   assert.deepEqual(images.status({ kind: "cocktail", name: "Imaginary Test Cocktail", user_id: "alice" }), { status: "pending", url: null });
@@ -268,12 +290,26 @@ test("a photo's guesses get the library photo if there is one, never a new one, 
   assert.equal((await fetch(`${base}/api/dish-image?kind=cocktail&name=Kamikaze`)).status, 401, "asking for a photo needs sign-in");
 });
 
+test("a removed duplicate's old id points at a dish that is shown, and is no longer a photo of its own", () => {
+  const manifest = JSON.parse(readFileSync(new URL("../data/curated-photos/manifest.json", import.meta.url), "utf8"));
+  const shown = new Set(manifest.photos.filter((p) => !p.hidden).map((p) => p.file.replace(/\.jpg$/, "")));
+  for (const [old, kept] of Object.entries(manifest.retired_ids ?? {})) {
+    assert.ok(shown.has(kept), `${old} points at ${kept}, a dish that is shown`);
+    assert.ok(!manifest.photos.some((p) => p.file === `${old}.jpg`), `${old} has no photo entry of its own`);
+    assert.equal(manifest.retired_ids[kept], undefined, `${kept} is not itself retired`);
+  }
+});
+
 test("every hand-picked photo in the repo exists, is a JPEG, and no drink name is claimed twice", () => {
   const curated = new URL("../data/curated-photos/", import.meta.url);
   const manifest = JSON.parse(readFileSync(new URL("manifest.json", curated), "utf8"));
   const seen = new Map();
   for (const photo of manifest.photos) {
     assert.match(photo.file, /^[a-z0-9-]+\.jpg$/, photo.file);
+    if (photo.hidden) {
+      assert.ok(photo.hidden_reason, `${photo.file} says why it is hidden`);
+      continue;
+    }
     const bytes = readFileSync(new URL(photo.file, curated));
     assert.deepEqual([...bytes.subarray(0, 3)], [0xff, 0xd8, 0xff], `${photo.file} is a JPEG`);
     assert.ok(photo.names.length > 0, `${photo.file} covers at least one name`);
@@ -290,7 +326,8 @@ test("every hand-picked photo in the repo exists, is a JPEG, and no drink name i
 test("explore catalog exposes one entry per curated image with searchable aliases and matching image URLs", () => {
   const catalog = curated_catalog();
   const manifest = JSON.parse(readFileSync(new URL("../data/curated-photos/manifest.json", import.meta.url), "utf8"));
-  assert.equal(catalog.length, manifest.photos.length);
+  // Hidden photos (retired duplicates) stay out, as they do in the app.
+  assert.equal(catalog.length, manifest.photos.filter((photo) => !photo.hidden).length);
   const margarita = catalog.find((item) => item.kind === "cocktail" && item.name === "Margarita");
   assert.ok(margarita);
   assert.ok(margarita.aliases.includes("Classic Margarita"));

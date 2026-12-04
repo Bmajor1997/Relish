@@ -78,7 +78,7 @@ it("puts the search bar at the top, under the title and above the Kitchen shortc
     tree = create(createElement(HomeScreen));
   });
   const label = `Search ${rounded_count(COLLECTION.length)} recipes`;
-  expect(label).toBe("Search 700+ recipes");
+  expect(label).toBe("Search 800+ recipes");
   const search = tree.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === label);
   expect(search).toHaveLength(1);
   expect(search[0].props.accessibilityRole).toBe("search");
@@ -105,5 +105,25 @@ it("no longer has the Explore the collection card or its photo collage", async (
   const headers = tree.root.findAll((i) => i.type === "Text" && i.props.accessibilityRole === "header").map((h) => text_of(h));
   expect(headers).not.toContain("Explore the collection");
   expect(JSON.stringify(tree.toJSON())).not.toContain("Explore the collection");
+  tree.unmount();
+});
+
+it("each See all opens its row afresh, even the same row twice, so earlier Explore filters never carry over", async () => {
+  mocks.navigate.mockClear();
+  let tree!: Rendered;
+  await act(async () => {
+    tree = create(createElement(HomeScreen));
+  });
+  const see_all = tree.root.findAll((i) => i.type === "Pressable" && String(i.props.accessibilityLabel).startsWith("See all "));
+  expect(see_all.length).toBeGreaterThan(1);
+  for (const link of [see_all[0], see_all[0], see_all[1]]) {
+    await act(async () => (link.props.onPress as () => void)());
+    await new Promise((resolve) => setTimeout(resolve, 2));
+  }
+  const calls = mocks.navigate.mock.calls.map(([to]) => to as { pathname: string; params: { shelf: string; open: string } });
+  expect(calls.map((c) => c.pathname)).toEqual(["/explore", "/explore", "/explore"]);
+  expect(calls[0].params.shelf).toBe(calls[1].params.shelf);
+  expect(calls[2].params.shelf).not.toBe(calls[0].params.shelf);
+  expect(new Set(calls.map((c) => c.params.open)).size).toBe(3);
   tree.unmount();
 });

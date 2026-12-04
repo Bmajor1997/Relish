@@ -36,7 +36,7 @@ vi.mock("react-native", async () => {
       const render_item = p["renderItem"] as (x: { item: Candidate }) => ReactNode;
       return h(
         "List",
-        { style: p["style"] },
+        { style: p["style"], keyboardShouldPersistTaps: p["keyboardShouldPersistTaps"] },
         ...(p.data.length ? p.data.map((item) => render_item({ item })) : [p["ListEmptyComponent"] as ReactNode]),
       );
     },
@@ -109,5 +109,21 @@ it("still searches, chooses and closes", async () => {
   expect(on_close).toHaveBeenCalledTimes(1);
   await act(async () => (tree.root.findAll((i) => i.type === "Modal")[0].props.onRequestClose as () => void)());
   expect(on_close).toHaveBeenCalledTimes(2);
+  tree.unmount();
+});
+
+it("a result can be chosen with one tap while the keyboard is up: nothing between the pop-up and it swallows the tap", async () => {
+  const { tree, on_pick } = await render();
+  await act(async () => (tree.root.findAll((i) => i.type === "TextInput")[0].props.onChangeText as (t: string) => void)("marg"));
+  const result = tree.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === "Choose Margarita")[0];
+  expect(result).toBeDefined();
+  // Every scrolling container between the Modal (its own window) and the result lets a tap through to the result.
+  const containers = ancestors(result).filter((a) => ["List", "ScrollView"].includes(String(a.type)));
+  expect(containers.length).toBeGreaterThan(0);
+  for (const c of containers) expect(["handled", "always"]).toContain(c.props.keyboardShouldPersistTaps);
+  expect(ancestors(result).some((a) => a.type === "Modal")).toBe(true);
+  await act(async () => (result.props.onPress as () => void)());
+  expect(on_pick).toHaveBeenCalledTimes(1);
+  expect(on_pick).toHaveBeenCalledWith(expect.objectContaining({ bundled_id: "margarita" }));
   tree.unmount();
 });

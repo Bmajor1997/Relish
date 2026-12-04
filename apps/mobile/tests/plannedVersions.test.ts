@@ -18,6 +18,7 @@ const library: Recipe = {
 vi.mock("expo-router", () => ({ router: { push: vi.fn() } }));
 vi.mock("../src/recipes/collectionPhotos", () => ({
   COLLECTION: [{ id: "chana-masala", name: "Chana Masala", kind: "meal", aliases: [], source: 1 }],
+  RETIRED_IDS: {},
 }));
 vi.mock("../src/recipes/bundled", () => ({ bundled_recipe: () => library, bundled_photo_uri: async () => "file:///chana.jpg" }));
 vi.mock("../src/saved/savedCover", () => ({ saved_as_current: async () => ({ status: "ready" }) }));
