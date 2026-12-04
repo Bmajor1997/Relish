@@ -65,7 +65,7 @@ async function workflow_harness() {
       if (fn === rest.issues.listComments) return evidence.comments;
       if (fn === rest.checks.listForRef) {
         lookups.push(query);
-        return evidence.legacy_checks;
+        return query.filter === "latest" ? evidence.legacy_checks.filter(item => !item.superseded) : evidence.legacy_checks;
       }
       return [];
     },
@@ -103,7 +103,7 @@ test("a blocking legacy check requires a fresh PR head even after a clean review
     const { head, statuses, evidence, lookups, messages, execute } = await workflow_harness();
     evidence.legacy_checks = [{ name: "Review readiness", app: { slug: "github-actions" }, ...legacy }];
     await execute();
-    assert.deepEqual(lookups, [{ owner: "a", repo: "b", ref: head, check_name: "Review readiness", filter: "all", per_page: 100 }]);
+    assert.deepEqual(lookups, [{ owner: "a", repo: "b", ref: head, check_name: "Review readiness", filter: "latest", per_page: 100 }]);
     assert.deepEqual(statuses.map((status) => status.state), ["pending", "failure"]);
     assert.match(messages[0], /Update the PR branch after the new workflow is on main/);
 
@@ -152,4 +152,15 @@ test("scheduled refresh reuses an unchanged recent status without hiding a new b
   previous.updated_at = "2000-01-01T00:00:00Z";
   await execute();
   assert.deepEqual(statuses.map((status) => status.state), ["success"]);
+});
+
+test("a superseded legacy failure does not block the latest successful check", async () => {
+  const { statuses, evidence, execute } = await workflow_harness();
+  const legacy = { name: "Review readiness", app: { slug: "github-actions" }, status: "completed" };
+  evidence.legacy_checks = [
+    { ...legacy, conclusion: "success" },
+    { ...legacy, conclusion: "failure", superseded: true },
+  ];
+  await execute();
+  assert.deepEqual(statuses.map((status) => status.state), ["pending", "success"]);
 });

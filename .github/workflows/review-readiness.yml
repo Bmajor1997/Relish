@@ -124,7 +124,7 @@ jobs:
                 // Do not create or rewrite legacy check runs. Require a fresh head for
                 // a commit with a blocking legacy check after the workflow is deployed.
                 const legacy_checks = await github.paginate(github.rest.checks.listForRef, {
-                  owner, repo, ref: head, check_name: REVIEW_CONTEXT, filter: "all", per_page: 100,
+                  owner, repo, ref: head, check_name: REVIEW_CONTEXT, filter: "latest", per_page: 100,
                 });
                 const legacy_blocked = legacy_checks.some(item => item.name === REVIEW_CONTEXT &&
                   item.app?.slug === "github-actions" &&
