@@ -164,7 +164,7 @@ it("keeps search, the Meals/Cocktails chips and the Plant-packed meals filter wo
 
 it("keeps PR 128's rounded search count and shows exact result counts and times", async () => {
   await render();
-  expect(tree.root.findAll((i) => i.type === "TextInput")[0].props.placeholder).toBe("Search 800+ recipes");
+  expect(tree.root.findAll((i) => i.type === "TextInput")[0].props.placeholder).toBe("Search by recipe or ingredient");
   expect(tree.root.findAll((i) => i.type === "Text" && i.props.accessibilityLiveRegion === "polite").map(text_of)).toContain("800 recipes");
   await tap_chip("Meals");
   expect(row_ids()).toHaveLength(394);
@@ -234,14 +234,14 @@ it("distinguishes alcohol-free recipes from options and helps recover when no or
   await tap_chip("Cocktails");
   await tap_chip("Alcohol-free");
   expect(row_ids()).toHaveLength(0);
-  await tap_chip("Show alcohol-free options");
+  await tap_chip("Show cocktails with alcohol-free versions");
   expect(row_ids()).toHaveLength(281);
   expect(
     tree.root
       .findAll((i) => i.type === "Text")
       .map(text_of)
       .join(" "),
-  ).toContain("These open the regular drink");
+  ).toContain("Open a cocktail and choose its alcohol-free version");
   tree.unmount();
 });
 
@@ -286,17 +286,17 @@ it("a second See all of the same row starts afresh; coming back by the tab keeps
   const show = async () => act(async () => tree.update(createElement(ExploreScreen)));
   mocks.params = { shelf: "quick", open: "1" };
   await render();
-  expect(selected()).toEqual(["Meals", "Ready in 30 minutes"]);
+  expect(selected()).toEqual(["30 minutes or less", "Meals"]);
   await tap_chip("Plant-packed");
   await search("lentil");
   // Back to Explore by the tab bar: the same link, so the person's filters and search stay.
   await show();
-  expect(selected()).toEqual(["Meals", "Plant-packed", "Ready in 30 minutes"]);
+  expect(selected()).toEqual(["30 minutes or less", "Meals", "Plant-packed"]);
   expect(query()).toBe("lentil");
   // Home's See all again, for the same row: it opens that row afresh.
   mocks.params = { shelf: "quick", open: "2" };
   await show();
-  expect(selected()).toEqual(["Meals", "Ready in 30 minutes"]);
+  expect(selected()).toEqual(["30 minutes or less", "Meals"]);
   expect(query()).toBe("");
   // Another row: only that row.
   await tap_chip("Vegetarian");
@@ -304,7 +304,7 @@ it("a second See all of the same row starts afresh; coming back by the tab keeps
   await show();
   expect(selected()).toContain("Brunch");
   expect(selected()).not.toContain("Vegetarian");
-  expect(selected()).not.toContain("Ready in 30 minutes");
+  expect(selected()).not.toContain("30 minutes or less");
   mocks.params = {};
   tree.unmount();
 });

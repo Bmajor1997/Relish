@@ -1,7 +1,5 @@
-// "Add to plan" and "Add to list" on a recipe (Premium), as two small buttons in the recipe's bottom bar beside Save.
-// The version on screen, at the servings shown, is what gets planned or shopped for; what the pantry certainly has is
-// left off the list. Their day-and-meal picker and messages show just above the bar, in place: a pop-up never appears
-// over the recipe screen (see PR #118).
+// Premium recipe actions use the version and serving count on screen. The meal plan button stays beside Save;
+// the shopping action and its feedback sit with Ingredients.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import { type ReactNode, useRef, useState } from "react";
@@ -9,8 +7,8 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { usePremium } from "../paywall/usePremium";
 import type { Kind, Recipe } from "../recipes/types";
-import { Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
-import { match_ingredient } from "./ingredientNames";
+import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { always_on_hand, match_ingredient } from "./ingredientNames";
 import { day_key, default_meal, type PlanTarget } from "./mealPlan";
 import { pantry_keys } from "./pantryInventory";
 import { PlanSheet } from "./PlanSheet";
@@ -25,10 +23,11 @@ type Props = {
   ai?: boolean;
 };
 
-/** The two buttons for the bottom bar, and the panel (picker or message) to show above it. */
+/** Returns the meal-plan controls and the shopping action for their places on the recipe screen. */
 export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled_id, ai }: Props): {
   buttons: ReactNode;
   panel: ReactNode;
+  shopping_action: ReactNode;
 } {
   const { colors } = useTheme();
   const styles = useThemedStyles(create_styles);
@@ -36,7 +35,7 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
   const { premium, require_premium } = usePremium();
   const [planning, set_planning] = useState(false);
   const [busy, set_busy] = useState(false);
-  const [note, set_note] = useState<{ text: string; open: "/plan" | "/shopping" } | null>(null);
+  const [note, set_note] = useState<string | null>(null);
   const [problem, set_problem] = useState<string | null>(null);
   const locked = premium === false;
 
@@ -56,39 +55,74 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
     try {
       await plan?.add(target, { kind, recipe, saved_id, bundled_id, servings, ai });
       set_planning(false);
-      set_note({ text: "Added to your meal plan.", open: "/plan" });
+      set_note("Added to your meal plan.");
     } catch (error) {
       set_problem((error as Error).message || "Couldn't add it to your plan. Please try again.");
     } finally {
       set_busy(false);
     }
   }
-  // Set at once, so a quick second tap can't add the recipe twice.
   const adding = useRef(false);
-  const add_to_list = () =>
-    premium_only(async () => {
-      if (!shopping || adding.current) return;
-      adding.current = true;
-      set_busy(true);
-      try {
-        const have = pantry_keys((await pantry?.list()) ?? []);
-        const { skipped } = await shopping.add_recipes([{ recipe, servings }], {
-          skip: (item) => match_ingredient(item, have).strength === "have",
-        });
-        set_note({
-          text: skipped.length
-            ? `Added to your shopping list. Left out what your pantry has: ${skipped.join(", ")}.`
-            : "Added to your shopping list.",
-          open: "/shopping",
-        });
-      } finally {
-        adding.current = false;
-        set_busy(false);
+  const [shopping_busy, set_shopping_busy] = useState(false);
+  const [shopping_result, set_shopping_result] = useState<{ recipe: Recipe; text: string; error?: boolean } | null>(null);
+  async function add_to_list() {
+    if (adding.current) return;
+    adding.current = true;
+    set_shopping_busy(true);
+    set_shopping_result(null);
+    try {
+      if (!(await require_premium("planner")) || !shopping) return;
+      const have = pantry_keys((await pantry?.list()) ?? []);
+      const shopping_ingredients = recipe.ingredients.filter(({ item }) => !always_on_hand(item));
+      const missing = shopping_ingredients.filter(({ item }) => match_ingredient(item, have).strength !== "have");
+      const { added, already } = await shopping.add_missing(missing, recipe.title, { servings, recipe_servings: recipe.servings });
+      const messages: string[] = [];
+      if (added.length) messages.push(`Added ${added.length} ${added.length === 1 ? "ingredient" : "ingredients"} to your shopping list.`);
+      if (already.length) {
+        messages.push(
+          added.length
+            ? "Some ingredients were already on your shopping list. Check their amounts for your servings."
+            : "These ingredients are already on your shopping list. Check the amounts for your servings.",
+        );
       }
-    });
+      if (!messages.length) {
+        messages.push(
+          shopping_ingredients.length > 0 && missing.length === 0
+            ? "All shopping ingredients match your Pantry. Check that you have enough."
+            : "There are no shopping items to add.",
+        );
+      }
+      set_shopping_result({ recipe, text: messages.join(" ") });
+    } catch (error) {
+      set_shopping_result({ recipe, text: (error as Error).message || "Couldn't add ingredients. Please try again.", error: true });
+    } finally {
+      adding.current = false;
+      set_shopping_busy(false);
+    }
+  }
 
-  // A written version with no ingredient list has nothing to plan or shop for.
-  if (!recipe.ingredients.length) return { buttons: null, panel: null };
+  if (!recipe.ingredients.length) return { buttons: null, panel: null, shopping_action: null };
+  const result = shopping_result?.recipe === recipe ? shopping_result : null;
+  const shopping_action = (
+    <View style={{ gap: 6, marginVertical: 12 }}>
+      <Button label="Add missing to shopping list" variant="secondary" busy={shopping_busy} onPress={() => void add_to_list()} />
+      <Text style={styles.noteText}>{locked ? "Premium. " : ""}Skips ingredients that match your Pantry by name.</Text>
+      {result && (
+        <View style={styles.note} accessibilityLiveRegion="polite">
+          {result.error ? (
+            <Notice tone="error">{result.text}</Notice>
+          ) : (
+            <>
+              <Text style={[styles.noteText, { flex: 1 }]}>{result.text}</Text>
+              <Pressable accessibilityRole="button" hitSlop={8} onPress={() => router.push("/shopping")}>
+                <Text style={styles.link}>Open shopping list</Text>
+              </Pressable>
+            </>
+          )}
+        </View>
+      )}
+    </View>
+  );
   const buttons = (
     <View style={styles.row}>
       <BarIcon
@@ -99,7 +133,6 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
         active={planning}
         on_press={() => (planning ? set_planning(false) : void premium_only(() => set_planning(true)))}
       />
-      <BarIcon name="cart-outline" label="Add to shopping list" locked={locked} busy={busy} on_press={() => void add_to_list()} />
     </View>
   );
   const panel = planning ? (
@@ -118,9 +151,9 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
     />
   ) : note ? (
     <View style={styles.note} accessibilityLiveRegion="polite">
-      <Text style={[styles.noteText, { flex: 1 }]}>{note.text}</Text>
-      <Pressable accessibilityRole="button" hitSlop={8} onPress={() => router.push(note.open)}>
-        <Text style={styles.link}>{note.open === "/plan" ? "Open plan" : "Open list"}</Text>
+      <Text style={[styles.noteText, { flex: 1 }]}>{note}</Text>
+      <Pressable accessibilityRole="button" hitSlop={8} onPress={() => router.push("/plan")}>
+        <Text style={styles.link}>Open meal plan</Text>
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel="Dismiss" hitSlop={8} onPress={() => set_note(null)}>
         <Ionicons name="close" size={18} color={colors.muted} />
@@ -129,7 +162,7 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
   ) : problem ? (
     <Notice tone="error">{problem}</Notice>
   ) : null;
-  return { buttons, panel };
+  return { buttons, panel, shopping_action };
 }
 
 const create_styles = (colors: Palette) =>

@@ -115,7 +115,9 @@ export function PantryView() {
         <ActivityIndicator size="large" color={colors.accentInk} accessibilityLabel="Loading your pantry" />
       </View>
     );
-  const view_list = <Button label="View list" variant="secondary" hint="Opens your shopping list" onPress={() => open_kitchen("list")} />;
+  const view_list = (
+    <Button label="View shopping list" variant="secondary" hint="Opens your shopping list" onPress={() => open_kitchen("list")} />
+  );
   return (
     <ScrollView
       ref={scroll}
@@ -309,7 +311,7 @@ export function PantryView() {
                     </Text>
                   </View>
                 )}
-                {!!m.missing.length && <Button label="Add missing to my list" variant="secondary" onPress={() => void add_missing(m)} />}
+                {!!m.missing.length && <Button label="Add missing ingredients" variant="secondary" onPress={() => void add_missing(m)} />}
                 {list_note?.key === m.key && (
                   <View>
                     <Notice>{list_note.text}</Notice>

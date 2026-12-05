@@ -510,7 +510,7 @@ describe("a typed dish name Recipeak doesn't have", () => {
   it("after an unreadable photo, says it uses a free photo and refreshes the count", async () => {
     await open({ status: "problem", message: "That photo couldn't be read.", source: "photo" });
     await type_name("Ube cheesecake");
-    expect(text()).toContain("It uses 1 of your free photos (3 left).");
+    expect(text()).toContain("It uses 1 of your free recipe scans (3 left).");
     await press("Make AI recipe and photo");
     expect(mocks.recipe).toHaveBeenCalledWith("Ube cheesecake", "meal", undefined, { correction: true });
     expect(mocks.refresh_allowance).toHaveBeenCalled();
@@ -538,7 +538,7 @@ describe("typing another name on the question screen", () => {
     await open({ status: "problem", message: "That photo couldn't be read.", source: "photo" });
     await retype("Ube cheesecake");
     await retype("Ube tart");
-    expect(text()).toContain("It uses 1 of your free photos (3 left).");
+    expect(text()).toContain("It uses 1 of your free recipe scans (3 left).");
     await press("Make AI recipe and photo");
     expect(mocks.recipe).toHaveBeenCalledWith("Ube tart", "meal", undefined, { correction: true });
   });
@@ -670,7 +670,7 @@ describe("saving while a version is loading", () => {
     await open(ready(kind === "diet" ? PASTA : green, "meal"));
     let loading: Promise<void> | undefined;
     await act(async () => {
-      const label = kind === "diet" ? "dairy-free" : "non-vegetarian";
+      const label = kind === "diet" ? "dairy-free" : "Add meat or seafood";
       loading = (tree!.root.findByProps({ label }).props.onPress as () => Promise<void>)();
     });
     const save = tree!.root.findByProps({ accessibilityLabel: "Save recipe" });

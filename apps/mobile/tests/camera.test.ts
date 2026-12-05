@@ -43,7 +43,7 @@ describe("captures that can't be used", () => {
   });
 
   it("a blank or black photo is explained, with a retake and the gallery, and uses no free photo", async () => {
-    expect(not_food_message("unusable")).toMatch(/blank or too dark.*choose one from your photos.*didn't use a free photo/);
+    expect(not_food_message("unusable")).toMatch(/blank or too dark.*choose one from your photos.*didn't use a free recipe scan/);
     expect(not_food_message()).toBe("That doesn't look like a meal or a drink. Try again, closer up and in good light.");
     const reply = { kind: "not_food", guesses: [], free_photos_left: 3, premium: false, reason: "unusable" };
     expect(parse_identification(reply)).toEqual(reply);

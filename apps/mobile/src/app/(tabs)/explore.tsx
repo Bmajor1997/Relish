@@ -4,7 +4,6 @@ import { router, useLocalSearchParams } from "expo-router";
 import { type ComponentRef, useEffect, useMemo, useRef, useState } from "react";
 import { FlatList, Image, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { COLLECTION } from "../../recipes/collectionPhotos";
 import { is_shelf_id, SHELVES, type ShelfId } from "../../recipes/shelves";
 import {
   DEFAULT_EXPLORE_FILTERS,
@@ -16,7 +15,7 @@ import {
   type ExploreFilters,
   type ExploreResult,
 } from "../../recipes/exploreCatalog";
-import { rounded_count } from "../../recipes/recipeCount";
+import { compact_recipe_title } from "../../recipes/compactRecipeTitle";
 import { format_minutes } from "../../recipes/format";
 import { useOpenWallDish, useOpeningDiet } from "../../recipes/useOpenWallDish";
 import { CardLabel } from "../../ui/CardLabel";
@@ -26,7 +25,7 @@ const COLLECTIONS: ShelfId[] = ["quick", "brunch", "vegetable-forward", "classic
 const ALCOHOL = [
   ["alcoholic", "Alcoholic"],
   ["alcohol-free", "Alcohol-free"],
-  ["adaptable", "Alcohol-free option"],
+  ["adaptable", "Has an alcohol-free version"],
 ] as const;
 const time_text = (minutes: number | null) =>
   minutes === null ? "Time unavailable" : minutes === 0 ? "Under 1 min" : `Total ${format_minutes(minutes)}`;
@@ -55,7 +54,7 @@ export default function ExploreScreen() {
     if (is_shelf_id(params.shelf)) {
       set_filters(filters_for_collection(filters, params.shelf));
       set_query("");
-    } else if (params.search) {
+    } else if (params.search || params.open) {
       set_filters({ ...DEFAULT_EXPLORE_FILTERS, sort: filters.sort });
       set_query("");
     }
@@ -112,7 +111,7 @@ export default function ExploreScreen() {
       )}
       {filters.kind === "cocktail" && (
         <>
-          <Text style={type.label}>LISTED SPIRIT</Text>
+          <Text style={type.label}>SPIRITS</Text>
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -145,9 +144,7 @@ export default function ExploreScreen() {
               />
             ))}
           </ScrollView>
-          {filters.alcohol === "adaptable" && (
-            <Text style={type.muted}>These open the regular drink. Choose its non-alcoholic version inside the recipe.</Text>
-          )}
+          {filters.alcohol === "adaptable" && <Text style={type.muted}>Open a cocktail and choose its alcohol-free version.</Text>}
         </>
       )}
       <Text style={type.label}>COLLECTIONS</Text>
@@ -267,7 +264,7 @@ export default function ExploreScreen() {
         <TextInput
           ref={search_box}
           accessibilityLabel="Search meals, cocktails and ingredients"
-          placeholder={`Search ${rounded_count(COLLECTION.length)} recipes`}
+          placeholder="Search by recipe or ingredient"
           placeholderTextColor={colors.muted}
           value={query}
           onChangeText={set_query}
@@ -316,8 +313,8 @@ export default function ExploreScreen() {
             </Text>
             {filters.alcohol === "alcohol-free" && (
               <>
-                <Text style={type.muted}>Looking for an adaptation? Some alcoholic recipes include a separate non-alcoholic option.</Text>
-                <Chip label="Show alcohol-free options" onPress={() => patch({ alcohol: "adaptable" })} />
+                <Text style={type.muted}>Some cocktails also have an alcohol-free version.</Text>
+                <Chip label="Show cocktails with alcohol-free versions" onPress={() => patch({ alcohol: "adaptable" })} />
               </>
             )}
             <Text
@@ -330,6 +327,7 @@ export default function ExploreScreen() {
         }
         renderItem={({ item }) => {
           const { dish, label, minutes, version, ingredient_match } = item;
+          const display = compact_recipe_title(dish.name);
           return (
             <Pressable
               accessibilityRole="button"
@@ -342,7 +340,8 @@ export default function ExploreScreen() {
             >
               <Image source={dish.source} style={{ width: tile, height: tile }} resizeMode="cover" accessible={false} />
               <View style={{ padding: 12, gap: 4 }}>
-                <Text style={type.body}>{dish.name}</Text>
+                <Text style={type.body}>{display.name}</Text>
+                {display.detail && <Text style={type.muted}>{display.detail}</Text>}
                 <Text
                   style={type.muted}
                 >{`${filters.kind === "all" ? `${dish.kind === "meal" ? "Meal" : "Cocktail"} · ` : ""}${time_text(minutes)}`}</Text>

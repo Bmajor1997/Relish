@@ -51,7 +51,7 @@ it("opens on Saved and switches sections, with Plan, List and Pantry behind the 
   });
   expect(shown()).toContain("Kitchen");
   expect(shown()).toContain("SAVED VIEW");
-  await act(async () => (tab("Plan").props.onPress as () => void)());
+  await act(async () => (tab("Meal plan").props.onPress as () => void)());
   expect(shown()).toContain("PLAN VIEW");
   expect(tree.root.findAllByProps({ reason: "planner" }).length).toBeGreaterThan(0);
   await act(async () => (tab("Pantry").props.onPress as () => void)());
@@ -67,8 +67,8 @@ it("marks the Premium sections for a free account, never Saved", async () => {
   await act(async () => {
     tree = create(createElement(KitchenScreen));
   });
-  expect(tab("Plan").props.accessibilityLabel).toBe("Plan, part of Premium");
-  expect(tab("List").props.accessibilityLabel).toBe("List, part of Premium");
+  expect(tab("Meal plan").props.accessibilityLabel).toBe("Meal plan, part of Premium");
+  expect(tab("Shopping list").props.accessibilityLabel).toBe("Shopping list, part of Premium");
   expect(tab("Pantry").props.accessibilityLabel).toBe("Pantry, part of Premium");
   expect(tab("Saved").props.accessibilityLabel).toBe("Saved");
 });
@@ -96,15 +96,15 @@ it("open_kitchen goes to the Kitchen tab's section, a new request each time", ()
   expect(second.params.section).toBe("pantry");
 });
 
-it("keeps the four section tabs usable with large text: 44 points tall, each label on one line", async () => {
+it("keeps all four section tabs readable by allowing the row to wrap", async () => {
   await act(async () => {
     tree = create(createElement(KitchenScreen));
   });
-  for (const label of ["Saved", "Plan", "List", "Pantry"]) {
+  for (const label of ["Saved", "Meal plan", "Shopping list", "Pantry"]) {
     const t = tab(label);
     expect((t.props.style as { minHeight: number }[])[0].minHeight).toBeGreaterThanOrEqual(44);
     expect(t.props.accessibilityState).toEqual({ selected: label === "Saved" });
   }
-  const labels = tree.root.findAllByProps({ numberOfLines: 1 });
-  expect(labels.filter((l) => l.props.adjustsFontSizeToFit === true)).toHaveLength(4);
+  const tabs = tree.root.findAllByProps({ accessibilityRole: "tablist" })[0];
+  expect(tabs.props.style).toEqual(expect.arrayContaining([expect.objectContaining({ flexWrap: "wrap" })]));
 });

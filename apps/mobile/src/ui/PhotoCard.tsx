@@ -5,6 +5,7 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { compact_recipe_title } from "../recipes/compactRecipeTitle";
 import { format_minutes } from "../recipes/format";
 import type { Kind } from "../recipes/types";
 import { CardLabel } from "./CardLabel";
@@ -45,6 +46,7 @@ export function PhotoCard({
   label?: string | null;
 }) {
   const { colors } = useTheme();
+  const display = compact_recipe_title(title);
   // Said by screen readers only: the photo already shows whether it is a meal or a drink (Ben, 2026-11-20).
   const kind_word = kind === "cocktail" ? "Drink" : "Meal";
   // Addresses that failed to load, so a missing photo falls back instead of leaving an empty card.
@@ -85,8 +87,13 @@ export function PhotoCard({
         <LinearGradient colors={["rgba(0,0,0,0)", "rgba(0,0,0,0.82)"]} locations={[0.35, 1]} style={StyleSheet.absoluteFill} />
         <View style={styles.footer}>
           <Text style={styles.title} numberOfLines={2}>
-            {title}
+            {display.name}
           </Text>
+          {display.detail && (
+            <Text style={styles.meta} numberOfLines={1}>
+              {display.detail}
+            </Text>
+          )}
           <Text style={styles.meta}>{format_minutes(minutes)}</Text>
         </View>
       </View>

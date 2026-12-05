@@ -581,10 +581,10 @@ function Usage() {
       {value && (
         <Text style={type.body}>
           {value.premium
-            ? "You have Premium: unlimited photos, every saved recipe, and vegetarian, vegan, or meat and dairy versions of any dish."
+            ? "You have Premium: unlimited recipe scans, every saved recipe, and vegetarian, vegan, or meat and dairy versions of any dish."
             : value.free_photos_left == null
-              ? "Free plan. Your photo count is unavailable right now."
-              : `Free plan: ${value.free_photos_left} of ${value.free_photos_total} free photos left.`}
+              ? "Free plan. Your recipe scan count is unavailable right now."
+              : `Free plan: ${value.free_photos_left} of ${value.free_photos_total} free recipe scans left.`}
         </Text>
       )}
       {error && <Notice tone="error">{error}</Notice>}

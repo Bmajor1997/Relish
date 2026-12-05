@@ -1,6 +1,6 @@
 // Kitchen's Pantry: a summary near the top that counts every match and jumps to "What you can make"; match cards that
 // lead with the recipe and an honest coverage line ("to check" is never counted as had), with Have / To check /
-// Missing behind Show ingredients; and "Add missing to my list" that says what happened, offers View list, and never
+// Missing behind Show ingredients; and "Add missing ingredients" that says what happened, offers View shopping list, and never
 // doubles the list when tapped again.
 import { createRequire } from "node:module";
 import { createElement, type ReactElement } from "react";
@@ -160,15 +160,15 @@ it("leads each match with the recipe and an honest coverage line, with the detai
   });
 });
 
-it("adds missing ingredients once, says so on the card, and offers View list", async () => {
+it("adds missing ingredients once, says so on the card, and offers View shopping list", async () => {
   await shopping.add_item("coffee");
   await render();
-  await press({ label: "Add missing to my list" });
+  await press({ label: "Add missing ingredients" });
   expect(shown()).toContain("Added 1 missing ingredient to your shopping list.");
-  await press({ label: "Add missing to my list" });
+  await press({ label: "Add missing ingredients" });
   expect(shown()).toContain("The missing ingredient is already on your shopping list.");
   expect((await shopping.list()).map(shopping_label)).toEqual(["coffee", "1 onion"]);
-  await press({ label: "View list" });
+  await press({ label: "View shopping list" });
   expect(mocks.navigate).toHaveBeenCalledWith(expect.objectContaining({ params: expect.objectContaining({ section: "list" }) }));
 });
 

@@ -4,16 +4,24 @@ import { createElement, useEffect, useState, type ComponentType, type ReactNode,
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import RecipeScreen from "../src/app/recipe";
 import { AppProvider, type CurrentRecipe } from "../src/AppContext";
+import { create_shopping_list, shopping_label } from "../src/planner/shoppingList";
 import type { Recipe } from "../src/recipes/types";
 
 type Instance = { props: Record<string, unknown>; findByProps: (props: Record<string, unknown>) => Instance };
 type Rendered = { root: Instance; toJSON: () => unknown; unmount: () => void };
 const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
   act: (fn: () => void | Promise<void>) => Promise<void>;
-  create: (node: ReactElement) => Rendered;
+  create: (node: ReactElement, options?: { createNodeMock: (node: ReactElement) => unknown }) => Rendered;
 };
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-const mocks = vi.hoisted(() => ({ recipe: vi.fn(), addition: vi.fn(), allowance: vi.fn(), push: vi.fn(), use_app: () => ({}) }));
+const mocks = vi.hoisted(() => ({
+  recipe: vi.fn(),
+  addition: vi.fn(),
+  allowance: vi.fn(),
+  push: vi.fn(),
+  screen_reader: vi.fn(),
+  focus: vi.fn(),
+}));
 vi.mock("../src/AppContext", async () => {
   const { createContext: create_context, useContext } = await import("react");
   const Context = create_context<unknown>(null);
@@ -28,6 +36,7 @@ vi.mock("expo-sharing", () => ({ shareAsync: vi.fn() }));
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("expo-linear-gradient", () => ({ LinearGradient: "Gradient" }));
 vi.mock("react-native", () => ({
+  AccessibilityInfo: { isScreenReaderEnabled: mocks.screen_reader, sendAccessibilityEvent: mocks.focus },
   View: "View",
   Text: "Text",
   Pressable: "Pressable",
@@ -69,6 +78,8 @@ const base: Recipe = {
   note: "",
 };
 let tree: Rendered | undefined;
+let shopping: ReturnType<typeof create_shopping_list>;
+const pantry = { list: vi.fn() };
 function Harness() {
   const [current, set_current] = useState<CurrentRecipe>({
     status: "ready",
@@ -92,6 +103,8 @@ function Harness() {
     api: { recipe: mocks.recipe, recipe_addition: mocks.addition, allowance: mocks.allowance },
     saved: { list: async () => [] },
     ratings: {},
+    shopping,
+    pantry,
   };
   return createElement(TestProvider, { value }, createElement(RecipeScreen));
 }
@@ -102,31 +115,43 @@ async function press(label: string) {
 }
 beforeEach(() => {
   vi.resetAllMocks();
+  const data = new Map<string, string>();
+  shopping = create_shopping_list(
+    {
+      getItem: async (key) => data.get(key) ?? null,
+      setItem: async (key, value) => void data.set(key, value),
+      removeItem: async (key) => void data.delete(key),
+    },
+    "alice",
+  );
+  pantry.list.mockResolvedValue([]);
+  mocks.screen_reader.mockResolvedValue(false);
   mocks.allowance.mockResolvedValue({ premium: true });
   mocks.addition.mockResolvedValue({ ...base, title: "Salad with chicken", ingredients: [{ amount: "1", unit: "lb", item: "chicken" }] });
 });
 afterEach(async () => {
   await act(async () => tree?.unmount());
   tree = undefined;
+  vi.unstubAllGlobals();
 });
 
 it("keeps the meat addition and its undo action after a replacement fails, then replaces it successfully", async () => {
   await act(async () => {
     tree = create(createElement(Harness));
   });
-  await press("non-vegetarian");
+  await press("Add meat or seafood");
   expect(JSON.stringify(tree!.toJSON())).toContain("Salad with chicken");
   mocks.recipe.mockRejectedValueOnce(new Error("offline"));
   await press("vegan");
   expect(JSON.stringify(tree!.toJSON())).toContain("Couldn't load that version");
   expect(JSON.stringify(tree!.toJSON())).not.toContain("Already ");
-  await press("non-vegetarian");
+  await press("Back to original recipe");
   expect(JSON.stringify(tree!.toJSON())).toContain("Chickpea salad");
   expect(mocks.addition).toHaveBeenCalledTimes(1);
-  await press("non-vegetarian");
+  await press("Add meat or seafood");
   mocks.recipe.mockResolvedValueOnce({ recipe: base, image: { status: "unavailable" } });
   await press("vegan");
-  expect(JSON.stringify(tree!.toJSON())).not.toContain("Tap non-vegetarian again");
+  expect(JSON.stringify(tree!.toJSON())).not.toContain("Adds meat or seafood that goes well with this dish");
   expect(JSON.stringify(tree!.toJSON())).toContain("Chickpea salad");
 });
 
@@ -135,7 +160,7 @@ it("routes a free account to Premium before spending a recipe request", async ()
   await act(async () => {
     tree = create(createElement(Harness));
   });
-  await press("non-vegetarian");
+  await press("Add meat or seafood");
   expect(mocks.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "versions" } });
   expect(mocks.addition).not.toHaveBeenCalled();
 });
@@ -145,7 +170,111 @@ it("labels a reused cover with the regular recipe after switching versions", asy
     tree = create(createElement(Harness));
   });
   expect(tree!.root.findByProps({ accessibilityLabel: "Photo of Chickpea salad" })).toBeDefined();
-  await press("non-vegetarian");
+  await press("Add meat or seafood");
   expect(tree!.root.findByProps({ accessibilityLabel: "Photo of Chickpea salad" })).toBeDefined();
   expect(JSON.stringify(tree!.toJSON())).toContain("Photo shows the regular recipe");
+});
+
+it("jumps from the summary to the recipe's existing allergens section", async () => {
+  const scroll_to = vi.fn();
+  await act(async () => {
+    tree = create(createElement(Harness), {
+      createNodeMock: (node) => (node.type === ("ScrollView" as unknown) ? { scrollTo: scroll_to } : null),
+    });
+  });
+  const section = tree!.root.findByProps({ nativeID: "recipe-allergens" });
+  (section.props.onLayout as (event: unknown) => void)({ nativeEvent: { layout: { y: 640 } } });
+  const link = tree!.root.findByProps({ accessibilityLabel: "Allergens", accessibilityRole: "link" });
+  await act(async () => (link.props.onPress as () => void)());
+  expect(scroll_to).toHaveBeenCalledWith({ y: 550, animated: true });
+  expect(JSON.stringify(tree!.toJSON())).toContain("Contains milk.");
+});
+
+it("adds only ingredients missing from Pantry at the selected servings and never doubles them", async () => {
+  pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
+  await act(async () => {
+    tree = create(createElement(Harness));
+  });
+  await press("More servings");
+  await press("Add missing to shopping list");
+  expect((await shopping.list()).map(shopping_label)).toEqual(["75 g feta"]);
+  expect(JSON.stringify(tree!.toJSON())).toContain("Added 1 ingredient to your shopping list.");
+  await press("More servings");
+  await press("Add missing to shopping list");
+  expect((await shopping.list()).map(shopping_label)).toEqual(["75 g feta"]);
+  expect(JSON.stringify(tree!.toJSON())).toContain(
+    "These ingredients are already on your shopping list. Check the amounts for your servings.",
+  );
+});
+
+it("adds all shopping ingredients when Pantry is empty, and uses the existing Premium gate", async () => {
+  mocks.allowance.mockResolvedValueOnce({ premium: false });
+  await act(async () => {
+    tree = create(createElement(Harness));
+  });
+  await press("Add missing to shopping list");
+  expect(mocks.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "planner" } });
+  expect(await shopping.list()).toEqual([]);
+  await press("Add missing to shopping list");
+  expect((await shopping.list()).map(shopping_label)).toEqual(["1 can chickpeas", "50 g feta"]);
+});
+
+it("leaves the shopping list alone when Pantry covers the recipe", async () => {
+  pantry.list.mockResolvedValue([{ name: "chickpeas" }, { name: "feta" }]);
+  await act(async () => {
+    tree = create(createElement(Harness));
+  });
+  await press("Add missing to shopping list");
+  expect(await shopping.list()).toEqual([]);
+  expect(JSON.stringify(tree!.toJSON())).toContain("All shopping ingredients match your Pantry. Check that you have enough.");
+});
+
+it("scrolls directly and moves screen-reader focus to the allergens heading", async () => {
+  const scroll_to = vi.fn();
+  const heading = {};
+  mocks.screen_reader.mockResolvedValue(true);
+  vi.stubGlobal("requestAnimationFrame", (callback: () => void) => {
+    callback();
+    return 1;
+  });
+  await act(async () => {
+    tree = create(createElement(Harness), {
+      createNodeMock: (node) => {
+        if (node.type === ("ScrollView" as unknown)) return { scrollTo: scroll_to };
+        return (node.props as { children?: unknown }).children === "Allergens" ? heading : null;
+      },
+    });
+  });
+  const section = tree!.root.findByProps({ nativeID: "recipe-allergens" });
+  (section.props.onLayout as (event: unknown) => void)({ nativeEvent: { layout: { y: 640 } } });
+  const link = tree!.root.findByProps({ accessibilityLabel: "Allergens", accessibilityRole: "link" });
+  await act(async () => (link.props.onPress as () => void)());
+  expect(scroll_to).toHaveBeenCalledWith({ y: 550, animated: false });
+  expect(mocks.focus).toHaveBeenCalledWith(heading, "focus");
+});
+
+it("preserves the list if Pantry storage can't be read and lets the shopper retry", async () => {
+  pantry.list.mockRejectedValueOnce(new Error("Couldn't read Pantry"));
+  await act(async () => {
+    tree = create(createElement(Harness));
+  });
+  await press("Add missing to shopping list");
+  expect(await shopping.list()).toEqual([]);
+  expect(JSON.stringify(tree!.toJSON())).toContain("Couldn't read Pantry");
+  await press("Add missing to shopping list");
+  expect((await shopping.list()).map(shopping_label)).toEqual(["1 can chickpeas", "50 g feta"]);
+});
+
+it("asks users to check quantities when it adds some ingredients and keeps other amounts already on the list", async () => {
+  pantry.list.mockResolvedValueOnce([{ name: "chickpeas" }]).mockResolvedValueOnce([]);
+  await act(async () => {
+    tree = create(createElement(Harness));
+  });
+  await press("Add missing to shopping list");
+  await press("More servings");
+  await press("Add missing to shopping list");
+  expect((await shopping.list()).map(shopping_label)).toEqual(["50 g feta", "1 1/2 cans chickpeas"]);
+  const text = JSON.stringify(tree!.toJSON());
+  expect(text).toContain("Added 1 ingredient to your shopping list.");
+  expect(text).toContain("Some ingredients were already on your shopping list. Check their amounts for your servings.");
 });

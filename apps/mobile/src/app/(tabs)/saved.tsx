@@ -15,7 +15,7 @@ import { ShoppingView } from "../../planner/ShoppingView";
 import { SavedView } from "../../saved/SavedView";
 import { useTheme, useThemedStyles, type Palette } from "../../ui/theme";
 
-const LABELS: Record<KitchenSection, string> = { saved: "Saved", plan: "Plan", list: "List", pantry: "Pantry" };
+const LABELS: Record<KitchenSection, string> = { saved: "Saved", plan: "Meal plan", list: "Shopping list", pantry: "Pantry" };
 const PREMIUM_SECTIONS: readonly KitchenSection[] = ["plan", "list", "pantry"];
 
 export default function KitchenScreen() {
@@ -58,16 +58,7 @@ export default function KitchenScreen() {
               onPress={() => choose(s)}
               style={[styles.tab, selected && { backgroundColor: colors.accent }]}
             >
-              {/* Four tabs share one row: with large text on a narrow phone, the label shrinks a little to stay whole. */}
-              <Text
-                style={[styles.tabLabel, selected && { color: colors.accentText }]}
-                numberOfLines={1}
-                adjustsFontSizeToFit
-                minimumFontScale={0.7}
-                maxFontSizeMultiplier={1.6}
-              >
-                {LABELS[s]}
-              </Text>
+              <Text style={[styles.tabLabel, selected && { color: colors.accentText }]}>{LABELS[s]}</Text>
               {locked && <Ionicons name="lock-closed" size={11} color={selected ? colors.accentText : colors.muted} accessible={false} />}
             </Pressable>
           );
@@ -104,11 +95,11 @@ const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     pad: { paddingHorizontal: 20 },
-    tabs: { flexDirection: "row", gap: 6, marginTop: 12, marginBottom: 6 },
+    tabs: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 12, marginBottom: 6 },
     tab: {
-      flex: 1,
+      flexGrow: 1,
       minHeight: 44,
-      paddingHorizontal: 4,
+      paddingHorizontal: 8,
       borderRadius: 20,
       backgroundColor: colors.surface,
       flexDirection: "row",

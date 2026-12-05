@@ -44,15 +44,16 @@ export type Photo = { uri: string; width: number; height: number };
 type Props = {
   visible: boolean;
   onClose: () => void;
-  /** Called when the person taps Send on the photo they took or chose. */
+  /** Called when the person confirms the photo they took or chose. */
   onPhoto: (photo: Photo) => void;
+  confirm_label?: string;
   /** A problem to show inside the sheet, such as "That doesn't look like food", so people can retake straight away. */
   message?: string | null;
-  /** Shown under the shutter, for example "2 free photos left". */
+  /** Shown under the shutter, for example "2 free recipe scans left". */
   footnote?: string | null;
 };
 
-export function CameraSheet({ visible, onClose, onPhoto, message, footnote }: Props) {
+export function CameraSheet({ visible, onClose, onPhoto, message, footnote, confirm_label = "Find recipe" }: Props) {
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const [permission, request_permission] = useCameraPermissions();
@@ -326,13 +327,12 @@ export function CameraSheet({ visible, onClose, onPhoto, message, footnote }: Pr
             </Pressable>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Send"
-              accessibilityHint="Finds the recipe for this photo"
+              accessibilityLabel={confirm_label}
               onPress={send}
               style={({ pressed }) => [styles.reviewButton, styles.send, pressed && { opacity: 0.85 }]}
             >
-              <Text style={[styles.reviewText, { color: colors.accentText }]}>Send</Text>
-              <Ionicons name="arrow-up" size={22} color={colors.accentText} />
+              <Text style={[styles.reviewText, { color: colors.accentText }]}>{confirm_label}</Text>
+              <Ionicons name="arrow-forward" size={22} color={colors.accentText} />
             </Pressable>
           </View>
         ) : (
@@ -341,7 +341,7 @@ export function CameraSheet({ visible, onClose, onPhoto, message, footnote }: Pr
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Take photo"
-              accessibilityHint="Takes a photo and finds a recipe for it"
+              accessibilityHint="Takes a photo for you to review"
               accessibilityState={{ disabled: !ready || Boolean(taken) }}
               disabled={area !== "preview"}
               onPress={take_photo}

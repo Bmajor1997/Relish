@@ -17,11 +17,12 @@ const mocks = vi.hoisted(() => ({
   list: vi.fn(),
   set_folder: vi.fn(),
   push: vi.fn(),
+  navigate: vi.fn(),
   premium: true as boolean | undefined,
 }));
 vi.mock("expo-router", async () => {
   const { useEffect } = await import("react");
-  return { useFocusEffect: (fn: () => void) => useEffect(fn, [fn]), router: { push: mocks.push } };
+  return { useFocusEffect: (fn: () => void) => useEffect(fn, [fn]), router: { push: mocks.push, navigate: mocks.navigate } };
 });
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("expo-linear-gradient", () => ({ LinearGradient: "Gradient" }));
@@ -157,16 +158,18 @@ it("tells loading, empty and couldn't-load apart, and Try again loads the recipe
   mocks.list.mockImplementationOnce(() => new Promise((resolve) => (finish = resolve)));
   await render();
   expect(tree.root.findAllByProps({ accessibilityLabel: "Loading your saved recipes" }).length).toBeGreaterThan(0);
-  expect(shown()).not.toContain("Start your collection");
+  expect(shown()).not.toContain("No saved recipes yet");
   await act(async () => finish([]));
-  expect(shown()).toContain("Start your collection");
+  expect(shown()).toContain("No saved recipes yet");
+  await press(tree.root.findAllByProps({ label: "Browse recipes" })[0]);
+  expect(mocks.navigate).toHaveBeenCalledWith({ pathname: "/explore", params: { open: expect.any(String) } });
 
   mocks.list.mockRejectedValueOnce(new Error("disk")).mockResolvedValue([recipe("Curry")]);
   await act(async () => tree.unmount());
   await render();
   expect(shown()).toContain("Couldn't load your saved recipes");
   expect(shown()).toContain("haven't been changed or removed");
-  expect(shown()).not.toContain("Start your collection");
+  expect(shown()).not.toContain("No saved recipes yet");
   expect(mocks.set_folder).not.toHaveBeenCalled();
   await press(tree.root.findAllByProps({ label: "Try again" })[0]);
   expect(shown()).not.toContain("Couldn't load");

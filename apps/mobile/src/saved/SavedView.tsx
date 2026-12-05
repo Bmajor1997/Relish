@@ -1,7 +1,7 @@
 // The Saved section of the Kitchen tab: saved recipes with search, meal/drink filters and folders (Premium), synced
 // with the account for Premium and restored read-only without it.
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useFocusEffect } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, Share, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useApp } from "../AppContext";
@@ -159,10 +159,10 @@ export function SavedView() {
             <TextInput
               value={query}
               onChangeText={set_query}
-              placeholder="Search your recipes"
+              placeholder="Search saved recipes"
               placeholderTextColor={colors.muted}
               style={styles.searchInput}
-              accessibilityLabel="Search your recipes"
+              accessibilityLabel="Search saved recipes"
               returnKeyType="search"
               autoCorrect={false}
             />
@@ -212,9 +212,10 @@ export function SavedView() {
     return (
       <View style={[styles.screen, { paddingHorizontal: 20 }]}>
         {header}
-        <Text style={type.heading}>Start your collection</Text>
-        <Text style={type.muted}>Snap a meal or a cocktail, then tap Save on the recipe. It will show up here with its photo.</Text>
-        <Button label="Open camera" onPress={open_camera} />
+        <Text style={type.heading}>No saved recipes yet</Text>
+        <Text style={type.muted}>Tap Save on a recipe to find it here again.</Text>
+        <Button label="Browse recipes" onPress={() => router.navigate({ pathname: "/explore", params: { open: String(Date.now()) } })} />
+        <Button label="Open camera" variant="secondary" onPress={open_camera} />
       </View>
     );
   }
