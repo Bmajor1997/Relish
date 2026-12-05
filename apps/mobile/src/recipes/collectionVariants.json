@@ -1931,7 +1931,7 @@
         { "amount": "1/2", "unit": "", "item": "onion, thinly sliced" },
         { "amount": "3", "unit": "", "item": "eggs, lightly beaten, for topping" },
         { "amount": "1", "unit": "", "item": "green onion, sliced" },
-        { "amount": "2", "unit": "servings", "item": "steamed Japanese short-grain rice" }
+        { "amount": "2", "unit": "cups", "item": "cooked Japanese short-grain rice" }
       ],
       "steps": [
         "Pat the tofu very dry. Season, then coat in flour, beaten egg and panko.",
@@ -1972,7 +1972,7 @@
         { "amount": "1/2", "unit": "", "item": "onion, thinly sliced" },
         { "amount": "7", "unit": "oz", "item": "silken tofu, blended with 1 tbsp cornstarch, a pinch of turmeric and a pinch of salt" },
         { "amount": "1", "unit": "", "item": "green onion, sliced" },
-        { "amount": "2", "unit": "servings", "item": "steamed Japanese short-grain rice" }
+        { "amount": "2", "unit": "cups", "item": "cooked Japanese short-grain rice" }
       ],
       "steps": [
         "Pat the firm tofu very dry and season it. Whisk 1/4 cup flour with the water into a smooth batter. Coat the tofu in plain flour, then batter, then panko.",

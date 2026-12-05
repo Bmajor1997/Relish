@@ -70,7 +70,7 @@ How many meals are labelled today (486 meal recipes and versions, 800 dishes):
 
 | Who | Before (entry count) | Now (by weight) |
 |---|---|---|
-| Regular recipes (free accounts, or no diet chosen) | 73 | 63 |
+| Regular recipes (free accounts, or no diet chosen) | 73 | 65 |
 | Premium vegetarian | 88 | 81 |
 | Premium vegan | 90 | 82 |
 

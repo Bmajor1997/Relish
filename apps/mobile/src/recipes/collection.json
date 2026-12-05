@@ -710,7 +710,12 @@
       { "amount": "1 1/2", "unit": "lb", "item": "dried flat rice noodles (bánh phở)" },
       { "amount": "12", "unit": "oz", "item": "beef eye of round or sirloin, partly frozen 30 minutes, sliced paper-thin" },
       { "amount": "1", "unit": "", "item": "small onion, sliced paper-thin and soaked in cold water" },
-      { "amount": "", "unit": "", "item": "bean sprouts, Thai basil, cilantro, sliced green onion, lime wedges and sliced chilies" },
+      { "amount": "2", "unit": "cups", "item": "bean sprouts" },
+      { "amount": "1", "unit": "cup", "item": "Thai basil leaves" },
+      { "amount": "1/2", "unit": "cup", "item": "cilantro leaves" },
+      { "amount": "4", "unit": "", "item": "green onions, sliced" },
+      { "amount": "2", "unit": "", "item": "limes, cut into wedges" },
+      { "amount": "2", "unit": "", "item": "red chilies, sliced" },
       { "amount": "", "unit": "", "item": "hoisin and sriracha, to serve" }
     ],
     "steps": [
@@ -1730,7 +1735,10 @@
       { "amount": "1", "unit": "can (15 oz)", "item": "black beans, drained" },
       { "amount": "1", "unit": "cup", "item": "corn" },
       { "amount": "1", "unit": "", "item": "lime, juiced" },
-      { "amount": "", "unit": "", "item": "tortilla strips, avocado, cheese and cilantro" }
+      { "amount": "1", "unit": "cup", "item": "tortilla strips" },
+      { "amount": "1", "unit": "", "item": "avocado, diced" },
+      { "amount": "1/2", "unit": "cup", "item": "shredded Monterey Jack" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped cilantro" }
     ],
     "steps": [
       "Cook the onion, garlic and jalapeño in oil until soft. Add the spices for 1 minute.",
@@ -1794,7 +1802,7 @@
       { "amount": "1", "unit": "", "item": "Roma tomato, diced" },
       { "amount": "2", "unit": "tbsp", "item": "chopped cilantro" },
       { "amount": "1/2", "unit": "tsp", "item": "salt" },
-      { "amount": "", "unit": "", "item": "tortilla chips" }
+      { "amount": "1", "unit": "bag (8 oz)", "item": "tortilla chips" }
     ],
     "steps": [
       "Halve the avocados, remove the pits and scoop into a bowl.",
@@ -1906,7 +1914,8 @@
       { "amount": "2", "unit": "tsp", "item": "Cajun seasoning" },
       { "amount": "2", "unit": "", "item": "bay leaves" },
       { "amount": "4", "unit": "", "item": "green onions, sliced" },
-      { "amount": "", "unit": "", "item": "cooked white rice and filé powder" }
+      { "amount": "4", "unit": "cups", "item": "cooked white rice" },
+      { "amount": "1", "unit": "tsp", "item": "filé powder (optional)" }
     ],
     "steps": [
       "Whisk the oil and flour in a heavy pot over medium heat, stirring constantly for 30 to 40 minutes until the roux is the color of dark chocolate.",
@@ -2334,7 +2343,7 @@
       { "amount": "1/2", "unit": "tsp", "item": "salt" },
       { "amount": "8", "unit": "oz", "item": "low-moisture whole-milk mozzarella, shredded" },
       { "amount": "3", "unit": "oz", "item": "cup-and-char style pepperoni (small, thick slices)" },
-      { "amount": "", "unit": "", "item": "semolina or flour, for the peel" },
+      { "amount": "2", "unit": "tbsp", "item": "semolina or flour, for dusting the peel (not eaten)" },
       { "amount": "", "unit": "", "item": "grated Parmesan, red pepper flakes and fresh basil, to serve" }
     ],
     "steps": [
@@ -2399,8 +2408,13 @@
       { "amount": "4", "unit": "", "item": "sesame seed buns, toasted" },
       { "amount": "1", "unit": "tsp", "item": "salt" },
       { "amount": "1/2", "unit": "tsp", "item": "black pepper" },
-      { "amount": "", "unit": "", "item": "lettuce, tomato, onion and pickles" },
-      { "amount": "", "unit": "", "item": "ketchup, mustard and mayonnaise" }
+      { "amount": "4", "unit": "leaves", "item": "lettuce" },
+      { "amount": "1", "unit": "", "item": "tomato, sliced" },
+      { "amount": "1/2", "unit": "", "item": "onion, thinly sliced" },
+      { "amount": "8", "unit": "slices", "item": "dill pickle" },
+      { "amount": "1/4", "unit": "cup", "item": "ketchup" },
+      { "amount": "2", "unit": "tbsp", "item": "yellow mustard" },
+      { "amount": "2", "unit": "tbsp", "item": "mayonnaise" }
     ],
     "steps": [
       "Shape the beef into 4 patties slightly wider than the buns, with a dimple in the middle.",
@@ -4842,7 +4856,9 @@
       { "amount": "1 3/4", "unit": "cups", "item": "milk" },
       { "amount": "1/2", "unit": "cup", "item": "melted butter" },
       { "amount": "1", "unit": "tsp", "item": "vanilla extract" },
-      { "amount": "", "unit": "", "item": "berries, whipped cream and maple syrup" }
+      { "amount": "1", "unit": "cup", "item": "mixed berries" },
+      { "amount": "1", "unit": "cup", "item": "whipped cream" },
+      { "amount": "1/4", "unit": "cup", "item": "maple syrup" }
     ],
     "steps": [
       "Heat the waffle iron.",
@@ -5136,7 +5152,8 @@
       { "amount": "1", "unit": "tsp", "item": "ground cinnamon" },
       { "amount": "1", "unit": "tsp", "item": "vanilla extract" },
       { "amount": "2", "unit": "tbsp", "item": "butter" },
-      { "amount": "", "unit": "", "item": "maple syrup and powdered sugar" }
+      { "amount": "1/4", "unit": "cup", "item": "maple syrup" },
+      { "amount": "1", "unit": "tbsp", "item": "powdered sugar" }
     ],
     "steps": [
       "Whisk the eggs, milk, sugar, cinnamon and vanilla.",
@@ -5168,7 +5185,7 @@
       { "amount": "12", "unit": "", "item": "corn tortillas, warmed" },
       { "amount": "1/2", "unit": "", "item": "white onion, diced" },
       { "amount": "1/2", "unit": "cup", "item": "chopped cilantro" },
-      { "amount": "", "unit": "", "item": "salsa verde" }
+      { "amount": "1/2", "unit": "cup", "item": "salsa verde" }
     ],
     "steps": [
       "Toss the chicken with the oil, spices, salt and the juice of 1 lime.",
@@ -5330,7 +5347,8 @@
       { "amount": "8", "unit": "", "item": "taco shells or corn tortillas" },
       { "amount": "1", "unit": "cup", "item": "shredded lettuce" },
       { "amount": "1", "unit": "cup", "item": "shredded cheddar" },
-      { "amount": "", "unit": "", "item": "salsa and sour cream" }
+      { "amount": "1/2", "unit": "cup", "item": "salsa" },
+      { "amount": "1/2", "unit": "cup", "item": "sour cream" }
     ],
     "steps": [
       "Brown the beef and onion until cooked through (160°F) and drain the fat.",
@@ -5605,7 +5623,10 @@
       { "amount": "", "unit": "", "item": "vegetable oil, for frying" },
       { "amount": "1/3", "unit": "cup", "item": "tahini" },
       { "amount": "1", "unit": "", "item": "lemon, juiced" },
-      { "amount": "", "unit": "", "item": "pita, tomatoes, cucumber and pickles" }
+      { "amount": "4", "unit": "", "item": "pitas, warmed" },
+      { "amount": "2", "unit": "", "item": "tomatoes, diced" },
+      { "amount": "1", "unit": "", "item": "cucumber, diced" },
+      { "amount": "1/2", "unit": "cup", "item": "sliced pickles" }
     ],
     "steps": [
       "Drain the chickpeas well and pulse in a food processor with the onion, garlic, herbs, spices and salt until finely ground but not pasty.",
@@ -5974,7 +5995,8 @@
       { "amount": "", "unit": "", "item": "vegetable oil, for frying" },
       { "amount": "3", "unit": "cups", "item": "finely shredded cabbage" },
       { "amount": "1/4", "unit": "cup", "item": "tonkatsu sauce" },
-      { "amount": "", "unit": "", "item": "steamed rice and lemon wedges" }
+      { "amount": "4", "unit": "cups", "item": "cooked Japanese short-grain rice" },
+      { "amount": "1", "unit": "", "item": "lemon, cut into wedges" }
     ],
     "steps": [
       "Pound the pork slightly and season with salt and pepper.",
@@ -6601,7 +6623,9 @@
       { "amount": "3", "unit": "tbsp", "item": "kecap manis (sweet soy sauce)" },
       { "amount": "1", "unit": "tbsp", "item": "soy sauce" },
       { "amount": "4", "unit": "", "item": "large eggs, fried" },
-      { "amount": "", "unit": "", "item": "cucumber, tomato and fried shallots" }
+      { "amount": "1/2", "unit": "", "item": "cucumber, sliced" },
+      { "amount": "1", "unit": "", "item": "tomato, sliced" },
+      { "amount": "2", "unit": "tbsp", "item": "fried shallots" }
     ],
     "steps": [
       "Fry the shallots, garlic, chile and shrimp paste in the oil until fragrant.",
@@ -6771,7 +6795,10 @@
       { "amount": "1/4", "unit": "cup", "item": "lime juice" },
       { "amount": "1", "unit": "cup", "item": "warm water" },
       { "amount": "12", "unit": "oz", "item": "rice vermicelli, cooked" },
-      { "amount": "", "unit": "", "item": "lettuce, mint, cilantro, Thai basil, pickled carrot and chiles" }
+      { "amount": "1", "unit": "head", "item": "lettuce, leaves separated" },
+      { "amount": "1", "unit": "cup", "item": "mint, cilantro and Thai basil leaves" },
+      { "amount": "1/2", "unit": "cup", "item": "pickled carrot" },
+      { "amount": "2", "unit": "", "item": "red chiles, sliced" }
     ],
     "steps": [
       "Mix the pork with 1 tbsp fish sauce, 1 tbsp sugar, shallots, half the garlic and the pepper. Shape into small patties.",
@@ -6955,7 +6982,8 @@
       { "amount": "2", "unit": "tsp", "item": "salt" },
       { "amount": "", "unit": "", "item": "banana leaves (optional)" },
       { "amount": "1", "unit": "", "item": "red onion, thinly sliced and soaked in lime juice with salt" },
-      { "amount": "", "unit": "", "item": "corn tortillas and habanero salsa" }
+      { "amount": "16", "unit": "", "item": "corn tortillas, warmed" },
+      { "amount": "1/2", "unit": "cup", "item": "habanero salsa" }
     ],
     "steps": [
       "Blend the achiote, citrus juices, garlic, cumin, oregano and salt.",
@@ -7021,7 +7049,9 @@
       { "amount": "1/2", "unit": "cup", "item": "rice vinegar with 2 tbsp sugar" },
       { "amount": "4", "unit": "", "item": "Vietnamese baguettes or soft French rolls" },
       { "amount": "1/4", "unit": "cup", "item": "mayonnaise" },
-      { "amount": "", "unit": "", "item": "cucumber, cilantro and jalapeño slices" }
+      { "amount": "1/2", "unit": "", "item": "cucumber, thinly sliced" },
+      { "amount": "1/2", "unit": "cup", "item": "cilantro sprigs" },
+      { "amount": "1", "unit": "", "item": "jalapeño, thinly sliced" }
     ],
     "steps": [
       "Toss the carrot and daikon in the sweetened vinegar and let stand 30 minutes.",
@@ -7223,7 +7253,11 @@
       { "amount": "1", "unit": "tsp", "item": "dried oregano" },
       { "amount": "2", "unit": "cans (25 oz)", "item": "white hominy, drained" },
       { "amount": "", "unit": "", "item": "salt" },
-      { "amount": "", "unit": "", "item": "shredded cabbage, radishes, onion, lime and tostadas" }
+      { "amount": "3", "unit": "cups", "item": "shredded cabbage" },
+      { "amount": "6", "unit": "", "item": "radishes, thinly sliced" },
+      { "amount": "1", "unit": "", "item": "white onion, finely chopped" },
+      { "amount": "3", "unit": "", "item": "limes, cut into wedges" },
+      { "amount": "8", "unit": "", "item": "tostadas" }
     ],
     "steps": [
       "Simmer the pork with the onion, half the garlic and salt in 3 quarts of water for 1 1/2 hours.",
@@ -7246,7 +7280,7 @@
     "prep_minutes": 25,
     "cook_minutes": 0,
     "ingredients": [
-      { "amount": "1 1/2", "unit": "lb", "item": "very fresh firm white fish, cubed" },
+      { "amount": "1 1/2", "unit": "lb", "item": "very fresh firm white fish (such as sea bass or halibut), cubed" },
       { "amount": "1", "unit": "cup", "item": "fresh lime juice" },
       { "amount": "1", "unit": "", "item": "red onion, thinly sliced" },
       { "amount": "1", "unit": "", "item": "aji amarillo or habanero, minced" },
@@ -7310,7 +7344,7 @@
       { "amount": "1", "unit": "tsp", "item": "salt" },
       { "amount": "1", "unit": "tbsp", "item": "oil" },
       { "amount": "1", "unit": "cup", "item": "shredded white cheese" },
-      { "amount": "", "unit": "", "item": "fillings: shredded beef, black beans or avocado" }
+      { "amount": "2", "unit": "cups", "item": "shredded cooked beef, black beans or diced avocado, for filling" }
     ],
     "steps": [
       "Mix the masarepa, water and salt into a soft dough and rest 5 minutes.",
@@ -7341,7 +7375,8 @@
       { "amount": "3", "unit": "tbsp", "item": "soy sauce" },
       { "amount": "2", "unit": "tbsp", "item": "red wine vinegar" },
       { "amount": "1/4", "unit": "cup", "item": "chopped cilantro" },
-      { "amount": "", "unit": "", "item": "French fries and white rice" }
+      { "amount": "1", "unit": "lb", "item": "frozen French fries, baked" },
+      { "amount": "3", "unit": "cups", "item": "cooked white rice" }
     ],
     "steps": [
       "Season the beef and sear in a very hot wok in batches. Remove.",
@@ -7431,7 +7466,10 @@
       { "amount": "2", "unit": "tbsp", "item": "pickled red ginger, chopped" },
       { "amount": "2", "unit": "tbsp", "item": "tempura bits (tenkasu)" },
       { "amount": "", "unit": "", "item": "oil for the pan" },
-      { "amount": "", "unit": "", "item": "takoyaki sauce, Japanese mayo, bonito flakes and aonori" }
+      { "amount": "1/4", "unit": "cup", "item": "takoyaki sauce" },
+      { "amount": "2", "unit": "tbsp", "item": "Japanese mayonnaise" },
+      { "amount": "1/2", "unit": "cup", "item": "bonito flakes" },
+      { "amount": "1", "unit": "tsp", "item": "aonori" }
     ],
     "steps": [
       "Whisk the flour, eggs, dashi and soy sauce into a thin batter.",
@@ -7626,7 +7664,10 @@
       { "amount": "3", "unit": "cloves", "item": "garlic, minced" },
       { "amount": "1/3", "unit": "cup", "item": "tahini sauce or garlic sauce" },
       { "amount": "4", "unit": "", "item": "pitas" },
-      { "amount": "", "unit": "", "item": "tomatoes, cucumber, onion and pickles" }
+      { "amount": "2", "unit": "", "item": "tomatoes, sliced" },
+      { "amount": "1", "unit": "", "item": "cucumber, sliced" },
+      { "amount": "1/2", "unit": "", "item": "onion, thinly sliced" },
+      { "amount": "1/2", "unit": "cup", "item": "sliced pickles" }
     ],
     "steps": [
       "Marinate the chicken in the yogurt, lemon, spices, garlic and salt for at least 2 hours.",
@@ -7687,7 +7728,7 @@
       { "amount": "1", "unit": "tbsp", "item": "butter or oil" },
       { "amount": "2", "unit": "cups", "item": "sauerkraut, drained" },
       { "amount": "1", "unit": "tsp", "item": "caraway seeds" },
-      { "amount": "", "unit": "", "item": "spicy brown mustard" }
+      { "amount": "1/4", "unit": "cup", "item": "spicy brown mustard" }
     ],
     "steps": [
       "Simmer the brats and onion in the beer for 15 minutes.",
@@ -7716,7 +7757,10 @@
       { "amount": "3", "unit": "", "item": "green onions, sliced" },
       { "amount": "4", "unit": "slices", "item": "thin pork belly" },
       { "amount": "1", "unit": "tbsp", "item": "oil" },
-      { "amount": "", "unit": "", "item": "okonomiyaki sauce, Japanese mayo, bonito flakes and aonori" }
+      { "amount": "2", "unit": "tbsp", "item": "okonomiyaki sauce" },
+      { "amount": "1", "unit": "tbsp", "item": "Japanese mayonnaise" },
+      { "amount": "1/2", "unit": "cup", "item": "bonito flakes" },
+      { "amount": "1", "unit": "tsp", "item": "aonori" }
     ],
     "steps": [
       "Whisk the flour, dashi and eggs, then fold in the cabbage and green onions.",
@@ -8475,7 +8519,9 @@
       { "amount": "1", "unit": "tsp", "item": "onion powder" },
       { "amount": "1", "unit": "", "item": "gluten-free bouillon cube (such as Herb-Ox), crushed" },
       { "amount": "2", "unit": "tbsp", "item": "oil" },
-      { "amount": "", "unit": "", "item": "sliced red onion, tomatoes and cabbage" }
+      { "amount": "1", "unit": "", "item": "red onion, thinly sliced" },
+      { "amount": "2", "unit": "", "item": "tomatoes, sliced" },
+      { "amount": "2", "unit": "cups", "item": "shredded cabbage" }
     ],
     "steps": [
       "Mix the ground peanuts, spices and bouillon to make yaji spice.",
@@ -9105,7 +9151,9 @@
     "ingredients": [
       { "amount": "3", "unit": "cups", "item": "idli batter (fermented rice and urad dal)" },
       { "amount": "3/4", "unit": "cup", "item": "toor dal" },
-      { "amount": "1", "unit": "cup", "item": "mixed vegetables (drumstick, carrot, pumpkin)" },
+      { "amount": "1/3", "unit": "cup", "item": "drumstick (moringa pod) pieces" },
+      { "amount": "1/3", "unit": "cup", "item": "diced carrot" },
+      { "amount": "1/3", "unit": "cup", "item": "diced pumpkin" },
       { "amount": "1", "unit": "", "item": "onion, chopped" },
       { "amount": "1", "unit": "", "item": "tomato, chopped" },
       { "amount": "2", "unit": "tbsp", "item": "tamarind paste" },
@@ -9435,7 +9483,8 @@
       { "amount": "2", "unit": "cups", "item": "chicken broth" },
       { "amount": "1", "unit": "tbsp", "item": "sugar, to taste" },
       { "amount": "1/2", "unit": "tsp", "item": "cinnamon" },
-      { "amount": "", "unit": "", "item": "pomegranate seeds and salt" }
+      { "amount": "1/4", "unit": "cup", "item": "pomegranate seeds" },
+      { "amount": "", "unit": "", "item": "salt, to taste" }
     ],
     "steps": [
       "Toast the walnuts and grind very fine.",
@@ -9557,7 +9606,8 @@
       { "amount": "2", "unit": "cans (15 oz)", "item": "black beans, with liquid" },
       { "amount": "1", "unit": "tbsp", "item": "brown sugar" },
       { "amount": "2", "unit": "", "item": "ripe plantains, sliced" },
-      { "amount": "", "unit": "", "item": "white rice and salt" }
+      { "amount": "1 1/2", "unit": "cups", "item": "long-grain white rice" },
+      { "amount": "", "unit": "", "item": "salt, to taste" }
     ],
     "steps": [
       "Simmer the steak in salted water 1 1/2 hours until tender, then shred.",
@@ -9622,7 +9672,10 @@
       { "amount": "4", "unit": "cloves", "item": "garlic, minced" },
       { "amount": "2", "unit": "", "item": "bay leaves" },
       { "amount": "", "unit": "", "item": "salt and pepper" },
-      { "amount": "", "unit": "", "item": "rice, sautéed collard greens, farofa and orange slices" }
+      { "amount": "4", "unit": "cups", "item": "cooked white rice, to serve" },
+      { "amount": "1", "unit": "bunch", "item": "collard greens, sliced and sautéed, to serve" },
+      { "amount": "1", "unit": "cup", "item": "farofa (toasted manioc meal), to serve" },
+      { "amount": "2", "unit": "", "item": "oranges, sliced, to serve" }
     ],
     "steps": [
       "Cook the bacon, then brown the pork and sausage in the fat.",
@@ -9756,7 +9809,9 @@
       { "amount": "1", "unit": "", "item": "onion, chopped" },
       { "amount": "3", "unit": "cloves", "item": "garlic, minced" },
       { "amount": "2", "unit": "tbsp", "item": "curry powder" },
-      { "amount": "", "unit": "", "item": "tamarind sauce, mango chutney and pepper sauce" }
+      { "amount": "1/4", "unit": "cup", "item": "tamarind sauce" },
+      { "amount": "1/4", "unit": "cup", "item": "mango chutney" },
+      { "amount": "2", "unit": "tbsp", "item": "pepper sauce" }
     ],
     "steps": [
       "Mix the flour, yeast, turmeric, cumin, a pinch of salt and water into a soft dough. Rise 1 hour.",
@@ -9947,7 +10002,10 @@
       { "amount": "2", "unit": "tbsp", "item": "fish sauce" },
       { "amount": "1", "unit": "tbsp", "item": "palm sugar" },
       { "amount": "1", "unit": "lb", "item": "fresh egg noodles" },
-      { "amount": "", "unit": "", "item": "pickled mustard greens, shallots, lime and chili oil" }
+      { "amount": "1/2", "unit": "cup", "item": "pickled mustard greens" },
+      { "amount": "2", "unit": "", "item": "shallots, thinly sliced" },
+      { "amount": "1", "unit": "", "item": "lime, cut into wedges" },
+      { "amount": "2", "unit": "tbsp", "item": "chili oil" }
     ],
     "steps": [
       "Fry the curry paste and curry powder in some coconut cream until fragrant.",
@@ -10059,8 +10117,10 @@
       { "amount": "1/2", "unit": "cup", "item": "Mexican crema" },
       { "amount": "4", "unit": "oz", "item": "queso fresco or goat cheese" },
       { "amount": "1/2", "unit": "cup", "item": "milk" },
-      { "amount": "", "unit": "", "item": "pomegranate seeds and parsley" },
-      { "amount": "", "unit": "", "item": "a pinch each of sugar and salt, for the sauce" }
+      { "amount": "1/2", "unit": "cup", "item": "pomegranate seeds" },
+      { "amount": "1/4", "unit": "cup", "item": "parsley leaves" },
+      { "amount": "1", "unit": "pinch", "item": "sugar, for the sauce" },
+      { "amount": "1", "unit": "pinch", "item": "salt, for the sauce" }
     ],
     "steps": [
       "Char the poblanos, steam in a bag, peel and slit open, removing the seeds.",
@@ -10139,7 +10199,9 @@
       { "amount": "3", "unit": "", "item": "bay leaves" },
       { "amount": "24", "unit": "", "item": "corn tortillas" },
       { "amount": "2", "unit": "cups", "item": "shredded Oaxaca cheese" },
-      { "amount": "", "unit": "", "item": "chopped onion, cilantro and lime" }
+      { "amount": "1", "unit": "", "item": "white onion, finely chopped" },
+      { "amount": "1/2", "unit": "cup", "item": "chopped cilantro" },
+      { "amount": "2", "unit": "", "item": "limes, cut into wedges" }
     ],
     "steps": [
       "Toast the chiles and soak in hot water, then blend with the onion, garlic, tomatoes, vinegar and spices.",
@@ -11055,7 +11117,8 @@
       { "amount": "1 1/2", "unit": "cups", "item": "plain yogurt" },
       { "amount": "4", "unit": "tbsp", "item": "butter" },
       { "amount": "1", "unit": "tsp", "item": "paprika" },
-      { "amount": "", "unit": "", "item": "grilled tomatoes and peppers" }
+      { "amount": "2", "unit": "", "item": "tomatoes, halved and grilled" },
+      { "amount": "4", "unit": "", "item": "long green peppers, grilled" }
     ],
     "steps": [
       "Sear the meat in the oil until browned.",
@@ -11632,7 +11695,7 @@
     "prep_minutes": 40,
     "cook_minutes": 40,
     "ingredients": [
-      { "amount": "8", "unit": "", "item": "flying fish fillets, or 1 1/2 lb thin white fish fillets" },
+      { "amount": "8", "unit": "", "item": "flying fish fillets, or 1 1/2 lb thin white fish fillets, such as tilapia" },
       { "amount": "2", "unit": "", "item": "limes, juiced" },
       { "amount": "3", "unit": "tbsp", "item": "Bajan seasoning (green onion, thyme, parsley, garlic and hot pepper blended)" },
       { "amount": "2", "unit": "tbsp", "item": "butter, for the sauce" },
@@ -12238,7 +12301,7 @@
       { "amount": "1/2", "unit": "", "item": "onion, thinly sliced" },
       { "amount": "3", "unit": "", "item": "eggs, lightly beaten, for topping" },
       { "amount": "1", "unit": "", "item": "green onion, sliced" },
-      { "amount": "2", "unit": "servings", "item": "steamed Japanese short-grain rice" }
+      { "amount": "2", "unit": "cups", "item": "cooked Japanese short-grain rice" }
     ],
     "steps": [
       "Make a few small cuts in the fat around each chop so it stays flat. Season, then coat in flour, beaten egg and panko.",
@@ -17517,7 +17580,7 @@
     "prep_minutes": 20,
     "cook_minutes": 15,
     "ingredients": [
-      { "amount": "4", "unit": "", "item": "firm white-fish fillets (about 5 oz each)" },
+      { "amount": "4", "unit": "", "item": "firm white-fish fillets, such as cod (about 5 oz each)" },
       { "amount": "1/4", "unit": "cup", "item": "flour" },
       { "amount": "1", "unit": "", "item": "egg, beaten" },
       { "amount": "1/2", "unit": "cup", "item": "unsweetened shredded coconut" },

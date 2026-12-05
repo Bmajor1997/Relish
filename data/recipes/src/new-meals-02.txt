@@ -42,7 +42,7 @@ T The smoked paprika oil brings the smoky, rosy flavor that the sausage normally
 
 @ cou-cou-and-flying-fish | Cou-Cou and Flying Fish | 4 | 40 | 40 | fish, milk | The national dish of Barbados: lime-marinated flying fish steamed in a tomato, onion and pepper creole sauce, served over cou-cou, a smooth, buttery cornmeal and okra mash.
 W 30 | marinating
-- 8 | | flying fish fillets, or 1 1/2 lb thin white fish fillets
+- 8 | | flying fish fillets, or 1 1/2 lb thin white fish fillets, such as tilapia
 - 2 | | limes, juiced
 - 3 | tbsp | Bajan seasoning (green onion, thyme, parsley, garlic and hot pepper blended)
 - 2 | tbsp | butter, for the sauce
@@ -74,7 +74,7 @@ V Fried flying fish: dip the seasoned fillets in flour, egg and breadcrumbs and 
 @@ vegetarian | Vegetarian Cou-Cou with Creole Eggplant | 30 | 40 | milk | Silky okra cou-cou topped with seasoned eggplant steamed in the same tomato and pepper creole sauce.
 W 0
 ~ cook the fish in it fresh => cook the eggplant in it fresh
-~ flying fish fillets, or 1 1/2 lb thin white fish fillets => small eggplants, sliced into thick rounds
+~ flying fish fillets, or 1 1/2 lb thin white fish fillets, such as tilapia => small eggplants, sliced into thick rounds
 ~ fish or vegetable stock => vegetable stock
 ~ Rub the fish with lime juice and a pinch of salt, rinse, then coat with the Bajan seasoning. Marinate 30 minutes or up to overnight. => Salt the eggplant for 15 minutes and pat dry, then coat with the lime juice and Bajan seasoning. Brown it in a little oil for 3 minutes a side.
 ~ Lay the fish in the sauce, roll it up if it's thin, cover and steam gently for 8 to 10 minutes, until it flakes. => Lay the eggplant in the sauce, cover and simmer gently for 12 to 15 minutes, until silky.
@@ -82,7 +82,7 @@ W 0
 ~ Flying fish is delicate. Steam it gently in the sauce rather than boiling it. => Browning the eggplant first helps it hold its shape in the sauce.
 @@ vegan | Vegan Cou-Cou with Creole Eggplant | 30 | 40 | - | The vegetarian version made with olive oil in place of butter, in both the sauce and the cou-cou.
 W 0
-~ flying fish fillets, or 1 1/2 lb thin white fish fillets => small eggplants, sliced into thick rounds
+~ flying fish fillets, or 1 1/2 lb thin white fish fillets, such as tilapia => small eggplants, sliced into thick rounds
 ~ fish or vegetable stock => vegetable stock
 ~ butter, for the sauce => olive oil, for the sauce
 ~ butter, for the cou-cou => olive oil, for the cou-cou

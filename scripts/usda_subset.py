@@ -36,13 +36,12 @@ def main(path):
     by_desc = {r[2].lower(): r[0] for r in rows(archive, names["FOOD_DES.TXT"])}
     wanted, missing = {}, []
     for food in FOODS:
-        if food.sr is None:
-            continue
-        ndb = by_desc.get(food.sr.lower())
-        if ndb is None:
-            missing.append(f"{food.key}: no SR Legacy food is described exactly {food.sr!r}")
-            continue
-        wanted[ndb] = food.sr
+        for desc in ([food.sr] if food.sr else []) + [d for d, _ in food.parts]:
+            ndb = by_desc.get(desc.lower())
+            if ndb is None:
+                missing.append(f"{food.key}: no SR Legacy food is described exactly {desc!r}")
+                continue
+            wanted[ndb] = desc
     if missing:
         raise SystemExit("\n".join(missing))
     out = {ndb: {"ndb": ndb, "per_100g": {k: None for k in NUTRIENTS}, "weights": []} for ndb in wanted}

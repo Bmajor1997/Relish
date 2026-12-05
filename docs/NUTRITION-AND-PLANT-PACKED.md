@@ -1,7 +1,7 @@
 # Meal nutrition, Plant-packed by weight, serving info and the Portion log
 
-Added on branch `feature/portions-nutrition` (2026-12-05). Not merged; the decisions at the end need the owner's
-approval first.
+Added on 2026-12-05. The owner approved the thresholds and the food groups, and asked that no food stand in for
+another.
 
 ## Where the numbers come from
 
@@ -12,7 +12,7 @@ approval first.
   `data/nutrition/sr28-subset.json` (nutrients per 100 g and USDA's household weights), with the archive's
   SHA-256 (`8308fd1d…ee70a`). The build reads only this file. Nothing is downloaded during the build, and
   nothing is looked up when someone opens a recipe.
-- **Mappings:** `scripts/nutrition_foods.py` maps ingredient wording to about 250 SR foods, with each food's
+- **Mappings:** `scripts/nutrition_foods.py` maps ingredient wording to about 370 SR foods, with each food's
   group (vegetable, legume, fruit, whole grain, potato, grain, protein, dairy, fat, sweetener, seasoning, sauce,
   nut, liquid), preparation state, and conversions for cups, spoons, pieces and cans.
 - **Build:** `scripts/build_nutrition.py` (run by `make_collection.py`, checked in CI with `--check`) writes:
@@ -56,7 +56,9 @@ Plant-packed label) worked out for other ingredients. Changing the recipe source
 | "A or B" | The first option, noted |
 | A main ingredient with no amount, or wording with no mapping | **No nutrition** for that recipe |
 | A nutrient USDA doesn't report for a main ingredient | That value shows **Not known**, never 0 |
-| A stand-in food (spelt for farro, fish stock for dashi) | Used, and named in "How it's worked out" |
+| A food SR Legacy doesn't list (farro, mirin, paneer…) | **No stand-in.** Up to about a tablespoon (a spice blend, nori) is listed under "Not counted"; more than that means **no nutrition** for that recipe until the exact food is added |
+| A line naming options ("firm white fish (cod, halibut or mahi-mahi)") | The first option USDA lists, noted |
+| A mixture (ginger-garlic paste) | Worked out from its USDA ingredients (half ginger, half garlic) |
 
 **Nutrients:** calories, protein, carbs, fat, saturated fat, fiber, sugar and sodium, per serving and per
 batch. SR Legacy has no **added sugars**, so they aren't shown.
@@ -66,18 +68,18 @@ batch. SR Legacy has no **added sugars**, so they aren't shown.
 | | Recipes and versions | Share |
 |---|---|---|
 | Meal recipes and versions in the app | 486 (394 meals) | |
-| With nutrition | 398 (312 of the 394 regular recipes) | 82% |
-| With Plant-packed quantities | 409 | 84% |
+| With Plant-packed quantities | 486 | 100% |
+| With nutrition | 369 | 76% |
 | Cocktails | none, by design | |
 
-What blocks the rest (`data/nutrition/coverage.md` lists every line): 48 ingredient wordings without a mapping
-(mostly single uses: specific cheeses, cuts and regional ingredients) and 34 main ingredients without an amount
-("white rice", "tortilla chips", "chicken thighs"). To cover the whole catalog:
+Every ingredient now has an amount and a food mapping. The 117 recipes without nutrition all use a food that
+SR Legacy doesn't have and that nothing stands in for. The most common are mirin (15 recipes), cheeses the recipe
+doesn't name or vegan cheese (11), curry and chili pastes (10), gochujang, harissa and sambal (9), fresh noodles
+(8), dashi (6), flatbreads (4), farro (4) and pizza dough (3); `data/nutrition/coverage.md` lists them all.
 
-1. Add mappings for the remaining wordings in `nutrition_foods.py` (and rerun `usda_subset.py` if they need new
-   SR foods).
-2. Give the unmeasured main ingredients an amount in `data/recipes/src/`, or mark them "for serving".
-3. For better sodium, name a checked brand for stock, soy sauce and similar, with its label value.
+To cover them: download FoodData Central's newer data (Foundation Foods, FNDDS and, for products like curry paste,
+Branded Foods) from https://fdc.nal.usda.gov/download-datasets/, add those foods to the subset with their FDC IDs,
+and replace each `pending` mapping with the exact food.
 
 ## Plant-packed by weight
 
@@ -85,42 +87,42 @@ The thresholds are in `apps/mobile/src/recipes/plantPackedRule.json` (needs appr
 edible weight from qualifying plants, **150 g** of them a serving, **2** different ones. The other checks are
 unchanged. What counts is in `docs/VEGETABLE-FORWARD-LABEL.md`.
 
-Regular recipes that qualify (63):
+Regular recipes that qualify (65):
 
 > Akara-Inspired Black-Eyed Pea Fritters, Baked Cod with Tomato Chickpeas, Beef Tomato Butter Bean Stew, Beet and
 > Cabbage Borscht, Black Bean and Avocado Tostadas, Cabbage Rolls, Caponata with White Beans, Chana masala,
-> Chermoula Cauliflower and Chickpea Quinoa Bowls, Chicken Cacciatore, Chicken with Roasted Grapes and Shallots,
+> Chermoula Cauliflower and Chickpea Quinoa Bowls, Chicken Cacciatore, Chicken tortilla soup,
 > Chickpea Spinach Shakshuka, Chickpea Vegetable Tagine with Couscous, Chickpea and Potato Bunny Chow, Coconut Red
 > Lentil Spinach Dal, Corn and Potato Chowder, Dal Makhani, Egyptian koshari, Fasolakia with Potatoes, Filipino
 > kare kare, Filipino sinigang, Ful Medames, Gallo Pinto with Avocado, Garlic Shrimp with Lemony White Beans,
-> Georgian Lobio with Walnuts, Ginger-Soy Glazed Tofu and Broccoli, Harissa-Roasted Vegetable Freekeh Bowls, Imam
-> Bayildi, Indian baingan bharta, Indian rajma chawal, Indonesian gado gado, Kimchi Jjigae, Korean sundubu jjigae,
+> Georgian Lobio with Walnuts, Ginger-Soy Glazed Tofu and Broccoli, Guacamole and chips, Harissa-Roasted Vegetable
+> Freekeh Bowls, Imam Bayildi, Indian baingan bharta, Indian rajma chawal, Kimchi Jjigae, Korean sundubu jjigae,
 > Lentil Pastel de Choclo, Misir Wat, Miso Cod with Broccoli and Brown Rice, Miso-Glazed Eggplant Rice Bowls,
 > Moroccan harira, Moroccan-Spiced Carrot and Lentil Stew, Moussaka, Mushroom Barley Soup, Pasta e Ceci,
 > Ratatouille, Roasted Cauliflower Red Lentil Soup, Roasted Red Pepper Turkey Chili, Roasted Red Pepper and White
 > Bean Soup, Roasted Tomato Eggplant Lentil Pasta, Rustic Ratatouille with Bread, Salmon Farro and Citrus Salad,
-> Shawarma-Spiced Chickpea Pitas, Sheet-Pan Tofu Fajita Bowls, Smoky Black Bean and Quinoa Stuffed Peppers, Spiced
-> Lamb and Chickpea Skillet, Sweet Potato Chickpea Peanut Stew, Sweet Potato Kale Black Bean Chili, Tomato Olive
+> Shawarma-Spiced Chickpea Pitas, Sheet-Pan Tofu Fajita Bowls, Smoky Black Bean and Quinoa Stuffed Peppers, Som Tam,
+> Spiced Lamb and Chickpea Skillet, Sukiyaki-Style Beef and Tofu Hot Pot, Sweet Potato Chickpea Peanut Stew, Sweet Potato Kale Black Bean Chili, Tomato Olive
 > Chicken with Butter Beans, Turkey and Black Bean Stuffed Sweet Potatoes, Tuscan Ribollita, Vegetable Split Pea
 > Soup, Vegetarian Hoppin' John, Warm Farro Squash Cranberry Salad, White Bean Kale Pesto Soup, Za'atar Chicken
 > and Cauliflower Traybake
 
 Compared with the old entry-count rule (regular recipes):
 
-- **Gained (13):** Cabbage Rolls, Chicken with Roasted Grapes and Shallots, Corn and Potato Chowder, Egyptian
-  koshari, Kimchi Jjigae, Korean sundubu jjigae, Miso-Glazed Eggplant Rice Bowls, Moroccan-Spiced Carrot and
-  Lentil Stew, Moussaka, Roasted Red Pepper and White Bean Soup, Turkey and Black Bean Stuffed Sweet Potatoes,
-  Vegetable Split Pea Soup, Za'atar Chicken and Cauliflower Traybake.
-- **Lost on quantity (20):** Chakhchoukha (42% plants), Chicken Artichoke Sun-Dried Tomato Rice (24%), Chicken
-  Sancocho (34%), Chinese mapo tofu (72%, but 125 g a serving), Coconut Curry Tofu Rice Noodle Bowls (32%),
-  Encebollado (31%), Indian aloo gobi (124 g a serving), Indian pav bhaji (38%), Japchae (29%), Jollof rice
-  (43%), Miso Mushroom Soba Bowls (42%), Mushroom and Spinach Orzo (44%), Oatmeal (46%), Peruvian Ceviche (27%),
-  Salmon with Orange-Fennel Salad (42%), Sopa de Fideo (49%), Sukiyaki-Style Beef and Tofu Hot Pot (47%), Sweet
-  Chili Salmon Noodle Salad (29%), Tabbouleh (130 g a serving: parsley counts as an herb), Turkish lahmacun (41%).
-- **Lost because the data can't support it (3), needing recipe cleanup:** Guacamole and chips ("tortilla chips"
-  has no amount), Senegalese thieboudienne ("cassava or sweet potato, in chunks" has no amount), Venezuelan
-  pabellón criollo ("white rice and salt" has no amount).
+- **Gained (14):** Cabbage Rolls, Chicken tortilla soup, Corn and Potato Chowder, Egyptian koshari, Kimchi Jjigae,
+  Korean sundubu jjigae, Miso-Glazed Eggplant Rice Bowls, Moroccan-Spiced Carrot and Lentil Stew, Moussaka, Roasted
+  Red Pepper and White Bean Soup, Som Tam, Turkey and Black Bean Stuffed Sweet Potatoes, Vegetable Split Pea Soup,
+  Za'atar Chicken and Cauliflower Traybake.
+- **Lost (22), all on quantity:** Chakhchoukha (42% plants), Chicken Artichoke Sun-Dried Tomato Rice (24%), Chicken
+  Sancocho (32%), Chinese mapo tofu (72%, but 125 g a serving), Coconut Curry Tofu Rice Noodle Bowls (32%),
+  Encebollado (31%), Indian aloo gobi (48%), Indian pav bhaji (40%), Indonesian gado gado (49%), Japchae (40%),
+  Jollof rice (43%), Miso Mushroom Soba Bowls (43%), Mushroom and Spinach Orzo (44%), Oatmeal (46%), Peruvian
+  Ceviche (27%), Salmon with Orange-Fennel Salad (42%), Senegalese thieboudienne (32%), Sopa de Fideo (49%), Sweet
+  Chili Salmon Noodle Salad (29%), Tabbouleh (130 g a serving: parsley counts as an herb), Turkish lahmacun (41%),
+  Venezuelan pabellón criollo (48%).
 - Premium vegetarian versions: 88 → 81 labelled; vegan: 90 → 82.
+- **Recipe cleanup done:** 36 ingredient lines that had no amount ("salsa and sour cream", "tortilla chips") were
+  split and given amounts in `data/recipes/src/`, and three recipes now name the white fish they suggest.
 
 ## Serving information
 

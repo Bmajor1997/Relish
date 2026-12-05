@@ -152,7 +152,7 @@ def ingredient_grams(food, ingredient):
             unit, item = m[1], m[2]
     base = re.sub(r"\s*\(.*\)$", "", unit.lower().strip())
     if base in ("", "slab", "slabs", "piece", "pieces", "fillet", "fillets", "steak", "steaks", "chop", "chops", "rack", "racks", "loaf",
-                "cubes", "cube", "small", "medium", "large", "whole"):
+                "cubes", "cube", "small", "medium", "large", "whole", "portions", "portion", "servings", "serving"):
         # A count with the weight written beside it: "(about 5 oz each)", "(about 3/4 lb)", "about 5 lb total"
         each = re.search(r"(\d+(?:\.\d+)?(?:\s+\d/\d)?|\d/\d)\s*(oz|lb)s? each\b", item)
         total = re.search(r"(?:\(|\babout )(?:about )?(\d+(?:\.\d+)?(?:\s+\d/\d)?|\d/\d)(?:\s*(?:to|-)\s*[\d/ ]+)?\s*(oz|lb)s?\b(?! each)", item)
@@ -171,9 +171,23 @@ def ingredient_grams(food, ingredient):
 
 
 GARNISH = re.compile(r"\b(?:garnish|to garnish|for garnish)\b", re.I)
-OPTIONAL = re.compile(r"\boptional\b", re.I)
+OPTIONAL = re.compile(r"\boptional\b|\bnot eaten\b", re.I)
 FRYING = re.compile(r"\bfor (?:deep[- ]|shallow[- ]|pan[- ])?frying\b|\bfor the fryer\b|\bdeep-frying\b", re.I)
 SERVING = re.compile(r"\b(?:for serving|to serve|serve with|for the table|on the side)\b", re.I)
+
+
+SEASONING_G = 15  # up to about a tablespoon of something USDA doesn't list is named as not counted
+
+
+def mixture(food, subset):
+    """A mixture worked out from its USDA ingredients (ginger-garlic paste is half ginger, half garlic)."""
+    if not food.parts:
+        return None
+    per = {}
+    for k in NUTRIENTS:
+        values = [subset["foods"][desc]["per_100g"].get(k) for desc, _ in food.parts]
+        per[k] = None if None in values else sum(v * share for v, (_, share) in zip(values, food.parts))
+    return {"ndb": "+".join(subset["foods"][d]["ndb"] for d, _ in food.parts), "per_100g": per, "weights": []}
 
 
 def load_subset():
@@ -242,18 +256,26 @@ def measure_recipe(recipe, foods, subset):
             unknown_main.append(item)
             plant_problem = plant_problem or f"no food mapping: {item}"
             continue
+        options = re.search(r"\(|\bor\b|\bsuch as\b", item.lower())
+        if food.pending and options:
+            # "firm white fish (cod, halibut or mahi-mahi)": use the first option the line names that USDA lists
+            named = [f for f in mentioned if f is not food and not f.pending and f.group not in ("equipment", "seasoning")
+                     and (f.sr or f.parts or f.group == "liquid") and f.pattern.search(item.lower()).start() > options.start()]
+            if named:
+                notes.add(f"'{item}': worked out with {named[0].key}, which the recipe names")
+                food = named[0]
         row.update({"food": food.key, "group": food.group, "state": food.state})
-        if food.group == "liquid" and food.sr is None:
+        if food.group == "equipment":
+            row["nutrition"] = "not food"
+            continue
+        if food.group == "liquid" and food.sr is None and not food.pending:
             row["nutrition"] = "water: none, and left out of the dish weight"
             continue
-        sr = subset["foods"].get(food.sr) if food.sr else None
+        sr = subset["foods"].get(food.sr) if food.sr else mixture(food, subset)
         if food.sr and sr is None:
             raise SystemExit(f"{food.key}: {food.sr} isn't in {SUBSET.name}; run scripts/usda_subset.py")
         if sr:
             row["sr"] = {"ndb": sr["ndb"], "description": food.sr}
-        if food.proxy:
-            row["proxy"] = food.proxy
-            notes.add(f"{food.key}: {food.proxy}")
         alternatives = " or " in item.lower() and len({f.key for f in mentioned}) > 1
         if alternatives:
             row["alternatives"] = [f.key for f in mentioned]
@@ -287,12 +309,14 @@ def measure_recipe(recipe, foods, subset):
                         could_add[NUTRIENTS[k]] += v * food.unmeasured_max / 100
             else:
                 unknown_main.append(item)
-        elif sr is None and food.group == "liquid":
-            row["nutrition"] = "water: none"
-        elif sr is None and food.group == "seasoning":
-            row["nutrition"] = "a small seasoning USDA doesn't list: counted as nothing"
-            notes.add(f"{food.key}: not in USDA data; a few grams counted as nothing")
+        elif sr is None and (food.group == "seasoning" or hi <= SEASONING_G):
+            # A few grams of something USDA doesn't list: named under "Not counted", never given made-up values.
+            excluded.append(f"{item} (no USDA data)")
+            row["nutrition"] = "not in USDA data: listed as not counted"
+            if food.salty:
+                lower_bound.add("sodium_mg")
         elif sr is None:
+            row["problem"] = f"no exact USDA food yet: {food.pending or food.key}"
             unknown_main.append(item)
         else:
             g = (lo + hi) / 2

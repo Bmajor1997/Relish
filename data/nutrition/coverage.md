@@ -5,115 +5,122 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 394; recipes including vegetarian and vegan versions: 486
-- With nutrition: 398 (82%)
-- With Plant-packed quantities: 409 (84%)
-- Meeting the quantity thresholds: 126
+- With nutrition: 369 (76%)
+- With Plant-packed quantities: 486 (100%)
+- Meeting the quantity thresholds: 132
 
 ## Lines that need a food mapping or an amount
 
 Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count is how many recipes use it.
 
-- 3 × 'servings' isn't a measure: 2 servings steamed Japanese short-grain rice
-- 3 × no food mapping: 2  fresh ginseng roots (or 2 tbsp dried ginseng)
-- 2 × no food mapping: 1 1/2 lb ribeye, very thinly sliced
-- 2 × no food mapping: 8  metal or soaked bamboo skewers
-- 1 × no amount: fillings: shredded beef, black beans or avocado
-- 1 × no food mapping: 1 jar (16 oz) grape leaves, rinsed
-- 1 × no food mapping: 1 lb ziti
-- 1 × no weight for one pork: 8  British-style pork sausages (bangers)
-- 1 × no amount: cucumber, cilantro and jalapeño slices
-- 1 × no food mapping: 1/2  Asian pear, grated
-- 1 × no food mapping: 12  empanada dough rounds
-- 1 × no amount: salsa and sour cream
-- 1 × no amount: berries, whipped cream and maple syrup
-- 1 × no amount: spicy brown mustard
-- 1 × no amount: rice, sautéed collard greens, farofa and orange slices
-- 1 × no amount: lettuce, mint, cilantro, Thai basil, pickled carrot and chiles
-- 1 × no food mapping: 2  anchovy fillets
-- 1 × no weight for a slices of cheddar: 4 slices American cheese
-- 1 × no amount: lettuce, tomato, onion and pickles
-- 1 × no amount: ketchup, mustard and mayonnaise
-- 1 × no food mapping: 1 1/2 cups graham cracker crumbs (about 11 full sheets)
-- 1 × no food mapping: 1 1/2 cups red enchilada sauce
-- 1 × no weight for a slices of gruyere: 4 slices Swiss cheese
-- 1 × no food mapping: 2 cups red enchilada sauce
-- 1 × no food mapping: wooden skewers, soaked
-- 1 × no amount: tomatoes, cucumber, onion and pickles
-- 1 × no food mapping: salsa verde
-- 1 × no amount: tortilla strips, avocado, cheese and cilantro
-- 1 × no volume weight for flour tortillas: 6 cups thick tortilla chips
+- 8 × no exact USDA food yet: mirin: 1/4 cup mirin
+- 5 × no exact USDA food yet: mirin: 2 tbsp mirin
+- 3 × no exact USDA food yet: chili oil and annatto oil: 4 tbsp chili oil with sediment
+- 3 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 1 lb fresh thin wheat noodles
+- 3 × no exact USDA food yet: mixed salad greens: 4 cups mixed salad greens
+- 3 × no exact USDA food yet: farro: 1 cup dry quick-cooking farro, rinsed
+- 3 × no exact USDA food yet: palm sugar, jaggery, piloncillo and coconut sugar: 1 1/2 tbsp palm sugar, finely chopped
+- 2 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 3 tbsp gochujang
+- 2 × no exact USDA food yet: smoked tofu: 1 lb smoked tofu, cubed, and 2 tsp smoked paprika
+- 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 1/2 lb king oyster mushrooms, sliced lengthwise into 1/3-inch planks
+- 2 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 1/3 cup grated vegetarian hard cheese
+- 2 × no exact USDA food yet: smoked tofu: 1 lb smoked tofu, cut into 1-inch cubes
+- 2 × no exact USDA food yet: flatbreads (injera, naan and others): 4  wheat flatbreads
+- 2 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 1 1/2 tbsp harissa paste
+- 2 × no exact USDA food yet: dashi: 3/4 cup dashi
+- 2 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 8 oz queso de freír (frying cheese), sliced 1/2 inch thick
+- 2 × no exact USDA food yet: raw pizza dough: 1 lb pizza dough
+- 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 1/2 lb oyster mushrooms, torn
+- 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 1/2 lb oyster mushrooms, torn into strips
+- 2 × no exact USDA food yet: young green jackfruit in brine: 2 cans (20 oz) young green jackfruit in brine, drained and rinsed
+- 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 8 oz oyster mushrooms, shredded by hand
+- 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 2  king oyster mushrooms, sliced
+- 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 1 cup shredded white cheese
+- 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 12 oz fresh wheat udon noodles
+- 1 × no exact USDA food yet: empanada dough: 12  empanada dough rounds
+- 1 × no exact USDA food yet: prosciutto: 8 slices prosciutto
+- 1 × no exact USDA food yet: tostada shells: 8  gluten-free corn tostada shells
+- 1 × no food mapping: 1 cup farofa (toasted manioc meal), to serve
+- 1 × no exact USDA food yet: pickled mustard greens, turnips, carrots and onions: 1/2 cup pickled carrot
+- 1 × no exact USDA food yet: andouille, chouriço and linguiça: 8 oz Portuguese chouriço or linguiça, thinly sliced
+- 1 × no exact USDA food yet: poblano, Anaheim, sivri and other long peppers: 2  poblano peppers, seeded and diced
+- 1 × no exact USDA food yet: curry and chili pastes: 1 tbsp red curry paste
 - 1 × no food mapping: 1 tsp red fermented bean curd or a few drops red food coloring (optional)
-- 1 × no food mapping: 20  mandarin pancakes, warmed
-- 1 × no amount: corn tortillas and habanero salsa
-- 1 × no food mapping: 1/2 cup crushed saltine crackers
-- 1 × no weight for one vanilla: 1  vanilla bean, split and seeds scraped (or 2 tsp vanilla extract)
-- 1 × no food mapping: 40  round dumpling wrappers
-- 1 × no food mapping: 2  English muffins, split and toasted
-- 1 × no amount: pita, tomatoes, cucumber and pickles
-- 1 × no food mapping: 1 cup oat cream, for cooking
-- 1 × no food mapping: 8 slices thick brioche or challah
-- 1 × no amount: maple syrup and powdered sugar
-- 1 × no weight for a slices of cheddar: 4 slices cheddar
-- 1 × no weight for a slices of cheddar: 2 slices American cheese
-- 1 × no amount: tortilla chips
-- 1 × no amount: cooked white rice and filé powder
-- 1 × no volume weight for drumsticks: 1 cup mixed vegetables (drumstick, carrot, pumpkin)
-- 1 × no food mapping: 1 cup coconut chutney, to serve
-- 1 × no amount: grilled tomatoes and peppers
-- 1 × no food mapping: 3 cups cold leftover risotto
-- 1 × no food mapping: 1 can (19 oz) ackee, drained
-- 1 × no food mapping: 1  cooked unagi (grilled eel), about 8 oz
-- 1 × no food mapping: 4 oz fish cakes, sliced
-- 1 × no amount: French fries and white rice
-- 1 × no food mapping: 3  chiles de árbol
-- 1 × no amount: chopped onion, cilantro and lime
-- 1 × no amount: pomegranate seeds and parsley
-- 1 × no amount: a pinch each of sugar and salt, for the sauce
-- 1 × no food mapping: 1 cup loosely packed katsuobushi (bonito flakes)
-- 1 × no food mapping: 1  malagueta or other small hot chile, minced (optional)
-- 1 × no food mapping: 1 cup pico de gallo
-- 1 × no food mapping: 1 cup guacamole
-- 1 × no amount: cucumber, tomato and fried shallots
-- 1 × no food mapping: 1 cup dried anchovies (ikan bilis), rinsed and dried
-- 1 × no weight for a slices of tofu: 4  slices of firm tofu, fried until golden
-- 1 × no food mapping: 2 1/2 lb bone-in goat meat, cut into chunks
-- 1 × no amount: sliced red onion, tomatoes and cabbage
-- 1 × no weight for a slices of pork: 4 slices thin pork belly
-- 1 × no amount: okonomiyaki sauce, Japanese mayo, bonito flakes and aonori
-- 1 × no food mapping: 4  veal shanks, 1 1/2 inches thick
-- 1 × no volume weight for beef: 1 cup beef or veal stock
-- 1 × no food mapping: 3  anchovy fillets
-- 1 × no amount: semolina or flour, for the peel
-- 1 × no amount: pomegranate seeds and salt
-- 1 × no weight for a slices of cheddar: 8 slices provolone or American cheese
-- 1 × no weight for a piece (1 inch) of sugar: 1 piece (1 inch) yellow rock sugar, or 1 tbsp sugar
-- 1 × no amount: bean sprouts, Thai basil, cilantro, sliced green onion, lime wedges and sliced chilies
-- 1 × no weight for one pork: 4  boneless pork loin chops, 1/2 inch thick
-- 1 × no amount: steamed rice and lemon wedges
-- 1 × no weight for one pork: 4  boneless pork chops, pounded to 1/4 inch
-- 1 × no amount: shredded cabbage, radishes, onion, lime and tostadas
+- 1 × no exact USDA food yet: curry and chili pastes: 2 tbsp doubanjiang (spicy bean paste)
+- 1 × no exact USDA food yet: mandarin pancakes: 20  mandarin pancakes, warmed
+- 1 × no exact USDA food yet: curry and chili pastes: 3 1/2 oz achiote paste
+- 1 × no exact USDA food yet: curry and chili pastes: 2 tbsp vegan red curry paste
+- 1 × no exact USDA food yet: halloumi: 8 oz halloumi, cut into 8 slices
+- 1 × no exact USDA food yet: dumpling wrappers: 40  round dumpling wrappers
+- 1 × no exact USDA food yet: oxtail: 3 lb oxtail, in pieces
+- 1 × no exact USDA food yet: chili oil and annatto oil: 2 tbsp annatto oil or 1 tsp annatto powder
+- 1 × no exact USDA food yet: oat cream and oat milk: 1 cup oat cream, for cooking
+- 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 8 oz nut-free vegan cheese
+- 1 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 1 1/2 tbsp gochujang
+- 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 1/4 cup grated cheese
+- 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 1/4 cup grated vegetarian cheese
+- 1 × no exact USDA food yet: andouille, chouriço and linguiça: 1 lb gluten-free andouille sausage (such as Aidells Cajun Style), sliced
+- 1 × no exact USDA food yet: freekeh: 1 cup dry freekeh wheat
+- 1 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 1 tbsp harissa paste
+- 1 × no exact USDA food yet: drumstick (moringa) pods: 1/3 cup drumstick (moringa pod) pieces
+- 1 × no exact USDA food yet: kecap manis: 2 tbsp kecap manis
+- 1 × no exact USDA food yet: poblano, Anaheim, sivri and other long peppers: 4  long green peppers, grilled
+- 1 × no exact USDA food yet: cooked risotto: 3 cups cold leftover risotto
+- 1 × no exact USDA food yet: canned ackee: 1 can (19 oz) ackee, drained
+- 1 × no exact USDA food yet: andouille, chouriço and linguiça: 12 oz gluten-free andouille sausage (such as Aidells Cajun Style), sliced
+- 1 × no exact USDA food yet: dashi: 1/2 cup dashi
+- 1 × no exact USDA food yet: sweet potato starch and shirataki noodles: 8 oz sweet potato starch noodles (dangmyeon)
+- 1 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 1 tbsp gochujang (Korean chili paste)
+- 1 × no exact USDA food yet: potato starch, tapioca starch and arrowroot: 3/4 cup potato starch
+- 1 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 1/4 cup gochujang (Korean chili paste)
+- 1 × no exact USDA food yet: anchovy broth: 1 1/2 cups anchovy broth
+- 1 × no exact USDA food yet: Korean rice cakes (tteok): 1 lb cylindrical rice cakes (tteok)
+- 1 × no exact USDA food yet: fish cakes: 4 oz fish cakes, sliced
+- 1 × no exact USDA food yet: flatbreads (injera, naan and others): 4  vegan wheat flatbreads
+- 1 × no exact USDA food yet: curry and chili pastes: 3 tbsp laksa paste
+- 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 1 lb fresh flat rice noodles
+- 1 × no exact USDA food yet: curry and chili pastes: 1/4 cup massaman curry paste
+- 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 2 cups shredded Oaxaca cheese
+- 1 × no exact USDA food yet: poblano, Anaheim, sivri and other long peppers: 6  poblano chiles
+- 1 × no exact USDA food yet: Mexican crema and crème fraîche: 1/2 cup Mexican crema
+- 1 × no exact USDA food yet: flatbreads (injera, naan and others): 4  injera flatbreads (teff, often mixed with wheat)
+- 1 × no exact USDA food yet: pico de gallo: 1 cup pico de gallo
+- 1 × no exact USDA food yet: guacamole: 1 cup guacamole
+- 1 × no exact USDA food yet: dried anchovies: 1 cup dried anchovies (ikan bilis), rinsed and dried
+- 1 × no exact USDA food yet: dashi: 2/3 cup dashi
+- 1 × no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise: 2 tbsp okonomiyaki sauce
+- 1 × no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise: 1 tbsp Japanese mayonnaise
+- 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 1 lb fresh wide rice noodles
+- 1 × no exact USDA food yet: paneer: 8 oz paneer, cubed
+- 1 × no exact USDA food yet: ricotta salata: 3 oz ricotta salata, grated
+- 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 12 oz wheat noodles
+- 1 × no exact USDA food yet: raw pizza dough: 1 lb pizza dough, at room temperature for 1 hour
+- 1 × no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise: 1/4 cup tonkatsu sauce
+- 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 2 cups fresh cheese curds, at room temperature
+- 1 × no exact USDA food yet: tostada shells: 8  tostadas
 - 1 × no food mapping: coleslaw, to serve
-- 1 × 'portions' isn't a measure: 4 portions fresh ramen noodles (about 1 lb)
-- 1 × no food mapping: 2  ribeye steaks, 1 1/2 inches thick
-- 1 × no food mapping: 10  gingersnap cookies, crushed
-- 1 × no volume weight for lamb: 6 cups low-sodium lamb or beef broth
-- 1 × no weight for one cassava: 1  cassava or sweet potato, in chunks
-- 1 × no volume weight for shrimp: 1 tbsp small dried shrimp
-- 1 × no food mapping: 2 tbsp apricot jam or chutney
-- 1 × no food mapping: 4  paratha or roti, cut into thin strips
-- 1 × no food mapping: 2 tbsp tempura bits (tenkasu)
-- 1 × no amount: takoyaki sauce, Japanese mayo, bonito flakes and aonori
-- 1 × no food mapping: 24  dried corn husks, soaked
-- 1 × no volume weight for pork: 3 cups shredded cooked pork
-- 1 × no weight for one shrimp: 12  large shrimp, peeled with tails on, deveined
-- 1 × no food mapping: oak or hickory wood, for smoking
-- 1 × no food mapping: pink butcher paper or heavy-duty foil, for wrapping
-- 1 × no amount: pickled mustard greens, shallots, lime and chili oil
-- 1 × no food mapping: 7 oz savoiardi (Italian ladyfingers), about 24
-- 1 × no food mapping: 3  Thai chiles, smashed
-- 1 × no amount: tamarind sauce, mango chutney and pepper sauce
-- 1 × no amount: white rice and salt
-- 1 × no food mapping: 1 1/2 cups ground egusi (melon seeds)
-- 1 × no food mapping: 4 oz smoked fish, flaked
-- 1 × no food mapping: 2 1/4 tsp unflavored powdered gelatin (1 packet)
-- 1 × no amount: napa cabbage leaves or parchment, for the steamer
+- 1 × no exact USDA food yet: mirin: 3 tbsp mirin, plus 1 tbsp for the eggs
+- 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 4 portions fresh ramen noodles (about 1 lb)
+- 1 × no exact USDA food yet: halloumi: 8 oz vegetarian halloumi cheese, sliced
+- 1 × no exact USDA food yet: unnamed white fish (the recipe should name one): 2 lb firm white fish steaks
+- 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 10 oz wheat noodles
+- 1 × no exact USDA food yet: sweet potato starch and shirataki noodles: 7 oz shirataki noodles, drained and rinsed
+- 1 × no exact USDA food yet: sweet chili sauce: 3 tbsp sweet chili sauce
+- 1 × no exact USDA food yet: curry and chili pastes: 2 tbsp achiote paste
+- 1 × no exact USDA food yet: curry and chili pastes: 2 tbsp doubanjiang
+- 1 × no exact USDA food yet: Shaoxing wine: 2 tbsp Shaoxing wine
+- 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 1 1/2 lb thick wheat noodles
+- 1 × no exact USDA food yet: dashi: 1 1/2 cups dashi
+- 1 × no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise: 1/4 cup takoyaki sauce
+- 1 × no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise: 2 tbsp Japanese mayonnaise
+- 1 × no exact USDA food yet: dashi: 1 cup dashi
+- 1 × no exact USDA food yet: mirin: 1 tbsp mirin
+- 1 × no exact USDA food yet: curry and chili pastes: 3 tbsp green curry paste
+- 1 × no exact USDA food yet: curry and chili pastes: 3 tbsp red curry paste
+- 1 × no exact USDA food yet: pickled mustard greens, turnips, carrots and onions: 1/2 cup pickled mustard greens
+- 1 × no exact USDA food yet: chili oil and annatto oil: 2 tbsp chili oil
+- 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 16 oz mascarpone, at room temperature
+- 1 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 1 tbsp harissa
+- 1 × no exact USDA food yet: farro: 1 cup dry farro wheat
+- 1 × no exact USDA food yet: smoked fish (the kind isn't named): 4 oz smoked fish, flaked
+- 1 × no exact USDA food yet: mirin: 1/2 cup mirin

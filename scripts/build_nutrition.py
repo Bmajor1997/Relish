@@ -44,6 +44,8 @@ def versions(entry):
 def build():
     subset = load_subset()
     foods = [f.resolve(subset["foods"][f.sr]["weights"] if f.sr else []) for f in FOODS]
+    if any(not f.sr and not f.parts and not f.pending and f.group not in ("seasoning", "liquid", "equipment") for f in foods):
+        raise SystemExit("A food needs an exact USDA food, its USDA ingredients, or a pending reason")
     if PROBLEMS:
         raise SystemExit("\n".join(PROBLEMS))
     thresholds = rule()
@@ -61,7 +63,7 @@ def build():
             full[f"{stem}|{version}"] = {"title": r["title"], "fingerprint": key, **m,
                                          "plant_packed": plant_packed(m["plant"], thresholds)}
             for row in m["ingredients"]:
-                if row.get("problem") and (row["problem"] == "no food mapping" or row["line"] in m["unknown"] or
+                if row.get("problem") and (row["problem"] == "no food mapping" or
                                            any(row["line"].endswith(u) for u in m["unknown"])):
                     lines[f'{row["problem"]}: {row["line"]}'] += 1
             n = m["nutrition"]

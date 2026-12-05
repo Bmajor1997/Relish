@@ -24,7 +24,7 @@ export type BuiltFacts = {
     at_least: NutrientKey[];
     /** Garnishes, optional extras and sides "for serving" that aren't counted. */
     left_out: string[];
-    /** The assumptions behind the numbers (stand-in foods, brand-dependent sodium, first-option alternatives). */
+    /** The assumptions behind the numbers (brand-dependent sodium, which option of "A or B" was used, mixtures). */
     notes: string[];
   };
 };

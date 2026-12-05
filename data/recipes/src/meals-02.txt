@@ -163,8 +163,13 @@ T The eggs are cooked only by the heat of the pasta. Use pasteurized eggs if you
 - 4 | | sesame seed buns, toasted
 - 1 | tsp | salt
 - 1/2 | tsp | black pepper
-- | | lettuce, tomato, onion and pickles
-- | | ketchup, mustard and mayonnaise
+- 4 | leaves | lettuce
+- 1 | | tomato, sliced
+- 1/2 | | onion, thinly sliced
+- 8 | slices | dill pickle
+- 1/4 | cup | ketchup
+- 2 | tbsp | yellow mustard
+- 2 | tbsp | mayonnaise
 # Shape the beef into 4 patties slightly wider than the buns, with a dimple in the middle.
 # Heat a skillet or grill until very hot and season the patties.
 # Cook 3 to 4 minutes, flip, add the cheese and cook 2 to 3 minutes more, until 160°F in the center.
@@ -426,7 +431,9 @@ W 40 | soaking and cooling
 - 1 3/4 | cups | milk
 - 1/2 | cup | melted butter
 - 1 | tsp | vanilla extract
-- | | berries, whipped cream and maple syrup
+- 1 | cup | mixed berries
+- 1 | cup | whipped cream
+- 1/4 | cup | maple syrup
 # Heat the waffle iron.
 # Whisk the flour, sugar, baking powder and salt.
 # Mix the yolks, milk, butter and vanilla and stir into the dry ingredients.
@@ -569,7 +576,8 @@ W 30 | chilling
 - 1 | tsp | ground cinnamon
 - 1 | tsp | vanilla extract
 - 2 | tbsp | butter
-- | | maple syrup and powdered sugar
+- 1/4 | cup | maple syrup
+- 1 | tbsp | powdered sugar
 # Whisk the eggs, milk, sugar, cinnamon and vanilla.
 # Soak each slice for 20 seconds per side.
 # Cook in butter on a griddle over medium heat 2 to 3 minutes per side until golden.
@@ -586,7 +594,7 @@ W 30 | chilling
 - 12 | | corn tortillas, warmed
 - 1/2 | | white onion, diced
 - 1/2 | cup | chopped cilantro
-- | | salsa verde
+- 1/2 | cup | salsa verde
 # Toss the chicken with the oil, spices, salt and the juice of 1 lime.
 # Cook in a hot skillet or grill 5 to 6 minutes per side until charred and cooked through (165°F). Rest and chop.
 # Fill the tortillas with chicken, onion and cilantro.
