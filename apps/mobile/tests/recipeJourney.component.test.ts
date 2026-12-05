@@ -14,7 +14,14 @@ const { act, create } = createRequire(import.meta.url)("react-test-renderer") as
   create: (node: ReactElement, options?: { createNodeMock: (node: ReactElement) => unknown }) => Rendered;
 };
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-const mocks = vi.hoisted(() => ({ recipe: vi.fn(), addition: vi.fn(), allowance: vi.fn(), push: vi.fn(), use_app: () => ({}) }));
+const mocks = vi.hoisted(() => ({
+  recipe: vi.fn(),
+  addition: vi.fn(),
+  allowance: vi.fn(),
+  push: vi.fn(),
+  screen_reader: vi.fn(),
+  focus: vi.fn(),
+}));
 vi.mock("../src/AppContext", async () => {
   const { createContext: create_context, useContext } = await import("react");
   const Context = create_context<unknown>(null);
@@ -29,8 +36,7 @@ vi.mock("expo-sharing", () => ({ shareAsync: vi.fn() }));
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("expo-linear-gradient", () => ({ LinearGradient: "Gradient" }));
 vi.mock("react-native", () => ({
-  // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native API
-  AccessibilityInfo: { isScreenReaderEnabled: async () => false },
+  AccessibilityInfo: { isScreenReaderEnabled: mocks.screen_reader, sendAccessibilityEvent: mocks.focus },
   View: "View",
   Text: "Text",
   Pressable: "Pressable",
@@ -119,12 +125,14 @@ beforeEach(() => {
     "alice",
   );
   pantry.list.mockResolvedValue([]);
+  mocks.screen_reader.mockResolvedValue(false);
   mocks.allowance.mockResolvedValue({ premium: true });
   mocks.addition.mockResolvedValue({ ...base, title: "Salad with chicken", ingredients: [{ amount: "1", unit: "lb", item: "chicken" }] });
 });
 afterEach(async () => {
   await act(async () => tree?.unmount());
   tree = undefined;
+  vi.unstubAllGlobals();
 });
 
 it("keeps the meat addition and its undo action after a replacement fails, then replaces it successfully", async () => {
@@ -191,9 +199,12 @@ it("adds only ingredients missing from Pantry at the selected servings and never
   await press("Add missing to shopping list");
   expect((await shopping.list()).map(shopping_label)).toEqual(["75 g feta"]);
   expect(JSON.stringify(tree!.toJSON())).toContain("Added 1 ingredient to your shopping list.");
+  await press("More servings");
   await press("Add missing to shopping list");
   expect((await shopping.list()).map(shopping_label)).toEqual(["75 g feta"]);
-  expect(JSON.stringify(tree!.toJSON())).toContain("These ingredients are already on your shopping list.");
+  expect(JSON.stringify(tree!.toJSON())).toContain(
+    "These ingredients are already on your shopping list. Check the amounts for your servings.",
+  );
 });
 
 it("adds all shopping ingredients when Pantry is empty, and uses the existing Premium gate", async () => {
@@ -215,5 +226,41 @@ it("leaves the shopping list alone when Pantry covers the recipe", async () => {
   });
   await press("Add missing to shopping list");
   expect(await shopping.list()).toEqual([]);
-  expect(JSON.stringify(tree!.toJSON())).toContain("Your Pantry covers this recipe.");
+  expect(JSON.stringify(tree!.toJSON())).toContain("All shopping ingredients match your Pantry. Check that you have enough.");
+});
+
+it("scrolls directly and moves screen-reader focus to the allergens heading", async () => {
+  const scroll_to = vi.fn();
+  const heading = {};
+  mocks.screen_reader.mockResolvedValue(true);
+  vi.stubGlobal("requestAnimationFrame", (callback: () => void) => {
+    callback();
+    return 1;
+  });
+  await act(async () => {
+    tree = create(createElement(Harness), {
+      createNodeMock: (node) => {
+        if (node.type === ("ScrollView" as unknown)) return { scrollTo: scroll_to };
+        return (node.props as { children?: unknown }).children === "Allergens" ? heading : null;
+      },
+    });
+  });
+  const section = tree!.root.findByProps({ nativeID: "recipe-allergens" });
+  (section.props.onLayout as (event: unknown) => void)({ nativeEvent: { layout: { y: 640 } } });
+  const link = tree!.root.findByProps({ accessibilityLabel: "Allergens", accessibilityRole: "link" });
+  await act(async () => (link.props.onPress as () => void)());
+  expect(scroll_to).toHaveBeenCalledWith({ y: 550, animated: false });
+  expect(mocks.focus).toHaveBeenCalledWith(heading, "focus");
+});
+
+it("preserves the list if Pantry storage can't be read and lets the shopper retry", async () => {
+  pantry.list.mockRejectedValueOnce(new Error("Couldn't read Pantry"));
+  await act(async () => {
+    tree = create(createElement(Harness));
+  });
+  await press("Add missing to shopping list");
+  expect(await shopping.list()).toEqual([]);
+  expect(JSON.stringify(tree!.toJSON())).toContain("Couldn't read Pantry");
+  await press("Add missing to shopping list");
+  expect((await shopping.list()).map(shopping_label)).toEqual(["1 can chickpeas", "50 g feta"]);
 });

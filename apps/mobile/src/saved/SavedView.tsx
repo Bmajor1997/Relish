@@ -162,7 +162,7 @@ export function SavedView() {
               placeholder="Search saved recipes"
               placeholderTextColor={colors.muted}
               style={styles.searchInput}
-              accessibilityLabel="Search your recipes"
+              accessibilityLabel="Search saved recipes"
               returnKeyType="search"
               autoCorrect={false}
             />

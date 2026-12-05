@@ -578,7 +578,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         set_addition(null);
         set_original(null);
         set_diet(nextDiet);
-        set_notice(`Relish's own ${nextDiet} version of this recipe. Tap ${nextDiet} again for the original.`);
+        set_notice(`Relish's own ${nextDiet} version of this recipe.`);
         set_current({ ...current, recipe: written, savedId: null, ai: standard_now?.ai });
         return;
       }

@@ -8,7 +8,7 @@ import { useApp } from "../AppContext";
 import { usePremium } from "../paywall/usePremium";
 import type { Kind, Recipe } from "../recipes/types";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
-import { match_ingredient } from "./ingredientNames";
+import { always_on_hand, match_ingredient } from "./ingredientNames";
 import { day_key, default_meal, type PlanTarget } from "./mealPlan";
 import { pantry_keys } from "./pantryInventory";
 import { PlanSheet } from "./PlanSheet";
@@ -73,14 +73,15 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
     try {
       if (!(await require_premium("planner")) || !shopping) return;
       const have = pantry_keys((await pantry?.list()) ?? []);
-      const missing = recipe.ingredients.filter(({ item }) => match_ingredient(item, have).strength !== "have");
+      const shopping_ingredients = recipe.ingredients.filter(({ item }) => !always_on_hand(item));
+      const missing = shopping_ingredients.filter(({ item }) => match_ingredient(item, have).strength !== "have");
       const { added, already } = await shopping.add_missing(missing, recipe.title, { servings, recipe_servings: recipe.servings });
       const text = added.length
         ? `Added ${added.length} ${added.length === 1 ? "ingredient" : "ingredients"} to your shopping list.`
         : already.length
-          ? "These ingredients are already on your shopping list."
-          : missing.length === 0
-            ? "Your Pantry covers this recipe."
+          ? "These ingredients are already on your shopping list. Check the amounts for your servings."
+          : shopping_ingredients.length > 0 && missing.length === 0
+            ? "All shopping ingredients match your Pantry. Check that you have enough."
             : "There are no shopping items to add.";
       set_shopping_result({ recipe, text });
     } catch (error) {
@@ -96,7 +97,7 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
   const shopping_action = (
     <View style={{ gap: 6, marginVertical: 12 }}>
       <Button label="Add missing to shopping list" variant="secondary" busy={shopping_busy} onPress={() => void add_to_list()} />
-      <Text style={styles.noteText}>{locked ? "Premium. " : ""}Ingredients in your Pantry are skipped.</Text>
+      <Text style={styles.noteText}>{locked ? "Premium. " : ""}Skips ingredients that match your Pantry by name.</Text>
       {result && (
         <View style={styles.note} accessibilityLiveRegion="polite">
           {result.error ? (
