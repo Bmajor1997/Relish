@@ -11,7 +11,7 @@ const modern = require("minimatch-modern");
 
 describe("patched pattern matcher", () => {
   it("keeps legacy callable matching, defaults and classes backed by patched upstream code", () => {
-    expect(require("minimatch-modern/package.json").version).toBe("11.0.8");
+    expect(require("minimatch-modern/package.json").version).toBe("11.0.10");
     expect(legacy("src/example.ts", "src/**/*.ts")).toBe(true);
     expect(legacy("src/example.js", "src/**/*.ts")).toBe(false);
     expect(legacy(".env", "*")).toBe(false);

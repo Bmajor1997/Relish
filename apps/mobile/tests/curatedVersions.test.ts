@@ -21,7 +21,8 @@ describe("written non-alcoholic versions", () => {
 
   it("isn't used when the written version itself still calls for alcohol (the AI is asked instead)", () => {
     const left = with_text.filter((r) => curated_non_alcoholic(r) === null);
-    expect(left.map((r) => r.title)).toContain("Test Pilot"); // "a dash of bitters"
+    expect(left.map((r) => r.title)).not.toContain("Test Pilot");
+    expect(left.length).toBeGreaterThan(0);
     for (const r of left) expect(r.cocktail!.non_alcoholic_version, r.title).toMatch(/bitters|liqueur/i);
     expect(left.length).toBeLessThan(10);
   });
@@ -305,4 +306,18 @@ describe("camera area", () => {
     expect(camera_area({ ...base, active: false, ready: true })).toBe("paused");
     expect(camera_area({ ...base, taken: true, permission: null })).toBe("photo");
   });
+});
+
+it("corrects the audited written alternatives without requiring the network", () => {
+  const snowball = curated_non_alcoholic(parse_recipe(recipes["snowball-cocktail"]))!;
+  expect(snowball.allergens).not.toContain("eggs");
+  expect(allergens_in("egg-free custard and one whole egg", [])).toContain("eggs");
+  const espresso = curated_non_alcoholic(parse_recipe(recipes["gin-espresso-tonic"]))!;
+  expect(espresso.ingredients.find((i) => i.item.includes("tonic water"))).toMatchObject({ amount: "4", unit: "oz" });
+  const tamarind = curated_non_alcoholic(parse_recipe(recipes["tamarind-ginger-whiskey-highball"]))!;
+  expect(tamarind.ingredients[0]).toMatchObject({ amount: "2", unit: "oz", item: "chilled unsweetened black tea" });
+  const coquito = curated_non_alcoholic(parse_recipe(recipes["coconut-coquito"]))!;
+  expect(coquito.steps.join(" ")).toContain("alcohol-free vanilla flavoring");
+  expect(coquito.steps.join(" ")).not.toContain("vanilla extract");
+  expect(curated_non_alcoholic(parse_recipe(recipes["test-pilot"]))).not.toBeNull();
 });

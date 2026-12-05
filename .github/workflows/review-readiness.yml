@@ -70,6 +70,7 @@ jobs:
             const payload = context.payload;
             const number = payload.pull_request?.number || (payload.issue?.pull_request && payload.issue.number) || Number(payload.inputs?.pr_number);
             const pulls = number ? [(await github.rest.pulls.get({ owner, repo, pull_number: number })).data] : await github.paginate(github.rest.pulls.list, { owner, repo, state: "open", per_page: 100 });
+            let verification_error;
             for (const pr of pulls) {
               if (pr.state !== "open" || pr.draft) continue;
               const head = pr.head.sha;
@@ -93,7 +94,10 @@ jobs:
                 const from_actions = previous?.creator?.login === "github-actions[bot]";
                 const age = Date.now() - Date.parse(previous?.updated_at ?? "");
                 const recent = from_actions && age >= 0 && age < 24 * 60 * 60 * 1000;
-                if (!from_actions) await publish_status("pending", "Verifying Codex review and conversations");
+                // Event-driven revalidation closes the previous success before reading fresh evidence.
+                // The scheduled reconciliation avoids writing two statuses every half hour on a quiet PR.
+                const pending = !from_actions || (context.eventName !== "schedule" && previous.state === "success");
+                if (pending) await publish_status("pending", "Verifying Codex review and conversations");
                 const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number, per_page: 100 });
                 const reviews = await github.paginate(github.rest.pulls.listReviews, { owner, repo, pull_number: pr.number, per_page: 100 });
                 const threads = [];
@@ -148,7 +152,7 @@ jobs:
                 const description = legacy_blocked ? "Legacy review check blocks this head; update the PR branch"
                   : result.ready ? "Final commit reviewed; conversations resolved" : "Review needs attention";
                 const state = result.ready ? "success" : "failure";
-                if (!recent || previous.state !== state || previous.description !== description) {
+                if (pending || !recent || previous.state !== state || previous.description !== description) {
                   await publish_status(state, description);
                 }
                 const marker = "<!-- assurance-review-report:v1 -->";
@@ -164,6 +168,7 @@ jobs:
                 } catch (publish_error) {
                   core.error(`Could not publish failed review status: ${publish_error.message}`);
                 }
-                throw error;
+                verification_error ??= error;
               }
             }
+            if (verification_error) throw verification_error;

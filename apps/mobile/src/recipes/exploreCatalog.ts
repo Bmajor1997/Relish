@@ -100,11 +100,28 @@ const shelf_ids = new Map(Object.entries(SHELVES).map(([id, shelf]) => [id, new 
 
 // Every word in the entries, to tell a word typed in full from part of one. Built once per list of entries.
 const indexes = new WeakMap<ExploreEntry[], SearchIndex>();
+const searchable = new WeakMap<ExploreEntry, { names: string[]; words: string[]; name_roots: Set<string>; roots: Set<string> }>();
+
+function searchable_words(entry: ExploreEntry) {
+  let prepared = searchable.get(entry);
+  if (!prepared) {
+    const names = entry.name_words.flat();
+    const words = [...names, ...entry.ingredient_words];
+    const name_roots = new Set(names.map(word_root));
+    const roots = new Set([...name_roots, ...entry.ingredient_words.map(word_root)]);
+    prepared = { names, words, name_roots, roots };
+    searchable.set(entry, prepared);
+  }
+  return prepared;
+}
+
+const indexed_match = (terms: Term[], roots: Set<string>, words: string[], prefix: boolean) =>
+  terms.every((term) => roots.has(term.root) || ((prefix || !term.whole) && words.some((word) => word.startsWith(term.word))));
 function index_of(entries: ExploreEntry[]): SearchIndex {
   let index = indexes.get(entries);
   if (!index) {
     const roots = new Set<string>();
-    for (const e of entries) for (const w of [...e.name_words.flat(), ...e.ingredient_words]) roots.add(word_root(w));
+    for (const entry of entries) for (const root of searchable_words(entry).roots) roots.add(root);
     index = { roots };
     indexes.set(entries, index);
   }
@@ -157,11 +174,13 @@ function filtered(entries: ExploreEntry[], filters: ExploreFilters, terms: Term[
       results.push({ ...entry, rank: 0, ingredient_match: false });
       continue;
     }
-    const ranks = entry.name_words.map((name) => name_rank(terms, name, prefix)).filter((r): r is 0 | 1 | 2 => r !== null);
-    const all_name_words = entry.name_words.flat();
-    const name_match = ranks.length > 0 || terms_match(terms, all_name_words, prefix || undefined);
-    if (!name_match && !terms_match(terms, [...all_name_words, ...entry.ingredient_words], prefix || undefined)) continue;
-    const rank = ranks.length ? Math.min(...ranks) : name_match ? 2 : 3;
+    const { names, words, name_roots, roots } = searchable_words(entry);
+    if (!indexed_match(terms, roots, words, prefix)) continue;
+    const name_match = indexed_match(terms, name_roots, names, prefix);
+    let rank = name_match ? 2 : 3;
+    if (name_match) {
+      for (const name of entry.name_words) rank = Math.min(rank, name_rank(terms, name, prefix) ?? 2);
+    }
     results.push({ ...entry, rank, ingredient_match: !name_match });
   }
   return results.sort(

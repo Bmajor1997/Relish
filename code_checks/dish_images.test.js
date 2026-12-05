@@ -183,7 +183,7 @@ test("installing hand-picked photos is safe to repeat and ignores bad entries", 
   ] }));
   assert.equal(install_curated(dir, curated), 1);
   assert.equal(install_curated(dir, curated), 0, "already installed");
-  assert.deepEqual(readdirSync(dir), [`${image_key("cocktail", "Kamikaze")}.jpg`]);
+  assert.deepEqual(readdirSync(dir), [curated_catalog(curated)[0].image.split("/").at(-1)]);
 });
 
 test("a hidden photo (a retired duplicate) is never installed, listed or matched; its names go to the dish it became", (t) => {
@@ -197,8 +197,11 @@ test("a hidden photo (a retired duplicate) is never installed, listed or matched
     { file: "old.jpg", kind: "meal", names: ["Mujadara"], hidden: true, hidden_reason: "duplicate", merged_into: "kept" },
     { file: "kept.jpg", kind: "meal", names: ["Mujaddara", "Mujadara"] },
   ] }));
-  assert.equal(install_curated(dir, curated), 2);
-  assert.ok(readFileSync(join(dir, `${image_key("meal", "Mujadara")}.jpg`)).toString().endsWith("kept"));
+  assert.equal(install_curated(dir, curated), 1);
+  const images = create_image_library({ dir, curated_dir: curated });
+  const { url } = images.peek({ kind: "meal", name: "Mujadara" });
+  assert.equal(url, curated_catalog(curated)[0].image);
+  assert.ok(images.read(url.split("/").at(-1)).toString().endsWith("kept"));
   assert.deepEqual(curated_catalog(curated).map((c) => [c.name, c.aliases]), [["Mujaddara", ["Mujadara"]]]);
   assert.deepEqual([...curated_keys(curated)].sort(), [image_key("meal", "Mujaddara"), image_key("meal", "Mujadara")].sort());
 });
@@ -246,7 +249,7 @@ test("cover photos have their own daily limits", async (t) => {
 
 test("only exact library file names can be read", (t) => {
   const { images, dir } = library(t);
-  const key = image_key("meal", "Lasagna");
+  const key = image_key("meal", "Imaginary Test Dish");
   writeFileSync(join(dir, `${key}.jpg`), JPEG);
   writeFileSync(join(dir, "secret.txt"), "nope");
   assert.ok(images.read(`${key}.jpg`));
@@ -277,7 +280,12 @@ test("a photo's guesses get the library photo if there is one, never a new one, 
   const base = `http://127.0.0.1:${server.address().port}`;
   const jpeg = `data:image/jpeg;base64,${Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(40, 1)]).toString("base64")}`;
   const found = await (await fetch(`${base}/api/identify`, { method: "POST", headers: { Authorization: "Bearer x", "Content-Type": "application/json" }, body: JSON.stringify({ image: jpeg }) })).json();
-  assert.deepEqual(found.guesses[0].image, { status: "ready", url: `/images/${key}.jpg` });
+  const hand_picked = curated_catalog().find(({ name }) => name === "Margarita").image;
+  assert.deepEqual(found.guesses[0].image, { status: "ready", url: hand_picked });
+  const legacy = await fetch(`${base}/images/${key}.jpg`, { redirect: "manual" });
+  assert.equal(legacy.status, 302);
+  assert.equal(legacy.headers.get("location"), hand_picked);
+  assert.equal(legacy.headers.get("cache-control"), "no-cache");
   assert.equal(found.guesses[1].image.status, "unavailable", "no new photo is made until the person asks for the recipe");
   await images.settled();
   const file = await fetch(`${base}${found.guesses[0].image.url}`);
@@ -331,7 +339,8 @@ test("explore catalog exposes one entry per curated image with searchable aliase
   const margarita = catalog.find((item) => item.kind === "cocktail" && item.name === "Margarita");
   assert.ok(margarita);
   assert.ok(margarita.aliases.includes("Classic Margarita"));
-  assert.equal(margarita.image, `/images/${image_key("cocktail", "Margarita")}.jpg`);
+  assert.match(margarita.image, /^\/images\/[a-f0-9]{32}\.jpg$/);
+  assert.notEqual(margarita.image, `/images/${image_key("cocktail", "Margarita")}.jpg`);
 });
 
 test("explore requires sign-in and returns the curated catalog", async (t) => {
@@ -345,4 +354,28 @@ test("explore requires sign-in and returns the curated catalog", async (t) => {
   assert.equal(response.status, 200);
   const body = await response.json();
   assert.ok(body.dishes.some((dish) => dish.name === "Margarita" && dish.kind === "cocktail"));
+});
+
+
+test("a curated cover replaces a generated cover and later artwork gets a fresh URL", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "mm-promoted-"));
+  const curated = mkdtempSync(join(tmpdir(), "mm-promoted-src-"));
+  t.after(() => [dir, curated].forEach((folder) => rmSync(folder, { recursive: true, force: true })));
+  const dish = { kind: "meal", name: "Fixture soup" };
+  const legacy = `${image_key(dish.kind, dish.name)}.jpg`;
+  writeFileSync(join(dir, legacy), JPEG);
+  writeFileSync(join(curated, "soup.jpg"), Buffer.concat([JPEG, Buffer.from("curated")]));
+  writeFileSync(join(curated, "manifest.json"), JSON.stringify({ photos: [{ ...dish, file: "soup.jpg", names: [dish.name] }] }));
+  const first = create_image_library({ dir, curated_dir: curated });
+  const { url } = first.peek(dish);
+  assert.equal(first.read(legacy), null);
+  assert.equal(first.moved(legacy), url);
+  assert.ok(first.read(url.split("/").at(-1)).toString().endsWith("curated"));
+
+  writeFileSync(join(curated, "soup.jpg"), Buffer.concat([JPEG, Buffer.from("updated")]));
+  const second = create_image_library({ dir, curated_dir: curated });
+  const updated = second.peek(dish).url;
+  assert.notEqual(updated, url);
+  assert.equal(second.moved(legacy), updated);
+  assert.ok(second.read(updated.split("/").at(-1)).toString().endsWith("updated"));
 });

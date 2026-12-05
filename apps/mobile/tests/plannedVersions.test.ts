@@ -20,7 +20,11 @@ vi.mock("../src/recipes/collectionPhotos", () => ({
   COLLECTION: [{ id: "chana-masala", name: "Chana Masala", kind: "meal", aliases: [], source: 1 }],
   RETIRED_IDS: {},
 }));
-vi.mock("../src/recipes/bundled", () => ({ bundled_recipe: () => library, bundled_photo_uri: async () => "file:///chana.jpg" }));
+vi.mock("../src/recipes/bundled", () => ({
+  bundled_recipe: () => library,
+  bundled_photo_uri: async () => "file:///chana.jpg",
+  current_bundled_copy: (_dish: unknown, _regular: Recipe, title: string) => (title === library.title ? library : null),
+}));
 vi.mock("../src/saved/savedCover", () => ({ saved_as_current: async () => ({ status: "ready" }) }));
 const { open_candidate } = await import("../src/planner/candidates");
 
@@ -34,6 +38,7 @@ it("opens a planned version with meat added as itself: no library link, so no 'A
   await open_candidate({ kind: "meal", recipe: with_chicken, bundled_id: "chana-masala" }, [], set_current);
   const opened = set_current.mock.lastCall![0];
   expect(opened.bundledId).toBeUndefined();
+  expect(opened.coverDishId).toBe("chana-masala");
   expect(opened.recipe.title).toBe("Chana Masala with chicken");
   expect(opened.guesses[0].name).toBe("Chana Masala with chicken");
   expect(opened.localPhoto).toBe("file:///chana.jpg");

@@ -78,7 +78,7 @@ function Harness() {
     selected: 0,
     image: { status: "unavailable", url: null },
     picked: true,
-    localPhoto: null,
+    localPhoto: "file:///regular-chickpea-salad.jpg",
     savedId: null,
   });
   const [recipe_requests] = useState(create_recipe_requests);
@@ -138,4 +138,14 @@ it("routes a free account to Premium before spending a recipe request", async ()
   await press("non-vegetarian");
   expect(mocks.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "versions" } });
   expect(mocks.addition).not.toHaveBeenCalled();
+});
+
+it("labels a reused cover with the regular recipe after switching versions", async () => {
+  await act(async () => {
+    tree = create(createElement(Harness));
+  });
+  expect(tree!.root.findByProps({ accessibilityLabel: "Photo of Chickpea salad" })).toBeDefined();
+  await press("non-vegetarian");
+  expect(tree!.root.findByProps({ accessibilityLabel: "Photo of Chickpea salad" })).toBeDefined();
+  expect(JSON.stringify(tree!.toJSON())).toContain("Photo shows the regular recipe");
 });

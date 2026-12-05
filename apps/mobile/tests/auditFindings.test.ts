@@ -3,6 +3,7 @@
 import { describe, expect, it, vi } from "vitest";
 import recipes from "../src/recipes/collection.json";
 import { COLLECTION } from "../src/recipes/collectionPhotos";
+import { bundled_version } from "../src/recipes/bundled";
 import { with_ingredient_allergens } from "../src/recipes/allergenRisk";
 import { curated_non_alcoholic } from "../src/recipes/curatedVersions";
 import { generated_as_current } from "../src/recipes/recentItems";
@@ -293,4 +294,26 @@ describe("remaining pre-merge audit cases", () => {
     await reopened.remove(a.id);
     expect((await reopened.list()).map((item) => item.recipe.title)).toEqual(["B"]);
   });
+});
+
+it("ships the audited cooking and ingredient corrections in the app catalog", () => {
+  const sancocho_id = "dominican-inspired-chicken-sancocho";
+  for (const sancocho of [parse_recipe(recipes[sancocho_id]), bundled_version(sancocho_id, "vegan")!.recipe]) {
+    expect(sancocho.ingredients.find(({ item }) => item.includes("yuca"))?.item).toContain("sweet yuca");
+    expect(sancocho.steps.join(" ")).toContain("separately cooked sweet yuca");
+  }
+  const pastitsio = parse_recipe(recipes["greek-pastitsio"]);
+  expect(pastitsio.steps.join(" ")).toContain("beef and cook, breaking it up, until it reaches 160°F");
+  for (const casserole of [pastitsio, bundled_version("greek-pastitsio", "vegetarian")!.recipe]) {
+    expect(casserole.steps.join(" ")).toContain("center reaches 165°F");
+  }
+  const cilbir = bundled_version("cilbir-turkish-eggs", "vegan")!.recipe;
+  expect(cilbir.ingredients[0].item).toContain("nut-free");
+  expect(cilbir.ingredients[0].item).toContain("soy");
+  const gnocchi = bundled_version("gnocchi-alla-sorrentina", "vegan")!.recipe;
+  expect(gnocchi.ingredients.some(({ item }) => item.includes("nut-free vegan cheese"))).toBe(true);
+  const tostadas = parse_recipe(recipes["black-bean-avocado-tostadas"]);
+  expect(tostadas.ingredients[0].item).toContain("gluten-free");
+  const onigiri = parse_recipe(recipes["yaki-onigiri-sesame"]);
+  expect(onigiri).toMatchObject({ cook_minutes: 27, wait_minutes: 10 });
 });

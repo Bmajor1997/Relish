@@ -1,6 +1,6 @@
 # Minimatch compatibility adapter
 
-All matching is delegated to the registry release `minimatch@11.0.8`, installed as
+All matching is delegated to the registry release `minimatch@11.0.10`, installed as
 `minimatch-modern`. This directory contains no copied legacy pattern parser or matcher.
 
 The mobile dependency override sends both older and newer consumers through the adapter:

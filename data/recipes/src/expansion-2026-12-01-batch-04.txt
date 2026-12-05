@@ -4,24 +4,24 @@
 - 1 | | onion, chopped
 - 3 | | garlic cloves, minced
 - 6 | cups | low-sodium chicken broth
-- 1 | lb | peeled yuca, cut into chunks, fibrous core removed
+- 1 | lb | commercially prepared sweet yuca, cooked according to package directions
 - 2 | cups | peeled pumpkin or butternut squash, cubed
 - 2 | | ears corn, cut into thirds
 - 1 | tsp | dried oregano
 - 3/4 | tsp | salt, plus more to taste
 - 1/4 | cup | chopped fresh cilantro
 # Heat the oil in a large pot over medium heat. Cook the onion for 5 minutes until soft, then add the garlic and oregano for 30 seconds.
-# Add the broth, chicken, yuca and salt. Bring to a simmer, partially cover and cook for 20 minutes. Wash hands and surfaces after handling raw chicken.
-# Add the pumpkin and corn and simmer for another 20 to 25 minutes until the vegetables are tender and the chicken reaches 165°F near the bone. The yuca must be fully cooked and tender; never eat it raw.
+# Add the broth, chicken and salt. Bring to a simmer, partially cover and cook for 20 minutes. Wash hands and surfaces after handling raw chicken.
+# Add the pumpkin and corn and simmer for another 20 to 25 minutes until the vegetables are tender and the chicken reaches 165°F near the bone. Stir in the separately cooked sweet yuca for the last 5 minutes to heat through.
 # Taste and adjust the salt. Sprinkle with cilantro and serve hot.
-T Check the broth label for allergens. Use peeled, prepared yuca and discard its tough center.
+T Check the broth label for allergens. Use packaged sweet yuca only. Follow the package directions to cook it separately, then drain it before adding it to the soup. Avoid bitter or unidentified cassava.
 S Refrigerate leftovers promptly for up to 3 days; reheat until steaming.
 @@ vegetarian | Vegetable Sancocho with Yuca and Corn | 20 | 55 | - | A vegetable soup with yuca, pumpkin, corn and cilantro.
 - 1 | tbsp | olive oil
 - 1 | | onion, chopped
 - 3 | | garlic cloves, minced
 - 6 | cups | vegetable broth
-- 1 | lb | peeled yuca, cut into chunks, fibrous core removed
+- 1 | lb | commercially prepared sweet yuca, cooked according to package directions
 - 2 | cups | peeled pumpkin or butternut squash, cubed
 - 2 | | ears corn, cut into thirds
 - 1 | can | chickpeas (15 oz), drained and rinsed
@@ -29,10 +29,10 @@ S Refrigerate leftovers promptly for up to 3 days; reheat until steaming.
 - 3/4 | tsp | salt, plus more to taste
 - 1/4 | cup | chopped fresh cilantro
 # Heat the oil in a large pot over medium heat. Cook the onion for 5 minutes until soft, then add the garlic and oregano for 30 seconds.
-# Add the broth, yuca and salt. Bring to a simmer, partially cover and cook for 20 minutes.
-# Add the pumpkin, corn and chickpeas and simmer for another 20 to 25 minutes until the vegetables are tender. The yuca must be fully cooked and tender; never eat it raw.
+# Add the broth and salt. Bring to a simmer, partially cover and cook for 20 minutes.
+# Add the pumpkin, corn and chickpeas and simmer for another 20 to 25 minutes until the vegetables are tender. Stir in the separately cooked sweet yuca for the last 5 minutes to heat through.
 # Taste and adjust the salt. Sprinkle with cilantro and serve hot.
-T Check the broth label for allergens. Use peeled, prepared yuca and discard its tough center.
+T Check the broth label for allergens. Use packaged sweet yuca only. Follow the package directions to cook it separately, then drain it before adding it to the soup. Avoid bitter or unidentified cassava.
 S Refrigerate leftovers promptly for up to 3 days; reheat until steaming.
 @@ vegan = vegetarian
 
@@ -123,13 +123,13 @@ T Bitters vary in intensity, so start with a few dashes and adjust to taste.
 - 1 | can | evaporated milk (12 oz)
 - 3/4 | cup | white rum
 - 1/2 | tsp | ground cinnamon, plus more for garnish
-- 1 | tsp | vanilla extract
+- 1 | tsp | alcohol-free vanilla flavoring
 - | | ice, optional
 - 6 | | cinnamon sticks, optional garnish
 # Blend the coconut milk, condensed milk, evaporated milk, rum, cinnamon and vanilla until smooth.
 # Refrigerate until cold, at least 2 hours, then shake or stir well before serving. Pour into small glasses, over ice if desired.
 # Dust lightly with cinnamon and garnish with cinnamon sticks if using.
-G small glass | cinnamon stick | y | Blend the milks, cinnamon and vanilla without rum; chill and serve.
+G small glass | cinnamon stick | y | Blend the milks, cinnamon and alcohol-free vanilla flavoring without rum; chill and serve.
 W 120 | chilling
 T Keep refrigerated and use clean utensils when serving.
 S Refrigerate in a covered container for up to 3 days; do not leave at room temperature for more than 2 hours.
@@ -140,12 +140,12 @@ S Refrigerate in a covered container for up to 3 days; do not leave at room temp
 - 1 | cup | unsweetened oat milk
 - 3/4 | cup | white rum
 - 1/2 | tsp | ground cinnamon, plus more for garnish
-- 1 | tsp | vanilla extract
+- 1 | tsp | alcohol-free vanilla flavoring
 - | | ice, optional
 - 6 | | cinnamon sticks, optional garnish
 # Blend the coconut milk, condensed coconut milk, oat milk, rum, cinnamon and vanilla until smooth.
 # Refrigerate until cold, at least 2 hours, then shake or stir well before serving. Pour into small glasses, over ice if desired.
 # Dust lightly with cinnamon and garnish with cinnamon sticks if using.
-G small glass | cinnamon stick | y | Blend the coconut milk, condensed coconut milk, oat milk, cinnamon and vanilla without rum; chill and serve.
+G small glass | cinnamon stick | y | Blend the coconut milk, condensed coconut milk, oat milk, cinnamon and alcohol-free vanilla flavoring without rum; chill and serve.
 T Keep refrigerated and use clean utensils when serving.
 S Refrigerate in a covered container for up to 3 days; do not leave at room temperature for more than 2 hours.

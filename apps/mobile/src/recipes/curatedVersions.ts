@@ -51,6 +51,7 @@ const NOT_AN_ALLERGEN =
 // A free-from word settles only the allergen it names: "wheat-free egg noodles" is still eggs. Spirits distilled from
 // malted grain ("single malt") aren't wheat.
 const NOT_THIS_ALLERGEN: Record<string, RegExp> = {
+  eggs: /\begg-free\b/g,
   wheat: /\b(?:wheat|gluten)-free(?: (?!and\b|or\b|with\b)[a-z'-]+){1,3}|\bsingle malt\b|\bmalt whiske?y\b/g,
 };
 
@@ -204,6 +205,13 @@ function with_other_changes(written: string, ingredients: Ingredient[], steps: s
       method = method.map((step) => step.replace(named, now.trim()));
       continue;
     }
+    const total = /^use ([\d½¼¾⅓⅔/.][\d½¼¾⅓⅔/. ]*\s*(?:oz|ml|cups?|tbsp|tsp)) total (.+)$/.exec(clause);
+    if (total) {
+      const [, amount, thing] = total;
+      const at = best_match(list, thing);
+      if (at >= 0) list = list.map((item, index) => (index === at ? as_ingredient(`${amount} ${item.item}`, item) : item));
+      continue;
+    }
     const added =
       /^(?:then )?add (?:a |an )?([\d½¼¾⅓⅔/.][\d½¼¾⅓⅔/.]*(?: [\d½¼¾⅓⅔/.]+)? ?(?:oz|ml|cups?|tbsp|tsp|dashes?)\s+)?(?:(?:more|extra) )?(.+)$/.exec(
         clause,
@@ -260,7 +268,7 @@ function version_allergens(original: Recipe, kept: string[], removed: string[], 
   // A kept ingredient or a written addition the short lists don't know ("mascarpone") still keeps the warning when
   // the diet lists name it, once what's left out and plant milks and the like ("oat milk") are set aside.
   const in_version = [written.replace(TAKEN_OUT, " "), ...kept].map((t) => t.toLowerCase().replace(NOT_AN_ALLERGEN, " "));
-  const kept_may_hold = (a: string) => in_version.some((t) => diet_words_suggest(t, a));
+  const kept_may_hold = (a: string) => in_version.some((t) => diet_words_suggest(t.replace(NOT_THIS_ALLERGEN[a] ?? /$^/, " "), a));
   const stays = original.allergens.filter((a) => added.includes(a) || in_kept.has(a) || kept_may_hold(a) || !in_removed.has(a));
   return [...new Set([...stays, ...added])];
 }

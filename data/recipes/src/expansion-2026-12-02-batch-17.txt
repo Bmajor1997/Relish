@@ -1,4 +1,4 @@
-@ yaki-onigiri-sesame | Sesame Yaki Onigiri | 4 | 20 | 15 | wheat, soy, sesame | Japanese-inspired pan-grilled rice triangles brushed with soy sauce and wrapped with nori.
+@ yaki-onigiri-sesame | Sesame Yaki Onigiri | 4 | 20 | 27 | wheat, soy, sesame | Japanese-inspired pan-grilled rice triangles brushed with soy sauce and wrapped with nori.
 - 2 | cups | uncooked short-grain rice, rinsed
 - 2 1/4 | cups | water
 - 2 | tbsp | soy sauce
@@ -9,6 +9,7 @@
 # When the rice is cool enough to handle, wet your hands and firmly shape the warm rice into four compact triangles.
 # Heat the oil in a nonstick skillet over medium heat. Cook the triangles for 4 to 5 minutes per side until lightly crisp. Brush both sides with soy sauce and cook for another minute per side.
 # Wrap each triangle with a nori strip and sprinkle with sesame seeds. Serve immediately.
+W 10 | resting the rice
 T Handle hot rice carefully. Refrigerate cooked rice within 1 hour, and reheat leftovers until steaming.
 S Refrigerate leftovers promptly for up to 3 days and reheat until steaming.
 @@ vegetarian = same

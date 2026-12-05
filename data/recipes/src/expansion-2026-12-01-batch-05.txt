@@ -70,8 +70,8 @@ S Refrigerate leftovers promptly for up to 3 days and reheat until steaming hot.
 # Heat the oil in a skillet over medium heat. Cook the onion for 5 minutes, then add the beef and cook, breaking it up, until it reaches 160°F. Drain excess fat. Stir in the tomatoes, cinnamon and 1/2 tsp salt and simmer for 10 minutes.
 # In a saucepan melt the butter, whisk in the flour and cook for 1 minute. Gradually whisk in the milk and cook, stirring, until thickened. Remove from heat. Whisk the egg in a small bowl, slowly whisk in a little hot sauce, then stir the mixture back into the saucepan with the remaining salt.
 # Spread half the pasta in a baking dish, cover with the beef sauce and top with the remaining pasta. Pour the béchamel over and sprinkle with the cheese.
-# Bake for 30 to 35 minutes until golden and the center reaches 160°F. Rest for 10 minutes before slicing.
-T Use a thermometer in the center to confirm the egg-containing sauce has reached 160°F.
+# Bake for 30 to 35 minutes until golden and the center reaches 165°F. Rest for 10 minutes before slicing.
+T Use a thermometer in the center to confirm the finished casserole has reached 165°F.
 S Refrigerate leftovers promptly for up to 3 days; reheat until steaming hot.
 @@ vegetarian | Vegetarian Pastitsio | 30 | 60 | wheat, milk, eggs | Baked pasta layered with lentil tomato sauce and creamy béchamel.
 - 12 | oz | dry tubular wheat pasta
@@ -90,8 +90,8 @@ S Refrigerate leftovers promptly for up to 3 days; reheat until steaming hot.
 # Heat the oil in a skillet over medium heat. Cook the onion for 5 minutes, then add the lentils, tomatoes, cinnamon and 1/2 tsp salt. Simmer for 10 minutes.
 # Melt the butter in a saucepan, whisk in the flour and cook for 1 minute. Gradually whisk in the milk and cook, stirring, until thickened. Remove from heat. Whisk the egg in a small bowl, slowly whisk in a little hot sauce, then stir back into the saucepan with the remaining salt.
 # Spread half the pasta in a baking dish, cover with lentil sauce and top with the remaining pasta. Pour the béchamel over and sprinkle with cheese.
-# Bake for 30 to 35 minutes until golden and the center reaches 160°F. Rest for 10 minutes before slicing.
-T Use a thermometer in the center to confirm the egg-containing sauce has reached 160°F.
+# Bake for 30 to 35 minutes until golden and the center reaches 165°F. Rest for 10 minutes before slicing.
+T Use a thermometer in the center to confirm the finished casserole has reached 165°F.
 S Refrigerate leftovers promptly for up to 3 days; reheat until steaming hot.
 @@ vegan | Vegan Pastitsio | 30 | 60 | wheat, soy | Baked pasta with lentil tomato sauce and a dairy-free béchamel.
 - 12 | oz | dry tubular wheat pasta
