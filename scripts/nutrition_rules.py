@@ -256,7 +256,11 @@ def measure_recipe(recipe, foods, subset):
             unknown_main.append(item)
             plant_problem = plant_problem or f"no food mapping: {item}"
             continue
-        options = re.search(r"\(|\bor\b|\bsuch as\b", item.lower())
+        # Only real choices count ("cod, halibut or mahi-mahi", "such as cod"). A parenthesis listing what something is
+        # made of ("dosa batter (fermented rice and urad dal)") is not a choice, so the food stays pending.
+        choice = re.search(r"\bor\b|\bsuch as\b", item.lower())
+        # The choices start at the parenthesis that holds the "or", if there is one ("(cod, halibut or mahi-mahi)").
+        options = choice and (re.search(r"\((?=[^()]*$)", item.lower()[: choice.start()]) or choice)
         if food.pending and options:
             # "firm white fish (cod, halibut or mahi-mahi)": use the first option the line names that USDA lists
             named = [f for f in mentioned if f is not food and not f.pending and f.group not in ("equipment", "seasoning")

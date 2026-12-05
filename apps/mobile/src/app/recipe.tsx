@@ -45,6 +45,7 @@ import { ADDITION_HINTS, type Addition, additions_for, is_premium_diet } from ".
 import { useRecipePlanActions } from "../planner/RecipePlanActions";
 import { NutritionPanel } from "../recipes/NutritionPanel";
 import { AddToLog } from "../log/AddToLog";
+import { diet_of_version } from "../log/portionLog";
 import { VegetableForwardLabel } from "../recipes/VegetableForwardLabel";
 import { RateRecipe } from "../recipes/RateRecipe";
 import { DIETS, type Diet, type Guess, type Kind, NO_IMAGE, type Recipe } from "../recipes/types";
@@ -1014,7 +1015,13 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               onPress={() => router.push({ pathname: "/cook", params: { servings: String(servings) } })}
             />
           </View>
-          <AddToLog kind={kind} recipe={recipe} diet={diet} bundled_id={bundled_cover_id} saved_id={current.savedId} />
+          <AddToLog
+            kind={kind}
+            recipe={recipe}
+            diet={diet ?? diet_of_version(current.loggedVersion)}
+            bundled_id={bundled_cover_id}
+            saved_id={current.savedId}
+          />
           <Text style={type.heading} accessibilityRole="header">
             Ingredients
           </Text>

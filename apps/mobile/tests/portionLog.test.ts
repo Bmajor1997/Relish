@@ -13,6 +13,7 @@ import {
   amount_label,
   clean_amount,
   create_portion_log,
+  diet_of_version,
   format_amount,
   local_at,
   log_storage_name,
@@ -132,6 +133,16 @@ describe("the log", () => {
     await plan.add({ day: local_at(new Date()).slice(0, 10), meal: "dinner" }, { kind: "meal", recipe: CHANA });
     await shopping.add_missing(CHANA.ingredients.slice(0, 2), CHANA.title, { servings: 4, recipe_servings: CHANA.servings });
     expect(storage.data.has(log_storage_name("u1"))).toBe(false);
+  });
+
+  it("keeps a reopened vegan entry vegan when it's logged again", async () => {
+    const log = create_portion_log(memory_storage(), "u1", { new_id: ids });
+    const vegan = await log.add(log_entry_for("meal", CHANA, { diet: "vegan", amount: 1, at: AT }));
+    // Reopened from the log, the page has no diet chosen, only the version the entry recorded.
+    const again = log_entry_for("meal", vegan.recipe, { diet: diet_of_version(vegan.version), amount: 1, at: AT });
+    expect(again.version).toBe("Vegan");
+    expect(diet_of_version("Alcohol-free")).toBeNull();
+    expect(diet_of_version("Regular")).toBeNull();
   });
 
   it("names versions the way a person would", () => {

@@ -19,6 +19,8 @@ export async function open_logged_recipe(entry: PortionEntry, set_current: (valu
     localPhoto: dish ? await bundled_photo_uri(dish) : null,
     savedId: null,
     picked: true,
+    // The version it was logged as, so "Add to log" here records the same version again.
+    loggedVersion: entry.version,
     // Its photo, but opened as itself, so labels and options come from the logged copy.
     ...(dish ? { coverDishId: dish.id } : {}),
   });

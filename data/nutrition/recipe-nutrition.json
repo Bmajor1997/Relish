@@ -35404,18 +35404,15 @@
   "ingredients": [
    {
     "line": "2 lb hearts of palm (2 cans) and oyster mushrooms, torn",
-    "food": "mushrooms",
+    "food": "porcini",
     "group": "vegetable",
     "state": "raw",
-    "sr": {
-     "ndb": "11260",
-     "description": "Mushrooms, white, raw"
-    },
     "grams": [
      907.2,
      907.2
     ],
-    "how": "1 lb = 453.592 g"
+    "how": "1 lb = 453.592 g",
+    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
    },
    {
     "line": "1 1/2 lb yuca (cassava), fresh or frozen, peeled and cut in chunks",
@@ -35618,38 +35615,10 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 1792.3,
-    "protein_g": 47.3,
-    "carbs_g": 346.0,
-    "fat_g": 34.9,
-    "saturated_fat_g": 5.6,
-    "fiber_g": 34.7,
-    "sugar_g": 56.9,
-    "sodium_mg": 4919.6
-   },
-   "per_serving": {
-    "calories": 298.7,
-    "protein_g": 7.9,
-    "carbs_g": 57.7,
-    "fat_g": 5.8,
-    "saturated_fat_g": 0.9,
-    "fiber_g": 5.8,
-    "sugar_g": 9.5,
-    "sodium_mg": 819.9
-   },
-   "servings": 6,
-   "at_least": [],
-   "left_out": [
-    "limes, juiced, plus wedges to serve",
-    "plantain chips (chifles), popcorn and hot sauce, to serve"
-   ],
-   "notes": [
-    "'hearts of palm (2 cans) and oyster mushrooms, torn': worked out with mushrooms, which the recipe names"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "hearts of palm (2 cans) and oyster mushrooms, torn"
+  ],
   "plant": {
    "qualifying_g": 1729,
    "dish_g": 2652,
@@ -35665,18 +35634,15 @@
   "ingredients": [
    {
     "line": "2 lb hearts of palm (2 cans) and oyster mushrooms, torn",
-    "food": "mushrooms",
+    "food": "porcini",
     "group": "vegetable",
     "state": "raw",
-    "sr": {
-     "ndb": "11260",
-     "description": "Mushrooms, white, raw"
-    },
     "grams": [
      907.2,
      907.2
     ],
-    "how": "1 lb = 453.592 g"
+    "how": "1 lb = 453.592 g",
+    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
    },
    {
     "line": "1 1/2 lb yuca (cassava), fresh or frozen, peeled and cut in chunks",
@@ -35879,38 +35845,10 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 1792.3,
-    "protein_g": 47.3,
-    "carbs_g": 346.0,
-    "fat_g": 34.9,
-    "saturated_fat_g": 5.6,
-    "fiber_g": 34.7,
-    "sugar_g": 56.9,
-    "sodium_mg": 4919.6
-   },
-   "per_serving": {
-    "calories": 298.7,
-    "protein_g": 7.9,
-    "carbs_g": 57.7,
-    "fat_g": 5.8,
-    "saturated_fat_g": 0.9,
-    "fiber_g": 5.8,
-    "sugar_g": 9.5,
-    "sodium_mg": 819.9
-   },
-   "servings": 6,
-   "at_least": [],
-   "left_out": [
-    "limes, juiced, plus wedges to serve",
-    "plantain chips (chifles), popcorn and hot sauce, to serve"
-   ],
-   "notes": [
-    "'hearts of palm (2 cans) and oyster mushrooms, torn': worked out with mushrooms, which the recipe names"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "hearts of palm (2 cans) and oyster mushrooms, torn"
+  ],
   "plant": {
    "qualifying_g": 1729,
    "dish_g": 2652,
@@ -47577,18 +47515,15 @@
   "ingredients": [
    {
     "line": "3 cups idli batter (fermented rice and urad dal)",
-    "food": "basmati rice",
+    "food": "dosa batter",
     "group": "grain",
-    "state": "dry",
-    "sr": {
-     "ndb": "20044",
-     "description": "Rice, white, long-grain, regular, raw, enriched"
-    },
+    "state": "raw",
     "grams": [
-     555.0,
-     555.0
+     750.0,
+     750.0
     ],
-    "how": "1 cup = 185 g (USDA: 1 cup)"
+    "how": "1 cup = 250 g (Relish estimate)",
+    "problem": "no exact USDA food yet: fermented rice and lentil batter"
    },
    {
     "line": "3/4 cup toor dal",
@@ -47773,12 +47708,13 @@
   ],
   "nutrition": null,
   "unknown": [
+   "idli batter (fermented rice and urad dal)",
    "drumstick (moringa pod) pieces"
   ],
   "plant": {
    "qualifying_g": 732,
-   "dish_g": 2704,
-   "share": 0.271,
+   "dish_g": 1789,
+   "share": 0.409,
    "per_serving_g": 183,
    "plants": 6
   },
@@ -59208,18 +59144,15 @@
   "ingredients": [
    {
     "line": "3 cups dosa batter (fermented rice and urad dal)",
-    "food": "basmati rice",
+    "food": "dosa batter",
     "group": "grain",
-    "state": "dry",
-    "sr": {
-     "ndb": "20044",
-     "description": "Rice, white, long-grain, regular, raw, enriched"
-    },
+    "state": "raw",
     "grams": [
-     555.0,
-     555.0
+     750.0,
+     750.0
     ],
-    "how": "1 cup = 185 g (USDA: 1 cup)"
+    "how": "1 cup = 250 g (Relish estimate)",
+    "problem": "no exact USDA food yet: fermented rice and lentil batter"
    },
    {
     "line": "4  potatoes, boiled and roughly mashed",
@@ -59351,44 +59284,14 @@
     "nutrition": "not measured; left out"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 3029.0,
-    "protein_g": 61.6,
-    "carbs_g": 615.2,
-    "fat_g": 32.8,
-    "saturated_fat_g": 5.6,
-    "fiber_g": 29.6,
-    "sugar_g": 17.1,
-    "sodium_mg": 91.6
-   },
-   "per_serving": {
-    "calories": 757.3,
-    "protein_g": 15.4,
-    "carbs_g": 153.8,
-    "fat_g": 8.2,
-    "saturated_fat_g": 1.4,
-    "fiber_g": 7.4,
-    "sugar_g": 4.3,
-    "sodium_mg": 22.9
-   },
-   "servings": 4,
-   "at_least": [
-    "sodium_mg"
-   ],
-   "left_out": [
-    "curry leaves (no USDA data)"
-   ],
-   "notes": [
-    "'dosa batter (fermented rice and urad dal)': worked out with basmati rice, which the recipe names",
-    "sugar: USDA has no value for urad dal (a few grams), so it isn't counted"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "dosa batter (fermented rice and urad dal)"
+  ],
   "plant": {
    "qualifying_g": 119,
-   "dish_g": 2767,
-   "share": 0.043,
+   "dish_g": 1852,
+   "share": 0.064,
    "per_serving_g": 30,
    "plants": 2
   },
@@ -67096,18 +66999,15 @@
    },
    {
     "line": "3 tbsp kecap manis (sweet soy sauce)",
-    "food": "soy sauce",
+    "food": "kecap manis",
     "group": "sauce",
     "state": "raw",
-    "sr": {
-     "ndb": "16123",
-     "description": "Soy sauce made from soy and wheat (shoyu)"
-    },
     "grams": [
-     48.0,
-     48.0
+     54.0,
+     54.0
     ],
-    "how": "1 tbsp = 16 g (USDA: 1 tbsp)"
+    "how": "1 tbsp = 18 g (Relish estimate)",
+    "problem": "no exact USDA food yet: kecap manis"
    },
    {
     "line": "1 tbsp soy sauce",
@@ -67182,46 +67082,14 @@
     "nutrition": "not in USDA data: listed as not counted"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 1794.7,
-    "protein_g": 104.0,
-    "carbs_g": 214.8,
-    "fat_g": 55.0,
-    "saturated_fat_g": 12.4,
-    "fiber_g": 9.1,
-    "sugar_g": 16.6,
-    "sodium_mg": 3933.6
-   },
-   "per_serving": {
-    "calories": 448.7,
-    "protein_g": 26.0,
-    "carbs_g": 53.7,
-    "fat_g": 13.7,
-    "saturated_fat_g": 3.1,
-    "fiber_g": 2.3,
-    "sugar_g": 4.1,
-    "sodium_mg": 983.4
-   },
-   "servings": 4,
-   "at_least": [
-    "sodium_mg"
-   ],
-   "left_out": [
-    "shrimp paste (terasi) (no USDA data)",
-    "fried shallots (no USDA data)"
-   ],
-   "notes": [
-    "'chicken or shrimp, diced': worked out with the first option, chicken",
-    "'kecap manis (sweet soy sauce)': worked out with soy sauce, which the recipe names",
-    "soy sauce: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "kecap manis (sweet soy sauce)"
+  ],
   "plant": {
    "qualifying_g": 324,
-   "dish_g": 1542,
-   "share": 0.21,
+   "dish_g": 1548,
+   "share": 0.209,
    "per_serving_g": 81,
    "plants": 3
   },

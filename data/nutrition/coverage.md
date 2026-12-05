@@ -5,7 +5,7 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 394; recipes including vegetarian and vegan versions: 486
-- With nutrition: 369 (76%)
+- With nutrition: 365 (75%)
 - With Plant-packed quantities: 486 (100%)
 - Meeting the quantity thresholds: 132
 
@@ -24,6 +24,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 2 × no exact USDA food yet: smoked tofu: 1 lb smoked tofu, cubed, and 2 tsp smoked paprika
 - 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 1/2 lb king oyster mushrooms, sliced lengthwise into 1/3-inch planks
 - 2 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 1/3 cup grated vegetarian hard cheese
+- 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 2 lb hearts of palm (2 cans) and oyster mushrooms, torn
 - 2 × no exact USDA food yet: smoked tofu: 1 lb smoked tofu, cut into 1-inch cubes
 - 2 × no exact USDA food yet: flatbreads (injera, naan and others): 4  wheat flatbreads
 - 2 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 1 1/2 tbsp harissa paste
@@ -62,6 +63,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: andouille, chouriço and linguiça: 1 lb gluten-free andouille sausage (such as Aidells Cajun Style), sliced
 - 1 × no exact USDA food yet: freekeh: 1 cup dry freekeh wheat
 - 1 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 1 tbsp harissa paste
+- 1 × no exact USDA food yet: fermented rice and lentil batter: 3 cups idli batter (fermented rice and urad dal)
 - 1 × no exact USDA food yet: drumstick (moringa) pods: 1/3 cup drumstick (moringa pod) pieces
 - 1 × no exact USDA food yet: kecap manis: 2 tbsp kecap manis
 - 1 × no exact USDA food yet: poblano, Anaheim, sivri and other long peppers: 4  long green peppers, grilled
@@ -79,6 +81,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: flatbreads (injera, naan and others): 4  vegan wheat flatbreads
 - 1 × no exact USDA food yet: curry and chili pastes: 3 tbsp laksa paste
 - 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 1 lb fresh flat rice noodles
+- 1 × no exact USDA food yet: fermented rice and lentil batter: 3 cups dosa batter (fermented rice and urad dal)
 - 1 × no exact USDA food yet: curry and chili pastes: 1/4 cup massaman curry paste
 - 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 2 cups shredded Oaxaca cheese
 - 1 × no exact USDA food yet: poblano, Anaheim, sivri and other long peppers: 6  poblano chiles
@@ -86,6 +89,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: flatbreads (injera, naan and others): 4  injera flatbreads (teff, often mixed with wheat)
 - 1 × no exact USDA food yet: pico de gallo: 1 cup pico de gallo
 - 1 × no exact USDA food yet: guacamole: 1 cup guacamole
+- 1 × no exact USDA food yet: kecap manis: 3 tbsp kecap manis (sweet soy sauce)
 - 1 × no exact USDA food yet: dried anchovies: 1 cup dried anchovies (ikan bilis), rinsed and dried
 - 1 × no exact USDA food yet: dashi: 2/3 cup dashi
 - 1 × no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise: 2 tbsp okonomiyaki sauce

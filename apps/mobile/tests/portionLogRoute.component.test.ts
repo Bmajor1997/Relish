@@ -135,7 +135,9 @@ it("goes from a recipe into the log and from Kitchen back to the entry and its r
   await press(screen, "Save changes");
   expect((await log.get(entry.id))?.amount).toBe(1.25);
   await press(screen, "Open recipe");
-  expect(set_current).toHaveBeenCalledWith(expect.objectContaining({ status: "ready", recipe: entry.recipe, coverDishId: "chana-masala" }));
+  expect(set_current).toHaveBeenCalledWith(
+    expect.objectContaining({ status: "ready", recipe: entry.recipe, coverDishId: "chana-masala", loggedVersion: "Regular" }),
+  );
   expect(mocks.push).toHaveBeenLastCalledWith("/recipe");
   await press(screen, "Delete entry");
   await press(screen, "Yes, delete it");

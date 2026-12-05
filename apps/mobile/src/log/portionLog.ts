@@ -7,7 +7,7 @@
 // alcohol-free) and never get nutrition, a health score or an alcohol figure. There are no targets.
 import { parse_recipe } from "../recipes/parse";
 import { NUTRIENT_KEYS, type NutrientKey, type NutrientValues } from "../recipes/nutrition";
-import type { Kind, Recipe } from "../recipes/types";
+import type { Diet, Kind, Recipe } from "../recipes/types";
 import type { KeyValueStorage } from "../saved/savedRecipes";
 
 export type LoggedNutrition = { per_serving: NutrientValues; at_least: NutrientKey[] };
@@ -76,6 +76,12 @@ export function version_label(kind: Kind, recipe: Pick<Recipe, "cocktail">, diet
   if (kind === "cocktail") return recipe.cocktail?.alcoholic === false ? "Alcohol-free" : "Regular";
   if (!diet) return "Regular";
   return diet.charAt(0).toUpperCase() + diet.slice(1);
+}
+
+/** The diet a recorded version stands for ("Vegan" -> "vegan"); Regular and Alcohol-free have none. */
+export function diet_of_version(version: string | undefined): Diet | null {
+  const diet = version?.toLowerCase();
+  return diet === "vegetarian" || diet === "vegan" ? diet : null;
 }
 
 function parse_nutrition(v: unknown): LoggedNutrition | undefined {

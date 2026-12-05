@@ -129,6 +129,14 @@ class PlantPacked(unittest.TestCase):
         alone = measure_recipe(recipe(STEW[:4] + ["2|cups|cooked brown rice"]), RESOLVED, SUBSET)["plant"]
         self.assertLess(either["plant"]["qualifying_g"], alone["qualifying_g"])
 
+    def test_named_options_are_used_but_listed_ingredients_never_replace_a_mixture(self):
+        fish = measure_recipe(recipe(["1 1/2|lb|firm white fish (cod, halibut or mahi-mahi), cubed"], 4), RESOLVED, SUBSET)
+        self.assertEqual(fish["ingredients"][0]["food"], "cod")
+        self.assertIsNotNone(fish["nutrition"])
+        batter = measure_recipe(recipe(["3|cups|dosa batter (fermented rice and urad dal)"], 4), RESOLVED, SUBSET)
+        self.assertEqual(batter["ingredients"][0]["food"], "dosa batter")
+        self.assertIsNone(batter["nutrition"])
+
     def test_potatoes_and_seasonings_arent_plants_for_the_label(self):
         p = measure_recipe(recipe(["2|lb|potatoes", "4|cloves|garlic", "1|cup|chopped parsley", "1|tbsp|olive oil"]), RESOLVED, SUBSET)["plant"]
         self.assertEqual(p["qualifying_g"], 0)

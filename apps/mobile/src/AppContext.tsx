@@ -47,6 +47,8 @@ export type CurrentRecipe =
       coverDishId?: string;
       /** The diet version it opened in on its own (from the person's diet in the tour or Settings), if any. */
       diet?: Diet;
+      /** Opened from the Portion log: the version the entry recorded, so logging it again keeps that version. */
+      loggedVersion?: string;
       /** Made with AI for a photo Recipeak didn't have, so the screen says so and asks the cook to check it. */
       ai?: boolean;
       /** The servings it was planned for (meal planner), so it opens at them rather than the recipe's own yield. */

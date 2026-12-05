@@ -254,25 +254,7 @@
       "notes": []
     }
   },
-  "08fee4660f": {
-    "servings": 6,
-    "plant": { "qualifying_g": 1729, "dish_g": 2652, "share": 0.652, "per_serving_g": 288, "plants": 3 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 298.7,
-        "protein_g": 7.9,
-        "carbs_g": 57.7,
-        "fat_g": 5.8,
-        "saturated_fat_g": 0.9,
-        "fiber_g": 5.8,
-        "sugar_g": 9.5,
-        "sodium_mg": 819.9
-      },
-      "at_least": [],
-      "left_out": ["limes, juiced, plus wedges to serve", "plantain chips (chifles), popcorn and hot sauce, to serve"],
-      "notes": ["'hearts of palm (2 cans) and oyster mushrooms, torn': worked out with mushrooms, which the recipe names"]
-    }
-  },
+  "08fee4660f": { "servings": 6, "plant": { "qualifying_g": 1729, "dish_g": 2652, "share": 0.652, "per_serving_g": 288, "plants": 3 } },
   "093ec13d0e": {
     "servings": 4,
     "plant": { "qualifying_g": 1310, "dish_g": 1585, "share": 0.826, "per_serving_g": 327, "plants": 5 },
@@ -413,29 +395,7 @@
       "notes": ["soy sauce: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "11d099ea0d": {
-    "servings": 4,
-    "plant": { "qualifying_g": 324, "dish_g": 1542, "share": 0.21, "per_serving_g": 81, "plants": 3 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 448.7,
-        "protein_g": 26.0,
-        "carbs_g": 53.7,
-        "fat_g": 13.7,
-        "saturated_fat_g": 3.1,
-        "fiber_g": 2.3,
-        "sugar_g": 4.1,
-        "sodium_mg": 983.4
-      },
-      "at_least": ["sodium_mg"],
-      "left_out": ["shrimp paste (terasi) (no USDA data)", "fried shallots (no USDA data)"],
-      "notes": [
-        "'chicken or shrimp, diced': worked out with the first option, chicken",
-        "'kecap manis (sweet soy sauce)': worked out with soy sauce, which the recipe names",
-        "soy sauce: sodium varies by brand; USDA's typical value is used"
-      ]
-    }
-  },
+  "11d099ea0d": { "servings": 4, "plant": { "qualifying_g": 324, "dish_g": 1548, "share": 0.209, "per_serving_g": 81, "plants": 3 } },
   "1235afae06": {
     "servings": 2,
     "plant": { "qualifying_g": 206, "dish_g": 578, "share": 0.357, "per_serving_g": 103, "plants": 2 },
@@ -1895,7 +1855,7 @@
       ]
     }
   },
-  "3ee5ce8d0e": { "servings": 4, "plant": { "qualifying_g": 732, "dish_g": 2704, "share": 0.271, "per_serving_g": 183, "plants": 6 } },
+  "3ee5ce8d0e": { "servings": 4, "plant": { "qualifying_g": 732, "dish_g": 1789, "share": 0.409, "per_serving_g": 183, "plants": 6 } },
   "3fbc61640a": { "servings": 4, "plant": { "qualifying_g": 120, "dish_g": 1644, "share": 0.073, "per_serving_g": 30, "plants": 1 } },
   "3fee4f3309": {
     "servings": 4,
@@ -2986,28 +2946,7 @@
       "notes": ["black-eyed peas: canned or cooked, worked out from USDA's dry food at its cooked weight"]
     }
   },
-  "6268d4400a": {
-    "servings": 4,
-    "plant": { "qualifying_g": 119, "dish_g": 2767, "share": 0.043, "per_serving_g": 30, "plants": 2 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 757.3,
-        "protein_g": 15.4,
-        "carbs_g": 153.8,
-        "fat_g": 8.2,
-        "saturated_fat_g": 1.4,
-        "fiber_g": 7.4,
-        "sugar_g": 4.3,
-        "sodium_mg": 22.9
-      },
-      "at_least": ["sodium_mg"],
-      "left_out": ["curry leaves (no USDA data)"],
-      "notes": [
-        "'dosa batter (fermented rice and urad dal)': worked out with basmati rice, which the recipe names",
-        "sugar: USDA has no value for urad dal (a few grams), so it isn't counted"
-      ]
-    }
-  },
+  "6268d4400a": { "servings": 4, "plant": { "qualifying_g": 119, "dish_g": 1852, "share": 0.064, "per_serving_g": 30, "plants": 2 } },
   "631383960b": {
     "servings": 4,
     "plant": { "qualifying_g": 337, "dish_g": 2083, "share": 0.162, "per_serving_g": 84, "plants": 2 },
