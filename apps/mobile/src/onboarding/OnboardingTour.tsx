@@ -49,7 +49,7 @@ export function OnboardingTour() {
       {step === 3 && (
         <Question
           title="How do you eat?"
-          subtitle="Recipes will open in this version automatically. Pick as many as you like."
+          subtitle="Choose your preferences. Premium can open available versions automatically."
           onNext={next}
         >
           <DietPicker value={values.diets} onToggle={(choice) => update({ diets: toggle_diet(values.diets, choice) })} />
@@ -292,23 +292,23 @@ function FreePlan({ onStart }: { onStart: () => void }) {
         <View style={{ gap: 12, marginTop: 28 }}>
           <Perk
             lead={<Text style={styles.perkNumber}>{FREE_PHOTOS}</Text>}
-            title="Free photos"
-            detail={`Snap ${FREE_PHOTOS} dishes and get their recipes.`}
+            title="Recipe scans"
+            detail="Find recipes from photos of your meals or drinks."
           />
           <Perk
             lead={<Text style={styles.perkNumber}>{FREE_SAVED_RECIPES}</Text>}
-            title="Free saves"
-            detail={`Keep ${FREE_SAVED_RECIPES} recipes in your Saved tab.`}
+            title="Saved recipes"
+            detail="Save your favorites in Kitchen."
           />
           <Perk
             lead={<Ionicons name="infinite" size={40} color={colors.accentInk} accessibilityLabel="Unlimited" />}
-            title="Browse everything"
-            detail="Every recipe on Home and Explore, always free."
+            title="Browse the collection"
+            detail="Browse the recipe collection for free."
           />
         </View>
       </ScrollView>
       <View style={styles.footer}>
-        <Button label="Start cooking" onPress={onStart} />
+        <Button label="Set up your account" onPress={onStart} />
         <Pressable accessibilityRole="button" onPress={() => set_premium(true)} style={styles.link}>
           <Text style={styles.linkText}>See Premium</Text>
         </Pressable>

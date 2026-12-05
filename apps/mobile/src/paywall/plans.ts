@@ -24,8 +24,8 @@ export const FREE_SAVED_RECIPES = 3;
  */
 export function start_offer(returning: boolean): string {
   return returning
-    ? "Your photos left and saved recipes are waiting in your account."
-    : `New accounts get ${FREE_PHOTOS} free photos. No card needed.`;
+    ? "Your recipe scans and saved recipes are waiting in your account."
+    : `New accounts get ${FREE_PHOTOS} free recipe scans. No card needed.`;
 }
 
 /**
@@ -48,7 +48,7 @@ export const PAYWALL_REASONS: readonly PaywallReason[] = [
 
 /** What Premium includes, in the order the paywall lists it. Allergen warnings, cook mode and sharing stay free. */
 export const PREMIUM_FEATURES = [
-  "Unlimited photos and saved recipes",
+  "Unlimited recipe scans and saved recipes",
   "Vegetarian, vegan, and meat or dairy versions",
   "Meal planner and shopping lists",
   "Pantry, with recipes you can make from it",

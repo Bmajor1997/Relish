@@ -5,9 +5,8 @@ import { FlatList, Image, Pressable, ScrollView, StyleSheet, Text, useWindowDime
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../../AppContext";
 import { photos_left_text, useCamera } from "../../camera/CameraProvider";
-import { COLLECTION, type CollectionDish } from "../../recipes/collectionPhotos";
+import type { CollectionDish } from "../../recipes/collectionPhotos";
 import { vegetable_forward_dishes } from "../../recipes/cardLabel";
-import { rounded_count } from "../../recipes/recipeCount";
 import { dish_minutes, home_shelves, local_day, type Pairing, tonights_pick } from "../../recipes/shelves";
 import { type SavedRecipe } from "../../recipes/types";
 import { first_working, generated_as_current, saved_photo_of, type ViewedItem, viewed_items } from "../../recipes/recentItems";
@@ -97,13 +96,13 @@ export default function HomeScreen() {
         {/* Search the whole collection, right at the top: it opens Explore with the search box ready. */}
         <Pressable
           accessibilityRole="search"
-          accessibilityLabel={`Search ${rounded_count(COLLECTION.length)} recipes`}
+          accessibilityLabel="Search by recipe or ingredient"
           accessibilityHint="Opens Explore with the search box ready"
           onPress={() => router.navigate({ pathname: "/explore", params: { search: String(Date.now()) } })}
           style={({ pressed }) => [styles.searchBar, pressed && { opacity: 0.7 }]}
         >
           <Ionicons name="search" size={20} color={colors.muted} accessible={false} />
-          <Text style={[type.muted, { fontSize: 16 }]}>Search {rounded_count(COLLECTION.length)} recipes</Text>
+          <Text style={[type.muted, { fontSize: 16 }]}>Search by recipe or ingredient</Text>
         </Pressable>
         <KitchenShortcuts />
       </View>
@@ -178,7 +177,12 @@ export default function HomeScreen() {
             <Text style={[type.heading, { marginTop: 0, marginBottom: 0 }]} accessibilityRole="header">
               Recently saved
             </Text>
-            <Pressable accessibilityRole="link" hitSlop={10} onPress={() => open_kitchen("saved")}>
+            <Pressable
+              accessibilityRole="link"
+              accessibilityLabel="See all saved recipes"
+              hitSlop={10}
+              onPress={() => open_kitchen("saved")}
+            >
               <Text style={styles.seeAll}>See all</Text>
             </Pressable>
           </View>
@@ -234,8 +238,8 @@ function KitchenShortcuts() {
   const styles = useThemedStyles(create_styles);
   const { premium } = usePremium();
   const items: { section: KitchenSection; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
-    { section: "plan", label: "Plan", icon: "calendar-outline" },
-    { section: "list", label: "List", icon: "cart-outline" },
+    { section: "plan", label: "Meal plan", icon: "calendar-outline" },
+    { section: "list", label: "Shopping list", icon: "cart-outline" },
     { section: "pantry", label: "Pantry", icon: "nutrition-outline" },
   ];
   return (
@@ -318,10 +322,11 @@ const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     pad: { paddingHorizontal: 20 },
-    shortcuts: { flexDirection: "row", gap: 8, marginTop: 12 },
+    shortcuts: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
     shortcut: {
-      flex: 1,
-      minHeight: 40,
+      flexGrow: 1,
+      paddingHorizontal: 10,
+      minHeight: 44,
       borderRadius: 20,
       backgroundColor: colors.surface,
       flexDirection: "row",

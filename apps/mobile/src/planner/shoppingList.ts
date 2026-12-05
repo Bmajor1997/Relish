@@ -351,7 +351,11 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
      * ticked) is not added again, so a second tap, or coming back later, never doubles it. Once it is ticked off (bought),
      * adding it again is a new purchase. Returns the names added and those already on the list.
      */
-    async add_missing(ingredients: Ingredient[], title: string): Promise<{ items: ShoppingItem[]; added: string[]; already: string[] }> {
+    async add_missing(
+      ingredients: Ingredient[],
+      title: string,
+      { servings, recipe_servings = 1 }: { servings?: number; recipe_servings?: number } = {},
+    ): Promise<{ items: ShoppingItem[]; added: string[]; already: string[] }> {
       let added: string[] = [];
       let already: string[] = [];
       const items = await change((list) => {
@@ -366,7 +370,9 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
           if (!names.includes(name)) names.push(name);
           return !on_list;
         });
-        return fresh.length ? add_recipe_to_list(list, { title, servings: 1, ingredients: fresh } as Recipe, { new_id }) : list;
+        return fresh.length
+          ? add_recipe_to_list(list, { title, servings: recipe_servings, ingredients: fresh } as Recipe, { new_id, servings })
+          : list;
       });
       return { items, added, already };
     },

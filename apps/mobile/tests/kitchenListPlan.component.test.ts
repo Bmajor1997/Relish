@@ -218,8 +218,8 @@ it("adds the week once: a repeated tap, or coming back to Plan, adds nothing aga
   await act(async () => {
     tree = create(createElement(PlanView, { on_list_ready: (note: string) => void notes.push(note) }));
   });
-  expect(shown()).toContain("Adds to your current list and keeps what");
-  const make = tree.root.findAllByProps({ label: "Shopping list for the next 7 days (1)" })[0];
+  expect(shown()).toContain("1 planned recipe in the next 7 days");
+  const make = tree.root.findAllByProps({ label: "Add ingredients to shopping list" })[0];
   // Two taps before the first finishes.
   await act(async () => {
     void (make.props.onPress as () => void)();
@@ -231,7 +231,7 @@ it("adds the week once: a repeated tap, or coming back to Plan, adds nothing aga
   await act(async () => {
     tree = create(createElement(PlanView, { on_list_ready: (note: string) => void notes.push(note) }));
   });
-  await press("Shopping list for the next 7 days (1)");
+  await press("Add ingredients to shopping list");
   expect((await shopping.list()).map(shopping_label)).toEqual(["1 cup rice", "2 onions"]);
   expect(notes[0]).toBe("Added ingredients for 1 recipe.");
   expect(notes.at(-1)).toBe("This week's recipes are already on your list.");
@@ -243,9 +243,9 @@ it("keeps what was already on the list, and counts the same recipe planned on tw
   await act(async () => {
     tree = create(createElement(PlanView, { on_list_ready: () => undefined }));
   });
-  await press("Shopping list for the next 7 days (2)");
+  await press("Add ingredients to shopping list");
   expect((await shopping.list()).map(shopping_label)).toEqual(["coffee", "2 cups rice", "4 onions"]);
-  await press("Shopping list for the next 7 days (2)");
+  await press("Add ingredients to shopping list");
   expect((await shopping.list()).map(shopping_label)).toEqual(["coffee", "2 cups rice", "4 onions"]);
 });
 

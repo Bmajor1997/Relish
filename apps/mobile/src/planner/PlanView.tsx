@@ -225,7 +225,7 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
           <Text style={[type.muted, { marginTop: 8 }]}>Nothing planned for {day_in_sentence(day, today)} yet. Tap + to add a recipe.</Text>
         )}
         <Button
-          label={this_week.length ? `Shopping list for the next 7 days (${this_week.length})` : "Shopping list for the next 7 days"}
+          label="Add ingredients to shopping list"
           disabled={!this_week.length}
           busy={busy}
           hint="Adds to your current shopping list. Meals already on it aren't added again, and nothing on it is removed"
@@ -233,8 +233,7 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
         />
         {!!this_week.length && (
           <Text style={[type.muted, { marginTop: 6 }]}>
-            Adds to your current list and keeps what&apos;s on it. Meals already added aren&apos;t added again, and what your pantry
-            certainly has is left out.
+            {`${this_week.length} planned ${this_week.length === 1 ? "recipe" : "recipes"} in the next 7 days. Ingredients already in your Pantry are skipped.`}
           </Text>
         )}
       </View>

@@ -67,8 +67,6 @@ vi.mock("../src/camera/CameraProvider", () => ({ useCamera: () => ctx.camera, ph
 vi.mock("../src/onboarding/OnboardingProvider", () => ({ useOnboarding: () => ctx.onboarding }));
 vi.mock("../src/paywall/usePremium", () => ({ usePremium: () => ({ premium: true }) }));
 const { default: HomeScreen } = await import("../src/app/(tabs)/index");
-const { COLLECTION } = await import("../src/recipes/collectionPhotos");
-const { rounded_count } = await import("../src/recipes/recipeCount");
 
 const text_of = (node: Instance | string): string => (typeof node === "string" ? node : node.children.map((c) => text_of(c)).join(""));
 
@@ -77,8 +75,7 @@ it("puts the search bar at the top, under the title and above the Kitchen shortc
   await act(async () => {
     tree = create(createElement(HomeScreen));
   });
-  const label = `Search ${rounded_count(COLLECTION.length)} recipes`;
-  expect(label).toBe("Search 800+ recipes");
+  const label = "Search by recipe or ingredient";
   const search = tree.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === label);
   expect(search).toHaveLength(1);
   expect(search[0].props.accessibilityRole).toBe("search");
@@ -88,7 +85,7 @@ it("puts the search bar at the top, under the title and above the Kitchen shortc
   const at = (s: string) => shown.indexOf(s);
   expect(at("What are you having")).toBeGreaterThan(-1);
   expect(at("What are you having")).toBeLessThan(at(label));
-  expect(at(label)).toBeLessThan(at('"Plan"'));
+  expect(at(label)).toBeLessThan(at('"Meal plan"'));
   expect(at('"Pantry"')).toBeLessThan(at('"PhotoWall"'));
   expect(at("Tonight's pick")).toBeGreaterThan(at(label));
 

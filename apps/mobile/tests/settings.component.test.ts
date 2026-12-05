@@ -204,7 +204,7 @@ describe("Settings interactions", () => {
     expect(text(tree)).toContain("Couldn’t load your plan");
     expect(text(tree)).not.toContain("0 of");
     await press(tree, "Refresh");
-    expect(text(tree)).toContain("Free plan: 2 of 3 free photos left.");
+    expect(text(tree)).toContain("Free plan: 2 of 3 free recipe scans left.");
   });
   it("shows who is signed in and their plan, and arranges the account actions", async () => {
     const tree = await render(createElement(SettingsDetails, { category: "account" }));

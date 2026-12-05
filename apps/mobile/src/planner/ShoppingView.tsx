@@ -252,7 +252,7 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
                 onPress={async () => {
                   if (await apply(shopping?.clear_all())) {
                     set_planned_meals(0);
-                    set_note('Done. "Shopping list for the next 7 days" in Plan now adds every planned meal again.');
+                    set_note("List cleared. You can add ingredients from Meal plan again.");
                   }
                 }}
               />

@@ -142,7 +142,7 @@ it("an empty list that remembers planned meals offers to let them be added again
   await press("Let planned meals be added again");
   expect(await list.planned_meals()).toBe(0);
   expect(button("Let planned meals be added again")).toBeUndefined();
-  expect(shown()).toContain("now adds every planned meal again");
+  expect(shown()).toContain("You can add ingredients from Meal plan again");
   expect((await list.add_planned([{ id: "p1", recipe: meal as never }])).added).toBe(1);
 });
 

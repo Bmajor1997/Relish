@@ -101,7 +101,7 @@ const BRUNCH = pick(
 
 /** Every dish on a shelf, for Explore's "See all". */
 export const SHELVES: Record<ShelfId, { title: string; note?: string; dishes: CollectionDish[] }> = {
-  quick: { title: "Ready in 30 minutes", dishes: COLLECTION.filter((d) => d.kind === "meal" && dish_minutes(d) <= 30) },
+  quick: { title: "30 minutes or less", dishes: COLLECTION.filter((d) => d.kind === "meal" && dish_minutes(d) <= 30) },
   classics: { title: "Classic cocktails", dishes: CLASSICS },
   // Meals built mostly around vegetables, beans, fruit or whole grains (see vegetableForward.ts). Never drinks.
   "vegetable-forward": {
@@ -111,7 +111,7 @@ export const SHELVES: Record<ShelfId, { title: string; note?: string; dishes: Co
   },
   weekend: { title: "Weekend projects", dishes: COLLECTION.filter((d) => d.kind === "meal" && dish_minutes(d) >= 120) },
   "alcohol-free": {
-    title: "Alcohol-free friendly",
+    title: "Cocktails with alcohol-free versions",
     dishes: COLLECTION.filter((d) => d.kind === "cocktail" && Boolean(RECIPES[d.id]?.cocktail?.non_alcoholic_version)),
   },
   brunch: { title: "Brunch", dishes: BRUNCH },

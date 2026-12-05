@@ -150,6 +150,7 @@ export function PantryPhoto({
         visible={camera}
         onClose={() => set_camera(false)}
         onPhoto={(photo) => void send(photo)}
+        confirm_label="Find ingredients"
         footnote="Fridge, pantry or shopping"
       />
     </View>

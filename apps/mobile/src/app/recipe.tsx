@@ -6,6 +6,7 @@ import { router, useFocusEffect } from "expo-router";
 import * as Sharing from "expo-sharing";
 import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  AccessibilityInfo,
   Alert,
   ActivityIndicator,
   Image,
@@ -267,7 +268,9 @@ function AiOffer({ current }: { current: Extract<CurrentRecipe, { status: "ai-of
 export function ai_allowance_text(photosLeft: number | null | undefined, correction: boolean): string {
   if (photosLeft === null) return "It's included with Premium.";
   if (correction)
-    return typeof photosLeft === "number" ? `It uses 1 of your free photos (${photosLeft} left).` : "It uses 1 of your free photos.";
+    return typeof photosLeft === "number"
+      ? `It uses 1 of your free recipe scans (${photosLeft} left).`
+      : "It uses 1 of your free recipe scans.";
   return "It counts as one of the extra recipes that come with each photo.";
 }
 
@@ -394,6 +397,8 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const body_at = useRef(0);
   const related_at = useRef(0);
+  const allergens_at = useRef<number | null>(null);
+  const allergens_heading = useRef<ComponentRef<typeof Text>>(null);
   const maybeAllergens = possible_allergen_line(recipe);
   const dishName = guesses[selected]?.name ?? recipe.title;
   const [diet, set_diet] = useState<Diet | null>(current.diet ?? null);
@@ -497,6 +502,18 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   }, [recent, current, dishName, record, cover.path]);
   const factor = servings / (recipe.servings || 1);
   const coverHeight = Math.min(Math.round(height * 0.42), 400);
+
+  async function jump_to_allergens() {
+    const screen_reader = await AccessibilityInfo.isScreenReaderEnabled().catch(() => false);
+    const offset = allergens_at.current;
+    if (offset === null || !scroll.current) return;
+    scroll.current.scrollTo({ y: Math.max(0, body_at.current + offset - 90 - insets.top), animated: !screen_reader });
+    if (screen_reader) {
+      requestAnimationFrame(() => {
+        if (allergens_heading.current) AccessibilityInfo.sendAccessibilityEvent(allergens_heading.current, "focus");
+      });
+    }
+  }
 
   // The diets chosen in the first-launch tour (or later in Settings). Bundled dishes open in their vegetarian or vegan
   // version on their own (see useOpenWallDish); other diets come from the server and wait for a tap.
@@ -738,7 +755,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     : DIETS.filter((d) => profile.options.includes(d) || profile.status[d]?.status === "review" || d === diet);
 
   const fixed_yield = recipe.ingredients.length === 0;
-  // "Add to plan" and "Add to list" sit beside Save, always in reach; on a narrow phone Save shows only its icon.
+  // Keep the meal plan button beside Save. The shopping action sits with the ingredients it uses.
   const plan_actions = useRecipePlanActions({
     kind,
     recipe,
@@ -748,9 +765,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     ai: current.ai,
   });
   const compact_save = width < 400 && plan_actions.buttons !== null;
-  // Below 360 points (a 320-point phone) the whole row shrinks too: smaller stepper buttons and a short servings label,
-  // so Save stays fully on screen. Measured: 2 x 36 + 2 x 8 + 40 (stepper) + 2 x 40 + 6 + 8 + 48 (actions, Save) = 270,
-  // within the 288 points a 320-point screen leaves inside the bar's padding.
+  // Use a compact stepper on very narrow screens so the actions stay in reach.
   const tight = width < 360 && plan_actions.buttons !== null;
   const footer = (
     <View style={[styles.bottomBar, { paddingBottom: insets.bottom + 12 }]}>
@@ -913,6 +928,15 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             <Stat label="Serves" value={String(servings)} />
           </View>
           <Text style={styles.totalTime}>{total_time_line(recipe)}</Text>
+          <Pressable
+            accessibilityRole="link"
+            accessibilityLabel="Allergens"
+            accessibilityHint="Jumps to the allergens section"
+            onPress={() => void jump_to_allergens()}
+            style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}
+          >
+            <Text style={[type.body, { color: colors.accentInk }]}>Allergens</Text>
+          </Pressable>
 
           {busy && <Notice>Getting that version…</Notice>}
           {problem && <Notice tone="error">{problem}</Notice>}
@@ -941,19 +965,32 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           )}
           {(choices.length > 0 || additions.length > 0) && (
             <>
-              <Text style={type.heading}>Make it…</Text>
+              <Text style={type.heading}>Recipe versions</Text>
               <View style={styles.wrap}>
                 {choices.map((d) => (
                   <Chip key={d} label={d} selected={d === diet} onPress={() => load_version(selected, d === diet ? null : d)} />
                 ))}
                 {additions.map((a) => (
-                  <Chip key={a} label={a} selected={a === addition} onPress={() => void load_addition(a)} />
+                  <Chip
+                    key={a}
+                    label={a === "non-vegetarian" ? "Add meat or seafood" : "Add dairy or eggs"}
+                    selected={a === addition}
+                    onPress={() => void load_addition(a)}
+                  />
                 ))}
               </View>
-              {addition && <Notice>{`${ADDITION_HINTS[addition]}. Tap ${addition} again for the original recipe.`}</Notice>}
+              {addition && <Notice>{`${ADDITION_HINTS[addition]}.`}</Notice>}
+              {(diet || addition) && (
+                <Button
+                  label="Back to original recipe"
+                  variant="secondary"
+                  disabled={busy}
+                  onPress={() => void (addition ? load_addition(addition) : load_version(selected, null))}
+                />
+              )}
               {photosLeft !== null && (choices.some(is_premium_diet) || additions.length > 0) && (
                 <Text style={[type.muted, { marginTop: 4 }]}>
-                  {"Vegetarian, vegan, non-vegetarian and non-vegan versions are part of Premium."}
+                  {"Vegetarian and vegan versions, and versions with added meat, seafood, dairy or eggs, are part of Premium."}
                 </Text>
               )}
             </>
@@ -978,6 +1015,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           <Text style={type.heading} accessibilityRole="header">
             Ingredients
           </Text>
+          {plan_actions.shopping_action}
           {recipe.ingredients.length === 0 && <Text style={type.body}>Everything you need is in the method below.</Text>}
           {recipe.ingredients.map((ingredient, i) => {
             const scaled = scale_amount(ingredient.amount, factor);
@@ -1048,16 +1086,25 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             </>
           )}
 
-          <Text style={type.heading}>Allergens</Text>
-          <Text style={type.body}>
-            {recipe.allergens.length ? `Contains ${recipe.allergens.join(", ")}.` : "None of the major allergens are listed."}
-          </Text>
-          {!!maybeAllergens && <Text style={[type.body, { marginTop: 4 }]}>{maybeAllergens}</Text>}
-          <Text style={[type.muted, { marginTop: 4 }]}>
-            {
-              "A photo can't show every ingredient. Check labels if allergies matter. Leaving an ingredient out doesn't remove traces of it from shared kitchens or packaged foods."
-            }
-          </Text>
+          <View
+            onLayout={(event) => {
+              allergens_at.current = event.nativeEvent.layout.y;
+            }}
+            nativeID="recipe-allergens"
+          >
+            <Text ref={allergens_heading} style={type.heading} accessibilityRole="header" accessible>
+              Allergens
+            </Text>
+            <Text style={type.body}>
+              {recipe.allergens.length ? `Contains ${recipe.allergens.join(", ")}.` : "None of the major allergens are listed."}
+            </Text>
+            {!!maybeAllergens && <Text style={[type.body, { marginTop: 4 }]}>{maybeAllergens}</Text>}
+            <Text style={[type.muted, { marginTop: 4 }]}>
+              {
+                "A photo can't show every ingredient. Check labels if allergies matter. Leaving an ingredient out doesn't remove traces of it from shared kitchens or packaged foods."
+              }
+            </Text>
+          </View>
 
           <NutritionPanel
             key={`${recipe.title}|${recipe.servings}|${recipe.ingredients.map((i) => `${i.amount} ${i.unit} ${i.item}`).join(";")}`}
