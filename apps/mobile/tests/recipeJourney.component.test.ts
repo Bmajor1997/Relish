@@ -264,3 +264,17 @@ it("preserves the list if Pantry storage can't be read and lets the shopper retr
   await press("Add missing to shopping list");
   expect((await shopping.list()).map(shopping_label)).toEqual(["1 can chickpeas", "50 g feta"]);
 });
+
+it("asks users to check quantities when it adds some ingredients and keeps other amounts already on the list", async () => {
+  pantry.list.mockResolvedValueOnce([{ name: "chickpeas" }]).mockResolvedValueOnce([]);
+  await act(async () => {
+    tree = create(createElement(Harness));
+  });
+  await press("Add missing to shopping list");
+  await press("More servings");
+  await press("Add missing to shopping list");
+  expect((await shopping.list()).map(shopping_label)).toEqual(["50 g feta", "1 1/2 cans chickpeas"]);
+  const text = JSON.stringify(tree!.toJSON());
+  expect(text).toContain("Added 1 ingredient to your shopping list.");
+  expect(text).toContain("Some ingredients were already on your shopping list. Check their amounts for your servings.");
+});

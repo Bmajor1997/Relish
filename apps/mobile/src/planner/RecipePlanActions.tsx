@@ -76,14 +76,23 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
       const shopping_ingredients = recipe.ingredients.filter(({ item }) => !always_on_hand(item));
       const missing = shopping_ingredients.filter(({ item }) => match_ingredient(item, have).strength !== "have");
       const { added, already } = await shopping.add_missing(missing, recipe.title, { servings, recipe_servings: recipe.servings });
-      const text = added.length
-        ? `Added ${added.length} ${added.length === 1 ? "ingredient" : "ingredients"} to your shopping list.`
-        : already.length
-          ? "These ingredients are already on your shopping list. Check the amounts for your servings."
-          : shopping_ingredients.length > 0 && missing.length === 0
+      const messages: string[] = [];
+      if (added.length) messages.push(`Added ${added.length} ${added.length === 1 ? "ingredient" : "ingredients"} to your shopping list.`);
+      if (already.length) {
+        messages.push(
+          added.length
+            ? "Some ingredients were already on your shopping list. Check their amounts for your servings."
+            : "These ingredients are already on your shopping list. Check the amounts for your servings.",
+        );
+      }
+      if (!messages.length) {
+        messages.push(
+          shopping_ingredients.length > 0 && missing.length === 0
             ? "All shopping ingredients match your Pantry. Check that you have enough."
-            : "There are no shopping items to add.";
-      set_shopping_result({ recipe, text });
+            : "There are no shopping items to add.",
+        );
+      }
+      set_shopping_result({ recipe, text: messages.join(" ") });
     } catch (error) {
       set_shopping_result({ recipe, text: (error as Error).message || "Couldn't add ingredients. Please try again.", error: true });
     } finally {
