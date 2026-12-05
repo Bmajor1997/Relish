@@ -178,7 +178,15 @@ function synced_item(item) {
     ...(typeof item.bundled_id === "string" && /^[a-z0-9-]{1,80}$/.test(item.bundled_id) ? { bundled_id: item.bundled_id } : {}),
     ...(typeof item.image_url === "string" && /^\/images\/[a-z0-9-]+\.jpg$/.test(item.image_url) ? { image_url: item.image_url } : {}),
     ...(folder ? { folder } : {}),
+    ...(synced_personal(item.personal) ? { personal: synced_personal(item.personal) } : {}),
   };
+}
+
+/** The person's own recipe marker (created, or a personal copy of a Relish recipe), kept so it syncs as theirs. */
+function synced_personal(personal) {
+  if (!personal || typeof personal !== "object" || !["created", "copy"].includes(personal.origin)) return null;
+  const source_title = clean(personal.source_title, 120);
+  return { origin: personal.origin, ...(source_title ? { source_title } : {}), ...(personal.edited === true ? { edited: true } : {}) };
 }
 
 export function create_saved_sync_store(db, { now = () => new Date() } = {}) {

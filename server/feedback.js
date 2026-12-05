@@ -33,6 +33,8 @@ export const REPORT_REASONS = [
   "wrong_dish",
   "inaccurate",
   "other",
+  // A change someone made in their own copy of a recipe and sent as a suggestion (it never changes the catalog).
+  "suggestion",
 ];
 const SAFETY_REASONS = new Set(["offensive", "unsafe"]);
 const fail = (message) => {

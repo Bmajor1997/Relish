@@ -1,6 +1,7 @@
 // The app re-checks everything the server sends before showing or saving it.
 import {
   type Allowance,
+  type CreditBalance,
   type CocktailDetails,
   type DishImage,
   type Guess,
@@ -11,6 +12,7 @@ import {
   type Nutrition,
   type PantryIdea,
   type PantryIdeas,
+  type PersonalRecipe,
   type Recipe,
   type SavedRecipe,
 } from "./types";
@@ -110,6 +112,41 @@ export function parse_allowance(v: unknown): Allowance {
 
 const ISO_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
 
+/** The server's AI credit balance, checked: whole numbers only, and a renewal time. */
+export function parse_credits(v: unknown): CreditBalance {
+  if (!is_object(v) || !is_object(v.costs)) throw new Error("Invalid reply");
+  const count = (n: unknown) => {
+    if (typeof n !== "number" || !Number.isSafeInteger(n) || n < 0 || n > 100000) throw new Error("Invalid reply");
+    return n;
+  };
+  if (typeof v.renews_at !== "string" || !ISO_TIME.test(v.renews_at)) throw new Error("Invalid reply");
+  const cost = (n: unknown) => {
+    const c = count(n);
+    if (c < 1) throw new Error("Invalid reply");
+    return c;
+  };
+  return {
+    premium: v.premium === true,
+    allowance: count(v.allowance),
+    used: count(v.used),
+    balance: count(v.balance),
+    renews_at: v.renews_at,
+    costs: { meal: cost(v.costs.meal), cocktail: cost(v.costs.cocktail) },
+  };
+}
+
+/** A saved recipe's "personal" marker, kept only when it is one of the known kinds. */
+export function parse_personal(v: unknown): PersonalRecipe | undefined {
+  if (!is_object(v) || (v.origin !== "created" && v.origin !== "copy")) return undefined;
+  return {
+    origin: v.origin,
+    ...(typeof v.source_title === "string" && v.source_title.trim() && v.source_title.length <= 120
+      ? { source_title: v.source_title.trim() }
+      : {}),
+    ...(v.edited === true ? { edited: true } : {}),
+  };
+}
+
 const NUTRIENT_LIMITS = { calories: 5000, protein_g: 500, carbs_g: 1000, fat_g: 500, fiber_g: 200, sugar_g: 1000, sodium_mg: 20000 };
 
 /** The server's nutrition estimate for one serving, checked again. */
@@ -166,6 +203,7 @@ export function parse_saved_list(v: unknown): SavedRecipe[] {
           ...(typeof item.image_url === "string" && LIBRARY_IMAGE.test(item.image_url) ? { image_url: item.image_url } : {}),
           ...(typeof item.folder === "string" && item.folder.trim() && item.folder.length <= 40 ? { folder: item.folder.trim() } : {}),
           ...(typeof item.updated_at === "string" && ISO_TIME.test(item.updated_at) ? { updated_at: item.updated_at } : {}),
+          ...(parse_personal(item.personal) ? { personal: parse_personal(item.personal) } : {}),
         },
       ];
     } catch {

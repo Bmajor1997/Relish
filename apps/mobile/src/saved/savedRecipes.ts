@@ -3,7 +3,7 @@
 // account sync comes later). Each recipe can keep its own photo, stored privately on the phone (see photoStore.ts).
 import { parse_saved_list } from "../recipes/parse";
 import { merge_saved, parse_removed, saved_key, type RemovedRecipe } from "./savedMerge";
-import type { Kind, Recipe, SavedRecipe } from "../recipes/types";
+import type { Kind, PersonalRecipe, Recipe, SavedRecipe } from "../recipes/types";
 
 export type KeyValueStorage = {
   getItem(key: string): Promise<string | null>;
@@ -25,6 +25,13 @@ const MAX_REMOVED = 1000;
 const MAX_SAVED = 500;
 // Account stores are recreated on sign-in. Pending writes must remain ordered across those instances.
 const queues = new WeakMap<KeyValueStorage, Map<string, Promise<unknown>>>();
+
+/** A personal recipe's title is already used by another saved recipe (Saved keeps one recipe per title). */
+export class SavedTitleTakenError extends Error {
+  constructor(readonly title: string) {
+    super(`You already have a saved recipe called “${title}”. Give this one a different title.`);
+  }
+}
 
 /** Thrown when a free account already has its free saved recipes and tries to save another. */
 export class SavedLimitError extends Error {
@@ -152,6 +159,57 @@ export function create_saved_recipes(
         return entry;
       });
     },
+    /**
+     * Saves the person's own recipe (created, or a personal copy), or updates it in place when `id` is one already
+     * saved. Its title can't be another saved recipe's, so it never replaces a Relish recipe in Saved. A copy keeps
+     * its Relish dish's photo (`bundled_id`). `limit` is the free plan's cap for a new one.
+     */
+    save_personal(input: {
+      id?: string | null;
+      kind: Kind;
+      recipe: Recipe;
+      personal: PersonalRecipe;
+      ai?: boolean;
+      bundled_id?: string;
+      image_url?: string | null;
+      limit?: number;
+    }): Promise<SavedRecipe> {
+      return one_at_a_time(async () => {
+        const list = await read();
+        const existing = input.id ? list.find((s) => s.id === input.id) : undefined;
+        const others = list.filter((s) => s !== existing);
+        const title = input.recipe.title.trim().toLowerCase();
+        if (others.some((s) => s.recipe.title.trim().toLowerCase() === title)) throw new SavedTitleTakenError(input.recipe.title);
+        if (!existing && input.limit !== undefined && others.length >= input.limit) throw new SavedLimitError(input.limit);
+        if (!existing && others.length >= MAX_SAVED) throw new Error(`You can save up to ${MAX_SAVED} recipes. Remove some to save more.`);
+        const at = now().toISOString();
+        const bundled_id = input.bundled_id ?? existing?.bundled_id;
+        const image_url = input.image_url ?? existing?.image_url ?? null;
+        const ai = input.ai ?? existing?.ai;
+        const entry: SavedRecipe = {
+          id: existing?.id ?? new_id(),
+          saved_at: existing?.saved_at ?? at,
+          updated_at: at,
+          kind: input.kind,
+          recipe: input.recipe,
+          photo_uri: existing?.photo_uri ?? null,
+          personal: input.personal,
+          ...(ai ? { ai: true } : {}),
+          ...(bundled_id ? { bundled_id } : {}),
+          ...(image_url ? { image_url } : {}),
+          ...(existing?.folder ? { folder: existing.folder } : {}),
+        };
+        // A renamed recipe is a new title for sync: the old title is recorded as removed so another phone drops it.
+        const next = existing ? list.map((s) => (s === existing ? entry : s)) : [entry, ...list];
+        await write(next);
+        const removed = await read_removed();
+        const keys = new Set([saved_key(entry)]);
+        let kept = removed.filter((r) => !keys.has(r.key));
+        if (existing && saved_key(existing) !== saved_key(entry)) kept = [...kept, { key: saved_key(existing), at }];
+        if (kept.length !== removed.length || kept.some((r, i) => r !== removed[i])) await write_removed(kept);
+        return entry;
+      });
+    },
     remove(id: string): Promise<void> {
       return one_at_a_time(async () => {
         const list = await read();
@@ -232,6 +290,9 @@ export type SavedRecipes = ReturnType<typeof create_saved_recipes>;
 export const SIGNED_OUT_SAVED: SavedRecipes = {
   list: async () => [],
   save: async () => {
+    throw new Error("Sign in to save recipes.");
+  },
+  save_personal: async () => {
     throw new Error("Sign in to save recipes.");
   },
   remove: async () => {},

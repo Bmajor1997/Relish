@@ -42,6 +42,28 @@ export type Identification =
 
 export type Allowance = { premium: boolean; free_photos_left: number | null; free_photos_total: number };
 
+/**
+ * AI credits, as the server counts them: the month's allowance, what's been used, what's left, when it renews and what
+ * creating a recipe costs. Only "Create a recipe" uses credits; editing and everything else is unchanged.
+ */
+export type CreditBalance = {
+  premium: boolean;
+  allowance: number;
+  used: number;
+  balance: number;
+  renews_at: string;
+  costs: { meal: number; cocktail: number };
+};
+
+/** A recipe the person made or changed: "created" with AI from their description, or a "copy" of a Relish recipe. */
+export type PersonalRecipe = {
+  origin: "created" | "copy";
+  /** The Relish recipe a copy came from, by its title. */
+  source_title?: string;
+  /** The diet labels and allergens come from the person's own edits and haven't been checked by Relish. */
+  edited?: boolean;
+};
+
 export const DIETS = ["vegetarian", "vegan", "gluten-free", "dairy-free", "nut-free", "low-carb", "non-alcoholic"] as const;
 export type Diet = (typeof DIETS)[number];
 
@@ -62,6 +84,8 @@ export type SavedRecipe = {
   folder?: string;
   /** When it was last changed (saved again or moved to a folder), so syncing keeps the newest change. */
   updated_at?: string;
+  /** The person's own recipe (created or a personal copy), kept apart from Relish's catalog. */
+  personal?: PersonalRecipe;
 };
 
 /** Nutrition for one serving, estimated by the server from the ingredients (Premium). */

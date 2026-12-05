@@ -1,9 +1,28 @@
 // Talks to the Recipeak backend. The OpenAI key never reaches the phone: only the user's Firebase ID token is sent.
-import { parse_allowance, parse_dish_image, parse_identification, parse_nutrition, parse_pantry, parse_recipe } from "../recipes/parse";
+import {
+  parse_allowance,
+  parse_credits,
+  parse_dish_image,
+  parse_identification,
+  parse_nutrition,
+  parse_pantry,
+  parse_recipe,
+} from "../recipes/parse";
 import type { FeedbackKind } from "../feedback/feedback";
 import type { ReportReason } from "../feedback/recipeReport";
 import type { Addition } from "../recipes/premiumVersions";
-import type { Allowance, Diet, DishImage, Identification, Kind, Nutrition, PantryIdeas, Recipe, SavedRecipe } from "../recipes/types";
+import type {
+  Allowance,
+  CreditBalance,
+  Diet,
+  DishImage,
+  Identification,
+  Kind,
+  Nutrition,
+  PantryIdeas,
+  Recipe,
+  SavedRecipe,
+} from "../recipes/types";
 
 export class ApiError extends Error {
   constructor(
@@ -12,6 +31,10 @@ export class ApiError extends Error {
     readonly code?: string,
   ) {
     super(message);
+  }
+  /** Not enough AI credits for this generation (credits.js on the server). */
+  get noCredits() {
+    return this.code === "NO_CREDITS";
   }
   /** A free allowance is used up: show the upgrade screen. */
   get needsUpgrade() {
@@ -42,13 +65,17 @@ export const RECIPE_TIMEOUT_MS = 150_000;
 export function create_api({ baseUrl, id_token, fetch_impl = fetch, timeoutMs = 75_000 }: Deps) {
   async function request(
     path: string,
-    init: { method: "GET" | "POST"; body?: unknown; expected_uid?: string; timeout_ms?: number },
+    init: { method: "GET" | "POST"; body?: unknown; expected_uid?: string; timeout_ms?: number; signal?: AbortSignal },
   ): Promise<unknown> {
     if (!baseUrl) throw new ApiError("This build isn't connected to the recipe server yet.", 0);
     const token = await id_token(init.expected_uid);
     if (!token) throw new ApiError("Please sign in again.", 401);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), init.timeout_ms ?? timeoutMs);
+    // The person cancelled: the connection closes, so the server stops and gives back anything it held.
+    const cancel = () => controller.abort();
+    if (init.signal?.aborted) cancel();
+    init.signal?.addEventListener("abort", cancel);
     try {
       const response = await fetch_impl(baseUrl.replace(/\/$/, "") + path, {
         method: init.method,
@@ -65,12 +92,14 @@ export function create_api({ baseUrl, id_token, fetch_impl = fetch, timeoutMs = 
       return json;
     } catch (error) {
       if (error instanceof ApiError) throw error;
+      if (init.signal?.aborted) throw new ApiError("Cancelled.", 0, "CANCELLED");
       // React Native doesn't always name an aborted request "AbortError", so check the timer's signal too.
       if (controller.signal.aborted || (error as Error)?.name === "AbortError")
         throw new ApiError("That took too long. Check your connection and try again.", 0);
       throw new ApiError("Couldn't reach the recipe server. Check your connection and try again.", 0);
     } finally {
       clearTimeout(timer);
+      init.signal?.removeEventListener("abort", cancel);
     }
   }
 
@@ -149,6 +178,30 @@ export function create_api({ baseUrl, id_token, fetch_impl = fetch, timeoutMs = 
     },
     async allowance(): Promise<Allowance> {
       return parse_allowance(await request("/api/allowance", { method: "GET" }));
+    },
+    /** This account's AI credits: balance, used this month, when they renew, and what creating a recipe costs. */
+    async credits(): Promise<CreditBalance> {
+      return parse_credits(await request("/api/credits", { method: "GET" }));
+    },
+    /**
+     * "Create a recipe" from a description, using AI credits. `request_key` is made once per attempt: sending the same
+     * key again (a retry after a dropped connection) returns the recipe already made and never charges twice.
+     */
+    async create_recipe(
+      input: { kind: Kind; description: string; request_key: string },
+      { signal }: { signal?: AbortSignal } = {},
+    ): Promise<{ recipe: Recipe; credits: CreditBalance | null }> {
+      const json = (await request("/api/create-recipe", { method: "POST", body: input, timeout_ms: RECIPE_TIMEOUT_MS, signal })) as {
+        recipe?: unknown;
+        credits?: unknown;
+      };
+      let credits: CreditBalance | null = null;
+      try {
+        credits = parse_credits(json?.credits);
+      } catch {
+        credits = null;
+      }
+      return { recipe: parse_recipe(json?.recipe), credits };
     },
     /** Saves this account's rating for a dish, replacing any earlier one. */
     async rate_recipe(

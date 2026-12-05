@@ -3,7 +3,7 @@
 import type { KeyValueStorage } from "../saved/savedRecipes";
 import { format_quantity, parse_quantity, scale_amount } from "../recipes/scale";
 import type { Ingredient, Recipe } from "../recipes/types";
-import { always_on_hand } from "./ingredientNames";
+import { always_on_hand, ingredient_names } from "./ingredientNames";
 
 export type ShoppingItem = {
   id: string;
@@ -21,6 +21,11 @@ export type ShoppingItem = {
   checked: boolean;
   /** The recipes it is for. */
   from: string[];
+  /**
+   * Recipes whose screen added it ("Choose ingredients"), not yet matched to a planned meal. The meal plan's list
+   * leaves these alone the first time it adds that recipe, so the two never double up.
+   */
+  picked?: string[];
 };
 
 export const MAX_ITEMS = 300;
@@ -52,20 +57,68 @@ const UNITS: Record<string, string> = {
   cloves: "clove",
   can: "can",
   cans: "can",
+  bunch: "bunch",
+  bunches: "bunch",
+  head: "head",
+  heads: "head",
+  sprig: "sprig",
+  sprigs: "sprig",
+  stalk: "stalk",
+  stalks: "stalk",
+  ear: "ear",
+  ears: "ear",
+  slice: "slice",
+  slices: "slice",
+  jar: "jar",
+  jars: "jar",
+  bottle: "bottle",
+  bottles: "bottle",
+  package: "package",
+  packages: "package",
+  bag: "bag",
+  bags: "bag",
+  piece: "piece",
+  pieces: "piece",
 };
-const PLURAL = new Set(["cup", "clove", "can"]);
+// Units counted one by one, so more than one is plural ("2 cans", "2 bunches"). The first word decides, so a size
+// written with it ("can (28 oz)", "small bunch") is kept.
+const PLURAL = new Set([
+  "cup",
+  "clove",
+  "can",
+  "bunch",
+  "head",
+  "sprig",
+  "stalk",
+  "ear",
+  "slice",
+  "jar",
+  "bottle",
+  "package",
+  "bag",
+  "piece",
+]);
 
 export const shopping_unit = (unit: string): string => {
-  const u = unit.trim().toLowerCase().replace(/\.$/, "");
-  return UNITS[u] ?? u;
+  const u = unit.trim().toLowerCase().replace(/\.$/, "").replace(/\s+/g, " ");
+  if (UNITS[u]) return UNITS[u];
+  // "cans (28 oz)", "small bunches": the counted word is made singular, the size stays as written.
+  return u.replace(/\b([a-z]+)\b/g, (word) => (UNITS[word] && PLURAL.has(UNITS[word]) ? UNITS[word] : word));
 };
+
+/** "can (28 oz)" for 2 → "cans (28 oz each)"; "small bunch" for 2 → "small bunches". One stays as it is. */
+export function unit_label(unit: string, amount: number | null): string {
+  if (!unit || amount === null || amount <= 1) return unit;
+  let changed = false;
+  const plural = unit.replace(/\b([a-z]+)\b/g, (word) => {
+    if (changed || !PLURAL.has(word)) return word;
+    changed = true;
+    return /(?:ch|sh|x|s)$/.test(word) ? `${word}es` : `${word}s`;
+  });
+  return changed ? plural.replace(/\(([^)]*)\)/, (_m, size: string) => (/\beach\b/.test(size) ? `(${size})` : `(${size} each)`)) : unit;
+}
 /** "Roma tomato, diced (about 1 cup)" → "Roma tomato": the ingredient as the recipe wrote it, without its preparation. */
-export const shopping_display_name = (item: string): string =>
-  item
-    .replace(/\([^)]*\)/g, " ")
-    .split(/,|\bfor serving\b|\bto serve\b/i)[0]
-    .replace(/\s+/g, " ")
-    .trim();
+export const shopping_display_name = (item: string): string => ingredient_names(item)[0] ?? "";
 /** "Onion, finely diced (about 1 cup)" → "onion": the name used to match the same ingredient across recipes. */
 export const shopping_name = (item: string): string => shopping_display_name(item).toLowerCase();
 const key_of = (name: string, unit: string) => `${name.toLowerCase()}|${unit}`;
@@ -131,7 +184,7 @@ export function shopping_label(item: ShoppingItem): string {
       : item.high !== undefined
         ? `${format_quantity(item.quantity)}-${format_quantity(item.high)}`
         : format_quantity(item.quantity);
-  const unit = item.unit && top !== null && top > 1 && PLURAL.has(item.unit) ? `${item.unit}s` : item.unit;
+  const unit = unit_label(item.unit, top);
   const name = item.label ?? item.name;
   // A count with no unit names the thing counted, so more than one is plural ("5 limes", not "5 lime").
   const shown = !item.unit && top !== null && top > 1 ? plural_name(name) : name;
@@ -147,7 +200,12 @@ export function shopping_label(item: ShoppingItem): string {
 export function add_recipe_to_list(
   items: ShoppingItem[],
   recipe: Recipe,
-  { servings, new_id, skip }: { servings?: number; new_id: () => string; skip?: (item: string) => boolean },
+  {
+    servings,
+    new_id,
+    skip,
+    picked = false,
+  }: { servings?: number; new_id: () => string; skip?: (item: string) => boolean; picked?: boolean },
   skipped: string[] = [],
 ): ShoppingItem[] {
   const factor = servings && recipe.servings ? servings / recipe.servings : 1;
@@ -159,13 +217,43 @@ export function add_recipe_to_list(
       if (name && !skipped.includes(name)) skipped.push(name);
       continue;
     }
-    add_ingredient(next, ingredient, factor, recipe.title, new_id);
+    add_ingredient(next, ingredient, factor, recipe.title, new_id, picked);
   }
   return next;
 }
 
-function add_ingredient(items: ShoppingItem[], { amount, unit, item }: Ingredient, factor: number, title: string, new_id: () => string) {
-  const label = shopping_display_name(item);
+/** "salt", "pepper", "parsley" → "salt, pepper and parsley". */
+const join_names = (names: string[]) => (names.length < 2 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
+
+/**
+ * The list entries one recipe line makes. A line naming several things to serve with ("salsa, guacamole and sour cream,
+ * to serve") makes one entry each; with an amount shared by all of them, they stay together as written.
+ */
+export function shopping_entries({ amount, unit, item }: Ingredient): { label: string; amount: string; unit: string }[] {
+  const names = ingredient_names(item);
+  if (names.length > 1 && !amount.trim() && !unit.trim()) return names.map((label) => ({ label, amount: "", unit: "" }));
+  return [{ label: join_names(names), amount, unit }];
+}
+
+function add_ingredient(
+  items: ShoppingItem[],
+  ingredient: Ingredient,
+  factor: number,
+  title: string,
+  new_id: () => string,
+  picked = false,
+) {
+  for (const entry of shopping_entries(ingredient)) add_entry(items, entry, factor, title, new_id, picked);
+}
+
+function add_entry(
+  items: ShoppingItem[],
+  { label, amount, unit }: { label: string; amount: string; unit: string },
+  factor: number,
+  title: string,
+  new_id: () => string,
+  picked = false,
+) {
   const name = label.toLowerCase();
   if (!name) return;
   const u = shopping_unit(unit);
@@ -176,6 +264,7 @@ function add_ingredient(items: ShoppingItem[], { amount, unit, item }: Ingredien
     if (n !== null) set_amount(existing, (existing.quantity ?? 0) + n.low, (existing.high ?? existing.quantity ?? 0) + n.high);
     else if (scaled && !existing.extra.includes(scaled)) existing.extra.push(scaled);
     if (!existing.from.includes(title)) existing.from.push(title);
+    if (picked && !existing.picked?.includes(title)) existing.picked = [...(existing.picked ?? []), title];
     return;
   }
   const added: ShoppingItem = {
@@ -187,6 +276,7 @@ function add_ingredient(items: ShoppingItem[], { amount, unit, item }: Ingredien
     extra: n === null && scaled ? [scaled] : [],
     checked: false,
     from: [title],
+    ...(picked ? { picked: [title] } : {}),
   };
   if (n) set_amount(added, n.low, n.high);
   items.push(added);
@@ -225,6 +315,7 @@ function parse_items(v: unknown): ShoppingItem[] {
         extra: strings(i.extra),
         checked: i.checked === true,
         from: strings(i.from),
+        ...(strings(i.picked).length ? { picked: strings(i.picked) } : {}),
       },
     ];
   });
@@ -257,7 +348,33 @@ function parse_stored(v: unknown): Stored {
 }
 
 /** What adding the week's planned meals did, for the screen to say. */
-export type PlannedResult = { items: ShoppingItem[]; skipped: string[]; added: number; already: number; covered: number };
+/**
+ * `review`: ingredients a recipe screen had already put on the list for a planned recipe. They are kept as they are,
+ * not added again, and the person is asked to check their amounts.
+ */
+export type PlannedResult = {
+  items: ShoppingItem[];
+  skipped: string[];
+  added: number;
+  already: number;
+  covered: number;
+  review: string[];
+};
+
+const matches_entry = (i: ShoppingItem, e: { label: string; unit: string }) =>
+  !i.checked && i.name.toLowerCase() === e.label.toLowerCase() && i.unit === shopping_unit(e.unit);
+
+/**
+ * Whether a recipe line's entries are already on the list, not yet ticked, for the recipe called `title`. With
+ * `picked`, only entries that recipe's screen added count.
+ */
+export function on_list_for(items: ShoppingItem[], ingredient: Ingredient, title: string, { picked = false } = {}): boolean {
+  const entries = shopping_entries(ingredient);
+  return (
+    entries.length > 0 &&
+    entries.every((e) => items.some((i) => matches_entry(i, e) && (picked ? !!i.picked?.includes(title) : i.from.includes(title))))
+  );
+}
 
 /** One account's shopping list on this phone. Changes run one at a time, so quick taps never undo each other. */
 export function create_shopping_list(storage: KeyValueStorage, uid: string, { new_id = random_id }: { new_id?: () => string } = {}) {
@@ -305,6 +422,7 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
       { skip }: { skip?: (item: string) => boolean } = {},
     ): Promise<PlannedResult> {
       const skipped: string[] = [];
+      const review: string[] = [];
       let added = 0;
       let already = 0;
       let covered = 0;
@@ -318,10 +436,40 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
             already += 1;
             continue;
           }
+          // The first time, ingredients the recipe screen already put on the list for this recipe stay as they are
+          // rather than doubling; the person checks their amounts.
+          const title = e.recipe.title;
+          const reviewed: Ingredient[] = [];
+          const recipe =
+            had === 0
+              ? {
+                  ...e.recipe,
+                  ingredients: e.recipe.ingredients.filter((ingredient) => {
+                    if (!on_list_for(items, ingredient, title, { picked: true })) return true;
+                    reviewed.push(ingredient);
+                    const name = shopping_name(ingredient.item);
+                    if (name && !review.includes(name)) review.push(name);
+                    return false;
+                  }),
+                }
+              : e.recipe;
+          // Matched to this planned meal once, so the same recipe planned again later is added in full.
+          if (reviewed.length) {
+            const entries = reviewed.flatMap(shopping_entries);
+            items = items.map((i) =>
+              i.picked?.includes(title) && entries.some((en) => matches_entry(i, en))
+                ? { ...i, picked: i.picked.filter((t) => t !== title) }
+                : i,
+            );
+          }
           // Scaled to the servings not yet on the list (all of them the first time).
-          const next = add_recipe_to_list(items, e.recipe, { servings: want - had, new_id, skip }, skipped);
+          const next = add_recipe_to_list(items, recipe, { servings: want - had, new_id, skip }, skipped);
           if (JSON.stringify(next) === JSON.stringify(items)) {
-            covered += 1;
+            // Everything was already on the list from the recipe screen: remembered as added, not "covered" by the pantry.
+            if (recipe.ingredients.length < e.recipe.ingredients.length) {
+              planned[e.id] = want;
+              already += 1;
+            } else covered += 1;
             continue;
           }
           items = next;
@@ -330,7 +478,7 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
         }
         const kept = Object.entries(planned).slice(-MAX_PLANNED);
         return { items, planned: Object.fromEntries(kept) };
-      }).then((next) => ({ items: next.items, skipped, added, already, covered }));
+      }).then((next) => ({ items: next.items, skipped, added, already, covered, review }));
     },
     /** Adds recipes' ingredients; `skip` leaves out what the person has. Returns the list and what was left out. */
     async add_recipes(
@@ -362,16 +510,17 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
         added = [];
         already = [];
         const fresh = ingredients.filter((ingredient) => {
-          const name = shopping_name(ingredient.item);
+          const name = shopping_entries(ingredient)
+            .map((e) => e.label.toLowerCase())
+            .join(", ");
           if (!name || always_on_hand(ingredient.item)) return false;
-          const unit = shopping_unit(ingredient.unit);
-          const on_list = list.some((i) => !i.checked && i.name.toLowerCase() === name && i.unit === unit && i.from.includes(title));
+          const on_list = on_list_for(list, ingredient, title);
           const names = on_list ? already : added;
           if (!names.includes(name)) names.push(name);
           return !on_list;
         });
         return fresh.length
-          ? add_recipe_to_list(list, { title, servings: recipe_servings, ingredients: fresh } as Recipe, { new_id, servings })
+          ? add_recipe_to_list(list, { title, servings: recipe_servings, ingredients: fresh } as Recipe, { new_id, servings, picked: true })
           : list;
       });
       return { items, added, already };

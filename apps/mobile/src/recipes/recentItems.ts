@@ -63,7 +63,8 @@ export function record_viewed(
   /** The library photo's path once it's ready, when the recipe opened while it was still being made. */
   ready_path: string | null = null,
 ) {
-  if (!recent) return;
+  // The person's own recipes are in their Kitchen already, and have no shared name to show in Recently viewed.
+  if (!recent || current.personal) return;
   const entry: RecentEntry | null = current.bundledId
     ? { type: "bundled", id: current.bundledId }
     : current.ai

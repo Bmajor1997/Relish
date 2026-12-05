@@ -7,11 +7,13 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { usePremium } from "../paywall/usePremium";
 import type { Kind, Recipe } from "../recipes/types";
-import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
-import { always_on_hand, match_ingredient } from "./ingredientNames";
+import { Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { ChooseIngredientsSheet } from "./ChooseIngredients";
+import { added_message, ingredient_choices, type IngredientChoice } from "./ingredientChoices";
 import { day_key, default_meal, type PlanTarget } from "./mealPlan";
 import { pantry_keys } from "./pantryInventory";
 import { PlanSheet } from "./PlanSheet";
+import { shopping_name } from "./shoppingList";
 
 type Props = {
   kind: Kind;
@@ -27,6 +29,9 @@ type Props = {
 export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled_id, ai }: Props): {
   buttons: ReactNode;
   panel: ReactNode;
+  /** "Choose ingredients", shown beside the Ingredients heading. */
+  shopping_button: ReactNode;
+  /** Under the heading: what the button does, what was added, and the picker sheet. */
   shopping_action: ReactNode;
 } {
   const { colors } = useTheme();
@@ -62,51 +67,117 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
       set_busy(false);
     }
   }
+  // "Choose ingredients": nothing changes on the shopping list until the person confirms in the sheet.
   const adding = useRef(false);
+  const opening = useRef(false);
+  const [choosing, set_choosing] = useState(false);
+  const [choices, set_choices] = useState<IngredientChoice[] | null>(null);
+  const [load_problem, set_load_problem] = useState<string | null>(null);
+  const [pick_problem, set_pick_problem] = useState<string | null>(null);
   const [shopping_busy, set_shopping_busy] = useState(false);
   const [shopping_result, set_shopping_result] = useState<{ recipe: Recipe; text: string; error?: boolean } | null>(null);
-  async function add_to_list() {
-    if (adding.current) return;
-    adding.current = true;
-    set_shopping_busy(true);
+  // The version and servings the sheet was opened for, so a change behind it can't mix two versions' amounts. The ref
+  // is read by the async steps; the state draws the sheet.
+  const opened_for = useRef<{ recipe: Recipe; servings: number } | null>(null);
+  const [sheet_for, set_sheet_for] = useState<{ recipe: Recipe; servings: number } | null>(null);
+  // Changes each time the choices arrive, so the sheet starts again from their selection.
+  const [choices_round, set_choices_round] = useState(0);
+
+  async function load_choices() {
+    const target = opened_for.current;
+    if (!target || !shopping) return;
+    set_load_problem(null);
+    set_choices(null);
+    try {
+      const [have, list] = await Promise.all([pantry ? pantry.list() : Promise.resolve([]), shopping.list()]);
+      if (opened_for.current !== target) return;
+      set_choices(ingredient_choices(target.recipe, target.servings, { pantry: pantry_keys(have), list }));
+      set_choices_round((n) => n + 1);
+    } catch {
+      if (opened_for.current === target) set_load_problem("Couldn't check your Pantry and shopping list. Please try again.");
+    }
+  }
+
+  async function open_choices() {
+    if (opening.current || choosing) return;
+    opening.current = true;
     set_shopping_result(null);
     try {
       if (!(await require_premium("planner")) || !shopping) return;
-      const have = pantry_keys((await pantry?.list()) ?? []);
-      const shopping_ingredients = recipe.ingredients.filter(({ item }) => !always_on_hand(item));
-      const missing = shopping_ingredients.filter(({ item }) => match_ingredient(item, have).strength !== "have");
-      const { added, already } = await shopping.add_missing(missing, recipe.title, { servings, recipe_servings: recipe.servings });
-      const messages: string[] = [];
-      if (added.length) messages.push(`Added ${added.length} ${added.length === 1 ? "ingredient" : "ingredients"} to your shopping list.`);
-      if (already.length) {
-        messages.push(
-          added.length
-            ? "Some ingredients were already on your shopping list. Check their amounts for your servings."
-            : "These ingredients are already on your shopping list. Check the amounts for your servings.",
-        );
-      }
-      if (!messages.length) {
-        messages.push(
-          shopping_ingredients.length > 0 && missing.length === 0
-            ? "All shopping ingredients match your Pantry. Check that you have enough."
-            : "There are no shopping items to add.",
-        );
-      }
-      set_shopping_result({ recipe, text: messages.join(" ") });
+      opened_for.current = { recipe, servings };
+      set_sheet_for(opened_for.current);
+      set_pick_problem(null);
+      set_choosing(true);
+      await load_choices();
     } catch (error) {
-      set_shopping_result({ recipe, text: (error as Error).message || "Couldn't add ingredients. Please try again.", error: true });
+      set_shopping_result({ recipe, text: (error as Error).message || "Couldn't check your plan. Please try again.", error: true });
+    } finally {
+      opening.current = false;
+    }
+  }
+
+  function close_choices() {
+    if (adding.current) return;
+    opened_for.current = null;
+    set_sheet_for(null);
+    set_choosing(false);
+    set_choices(null);
+    set_load_problem(null);
+    set_pick_problem(null);
+  }
+
+  async function add_chosen(chosen: IngredientChoice[]) {
+    const target = opened_for.current;
+    if (adding.current || !target || !shopping || !chosen.length) return;
+    adding.current = true;
+    set_shopping_busy(true);
+    set_pick_problem(null);
+    try {
+      const { added, already } = await shopping.add_missing(
+        chosen.map((c) => c.ingredient),
+        target.recipe.title,
+        { servings: target.servings, recipe_servings: target.recipe.servings },
+      );
+      const left_in_pantry = (choices ?? [])
+        .filter((c) => c.status === "pantry" && !chosen.includes(c))
+        .map((c) => shopping_name(c.ingredient.item));
+      set_shopping_result({ recipe: target.recipe, text: added_message({ added, already, left_in_pantry }) });
+      opened_for.current = null;
+      set_sheet_for(null);
+      set_choosing(false);
+      set_choices(null);
+    } catch (error) {
+      set_pick_problem((error as Error).message || "Couldn't add ingredients. Please try again.");
     } finally {
       adding.current = false;
       set_shopping_busy(false);
     }
   }
 
-  if (!recipe.ingredients.length) return { buttons: null, panel: null, shopping_action: null };
+  if (!recipe.ingredients.length) return { buttons: null, panel: null, shopping_button: null, shopping_action: null };
   const result = shopping_result?.recipe === recipe ? shopping_result : null;
+  const shopping_button = (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={
+        locked ? "Choose ingredients for your shopping list, part of Premium" : "Choose ingredients for your shopping list"
+      }
+      accessibilityState={{ disabled: choosing }}
+      disabled={choosing}
+      hitSlop={6}
+      onPress={() => void open_choices()}
+      style={({ pressed }) => [styles.choose, pressed && { opacity: 0.7 }]}
+    >
+      <Ionicons name="cart-outline" size={18} color={colors.accentInk} accessible={false} />
+      <Text style={styles.chooseText}>Choose ingredients</Text>
+      {locked && <Ionicons name="lock-closed" size={11} color={colors.muted} accessible={false} />}
+    </Pressable>
+  );
   const shopping_action = (
-    <View style={{ gap: 6, marginVertical: 12 }}>
-      <Button label="Add missing to shopping list" variant="secondary" busy={shopping_busy} onPress={() => void add_to_list()} />
-      <Text style={styles.noteText}>{locked ? "Premium. " : ""}Skips ingredients that match your Pantry by name.</Text>
+    <View style={{ gap: 6, marginBottom: 8 }}>
+      <Text style={styles.noteText}>
+        {locked ? "Premium. " : ""}Pick what to add to your shopping list. What your Pantry has starts unticked.
+      </Text>
       {result && (
         <View style={styles.note} accessibilityLiveRegion="polite">
           {result.error ? (
@@ -120,6 +191,20 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
             </>
           )}
         </View>
+      )}
+      {choosing && sheet_for && (
+        <ChooseIngredientsSheet
+          key={choices_round}
+          title={sheet_for.recipe.title}
+          servings={sheet_for.servings}
+          choices={choices}
+          load_problem={load_problem}
+          on_retry={() => void load_choices()}
+          problem={pick_problem}
+          busy={shopping_busy}
+          on_confirm={(chosen) => void add_chosen(chosen)}
+          on_cancel={close_choices}
+        />
       )}
     </View>
   );
@@ -162,7 +247,7 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
   ) : problem ? (
     <Notice tone="error">{problem}</Notice>
   ) : null;
-  return { buttons, panel, shopping_action };
+  return { buttons, panel, shopping_button, shopping_action };
 }
 
 const create_styles = (colors: Palette) =>
@@ -181,6 +266,17 @@ const create_styles = (colors: Palette) =>
     note: { flexDirection: "row", alignItems: "center", gap: 12 },
     noteText: { color: colors.text, fontSize: 14 },
     link: { color: colors.accentInk, fontSize: 14, fontWeight: "700" },
+    choose: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 6,
+      minHeight: 44,
+      paddingHorizontal: 12,
+      borderRadius: 22,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    chooseText: { color: colors.text, fontSize: 15, fontWeight: "600" },
   });
 
 /** One small round button in the recipe's bottom bar, with a lock for a free account. */

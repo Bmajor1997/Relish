@@ -79,7 +79,7 @@ export default function ReportScreen() {
           <Text style={type.body}>{reported.recipe?.title ?? reported.dish}</Text>
           <Text style={type.muted}>Your report is private and goes only to the Relish team.</Text>
           <View accessibilityRole="radiogroup" accessibilityLabel="Why are you reporting this recipe?" style={{ gap: 4 }}>
-            {REPORT_REASONS.map((option) => {
+            {REPORT_REASONS.filter((option) => option.value !== "suggestion").map((option) => {
               const checked = reason === option.value;
               return (
                 <Pressable

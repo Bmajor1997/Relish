@@ -4,7 +4,7 @@
 
 import { scale_amount } from "../recipes/scale";
 
-export type ReportReason = "offensive" | "unsafe" | "wrong_dish" | "inaccurate" | "other";
+export type ReportReason = "offensive" | "unsafe" | "wrong_dish" | "inaccurate" | "other" | "suggestion";
 
 /** Same values and order the server accepts (server/feedback.js REPORT_REASONS). */
 export const REPORT_REASONS: { value: ReportReason; label: string }[] = [
@@ -13,6 +13,8 @@ export const REPORT_REASONS: { value: ReportReason; label: string }[] = [
   { value: "wrong_dish", label: "Not the dish or drink in my photo" },
   { value: "inaccurate", label: "Wrong ingredients, steps or allergens" },
   { value: "other", label: "Something else" },
+  // Sent from a personal copy ("Suggest this change to Relish"), not offered on the report screen.
+  { value: "suggestion", label: "Suggested change from a personal copy" },
 ];
 
 export const MAX_REPORT_DETAILS = 2000;

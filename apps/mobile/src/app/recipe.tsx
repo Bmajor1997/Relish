@@ -54,6 +54,8 @@ import { useTips } from "../tips/TipsProvider";
 import { FocusedCover } from "../ui/FocusedCover";
 import { TipBubble } from "../ui/TipBubble";
 import { Button, Chip, fonts, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { start_editing } from "../recipes/editorSession";
+import { LIBRARY_IMAGE } from "../recipes/parse";
 import { useStoreReviewPrompt } from "../review/useStoreReviewPrompt";
 import { dish_by_id } from "../recipes/dishById";
 
@@ -393,7 +395,10 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   const { width, height } = useWindowDimensions();
   const { recipe, kind, guesses, selected } = current;
   const bundled_cover_id = current.bundledId ?? current.coverDishId;
-  const related = related_dishes(bundled_cover_id);
+  // The person's own recipe (created or a personal copy): theirs to edit, and not part of the catalog, so it has no
+  // catalog versions, ratings, reports or Related row of its own.
+  const personal = current.personal ?? null;
+  const related = personal ? [] : related_dishes(bundled_cover_id);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const body_at = useRef(0);
   const related_at = useRef(0);
@@ -486,7 +491,10 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     };
   }, [saved, current, kind, recipe.title, set_current, recipe_requests]);
 
-  const cover = useDishImage(api, kind, dishName, current.image, { lookUp: !current.localPhoto && current.image.status === "unavailable" });
+  // A personal recipe never asks the shared library for a cover by its own title (that could make a new public photo).
+  const cover = useDishImage(api, kind, dishName, current.image, {
+    lookUp: !current.personal && !current.localPhoto && current.image.status === "unavailable",
+  });
   const coverUri = current.localPhoto ?? cover.uri;
   const cover_dish = dish_by_id(bundled_cover_id);
   const regular_cover_title = cover_dish?.name ?? (standard?.recipe ?? original)?.title;
@@ -754,6 +762,24 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     ? [diet]
     : DIETS.filter((d) => profile.options.includes(d) || profile.status[d]?.status === "review" || d === diet);
 
+  // "Make your own copy" of the recipe on screen (its version included), or "Edit recipe" for one of the person's own.
+  function open_editor() {
+    start_editing(
+      personal && current.savedId
+        ? { mode: "edit", kind, original: recipe, saved_id: current.savedId, personal, ai: current.ai, bundled_id: bundled_cover_id }
+        : {
+            mode: "copy",
+            kind,
+            original: recipe,
+            ai: current.ai,
+            bundled_id: bundled_cover_id,
+            image_url:
+              current.image.status === "ready" && current.image.url && LIBRARY_IMAGE.test(current.image.url) ? current.image.url : null,
+          },
+    );
+    router.push("/edit-recipe");
+  }
+
   const fixed_yield = recipe.ingredients.length === 0;
   // Keep the meal plan button beside Save. The shopping action sits with the ingredients it uses.
   const plan_actions = useRecipePlanActions({
@@ -882,7 +908,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             body_at.current = event.nativeEvent.layout.y;
           }}
         >
-          <Text style={styles.kicker}>{kind === "cocktail" ? "Drink" : "Meal"}</Text>
+          <Text style={styles.kicker}>{`${personal ? "Your recipe · " : ""}${kind === "cocktail" ? "Drink" : "Meal"}`}</Text>
           <Text style={styles.title} accessibilityRole="header">
             {recipe.title}
           </Text>
@@ -901,6 +927,11 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             </Pressable>
           )}
           <Text style={[type.body, { marginTop: 8 }]}>{recipe.description}</Text>
+          {personal && (
+            <Notice>
+              {`${personal.origin === "created" ? "You created this recipe with AI" : `Your own copy${personal.source_title ? ` of ${personal.source_title}` : ""}`}. It's saved in your Kitchen and doesn't change Relish's recipes.${personal.edited || personal.origin === "created" ? " Allergens and diet labels come from your ingredients and haven't been checked by Relish. Check every label before you cook or serve it." : ""}`}
+            </Notice>
+          )}
 
           {guesses.length > 1 && (
             <>
@@ -963,7 +994,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               </Text>
             </View>
           )}
-          {(choices.length > 0 || additions.length > 0) && (
+          {!personal && (choices.length > 0 || additions.length > 0) && (
             <>
               <Text style={type.heading}>Recipe versions</Text>
               <View style={styles.wrap}>
@@ -1006,15 +1037,27 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             </View>
           )}
 
-          <View style={{ marginTop: 20 }}>
+          <View style={{ marginTop: 20, gap: 8 }}>
             <Button
               label={kind === "cocktail" ? "Start mixing" : "Start cooking"}
               onPress={() => router.push({ pathname: "/cook", params: { servings: String(servings) } })}
             />
+            {/* Free: editing uses no AI. A copy is the person's own; Relish's recipe doesn't change. */}
+            <Button
+              label={personal ? "Edit recipe" : "Make your own copy"}
+              variant="secondary"
+              hint={
+                personal ? "Change it in your Kitchen" : "Change ingredients such as the protein or spirit, in a copy saved to your Kitchen"
+              }
+              onPress={open_editor}
+            />
           </View>
-          <Text style={type.heading} accessibilityRole="header">
-            Ingredients
-          </Text>
+          <View style={styles.ingredientsHeader}>
+            <Text style={[type.heading, { flexShrink: 1 }]} accessibilityRole="header">
+              Ingredients
+            </Text>
+            {plan_actions.shopping_button}
+          </View>
           {plan_actions.shopping_action}
           {recipe.ingredients.length === 0 && <Text style={type.body}>Everything you need is in the method below.</Text>}
           {recipe.ingredients.map((ingredient, i) => {
@@ -1111,7 +1154,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             recipe={recipe}
           />
 
-          <RateRecipe key={`${kind}|${dishName}`} kind={kind} dish={dishName} />
+          {!personal && <RateRecipe key={`${kind}|${dishName}`} kind={kind} dish={dishName} />}
 
           {/* Below the rating: other meals and cocktails that go with this one (related.ts). */}
           {!!related.length && (
@@ -1136,12 +1179,14 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               </Notice>
             </View>
           )}
-          <Text style={[type.muted, { marginTop: 16 }]}>
-            This is a representative recipe for this {kind === "cocktail" ? "drink" : "dish"}, not the exact recipe from the restaurant or
-            bar.
-          </Text>
+          {!personal && (
+            <Text style={[type.muted, { marginTop: 16 }]}>
+              This is a representative recipe for this {kind === "cocktail" ? "drink" : "dish"}, not the exact recipe from the restaurant or
+              bar.
+            </Text>
+          )}
 
-          <View style={{ marginTop: 16 }}>
+          <View style={{ marginTop: 16, display: personal ? "none" : "flex" }}>
             <ReportRecipe
               key={`${kind}|${dishName}|${diet ?? ""}`}
               kind={kind}
@@ -1379,6 +1424,8 @@ const create_styles = (colors: Palette) =>
       borderRadius: 16,
       padding: 14,
     },
+    // The heading keeps its top margin; the button sits level with it and wraps below on a narrow screen.
+    ingredientsHeader: { flexDirection: "row", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", columnGap: 12 },
     ingredient: {
       flexDirection: "row",
       gap: 14,

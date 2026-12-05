@@ -3,7 +3,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { type Api, create_api } from "./api/client";
 import { type AppUser, firebase, firebaseConfigured } from "./auth/firebase";
-import type { Diet, DishImage, Guess, Kind, Recipe } from "./recipes/types";
+import type { Diet, DishImage, Guess, Kind, PersonalRecipe, Recipe } from "./recipes/types";
 import { create_ratings, type Ratings } from "./recipes/ratings";
 import { create_recently_viewed, type RecentlyViewed } from "./recipes/recentlyViewed";
 import { keep_photo, remove_photo } from "./saved/photoStore";
@@ -50,6 +50,8 @@ export type CurrentRecipe =
       ai?: boolean;
       /** The servings it was planned for (meal planner), so it opens at them rather than the recipe's own yield. */
       servings?: number;
+      /** The person's own recipe (created or a personal copy), saved to their Kitchen and never part of the catalog. */
+      personal?: PersonalRecipe;
     };
 
 type AppState = {

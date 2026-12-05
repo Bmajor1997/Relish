@@ -27,8 +27,9 @@ const mocks = vi.hoisted(() => ({
   width: 320,
   font_scale: 1,
 }));
+const router_push = vi.hoisted(() => vi.fn());
 vi.mock("expo-router", () => ({
-  router: { push: vi.fn(), setParams: vi.fn() },
+  router: { push: router_push, setParams: vi.fn() },
   useLocalSearchParams: () => mocks.params,
 }));
 // eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset's own method name
@@ -63,6 +64,7 @@ vi.mock("react-native", async () => {
 vi.mock("../src/ui/theme", () => ({
   useTheme: () => ({ colors: {}, type: {} }),
   Chip: (props: { label: string }) => createElement("Chip", props),
+  Button: (props: { label: string }) => createElement("Button", props),
 }));
 vi.mock("../src/AppContext", () => ({ useApp: () => ({ api: {}, set_current: vi.fn() }) }));
 vi.mock("../src/camera/CameraProvider", () => ({ useCamera: () => ({ photosLeft: mocks.photos_left }) }));
@@ -306,5 +308,22 @@ it("a second See all of the same row starts afresh; coming back by the tab keeps
   expect(selected()).not.toContain("Vegetarian");
   expect(selected()).not.toContain("30 minutes or less");
   mocks.params = {};
+  tree.unmount();
+});
+
+it("offers Create a recipe in the header and when a search finds nothing, carrying the search and kind over", async () => {
+  await render();
+  const header = tree.root.findAll((i) => i.props.accessibilityLabel === "Create a recipe")[0];
+  await act(async () => (header.props.onPress as () => void)());
+  expect(router_push).toHaveBeenLastCalledWith({ pathname: "/create", params: {} });
+  await tap_chip("Cocktails");
+  await search("smoky pineapple fizz thing");
+  expect(row_ids()).toHaveLength(0);
+  const button = tree.root.findAll((i) => i.type === "Button" && i.props.label === "Create a recipe")[0];
+  await act(async () => (button.props.onPress as () => void)());
+  expect(router_push).toHaveBeenLastCalledWith({
+    pathname: "/create",
+    params: { describe: "smoky pineapple fizz thing", kind: "cocktail" },
+  });
   tree.unmount();
 });

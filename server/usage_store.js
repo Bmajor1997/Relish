@@ -9,6 +9,7 @@ import { AiLimitError } from "./errors.js";
 import { create_feedback_store } from "./feedback.js";
 import { create_rating_store } from "./recipe_ratings.js";
 import { create_saved_sync_store } from "./premium_tools.js";
+import { create_credit_store, credit_rules } from "./credits.js";
 
 export const AI_EXECUTION_TIMEOUT_MS = 60_000;
 const AI_EXECUTION_LEASE_MS = 90_000;
@@ -107,18 +108,22 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
   ratings.prune();
   // A Premium account's Saved list, kept with the account (premium_tools.js).
   const saved_sync = create_saved_sync_store(db, { now });
+  // AI credits for "Create a recipe" (credits.js).
+  const credits = create_credit_store(db, { now, rules: credit_rules(env) });
+  credits.prune();
 
   return {
     limits,
     feedback,
     ratings,
     saved_sync,
+    credits,
     account_deleted,
     prune_deleted,
 
     /**
-     * Deletes everything kept about one account: feedback, ratings, its synced Saved list and the link between it and
-     * its usage.
+     * Deletes everything kept about one account: feedback, ratings, its synced Saved list, its AI credit history and
+     * the link between it and its usage.
      * Usage rows stay without the account id, because the monthly budgets add up every request's cost.
      */
     delete_account(user_id) {
@@ -128,6 +133,7 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
         feedback.remove_user(user_id);
         ratings.remove_user(user_id);
         saved_sync.remove_user(user_id);
+        credits.remove_user(user_id);
         db.prepare("UPDATE ai_usage SET user_id='deleted-account', provider_request_id=NULL WHERE user_id=?").run(user_id);
         db.prepare("INSERT OR REPLACE INTO deleted_accounts (user_id,deleted_at) VALUES (?,?)").run(user_id, now().toISOString());
         db.exec("COMMIT");

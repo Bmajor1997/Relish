@@ -19,7 +19,7 @@ import { compact_recipe_title } from "../../recipes/compactRecipeTitle";
 import { format_minutes } from "../../recipes/format";
 import { useOpenWallDish, useOpeningDiet } from "../../recipes/useOpenWallDish";
 import { CardLabel } from "../../ui/CardLabel";
-import { Chip, useTheme } from "../../ui/theme";
+import { Button, Chip, useTheme } from "../../ui/theme";
 
 const COLLECTIONS: ShelfId[] = ["quick", "brunch", "vegetable-forward", "classics"];
 const ALCOHOL = [
@@ -69,6 +69,12 @@ export default function ExploreScreen() {
   const visible = useMemo(() => explore_results(entries, filters, query), [entries, filters, query]);
   const patch = (next: Partial<ExploreFilters>) => set_filters((old) => ({ ...old, ...next }));
   const forget_route_filter = () => router.setParams({ shelf: undefined, search: undefined, open: undefined });
+  // Opens "Create a recipe", with the search and the Meals or Cocktails filter carried over as a starting point.
+  const open_create = (describe = "") =>
+    router.push({
+      pathname: "/create",
+      params: { ...(describe ? { describe } : {}), ...(filters.kind === "cocktail" ? { kind: "cocktail" } : {}) },
+    });
   const choose_kind = (kind: ExploreFilters["kind"]) => {
     if (kind === filters.kind && kind !== "all") return;
     set_filters(filters_for_kind(filters, kind));
@@ -244,9 +250,33 @@ export default function ExploreScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background, paddingHorizontal: 20, paddingTop: insets.top + 16 }}>
-      <Text style={type.display} accessibilityRole="header">
-        Explore
-      </Text>
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+        <Text style={[type.display, { flexShrink: 1 }]} accessibilityRole="header">
+          Explore
+        </Text>
+        {/* "Create a recipe": a meal or cocktail written with AI from the person's description (src/app/create.tsx). */}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Create a recipe"
+          accessibilityHint="Describe a meal or cocktail and Relish writes it with AI"
+          onPress={() => open_create()}
+          style={({ pressed }) => ({
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 6,
+            minHeight: 44,
+            paddingHorizontal: 14,
+            borderRadius: 22,
+            backgroundColor: colors.surface,
+            borderWidth: 1,
+            borderColor: colors.border,
+            opacity: pressed ? 0.7 : 1,
+          })}
+        >
+          <Ionicons name="add" size={18} color={colors.accentInk} accessible={false} />
+          <Text style={{ color: colors.text, fontSize: 15, fontWeight: "600" }}>Create</Text>
+        </Pressable>
+      </View>
       <View
         style={{
           flexDirection: "row",
@@ -323,6 +353,8 @@ export default function ExploreScreen() {
             {refined && <Chip label="Clear filters" onPress={() => clear_filters()} />}
             {(refined || filters.kind !== "all") && <Chip label="Search all recipes" onPress={() => clear_filters(true)} />}
             {!!query && <Chip label="Clear search" onPress={() => set_query("")} />}
+            <Text style={[type.body, { marginTop: 8 }]}>Not here? Describe it and Relish can create it for you.</Text>
+            <Button label="Create a recipe" variant="secondary" onPress={() => open_create(query.trim())} />
           </View>
         }
         renderItem={({ item }) => {

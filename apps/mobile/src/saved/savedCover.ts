@@ -31,7 +31,9 @@ export async function saved_as_current(item: SavedRecipe): Promise<Extract<Curre
   // Diet versions are worked out from the bundled recipe only when the saved one is that recipe, not a version of it.
   const library = dish ? bundled_recipe(dish) : null;
   const standard = library != null && library.title === item.recipe.title;
-  const authored = dish && library && (!item.ai || standard) ? current_bundled_copy(dish, library, item.recipe.title) : null;
+  // The person's own recipe is always opened as they saved it, never replaced by a catalog recipe of the same name.
+  const authored =
+    !item.personal && dish && library && (!item.ai || standard) ? current_bundled_copy(dish, library, item.recipe.title) : null;
   return {
     status: "ready",
     kind: item.kind,
@@ -44,6 +46,7 @@ export async function saved_as_current(item: SavedRecipe): Promise<Extract<Curre
     localPhoto: dish ? await bundled_photo_uri(dish) : item.photo_uri,
     savedId: item.id,
     ai: item.ai,
+    ...(item.personal ? { personal: item.personal } : {}),
     ...(dish ? (standard ? { bundledId: dish.id } : { coverDishId: dish.id }) : {}),
   };
 }

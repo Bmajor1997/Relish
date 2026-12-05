@@ -84,12 +84,57 @@ function singular(word: string): string {
   return word.slice(0, -1);
 }
 
+// Words that only describe the ingredient after them, so a comma after them doesn't end its name: "boneless, skinless
+// chicken thighs" is chicken thighs, not "boneless".
+const LEADING_DESCRIPTION =
+  /^(?:(?:boneless|skinless|skin-on|bone-in|fresh|large|small|medium|extra-large|ripe|raw|frozen|thawed|whole|unsalted|salted|lean|thick|thin|soft|firm|good-quality|organic|plain|seedless|sweet|unsweetened|hot|cold|warm)\s*)+$/i;
+// What a part after a comma starts with when it says how to prepare or use the ingredient ("zested and juiced",
+// "or to taste", "1 1/2 inches thick"), rather than naming another ingredient.
+const PREPARATION =
+  /^(?:[a-z-]{3,}ed\b|beaten\b|broken\b|\d|split\b|ground\b|cut\b|torn\b|slit\b|kept\b|partly\b|plus\b|or\b|and\b|at\b|about\b|to\b|for\b|from\b|each\b|such as\b|preferably\b|optional\b|room\b|divided\b|if\b|in\b|into\b|with\b|without\b|thinly\b|finely\b|roughly\b|coarsely\b|lightly\b|freshly\b|very\b|well\b|left\b|any\b|as\b|see\b|on the side\b)/i;
+// Parts of one ingredient, or its form, named after a comma: "stems and leaves", "whites and greens", "fresh or frozen".
+const PART_OF_IT = /^(?:fresh|frozen|stems?|leaves|whites?|greens|tops|skins?|seeds?|casings?|cloves|tender parts?)\b/i;
+const SERVING = /\b(?:for serving|to serve|to garnish|for garnish|for dipping)\b.*$/i;
+const CONJUNCTION = /\s+(?:and|or|&)\s+/;
+
+/** A part after a comma that says how the ingredient is prepared, sized or used. */
+const preparation = (part: string) =>
+  PREPARATION.test(part) || PART_OF_IT.test(part) || part.split(CONJUNCTION).every((p) => PREPARATION.test(p) || PART_OF_IT.test(p));
+
+/**
+ * The ingredients one recipe line names, without how they are prepared: "boneless, skinless chicken thighs, cut into
+ * pieces" → ["boneless skinless chicken thighs"]; "chopped cilantro, basmati rice and naan, to serve" → ["chopped
+ * cilantro", "basmati rice", "naan"]; "lemon, zested and juiced" → ["lemon"]. Only a list written "A, B and C" is
+ * split, so "Kashmiri chili powder or sweet paprika" and "peas and rice" stay one ingredient.
+ */
+export function ingredient_names(text: string): string[] {
+  const parts = text
+    .replace(/\([^)]*\)/g, " ")
+    .replace(SERVING, "")
+    .split(/[,;]/)
+    .map((p) => p.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+  if (!parts.length) return [];
+  let first = parts[0];
+  let i = 1;
+  const describes = (part: string) => LEADING_DESCRIPTION.test(part) || part.split(" ").every((w) => /^[a-z-]{3,}ed$/i.test(w));
+  while (describes(first) && i < parts.length) first = `${first} ${parts[i++]}`;
+  const rest = parts.slice(i);
+  // How it's prepared comes last ("…, peeled and cut into chunks"), so that is set aside first.
+  while (rest.length && preparation(rest[rest.length - 1])) rest.pop();
+  // What's left is a list only when it ends "…, B and C"; otherwise it describes the first ingredient ("…, casings removed").
+  if (!rest.length || !CONJUNCTION.test(rest[rest.length - 1])) return [first];
+  const last = rest.pop()!;
+  const at = last.search(CONJUNCTION);
+  const tail = last.slice(at).replace(/^\s+(?:and|or|&)\s+/, "");
+  return [first, ...rest, last.slice(0, at), tail].filter(Boolean);
+}
+
 /** The ingredient itself, in a comparable form: "2 Large Eggs, beaten" → "egg"; "Scallions (thinly sliced)" → "green onion". */
 export function ingredient_key(text: string): string {
-  const words = text
+  const words = (ingredient_names(text)[0] ?? "")
     .toLowerCase()
-    .replace(/\([^)]*\)/g, " ")
-    .split(/,|;|\bor\b|\bfor serving\b|\bto serve\b/)[0]
+    .split(/\bor\b/)[0]
     .replace(/[’']/g, "")
     .replace(/[^a-z\s-]/g, " ")
     .split(/\s+/)
@@ -122,4 +167,8 @@ export function match_ingredient(needed: string, pantry_keys: Map<string, string
 
 // Ingredients nobody needs to buy or keep track of.
 const ALWAYS_ON_HAND = new Set(["water", "ice", "ice cube", "crushed ice", "hot water", "cold water", "boiling water"]);
-export const always_on_hand = (text: string): boolean => ALWAYS_ON_HAND.has(ingredient_key(text));
+/** Water and ice. "Water or chicken broth" isn't: the person may need the broth. */
+export const always_on_hand = (text: string): boolean => {
+  const choices = (ingredient_names(text)[0] ?? "").split(/\bor\b/i);
+  return choices.every((choice) => ALWAYS_ON_HAND.has(ingredient_key(choice)));
+};

@@ -91,7 +91,7 @@ const NOT_THIS_ALLERGEN: Record<string, RegExp> = {
 const CHECKED_ON_FULL_NAME = new Set(["tree nuts", "peanuts", "soy", "sesame"]);
 
 /** The allergens one ingredient line names, read the way the server reads them. */
-function named_in(line: string): string[] {
+export function named_in(line: string): string[] {
   const raw = line.toLowerCase();
   const plain = raw.replace(NOT_AN_ALLERGEN, " ");
   return Object.entries(ALLERGEN_WORDS)

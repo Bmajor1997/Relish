@@ -10,8 +10,9 @@ import {
   validate_pantry,
 } from "./premium_tools.js";
 import {
-  DEFAULT_MODEL, MAX_IMAGE_BYTES, PREMIUM_DIETS, addition_payload, adds_what_it_promised, identify_payload, parse_addition_request,
-  parse_image, parse_recipe_request, recipe_payload, review_payload, validate_identification, validate_recipe, with_detected_allergens,
+  DEFAULT_MODEL, MAX_IMAGE_BYTES, PREMIUM_DIETS, addition_payload, adds_what_it_promised, create_payload, identify_payload,
+  parse_addition_request, parse_create_request, parse_image, parse_recipe_request, recipe_payload, review_payload, validate_identification,
+  validate_recipe, with_detected_allergens,
 } from "./recipe_ai.js";
 
 const SECURITY_HEADERS = {
@@ -209,6 +210,50 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
     return { premium: is_premium, free_photos_left: is_premium ? null : store.free_photos_left(user.uid), free_photos_total: store.limits.free_photos };
   }
 
+  // ---- AI credits (credits.js) ----
+  // The balance, what has been used this month, when it renews, and what creating a recipe costs.
+  async function credits(user) {
+    return store.credits.balance(user.uid, await premium(user.uid));
+  }
+
+  /**
+   * "Create a recipe" from a description. The cost is held before any AI request, charged only when a checked recipe
+   * comes back, and refunded if anything fails or the person leaves first. The same request_key never charges twice:
+   * a retry gets the recipe already made.
+   */
+  async function create_recipe(user, body, signal) {
+    const request = parse_create_request(body);
+    if (!request) throw new HttpError(400, "Describe the meal or cocktail you want in a few words.");
+    const is_premium = await premium(user.uid);
+    const key = { user_id: user.uid, request_key: request.request_key };
+    const held = store.credits.hold({ ...key, premium: is_premium, feature: `create_${request.kind}` });
+    if (held.replay) return { recipe: held.replay, credits: store.credits.balance(user.uid, is_premium), replayed: true };
+    try {
+      const first = await call_openai({ fetch_impl, store, env, user_id: user.uid, feature: "create", premium: true,
+        payload: create_payload(request, model), signal });
+      const draft = validate_recipe(JSON.parse(first.text));
+      let made;
+      try {
+        // Checked a second time, like every new AI recipe. A failed check still returns the draft, with the allergen
+        // word list applied; the person reviews and edits it before saving either way.
+        const second = await call_openai({ fetch_impl, store, env, user_id: user.uid, feature: "review", premium: true,
+          payload: review_payload({ name: draft.title, kind: request.kind, recipe: draft }, model), signal });
+        made = validate_recipe(JSON.parse(second.text));
+      } catch (error) {
+        if (signal?.aborted) throw error;
+        log.warn?.("created recipe check failed", error?.name ?? "error");
+        made = draft;
+      }
+      const recipe = with_detected_allergens(made);
+      if (signal?.aborted) throw new Error("cancelled");
+      store.credits.charge({ ...key, result: recipe });
+      return { recipe, credits: store.credits.balance(user.uid, is_premium) };
+    } catch (error) {
+      store.credits.refund(key);
+      throw error;
+    }
+  }
+
   // ---- Premium tools (premium_tools.js) ----
   // Nutrition for one serving, estimated from the ingredients. The same recipe gets the same estimate, made once.
   async function nutrition(user, body, signal) {
@@ -297,6 +342,8 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
     "POST /api/saved-sync": { handler: saved_sync_put, max_body: MAX_SYNC_BODY },
     "GET /api/explore": { handler: async () => ({ dishes: curated_catalog() }), max_body: 0 },
     "GET /api/allowance": { handler: allowance, max_body: 0 },
+    "GET /api/credits": { handler: credits, max_body: 0 },
+    "POST /api/create-recipe": { handler: create_recipe, max_body: 2048 },
     "GET /api/dish-image": { handler: dish_image, max_body: 0 },
     "POST /api/feedback": { handler: send_feedback, max_body: FEEDBACK_BODY },
     "POST /api/admin/feedback/list": { handler: admin_only((body) => store.feedback.dashboard(body?.query ?? "", body?.page ?? 0)), max_body: FEEDBACK_BODY },

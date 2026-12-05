@@ -99,19 +99,22 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
       // Only what the pantry certainly has is left out; a possible match ("chicken" for "chicken thighs") is still listed.
       const have = pantry_keys((await pantry?.list()) ?? []);
       // Each planned meal goes on the list once: meals already there are not added again.
-      const { skipped, added, already, covered } = await shopping.add_planned(
+      const { skipped, added, already, covered, review } = await shopping.add_planned(
         this_week.map((e) => ({ id: e.id, recipe: e.recipe, servings: e.servings })),
         { skip: (item) => match_ingredient(item, have).strength === "have" },
       );
       const recipes = (n: number) => `${n} ${n === 1 ? "recipe" : "recipes"}`;
       const message =
-        !added && !covered
+        !added && !covered && !review.length
           ? "This week's recipes are already on your list."
           : [
               added ? `Added ingredients for ${recipes(added)}.` : "",
               already ? `${recipes(already)} already on your list ${already === 1 ? "was" : "were"} not added again.` : "",
               covered ? `Your pantry has everything for ${recipes(covered)}.` : "",
               skipped.length ? `Left out what your pantry has: ${skipped.join(", ")}.` : "",
+              review.length
+                ? `Already on your list from a recipe, so not added again: ${review.join(", ")}. Check their amounts for your servings.`
+                : "",
             ]
               .filter(Boolean)
               .join(" ");

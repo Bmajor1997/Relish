@@ -75,6 +75,9 @@ function Screens() {
           <Stack.Screen name="pantry" options={{ title: "Pantry" }} />
           <Stack.Screen name="settings/[category]" options={{ headerShown: false }} />
           <Stack.Screen name="feedback/[kind]" options={{ headerShown: false }} />
+          {/* "Create a recipe" (from Explore) and the editor for created recipes and personal copies draw their own headers. */}
+          <Stack.Screen name="create" options={{ headerShown: false }} />
+          <Stack.Screen name="edit-recipe" options={{ headerShown: false }} />
           {/* The paywall draws its own close button. */}
           <Stack.Screen name="upgrade" options={{ headerShown: false, presentation: "modal" }} />
         </Stack.Protected>

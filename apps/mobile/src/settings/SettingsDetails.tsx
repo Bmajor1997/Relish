@@ -10,7 +10,8 @@ import { confirm_method } from "../auth/confirmMethod";
 import { firebase } from "../auth/firebase";
 import { remove_photo } from "../saved/photoStore";
 import { FREE_SAVED_RECIPES } from "../paywall/plans";
-import type { Allowance } from "../recipes/types";
+import type { Allowance, CreditBalance } from "../recipes/types";
+import { credit_summary, credits_explainer } from "./credits";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { FEEDBACK_KINDS, FEEDBACK_TEXT, type FeedbackKind } from "../feedback/feedback";
 import { DietPicker, InterestPicker } from "../onboarding/Choices";
@@ -523,10 +524,34 @@ function Toggle({
   );
 }
 
+/** The AI credit balance: loading, unavailable, none left, or how many are left and when they renew. */
+export function AiCredits({ state, credits }: { state: "loading" | "ready" | "unavailable"; credits: CreditBalance | null }) {
+  const { type } = useTheme();
+  const summary = state === "ready" && credits ? credit_summary(credits) : null;
+  return (
+    <View style={{ gap: 4 }} accessible accessibilityLiveRegion="polite">
+      <Text style={type.label}>AI CREDITS</Text>
+      {state === "loading" && <Text style={type.muted}>Checking your AI credits…</Text>}
+      {state === "unavailable" && (
+        <Text style={type.muted}>Your AI credit balance is unavailable right now. Check your connection, then tap Refresh.</Text>
+      )}
+      {summary && (
+        <>
+          <Text style={type.body}>{summary.headline}</Text>
+          <Text style={type.muted}>{summary.detail}</Text>
+        </>
+      )}
+      <Text style={type.muted}>{credits_explainer(credits)}</Text>
+    </View>
+  );
+}
+
 function Usage() {
   const { type } = useTheme();
   const { api } = useApp();
   const [value, set_value] = useState<Allowance | null>(null);
+  const [credits, set_credits] = useState<CreditBalance | null>(null);
+  const [credits_state, set_credits_state] = useState<"loading" | "ready" | "unavailable">("loading");
   const [error, set_error] = useState<string | null>(null);
   const [notice, set_notice] = useState<string | null>(null);
   const [attempt, set_attempt] = useState(0);
@@ -540,6 +565,18 @@ function Usage() {
       set_busy(true);
       set_error(null);
       set_value(null);
+      // Credits are read on their own, so one that can't load never hides the other.
+      set_credits_state("loading");
+      api.credits().then(
+        (next) => {
+          if (!live) return;
+          set_credits(next);
+          set_credits_state("ready");
+        },
+        () => {
+          if (live) set_credits_state("unavailable");
+        },
+      );
       api
         .allowance()
         .then(
@@ -589,6 +626,7 @@ function Usage() {
       )}
       {error && <Notice tone="error">{error}</Notice>}
       {notice && <Notice>{notice}</Notice>}
+      <AiCredits state={credits_state} credits={credits} />
       {value && !value.premium && (
         <Button label="See Premium" onPress={() => router.push({ pathname: "/upgrade", params: { reason: "intro" } })} />
       )}
@@ -608,7 +646,12 @@ function Usage() {
           icon="refresh-outline"
           onPress={() => void restore()}
         />
-        <Row label="Refresh" detail="Check your plan and photos again" icon="sync-outline" onPress={() => set_attempt((n) => n + 1)} />
+        <Row
+          label="Refresh"
+          detail="Check your plan, photos and AI credits again"
+          icon="sync-outline"
+          onPress={() => set_attempt((n) => n + 1)}
+        />
       </Group>
       <Text style={type.muted}>
         A photo counts when it returns a meal or drink. Failed requests and photos that aren’t food or drink don’t use a free photo. Opening

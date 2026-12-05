@@ -33,6 +33,7 @@
 
 <h3>Usage records</h3>
 <p>To enforce free limits and keep costs under control, the server keeps a record of each request: which account made it, when, what kind of request it was, and how much it cost. These records don't contain your photos or recipes.</p>
+<p>"Create a recipe" sends the description you type, and whether you want a meal or a cocktail, to OpenAI, which writes the recipe. The server keeps a record of the AI credits each request used, linked to your account, so your balance is correct. The recipe it made is kept with that record for up to seven days, only so that a retry after a dropped connection gets the same recipe without using credits again. Recipes you save, and changes you make to them, stay in your Saved recipes like any other.</p>
 
 <h3>Feedback and ratings</h3>
 <p>If you send a feature request or bug report from Settings, or report a recipe from its page, the server keeps what you wrote (and, for a recipe report, the recipe's name and your reason), linked to your account, for up to one year. If you rate a recipe or note that you made it, the rating and any note are kept for up to two years so I can improve recipes.</p>
@@ -60,7 +61,7 @@
 <p>These services handle information only to provide their part of Relish, under their own privacy policies.</p>
 
 <h2>Deleting your account and data</h2>
-<p>In the app, go to Settings, then Account, then Delete account. After you confirm your password (or your Google or Apple account), Relish deletes your sign-in, your subscription record at RevenueCat, your feedback, ratings and synced saved recipes on the server, and your saved recipes, meal plan, pantry, shopping list and settings on that phone. Usage records are kept only as costs, with your account ID removed, because they are part of monthly totals. Deleting your account doesn't cancel a subscription; cancel it in Google Play or the App Store.</p>
+<p>In the app, go to Settings, then Account, then Delete account. After you confirm your password (or your Google or Apple account), Relish deletes your sign-in, your subscription record at RevenueCat, your feedback, ratings, AI credit records and synced saved recipes on the server, and your saved recipes, meal plan, pantry, shopping list and settings on that phone. Usage records are kept only as costs, with your account ID removed, because they are part of monthly totals. Deleting your account doesn't cancel a subscription; cancel it in Google Play or the App Store.</p>
 <p>If you can't use the app, contact me at <a href="mailto:turelapps@gmail.com">turelapps@gmail.com</a> and I'll delete your account for you.</p>
 
 <h2>How long information is kept</h2>
@@ -69,6 +70,7 @@
 <li>Feedback: up to one year.</li>
 <li>Ratings and notes: up to two years.</li>
 <li>Usage records: kept for cost and limit records; the account ID is removed when you delete your account.</li>
+<li>AI credit records: up to about 13 months, and a created recipe kept with one for up to seven days; deleted when you delete your account.</li>
 </ul>
 
 <h2>Security</h2>

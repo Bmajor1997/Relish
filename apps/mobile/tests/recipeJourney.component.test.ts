@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/naming-convention -- test renderer and Expo mocks keep their library names (findAll, fromModule, canGoBack) */
 import { create_recipe_requests } from "../src/recipes/recipeRequests";
 import { createRequire } from "node:module";
 import { createElement, useEffect, useState, type ComponentType, type ReactNode, type ReactElement } from "react";
@@ -7,7 +8,12 @@ import { AppProvider, type CurrentRecipe } from "../src/AppContext";
 import { create_shopping_list, shopping_label } from "../src/planner/shoppingList";
 import type { Recipe } from "../src/recipes/types";
 
-type Instance = { props: Record<string, unknown>; findByProps: (props: Record<string, unknown>) => Instance };
+type Instance = {
+  type: unknown;
+  props: Record<string, unknown>;
+  findByProps: (props: Record<string, unknown>) => Instance;
+  findAll: (test: (node: Instance) => boolean) => Instance[];
+};
 type Rendered = { root: Instance; toJSON: () => unknown; unmount: () => void };
 const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
   act: (fn: () => void | Promise<void>) => Promise<void>;
@@ -43,6 +49,7 @@ vi.mock("react-native", () => ({
   ScrollView: "ScrollView",
   Image: "Image",
   TextInput: "TextInput",
+  Modal: "Modal",
   ActivityIndicator: "Spinner",
   Alert: { alert: vi.fn() },
   Share: { share: vi.fn() },
@@ -190,45 +197,6 @@ it("jumps from the summary to the recipe's existing allergens section", async ()
   expect(JSON.stringify(tree!.toJSON())).toContain("Contains milk.");
 });
 
-it("adds only ingredients missing from Pantry at the selected servings and never doubles them", async () => {
-  pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
-  await act(async () => {
-    tree = create(createElement(Harness));
-  });
-  await press("More servings");
-  await press("Add missing to shopping list");
-  expect((await shopping.list()).map(shopping_label)).toEqual(["75 g feta"]);
-  expect(JSON.stringify(tree!.toJSON())).toContain("Added 1 ingredient to your shopping list.");
-  await press("More servings");
-  await press("Add missing to shopping list");
-  expect((await shopping.list()).map(shopping_label)).toEqual(["75 g feta"]);
-  expect(JSON.stringify(tree!.toJSON())).toContain(
-    "These ingredients are already on your shopping list. Check the amounts for your servings.",
-  );
-});
-
-it("adds all shopping ingredients when Pantry is empty, and uses the existing Premium gate", async () => {
-  mocks.allowance.mockResolvedValueOnce({ premium: false });
-  await act(async () => {
-    tree = create(createElement(Harness));
-  });
-  await press("Add missing to shopping list");
-  expect(mocks.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "planner" } });
-  expect(await shopping.list()).toEqual([]);
-  await press("Add missing to shopping list");
-  expect((await shopping.list()).map(shopping_label)).toEqual(["1 can chickpeas", "50 g feta"]);
-});
-
-it("leaves the shopping list alone when Pantry covers the recipe", async () => {
-  pantry.list.mockResolvedValue([{ name: "chickpeas" }, { name: "feta" }]);
-  await act(async () => {
-    tree = create(createElement(Harness));
-  });
-  await press("Add missing to shopping list");
-  expect(await shopping.list()).toEqual([]);
-  expect(JSON.stringify(tree!.toJSON())).toContain("All shopping ingredients match your Pantry. Check that you have enough.");
-});
-
 it("scrolls directly and moves screen-reader focus to the allergens heading", async () => {
   const scroll_to = vi.fn();
   const heading = {};
@@ -253,28 +221,185 @@ it("scrolls directly and moves screen-reader focus to the allergens heading", as
   expect(mocks.focus).toHaveBeenCalledWith(heading, "focus");
 });
 
-it("preserves the list if Pantry storage can't be read and lets the shopper retry", async () => {
+// "Choose ingredients" (2026-12-05): the person picks what goes on the list; nothing changes until they confirm.
+const text = () => JSON.stringify(tree!.toJSON());
+async function open_choices() {
+  await act(async () => {
+    await (
+      tree!.root.findByProps({ accessibilityLabel: "Choose ingredients for your shopping list" }).props.onPress as () => Promise<void>
+    )();
+  });
+}
+const row = (label: string) =>
+  tree!.root.findAll((n) => n.props.accessibilityRole === "checkbox" && String(n.props.accessibilityLabel).startsWith(label))[0];
+async function toggle(label: string) {
+  await act(async () => (row(label).props.onPress as () => void)());
+}
+const checked = (label: string) => (row(label).props.accessibilityState as { checked: boolean }).checked;
+
+it("opens with what's missing ticked, at the servings on screen, and adds only after confirming", async () => {
+  pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
+  await act(async () => {
+    tree = create(createElement(Harness));
+  });
+  await press("More servings");
+  await open_choices();
+  expect(checked("1 1/2 can chickpeas")).toBe(false);
+  expect(row("1 1/2 can chickpeas").props.accessibilityLabel).toContain("In your Pantry (chickpeas)");
+  expect(checked("75 g feta")).toBe(true);
+  expect(await shopping.list()).toEqual([]);
+  await press("Add 1 ingredient");
+  expect((await shopping.list()).map(shopping_label)).toEqual(["75 g feta"]);
+  expect(text()).toContain("Added 1 ingredient: feta.");
+  // Audit finding 4: the recipe screen says what the Pantry left out.
+  expect(text()).toContain("Left out because your Pantry has them: chickpeas.");
+  await press_link("Open shopping list");
+  expect(mocks.push).toHaveBeenCalledWith("/shopping");
+});
+
+async function press_link(label: string) {
+  const link = tree!.root.findAll(
+    (n) => n.props.accessibilityRole === "button" && (n.props.children as { props?: { children?: unknown } })?.props?.children === label,
+  )[0];
+  await act(async () => (link.props.onPress as () => void)());
+}
+
+it("never doubles an ingredient already added from this recipe, and asks to check its amount", async () => {
+  await act(async () => {
+    tree = create(createElement(Harness));
+  });
+  await open_choices();
+  await press("Add 2 ingredients");
+  await press("More servings");
+  await open_choices();
+  expect(checked("1 1/2 can chickpeas")).toBe(false);
+  expect(row("75 g feta").props.accessibilityLabel).toContain("Already on your shopping list for this recipe");
+  await toggle("75 g feta");
+  await press("Add 1 ingredient");
+  expect((await shopping.list()).map(shopping_label)).toEqual(["1 can chickpeas", "50 g feta"]);
+  expect(text()).toContain("Already on your shopping list, so not added again: feta. Check the amounts for your servings.");
+});
+
+it("lets the person choose one, several or all, and Cancel leaves the list alone", async () => {
+  pantry.list.mockResolvedValue([{ name: "chickpeas" }, { name: "feta" }]);
+  await act(async () => {
+    tree = create(createElement(Harness));
+  });
+  await open_choices();
+  const confirm = tree!.root.findByProps({ label: "Choose ingredients to add" });
+  expect(confirm.props.disabled).toBe(true);
+  await press_link("Select all");
+  expect(tree!.root.findByProps({ label: "Add 2 ingredients" })).toBeDefined();
+  await press_link("Clear all");
+  await toggle("1 can chickpeas");
+  expect(tree!.root.findByProps({ label: "Add 1 ingredient" })).toBeDefined();
+  await press("Cancel");
+  expect(await shopping.list()).toEqual([]);
+  expect(tree!.root.findAll((n) => n.type === ("Modal" as unknown))).toHaveLength(0);
+});
+
+it("uses the existing Premium gate before opening", async () => {
+  mocks.allowance.mockResolvedValueOnce({ premium: false });
+  await act(async () => {
+    tree = create(createElement(Harness));
+  });
+  await open_choices();
+  expect(mocks.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "planner" } });
+  expect(tree!.root.findAll((n) => n.type === ("Modal" as unknown))).toHaveLength(0);
+});
+
+it("shows Try again when the Pantry can't be read, without touching the list", async () => {
   pantry.list.mockRejectedValueOnce(new Error("Couldn't read Pantry"));
   await act(async () => {
     tree = create(createElement(Harness));
   });
-  await press("Add missing to shopping list");
+  await open_choices();
+  expect(text()).toContain("Couldn't check your Pantry and shopping list. Please try again.");
   expect(await shopping.list()).toEqual([]);
-  expect(JSON.stringify(tree!.toJSON())).toContain("Couldn't read Pantry");
-  await press("Add missing to shopping list");
+  await press("Try again");
+  await press("Add 2 ingredients");
   expect((await shopping.list()).map(shopping_label)).toEqual(["1 can chickpeas", "50 g feta"]);
 });
 
-it("asks users to check quantities when it adds some ingredients and keeps other amounts already on the list", async () => {
-  pantry.list.mockResolvedValueOnce([{ name: "chickpeas" }]).mockResolvedValueOnce([]);
+it("adds once however fast the button is tapped, and keeps the choices to retry after a failed save", async () => {
   await act(async () => {
     tree = create(createElement(Harness));
   });
-  await press("Add missing to shopping list");
-  await press("More servings");
-  await press("Add missing to shopping list");
-  expect((await shopping.list()).map(shopping_label)).toEqual(["50 g feta", "1 1/2 cans chickpeas"]);
-  const text = JSON.stringify(tree!.toJSON());
-  expect(text).toContain("Added 1 ingredient to your shopping list.");
-  expect(text).toContain("Some ingredients were already on your shopping list. Check their amounts for your servings.");
+  await open_choices();
+  const real = shopping.add_missing;
+  const spy = vi.fn(real);
+  shopping.add_missing = spy;
+  await act(async () => {
+    const confirm = tree!.root.findByProps({ label: "Add 2 ingredients" }).props.onPress as () => void;
+    confirm();
+    confirm();
+    confirm();
+  });
+  expect(spy).toHaveBeenCalledTimes(1);
+  expect((await shopping.list()).map(shopping_label)).toEqual(["1 can chickpeas", "50 g feta"]);
+
+  await act(async () => tree?.unmount());
+  await act(async () => {
+    tree = create(createElement(Harness));
+  });
+  shopping.add_missing = vi.fn().mockRejectedValueOnce(new Error("Your shopping list is full."));
+  await open_choices();
+  await toggle("1 can chickpeas");
+  await press("Add 1 ingredient");
+  expect(text()).toContain("Your shopping list is full.");
+  expect(tree!.root.findByProps({ label: "Add 1 ingredient" })).toBeDefined();
+  shopping.add_missing = real;
+  await press("Add 1 ingredient");
+  expect(text()).toContain("Already on your shopping list, so not added again: chickpeas.");
+});
+
+// Personal copies (2026-12-05): any recipe can be copied to edit, free; the person's own recipe says it's theirs,
+// that its labels come from their ingredients, and has no catalog versions or report.
+it("opens a personal copy of the recipe on screen in the editor", async () => {
+  const { editing_session } = await import("../src/recipes/editorSession");
+  await act(async () => {
+    tree = create(createElement(Harness));
+  });
+  await press("Make your own copy");
+  expect(mocks.push).toHaveBeenCalledWith("/edit-recipe");
+  expect(editing_session()).toMatchObject({ mode: "copy", kind: "meal", original: base });
+});
+
+it("shows a personal recipe as the person's own, with Edit recipe and no catalog versions", async () => {
+  const { editing_session } = await import("../src/recipes/editorSession");
+  function Personal() {
+    const [current] = useState<CurrentRecipe>({
+      status: "ready",
+      recipe: { ...base, title: "My Chickpea salad" },
+      kind: "meal",
+      guesses: [],
+      selected: 0,
+      image: { status: "unavailable", url: null },
+      localPhoto: null,
+      savedId: "s1",
+      personal: { origin: "copy", source_title: "Chickpea salad", edited: true },
+    });
+    const [recipe_requests] = useState(create_recipe_requests);
+    const value = {
+      recipe_requests,
+      current,
+      set_current: vi.fn(),
+      api: { allowance: mocks.allowance },
+      saved: { list: async () => [] },
+      shopping,
+      pantry,
+    };
+    return createElement(TestProvider, { value }, createElement(RecipeScreen));
+  }
+  await act(async () => {
+    tree = create(createElement(Personal));
+  });
+  const shown = JSON.stringify(tree!.toJSON());
+  expect(shown).toContain("Your recipe · Meal");
+  expect(shown).toContain("Your own copy of Chickpea salad.");
+  expect(shown).toContain("haven't been checked by Relish");
+  expect(shown).not.toContain("Recipe versions");
+  expect(shown).not.toContain("Add meat or seafood");
+  await press("Edit recipe");
+  expect(editing_session()).toMatchObject({ mode: "edit", saved_id: "s1", personal: { origin: "copy", edited: true } });
 });

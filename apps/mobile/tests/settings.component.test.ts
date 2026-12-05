@@ -19,11 +19,20 @@ const { act, create } = createRequire(import.meta.url)("react-test-renderer") as
 };
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
+const CREDITS = {
+  premium: true,
+  allowance: 20,
+  used: 8,
+  balance: 12,
+  renews_at: "2027-01-01T00:00:00.000Z",
+  costs: { meal: 2, cocktail: 2 },
+};
 const mocks = vi.hoisted(() => ({
   user: { uid: "first", email: "first@example.test" },
   get: vi.fn(),
   set: vi.fn(),
   allowance: vi.fn(),
+  credits: vi.fn(),
   list: vi.fn(),
   reset_password: vi.fn(),
   sign_out: vi.fn(),
@@ -43,7 +52,7 @@ vi.mock("@react-native-async-storage/async-storage", () => ({
   default: { getItem: mocks.get, setItem: mocks.set, removeItem: mocks.remove_item },
 }));
 vi.mock("../src/AppContext", () => {
-  const api = { allowance: mocks.allowance, delete_account: mocks.delete_account };
+  const api = { allowance: mocks.allowance, credits: mocks.credits, delete_account: mocks.delete_account };
   const saved = { list: mocks.list };
   return { useApp: () => ({ user: mocks.user, api, saved, set_current: mocks.set_current }) };
 });
@@ -101,6 +110,7 @@ beforeEach(() => {
   mocks.set.mockResolvedValue(undefined);
   mocks.list.mockResolvedValue([]);
   mocks.allowance.mockResolvedValue({ premium: false, free_photos_left: 2, free_photos_total: 3 });
+  mocks.credits.mockResolvedValue(CREDITS);
   mocks.reset_password.mockResolvedValue(undefined);
   mocks.sign_out.mockResolvedValue(undefined);
   mocks.canGoBack.mockReturnValue(true);
@@ -195,6 +205,36 @@ describe("Settings interactions", () => {
       appearance: "system",
       accent: "coral",
     });
+  });
+  it("shows the AI credit balance, what's used, when it renews, and what uses credits", async () => {
+    const tree = await render(createElement(SettingsDetails, { category: "usage" }));
+    expect(text(tree)).toContain("12 of 20 AI credits left");
+    expect(text(tree)).toContain("8 used this month. Renews January 1. Unused credits don't carry over.");
+    expect(text(tree)).toContain(
+      "AI credits are used only when Relish creates a new meal or cocktail for you with AI (2 AI credits each).",
+    );
+    expect(text(tree)).toContain("Editing a recipe yourself");
+  });
+  it("shows loading, unavailable and zero-credit states, and Refresh reads the balance again", async () => {
+    let finish: (v: unknown) => void = () => {};
+    mocks.credits.mockReturnValueOnce(new Promise((r) => (finish = r)));
+    const loading = await render(createElement(SettingsDetails, { category: "usage" }));
+    expect(text(loading)).toContain("Checking your AI credits…");
+    await act(async () => finish({ ...CREDITS, used: 20, balance: 0 }));
+    expect(text(loading)).toContain("No AI credits left this month");
+    expect(text(loading)).toContain("You've used all 20. Renews January 1.");
+
+    mocks.credits.mockRejectedValueOnce(new Error("offline"));
+    const unavailable = await render(createElement(SettingsDetails, { category: "usage" }));
+    expect(text(unavailable)).toContain("Your AI credit balance is unavailable right now.");
+    expect(text(unavailable)).toContain("Free plan: 2 of 3 free recipe scans left.");
+    await press(unavailable, "Refresh");
+    expect(text(unavailable)).toContain("12 of 20 AI credits left");
+
+    mocks.credits.mockResolvedValueOnce({ ...CREDITS, premium: false, allowance: 0, used: 0, balance: 0 });
+    const free = await render(createElement(SettingsDetails, { category: "usage" }));
+    expect(text(free)).toContain("No AI credits on your plan");
+    expect(text(free)).toContain("Premium includes AI credits every month");
   });
   it("shows allowance errors and retries without showing a false zero", async () => {
     mocks.allowance
