@@ -11,19 +11,32 @@ for meals that qualify. It sits directly under the photo, so you can spot these 
 
 ## What qualifies
 
-The rule is in `apps/mobile/src/recipes/vegetableForward.ts` (`VEGETABLE_FORWARD_CRITERIA`). The app works it
-out on the phone from the recipe as written. It uses no AI and costs nothing. A meal qualifies when **all** of
-these are true:
+Since 2026-12-05 the rule goes by **weight**, not by counting ingredient entries. The catalog build
+(`scripts/build_nutrition.py`) turns every ingredient line of each bundled meal and version into edible grams; the
+app (`apps/mobile/src/recipes/vegetableForward.ts`) applies the thresholds in `plantPackedRule.json` and keeps the
+other checks. It uses no AI and costs nothing. A meal qualifies when **all** of these are true:
 
-- At least half of its main ingredient entries are vegetables, beans or lentils, whole fruit, or whole grains,
-  and at least two of them are.
-  - It counts entries, not weight or portions.
-  - Seasonings, oil, onion, garlic, herbs and white potatoes don't count as plants.
-  - Juices, concentrates, syrups, flours, sauces and garnishes don't count either.
+- At least **50%** of the dish's edible weight is vegetables, beans or lentils, whole fruit, or whole grains,
+  from at least **2** different ones.
+- At least **150 g** of them in each serving.
 - It isn't deep-fried.
 - It has no processed meat (bacon, ham, sausage and similar).
 - It has under 2 tablespoons of sugar, honey or syrup per serving.
 - It has under 2 tablespoons of butter, cream, cheese or mayonnaise per serving.
+
+How the weights are counted (details and assumptions: `docs/NUTRITION-AND-PLANT-PACKED.md`):
+
+- **Dry grains, pasta and legumes** count at their cooked weight (fixed yields, such as 2.4× for red lentils);
+  canned and already cooked ones as written. **Drained** cans count only the solids.
+- **Cooking water, broth, stock and wine** are left out of the dish weight. **Oil, sauces and measured sides
+  "for serving"** count as part of the dish (not as plants). **Garnishes and optional extras** don't count.
+- **Not plants:** white potatoes, juices, flours, nuts, olives, seasonings, garlic and herbs. Onions, shallots
+  and leeks now count as vegetables, because they are weighed rather than counted.
+- **Careful by default:** a range counts the low end of plants and the high end of everything else; a line with
+  "or" counts as a plant only if every option is one; an unmeasured plant counts as nothing; an unmeasured
+  non-plant without a known upper limit (salt to taste has one) means **no label**.
+- **Only measured recipes:** a recipe the build didn't weigh (an edited copy, a recipe from a scan, a line it
+  can't map) gets no label.
 
 It shows **no label** in these cases:
 
@@ -53,13 +66,15 @@ A card is labelled from the recipe it will open, which can differ by person:
 - **Rows:** the "Plant-packed meals" row on Home and its "See all" in Explore use the same per-person list
   (`vegetable_forward_dishes`), so the row and its labels always agree.
 
-How many meals are labelled today (all 346 meals, 356 drinks):
+How many meals are labelled today (486 meal recipes and versions, 800 dishes):
 
-| Who | Labelled meals |
-|---|---|
-| Regular recipes (free accounts, or no diet chosen) | 49 |
-| Premium vegetarian | 59 |
-| Premium vegan | 61 |
+| Who | Before (entry count) | Now (by weight) |
+|---|---|---|
+| Regular recipes (free accounts, or no diet chosen) | 73 | 63 |
+| Premium vegetarian | 88 | 81 |
+| Premium vegan | 90 | 82 |
+
+The recipes that gained or lost the label are listed in `docs/NUTRITION-AND-PLANT-PACKED.md`.
 
 ## Accessibility
 
@@ -75,12 +90,10 @@ How many meals are labelled today (all 346 meals, 356 drinks):
 
 "Healthy choice" would be a broad health claim, and the recipe data can't support it today:
 
-- **No verified nutrition.** The bundled recipes carry no nutrition values.
-  - The only nutrition in the app is the Premium estimate (`NutritionPanel`). The server makes it with AI from
-    the ingredient list on request.
-  - That is an estimate, not a verified value, so it must not drive a label.
-  - It also reports total sugar and total fat, not **added** sugar and **saturated** fat, which is what health
-    guidance limits.
+- **Nutrition is new and incomplete.** Since 2026-12-05 most bundled meals have nutrition worked out from USDA
+  data during the build (`docs/NUTRITION-AND-PLANT-PACKED.md`), but not all of them, and SR Legacy has no
+  **added** sugars, which health guidance limits. The Premium AI estimate is an estimate and must not drive a
+  label.
 - **Sodium can't be worked out.**
   - 64 of 346 meals list salt with no amount ("salt to taste").
   - 182 use salty ingredients (soy sauce, stock, cheese, olives and so on) whose sodium depends on the brand.

@@ -35,18 +35,8 @@ const { VegetableForwardLabel } = await import("../src/recipes/VegetableForwardL
 const { PhotoCard } = await import("../src/ui/PhotoCard");
 
 const ing = (amount: string, unit: string, item: string): Ingredient => ({ amount, unit, item });
-const STEW: RuleRecipe = {
-  servings: 4,
-  ingredients: [
-    ing("1", "cup", "red lentils"),
-    ing("1", "can", "tomatoes"),
-    ing("4", "cups", "spinach"),
-    ing("1", "", "onion"),
-    ing("", "", "salt"),
-  ],
-  steps: ["Simmer until the lentils are soft."],
-  cocktail: null,
-};
+// A bundled meal the catalog build weighed and labels (synthetic recipes have no build numbers, so no label).
+const STEW = (await import("../src/recipes/collection.json")).default["chana-masala"] as unknown as RuleRecipe;
 const text_of = (node: Instance | string): string => (typeof node === "string" ? node : node.children.map((c) => text_of(c)).join(""));
 
 const render = async (node: ReactElement) => {
@@ -62,10 +52,10 @@ it("shows the label with what it means, and says it isn't a nutrition rating to 
   const texts = tree.root.findAll((i) => i.type === "Text").map((t) => text_of(t));
   // The same green badge as the cards, then what it means.
   expect(texts[0]).toBe("Plant-​packed");
-  expect(texts[1]).toBe("Ingredient-based selection. From the ingredient list. Not a nutrition rating or medical advice.");
+  expect(texts[1]).toBe("Measured by weight. From the ingredient amounts. Not a nutrition rating or medical advice.");
   expect(tree.root.findAll((i) => i.props.testID === "card-label")).toHaveLength(1);
   const spoken = tree.root.findAll((i) => i.type === "View" && typeof i.props.accessibilityLabel === "string")[0];
-  expect(spoken.props.accessibilityLabel).toBe("Plant-packed. From the ingredient list. Not a nutrition rating or medical advice.");
+  expect(spoken.props.accessibilityLabel).toBe("Plant-packed. From the ingredient amounts. Not a nutrition rating or medical advice.");
   expect(JSON.stringify(tree.toJSON())).not.toMatch(/\bhealthy\b|calorie/i);
 });
 

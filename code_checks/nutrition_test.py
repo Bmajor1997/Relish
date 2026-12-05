@@ -1,0 +1,161 @@
+"""Checks the catalog build's nutrition and Plant-packed quantities (scripts/nutrition_rules.py).
+
+    python3 -m unittest discover -s code_checks -p 'nutrition_test.py'
+"""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from nutrition_foods import FOODS  # noqa: E402
+from nutrition_rules import fingerprint, ingredient_grams, load_subset, match_food, measure_recipe, plant_packed, rule  # noqa: E402
+
+SUBSET = load_subset()
+RESOLVED = [f.resolve(SUBSET["foods"][f.sr]["weights"] if f.sr else []) for f in FOODS]
+
+
+def line(text):
+    amount, unit, item = text.split("|")
+    return {"amount": amount, "unit": unit, "item": item}
+
+
+def recipe(lines, servings=4):
+    return {"servings": servings, "ingredients": [line(x) for x in lines]}
+
+
+def grams(text):
+    ing = line(text)
+    food, _ = match_food(RESOLVED, ing["item"])
+    return food.key, ingredient_grams(food, ing)[0]
+
+
+STEW = ["2|tbsp|olive oil", "1||onion, chopped", "3|cloves|garlic, minced", "1|cup|dried red lentils, rinsed",
+        "1|can (14.5 oz)|diced tomatoes", "4|cups|water", "4|cups|baby spinach", "1|tsp|ground cumin", "1|tsp|salt"]
+
+
+class Grams(unittest.TestCase):
+    def test_raw_produce_uses_usda_household_weights(self):
+        self.assertEqual(grams("1||onion, diced"), ("onion", (110.0, 110.0)))
+        key, (lo, _) = grams("2||large carrots, diced")
+        self.assertEqual(key, "carrots")
+        self.assertEqual(lo, 2 * 72)
+
+    def test_drained_cans_count_only_the_solids(self):
+        _, drained = grams("1|can (15 oz)|chickpeas, drained and rinsed")
+        _, whole = grams("1|can (14.5 oz)|diced tomatoes")
+        self.assertAlmostEqual(drained[0], 15 * 28.3495 * 0.6, places=1)
+        self.assertAlmostEqual(whole[0], 14.5 * 28.3495, places=1)
+
+    def test_dry_and_cooked_grains_are_different_foods(self):
+        self.assertEqual(grams("1|cup|basmati rice, rinsed")[0], "basmati rice")
+        self.assertEqual(grams("2|cups|cooked rice")[0], "cooked rice")
+        self.assertEqual(grams("1|cup|brown rice")[0], "brown rice")
+        self.assertEqual(grams("2|cups|cooked brown rice")[0], "cooked brown rice")
+
+    def test_ranges_keep_both_ends_and_written_piece_weights_win(self):
+        self.assertEqual(grams("2-3|cups|baby spinach")[1], (2 * 30.0, 3 * 30.0))
+        _, (lo, hi) = grams("4||cod fillets (about 5 oz each)")
+        self.assertAlmostEqual(lo, 4 * 5 * 28.3495, places=1)
+        self.assertEqual(lo, hi)
+
+    def test_the_first_named_food_wins(self):
+        self.assertEqual(grams("2||dried red chilies, soaked in hot water")[0], "dried chiles")
+        self.assertEqual(grams("4||large flour tortillas")[0], "flour tortillas")
+        self.assertEqual(grams("1|cup|chickpea flour")[0], "chickpea flour")
+
+
+class Nutrition(unittest.TestCase):
+    def test_batch_and_per_serving_follow_the_yield(self):
+        two = measure_recipe(recipe(STEW, servings=2), RESOLVED, SUBSET)["nutrition"]
+        four = measure_recipe(recipe(STEW, servings=4), RESOLVED, SUBSET)["nutrition"]
+        self.assertEqual(two["batch"], four["batch"])
+        self.assertAlmostEqual(two["per_serving"]["calories"], 2 * four["per_serving"]["calories"], delta=0.2)
+
+    def test_salt_to_taste_makes_sodium_a_minimum_not_zero(self):
+        n = measure_recipe(recipe(STEW[:-1] + ["||salt, to taste"]), RESOLVED, SUBSET)["nutrition"]
+        self.assertIn("sodium_mg", n["at_least"])
+        self.assertNotIn("protein_g", n["at_least"])
+
+    def test_a_main_ingredient_without_an_amount_means_no_nutrition(self):
+        m = measure_recipe(recipe(STEW + ["||chicken thighs"]), RESOLVED, SUBSET)
+        self.assertIsNone(m["nutrition"])
+        self.assertEqual(m["unknown"], ["chicken thighs"])
+
+    def test_garnishes_and_serving_sides_are_listed_not_counted(self):
+        base = measure_recipe(recipe(STEW), RESOLVED, SUBSET)["nutrition"]
+        more = measure_recipe(recipe(STEW + ["2|cups|cooked rice, for serving", "1||lemon wedges, to garnish"]), RESOLVED, SUBSET)["nutrition"]
+        self.assertEqual(base["per_serving"], more["per_serving"])
+        self.assertEqual(len(more["left_out"]), 2)
+
+    def test_frying_oil_makes_energy_and_fat_minimums(self):
+        n = measure_recipe(recipe(STEW + ["4|cups|neutral oil, for frying"]), RESOLVED, SUBSET)["nutrition"]
+        self.assertEqual(sorted(set(n["at_least"]) & {"calories", "fat_g"}), ["calories", "fat_g"])
+
+    def test_canned_dry_food_isnt_counted_at_dry_weight(self):
+        canned = measure_recipe(recipe(["2|cans|black-eyed peas (15 oz each), drained and rinsed"], 1), RESOLVED, SUBSET)
+        dry = measure_recipe(recipe(["1|cup|dried black-eyed peas"], 1), RESOLVED, SUBSET)
+        self.assertLess(canned["nutrition"]["per_serving"]["calories"], 800)  # not 2 cans at dry weight (about 1,700)
+        self.assertGreater(dry["nutrition"]["per_serving"]["calories"], 500)
+
+    def test_unknown_nutrients_stay_unknown(self):
+        values = [v for e in json.loads((ROOT / "data/nutrition/recipe-nutrition.json").read_text()).values() if e["nutrition"]
+                  for v in e["nutrition"]["per_serving"].values()]
+        self.assertIn(None, values)  # some recipes have a nutrient USDA doesn't report for a main ingredient
+        self.assertTrue(all(v is None or v >= 0 for v in values))
+
+
+class PlantPacked(unittest.TestCase):
+    T = rule()
+
+    def test_dry_lentils_count_at_cooked_weight_and_water_is_left_out(self):
+        p = measure_recipe(recipe(STEW), RESOLVED, SUBSET)["plant"]
+        lentils_cooked = 192 * 2.4
+        self.assertGreater(p["qualifying_g"], lentils_cooked)
+        self.assertTrue(plant_packed(p, self.T))
+
+    def test_raw_and_cooked_weights_compare_fairly(self):
+        dry = measure_recipe(recipe(["1|cup|basmati rice", "1|cup|frozen peas"]), RESOLVED, SUBSET)["plant"]
+        cooked = measure_recipe(recipe(["3|cups|cooked rice", "1|cup|frozen peas"]), RESOLVED, SUBSET)["plant"]
+        self.assertAlmostEqual(dry["share"], cooked["share"], delta=0.05)
+
+    def test_missing_amounts_and_alternatives_stay_careful(self):
+        unknown = measure_recipe(recipe(STEW + ["||chicken thighs"]), RESOLVED, SUBSET)["plant"]
+        self.assertIn("unknown", unknown)
+        either = measure_recipe(recipe(STEW[:4] + ["2|cups|cooked couscous or brown rice"]), RESOLVED, SUBSET)
+        row = [r for r in either["ingredients"] if r.get("alternatives")]
+        self.assertTrue(row)
+        alone = measure_recipe(recipe(STEW[:4] + ["2|cups|cooked brown rice"]), RESOLVED, SUBSET)["plant"]
+        self.assertLess(either["plant"]["qualifying_g"], alone["qualifying_g"])
+
+    def test_potatoes_and_seasonings_arent_plants_for_the_label(self):
+        p = measure_recipe(recipe(["2|lb|potatoes", "4|cloves|garlic", "1|cup|chopped parsley", "1|tbsp|olive oil"]), RESOLVED, SUBSET)["plant"]
+        self.assertEqual(p["qualifying_g"], 0)
+
+    def test_thresholds_need_share_amount_and_variety(self):
+        ok = {"qualifying_g": 800, "dish_g": 1200, "share": 0.67, "per_serving_g": 200, "plants": 3}
+        self.assertTrue(plant_packed(ok, self.T))
+        self.assertFalse(plant_packed({**ok, "share": 0.4}, self.T))
+        self.assertFalse(plant_packed({**ok, "per_serving_g": 100}, self.T))
+        self.assertFalse(plant_packed({**ok, "plants": 1}, self.T))
+        self.assertFalse(plant_packed({"unknown": "no amount"}, self.T))
+
+
+class Fingerprint(unittest.TestCase):
+    def test_any_change_to_amounts_items_or_yield_changes_it(self):
+        a = recipe(STEW)
+        self.assertNotEqual(fingerprint(4, a["ingredients"]), fingerprint(6, a["ingredients"]))
+        edited = [dict(i) for i in a["ingredients"]]
+        edited[0]["amount"] = "3"
+        self.assertNotEqual(fingerprint(4, a["ingredients"]), fingerprint(4, edited))
+
+    def test_matches_the_app(self):
+        # The same text and value as apps/mobile/tests/nutrition.test.ts
+        self.assertEqual(fingerprint(2, [line("1|cup|red lentils"), line("2||tomatoes, ½ diced")]), APP_FINGERPRINT)
+
+
+APP_FINGERPRINT = "69cce8ae02"
+
+if __name__ == "__main__":
+    unittest.main()

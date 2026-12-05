@@ -1,0 +1,119 @@
+# Nutrition and Plant-packed coverage
+
+Made by `scripts/build_nutrition.py`. Don't edit by hand.
+
+Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
+
+- Meals: 394; recipes including vegetarian and vegan versions: 486
+- With nutrition: 398 (82%)
+- With Plant-packed quantities: 409 (84%)
+- Meeting the quantity thresholds: 126
+
+## Lines that need a food mapping or an amount
+
+Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count is how many recipes use it.
+
+- 3 × 'servings' isn't a measure: 2 servings steamed Japanese short-grain rice
+- 3 × no food mapping: 2  fresh ginseng roots (or 2 tbsp dried ginseng)
+- 2 × no food mapping: 1 1/2 lb ribeye, very thinly sliced
+- 2 × no food mapping: 8  metal or soaked bamboo skewers
+- 1 × no amount: fillings: shredded beef, black beans or avocado
+- 1 × no food mapping: 1 jar (16 oz) grape leaves, rinsed
+- 1 × no food mapping: 1 lb ziti
+- 1 × no weight for one pork: 8  British-style pork sausages (bangers)
+- 1 × no amount: cucumber, cilantro and jalapeño slices
+- 1 × no food mapping: 1/2  Asian pear, grated
+- 1 × no food mapping: 12  empanada dough rounds
+- 1 × no amount: salsa and sour cream
+- 1 × no amount: berries, whipped cream and maple syrup
+- 1 × no amount: spicy brown mustard
+- 1 × no amount: rice, sautéed collard greens, farofa and orange slices
+- 1 × no amount: lettuce, mint, cilantro, Thai basil, pickled carrot and chiles
+- 1 × no food mapping: 2  anchovy fillets
+- 1 × no weight for a slices of cheddar: 4 slices American cheese
+- 1 × no amount: lettuce, tomato, onion and pickles
+- 1 × no amount: ketchup, mustard and mayonnaise
+- 1 × no food mapping: 1 1/2 cups graham cracker crumbs (about 11 full sheets)
+- 1 × no food mapping: 1 1/2 cups red enchilada sauce
+- 1 × no weight for a slices of gruyere: 4 slices Swiss cheese
+- 1 × no food mapping: 2 cups red enchilada sauce
+- 1 × no food mapping: wooden skewers, soaked
+- 1 × no amount: tomatoes, cucumber, onion and pickles
+- 1 × no food mapping: salsa verde
+- 1 × no amount: tortilla strips, avocado, cheese and cilantro
+- 1 × no volume weight for flour tortillas: 6 cups thick tortilla chips
+- 1 × no food mapping: 1 tsp red fermented bean curd or a few drops red food coloring (optional)
+- 1 × no food mapping: 20  mandarin pancakes, warmed
+- 1 × no amount: corn tortillas and habanero salsa
+- 1 × no food mapping: 1/2 cup crushed saltine crackers
+- 1 × no weight for one vanilla: 1  vanilla bean, split and seeds scraped (or 2 tsp vanilla extract)
+- 1 × no food mapping: 40  round dumpling wrappers
+- 1 × no food mapping: 2  English muffins, split and toasted
+- 1 × no amount: pita, tomatoes, cucumber and pickles
+- 1 × no food mapping: 1 cup oat cream, for cooking
+- 1 × no food mapping: 8 slices thick brioche or challah
+- 1 × no amount: maple syrup and powdered sugar
+- 1 × no weight for a slices of cheddar: 4 slices cheddar
+- 1 × no weight for a slices of cheddar: 2 slices American cheese
+- 1 × no amount: tortilla chips
+- 1 × no amount: cooked white rice and filé powder
+- 1 × no volume weight for drumsticks: 1 cup mixed vegetables (drumstick, carrot, pumpkin)
+- 1 × no food mapping: 1 cup coconut chutney, to serve
+- 1 × no amount: grilled tomatoes and peppers
+- 1 × no food mapping: 3 cups cold leftover risotto
+- 1 × no food mapping: 1 can (19 oz) ackee, drained
+- 1 × no food mapping: 1  cooked unagi (grilled eel), about 8 oz
+- 1 × no food mapping: 4 oz fish cakes, sliced
+- 1 × no amount: French fries and white rice
+- 1 × no food mapping: 3  chiles de árbol
+- 1 × no amount: chopped onion, cilantro and lime
+- 1 × no amount: pomegranate seeds and parsley
+- 1 × no amount: a pinch each of sugar and salt, for the sauce
+- 1 × no food mapping: 1 cup loosely packed katsuobushi (bonito flakes)
+- 1 × no food mapping: 1  malagueta or other small hot chile, minced (optional)
+- 1 × no food mapping: 1 cup pico de gallo
+- 1 × no food mapping: 1 cup guacamole
+- 1 × no amount: cucumber, tomato and fried shallots
+- 1 × no food mapping: 1 cup dried anchovies (ikan bilis), rinsed and dried
+- 1 × no weight for a slices of tofu: 4  slices of firm tofu, fried until golden
+- 1 × no food mapping: 2 1/2 lb bone-in goat meat, cut into chunks
+- 1 × no amount: sliced red onion, tomatoes and cabbage
+- 1 × no weight for a slices of pork: 4 slices thin pork belly
+- 1 × no amount: okonomiyaki sauce, Japanese mayo, bonito flakes and aonori
+- 1 × no food mapping: 4  veal shanks, 1 1/2 inches thick
+- 1 × no volume weight for beef: 1 cup beef or veal stock
+- 1 × no food mapping: 3  anchovy fillets
+- 1 × no amount: semolina or flour, for the peel
+- 1 × no amount: pomegranate seeds and salt
+- 1 × no weight for a slices of cheddar: 8 slices provolone or American cheese
+- 1 × no weight for a piece (1 inch) of sugar: 1 piece (1 inch) yellow rock sugar, or 1 tbsp sugar
+- 1 × no amount: bean sprouts, Thai basil, cilantro, sliced green onion, lime wedges and sliced chilies
+- 1 × no weight for one pork: 4  boneless pork loin chops, 1/2 inch thick
+- 1 × no amount: steamed rice and lemon wedges
+- 1 × no weight for one pork: 4  boneless pork chops, pounded to 1/4 inch
+- 1 × no amount: shredded cabbage, radishes, onion, lime and tostadas
+- 1 × no food mapping: coleslaw, to serve
+- 1 × 'portions' isn't a measure: 4 portions fresh ramen noodles (about 1 lb)
+- 1 × no food mapping: 2  ribeye steaks, 1 1/2 inches thick
+- 1 × no food mapping: 10  gingersnap cookies, crushed
+- 1 × no volume weight for lamb: 6 cups low-sodium lamb or beef broth
+- 1 × no weight for one cassava: 1  cassava or sweet potato, in chunks
+- 1 × no volume weight for shrimp: 1 tbsp small dried shrimp
+- 1 × no food mapping: 2 tbsp apricot jam or chutney
+- 1 × no food mapping: 4  paratha or roti, cut into thin strips
+- 1 × no food mapping: 2 tbsp tempura bits (tenkasu)
+- 1 × no amount: takoyaki sauce, Japanese mayo, bonito flakes and aonori
+- 1 × no food mapping: 24  dried corn husks, soaked
+- 1 × no volume weight for pork: 3 cups shredded cooked pork
+- 1 × no weight for one shrimp: 12  large shrimp, peeled with tails on, deveined
+- 1 × no food mapping: oak or hickory wood, for smoking
+- 1 × no food mapping: pink butcher paper or heavy-duty foil, for wrapping
+- 1 × no amount: pickled mustard greens, shallots, lime and chili oil
+- 1 × no food mapping: 7 oz savoiardi (Italian ladyfingers), about 24
+- 1 × no food mapping: 3  Thai chiles, smashed
+- 1 × no amount: tamarind sauce, mango chutney and pepper sauce
+- 1 × no amount: white rice and salt
+- 1 × no food mapping: 1 1/2 cups ground egusi (melon seeds)
+- 1 × no food mapping: 4 oz smoked fish, flaked
+- 1 × no food mapping: 2 1/4 tsp unflavored powdered gelatin (1 packet)
+- 1 × no amount: napa cabbage leaves or parchment, for the steamer

@@ -50,6 +50,10 @@ jobs:
         run: python3 scripts/check_recipe_consistency.py
       - name: Test recipe data checks
         run: python3 -m unittest discover -s code_checks -p 'recipe_ci_test.py'
+      - name: Check nutrition and Plant-packed data are up to date
+        run: python3 scripts/build_nutrition.py --check
+      - name: Test nutrition and Plant-packed quantities
+        run: python3 -m unittest discover -s code_checks -p 'nutrition_test.py'
       - name: Test offline AI recipe review
         run: python3 -m unittest discover -s code_checks -p 'offline_ai_recipe_test.py'
       - name: Check food-safety test sensitivity

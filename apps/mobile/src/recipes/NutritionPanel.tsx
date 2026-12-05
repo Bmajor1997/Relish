@@ -1,12 +1,14 @@
-// Nutrition for one serving of the recipe on screen (Premium), estimated by the server from its ingredients. Shown
-// only when asked for, as an estimate, never as medical or allergy advice.
+// Nutrition for one serving of the recipe on screen. A bundled meal shows the catalog build's numbers (USDA data for
+// its ingredients as written; see nutrition.ts) straight away, for everyone. Any other recipe can ask for the Premium
+// AI estimate, which is labelled as one and never used for the Plant-packed label. Never medical or allergy advice.
 import { router } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { ApiError } from "../api/client";
 import { usePremium } from "../paywall/usePremium";
-import type { Nutrition, Recipe } from "./types";
+import { built_facts, nutrient_rows, NUTRITION_SOURCE, type BuiltFacts } from "./nutrition";
+import type { Kind, Nutrition, Recipe } from "./types";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
 const ROWS: { key: keyof Omit<Nutrition, "confidence" | "note">; label: string; unit: string }[] = [
@@ -23,8 +25,76 @@ export function nutrition_rows(n: Nutrition): { label: string; value: string }[]
   return ROWS.map(({ key, label, unit }) => ({ label, value: `${Math.round(n[key])}${unit ? ` ${unit}` : ""}` }));
 }
 
+/** The basis line: per serving, and why it doesn't change when the batch does. */
+export function per_serving_basis(servings: number): string {
+  const n = Math.max(1, servings || 1);
+  return `Per serving. The recipe makes ${n} ${n === 1 ? "serving" : "servings"}; changing the servings scales the ingredients, not these numbers.`;
+}
+
 /** Give it a key that changes with the recipe, so another recipe or version never shows this one's numbers. */
-export function NutritionPanel({ recipe }: { recipe: Recipe }) {
+export function NutritionPanel({ recipe, kind = "meal" }: { recipe: Recipe; kind?: Kind }) {
+  // Only meals have build numbers; a drink keeps the Premium estimate it always had.
+  const facts = kind === "meal" && !recipe.cocktail ? built_facts(recipe) : null;
+  if (facts?.nutrition) return <BuiltNutrition facts={facts} />;
+  return <EstimatedNutrition recipe={recipe} />;
+}
+
+function BuiltNutrition({ facts }: { facts: BuiltFacts }) {
+  const { type } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  const [open, set_open] = useState(false);
+  const n = facts.nutrition!;
+  const rows = nutrient_rows(n.per_serving, n.at_least);
+  return (
+    <View testID="built-nutrition">
+      <Text style={type.heading} accessibilityRole="header">
+        Nutrition
+      </Text>
+      <Text style={type.muted}>{per_serving_basis(facts.servings)}</Text>
+      <View style={styles.grid} accessibilityRole="summary">
+        {rows.map((row) => (
+          <View
+            key={row.key}
+            style={styles.cell}
+            accessible
+            accessibilityLabel={`${row.label}: ${row.value.endsWith("+") ? `at least ${row.value.slice(0, -1)}` : row.value}`}
+          >
+            <Text style={styles.value}>{row.value}</Text>
+            <Text style={type.muted}>{row.label}</Text>
+          </View>
+        ))}
+      </View>
+      {n.at_least.length > 0 && (
+        <Text style={[type.muted, { marginTop: 6 }]}>{"+ means at least: salt to taste or oil soaked up in frying isn't counted."}</Text>
+      )}
+      {n.left_out.length > 0 && <Text style={[type.muted, { marginTop: 6 }]}>{`Not counted: ${n.left_out.join("; ")}.`}</Text>}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={open ? "Hide how it's worked out" : "How it's worked out"}
+        accessibilityState={{ expanded: open }}
+        onPress={() => set_open(!open)}
+        style={{ paddingVertical: 8 }}
+      >
+        <Text style={styles.link}>{open ? "Hide how it's worked out" : "How it's worked out"}</Text>
+      </Pressable>
+      {open && (
+        <View testID="nutrition-notes">
+          <Text style={type.muted}>{NUTRITION_SOURCE}</Text>
+          <Text style={type.muted}>
+            {
+              "Amounts are converted to edible grams with USDA's household weights. Cooking losses aren't counted. Brands and portions change the numbers, so use it as a guide, not medical advice."
+            }
+          </Text>
+          {n.notes.map((note) => (
+            <Text key={note} style={type.muted}>{`• ${note}`}</Text>
+          ))}
+        </View>
+      )}
+    </View>
+  );
+}
+
+function EstimatedNutrition({ recipe }: { recipe: Recipe }) {
   const { type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const { api } = useApp();
@@ -63,7 +133,7 @@ export function NutritionPanel({ recipe }: { recipe: Recipe }) {
       <Text style={type.heading}>Nutrition</Text>
       {nutrition ? (
         <>
-          <Text style={type.muted}>{`Estimated for one serving (of ${recipe.servings || 1}).`}</Text>
+          <Text style={type.muted}>{`AI estimate for one serving (of ${recipe.servings || 1}), not checked against a food database.`}</Text>
           <View style={styles.grid} accessibilityRole="summary">
             {nutrition_rows(nutrition).map((row) => (
               <View key={row.label} style={styles.cell} accessible accessibilityLabel={`${row.label}: ${row.value}`}>
@@ -84,7 +154,9 @@ export function NutritionPanel({ recipe }: { recipe: Recipe }) {
         </>
       ) : (
         <>
-          <Text style={type.muted}>Calories, protein, carbs, fat, fiber, sugar and sodium for one serving, from the ingredients.</Text>
+          <Text style={type.muted}>
+            {"An AI estimate of calories, protein, carbs, fat, fiber, sugar and sodium for one serving, from the ingredients."}
+          </Text>
           <Button
             label={premium === false ? "Estimate nutrition (Premium)" : "Estimate nutrition"}
             variant="secondary"
@@ -103,4 +175,5 @@ const create_styles = (colors: Palette) =>
     grid: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 8 },
     cell: { minWidth: 92, flexGrow: 1, padding: 10, borderRadius: 12, backgroundColor: colors.surface },
     value: { color: colors.text, fontSize: 18, fontWeight: "700" },
+    link: { color: colors.accentInk, fontWeight: "600" },
   });

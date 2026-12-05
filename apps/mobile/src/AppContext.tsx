@@ -12,6 +12,7 @@ import { create_saved_sync, type SavedSync } from "./saved/savedSync";
 import { create_meal_plan, type MealPlanStore } from "./planner/mealPlan";
 import { create_shopping_list, type ShoppingList } from "./planner/shoppingList";
 import { create_pantry, type Pantry } from "./planner/pantryInventory";
+import { create_portion_log, type PortionLogStore } from "./log/portionLog";
 import { create_recipe_requests, type RecipeRequests } from "./recipes/recipeRequests";
 import { subscriptions } from "./paywall/subscriptions";
 
@@ -67,6 +68,8 @@ type AppState = {
   plan: MealPlanStore | null;
   shopping: ShoppingList | null;
   pantry: Pantry | null;
+  /** The optional Portion log, on this phone for the signed-in account. Null when signed out. */
+  log: PortionLogStore | null;
   recipe_requests: RecipeRequests;
   current: CurrentRecipe | null;
   set_current: (value: CurrentRecipe | null) => void;
@@ -123,14 +126,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const plan = useMemo(() => (uid ? create_meal_plan(AsyncStorage, uid) : null), [uid]);
   const shopping = useMemo(() => (uid ? create_shopping_list(AsyncStorage, uid) : null), [uid]);
   const pantry = useMemo(() => (uid ? create_pantry(AsyncStorage, uid) : null), [uid]);
+  const log = useMemo(() => (uid ? create_portion_log(AsyncStorage, uid) : null), [uid]);
   const ratings = useMemo(() => (uid ? create_ratings(AsyncStorage, uid, (input) => api.rate_recipe(input, uid)) : null), [uid, api]);
   // Ratings made while offline are sent the next time the app opens with this account.
   useEffect(() => {
     void ratings?.send_pending();
   }, [ratings]);
   const value = useMemo(
-    () => ({ user, ready, api, saved, ratings, recent, saved_sync, plan, shopping, pantry, current, set_current, recipe_requests }),
-    [user, ready, api, saved, ratings, recent, saved_sync, plan, shopping, pantry, current, set_current, recipe_requests],
+    () => ({ user, ready, api, saved, ratings, recent, saved_sync, plan, shopping, pantry, log, current, set_current, recipe_requests }),
+    [user, ready, api, saved, ratings, recent, saved_sync, plan, shopping, pantry, log, current, set_current, recipe_requests],
   );
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }

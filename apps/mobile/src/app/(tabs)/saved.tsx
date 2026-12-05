@@ -1,5 +1,5 @@
-// The Kitchen tab (it was Saved): everything personal in one place, as four sections across the top. Saved is free;
-// Plan, List and Pantry are Premium, each checked when shown, with the paywall for a free account. Home's shortcuts
+// The Kitchen tab (it was Saved): everything personal in one place, as sections across the top. Saved and the
+// optional Portion log are free; Plan, List and Pantry are Premium, each checked when shown, with the paywall for a free account. Home's shortcuts
 // open a section with the `section` parameter. The route keeps its name, so links to /saved still work.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useLocalSearchParams } from "expo-router";
@@ -13,9 +13,16 @@ import { PantryView } from "../../planner/PantryView";
 import { PlanView } from "../../planner/PlanView";
 import { ShoppingView } from "../../planner/ShoppingView";
 import { SavedView } from "../../saved/SavedView";
+import { LogView } from "../../log/LogView";
 import { useTheme, useThemedStyles, type Palette } from "../../ui/theme";
 
-const LABELS: Record<KitchenSection, string> = { saved: "Saved", plan: "Meal plan", list: "Shopping list", pantry: "Pantry" };
+const LABELS: Record<KitchenSection, string> = {
+  saved: "Saved",
+  plan: "Meal plan",
+  list: "Shopping list",
+  pantry: "Pantry",
+  log: "Portion log",
+};
 const PREMIUM_SECTIONS: readonly KitchenSection[] = ["plan", "list", "pantry"];
 
 export default function KitchenScreen() {
@@ -86,6 +93,7 @@ export default function KitchenScreen() {
             <PantryView />
           </PremiumGate>
         )}
+        {section === "log" && <LogView />}
       </View>
     </View>
   );
