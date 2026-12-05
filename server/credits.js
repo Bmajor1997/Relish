@@ -10,10 +10,11 @@ import { HttpError } from "./errors.js";
 
 /**
  * Placeholder amounts until the product decision is made (see docs/AI-CREDITS.md). Override them with
- * MM_CREDIT_RULES_JSON, for example {"free_monthly":0,"premium_monthly":20,"costs":{"meal":2,"cocktail":2}}.
+ * MM_CREDIT_RULES_JSON, for example {"free_monthly":4,"premium_monthly":20,"costs":{"meal":2,"cocktail":2}}.
  */
 export const DEFAULT_CREDIT_RULES = Object.freeze({
-  free_monthly: 0,
+  // Ben, 2026-12-05: free accounts get some credits, fewer than Premium; renew on the 1st of each month.
+  free_monthly: 4,
   premium_monthly: 20,
   costs: Object.freeze({ meal: 2, cocktail: 2 }),
 });

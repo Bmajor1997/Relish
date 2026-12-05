@@ -98,7 +98,7 @@ test("a retry with the same key returns the same recipe without charging or call
 });
 
 test("not enough credits is refused before any AI request", async (t) => {
-  const s = await start(); t.after(s.close);
+  const s = await start({ env: { MM_CREDIT_RULES_JSON: JSON.stringify({ free_monthly: 0 }) } }); t.after(s.close);
   const free = await s.call("/api/create-recipe", { user: "bob", body: create("key-free1") });
   assert.equal(free.status, 402);
   assert.equal(free.json.code, "NO_CREDITS");
@@ -188,6 +188,8 @@ test("credits renew each month and don't roll over", () => {
 test("credit rules come from settings, and a bad setting stops the server from starting", () => {
   assert.deepEqual(credit_rules({ MM_CREDIT_RULES_JSON: JSON.stringify({ free_monthly: 2, costs: { meal: 3 } }) }),
     { free_monthly: 2, premium_monthly: 20, costs: { meal: 3, cocktail: 2 } });
+  assert.equal(DEFAULT_CREDIT_RULES.free_monthly, 4, "free accounts get some credits, fewer than Premium");
+  assert.ok(DEFAULT_CREDIT_RULES.free_monthly < DEFAULT_CREDIT_RULES.premium_monthly);
   assert.throws(() => credit_rules({ MM_CREDIT_RULES_JSON: "{" }), /must be JSON/);
   assert.throws(() => credit_rules({ MM_CREDIT_RULES_JSON: JSON.stringify({ costs: { meal: 0 } }) }), /at least 1/);
   assert.throws(() => credit_rules({ MM_CREDIT_RULES_JSON: JSON.stringify({ premium_monthly: -1 }) }), /whole numbers/);

@@ -19,16 +19,16 @@ making a personal copy is free.
 
 ## Product decisions still needed
 
-The amounts below are placeholders. Set the real ones with `MM_CREDIT_RULES_JSON` once decided:
+Decisions so far (2026-12-05). Set final amounts with `MM_CREDIT_RULES_JSON`:
 
-| Setting | Placeholder | Question |
+| Setting | Value | Status |
 | --- | --- | --- |
-| `free_monthly` | 0 | Do free accounts get any credits to try it? |
-| `premium_monthly` | 20 | How many credits does Premium include each month? |
-| `costs.meal` / `costs.cocktail` | 2 / 2 | What does each creation cost? |
-| Refill | Calendar month (UTC) | Monthly from the 1st, or from each subscriber's billing date? |
-| Top-ups | None | Can people buy more credits? |
+| `free_monthly` | 4 | Decided: free accounts get some, fewer than Premium. Exact number still open. |
+| `premium_monthly` | 20 | Still open. |
+| `costs.meal` / `costs.cocktail` | 2 / 2 | Decided: keep for now. |
+| Refill | 1st of each month (UTC) | Decided. |
+| Top-ups | Not built yet | Decided: yes, paid ($1.99–$3.99). Pack size and price still open; needs a Google Play in-app product. |
 
 ```
-MM_CREDIT_RULES_JSON={"free_monthly":0,"premium_monthly":20,"costs":{"meal":2,"cocktail":2}}
+MM_CREDIT_RULES_JSON={"free_monthly":4,"premium_monthly":20,"costs":{"meal":2,"cocktail":2}}
 ```
