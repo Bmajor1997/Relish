@@ -43,12 +43,12 @@ S Refrigerate leftovers promptly for up to 3 days; reheat until steaming.
 - 1/4 | tsp | black pepper
 - 1/4 | cup | fresh basil leaves, torn
 - 1 | lb | vegan potato gnocchi
-- 8 | oz | vegan cheese
+- 8 | oz | nut-free vegan cheese
 # Heat the oven to 400°F. Warm the oil in an oven-safe skillet over medium heat, add the garlic and cook for 30 seconds.
 # Add the tomatoes, salt and pepper. Simmer for 10 minutes, then stir in the basil.
 # Meanwhile cook the vegan gnocchi according to the package directions and drain. Gently stir them into the tomato sauce.
 # Scatter the vegan cheese on top and bake for 12 to 15 minutes until the sauce bubbles and the topping is hot. Rest for 5 minutes before serving.
-T Check the vegan gnocchi and cheese labels for allergens; melting varies by brand.
+T Use vegan cheese labeled nut-free. Check the vegan gnocchi and cheese packages for other allergens; melting varies by brand.
 S Refrigerate leftovers promptly for up to 3 days; reheat until steaming.
 
 @ east-india-cocktail | East India Cocktail | 1 | 5 | 0 | - | A cognac cocktail with pineapple, orange liqueur and aromatic bitters.
@@ -71,5 +71,5 @@ T Check bitters and syrup labels when choosing an alcohol-free version.
 - 1 | | orange wheel
 # Fill a tall glass with ice and add the gin and tonic water.
 # Slowly pour the espresso over the ice and garnish with the orange wheel. Stir before drinking if desired.
-G highball | orange wheel | y | Leave out the gin and use 1 oz extra tonic water; pour the cooled espresso over the ice as above.
+G highball | orange wheel | y | Skip the gin; use 4 oz total chilled tonic water.
 T Let the espresso cool briefly before pouring it over the ice. Use decaffeinated espresso if preferred.

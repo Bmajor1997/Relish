@@ -5705,7 +5705,7 @@
     {
      "amount": "8",
      "unit": "",
-     "item": "corn tostada shells"
+     "item": "gluten-free corn tostada shells"
     },
     {
      "amount": "2",
@@ -5762,7 +5762,7 @@
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
    "tips": [
-    "Assemble just before serving to keep the shells crisp. Check packaged tostada labels for allergens and gluten if needed."
+    "Assemble just before serving to keep the shells crisp. Choose shells labeled gluten-free and check the package for other allergens."
    ],
    "make_ahead": "Refrigerate the bean mixture separately for up to 3 days; reheat until steaming. Add fresh toppings when serving.",
    "variations": []
@@ -15746,7 +15746,7 @@
      {
       "amount": "1",
       "unit": "cup",
-      "item": "plain unsweetened dairy-free yogurt"
+      "item": "plain unsweetened nut-free dairy-free yogurt made from soy"
      },
      {
       "amount": "1",
@@ -15790,7 +15790,7 @@
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "tips": [
-     "Use plain unsweetened dairy-free yogurt for a savory result."
+     "Choose plain unsweetened soy yogurt labeled nut-free for a savory result."
     ],
     "make_ahead": "This dish is best assembled just before serving.",
     "variations": []
@@ -16303,7 +16303,7 @@
     {
      "amount": "1",
      "unit": "tsp",
-     "item": "vanilla extract"
+     "item": "alcohol-free vanilla flavoring"
     },
     {
      "amount": "",
@@ -16330,7 +16330,7 @@
     "glass": "small glass",
     "garnish": "cinnamon stick",
     "alcoholic": true,
-    "non_alcoholic_version": "Blend the milks, cinnamon and vanilla without rum; chill and serve."
+    "non_alcoholic_version": "Blend the milks, cinnamon and alcohol-free vanilla flavoring without rum; chill and serve."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [
@@ -16376,7 +16376,7 @@
      {
       "amount": "1",
       "unit": "tsp",
-      "item": "vanilla extract"
+      "item": "alcohol-free vanilla flavoring"
      },
      {
       "amount": "",
@@ -16401,7 +16401,7 @@
      "glass": "small glass",
      "garnish": "cinnamon stick",
      "alcoholic": true,
-     "non_alcoholic_version": "Blend the coconut milk, condensed coconut milk, oat milk, cinnamon and vanilla without rum; chill and serve."
+     "non_alcoholic_version": "Blend the coconut milk, condensed coconut milk, oat milk, cinnamon and alcohol-free vanilla flavoring without rum; chill and serve."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [
@@ -20624,7 +20624,7 @@
     {
      "amount": "1",
      "unit": "lb",
-     "item": "peeled yuca, cut into chunks, fibrous core removed"
+     "item": "commercially prepared sweet yuca, cooked according to package directions"
     },
     {
      "amount": "2",
@@ -20654,15 +20654,15 @@
    ],
    "steps": [
     "Heat the oil in a large pot over medium heat. Cook the onion for 5 minutes until soft, then add the garlic and oregano for 30 seconds.",
-    "Add the broth, chicken, yuca and salt. Bring to a simmer, partially cover and cook for 20 minutes. Wash hands and surfaces after handling raw chicken.",
-    "Add the pumpkin and corn and simmer for another 20 to 25 minutes until the vegetables are tender and the chicken reaches 165°F near the bone. The yuca must be fully cooked and tender; never eat it raw.",
+    "Add the broth, chicken and salt. Bring to a simmer, partially cover and cook for 20 minutes. Wash hands and surfaces after handling raw chicken.",
+    "Add the pumpkin and corn and simmer for another 20 to 25 minutes until the vegetables are tender and the chicken reaches 165°F near the bone. Stir in the separately cooked sweet yuca for the last 5 minutes to heat through.",
     "Taste and adjust the salt. Sprinkle with cilantro and serve hot."
    ],
    "allergens": [],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
    "tips": [
-    "Check the broth label for allergens. Use peeled, prepared yuca and discard its tough center."
+    "Check the broth label for allergens. Use packaged sweet yuca only. Follow the package directions to cook it separately, then drain it before adding it to the soup. Avoid bitter or unidentified cassava."
    ],
    "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming.",
    "variations": []
@@ -20698,7 +20698,7 @@
      {
       "amount": "1",
       "unit": "lb",
-      "item": "peeled yuca, cut into chunks, fibrous core removed"
+      "item": "commercially prepared sweet yuca, cooked according to package directions"
      },
      {
       "amount": "2",
@@ -20733,15 +20733,15 @@
     ],
     "steps": [
      "Heat the oil in a large pot over medium heat. Cook the onion for 5 minutes until soft, then add the garlic and oregano for 30 seconds.",
-     "Add the broth, yuca and salt. Bring to a simmer, partially cover and cook for 20 minutes.",
-     "Add the pumpkin, corn and chickpeas and simmer for another 20 to 25 minutes until the vegetables are tender. The yuca must be fully cooked and tender; never eat it raw.",
+     "Add the broth and salt. Bring to a simmer, partially cover and cook for 20 minutes.",
+     "Add the pumpkin, corn and chickpeas and simmer for another 20 to 25 minutes until the vegetables are tender. Stir in the separately cooked sweet yuca for the last 5 minutes to heat through.",
      "Taste and adjust the salt. Sprinkle with cilantro and serve hot."
     ],
     "allergens": [],
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "tips": [
-     "Check the broth label for allergens. Use peeled, prepared yuca and discard its tough center."
+     "Check the broth label for allergens. Use packaged sweet yuca only. Follow the package directions to cook it separately, then drain it before adding it to the soup. Avoid bitter or unidentified cassava."
     ],
     "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming.",
     "variations": []
@@ -20776,7 +20776,7 @@
      {
       "amount": "1",
       "unit": "lb",
-      "item": "peeled yuca, cut into chunks, fibrous core removed"
+      "item": "commercially prepared sweet yuca, cooked according to package directions"
      },
      {
       "amount": "2",
@@ -20811,15 +20811,15 @@
     ],
     "steps": [
      "Heat the oil in a large pot over medium heat. Cook the onion for 5 minutes until soft, then add the garlic and oregano for 30 seconds.",
-     "Add the broth, yuca and salt. Bring to a simmer, partially cover and cook for 20 minutes.",
-     "Add the pumpkin, corn and chickpeas and simmer for another 20 to 25 minutes until the vegetables are tender. The yuca must be fully cooked and tender; never eat it raw.",
+     "Add the broth and salt. Bring to a simmer, partially cover and cook for 20 minutes.",
+     "Add the pumpkin, corn and chickpeas and simmer for another 20 to 25 minutes until the vegetables are tender. Stir in the separately cooked sweet yuca for the last 5 minutes to heat through.",
      "Taste and adjust the salt. Sprinkle with cilantro and serve hot."
     ],
     "allergens": [],
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "tips": [
-     "Check the broth label for allergens. Use peeled, prepared yuca and discard its tough center."
+     "Check the broth label for allergens. Use packaged sweet yuca only. Follow the package directions to cook it separately, then drain it before adding it to the soup. Avoid bitter or unidentified cassava."
     ],
     "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming.",
     "variations": []
@@ -25677,7 +25677,7 @@
     "glass": "highball",
     "garnish": "orange wheel",
     "alcoholic": true,
-    "non_alcoholic_version": "Leave out the gin and use 1 oz extra tonic water; pour the cooled espresso over the ice as above."
+    "non_alcoholic_version": "Skip the gin; use 4 oz total chilled tonic water."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [
@@ -26341,7 +26341,7 @@
      {
       "amount": "8",
       "unit": "oz",
-      "item": "vegan cheese"
+      "item": "nut-free vegan cheese"
      }
     ],
     "steps": [
@@ -26356,7 +26356,7 @@
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "tips": [
-     "Check the vegan gnocchi and cheese labels for allergens; melting varies by brand."
+     "Use vegan cheese labeled nut-free. Check the vegan gnocchi and cheese packages for other allergens; melting varies by brand."
     ],
     "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming.",
     "variations": []
@@ -27484,7 +27484,7 @@
     "Heat the oil in a skillet over medium heat. Cook the onion for 5 minutes, then add the beef and cook, breaking it up, until it reaches 160°F. Drain excess fat. Stir in the tomatoes, cinnamon and 1/2 tsp salt and simmer for 10 minutes.",
     "In a saucepan melt the butter, whisk in the flour and cook for 1 minute. Gradually whisk in the milk and cook, stirring, until thickened. Remove from heat. Whisk the egg in a small bowl, slowly whisk in a little hot sauce, then stir the mixture back into the saucepan with the remaining salt.",
     "Spread half the pasta in a baking dish, cover with the beef sauce and top with the remaining pasta. Pour the béchamel over and sprinkle with the cheese.",
-    "Bake for 30 to 35 minutes until golden and the center reaches 160°F. Rest for 10 minutes before slicing."
+    "Bake for 30 to 35 minutes until golden and the center reaches 165°F. Rest for 10 minutes before slicing."
    ],
    "allergens": [
     "eggs",
@@ -27494,7 +27494,7 @@
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
    "tips": [
-    "Use a thermometer in the center to confirm the egg-containing sauce has reached 160°F."
+    "Use a thermometer in the center to confirm the finished casserole has reached 165°F."
    ],
    "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming hot.",
    "variations": []
@@ -27573,7 +27573,7 @@
      "Heat the oil in a skillet over medium heat. Cook the onion for 5 minutes, then add the lentils, tomatoes, cinnamon and 1/2 tsp salt. Simmer for 10 minutes.",
      "Melt the butter in a saucepan, whisk in the flour and cook for 1 minute. Gradually whisk in the milk and cook, stirring, until thickened. Remove from heat. Whisk the egg in a small bowl, slowly whisk in a little hot sauce, then stir back into the saucepan with the remaining salt.",
      "Spread half the pasta in a baking dish, cover with lentil sauce and top with the remaining pasta. Pour the béchamel over and sprinkle with cheese.",
-     "Bake for 30 to 35 minutes until golden and the center reaches 160°F. Rest for 10 minutes before slicing."
+     "Bake for 30 to 35 minutes until golden and the center reaches 165°F. Rest for 10 minutes before slicing."
     ],
     "allergens": [
      "eggs",
@@ -27583,7 +27583,7 @@
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "tips": [
-     "Use a thermometer in the center to confirm the egg-containing sauce has reached 160°F."
+     "Use a thermometer in the center to confirm the finished casserole has reached 165°F."
     ],
     "make_ahead": "Refrigerate leftovers promptly for up to 3 days; reheat until steaming hot.",
     "variations": []
@@ -58610,7 +58610,7 @@
     "glass": "highball glass",
     "garnish": "ginger slice and lime wheel",
     "alcoholic": true,
-    "non_alcoholic_version": "Replace the whiskey with 2 oz chilled unsweetened black tea and prepare the same way."
+    "non_alcoholic_version": "Replace the whiskey with 2 oz chilled unsweetened black tea."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [
@@ -59348,7 +59348,7 @@
     "glass": "double rocks glass",
     "garnish": "lime wheel",
     "alcoholic": true,
-    "non_alcoholic_version": "Flash blend lime juice, falernum syrup, orange juice and a dash of alcohol-free aromatic bitters (regular bitters contain alcohol) with crushed ice."
+    "non_alcoholic_version": "Flash-blend 1/2 oz lime juice, 1/2 oz non-alcoholic falernum syrup, 2 oz orange juice and a dash of alcohol-free aromatic bitters with crushed ice. Garnish with a lime wheel. Check the falernum syrup label for tree nuts."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [
@@ -64052,7 +64052,7 @@
    "description": "Japanese-inspired pan-grilled rice triangles brushed with soy sauce and wrapped with nori.",
    "servings": 4,
    "prep_minutes": 20,
-   "cook_minutes": 15,
+   "cook_minutes": 27,
    "ingredients": [
     {
      "amount": "2",
@@ -64091,6 +64091,8 @@
     "Heat the oil in a nonstick skillet over medium heat. Cook the triangles for 4 to 5 minutes per side until lightly crisp. Brush both sides with soy sauce and cook for another minute per side.",
     "Wrap each triangle with a nori strip and sprinkle with sesame seeds. Serve immediately."
    ],
+   "wait_minutes": 10,
+   "wait_for": "resting the rice",
    "allergens": [
     "sesame",
     "soy",

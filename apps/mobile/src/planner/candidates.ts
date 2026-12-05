@@ -1,7 +1,7 @@
 // The recipes the planner, pantry matches and picker choose from: the account's Saved recipes and Relish's library.
 import { router } from "expo-router";
 import type { CurrentRecipe } from "../AppContext";
-import { bundled_photo_uri, bundled_recipe } from "../recipes/bundled";
+import { bundled_photo_uri, bundled_recipe, current_bundled_copy } from "../recipes/bundled";
 import { COLLECTION } from "../recipes/collectionPhotos";
 import { NO_IMAGE, type SavedRecipe } from "../recipes/types";
 import { saved_as_current } from "../saved/savedCover";
@@ -51,19 +51,20 @@ export async function open_candidate(
     // the original's ("Already vegan" on a version with chicken). It still shows the dish's photo.
     const library = dish ? bundled_recipe(dish) : null;
     const standard = dish && library && library.title === candidate.recipe.title ? dish : null;
+    const authored = dish && library && (!candidate.ai || standard) ? current_bundled_copy(dish, library, candidate.recipe.title) : null;
     const guesses = [{ name: standard?.name ?? candidate.recipe.title, confidence: "high" as const, image: NO_IMAGE }];
     set_current({
       status: "ready",
       kind: candidate.kind,
       // The library's recipe as it is now, so a later correction (wording, an allergen) reaches a planned copy too.
-      recipe: standard && library ? library : candidate.recipe,
+      recipe: authored ?? candidate.recipe,
       guesses,
       selected: 0,
       image: NO_IMAGE,
       localPhoto: dish ? await bundled_photo_uri(dish) : null,
       savedId: null,
       picked: true,
-      ...(standard ? { bundledId: standard.id } : {}),
+      ...(dish ? (standard ? { bundledId: dish.id } : { coverDishId: dish.id }) : {}),
       // A copy of a recipe made with AI keeps its reminder to check ingredients and allergens, and Report.
       ...(candidate.ai ? { ai: true } : {}),
       ...planned,

@@ -7,6 +7,7 @@ import { LIBRARY_IMAGE, parse_recipe } from "./parse";
 import type { Kind, Recipe } from "./types";
 
 const MAX = 12;
+const pending_writes = new WeakMap<KeyValueStorage, Map<string, Promise<void>>>();
 /** Before 2026-11-23 the list held only bundled dish ids. It is read once and moved over. */
 const old_storage_name = (uid: string) => `mealsandmixers.recent.v1.${encodeURIComponent(uid)}`;
 export const recent_storage_name = (uid: string) => `mealsandmixers.recent.v2.${encodeURIComponent(uid)}`;
@@ -37,6 +38,11 @@ function parse_entry(raw: unknown): RecentEntry | null {
 }
 
 export function create_recently_viewed(storage: KeyValueStorage, uid: string) {
+  const name = recent_storage_name(uid);
+  const legacy_name = old_storage_name(uid);
+  const writes = pending_writes.get(storage) ?? new Map<string, Promise<void>>();
+  pending_writes.set(storage, writes);
+
   async function read_list(name: string): Promise<RecentEntry[] | null> {
     const stored = await storage.getItem(name);
     if (stored === null) return null;
@@ -47,25 +53,32 @@ export function create_recently_viewed(storage: KeyValueStorage, uid: string) {
       return [];
     }
   }
-  async function list(): Promise<RecentEntry[]> {
-    try {
-      const entries = (await read_list(recent_storage_name(uid))) ?? (await read_list(old_storage_name(uid))) ?? [];
-      const seen = new Set<string>();
-      return entries
-        .filter((e) => !seen.has(key_of(e)) && seen.add(key_of(e)))
-        .map((e): RecentEntry => (e.type === "bundled" ? { type: "bundled", id: current_dish_id(e.id) } : e))
-        .slice(0, MAX);
-    } catch {
-      return [];
-    }
+  async function read(): Promise<RecentEntry[]> {
+    const entries = (await read_list(name)) ?? (await read_list(legacy_name)) ?? [];
+    const seen = new Set<string>();
+    return entries
+      .filter((e) => !seen.has(key_of(e)) && seen.add(key_of(e)))
+      .map((e): RecentEntry => (e.type === "bundled" ? { type: "bundled", id: current_dish_id(e.id) } : e))
+      .slice(0, MAX);
   }
-  async function add(added: RecentEntry): Promise<void> {
-    // Kept under the dish's current id, so the list never holds a retired one going forward.
-    const entry: RecentEntry = added.type === "bundled" ? { type: "bundled", id: current_dish_id(added.id) } : added;
-    const key = key_of(entry);
-    const next = [entry, ...(await list()).filter((e) => key_of(e) !== key)].slice(0, MAX);
-    await storage.setItem(recent_storage_name(uid), JSON.stringify(next));
-    await storage.removeItem(old_storage_name(uid));
+  async function list(): Promise<RecentEntry[]> {
+    await writes.get(name);
+    return read().catch(() => []);
+  }
+  function add(added: RecentEntry): Promise<void> {
+    const write = (writes.get(name) ?? Promise.resolve()).then(async () => {
+      const entry: RecentEntry = added.type === "bundled" ? { type: "bundled", id: current_dish_id(added.id) } : added;
+      const key = key_of(entry);
+      const next = [entry, ...(await read()).filter((e) => key_of(e) !== key)].slice(0, MAX);
+      await storage.setItem(name, JSON.stringify(next));
+      await storage.removeItem(legacy_name);
+    });
+    const settled = write.catch(() => {});
+    writes.set(name, settled);
+    void settled.then(() => {
+      if (writes.get(name) === settled) writes.delete(name);
+    });
+    return write;
   }
   return { list, add };
 }

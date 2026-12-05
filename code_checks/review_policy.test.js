@@ -79,7 +79,7 @@ async function workflow_harness() {
   };
   const context = { repo: { owner: "a", repo: "b" }, payload: { pull_request: { number: 7 } }, serverUrl: "https://github.com", runId: 9 };
   const core = { error: () => {}, summary: { addHeading() { return this; }, addRaw() { return this; }, async write() {} } };
-  return { workflow, head, statuses, messages, lookups, evidence, github, execute: () => run(github, context, core) };
+  return { workflow, head, statuses, messages, lookups, evidence, github, context, execute: () => run(github, context, core) };
 }
 
 test("workflow publishes a commit status only from trusted refs and fails closed on API errors", async () => {
@@ -134,7 +134,8 @@ test("passing or unrelated checks do not prevent a verified commit status", asyn
 
 
 test("scheduled refresh reuses an unchanged recent status without hiding a new blocker", async () => {
-  const { statuses, evidence, execute } = await workflow_harness();
+  const { statuses, evidence, context, execute } = await workflow_harness();
+  context.eventName = "schedule";
   const previous = {
     context: "Review readiness", state: "success", description: "Final commit reviewed; conversations resolved",
     updated_at: new Date().toISOString(), creator: { login: "github-actions[bot]" },
@@ -163,4 +164,25 @@ test("a superseded legacy failure does not block the latest successful check", a
   ];
   await execute();
   assert.deepEqual(statuses.map((status) => status.state), ["pending", "success"]);
+});
+
+
+test("an event-driven recheck clears a previous success before reading fresh evidence", async () => {
+  const { evidence, github, statuses, context, execute } = await workflow_harness();
+  context.eventName = "issue_comment";
+  evidence.commit_statuses = [{
+    context: "Review readiness", state: "success", description: "Final commit reviewed; conversations resolved",
+    updated_at: new Date().toISOString(), creator: { login: "github-actions[bot]" },
+  }];
+  github.graphql = async () => {
+    assert.deepEqual(statuses.map(({ state }) => state), ["pending"]);
+    throw new Error("Review evidence is unavailable");
+  };
+  const publish = github.rest.repos.createCommitStatus;
+  github.rest.repos.createCommitStatus = async (status) => {
+    if (status.state === "failure") throw new Error("Status API is unavailable");
+    return publish(status);
+  };
+  await assert.rejects(execute(), /Review evidence is unavailable/);
+  assert.deepEqual(statuses.map(({ state }) => state), ["pending"]);
 });

@@ -8,6 +8,7 @@ import { normalize_dish_name } from "./dishName";
 import { parse_recipe } from "./parse";
 import type { Diet, Kind, Recipe } from "./types";
 import { dish_by_id } from "./dishById";
+import { curated_non_alcoholic } from "./curatedVersions";
 
 const index = new Map<string, CollectionDish>();
 for (const dish of COLLECTION) {
@@ -64,4 +65,20 @@ export function bundled_version(id: string, diet: Diet | null): { recipe: Recipe
   } catch {
     return null;
   }
+}
+
+/** Refresh a saved or planned authored recipe when its title still identifies the same recipe. */
+export function current_bundled_copy(dish: CollectionDish, regular: Recipe, title: string): Recipe | null {
+  if (regular.title === title) return regular;
+  const versions = BUNDLED_DIETS.flatMap((diet) => {
+    const version = bundled_version(dish.id, diet);
+    return version && !version.already ? [version.recipe] : [];
+  });
+  const authored = versions.find((recipe) => recipe.title === title);
+  if (authored) return authored;
+  for (const recipe of [regular, ...versions]) {
+    const written = curated_non_alcoholic(recipe);
+    if (written?.title === title) return written;
+  }
+  return null;
 }

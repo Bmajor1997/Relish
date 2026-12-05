@@ -2,18 +2,20 @@
 // "retired_ids" in data/curated-photos/manifest.json. A saved recipe, meal plan or Recently viewed entry that kept the
 // retired id still finds a dish and its photo, and the retired name still finds the recipe in search.
 import { describe, expect, it, vi } from "vitest";
-import { find_bundled_dish } from "../src/recipes/bundled";
+import { bundled_recipe, bundled_version, find_bundled_dish } from "../src/recipes/bundled";
 import { COLLECTION, RETIRED_IDS } from "../src/recipes/collectionPhotos";
 import { current_dish_id, dish_by_id } from "../src/recipes/dishById";
 import { DEFAULT_EXPLORE_FILTERS, explore_entries, explore_results } from "../src/recipes/exploreCatalog";
+import { open_candidate } from "../src/planner/candidates";
 import { viewed_items } from "../src/recipes/recentItems";
 import { create_recently_viewed, recent_storage_name } from "../src/recipes/recentlyViewed";
 import { related_dishes } from "../src/recipes/related";
 import { find_collection_dish } from "../src/recipes/shelves";
-import { saved_bundled_dish } from "../src/saved/savedCover";
+import { saved_as_current, saved_bundled_dish } from "../src/saved/savedCover";
 import type { Recipe, SavedRecipe } from "../src/recipes/types";
 // eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset interface
-vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
+vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({ localUri: "file:///cover.jpg", downloadAsync: async () => {} }) } }));
+vi.mock("expo-router", () => ({ router: { push: vi.fn() } }));
 
 const MERGED = [
   { retired: "mujadara-lentils-rice", kept: "mujaddara-rice-lentils", old_name: "Mujadara (Lentils and Rice with Onions)" },
@@ -108,4 +110,51 @@ describe("Recently viewed with a retired id (Codex, PR #152)", () => {
     await recent.add(kept);
     expect((await recent.list()).map((e) => (e.type === "bundled" ? e.id : ""))).toEqual(["mujaddara-rice-lentils", "margarita"]);
   });
+});
+
+it("reopens retired snapshots with the canonical cover and Related ID while preserving the old recipe", async () => {
+  for (const { retired, kept, old_name } of MERGED) {
+    const recipe = { ...bundled_recipe(dish_by_id(kept)!)!, title: old_name };
+    const candidate = { kind: "meal" as const, recipe, bundled_id: retired };
+    const saved = await saved_as_current({ ...candidate, id: "s", saved_at: "", photo_uri: null });
+    const set_current = vi.fn();
+    await open_candidate(candidate, [], set_current);
+    for (const opened of [saved, set_current.mock.lastCall![0]]) {
+      expect(opened.recipe.title).toBe(old_name);
+      expect(opened.bundledId).toBeUndefined();
+      expect(opened.localPhoto).toBe("file:///cover.jpg");
+      expect(related_dishes(opened.coverDishId).length).toBeGreaterThan(0);
+      expect(opened.coverDishId).toBe(kept);
+    }
+  }
+});
+
+it("reopens a previously saved or planned vegan version with the corrected ingredients", async () => {
+  const id = "cilbir-turkish-eggs";
+  const corrected = bundled_version(id, "vegan")!.recipe;
+  const stale = { ...corrected, ingredients: [{ amount: "1", unit: "cup", item: "dairy-free yogurt" }] };
+  const candidate = { kind: "meal" as const, recipe: stale, bundled_id: id };
+  const saved = await saved_as_current({ ...candidate, id: "s", saved_at: "", photo_uri: null });
+  const set_current = vi.fn();
+  await open_candidate(candidate, [], set_current);
+  expect(saved.recipe).toEqual(corrected);
+  expect(set_current.mock.lastCall![0].recipe).toEqual(corrected);
+});
+
+it("keeps the old history after a read failure and serializes writes from different store instances", async () => {
+  const initial = { type: "bundled" as const, id: "margarita" };
+  const later = { type: "bundled" as const, id: "moscow-mule" };
+  const latest = { type: "bundled" as const, id: "daiquiri" };
+  const data = new Map([[recent_storage_name("u"), JSON.stringify([initial])]]);
+  const storage = {
+    getItem: vi.fn(async (key: string) => data.get(key) ?? null),
+    setItem: async (key: string, value: string) => void data.set(key, value),
+    removeItem: async (key: string) => void data.delete(key),
+  };
+  const recent = create_recently_viewed(storage, "u");
+  storage.getItem.mockRejectedValueOnce(new Error("temporary read failure"));
+  await expect(recent.add(later)).rejects.toThrow("temporary read failure");
+  expect(await recent.list()).toEqual([initial]);
+  await Promise.all([recent.add(later), create_recently_viewed(storage, "u").add(latest)]);
+  expect(await recent.list()).toEqual([latest, later, initial]);
 });

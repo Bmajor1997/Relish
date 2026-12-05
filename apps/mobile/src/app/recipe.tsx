@@ -389,7 +389,8 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const { recipe, kind, guesses, selected } = current;
-  const related = related_dishes(current.bundledId);
+  const bundled_cover_id = current.bundledId ?? current.coverDishId;
+  const related = related_dishes(bundled_cover_id);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const body_at = useRef(0);
   const related_at = useRef(0);
@@ -410,7 +411,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     tips.mark_seen("share");
     const rating = await ratings?.get(kind, dishName).catch(() => null);
     const message = recipe_as_text(recipe, { servings, diet, note: rating?.note, store_url: STORE_URL });
-    const photo = current.bundledId ? null : current.localPhoto;
+    const photo = bundled_cover_id ? null : current.localPhoto;
     const share_text = () => void Share.share({ message }).catch(() => undefined);
     if (!photo) return share_text();
     if (Platform.OS === "ios") return void Share.share({ message, url: photo }).catch(() => undefined);
@@ -482,6 +483,10 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
 
   const cover = useDishImage(api, kind, dishName, current.image, { lookUp: !current.localPhoto && current.image.status === "unavailable" });
   const coverUri = current.localPhoto ?? cover.uri;
+  const cover_dish = dish_by_id(bundled_cover_id);
+  const regular_cover_title = cover_dish?.name ?? (standard?.recipe ?? original)?.title;
+  const regular_cover = diet !== null || addition !== null || Boolean(current.coverDishId);
+  const cover_label = regular_cover ? `Photo of ${regular_cover_title ?? "the regular recipe"}` : `Photo of ${recipe.title}`;
   // A saved recipe whose kept photo went missing gets its library photo back in Saved once it's found here.
   useEffect(() => {
     if (current.savedId && cover.path && !current.localPhoto) void saved.restore_cover(current.savedId, cover.path).catch(() => {});
@@ -578,6 +583,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           localPhoto: photo,
           savedId: null,
           bundledId: other.id,
+          coverDishId: undefined,
           ai: false,
         });
         return;
@@ -601,7 +607,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           localPhoto: null,
           savedId: null,
           ai: true,
-          ...(index !== selected ? { bundledId: undefined } : {}),
+          ...(index !== selected ? { bundledId: undefined, coverDishId: undefined } : {}),
         });
       } catch (error) {
         if (!active()) return;
@@ -690,7 +696,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           limit,
           ai: current.ai,
           // The bundled photo, or the library photo's path, so the cover can always be found again.
-          bundled_id: current.bundledId,
+          bundled_id: bundled_cover_id,
           image_url: current.image.status === "ready" ? current.image.url : cover.path,
         });
         sync_saved();
@@ -738,7 +744,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     recipe,
     servings,
     saved_id: current.savedId,
-    bundled_id: current.bundledId,
+    bundled_id: bundled_cover_id,
     ai: current.ai,
   });
   const compact_save = width < 400 && plan_actions.buttons !== null;
@@ -829,7 +835,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         {/* Cover photo from the shared library; the app's art shows while it's being created. */}
         <View style={[styles.cover, { width, height: coverHeight }]}>
           {coverUri ? (
-            <FocusedCover uri={coverUri} width={width} height={coverHeight} label={`Photo of ${recipe.title}`} />
+            <FocusedCover uri={coverUri} width={width} height={coverHeight} label={cover_label} />
           ) : (
             <View style={[StyleSheet.absoluteFill, styles.placeholder]}>
               <Image source={heroArt} style={styles.placeholderArt} resizeMode="contain" accessible={false} />
@@ -848,7 +854,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             </View>
           )}
           {/* Diet versions have no photo of their own, so the cover may show meat or fish the version leaves out. */}
-          {coverUri && diet !== null && (
+          {coverUri && regular_cover && (
             <View style={[styles.aiLabel, styles.versionLabel]}>
               <Text style={styles.aiLabelText}>Photo shows the regular recipe</Text>
             </View>

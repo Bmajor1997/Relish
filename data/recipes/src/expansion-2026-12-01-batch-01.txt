@@ -34,7 +34,7 @@ S Refrigerate leftovers promptly in a covered container for up to 3 days; reheat
 # Add the whiskey, tamarind concentrate, lime juice and ice. Shake until chilled.
 # Fine-strain into an ice-filled highball glass and top with soda water. Stir gently.
 # Garnish with the ginger slice and lime wheel.
-G highball glass | ginger slice and lime wheel | y | Replace the whiskey with 2 oz chilled unsweetened black tea and prepare the same way.
+G highball glass | ginger slice and lime wheel | y | Replace the whiskey with 2 oz chilled unsweetened black tea.
 T Tamarind concentrates vary in strength and sweetness; taste and adjust the syrup or lime to balance the drink.
 @@ vegetarian = same
 @@ vegan = same

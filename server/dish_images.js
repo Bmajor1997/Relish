@@ -149,37 +149,43 @@ export function curated_catalog(curated_dir = CURATED_DIR) {
 }
 
 function read_catalog(curated_dir) {
-  try {
-    const manifest = JSON.parse(readFileSync(join(curated_dir, "manifest.json"), "utf8"));
-    return shown(manifest).flatMap((photo) => {
-      const names = Array.isArray(photo.names) ? photo.names.filter((name) => typeof name === "string" && image_key(photo.kind, name)) : [];
-      if (!names.length || !/^[a-z0-9-]+\.jpg$/.test(photo.file)) return [];
-      return [{ name: names[0], kind: photo.kind, aliases: names.slice(1), image: `/images/${image_key(photo.kind, names[0])}.jpg` }];
-    });
-  } catch {
-    return [];
-  }
+  return curated_entries(curated_dir).map(({ kind, names, file }) => ({
+    name: names[0], kind, aliases: names.slice(1), image: `/images/${file}`,
+  }));
 }
 
-/** Copies the hand-picked photos (data/curated-photos) into the library, under every name each one covers. */
-export function install_curated(dir, curated_dir = CURATED_DIR) {
+function curated_entries(curated_dir) {
   let manifest;
   try {
     manifest = JSON.parse(readFileSync(join(curated_dir, "manifest.json"), "utf8"));
   } catch {
-    return 0;
+    return [];
   }
+  return shown(manifest).flatMap((photo) => {
+    const names = Array.isArray(photo.names) ? photo.names.filter((name) => image_key(photo.kind, name)) : [];
+    if (!names.length || !/^[a-z0-9-]+\.jpg$/.test(photo.file)) return [];
+    const source = join(curated_dir, photo.file);
+    const file = createHash("sha256").update("curated|").update(readFileSync(source)).digest("hex").slice(0, 32) + ".jpg";
+    return [{ kind: photo.kind, names, file, source }];
+  });
+}
+
+function publish_curated(dir, entries) {
   let installed = 0;
-  for (const photo of shown(manifest)) {
-    if (!/^[a-z0-9-]+\.jpg$/.test(photo.file)) continue;
-    for (const name of photo.names || []) {
-      const key = image_key(photo.kind, name);
-      if (!key || existsSync(join(dir, `${key}.jpg`))) continue;
-      copyFileSync(join(curated_dir, photo.file), join(dir, `${key}.jpg`));
-      installed += 1;
-    }
+  for (const { file, source } of entries) {
+    const target = join(dir, file);
+    if (existsSync(target)) continue;
+    const temporary = join(dir, `curated-${randomUUID()}.tmp`);
+    copyFileSync(source, temporary);
+    renameSync(temporary, target);
+    installed += 1;
   }
   return installed;
+}
+
+/** Install a versioned file for each hand-picked cover, shared by every name it covers. */
+export function install_curated(dir, curated_dir = CURATED_DIR) {
+  return publish_curated(dir, curated_entries(curated_dir));
 }
 
 export function create_image_library({ env = {}, store, fetch_impl = fetch, dir = env.MM_IMAGE_DIR, curated_dir = CURATED_DIR, log = console }) {
@@ -187,12 +193,17 @@ export function create_image_library({ env = {}, store, fetch_impl = fetch, dir 
   const model = env.MM_IMAGE_MODEL || "gpt-image-2";
   const cost = Number(env.MM_IMAGE_PRICE_USD || 0.06);
   if (!Number.isFinite(cost) || cost <= 0) throw new Error("MM_IMAGE_PRICE_USD must be a positive number.");
+  const curated = new Map();
   if (enabled) {
     mkdirSync(dir, { recursive: true, mode: 0o755 });
-    install_curated(dir, curated_dir);
+    const entries = curated_entries(curated_dir);
+    publish_curated(dir, entries);
+    for (const { kind, names, file } of entries) for (const name of names) {
+      const key = image_key(kind, name);
+      if (!curated.has(key)) curated.set(key, file);
+    }
   }
   const in_flight = new Map();
-  const curated = curated_keys(curated_dir);
 
   // Photos are cached as immutable, so a photo made again after one is retired is published under a new file name
   // (still a plain library address every installed app accepts), and nobody keeps seeing the retired one.
@@ -203,13 +214,20 @@ export function create_image_library({ env = {}, store, fetch_impl = fetch, dir 
       if (/^[a-f0-9]{32}-/.test(f)) retired_count.set(key, (retired_count.get(key) ?? 0) + 1);
     }
   const name_of = (key, n) => `${n ? createHash("sha256").update(`${key}#${n}`).digest("hex").slice(0, 32) : key}.jpg`;
-  const file_of = (key) => name_of(key, retired_count.get(key) ?? 0);
+  const generated_file = (key) => name_of(key, retired_count.get(key) ?? 0);
+  const file_of = (key) => curated.get(key) ?? generated_file(key);
   // A retired photo's address, saved in someone's recipe, leads to the photo that replaced it.
   const replaced_by = new Map();
   const note_replaced = (key) => {
     for (let n = 0; n < (retired_count.get(key) ?? 0); n += 1) replaced_by.set(name_of(key, n), key);
   };
   for (const key of retired_count.keys()) note_replaced(key);
+  const superseded = new Set();
+  for (const key of curated.keys()) {
+    const generated = generated_file(key);
+    replaced_by.set(generated, key);
+    superseded.add(generated);
+  }
   const url_for = (key) => `/images/${file_of(key)}`;
 
   async function generate({ key, kind, name, user_id, details }) {
@@ -320,12 +338,12 @@ export function create_image_library({ env = {}, store, fetch_impl = fetch, dir 
     moved(file) {
       if (!enabled || !FILE_NAME.test(file)) return null;
       const key = replaced_by.get(file);
-      if (!key || existsSync(join(dir, file))) return null;
+      if (!key || (!superseded.has(file) && existsSync(join(dir, file)))) return null;
       return existsSync(join(dir, file_of(key))) ? url_for(key) : null;
     },
     /** Reads a published photo for the public /images/ route. Only exact library file names are accepted. */
     read(file) {
-      if (!enabled || !FILE_NAME.test(file)) return null;
+      if (!enabled || !FILE_NAME.test(file) || superseded.has(file)) return null;
       try {
         return readFileSync(join(dir, file));
       } catch {

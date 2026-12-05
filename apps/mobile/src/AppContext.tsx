@@ -42,6 +42,8 @@ export type CurrentRecipe =
       picked?: boolean;
       /** The bundled collection dish this recipe came from, so diet versions can be shown without the server. */
       bundledId?: string;
+      /** The library cover and Related link for a snapshot that opens with its own recipe identity. */
+      coverDishId?: string;
       /** The diet version it opened in on its own (from the person's diet in the tour or Settings), if any. */
       diet?: Diet;
       /** Made with AI for a photo Recipeak didn't have, so the screen says so and asks the cook to check it. */
