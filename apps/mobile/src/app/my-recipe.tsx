@@ -1,0 +1,351 @@
+// "Your recipe": the person adds one of their own recipes to Saved, or changes one they added. Typing it in is free;
+// reading it from a photo of a recipe card or cookbook page uses AI and is part of Premium (checked again by the
+// server). Their recipes show under "My Recipes" in Saved and work like any saved recipe (meal plan, shopping list,
+// Portion log), with allergens and diet labels from the ingredients. Opened with `id` to change one, and with
+// `scan=1` to start with the card camera.
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { router, Stack, useLocalSearchParams } from "expo-router";
+import { type ComponentRef, useEffect, useRef, useState } from "react";
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useApp } from "../AppContext";
+import { ApiError } from "../api/client";
+import { CameraSheet, type Photo } from "../camera/CameraSheet";
+import { usePremium } from "../paywall/usePremium";
+import { prepare_photo } from "../photos/prepare";
+import { EMPTY_FORM, form_from_recipe, form_problem, recipe_from_form, type OwnRecipeForm } from "../saved/ownRecipe";
+import { saved_as_current } from "../saved/savedCover";
+import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+
+type CameraFor = "card" | "photo" | null;
+
+export default function MyRecipeScreen() {
+  const { colors, type } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  const insets = useSafeAreaInsets();
+  const { api, saved, saved_sync, set_current } = useApp();
+  const { premium, require_premium } = usePremium();
+  const params = useLocalSearchParams<{ id?: string; scan?: string }>();
+  const editing_id = typeof params.id === "string" && params.id ? params.id : null;
+  const [form, set_form] = useState<OwnRecipeForm>(EMPTY_FORM);
+  const [loaded, set_loaded] = useState(editing_id === null);
+  // The photo on screen: a new one to keep, the one it was saved with, or none. `changed` says whether to save it.
+  const [photo, set_photo] = useState<{ uri: string | null; changed: boolean }>({ uri: null, changed: false });
+  const [camera, set_camera] = useState<CameraFor>(null);
+  const [reading, set_reading] = useState(false);
+  const [card_problem, set_card_problem] = useState<string | null>(null);
+  const [note, set_note] = useState<string | null>(null);
+  const [problem, set_problem] = useState<string | null>(null);
+  const [saving, set_saving] = useState(false);
+  const [confirm_delete, set_confirm_delete] = useState(false);
+  const request = useRef(0);
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+
+  useEffect(() => {
+    if (!editing_id) return;
+    let live = true;
+    void saved
+      .find(editing_id)
+      .then((item) => {
+        if (!live) return;
+        if (item?.mine) {
+          set_form(form_from_recipe(item.kind, item.recipe));
+          set_photo({ uri: item.photo_uri, changed: false });
+        } else set_problem("That recipe is no longer in Saved.");
+        set_loaded(true);
+      })
+      .catch(() => live && (set_problem("Couldn't open that recipe. Please try again."), set_loaded(true)));
+    return () => {
+      live = false;
+    };
+  }, [saved, editing_id]);
+  useEffect(
+    () => () => {
+      request.current += 1;
+    },
+    [],
+  );
+
+  const asked_scan = useRef(false);
+  useEffect(() => {
+    if (params.scan === "1" && !editing_id && !asked_scan.current) {
+      asked_scan.current = true;
+      void start_card();
+    }
+    // Only on opening.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const update = (change: Partial<OwnRecipeForm>) => {
+    set_problem(null);
+    set_form((f) => ({ ...f, ...change }));
+  };
+
+  async function start_card() {
+    set_card_problem(null);
+    try {
+      if (await require_premium("recipe_card")) set_camera("card");
+    } catch {
+      set_card_problem("Couldn't check your plan. Please try again.");
+    }
+  }
+
+  async function read_card(shot: Photo) {
+    const mine = ++request.current;
+    set_reading(true);
+    set_card_problem(null);
+    try {
+      const { dataUrl } = await prepare_photo(shot.uri, shot.width, shot.height);
+      const reply = await api.recipe_card(dataUrl);
+      if (mine !== request.current) return;
+      if (reply.kind === "not_recipe") {
+        set_card_problem(
+          reply.reason === "unusable"
+            ? "That photo was too dark or blurry to read. Try again in good light, with the whole recipe in the frame."
+            : "That doesn't look like a recipe. Try a photo of a recipe card or a cookbook page.",
+        );
+        return;
+      }
+      set_camera(null);
+      set_form(form_from_recipe(reply.dish_kind, reply.recipe));
+      set_problem(null);
+      set_note("Read from your photo. Check it against your recipe, fix anything that's wrong, then save.");
+      scroll.current?.scrollTo({ y: 0, animated: true });
+    } catch (error) {
+      if (mine !== request.current) return;
+      if (error instanceof ApiError && error.needsUpgrade) {
+        set_camera(null);
+        router.push({ pathname: "/upgrade", params: { reason: "recipe_card" } });
+      } else set_card_problem(error instanceof ApiError ? error.message : "That photo couldn't be read. Please try another one.");
+    } finally {
+      if (mine === request.current) set_reading(false);
+    }
+  }
+
+  async function use_photo(shot: Photo) {
+    set_camera(null);
+    try {
+      const { fileUri } = await prepare_photo(shot.uri, shot.width, shot.height);
+      set_photo({ uri: fileUri, changed: true });
+    } catch {
+      set_problem("Couldn't use that photo. Please try another one.");
+    }
+  }
+
+  async function save() {
+    if (saving) return;
+    const missing = form_problem(form);
+    if (missing) {
+      set_problem(missing);
+      return;
+    }
+    set_saving(true);
+    set_problem(null);
+    try {
+      const entry = await saved.save_own(form.kind, recipe_from_form(form), {
+        ...(editing_id ? { id: editing_id } : {}),
+        ...(photo.changed ? { photo_uri: photo.uri } : {}),
+      });
+      if (premium) void saved_sync?.sync().catch(() => {});
+      set_current(await saved_as_current(entry));
+      // The recipe opens in place of this form, so Back goes to where the person was before.
+      if (editing_id) router.back();
+      else router.replace("/recipe");
+    } catch (error) {
+      set_problem((error as Error).message || "Couldn't save your recipe. Please try again.");
+    } finally {
+      set_saving(false);
+    }
+  }
+
+  async function remove() {
+    if (!editing_id) return;
+    try {
+      await saved.remove(editing_id);
+      if (premium) void saved_sync?.sync().catch(() => {});
+      router.navigate({ pathname: "/saved", params: { section: "saved", at: String(Date.now()) } });
+    } catch {
+      set_problem("Couldn't delete your recipe. Please try again.");
+    }
+  }
+
+  const title = editing_id ? "Edit your recipe" : "Add your recipe";
+  if (!loaded)
+    return (
+      <View style={[styles.screen, { justifyContent: "center" }]}>
+        <Stack.Screen options={{ title }} />
+        <ActivityIndicator size="large" color={colors.accentInk} accessibilityLabel="Loading your recipe" />
+      </View>
+    );
+
+  const field = (label: string, key: keyof OwnRecipeForm, options: { placeholder?: string; lines?: number; hint?: string } = {}) => (
+    <View style={{ marginTop: 14 }}>
+      <Text style={type.label}>{label.toUpperCase()}</Text>
+      {options.hint && <Text style={[type.muted, { marginTop: 2 }]}>{options.hint}</Text>}
+      <TextInput
+        value={String(form[key])}
+        onChangeText={(text) => update({ [key]: text } as Partial<OwnRecipeForm>)}
+        placeholder={options.placeholder}
+        placeholderTextColor={colors.muted}
+        accessibilityLabel={label}
+        accessibilityHint={options.hint}
+        multiline={Boolean(options.lines)}
+        textAlignVertical={options.lines ? "top" : "center"}
+        style={[styles.input, options.lines ? { minHeight: options.lines * 24 + 24 } : null]}
+        maxLength={options.lines ? 8000 : 600}
+      />
+    </View>
+  );
+  const number_field = (label: string, key: "servings" | "prep_minutes" | "cook_minutes") => (
+    <View style={{ flex: 1 }}>
+      <Text style={type.label}>{label.toUpperCase()}</Text>
+      <TextInput
+        value={form[key]}
+        onChangeText={(text) => update({ [key]: text.replace(/[^0-9]/g, "").slice(0, 4) })}
+        keyboardType="number-pad"
+        placeholder="0"
+        placeholderTextColor={colors.muted}
+        accessibilityLabel={label}
+        style={styles.input}
+      />
+    </View>
+  );
+
+  return (
+    <View style={styles.screen}>
+      <Stack.Screen options={{ title }} />
+      <ScrollView
+        ref={scroll}
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 40 }}
+      >
+        {!editing_id && (
+          <View style={styles.cardBox}>
+            <Text style={type.body}>Have it on a recipe card or in a cookbook? Take a photo and Relish fills this in for you.</Text>
+            <Button
+              label={premium === false ? "Read a recipe card (Premium)" : "Read a recipe card"}
+              variant="secondary"
+              busy={reading}
+              hint="Takes a photo of a recipe card or cookbook page and fills in the form"
+              onPress={() => void start_card()}
+            />
+            {card_problem && camera === null && <Notice tone="error">{card_problem}</Notice>}
+          </View>
+        )}
+        {note && <Notice>{note}</Notice>}
+
+        <Text style={[type.label, { marginTop: 16 }]}>THIS IS A</Text>
+        <View style={styles.chips} accessibilityRole="radiogroup">
+          <Chip label="Meal" selected={form.kind === "meal"} onPress={() => update({ kind: "meal" })} />
+          <Chip label="Drink" selected={form.kind === "cocktail"} onPress={() => update({ kind: "cocktail" })} />
+        </View>
+        {form.kind === "cocktail" && (
+          <View style={styles.chips} accessibilityLabel="Does it have alcohol?">
+            <Chip label="Has alcohol" selected={form.alcoholic} onPress={() => update({ alcoholic: true })} />
+            <Chip label="Alcohol-free" selected={!form.alcoholic} onPress={() => update({ alcoholic: false })} />
+          </View>
+        )}
+
+        {field("Name", "title", { placeholder: "e.g. Nana's chicken soup" })}
+        {field("Description (optional)", "description", { placeholder: "A sentence about it" })}
+        <View style={[styles.row, { marginTop: 14 }]}>
+          {number_field("Serves", "servings")}
+          {number_field("Prep minutes", "prep_minutes")}
+          {number_field("Cook minutes", "cook_minutes")}
+        </View>
+        {field("Ingredients", "ingredients", {
+          lines: 6,
+          hint: "One per line, amount first, e.g. 1 1/2 cups flour",
+          placeholder: "2 cups chicken broth\n1 onion, chopped\nSalt to taste",
+        })}
+        {field("Steps", "steps", {
+          lines: 6,
+          hint: "One step per line",
+          placeholder: "Heat the oil in a large pot.\nAdd the onion and cook until soft.",
+        })}
+        {field("Notes (optional)", "note", { lines: 2, placeholder: "Tips, swaps, where it's from" })}
+
+        <Text style={[type.label, { marginTop: 18 }]}>PHOTO (OPTIONAL)</Text>
+        <View style={styles.photoRow}>
+          {photo.uri ? (
+            <Image source={{ uri: photo.uri }} style={styles.photo} accessibilityLabel={`Photo of ${form.title || "your recipe"}`} />
+          ) : (
+            <View style={[styles.photo, styles.noPhoto]}>
+              <Ionicons name="image-outline" size={28} color={colors.muted} accessible={false} />
+            </View>
+          )}
+          <View style={{ flex: 1, gap: 6 }}>
+            <Button label={photo.uri ? "Change photo" : "Add a photo"} variant="secondary" onPress={() => set_camera("photo")} />
+            {photo.uri && <Button label="Remove photo" variant="secondary" onPress={() => set_photo({ uri: null, changed: true })} />}
+          </View>
+        </View>
+
+        <Text style={[type.muted, { marginTop: 16 }]}>
+          {'Allergens and diet labels are worked out from your ingredients, so name each one ("chicken broth", "cheddar").'}
+        </Text>
+        {problem && (
+          <View accessibilityLiveRegion="polite">
+            <Notice tone="error">{problem}</Notice>
+          </View>
+        )}
+        <Button label={editing_id ? "Save changes" : "Save to My Recipes"} busy={saving} onPress={() => void save()} />
+
+        {editing_id &&
+          (confirm_delete ? (
+            <View style={styles.confirm} accessibilityLiveRegion="polite">
+              <Text style={type.body} accessibilityRole="alert">
+                {`Delete "${form.title || "this recipe"}"? This can't be undone.`}
+              </Text>
+              <Button label="Cancel" variant="secondary" onPress={() => set_confirm_delete(false)} />
+              <Button label="Yes, delete it" onPress={() => void remove()} />
+            </View>
+          ) : (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Delete recipe"
+              accessibilityHint="Asks before deleting"
+              onPress={() => set_confirm_delete(true)}
+              style={styles.deleteLink}
+            >
+              <Text style={[type.body, { color: colors.danger, fontWeight: "600" }]}>Delete recipe</Text>
+            </Pressable>
+          ))}
+      </ScrollView>
+      <CameraSheet
+        visible={camera !== null}
+        onClose={() => {
+          request.current += 1;
+          set_reading(false);
+          set_camera(null);
+        }}
+        onPhoto={(shot) => void (camera === "card" ? read_card(shot) : use_photo(shot))}
+        confirm_label={camera === "card" ? (reading ? "Reading…" : "Read recipe") : "Use photo"}
+        message={camera === "card" ? card_problem : null}
+        footnote={camera === "card" ? "Recipe card or cookbook page" : "A photo of your dish"}
+      />
+    </View>
+  );
+}
+
+const create_styles = (colors: Palette) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: colors.background },
+    cardBox: { padding: 14, borderRadius: 16, backgroundColor: colors.surface, gap: 4 },
+    chips: { flexDirection: "row", flexWrap: "wrap", marginTop: 8 },
+    row: { flexDirection: "row", gap: 10 },
+    input: {
+      marginTop: 6,
+      minHeight: 48,
+      borderRadius: 14,
+      backgroundColor: colors.surface,
+      paddingHorizontal: 14,
+      paddingVertical: 10,
+      color: colors.text,
+      fontSize: 16,
+    },
+    photoRow: { flexDirection: "row", gap: 12, marginTop: 8, alignItems: "center" },
+    photo: { width: 96, height: 96, borderRadius: 14 },
+    noPhoto: { backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" },
+    confirm: { marginTop: 12, padding: 14, borderRadius: 16, backgroundColor: colors.surface, gap: 4 },
+    deleteLink: { minHeight: 44, justifyContent: "center", alignSelf: "center", marginTop: 12 },
+  });

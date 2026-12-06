@@ -1,0 +1,140 @@
+// My Recipes: the person's own recipes, typed in or read from a recipe card, kept in Saved.
+import { describe, expect, it, vi } from "vitest";
+import { find_bundled_dish } from "../src/recipes/bundled";
+import { parse_recipe_card, parse_saved_list } from "../src/recipes/parse";
+import { filter_saved } from "../src/recipes/search";
+import type { Recipe } from "../src/recipes/types";
+import { EMPTY_FORM, form_from_recipe, form_problem, parse_ingredient_line, recipe_from_form } from "../src/saved/ownRecipe";
+import { saved_as_current, saved_cover } from "../src/saved/savedCover";
+import { create_saved_recipes, OwnRecipeNameError, removed_storage_name } from "../src/saved/savedRecipes";
+
+vi.mock("expo-asset", () => ({
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset's own method names
+  Asset: { fromModule: () => ({ downloadAsync: async () => undefined, localUri: "file:///cache/x.jpg", uri: "asset:/x" }) },
+}));
+
+const memory = () => {
+  const data = new Map<string, string>();
+  return {
+    data,
+    getItem: async (k: string) => data.get(k) ?? null,
+    setItem: async (k: string, v: string) => void data.set(k, v),
+    removeItem: async (k: string) => void data.delete(k),
+  };
+};
+
+const soup: Recipe = recipe_from_form({
+  ...EMPTY_FORM,
+  title: "Nana's chicken soup",
+  servings: "6",
+  prep_minutes: "15",
+  cook_minutes: "45",
+  ingredients: "2 lb chicken thighs\n8 cups chicken broth\n1 cup egg noodles\nSalt to taste",
+  steps: "1. Simmer the chicken in the broth.\n2. Add the noodles and cook until tender.",
+});
+
+describe("the recipe form", () => {
+  it("reads amounts and units the way people type them", () => {
+    expect(parse_ingredient_line("1 1/2 cups flour")).toEqual({ amount: "1 1/2", unit: "cups", item: "flour" });
+    expect(parse_ingredient_line("2 Tablespoons olive oil")).toEqual({ amount: "2", unit: "tbsp", item: "olive oil" });
+    expect(parse_ingredient_line("½ tsp. salt")).toEqual({ amount: "½", unit: "tsp", item: "salt" });
+    expect(parse_ingredient_line("2-3 cloves garlic, minced")).toEqual({ amount: "2-3", unit: "cloves", item: "garlic, minced" });
+    expect(parse_ingredient_line("1 lb of ground beef")).toEqual({ amount: "1", unit: "lb", item: "ground beef" });
+    expect(parse_ingredient_line("2 fl oz lime juice")).toEqual({ amount: "2", unit: "fl oz", item: "lime juice" });
+    expect(parse_ingredient_line("3 eggs")).toEqual({ amount: "3", unit: "", item: "eggs" });
+    expect(parse_ingredient_line("- Salt to taste")).toEqual({ amount: "", unit: "", item: "Salt to taste" });
+  });
+
+  it("says what is still missing before saving", () => {
+    expect(form_problem(EMPTY_FORM)).toBe("Add a name, at least one ingredient and at least one step.");
+    expect(form_problem({ ...EMPTY_FORM, title: "Toast", ingredients: "bread" })).toBe("Add at least one step.");
+    expect(form_problem(form_from_recipe("meal", soup))).toBeNull();
+  });
+
+  it("makes a recipe with its steps tidied and the allergens its ingredients name", () => {
+    expect(soup.servings).toBe(6);
+    expect(soup.prep_minutes).toBe(15);
+    expect(soup.steps).toEqual(["Simmer the chicken in the broth.", "Add the noodles and cook until tender."]);
+    expect(soup.allergens).toEqual(["eggs", "wheat"]);
+    expect(soup.cocktail).toBeNull();
+    const drink = recipe_from_form({
+      ...EMPTY_FORM,
+      kind: "cocktail",
+      alcoholic: false,
+      title: "Shirley",
+      ingredients: "ginger ale",
+      steps: "Pour.",
+    });
+    expect(drink.cocktail).toEqual({ glass: "", garnish: "", alcoholic: false, non_alcoholic_version: null });
+  });
+
+  it("goes back into the form as it was typed", () => {
+    const form = form_from_recipe("meal", soup);
+    expect(form.ingredients.split("\n")[0]).toBe("2 lb chicken thighs");
+    expect(recipe_from_form(form)).toEqual(soup);
+  });
+});
+
+describe("My Recipes in Saved", () => {
+  it("adds and edits an own recipe outside the free limit, keeps its place and photo, and remembers a rename as removed", async () => {
+    const storage = memory();
+    const kept: string[] = [];
+    const removed: string[] = [];
+    let n = 0;
+    const saved = create_saved_recipes(storage, "u1", {
+      new_id: () => `id${++n}`,
+      photos: { keep_photo: async (uri, id) => (kept.push(uri), `file:///kept/${id}.jpg`), remove_photo: (uri) => void removed.push(uri) },
+    });
+    // The free plan's limit (3) is for recipes from Relish; three are already saved.
+    for (const title of ["A", "B", "C"]) await saved.save("meal", { ...soup, title }, null, { limit: 3 });
+    const mine = await saved.save_own("meal", soup, { photo_uri: "file:///cache/photo.jpg" });
+    expect(mine.mine).toBe(true);
+    expect(mine.photo_uri).toBe("file:///kept/id4.jpg");
+    expect((await saved.list()).length).toBe(4);
+
+    const renamed = await saved.save_own("meal", { ...soup, title: "Nana's soup" }, { id: mine.id });
+    expect(renamed.id).toBe(mine.id);
+    expect(renamed.saved_at).toBe(mine.saved_at);
+    expect(renamed.photo_uri).toBe(mine.photo_uri);
+    expect((await saved.list()).filter((s) => s.mine).map((s) => s.recipe.title)).toEqual(["Nana's soup"]);
+    const gone = JSON.parse(storage.data.get(removed_storage_name("u1")) ?? "[]") as { key: string }[];
+    expect(gone.map((r) => r.key)).toContain("nana's chicken soup");
+
+    await saved.save_own("meal", { ...soup, title: "Nana's soup" }, { id: mine.id, photo_uri: null });
+    expect((await saved.find(mine.id))?.photo_uri).toBeNull();
+    expect(removed).toEqual(["file:///kept/id4.jpg"]);
+  });
+
+  it("never lets two saved recipes share a name, either way round", async () => {
+    const saved = create_saved_recipes(memory(), "u1");
+    await saved.save("meal", { ...soup, title: "Paella" });
+    await expect(saved.save_own("meal", { ...soup, title: "paella" })).rejects.toBeInstanceOf(OwnRecipeNameError);
+    await saved.save_own("meal", { ...soup, title: "Gumbo" });
+    await expect(saved.save("meal", { ...soup, title: "Gumbo" })).rejects.toBeInstanceOf(OwnRecipeNameError);
+    expect((await saved.list()).find((s) => s.recipe.title === "Gumbo")?.mine).toBe(true);
+  });
+
+  it("is kept through the phone's storage, filtered as My Recipes, and never takes a Relish dish's photo", async () => {
+    const dish = find_bundled_dish("meal", "Paella")!;
+    expect(dish).toBeTruthy();
+    const saved = create_saved_recipes(memory(), "u1");
+    const own = await saved.save_own("meal", { ...soup, title: dish.name });
+    const [back] = parse_saved_list(JSON.parse(JSON.stringify([own])));
+    expect(back.mine).toBe(true);
+    expect(filter_saved([back, { ...back, id: "x", mine: undefined }], "", "mine").map((s) => s.id)).toEqual([own.id]);
+    expect(saved_cover(back, () => null)).toEqual({ source: null, uri: null, fallback_uri: null });
+    const current = await saved_as_current(back);
+    expect(current.mine).toBe(true);
+    expect(current.bundledId).toBeUndefined();
+    expect(current.recipe).toEqual(back.recipe);
+  });
+});
+
+describe("a recipe card read by the server", () => {
+  it("is checked again on the phone", () => {
+    expect(parse_recipe_card({ kind: "not_recipe", reason: "unusable" })).toEqual({ kind: "not_recipe", reason: "unusable" });
+    const card = parse_recipe_card({ kind: "recipe", dish_kind: "meal", recipe: soup });
+    expect(card.kind === "recipe" && card.recipe.title).toBe("Nana's chicken soup");
+    expect(() => parse_recipe_card({ kind: "recipe", dish_kind: "dessert", recipe: soup })).toThrow();
+  });
+});

@@ -195,3 +195,23 @@ it("keeps the recipes on screen when a later refresh fails, with Try again", asy
   await press(tree.root.findAllByProps({ label: "Try again" })[0]);
   expect(shown()).not.toContain("Couldn't refresh");
 });
+
+it("offers Add your own and a My Recipes filter that shows only the person's own recipes", async () => {
+  mocks.list.mockResolvedValue([recipe("Curry"), { ...recipe("Nana's Stew"), mine: true }]);
+  await render();
+  await press(control("Add your own recipe"));
+  expect(mocks.push).toHaveBeenCalledWith("/my-recipe");
+  const chip = tree.root.findAllByProps({ label: "My Recipes" })[0];
+  await press(chip);
+  expect(shown()).toContain("Nana's Stew");
+  expect(shown()).not.toContain('"Curry"');
+
+  // With none of their own yet, the filter says how to add one.
+  mocks.list.mockResolvedValue([recipe("Curry")]);
+  await act(async () => tree.unmount());
+  await render();
+  await press(tree.root.findAllByProps({ label: "My Recipes" })[0]);
+  expect(shown()).toContain("Recipes you add yourself show here");
+  await press(tree.root.findAllByProps({ label: "Add your own recipe" })[0]);
+  expect(mocks.push).toHaveBeenLastCalledWith("/my-recipe");
+});

@@ -20,6 +20,7 @@ const FILTERS: { value: SavedFilter; label: string }[] = [
   { value: "all", label: "All" },
   { value: "meal", label: "Meals" },
   { value: "cocktail", label: "Drinks" },
+  { value: "mine", label: "My Recipes" },
 ];
 
 export function SavedView() {
@@ -124,6 +125,8 @@ export function SavedView() {
     }
   }
 
+  const add_own = () => router.push("/my-recipe");
+
   const shown_folder = folder !== null && folders.includes(folder) ? folder : null;
   const shown = useMemo(() => filter_saved(items ?? [], query, filter, shown_folder), [items, query, filter, shown_folder]);
   const cardWidth = (width - 20 * 2 - 12) / 2;
@@ -132,7 +135,17 @@ export function SavedView() {
     <View>
       {!!items?.length && (
         <View style={styles.titleRow}>
-          <Text style={type.muted}>{`${items.length} saved ${items.length === 1 ? "recipe" : "recipes"}`}</Text>
+          <Text style={[type.muted, { flex: 1 }]}>{`${items.length} saved ${items.length === 1 ? "recipe" : "recipes"}`}</Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Add your own recipe"
+            hitSlop={8}
+            onPress={add_own}
+            style={styles.addOwn}
+          >
+            <Ionicons name="add" size={20} color={colors.accentInk} accessible={false} />
+            <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>Add your own</Text>
+          </Pressable>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Share all saved recipes"
@@ -216,6 +229,7 @@ export function SavedView() {
         <Text style={type.muted}>Tap Save on a recipe to find it here again.</Text>
         <Button label="Browse recipes" onPress={() => router.navigate({ pathname: "/explore", params: { open: String(Date.now()) } })} />
         <Button label="Open camera" variant="secondary" onPress={open_camera} />
+        <Button label="Add your own recipe" variant="secondary" onPress={add_own} />
       </View>
     );
   }
@@ -229,7 +243,16 @@ export function SavedView() {
         numColumns={2}
         ListHeaderComponent={header}
         ListEmptyComponent={
-          items.length ? <Text style={[type.muted, { marginTop: 12 }]}>No saved recipes match that search.</Text> : undefined
+          items.length ? (
+            filter === "mine" && !items.some((s) => s.mine) ? (
+              <View style={{ marginTop: 12 }}>
+                <Text style={type.muted}>{"Recipes you add yourself show here. Type one in, or read it from a recipe card."}</Text>
+                <Button label="Add your own recipe" variant="secondary" onPress={add_own} />
+              </View>
+            ) : (
+              <Text style={[type.muted, { marginTop: 12 }]}>No saved recipes match that search.</Text>
+            )
+          ) : undefined
         }
         columnWrapperStyle={{ gap: 12 }}
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32, gap: 12 }}
@@ -261,6 +284,7 @@ const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     titleRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 4 },
+    addOwn: { flexDirection: "row", alignItems: "center", gap: 2, minHeight: 44, paddingHorizontal: 8, marginRight: 4 },
     shareButton: {
       width: 44,
       height: 44,

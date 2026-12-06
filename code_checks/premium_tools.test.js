@@ -48,7 +48,7 @@ async function start({ reply, premium = async () => true } = {}) {
 
 test("a free account is sent to Premium before any AI request, for nutrition, pantry ideas and saving to sync", async (t) => {
   const s = await start({ reply: NUTRITION, premium: async () => false }); t.after(s.close);
-  for (const [path, body] of [["/api/nutrition", RECIPE], ["/api/pantry", { image: JPEG }], ["/api/saved-sync", { base_version: 0, items: [], removed: [] }]]) {
+  for (const [path, body] of [["/api/nutrition", RECIPE], ["/api/pantry", { image: JPEG }], ["/api/recipe-card", { image: JPEG }], ["/api/saved-sync", { base_version: 0, items: [], removed: [] }]]) {
     const r = await s.call(path, { body });
     assert.equal(r.status, 402, path);
     assert.equal(r.json.code, "PREMIUM_TOOLS", path);
@@ -98,6 +98,42 @@ test("pantry ideas return names only, and a photo with no food says so", async (
   assert.deepEqual(none.json, { kind: "not_food", reason: "not_food", ingredients: [], ideas: [] });
   assert.equal((await s.call("/api/pantry", { body: { image: "data:text/plain;base64,aGk=" } })).status, 400);
   assert.equal(s.store.records().filter((r) => r.feature === "pantry").length, 2);
+});
+
+const CARD = {
+  kind: "recipe",
+  dish_kind: "meal",
+  recipe: {
+    title: "Grandma's Peanut Cookies", description: "", servings: 24, prep_minutes: 15, cook_minutes: 10,
+    ingredients: [{ amount: "1", unit: "cup", item: "peanut butter" }, { amount: "1", unit: "", item: "egg" }, { amount: "1", unit: "cup", item: "sugar" }],
+    steps: ["Mix everything.", "Bake at 350°F for 10 minutes."], allergens: [], cocktail: { glass: "x", garnish: "", alcoholic: true, non_alcoholic_version: null }, note: "",
+  },
+};
+
+test("a recipe card is copied into a checked recipe with its allergens, and a photo with no recipe says so", async (t) => {
+  const s = await start({ reply: (n) => (n === 1 ? CARD : n === 2 ? { kind: "unusable", dish_kind: "meal", recipe: null } : { kind: "recipe", dish_kind: "meal", recipe: { ...CARD.recipe, steps: [] } }) });
+  t.after(s.close);
+  const r = await s.call("/api/recipe-card", { body: { image: JPEG } });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.kind, "recipe");
+  assert.equal(r.json.dish_kind, "meal");
+  assert.equal(r.json.recipe.title, "Grandma's Peanut Cookies");
+  assert.deepEqual(r.json.recipe.allergens, ["eggs", "peanuts"], "found from the ingredients even when the reply listed none");
+  assert.equal(r.json.recipe.cocktail, null, "a meal never keeps drink details");
+  assert.match(s.calls[0].instructions, /Keep the cook's own amounts/);
+  assert.equal(s.calls[0].input[0].content[1].detail, "high");
+  assert.deepEqual((await s.call("/api/recipe-card", { body: { image: JPEG } })).json, { kind: "not_recipe", reason: "unusable" });
+  assert.equal((await s.call("/api/recipe-card", { body: { image: JPEG } })).status, 502, "a recipe with no steps is refused");
+  assert.equal((await s.call("/api/recipe-card", { body: { image: "data:text/plain;base64,aGk=" } })).status, 400);
+  assert.equal(s.store.records().filter((x) => x.feature === "recipe_card").length, 3);
+});
+
+test("Saved sync keeps a person's own recipe marked as theirs", async (t) => {
+  const s = await start(); t.after(s.close);
+  await s.call("/api/saved-sync", { body: { base_version: 0, items: [item("a", "Nana's Stew", { mine: true }), item("b", "Soup", { mine: "yes" })], removed: [] } });
+  const got = (await s.call("/api/saved-sync")).json;
+  assert.equal(got.items.find((x) => x.id === "a").mine, true);
+  assert.equal(got.items.find((x) => x.id === "b").mine, undefined);
 });
 
 const item = (id, title, extra = {}) => ({ id, saved_at: "2026-11-27T10:00:00.000Z", kind: "meal", recipe: { title, ingredients: [] }, photo_uri: "file:///phone/only.jpg", ...extra });

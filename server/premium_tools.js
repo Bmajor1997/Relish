@@ -3,10 +3,10 @@
 // Anything the model returns is checked again here; a reply that doesn't match is rejected, never repaired.
 import { createHash } from "node:crypto";
 import { AiLimitError, HttpError } from "./errors.js";
-import { DEFAULT_MODEL } from "./recipe_ai.js";
+import { DEFAULT_MODEL, RECIPE_SCHEMA, validate_recipe, with_detected_allergens } from "./recipe_ai.js";
 
 export const premium_tools_error = () =>
-  new AiLimitError("Nutrition estimates, pantry ideas and Saved sync are part of Premium.", "PREMIUM_TOOLS");
+  new AiLimitError("Nutrition estimates, pantry ideas, reading recipe cards and Saved sync are part of Premium.", "PREMIUM_TOOLS");
 
 const str = (description) => ({ type: "string", description });
 const clean = (value, max) => {
@@ -143,6 +143,56 @@ export function validate_pantry(reply) {
   return { kind: "food", ingredients: short_list(reply.ingredients, 20, 60), ideas };
 }
 
+// ---- A recipe card or cookbook page, read into the person's own recipe ---------------------------------------
+
+const CARD_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["kind", "dish_kind", "recipe"],
+  properties: {
+    kind: { type: "string", enum: ["recipe", "not_recipe", "unusable"] },
+    dish_kind: { type: "string", enum: ["meal", "cocktail"] },
+    recipe: { anyOf: [{ type: "null" }, RECIPE_SCHEMA] },
+  },
+};
+
+export function recipe_card_payload(image_data_url, model = DEFAULT_MODEL) {
+  return {
+    model,
+    max_output_tokens: 2500,
+    instructions: `You copy recipes from photos for Relish, a cooking app, so a cook can keep their own recipes.
+- The photo shows a recipe: a handwritten or printed card, a cookbook or magazine page, or a screen. Copy that recipe; never invent a different one.
+- Keep the cook's own amounts, units, wording and order. Don't convert units or add ingredients or steps that aren't there. Fix only obvious spelling slips.
+- Put each ingredient's amount, unit and the rest in their own fields. Leave a field empty when the recipe doesn't give it.
+- Write each step as it appears, one per entry. If the photo gives the method as one paragraph, split it into its sentences or natural steps.
+- Use the recipe's own title. If it has none, use the dish's common name. If it gives no description, write one short sentence about the dish.
+- Use the servings and times the recipe gives; 0 when it gives none (servings: give your best reading of the yield, or 0).
+- List every one of the nine major US allergens the ingredients contain.
+- If the page has more than one recipe, copy the one that fills most of the photo.
+- Set "dish_kind" to "cocktail" for a drink, otherwise "meal". For a drink, fill in "cocktail" with what the recipe says; set "alcoholic" from its ingredients and "non_alcoholic_version" to null unless the recipe gives one.
+- Put a tip or note the recipe gives in "note", or leave it empty.
+- If the photo shows no recipe, set "kind" to "not_recipe" and "recipe" to null. If it is blank, too dark or too blurry to read, set "kind" to "unusable" and "recipe" to null.`,
+    input: [{ role: "user", content: [
+      { type: "input_text", text: "Copy the recipe in this photo." },
+      { type: "input_image", image_url: image_data_url, detail: "high" },
+    ] }],
+    text: { format: { type: "json_schema", name: "recipe_card", strict: true, schema: CARD_SCHEMA } },
+  };
+}
+
+/** The recipe read from the photo, checked like any other recipe, or why there isn't one. */
+export function validate_recipe_card(reply) {
+  if (!reply || typeof reply !== "object" || !["recipe", "not_recipe", "unusable"].includes(reply.kind)) throw new SyntaxError("Invalid recipe card reply");
+  if (reply.kind !== "recipe") return { kind: "not_recipe", reason: reply.kind === "unusable" ? "unusable" : "not_recipe" };
+  if (!["meal", "cocktail"].includes(reply.dish_kind)) throw new SyntaxError("Invalid dish kind");
+  // The allergens its ingredients name are added, as for every recipe the AI writes.
+  const recipe = with_detected_allergens(validate_recipe(reply.recipe));
+  // A drink keeps its drink details; a meal never has them.
+  if (reply.dish_kind === "meal") recipe.cocktail = null;
+  else recipe.cocktail ??= { glass: "", garnish: "", alcoholic: true, non_alcoholic_version: null };
+  return { kind: "recipe", dish_kind: reply.dish_kind, recipe };
+}
+
 // ---- Saved, kept with the account --------------------------------------------------------------------------
 
 const MAX_SYNCED = 500;
@@ -175,6 +225,7 @@ function synced_item(item) {
     recipe,
     photo_uri: null,
     ...(item.ai === true ? { ai: true } : {}),
+    ...(item.mine === true ? { mine: true } : {}),
     ...(typeof item.bundled_id === "string" && /^[a-z0-9-]{1,80}$/.test(item.bundled_id) ? { bundled_id: item.bundled_id } : {}),
     ...(typeof item.image_url === "string" && /^\/images\/[a-z0-9-]+\.jpg$/.test(item.image_url) ? { image_url: item.image_url } : {}),
     ...(folder ? { folder } : {}),

@@ -12,6 +12,7 @@ import {
   type PantryIdea,
   type PantryIdeas,
   type Recipe,
+  type RecipeCard,
   type SavedRecipe,
 } from "./types";
 
@@ -142,6 +143,14 @@ export function parse_pantry(v: unknown): PantryIdeas {
   return { kind: "food", ingredients: words(v.ingredients, 20), ideas };
 }
 
+/** The server's reading of a recipe card, checked again. */
+export function parse_recipe_card(v: unknown): RecipeCard {
+  if (!is_object(v)) throw new Error("Invalid reply");
+  if (v.kind === "not_recipe") return { kind: "not_recipe", reason: v.reason === "unusable" ? "unusable" : "not_recipe" };
+  if (v.kind !== "recipe" || (v.dish_kind !== "meal" && v.dish_kind !== "cocktail")) throw new Error("Invalid reply");
+  return { kind: "recipe", dish_kind: v.dish_kind, recipe: parse_recipe(v.recipe) };
+}
+
 /** Saved data on the phone can be old or damaged; skip anything that doesn't check out rather than crash. */
 /** A shared library photo on the recipe server. */
 export const LIBRARY_IMAGE = /^\/images\/[a-z0-9-]+\.jpg$/;
@@ -162,6 +171,7 @@ export function parse_saved_list(v: unknown): SavedRecipe[] {
           recipe: parse_recipe(item.recipe),
           photo_uri: photo,
           ...(item.ai === true ? { ai: true } : {}),
+          ...(item.mine === true ? { mine: true } : {}),
           ...(typeof item.bundled_id === "string" && /^[a-z0-9-]{1,80}$/.test(item.bundled_id) ? { bundled_id: item.bundled_id } : {}),
           ...(typeof item.image_url === "string" && LIBRARY_IMAGE.test(item.image_url) ? { image_url: item.image_url } : {}),
           ...(typeof item.folder === "string" && item.folder.trim() && item.folder.length <= 40 ? { folder: item.folder.trim() } : {}),

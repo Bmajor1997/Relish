@@ -32,7 +32,8 @@ export function start_offer(returning: boolean): string {
  * Why the paywall opened: the free photos ran out, Saved is full, a Premium version or tool was tapped, or "See
  * Premium" in the first-launch tour.
  */
-export type PaywallReason = "photos" | "saved" | "versions" | "intro" | "folders" | "planner" | "nutrition" | "pantry" | "sync" | "tools";
+export type PaywallReason =
+  "photos" | "saved" | "versions" | "intro" | "folders" | "planner" | "nutrition" | "pantry" | "sync" | "tools" | "recipe_card";
 export const PAYWALL_REASONS: readonly PaywallReason[] = [
   "photos",
   "saved",
@@ -44,6 +45,7 @@ export const PAYWALL_REASONS: readonly PaywallReason[] = [
   "pantry",
   "sync",
   "tools",
+  "recipe_card",
 ];
 
 /** What Premium includes, in the order the paywall lists it. Allergen warnings, cook mode and sharing stay free. */
@@ -62,6 +64,7 @@ const TOOL_EYEBROWS: Partial<Record<PaywallReason, string>> = {
   nutrition: "NUTRITION ESTIMATES WITH PREMIUM",
   pantry: "YOUR PANTRY AND WHAT TO MAKE, WITH PREMIUM",
   sync: "SYNC SAVED TO YOUR ACCOUNT WITH PREMIUM",
+  recipe_card: "READ YOUR RECIPE CARDS WITH PREMIUM",
   tools: "PART OF RELISH PREMIUM",
 };
 

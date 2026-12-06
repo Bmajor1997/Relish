@@ -53,6 +53,8 @@ export type CurrentRecipe =
       loggedRecipe?: Recipe;
       /** Made with AI for a photo Recipeak didn't have, so the screen says so and asks the cook to check it. */
       ai?: boolean;
+      /** The person's own recipe (My Recipes): edited from its page, with no AI versions, estimate or library photo. */
+      mine?: boolean;
       /** The servings it was planned for (meal planner), so it opens at them rather than the recipe's own yield. */
       servings?: number;
     };

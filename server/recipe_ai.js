@@ -12,7 +12,7 @@ export const ADDITIONS = ["non-vegetarian", "non-vegan"];
 export const ALLERGENS = ["milk", "eggs", "fish", "shellfish", "tree nuts", "peanuts", "wheat", "soy", "sesame"];
 
 const str = (description) => ({ type: "string", description });
-const RECIPE_SCHEMA = {
+export const RECIPE_SCHEMA = {
   type: "object",
   additionalProperties: false,
   required: ["title", "description", "servings", "prep_minutes", "cook_minutes", "ingredients", "steps", "allergens", "cocktail", "note"],

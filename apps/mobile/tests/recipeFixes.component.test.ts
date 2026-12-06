@@ -748,3 +748,28 @@ describe("the recipe bar on a narrow phone (Codex review of PR 119)", () => {
     expect(text()).toContain('"Save"');
   });
 });
+
+it("shows someone's own recipe with Edit instead of Save, its own labels and allergens, and no AI versions or report", async () => {
+  const own = { ...PASTA, title: "Mom's pasta bake", allergens: ["milk", "wheat"] };
+  mocks.saved_list = [{ id: "own1", kind: "meal", recipe: own, photo_uri: "file:///kept/own1.jpg", mine: true } as never];
+  await open(ready(own, "meal", { guesses: [], savedId: "own1", localPhoto: "file:///kept/own1.jpg", mine: true }));
+  const edit = tree!.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === "Edit your recipe")[0];
+  expect(edit).toBeTruthy();
+  expect(tree!.root.findAll((i) => i.props.accessibilityLabel === "Saved. Tap to remove from Saved")).toHaveLength(0);
+  await act(async () => (edit.props.onPress as () => void)());
+  expect(mocks.push).toHaveBeenCalledWith({ pathname: "/my-recipe", params: { id: "own1" } });
+  const shown = text();
+  expect(shown).not.toContain("AI-generated image");
+  expect(shown).not.toContain("Recipe versions");
+  expect(shown).not.toContain("representative recipe");
+  expect(shown).toContain("Contains milk, wheat.");
+  expect(shown).toContain("Worked out from the ingredients you wrote.");
+  expect(shown).toContain("Your own recipe, in My Recipes.");
+  expect(mocks.add_recent).not.toHaveBeenCalled();
+});
+
+it("never marks a Relish recipe as Saved because the person's own recipe has the same name", async () => {
+  mocks.saved_list = [{ id: "own1", kind: "meal", recipe: PASTA, photo_uri: null, mine: true } as never];
+  await open(ready(PASTA, "meal"));
+  expect(tree!.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === "Save recipe").length).toBe(1);
+});
