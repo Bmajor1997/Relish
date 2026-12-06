@@ -660,7 +660,7 @@ FOODS = [
       pending="canned clams (USDA has no figure for how much of a can is clam and how much is juice)"),
     F("clams", r"\bclams?\b(?! juice)", "Mollusks, clam, mixed species, raw", "protein", cup=150, edible=0.3),
     F("clam juice", r"\bclam juice\b", "Mollusks, clam, mixed species, canned, liquid", "liquid", cup=240, brand=True),
-    F("conch", r"\bconch\b", "Mollusks, conch, baked or broiled", "protein", cup=127),
+    F("conch", r"\bconch\b", None, "protein", cup=127, pending="raw conch (USDA lists only cooked conch)"),
     F("anchovies", r"\banchov(?:y|ies)\b(?!.*dried)", "Fish, anchovy, european, canned in oil, drained solids", "protein", each=4, units={"fillet": 4}),
     F("dried anchovies", r"\bdried anchovies\b|\bikan bilis\b", None, "protein", cup=60, pending="dried anchovies"),
     F("eel", r"\bunagi\b|\beel\b", "Fish, eel, mixed species, cooked, dry heat", "protein", each=226),

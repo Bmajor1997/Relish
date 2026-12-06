@@ -29259,15 +29259,12 @@
     "food": "conch",
     "group": "protein",
     "state": "raw",
-    "sr": {
-     "ndb": "15250",
-     "description": "Mollusks, conch, baked or broiled"
-    },
     "grams": [
      680.4,
      680.4
     ],
-    "how": "1 lb = 453.592 g"
+    "how": "1 lb = 453.592 g",
+    "problem": "no exact USDA food yet: raw conch (USDA lists only cooked conch)"
    },
    {
     "line": "2  limes, juiced, plus wedges to serve",
@@ -29467,45 +29464,10 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 2584.2,
-    "protein_g": 216.9,
-    "carbs_g": 175.0,
-    "fat_g": 106.1,
-    "saturated_fat_g": 21.2,
-    "fiber_g": 6.2,
-    "sugar_g": 15.1,
-    "sodium_mg": 4574.2
-   },
-   "per_serving": {
-    "calories": 646.0,
-    "protein_g": 54.2,
-    "carbs_g": 43.7,
-    "fat_g": 26.5,
-    "saturated_fat_g": 5.3,
-    "fiber_g": 1.5,
-    "sugar_g": 3.8,
-    "sodium_mg": 1143.5
-   },
-   "servings": 4,
-   "at_least": [
-    "calories",
-    "fat_g",
-    "saturated_fat_g"
-   ],
-   "left_out": [
-    "limes, juiced, plus wedges to serve",
-    "French fries, coleslaw or peas and rice, to serve"
-   ],
-   "notes": [
-    "'French fries, coleslaw or peas and rice, to serve': worked out with the first option, french fries",
-    "ketchup: sodium varies by brand; USDA's typical value is used",
-    "mayonnaise: sodium varies by brand; USDA's typical value is used",
-    "oil soaked up in frying isn't counted"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "cleaned conch meat (4 to 6 conchs)"
+  ],
   "plant": {
    "qualifying_g": 0,
    "dish_g": 1348,
@@ -71497,8 +71459,7 @@
      27.0,
      27.0
     ],
-    "how": "1 tbsp = 13.5 g (USDA: 1 tablespoon)",
-    "nutrition": "frying oil: left out; the amount soaked up isn't known"
+    "how": "1 tbsp = 13.5 g (USDA: 1 tablespoon)"
    },
    {
     "line": "4 cloves garlic, sliced",
@@ -71663,8 +71624,7 @@
      27.0,
      27.0
     ],
-    "how": "1 tbsp = 13.5 g (USDA: 1 tablespoon)",
-    "nutrition": "frying oil: left out; the amount soaked up isn't known"
+    "how": "1 tbsp = 13.5 g (USDA: 1 tablespoon)"
    },
    {
     "line": "4 cloves garlic, sliced",
@@ -71756,24 +71716,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2393.3,
+    "calories": 2632.0,
     "protein_g": 86.5,
     "carbs_g": 485.3,
-    "fat_g": 15.2,
-    "saturated_fat_g": 2.9,
+    "fat_g": 42.2,
+    "saturated_fat_g": 6.6,
     "fiber_g": 61.1,
     "sugar_g": 69.9,
-    "sodium_mg": 5071.3
+    "sodium_mg": 5071.8
    },
    "per_serving": {
-    "calories": 598.3,
+    "calories": 658.0,
     "protein_g": 21.6,
     "carbs_g": 121.3,
-    "fat_g": 3.8,
-    "saturated_fat_g": 0.7,
+    "fat_g": 10.5,
+    "saturated_fat_g": 1.7,
     "fiber_g": 15.3,
     "sugar_g": 17.5,
-    "sodium_mg": 1267.8
+    "sodium_mg": 1268.0
    },
    "servings": 4,
    "at_least": [

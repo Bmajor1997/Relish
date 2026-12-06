@@ -9005,31 +9005,6 @@
     }
    ]
   },
-  "Mollusks, conch, baked or broiled": {
-   "ndb": "15250",
-   "per_100g": {
-    "208": 130.0,
-    "203": 26.3,
-    "205": 1.7,
-    "204": 1.2,
-    "606": 0.37,
-    "291": 0.0,
-    "269": 0.0,
-    "307": 153.0
-   },
-   "weights": [
-    {
-     "amount": 1.0,
-     "desc": "cup, sliced",
-     "g": 127.0
-    },
-    {
-     "amount": 1.0,
-     "desc": "oz cooked, yield",
-     "g": 17.0
-    }
-   ]
-  },
   "Fish, tilapia, raw": {
    "ndb": "15261",
    "per_100g": {

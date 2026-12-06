@@ -90,6 +90,9 @@ class Grams(unittest.TestCase):
         self.assertAlmostEqual(grams("4||tomato slices")[1][0], 80)
         self.assertAlmostEqual(grams("4||lemon wedges")[1][0], 28)
         self.assertEqual(match_food(RESOLVED, "red wine vinaigrette")[0].key, "vinaigrette")
+        norma = measure_recipe(recipe(["1|lb|eggplant", "1/2|cup|olive oil, for frying, plus 2 tbsp"], 4), RESOLVED, SUBSET)
+        self.assertGreater(norma["nutrition"]["batch"]["fat_g"], 25)
+        self.assertIn("fat_g", norma["nutrition"]["at_least"])
         yassa = measure_recipe(recipe(["1|lb|onions, sliced, plus 1 can (15 oz) chickpeas, drained"], 4), RESOLVED, SUBSET)
         chickpeas = [r for r in yassa["ingredients"] if r["food"] == "chickpeas (canned)"][0]
         self.assertAlmostEqual(chickpeas["grams"][0], 15 * 28.3495 * 0.6, places=0)

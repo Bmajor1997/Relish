@@ -343,7 +343,8 @@ def measure_recipe(recipe, foods, subset):
         # combined line keeps the whole line's "to serve" or "optional".
         flags = re.sub(r"\bplus (?:more|extra)\b[^,;()]*", "", whole["item"] if whole is not ingredient else item)
         garnish, optional, serving = bool(GARNISH.search(flags)), bool(OPTIONAL.search(flags)), bool(SERVING.search(flags))
-        frying = bool(FRYING.search(flags))
+        # Frying is read from each part: "1/2 cup oil, for frying, plus 2 tbsp" fries with the first and cooks with the rest.
+        frying = bool(FRYING.search(re.sub(r"\bplus (?:more|extra)\b[^,;()]*", "", item) if whole is not ingredient else flags))
         extra = re.search(r"\bplus (?:more|extra)\b[^,;()]*", whole["item"] if whole is not ingredient else item)
         extra_frying = bool(extra and FRYING.search(extra.group(0)))
         side = garnish or optional or serving

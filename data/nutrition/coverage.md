@@ -5,7 +5,7 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 394; recipes including vegetarian and vegan versions: 486
-- With nutrition: 336 (69%)
+- With nutrition: 335 (69%)
 - With Plant-packed quantities: 486 (100%)
 - Meeting the quantity thresholds: 136
 
@@ -64,6 +64,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: canned clams (USDA has no figure for how much of a can is clam and how much is juice): 3 cans (6.5 oz) chopped clams, with juice
 - 1 × no exact USDA food yet: curry and chili pastes: 3 1/2 oz achiote paste
 - 1 × no exact USDA food yet: curry and chili pastes: 2 tbsp vegan red curry paste
+- 1 × no exact USDA food yet: raw conch (USDA lists only cooked conch): 1 1/2 lb cleaned conch meat (4 to 6 conchs)
 - 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1/2 cup vegan mayo
 - 1 × no exact USDA food yet: potato gnocchi: 1 lb shelf-stable potato gnocchi
 - 1 × no exact USDA food yet: halloumi: 8 oz halloumi, cut into 8 slices

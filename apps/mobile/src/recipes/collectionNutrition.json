@@ -6512,30 +6512,7 @@
     }
   },
   "f4c9791708": { "servings": 4, "plant": { "qualifying_g": 794, "dish_g": 1503, "share": 0.528, "per_serving_g": 198, "plants": 1 } },
-  "f4d9051c0d": {
-    "servings": 4,
-    "plant": { "qualifying_g": 0, "dish_g": 1348, "share": 0.0, "per_serving_g": 0, "plants": 0 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 646.0,
-        "protein_g": 54.2,
-        "carbs_g": 43.7,
-        "fat_g": 26.5,
-        "saturated_fat_g": 5.3,
-        "fiber_g": 1.5,
-        "sugar_g": 3.8,
-        "sodium_mg": 1143.5
-      },
-      "at_least": ["calories", "fat_g", "saturated_fat_g"],
-      "left_out": ["limes, juiced, plus wedges to serve", "French fries, coleslaw or peas and rice, to serve"],
-      "notes": [
-        "'French fries, coleslaw or peas and rice, to serve': worked out with the first option, french fries",
-        "ketchup: sodium varies by brand; USDA's typical value is used",
-        "mayonnaise: sodium varies by brand; USDA's typical value is used",
-        "oil soaked up in frying isn't counted"
-      ]
-    }
-  },
+  "f4d9051c0d": { "servings": 4, "plant": { "qualifying_g": 0, "dish_g": 1348, "share": 0.0, "per_serving_g": 0, "plants": 0 } },
   "f502096809": {
     "servings": 6,
     "plant": { "qualifying_g": 1494, "dish_g": 2361, "share": 0.633, "per_serving_g": 249, "plants": 3 },
@@ -6753,14 +6730,14 @@
     "plant": { "qualifying_g": 1701, "dish_g": 2996, "share": 0.568, "per_serving_g": 425, "plants": 2 },
     "nutrition": {
       "per_serving": {
-        "calories": 598.3,
+        "calories": 658.0,
         "protein_g": 21.6,
         "carbs_g": 121.3,
-        "fat_g": 3.8,
-        "saturated_fat_g": 0.7,
+        "fat_g": 10.5,
+        "saturated_fat_g": 1.7,
         "fiber_g": 15.3,
         "sugar_g": 17.5,
-        "sodium_mg": 1267.8
+        "sodium_mg": 1268.0
       },
       "at_least": ["calories", "fat_g", "saturated_fat_g"],
       "left_out": [],
