@@ -1,4 +1,23 @@
 {
+  "0006638f05": {
+    "servings": 6,
+    "plant": { "qualifying_g": 150, "dish_g": 1690, "share": 0.089, "per_serving_g": 25, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 197.9,
+        "protein_g": 9.7,
+        "carbs_g": 29.1,
+        "fat_g": 4.9,
+        "saturated_fat_g": 1.6,
+        "fiber_g": 3.6,
+        "sugar_g": 2.5,
+        "sodium_mg": 662.4
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": [],
+      "notes": ["oil soaked up in frying isn't counted"]
+    }
+  },
   "0067542309": {
     "servings": 4,
     "plant": { "qualifying_g": 456, "dish_g": 981, "share": 0.465, "per_serving_g": 114, "plants": 2 },
@@ -1839,26 +1858,23 @@
   "43d3ac6309": { "servings": 4, "plant": { "qualifying_g": 45, "dish_g": 806, "share": 0.056, "per_serving_g": 11, "plants": 1 } },
   "44ad43250d": {
     "servings": 6,
-    "plant": { "qualifying_g": 110, "dish_g": 1716, "share": 0.064, "per_serving_g": 18, "plants": 1 },
+    "plant": { "qualifying_g": 110, "dish_g": 1686, "share": 0.065, "per_serving_g": 18, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 551.3,
-        "protein_g": 39.5,
-        "carbs_g": 3.8,
+        "calories": 558.3,
+        "protein_g": 39.7,
+        "carbs_g": 5.6,
         "fat_g": 40.9,
         "saturated_fat_g": 14.2,
-        "fiber_g": 0.8,
-        "sugar_g": 1.0,
+        "fiber_g": 1.2,
+        "sugar_g": 2.4,
         "sodium_mg": 927.0
       },
       "at_least": ["calories", "fat_g", "saturated_fat_g"],
-      "left_out": [
-        "sour orange juice, or half orange and half lime juice (no USDA data)",
-        "Scotch bonnet chili, left whole (no USDA data)",
-        "pikliz, fried plantains and rice, to serve"
-      ],
+      "left_out": ["Scotch bonnet chili, left whole (no USDA data)", "pikliz, fried plantains and rice, to serve"],
       "notes": [
-        "'sour orange juice, or half orange and half lime juice': worked out with the first option, sour orange juice",
+        "'sour orange juice, or half orange and half lime juice': worked out with orange, which the recipe names",
+        "'sour orange juice, or half orange and half lime juice': worked out with the first option, orange",
         "oil soaked up in frying isn't counted"
       ]
     }
@@ -2370,6 +2386,25 @@
       "notes": ["vegetable broth: sodium varies by brand; USDA's typical value is used"]
     }
   },
+  "5991b57908": {
+    "servings": 6,
+    "plant": { "qualifying_g": 150, "dish_g": 1508, "share": 0.099, "per_serving_g": 25, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 201.2,
+        "protein_g": 7.7,
+        "carbs_g": 40.1,
+        "fat_g": 1.4,
+        "saturated_fat_g": 0.2,
+        "fiber_g": 5.7,
+        "sugar_g": 4.4,
+        "sodium_mg": 644.4
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": [],
+      "notes": ["oil soaked up in frying isn't counted"]
+    }
+  },
   "5a0520400c": { "servings": 4, "plant": { "qualifying_g": 120, "dish_g": 2027, "share": 0.059, "per_serving_g": 30, "plants": 2 } },
   "5a4e108c11": {
     "servings": 4,
@@ -2424,7 +2459,7 @@
       ]
     }
   },
-  "5baddf4c0c": { "servings": 6, "plant": { "qualifying_g": 850, "dish_g": 1103, "share": 0.771, "per_serving_g": 142, "plants": 2 } },
+  "5baddf4c0c": { "servings": 6, "plant": { "qualifying_g": 850, "dish_g": 1073, "share": 0.793, "per_serving_g": 142, "plants": 2 } },
   "5bcc2daf06": { "servings": 2, "plant": { "qualifying_g": 121, "dish_g": 828, "share": 0.146, "per_serving_g": 60, "plants": 1 } },
   "5bd0a6830a": {
     "servings": 4,
@@ -2616,6 +2651,25 @@
     }
   },
   "6268d4400a": { "servings": 4, "plant": { "qualifying_g": 119, "dish_g": 1544, "share": 0.077, "per_serving_g": 30, "plants": 2 } },
+  "62e2c0a00b": {
+    "servings": 6,
+    "plant": { "qualifying_g": 1380, "dish_g": 2367, "share": 0.583, "per_serving_g": 230, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 395.9,
+        "protein_g": 17.2,
+        "carbs_g": 77.8,
+        "fat_g": 2.3,
+        "saturated_fat_g": 0.3,
+        "fiber_g": 9.0,
+        "sugar_g": 7.0,
+        "sodium_mg": 433.2
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": [],
+      "notes": ["oil soaked up in frying isn't counted", "tomato sauce: sodium varies by brand; USDA's typical value is used"]
+    }
+  },
   "631383960b": {
     "servings": 4,
     "plant": { "qualifying_g": 337, "dish_g": 2083, "share": 0.162, "per_serving_g": 84, "plants": 2 },
@@ -2904,9 +2958,9 @@
         "sugar_g": 1.7,
         "sodium_mg": 404.7
       },
-      "at_least": [],
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
       "left_out": ["carom (ajwain) seeds (no USDA data)", "garam masala (no USDA data)"],
-      "notes": ["sugar: USDA has no value for coriander seed (a few grams), so it isn't counted"]
+      "notes": ["oil soaked up in frying isn't counted", "sugar: USDA has no value for coriander seed (a few grams), so it isn't counted"]
     }
   },
   "68acd63309": {
@@ -4753,14 +4807,14 @@
     "plant": { "qualifying_g": 2380, "dish_g": 4061, "share": 0.586, "per_serving_g": 297, "plants": 5 },
     "nutrition": {
       "per_serving": {
-        "calories": 500.9,
+        "calories": 494.1,
         "protein_g": 11.5,
-        "carbs_g": 82.3,
-        "fat_g": 15.4,
+        "carbs_g": 79.9,
+        "fat_g": 15.5,
         "saturated_fat_g": 2.4,
-        "fiber_g": 7.4,
+        "fiber_g": 7.8,
         "sugar_g": null,
-        "sodium_mg": 964.6
+        "sodium_mg": 1042.8
       },
       "at_least": [],
       "left_out": ["sliced tomato and onion salad (achichuk), to serve"],
@@ -4930,25 +4984,6 @@
   },
   "b42753610d": { "servings": 4, "plant": { "qualifying_g": 680, "dish_g": 1348, "share": 0.505, "per_serving_g": 170, "plants": 1 } },
   "b54141f10c": { "servings": 4, "plant": { "qualifying_g": 484, "dish_g": 687, "share": 0.704, "per_serving_g": 121, "plants": 2 } },
-  "b55a3ea50b": {
-    "servings": 6,
-    "plant": { "qualifying_g": 1380, "dish_g": 2367, "share": 0.583, "per_serving_g": 230, "plants": 4 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 556.5,
-        "protein_g": 17.2,
-        "carbs_g": 77.8,
-        "fat_g": 20.4,
-        "saturated_fat_g": 3.2,
-        "fiber_g": 9.0,
-        "sugar_g": 7.0,
-        "sodium_mg": 433.2
-      },
-      "at_least": [],
-      "left_out": [],
-      "notes": ["tomato sauce: sodium varies by brand; USDA's typical value is used"]
-    }
-  },
   "b64926a10b": { "servings": 4, "plant": { "qualifying_g": 308, "dish_g": 1669, "share": 0.185, "per_serving_g": 77, "plants": 2 } },
   "b770d26013": {
     "servings": 4,
@@ -6062,14 +6097,14 @@
     "plant": { "qualifying_g": 1217, "dish_g": 3806, "share": 0.32, "per_serving_g": 152, "plants": 3 },
     "nutrition": {
       "per_serving": {
-        "calories": 731.3,
+        "calories": 724.5,
         "protein_g": 25.2,
-        "carbs_g": 70.2,
-        "fat_g": 38.8,
+        "carbs_g": 67.7,
+        "fat_g": 39.0,
         "saturated_fat_g": 12.8,
-        "fiber_g": 4.7,
+        "fiber_g": 5.2,
         "sugar_g": null,
-        "sodium_mg": 959.3
+        "sodium_mg": 1037.6
       },
       "at_least": [],
       "left_out": ["chickpeas, drained (optional)", "sliced tomato and onion salad (achichuk), to serve"],
@@ -6333,25 +6368,6 @@
       ]
     }
   },
-  "ee6bf98805": {
-    "servings": 6,
-    "plant": { "qualifying_g": 150, "dish_g": 1690, "share": 0.089, "per_serving_g": 25, "plants": 1 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 675.3,
-        "protein_g": 9.7,
-        "carbs_g": 29.1,
-        "fat_g": 58.9,
-        "saturated_fat_g": 9.1,
-        "fiber_g": 3.6,
-        "sugar_g": 2.5,
-        "sodium_mg": 663.5
-      },
-      "at_least": [],
-      "left_out": [],
-      "notes": []
-    }
-  },
   "ef2413ba09": {
     "servings": 4,
     "plant": { "qualifying_g": 255, "dish_g": 1156, "share": 0.221, "per_serving_g": 64, "plants": 1 },
@@ -6391,25 +6407,6 @@
         "feta: sodium varies by brand; USDA's typical value is used",
         "olives: sodium varies by brand; USDA's typical value is used"
       ]
-    }
-  },
-  "f0f1637208": {
-    "servings": 6,
-    "plant": { "qualifying_g": 150, "dish_g": 1508, "share": 0.099, "per_serving_g": 25, "plants": 1 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 678.6,
-        "protein_g": 7.7,
-        "carbs_g": 40.1,
-        "fat_g": 55.4,
-        "saturated_fat_g": 7.6,
-        "fiber_g": 5.7,
-        "sugar_g": 4.4,
-        "sodium_mg": 645.5
-      },
-      "at_least": [],
-      "left_out": [],
-      "notes": []
     }
   },
   "f120fdd60b": {

@@ -309,6 +309,8 @@ def measure_recipe(recipe, foods, subset):
         flags = re.sub(r"\bplus (?:more|extra)\b[^,;()]*", "", whole["item"] if whole is not ingredient else item)
         garnish, optional, serving = bool(GARNISH.search(flags)), bool(OPTIONAL.search(flags)), bool(SERVING.search(flags))
         frying = bool(FRYING.search(flags))
+        extra = re.search(r"\bplus (?:more|extra)\b[^,;()]*", whole["item"] if whole is not ingredient else item)
+        extra_frying = bool(extra and FRYING.search(extra.group(0)))
         side = garnish or optional or serving
         if food is None:
             row["problem"] = "no food mapping"
@@ -361,6 +363,10 @@ def measure_recipe(recipe, foods, subset):
         canned = re.sub(r"\s*\(.*\)$", "", ingredient["unit"].lower().strip()).rstrip("s") in CONTAINERS or \
             bool(re.search(r"(?<!not )(?<!un)\b(?:canned|cooked|cans?)\b", item.lower()))
         # --- nutrition ---
+        if extra_frying:
+            # "1/4 cup oil, plus more for frying": the measured oil counts; the frying oil soaked up isn't known.
+            notes.add("oil soaked up in frying isn't counted")
+            lower_bound.update({"calories", "fat_g", "saturated_fat_g"})
         if frying:
             # How much frying oil a dish soaks up isn't known, so it isn't counted and the energy and fat are minimums.
             row["nutrition"] = "frying oil: left out; the amount soaked up isn't known"

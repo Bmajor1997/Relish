@@ -390,7 +390,7 @@ S Keeps 3 days in the fridge; add a splash of water when reheating, as the rice 
 @ tortilla-espanola | Tortilla Española (Spanish Omelette) | 6 | 15 | 40 | eggs | Spain's beloved tapa: thin slices of potato and onion slowly poached in olive oil, folded into beaten eggs and cooked into a thick, golden cake with a soft, juicy center.
 - 2 | lb | Yukon Gold potatoes, peeled and thinly sliced
 - 1 | | large yellow onion, thinly sliced
-- 1 1/2 | cups | extra-virgin olive oil
+- 1 1/2 | cups | extra-virgin olive oil, for pan-frying (most is drained off and kept)
 - 1 1/2 | tsp | salt, divided
 - 6 | | large eggs
 # Heat the oil in a 10-inch nonstick skillet over medium-low heat. Add the potatoes, onion and 1 tsp salt. The oil should almost cover them.
@@ -409,7 +409,7 @@ V Add sliced chorizo or roasted peppers to the eggs.
 @@ vegan | Vegan Tortilla Española | 15 | 45 | - | Olive-oil-poached potatoes and onion folded into a chickpea flour batter and cooked into a golden, sliceable cake.
 - 2 | lb | Yukon Gold potatoes, peeled and thinly sliced
 - 1 | | large yellow onion, thinly sliced
-- 1 1/2 | cups | extra-virgin olive oil
+- 1 1/2 | cups | extra-virgin olive oil, for pan-frying (most is drained off and kept)
 - 1 1/2 | tsp | salt, divided
 - 1 1/4 | cups | chickpea flour
 - 1 1/4 | cups | water

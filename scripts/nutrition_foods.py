@@ -413,7 +413,7 @@ FOODS = [
       plant_name="pears"),
     F("apple", r"\bapples?\b(?! cider)", "Apples, raw, with skin", "fruit", cup="cup, quartered",
       each={"small": "small", "medium": "medium", "large": "large"}, plant_name="apples"),
-    F("orange", r"\boranges?\b", "Oranges, raw, all commercial varieties", "fruit", cup="cup, sections", each={"medium": "fruit"},
+    F("orange", r"\boranges?\b(?! (?:carrots?|peppers?|bell|sweet potato|squash|lentils?|juice|zest|blossom))", "Oranges, raw, all commercial varieties", "fruit", cup="cup, sections", each={"medium": "fruit"},
       plant_name="oranges"),
     F("mango", r"\bmangoe?s?\b", "Mangos, raw", "fruit", cup="cup pieces", each={"medium": "fruit"}, plant_name="mango"),
     F("pineapple", r"\bpineapple\b", "Pineapple, raw, all varieties", "fruit", cup="cup, chunks", each=56, units={"round": 56}, plant_name="pineapple"),

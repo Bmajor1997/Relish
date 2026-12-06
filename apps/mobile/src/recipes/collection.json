@@ -8806,7 +8806,7 @@
       { "amount": "1", "unit": "cup", "item": "rice" },
       { "amount": "1", "unit": "cup", "item": "small macaroni" },
       { "amount": "2", "unit": "", "item": "onions, thinly sliced" },
-      { "amount": "1/2", "unit": "cup", "item": "vegetable oil" },
+      { "amount": "1/2", "unit": "cup", "item": "vegetable oil, for frying the onions (some is kept for cooking)" },
       { "amount": "1", "unit": "can (15 oz)", "item": "chickpeas, drained" },
       { "amount": "1", "unit": "can (15 oz)", "item": "tomato sauce" },
       { "amount": "3", "unit": "cloves", "item": "garlic, minced" },
@@ -12457,7 +12457,7 @@
     "ingredients": [
       { "amount": "2", "unit": "lb", "item": "Yukon Gold potatoes, peeled and thinly sliced" },
       { "amount": "1", "unit": "", "item": "large yellow onion, thinly sliced" },
-      { "amount": "1 1/2", "unit": "cups", "item": "extra-virgin olive oil" },
+      { "amount": "1 1/2", "unit": "cups", "item": "extra-virgin olive oil, for pan-frying (most is drained off and kept)" },
       { "amount": "1 1/2", "unit": "tsp", "item": "salt, divided" },
       { "amount": "6", "unit": "", "item": "large eggs" }
     ],

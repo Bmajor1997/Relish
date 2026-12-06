@@ -34589,7 +34589,7 @@
  },
  "egyptian-koshari|regular": {
   "title": "Egyptian Koshari",
-  "fingerprint": "b55a3ea50b",
+  "fingerprint": "62e2c0a00b",
   "ingredients": [
    {
     "line": "1 cup brown lentils",
@@ -34652,7 +34652,7 @@
     "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
    },
    {
-    "line": "1/2 cup vegetable oil",
+    "line": "1/2 cup vegetable oil, for frying the onions (some is kept for cooking)",
     "food": "vegetable oil",
     "group": "fat",
     "state": "raw",
@@ -34664,7 +34664,8 @@
      109.0,
      109.0
     ],
-    "how": "1 cup = 218 g (USDA: 1 cup)"
+    "how": "1 cup = 218 g (USDA: 1 cup)",
+    "nutrition": "frying oil: left out; the amount soaked up isn't known"
    },
    {
     "line": "1 can (15 oz) chickpeas, drained",
@@ -34759,29 +34760,34 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 3338.9,
+    "calories": 2375.4,
     "protein_g": 102.9,
     "carbs_g": 466.5,
-    "fat_g": 122.6,
-    "saturated_fat_g": 18.9,
+    "fat_g": 13.6,
+    "saturated_fat_g": 1.8,
     "fiber_g": 53.7,
     "sugar_g": 42.3,
     "sodium_mg": 2599.4
    },
    "per_serving": {
-    "calories": 556.5,
+    "calories": 395.9,
     "protein_g": 17.2,
     "carbs_g": 77.8,
-    "fat_g": 20.4,
-    "saturated_fat_g": 3.2,
+    "fat_g": 2.3,
+    "saturated_fat_g": 0.3,
     "fiber_g": 9.0,
     "sugar_g": 7.0,
     "sodium_mg": 433.2
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
    "left_out": [],
    "notes": [
+    "oil soaked up in frying isn't counted",
     "tomato sauce: sodium varies by brand; USDA's typical value is used"
    ]
   },
@@ -45101,9 +45107,13 @@
    },
    {
     "line": "1/2 cup sour orange juice, or half orange and half lime juice",
-    "food": "sour orange juice",
-    "group": "seasoning",
+    "food": "orange",
+    "group": "fruit",
     "state": "raw",
+    "sr": {
+     "ndb": "09200",
+     "description": "Oranges, raw, all commercial varieties"
+    },
     "alternatives": [
      "sour orange juice",
      "orange juice",
@@ -45112,11 +45122,10 @@
      "lime"
     ],
     "grams": [
-     120.0,
-     120.0
+     90.0,
+     90.0
     ],
-    "how": "1 cup = 240 g (Relish estimate)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 cup = 180 g (USDA: 1 cup, sections)"
    },
    {
     "line": "1  lime, juiced",
@@ -45277,23 +45286,23 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 3307.5,
-    "protein_g": 237.3,
-    "carbs_g": 22.9,
-    "fat_g": 245.5,
+    "calories": 3349.8,
+    "protein_g": 238.1,
+    "carbs_g": 33.4,
+    "fat_g": 245.6,
     "saturated_fat_g": 85.1,
-    "fiber_g": 4.7,
-    "sugar_g": 5.8,
+    "fiber_g": 6.9,
+    "sugar_g": 14.3,
     "sodium_mg": 5562.3
    },
    "per_serving": {
-    "calories": 551.3,
-    "protein_g": 39.5,
-    "carbs_g": 3.8,
+    "calories": 558.3,
+    "protein_g": 39.7,
+    "carbs_g": 5.6,
     "fat_g": 40.9,
     "saturated_fat_g": 14.2,
-    "fiber_g": 0.8,
-    "sugar_g": 1.0,
+    "fiber_g": 1.2,
+    "sugar_g": 2.4,
     "sodium_mg": 927.0
    },
    "servings": 6,
@@ -45303,20 +45312,20 @@
     "saturated_fat_g"
    ],
    "left_out": [
-    "sour orange juice, or half orange and half lime juice (no USDA data)",
     "Scotch bonnet chili, left whole (no USDA data)",
     "pikliz, fried plantains and rice, to serve"
    ],
    "notes": [
-    "'sour orange juice, or half orange and half lime juice': worked out with the first option, sour orange juice",
+    "'sour orange juice, or half orange and half lime juice': worked out with orange, which the recipe names",
+    "'sour orange juice, or half orange and half lime juice': worked out with the first option, orange",
     "oil soaked up in frying isn't counted"
    ]
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 110,
-   "dish_g": 1716,
-   "share": 0.064,
+   "dish_g": 1686,
+   "share": 0.065,
    "per_serving_g": 18,
    "plants": 1
   },
@@ -45359,9 +45368,13 @@
    },
    {
     "line": "1/2 cup sour orange juice, or half orange and half lime juice",
-    "food": "sour orange juice",
-    "group": "seasoning",
+    "food": "orange",
+    "group": "fruit",
     "state": "raw",
+    "sr": {
+     "ndb": "09200",
+     "description": "Oranges, raw, all commercial varieties"
+    },
     "alternatives": [
      "sour orange juice",
      "orange juice",
@@ -45370,11 +45383,10 @@
      "lime"
     ],
     "grams": [
-     120.0,
-     120.0
+     90.0,
+     90.0
     ],
-    "how": "1 cup = 240 g (Relish estimate)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 cup = 180 g (USDA: 1 cup, sections)"
    },
    {
     "line": "1/2 cup epis (blend of parsley, green onion, peppers, garlic, thyme and oil)",
@@ -45509,8 +45521,8 @@
   ],
   "plant": {
    "qualifying_g": 850,
-   "dish_g": 1103,
-   "share": 0.771,
+   "dish_g": 1073,
+   "share": 0.793,
    "per_serving_g": 142,
    "plants": 2
   },
@@ -45553,9 +45565,13 @@
    },
    {
     "line": "1/2 cup sour orange juice, or half orange and half lime juice",
-    "food": "sour orange juice",
-    "group": "seasoning",
+    "food": "orange",
+    "group": "fruit",
     "state": "raw",
+    "sr": {
+     "ndb": "09200",
+     "description": "Oranges, raw, all commercial varieties"
+    },
     "alternatives": [
      "sour orange juice",
      "orange juice",
@@ -45564,11 +45580,10 @@
      "lime"
     ],
     "grams": [
-     120.0,
-     120.0
+     90.0,
+     90.0
     ],
-    "how": "1 cup = 240 g (Relish estimate)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 cup = 180 g (USDA: 1 cup, sections)"
    },
    {
     "line": "1/2 cup epis (blend of parsley, green onion, peppers, garlic, thyme and oil)",
@@ -45703,8 +45718,8 @@
   ],
   "plant": {
    "qualifying_g": 850,
-   "dish_g": 1103,
-   "share": 0.771,
+   "dish_g": 1073,
+   "share": 0.793,
    "per_serving_g": 142,
    "plants": 2
   },
@@ -82127,12 +82142,17 @@
     "sodium_mg": 404.7
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
    "left_out": [
     "carom (ajwain) seeds (no USDA data)",
     "garam masala (no USDA data)"
    ],
    "notes": [
+    "oil soaked up in frying isn't counted",
     "sugar: USDA has no value for coriander seed (a few grams), so it isn't counted"
    ]
   },
@@ -93222,7 +93242,7 @@
  },
  "tortilla-espanola|regular": {
   "title": "Tortilla Española (Spanish Omelette)",
-  "fingerprint": "ee6bf98805",
+  "fingerprint": "0006638f05",
   "ingredients": [
    {
     "line": "2 lb Yukon Gold potatoes, peeled and thinly sliced",
@@ -93255,7 +93275,7 @@
     "how": "1 large = 150 g (USDA: 1 large)"
    },
    {
-    "line": "1 1/2 cups extra-virgin olive oil",
+    "line": "1 1/2 cups extra-virgin olive oil, for pan-frying (most is drained off and kept)",
     "food": "olive oil",
     "group": "fat",
     "state": "raw",
@@ -93267,7 +93287,8 @@
      324.0,
      324.0
     ],
-    "how": "1 cup = 216 g (USDA: 1 cup)"
+    "how": "1 cup = 216 g (USDA: 1 cup)",
+    "nutrition": "frying oil: left out; the amount soaked up isn't known"
    },
    {
     "line": "1 1/2 tsp salt, divided",
@@ -93302,29 +93323,35 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 4051.7,
+    "calories": 1187.5,
     "protein_g": 57.9,
     "carbs_g": 174.8,
-    "fat_g": 353.5,
-    "saturated_fat_g": 54.4,
+    "fat_g": 29.5,
+    "saturated_fat_g": 9.7,
     "fiber_g": 21.6,
     "sugar_g": 14.9,
-    "sodium_mg": 3981.1
+    "sodium_mg": 3974.7
    },
    "per_serving": {
-    "calories": 675.3,
+    "calories": 197.9,
     "protein_g": 9.7,
     "carbs_g": 29.1,
-    "fat_g": 58.9,
-    "saturated_fat_g": 9.1,
+    "fat_g": 4.9,
+    "saturated_fat_g": 1.6,
     "fiber_g": 3.6,
     "sugar_g": 2.5,
-    "sodium_mg": 663.5
+    "sodium_mg": 662.4
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
    "left_out": [],
-   "notes": []
+   "notes": [
+    "oil soaked up in frying isn't counted"
+   ]
   },
   "unknown": [],
   "plant": {
@@ -93338,7 +93365,7 @@
  },
  "tortilla-espanola|vegan": {
   "title": "Vegan Tortilla Española",
-  "fingerprint": "f0f1637208",
+  "fingerprint": "5991b57908",
   "ingredients": [
    {
     "line": "2 lb Yukon Gold potatoes, peeled and thinly sliced",
@@ -93371,7 +93398,7 @@
     "how": "1 large = 150 g (USDA: 1 large)"
    },
    {
-    "line": "1 1/2 cups extra-virgin olive oil",
+    "line": "1 1/2 cups extra-virgin olive oil, for pan-frying (most is drained off and kept)",
     "food": "olive oil",
     "group": "fat",
     "state": "raw",
@@ -93383,7 +93410,8 @@
      324.0,
      324.0
     ],
-    "how": "1 cup = 216 g (USDA: 1 cup)"
+    "how": "1 cup = 216 g (USDA: 1 cup)",
+    "nutrition": "frying oil: left out; the amount soaked up isn't known"
    },
    {
     "line": "1 1/2 tsp salt, divided",
@@ -93455,29 +93483,35 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 4071.3,
+    "calories": 1207.1,
     "protein_g": 46.1,
     "carbs_g": 240.3,
-    "fat_g": 332.7,
-    "saturated_fat_g": 45.8,
+    "fat_g": 8.7,
+    "saturated_fat_g": 1.1,
     "fiber_g": 34.2,
     "sugar_g": 26.3,
-    "sodium_mg": 3872.7
+    "sodium_mg": 3866.3
    },
    "per_serving": {
-    "calories": 678.6,
+    "calories": 201.2,
     "protein_g": 7.7,
     "carbs_g": 40.1,
-    "fat_g": 55.4,
-    "saturated_fat_g": 7.6,
+    "fat_g": 1.4,
+    "saturated_fat_g": 0.2,
     "fiber_g": 5.7,
     "sugar_g": 4.4,
-    "sodium_mg": 645.5
+    "sodium_mg": 644.4
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
    "left_out": [],
-   "notes": []
+   "notes": [
+    "oil soaked up in frying isn't counted"
+   ]
   },
   "unknown": [],
   "plant": {
@@ -95909,12 +95943,12 @@
    },
    {
     "line": "2 lb yellow and orange carrots, cut into thick matchsticks",
-    "food": "orange",
-    "group": "fruit",
+    "food": "carrots",
+    "group": "vegetable",
     "state": "raw",
     "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
+     "ndb": "11124",
+     "description": "Carrots, raw"
     },
     "grams": [
      907.2,
@@ -96069,24 +96103,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 5850.7,
+    "calories": 5796.2,
     "protein_g": 201.7,
-    "carbs_g": 561.3,
-    "fat_g": 310.6,
-    "saturated_fat_g": 102.5,
-    "fiber_g": 37.6,
+    "carbs_g": 541.6,
+    "fat_g": 311.7,
+    "saturated_fat_g": 102.7,
+    "fiber_g": 41.2,
     "sugar_g": null,
-    "sodium_mg": 7674.5
+    "sodium_mg": 8300.5
    },
    "per_serving": {
-    "calories": 731.3,
+    "calories": 724.5,
     "protein_g": 25.2,
-    "carbs_g": 70.2,
-    "fat_g": 38.8,
+    "carbs_g": 67.7,
+    "fat_g": 39.0,
     "saturated_fat_g": 12.8,
-    "fiber_g": 4.7,
+    "fiber_g": 5.2,
     "sugar_g": null,
-    "sodium_mg": 959.3
+    "sodium_mg": 1037.6
    },
    "servings": 8,
    "at_least": [],
@@ -96164,12 +96198,12 @@
    },
    {
     "line": "2 lb yellow and orange carrots, cut into thick matchsticks",
-    "food": "orange",
-    "group": "fruit",
+    "food": "carrots",
+    "group": "vegetable",
     "state": "raw",
     "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
+     "ndb": "11124",
+     "description": "Carrots, raw"
     },
     "grams": [
      907.2,
@@ -96323,24 +96357,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 4007.4,
-    "protein_g": 92.0,
-    "carbs_g": 658.7,
-    "fat_g": 123.2,
-    "saturated_fat_g": 19.0,
-    "fiber_g": 59.1,
+    "calories": 3953.0,
+    "protein_g": 91.9,
+    "carbs_g": 639.0,
+    "fat_g": 124.3,
+    "saturated_fat_g": 19.2,
+    "fiber_g": 62.7,
     "sugar_g": null,
-    "sodium_mg": 7716.5
+    "sodium_mg": 8342.4
    },
    "per_serving": {
-    "calories": 500.9,
+    "calories": 494.1,
     "protein_g": 11.5,
-    "carbs_g": 82.3,
-    "fat_g": 15.4,
+    "carbs_g": 79.9,
+    "fat_g": 15.5,
     "saturated_fat_g": 2.4,
-    "fiber_g": 7.4,
+    "fiber_g": 7.8,
     "sugar_g": null,
-    "sodium_mg": 964.6
+    "sodium_mg": 1042.8
    },
    "servings": 8,
    "at_least": [],
@@ -96418,12 +96452,12 @@
    },
    {
     "line": "2 lb yellow and orange carrots, cut into thick matchsticks",
-    "food": "orange",
-    "group": "fruit",
+    "food": "carrots",
+    "group": "vegetable",
     "state": "raw",
     "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
+     "ndb": "11124",
+     "description": "Carrots, raw"
     },
     "grams": [
      907.2,
@@ -96577,24 +96611,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 4007.4,
-    "protein_g": 92.0,
-    "carbs_g": 658.7,
-    "fat_g": 123.2,
-    "saturated_fat_g": 19.0,
-    "fiber_g": 59.1,
+    "calories": 3953.0,
+    "protein_g": 91.9,
+    "carbs_g": 639.0,
+    "fat_g": 124.3,
+    "saturated_fat_g": 19.2,
+    "fiber_g": 62.7,
     "sugar_g": null,
-    "sodium_mg": 7716.5
+    "sodium_mg": 8342.4
    },
    "per_serving": {
-    "calories": 500.9,
+    "calories": 494.1,
     "protein_g": 11.5,
-    "carbs_g": 82.3,
-    "fat_g": 15.4,
+    "carbs_g": 79.9,
+    "fat_g": 15.5,
     "saturated_fat_g": 2.4,
-    "fiber_g": 7.4,
+    "fiber_g": 7.8,
     "sugar_g": null,
-    "sodium_mg": 964.6
+    "sodium_mg": 1042.8
    },
    "servings": 8,
    "at_least": [],
