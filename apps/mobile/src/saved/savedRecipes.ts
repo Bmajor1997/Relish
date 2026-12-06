@@ -1,7 +1,7 @@
 // Saved recipes belong to the signed-in account: each account has its own list, so people who share a phone never
 // see each other's recipes or share one free limit. The lists live on the phone for now (see docs/PROJECT-PLAN.md:
 // account sync comes later). Each recipe can keep its own photo, stored privately on the phone (see photoStore.ts).
-import { parse_saved_list } from "../recipes/parse";
+import { parse_recipe, parse_saved_list } from "../recipes/parse";
 import { merge_saved, parse_removed, saved_key, type RemovedRecipe } from "./savedMerge";
 import type { Kind, Recipe, SavedRecipe } from "../recipes/types";
 
@@ -125,8 +125,10 @@ export function create_saved_recipes(
         // Saving the same recipe twice moves it to the top instead of making a copy.
         const replaced = list.filter((s) => s.recipe.title === recipe.title);
         const others = list.filter((s) => s.recipe.title !== recipe.title);
-        // Never replace the person's own recipe with one of the same name from Relish.
-        if (replaced.some((s) => s.mine)) throw new OwnRecipeNameError(recipe.title);
+        // Never replace the person's own recipe with one of the same name from Relish, whatever its capitals (sync
+        // tells recipes apart by the name in lower case).
+        const key = recipe.title.trim().toLowerCase();
+        if (list.some((s) => s.mine && saved_key(s) === key)) throw new OwnRecipeNameError(recipe.title);
         if (limit !== undefined && replaced.length === 0 && others.length >= limit) throw new SavedLimitError(limit);
         if (others.length >= MAX_SAVED) throw new Error(`You can save up to ${MAX_SAVED} recipes. Remove some to save more.`);
         const id = new_id();
@@ -172,6 +174,12 @@ export function create_saved_recipes(
         if (id && !existing) throw new Error("That recipe is no longer in Saved.");
         const key = recipe.title.trim().toLowerCase();
         if (list.some((s) => s.id !== existing?.id && saved_key(s) === key)) throw new OwnRecipeNameError(recipe.title);
+        // Kept only if it reads back the way every saved recipe is read (limits on lengths and counts).
+        try {
+          parse_recipe(recipe);
+        } catch {
+          throw new Error("That recipe is too long to save. Shorten some ingredients or steps.");
+        }
         if (!existing && list.length >= MAX_SAVED) throw new Error(`You can save up to ${MAX_SAVED} recipes. Remove some to save more.`);
         const entry_id = existing?.id ?? new_id();
         let photo = existing?.photo_uri ?? null;

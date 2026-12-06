@@ -31,8 +31,9 @@ export const EMPTY_FORM: OwnRecipeForm = {
   note: "",
 };
 
-const MAX_INGREDIENTS = 60;
-const MAX_STEPS = 40;
+// The same limits as every saved recipe (parse_recipe in recipes/parse.ts), so one typed in is never dropped on reading.
+const MAX_INGREDIENTS = 40;
+const MAX_STEPS = 30;
 
 // Units written in front of an ingredient, by the words people type. Anything else stays part of the ingredient.
 const UNIT_WORDS: Record<string, string> = {
@@ -145,7 +146,8 @@ export function recipe_from_form(form: OwnRecipeForm): Recipe {
     cook_minutes: whole(form.cook_minutes, 2880),
     ingredients: lines(form.ingredients)
       .slice(0, MAX_INGREDIENTS)
-      .map((line) => parse_ingredient_line(line.slice(0, 200)))
+      .map((line) => parse_ingredient_line(line))
+      .map((i) => ({ amount: i.amount.slice(0, 40), unit: i.unit.slice(0, 40), item: i.item.slice(0, 200) }))
       .filter((i) => i.item),
     steps: lines(form.steps)
       .slice(0, MAX_STEPS)

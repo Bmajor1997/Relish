@@ -45,6 +45,22 @@ describe("the recipe form", () => {
     expect(parse_ingredient_line("- Salt to taste")).toEqual({ amount: "", unit: "", item: "Salt to taste" });
   });
 
+  it("keeps to the limits every saved recipe is read with, so a long one is never dropped", async () => {
+    const many = (n: number, word: string) => Array.from({ length: n }, (_, i) => `${word} ${i + 1}`).join("\n");
+    expect(form_problem({ ...EMPTY_FORM, title: "Big", ingredients: many(41, "item"), steps: "Go." })).toBe(
+      "A recipe can have up to 40 ingredients.",
+    );
+    expect(form_problem({ ...EMPTY_FORM, title: "Big", ingredients: "x", steps: many(31, "Step") })).toBe(
+      "A recipe can have up to 30 steps.",
+    );
+    const full = recipe_from_form({ ...EMPTY_FORM, title: "Big", ingredients: many(40, "item"), steps: many(30, "Stir") });
+    const saved = create_saved_recipes(memory(), "u1");
+    const entry = await saved.save_own("meal", full);
+    expect((await saved.find(entry.id))?.recipe.ingredients).toHaveLength(40);
+    const long_amount = recipe_from_form({ ...EMPTY_FORM, title: "Odd", ingredients: `${"1".repeat(60)} cups flour`, steps: "Go." });
+    expect(long_amount.ingredients[0].amount.length).toBeLessThanOrEqual(40);
+  });
+
   it("says what is still missing before saving", () => {
     expect(form_problem(EMPTY_FORM)).toBe("Add a name, at least one ingredient and at least one step.");
     expect(form_problem({ ...EMPTY_FORM, title: "Toast", ingredients: "bread" })).toBe("Add at least one step.");
@@ -109,9 +125,9 @@ describe("My Recipes in Saved", () => {
     const saved = create_saved_recipes(memory(), "u1");
     await saved.save("meal", { ...soup, title: "Paella" });
     await expect(saved.save_own("meal", { ...soup, title: "paella" })).rejects.toBeInstanceOf(OwnRecipeNameError);
-    await saved.save_own("meal", { ...soup, title: "Gumbo" });
+    await saved.save_own("meal", { ...soup, title: "gumbo" });
     await expect(saved.save("meal", { ...soup, title: "Gumbo" })).rejects.toBeInstanceOf(OwnRecipeNameError);
-    expect((await saved.list()).find((s) => s.recipe.title === "Gumbo")?.mine).toBe(true);
+    expect((await saved.list()).filter((s) => s.recipe.title.toLowerCase() === "gumbo").map((s) => s.mine)).toEqual([true]);
   });
 
   it("is kept through the phone's storage, filtered as My Recipes, and never takes a Relish dish's photo", async () => {
