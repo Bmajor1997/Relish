@@ -714,6 +714,12 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         sync_saved();
         if (!active()) return;
         set_current({ ...current, savedId: null });
+      } else if (mine) {
+        // Someone's own recipe opened from the Portion log after it left Saved: it goes back to My Recipes as theirs.
+        const entry = await saved.save_own(kind, recipe);
+        sync_saved();
+        if (!active()) return;
+        set_current({ ...current, savedId: entry.id });
       } else {
         // Saved with its cover photo, downloaded to the phone so Saved works offline. Free accounts keep up to 3
         // recipes, however they found them (a photo or the Home wall); photosLeft is null only for subscribers.

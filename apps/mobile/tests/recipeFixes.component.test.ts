@@ -164,6 +164,11 @@ const fake_saved = {
     mocks.saved_list = [entry, ...mocks.saved_list.filter((s) => s.recipe.title !== recipe.title)];
     return entry;
   },
+  save_own: async (kind: string, recipe: Recipe) => {
+    const entry = { id: `own${mocks.saved_list.length + 1}`, kind, recipe, photo_uri: null, mine: true };
+    mocks.saved_list = [entry, ...mocks.saved_list];
+    return entry;
+  },
   remove: async (id: string) => void (mocks.saved_list = mocks.saved_list.filter((s) => s.id !== id)),
   restore_cover: (id: string, image_url: string) => mocks.restore_cover(id, image_url),
 };
@@ -773,4 +778,13 @@ it("never marks a Relish recipe as Saved because the person's own recipe has the
   mocks.saved_list = [{ id: "own1", kind: "meal", recipe: PASTA, photo_uri: null, mine: true } as never];
   await open(ready(PASTA, "meal"));
   expect(tree!.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === "Save recipe").length).toBe(1);
+});
+
+it("saves a logged own recipe that left Saved back into My Recipes as the person's own", async () => {
+  const own = { ...PASTA, title: "Mom's pasta bake" };
+  await open(ready(own, "meal", { guesses: [], mine: true, picked: true, loggedVersion: "Regular", loggedRecipe: own }));
+  const save = tree!.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === "Save recipe")[0];
+  await act(async () => (save.props.onPress as () => Promise<void>)());
+  expect(mocks.saved_list).toEqual([expect.objectContaining({ mine: true, recipe: own })]);
+  expect(tree!.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === "Edit your recipe")).toHaveLength(1);
 });
