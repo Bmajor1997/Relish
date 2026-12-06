@@ -577,6 +577,9 @@ FOODS = [
     F("catfish", r"\bcatfish\b", "Fish, catfish, channel, farmed, raw", "protein", each=142),
     F("trout", r"\btrout\b", "Fish, trout, rainbow, farmed, raw", "protein", each=142),
     # --- dairy ---------------------------------------------------------------------------------------------------------
+    F("soy milk", r"\b(?:unsweetened )?soy ?milk\b", "Soymilk (all flavors), unsweetened, with added calcium, vitamins A and D", "dairy", cup="cup"),
+    F("dairy-free substitute", r"\b(?:dairy-free|vegan|plant-based|non-dairy)(?: [\w-]+){0,4}? (?:yogurt|sour cream|cheese|feta(?:-style cheese)?|mayo(?:nnaise)?|butter|cream|parmesan)\b",
+      None, "dairy", cup=240, tbsp=15, pending="vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter)"),
     F("feta", r"\bfeta\b", "Cheese, feta", "dairy", cup="cup, crumbled", brand=True),
     F("pecorino", r"\bpecorino\b|\bromano\b", "Cheese, romano", "dairy", cup=100, tbsp=5, brand=True),
     F("parmesan", r"\bparmesan\b|\bparmigiano\b|\bgrana padano\b", "Cheese, parmesan, grated", "dairy",

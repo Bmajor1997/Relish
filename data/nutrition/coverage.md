@@ -5,7 +5,7 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 394; recipes including vegetarian and vegan versions: 486
-- With nutrition: 364 (75%)
+- With nutrition: 361 (74%)
 - With Plant-packed quantities: 486 (100%)
 - Meeting the quantity thresholds: 132
 
@@ -49,10 +49,15 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no food mapping: 1 tsp red fermented bean curd or a few drops red food coloring (optional)
 - 1 × no exact USDA food yet: curry and chili pastes: 2 tbsp doubanjiang (spicy bean paste)
 - 1 × no exact USDA food yet: mandarin pancakes: 20  mandarin pancakes, warmed
+- 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1 cup plain unsweetened nut-free dairy-free yogurt made from soy
 - 1 × no exact USDA food yet: curry and chili pastes: 3 1/2 oz achiote paste
 - 1 × no exact USDA food yet: curry and chili pastes: 2 tbsp vegan red curry paste
+- 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1/2 cup vegan mayo mixed with 2 tbsp ketchup and hot sauce, for dipping
 - 1 × no exact USDA food yet: halloumi: 8 oz halloumi, cut into 8 slices
 - 1 × no exact USDA food yet: dumpling wrappers: 40  round dumpling wrappers
+- 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1/4 cup vegan mayonnaise
+- 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1/4 cup dairy-free sour cream
+- 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1/2 cup finely crumbled vegan feta-style cheese
 - 1 × no exact USDA food yet: oxtail: 3 lb oxtail, in pieces
 - 1 × no exact USDA food yet: chili oil and annatto oil: 2 tbsp annatto oil or 1 tsp annatto powder
 - 1 × no exact USDA food yet: oat cream and oat milk: 1 cup oat cream, for cooking
@@ -81,6 +86,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: flatbreads (injera, naan and others): 4  vegan wheat flatbreads
 - 1 × no exact USDA food yet: curry and chili pastes: 3 tbsp laksa paste
 - 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 1 lb fresh flat rice noodles
+- 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1 1/2 cups plain unsweetened dairy-free yogurt
 - 1 × no exact USDA food yet: fermented rice and lentil batter: 3 cups dosa batter (fermented rice and urad dal)
 - 1 × no exact USDA food yet: curry and chili pastes: 1/4 cup massaman curry paste
 - 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 2 cups shredded Oaxaca cheese

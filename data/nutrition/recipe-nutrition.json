@@ -406,13 +406,13 @@
    },
    {
     "line": "dairy-free yogurt or Shirazi salad, to serve",
-    "food": "yogurt",
+    "food": "dairy-free substitute",
     "group": "dairy",
     "state": "raw",
-    "sr": {
-     "ndb": "01116",
-     "description": "Yogurt, plain, whole milk, 8 grams protein per 8 ounce"
-    },
+    "alternatives": [
+     "dairy-free substitute",
+     "yogurt"
+    ],
     "problem": "no amount",
     "nutrition": "left out (garnish, optional or for serving)"
    }
@@ -444,6 +444,7 @@
     "dairy-free yogurt or Shirazi salad, to serve"
    ],
    "notes": [
+    "'dairy-free yogurt or Shirazi salad, to serve': worked out with the first option, dairy-free substitute",
     "sugar: USDA has no value for saffron (a few grams), so it isn't counted"
    ]
   },
@@ -25835,18 +25836,15 @@
   "ingredients": [
    {
     "line": "1 cup plain unsweetened nut-free dairy-free yogurt made from soy",
-    "food": "yogurt",
+    "food": "dairy-free substitute",
     "group": "dairy",
     "state": "raw",
-    "sr": {
-     "ndb": "01116",
-     "description": "Yogurt, plain, whole milk, 8 grams protein per 8 ounce"
-    },
     "grams": [
-     245.0,
-     245.0
+     240.0,
+     240.0
     ],
-    "how": "1 cup = 245 g (USDA: 1 cup (8 fl oz))"
+    "how": "1 cup = 240 g (Relish estimate)",
+    "problem": "no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter)"
    },
    {
     "line": "1  garlic clove, finely grated",
@@ -25936,41 +25934,14 @@
     "how": "1 cup = 8.9 g (USDA: 1 cup sprigs)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 745.2,
-    "protein_g": 26.7,
-    "carbs_g": 70.8,
-    "fat_g": 41.3,
-    "saturated_fat_g": 9.4,
-    "fiber_g": 16.2,
-    "sugar_g": 21.7,
-    "sodium_mg": 1236.7
-   },
-   "per_serving": {
-    "calories": 372.6,
-    "protein_g": 13.3,
-    "carbs_g": 35.4,
-    "fat_g": 20.6,
-    "saturated_fat_g": 4.7,
-    "fiber_g": 8.1,
-    "sugar_g": 10.8,
-    "sodium_mg": 618.4
-   },
-   "servings": 2,
-   "at_least": [],
-   "left_out": [
-    "Aleppo pepper flakes (no USDA data)"
-   ],
-   "notes": [
-    "sugar: USDA has no value for dill (a few grams), so it isn't counted"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "plain unsweetened nut-free dairy-free yogurt made from soy"
+  ],
   "plant": {
    "qualifying_g": 255,
-   "dish_g": 534,
-   "share": 0.478,
+   "dish_g": 529,
+   "share": 0.483,
    "per_serving_g": 128,
    "plants": 1
   },
@@ -29634,18 +29605,18 @@
    },
    {
     "line": "1/2 cup unsweetened soy milk",
-    "food": "milk",
+    "food": "soy milk",
     "group": "dairy",
     "state": "raw",
     "sr": {
-     "ndb": "01077",
-     "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+     "ndb": "16222",
+     "description": "Soymilk (all flavors), unsweetened, with added calcium, vitamins A and D"
     },
     "grams": [
-     122.0,
-     122.0
+     121.5,
+     121.5
     ],
-    "how": "1 cup = 244 g (USDA: 1 cup)"
+    "how": "1 cup = 243 g (USDA: 1 cup)"
    },
    {
     "line": "1 1/2 cups all-purpose flour",
@@ -29751,18 +29722,15 @@
    },
    {
     "line": "1/2 cup vegan mayo mixed with 2 tbsp ketchup and hot sauce, for dipping",
-    "food": "mayonnaise",
-    "group": "fat",
+    "food": "dairy-free substitute",
+    "group": "dairy",
     "state": "raw",
-    "sr": {
-     "ndb": "04025",
-     "description": "Salad dressing, mayonnaise, regular"
-    },
     "grams": [
-     110.0,
-     110.0
+     120.0,
+     120.0
     ],
-    "how": "1 cup = 220 g (USDA: 1 cup)"
+    "how": "1 cup = 240 g (Relish estimate)",
+    "problem": "no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter)"
    },
    {
     "line": "French fries, vinegar slaw or peas and rice, to serve",
@@ -29785,12 +29753,13 @@
   ],
   "nutrition": null,
   "unknown": [
-   "king oyster mushrooms, sliced lengthwise into 1/3-inch planks"
+   "king oyster mushrooms, sliced lengthwise into 1/3-inch planks",
+   "vegan mayo mixed with 2 tbsp ketchup and hot sauce, for dipping"
   ],
   "plant": {
    "qualifying_g": 680,
-   "dish_g": 1230,
-   "share": 0.553,
+   "dish_g": 1239,
+   "share": 0.549,
    "per_serving_g": 170,
    "plants": 1
   },
@@ -35003,48 +34972,39 @@
    },
    {
     "line": "1/4 cup vegan mayonnaise",
-    "food": "mayonnaise",
-    "group": "fat",
+    "food": "dairy-free substitute",
+    "group": "dairy",
     "state": "raw",
-    "sr": {
-     "ndb": "04025",
-     "description": "Salad dressing, mayonnaise, regular"
-    },
     "grams": [
-     55.0,
-     55.0
+     60.0,
+     60.0
     ],
-    "how": "1 cup = 220 g (USDA: 1 cup)"
+    "how": "1 cup = 240 g (Relish estimate)",
+    "problem": "no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter)"
    },
    {
     "line": "1/4 cup dairy-free sour cream",
-    "food": "sour cream",
+    "food": "dairy-free substitute",
     "group": "dairy",
     "state": "raw",
-    "sr": {
-     "ndb": "01056",
-     "description": "Cream, sour, cultured"
-    },
     "grams": [
-     57.5,
-     57.5
+     60.0,
+     60.0
     ],
-    "how": "1 cup = 230 g (USDA: 1 cup)"
+    "how": "1 cup = 240 g (Relish estimate)",
+    "problem": "no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter)"
    },
    {
     "line": "1/2 cup finely crumbled vegan feta-style cheese",
-    "food": "feta",
+    "food": "dairy-free substitute",
     "group": "dairy",
     "state": "raw",
-    "sr": {
-     "ndb": "01019",
-     "description": "Cheese, feta"
-    },
     "grams": [
-     75.0,
-     75.0
+     120.0,
+     120.0
     ],
-    "how": "1 cup = 150 g (USDA: 1 cup, crumbled)"
+    "how": "1 cup = 240 g (Relish estimate)",
+    "problem": "no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter)"
    },
    {
     "line": "1 tsp ancho or guajillo chile powder, plus more to serve",
@@ -35094,45 +35054,16 @@
     "how": "1 medium = 67 g (USDA: 1 fruit (2\" dia))"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 1177.5,
-    "protein_g": 26.4,
-    "carbs_g": 89.5,
-    "fat_g": 87.5,
-    "saturated_fat_g": 26.9,
-    "fiber_g": 10.1,
-    "sugar_g": 32.0,
-    "sodium_mg": 1118.3
-   },
-   "per_serving": {
-    "calories": 294.4,
-    "protein_g": 6.6,
-    "carbs_g": 22.4,
-    "fat_g": 21.9,
-    "saturated_fat_g": 6.7,
-    "fiber_g": 2.5,
-    "sugar_g": 8.0,
-    "sodium_mg": 279.6
-   },
-   "servings": 4,
-   "at_least": [
-    "calories",
-    "carbs_g",
-    "fiber_g"
-   ],
-   "left_out": [],
-   "notes": [
-    "'ancho or guajillo chile powder, plus more to serve': worked out with the first option, ancho chiles",
-    "feta: sodium varies by brand; USDA's typical value is used",
-    "mayonnaise: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "vegan mayonnaise",
+   "dairy-free sour cream",
+   "finely crumbled vegan feta-style cheese"
+  ],
   "plant": {
    "qualifying_g": 408,
-   "dish_g": 688,
-   "share": 0.593,
+   "dish_g": 741,
+   "share": 0.551,
    "per_serving_g": 102,
    "plants": 1
   },
@@ -36262,24 +36193,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1945.5,
-    "protein_g": 78.2,
-    "carbs_g": 294.8,
-    "fat_g": 58.3,
-    "saturated_fat_g": 7.8,
-    "fiber_g": 38.8,
+    "calories": 2827.5,
+    "protein_g": 125.9,
+    "carbs_g": 441.7,
+    "fat_g": 72.3,
+    "saturated_fat_g": 9.2,
+    "fiber_g": 67.3,
     "sugar_g": null,
-    "sodium_mg": 4950.5
+    "sodium_mg": 5006.5
    },
    "per_serving": {
-    "calories": 486.4,
-    "protein_g": 19.5,
-    "carbs_g": 73.7,
-    "fat_g": 14.6,
-    "saturated_fat_g": 1.9,
-    "fiber_g": 9.7,
+    "calories": 706.9,
+    "protein_g": 31.5,
+    "carbs_g": 110.4,
+    "fat_g": 18.1,
+    "saturated_fat_g": 2.3,
+    "fiber_g": 16.8,
     "sugar_g": null,
-    "sodium_mg": 1237.6
+    "sodium_mg": 1251.6
    },
    "servings": 4,
    "at_least": [
@@ -36289,7 +36220,6 @@
    ],
    "left_out": [],
    "notes": [
-    "chickpeas (dried): canned or cooked, worked out from USDA's dry food at its cooked weight",
     "oil soaked up in frying isn't counted",
     "pickles: sodium varies by brand; USDA's typical value is used",
     "pita: sodium varies by brand; USDA's typical value is used"
@@ -36297,10 +36227,10 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 988,
-   "dish_g": 1456,
-   "share": 0.679,
-   "per_serving_g": 247,
+   "qualifying_g": 1548,
+   "dish_g": 2016,
+   "share": 0.768,
+   "per_serving_g": 387,
    "plants": 5
   },
   "plant_packed": true
@@ -43866,40 +43796,40 @@
    },
    {
     "line": "2 cups unsweetened soy milk",
-    "food": "milk",
+    "food": "soy milk",
     "group": "dairy",
     "state": "raw",
     "sr": {
-     "ndb": "01077",
-     "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+     "ndb": "16222",
+     "description": "Soymilk (all flavors), unsweetened, with added calcium, vitamins A and D"
     },
     "grams": [
-     488.0,
-     488.0
+     486.0,
+     486.0
     ],
-    "how": "1 cup = 244 g (USDA: 1 cup)"
+    "how": "1 cup = 243 g (USDA: 1 cup)"
    }
   ],
   "nutrition": {
    "batch": {
-    "calories": 2954.8,
-    "protein_g": 121.2,
-    "carbs_g": 450.0,
-    "fat_g": 78.8,
-    "saturated_fat_g": 18.1,
-    "fiber_g": 66.9,
-    "sugar_g": 69.7,
-    "sodium_mg": 4196.4
+    "calories": 2817.5,
+    "protein_g": 119.7,
+    "carbs_g": 435.0,
+    "fat_g": 70.8,
+    "saturated_fat_g": 10.0,
+    "fiber_g": 69.4,
+    "sugar_g": 47.1,
+    "sodium_mg": 4166.4
    },
    "per_serving": {
-    "calories": 492.5,
-    "protein_g": 20.2,
-    "carbs_g": 75.0,
-    "fat_g": 13.1,
-    "saturated_fat_g": 3.0,
-    "fiber_g": 11.2,
-    "sugar_g": 11.6,
-    "sodium_mg": 699.4
+    "calories": 469.6,
+    "protein_g": 20.0,
+    "carbs_g": 72.5,
+    "fat_g": 11.8,
+    "saturated_fat_g": 1.7,
+    "fiber_g": 11.6,
+    "sugar_g": 7.8,
+    "sodium_mg": 694.4
    },
    "servings": 6,
    "at_least": [],
@@ -43909,7 +43839,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 1147,
-   "dish_g": 2500,
+   "dish_g": 2498,
    "share": 0.459,
    "per_serving_g": 191,
    "plants": 3
@@ -58790,18 +58720,15 @@
    },
    {
     "line": "1 1/2 cups plain unsweetened dairy-free yogurt",
-    "food": "yogurt",
+    "food": "dairy-free substitute",
     "group": "dairy",
     "state": "raw",
-    "sr": {
-     "ndb": "01116",
-     "description": "Yogurt, plain, whole milk, 8 grams protein per 8 ounce"
-    },
     "grams": [
-     367.5,
-     367.5
+     360.0,
+     360.0
     ],
-    "how": "1 cup = 245 g (USDA: 1 cup (8 fl oz))"
+    "how": "1 cup = 240 g (Relish estimate)",
+    "problem": "no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter)"
    },
    {
     "line": "1 clove garlic, grated, for the dairy-free yogurt",
@@ -58834,39 +58761,14 @@
     "how": "1 tbsp = 1.6 g (USDA: 1 tbsp)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 1993.1,
-    "protein_g": 82.6,
-    "carbs_g": 324.4,
-    "fat_g": 45.7,
-    "saturated_fat_g": 13.0,
-    "fiber_g": 45.7,
-    "sugar_g": 51.5,
-    "sodium_mg": 3743.2
-   },
-   "per_serving": {
-    "calories": 332.2,
-    "protein_g": 13.8,
-    "carbs_g": 54.1,
-    "fat_g": 7.6,
-    "saturated_fat_g": 2.2,
-    "fiber_g": 7.6,
-    "sugar_g": 8.6,
-    "sodium_mg": 623.9
-   },
-   "servings": 6,
-   "at_least": [],
-   "left_out": [],
-   "notes": [
-    "sugar: USDA has no value for coriander seed, dried mint (a few grams), so it isn't counted"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "plain unsweetened dairy-free yogurt"
+  ],
   "plant": {
    "qualifying_g": 1075,
-   "dish_g": 1746,
-   "share": 0.616,
+   "dish_g": 1738,
+   "share": 0.618,
    "per_serving_g": 179,
    "plants": 4
   },

@@ -111,6 +111,19 @@ class Nutrition(unittest.TestCase):
         self.assertLess(canned["nutrition"]["per_serving"]["calories"], 800)  # not 2 cans at dry weight (about 1,700)
         self.assertGreater(dry["nutrition"]["per_serving"]["calories"], 500)
 
+    def test_not_canned_means_dry(self):
+        dry = measure_recipe(recipe(["2|cups|dried chickpeas, soaked overnight (not canned)"], 1), RESOLVED, SUBSET)
+        plain = measure_recipe(recipe(["2|cups|dried chickpeas"], 1), RESOLVED, SUBSET)
+        self.assertEqual(dry["nutrition"]["per_serving"], plain["nutrition"]["per_serving"])
+
+    def test_dairy_free_substitutes_never_get_dairy_values(self):
+        for text in ("1|cup|plain unsweetened nut-free dairy-free yogurt made from soy", "1/4|cup|vegan mayonnaise",
+                     "1/2|cup|finely crumbled vegan feta-style cheese"):
+            m = measure_recipe(recipe([text], 2), RESOLVED, SUBSET)
+            self.assertEqual(m["ingredients"][0]["food"], "dairy-free substitute", text)
+            self.assertIsNone(m["nutrition"], text)
+        self.assertEqual(grams("1/2|cup|unsweetened soy milk")[0], "soy milk")
+
     def test_unknown_nutrients_stay_unknown(self):
         values = [v for e in json.loads((ROOT / "data/nutrition/recipe-nutrition.json").read_text()).values() if e["nutrition"]
                   for v in e["nutrition"]["per_serving"].values()]

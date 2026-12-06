@@ -8372,6 +8372,26 @@
     }
    ]
   },
+  "Soymilk (all flavors), unsweetened, with added calcium, vitamins A and D": {
+   "ndb": "16222",
+   "per_100g": {
+    "208": 33.0,
+    "203": 2.86,
+    "205": 1.74,
+    "204": 1.61,
+    "606": 0.206,
+    "291": 0.5,
+    "269": 0.41,
+    "307": 37.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 243.0
+    }
+   ]
+  },
   "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained, rinsed in tap water": {
    "ndb": "16359",
    "per_100g": {

@@ -303,7 +303,7 @@ def measure_recipe(recipe, foods, subset):
             row["problem"] = str(why)
         # Dry grains, pasta and legumes are compared as cooked; a canned or already cooked one already is.
         canned = re.sub(r"\s*\(.*\)$", "", ingredient["unit"].lower().strip()).rstrip("s") in CONTAINERS or \
-            bool(re.search(r"\b(?:canned|cooked|cans?)\b", item.lower()))
+            bool(re.search(r"(?<!not )(?<!un)\b(?:canned|cooked|cans?)\b", item.lower()))
         # --- nutrition ---
         if frying:
             # How much frying oil a dish soaks up isn't known, so it isn't counted and the energy and fat are minimums.

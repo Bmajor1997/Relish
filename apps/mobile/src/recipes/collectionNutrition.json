@@ -467,25 +467,7 @@
     }
   },
   "139e1eee0b": { "servings": 4, "plant": { "qualifying_g": 913, "dish_g": 1774, "share": 0.515, "per_serving_g": 228, "plants": 3 } },
-  "13e35f6f07": {
-    "servings": 2,
-    "plant": { "qualifying_g": 255, "dish_g": 534, "share": 0.478, "per_serving_g": 128, "plants": 1 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 372.6,
-        "protein_g": 13.3,
-        "carbs_g": 35.4,
-        "fat_g": 20.6,
-        "saturated_fat_g": 4.7,
-        "fiber_g": 8.1,
-        "sugar_g": 10.8,
-        "sodium_mg": 618.4
-      },
-      "at_least": [],
-      "left_out": ["Aleppo pepper flakes (no USDA data)"],
-      "notes": ["sugar: USDA has no value for dill (a few grams), so it isn't counted"]
-    }
-  },
+  "13e35f6f07": { "servings": 2, "plant": { "qualifying_g": 255, "dish_g": 529, "share": 0.483, "per_serving_g": 128, "plants": 1 } },
   "14273d5408": {
     "servings": 4,
     "plant": { "qualifying_g": 955, "dish_g": 1418, "share": 0.674, "per_serving_g": 239, "plants": 3 },
@@ -1171,22 +1153,21 @@
   },
   "26c683be0f": {
     "servings": 4,
-    "plant": { "qualifying_g": 988, "dish_g": 1456, "share": 0.679, "per_serving_g": 247, "plants": 5 },
+    "plant": { "qualifying_g": 1548, "dish_g": 2016, "share": 0.768, "per_serving_g": 387, "plants": 5 },
     "nutrition": {
       "per_serving": {
-        "calories": 486.4,
-        "protein_g": 19.5,
-        "carbs_g": 73.7,
-        "fat_g": 14.6,
-        "saturated_fat_g": 1.9,
-        "fiber_g": 9.7,
+        "calories": 706.9,
+        "protein_g": 31.5,
+        "carbs_g": 110.4,
+        "fat_g": 18.1,
+        "saturated_fat_g": 2.3,
+        "fiber_g": 16.8,
         "sugar_g": null,
-        "sodium_mg": 1237.6
+        "sodium_mg": 1251.6
       },
       "at_least": ["calories", "fat_g", "saturated_fat_g"],
       "left_out": [],
       "notes": [
-        "chickpeas (dried): canned or cooked, worked out from USDA's dry food at its cooked weight",
         "oil soaked up in frying isn't counted",
         "pickles: sodium varies by brand; USDA's typical value is used",
         "pita: sodium varies by brand; USDA's typical value is used"
@@ -1649,17 +1630,17 @@
   },
   "38bdad0c0a": {
     "servings": 6,
-    "plant": { "qualifying_g": 1147, "dish_g": 2500, "share": 0.459, "per_serving_g": 191, "plants": 3 },
+    "plant": { "qualifying_g": 1147, "dish_g": 2498, "share": 0.459, "per_serving_g": 191, "plants": 3 },
     "nutrition": {
       "per_serving": {
-        "calories": 492.5,
-        "protein_g": 20.2,
-        "carbs_g": 75.0,
-        "fat_g": 13.1,
-        "saturated_fat_g": 3.0,
-        "fiber_g": 11.2,
-        "sugar_g": 11.6,
-        "sodium_mg": 699.4
+        "calories": 469.6,
+        "protein_g": 20.0,
+        "carbs_g": 72.5,
+        "fat_g": 11.8,
+        "saturated_fat_g": 1.7,
+        "fiber_g": 11.6,
+        "sugar_g": 7.8,
+        "sodium_mg": 694.4
       },
       "at_least": [],
       "left_out": [],
@@ -2142,29 +2123,7 @@
       "notes": []
     }
   },
-  "481fbbb608": {
-    "servings": 4,
-    "plant": { "qualifying_g": 408, "dish_g": 688, "share": 0.593, "per_serving_g": 102, "plants": 1 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 294.4,
-        "protein_g": 6.6,
-        "carbs_g": 22.4,
-        "fat_g": 21.9,
-        "saturated_fat_g": 6.7,
-        "fiber_g": 2.5,
-        "sugar_g": 8.0,
-        "sodium_mg": 279.6
-      },
-      "at_least": ["calories", "carbs_g", "fiber_g"],
-      "left_out": [],
-      "notes": [
-        "'ancho or guajillo chile powder, plus more to serve': worked out with the first option, ancho chiles",
-        "feta: sodium varies by brand; USDA's typical value is used",
-        "mayonnaise: sodium varies by brand; USDA's typical value is used"
-      ]
-    }
-  },
+  "481fbbb608": { "servings": 4, "plant": { "qualifying_g": 408, "dish_g": 741, "share": 0.551, "per_serving_g": 102, "plants": 1 } },
   "492e1f7907": {
     "servings": 4,
     "plant": { "qualifying_g": 394, "dish_g": 813, "share": 0.485, "per_serving_g": 98, "plants": 2 },
@@ -3595,7 +3554,10 @@
       },
       "at_least": [],
       "left_out": ["dairy-free yogurt or Shirazi salad, to serve"],
-      "notes": ["sugar: USDA has no value for saffron (a few grams), so it isn't counted"]
+      "notes": [
+        "'dairy-free yogurt or Shirazi salad, to serve': worked out with the first option, dairy-free substitute",
+        "sugar: USDA has no value for saffron (a few grams), so it isn't counted"
+      ]
     }
   },
   "752329d408": {
@@ -3642,25 +3604,7 @@
     }
   },
   "75dc838307": { "servings": 2, "plant": { "qualifying_g": 30, "dish_g": 497, "share": 0.06, "per_serving_g": 15, "plants": 1 } },
-  "7895b00411": {
-    "servings": 6,
-    "plant": { "qualifying_g": 1075, "dish_g": 1746, "share": 0.616, "per_serving_g": 179, "plants": 4 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 332.2,
-        "protein_g": 13.8,
-        "carbs_g": 54.1,
-        "fat_g": 7.6,
-        "saturated_fat_g": 2.2,
-        "fiber_g": 7.6,
-        "sugar_g": 8.6,
-        "sodium_mg": 623.9
-      },
-      "at_least": [],
-      "left_out": [],
-      "notes": ["sugar: USDA has no value for coriander seed, dried mint (a few grams), so it isn't counted"]
-    }
-  },
+  "7895b00411": { "servings": 6, "plant": { "qualifying_g": 1075, "dish_g": 1738, "share": 0.618, "per_serving_g": 179, "plants": 4 } },
   "78d6104608": {
     "servings": 2,
     "plant": { "qualifying_g": 0, "dish_g": 601, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -5072,7 +5016,7 @@
   "a91a10e508": { "servings": 4, "plant": { "qualifying_g": 1459, "dish_g": 1628, "share": 0.896, "per_serving_g": 365, "plants": 4 } },
   "a98295b50a": { "servings": 6, "plant": { "qualifying_g": 230, "dish_g": 1093, "share": 0.21, "per_serving_g": 38, "plants": 2 } },
   "a9c32f940c": { "servings": 4, "plant": { "qualifying_g": 665, "dish_g": 1505, "share": 0.442, "per_serving_g": 166, "plants": 3 } },
-  "a9f3561f0d": { "servings": 4, "plant": { "qualifying_g": 680, "dish_g": 1230, "share": 0.553, "per_serving_g": 170, "plants": 1 } },
+  "a9f3561f0d": { "servings": 4, "plant": { "qualifying_g": 680, "dish_g": 1239, "share": 0.549, "per_serving_g": 170, "plants": 1 } },
   "aa0287e009": { "servings": 6, "plant": { "qualifying_g": 645, "dish_g": 1976, "share": 0.327, "per_serving_g": 108, "plants": 3 } },
   "aa7983060c": {
     "servings": 4,
