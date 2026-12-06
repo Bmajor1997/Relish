@@ -5527,18 +5527,18 @@
    },
    {
     "line": "2  hard-boiled eggs, chopped",
-    "food": "eggs",
+    "food": "hard-boiled eggs",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "01123",
-     "description": "Egg, whole, raw, fresh"
+     "ndb": "01129",
+     "description": "Egg, whole, cooked, hard-boiled"
     },
     "grams": [
-     88.0,
-     88.0
+     100.0,
+     100.0
     ],
-    "how": "1 medium = 44 g (USDA: 1 medium)"
+    "how": "1 medium = 50 g (USDA: 1 large)"
    },
    {
     "line": "12  empanada dough rounds",
@@ -5574,8 +5574,8 @@
   ],
   "plant": {
    "qualifying_g": 229,
-   "dish_g": 1335,
-   "share": 0.172,
+   "dish_g": 1347,
+   "share": 0.17,
    "per_serving_g": 19,
    "plants": 2
   },
@@ -7897,6 +7897,7 @@
     "alternatives": [
      "rye bread",
      "bread",
+     "boiled potatoes",
      "potatoes"
     ],
     "problem": "no amount",
@@ -8220,6 +8221,7 @@
     "alternatives": [
      "rye bread",
      "bread",
+     "boiled potatoes",
      "potatoes"
     ],
     "problem": "no amount",
@@ -8513,6 +8515,7 @@
     "alternatives": [
      "rye bread",
      "bread",
+     "boiled potatoes",
      "potatoes"
     ],
     "problem": "no amount",
@@ -9769,18 +9772,15 @@
    },
    {
     "line": "1 lb smoked sausage (linguiça), sliced",
-    "food": "sausage",
+    "food": "other sausage",
     "group": "protein",
     "state": "raw",
-    "sr": {
-     "ndb": "07036",
-     "description": "Sausage, Italian, pork, raw"
-    },
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g"
+    "how": "1 lb = 453.592 g",
+    "problem": "no exact USDA food yet: andouille, chouriço and linguiça"
    },
    {
     "line": "1 lb pork shoulder, cubed",
@@ -9908,43 +9908,10 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 5159.2,
-    "protein_g": 280.1,
-    "carbs_g": 292.6,
-    "fat_g": 317.7,
-    "saturated_fat_g": 110.2,
-    "fiber_g": 115.2,
-    "sugar_g": null,
-    "sodium_mg": 5227.4
-   },
-   "per_serving": {
-    "calories": 644.9,
-    "protein_g": 35.0,
-    "carbs_g": 36.6,
-    "fat_g": 39.7,
-    "saturated_fat_g": 13.8,
-    "fiber_g": 14.4,
-    "sugar_g": null,
-    "sodium_mg": 653.4
-   },
-   "servings": 8,
-   "at_least": [
-    "sodium_mg"
-   ],
-   "left_out": [
-    "cooked white rice, to serve",
-    "collard greens, sliced and sautéed, to serve",
-    "farofa (toasted manioc meal), to serve",
-    "oranges, sliced, to serve"
-   ],
-   "notes": [
-    "bacon: sodium varies by brand; USDA's typical value is used",
-    "sausage: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "smoked sausage (linguiça), sliced"
+  ],
   "plant": {
    "qualifying_g": 1199,
    "dish_g": 3545,
@@ -9975,22 +9942,23 @@
    },
    {
     "line": "2 cups diced cooked potatoes or hash browns",
-    "food": "potatoes",
+    "food": "boiled potatoes",
     "group": "potato",
     "state": "raw",
     "sr": {
-     "ndb": "11352",
-     "description": "Potatoes, flesh and skin, raw"
+     "ndb": "11365",
+     "description": "Potatoes, boiled, cooked in skin, flesh, without salt"
     },
     "alternatives": [
+     "boiled potatoes",
      "potatoes",
      "prepared potatoes"
     ],
     "grams": [
-     300.0,
-     300.0
+     312.0,
+     312.0
     ],
-    "how": "1 cup = 150 g (USDA: 0.5 cup, diced)"
+    "how": "1 cup = 156 g (USDA: 0.5 cup)"
    },
    {
     "line": "8  large eggs, beaten",
@@ -10067,24 +10035,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2537.9,
-    "protein_g": 134.9,
-    "carbs_g": 164.4,
+    "calories": 2578.4,
+    "protein_g": 134.5,
+    "carbs_g": 174.7,
     "fat_g": 147.8,
     "saturated_fat_g": 56.7,
-    "fiber_g": 15.5,
-    "sugar_g": 18.9,
-    "sodium_mg": 5337.3
+    "fiber_g": 14.8,
+    "sugar_g": 19.3,
+    "sodium_mg": 5331.8
    },
    "per_serving": {
-    "calories": 634.5,
-    "protein_g": 33.7,
-    "carbs_g": 41.1,
+    "calories": 644.6,
+    "protein_g": 33.6,
+    "carbs_g": 43.7,
     "fat_g": 36.9,
     "saturated_fat_g": 14.2,
-    "fiber_g": 3.9,
-    "sugar_g": 4.7,
-    "sodium_mg": 1334.3
+    "fiber_g": 3.7,
+    "sugar_g": 4.8,
+    "sodium_mg": 1333.0
    },
    "servings": 4,
    "at_least": [
@@ -10092,7 +10060,7 @@
    ],
    "left_out": [],
    "notes": [
-    "'diced cooked potatoes or hash browns': worked out with the first option, potatoes",
+    "'diced cooked potatoes or hash browns': worked out with the first option, boiled potatoes",
     "cheddar: sodium varies by brand; USDA's typical value is used",
     "flour tortillas: sodium varies by brand; USDA's typical value is used",
     "pork sausage: sodium varies by brand; USDA's typical value is used",
@@ -10102,8 +10070,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 130,
-   "dish_g": 1368,
-   "share": 0.095,
+   "dish_g": 1380,
+   "share": 0.094,
    "per_serving_g": 32,
    "plants": 1
   },
@@ -12163,18 +12131,18 @@
    },
    {
     "line": "3 cups cooked, chilled rice",
-    "food": "basmati rice",
+    "food": "cooked rice",
     "group": "grain",
-    "state": "dry",
+    "state": "cooked",
     "sr": {
-     "ndb": "20044",
-     "description": "Rice, white, long-grain, regular, raw, enriched"
+     "ndb": "20045",
+     "description": "Rice, white, long-grain, regular, enriched, cooked"
     },
     "grams": [
-     555.0,
-     555.0
+     474.0,
+     474.0
     ],
-    "how": "1 cup = 185 g (USDA: 1 cup)"
+    "how": "1 cup = 158 g (USDA: 1 cup)"
    },
    {
     "line": "2  scallions, sliced",
@@ -12209,39 +12177,37 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1499.5,
-    "protein_g": 112.1,
-    "carbs_g": 191.8,
-    "fat_g": 33.6,
-    "saturated_fat_g": 5.2,
+    "calories": 1440.4,
+    "protein_g": 111.6,
+    "carbs_g": 177.5,
+    "fat_g": 33.7,
+    "saturated_fat_g": 5.3,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 1749.9
+    "sodium_mg": 1745.4
    },
    "per_serving": {
-    "calories": 374.9,
-    "protein_g": 28.0,
-    "carbs_g": 48.0,
+    "calories": 360.1,
+    "protein_g": 27.9,
+    "carbs_g": 44.4,
     "fat_g": 8.4,
     "saturated_fat_g": 1.3,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 437.5
+    "sodium_mg": 436.3
    },
    "servings": 4,
    "at_least": [],
    "left_out": [
     "salt-free Cajun seasoning (no USDA data)"
    ],
-   "notes": [
-    "basmati rice: canned or cooked, worked out from USDA's dry food at its cooked weight"
-   ]
+   "notes": []
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 248,
-   "dish_g": 1306,
-   "share": 0.189,
+   "dish_g": 1225,
+   "share": 0.202,
    "per_serving_g": 62,
    "plants": 2
   },
@@ -26424,18 +26390,18 @@
    },
    {
     "line": "6 slices cooked bacon",
-    "food": "bacon",
+    "food": "cooked bacon",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "10123",
-     "description": "Pork, cured, bacon, unprepared"
+     "ndb": "10862",
+     "description": "Pork, cured, bacon, pre-sliced, cooked, pan-fried"
     },
     "grams": [
-     168.0,
-     168.0
+     69.0,
+     69.0
     ],
-    "how": "1 slice = 28 g (Relish estimate)"
+    "how": "1 slice = 11.5 g (USDA: 1 slice)"
    },
    {
     "line": "4  lettuce leaves",
@@ -26497,24 +26463,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1697.9,
-    "protein_g": 75.4,
-    "carbs_g": 99.3,
-    "fat_g": 109.2,
-    "saturated_fat_g": 29.2,
+    "calories": 1320.3,
+    "protein_g": 77.6,
+    "carbs_g": 98.3,
+    "fat_g": 66.7,
+    "saturated_fat_g": 15.1,
     "fiber_g": 6.7,
-    "sugar_g": 22.7,
-    "sodium_mg": 4326.8
+    "sugar_g": 21.1,
+    "sodium_mg": 4376.6
    },
    "per_serving": {
-    "calories": 849.0,
-    "protein_g": 37.7,
-    "carbs_g": 49.6,
-    "fat_g": 54.6,
-    "saturated_fat_g": 14.6,
+    "calories": 660.1,
+    "protein_g": 38.8,
+    "carbs_g": 49.1,
+    "fat_g": 33.3,
+    "saturated_fat_g": 7.5,
     "fiber_g": 3.3,
-    "sugar_g": 11.4,
-    "sodium_mg": 2163.4
+    "sugar_g": 10.5,
+    "sodium_mg": 2188.3
    },
    "servings": 2,
    "at_least": [
@@ -26522,7 +26488,6 @@
    ],
    "left_out": [],
    "notes": [
-    "bacon: sodium varies by brand; USDA's typical value is used",
     "bread: sodium varies by brand; USDA's typical value is used",
     "mayonnaise: sodium varies by brand; USDA's typical value is used",
     "sliced turkey: sodium varies by brand; USDA's typical value is used"
@@ -26531,8 +26496,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 147,
-   "dish_g": 763,
-   "share": 0.193,
+   "dish_g": 664,
+   "share": 0.221,
    "per_serving_g": 74,
    "plants": 2
   },
@@ -26574,33 +26539,33 @@
    },
    {
     "line": "6 slices cooked bacon, crumbled",
-    "food": "bacon",
+    "food": "cooked bacon",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "10123",
-     "description": "Pork, cured, bacon, unprepared"
+     "ndb": "10862",
+     "description": "Pork, cured, bacon, pre-sliced, cooked, pan-fried"
     },
     "grams": [
-     168.0,
-     168.0
+     69.0,
+     69.0
     ],
-    "how": "1 slice = 28 g (Relish estimate)"
+    "how": "1 slice = 11.5 g (USDA: 1 slice)"
    },
    {
     "line": "3  hard-boiled eggs, chopped",
-    "food": "eggs",
+    "food": "hard-boiled eggs",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "01123",
-     "description": "Egg, whole, raw, fresh"
+     "ndb": "01129",
+     "description": "Egg, whole, cooked, hard-boiled"
     },
     "grams": [
-     132.0,
-     132.0
+     150.0,
+     150.0
     ],
-    "how": "1 medium = 44 g (USDA: 1 medium)"
+    "how": "1 medium = 50 g (USDA: 1 large)"
    },
    {
     "line": "1  avocado, diced",
@@ -26665,42 +26630,41 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2155.9,
-    "protein_g": 142.1,
-    "carbs_g": 40.0,
-    "fat_g": 150.0,
-    "saturated_fat_g": 49.2,
+    "calories": 1822.0,
+    "protein_g": 146.6,
+    "carbs_g": 39.7,
+    "fat_g": 110.9,
+    "saturated_fat_g": 35.9,
     "fiber_g": 21.2,
-    "sugar_g": 11.8,
-    "sodium_mg": 2362.7
+    "sugar_g": 11.3,
+    "sodium_mg": 2411.1
    },
    "per_serving": {
-    "calories": 539.0,
-    "protein_g": 35.5,
-    "carbs_g": 10.0,
-    "fat_g": 37.5,
-    "saturated_fat_g": 12.3,
+    "calories": 455.5,
+    "protein_g": 36.7,
+    "carbs_g": 9.9,
+    "fat_g": 27.7,
+    "saturated_fat_g": 9.0,
     "fiber_g": 5.3,
-    "sugar_g": 3.0,
-    "sodium_mg": 590.7
+    "sugar_g": 2.8,
+    "sodium_mg": 602.8
    },
    "servings": 4,
    "at_least": [],
    "left_out": [],
    "notes": [
-    "bacon: sodium varies by brand; USDA's typical value is used",
     "blue cheese: sodium varies by brand; USDA's typical value is used"
    ]
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 632,
-   "dish_g": 1280,
-   "share": 0.494,
+   "dish_g": 1198,
+   "share": 0.527,
    "per_serving_g": 158,
    "plants": 3
   },
-  "plant_packed": false
+  "plant_packed": true
  },
  "cochinita-pibil|regular": {
   "title": "Cochinita Pibil",
@@ -28169,18 +28133,18 @@
    },
    {
     "line": "4 cups frozen sweet corn kernels",
-    "food": "corn",
+    "food": "frozen corn",
     "group": "vegetable",
     "state": "raw",
     "sr": {
-     "ndb": "11167",
-     "description": "Corn, sweet, yellow, raw"
+     "ndb": "11178",
+     "description": "Corn, sweet, yellow, frozen, kernels cut off cob, unprepared"
     },
     "grams": [
-     580.0,
-     580.0
+     544.0,
+     544.0
     ],
-    "how": "1 cup = 145 g (USDA: 1 cup)"
+    "how": "1 cup = 136 g (USDA: 1 cup)"
    },
    {
     "line": "3 cups vegetable broth",
@@ -28260,24 +28224,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1065.4,
-    "protein_g": 32.1,
-    "carbs_g": 208.6,
-    "fat_g": 22.5,
-    "saturated_fat_g": 4.1,
-    "fiber_g": 24.3,
-    "sugar_g": 49.0,
-    "sodium_mg": 3281.7
+    "calories": 1045.3,
+    "protein_g": 29.5,
+    "carbs_g": 212.8,
+    "fat_g": 18.9,
+    "saturated_fat_g": 2.9,
+    "fiber_g": 24.2,
+    "sugar_g": 26.3,
+    "sodium_mg": 3211.0
    },
    "per_serving": {
-    "calories": 266.4,
-    "protein_g": 8.0,
-    "carbs_g": 52.1,
-    "fat_g": 5.6,
-    "saturated_fat_g": 1.0,
-    "fiber_g": 6.1,
-    "sugar_g": 12.3,
-    "sodium_mg": 820.4
+    "calories": 261.3,
+    "protein_g": 7.4,
+    "carbs_g": 53.2,
+    "fat_g": 4.7,
+    "saturated_fat_g": 0.7,
+    "fiber_g": 6.0,
+    "sugar_g": 6.6,
+    "sodium_mg": 802.8
    },
    "servings": 4,
    "at_least": [],
@@ -28288,10 +28252,10 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 730,
-   "dish_g": 1215,
-   "share": 0.601,
-   "per_serving_g": 182,
+   "qualifying_g": 694,
+   "dish_g": 1179,
+   "share": 0.589,
+   "per_serving_g": 174,
    "plants": 3
   },
   "plant_packed": true
@@ -33661,18 +33625,18 @@
    },
    {
     "line": "6  hard-boiled eggs, peeled and scored",
-    "food": "eggs",
+    "food": "hard-boiled eggs",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "01123",
-     "description": "Egg, whole, raw, fresh"
+     "ndb": "01129",
+     "description": "Egg, whole, cooked, hard-boiled"
     },
     "grams": [
-     264.0,
-     264.0
+     300.0,
+     300.0
     ],
-    "how": "1 medium = 44 g (USDA: 1 medium)"
+    "how": "1 medium = 50 g (USDA: 1 large)"
    },
    {
     "line": "salt and injera",
@@ -33689,24 +33653,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 3193.5,
-    "protein_g": 213.0,
-    "carbs_g": 53.3,
-    "fat_g": 233.6,
-    "saturated_fat_g": 90.7,
+    "calories": 3281.0,
+    "protein_g": 217.6,
+    "carbs_g": 54.8,
+    "fat_g": 240.4,
+    "saturated_fat_g": 92.3,
     "fiber_g": 8.2,
-    "sugar_g": 22.5,
-    "sodium_mg": 1969.1
+    "sugar_g": 24.9,
+    "sodium_mg": 1966.2
    },
    "per_serving": {
-    "calories": 532.3,
-    "protein_g": 35.5,
-    "carbs_g": 8.9,
-    "fat_g": 38.9,
-    "saturated_fat_g": 15.1,
+    "calories": 546.8,
+    "protein_g": 36.3,
+    "carbs_g": 9.1,
+    "fat_g": 40.1,
+    "saturated_fat_g": 15.4,
     "fiber_g": 1.4,
-    "sugar_g": 3.8,
-    "sodium_mg": 328.2
+    "sugar_g": 4.2,
+    "sodium_mg": 327.7
    },
    "servings": 6,
    "at_least": [
@@ -33722,8 +33686,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 450,
-   "dish_g": 1801,
-   "share": 0.25,
+   "dish_g": 1837,
+   "share": 0.245,
    "per_serving_g": 75,
    "plants": 1
   },
@@ -38330,12 +38294,12 @@
    },
    {
     "line": "8 oz skinless smoked haddock fillet",
-    "food": "haddock",
+    "food": "smoked haddock",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "15033",
-     "description": "Fish, haddock, raw"
+     "ndb": "15035",
+     "description": "Fish, haddock, smoked"
     },
     "grams": [
      226.8,
@@ -38491,24 +38455,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2984.9,
-    "protein_g": 206.0,
+    "calories": 3080.1,
+    "protein_g": 226.2,
     "carbs_g": 263.2,
-    "fat_g": 124.5,
-    "saturated_fat_g": 62.4,
+    "fat_g": 125.6,
+    "saturated_fat_g": 62.6,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 1293.9
+    "sodium_mg": 2541.3
    },
    "per_serving": {
-    "calories": 497.5,
-    "protein_g": 34.3,
+    "calories": 513.4,
+    "protein_g": 37.7,
     "carbs_g": 43.9,
-    "fat_g": 20.7,
+    "fat_g": 20.9,
     "saturated_fat_g": 10.4,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 215.7
+    "sodium_mg": 423.5
    },
    "servings": 6,
    "at_least": [
@@ -39959,18 +39923,18 @@
    },
    {
     "line": "3 cups cooked long-grain rice",
-    "food": "basmati rice",
+    "food": "cooked rice",
     "group": "grain",
-    "state": "dry",
+    "state": "cooked",
     "sr": {
-     "ndb": "20044",
-     "description": "Rice, white, long-grain, regular, raw, enriched"
+     "ndb": "20045",
+     "description": "Rice, white, long-grain, regular, enriched, cooked"
     },
     "grams": [
-     555.0,
-     555.0
+     474.0,
+     474.0
     ],
-    "how": "1 cup = 185 g (USDA: 1 cup)"
+    "how": "1 cup = 158 g (USDA: 1 cup)"
    },
    {
     "line": "1/2 tsp ground cumin",
@@ -40042,37 +40006,35 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1675.2,
-    "protein_g": 51.0,
-    "carbs_g": 269.6,
-    "fat_g": 46.4,
+    "calories": 1616.2,
+    "protein_g": 50.6,
+    "carbs_g": 255.2,
+    "fat_g": 46.5,
     "saturated_fat_g": 7.0,
-    "fiber_g": 55.8,
+    "fiber_g": 55.3,
     "sugar_g": 12.5,
-    "sodium_mg": 3159.6
+    "sodium_mg": 3155.1
    },
    "per_serving": {
-    "calories": 418.8,
-    "protein_g": 12.8,
-    "carbs_g": 67.4,
+    "calories": 404.0,
+    "protein_g": 12.6,
+    "carbs_g": 63.8,
     "fat_g": 11.6,
     "saturated_fat_g": 1.7,
-    "fiber_g": 13.9,
+    "fiber_g": 13.8,
     "sugar_g": 3.1,
-    "sodium_mg": 789.9
+    "sodium_mg": 788.8
    },
    "servings": 4,
    "at_least": [],
    "left_out": [],
-   "notes": [
-    "basmati rice: canned or cooked, worked out from USDA's dry food at its cooked weight"
-   ]
+   "notes": []
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 940,
-   "dish_g": 1523,
-   "share": 0.617,
+   "dish_g": 1442,
+   "share": 0.652,
    "per_serving_g": 235,
    "plants": 4
   },
@@ -47854,33 +47816,33 @@
   "ingredients": [
    {
     "line": "3  potatoes, boiled",
-    "food": "potatoes",
+    "food": "boiled potatoes",
     "group": "potato",
     "state": "raw",
     "sr": {
-     "ndb": "11352",
-     "description": "Potatoes, flesh and skin, raw"
+     "ndb": "11365",
+     "description": "Potatoes, boiled, cooked in skin, flesh, without salt"
     },
     "grams": [
-     639.0,
-     639.0
+     408.0,
+     408.0
     ],
-    "how": "1 medium = 213 g (USDA: 1 Potato medium (2-1/4\" to 3-1/4\" dia))"
+    "how": "1 medium = 136 g (USDA: 1 potato (2-1/2\" dia, sphere))"
    },
    {
     "line": "1 cup cauliflower, boiled",
-    "food": "cauliflower",
+    "food": "boiled cauliflower",
     "group": "vegetable",
     "state": "raw",
     "sr": {
-     "ndb": "11135",
-     "description": "Cauliflower, raw"
+     "ndb": "11136",
+     "description": "Cauliflower, cooked, boiled, drained, without salt"
     },
     "grams": [
-     107.0,
-     107.0
+     124.0,
+     124.0
     ],
-    "how": "1 cup = 107 g (USDA: 1 cup chopped (1/2\" pieces))"
+    "how": "1 cup = 124 g (USDA: 0.5 cup (1\" pieces))"
    },
    {
     "line": "1/2 cup peas",
@@ -48014,24 +47976,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1801.3,
-    "protein_g": 48.5,
-    "carbs_g": 272.0,
-    "fat_g": 62.6,
-    "saturated_fat_g": 32.8,
-    "fiber_g": 30.2,
-    "sugar_g": 37.3,
-    "sodium_mg": 1576.6
+    "calories": 1666.0,
+    "protein_g": 43.2,
+    "carbs_g": 242.1,
+    "fat_g": 62.7,
+    "saturated_fat_g": 32.7,
+    "fiber_g": 24.8,
+    "sugar_g": 36.3,
+    "sodium_mg": 1541.1
    },
    "per_serving": {
-    "calories": 450.3,
-    "protein_g": 12.1,
-    "carbs_g": 68.0,
+    "calories": 416.5,
+    "protein_g": 10.8,
+    "carbs_g": 60.5,
     "fat_g": 15.7,
     "saturated_fat_g": 8.2,
-    "fiber_g": 7.6,
-    "sugar_g": 9.3,
-    "sodium_mg": 394.2
+    "fiber_g": 6.2,
+    "sugar_g": 9.1,
+    "sodium_mg": 385.3
    },
    "servings": 4,
    "at_least": [],
@@ -48044,10 +48006,10 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 649,
-   "dish_g": 1629,
-   "share": 0.398,
-   "per_serving_g": 162,
+   "qualifying_g": 666,
+   "dish_g": 1415,
+   "share": 0.471,
+   "per_serving_g": 166,
    "plants": 5
   },
   "plant_packed": false
@@ -48480,18 +48442,18 @@
   "ingredients": [
    {
     "line": "2  potatoes, boiled and sliced",
-    "food": "potatoes",
+    "food": "boiled potatoes",
     "group": "potato",
     "state": "raw",
     "sr": {
-     "ndb": "11352",
-     "description": "Potatoes, flesh and skin, raw"
+     "ndb": "11365",
+     "description": "Potatoes, boiled, cooked in skin, flesh, without salt"
     },
     "grams": [
-     426.0,
-     426.0
+     272.0,
+     272.0
     ],
-    "how": "1 medium = 213 g (USDA: 1 Potato medium (2-1/4\" to 3-1/4\" dia))"
+    "how": "1 medium = 136 g (USDA: 1 potato (2-1/2\" dia, sphere))"
    },
    {
     "line": "2 cups green beans, blanched",
@@ -48570,18 +48532,18 @@
    },
    {
     "line": "4  hard-boiled eggs",
-    "food": "eggs",
+    "food": "hard-boiled eggs",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "01123",
-     "description": "Egg, whole, raw, fresh"
+     "ndb": "01129",
+     "description": "Egg, whole, cooked, hard-boiled"
     },
     "grams": [
-     176.0,
-     176.0
+     200.0,
+     200.0
     ],
-    "how": "1 medium = 44 g (USDA: 1 medium)"
+    "how": "1 medium = 50 g (USDA: 1 large)"
    },
    {
     "line": "1 cup roasted peanuts",
@@ -48670,12 +48632,12 @@
   ],
   "plant": {
    "qualifying_g": 872,
-   "dish_g": 1767,
-   "share": 0.493,
+   "dish_g": 1637,
+   "share": 0.533,
    "per_serving_g": 218,
    "plants": 5
   },
-  "plant_packed": false
+  "plant_packed": true
  },
  "iskender-kebab|regular": {
   "title": "Iskender Kebab",
@@ -52227,18 +52189,18 @@
    },
    {
     "line": "2  hard-boiled eggs",
-    "food": "eggs",
+    "food": "hard-boiled eggs",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "01123",
-     "description": "Egg, whole, raw, fresh"
+     "ndb": "01129",
+     "description": "Egg, whole, cooked, hard-boiled"
     },
     "grams": [
-     88.0,
-     88.0
+     100.0,
+     100.0
     ],
-    "how": "1 medium = 44 g (USDA: 1 medium)"
+    "how": "1 medium = 50 g (USDA: 1 large)"
    }
   ],
   "nutrition": null,
@@ -52249,8 +52211,8 @@
   ],
   "plant": {
    "qualifying_g": 45,
-   "dish_g": 794,
-   "share": 0.057,
+   "dish_g": 806,
+   "share": 0.056,
    "per_serving_g": 11,
    "plants": 1
   },
@@ -55946,18 +55908,18 @@
    },
    {
     "line": "4 cups frozen sweetcorn kernels, thawed",
-    "food": "corn",
+    "food": "frozen corn",
     "group": "vegetable",
     "state": "raw",
     "sr": {
-     "ndb": "11167",
-     "description": "Corn, sweet, yellow, raw"
+     "ndb": "11178",
+     "description": "Corn, sweet, yellow, frozen, kernels cut off cob, unprepared"
     },
     "grams": [
-     580.0,
-     580.0
+     544.0,
+     544.0
     ],
-    "how": "1 cup = 145 g (USDA: 1 cup)"
+    "how": "1 cup = 136 g (USDA: 1 cup)"
    },
    {
     "line": "1/4 cup water",
@@ -55984,24 +55946,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1344.3,
-    "protein_g": 71.9,
-    "carbs_g": 236.8,
-    "fat_g": 24.2,
-    "saturated_fat_g": 4.2,
-    "fiber_g": 60.1,
-    "sugar_g": 56.0,
-    "sodium_mg": 2577.9
+    "calories": 1324.2,
+    "protein_g": 69.4,
+    "carbs_g": 241.0,
+    "fat_g": 20.6,
+    "saturated_fat_g": 2.9,
+    "fiber_g": 59.9,
+    "sugar_g": 33.3,
+    "sodium_mg": 2507.2
    },
    "per_serving": {
-    "calories": 336.1,
-    "protein_g": 18.0,
-    "carbs_g": 59.2,
-    "fat_g": 6.0,
-    "saturated_fat_g": 1.0,
+    "calories": 331.0,
+    "protein_g": 17.4,
+    "carbs_g": 60.3,
+    "fat_g": 5.2,
+    "saturated_fat_g": 0.7,
     "fiber_g": 15.0,
-    "sugar_g": 14.0,
-    "sodium_mg": 644.5
+    "sugar_g": 8.3,
+    "sodium_mg": 626.8
    },
    "servings": 4,
    "at_least": [],
@@ -56010,10 +55972,10 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 1362,
-   "dish_g": 1389,
+   "qualifying_g": 1326,
+   "dish_g": 1353,
    "share": 0.98,
-   "per_serving_g": 340,
+   "per_serving_g": 331,
    "plants": 4
   },
   "plant_packed": true
@@ -56298,18 +56260,18 @@
    },
    {
     "line": "6 slices cooked bacon, crumbled",
-    "food": "bacon",
+    "food": "cooked bacon",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "10123",
-     "description": "Pork, cured, bacon, unprepared"
+     "ndb": "10862",
+     "description": "Pork, cured, bacon, pre-sliced, cooked, pan-fried"
     },
     "grams": [
-     168.0,
-     168.0
+     69.0,
+     69.0
     ],
-    "how": "1 slice = 28 g (Relish estimate)"
+    "how": "1 slice = 11.5 g (USDA: 1 slice)"
    },
    {
     "line": "1/2 cup sour cream",
@@ -56344,37 +56306,36 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 3079.2,
-    "protein_g": 82.1,
-    "carbs_g": 278.0,
-    "fat_g": 187.4,
-    "saturated_fat_g": 86.8,
+    "calories": 2701.6,
+    "protein_g": 84.3,
+    "carbs_g": 277.0,
+    "fat_g": 144.9,
+    "saturated_fat_g": 72.7,
     "fiber_g": 19.3,
-    "sugar_g": 15.4,
-    "sodium_mg": 4185.6
+    "sugar_g": 13.8,
+    "sodium_mg": 4235.4
    },
    "per_serving": {
-    "calories": 769.8,
-    "protein_g": 20.5,
-    "carbs_g": 69.5,
-    "fat_g": 46.8,
-    "saturated_fat_g": 21.7,
+    "calories": 675.4,
+    "protein_g": 21.1,
+    "carbs_g": 69.2,
+    "fat_g": 36.2,
+    "saturated_fat_g": 18.2,
     "fiber_g": 4.8,
-    "sugar_g": 3.9,
-    "sodium_mg": 1046.4
+    "sugar_g": 3.4,
+    "sodium_mg": 1058.8
    },
    "servings": 4,
    "at_least": [],
    "left_out": [],
    "notes": [
-    "bacon: sodium varies by brand; USDA's typical value is used",
     "cheddar: sodium varies by brand; USDA's typical value is used"
    ]
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 1953,
+   "dish_g": 1854,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -56387,12 +56348,12 @@
   "ingredients": [
    {
     "line": "1 lb cooked lobster meat, cut into large chunks",
-    "food": "lobster",
+    "food": "cooked lobster",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "15147",
-     "description": "Crustaceans, lobster, northern, raw"
+     "ndb": "15148",
+     "description": "Crustaceans, lobster, northern, cooked, moist heat"
     },
     "grams": [
      453.6,
@@ -56539,24 +56500,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1553.0,
-    "protein_g": 93.5,
+    "calories": 1607.4,
+    "protein_g": 104.7,
     "carbs_g": 91.0,
-    "fat_g": 88.3,
-    "saturated_fat_g": 25.3,
+    "fat_g": 88.8,
+    "saturated_fat_g": 25.4,
     "fiber_g": 3.9,
     "sugar_g": 14.1,
-    "sodium_mg": 3749.3
+    "sodium_mg": 4035.0
    },
    "per_serving": {
-    "calories": 388.2,
-    "protein_g": 23.4,
+    "calories": 401.8,
+    "protein_g": 26.2,
     "carbs_g": 22.8,
-    "fat_g": 22.1,
+    "fat_g": 22.2,
     "saturated_fat_g": 6.3,
     "fiber_g": 1.0,
     "sugar_g": 3.5,
-    "sodium_mg": 937.3
+    "sodium_mg": 1008.8
    },
    "servings": 4,
    "at_least": [],
@@ -57089,18 +57050,18 @@
    },
    {
     "line": "2  hard-boiled eggs, chopped",
-    "food": "eggs",
+    "food": "hard-boiled eggs",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "01123",
-     "description": "Egg, whole, raw, fresh"
+     "ndb": "01129",
+     "description": "Egg, whole, cooked, hard-boiled"
     },
     "grams": [
-     88.0,
-     88.0
+     100.0,
+     100.0
     ],
-    "how": "1 medium = 44 g (USDA: 1 medium)"
+    "how": "1 medium = 50 g (USDA: 1 large)"
    },
    {
     "line": "salt, pepper and paprika",
@@ -57117,24 +57078,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 3431.0,
-    "protein_g": 74.6,
-    "carbs_g": 368.0,
-    "fat_g": 180.4,
-    "saturated_fat_g": 29.8,
+    "calories": 3460.1,
+    "protein_g": 76.2,
+    "carbs_g": 368.5,
+    "fat_g": 182.7,
+    "saturated_fat_g": 30.4,
     "fiber_g": 19.2,
-    "sugar_g": 34.7,
-    "sodium_mg": 1621.8
+    "sugar_g": 35.5,
+    "sodium_mg": 1620.8
    },
    "per_serving": {
-    "calories": 428.9,
-    "protein_g": 9.3,
-    "carbs_g": 46.0,
-    "fat_g": 22.6,
-    "saturated_fat_g": 3.7,
+    "calories": 432.5,
+    "protein_g": 9.5,
+    "carbs_g": 46.1,
+    "fat_g": 22.8,
+    "saturated_fat_g": 3.8,
     "fiber_g": 2.4,
-    "sugar_g": 4.3,
-    "sodium_mg": 202.7
+    "sugar_g": 4.4,
+    "sodium_mg": 202.6
    },
    "servings": 8,
    "at_least": [
@@ -57150,8 +57111,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 254,
-   "dish_g": 1669,
-   "share": 0.152,
+   "dish_g": 1681,
+   "share": 0.151,
    "per_serving_g": 32,
    "plants": 3
   },
@@ -59327,18 +59288,18 @@
    },
    {
     "line": "4  potatoes, boiled and roughly mashed",
-    "food": "potatoes",
+    "food": "boiled potatoes",
     "group": "potato",
     "state": "raw",
     "sr": {
-     "ndb": "11352",
-     "description": "Potatoes, flesh and skin, raw"
+     "ndb": "11365",
+     "description": "Potatoes, boiled, cooked in skin, flesh, without salt"
     },
     "grams": [
-     852.0,
-     852.0
+     544.0,
+     544.0
     ],
-    "how": "1 medium = 213 g (USDA: 1 Potato medium (2-1/4\" to 3-1/4\" dia))"
+    "how": "1 medium = 136 g (USDA: 1 potato (2-1/2\" dia, sphere))"
    },
    {
     "line": "2 tbsp oil",
@@ -59461,8 +59422,8 @@
   ],
   "plant": {
    "qualifying_g": 119,
-   "dish_g": 1852,
-   "share": 0.064,
+   "dish_g": 1544,
+   "share": 0.077,
    "per_serving_g": 30,
    "plants": 2
   },
@@ -62439,18 +62400,18 @@
    },
    {
     "line": "3  hard-boiled eggs, quartered",
-    "food": "eggs",
+    "food": "hard-boiled eggs",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "01123",
-     "description": "Egg, whole, raw, fresh"
+     "ndb": "01129",
+     "description": "Egg, whole, cooked, hard-boiled"
     },
     "grams": [
-     132.0,
-     132.0
+     150.0,
+     150.0
     ],
-    "how": "1 medium = 44 g (USDA: 1 medium)"
+    "how": "1 medium = 50 g (USDA: 1 large)"
    },
    {
     "line": "cilantro, lime wedges, chili flakes, fried onions and split pea fritters, to serve",
@@ -62467,24 +62428,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2781.1,
-    "protein_g": 152.4,
-    "carbs_g": 285.2,
-    "fat_g": 111.9,
-    "saturated_fat_g": 22.6,
+    "calories": 2824.9,
+    "protein_g": 154.6,
+    "carbs_g": 285.9,
+    "fat_g": 115.3,
+    "saturated_fat_g": 23.4,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 6908.5
+    "sodium_mg": 6907.1
    },
    "per_serving": {
-    "calories": 463.5,
-    "protein_g": 25.4,
-    "carbs_g": 47.5,
-    "fat_g": 18.7,
-    "saturated_fat_g": 3.8,
+    "calories": 470.8,
+    "protein_g": 25.8,
+    "carbs_g": 47.7,
+    "fat_g": 19.2,
+    "saturated_fat_g": 3.9,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 1151.4
+    "sodium_mg": 1151.2
    },
    "servings": 6,
    "at_least": [
@@ -62503,8 +62464,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 420,
-   "dish_g": 2004,
-   "share": 0.21,
+   "dish_g": 2022,
+   "share": 0.208,
    "per_serving_g": 70,
    "plants": 1
   },
@@ -62780,18 +62741,18 @@
    },
    {
     "line": "3  hard-boiled eggs, quartered",
-    "food": "eggs",
+    "food": "hard-boiled eggs",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "01123",
-     "description": "Egg, whole, raw, fresh"
+     "ndb": "01129",
+     "description": "Egg, whole, cooked, hard-boiled"
     },
     "grams": [
-     132.0,
-     132.0
+     150.0,
+     150.0
     ],
-    "how": "1 medium = 44 g (USDA: 1 medium)"
+    "how": "1 medium = 50 g (USDA: 1 large)"
    },
    {
     "line": "cilantro, lime wedges, chili flakes, fried onions and split pea fritters, to serve",
@@ -62812,8 +62773,8 @@
   ],
   "plant": {
    "qualifying_g": 1100,
-   "dish_g": 1997,
-   "share": 0.551,
+   "dish_g": 2015,
+   "share": 0.546,
    "per_serving_g": 183,
    "plants": 2
   },
@@ -67383,18 +67344,18 @@
    },
    {
     "line": "4  large eggs, fried",
-    "food": "eggs",
+    "food": "fried eggs",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "01123",
-     "description": "Egg, whole, raw, fresh"
+     "ndb": "01128",
+     "description": "Egg, whole, cooked, fried"
     },
     "grams": [
-     200.0,
-     200.0
+     184.0,
+     184.0
     ],
-    "how": "1 large = 50 g (USDA: 1 large)"
+    "how": "1 large = 46 g (USDA: 1 large)"
    },
    {
     "line": "1/2  cucumber, sliced",
@@ -67445,8 +67406,8 @@
   ],
   "plant": {
    "qualifying_g": 324,
-   "dish_g": 1548,
-   "share": 0.209,
+   "dish_g": 1532,
+   "share": 0.211,
    "per_serving_g": 81,
    "plants": 3
   },
@@ -67685,18 +67646,18 @@
    },
    {
     "line": "4  hard-boiled eggs, halved",
-    "food": "eggs",
+    "food": "hard-boiled eggs",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "01123",
-     "description": "Egg, whole, raw, fresh"
+     "ndb": "01129",
+     "description": "Egg, whole, cooked, hard-boiled"
     },
     "grams": [
-     176.0,
-     176.0
+     200.0,
+     200.0
     ],
-    "how": "1 medium = 44 g (USDA: 1 medium)"
+    "how": "1 medium = 50 g (USDA: 1 large)"
    },
    {
     "line": "1  cucumber, sliced",
@@ -67720,8 +67681,8 @@
   ],
   "plant": {
    "qualifying_g": 461,
-   "dish_g": 2297,
-   "share": 0.201,
+   "dish_g": 2321,
+   "share": 0.199,
    "per_serving_g": 115,
    "plants": 2
   },
@@ -67970,18 +67931,18 @@
    },
    {
     "line": "4  hard-boiled eggs, halved",
-    "food": "eggs",
+    "food": "hard-boiled eggs",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "01123",
-     "description": "Egg, whole, raw, fresh"
+     "ndb": "01129",
+     "description": "Egg, whole, cooked, hard-boiled"
     },
     "grams": [
-     176.0,
-     176.0
+     200.0,
+     200.0
     ],
-    "how": "1 medium = 44 g (USDA: 1 medium)"
+    "how": "1 medium = 50 g (USDA: 1 large)"
    },
    {
     "line": "1  cucumber, sliced",
@@ -68001,24 +67962,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 4135.5,
-    "protein_g": 114.6,
-    "carbs_g": 421.9,
-    "fat_g": 231.7,
-    "saturated_fat_g": 75.1,
+    "calories": 4193.8,
+    "protein_g": 117.7,
+    "carbs_g": 422.9,
+    "fat_g": 236.2,
+    "saturated_fat_g": 76.1,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 2914.1
+    "sodium_mg": 2912.2
    },
    "per_serving": {
-    "calories": 1033.9,
-    "protein_g": 28.7,
-    "carbs_g": 105.5,
-    "fat_g": 57.9,
-    "saturated_fat_g": 18.8,
+    "calories": 1048.4,
+    "protein_g": 29.4,
+    "carbs_g": 105.7,
+    "fat_g": 59.1,
+    "saturated_fat_g": 19.0,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 728.5
+    "sodium_mg": 728.0
    },
    "servings": 4,
    "at_least": [],
@@ -68034,8 +67995,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 627,
-   "dish_g": 2404,
-   "share": 0.261,
+   "dish_g": 2428,
+   "share": 0.258,
    "per_serving_g": 157,
    "plants": 3
   },
@@ -75583,18 +75544,18 @@
    },
    {
     "line": "3  hard-boiled eggs, chopped",
-    "food": "eggs",
+    "food": "hard-boiled eggs",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "01123",
-     "description": "Egg, whole, raw, fresh"
+     "ndb": "01129",
+     "description": "Egg, whole, cooked, hard-boiled"
     },
     "grams": [
-     132.0,
-     132.0
+     150.0,
+     150.0
     ],
-    "how": "1 medium = 44 g (USDA: 1 medium)"
+    "how": "1 medium = 50 g (USDA: 1 large)"
    },
    {
     "line": "2 stalks celery, diced",
@@ -75656,24 +75617,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2680.4,
-    "protein_g": 46.1,
-    "carbs_g": 226.1,
-    "fat_g": 179.9,
-    "saturated_fat_g": 30.4,
+    "calories": 2724.1,
+    "protein_g": 48.3,
+    "carbs_g": 226.9,
+    "fat_g": 183.2,
+    "saturated_fat_g": 31.2,
     "fiber_g": 25.9,
-    "sugar_g": 22.5,
-    "sodium_mg": 2205.9
+    "sugar_g": 23.6,
+    "sodium_mg": 2204.5
    },
    "per_serving": {
-    "calories": 335.0,
-    "protein_g": 5.8,
-    "carbs_g": 28.3,
-    "fat_g": 22.5,
-    "saturated_fat_g": 3.8,
+    "calories": 340.5,
+    "protein_g": 6.0,
+    "carbs_g": 28.4,
+    "fat_g": 22.9,
+    "saturated_fat_g": 3.9,
     "fiber_g": 3.2,
-    "sugar_g": 2.8,
-    "sodium_mg": 275.7
+    "sugar_g": 3.0,
+    "sodium_mg": 275.6
    },
    "servings": 8,
    "at_least": [
@@ -75690,8 +75651,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 138,
-   "dish_g": 1887,
-   "share": 0.073,
+   "dish_g": 1905,
+   "share": 0.072,
    "per_serving_g": 17,
    "plants": 3
   },
@@ -82013,18 +81974,18 @@
    },
    {
     "line": "3  medium potatoes, boiled and diced",
-    "food": "potatoes",
+    "food": "boiled potatoes",
     "group": "potato",
     "state": "raw",
     "sr": {
-     "ndb": "11352",
-     "description": "Potatoes, flesh and skin, raw"
+     "ndb": "11365",
+     "description": "Potatoes, boiled, cooked in skin, flesh, without salt"
     },
     "grams": [
-     639.0,
-     639.0
+     408.0,
+     408.0
     ],
-    "how": "1 medium = 213 g (USDA: 1 Potato medium (2-1/4\" to 3-1/4\" dia))"
+    "how": "1 medium = 136 g (USDA: 1 potato (2-1/2\" dia, sphere))"
    },
    {
     "line": "1/2 cup green peas",
@@ -82146,24 +82107,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1971.9,
-    "protein_g": 44.1,
-    "carbs_g": 319.0,
-    "fat_g": 58.7,
-    "saturated_fat_g": 9.2,
-    "fiber_g": 25.0,
-    "sugar_g": 11.7,
-    "sodium_mg": 2450.2
+    "calories": 1834.8,
+    "protein_g": 38.6,
+    "carbs_g": 289.3,
+    "fat_g": 58.6,
+    "saturated_fat_g": 9.1,
+    "fiber_g": 18.9,
+    "sugar_g": 10.2,
+    "sodium_mg": 2428.2
    },
    "per_serving": {
-    "calories": 328.6,
-    "protein_g": 7.3,
-    "carbs_g": 53.2,
+    "calories": 305.8,
+    "protein_g": 6.4,
+    "carbs_g": 48.2,
     "fat_g": 9.8,
     "saturated_fat_g": 1.5,
-    "fiber_g": 4.2,
-    "sugar_g": 2.0,
-    "sodium_mg": 408.4
+    "fiber_g": 3.2,
+    "sugar_g": 1.7,
+    "sodium_mg": 404.7
    },
    "servings": 6,
    "at_least": [],
@@ -82178,8 +82139,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 67,
-   "dish_g": 1076,
-   "share": 0.062,
+   "dish_g": 845,
+   "share": 0.079,
    "per_serving_g": 11,
    "plants": 1
   },
@@ -90147,12 +90108,12 @@
    },
    {
     "line": "4 oz cooked octopus, diced",
-    "food": "octopus",
+    "food": "cooked octopus",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "15166",
-     "description": "Mollusks, octopus, common, raw"
+     "ndb": "15230",
+     "description": "Mollusks, octopus, common, cooked, moist heat"
     },
     "grams": [
      113.4,

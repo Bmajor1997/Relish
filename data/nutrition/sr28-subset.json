@@ -877,6 +877,56 @@
     }
    ]
   },
+  "Egg, whole, cooked, fried": {
+   "ndb": "01128",
+   "per_100g": {
+    "208": 196.0,
+    "203": 13.61,
+    "205": 0.83,
+    "204": 14.84,
+    "606": 4.323,
+    "291": 0.0,
+    "269": 0.4,
+    "307": 207.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "large",
+     "g": 46.0
+    }
+   ]
+  },
+  "Egg, whole, cooked, hard-boiled": {
+   "ndb": "01129",
+   "per_100g": {
+    "208": 155.0,
+    "203": 12.58,
+    "205": 1.12,
+    "204": 10.61,
+    "606": 3.267,
+    "291": 0.0,
+    "269": 1.12,
+    "307": 124.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup, chopped",
+     "g": 136.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "tbsp",
+     "g": 8.5
+    },
+    {
+     "amount": 1.0,
+     "desc": "large",
+     "g": 50.0
+    }
+   ]
+  },
   "Butter, without salt": {
    "ndb": "01145",
    "per_100g": {
@@ -3241,6 +3291,31 @@
     }
    ]
   },
+  "Smoked link sausage, pork": {
+   "ndb": "07074",
+   "per_100g": {
+    "208": 309.0,
+    "203": 11.98,
+    "205": 0.94,
+    "204": 28.23,
+    "606": 9.313,
+    "291": 0.0,
+    "269": 0.94,
+    "307": 827.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "link (4\" long x 1-1/8\" dia)",
+     "g": 68.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "link, little (2\" long x 3/4\" dia)",
+     "g": 16.0
+    }
+   ]
+  },
   "Turkey breast, sliced, prepackaged": {
    "ndb": "07081",
    "per_100g": {
@@ -4485,6 +4560,26 @@
     }
    ]
   },
+  "Pork, cured, bacon, pre-sliced, cooked, pan-fried": {
+   "ndb": "10862",
+   "per_100g": {
+    "208": 468.0,
+    "203": 33.92,
+    "205": 1.7,
+    "204": 35.09,
+    "606": 11.964,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 1684.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "slice",
+     "g": 11.5
+    }
+   ]
+  },
   "Amaranth leaves, raw": {
    "ndb": "11003",
    "per_100g": {
@@ -4995,6 +5090,31 @@
     }
    ]
   },
+  "Cauliflower, cooked, boiled, drained, without salt": {
+   "ndb": "11136",
+   "per_100g": {
+    "208": 23.0,
+    "203": 1.84,
+    "205": 4.11,
+    "204": 0.45,
+    "606": 0.07,
+    "291": 2.3,
+    "269": 2.08,
+    "307": 15.0
+   },
+   "weights": [
+    {
+     "amount": 0.5,
+     "desc": "cup (1\" pieces)",
+     "g": 62.0
+    },
+    {
+     "amount": 3.0,
+     "desc": "flowerets",
+     "g": 54.0
+    }
+   ]
+  },
   "Celery, raw": {
    "ndb": "11143",
    "per_100g": {
@@ -5172,6 +5292,31 @@
      "amount": 1.0,
      "desc": "ear, small (5-1/2\" to 6-1/2\" long)",
      "g": 73.0
+    }
+   ]
+  },
+  "Corn, sweet, yellow, frozen, kernels cut off cob, unprepared": {
+   "ndb": "11178",
+   "per_100g": {
+    "208": 88.0,
+    "203": 3.02,
+    "205": 20.71,
+    "204": 0.78,
+    "606": 0.119,
+    "291": 2.1,
+    "269": 2.5,
+    "307": 3.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 136.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "package",
+     "g": 284.0
     }
    ]
   },
@@ -6017,6 +6162,31 @@
      "amount": 1.0,
      "desc": "potato small (1-3/4\" to 2-1/4\" dia)",
      "g": 170.0
+    }
+   ]
+  },
+  "Potatoes, boiled, cooked in skin, flesh, without salt": {
+   "ndb": "11365",
+   "per_100g": {
+    "208": 87.0,
+    "203": 1.87,
+    "205": 20.13,
+    "204": 0.1,
+    "606": 0.026,
+    "291": 1.8,
+    "269": 0.91,
+    "307": 4.0
+   },
+   "weights": [
+    {
+     "amount": 0.5,
+     "desc": "cup",
+     "g": 78.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "potato (2-1/2\" dia, sphere)",
+     "g": 136.0
     }
    ]
   },
@@ -8110,6 +8280,36 @@
     }
    ]
   },
+  "Fish, haddock, smoked": {
+   "ndb": "15035",
+   "per_100g": {
+    "208": 116.0,
+    "203": 25.23,
+    "205": 0.0,
+    "204": 0.96,
+    "606": 0.173,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 763.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "oz, boneless",
+     "g": 28.35
+    },
+    {
+     "amount": 1.0,
+     "desc": "cubic inch, boneless",
+     "g": 17.0
+    },
+    {
+     "amount": 3.0,
+     "desc": "oz",
+     "g": 85.0
+    }
+   ]
+  },
   "Fish, halibut, Atlantic and Pacific, raw": {
    "ndb": "15036",
    "per_100g": {
@@ -8257,6 +8457,31 @@
      "amount": 1.0,
      "desc": "lobster",
      "g": 150.0
+    },
+    {
+     "amount": 3.0,
+     "desc": "oz",
+     "g": 85.0
+    }
+   ]
+  },
+  "Crustaceans, lobster, northern, cooked, moist heat": {
+   "ndb": "15148",
+   "per_100g": {
+    "208": 89.0,
+    "203": 19.0,
+    "205": 0.0,
+    "204": 0.86,
+    "606": 0.208,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 486.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 145.0
     },
     {
      "amount": 3.0,
@@ -8418,6 +8643,26 @@
      "desc": "oz, boneless",
      "g": 28.35
     },
+    {
+     "amount": 3.0,
+     "desc": "oz",
+     "g": 85.0
+    }
+   ]
+  },
+  "Mollusks, octopus, common, cooked, moist heat": {
+   "ndb": "15230",
+   "per_100g": {
+    "208": 164.0,
+    "203": 29.82,
+    "205": 4.4,
+    "204": 2.08,
+    "606": 0.453,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 460.0
+   },
+   "weights": [
     {
      "amount": 3.0,
      "desc": "oz",

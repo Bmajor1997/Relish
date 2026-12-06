@@ -5,9 +5,9 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 394; recipes including vegetarian and vegan versions: 486
-- With nutrition: 342 (70%)
+- With nutrition: 341 (70%)
 - With Plant-packed quantities: 486 (100%)
-- Meeting the quantity thresholds: 132
+- Meeting the quantity thresholds: 134
 
 ## Lines that need a food mapping or an amount
 
@@ -49,6 +49,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: mixed berries (the kinds aren't named): 1 cup mixed berries
 - 1 × no exact USDA food yet: beef when the cut isn't named: 8 oz ground or thinly sliced beef
 - 1 × no exact USDA food yet: tostada shells: 8  gluten-free corn tostada shells
+- 1 × no exact USDA food yet: andouille, chouriço and linguiça: 1 lb smoked sausage (linguiça), sliced
 - 1 × no food mapping: 1 cup farofa (toasted manioc meal), to serve
 - 1 × no exact USDA food yet: pickled mustard greens, turnips, carrots and onions: 1/2 cup pickled carrot
 - 1 × no exact USDA food yet: andouille, chouriço and linguiça: 8 oz Portuguese chouriço or linguiça, thinly sliced

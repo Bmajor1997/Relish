@@ -153,6 +153,15 @@ class Nutrition(unittest.TestCase):
         dough = measure_recipe(recipe(["1|lb|store-bought pizza dough, or bread dough"], 4), RESOLVED, SUBSET)
         self.assertIsNone(dough["nutrition"])
 
+    def test_cooked_foods_use_cooked_values(self):
+        key, (lo, _) = grams("6|slices|cooked bacon")
+        self.assertEqual(key, "cooked bacon")
+        self.assertLess(lo, 6 * 15)
+        self.assertEqual(grams("4||hard-boiled eggs, chopped")[0], "hard-boiled eggs")
+        self.assertEqual(grams("3|cups|cooked, chilled rice")[0], "cooked rice")
+        self.assertEqual(grams("2|cups|cooked long-grain rice")[0], "cooked rice")
+        self.assertEqual(grams("1|lb|cooked lobster meat")[0], "cooked lobster")
+
     def test_not_canned_means_dry(self):
         dry = measure_recipe(recipe(["2|cups|dried chickpeas, soaked overnight (not canned)"], 1), RESOLVED, SUBSET)
         plain = measure_recipe(recipe(["2|cups|dried chickpeas"], 1), RESOLVED, SUBSET)
