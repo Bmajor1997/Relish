@@ -5,7 +5,7 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 394; recipes including vegetarian and vegan versions: 486
-- With nutrition: 361 (74%)
+- With nutrition: 359 (74%)
 - With Plant-packed quantities: 486 (100%)
 - Meeting the quantity thresholds: 132
 
@@ -24,9 +24,9 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 2 × no exact USDA food yet: smoked tofu: 1 lb smoked tofu, cubed, and 2 tsp smoked paprika
 - 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 1/2 lb king oyster mushrooms, sliced lengthwise into 1/3-inch planks
 - 2 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 1/3 cup grated vegetarian hard cheese
-- 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 2 lb hearts of palm (2 cans) and oyster mushrooms, torn
 - 2 × no exact USDA food yet: smoked tofu: 1 lb smoked tofu, cut into 1-inch cubes
 - 2 × no exact USDA food yet: flatbreads (injera, naan and others): 4  wheat flatbreads
+- 2 × no exact USDA food yet: potato gnocchi: 1 lb vegan potato gnocchi
 - 2 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 1 1/2 tbsp harissa paste
 - 2 × no exact USDA food yet: dashi: 3/4 cup dashi
 - 2 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 8 oz queso de freír (frying cheese), sliced 1/2 inch thick
@@ -53,6 +53,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: curry and chili pastes: 3 1/2 oz achiote paste
 - 1 × no exact USDA food yet: curry and chili pastes: 2 tbsp vegan red curry paste
 - 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1/2 cup vegan mayo mixed with 2 tbsp ketchup and hot sauce, for dipping
+- 1 × no exact USDA food yet: potato gnocchi: 1 lb shelf-stable potato gnocchi
 - 1 × no exact USDA food yet: halloumi: 8 oz halloumi, cut into 8 slices
 - 1 × no exact USDA food yet: dumpling wrappers: 40  round dumpling wrappers
 - 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1/4 cup vegan mayonnaise
@@ -105,6 +106,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: ricotta salata: 3 oz ricotta salata, grated
 - 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 12 oz wheat noodles
 - 1 × no exact USDA food yet: raw pizza dough: 1 lb pizza dough, at room temperature for 1 hour
+- 1 × no exact USDA food yet: bones simmered for stock (what they give the broth isn't known): 4 lb beef bones (knuckle and marrow), plus 1 lb oxtail if you can find it
 - 1 × no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise: 1/4 cup tonkatsu sauce
 - 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 2 cups fresh cheese curds, at room temperature
 - 1 × no exact USDA food yet: tostada shells: 8  tostadas
@@ -113,6 +115,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 4 portions fresh ramen noodles (about 1 lb)
 - 1 × no exact USDA food yet: halloumi: 8 oz vegetarian halloumi cheese, sliced
 - 1 × no exact USDA food yet: unnamed white fish (the recipe should name one): 2 lb firm white fish steaks
+- 1 × no exact USDA food yet: pancetta and guanciale: 6 oz guanciale or pancetta, diced
 - 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 10 oz wheat noodles
 - 1 × no exact USDA food yet: sweet potato starch and shirataki noodles: 7 oz shirataki noodles, drained and rinsed
 - 1 × no exact USDA food yet: sweet chili sauce: 3 tbsp sweet chili sauce

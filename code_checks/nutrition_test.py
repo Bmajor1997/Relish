@@ -111,6 +111,14 @@ class Nutrition(unittest.TestCase):
         self.assertLess(canned["nutrition"]["per_serving"]["calories"], 800)  # not 2 cans at dry weight (about 1,700)
         self.assertGreater(dry["nutrition"]["per_serving"]["calories"], 500)
 
+    def test_salt_and_pepper_keeps_its_salt_and_bones_arent_meat(self):
+        n = measure_recipe(recipe(STEW[:-1] + ["||salt and pepper"]), RESOLVED, SUBSET)["nutrition"]
+        self.assertIn("sodium_mg", n["at_least"])
+        bones = measure_recipe(recipe(["4|lb|beef bones (knuckle and marrow)", "8|cups|water"], 6), RESOLVED, SUBSET)
+        self.assertEqual(bones["ingredients"][0]["food"], "soup bones")
+        self.assertIsNone(bones["nutrition"])
+        self.assertEqual(grams("3|lb|chicken wings, split into flats and drumettes")[0], "wings")
+
     def test_not_canned_means_dry(self):
         dry = measure_recipe(recipe(["2|cups|dried chickpeas, soaked overnight (not canned)"], 1), RESOLVED, SUBSET)
         plain = measure_recipe(recipe(["2|cups|dried chickpeas"], 1), RESOLVED, SUBSET)
