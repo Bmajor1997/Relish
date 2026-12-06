@@ -32804,8 +32804,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 440,
-   "dish_g": 1536,
-   "share": 0.286,
+   "dish_g": 1672,
+   "share": 0.263,
    "per_serving_g": 110,
    "plants": 1
   },
@@ -33066,12 +33066,12 @@
   ],
   "plant": {
    "qualifying_g": 780,
-   "dish_g": 1536,
-   "share": 0.508,
+   "dish_g": 1672,
+   "share": 0.467,
    "per_serving_g": 195,
    "plants": 2
   },
-  "plant_packed": true
+  "plant_packed": false
  },
  "dan-dan-noodles|vegan": {
   "title": "Vegan Dan Dan Noodles",
@@ -33328,12 +33328,12 @@
   ],
   "plant": {
    "qualifying_g": 780,
-   "dish_g": 1536,
-   "share": 0.508,
+   "dish_g": 1672,
+   "share": 0.467,
    "per_serving_g": 195,
    "plants": 2
   },
-  "plant_packed": true
+  "plant_packed": false
  },
  "dominican-inspired-chicken-sancocho|regular": {
   "title": "Chicken Sancocho with Yuca and Corn",

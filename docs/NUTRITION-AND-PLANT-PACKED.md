@@ -135,7 +135,7 @@ Compared with the old entry-count rule (regular recipes):
   Ceviche (27%), Salmon with Orange-Fennel Salad (42%), Senegalese thieboudienne (32%), Sopa de Fideo (49%), Sweet
   Chili Salmon Noodle Salad (29%), Tabbouleh (130 g a serving: parsley counts as an herb), Turkish lahmacun (41%),
   Venezuelan pabellón criollo (48%).
-- Premium vegetarian versions: 88 → 81 labelled; vegan: 90 → 82.
+- Premium vegetarian versions: 88 → 80 labelled; vegan: 90 → 81.
 - **Recipe cleanup done:** 36 ingredient lines that had no amount ("salsa and sour cream", "tortilla chips") were
   split and given amounts in `data/recipes/src/` (37 lines in all), and three recipes now name the white fish they suggest.
 

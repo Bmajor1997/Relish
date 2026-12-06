@@ -2593,7 +2593,7 @@
   "52c39a7909": { "servings": 2, "plant": { "qualifying_g": 55, "dish_g": 916, "share": 0.06, "per_serving_g": 28, "plants": 1 } },
   "52ff44eb11": {
     "servings": 4,
-    "plant": { "qualifying_g": 440, "dish_g": 1536, "share": 0.286, "per_serving_g": 110, "plants": 1 },
+    "plant": { "qualifying_g": 440, "dish_g": 1672, "share": 0.263, "per_serving_g": 110, "plants": 1 },
     "nutrition": {
       "per_serving": {
         "calories": 823.2,
@@ -7082,7 +7082,7 @@
       ]
     }
   },
-  "e44ce42711": { "servings": 4, "plant": { "qualifying_g": 780, "dish_g": 1536, "share": 0.508, "per_serving_g": 195, "plants": 2 } },
+  "e44ce42711": { "servings": 4, "plant": { "qualifying_g": 780, "dish_g": 1672, "share": 0.467, "per_serving_g": 195, "plants": 2 } },
   "e4b12a0a0b": {
     "servings": 4,
     "plant": { "qualifying_g": 632, "dish_g": 1316, "share": 0.48, "per_serving_g": 158, "plants": 3 },

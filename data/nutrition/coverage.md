@@ -7,7 +7,7 @@ Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the
 - Meals: 394; recipes including vegetarian and vegan versions: 486
 - With nutrition: 391 (80%)
 - With Plant-packed quantities: 486 (100%)
-- Meeting the quantity thresholds: 139
+- Meeting the quantity thresholds: 137
 
 ## Lines that need a food mapping or an amount
 
