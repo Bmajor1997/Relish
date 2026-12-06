@@ -1823,7 +1823,8 @@
      680.4,
      680.4
     ],
-    "how": "1 lb = 453.592 g"
+    "how": "1 lb = 453.592 g",
+    "problem": "one amount for tofu (extra-firm) and oyster mushrooms: how much of each isn't given"
    },
    {
     "line": "2 stalks lemongrass, tender parts only, thinly sliced",
@@ -2072,45 +2073,10 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 1677.4,
-    "protein_g": 91.1,
-    "carbs_g": 60.0,
-    "fat_g": 134.8,
-    "saturated_fat_g": 90.6,
-    "fiber_g": null,
-    "sugar_g": null,
-    "sodium_mg": 1740.0
-   },
-   "per_serving": {
-    "calories": 419.4,
-    "protein_g": 22.8,
-    "carbs_g": 15.0,
-    "fat_g": 33.7,
-    "saturated_fat_g": 22.6,
-    "fiber_g": null,
-    "sugar_g": null,
-    "sodium_mg": 435.0
-   },
-   "servings": 4,
-   "at_least": [
-    "carbs_g"
-   ],
-   "left_out": [
-    "galangal or ginger, peeled and sliced (no USDA data)",
-    "makrut lime leaves, stems removed (2 for garnish)",
-    "red chili, cut in thin strips, to garnish",
-    "steamed jasmine rice, to serve"
-   ],
-   "notes": [
-    "'galangal or ginger, peeled and sliced': worked out with the first option, small herbs",
-    "'palm or brown sugar': worked out with the first option, brown sugar",
-    "miso: sodium varies by brand; USDA's typical value is used",
-    "soy sauce: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "extra-firm tofu and oyster mushrooms, cut into bite-size pieces"
+  ],
   "plant": {
    "qualifying_g": 815,
    "dish_g": 1372,
@@ -2137,7 +2103,8 @@
      680.4,
      680.4
     ],
-    "how": "1 lb = 453.592 g"
+    "how": "1 lb = 453.592 g",
+    "problem": "one amount for tofu (extra-firm) and oyster mushrooms: how much of each isn't given"
    },
    {
     "line": "2 stalks lemongrass, tender parts only, thinly sliced",
@@ -2386,45 +2353,10 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 1636.4,
-    "protein_g": 84.8,
-    "carbs_g": 66.9,
-    "fat_g": 130.0,
-    "saturated_fat_g": 89.0,
-    "fiber_g": null,
-    "sugar_g": null,
-    "sodium_mg": 1669.7
-   },
-   "per_serving": {
-    "calories": 409.1,
-    "protein_g": 21.2,
-    "carbs_g": 16.7,
-    "fat_g": 32.5,
-    "saturated_fat_g": 22.3,
-    "fiber_g": null,
-    "sugar_g": null,
-    "sodium_mg": 417.4
-   },
-   "servings": 4,
-   "at_least": [
-    "carbs_g"
-   ],
-   "left_out": [
-    "galangal or ginger, peeled and sliced (no USDA data)",
-    "makrut lime leaves, stems removed (2 for garnish)",
-    "red chili, cut in thin strips, to garnish",
-    "steamed jasmine rice, to serve"
-   ],
-   "notes": [
-    "'galangal or ginger, peeled and sliced': worked out with the first option, small herbs",
-    "'palm or brown sugar': worked out with the first option, brown sugar",
-    "miso: sodium varies by brand; USDA's typical value is used",
-    "soy sauce: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "extra-firm tofu and oyster mushrooms, cut into bite-size pieces"
+  ],
   "plant": {
    "qualifying_g": 815,
    "dish_g": 1330,
@@ -7663,18 +7595,15 @@
   "ingredients": [
    {
     "line": "1 oz dried porcini mushrooms",
-    "food": "dried shiitake",
+    "food": "porcini",
     "group": "vegetable",
     "state": "raw",
-    "sr": {
-     "ndb": "11268",
-     "description": "Mushrooms, shiitake, dried"
-    },
     "grams": [
      28.3,
      28.3
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: porcini, king oyster and wood ear mushrooms"
    },
    {
     "line": "1 cup boiling water, for the mushrooms",
@@ -7924,40 +7853,10 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 4153.9,
-    "protein_g": 186.0,
-    "carbs_g": 185.1,
-    "fat_g": 282.5,
-    "saturated_fat_g": 98.5,
-    "fiber_g": 52.8,
-    "sugar_g": null,
-    "sodium_mg": 13839.3
-   },
-   "per_serving": {
-    "calories": 519.2,
-    "protein_g": 23.2,
-    "carbs_g": 23.1,
-    "fat_g": 35.3,
-    "saturated_fat_g": 12.3,
-    "fiber_g": 6.6,
-    "sugar_g": null,
-    "sodium_mg": 1729.9
-   },
-   "servings": 8,
-   "at_least": [],
-   "left_out": [
-    "juniper berries, lightly crushed (no USDA data)",
-    "rye bread or boiled potatoes, to serve"
-   ],
-   "notes": [
-    "'rye bread or boiled potatoes, to serve': worked out with the first option, rye bread",
-    "bacon: sodium varies by brand; USDA's typical value is used",
-    "kielbasa: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "dried porcini mushrooms"
+  ],
   "plant": {
    "qualifying_g": 1667,
    "dish_g": 2756,
@@ -7973,18 +7872,15 @@
   "ingredients": [
    {
     "line": "1 oz dried porcini mushrooms",
-    "food": "dried shiitake",
+    "food": "porcini",
     "group": "vegetable",
     "state": "raw",
-    "sr": {
-     "ndb": "11268",
-     "description": "Mushrooms, shiitake, dried"
-    },
     "grams": [
      28.3,
      28.3
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: porcini, king oyster and wood ear mushrooms"
    },
    {
     "line": "1 cup boiling water, for the mushrooms",
@@ -8250,6 +8146,7 @@
   ],
   "nutrition": null,
   "unknown": [
+   "dried porcini mushrooms",
    "smoked tofu, cubed"
   ],
   "plant": {
@@ -8267,18 +8164,15 @@
   "ingredients": [
    {
     "line": "1 oz dried porcini mushrooms",
-    "food": "dried shiitake",
+    "food": "porcini",
     "group": "vegetable",
     "state": "raw",
-    "sr": {
-     "ndb": "11268",
-     "description": "Mushrooms, shiitake, dried"
-    },
     "grams": [
      28.3,
      28.3
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: porcini, king oyster and wood ear mushrooms"
    },
    {
     "line": "1 cup boiling water, for the mushrooms",
@@ -8544,6 +8438,7 @@
   ],
   "nutrition": null,
   "unknown": [
+   "dried porcini mushrooms",
    "smoked tofu, cubed"
   ],
   "plant": {
@@ -29588,7 +29483,7 @@
      680.4
     ],
     "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
+    "problem": "no exact USDA food yet: porcini, king oyster and wood ear mushrooms"
    },
    {
     "line": "2  limes, juiced, plus wedges to serve",
@@ -29815,7 +29710,7 @@
      680.4
     ],
     "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
+    "problem": "no exact USDA food yet: porcini, king oyster and wood ear mushrooms"
    },
    {
     "line": "2  limes, juiced, plus wedges to serve",
@@ -35575,7 +35470,8 @@
      907.2,
      907.2
     ],
-    "how": "1 lb = 453.592 g"
+    "how": "1 lb = 453.592 g",
+    "problem": "one amount for hearts of palm and oyster mushrooms: how much of each isn't given"
    },
    {
     "line": "1 1/2 lb yuca (cassava), fresh or frozen, peeled and cut in chunks",
@@ -35778,38 +35674,10 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 1846.7,
-    "protein_g": 42.1,
-    "carbs_g": 358.3,
-    "fat_g": 37.5,
-    "saturated_fat_g": 6.4,
-    "fiber_g": 47.4,
-    "sugar_g": null,
-    "sodium_mg": 8738.8
-   },
-   "per_serving": {
-    "calories": 307.8,
-    "protein_g": 7.0,
-    "carbs_g": 59.7,
-    "fat_g": 6.2,
-    "saturated_fat_g": 1.1,
-    "fiber_g": 7.9,
-    "sugar_g": null,
-    "sodium_mg": 1456.5
-   },
-   "servings": 6,
-   "at_least": [
-    "sodium_mg"
-   ],
-   "left_out": [
-    "limes, juiced, plus wedges to serve",
-    "plantain chips (chifles), popcorn and hot sauce, to serve"
-   ],
-   "notes": []
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "hearts of palm (2 cans) and oyster mushrooms, torn"
+  ],
   "plant": {
    "qualifying_g": 1729,
    "dish_g": 2652,
@@ -35836,7 +35704,8 @@
      907.2,
      907.2
     ],
-    "how": "1 lb = 453.592 g"
+    "how": "1 lb = 453.592 g",
+    "problem": "one amount for hearts of palm and oyster mushrooms: how much of each isn't given"
    },
    {
     "line": "1 1/2 lb yuca (cassava), fresh or frozen, peeled and cut in chunks",
@@ -36039,38 +35908,10 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 1846.7,
-    "protein_g": 42.1,
-    "carbs_g": 358.3,
-    "fat_g": 37.5,
-    "saturated_fat_g": 6.4,
-    "fiber_g": 47.4,
-    "sugar_g": null,
-    "sodium_mg": 8738.8
-   },
-   "per_serving": {
-    "calories": 307.8,
-    "protein_g": 7.0,
-    "carbs_g": 59.7,
-    "fat_g": 6.2,
-    "saturated_fat_g": 1.1,
-    "fiber_g": 7.9,
-    "sugar_g": null,
-    "sodium_mg": 1456.5
-   },
-   "servings": 6,
-   "at_least": [
-    "sodium_mg"
-   ],
-   "left_out": [
-    "limes, juiced, plus wedges to serve",
-    "plantain chips (chifles), popcorn and hot sauce, to serve"
-   ],
-   "notes": []
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "hearts of palm (2 cans) and oyster mushrooms, torn"
+  ],
   "plant": {
    "qualifying_g": 1729,
    "dish_g": 2652,
@@ -45346,19 +45187,23 @@
   "ingredients": [
    {
     "line": "1 lb oyster or king oyster mushrooms, torn into large pieces",
-    "food": "porcini",
+    "food": "oyster mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "11987",
+     "description": "Mushrooms, oyster, raw"
+    },
     "alternatives": [
+     "oyster mushrooms",
      "porcini",
      "mushrooms"
     ],
     "grams": [
-     453.6,
-     453.6
+     403.7,
+     403.7
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
+    "how": "1 lb = 453.592 g, 89% edible (bones)"
    },
    {
     "line": "14 oz extra-firm tofu, pressed and cut in 1 1/2-inch cubes",
@@ -45524,15 +45369,50 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "oyster or king oyster mushrooms, torn into large pieces"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 786.0,
+    "protein_g": 56.0,
+    "carbs_g": 106.2,
+    "fat_g": 23.1,
+    "saturated_fat_g": 4.0,
+    "fiber_g": 18.2,
+    "sugar_g": 16.1,
+    "sodium_mg": 3602.4
+   },
+   "per_serving": {
+    "calories": 131.0,
+    "protein_g": 9.3,
+    "carbs_g": 17.7,
+    "fat_g": 3.9,
+    "saturated_fat_g": 0.7,
+    "fiber_g": 3.0,
+    "sugar_g": 2.7,
+    "sodium_mg": 600.4
+   },
+   "servings": 6,
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
+   "left_out": [
+    "Scotch bonnet chili, finely chopped (optional)",
+    "pikliz, fried plantains and rice, to serve"
+   ],
+   "notes": [
+    "'oyster or king oyster mushrooms, torn into large pieces': worked out with the first option, oyster mushrooms",
+    "'sour orange juice, or half orange and half lime juice': worked out with orange, which the recipe names",
+    "'sour orange juice, or half orange and half lime juice': worked out with the first option, orange",
+    "oil soaked up in frying isn't counted"
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 850,
-   "dish_g": 1073,
-   "share": 0.793,
-   "per_serving_g": 142,
+   "qualifying_g": 801,
+   "dish_g": 1023,
+   "share": 0.783,
+   "per_serving_g": 133,
    "plants": 2
   },
   "plant_packed": false
@@ -45543,19 +45423,23 @@
   "ingredients": [
    {
     "line": "1 lb oyster or king oyster mushrooms, torn into large pieces",
-    "food": "porcini",
+    "food": "oyster mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "11987",
+     "description": "Mushrooms, oyster, raw"
+    },
     "alternatives": [
+     "oyster mushrooms",
      "porcini",
      "mushrooms"
     ],
     "grams": [
-     453.6,
-     453.6
+     403.7,
+     403.7
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
+    "how": "1 lb = 453.592 g, 89% edible (bones)"
    },
    {
     "line": "14 oz extra-firm tofu, pressed and cut in 1 1/2-inch cubes",
@@ -45721,15 +45605,50 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "oyster or king oyster mushrooms, torn into large pieces"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 786.0,
+    "protein_g": 56.0,
+    "carbs_g": 106.2,
+    "fat_g": 23.1,
+    "saturated_fat_g": 4.0,
+    "fiber_g": 18.2,
+    "sugar_g": 16.1,
+    "sodium_mg": 3602.4
+   },
+   "per_serving": {
+    "calories": 131.0,
+    "protein_g": 9.3,
+    "carbs_g": 17.7,
+    "fat_g": 3.9,
+    "saturated_fat_g": 0.7,
+    "fiber_g": 3.0,
+    "sugar_g": 2.7,
+    "sodium_mg": 600.4
+   },
+   "servings": 6,
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
+   "left_out": [
+    "Scotch bonnet chili, finely chopped (optional)",
+    "pikliz, fried plantains and rice, to serve"
+   ],
+   "notes": [
+    "'oyster or king oyster mushrooms, torn into large pieces': worked out with the first option, oyster mushrooms",
+    "'sour orange juice, or half orange and half lime juice': worked out with orange, which the recipe names",
+    "'sour orange juice, or half orange and half lime juice': worked out with the first option, orange",
+    "oil soaked up in frying isn't counted"
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 850,
-   "dish_g": 1073,
-   "share": 0.793,
-   "per_serving_g": 142,
+   "qualifying_g": 801,
+   "dish_g": 1023,
+   "share": 0.783,
+   "per_serving_g": 133,
    "plants": 2
   },
   "plant_packed": false
@@ -51030,25 +50949,25 @@
    },
    {
     "line": "3/4 cup kombu dashi or mushroom broth",
-    "food": "vegetable broth",
+    "food": "beef broth",
     "group": "liquid",
     "state": "as sold",
     "sr": {
-     "ndb": "06700",
-     "description": "Soup, vegetable broth, ready to serve"
+     "ndb": "06008",
+     "description": "Soup, beef broth or bouillon canned, ready-to-serve"
     },
     "alternatives": [
      "dashi",
      "seaweed",
-     "vegetable broth",
+     "mushroom broth",
      "mushrooms",
      "beef broth"
     ],
     "grams": [
-     165.8,
-     165.8
+     180.0,
+     180.0
     ],
-    "how": "1 cup = 221 g (USDA: 1 cup)"
+    "how": "1 cup = 240 g (USDA: 1 cup)"
    },
    {
     "line": "2 tbsp soy sauce",
@@ -51251,25 +51170,25 @@
    },
    {
     "line": "3/4 cup kombu dashi or mushroom broth",
-    "food": "vegetable broth",
+    "food": "beef broth",
     "group": "liquid",
     "state": "as sold",
     "sr": {
-     "ndb": "06700",
-     "description": "Soup, vegetable broth, ready to serve"
+     "ndb": "06008",
+     "description": "Soup, beef broth or bouillon canned, ready-to-serve"
     },
     "alternatives": [
      "dashi",
      "seaweed",
-     "vegetable broth",
+     "mushroom broth",
      "mushrooms",
      "beef broth"
     ],
     "grams": [
-     165.8,
-     165.8
+     180.0,
+     180.0
     ],
-    "how": "1 cup = 221 g (USDA: 1 cup)"
+    "how": "1 cup = 240 g (USDA: 1 cup)"
    },
    {
     "line": "2 tbsp soy sauce",
@@ -53715,7 +53634,8 @@
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g"
+    "how": "1 lb = 453.592 g",
+    "problem": "one amount for tofu (extra-firm) and mushrooms: how much of each isn't given"
    },
    {
     "line": "3 tbsp uncooked sticky or jasmine rice, for toasted rice powder",
@@ -53876,39 +53796,10 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 656.8,
-    "protein_g": 56.4,
-    "carbs_g": 65.6,
-    "fat_g": 25.4,
-    "saturated_fat_g": 4.4,
-    "fiber_g": 13.7,
-    "sugar_g": null,
-    "sodium_mg": 2692.5
-   },
-   "per_serving": {
-    "calories": 164.2,
-    "protein_g": 14.1,
-    "carbs_g": 16.4,
-    "fat_g": 6.3,
-    "saturated_fat_g": 1.1,
-    "fiber_g": 3.4,
-    "sugar_g": null,
-    "sodium_mg": 673.1
-   },
-   "servings": 4,
-   "at_least": [],
-   "left_out": [
-    "sticky rice, lettuce cups, cucumber and long beans, to serve"
-   ],
-   "notes": [
-    "'Thai chili flakes': a range; nutrition uses the middle",
-    "'uncooked sticky or jasmine rice, for toasted rice powder': worked out with the first option, sticky rice",
-    "soy sauce: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "extra-firm tofu and mushrooms, finely chopped (about 1 lb total)"
+  ],
   "plant": {
    "qualifying_g": 574,
    "dish_g": 832,
@@ -53935,7 +53826,8 @@
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g"
+    "how": "1 lb = 453.592 g",
+    "problem": "one amount for tofu (extra-firm) and mushrooms: how much of each isn't given"
    },
    {
     "line": "3 tbsp uncooked sticky or jasmine rice, for toasted rice powder",
@@ -54096,39 +53988,10 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 656.8,
-    "protein_g": 56.4,
-    "carbs_g": 65.6,
-    "fat_g": 25.4,
-    "saturated_fat_g": 4.4,
-    "fiber_g": 13.7,
-    "sugar_g": null,
-    "sodium_mg": 2692.5
-   },
-   "per_serving": {
-    "calories": 164.2,
-    "protein_g": 14.1,
-    "carbs_g": 16.4,
-    "fat_g": 6.3,
-    "saturated_fat_g": 1.1,
-    "fiber_g": 3.4,
-    "sugar_g": null,
-    "sodium_mg": 673.1
-   },
-   "servings": 4,
-   "at_least": [],
-   "left_out": [
-    "sticky rice, lettuce cups, cucumber and long beans, to serve"
-   ],
-   "notes": [
-    "'Thai chili flakes': a range; nutrition uses the middle",
-    "'uncooked sticky or jasmine rice, for toasted rice powder': worked out with the first option, sticky rice",
-    "soy sauce: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "extra-firm tofu and mushrooms, finely chopped (about 1 lb total)"
+  ],
   "plant": {
    "qualifying_g": 574,
    "dish_g": 832,
@@ -62499,15 +62362,18 @@
   "ingredients": [
    {
     "line": "1 1/2 lb oyster mushrooms, torn",
-    "food": "porcini",
+    "food": "oyster mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "11987",
+     "description": "Mushrooms, oyster, raw"
+    },
     "grams": [
-     680.4,
-     680.4
+     605.5,
+     605.5
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
+    "how": "1 lb = 453.592 g, 89% edible (bones)"
    },
    {
     "line": "10 cups water",
@@ -62789,15 +62655,45 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "oyster mushrooms, torn"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2235.1,
+    "protein_g": 73.4,
+    "carbs_g": 324.8,
+    "fat_g": 78.1,
+    "saturated_fat_g": 14.9,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 4425.7
+   },
+   "per_serving": {
+    "calories": 372.5,
+    "protein_g": 12.2,
+    "carbs_g": 54.1,
+    "fat_g": 13.0,
+    "saturated_fat_g": 2.5,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 737.6
+   },
+   "servings": 6,
+   "at_least": [],
+   "left_out": [
+    "sliced banana stem or banana blossom (optional)",
+    "cilantro, lime wedges, chili flakes, fried onions and split pea fritters, to serve"
+   ],
+   "notes": [
+    "miso: sodium varies by brand; USDA's typical value is used",
+    "rice noodles: canned or cooked, worked out from USDA's dry food at its cooked weight",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 1100,
-   "dish_g": 2015,
-   "share": 0.546,
-   "per_serving_g": 183,
+   "qualifying_g": 1026,
+   "dish_g": 1940,
+   "share": 0.529,
+   "per_serving_g": 171,
    "plants": 2
   },
   "plant_packed": true
@@ -62808,15 +62704,18 @@
   "ingredients": [
    {
     "line": "1 1/2 lb oyster mushrooms, torn",
-    "food": "porcini",
+    "food": "oyster mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "11987",
+     "description": "Mushrooms, oyster, raw"
+    },
     "grams": [
-     680.4,
-     680.4
+     605.5,
+     605.5
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
+    "how": "1 lb = 453.592 g, 89% edible (bones)"
    },
    {
     "line": "10 cups water",
@@ -63097,14 +62996,13 @@
   ],
   "nutrition": null,
   "unknown": [
-   "oyster mushrooms, torn",
    "cubes of fried tofu (8 oz)"
   ],
   "plant": {
-   "qualifying_g": 1327,
-   "dish_g": 2091,
-   "share": 0.635,
-   "per_serving_g": 221,
+   "qualifying_g": 1252,
+   "dish_g": 2017,
+   "share": 0.621,
+   "per_serving_g": 209,
    "plants": 3
   },
   "plant_packed": true
@@ -68540,19 +68438,23 @@
   "ingredients": [
    {
     "line": "1 1/2 lb oyster or king oyster mushrooms, torn into big pieces",
-    "food": "porcini",
+    "food": "oyster mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "11987",
+     "description": "Mushrooms, oyster, raw"
+    },
     "alternatives": [
+     "oyster mushrooms",
      "porcini",
      "mushrooms"
     ],
     "grams": [
-     680.4,
-     680.4
+     605.5,
+     605.5
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
+    "how": "1 lb = 453.592 g, 89% edible (bones)"
    },
    {
     "line": "1  green plantain, peeled and cut in chunks",
@@ -68692,18 +68594,50 @@
     "nutrition": "not measured; left out"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "oyster or king oyster mushrooms, torn into big pieces"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1036.9,
+    "protein_g": 32.1,
+    "carbs_g": 240.6,
+    "fat_g": 4.5,
+    "saturated_fat_g": 1.0,
+    "fiber_g": 42.1,
+    "sugar_g": 40.7,
+    "sodium_mg": 3653.1
+   },
+   "per_serving": {
+    "calories": 172.8,
+    "protein_g": 5.3,
+    "carbs_g": 40.1,
+    "fat_g": 0.8,
+    "saturated_fat_g": 0.2,
+    "fiber_g": 7.0,
+    "sugar_g": 6.8,
+    "sodium_mg": 608.9
+   },
+   "servings": 6,
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [
+    "Scotch bonnet peppers, minced (to taste) (no USDA data)",
+    "vegetable stock cubes (no USDA data)"
+   ],
+   "notes": [
+    "'oyster or king oyster mushrooms, torn into big pieces': worked out with the first option, oyster mushrooms",
+    "'uziza, utazi or scent leaves (or basil), chopped': worked out with the first option, small herbs",
+    "'yam or potato, peeled and cut in chunks': worked out with the first option, yam"
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 969,
-   "dish_g": 1495,
-   "share": 0.649,
-   "per_serving_g": 162,
+   "qualifying_g": 895,
+   "dish_g": 1420,
+   "share": 0.63,
+   "per_serving_g": 149,
    "plants": 3
   },
-  "plant_packed": true
+  "plant_packed": false
  },
  "nigerian-pepper-soup|vegan": {
   "title": "Vegan Pepper Soup",
@@ -68711,19 +68645,23 @@
   "ingredients": [
    {
     "line": "1 1/2 lb oyster or king oyster mushrooms, torn into big pieces",
-    "food": "porcini",
+    "food": "oyster mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "11987",
+     "description": "Mushrooms, oyster, raw"
+    },
     "alternatives": [
+     "oyster mushrooms",
      "porcini",
      "mushrooms"
     ],
     "grams": [
-     680.4,
-     680.4
+     605.5,
+     605.5
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
+    "how": "1 lb = 453.592 g, 89% edible (bones)"
    },
    {
     "line": "1  green plantain, peeled and cut in chunks",
@@ -68863,18 +68801,50 @@
     "nutrition": "not measured; left out"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "oyster or king oyster mushrooms, torn into big pieces"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1036.9,
+    "protein_g": 32.1,
+    "carbs_g": 240.6,
+    "fat_g": 4.5,
+    "saturated_fat_g": 1.0,
+    "fiber_g": 42.1,
+    "sugar_g": 40.7,
+    "sodium_mg": 3653.1
+   },
+   "per_serving": {
+    "calories": 172.8,
+    "protein_g": 5.3,
+    "carbs_g": 40.1,
+    "fat_g": 0.8,
+    "saturated_fat_g": 0.2,
+    "fiber_g": 7.0,
+    "sugar_g": 6.8,
+    "sodium_mg": 608.9
+   },
+   "servings": 6,
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [
+    "Scotch bonnet peppers, minced (to taste) (no USDA data)",
+    "vegetable stock cubes (no USDA data)"
+   ],
+   "notes": [
+    "'oyster or king oyster mushrooms, torn into big pieces': worked out with the first option, oyster mushrooms",
+    "'uziza, utazi or scent leaves (or basil), chopped': worked out with the first option, small herbs",
+    "'yam or potato, peeled and cut in chunks': worked out with the first option, yam"
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 969,
-   "dish_g": 1495,
-   "share": 0.649,
-   "per_serving_g": 162,
+   "qualifying_g": 895,
+   "dish_g": 1420,
+   "share": 0.63,
+   "per_serving_g": 149,
    "plants": 3
   },
-  "plant_packed": true
+  "plant_packed": false
  },
  "nigerian-suya|regular": {
   "title": "Nigerian Suya",
@@ -79243,15 +79213,18 @@
   "ingredients": [
    {
     "line": "1 1/2 lb oyster mushrooms, torn into strips",
-    "food": "porcini",
+    "food": "oyster mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "11987",
+     "description": "Mushrooms, oyster, raw"
+    },
     "grams": [
-     680.4,
-     680.4
+     605.5,
+     605.5
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
+    "how": "1 lb = 453.592 g, 89% edible (bones)"
    },
    {
     "line": "2 tbsp sunflower or olive oil",
@@ -79443,15 +79416,47 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "oyster mushrooms, torn into strips"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1712.1,
+    "protein_g": 51.3,
+    "carbs_g": 136.4,
+    "fat_g": 116.9,
+    "saturated_fat_g": 46.4,
+    "fiber_g": 27.3,
+    "sugar_g": 48.8,
+    "sodium_mg": 11582.5
+   },
+   "per_serving": {
+    "calories": 214.0,
+    "protein_g": 6.4,
+    "carbs_g": 17.1,
+    "fat_g": 14.6,
+    "saturated_fat_g": 5.8,
+    "fiber_g": 3.4,
+    "sugar_g": 6.1,
+    "sodium_mg": 1447.8
+   },
+   "servings": 8,
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [
+    "white wine vinegar, plus more to taste (no USDA data)",
+    "hot peppers and extra sour cream, to serve"
+   ],
+   "notes": [
+    "'sunflower or olive oil': worked out with the first option, olive oil",
+    "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted",
+    "vegetable broth: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 1085,
-   "dish_g": 1638,
-   "share": 0.663,
-   "per_serving_g": 136,
+   "qualifying_g": 1011,
+   "dish_g": 1563,
+   "share": 0.647,
+   "per_serving_g": 126,
    "plants": 5
   },
   "plant_packed": false
@@ -79462,15 +79467,18 @@
   "ingredients": [
    {
     "line": "1 1/2 lb oyster mushrooms, torn into strips",
-    "food": "porcini",
+    "food": "oyster mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "11987",
+     "description": "Mushrooms, oyster, raw"
+    },
     "grams": [
-     680.4,
-     680.4
+     605.5,
+     605.5
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
+    "how": "1 lb = 453.592 g, 89% edible (bones)"
    },
    {
     "line": "2 tbsp sunflower or olive oil",
@@ -79662,15 +79670,47 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "oyster mushrooms, torn into strips"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1598.1,
+    "protein_g": 57.1,
+    "carbs_g": 166.7,
+    "fat_g": 92.2,
+    "saturated_fat_g": 15.6,
+    "fiber_g": 31.9,
+    "sugar_g": 44.7,
+    "sodium_mg": 11460.0
+   },
+   "per_serving": {
+    "calories": 199.8,
+    "protein_g": 7.1,
+    "carbs_g": 20.8,
+    "fat_g": 11.5,
+    "saturated_fat_g": 2.0,
+    "fiber_g": 4.0,
+    "sugar_g": 5.6,
+    "sodium_mg": 1432.5
+   },
+   "servings": 8,
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [
+    "white wine vinegar, plus more to taste (no USDA data)",
+    "hot peppers, to serve"
+   ],
+   "notes": [
+    "'sunflower or olive oil': worked out with the first option, olive oil",
+    "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted",
+    "vegetable broth: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 1085,
-   "dish_g": 1370,
-   "share": 0.792,
-   "per_serving_g": 136,
+   "qualifying_g": 1011,
+   "dish_g": 1295,
+   "share": 0.78,
+   "per_serving_g": 126,
    "plants": 5
   },
   "plant_packed": false
@@ -79981,15 +80021,18 @@
    },
    {
     "line": "8 oz oyster mushrooms, shredded by hand",
-    "food": "porcini",
+    "food": "oyster mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "11987",
+     "description": "Mushrooms, oyster, raw"
+    },
     "grams": [
-     226.8,
-     226.8
+     201.8,
+     201.8
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
+    "how": "1 oz = 28.3495 g, 89% edible (bones)"
    },
    {
     "line": "3 tbsp olive oil",
@@ -80217,14 +80260,13 @@
   ],
   "nutrition": null,
   "unknown": [
-   "young green jackfruit in brine, drained and rinsed",
-   "oyster mushrooms, shredded by hand"
+   "young green jackfruit in brine, drained and rinsed"
   ],
   "plant": {
-   "qualifying_g": 1664,
-   "dish_g": 1797,
-   "share": 0.926,
-   "per_serving_g": 277,
+   "qualifying_g": 1639,
+   "dish_g": 1772,
+   "share": 0.925,
+   "per_serving_g": 273,
    "plants": 6
   },
   "plant_packed": true
@@ -80247,15 +80289,18 @@
    },
    {
     "line": "8 oz oyster mushrooms, shredded by hand",
-    "food": "porcini",
+    "food": "oyster mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "11987",
+     "description": "Mushrooms, oyster, raw"
+    },
     "grams": [
-     226.8,
-     226.8
+     201.8,
+     201.8
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
+    "how": "1 oz = 28.3495 g, 89% edible (bones)"
    },
    {
     "line": "3 tbsp olive oil",
@@ -80483,14 +80528,13 @@
   ],
   "nutrition": null,
   "unknown": [
-   "young green jackfruit in brine, drained and rinsed",
-   "oyster mushrooms, shredded by hand"
+   "young green jackfruit in brine, drained and rinsed"
   ],
   "plant": {
-   "qualifying_g": 1664,
-   "dish_g": 1797,
-   "share": 0.926,
-   "per_serving_g": 277,
+   "qualifying_g": 1639,
+   "dish_g": 1772,
+   "share": 0.925,
+   "per_serving_g": 273,
    "plants": 6
   },
   "plant_packed": true
@@ -81613,7 +81657,7 @@
      200.0
     ],
     "how": "1 medium = 100 g (Relish estimate)",
-    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
+    "problem": "no exact USDA food yet: porcini, king oyster and wood ear mushrooms"
    },
    {
     "line": "7 oz firm tofu, cut in large cubes",
@@ -81795,7 +81839,7 @@
      200.0
     ],
     "how": "1 medium = 100 g (Relish estimate)",
-    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
+    "problem": "no exact USDA food yet: porcini, king oyster and wood ear mushrooms"
    },
    {
     "line": "7 oz firm tofu, cut in large cubes",
@@ -91973,18 +92017,23 @@
    },
    {
     "line": "6 oz oyster or straw mushrooms, torn into bite-size pieces",
-    "food": "mushrooms",
+    "food": "oyster mushrooms",
     "group": "vegetable",
     "state": "raw",
     "sr": {
-     "ndb": "11260",
-     "description": "Mushrooms, white, raw"
+     "ndb": "11987",
+     "description": "Mushrooms, oyster, raw"
     },
-    "grams": [
-     170.1,
-     170.1
+    "alternatives": [
+     "oyster mushrooms",
+     "straw mushrooms",
+     "mushrooms"
     ],
-    "how": "1 oz = 28.3495 g"
+    "grams": [
+     151.4,
+     151.4
+    ],
+    "how": "1 oz = 28.3495 g, 89% edible (bones)"
    },
    {
     "line": "3 tbsp fish sauce, plus more to taste",
@@ -92055,24 +92104,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1413.7,
-    "protein_g": 114.6,
-    "carbs_g": 40.0,
+    "calories": 1426.3,
+    "protein_g": 114.4,
+    "carbs_g": 43.7,
     "fat_g": 94.7,
     "saturated_fat_g": 70.1,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 4871.5
+    "sodium_mg": 4890.3
    },
    "per_serving": {
-    "calories": 353.4,
-    "protein_g": 28.7,
-    "carbs_g": 10.0,
+    "calories": 356.6,
+    "protein_g": 28.6,
+    "carbs_g": 10.9,
     "fat_g": 23.7,
     "saturated_fat_g": 17.5,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 1217.9
+    "sodium_mg": 1222.6
    },
    "servings": 4,
    "at_least": [],
@@ -92083,6 +92132,7 @@
    ],
    "notes": [
     "'Thai bird's eye chilies, smashed': a range; nutrition uses the middle",
+    "'oyster or straw mushrooms, torn into bite-size pieces': worked out with the first option, oyster mushrooms",
     "'palm sugar or light brown sugar': worked out with brown sugar, which the recipe names",
     "'palm sugar or light brown sugar': worked out with the first option, brown sugar",
     "fish sauce: sodium varies by brand; USDA's typical value is used",
@@ -92091,10 +92141,10 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 170,
-   "dish_g": 1142,
-   "share": 0.149,
-   "per_serving_g": 43,
+   "qualifying_g": 151,
+   "dish_g": 1123,
+   "share": 0.135,
+   "per_serving_g": 38,
    "plants": 1
   },
   "plant_packed": false
@@ -92201,18 +92251,23 @@
    },
    {
     "line": "10 oz oyster or straw mushrooms, torn into bite-size pieces",
-    "food": "mushrooms",
+    "food": "oyster mushrooms",
     "group": "vegetable",
     "state": "raw",
     "sr": {
-     "ndb": "11260",
-     "description": "Mushrooms, white, raw"
+     "ndb": "11987",
+     "description": "Mushrooms, oyster, raw"
     },
-    "grams": [
-     283.5,
-     283.5
+    "alternatives": [
+     "oyster mushrooms",
+     "straw mushrooms",
+     "mushrooms"
     ],
-    "how": "1 oz = 28.3495 g"
+    "grams": [
+     252.3,
+     252.3
+    ],
+    "how": "1 oz = 28.3495 g, 89% edible (bones)"
    },
    {
     "line": "3 tbsp light soy sauce, plus more to taste",
@@ -92286,10 +92341,10 @@
    "low-sodium vegetable broth"
   ],
   "plant": {
-   "qualifying_g": 680,
-   "dish_g": 1192,
-   "share": 0.571,
-   "per_serving_g": 170,
+   "qualifying_g": 649,
+   "dish_g": 1161,
+   "share": 0.559,
+   "per_serving_g": 162,
    "plants": 2
   },
   "plant_packed": true
@@ -92396,18 +92451,23 @@
    },
    {
     "line": "10 oz oyster or straw mushrooms, torn into bite-size pieces",
-    "food": "mushrooms",
+    "food": "oyster mushrooms",
     "group": "vegetable",
     "state": "raw",
     "sr": {
-     "ndb": "11260",
-     "description": "Mushrooms, white, raw"
+     "ndb": "11987",
+     "description": "Mushrooms, oyster, raw"
     },
-    "grams": [
-     283.5,
-     283.5
+    "alternatives": [
+     "oyster mushrooms",
+     "straw mushrooms",
+     "mushrooms"
     ],
-    "how": "1 oz = 28.3495 g"
+    "grams": [
+     252.3,
+     252.3
+    ],
+    "how": "1 oz = 28.3495 g, 89% edible (bones)"
    },
    {
     "line": "3 tbsp light soy sauce, plus more to taste",
@@ -92481,10 +92541,10 @@
    "low-sodium vegetable broth"
   ],
   "plant": {
-   "qualifying_g": 680,
-   "dish_g": 1192,
-   "share": 0.571,
-   "per_serving_g": 170,
+   "qualifying_g": 649,
+   "dish_g": 1161,
+   "share": 0.559,
+   "per_serving_g": 162,
    "plants": 2
   },
   "plant_packed": true

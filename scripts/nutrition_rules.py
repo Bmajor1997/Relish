@@ -239,6 +239,25 @@ def longest_at(foods, text, start):
     return best
 
 
+SIDE_GROUPS = {"seasoning", "liquid", "equipment"}
+
+
+def unsplit_pair(foods, item, food):
+    """'1 1/2 lb tofu and oyster mushrooms': two different kinds of food share one amount, so neither weight is known."""
+    head = re.sub(r"\([^)]*\)", "", item.split(",")[0])
+    halves = re.split(r"\s+and\s+", head)
+    if len(halves) != 2 or re.search(r"\b(?:with|made|blended|mixed)\b", head, re.I):
+        return None
+    whole_match = food.pattern.search(head.lower())
+    if whole_match and " and " in whole_match.group(0):
+        return None  # one food named with "and", like "peas and carrots"
+    first, second = (match_food(foods, h)[0] for h in halves)
+    if not first or not second or first.key == second.key or {first.group, second.group} & SIDE_GROUPS:
+        return None
+    plants = {first.group, second.group} <= QUALIFYING and (first.plant_name or first.key) != (second.plant_name or second.key)
+    return f"{first.key} and {second.key}" if first.group != second.group or plants else None
+
+
 def inside(outer, inner, text):
     """True when `inner`'s name is part of `outer`'s ("mushrooms" in "king oyster mushrooms", "bread" in "pizza or bread
     dough"), so it isn't a separate option."""
@@ -399,6 +418,9 @@ def measure_recipe(recipe, foods, subset):
                 lower_bound.add("sodium_mg")
         elif sr is None:
             row["problem"] = f"no exact USDA food yet: {food.pending or food.key}"
+            unknown_main.append(item)
+        elif whole is ingredient and (pair := unsplit_pair(foods, item, food)):
+            row["problem"] = f"one amount for {pair}: how much of each isn't given"
             unknown_main.append(item)
         else:
             g = (lo + hi) / 2

@@ -5625,6 +5625,31 @@
     }
    ]
   },
+  "Mushrooms, Chanterelle, raw": {
+   "ndb": "11239",
+   "per_100g": {
+    "208": 38.0,
+    "203": 1.49,
+    "205": 6.86,
+    "204": 0.53,
+    "606": null,
+    "291": 3.8,
+    "269": 1.16,
+    "307": 9.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 54.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "piece",
+     "g": 5.4
+    }
+   ]
+  },
   "Leeks, (bulb and lower leaf-portion), raw": {
    "ndb": "11246",
    "per_100g": {
@@ -7255,6 +7280,41 @@
     }
    ]
   },
+  "Mushrooms, enoki, raw": {
+   "ndb": "11950",
+   "per_100g": {
+    "208": 37.0,
+    "203": 2.66,
+    "205": 7.81,
+    "204": 0.29,
+    "606": 0.02,
+    "291": 2.7,
+    "269": 0.22,
+    "307": 3.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "large",
+     "g": 5.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "medium",
+     "g": 3.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup whole",
+     "g": 64.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup sliced",
+     "g": 65.0
+    }
+   ]
+  },
   "Peppers, sweet, yellow, raw": {
    "ndb": "11951",
    "per_100g": {
@@ -7582,6 +7642,61 @@
      "amount": 1.0,
      "desc": "pepper",
      "g": 7.0
+    }
+   ]
+  },
+  "Mushrooms, oyster, raw": {
+   "ndb": "11987",
+   "per_100g": {
+    "208": 33.0,
+    "203": 3.31,
+    "205": 6.09,
+    "204": 0.41,
+    "606": 0.062,
+    "291": 2.3,
+    "269": 1.11,
+    "307": 18.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "large",
+     "g": 148.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "small",
+     "g": 15.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup sliced",
+     "g": 86.0
+    }
+   ]
+  },
+  "Mushrooms, straw, canned, drained solids": {
+   "ndb": "11989",
+   "per_100g": {
+    "208": 32.0,
+    "203": 3.83,
+    "205": 4.64,
+    "204": 0.68,
+    "606": 0.089,
+    "291": 2.5,
+    "269": null,
+    "307": 384.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 182.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "piece",
+     "g": 5.5
     }
    ]
   },

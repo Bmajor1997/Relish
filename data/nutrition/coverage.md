@@ -7,7 +7,7 @@ Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the
 - Meals: 394; recipes including vegetarian and vegan versions: 486
 - With nutrition: 336 (69%)
 - With Plant-packed quantities: 486 (100%)
-- Meeting the quantity thresholds: 136
+- Meeting the quantity thresholds: 134
 
 ## Lines that need a food mapping or an amount
 
@@ -15,33 +15,32 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 
 - 8 × no exact USDA food yet: mirin: 1/4 cup mirin
 - 5 × no exact USDA food yet: mirin: 2 tbsp mirin
+- 3 × no exact USDA food yet: porcini, king oyster and wood ear mushrooms: 1 oz dried porcini mushrooms
 - 3 × no exact USDA food yet: chili oil and annatto oil: 4 tbsp chili oil with sediment
 - 3 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 1 lb fresh thin wheat noodles
 - 3 × no exact USDA food yet: mixed salad greens: 4 cups mixed salad greens
 - 3 × no exact USDA food yet: farro: 1 cup dry quick-cooking farro, rinsed
 - 3 × no exact USDA food yet: palm sugar, jaggery, piloncillo and coconut sugar: 1 1/2 tbsp palm sugar, finely chopped
+- 2 × one amount for tofu (extra-firm) and oyster mushrooms: how much of each isn't given: 1 1/2 lb extra-firm tofu and oyster mushrooms, cut into bite-size pieces
 - 2 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 3 tbsp gochujang
 - 2 × no exact USDA food yet: smoked tofu: 1 lb smoked tofu, cubed
 - 2 × no exact USDA food yet: mixed mushrooms (the kinds aren't named): 2 1/2 lb mixed mushrooms (cremini, oyster, king oyster), thickly sliced
-- 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 1/2 lb king oyster mushrooms, sliced lengthwise into 1/3-inch planks
+- 2 × no exact USDA food yet: porcini, king oyster and wood ear mushrooms: 1 1/2 lb king oyster mushrooms, sliced lengthwise into 1/3-inch planks
 - 2 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 1/3 cup grated vegetarian hard cheese
 - 2 × no exact USDA food yet: mixed mushrooms (the kinds aren't named): 12 oz mixed mushrooms and firm tofu, finely chopped
+- 2 × one amount for hearts of palm and oyster mushrooms: how much of each isn't given: 2 lb hearts of palm (2 cans) and oyster mushrooms, torn
 - 2 × no exact USDA food yet: smoked tofu: 1 lb smoked tofu, cut into 1-inch cubes
 - 2 × no exact USDA food yet: flatbreads (injera, naan and others): 4  wheat flatbreads
 - 2 × no exact USDA food yet: potato gnocchi: 1 lb vegan potato gnocchi
-- 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 lb oyster or king oyster mushrooms, torn into large pieces
 - 2 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 1 1/2 tbsp harissa paste
 - 2 × no exact USDA food yet: red pepper paste: 1 tbsp red pepper paste
 - 2 × no exact USDA food yet: dashi: 3/4 cup dashi
+- 2 × one amount for tofu (extra-firm) and mushrooms: how much of each isn't given: 1 lb extra-firm tofu and mushrooms, finely chopped (about 1 lb total)
 - 2 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 8 oz queso de freír (frying cheese), sliced 1/2 inch thick
 - 2 × no exact USDA food yet: raw pizza dough: 1 lb pizza dough
-- 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 1/2 lb oyster mushrooms, torn
-- 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 1/2 lb oyster or king oyster mushrooms, torn into big pieces
 - 2 × no exact USDA food yet: mirin: 1 tbsp mirin
-- 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 1/2 lb oyster mushrooms, torn into strips
 - 2 × no exact USDA food yet: young green jackfruit in brine: 2 cans (20 oz) young green jackfruit in brine, drained and rinsed
-- 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 8 oz oyster mushrooms, shredded by hand
-- 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 2  king oyster mushrooms, sliced
+- 2 × no exact USDA food yet: porcini, king oyster and wood ear mushrooms: 2  king oyster mushrooms, sliced
 - 2 × no exact USDA food yet: low-sodium vegetable broth: 2 cups low-sodium vegetable broth
 - 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 1 cup shredded white cheese
 - 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 12 oz fresh wheat udon noodles

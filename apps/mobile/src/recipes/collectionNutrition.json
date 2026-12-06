@@ -255,25 +255,7 @@
       "notes": []
     }
   },
-  "08fee4660f": {
-    "servings": 6,
-    "plant": { "qualifying_g": 1729, "dish_g": 2652, "share": 0.652, "per_serving_g": 288, "plants": 3 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 307.8,
-        "protein_g": 7.0,
-        "carbs_g": 59.7,
-        "fat_g": 6.2,
-        "saturated_fat_g": 1.1,
-        "fiber_g": 7.9,
-        "sugar_g": null,
-        "sodium_mg": 1456.5
-      },
-      "at_least": ["sodium_mg"],
-      "left_out": ["limes, juiced, plus wedges to serve", "plantain chips (chifles), popcorn and hot sauce, to serve"],
-      "notes": []
-    }
-  },
+  "08fee4660f": { "servings": 6, "plant": { "qualifying_g": 1729, "dish_g": 2652, "share": 0.652, "per_serving_g": 288, "plants": 3 } },
   "093ec13d0e": {
     "servings": 4,
     "plant": { "qualifying_g": 1310, "dish_g": 1585, "share": 0.826, "per_serving_g": 327, "plants": 5 },
@@ -548,7 +530,29 @@
       "notes": []
     }
   },
-  "155fe9cb0b": { "servings": 6, "plant": { "qualifying_g": 969, "dish_g": 1495, "share": 0.649, "per_serving_g": 162, "plants": 3 } },
+  "155fe9cb0b": {
+    "servings": 6,
+    "plant": { "qualifying_g": 895, "dish_g": 1420, "share": 0.63, "per_serving_g": 149, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 172.8,
+        "protein_g": 5.3,
+        "carbs_g": 40.1,
+        "fat_g": 0.8,
+        "saturated_fat_g": 0.2,
+        "fiber_g": 7.0,
+        "sugar_g": 6.8,
+        "sodium_mg": 608.9
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": ["Scotch bonnet peppers, minced (to taste) (no USDA data)", "vegetable stock cubes (no USDA data)"],
+      "notes": [
+        "'oyster or king oyster mushrooms, torn into big pieces': worked out with the first option, oyster mushrooms",
+        "'uziza, utazi or scent leaves (or basil), chopped': worked out with the first option, small herbs",
+        "'yam or potato, peeled and cut in chunks': worked out with the first option, yam"
+      ]
+    }
+  },
   "15da4d160b": {
     "servings": 4,
     "plant": { "qualifying_g": 317, "dish_g": 1354, "share": 0.234, "per_serving_g": 79, "plants": 3 },
@@ -1756,7 +1760,29 @@
       "notes": ["black-eyed peas: canned or cooked, worked out from USDA's dry food at its cooked weight"]
     }
   },
-  "41a453550e": { "servings": 8, "plant": { "qualifying_g": 1085, "dish_g": 1638, "share": 0.663, "per_serving_g": 136, "plants": 5 } },
+  "41a453550e": {
+    "servings": 8,
+    "plant": { "qualifying_g": 1011, "dish_g": 1563, "share": 0.647, "per_serving_g": 126, "plants": 5 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 214.0,
+        "protein_g": 6.4,
+        "carbs_g": 17.1,
+        "fat_g": 14.6,
+        "saturated_fat_g": 5.8,
+        "fiber_g": 3.4,
+        "sugar_g": 6.1,
+        "sodium_mg": 1447.8
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": ["white wine vinegar, plus more to taste (no USDA data)", "hot peppers and extra sour cream, to serve"],
+      "notes": [
+        "'sunflower or olive oil': worked out with the first option, olive oil",
+        "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted",
+        "vegetable broth: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "41e3464e0f": { "servings": 4, "plant": { "qualifying_g": 1584, "dish_g": 2241, "share": 0.707, "per_serving_g": 396, "plants": 4 } },
   "42c8e6590b": {
     "servings": 4,
@@ -2194,7 +2220,7 @@
       ]
     }
   },
-  "54d9c93d12": { "servings": 6, "plant": { "qualifying_g": 1327, "dish_g": 2091, "share": 0.635, "per_serving_g": 221, "plants": 3 } },
+  "54d9c93d12": { "servings": 6, "plant": { "qualifying_g": 1252, "dish_g": 2017, "share": 0.621, "per_serving_g": 209, "plants": 3 } },
   "54faf0e00a": {
     "servings": 4,
     "plant": { "qualifying_g": 0, "dish_g": 1127, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -2413,35 +2439,7 @@
     }
   },
   "5a0520400c": { "servings": 4, "plant": { "qualifying_g": 120, "dish_g": 2027, "share": 0.059, "per_serving_g": 30, "plants": 2 } },
-  "5a4e108c11": {
-    "servings": 4,
-    "plant": { "qualifying_g": 815, "dish_g": 1330, "share": 0.613, "per_serving_g": 204, "plants": 3 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 409.1,
-        "protein_g": 21.2,
-        "carbs_g": 16.7,
-        "fat_g": 32.5,
-        "saturated_fat_g": 22.3,
-        "fiber_g": null,
-        "sugar_g": null,
-        "sodium_mg": 417.4
-      },
-      "at_least": ["carbs_g"],
-      "left_out": [
-        "galangal or ginger, peeled and sliced (no USDA data)",
-        "makrut lime leaves, stems removed (2 for garnish)",
-        "red chili, cut in thin strips, to garnish",
-        "steamed jasmine rice, to serve"
-      ],
-      "notes": [
-        "'galangal or ginger, peeled and sliced': worked out with the first option, small herbs",
-        "'palm or brown sugar': worked out with the first option, brown sugar",
-        "miso: sodium varies by brand; USDA's typical value is used",
-        "soy sauce: sodium varies by brand; USDA's typical value is used"
-      ]
-    }
-  },
+  "5a4e108c11": { "servings": 4, "plant": { "qualifying_g": 815, "dish_g": 1330, "share": 0.613, "per_serving_g": 204, "plants": 3 } },
   "5b4e47b00d": {
     "servings": 4,
     "plant": { "qualifying_g": 278, "dish_g": 1150, "share": 0.241, "per_serving_g": 69, "plants": 3 },
@@ -2466,7 +2464,30 @@
       ]
     }
   },
-  "5baddf4c0c": { "servings": 6, "plant": { "qualifying_g": 850, "dish_g": 1073, "share": 0.793, "per_serving_g": 142, "plants": 2 } },
+  "5baddf4c0c": {
+    "servings": 6,
+    "plant": { "qualifying_g": 801, "dish_g": 1023, "share": 0.783, "per_serving_g": 133, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 131.0,
+        "protein_g": 9.3,
+        "carbs_g": 17.7,
+        "fat_g": 3.9,
+        "saturated_fat_g": 0.7,
+        "fiber_g": 3.0,
+        "sugar_g": 2.7,
+        "sodium_mg": 600.4
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": ["Scotch bonnet chili, finely chopped (optional)", "pikliz, fried plantains and rice, to serve"],
+      "notes": [
+        "'oyster or king oyster mushrooms, torn into large pieces': worked out with the first option, oyster mushrooms",
+        "'sour orange juice, or half orange and half lime juice': worked out with orange, which the recipe names",
+        "'sour orange juice, or half orange and half lime juice': worked out with the first option, orange",
+        "oil soaked up in frying isn't counted"
+      ]
+    }
+  },
   "5bcc2daf06": { "servings": 2, "plant": { "qualifying_g": 121, "dish_g": 828, "share": 0.146, "per_serving_g": 60, "plants": 1 } },
   "5bd0a6830a": {
     "servings": 4,
@@ -2908,7 +2929,7 @@
       "notes": ["low-sodium chicken broth: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "6777748811": { "servings": 6, "plant": { "qualifying_g": 1664, "dish_g": 1797, "share": 0.926, "per_serving_g": 277, "plants": 6 } },
+  "6777748811": { "servings": 6, "plant": { "qualifying_g": 1639, "dish_g": 1772, "share": 0.925, "per_serving_g": 273, "plants": 6 } },
   "684eecfe0c": {
     "servings": 4,
     "plant": { "qualifying_g": 211, "dish_g": 1623, "share": 0.13, "per_serving_g": 53, "plants": 2 },
@@ -3011,7 +3032,7 @@
       "notes": []
     }
   },
-  "69584b630c": { "servings": 4, "plant": { "qualifying_g": 680, "dish_g": 1192, "share": 0.571, "per_serving_g": 170, "plants": 2 } },
+  "69584b630c": { "servings": 4, "plant": { "qualifying_g": 649, "dish_g": 1161, "share": 0.559, "per_serving_g": 162, "plants": 2 } },
   "69a193ab12": {
     "servings": 4,
     "plant": { "qualifying_g": 433, "dish_g": 2544, "share": 0.17, "per_serving_g": 108, "plants": 3 },
@@ -3432,29 +3453,7 @@
       "notes": ["vegetable broth: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "7a14bdf90c": {
-    "servings": 4,
-    "plant": { "qualifying_g": 574, "dish_g": 832, "share": 0.689, "per_serving_g": 143, "plants": 3 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 164.2,
-        "protein_g": 14.1,
-        "carbs_g": 16.4,
-        "fat_g": 6.3,
-        "saturated_fat_g": 1.1,
-        "fiber_g": 3.4,
-        "sugar_g": null,
-        "sodium_mg": 673.1
-      },
-      "at_least": [],
-      "left_out": ["sticky rice, lettuce cups, cucumber and long beans, to serve"],
-      "notes": [
-        "'Thai chili flakes': a range; nutrition uses the middle",
-        "'uncooked sticky or jasmine rice, for toasted rice powder': worked out with the first option, sticky rice",
-        "soy sauce: sodium varies by brand; USDA's typical value is used"
-      ]
-    }
-  },
+  "7a14bdf90c": { "servings": 4, "plant": { "qualifying_g": 574, "dish_g": 832, "share": 0.689, "per_serving_g": 143, "plants": 3 } },
   "7a2140a90a": { "servings": 4, "plant": { "qualifying_g": 350, "dish_g": 1097, "share": 0.319, "per_serving_g": 88, "plants": 2 } },
   "7a333fc00d": { "servings": 4, "plant": { "qualifying_g": 746, "dish_g": 1872, "share": 0.399, "per_serving_g": 186, "plants": 3 } },
   "7ad4625c0f": {
@@ -3822,29 +3821,7 @@
       ]
     }
   },
-  "86c8f0fb12": {
-    "servings": 8,
-    "plant": { "qualifying_g": 1667, "dish_g": 2756, "share": 0.605, "per_serving_g": 208, "plants": 6 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 519.2,
-        "protein_g": 23.2,
-        "carbs_g": 23.1,
-        "fat_g": 35.3,
-        "saturated_fat_g": 12.3,
-        "fiber_g": 6.6,
-        "sugar_g": null,
-        "sodium_mg": 1729.9
-      },
-      "at_least": [],
-      "left_out": ["juniper berries, lightly crushed (no USDA data)", "rye bread or boiled potatoes, to serve"],
-      "notes": [
-        "'rye bread or boiled potatoes, to serve': worked out with the first option, rye bread",
-        "bacon: sodium varies by brand; USDA's typical value is used",
-        "kielbasa: sodium varies by brand; USDA's typical value is used"
-      ]
-    }
-  },
+  "86c8f0fb12": { "servings": 8, "plant": { "qualifying_g": 1667, "dish_g": 2756, "share": 0.605, "per_serving_g": 208, "plants": 6 } },
   "87143c050a": {
     "servings": 4,
     "plant": { "qualifying_g": 1017, "dish_g": 1309, "share": 0.777, "per_serving_g": 254, "plants": 3 },
@@ -4387,7 +4364,32 @@
       "notes": ["black beans: drained, counted per gram with USDA's canned (solids and liquid) values"]
     }
   },
-  "9aab7a3412": { "servings": 6, "plant": { "qualifying_g": 1100, "dish_g": 2015, "share": 0.546, "per_serving_g": 183, "plants": 2 } },
+  "9aab7a3412": {
+    "servings": 6,
+    "plant": { "qualifying_g": 1026, "dish_g": 1940, "share": 0.529, "per_serving_g": 171, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 372.5,
+        "protein_g": 12.2,
+        "carbs_g": 54.1,
+        "fat_g": 13.0,
+        "saturated_fat_g": 2.5,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 737.6
+      },
+      "at_least": [],
+      "left_out": [
+        "sliced banana stem or banana blossom (optional)",
+        "cilantro, lime wedges, chili flakes, fried onions and split pea fritters, to serve"
+      ],
+      "notes": [
+        "miso: sodium varies by brand; USDA's typical value is used",
+        "rice noodles: canned or cooked, worked out from USDA's dry food at its cooked weight",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "9b909d3e0b": { "servings": 4, "plant": { "qualifying_g": 687, "dish_g": 1054, "share": 0.651, "per_serving_g": 172, "plants": 3 } },
   "9b95a43d12": {
     "servings": 6,
@@ -4727,17 +4729,17 @@
   "aa0287e009": { "servings": 6, "plant": { "qualifying_g": 645, "dish_g": 1976, "share": 0.327, "per_serving_g": 108, "plants": 3 } },
   "aa7983060c": {
     "servings": 4,
-    "plant": { "qualifying_g": 170, "dish_g": 1142, "share": 0.149, "per_serving_g": 43, "plants": 1 },
+    "plant": { "qualifying_g": 151, "dish_g": 1123, "share": 0.135, "per_serving_g": 38, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 353.4,
-        "protein_g": 28.7,
-        "carbs_g": 10.0,
+        "calories": 356.6,
+        "protein_g": 28.6,
+        "carbs_g": 10.9,
         "fat_g": 23.7,
         "saturated_fat_g": 17.5,
         "fiber_g": null,
         "sugar_g": null,
-        "sodium_mg": 1217.9
+        "sodium_mg": 1222.6
       },
       "at_least": [],
       "left_out": [
@@ -4747,6 +4749,7 @@
       ],
       "notes": [
         "'Thai bird's eye chilies, smashed': a range; nutrition uses the middle",
+        "'oyster or straw mushrooms, torn into bite-size pieces': worked out with the first option, oyster mushrooms",
         "'palm sugar or light brown sugar': worked out with brown sugar, which the recipe names",
         "'palm sugar or light brown sugar': worked out with the first option, brown sugar",
         "fish sauce: sodium varies by brand; USDA's typical value is used",
@@ -6003,35 +6006,7 @@
       ]
     }
   },
-  "e3b83d6411": {
-    "servings": 4,
-    "plant": { "qualifying_g": 815, "dish_g": 1372, "share": 0.594, "per_serving_g": 204, "plants": 3 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 419.4,
-        "protein_g": 22.8,
-        "carbs_g": 15.0,
-        "fat_g": 33.7,
-        "saturated_fat_g": 22.6,
-        "fiber_g": null,
-        "sugar_g": null,
-        "sodium_mg": 435.0
-      },
-      "at_least": ["carbs_g"],
-      "left_out": [
-        "galangal or ginger, peeled and sliced (no USDA data)",
-        "makrut lime leaves, stems removed (2 for garnish)",
-        "red chili, cut in thin strips, to garnish",
-        "steamed jasmine rice, to serve"
-      ],
-      "notes": [
-        "'galangal or ginger, peeled and sliced': worked out with the first option, small herbs",
-        "'palm or brown sugar': worked out with the first option, brown sugar",
-        "miso: sodium varies by brand; USDA's typical value is used",
-        "soy sauce: sodium varies by brand; USDA's typical value is used"
-      ]
-    }
-  },
+  "e3b83d6411": { "servings": 4, "plant": { "qualifying_g": 815, "dish_g": 1372, "share": 0.594, "per_serving_g": 204, "plants": 3 } },
   "e3d8dd130a": { "servings": 4, "plant": { "qualifying_g": 291, "dish_g": 2208, "share": 0.132, "per_serving_g": 73, "plants": 2 } },
   "e3eba5fe09": {
     "servings": 4,
@@ -6915,7 +6890,29 @@
     }
   },
   "fb9d21220c": { "servings": 4, "plant": { "qualifying_g": 421, "dish_g": 1796, "share": 0.234, "per_serving_g": 105, "plants": 4 } },
-  "fd09bc8c0e": { "servings": 8, "plant": { "qualifying_g": 1085, "dish_g": 1370, "share": 0.792, "per_serving_g": 136, "plants": 5 } },
+  "fd09bc8c0e": {
+    "servings": 8,
+    "plant": { "qualifying_g": 1011, "dish_g": 1295, "share": 0.78, "per_serving_g": 126, "plants": 5 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 199.8,
+        "protein_g": 7.1,
+        "carbs_g": 20.8,
+        "fat_g": 11.5,
+        "saturated_fat_g": 2.0,
+        "fiber_g": 4.0,
+        "sugar_g": 5.6,
+        "sodium_mg": 1432.5
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": ["white wine vinegar, plus more to taste (no USDA data)", "hot peppers, to serve"],
+      "notes": [
+        "'sunflower or olive oil': worked out with the first option, olive oil",
+        "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted",
+        "vegetable broth: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "fddac70d0f": {
     "servings": 6,
     "plant": { "qualifying_g": 542, "dish_g": 2732, "share": 0.198, "per_serving_g": 90, "plants": 4 },
