@@ -1196,18 +1196,14 @@
    },
    {
     "line": "3/4 cup cashew cream (soaked cashews blended with water and lemon), to serve",
-    "food": "cashews",
+    "food": "cashew cream",
     "group": "nut",
     "state": "raw",
-    "sr": {
-     "ndb": "12087",
-     "description": "Nuts, cashew nuts, raw"
-    },
     "grams": [
-     102.8,
-     102.8
+     180.0,
+     180.0
     ],
-    "how": "1 cup = 137 g (Relish estimate)",
+    "how": "1 cup = 240 g (Relish estimate)",
     "nutrition": "left out (garnish, optional or for serving)"
    },
    {
@@ -1280,8 +1276,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 621,
-   "dish_g": 2679,
-   "share": 0.232,
+   "dish_g": 2756,
+   "share": 0.225,
    "per_serving_g": 104,
    "plants": 3
   },
@@ -16179,18 +16175,18 @@
    },
    {
     "line": "1 tsp lemon zest",
-    "food": "lemon",
+    "food": "lemon zest",
     "group": "seasoning",
     "state": "raw",
     "sr": {
-     "ndb": "09150",
-     "description": "Lemons, raw, without peel"
+     "ndb": "09156",
+     "description": "Lemon peel, raw"
     },
     "grams": [
-     4.4,
-     4.4
+     2.0,
+     2.0
     ],
-    "how": "1 cup = 212 g (USDA: 1 cup, sections)"
+    "how": "1 tsp = 2 g (USDA: 1 tsp)"
    },
    {
     "line": "1 tbsp fresh lemon juice",
@@ -16240,17 +16236,17 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 6408.9,
+    "calories": 6408.5,
     "protein_g": 98.2,
-    "carbs_g": 497.1,
+    "carbs_g": 497.0,
     "fat_g": 458.7,
     "saturated_fat_g": 258.1,
-    "fiber_g": 5.1,
+    "fiber_g": 5.2,
     "sugar_g": 391.7,
     "sodium_mg": 4377.6
    },
    "per_serving": {
-    "calories": 534.1,
+    "calories": 534.0,
     "protein_g": 8.2,
     "carbs_g": 41.4,
     "fat_g": 38.2,
@@ -16267,7 +16263,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 1918,
+   "dish_g": 1916,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -19195,19 +19191,16 @@
    },
    {
     "line": "3/4 cup cashew cream",
-    "food": "cashews",
+    "food": "cashew cream",
     "part_of": "3/4 cup cashew cream with 1 tsp lemon juice",
     "group": "nut",
     "state": "raw",
-    "sr": {
-     "ndb": "12087",
-     "description": "Nuts, cashew nuts, raw"
-    },
     "grams": [
-     102.8,
-     102.8
+     180.0,
+     180.0
     ],
-    "how": "1 cup = 137 g (Relish estimate)"
+    "how": "1 cup = 240 g (Relish estimate)",
+    "problem": "no exact USDA food yet: cashew cream"
    },
    {
     "line": "1 tsp lemon juice",
@@ -19304,12 +19297,13 @@
   ],
   "nutrition": null,
   "unknown": [
-   "mixed mushrooms (cremini, oyster, king oyster), thickly sliced"
+   "mixed mushrooms (cremini, oyster, king oyster), thickly sliced",
+   "cashew cream"
   ],
   "plant": {
    "qualifying_g": 1584,
-   "dish_g": 2066,
-   "share": 0.767,
+   "dish_g": 2143,
+   "share": 0.739,
    "per_serving_g": 396,
    "plants": 4
   },
@@ -20549,14 +20543,11 @@
    },
    {
     "line": "1/3 cup tahini sauce or garlic sauce",
-    "food": "tahini",
-    "group": "nut",
+    "food": "tahini sauce",
+    "group": "sauce",
     "state": "raw",
-    "sr": {
-     "ndb": "12698",
-     "description": "Seeds, sesame butter, tahini, type of kernels unspecified"
-    },
     "alternatives": [
+     "tahini sauce",
      "tahini",
      "garlic"
     ],
@@ -20564,7 +20555,8 @@
      80.0,
      80.0
     ],
-    "how": "1 cup = 240 g (USDA: 1 tbsp x 16)"
+    "how": "1 cup = 240 g (Relish estimate)",
+    "problem": "no exact USDA food yet: tahini sauce and garlic sauce"
    },
    {
     "line": "4  pitas",
@@ -20642,37 +20634,10 @@
     "how": "1 cup = 143 g (USDA: 1 cup, chopped or diced)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 2475.8,
-    "protein_g": 225.3,
-    "carbs_g": 193.8,
-    "fat_g": 89.4,
-    "saturated_fat_g": 19.3,
-    "fiber_g": 18.4,
-    "sugar_g": null,
-    "sodium_mg": 2842.6
-   },
-   "per_serving": {
-    "calories": 618.9,
-    "protein_g": 56.3,
-    "carbs_g": 48.5,
-    "fat_g": 22.4,
-    "saturated_fat_g": 4.8,
-    "fiber_g": 4.6,
-    "sugar_g": null,
-    "sodium_mg": 710.7
-   },
-   "servings": 4,
-   "at_least": [],
-   "left_out": [],
-   "notes": [
-    "'tahini sauce or garlic sauce': worked out with the first option, tahini",
-    "pickles: sodium varies by brand; USDA's typical value is used",
-    "pita: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "tahini sauce or garlic sauce"
+  ],
   "plant": {
    "qualifying_g": 574,
    "dish_g": 1991,
@@ -40535,18 +40500,18 @@
    },
    {
     "line": "1  large egg white",
-    "food": "eggs",
+    "food": "egg whites",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "01123",
-     "description": "Egg, whole, raw, fresh"
+     "ndb": "01124",
+     "description": "Egg, white, raw, fresh"
     },
     "grams": [
-     50.0,
-     50.0
+     33.0,
+     33.0
     ],
-    "how": "1 large = 50 g (USDA: 1 large)"
+    "how": "1 large = 33 g (USDA: 1 large)"
    },
    {
     "line": "3/4 cup cornstarch, for coating",
@@ -40788,24 +40753,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1595.3,
-    "protein_g": 148.8,
-    "carbs_g": 152.3,
-    "fat_g": 39.3,
-    "saturated_fat_g": 10.1,
+    "calories": 1540.9,
+    "protein_g": 146.1,
+    "carbs_g": 152.2,
+    "fat_g": 34.6,
+    "saturated_fat_g": 8.5,
     "fiber_g": 3.9,
-    "sugar_g": 44.6,
-    "sodium_mg": 3668.4
+    "sugar_g": 44.7,
+    "sodium_mg": 3652.2
    },
    "per_serving": {
-    "calories": 398.8,
-    "protein_g": 37.2,
+    "calories": 385.2,
+    "protein_g": 36.5,
     "carbs_g": 38.1,
-    "fat_g": 9.8,
-    "saturated_fat_g": 2.5,
+    "fat_g": 8.6,
+    "saturated_fat_g": 2.1,
     "fiber_g": 1.0,
     "sugar_g": 11.2,
-    "sodium_mg": 917.1
+    "sodium_mg": 913.1
    },
    "servings": 4,
    "at_least": [
@@ -40832,7 +40797,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 30,
-   "dish_g": 1908,
+   "dish_g": 1891,
    "share": 0.016,
    "per_serving_g": 8,
    "plants": 1
@@ -48695,18 +48660,15 @@
    },
    {
     "line": "1 tbsp red pepper paste",
-    "food": "red bell pepper",
-    "group": "vegetable",
+    "food": "pepper paste",
+    "group": "sauce",
     "state": "raw",
-    "sr": {
-     "ndb": "11821",
-     "description": "Peppers, sweet, red, raw"
-    },
     "grams": [
-     9.3,
-     9.3
+     17.0,
+     17.0
     ],
-    "how": "1 cup = 149 g (USDA: 1 cup, chopped)"
+    "how": "1 tbsp = 17 g (Relish estimate)",
+    "problem": "no exact USDA food yet: red pepper paste"
    },
    {
     "line": "1 1/2 cups plain yogurt",
@@ -48783,14 +48745,15 @@
   ],
   "nutrition": null,
   "unknown": [
+   "red pepper paste",
    "long green peppers, grilled"
   ],
   "plant": {
-   "qualifying_g": 680,
-   "dish_g": 2055,
-   "share": 0.331,
-   "per_serving_g": 170,
-   "plants": 3
+   "qualifying_g": 671,
+   "dish_g": 2062,
+   "share": 0.325,
+   "per_serving_g": 168,
+   "plants": 2
   },
   "plant_packed": false
  },
@@ -51421,18 +51384,15 @@
    },
    {
     "line": "1/3 cup kimchi juice from the jar",
-    "food": "kimchi",
-    "group": "vegetable",
+    "food": "kimchi juice",
+    "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "11118",
-     "description": "Cabbage, kimchi"
-    },
     "grams": [
-     50.0,
-     50.0
+     80.0,
+     80.0
     ],
-    "how": "1 cup = 150 g (USDA: 1 cup)"
+    "how": "1 cup = 240 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "1/2  onion, sliced",
@@ -51607,10 +51567,10 @@
    "gochujang (Korean chili paste)"
   ],
   "plant": {
-   "qualifying_g": 832,
-   "dish_g": 1100,
-   "share": 0.756,
-   "per_serving_g": 208,
+   "qualifying_g": 782,
+   "dish_g": 1130,
+   "share": 0.692,
+   "per_serving_g": 195,
    "plants": 4
   },
   "plant_packed": true
@@ -53038,23 +52998,24 @@
    },
    {
     "line": "1 tbsp Turkish red pepper paste (biber salçası) or tomato paste",
-    "food": "red bell pepper",
+    "food": "tomato paste",
     "group": "vegetable",
-    "state": "raw",
+    "state": "canned",
     "sr": {
-     "ndb": "11821",
-     "description": "Peppers, sweet, red, raw"
+     "ndb": "11546",
+     "description": "Tomato products, canned, paste, without salt added"
     },
     "alternatives": [
+     "pepper paste",
      "red bell pepper",
      "tomato paste",
      "tomatoes"
     ],
     "grams": [
-     9.3,
-     9.3
+     16.0,
+     16.0
     ],
-    "how": "1 cup = 149 g (USDA: 1 cup, chopped)"
+    "how": "1 tbsp = 16 g (USDA: 1 tbsp)"
    },
    {
     "line": "2 cloves garlic, grated",
@@ -53181,24 +53142,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2693.5,
-    "protein_g": 172.6,
-    "carbs_g": 45.2,
+    "calories": 2703.7,
+    "protein_g": 173.2,
+    "carbs_g": 47.7,
     "fat_g": 200.6,
     "saturated_fat_g": 75.9,
-    "fiber_g": 9.3,
+    "fiber_g": 9.8,
     "sugar_g": null,
-    "sodium_mg": 2448.3
+    "sodium_mg": 2457.3
    },
    "per_serving": {
-    "calories": 673.4,
-    "protein_g": 43.2,
-    "carbs_g": 11.3,
-    "fat_g": 50.1,
+    "calories": 675.9,
+    "protein_g": 43.3,
+    "carbs_g": 11.9,
+    "fat_g": 50.2,
     "saturated_fat_g": 19.0,
-    "fiber_g": 2.3,
+    "fiber_g": 2.4,
     "sugar_g": null,
-    "sodium_mg": 612.1
+    "sodium_mg": 614.3
    },
    "servings": 4,
    "at_least": [],
@@ -53208,16 +53169,17 @@
    ],
    "notes": [
     "'Aleppo pepper or 1/2 tsp red pepper flakes': worked out with the first option, small herbs",
-    "'Turkish red pepper paste (biber salçası) or tomato paste': worked out with the first option, red bell pepper"
+    "'Turkish red pepper paste (biber salçası) or tomato paste': worked out with the first option, tomato paste",
+    "'Turkish red pepper paste (biber salçası) or tomato paste': worked out with tomato paste, which the recipe names"
    ]
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 507,
-   "dish_g": 1593,
-   "share": 0.319,
-   "per_serving_g": 127,
-   "plants": 3
+   "qualifying_g": 498,
+   "dish_g": 1599,
+   "share": 0.311,
+   "per_serving_g": 124,
+   "plants": 2
   },
   "plant_packed": false
  },
@@ -67577,18 +67539,15 @@
    },
    {
     "line": "3 tbsp tamarind water",
-    "food": "tamarind",
-    "group": "fruit_juice",
+    "food": "tamarind water",
+    "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "09322",
-     "description": "Tamarinds, raw"
-    },
     "grams": [
-     22.5,
-     22.5
+     45.0,
+     45.0
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, pulp)"
+    "how": "1 tbsp = 15 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "2 tbsp palm or brown sugar",
@@ -67673,8 +67632,8 @@
   ],
   "plant": {
    "qualifying_g": 461,
-   "dish_g": 2321,
-   "share": 0.199,
+   "dish_g": 2344,
+   "share": 0.197,
    "per_serving_g": 115,
    "plants": 2
   },
@@ -67859,18 +67818,15 @@
    },
    {
     "line": "3 tbsp tamarind water",
-    "food": "tamarind",
-    "group": "fruit_juice",
+    "food": "tamarind water",
+    "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "09322",
-     "description": "Tamarinds, raw"
-    },
     "grams": [
-     22.5,
-     22.5
+     45.0,
+     45.0
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, pulp)"
+    "how": "1 tbsp = 15 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "2 tbsp palm or brown sugar",
@@ -67954,29 +67910,30 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 4193.8,
-    "protein_g": 117.7,
-    "carbs_g": 422.9,
-    "fat_g": 236.2,
+    "calories": 4140.0,
+    "protein_g": 117.1,
+    "carbs_g": 408.8,
+    "fat_g": 236.1,
     "saturated_fat_g": 76.1,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 2912.2
+    "sodium_mg": 2905.9
    },
    "per_serving": {
-    "calories": 1048.4,
-    "protein_g": 29.4,
-    "carbs_g": 105.7,
-    "fat_g": 59.1,
+    "calories": 1035.0,
+    "protein_g": 29.3,
+    "carbs_g": 102.2,
+    "fat_g": 59.0,
     "saturated_fat_g": 19.0,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 728.0
+    "sodium_mg": 726.5
    },
    "servings": 4,
    "at_least": [],
    "left_out": [
-    "pandan leaves, tied in a knot (no USDA data)"
+    "pandan leaves, tied in a knot (no USDA data)",
+    "tamarind water (no USDA data)"
    ],
    "notes": [
     "'palm or brown sugar': worked out with the first option, brown sugar",
@@ -67987,8 +67944,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 627,
-   "dish_g": 2428,
-   "share": 0.258,
+   "dish_g": 2450,
+   "share": 0.256,
    "per_serving_g": 157,
    "plants": 3
   },
@@ -68173,18 +68130,15 @@
    },
    {
     "line": "3 tbsp tamarind water",
-    "food": "tamarind",
-    "group": "fruit_juice",
+    "food": "tamarind water",
+    "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "09322",
-     "description": "Tamarinds, raw"
-    },
     "grams": [
-     22.5,
-     22.5
+     45.0,
+     45.0
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, pulp)"
+    "how": "1 tbsp = 15 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "2 tbsp palm or brown sugar",
@@ -68268,29 +68222,30 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 4008.6,
-    "protein_g": 107.0,
-    "carbs_g": 425.2,
-    "fat_g": 221.7,
-    "saturated_fat_g": 70.9,
+    "calories": 3954.8,
+    "protein_g": 106.4,
+    "carbs_g": 411.1,
+    "fat_g": 221.5,
+    "saturated_fat_g": 70.8,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 2683.4
+    "sodium_mg": 2677.1
    },
    "per_serving": {
-    "calories": 1002.1,
-    "protein_g": 26.8,
-    "carbs_g": 106.3,
+    "calories": 988.7,
+    "protein_g": 26.6,
+    "carbs_g": 102.8,
     "fat_g": 55.4,
     "saturated_fat_g": 17.7,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 670.8
+    "sodium_mg": 669.3
    },
    "servings": 4,
    "at_least": [],
    "left_out": [
-    "pandan leaves, tied in a knot (no USDA data)"
+    "pandan leaves, tied in a knot (no USDA data)",
+    "tamarind water (no USDA data)"
    ],
    "notes": [
     "'palm or brown sugar': worked out with the first option, brown sugar",
@@ -68301,8 +68256,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 787,
-   "dish_g": 2388,
-   "share": 0.33,
+   "dish_g": 2410,
+   "share": 0.327,
    "per_serving_g": 197,
    "plants": 4
   },
@@ -69620,18 +69575,18 @@
    },
    {
     "line": "1 tbsp orange zest",
-    "food": "orange",
-    "group": "fruit",
+    "food": "orange zest",
+    "group": "seasoning",
     "state": "raw",
     "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
+     "ndb": "09216",
+     "description": "Orange peel, raw"
     },
     "grams": [
-     11.2,
-     11.2
+     6.0,
+     6.0
     ],
-    "how": "1 cup = 180 g (USDA: 1 cup, sections)"
+    "how": "1 tbsp = 6 g (USDA: 1 tbsp)"
    },
    {
     "line": "1/3 cup sugar",
@@ -69732,24 +69687,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1665.8,
+    "calories": 1666.3,
     "protein_g": 149.2,
-    "carbs_g": 181.9,
+    "carbs_g": 182.1,
     "fat_g": 33.8,
     "saturated_fat_g": 9.2,
-    "fiber_g": 2.7,
-    "sugar_g": 83.8,
-    "sodium_mg": 3364.9
+    "fiber_g": 3.0,
+    "sugar_g": 82.7,
+    "sodium_mg": 3365.1
    },
    "per_serving": {
-    "calories": 416.5,
+    "calories": 416.6,
     "protein_g": 37.3,
     "carbs_g": 45.5,
     "fat_g": 8.5,
     "saturated_fat_g": 2.3,
-    "fiber_g": 0.7,
-    "sugar_g": 20.9,
-    "sodium_mg": 841.2
+    "fiber_g": 0.8,
+    "sugar_g": 20.7,
+    "sodium_mg": 841.3
    },
    "servings": 4,
    "at_least": [
@@ -69762,16 +69717,17 @@
    ],
    "notes": [
     "oil soaked up in frying isn't counted",
-    "soy sauce: sodium varies by brand; USDA's typical value is used"
+    "soy sauce: sodium varies by brand; USDA's typical value is used",
+    "sugar: USDA has no value for orange zest (a few grams), so it isn't counted"
    ]
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 11,
-   "dish_g": 1198,
-   "share": 0.009,
-   "per_serving_g": 3,
-   "plants": 1
+   "qualifying_g": 0,
+   "dish_g": 1192,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0
   },
   "plant_packed": false
  },
@@ -88443,18 +88399,18 @@
    },
    {
     "line": "1  large egg white",
-    "food": "eggs",
+    "food": "egg whites",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "01123",
-     "description": "Egg, whole, raw, fresh"
+     "ndb": "01124",
+     "description": "Egg, white, raw, fresh"
     },
     "grams": [
-     50.0,
-     50.0
+     33.0,
+     33.0
     ],
-    "how": "1 large = 50 g (USDA: 1 large)"
+    "how": "1 large = 33 g (USDA: 1 large)"
    },
    {
     "line": "1/2 cup cornstarch",
@@ -88669,24 +88625,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1938.1,
-    "protein_g": 92.8,
-    "carbs_g": 193.3,
-    "fat_g": 87.4,
-    "saturated_fat_g": 30.0,
+    "calories": 1883.7,
+    "protein_g": 90.1,
+    "carbs_g": 193.2,
+    "fat_g": 82.7,
+    "saturated_fat_g": 28.5,
     "fiber_g": 7.6,
-    "sugar_g": 89.8,
-    "sodium_mg": 1986.5
+    "sugar_g": 89.9,
+    "sodium_mg": 1970.3
    },
    "per_serving": {
-    "calories": 484.5,
-    "protein_g": 23.2,
+    "calories": 470.9,
+    "protein_g": 22.5,
     "carbs_g": 48.3,
-    "fat_g": 21.9,
-    "saturated_fat_g": 7.5,
+    "fat_g": 20.7,
+    "saturated_fat_g": 7.1,
     "fiber_g": 1.9,
     "sugar_g": 22.5,
-    "sodium_mg": 496.6
+    "sodium_mg": 492.6
    },
    "servings": 4,
    "at_least": [
@@ -88710,8 +88666,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 339,
-   "dish_g": 2025,
-   "share": 0.167,
+   "dish_g": 2008,
+   "share": 0.169,
    "per_serving_g": 85,
    "plants": 4
   },
@@ -95543,18 +95499,15 @@
    },
    {
     "line": "1 tbsp red pepper paste",
-    "food": "red bell pepper",
-    "group": "vegetable",
+    "food": "pepper paste",
+    "group": "sauce",
     "state": "raw",
-    "sr": {
-     "ndb": "11821",
-     "description": "Peppers, sweet, red, raw"
-    },
     "grams": [
-     9.3,
-     9.3
+     17.0,
+     17.0
     ],
-    "how": "1 cup = 149 g (USDA: 1 cup, chopped)"
+    "how": "1 tbsp = 17 g (Relish estimate)",
+    "problem": "no exact USDA food yet: red pepper paste"
    },
    {
     "line": "1 tsp each paprika and cumin",
@@ -95601,13 +95554,14 @@
   ],
   "nutrition": null,
   "unknown": [
-   "pizza dough"
+   "pizza dough",
+   "red pepper paste"
   ],
   "plant": {
-   "qualifying_g": 484,
-   "dish_g": 1188,
-   "share": 0.408,
-   "per_serving_g": 81,
+   "qualifying_g": 475,
+   "dish_g": 1196,
+   "share": 0.397,
+   "per_serving_g": 79,
    "plants": 3
   },
   "plant_packed": false
@@ -98010,18 +97964,18 @@
    },
    {
     "line": "1  large egg white",
-    "food": "eggs",
+    "food": "egg whites",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "01123",
-     "description": "Egg, whole, raw, fresh"
+     "ndb": "01124",
+     "description": "Egg, white, raw, fresh"
     },
     "grams": [
-     50.0,
-     50.0
+     33.0,
+     33.0
     ],
-    "how": "1 large = 50 g (USDA: 1 large)"
+    "how": "1 large = 33 g (USDA: 1 large)"
    },
    {
     "line": "1 tsp grated fresh ginger",
@@ -98173,24 +98127,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1846.9,
-    "protein_g": 136.5,
-    "carbs_g": 168.9,
-    "fat_g": 71.1,
-    "saturated_fat_g": 23.5,
+    "calories": 1792.5,
+    "protein_g": 133.8,
+    "carbs_g": 168.7,
+    "fat_g": 66.4,
+    "saturated_fat_g": 22.0,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 4396.1
+    "sodium_mg": 4379.9
    },
    "per_serving": {
-    "calories": 461.7,
-    "protein_g": 34.1,
+    "calories": 448.1,
+    "protein_g": 33.5,
     "carbs_g": 42.2,
-    "fat_g": 17.8,
-    "saturated_fat_g": 5.9,
+    "fat_g": 16.6,
+    "saturated_fat_g": 5.5,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 1099.0
+    "sodium_mg": 1095.0
    },
    "servings": 4,
    "at_least": [
@@ -98205,8 +98159,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 250,
-   "dish_g": 980,
-   "share": 0.255,
+   "dish_g": 963,
+   "share": 0.26,
    "per_serving_g": 62,
    "plants": 2
   },

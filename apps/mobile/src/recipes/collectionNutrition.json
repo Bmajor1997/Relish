@@ -910,17 +910,17 @@
   "1fa206c90b": { "servings": 6, "plant": { "qualifying_g": 398, "dish_g": 1957, "share": 0.203, "per_serving_g": 66, "plants": 4 } },
   "1fbadec513": {
     "servings": 4,
-    "plant": { "qualifying_g": 339, "dish_g": 2025, "share": 0.167, "per_serving_g": 85, "plants": 4 },
+    "plant": { "qualifying_g": 339, "dish_g": 2008, "share": 0.169, "per_serving_g": 85, "plants": 4 },
     "nutrition": {
       "per_serving": {
-        "calories": 484.5,
-        "protein_g": 23.2,
+        "calories": 470.9,
+        "protein_g": 22.5,
         "carbs_g": 48.3,
-        "fat_g": 21.9,
-        "saturated_fat_g": 7.5,
+        "fat_g": 20.7,
+        "saturated_fat_g": 7.1,
         "fiber_g": 1.9,
         "sugar_g": 22.5,
-        "sodium_mg": 496.6
+        "sodium_mg": 492.6
       },
       "at_least": ["calories", "fat_g", "saturated_fat_g"],
       "left_out": ["Shaoxing wine (no USDA data)", "rice vinegar (no USDA data)", "steamed rice, to serve"],
@@ -1211,7 +1211,7 @@
       "notes": ["soy sauce: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "2ce9921612": { "servings": 4, "plant": { "qualifying_g": 461, "dish_g": 2321, "share": 0.199, "per_serving_g": 115, "plants": 2 } },
+  "2ce9921612": { "servings": 4, "plant": { "qualifying_g": 461, "dish_g": 2344, "share": 0.197, "per_serving_g": 115, "plants": 2 } },
   "2d3abdf90b": {
     "servings": 4,
     "plant": { "qualifying_g": 933, "dish_g": 1419, "share": 0.657, "per_serving_g": 233, "plants": 5 },
@@ -1516,29 +1516,7 @@
       "notes": ["chicken broth: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "37f0906b0e": {
-    "servings": 4,
-    "plant": { "qualifying_g": 574, "dish_g": 1991, "share": 0.288, "per_serving_g": 143, "plants": 4 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 618.9,
-        "protein_g": 56.3,
-        "carbs_g": 48.5,
-        "fat_g": 22.4,
-        "saturated_fat_g": 4.8,
-        "fiber_g": 4.6,
-        "sugar_g": null,
-        "sodium_mg": 710.7
-      },
-      "at_least": [],
-      "left_out": [],
-      "notes": [
-        "'tahini sauce or garlic sauce': worked out with the first option, tahini",
-        "pickles: sodium varies by brand; USDA's typical value is used",
-        "pita: sodium varies by brand; USDA's typical value is used"
-      ]
-    }
-  },
+  "37f0906b0e": { "servings": 4, "plant": { "qualifying_g": 574, "dish_g": 1991, "share": 0.288, "per_serving_g": 143, "plants": 4 } },
   "3825b36b0b": { "servings": 4, "plant": { "qualifying_g": 227, "dish_g": 867, "share": 0.262, "per_serving_g": 57, "plants": 1 } },
   "38bdad0c0a": {
     "servings": 6,
@@ -2026,7 +2004,7 @@
   },
   "4a8a83b90f": {
     "servings": 6,
-    "plant": { "qualifying_g": 621, "dish_g": 2679, "share": 0.232, "per_serving_g": 104, "plants": 3 },
+    "plant": { "qualifying_g": 621, "dish_g": 2756, "share": 0.225, "per_serving_g": 104, "plants": 3 },
     "nutrition": {
       "per_serving": {
         "calories": 303.6,
@@ -2494,7 +2472,7 @@
       "notes": ["oil soaked up in frying isn't counted"]
     }
   },
-  "5ef6a9a30f": { "servings": 4, "plant": { "qualifying_g": 1584, "dish_g": 2066, "share": 0.767, "per_serving_g": 396, "plants": 4 } },
+  "5ef6a9a30f": { "servings": 4, "plant": { "qualifying_g": 1584, "dish_g": 2143, "share": 0.739, "per_serving_g": 396, "plants": 4 } },
   "5fedc8560a": { "servings": 4, "plant": { "qualifying_g": 361, "dish_g": 973, "share": 0.371, "per_serving_g": 90, "plants": 3 } },
   "5ff3b8480c": { "servings": 8, "plant": { "qualifying_g": 1199, "dish_g": 3545, "share": 0.338, "per_serving_g": 150, "plants": 2 } },
   "60628f2a09": {
@@ -2581,20 +2559,20 @@
   },
   "6150518c12": {
     "servings": 4,
-    "plant": { "qualifying_g": 787, "dish_g": 2388, "share": 0.33, "per_serving_g": 197, "plants": 4 },
+    "plant": { "qualifying_g": 787, "dish_g": 2410, "share": 0.327, "per_serving_g": 197, "plants": 4 },
     "nutrition": {
       "per_serving": {
-        "calories": 1002.1,
-        "protein_g": 26.8,
-        "carbs_g": 106.3,
+        "calories": 988.7,
+        "protein_g": 26.6,
+        "carbs_g": 102.8,
         "fat_g": 55.4,
         "saturated_fat_g": 17.7,
         "fiber_g": null,
         "sugar_g": null,
-        "sodium_mg": 670.8
+        "sodium_mg": 669.3
       },
       "at_least": [],
-      "left_out": ["pandan leaves, tied in a knot (no USDA data)"],
+      "left_out": ["pandan leaves, tied in a knot (no USDA data)", "tamarind water (no USDA data)"],
       "notes": [
         "'palm or brown sugar': worked out with the first option, brown sugar",
         "'white miso or a little extra salt': worked out with the first option, miso",
@@ -2604,20 +2582,20 @@
   },
   "61d1951c12": {
     "servings": 4,
-    "plant": { "qualifying_g": 627, "dish_g": 2428, "share": 0.258, "per_serving_g": 157, "plants": 3 },
+    "plant": { "qualifying_g": 627, "dish_g": 2450, "share": 0.256, "per_serving_g": 157, "plants": 3 },
     "nutrition": {
       "per_serving": {
-        "calories": 1048.4,
-        "protein_g": 29.4,
-        "carbs_g": 105.7,
-        "fat_g": 59.1,
+        "calories": 1035.0,
+        "protein_g": 29.3,
+        "carbs_g": 102.2,
+        "fat_g": 59.0,
         "saturated_fat_g": 19.0,
         "fiber_g": null,
         "sugar_g": null,
-        "sodium_mg": 728.0
+        "sodium_mg": 726.5
       },
       "at_least": [],
-      "left_out": ["pandan leaves, tied in a knot (no USDA data)"],
+      "left_out": ["pandan leaves, tied in a knot (no USDA data)", "tamarind water (no USDA data)"],
       "notes": [
         "'palm or brown sugar': worked out with the first option, brown sugar",
         "'white miso or a little extra salt': worked out with the first option, miso",
@@ -3029,17 +3007,17 @@
   "6bf768c70e": { "servings": 4, "plant": { "qualifying_g": 626, "dish_g": 2742, "share": 0.228, "per_serving_g": 156, "plants": 5 } },
   "6c2974d70f": {
     "servings": 4,
-    "plant": { "qualifying_g": 250, "dish_g": 980, "share": 0.255, "per_serving_g": 62, "plants": 2 },
+    "plant": { "qualifying_g": 250, "dish_g": 963, "share": 0.26, "per_serving_g": 62, "plants": 2 },
     "nutrition": {
       "per_serving": {
-        "calories": 461.7,
-        "protein_g": 34.1,
+        "calories": 448.1,
+        "protein_g": 33.5,
         "carbs_g": 42.2,
-        "fat_g": 17.8,
-        "saturated_fat_g": 5.9,
+        "fat_g": 16.6,
+        "saturated_fat_g": 5.5,
         "fiber_g": null,
         "sugar_g": null,
-        "sodium_mg": 1099.0
+        "sodium_mg": 1095.0
       },
       "at_least": ["sodium_mg"],
       "left_out": [],
@@ -3940,7 +3918,7 @@
       ]
     }
   },
-  "8b1a0fc40a": { "servings": 6, "plant": { "qualifying_g": 484, "dish_g": 1188, "share": 0.408, "per_serving_g": 81, "plants": 3 } },
+  "8b1a0fc40a": { "servings": 6, "plant": { "qualifying_g": 475, "dish_g": 1196, "share": 0.397, "per_serving_g": 79, "plants": 3 } },
   "8bf18b4a09": {
     "servings": 4,
     "plant": { "qualifying_g": 28, "dish_g": 1058, "share": 0.026, "per_serving_g": 7, "plants": 1 },
@@ -3992,17 +3970,17 @@
   },
   "8dc061c30e": {
     "servings": 4,
-    "plant": { "qualifying_g": 507, "dish_g": 1593, "share": 0.319, "per_serving_g": 127, "plants": 3 },
+    "plant": { "qualifying_g": 498, "dish_g": 1599, "share": 0.311, "per_serving_g": 124, "plants": 2 },
     "nutrition": {
       "per_serving": {
-        "calories": 673.4,
-        "protein_g": 43.2,
-        "carbs_g": 11.3,
-        "fat_g": 50.1,
+        "calories": 675.9,
+        "protein_g": 43.3,
+        "carbs_g": 11.9,
+        "fat_g": 50.2,
         "saturated_fat_g": 19.0,
-        "fiber_g": 2.3,
+        "fiber_g": 2.4,
         "sugar_g": null,
-        "sodium_mg": 612.1
+        "sodium_mg": 614.3
       },
       "at_least": [],
       "left_out": [
@@ -4011,7 +3989,8 @@
       ],
       "notes": [
         "'Aleppo pepper or 1/2 tsp red pepper flakes': worked out with the first option, small herbs",
-        "'Turkish red pepper paste (biber salçası) or tomato paste': worked out with the first option, red bell pepper"
+        "'Turkish red pepper paste (biber salçası) or tomato paste': worked out with the first option, tomato paste",
+        "'Turkish red pepper paste (biber salçası) or tomato paste': worked out with tomato paste, which the recipe names"
       ]
     }
   },
@@ -4250,10 +4229,10 @@
   },
   "95c452c90c": {
     "servings": 12,
-    "plant": { "qualifying_g": 0, "dish_g": 1918, "share": 0.0, "per_serving_g": 0, "plants": 0 },
+    "plant": { "qualifying_g": 0, "dish_g": 1916, "share": 0.0, "per_serving_g": 0, "plants": 0 },
     "nutrition": {
       "per_serving": {
-        "calories": 534.1,
+        "calories": 534.0,
         "protein_g": 8.2,
         "carbs_g": 41.4,
         "fat_g": 38.2,
@@ -4791,17 +4770,17 @@
   "afd7291c0d": { "servings": 6, "plant": { "qualifying_g": 620, "dish_g": 1084, "share": 0.572, "per_serving_g": 103, "plants": 2 } },
   "aff4e3d914": {
     "servings": 4,
-    "plant": { "qualifying_g": 30, "dish_g": 1908, "share": 0.016, "per_serving_g": 8, "plants": 1 },
+    "plant": { "qualifying_g": 30, "dish_g": 1891, "share": 0.016, "per_serving_g": 8, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 398.8,
-        "protein_g": 37.2,
+        "calories": 385.2,
+        "protein_g": 36.5,
         "carbs_g": 38.1,
-        "fat_g": 9.8,
-        "saturated_fat_g": 2.5,
+        "fat_g": 8.6,
+        "saturated_fat_g": 2.1,
         "fiber_g": 1.0,
         "sugar_g": 11.2,
-        "sodium_mg": 917.1
+        "sodium_mg": 913.1
       },
       "at_least": ["calories", "fat_g", "saturated_fat_g"],
       "left_out": [
@@ -4863,7 +4842,7 @@
       ]
     }
   },
-  "b0e2adc70e": { "servings": 4, "plant": { "qualifying_g": 832, "dish_g": 1100, "share": 0.756, "per_serving_g": 208, "plants": 4 } },
+  "b0e2adc70e": { "servings": 4, "plant": { "qualifying_g": 782, "dish_g": 1130, "share": 0.692, "per_serving_g": 195, "plants": 4 } },
   "b1981f870b": {
     "servings": 4,
     "plant": { "qualifying_g": 161, "dish_g": 383, "share": 0.42, "per_serving_g": 40, "plants": 2 },
@@ -5115,7 +5094,7 @@
       "notes": []
     }
   },
-  "c17bb10a0a": { "servings": 4, "plant": { "qualifying_g": 680, "dish_g": 2055, "share": 0.331, "per_serving_g": 170, "plants": 3 } },
+  "c17bb10a0a": { "servings": 4, "plant": { "qualifying_g": 671, "dish_g": 2062, "share": 0.325, "per_serving_g": 168, "plants": 2 } },
   "c2212b9b0b": {
     "servings": 6,
     "plant": { "qualifying_g": 0, "dish_g": 1032, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -6937,21 +6916,25 @@
   },
   "fef817480d": {
     "servings": 4,
-    "plant": { "qualifying_g": 11, "dish_g": 1198, "share": 0.009, "per_serving_g": 3, "plants": 1 },
+    "plant": { "qualifying_g": 0, "dish_g": 1192, "share": 0.0, "per_serving_g": 0, "plants": 0 },
     "nutrition": {
       "per_serving": {
-        "calories": 416.5,
+        "calories": 416.6,
         "protein_g": 37.3,
         "carbs_g": 45.5,
         "fat_g": 8.5,
         "saturated_fat_g": 2.3,
-        "fiber_g": 0.7,
-        "sugar_g": 20.9,
-        "sodium_mg": 841.2
+        "fiber_g": 0.8,
+        "sugar_g": 20.7,
+        "sodium_mg": 841.3
       },
       "at_least": ["calories", "fat_g", "saturated_fat_g"],
       "left_out": ["rice vinegar (no USDA data)"],
-      "notes": ["oil soaked up in frying isn't counted", "soy sauce: sodium varies by brand; USDA's typical value is used"]
+      "notes": [
+        "oil soaked up in frying isn't counted",
+        "soy sauce: sodium varies by brand; USDA's typical value is used",
+        "sugar: USDA has no value for orange zest (a few grams), so it isn't counted"
+      ]
     }
   }
 }

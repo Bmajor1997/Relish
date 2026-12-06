@@ -5,7 +5,7 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 394; recipes including vegetarian and vegan versions: 486
-- With nutrition: 338 (70%)
+- With nutrition: 337 (69%)
 - With Plant-packed quantities: 486 (100%)
 - Meeting the quantity thresholds: 134
 
@@ -31,6 +31,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 2 × no exact USDA food yet: potato gnocchi: 1 lb vegan potato gnocchi
 - 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 lb oyster or king oyster mushrooms, torn into large pieces
 - 2 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 1 1/2 tbsp harissa paste
+- 2 × no exact USDA food yet: red pepper paste: 1 tbsp red pepper paste
 - 2 × no exact USDA food yet: dashi: 3/4 cup dashi
 - 2 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 8 oz queso de freír (frying cheese), sliced 1/2 inch thick
 - 2 × no exact USDA food yet: raw pizza dough: 1 lb pizza dough
@@ -53,8 +54,10 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no food mapping: 1 cup farofa (toasted manioc meal), to serve
 - 1 × no exact USDA food yet: pickled mustard greens, turnips, carrots and onions: 1/2 cup pickled carrot
 - 1 × no exact USDA food yet: andouille, chouriço and linguiça: 8 oz Portuguese chouriço or linguiça, thinly sliced
+- 1 × no exact USDA food yet: cashew cream: 3/4 cup cashew cream
 - 1 × no exact USDA food yet: poblano, Anaheim, sivri and other long peppers: 2  poblano peppers, seeded and diced
 - 1 × no exact USDA food yet: curry and chili pastes: 1 tbsp red curry paste
+- 1 × no exact USDA food yet: tahini sauce and garlic sauce: 1/3 cup tahini sauce or garlic sauce
 - 1 × no food mapping: 1 tsp red fermented bean curd or a few drops red food coloring (optional)
 - 1 × no exact USDA food yet: curry and chili pastes: 2 tbsp doubanjiang (spicy bean paste)
 - 1 × no exact USDA food yet: mandarin pancakes: 20  mandarin pancakes, warmed
