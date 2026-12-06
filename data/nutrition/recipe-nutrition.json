@@ -16410,10 +16410,10 @@
      "description": "Lemons, raw, without peel"
     },
     "grams": [
-     232.0,
-     232.0
+     28.0,
+     28.0
     ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))",
+    "how": "1 wedge = 7 g (USDA: 1 wedge or slice (1/8 of one 2-1/8\" dia lemon))",
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
@@ -16448,8 +16448,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 1554,
-   "dish_g": 1906,
-   "share": 0.815,
+   "dish_g": 1702,
+   "share": 0.913,
    "per_serving_g": 389,
    "plants": 3
   },
@@ -26891,10 +26891,10 @@
      "description": "Limes, raw"
     },
     "grams": [
-     268.0,
-     268.0
+     33.5,
+     33.5
     ],
-    "how": "1 medium = 67 g (USDA: 1 fruit (2\" dia))"
+    "how": "1 wedge = 8.375 g (Relish estimate)"
    }
   ],
   "nutrition": null,
@@ -26903,8 +26903,8 @@
   ],
   "plant": {
    "qualifying_g": 606,
-   "dish_g": 1869,
-   "share": 0.324,
+   "dish_g": 1634,
+   "share": 0.371,
    "per_serving_g": 151,
    "plants": 3
   },
@@ -39648,10 +39648,10 @@
      "description": "Lemons, raw, without peel"
     },
     "grams": [
-     232.0,
-     232.0
+     28.0,
+     28.0
     ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))"
+    "how": "1 wedge = 7 g (USDA: 1 wedge or slice (1/8 of one 2-1/8\" dia lemon))"
    }
   ],
   "nutrition": null,
@@ -39660,8 +39660,8 @@
   ],
   "plant": {
    "qualifying_g": 756,
-   "dish_g": 1392,
-   "share": 0.543,
+   "dish_g": 1188,
+   "share": 0.637,
    "per_serving_g": 189,
    "plants": 2
   },
@@ -65617,32 +65617,32 @@
      "description": "Lemons, raw, without peel"
     },
     "grams": [
-     232.0,
-     232.0
+     28.0,
+     28.0
     ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))"
+    "how": "1 wedge = 7 g (USDA: 1 wedge or slice (1/8 of one 2-1/8\" dia lemon))"
    }
   ],
   "nutrition": {
    "batch": {
-    "calories": 1911.1,
-    "protein_g": 67.2,
-    "carbs_g": 321.4,
-    "fat_g": 45.4,
-    "saturated_fat_g": 6.5,
-    "fiber_g": 35.4,
-    "sugar_g": 22.8,
-    "sodium_mg": 1213.0
+    "calories": 1851.9,
+    "protein_g": 65.0,
+    "carbs_g": 302.4,
+    "fat_g": 44.7,
+    "saturated_fat_g": 6.4,
+    "fiber_g": 29.7,
+    "sugar_g": 17.7,
+    "sodium_mg": 1208.9
    },
    "per_serving": {
-    "calories": 477.8,
-    "protein_g": 16.8,
-    "carbs_g": 80.4,
-    "fat_g": 11.3,
+    "calories": 463.0,
+    "protein_g": 16.2,
+    "carbs_g": 75.6,
+    "fat_g": 11.2,
     "saturated_fat_g": 1.6,
-    "fiber_g": 8.9,
-    "sugar_g": 5.7,
-    "sodium_mg": 303.3
+    "fiber_g": 7.4,
+    "sugar_g": 4.4,
+    "sodium_mg": 302.2
    },
    "servings": 4,
    "at_least": [
@@ -65654,12 +65654,12 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 780,
-   "dish_g": 1628,
-   "share": 0.479,
+   "dish_g": 1424,
+   "share": 0.548,
    "per_serving_g": 195,
    "plants": 2
   },
-  "plant_packed": false
+  "plant_packed": true
  },
  "mung-dal-khichdi|regular": {
   "title": "Mung Dal Khichdi",
@@ -73951,10 +73951,10 @@
      "description": "Lemons, raw, without peel"
     },
     "grams": [
-     232.0,
-     232.0
+     28.0,
+     28.0
     ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))"
+    "how": "1 wedge = 7 g (USDA: 1 wedge or slice (1/8 of one 2-1/8\" dia lemon))"
    }
   ],
   "nutrition": null,
@@ -73963,8 +73963,8 @@
   ],
   "plant": {
    "qualifying_g": 120,
-   "dish_g": 1644,
-   "share": 0.073,
+   "dish_g": 1440,
+   "share": 0.083,
    "per_serving_g": 30,
    "plants": 1
   },
@@ -74120,10 +74120,10 @@
      "description": "Lemons, raw, without peel"
     },
     "grams": [
-     232.0,
-     232.0
+     28.0,
+     28.0
     ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))"
+    "how": "1 wedge = 7 g (USDA: 1 wedge or slice (1/8 of one 2-1/8\" dia lemon))"
    }
   ],
   "nutrition": null,
@@ -74132,8 +74132,8 @@
   ],
   "plant": {
    "qualifying_g": 630,
-   "dish_g": 1616,
-   "share": 0.39,
+   "dish_g": 1412,
+   "share": 0.446,
    "per_serving_g": 158,
    "plants": 2
   },
@@ -74289,10 +74289,10 @@
      "description": "Lemons, raw, without peel"
     },
     "grams": [
-     232.0,
-     232.0
+     28.0,
+     28.0
     ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))"
+    "how": "1 wedge = 7 g (USDA: 1 wedge or slice (1/8 of one 2-1/8\" dia lemon))"
    }
   ],
   "nutrition": null,
@@ -74301,8 +74301,8 @@
   ],
   "plant": {
    "qualifying_g": 630,
-   "dish_g": 1616,
-   "share": 0.39,
+   "dish_g": 1412,
+   "share": 0.446,
    "per_serving_g": 158,
    "plants": 2
   },
@@ -77767,10 +77767,10 @@
      "description": "Lemons, raw, without peel"
     },
     "grams": [
-     232.0,
-     232.0
+     28.0,
+     28.0
     ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))",
+    "how": "1 wedge = 7 g (USDA: 1 wedge or slice (1/8 of one 2-1/8\" dia lemon))",
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
@@ -77780,12 +77780,12 @@
   ],
   "plant": {
    "qualifying_g": 1233,
-   "dish_g": 2610,
-   "share": 0.472,
+   "dish_g": 2406,
+   "share": 0.512,
    "per_serving_g": 308,
    "plants": 2
   },
-  "plant_packed": false
+  "plant_packed": true
  },
  "roasted-carrot-halloumi-lentil-salad|vegan": {
   "title": "Roasted Carrot Lentil Salad with Crispy Tofu",
@@ -77940,10 +77940,10 @@
      "description": "Lemons, raw, without peel"
     },
     "grams": [
-     232.0,
-     232.0
+     28.0,
+     28.0
     ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))",
+    "how": "1 wedge = 7 g (USDA: 1 wedge or slice (1/8 of one 2-1/8\" dia lemon))",
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
@@ -77983,8 +77983,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 1460,
-   "dish_g": 2610,
-   "share": 0.559,
+   "dish_g": 2406,
+   "share": 0.607,
    "per_serving_g": 365,
    "plants": 3
   },
@@ -80910,10 +80910,10 @@
      "description": "Lemons, raw, without peel"
     },
     "grams": [
-     232.0,
-     232.0
+     28.0,
+     28.0
     ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))",
+    "how": "1 wedge = 7 g (USDA: 1 wedge or slice (1/8 of one 2-1/8\" dia lemon))",
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
@@ -80923,8 +80923,8 @@
   ],
   "plant": {
    "qualifying_g": 913,
-   "dish_g": 1774,
-   "share": 0.515,
+   "dish_g": 1570,
+   "share": 0.581,
    "per_serving_g": 228,
    "plants": 3
   },
@@ -81083,10 +81083,10 @@
      "description": "Lemons, raw, without peel"
     },
     "grams": [
-     232.0,
-     232.0
+     28.0,
+     28.0
     ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))",
+    "how": "1 wedge = 7 g (USDA: 1 wedge or slice (1/8 of one 2-1/8\" dia lemon))",
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
@@ -81096,8 +81096,8 @@
   ],
   "plant": {
    "qualifying_g": 1168,
-   "dish_g": 1462,
-   "share": 0.799,
+   "dish_g": 1258,
+   "share": 0.928,
    "per_serving_g": 292,
    "plants": 4
   },
@@ -81256,10 +81256,10 @@
      "description": "Lemons, raw, without peel"
     },
     "grams": [
-     232.0,
-     232.0
+     28.0,
+     28.0
     ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))",
+    "how": "1 wedge = 7 g (USDA: 1 wedge or slice (1/8 of one 2-1/8\" dia lemon))",
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
@@ -81269,8 +81269,8 @@
   ],
   "plant": {
    "qualifying_g": 1168,
-   "dish_g": 1462,
-   "share": 0.799,
+   "dish_g": 1258,
+   "share": 0.928,
    "per_serving_g": 292,
    "plants": 4
   },
@@ -85867,32 +85867,32 @@
      "description": "Limes, raw"
     },
     "grams": [
-     268.0,
-     268.0
+     33.5,
+     33.5
     ],
-    "how": "1 medium = 67 g (USDA: 1 fruit (2\" dia))"
+    "how": "1 wedge = 8.375 g (Relish estimate)"
    }
   ],
   "nutrition": {
    "batch": {
-    "calories": 1364.8,
-    "protein_g": 38.2,
-    "carbs_g": 218.3,
-    "fat_g": 48.3,
-    "saturated_fat_g": 7.4,
-    "fiber_g": 35.5,
-    "sugar_g": 35.8,
-    "sodium_mg": 3999.1
+    "calories": 1294.5,
+    "protein_g": 36.6,
+    "carbs_g": 193.6,
+    "fat_g": 47.8,
+    "saturated_fat_g": 7.3,
+    "fiber_g": 28.9,
+    "sugar_g": 31.8,
+    "sodium_mg": 3994.4
    },
    "per_serving": {
-    "calories": 341.2,
-    "protein_g": 9.5,
-    "carbs_g": 54.6,
-    "fat_g": 12.1,
+    "calories": 323.6,
+    "protein_g": 9.1,
+    "carbs_g": 48.4,
+    "fat_g": 12.0,
     "saturated_fat_g": 1.8,
-    "fiber_g": 8.9,
-    "sugar_g": 8.9,
-    "sodium_mg": 999.8
+    "fiber_g": 7.2,
+    "sugar_g": 8.0,
+    "sodium_mg": 998.6
    },
    "servings": 4,
    "at_least": [
@@ -85907,12 +85907,12 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 667,
-   "dish_g": 1369,
-   "share": 0.487,
+   "dish_g": 1135,
+   "share": 0.588,
    "per_serving_g": 167,
    "plants": 3
   },
-  "plant_packed": false
+  "plant_packed": true
  },
  "south-african-bobotie|regular": {
   "title": "South African Bobotie",
@@ -92002,7 +92002,7 @@
      2.5,
      2.5
     ],
-    "how": "1 leaf = 0.5 g (Relish estimate)",
+    "how": "1 medium = 0.5 g (Relish estimate)",
     "nutrition": "not in USDA data: listed as not counted"
    },
    {
@@ -92236,7 +92236,7 @@
      2.5,
      2.5
     ],
-    "how": "1 leaf = 0.5 g (Relish estimate)",
+    "how": "1 medium = 0.5 g (Relish estimate)",
     "nutrition": "not in USDA data: listed as not counted"
    },
    {
@@ -92436,7 +92436,7 @@
      2.5,
      2.5
     ],
-    "how": "1 leaf = 0.5 g (Relish estimate)",
+    "how": "1 medium = 0.5 g (Relish estimate)",
     "nutrition": "not in USDA data: listed as not counted"
    },
    {
@@ -95514,10 +95514,10 @@
      "description": "Tomatoes, red, ripe, raw, year round average"
     },
     "grams": [
-     492.0,
-     492.0
+     80.0,
+     80.0
     ],
-    "how": "1 medium = 123 g (USDA: 1 medium whole (2-3/5\" dia))"
+    "how": "1 slice = 20 g (USDA: 1 slice, medium (1/4\" thick))"
    },
    {
     "line": "4  lettuce leaves",
@@ -95537,24 +95537,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1858.8,
-    "protein_g": 136.7,
-    "carbs_g": 144.0,
-    "fat_g": 82.7,
-    "saturated_fat_g": 28.6,
-    "fiber_g": 12.3,
-    "sugar_g": 37.1,
-    "sodium_mg": 4045.4
+    "calories": 1784.7,
+    "protein_g": 133.1,
+    "carbs_g": 128.0,
+    "fat_g": 81.9,
+    "saturated_fat_g": 28.4,
+    "fiber_g": 7.3,
+    "sugar_g": 26.3,
+    "sodium_mg": 4024.8
    },
    "per_serving": {
-    "calories": 464.7,
-    "protein_g": 34.2,
-    "carbs_g": 36.0,
-    "fat_g": 20.7,
+    "calories": 446.2,
+    "protein_g": 33.3,
+    "carbs_g": 32.0,
+    "fat_g": 20.5,
     "saturated_fat_g": 7.1,
-    "fiber_g": 3.1,
-    "sugar_g": 9.3,
-    "sodium_mg": 1011.3
+    "fiber_g": 1.8,
+    "sugar_g": 6.6,
+    "sodium_mg": 1006.2
    },
    "servings": 4,
    "at_least": [],
@@ -95568,10 +95568,10 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 609,
-   "dish_g": 1484,
-   "share": 0.41,
-   "per_serving_g": 152,
+   "qualifying_g": 197,
+   "dish_g": 1072,
+   "share": 0.184,
+   "per_serving_g": 49,
    "plants": 3
   },
   "plant_packed": false

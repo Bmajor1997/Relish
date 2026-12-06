@@ -49,6 +49,8 @@ export type CurrentRecipe =
       diet?: Diet;
       /** Opened from the Portion log: the version the entry recorded, so logging it again keeps that version. */
       loggedVersion?: string;
+      /** The recipe as it was logged, so the logged version applies only while that recipe is showing. */
+      loggedRecipe?: Recipe;
       /** Made with AI for a photo Recipeak didn't have, so the screen says so and asks the cook to check it. */
       ai?: boolean;
       /** The servings it was planned for (meal planner), so it opens at them rather than the recipe's own yield. */

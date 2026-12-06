@@ -14,6 +14,7 @@ import {
   clean_amount,
   create_portion_log,
   diet_of_version,
+  logged_diet,
   format_amount,
   local_at,
   log_storage_name,
@@ -143,6 +144,8 @@ describe("the log", () => {
     expect(again.version).toBe("Vegan");
     expect(diet_of_version("Alcohol-free")).toBeNull();
     expect(diet_of_version("Regular")).toBeNull();
+    expect(logged_diet({ version: "Vegan", recipe: vegan.recipe }, vegan.recipe)).toBe("vegan");
+    expect(logged_diet({ version: "Vegan", recipe: vegan.recipe }, { ...vegan.recipe, title: "Chicken version" })).toBeNull();
   });
 
   it("names versions the way a person would", () => {

@@ -84,6 +84,14 @@ export function diet_of_version(version: string | undefined): Diet | null {
   return diet === "vegetarian" || diet === "vegan" ? diet : null;
 }
 
+/** The logged version, but only while the logged recipe itself is showing: a recipe changed on the page (another
+ * version, an addition) is no longer the version that was logged. */
+export function logged_diet(logged: { version?: string; recipe?: unknown }, showing: unknown): Diet | null {
+  if (!logged.version || !logged.recipe) return null;
+  const same = logged.recipe === showing || JSON.stringify(logged.recipe) === JSON.stringify(showing);
+  return same ? diet_of_version(logged.version) : null;
+}
+
 function parse_nutrition(v: unknown): LoggedNutrition | undefined {
   if (!v || typeof v !== "object") return undefined;
   const x = v as Record<string, unknown>;

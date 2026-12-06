@@ -467,7 +467,7 @@
       "notes": ["'green peppers (Turkish sivri or Anaheim), chopped': worked out with the first option, green pepper"]
     }
   },
-  "139e1eee0b": { "servings": 4, "plant": { "qualifying_g": 913, "dish_g": 1774, "share": 0.515, "per_serving_g": 228, "plants": 3 } },
+  "139e1eee0b": { "servings": 4, "plant": { "qualifying_g": 913, "dish_g": 1570, "share": 0.581, "per_serving_g": 228, "plants": 3 } },
   "13e35f6f07": { "servings": 2, "plant": { "qualifying_g": 255, "dish_g": 529, "share": 0.483, "per_serving_g": 128, "plants": 1 } },
   "14273d5408": {
     "servings": 4,
@@ -982,17 +982,17 @@
   "22d52a8d0c": { "servings": 6, "plant": { "qualifying_g": 746, "dish_g": 2507, "share": 0.298, "per_serving_g": 124, "plants": 3 } },
   "23be10970d": {
     "servings": 4,
-    "plant": { "qualifying_g": 609, "dish_g": 1484, "share": 0.41, "per_serving_g": 152, "plants": 3 },
+    "plant": { "qualifying_g": 197, "dish_g": 1072, "share": 0.184, "per_serving_g": 49, "plants": 3 },
     "nutrition": {
       "per_serving": {
-        "calories": 464.7,
-        "protein_g": 34.2,
-        "carbs_g": 36.0,
-        "fat_g": 20.7,
+        "calories": 446.2,
+        "protein_g": 33.3,
+        "carbs_g": 32.0,
+        "fat_g": 20.5,
         "saturated_fat_g": 7.1,
-        "fiber_g": 3.1,
-        "sugar_g": 9.3,
-        "sodium_mg": 1011.3
+        "fiber_g": 1.8,
+        "sugar_g": 6.6,
+        "sodium_mg": 1006.2
       },
       "at_least": [],
       "left_out": [],
@@ -1463,17 +1463,17 @@
   },
   "352f6eab0a": {
     "servings": 4,
-    "plant": { "qualifying_g": 780, "dish_g": 1628, "share": 0.479, "per_serving_g": 195, "plants": 2 },
+    "plant": { "qualifying_g": 780, "dish_g": 1424, "share": 0.548, "per_serving_g": 195, "plants": 2 },
     "nutrition": {
       "per_serving": {
-        "calories": 477.8,
-        "protein_g": 16.8,
-        "carbs_g": 80.4,
-        "fat_g": 11.3,
+        "calories": 463.0,
+        "protein_g": 16.2,
+        "carbs_g": 75.6,
+        "fat_g": 11.2,
         "saturated_fat_g": 1.6,
-        "fiber_g": 8.9,
-        "sugar_g": 5.7,
-        "sodium_mg": 303.3
+        "fiber_g": 7.4,
+        "sugar_g": 4.4,
+        "sodium_mg": 302.2
       },
       "at_least": ["sodium_mg"],
       "left_out": [],
@@ -1481,7 +1481,7 @@
     }
   },
   "35d45b070d": { "servings": 4, "plant": { "qualifying_g": 742, "dish_g": 1830, "share": 0.405, "per_serving_g": 185, "plants": 4 } },
-  "370de0270a": { "servings": 4, "plant": { "qualifying_g": 630, "dish_g": 1616, "share": 0.39, "per_serving_g": 158, "plants": 2 } },
+  "370de0270a": { "servings": 4, "plant": { "qualifying_g": 630, "dish_g": 1412, "share": 0.446, "per_serving_g": 158, "plants": 2 } },
   "37493ad50a": { "servings": 4, "plant": { "qualifying_g": 110, "dish_g": 2454, "share": 0.045, "per_serving_g": 28, "plants": 1 } },
   "37586a4908": {
     "servings": 4,
@@ -1682,7 +1682,7 @@
     }
   },
   "3ee5ce8d0e": { "servings": 4, "plant": { "qualifying_g": 732, "dish_g": 1789, "share": 0.409, "per_serving_g": 183, "plants": 6 } },
-  "3fbc61640a": { "servings": 4, "plant": { "qualifying_g": 120, "dish_g": 1644, "share": 0.073, "per_serving_g": 30, "plants": 1 } },
+  "3fbc61640a": { "servings": 4, "plant": { "qualifying_g": 120, "dish_g": 1440, "share": 0.083, "per_serving_g": 30, "plants": 1 } },
   "3fee4f3309": {
     "servings": 4,
     "plant": { "qualifying_g": 454, "dish_g": 1231, "share": 0.369, "per_serving_g": 113, "plants": 1 },
@@ -1704,7 +1704,7 @@
   },
   "40269a870e": {
     "servings": 4,
-    "plant": { "qualifying_g": 1554, "dish_g": 1906, "share": 0.815, "per_serving_g": 389, "plants": 3 },
+    "plant": { "qualifying_g": 1554, "dish_g": 1702, "share": 0.913, "per_serving_g": 389, "plants": 3 },
     "nutrition": {
       "per_serving": {
         "calories": 395.5,
@@ -2196,7 +2196,7 @@
   "52c39a7909": { "servings": 2, "plant": { "qualifying_g": 55, "dish_g": 922, "share": 0.06, "per_serving_g": 28, "plants": 1 } },
   "52ff44eb11": { "servings": 4, "plant": { "qualifying_g": 440, "dish_g": 1665, "share": 0.264, "per_serving_g": 110, "plants": 1 } },
   "537603260c": { "servings": 4, "plant": { "qualifying_g": 1093, "dish_g": 1866, "share": 0.586, "per_serving_g": 273, "plants": 3 } },
-  "5377071f0b": { "servings": 4, "plant": { "qualifying_g": 756, "dish_g": 1392, "share": 0.543, "per_serving_g": 189, "plants": 2 } },
+  "5377071f0b": { "servings": 4, "plant": { "qualifying_g": 756, "dish_g": 1188, "share": 0.637, "per_serving_g": 189, "plants": 2 } },
   "537c1ee709": { "servings": 4, "plant": { "qualifying_g": 1701, "dish_g": 2996, "share": 0.568, "per_serving_g": 425, "plants": 2 } },
   "540564880a": {
     "servings": 4,
@@ -2801,7 +2801,7 @@
       "notes": ["pita: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "657657250b": { "servings": 4, "plant": { "qualifying_g": 1168, "dish_g": 1462, "share": 0.799, "per_serving_g": 292, "plants": 4 } },
+  "657657250b": { "servings": 4, "plant": { "qualifying_g": 1168, "dish_g": 1258, "share": 0.928, "per_serving_g": 292, "plants": 4 } },
   "658848470f": {
     "servings": 4,
     "plant": { "qualifying_g": 1754, "dish_g": 2241, "share": 0.783, "per_serving_g": 439, "plants": 5 },
@@ -3062,7 +3062,7 @@
   },
   "69d874a70a": {
     "servings": 4,
-    "plant": { "qualifying_g": 1460, "dish_g": 2610, "share": 0.559, "per_serving_g": 365, "plants": 3 },
+    "plant": { "qualifying_g": 1460, "dish_g": 2406, "share": 0.607, "per_serving_g": 365, "plants": 3 },
     "nutrition": {
       "per_serving": {
         "calories": 365.4,
@@ -3692,7 +3692,7 @@
     }
   },
   "82b747660a": { "servings": 4, "plant": { "qualifying_g": 291, "dish_g": 987, "share": 0.295, "per_serving_g": 73, "plants": 2 } },
-  "82caeef70c": { "servings": 4, "plant": { "qualifying_g": 606, "dish_g": 1869, "share": 0.324, "per_serving_g": 151, "plants": 3 } },
+  "82caeef70c": { "servings": 4, "plant": { "qualifying_g": 606, "dish_g": 1634, "share": 0.371, "per_serving_g": 151, "plants": 3 } },
   "82d6d4fc11": {
     "servings": 6,
     "plant": { "qualifying_g": 1197, "dish_g": 2883, "share": 0.415, "per_serving_g": 200, "plants": 5 },
@@ -4664,17 +4664,17 @@
   },
   "a54b16130b": {
     "servings": 4,
-    "plant": { "qualifying_g": 667, "dish_g": 1369, "share": 0.487, "per_serving_g": 167, "plants": 3 },
+    "plant": { "qualifying_g": 667, "dish_g": 1135, "share": 0.588, "per_serving_g": 167, "plants": 3 },
     "nutrition": {
       "per_serving": {
-        "calories": 341.2,
-        "protein_g": 9.5,
-        "carbs_g": 54.6,
-        "fat_g": 12.1,
+        "calories": 323.6,
+        "protein_g": 9.1,
+        "carbs_g": 48.4,
+        "fat_g": 12.0,
         "saturated_fat_g": 1.8,
-        "fiber_g": 8.9,
-        "sugar_g": 8.9,
-        "sodium_mg": 999.8
+        "fiber_g": 7.2,
+        "sugar_g": 8.0,
+        "sodium_mg": 998.6
       },
       "at_least": ["sodium_mg"],
       "left_out": [],
@@ -5384,7 +5384,7 @@
       "notes": []
     }
   },
-  "c96d7aa30a": { "servings": 4, "plant": { "qualifying_g": 1233, "dish_g": 2610, "share": 0.472, "per_serving_g": 308, "plants": 2 } },
+  "c96d7aa30a": { "servings": 4, "plant": { "qualifying_g": 1233, "dish_g": 2406, "share": 0.512, "per_serving_g": 308, "plants": 2 } },
   "c9c4045c0b": { "servings": 2, "plant": { "qualifying_g": 325, "dish_g": 740, "share": 0.439, "per_serving_g": 162, "plants": 2 } },
   "ca6021500b": {
     "servings": 4,

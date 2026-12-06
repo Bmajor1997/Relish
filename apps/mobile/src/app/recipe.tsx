@@ -45,7 +45,7 @@ import { ADDITION_HINTS, type Addition, additions_for, is_premium_diet } from ".
 import { useRecipePlanActions } from "../planner/RecipePlanActions";
 import { NutritionPanel } from "../recipes/NutritionPanel";
 import { AddToLog } from "../log/AddToLog";
-import { diet_of_version } from "../log/portionLog";
+import { logged_diet } from "../log/portionLog";
 import { VegetableForwardLabel } from "../recipes/VegetableForwardLabel";
 import { RateRecipe } from "../recipes/RateRecipe";
 import { DIETS, type Diet, type Guess, type Kind, NO_IMAGE, type Recipe } from "../recipes/types";
@@ -1018,7 +1018,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           <AddToLog
             kind={kind}
             recipe={recipe}
-            diet={diet ?? diet_of_version(current.loggedVersion)}
+            diet={diet ?? logged_diet({ version: current.loggedVersion, recipe: current.loggedRecipe }, recipe)}
             bundled_id={bundled_cover_id}
             saved_id={current.savedId}
           />
