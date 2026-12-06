@@ -14,3 +14,11 @@ it("still drops the preparation after an ordinary name", () => {
   expect(shopping_display_name("onion, finely chopped")).toBe("onion");
   expect(shopping_display_name("lime wedges, to serve")).toBe("lime wedges");
 });
+
+it("treats garlic cloves as the garlic in the pantry, but keeps cloves the spice apart", async () => {
+  const { match_ingredient, ingredient_key } = await import("../src/planner/ingredientNames");
+  const pantry = new Map([[ingredient_key("Garlic"), "Garlic"]]);
+  expect(match_ingredient("garlic cloves, thinly sliced", pantry)).toEqual({ strength: "have", with: "Garlic" });
+  expect(match_ingredient("3 cloves garlic, minced", pantry).strength).not.toBe("missing");
+  expect(ingredient_key("whole cloves")).toBe("clove");
+});
