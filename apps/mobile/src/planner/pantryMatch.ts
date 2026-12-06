@@ -15,7 +15,16 @@ export type RecipeMatch = {
   missing: MatchedIngredient[];
 };
 /** A recipe to plan, match or open. `ai`: made with AI, so it keeps the reminder to check it when reopened. */
-export type Candidate = { kind: Kind; recipe: Recipe; saved_id?: string; bundled_id?: string; ai?: boolean; servings?: number };
+export type Candidate = {
+  kind: Kind;
+  recipe: Recipe;
+  saved_id?: string;
+  bundled_id?: string;
+  ai?: boolean;
+  /** The person's own recipe (My Recipes). */
+  mine?: boolean;
+  servings?: number;
+};
 
 /** How one recipe's ingredients compare with the pantry. Water and ice are left out: nobody stocks them. */
 export function match_recipe(candidate: Candidate, pantry_keys: Map<string, string>): RecipeMatch {

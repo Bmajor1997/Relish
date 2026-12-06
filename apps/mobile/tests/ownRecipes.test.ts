@@ -192,3 +192,28 @@ describe("own recipes elsewhere", () => {
     expect(set_current.mock.calls[0][0]).toMatchObject({ mine: true, recipe: soup });
   });
 });
+
+describe("own recipes in the meal plan", () => {
+  it("keeps a planned own recipe theirs, and reopens it as theirs after it leaves Saved", async () => {
+    const { saved_candidates, open_candidate } = await import("../src/planner/candidates");
+    const [candidate] = saved_candidates([{ id: "own1", kind: "meal", recipe: soup, photo_uri: null, saved_at: "x", mine: true }]);
+    expect(candidate.mine).toBe(true);
+    const set_current = vi.fn();
+    vi.doMock("expo-router", () => ({ router: { push: vi.fn() } }));
+    await open_candidate({ ...candidate, bundled_id: "paella" }, [], set_current);
+    expect(set_current.mock.calls[0][0]).toMatchObject({ mine: true, recipe: soup, savedId: null });
+    expect(set_current.mock.calls[0][0].bundledId).toBeUndefined();
+    expect(set_current.mock.calls[0][0].coverDishId).toBeUndefined();
+  });
+});
+
+describe("the meal plan store", () => {
+  it("remembers that a planned recipe is the person's own", async () => {
+    const { create_meal_plan } = await import("../src/planner/mealPlan");
+    const storage = memory();
+    const plan = create_meal_plan(storage, "u1");
+    await plan.add({ day: "2026-12-07", meal: "dinner" }, { kind: "meal", recipe: soup, saved_id: "own1", mine: true });
+    const again = create_meal_plan(storage, "u1");
+    expect((await again.list())[0].mine).toBe(true);
+  });
+});

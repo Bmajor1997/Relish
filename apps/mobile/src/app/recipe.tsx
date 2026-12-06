@@ -782,6 +782,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     saved_id: current.savedId,
     bundled_id: bundled_cover_id,
     ai: current.ai,
+    mine,
   });
   const compact_save = width < 400 && plan_actions.buttons !== null;
   // Use a compact stepper on very narrow screens so the actions stay in reach.

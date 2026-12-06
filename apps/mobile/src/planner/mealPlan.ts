@@ -29,6 +29,8 @@ export type PlannedRecipe = {
   servings?: number;
   /** Made with AI, so it reopens with the reminder to check ingredients and allergens. */
   ai?: boolean;
+  /** The person's own recipe (My Recipes), so it reopens as theirs even after it leaves Saved. */
+  mine?: boolean;
 };
 export type PlanTarget = { day: string; meal: Meal };
 
@@ -97,6 +99,7 @@ function parse_entries(v: unknown, oldest: string): PlannedRecipe[] {
             ? { servings: x.servings as number }
             : {}),
           ...(x.ai === true ? { ai: true } : {}),
+          ...(x.mine === true ? { mine: true } : {}),
         },
       ];
     } catch {
@@ -164,7 +167,15 @@ export function create_meal_plan(
     /** Adds a recipe to a day and meal. The same recipe twice in one meal is kept once. */
     add(
       target: PlanTarget,
-      item: { kind: Kind; recipe: Recipe; saved_id?: string | null; bundled_id?: string | null; servings?: number; ai?: boolean },
+      item: {
+        kind: Kind;
+        recipe: Recipe;
+        saved_id?: string | null;
+        bundled_id?: string | null;
+        servings?: number;
+        ai?: boolean;
+        mine?: boolean;
+      },
     ) {
       return change((entries) => {
         const title = item.recipe.title.trim().toLowerCase();
@@ -185,6 +196,7 @@ export function create_meal_plan(
               ? { servings: Math.min(50, Math.max(1, item.servings)) }
               : {}),
             ...(item.ai ? { ai: true } : {}),
+            ...(item.mine ? { mine: true } : {}),
           },
         ];
       });

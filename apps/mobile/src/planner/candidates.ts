@@ -25,6 +25,7 @@ export const saved_candidates = (items: SavedRecipe[]): Candidate[] =>
     saved_id: s.id,
     ...(s.bundled_id ? { bundled_id: s.bundled_id } : {}),
     ...(s.ai ? { ai: true } : {}),
+    ...(s.mine ? { mine: true } : {}),
   }));
 
 /** Saved recipes first (so a recipe in both opens as saved), then the library. */
@@ -45,7 +46,8 @@ export async function open_candidate(
   if (kept) {
     set_current({ ...(await saved_as_current(kept)), ...planned });
   } else {
-    const dish = dish_by_id(candidate.bundled_id) ?? undefined;
+    // Someone's own recipe never borrows a library dish, even one with the same name.
+    const dish = candidate.mine ? undefined : (dish_by_id(candidate.bundled_id) ?? undefined);
     // Linked to its library dish only when it is that dish's recipe, as Saved does (savedCover.ts): a diet version or
     // one with meat or dairy added opens as itself, so its labels and options come from its own ingredients, never
     // the original's ("Already vegan" on a version with chicken). It still shows the dish's photo.
@@ -67,6 +69,8 @@ export async function open_candidate(
       ...(dish ? (standard ? { bundledId: dish.id } : { coverDishId: dish.id }) : {}),
       // A copy of a recipe made with AI keeps its reminder to check ingredients and allergens, and Report.
       ...(candidate.ai ? { ai: true } : {}),
+      // Someone's own recipe that has left Saved still opens as theirs.
+      ...(candidate.mine ? { mine: true } : {}),
       ...planned,
     });
   }
