@@ -179,7 +179,7 @@ def ingredient_grams(food, ingredient):
 
 
 GARNISH = re.compile(r"\b(?:garnish|to garnish|for garnish)\b", re.I)
-OPTIONAL = re.compile(r"\boptional\b|\bnot eaten\b", re.I)
+OPTIONAL = re.compile(r"\boptional\b|\bnot eaten\b|\bfor the steamer\b|\bfor lining\b", re.I)
 FRYING = re.compile(r"\bfor (?:deep[- ]|shallow[- ]|pan[- ])?frying\b|\bfor the fryer\b|\bdeep-frying\b", re.I)
 SERVING = re.compile(r"\b(?:for serving|to serve|serve with|for the table|on the side)\b", re.I)
 

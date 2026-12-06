@@ -5,7 +5,7 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 394; recipes including vegetarian and vegan versions: 486
-- With nutrition: 356 (73%)
+- With nutrition: 347 (71%)
 - With Plant-packed quantities: 486 (100%)
 - Meeting the quantity thresholds: 132
 
@@ -22,8 +22,10 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 3 × no exact USDA food yet: palm sugar, jaggery, piloncillo and coconut sugar: 1 1/2 tbsp palm sugar, finely chopped
 - 2 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 3 tbsp gochujang
 - 2 × no exact USDA food yet: smoked tofu: 1 lb smoked tofu, cubed
+- 2 × no exact USDA food yet: mixed mushrooms (the kinds aren't named): 2 1/2 lb mixed mushrooms (cremini, oyster, king oyster), thickly sliced
 - 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 1/2 lb king oyster mushrooms, sliced lengthwise into 1/3-inch planks
 - 2 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 1/3 cup grated vegetarian hard cheese
+- 2 × no exact USDA food yet: mixed mushrooms (the kinds aren't named): 12 oz mixed mushrooms and firm tofu, finely chopped
 - 2 × no exact USDA food yet: smoked tofu: 1 lb smoked tofu, cut into 1-inch cubes
 - 2 × no exact USDA food yet: flatbreads (injera, naan and others): 4  wheat flatbreads
 - 2 × no exact USDA food yet: potato gnocchi: 1 lb vegan potato gnocchi
@@ -37,11 +39,13 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 2 × no exact USDA food yet: young green jackfruit in brine: 2 cans (20 oz) young green jackfruit in brine, drained and rinsed
 - 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 8 oz oyster mushrooms, shredded by hand
 - 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 2  king oyster mushrooms, sliced
+- 2 × no exact USDA food yet: low-sodium vegetable broth: 2 cups low-sodium vegetable broth
 - 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 1 cup shredded white cheese
 - 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 12 oz fresh wheat udon noodles
 - 1 × no exact USDA food yet: empanada dough: 12  empanada dough rounds
 - 1 × no exact USDA food yet: prosciutto: 8 slices prosciutto
 - 1 × no exact USDA food yet: mixed berries (the kinds aren't named): 1 cup mixed berries
+- 1 × no exact USDA food yet: beef when the cut isn't named: 8 oz ground or thinly sliced beef
 - 1 × no exact USDA food yet: tostada shells: 8  gluten-free corn tostada shells
 - 1 × no food mapping: 1 cup farofa (toasted manioc meal), to serve
 - 1 × no exact USDA food yet: pickled mustard greens, turnips, carrots and onions: 1/2 cup pickled carrot
@@ -88,7 +92,10 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: fish cakes: 4 oz fish cakes, sliced
 - 1 × no exact USDA food yet: flatbreads (injera, naan and others): 4  vegan wheat flatbreads
 - 1 × no exact USDA food yet: curry and chili pastes: 3 tbsp laksa paste
+- 1 × no exact USDA food yet: fried tofu and tofu puffs: 1 cup tofu puffs, halved
+- 1 × no exact USDA food yet: dark soy sauce: 1 tbsp dark soy sauce
 - 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 1 lb fresh flat rice noodles
+- 1 × no exact USDA food yet: dark soy sauce: 2 tbsp dark soy sauce
 - 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1 1/2 cups plain unsweetened dairy-free yogurt
 - 1 × no exact USDA food yet: fermented rice and lentil batter: 3 cups dosa batter (fermented rice and urad dal)
 - 1 × no exact USDA food yet: curry and chili pastes: 1/4 cup massaman curry paste
@@ -97,6 +104,8 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: poblano, Anaheim, sivri and other long peppers: 6  poblano chiles
 - 1 × no exact USDA food yet: Mexican crema and crème fraîche: 1/2 cup Mexican crema
 - 1 × no exact USDA food yet: flatbreads (injera, naan and others): 4  injera flatbreads (teff, often mixed with wheat)
+- 1 × no exact USDA food yet: fried tofu and tofu puffs: 3  cubes of fried tofu (8 oz)
+- 1 × no exact USDA food yet: mixed mushrooms (the kinds aren't named): 12 oz mixed mushrooms, sliced
 - 1 × no exact USDA food yet: pico de gallo: 1 cup pico de gallo
 - 1 × no exact USDA food yet: guacamole: 1 cup guacamole
 - 1 × no exact USDA food yet: kecap manis: 3 tbsp kecap manis (sweet soy sauce)
@@ -105,12 +114,14 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise: 2 tbsp okonomiyaki sauce
 - 1 × no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise: 1 tbsp Japanese mayonnaise
 - 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 1 lb fresh wide rice noodles
+- 1 × no exact USDA food yet: dark soy sauce: 2 tbsp dark sweet soy sauce
 - 1 × no exact USDA food yet: paneer: 8 oz paneer, cubed
 - 1 × no exact USDA food yet: ricotta salata: 3 oz ricotta salata, grated
 - 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 12 oz wheat noodles
 - 1 × no exact USDA food yet: raw pizza dough: 1 lb pizza dough, at room temperature for 1 hour
 - 1 × no exact USDA food yet: bones simmered for stock (what they give the broth isn't known): 4 lb beef bones (knuckle and marrow)
 - 1 × no exact USDA food yet: oxtail: 1 lb oxtail if you can find it
+- 1 × no exact USDA food yet: mashed potatoes and hash browns: 2 cups mashed potatoes
 - 1 × no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise: 1/4 cup tonkatsu sauce
 - 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 2 cups fresh cheese curds, at room temperature
 - 1 × no exact USDA food yet: tostada shells: 8  tostadas
@@ -118,12 +129,15 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: mirin: 3 tbsp mirin
 - 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 4 portions fresh ramen noodles (about 1 lb)
 - 1 × no exact USDA food yet: halloumi: 8 oz vegetarian halloumi cheese, sliced
+- 1 × no exact USDA food yet: beef when the cut isn't named: 2 lb cleaned honeycomb beef tripe
 - 1 × no exact USDA food yet: unnamed white fish (the recipe should name one): 2 lb firm white fish steaks
+- 1 × no exact USDA food yet: mashed potatoes and hash browns: 4 cups mashed potatoes
 - 1 × no exact USDA food yet: pancetta and guanciale: 6 oz guanciale or pancetta, diced
 - 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 10 oz wheat noodles
 - 1 × no exact USDA food yet: spring roll and rice paper wrappers: 20  spring roll wrappers
 - 1 × no exact USDA food yet: cooked chicken curry: 8 oz cooked chicken curry, shredded
 - 1 × no exact USDA food yet: cooked chicken curry: 1/2 cup cooked chicken curry, shredded
+- 1 × no exact USDA food yet: beef when the cut isn't named: 1 lb thinly sliced beef
 - 1 × no exact USDA food yet: sweet potato starch and shirataki noodles: 7 oz shirataki noodles, drained and rinsed
 - 1 × no exact USDA food yet: sweet chili sauce: 3 tbsp sweet chili sauce
 - 1 × no exact USDA food yet: curry and chili pastes: 2 tbsp achiote paste

@@ -712,6 +712,66 @@
     }
    ]
   },
+  "Milk, canned, condensed, sweetened": {
+   "ndb": "01095",
+   "per_100g": {
+    "208": 321.0,
+    "203": 7.91,
+    "205": 54.4,
+    "204": 8.7,
+    "606": 5.486,
+    "291": 0.0,
+    "269": 54.4,
+    "307": 127.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 38.2
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 306.0
+    }
+   ]
+  },
+  "Milk, canned, evaporated, with added vitamin D and without added vitamin A": {
+   "ndb": "01096",
+   "per_100g": {
+    "208": 134.0,
+    "203": 6.81,
+    "205": 10.04,
+    "204": 7.56,
+    "606": 4.591,
+    "291": 0.0,
+    "269": 10.04,
+    "307": 106.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 31.5
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 252.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "can (13 oz)",
+     "g": 369.0
+    },
+    {
+     "amount": 0.5,
+     "desc": "cup",
+     "g": 126.0
+    }
+   ]
+  },
   "Yogurt, plain, whole milk, 8 grams protein per 8 ounce": {
    "ndb": "01116",
    "per_100g": {
@@ -817,6 +877,41 @@
     }
    ]
   },
+  "Butter, without salt": {
+   "ndb": "01145",
+   "per_100g": {
+    "208": 717.0,
+    "203": 0.85,
+    "205": 0.06,
+    "204": 81.11,
+    "606": 50.489,
+    "291": 0.0,
+    "269": 0.06,
+    "307": 11.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "pat (1\" sq, 1/3\" high)",
+     "g": 5.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "tbsp",
+     "g": 14.2
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 227.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "stick",
+     "g": 113.0
+    }
+   ]
+  },
   "Cheese, goat, soft type": {
    "ndb": "01159",
    "per_100g": {
@@ -881,6 +976,20 @@
      "g": 122.0
     }
    ]
+  },
+  "Yogurt, Greek, plain, whole milk": {
+   "ndb": "01293",
+   "per_100g": {
+    "208": 97.0,
+    "203": 9.0,
+    "205": 3.98,
+    "204": 5.0,
+    "606": 2.395,
+    "291": 0.0,
+    "269": 4.0,
+    "307": 35.0
+   },
+   "weights": []
   },
   "Spices, allspice, ground": {
    "ndb": "02001",
@@ -1777,6 +1886,36 @@
     }
    ]
   },
+  "Vinegar, cider": {
+   "ndb": "02048",
+   "per_100g": {
+    "208": 21.0,
+    "203": 0.0,
+    "205": 0.93,
+    "204": 0.0,
+    "606": 0.0,
+    "291": 0.0,
+    "269": 0.4,
+    "307": 5.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "tbsp",
+     "g": 14.9
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 239.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "tsp",
+     "g": 5.0
+    }
+   ]
+  },
   "Vanilla extract": {
    "ndb": "02050",
    "per_100g": {
@@ -1904,6 +2043,66 @@
      "amount": 1.0,
      "desc": "tbsp",
      "g": 1.6
+    }
+   ]
+  },
+  "Vinegar, red wine": {
+   "ndb": "02068",
+   "per_100g": {
+    "208": 19.0,
+    "203": 0.04,
+    "205": 0.27,
+    "204": 0.0,
+    "606": 0.0,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 8.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "tbsp",
+     "g": 14.9
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 239.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "tsp",
+     "g": 5.0
+    }
+   ]
+  },
+  "Vinegar, balsamic": {
+   "ndb": "02069",
+   "per_100g": {
+    "208": 88.0,
+    "203": 0.49,
+    "205": 17.03,
+    "204": 0.0,
+    "606": 0.0,
+    "291": null,
+    "269": 14.95,
+    "307": 23.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "tbsp",
+     "g": 16.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 255.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "tsp",
+     "g": 5.3
     }
    ]
   },
@@ -2662,6 +2861,36 @@
     }
    ]
   },
+  "Soup, beef broth, less/reduced sodium, ready to serve": {
+   "ndb": "06188",
+   "per_100g": {
+    "208": 6.0,
+    "203": 1.14,
+    "205": 0.2,
+    "204": 0.07,
+    "606": 0.042,
+    "291": 0.0,
+    "269": 0.2,
+    "307": 225.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 219.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "can (14.5 oz)",
+     "g": 407.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "carton (32 oz)",
+     "g": 923.0
+    }
+   ]
+  },
   "Soup, chicken broth, ready-to-serve": {
    "ndb": "06194",
    "per_100g": {
@@ -2794,6 +3023,26 @@
      "amount": 1.0,
      "desc": "serving 1/2 cup",
      "g": 132.0
+    }
+   ]
+  },
+  "Soup, chicken broth, low sodium, canned": {
+   "ndb": "06970",
+   "per_100g": {
+    "208": 16.0,
+    "203": 2.0,
+    "205": 1.2,
+    "204": 0.6,
+    "606": 0.179,
+    "291": 0.0,
+    "269": 0.13,
+    "307": 30.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 240.0
     }
    ]
   },
@@ -4186,6 +4435,31 @@
     }
    ]
   },
+  "Pork, fresh, loin, tenderloin, separable lean and fat, raw": {
+   "ndb": "10218",
+   "per_100g": {
+    "208": 120.0,
+    "203": 20.65,
+    "205": 0.0,
+    "204": 3.53,
+    "606": 1.181,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 52.0
+   },
+   "weights": [
+    {
+     "amount": 3.0,
+     "desc": "oz",
+     "g": 85.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "roast (Yield from 1 raw roast, with refuse, weighing 504g)",
+     "g": 505.0
+    }
+   ]
+  },
   "Pork, fresh, ground, raw": {
    "ndb": "10219",
    "per_100g": {
@@ -4481,6 +4755,51 @@
     }
    ]
   },
+  "Cabbage, red, raw": {
+   "ndb": "11112",
+   "per_100g": {
+    "208": 31.0,
+    "203": 1.43,
+    "205": 7.37,
+    "204": 0.16,
+    "606": 0.021,
+    "291": 2.1,
+    "269": 3.83,
+    "307": 27.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup, chopped",
+     "g": 89.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup, shredded",
+     "g": 70.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "head, large (about 5-1/2\" dia)",
+     "g": 1134.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "leaf",
+     "g": 23.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "head, medium (about 5\" dia)",
+     "g": 839.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "head, small (4\" dia)",
+     "g": 567.0
+    }
+   ]
+  },
   "Cabbage, chinese (pak-choi), raw": {
    "ndb": "11116",
    "per_100g": {
@@ -4528,6 +4847,26 @@
      "amount": 1.0,
      "desc": "cup",
      "g": 150.0
+    }
+   ]
+  },
+  "Cabbage, chinese (pe-tsai), raw": {
+   "ndb": "11119",
+   "per_100g": {
+    "208": 16.0,
+    "203": 1.2,
+    "205": 3.23,
+    "204": 0.2,
+    "606": 0.043,
+    "291": 1.2,
+    "269": 1.41,
+    "307": 9.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup, shredded",
+     "g": 76.0
     }
    ]
   },
@@ -5496,6 +5835,31 @@
     }
    ]
   },
+  "Peas and carrots, frozen, unprepared": {
+   "ndb": "11322",
+   "per_100g": {
+    "208": 53.0,
+    "203": 3.4,
+    "205": 11.15,
+    "204": 0.47,
+    "606": 0.084,
+    "291": 3.4,
+    "269": null,
+    "307": 79.0
+   },
+   "weights": [
+    {
+     "amount": 0.5,
+     "desc": "cup",
+     "g": 70.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "package (10 oz)",
+     "g": 284.0
+    }
+   ]
+  },
   "Peppers, sweet, green, raw": {
    "ndb": "11333",
    "per_100g": {
@@ -5582,6 +5946,76 @@
     {
      "amount": 1.0,
      "desc": "Potato small (1-3/4\" to 2-1/2\" dia)",
+     "g": 170.0
+    }
+   ]
+  },
+  "Potatoes, russet, flesh and skin, raw": {
+   "ndb": "11353",
+   "per_100g": {
+    "208": 79.0,
+    "203": 2.14,
+    "205": 18.07,
+    "204": 0.08,
+    "606": 0.026,
+    "291": 1.3,
+    "269": 0.62,
+    "307": 5.0
+   },
+   "weights": [
+    {
+     "amount": 0.5,
+     "desc": "cup, diced",
+     "g": 75.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "potato large (3\" to 4-1/4\" dia)",
+     "g": 369.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "Potato medium (2-1/4\" to 3-1/4\" dia)",
+     "g": 213.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "Potato small (1-3/4\" to 2-1/4\" dia)",
+     "g": 170.0
+    }
+   ]
+  },
+  "Potatoes, red, flesh and skin, raw": {
+   "ndb": "11355",
+   "per_100g": {
+    "208": 70.0,
+    "203": 1.89,
+    "205": 15.9,
+    "204": 0.14,
+    "606": 0.035,
+    "291": 1.7,
+    "269": 1.29,
+    "307": 18.0
+   },
+   "weights": [
+    {
+     "amount": 0.5,
+     "desc": "cup, diced",
+     "g": 75.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "potato large (3\" to 4-1/4\" dia)",
+     "g": 369.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "potato medium (2-1/4\" to 3-1/4\" dia)",
+     "g": 213.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "potato small (1-3/4\" to 2-1/4\" dia)",
      "g": 170.0
     }
    ]
@@ -6946,6 +7380,31 @@
     }
    ]
   },
+  "Nuts, coconut cream, raw (liquid expressed from grated meat)": {
+   "ndb": "12115",
+   "per_100g": {
+    "208": 330.0,
+    "203": 3.63,
+    "205": 6.65,
+    "204": 34.68,
+    "606": 30.753,
+    "291": 2.2,
+    "269": null,
+    "307": 4.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "tbsp",
+     "g": 15.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 240.0
+    }
+   ]
+  },
   "Nuts, coconut milk, canned (liquid expressed from grated meat and water)": {
    "ndb": "12118",
    "per_100g": {
@@ -7273,6 +7732,56 @@
      "amount": 1.0,
      "desc": "piece, cooked, excluding refuse (yield from 1 lb raw meat with refuse)",
      "g": 258.0
+    }
+   ]
+  },
+  "Beef, round, bottom round, steak, separable lean and fat, trimmed to 1/8\" fat, all grades, raw": {
+   "ndb": "13868",
+   "per_100g": {
+    "208": 192.0,
+    "203": 20.7,
+    "205": 0.0,
+    "204": 11.54,
+    "606": 4.544,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 56.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "oz",
+     "g": 28.35
+    },
+    {
+     "amount": 1.0,
+     "desc": "lb",
+     "g": 453.6
+    }
+   ]
+  },
+  "Beef, round, eye of round, roast, separable lean and fat, trimmed to 1/8\" fat, all grades, raw": {
+   "ndb": "13877",
+   "per_100g": {
+    "208": 166.0,
+    "203": 21.49,
+    "205": 0.0,
+    "204": 8.24,
+    "606": 3.245,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 58.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "oz",
+     "g": 28.35
+    },
+    {
+     "amount": 1.0,
+     "desc": "lb",
+     "g": 453.6
     }
    ]
   },
@@ -8341,6 +8850,31 @@
     }
    ]
   },
+  "Peanuts, all types, raw": {
+   "ndb": "16087",
+   "per_100g": {
+    "208": 567.0,
+    "203": 25.8,
+    "205": 16.13,
+    "204": 49.24,
+    "606": 6.279,
+    "291": 8.5,
+    "269": 4.72,
+    "307": 18.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "oz",
+     "g": 28.35
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 146.0
+    }
+   ]
+  },
   "Pigeon peas (red gram), mature seeds, raw": {
    "ndb": "16101",
    "per_100g": {
@@ -8736,6 +9270,31 @@
     }
    ]
   },
+  "Lamb, domestic, leg, whole (shank and sirloin), separable lean and fat, trimmed to 1/4\" fat, choice, raw": {
+   "ndb": "17011",
+   "per_100g": {
+    "208": 230.0,
+    "203": 17.91,
+    "205": 0.0,
+    "204": 17.07,
+    "606": 7.43,
+    "291": 0.0,
+    "269": null,
+    "307": 56.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "oz",
+     "g": 28.35
+    },
+    {
+     "amount": 1.0,
+     "desc": "lb",
+     "g": 453.6
+    }
+   ]
+  },
   "Lamb, domestic, shoulder, whole (arm and blade), separable lean and fat, trimmed to 1/4\" fat, choice, raw": {
    "ndb": "17035",
    "per_100g": {
@@ -8783,6 +9342,31 @@
      "amount": 1.0,
      "desc": "lb",
      "g": 453.6
+    }
+   ]
+  },
+  "Lamb, ground, raw": {
+   "ndb": "17224",
+   "per_100g": {
+    "208": 282.0,
+    "203": 16.56,
+    "205": 0.0,
+    "204": 23.41,
+    "606": 10.19,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 59.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "oz",
+     "g": 28.35
+    },
+    {
+     "amount": 4.0,
+     "desc": "oz",
+     "g": 113.0
     }
    ]
   },
@@ -9556,6 +10140,31 @@
     }
    ]
   },
+  "Bread crumbs, dry, grated, seasoned": {
+   "ndb": "18376",
+   "per_100g": {
+    "208": 383.0,
+    "203": 14.13,
+    "205": 68.49,
+    "204": 5.48,
+    "606": 1.391,
+    "291": 4.9,
+    "269": 5.74,
+    "307": 1336.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "oz",
+     "g": 28.35
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 120.0
+    }
+   ]
+  },
   "Cookies, ladyfingers, without lemon juice and rind": {
    "ndb": "18423",
    "per_100g": {
@@ -10288,6 +10897,46 @@
      "amount": 1.0,
      "desc": "cup",
      "g": 185.0
+    }
+   ]
+  },
+  "Rice flour, white, unenriched": {
+   "ndb": "20061",
+   "per_100g": {
+    "208": 366.0,
+    "203": 5.95,
+    "205": 80.13,
+    "204": 1.42,
+    "606": 0.386,
+    "291": 2.4,
+    "269": 0.12,
+    "307": 0.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 158.0
+    }
+   ]
+  },
+  "Wheat flour, whole-grain": {
+   "ndb": "20080",
+   "per_100g": {
+    "208": 340.0,
+    "203": 13.21,
+    "205": 71.97,
+    "204": 2.5,
+    "606": 0.43,
+    "291": 10.7,
+    "269": 0.41,
+    "307": 2.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 120.0
     }
    ]
   },

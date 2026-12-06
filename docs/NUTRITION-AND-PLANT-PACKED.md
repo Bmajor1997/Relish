@@ -56,7 +56,10 @@ Plant-packed label) worked out for other ingredients. Changing the recipe source
 | "A or B" | The first option, noted |
 | A main ingredient with no amount, or wording with no mapping | **No nutrition** for that recipe |
 | A nutrient USDA doesn't report for a main ingredient | That value shows **Not known**, never 0 |
-| A food SR Legacy doesn't list (farro, mirin, paneer…) | **No stand-in.** Up to about a tablespoon (a spice blend, nori) is listed under "Not counted"; more than that means **no nutrition** for that recipe until the exact food is added |
+| A food SR Legacy doesn't list (farro, mirin, paneer…) | **No stand-in.** A seasoning (a spice blend, rice vinegar, Dijon mustard, nori) or up to about a tablespoon of anything else is listed under "Not counted", and a salty one makes sodium a minimum; more than that means **no nutrition** for that recipe until the exact food is added |
+| A food named only loosely ("beef", "tortillas", "mixed berries") | Treated like a food SR Legacy doesn't list, never given a default kind |
+| A line measuring two foods ("1 lb mushrooms and 1 cup cooked lentils") | Each measured food is counted |
+| Bone-in cuts, ribs, chops, whole birds | Only the edible share, from USDA's own refuse figures where it has them |
 | A line naming options ("firm white fish (cod, halibut or mahi-mahi)") | The first option USDA lists, noted |
 | A mixture (ginger-garlic paste) | Worked out from its USDA ingredients (half ginger, half garlic) |
 
@@ -69,13 +72,11 @@ batch. SR Legacy has no **added sugars**, so they aren't shown.
 |---|---|---|
 | Meal recipes and versions in the app | 486 (394 meals) | |
 | With Plant-packed quantities | 486 | 100% |
-| With nutrition | 356 | 73% |
+| With nutrition | 347 | 71% |
 | Cocktails | none, by design | |
 
-Every ingredient now has an amount and a food mapping. The 130 recipes without nutrition all use a food that
-SR Legacy doesn't have and that nothing stands in for. The most common are mirin (15 recipes), cheeses the recipe
-doesn't name or vegan cheese (11), curry and chili pastes (10), gochujang, harissa and sambal (9), fresh noodles
-(8), dashi (6), flatbreads (4), farro (4) and pizza dough (3); `data/nutrition/coverage.md` lists them all.
+Every ingredient now has an amount and a food mapping. The 139 recipes without nutrition all use a food that
+SR Legacy doesn't have and that nothing stands in for. The most common are mirin (17), cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone (11), fresh wheat, ramen, udon and rice noodles (10), porcini, oyster, chanterelle, wood ear and enoki mushrooms (10), curry and chili pastes (10), gochujang, harissa, sambal and other chili pastes (9), dashi (6), vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter) (6); `data/nutrition/coverage.md` lists them all.
 
 To cover them: download FoodData Central's newer data (Foundation Foods, FNDDS and, for products like curry paste,
 Branded Foods) from https://fdc.nal.usda.gov/download-datasets/, add those foods to the subset with their FDC IDs,

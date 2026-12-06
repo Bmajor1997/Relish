@@ -138,6 +138,14 @@ class Nutrition(unittest.TestCase):
         self.assertEqual(grams("4|lb|beef chuck and short ribs")[0], "bone-in short ribs")
         self.assertEqual(grams("1||whole packer beef brisket (12 to 14 lb)")[0], "brisket")
 
+    def test_unsalted_and_low_sodium_foods_keep_their_lower_sodium(self):
+        self.assertEqual(grams("1|cup|cold unsalted butter, cubed")[0], "unsalted butter")
+        self.assertEqual(grams("6|cups|low-sodium chicken broth")[0], "low-sodium chicken broth")
+        self.assertEqual(grams("6|cups|low-sodium lamb or beef broth")[0], "low-sodium beef broth")
+        salted = measure_recipe(recipe(["1|cup|butter"], 1), RESOLVED, SUBSET)["nutrition"]["per_serving"]["sodium_mg"]
+        unsalted = measure_recipe(recipe(["1|cup|unsalted butter"], 1), RESOLVED, SUBSET)["nutrition"]["per_serving"]["sodium_mg"]
+        self.assertLess(unsalted, salted / 10)
+
     def test_not_canned_means_dry(self):
         dry = measure_recipe(recipe(["2|cups|dried chickpeas, soaked overnight (not canned)"], 1), RESOLVED, SUBSET)
         plain = measure_recipe(recipe(["2|cups|dried chickpeas"], 1), RESOLVED, SUBSET)
