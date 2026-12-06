@@ -166,8 +166,14 @@ it("reads a recipe card into the form for Premium, and sends a free account to t
   await press("Read a recipe card");
   const sheet = () => tree.root.findAllByProps({ testID: "camera" })[0];
   expect(sheet().props.visible).toBe(true);
-  await act(async () => (sheet().props.onPhoto as (p: object) => void)({ uri: "file:///card.jpg", width: 3000, height: 4000 }));
+  await act(async () => {
+    const send = sheet().props.onPhoto as (p: object) => void;
+    // A second tap while the first is being read sends nothing.
+    send({ uri: "file:///card.jpg", width: 3000, height: 4000 });
+    send({ uri: "file:///card.jpg", width: 3000, height: 4000 });
+  });
   expect(mocks.recipe_card).toHaveBeenCalledWith("data:image/jpeg;base64,AAAA");
+  expect(mocks.recipe_card).toHaveBeenCalledTimes(1);
   expect(input("Name").props.value).toBe("Grandpa's Old Fashioned");
   expect(input("Ingredients").props.value).toBe("2 oz bourbon");
   expect(shown()).toContain("Check it against your recipe");

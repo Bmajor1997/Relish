@@ -39,6 +39,7 @@ export default function MyRecipeScreen() {
   const [saving, set_saving] = useState(false);
   const [confirm_delete, set_confirm_delete] = useState(false);
   const request = useRef(0);
+  const in_flight = useRef(false);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
 
   useEffect(() => {
@@ -91,6 +92,10 @@ export default function MyRecipeScreen() {
   }
 
   async function read_card(shot: Photo) {
+    // One card at a time: the camera closes as soon as the photo is sent, and the button shows it's being read.
+    if (in_flight.current) return;
+    in_flight.current = true;
+    set_camera(null);
     const mine = ++request.current;
     set_reading(true);
     set_card_problem(null);
@@ -98,8 +103,7 @@ export default function MyRecipeScreen() {
       const { dataUrl } = await prepare_photo(shot.uri, shot.width, shot.height);
       const reply = await api.recipe_card(dataUrl);
       if (mine !== request.current) return;
-      // The camera closes either way; a problem shows under "Read a recipe card", where it can be read.
-      set_camera(null);
+      // A problem shows under "Read a recipe card", where it can be read.
       if (reply.kind === "not_recipe") {
         set_card_problem(
           reply.reason === "unusable"
@@ -114,11 +118,11 @@ export default function MyRecipeScreen() {
       scroll.current?.scrollTo({ y: 0, animated: true });
     } catch (error) {
       if (mine !== request.current) return;
-      set_camera(null);
       if (error instanceof ApiError && error.needsUpgrade) {
         router.push({ pathname: "/upgrade", params: { reason: "recipe_card" } });
       } else set_card_problem(error instanceof ApiError ? error.message : "That photo couldn't be read. Please try another one.");
     } finally {
+      in_flight.current = false;
       if (mine === request.current) set_reading(false);
     }
   }
@@ -322,13 +326,9 @@ export default function MyRecipeScreen() {
       </ScrollView>
       <CameraSheet
         visible={camera !== null}
-        onClose={() => {
-          request.current += 1;
-          set_reading(false);
-          set_camera(null);
-        }}
+        onClose={() => set_camera(null)}
         onPhoto={(shot) => void (camera === "card" ? read_card(shot) : use_photo(shot))}
-        confirm_label={camera === "card" ? (reading ? "Reading…" : "Read recipe") : "Use photo"}
+        confirm_label={camera === "card" ? "Read recipe" : "Use photo"}
         footnote={camera === "card" ? "Recipe card or cookbook page" : "A photo of your dish"}
       />
     </View>
