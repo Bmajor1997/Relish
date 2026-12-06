@@ -50500,18 +50500,15 @@
    },
    {
     "line": "2  dried limes (loomi), pierced with a knife",
-    "food": "lime",
+    "food": "small herbs",
     "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "09159",
-     "description": "Limes, raw"
-    },
     "grams": [
-     134.0,
-     134.0
+     1.0,
+     1.0
     ],
-    "how": "1 medium = 67 g (USDA: 1 fruit (2\" dia))"
+    "how": "1 medium = 0.5 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "1  cinnamon stick",
@@ -50671,28 +50668,29 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 5023.6,
-    "protein_g": 227.3,
-    "carbs_g": 486.9,
-    "fat_g": 239.5,
-    "saturated_fat_g": 57.4,
-    "fiber_g": 27.5,
-    "sugar_g": 59.6,
-    "sodium_mg": 5640.3
+    "calories": 4983.4,
+    "protein_g": 226.4,
+    "carbs_g": 472.7,
+    "fat_g": 239.2,
+    "saturated_fat_g": 57.3,
+    "fiber_g": 23.8,
+    "sugar_g": 57.3,
+    "sodium_mg": 5637.7
    },
    "per_serving": {
-    "calories": 837.3,
-    "protein_g": 37.9,
-    "carbs_g": 81.1,
+    "calories": 830.6,
+    "protein_g": 37.7,
+    "carbs_g": 78.8,
     "fat_g": 39.9,
     "saturated_fat_g": 9.6,
-    "fiber_g": 4.6,
-    "sugar_g": 9.9,
-    "sodium_mg": 940.1
+    "fiber_g": 4.0,
+    "sugar_g": 9.6,
+    "sodium_mg": 939.6
    },
    "servings": 6,
    "at_least": [],
    "left_out": [
+    "dried limes (loomi), pierced with a knife (no USDA data)",
     "kabsa spice mix or baharat (no USDA data)",
     "chopped parsley, to serve"
    ],
@@ -50703,8 +50701,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 614,
-   "dish_g": 3338,
-   "share": 0.184,
+   "dish_g": 3205,
+   "share": 0.192,
    "per_serving_g": 102,
    "plants": 4
   },
@@ -91932,18 +91930,15 @@
    },
    {
     "line": "5  makrut (kaffir) lime leaves, torn",
-    "food": "lime",
+    "food": "small herbs",
     "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "09159",
-     "description": "Limes, raw"
-    },
     "grams": [
-     335.0,
-     335.0
+     2.5,
+     2.5
     ],
-    "how": "1 medium = 67 g (USDA: 1 fruit (2\" dia))"
+    "how": "1 leaf = 0.5 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "1 to 3  Thai bird's eye chilies, smashed",
@@ -92044,29 +92039,30 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1514.2,
-    "protein_g": 117.0,
-    "carbs_g": 75.3,
-    "fat_g": 95.4,
-    "saturated_fat_g": 70.2,
+    "calories": 1413.7,
+    "protein_g": 114.6,
+    "carbs_g": 40.0,
+    "fat_g": 94.7,
+    "saturated_fat_g": 70.1,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 4878.2
+    "sodium_mg": 4871.5
    },
    "per_serving": {
-    "calories": 378.6,
-    "protein_g": 29.2,
-    "carbs_g": 18.8,
-    "fat_g": 23.8,
+    "calories": 353.4,
+    "protein_g": 28.7,
+    "carbs_g": 10.0,
+    "fat_g": 23.7,
     "saturated_fat_g": 17.5,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 1219.6
+    "sodium_mg": 1217.9
    },
    "servings": 4,
    "at_least": [],
    "left_out": [
     "thin slices of fresh galangal (no USDA data)",
+    "makrut (kaffir) lime leaves, torn (no USDA data)",
     "cilantro leaves, to serve"
    ],
    "notes": [
@@ -92080,8 +92076,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 170,
-   "dish_g": 1474,
-   "share": 0.115,
+   "dish_g": 1142,
+   "share": 0.149,
    "per_serving_g": 43,
    "plants": 1
   },
@@ -92162,18 +92158,15 @@
    },
    {
     "line": "5  makrut (kaffir) lime leaves, torn",
-    "food": "lime",
+    "food": "small herbs",
     "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "09159",
-     "description": "Limes, raw"
-    },
     "grams": [
-     335.0,
-     335.0
+     2.5,
+     2.5
     ],
-    "how": "1 medium = 67 g (USDA: 1 fruit (2\" dia))"
+    "how": "1 leaf = 0.5 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "1 to 3  Thai bird's eye chilies, smashed",
@@ -92278,12 +92271,12 @@
   ],
   "plant": {
    "qualifying_g": 680,
-   "dish_g": 1525,
-   "share": 0.446,
+   "dish_g": 1192,
+   "share": 0.571,
    "per_serving_g": 170,
    "plants": 2
   },
-  "plant_packed": false
+  "plant_packed": true
  },
  "tom-kha-gai|vegan": {
   "title": "Tom Kha Hed (Thai Coconut Mushroom Soup)",
@@ -92360,18 +92353,15 @@
    },
    {
     "line": "5  makrut (kaffir) lime leaves, torn",
-    "food": "lime",
+    "food": "small herbs",
     "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "09159",
-     "description": "Limes, raw"
-    },
     "grams": [
-     335.0,
-     335.0
+     2.5,
+     2.5
     ],
-    "how": "1 medium = 67 g (USDA: 1 fruit (2\" dia))"
+    "how": "1 leaf = 0.5 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "1 to 3  Thai bird's eye chilies, smashed",
@@ -92476,12 +92466,12 @@
   ],
   "plant": {
    "qualifying_g": 680,
-   "dish_g": 1525,
-   "share": 0.446,
+   "dish_g": 1192,
+   "share": 0.571,
    "per_serving_g": 170,
    "plants": 2
   },
-  "plant_packed": false
+  "plant_packed": true
  },
  "tom-yum-soup|regular": {
   "title": "Tom Yum Soup",

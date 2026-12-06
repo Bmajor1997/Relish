@@ -195,7 +195,7 @@ FOODS = [
     F("lime juice", r"\blime juice\b|\blimes?,? (?:.*)?juiced\b|\bjuice of\b.*lime", "Lime juice, raw", "seasoning",
       cup="cup", each=44, unmeasured=15),
     F("lemon", r"\blemons?\b", "Lemons, raw, without peel", "seasoning", each={"medium": "fruit"}, unmeasured=30),
-    F("lime", r"\blimes?\b", "Limes, raw", "seasoning", each={"medium": "fruit"}, unmeasured=30),
+    F("lime", r"\blimes?\b(?! lea(?:f|ves)\b)", "Limes, raw", "seasoning", each={"medium": "fruit"}, unmeasured=30),
     F("orange juice", r"\borange juice\b", "Orange juice, raw", "fruit_juice", cup="cup"),
     # --- vegetables --------------------------------------------------------------------------------------------------
     F("yam", r"\byams?\b", "Yam, raw", "potato", cup="cup, cubes"),
@@ -747,7 +747,7 @@ FOODS = [
     F("beer", r"\bbeer\b", "Alcoholic beverage, beer, regular, all", "liquid", cup="fl oz", can_oz=12),
     F("dashi", r"\b(?:kombu )?dashi\b", None, "liquid", cup=240, pending="dashi"),
     F("pomegranate molasses", r"\bpomegranate molasses\b|\bmolasses\b", "Molasses", "sweetener", cup="cup", tbsp="serving 1 tbsp"),
-    F("small herbs", r"\bginseng\b|\bvanilla bean\b|\bcurry leaves\b|\bpandan\b|\bgalangal\b|\bguascas\b|\bkaffir lime|\bmakrut lime|\bherbes de provence\b|\bsichuan pepper|\bsansho\b|\bajwain\b|\bstar anise\b|\bjuniper\b|\bsumac\b|\bza'atar\b|\baleppo\b|\bshichimi\b|\bwasabi\b|\buziza\b|\bepazote\b",
+    F("small herbs", r"\bginseng\b|\bvanilla bean\b|\bcurry leaves\b|\bpandan\b|\bgalangal\b|\bguascas\b|\bkaffir lime|\bmakrut\b|\bdried limes?\b|\bloomi\b|\bkaffir\b|\blime leaf|\blime leaves\b|\bherbes de provence\b|\bsichuan pepper|\bsansho\b|\bajwain\b|\bstar anise\b|\bjuniper\b|\bsumac\b|\bza'atar\b|\baleppo\b|\bshichimi\b|\bwasabi\b|\buziza\b|\bepazote\b",
       None, "seasoning", unmeasured=5, tsp=1, tbsp=3, cup=48, each=0.5, units={"slice": 2, "leaf": 0.5, "sprig": 1, "inch": 15}),
     # --- sauces and sweeteners -----------------------------------------------------------------------------------------
     F("shrimp paste", r"\bshrimp paste\b|\bbelacan\b|\bterasi\b|\bground crayfish\b", None, "seasoning", tsp=5, tbsp=15, unmeasured=5,

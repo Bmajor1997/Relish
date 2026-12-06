@@ -79,6 +79,8 @@ class Grams(unittest.TestCase):
         self.assertAlmostEqual(grams("1|tbsp|kosher salt")[1][0], grams("3|tsp|kosher salt")[1][0])
         self.assertEqual(match_food(RESOLVED, "red chile sauce")[0].key, "chile sauce")
         self.assertEqual(match_food(RESOLVED, "Thai chili flakes")[0].key, "cayenne")
+        self.assertEqual(match_food(RESOLVED, "makrut (kaffir) lime leaves, torn")[0].key, "small herbs")
+        self.assertEqual(match_food(RESOLVED, "dried limes (loomi), pierced with a knife")[0].key, "small herbs")
         self.assertEqual(match_food(RESOLVED, "yellow and orange carrots, cut into thick matchsticks")[0].key, "carrots")
         fried = measure_recipe(recipe(["1|cup|flour", "1/4|cup|vegetable oil, plus more for frying"], 4), RESOLVED, SUBSET)
         self.assertIn("calories", fried["nutrition"]["at_least"])

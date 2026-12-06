@@ -1881,20 +1881,24 @@
   },
   "4515eb4614": {
     "servings": 6,
-    "plant": { "qualifying_g": 614, "dish_g": 3338, "share": 0.184, "per_serving_g": 102, "plants": 4 },
+    "plant": { "qualifying_g": 614, "dish_g": 3205, "share": 0.192, "per_serving_g": 102, "plants": 4 },
     "nutrition": {
       "per_serving": {
-        "calories": 837.3,
-        "protein_g": 37.9,
-        "carbs_g": 81.1,
+        "calories": 830.6,
+        "protein_g": 37.7,
+        "carbs_g": 78.8,
         "fat_g": 39.9,
         "saturated_fat_g": 9.6,
-        "fiber_g": 4.6,
-        "sugar_g": 9.9,
-        "sodium_mg": 940.1
+        "fiber_g": 4.0,
+        "sugar_g": 9.6,
+        "sodium_mg": 939.6
       },
       "at_least": [],
-      "left_out": ["kabsa spice mix or baharat (no USDA data)", "chopped parsley, to serve"],
+      "left_out": [
+        "dried limes (loomi), pierced with a knife (no USDA data)",
+        "kabsa spice mix or baharat (no USDA data)",
+        "chopped parsley, to serve"
+      ],
       "notes": ["sugar: USDA has no value for bay leaf, cardamom (a few grams), so it isn't counted"]
     }
   },
@@ -3004,7 +3008,7 @@
       "notes": []
     }
   },
-  "69584b630c": { "servings": 4, "plant": { "qualifying_g": 680, "dish_g": 1525, "share": 0.446, "per_serving_g": 170, "plants": 2 } },
+  "69584b630c": { "servings": 4, "plant": { "qualifying_g": 680, "dish_g": 1192, "share": 0.571, "per_serving_g": 170, "plants": 2 } },
   "69a193ab12": {
     "servings": 4,
     "plant": { "qualifying_g": 433, "dish_g": 2544, "share": 0.17, "per_serving_g": 108, "plants": 3 },
@@ -4719,20 +4723,24 @@
   "aa0287e009": { "servings": 6, "plant": { "qualifying_g": 645, "dish_g": 1976, "share": 0.327, "per_serving_g": 108, "plants": 3 } },
   "aa7983060c": {
     "servings": 4,
-    "plant": { "qualifying_g": 170, "dish_g": 1474, "share": 0.115, "per_serving_g": 43, "plants": 1 },
+    "plant": { "qualifying_g": 170, "dish_g": 1142, "share": 0.149, "per_serving_g": 43, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 378.6,
-        "protein_g": 29.2,
-        "carbs_g": 18.8,
-        "fat_g": 23.8,
+        "calories": 353.4,
+        "protein_g": 28.7,
+        "carbs_g": 10.0,
+        "fat_g": 23.7,
         "saturated_fat_g": 17.5,
         "fiber_g": null,
         "sugar_g": null,
-        "sodium_mg": 1219.6
+        "sodium_mg": 1217.9
       },
       "at_least": [],
-      "left_out": ["thin slices of fresh galangal (no USDA data)", "cilantro leaves, to serve"],
+      "left_out": [
+        "thin slices of fresh galangal (no USDA data)",
+        "makrut (kaffir) lime leaves, torn (no USDA data)",
+        "cilantro leaves, to serve"
+      ],
       "notes": [
         "'Thai bird's eye chilies, smashed': a range; nutrition uses the middle",
         "'palm sugar or light brown sugar': worked out with brown sugar, which the recipe names",
