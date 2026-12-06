@@ -8975,6 +8975,26 @@
     }
    ]
   },
+  "Beans, cranberry (roman), mature seeds, canned": {
+   "ndb": "16021",
+   "per_100g": {
+    "208": 83.0,
+    "203": 5.54,
+    "205": 15.12,
+    "204": 0.28,
+    "606": 0.072,
+    "291": 6.3,
+    "269": null,
+    "307": 332.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 260.0
+    }
+   ]
+  },
   "Beans, kidney, all types, mature seeds, raw": {
    "ndb": "16027",
    "per_100g": {
@@ -9477,6 +9497,46 @@
      "amount": 1.0,
      "desc": "cup",
      "g": 192.0
+    }
+   ]
+  },
+  "Beans, kidney, red, mature seeds, canned, drained solids": {
+   "ndb": "16145",
+   "per_100g": {
+    "208": 124.0,
+    "203": 7.98,
+    "205": 21.49,
+    "204": 1.05,
+    "606": 0.181,
+    "291": 5.5,
+    "269": 3.8,
+    "307": 231.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "can drained solids",
+     "g": 266.0
+    }
+   ]
+  },
+  "Beans, pinto, canned, drained solids": {
+   "ndb": "16146",
+   "per_100g": {
+    "208": 114.0,
+    "203": 6.99,
+    "205": 20.22,
+    "204": 0.9,
+    "606": 0.158,
+    "291": 5.5,
+    "269": 0.54,
+    "307": 239.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "can drained solids",
+     "g": 277.0
     }
    ]
   },

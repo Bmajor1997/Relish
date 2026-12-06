@@ -999,7 +999,8 @@
     "'Mexican crema or heavy cream, to serve': worked out with heavy cream, which the recipe names",
     "'Mexican crema or heavy cream, to serve': worked out with the first option, heavy cream",
     "'white beans or hearts of palm, drained': worked out with the first option, white beans",
-    "vegetable broth: sodium varies by brand; USDA's typical value is used"
+    "vegetable broth: sodium varies by brand; USDA's typical value is used",
+    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
    ]
   },
   "unknown": [],
@@ -1270,7 +1271,8 @@
    ],
    "notes": [
     "'white beans or hearts of palm, drained': worked out with the first option, white beans",
-    "vegetable broth: sodium varies by brand; USDA's typical value is used"
+    "vegetable broth: sodium varies by brand; USDA's typical value is used",
+    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
    ]
   },
   "unknown": [],
@@ -5412,6 +5414,7 @@
     "gluten-free taco seasoning (such as McCormick Gluten Free) (no USDA data)"
    ],
    "notes": [
+    "black beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values",
     "cheddar: sodium varies by brand; USDA's typical value is used",
     "flour tortillas: sodium varies by brand; USDA's typical value is used",
     "salsa: sodium varies by brand; USDA's typical value is used"
@@ -6892,7 +6895,9 @@
    "servings": 4,
    "at_least": [],
    "left_out": [],
-   "notes": []
+   "notes": [
+    "lima beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+   ]
   },
   "unknown": [],
   "plant": {
@@ -12537,7 +12542,8 @@
    ],
    "notes": [
     "'collard greens or lacinato kale, stems removed': worked out with the first option, collards",
-    "'floury potatoes (Yukon Gold or russet), peeled and cut in chunks': worked out with the first option, potatoes"
+    "'floury potatoes (Yukon Gold or russet), peeled and cut in chunks': worked out with the first option, potatoes",
+    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
    ]
   },
   "unknown": [],
@@ -12730,7 +12736,8 @@
    ],
    "notes": [
     "'collard greens or lacinato kale, stems removed': worked out with the first option, collards",
-    "'floury potatoes (Yukon Gold or russet), peeled and cut in chunks': worked out with the first option, potatoes"
+    "'floury potatoes (Yukon Gold or russet), peeled and cut in chunks': worked out with the first option, potatoes",
+    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
    ]
   },
   "unknown": [],
@@ -13927,7 +13934,8 @@
    "left_out": [],
    "notes": [
     "green olives: sodium varies by brand; USDA's typical value is used",
-    "wheat bread: sodium varies by brand; USDA's typical value is used"
+    "wheat bread: sodium varies by brand; USDA's typical value is used",
+    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
    ]
   },
   "unknown": [],
@@ -17026,6 +17034,7 @@
    "at_least": [],
    "left_out": [],
    "notes": [
+    "black beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values",
     "corn tortillas: sodium varies by brand; USDA's typical value is used",
     "enchilada sauce: sodium varies by brand; USDA's typical value is used",
     "monterey jack: sodium varies by brand; USDA's typical value is used"
@@ -22197,6 +22206,7 @@
    "at_least": [],
    "left_out": [],
    "notes": [
+    "black beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values",
     "chicken broth: sodium varies by brand; USDA's typical value is used",
     "monterey jack: sodium varies by brand; USDA's typical value is used",
     "tortilla chips: sodium varies by brand; USDA's typical value is used"
@@ -24391,12 +24401,12 @@
    },
    {
     "line": "2 cans (15 oz) kidney beans, drained",
-    "food": "kidney beans",
+    "food": "red kidney beans",
     "group": "legume",
     "state": "canned",
     "sr": {
-     "ndb": "16029",
-     "description": "Beans, kidney, all types, mature seeds, canned"
+     "ndb": "16145",
+     "description": "Beans, kidney, red, mature seeds, canned, drained solids"
     },
     "grams": [
      510.3,
@@ -24434,24 +24444,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2817.9,
-    "protein_g": 217.6,
-    "carbs_g": 165.3,
-    "fat_g": 146.6,
-    "saturated_fat_g": 53.9,
-    "fiber_g": 49.4,
-    "sugar_g": 53.3,
-    "sodium_mg": 5182.3
+    "calories": 3022.0,
+    "protein_g": 231.7,
+    "carbs_g": 201.0,
+    "fat_g": 148.9,
+    "saturated_fat_g": 54.1,
+    "fiber_g": 55.6,
+    "sugar_g": 63.2,
+    "sodium_mg": 4850.6
    },
    "per_serving": {
-    "calories": 469.7,
-    "protein_g": 36.3,
-    "carbs_g": 27.6,
-    "fat_g": 24.4,
+    "calories": 503.7,
+    "protein_g": 38.6,
+    "carbs_g": 33.5,
+    "fat_g": 24.8,
     "saturated_fat_g": 9.0,
-    "fiber_g": 8.2,
-    "sugar_g": 8.9,
-    "sodium_mg": 863.7
+    "fiber_g": 9.3,
+    "sugar_g": 10.5,
+    "sodium_mg": 808.4
    },
    "servings": 6,
    "at_least": [
@@ -26213,18 +26223,15 @@
    },
    {
     "line": "3 cans (6.5 oz) chopped clams, with juice",
-    "food": "clams",
+    "food": "canned clams",
     "group": "protein",
     "state": "raw",
-    "sr": {
-     "ndb": "15157",
-     "description": "Mollusks, clam, mixed species, raw"
-    },
     "grams": [
      552.8,
      552.8
     ],
-    "how": "6.5 oz container"
+    "how": "6.5 oz container",
+    "problem": "no exact USDA food yet: canned clams (USDA has no figure for how much of a can is clam and how much is juice)"
    },
    {
     "line": "1 1/2 cups heavy cream",
@@ -26269,39 +26276,10 @@
     "nutrition": "not measured; left out"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 2657.3,
-    "protein_g": 120.7,
-    "carbs_g": 141.4,
-    "fat_g": 179.6,
-    "saturated_fat_g": 98.4,
-    "fiber_g": 13.4,
-    "sugar_g": 21.1,
-    "sodium_mg": 5231.6
-   },
-   "per_serving": {
-    "calories": 442.9,
-    "protein_g": 20.1,
-    "carbs_g": 23.6,
-    "fat_g": 29.9,
-    "saturated_fat_g": 16.4,
-    "fiber_g": 2.2,
-    "sugar_g": 3.5,
-    "sodium_mg": 871.9
-   },
-   "servings": 6,
-   "at_least": [
-    "sodium_mg"
-   ],
-   "left_out": [],
-   "notes": [
-    "bacon: sodium varies by brand; USDA's typical value is used",
-    "clam juice: sodium varies by brand; USDA's typical value is used",
-    "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "chopped clams, with juice"
+  ],
   "plant": {
    "qualifying_g": 190,
    "dish_g": 1695,
@@ -31405,7 +31383,9 @@
    "servings": 4,
    "at_least": [],
    "left_out": [],
-   "notes": []
+   "notes": [
+    "lentils (canned): drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+   ]
   },
   "unknown": [],
   "plant": {
@@ -39970,7 +39950,9 @@
    "servings": 4,
    "at_least": [],
    "left_out": [],
-   "notes": []
+   "notes": [
+    "black beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+   ]
   },
   "unknown": [],
   "plant": {
@@ -40431,7 +40413,9 @@
    "servings": 4,
    "at_least": [],
    "left_out": [],
-   "notes": []
+   "notes": [
+    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+   ]
   },
   "unknown": [],
   "plant": {
@@ -41144,12 +41128,12 @@
    },
    {
     "line": "2 cans kidney beans (15 oz each), drained and rinsed",
-    "food": "kidney beans",
+    "food": "red kidney beans",
     "group": "legume",
     "state": "canned",
     "sr": {
-     "ndb": "16029",
-     "description": "Beans, kidney, all types, mature seeds, canned"
+     "ndb": "16145",
+     "description": "Beans, kidney, red, mature seeds, canned, drained solids"
     },
     "grams": [
      510.3,
@@ -41242,24 +41226,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1161.4,
-    "protein_g": 38.8,
-    "carbs_g": 105.7,
-    "fat_g": 69.3,
-    "saturated_fat_g": 8.2,
-    "fiber_g": 31.0,
-    "sugar_g": 21.7,
-    "sodium_mg": 2688.2
+    "calories": 1365.5,
+    "protein_g": 52.9,
+    "carbs_g": 141.4,
+    "fat_g": 71.6,
+    "saturated_fat_g": 8.4,
+    "fiber_g": 37.1,
+    "sugar_g": 31.7,
+    "sodium_mg": 2356.6
    },
    "per_serving": {
-    "calories": 290.3,
-    "protein_g": 9.7,
-    "carbs_g": 26.4,
-    "fat_g": 17.3,
-    "saturated_fat_g": 2.0,
-    "fiber_g": 7.7,
-    "sugar_g": 5.4,
-    "sodium_mg": 672.1
+    "calories": 341.4,
+    "protein_g": 13.2,
+    "carbs_g": 35.3,
+    "fat_g": 17.9,
+    "saturated_fat_g": 2.1,
+    "fiber_g": 9.3,
+    "sugar_g": 7.9,
+    "sodium_mg": 589.1
    },
    "servings": 4,
    "at_least": [],
@@ -44014,7 +43998,9 @@
    "servings": 6,
    "at_least": [],
    "left_out": [],
-   "notes": []
+   "notes": [
+    "lentils (canned): drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+   ]
   },
   "unknown": [],
   "plant": {
@@ -47962,12 +47948,12 @@
   "ingredients": [
    {
     "line": "2 cans (15 oz) kidney beans, drained",
-    "food": "kidney beans",
+    "food": "red kidney beans",
     "group": "legume",
     "state": "canned",
     "sr": {
-     "ndb": "16029",
-     "description": "Beans, kidney, all types, mature seeds, canned"
+     "ndb": "16145",
+     "description": "Beans, kidney, red, mature seeds, canned, drained solids"
     },
     "grams": [
      510.3,
@@ -48107,24 +48093,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 795.0,
-    "protein_g": 31.5,
-    "carbs_g": 100.5,
-    "fat_g": 31.9,
-    "saturated_fat_g": 5.2,
-    "fiber_g": 27.9,
-    "sugar_g": 20.9,
-    "sodium_mg": 1536.9
+    "calories": 999.1,
+    "protein_g": 45.6,
+    "carbs_g": 136.2,
+    "fat_g": 34.2,
+    "saturated_fat_g": 5.4,
+    "fiber_g": 34.0,
+    "sugar_g": 30.9,
+    "sodium_mg": 1205.2
    },
    "per_serving": {
-    "calories": 198.7,
-    "protein_g": 7.9,
-    "carbs_g": 25.1,
-    "fat_g": 8.0,
-    "saturated_fat_g": 1.3,
-    "fiber_g": 7.0,
-    "sugar_g": 5.2,
-    "sodium_mg": 384.2
+    "calories": 249.8,
+    "protein_g": 11.4,
+    "carbs_g": 34.0,
+    "fat_g": 8.6,
+    "saturated_fat_g": 1.4,
+    "fiber_g": 8.5,
+    "sugar_g": 7.7,
+    "sodium_mg": 301.3
    },
    "servings": 4,
    "at_least": [
@@ -55913,7 +55899,9 @@
    "servings": 4,
    "at_least": [],
    "left_out": [],
-   "notes": []
+   "notes": [
+    "lentils (canned): drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+   ]
   },
   "unknown": [],
   "plant": {
@@ -60018,7 +60006,8 @@
    "at_least": [],
    "left_out": [],
    "notes": [
-    "feta: sodium varies by brand; USDA's typical value is used"
+    "feta: sodium varies by brand; USDA's typical value is used",
+    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
    ]
   },
   "unknown": [],
@@ -66992,6 +66981,7 @@
    "at_least": [],
    "left_out": [],
    "notes": [
+    "lentils (canned): drained, counted per gram of beans with USDA's canned (beans and liquid) values",
     "soy sauce: sodium varies by brand; USDA's typical value is used"
    ]
   },
@@ -77546,7 +77536,8 @@
     "Dijon mustard (no USDA data)"
    ],
    "notes": [
-    "goat cheese: sodium varies by brand; USDA's typical value is used"
+    "goat cheese: sodium varies by brand; USDA's typical value is used",
+    "lentils (canned): drained, counted per gram of beans with USDA's canned (beans and liquid) values"
    ]
   },
   "unknown": [],
@@ -77916,7 +77907,8 @@
     "lemon wedges, to serve"
    ],
    "notes": [
-    "'green or brown lentils (15 oz each), drained and rinsed': worked out with the first option, lentils (canned)"
+    "'green or brown lentils (15 oz each), drained and rinsed': worked out with the first option, lentils (canned)",
+    "lentils (canned): drained, counted per gram of beans with USDA's canned (beans and liquid) values"
    ]
   },
   "unknown": [],
@@ -78469,7 +78461,8 @@
    ],
    "left_out": [],
    "notes": [
-    "vegetable broth: sodium varies by brand; USDA's typical value is used"
+    "vegetable broth: sodium varies by brand; USDA's typical value is used",
+    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
    ]
   },
   "unknown": [],
@@ -78503,12 +78496,12 @@
    },
    {
     "line": "1 can kidney beans (15 oz), drained and rinsed",
-    "food": "kidney beans",
+    "food": "red kidney beans",
     "group": "legume",
     "state": "canned",
     "sr": {
-     "ndb": "16029",
-     "description": "Beans, kidney, all types, mature seeds, canned"
+     "ndb": "16145",
+     "description": "Beans, kidney, red, mature seeds, canned, drained solids"
     },
     "grams": [
      255.1,
@@ -78706,29 +78699,31 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1692.2,
-    "protein_g": 139.7,
-    "carbs_g": 178.9,
-    "fat_g": 55.3,
-    "saturated_fat_g": 12.3,
-    "fiber_g": 46.3,
+    "calories": 1794.3,
+    "protein_g": 146.7,
+    "carbs_g": 196.7,
+    "fat_g": 56.5,
+    "saturated_fat_g": 12.4,
+    "fiber_g": 49.4,
     "sugar_g": null,
-    "sodium_mg": 9198.0
+    "sodium_mg": 9032.2
    },
    "per_serving": {
-    "calories": 423.1,
-    "protein_g": 34.9,
-    "carbs_g": 44.7,
-    "fat_g": 13.8,
+    "calories": 448.6,
+    "protein_g": 36.7,
+    "carbs_g": 49.2,
+    "fat_g": 14.1,
     "saturated_fat_g": 3.1,
-    "fiber_g": 11.6,
+    "fiber_g": 12.4,
     "sugar_g": null,
-    "sodium_mg": 2299.5
+    "sodium_mg": 2258.0
    },
    "servings": 4,
    "at_least": [],
    "left_out": [],
-   "notes": []
+   "notes": [
+    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+   ]
   },
   "unknown": [],
   "plant": {
@@ -78919,7 +78914,9 @@
    "servings": 4,
    "at_least": [],
    "left_out": [],
-   "notes": []
+   "notes": [
+    "lentils (canned): drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+   ]
   },
   "unknown": [],
   "plant": {
@@ -82639,7 +82636,8 @@
    "at_least": [],
    "left_out": [],
    "notes": [
-    "vegetable broth: sodium varies by brand; USDA's typical value is used"
+    "vegetable broth: sodium varies by brand; USDA's typical value is used",
+    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
    ]
   },
   "unknown": [],
@@ -82817,7 +82815,8 @@
    "at_least": [],
    "left_out": [],
    "notes": [
-    "vegetable broth: sodium varies by brand; USDA's typical value is used"
+    "vegetable broth: sodium varies by brand; USDA's typical value is used",
+    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
    ]
   },
   "unknown": [],
@@ -85016,7 +85015,9 @@
    "servings": 4,
    "at_least": [],
    "left_out": [],
-   "notes": []
+   "notes": [
+    "black beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+   ]
   },
   "unknown": [],
   "plant": {
@@ -89289,7 +89290,9 @@
    "servings": 4,
    "at_least": [],
    "left_out": [],
-   "notes": []
+   "notes": [
+    "black beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+   ]
   },
   "unknown": [],
   "plant": {
@@ -92937,7 +92940,8 @@
    "at_least": [],
    "left_out": [],
    "notes": [
-    "green olives: sodium varies by brand; USDA's typical value is used"
+    "green olives: sodium varies by brand; USDA's typical value is used",
+    "lima beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
    ]
   },
   "unknown": [],
@@ -94485,6 +94489,7 @@
     "plain yogurt, optional"
    ],
    "notes": [
+    "black beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values",
     "salsa: sodium varies by brand; USDA's typical value is used"
    ]
   },
@@ -95755,7 +95760,8 @@
    "left_out": [],
    "notes": [
     "vegetable broth: sodium varies by brand; USDA's typical value is used",
-    "wheat bread: sodium varies by brand; USDA's typical value is used"
+    "wheat bread: sodium varies by brand; USDA's typical value is used",
+    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
    ]
   },
   "unknown": [],
@@ -97860,7 +97866,8 @@
    "at_least": [],
    "left_out": [],
    "notes": [
-    "pesto: sodium varies by brand; USDA's typical value is used"
+    "pesto: sodium varies by brand; USDA's typical value is used",
+    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
    ]
   },
   "unknown": [],
