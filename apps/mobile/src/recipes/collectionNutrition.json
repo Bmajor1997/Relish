@@ -653,17 +653,17 @@
   },
   "16bea7930c": {
     "servings": 6,
-    "plant": { "qualifying_g": 151, "dish_g": 1332, "share": 0.114, "per_serving_g": 25, "plants": 2 },
+    "plant": { "qualifying_g": 151, "dish_g": 1576, "share": 0.096, "per_serving_g": 25, "plants": 2 },
     "nutrition": {
       "per_serving": {
-        "calories": 452.2,
-        "protein_g": 32.8,
-        "carbs_g": 19.5,
-        "fat_g": 26.9,
-        "saturated_fat_g": 9.4,
+        "calories": 477.1,
+        "protein_g": 34.0,
+        "carbs_g": 21.4,
+        "fat_g": 28.2,
+        "saturated_fat_g": 10.2,
         "fiber_g": 2.6,
-        "sugar_g": 8.7,
-        "sodium_mg": 176.5
+        "sugar_g": 10.8,
+        "sodium_mg": 194.0
       },
       "at_least": [],
       "left_out": [],
@@ -809,17 +809,17 @@
   },
   "1e431af00e": {
     "servings": 6,
-    "plant": { "qualifying_g": 330, "dish_g": 2429, "share": 0.136, "per_serving_g": 55, "plants": 1 },
+    "plant": { "qualifying_g": 330, "dish_g": 2474, "share": 0.133, "per_serving_g": 55, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 576.1,
-        "protein_g": 26.0,
-        "carbs_g": 58.0,
-        "fat_g": 25.9,
-        "saturated_fat_g": 10.7,
+        "calories": 580.8,
+        "protein_g": 26.2,
+        "carbs_g": 58.4,
+        "fat_g": 26.2,
+        "saturated_fat_g": 10.9,
         "fiber_g": 2.5,
         "sugar_g": null,
-        "sodium_mg": 99.1
+        "sodium_mg": 102.3
       },
       "at_least": ["sodium_mg"],
       "left_out": ["garam masala (no USDA data)"],

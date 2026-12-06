@@ -94,6 +94,8 @@ class Grams(unittest.TestCase):
         self.assertIsNone(sauced["nutrition"])
         self.assertEqual(match_food(RESOLVED, "uncooked wild-rice blend")[0].key, "wild rice blend")
         self.assertEqual(match_food(RESOLVED, "long-grain parboiled rice, rinsed")[0].key, "parboiled rice")
+        soaked = measure_recipe(recipe(["2|slices|white bread, soaked in 1 cup milk"], 4), RESOLVED, SUBSET)
+        self.assertIn("milk", [r["food"] for r in soaked["ingredients"]])
         self.assertLess(grams("1|jar (12 oz)|roasted red peppers, drained")[1][0], 12 * 28.3495 * 0.7)
         mustard = measure_recipe(recipe(["1|lb|pork shoulder", "2|tbsp|Dijon mustard"], 4), RESOLVED, SUBSET)
         self.assertIn("calories", mustard["nutrition"]["at_least"])

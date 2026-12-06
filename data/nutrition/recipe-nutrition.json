@@ -8591,8 +8591,9 @@
     "how": "1 medium = 0.2 g (Relish estimate)"
    },
    {
-    "line": "1 pinch saffron soaked in 3 tbsp warm milk",
+    "line": "1 pinch saffron",
     "food": "saffron",
+    "part_of": "1 pinch saffron soaked in 3 tbsp warm milk",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -8604,6 +8605,22 @@
      0.0
     ],
     "how": "1 tsp = 0.7 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "3 tbsp warm milk",
+    "food": "milk",
+    "part_of": "1 pinch saffron soaked in 3 tbsp warm milk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01077",
+     "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+    },
+    "grams": [
+     45.8,
+     45.8
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
    },
    {
     "line": "1/2 cup chopped mint and cilantro",
@@ -8635,24 +8652,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 3456.9,
-    "protein_g": 155.9,
-    "carbs_g": 348.2,
-    "fat_g": 155.5,
-    "saturated_fat_g": 64.5,
+    "calories": 3484.8,
+    "protein_g": 157.4,
+    "carbs_g": 350.4,
+    "fat_g": 156.9,
+    "saturated_fat_g": 65.3,
     "fiber_g": 14.8,
     "sugar_g": null,
-    "sodium_mg": 594.3
+    "sodium_mg": 614.0
    },
    "per_serving": {
-    "calories": 576.1,
-    "protein_g": 26.0,
-    "carbs_g": 58.0,
-    "fat_g": 25.9,
-    "saturated_fat_g": 10.7,
+    "calories": 580.8,
+    "protein_g": 26.2,
+    "carbs_g": 58.4,
+    "fat_g": 26.2,
+    "saturated_fat_g": 10.9,
     "fiber_g": 2.5,
     "sugar_g": null,
-    "sodium_mg": 99.1
+    "sodium_mg": 102.3
    },
    "servings": 6,
    "at_least": [
@@ -8668,8 +8685,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 330,
-   "dish_g": 2429,
-   "share": 0.136,
+   "dish_g": 2474,
+   "share": 0.133,
    "per_serving_g": 55,
    "plants": 1
   },
@@ -28407,8 +28424,9 @@
     "nutrition": "water: none, and left out of the dish weight"
    },
    {
-    "line": "1 1/2 cups fine yellow cornmeal, soaked in 1 1/2 cups cold water",
+    "line": "1 1/2 cups fine yellow cornmeal",
     "food": "cornmeal",
+    "part_of": "1 1/2 cups fine yellow cornmeal, soaked in 1 1/2 cups cold water",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -28420,6 +28438,14 @@
      235.5
     ],
     "how": "1 cup = 157 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 1/2 cups cold water",
+    "food": "water",
+    "part_of": "1 1/2 cups fine yellow cornmeal, soaked in 1 1/2 cups cold water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
    },
    {
     "line": "3 tbsp butter, for the cou-cou",
@@ -28710,8 +28736,9 @@
     "nutrition": "water: none, and left out of the dish weight"
    },
    {
-    "line": "1 1/2 cups fine yellow cornmeal, soaked in 1 1/2 cups cold water",
+    "line": "1 1/2 cups fine yellow cornmeal",
     "food": "cornmeal",
+    "part_of": "1 1/2 cups fine yellow cornmeal, soaked in 1 1/2 cups cold water",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -28723,6 +28750,14 @@
      235.5
     ],
     "how": "1 cup = 157 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 1/2 cups cold water",
+    "food": "water",
+    "part_of": "1 1/2 cups fine yellow cornmeal, soaked in 1 1/2 cups cold water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
    },
    {
     "line": "3 tbsp butter, for the cou-cou",
@@ -29010,8 +29045,9 @@
     "nutrition": "water: none, and left out of the dish weight"
    },
    {
-    "line": "1 1/2 cups fine yellow cornmeal, soaked in 1 1/2 cups cold water",
+    "line": "1 1/2 cups fine yellow cornmeal",
     "food": "cornmeal",
+    "part_of": "1 1/2 cups fine yellow cornmeal, soaked in 1 1/2 cups cold water",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -29023,6 +29059,14 @@
      235.5
     ],
     "how": "1 cup = 157 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 1/2 cups cold water",
+    "food": "water",
+    "part_of": "1 1/2 cups fine yellow cornmeal, soaked in 1 1/2 cups cold water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
    },
    {
     "line": "3 tbsp olive oil, for the cou-cou",
@@ -72698,8 +72742,9 @@
     "how": "1 cup = 245 g (USDA: 1 cup (8 fl oz))"
    },
    {
-    "line": "1 pinch saffron, ground and steeped in 3 tbsp hot water",
+    "line": "1 pinch saffron, ground and",
     "food": "saffron",
+    "part_of": "1 pinch saffron, ground and steeped in 3 tbsp hot water",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -72711,6 +72756,14 @@
      0.0
     ],
     "how": "1 tsp = 0.7 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "3 tbsp hot water",
+    "food": "water",
+    "part_of": "1 pinch saffron, ground and steeped in 3 tbsp hot water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
    },
    {
     "line": "4 tbsp butter, melted",
@@ -86026,8 +86079,9 @@
     "how": "1 tsp = 3 g (USDA: 1 tsp)"
    },
    {
-    "line": "2 slices white bread, soaked in 1 cup milk",
+    "line": "2 slices white bread",
     "food": "bread",
+    "part_of": "2 slices white bread, soaked in 1 cup milk",
     "group": "grain",
     "state": "as sold",
     "sr": {
@@ -86039,6 +86093,22 @@
      58.0
     ],
     "how": "1 slice = 29 g (USDA: 1 slice)"
+   },
+   {
+    "line": "1 cup milk",
+    "food": "milk",
+    "part_of": "2 slices white bread, soaked in 1 cup milk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01077",
+     "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+    },
+    "grams": [
+     244.0,
+     244.0
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
    },
    {
     "line": "2 tbsp apricot jam or chutney",
@@ -86137,24 +86207,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2713.5,
-    "protein_g": 196.6,
-    "carbs_g": 116.8,
-    "fat_g": 161.4,
-    "saturated_fat_g": 56.6,
+    "calories": 2862.3,
+    "protein_g": 204.3,
+    "carbs_g": 128.5,
+    "fat_g": 169.3,
+    "saturated_fat_g": 61.2,
     "fiber_g": 15.8,
-    "sugar_g": 52.4,
-    "sodium_mg": 1059.0
+    "sugar_g": 64.7,
+    "sodium_mg": 1163.9
    },
    "per_serving": {
-    "calories": 452.2,
-    "protein_g": 32.8,
-    "carbs_g": 19.5,
-    "fat_g": 26.9,
-    "saturated_fat_g": 9.4,
+    "calories": 477.1,
+    "protein_g": 34.0,
+    "carbs_g": 21.4,
+    "fat_g": 28.2,
+    "saturated_fat_g": 10.2,
     "fiber_g": 2.6,
-    "sugar_g": 8.7,
-    "sodium_mg": 176.5
+    "sugar_g": 10.8,
+    "sodium_mg": 194.0
    },
    "servings": 6,
    "at_least": [],
@@ -86168,8 +86238,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 151,
-   "dish_g": 1332,
-   "share": 0.114,
+   "dish_g": 1576,
+   "share": 0.096,
    "per_serving_g": 25,
    "plants": 2
   },
@@ -90889,8 +90959,9 @@
     "nutrition": "frying oil: left out; the amount soaked up isn't known"
    },
    {
-    "line": "1 cup kombu broth (a 4-inch piece of kombu soaked in 1 cup water for 30 minutes)",
+    "line": "1 cup kombu broth (a 4-inch piece of kombu",
     "food": "seaweed",
+    "part_of": "1 cup kombu broth (a 4-inch piece of kombu soaked in 1 cup water for 30 minutes)",
     "group": "seasoning",
     "state": "raw",
     "grams": [
@@ -90899,6 +90970,14 @@
     ],
     "how": "1 cup = 32 g (Relish estimate x 16)",
     "nutrition": "not in USDA data: listed as not counted"
+   },
+   {
+    "line": "1 cup water for 30 minutes)",
+    "food": "water",
+    "part_of": "1 cup kombu broth (a 4-inch piece of kombu soaked in 1 cup water for 30 minutes)",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
    },
    {
     "line": "1/4 cup soy sauce",
@@ -91127,8 +91206,9 @@
     "nutrition": "frying oil: left out; the amount soaked up isn't known"
    },
    {
-    "line": "1 cup kombu broth (a 4-inch piece of kombu soaked in 1 cup water for 30 minutes)",
+    "line": "1 cup kombu broth (a 4-inch piece of kombu",
     "food": "seaweed",
+    "part_of": "1 cup kombu broth (a 4-inch piece of kombu soaked in 1 cup water for 30 minutes)",
     "group": "seasoning",
     "state": "raw",
     "grams": [
@@ -91137,6 +91217,14 @@
     ],
     "how": "1 cup = 32 g (Relish estimate x 16)",
     "nutrition": "not in USDA data: listed as not counted"
+   },
+   {
+    "line": "1 cup water for 30 minutes)",
+    "food": "water",
+    "part_of": "1 cup kombu broth (a 4-inch piece of kombu soaked in 1 cup water for 30 minutes)",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
    },
    {
     "line": "1/4 cup soy sauce",

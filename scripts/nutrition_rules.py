@@ -289,7 +289,7 @@ def fingerprint(servings, ingredients):
 
 
 SECOND = re.compile(
-    r"(?:,\s*)?\b(?:and|with|plus|mixed with|blended with)\s+(?P<amount>\d+(?:\s+\d+/\d+|/\d+|\.\d+)?)\s*"
+    r"(?:,\s*)?\b(?:and|with|plus|mixed with|blended with|(?:soaked|steeped|dissolved) in)\s+(?P<amount>\d+(?:\s+\d+/\d+|/\d+|\.\d+)?)\s*"
     r"(?:(?P<unit>cups?|oz|lb|tbsp|tsp|g|inch|stalks?|cloves?|sprigs?|cans? \(\d+(?:\.\d+)? oz\)|cans?)\b)?\s*"
     r"(?P<item>[^,;]*?)(?=\s+(?:and|with|plus)\s+\d|\s*[,;]|$)",
     re.I,
