@@ -3820,7 +3820,7 @@
         { "amount": "3", "unit": "tbsp", "item": "wheat flour" },
         { "amount": "2", "unit": "cups", "item": "milk" },
         { "amount": "1", "unit": "", "item": "egg" },
-        { "amount": "1/4", "unit": "cup", "item": "grated vegetarian cheese" }
+        { "amount": "1/4", "unit": "cup", "item": "grated aged white cheddar" }
       ],
       "steps": [
         "Heat the oven to 375°F. Cook the pasta according to package directions until just tender; drain.",

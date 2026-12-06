@@ -19116,7 +19116,7 @@
   },
   "green-pea-spinach-risotto": {
     "title": "Green Pea Spinach Risotto",
-    "description": "Soft arborio rice, green peas and spinach finished with butter and vegetarian hard cheese.",
+    "description": "Soft arborio rice, green peas and spinach finished with butter and aged white cheddar.",
     "servings": 4,
     "prep_minutes": 10,
     "cook_minutes": 30,
@@ -19128,7 +19128,7 @@
       { "amount": "1 1/2", "unit": "cups", "item": "frozen peas" },
       { "amount": "3", "unit": "cups", "item": "baby spinach, chopped" },
       { "amount": "1", "unit": "tbsp", "item": "butter" },
-      { "amount": "1/3", "unit": "cup", "item": "grated vegetarian hard cheese" },
+      { "amount": "1/3", "unit": "cup", "item": "grated aged white cheddar" },
       { "amount": "1/4", "unit": "tsp", "item": "salt" },
       { "amount": "1/4", "unit": "tsp", "item": "black pepper" }
     ],
@@ -20055,7 +20055,7 @@
       { "amount": "2", "unit": "cups", "item": "milk" },
       { "amount": "2", "unit": "cups", "item": "water" },
       { "amount": "1", "unit": "tbsp", "item": "butter" },
-      { "amount": "1/3", "unit": "cup", "item": "grated vegetarian hard cheese" },
+      { "amount": "1/3", "unit": "cup", "item": "grated aged white cheddar" },
       { "amount": "1", "unit": "lb", "item": "cremini mushrooms, sliced" },
       { "amount": "1", "unit": "", "item": "onion, diced" },
       { "amount": "2", "unit": "", "item": "garlic cloves, minced" },

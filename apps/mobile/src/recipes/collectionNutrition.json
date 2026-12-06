@@ -2682,7 +2682,6 @@
       ]
     }
   },
-  "4ac8602b0d": { "servings": 4, "plant": { "qualifying_g": 960, "dish_g": 2153, "share": 0.446, "per_serving_g": 240, "plants": 3 } },
   "4cb4dc440b": {
     "servings": 4,
     "plant": { "qualifying_g": 364, "dish_g": 1162, "share": 0.313, "per_serving_g": 91, "plants": 2 },
@@ -3330,7 +3329,6 @@
     }
   },
   "5ef6a9a30f": { "servings": 4, "plant": { "qualifying_g": 1584, "dish_g": 2143, "share": 0.739, "per_serving_g": 396, "plants": 4 } },
-  "5fedc8560a": { "servings": 4, "plant": { "qualifying_g": 361, "dish_g": 973, "share": 0.371, "per_serving_g": 90, "plants": 3 } },
   "5ff3b8480c": {
     "servings": 8,
     "plant": { "qualifying_g": 1199, "dish_g": 3545, "share": 0.338, "per_serving_g": 150, "plants": 2 },
@@ -5903,6 +5901,25 @@
       ]
     }
   },
+  "9fb8af300d": {
+    "servings": 4,
+    "plant": { "qualifying_g": 960, "dish_g": 2154, "share": 0.446, "per_serving_g": 240, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 368.1,
+        "protein_g": 12.9,
+        "carbs_g": 49.0,
+        "fat_g": 14.5,
+        "saturated_fat_g": 6.5,
+        "fiber_g": 4.7,
+        "sugar_g": 12.5,
+        "sodium_mg": 698.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": ["cheddar: sodium varies by brand; USDA's typical value is used"]
+    }
+  },
   "a0dc26a00b": {
     "servings": 4,
     "plant": { "qualifying_g": 1017, "dish_g": 1955, "share": 0.52, "per_serving_g": 254, "plants": 3 },
@@ -6718,6 +6735,28 @@
         "ketchup: sodium varies by brand; USDA's typical value is used",
         "mayonnaise: sodium varies by brand; USDA's typical value is used",
         "oil soaked up in frying isn't counted"
+      ]
+    }
+  },
+  "b511fee80c": {
+    "servings": 6,
+    "plant": { "qualifying_g": 1147, "dish_g": 2575, "share": 0.445, "per_serving_g": 191, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 513.2,
+        "protein_g": 22.3,
+        "carbs_g": 75.2,
+        "fat_g": 14.4,
+        "saturated_fat_g": 6.8,
+        "fiber_g": 11.2,
+        "sugar_g": 11.7,
+        "sodium_mg": 786.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "cheddar: sodium varies by brand; USDA's typical value is used",
+        "lentils (canned): drained, counted per gram with USDA's canned (solids and liquid) values"
       ]
     }
   },
@@ -7841,6 +7880,28 @@
       "notes": []
     }
   },
+  "e19dcfa50a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 361, "dish_g": 974, "share": 0.37, "per_serving_g": 90, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 331.1,
+        "protein_g": 9.4,
+        "carbs_g": 50.4,
+        "fat_g": 10.1,
+        "saturated_fat_g": 4.3,
+        "fiber_g": 3.8,
+        "sugar_g": null,
+        "sodium_mg": 957.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "cheddar: sodium varies by brand; USDA's typical value is used",
+        "vegetable broth: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "e22addbe0b": {
     "servings": 4,
     "plant": { "qualifying_g": 70, "dish_g": 1020, "share": 0.069, "per_serving_g": 18, "plants": 1 },
@@ -7972,7 +8033,6 @@
       "notes": ["chicken broth: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "e3fa648a0c": { "servings": 6, "plant": { "qualifying_g": 1147, "dish_g": 2574, "share": 0.446, "per_serving_g": 191, "plants": 3 } },
   "e4294d6708": {
     "servings": 8,
     "plant": { "qualifying_g": 0, "dish_g": 3207, "share": 0.0, "per_serving_g": 0, "plants": 0 },

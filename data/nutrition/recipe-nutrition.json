@@ -31014,7 +31014,7 @@
  },
  "creamy-polenta-with-mushroom-ragout|regular": {
   "title": "Creamy Polenta with Mushroom Ragout",
-  "fingerprint": "4ac8602b0d",
+  "fingerprint": "9fb8af300d",
   "ingredients": [
    {
     "line": "1 cup coarse polenta cornmeal",
@@ -31069,16 +31069,19 @@
     "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
    },
    {
-    "line": "1/3 cup grated vegetarian hard cheese",
-    "food": "unnamed cheese",
+    "line": "1/3 cup grated aged white cheddar",
+    "food": "cheddar",
     "group": "dairy",
     "state": "raw",
+    "sr": {
+     "ndb": "01009",
+     "description": "Cheese, cheddar"
+    },
     "grams": [
-     36.7,
-     36.7
+     37.7,
+     37.7
     ],
-    "how": "1 cup = 110 g (Relish estimate)",
-    "problem": "no exact USDA food yet: white and vegetarian cheeses"
+    "how": "1 cup = 113 g (USDA: 1 cup, shredded)"
    },
    {
     "line": "1 lb cremini mushrooms, sliced",
@@ -31201,13 +31204,38 @@
     "how": "1 tsp = 2.3 g (USDA: 1 tsp, ground)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "grated vegetarian hard cheese"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1472.3,
+    "protein_g": 51.5,
+    "carbs_g": 195.9,
+    "fat_g": 57.9,
+    "saturated_fat_g": 26.0,
+    "fiber_g": 18.9,
+    "sugar_g": 50.0,
+    "sodium_mg": 2792.2
+   },
+   "per_serving": {
+    "calories": 368.1,
+    "protein_g": 12.9,
+    "carbs_g": 49.0,
+    "fat_g": 14.5,
+    "saturated_fat_g": 6.5,
+    "fiber_g": 4.7,
+    "sugar_g": 12.5,
+    "sodium_mg": 698.1
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "cheddar: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 960,
-   "dish_g": 2153,
+   "dish_g": 2154,
    "share": 0.446,
    "per_serving_g": 240,
    "plants": 3
@@ -45045,7 +45073,7 @@
  },
  "greek-pastitsio|vegetarian": {
   "title": "Vegetarian Pastitsio",
-  "fingerprint": "e3fa648a0c",
+  "fingerprint": "b511fee80c",
   "ingredients": [
    {
     "line": "12 oz dry tubular wheat pasta",
@@ -45213,26 +45241,55 @@
     "how": "1 medium = 44 g (USDA: 1 medium)"
    },
    {
-    "line": "1/4 cup grated vegetarian cheese",
-    "food": "unnamed cheese",
+    "line": "1/4 cup grated aged white cheddar",
+    "food": "cheddar",
     "group": "dairy",
     "state": "raw",
+    "sr": {
+     "ndb": "01009",
+     "description": "Cheese, cheddar"
+    },
     "grams": [
-     27.5,
-     27.5
+     28.2,
+     28.2
     ],
-    "how": "1 cup = 110 g (Relish estimate)",
-    "problem": "no exact USDA food yet: white and vegetarian cheeses"
+    "how": "1 cup = 113 g (USDA: 1 cup, shredded)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "grated vegetarian cheese"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 3079.2,
+    "protein_g": 133.6,
+    "carbs_g": 451.2,
+    "fat_g": 86.5,
+    "saturated_fat_g": 41.1,
+    "fiber_g": 66.9,
+    "sugar_g": 70.1,
+    "sodium_mg": 4716.4
+   },
+   "per_serving": {
+    "calories": 513.2,
+    "protein_g": 22.3,
+    "carbs_g": 75.2,
+    "fat_g": 14.4,
+    "saturated_fat_g": 6.8,
+    "fiber_g": 11.2,
+    "sugar_g": 11.7,
+    "sodium_mg": 786.1
+   },
+   "servings": 6,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "cheddar: sodium varies by brand; USDA's typical value is used",
+    "lentils (canned): drained, counted per gram with USDA's canned (solids and liquid) values"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 1147,
-   "dish_g": 2574,
-   "share": 0.446,
+   "dish_g": 2575,
+   "share": 0.445,
    "per_serving_g": 191,
    "plants": 3
   },
@@ -45612,7 +45669,7 @@
  },
  "green-pea-spinach-risotto|regular": {
   "title": "Green Pea Spinach Risotto",
-  "fingerprint": "5fedc8560a",
+  "fingerprint": "e19dcfa50a",
   "ingredients": [
    {
     "line": "1 cup arborio rice",
@@ -45720,16 +45777,19 @@
     "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
    },
    {
-    "line": "1/3 cup grated vegetarian hard cheese",
-    "food": "unnamed cheese",
+    "line": "1/3 cup grated aged white cheddar",
+    "food": "cheddar",
     "group": "dairy",
     "state": "raw",
+    "sr": {
+     "ndb": "01009",
+     "description": "Cheese, cheddar"
+    },
     "grams": [
-     36.7,
-     36.7
+     37.7,
+     37.7
     ],
-    "how": "1 cup = 110 g (Relish estimate)",
-    "problem": "no exact USDA food yet: white and vegetarian cheeses"
+    "how": "1 cup = 113 g (USDA: 1 cup, shredded)"
    },
    {
     "line": "1/4 tsp salt",
@@ -45762,14 +45822,40 @@
     "how": "1 tsp = 2.3 g (USDA: 1 tsp, ground)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "grated vegetarian hard cheese"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1324.4,
+    "protein_g": 37.6,
+    "carbs_g": 201.7,
+    "fat_g": 40.6,
+    "saturated_fat_g": 17.0,
+    "fiber_g": 15.1,
+    "sugar_g": null,
+    "sodium_mg": 3828.6
+   },
+   "per_serving": {
+    "calories": 331.1,
+    "protein_g": 9.4,
+    "carbs_g": 50.4,
+    "fat_g": 10.1,
+    "saturated_fat_g": 4.3,
+    "fiber_g": 3.8,
+    "sugar_g": null,
+    "sodium_mg": 957.1
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "cheddar: sodium varies by brand; USDA's typical value is used",
+    "vegetable broth: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 361,
-   "dish_g": 973,
-   "share": 0.371,
+   "dish_g": 974,
+   "share": 0.37,
    "per_serving_g": 90,
    "plants": 3
   },

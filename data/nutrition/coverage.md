@@ -5,7 +5,7 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 394; recipes including vegetarian and vegan versions: 486
-- With nutrition: 442 (91%)
+- With nutrition: 445 (92%)
 - With Plant-packed quantities: 486 (100%)
 - Meeting the quantity thresholds: 137
 
@@ -13,7 +13,6 @@ Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the
 
 Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count is how many recipes use it.
 
-- 2 × no exact USDA food yet: white and vegetarian cheeses: 1/3 cup grated vegetarian hard cheese
 - 2 × no exact USDA food yet: flatbreads (naan and others): 4  wheat flatbreads
 - 2 × no exact USDA food yet: harissa, sambal and other chili pastes: 1 1/2 tbsp harissa paste
 - 2 × no exact USDA food yet: red pepper paste: 1 tbsp red pepper paste
@@ -32,7 +31,6 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: annatto oil: 2 tbsp annatto oil or 1 tsp annatto powder
 - 1 × no exact USDA food yet: soup and seasoning mixes: 1 packet (1.4 oz) sinigang tamarind soup mix
 - 1 × no exact USDA food yet: oat cream and oat milk: 1 cup oat cream, for cooking
-- 1 × no exact USDA food yet: white and vegetarian cheeses: 1/4 cup grated vegetarian cheese
 - 1 × no exact USDA food yet: harissa, sambal and other chili pastes: 1 tbsp harissa paste
 - 1 × no exact USDA food yet: fermented rice and lentil batter: 3 cups idli batter (fermented rice and urad dal)
 - 1 × no exact USDA food yet: drumstick (moringa) pods: 1/3 cup drumstick (moringa pod) pieces
