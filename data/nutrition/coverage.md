@@ -5,7 +5,7 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 394; recipes including vegetarian and vegan versions: 486
-- With nutrition: 391 (80%)
+- With nutrition: 405 (83%)
 - With Plant-packed quantities: 486 (100%)
 - Meeting the quantity thresholds: 137
 
@@ -15,22 +15,16 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 
 - 3 × no exact USDA food yet: porcini and wood ear mushrooms: 1 oz dried porcini mushrooms
 - 3 × no exact USDA food yet: instant brown rice (USDA lists only regular brown rice): 1 cup instant brown rice
-- 2 × one amount for tofu (extra-firm) and oyster mushrooms: how much of each isn't given: 1 1/2 lb extra-firm tofu and oyster mushrooms, cut into bite-size pieces
 - 2 × no exact USDA food yet: white and vegetarian cheeses: 1/3 cup grated vegetarian hard cheese
-- 2 × one amount for mixed mushrooms and tofu: how much of each isn't given: 12 oz mixed mushrooms and firm tofu, finely chopped
-- 2 × one amount for hearts of palm and oyster mushrooms: how much of each isn't given: 2 lb hearts of palm (2 cans) and oyster mushrooms, torn
 - 2 × no exact USDA food yet: flatbreads (naan and others): 4  wheat flatbreads
 - 2 × no exact USDA food yet: potato gnocchi: 1 lb vegan potato gnocchi
 - 2 × no exact USDA food yet: harissa, sambal and other chili pastes: 1 1/2 tbsp harissa paste
 - 2 × no exact USDA food yet: red pepper paste: 1 tbsp red pepper paste
 - 2 × no exact USDA food yet: dashi: 3/4 cup dashi
-- 2 × one amount for tofu (extra-firm) and mushrooms: how much of each isn't given: 1 lb extra-firm tofu and mushrooms, finely chopped (about 1 lb total)
 - 2 × no exact USDA food yet: young green jackfruit in brine: 2 cans (20 oz) young green jackfruit in brine, drained and rinsed
 - 2 × no exact USDA food yet: low-sodium vegetable broth: 2 cups low-sodium vegetable broth
-- 1 × no exact USDA food yet: white and vegetarian cheeses: 1 cup shredded white cheese
 - 1 × no exact USDA food yet: rice vinegar: 1/2 cup rice vinegar
 - 1 × no exact USDA food yet: empanada dough: 12  empanada dough rounds
-- 1 × no exact USDA food yet: beef when the cut isn't named: 8 oz ground or thinly sliced beef
 - 1 × no exact USDA food yet: tostada shells: 8  gluten-free corn tostada shells
 - 1 × no food mapping: 1 cup farofa (toasted manioc meal), to serve
 - 1 × no exact USDA food yet: pickled mustard greens, turnips, carrots and onions: 1/2 cup pickled carrot
@@ -82,22 +76,17 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: dark sweet soy sauce: 2 tbsp dark sweet soy sauce
 - 1 × no exact USDA food yet: paneer: 8 oz paneer, cubed
 - 1 × no exact USDA food yet: ricotta salata: 3 oz ricotta salata, grated
-- 1 × no exact USDA food yet: wheat noodles when fresh or dried isn't said: 12 oz wheat noodles
 - 1 × no exact USDA food yet: bones simmered for stock (what they give the broth isn't known): 4 lb beef bones (knuckle and marrow)
 - 1 × no exact USDA food yet: oxtail: 1 lb oxtail if you can find it
 - 1 × no exact USDA food yet: tostada shells: 8  tostadas
 - 1 × no food mapping: coleslaw, to serve
 - 1 × no exact USDA food yet: halloumi: 8 oz vegetarian halloumi cheese, sliced
-- 1 × no exact USDA food yet: beef when the cut isn't named: 2 lb cleaned honeycomb beef tripe
 - 1 × no exact USDA food yet: pancetta and guanciale: 6 oz guanciale or pancetta, diced
-- 1 × no exact USDA food yet: wheat noodles when fresh or dried isn't said: 10 oz wheat noodles
 - 1 × no exact USDA food yet: spring roll and rice paper wrappers: 20  spring roll wrappers
 - 1 × no exact USDA food yet: cooked chicken curry: 8 oz cooked chicken curry, shredded
 - 1 × no exact USDA food yet: cooked chicken curry: 1/2 cup cooked chicken curry, shredded
-- 1 × no exact USDA food yet: beef when the cut isn't named: 1 lb thinly sliced beef
 - 1 × no exact USDA food yet: sweet potato starch and shirataki noodles: 7 oz shirataki noodles, drained and rinsed
 - 1 × no exact USDA food yet: sweet chili sauce: 3 tbsp sweet chili sauce
-- 1 × no exact USDA food yet: wheat noodles when fresh or dried isn't said: 1 1/2 lb thick wheat noodles
 - 1 × no exact USDA food yet: dashi: 1 1/2 cups dashi
 - 1 × no exact USDA food yet: okonomiyaki and takoyaki sauces and Japanese mayonnaise: 1/4 cup takoyaki sauce
 - 1 × no exact USDA food yet: okonomiyaki and takoyaki sauces and Japanese mayonnaise: 2 tbsp Japanese mayonnaise

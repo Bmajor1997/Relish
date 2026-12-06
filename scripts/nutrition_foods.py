@@ -633,7 +633,7 @@ FOODS = [
     F("beef shank", r"\bbeef shank\b|\bbone-in beef shank\b", "Beef, shank crosscuts, separable lean only, trimmed to 1/4\" fat, choice, raw", "protein",
       edible=0.6),
     F("tripe", r"\btripe\b", "Beef, variety meats and by-products, tripe, raw", "protein"),
-    F("unnamed beef", r"\b(?:ground or )?(?:thinly sliced |very thinly sliced )?beef\b(?! (?:chuck|broth|stock|bones|shank|sirloin|brisket|tenderloin))", None, "protein",
+    F("unnamed beef", r"\b(?:ground or )?(?:thinly sliced |very thinly sliced )?beef\b(?! (?:chuck|broth|stock|bones|shank|sirloin|brisket|tenderloin|tripe|ribeye))", None, "protein",
       pending="beef when the cut isn't named"),
     F("beef", r"\b(?:boneless )?(?:beef )?chuck\b", "Beef, chuck, arm pot roast, separable lean and fat, trimmed to 1/8\" fat, all grades, raw",
       "protein"),

@@ -1806,10 +1806,10 @@
  },
  "amok-trey|vegetarian": {
   "title": "Vegetarian Amok",
-  "fingerprint": "e3b83d6411",
+  "fingerprint": "6129628b12",
   "ingredients": [
    {
-    "line": "1 1/2 lb extra-firm tofu and oyster mushrooms, cut into bite-size pieces",
+    "line": "12 oz extra-firm tofu, cut into bite-size pieces",
     "food": "tofu (extra-firm)",
     "group": "legume",
     "state": "raw",
@@ -1818,11 +1818,25 @@
      "description": "Tofu, extra firm, prepared with nigari"
     },
     "grams": [
-     680.4,
-     680.4
+     340.2,
+     340.2
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "one amount for tofu (extra-firm) and oyster mushrooms: how much of each isn't given"
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "12 oz oyster mushrooms, cut into bite-size pieces",
+    "food": "oyster mushrooms",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11987",
+     "description": "Mushrooms, oyster, raw"
+    },
+    "grams": [
+     302.8,
+     302.8
+    ],
+    "how": "1 oz = 28.3495 g, 89% edible (bones)"
    },
    {
     "line": "2 stalks lemongrass, tender parts only, thinly sliced",
@@ -2071,25 +2085,60 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "extra-firm tofu and oyster mushrooms, cut into bite-size pieces"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1495.0,
+    "protein_g": 67.2,
+    "carbs_g": 74.4,
+    "fat_g": 118.1,
+    "saturated_fat_g": 87.6,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 1780.9
+   },
+   "per_serving": {
+    "calories": 373.7,
+    "protein_g": 16.8,
+    "carbs_g": 18.6,
+    "fat_g": 29.5,
+    "saturated_fat_g": 21.9,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 445.2
+   },
+   "servings": 4,
+   "at_least": [
+    "carbs_g"
+   ],
+   "left_out": [
+    "galangal or ginger, peeled and sliced (no USDA data)",
+    "makrut lime leaves, stems removed (2 for garnish)",
+    "red chili, cut in thin strips, to garnish",
+    "steamed jasmine rice, to serve"
+   ],
+   "notes": [
+    "'galangal or ginger, peeled and sliced': worked out with the first option, small herbs",
+    "'palm or brown sugar': worked out with the first option, brown sugar",
+    "miso: sodium varies by brand; USDA's typical value is used",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 815,
-   "dish_g": 1372,
-   "share": 0.594,
-   "per_serving_g": 204,
-   "plants": 3
+   "qualifying_g": 778,
+   "dish_g": 1335,
+   "share": 0.583,
+   "per_serving_g": 194,
+   "plants": 4
   },
   "plant_packed": true
  },
  "amok-trey|vegan": {
   "title": "Vegan Amok",
-  "fingerprint": "5a4e108c11",
+  "fingerprint": "986b7f4f12",
   "ingredients": [
    {
-    "line": "1 1/2 lb extra-firm tofu and oyster mushrooms, cut into bite-size pieces",
+    "line": "12 oz extra-firm tofu, cut into bite-size pieces",
     "food": "tofu (extra-firm)",
     "group": "legume",
     "state": "raw",
@@ -2098,11 +2147,25 @@
      "description": "Tofu, extra firm, prepared with nigari"
     },
     "grams": [
-     680.4,
-     680.4
+     340.2,
+     340.2
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "one amount for tofu (extra-firm) and oyster mushrooms: how much of each isn't given"
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "12 oz oyster mushrooms, cut into bite-size pieces",
+    "food": "oyster mushrooms",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11987",
+     "description": "Mushrooms, oyster, raw"
+    },
+    "grams": [
+     302.8,
+     302.8
+    ],
+    "how": "1 oz = 28.3495 g, 89% edible (bones)"
    },
    {
     "line": "2 stalks lemongrass, tender parts only, thinly sliced",
@@ -2351,16 +2414,51 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "extra-firm tofu and oyster mushrooms, cut into bite-size pieces"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1454.0,
+    "protein_g": 60.9,
+    "carbs_g": 81.4,
+    "fat_g": 113.4,
+    "saturated_fat_g": 86.1,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 1710.6
+   },
+   "per_serving": {
+    "calories": 363.5,
+    "protein_g": 15.2,
+    "carbs_g": 20.3,
+    "fat_g": 28.3,
+    "saturated_fat_g": 21.5,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 427.7
+   },
+   "servings": 4,
+   "at_least": [
+    "carbs_g"
+   ],
+   "left_out": [
+    "galangal or ginger, peeled and sliced (no USDA data)",
+    "makrut lime leaves, stems removed (2 for garnish)",
+    "red chili, cut in thin strips, to garnish",
+    "steamed jasmine rice, to serve"
+   ],
+   "notes": [
+    "'galangal or ginger, peeled and sliced': worked out with the first option, small herbs",
+    "'palm or brown sugar': worked out with the first option, brown sugar",
+    "miso: sodium varies by brand; USDA's typical value is used",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 815,
-   "dish_g": 1330,
-   "share": 0.613,
-   "per_serving_g": 204,
-   "plants": 3
+   "qualifying_g": 778,
+   "dish_g": 1293,
+   "share": 0.602,
+   "per_serving_g": 194,
+   "plants": 4
   },
   "plant_packed": true
  },
@@ -2624,7 +2722,7 @@
  },
  "arepas|regular": {
   "title": "Arepas",
-  "fingerprint": "4c7f9ba806",
+  "fingerprint": "8f3a83e106",
   "ingredients": [
    {
     "line": "2 cups precooked white cornmeal (masarepa)",
@@ -2679,16 +2777,19 @@
     "how": "1 tbsp = 13.6 g (USDA: 1 tbsp)"
    },
    {
-    "line": "1 cup shredded white cheese",
-    "food": "unnamed cheese",
+    "line": "1 cup shredded mozzarella",
+    "food": "mozzarella",
     "group": "dairy",
     "state": "raw",
+    "sr": {
+     "ndb": "01026",
+     "description": "Cheese, mozzarella, whole milk"
+    },
     "grams": [
-     110.0,
-     110.0
+     112.0,
+     112.0
     ],
-    "how": "1 cup = 110 g (Relish estimate)",
-    "problem": "no exact USDA food yet: white and vegetarian cheeses"
+    "how": "1 cup = 112 g (USDA: 1 cup, shredded)"
    },
    {
     "line": "2 cups shredded cooked beef, black beans or diced avocado, for filling",
@@ -2712,13 +2813,39 @@
     "how": "1 cup = 140 g (Relish estimate)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "shredded white cheese"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2463.6,
+    "protein_g": 131.5,
+    "carbs_g": 251.9,
+    "fat_g": 97.9,
+    "saturated_fat_g": 38.9,
+    "fiber_g": 12.2,
+    "sugar_g": 6.2,
+    "sodium_mg": 3189.7
+   },
+   "per_serving": {
+    "calories": 615.9,
+    "protein_g": 32.9,
+    "carbs_g": 63.0,
+    "fat_g": 24.5,
+    "saturated_fat_g": 9.7,
+    "fiber_g": 3.1,
+    "sugar_g": 1.6,
+    "sodium_mg": 797.4
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "'shredded cooked beef, black beans or diced avocado, for filling': worked out with the first option, cooked beef",
+    "mozzarella: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 1666,
+   "dish_g": 1668,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -7462,7 +7589,7 @@
  },
  "bibimbap|regular": {
   "title": "Bibimbap",
-  "fingerprint": "fb9d21220c",
+  "fingerprint": "62dc335a0c",
   "ingredients": [
    {
     "line": "4 cups cooked short-grain rice",
@@ -7480,16 +7607,19 @@
     "how": "1 cup = 205 g (USDA: 1 cup)"
    },
    {
-    "line": "8 oz ground or thinly sliced beef",
-    "food": "unnamed beef",
+    "line": "8 oz thinly sliced beef sirloin",
+    "food": "sirloin",
     "group": "protein",
     "state": "raw",
+    "sr": {
+     "ndb": "13929",
+     "description": "Beef, top sirloin, steak, separable lean and fat, trimmed to 1/8\" fat, all grades, raw"
+    },
     "grams": [
      226.8,
      226.8
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: beef when the cut isn't named"
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "2 tbsp soy sauce",
@@ -7642,10 +7772,36 @@
     "how": "1 tbsp = 9 g (USDA: 1 tbsp)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "ground or thinly sliced beef"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2388.5,
+    "protein_g": 105.5,
+    "carbs_g": 300.5,
+    "fat_g": 82.5,
+    "saturated_fat_g": 23.1,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 3712.2
+   },
+   "per_serving": {
+    "calories": 597.1,
+    "protein_g": 26.4,
+    "carbs_g": 75.1,
+    "fat_g": 20.6,
+    "saturated_fat_g": 5.8,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 928.1
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "gochujang: one product's label in USDA's branded foods (Chung Jung One)",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 421,
    "dish_g": 1808,
@@ -32813,10 +32969,25 @@
  },
  "dan-dan-noodles|vegetarian": {
   "title": "Vegetarian Dan Dan Noodles",
-  "fingerprint": "e44ce42711",
+  "fingerprint": "9f144e6612",
   "ingredients": [
    {
-    "line": "12 oz mixed mushrooms and firm tofu, finely chopped",
+    "line": "6 oz firm tofu, finely chopped",
+    "food": "tofu",
+    "group": "legume",
+    "state": "raw",
+    "sr": {
+     "ndb": "16126",
+     "description": "Tofu, firm, prepared with calcium sulfate and magnesium chloride (nigari)"
+    },
+    "grams": [
+     170.1,
+     170.1
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "6 oz mixed mushrooms, finely chopped",
     "food": "mixed mushrooms",
     "group": "vegetable",
     "state": "raw",
@@ -32825,11 +32996,10 @@
      "description": "Mushrooms, raw"
     },
     "grams": [
-     340.2,
-     340.2
+     170.1,
+     170.1
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "one amount for mixed mushrooms and tofu: how much of each isn't given"
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "1 tbsp neutral oil",
@@ -33060,25 +33230,85 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mixed mushrooms and firm tofu, finely chopped"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2583.7,
+    "protein_g": 71.5,
+    "carbs_g": 341.3,
+    "fat_g": 107.2,
+    "saturated_fat_g": 15.1,
+    "fiber_g": 11.7,
+    "sugar_g": null,
+    "sodium_mg": 4898.8
+   },
+   "per_serving": {
+    "calories": 645.9,
+    "protein_g": 17.9,
+    "carbs_g": 85.3,
+    "fat_g": 26.8,
+    "saturated_fat_g": 3.8,
+    "fiber_g": 2.9,
+    "sugar_g": null,
+    "sodium_mg": 1224.7
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg"
+   ],
+   "left_out": [
+    "sui mi ya cai (Sichuan preserved mustard greens) (no USDA data)",
+    "Chinkiang black vinegar (no USDA data)",
+    "ground toasted Sichuan peppercorns (no USDA data)",
+    "roasted peanuts, crushed, and sliced green onions, to serve"
+   ],
+   "notes": [
+    "'sweet bean sauce or hoisin': worked out with hoisin, which the recipe names",
+    "'sweet bean sauce or hoisin': worked out with the first option, hoisin",
+    "chili oil: one product's label in USDA's branded foods (Lee Kum Kee)",
+    "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
+    "fresh wheat noodles: one product's label in USDA's branded foods (Hanasia)",
+    "hoisin: sodium varies by brand; USDA's typical value is used",
+    "preserved mustard greens isn't in USDA data, so every value is at least what's shown",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 780,
    "dish_g": 1672,
    "share": 0.467,
    "per_serving_g": 195,
-   "plants": 2
+   "plants": 3
   },
   "plant_packed": false
  },
  "dan-dan-noodles|vegan": {
   "title": "Vegan Dan Dan Noodles",
-  "fingerprint": "e44ce42711",
+  "fingerprint": "9f144e6612",
   "ingredients": [
    {
-    "line": "12 oz mixed mushrooms and firm tofu, finely chopped",
+    "line": "6 oz firm tofu, finely chopped",
+    "food": "tofu",
+    "group": "legume",
+    "state": "raw",
+    "sr": {
+     "ndb": "16126",
+     "description": "Tofu, firm, prepared with calcium sulfate and magnesium chloride (nigari)"
+    },
+    "grams": [
+     170.1,
+     170.1
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "6 oz mixed mushrooms, finely chopped",
     "food": "mixed mushrooms",
     "group": "vegetable",
     "state": "raw",
@@ -33087,11 +33317,10 @@
      "description": "Mushrooms, raw"
     },
     "grams": [
-     340.2,
-     340.2
+     170.1,
+     170.1
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "one amount for mixed mushrooms and tofu: how much of each isn't given"
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "1 tbsp neutral oil",
@@ -33322,16 +33551,61 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mixed mushrooms and firm tofu, finely chopped"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2583.7,
+    "protein_g": 71.5,
+    "carbs_g": 341.3,
+    "fat_g": 107.2,
+    "saturated_fat_g": 15.1,
+    "fiber_g": 11.7,
+    "sugar_g": null,
+    "sodium_mg": 4898.8
+   },
+   "per_serving": {
+    "calories": 645.9,
+    "protein_g": 17.9,
+    "carbs_g": 85.3,
+    "fat_g": 26.8,
+    "saturated_fat_g": 3.8,
+    "fiber_g": 2.9,
+    "sugar_g": null,
+    "sodium_mg": 1224.7
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg"
+   ],
+   "left_out": [
+    "sui mi ya cai (Sichuan preserved mustard greens) (no USDA data)",
+    "Chinkiang black vinegar (no USDA data)",
+    "ground toasted Sichuan peppercorns (no USDA data)",
+    "roasted peanuts, crushed, and sliced green onions, to serve"
+   ],
+   "notes": [
+    "'sweet bean sauce or hoisin': worked out with hoisin, which the recipe names",
+    "'sweet bean sauce or hoisin': worked out with the first option, hoisin",
+    "chili oil: one product's label in USDA's branded foods (Lee Kum Kee)",
+    "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
+    "fresh wheat noodles: one product's label in USDA's branded foods (Hanasia)",
+    "hoisin: sodium varies by brand; USDA's typical value is used",
+    "preserved mustard greens isn't in USDA data, so every value is at least what's shown",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 780,
    "dish_g": 1672,
    "share": 0.467,
    "per_serving_g": 195,
-   "plants": 2
+   "plants": 3
   },
   "plant_packed": false
  },
@@ -36066,10 +36340,10 @@
  },
  "encebollado|vegetarian": {
   "title": "Vegetarian Encebollado",
-  "fingerprint": "08fee4660f",
+  "fingerprint": "fafa26f310",
   "ingredients": [
    {
-    "line": "2 lb hearts of palm (2 cans) and oyster mushrooms, torn",
+    "line": "2 cans (14 oz) hearts of palm, drained and torn",
     "food": "hearts of palm",
     "group": "vegetable",
     "state": "raw",
@@ -36078,11 +36352,25 @@
      "description": "Hearts of palm, canned"
     },
     "grams": [
-     907.2,
-     907.2
+     476.3,
+     476.3
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "one amount for hearts of palm and oyster mushrooms: how much of each isn't given"
+    "how": "14 oz container, drained solids 60% of the can"
+   },
+   {
+    "line": "1 lb oyster mushrooms, torn",
+    "food": "oyster mushrooms",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11987",
+     "description": "Mushrooms, oyster, raw"
+    },
+    "grams": [
+     403.7,
+     403.7
+    ],
+    "how": "1 lb = 453.592 g, 89% edible (bones)"
    },
    {
     "line": "1 1/2 lb yuca (cassava), fresh or frozen, peeled and cut in chunks",
@@ -36285,25 +36573,55 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "hearts of palm (2 cans) and oyster mushrooms, torn"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1859.3,
+    "protein_g": 44.6,
+    "carbs_g": 363.0,
+    "fat_g": 36.4,
+    "saturated_fat_g": 6.0,
+    "fiber_g": 46.3,
+    "sugar_g": null,
+    "sodium_mg": 6975.8
+   },
+   "per_serving": {
+    "calories": 309.9,
+    "protein_g": 7.4,
+    "carbs_g": 60.5,
+    "fat_g": 6.1,
+    "saturated_fat_g": 1.0,
+    "fiber_g": 7.7,
+    "sugar_g": null,
+    "sodium_mg": 1162.6
+   },
+   "servings": 6,
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [
+    "limes, juiced, plus wedges to serve",
+    "plantain chips (chifles), popcorn and hot sauce, to serve"
+   ],
+   "notes": [
+    "hearts of palm: drained, counted per gram with USDA's canned (solids and liquid) values"
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 1729,
-   "dish_g": 2652,
-   "share": 0.652,
-   "per_serving_g": 288,
-   "plants": 3
+   "qualifying_g": 1702,
+   "dish_g": 2624,
+   "share": 0.649,
+   "per_serving_g": 284,
+   "plants": 4
   },
   "plant_packed": true
  },
  "encebollado|vegan": {
   "title": "Vegan Encebollado",
-  "fingerprint": "08fee4660f",
+  "fingerprint": "fafa26f310",
   "ingredients": [
    {
-    "line": "2 lb hearts of palm (2 cans) and oyster mushrooms, torn",
+    "line": "2 cans (14 oz) hearts of palm, drained and torn",
     "food": "hearts of palm",
     "group": "vegetable",
     "state": "raw",
@@ -36312,11 +36630,25 @@
      "description": "Hearts of palm, canned"
     },
     "grams": [
-     907.2,
-     907.2
+     476.3,
+     476.3
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "one amount for hearts of palm and oyster mushrooms: how much of each isn't given"
+    "how": "14 oz container, drained solids 60% of the can"
+   },
+   {
+    "line": "1 lb oyster mushrooms, torn",
+    "food": "oyster mushrooms",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11987",
+     "description": "Mushrooms, oyster, raw"
+    },
+    "grams": [
+     403.7,
+     403.7
+    ],
+    "how": "1 lb = 453.592 g, 89% edible (bones)"
    },
    {
     "line": "1 1/2 lb yuca (cassava), fresh or frozen, peeled and cut in chunks",
@@ -36519,16 +36851,46 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "hearts of palm (2 cans) and oyster mushrooms, torn"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1859.3,
+    "protein_g": 44.6,
+    "carbs_g": 363.0,
+    "fat_g": 36.4,
+    "saturated_fat_g": 6.0,
+    "fiber_g": 46.3,
+    "sugar_g": null,
+    "sodium_mg": 6975.8
+   },
+   "per_serving": {
+    "calories": 309.9,
+    "protein_g": 7.4,
+    "carbs_g": 60.5,
+    "fat_g": 6.1,
+    "saturated_fat_g": 1.0,
+    "fiber_g": 7.7,
+    "sugar_g": null,
+    "sodium_mg": 1162.6
+   },
+   "servings": 6,
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [
+    "limes, juiced, plus wedges to serve",
+    "plantain chips (chifles), popcorn and hot sauce, to serve"
+   ],
+   "notes": [
+    "hearts of palm: drained, counted per gram with USDA's canned (solids and liquid) values"
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 1729,
-   "dish_g": 2652,
-   "share": 0.652,
-   "per_serving_g": 288,
-   "plants": 3
+   "qualifying_g": 1702,
+   "dish_g": 2624,
+   "share": 0.649,
+   "per_serving_g": 284,
+   "plants": 4
   },
   "plant_packed": true
  },
@@ -54568,10 +54930,10 @@
  },
  "larb|vegetarian": {
   "title": "Vegetarian Larb",
-  "fingerprint": "7a14bdf90c",
+  "fingerprint": "80ea43c40d",
   "ingredients": [
    {
-    "line": "1 lb extra-firm tofu and mushrooms, finely chopped (about 1 lb total)",
+    "line": "8 oz extra-firm tofu, finely chopped",
     "food": "tofu (extra-firm)",
     "group": "legume",
     "state": "raw",
@@ -54580,11 +54942,25 @@
      "description": "Tofu, extra firm, prepared with nigari"
     },
     "grams": [
-     453.6,
-     453.6
+     226.8,
+     226.8
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "one amount for tofu (extra-firm) and mushrooms: how much of each isn't given"
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "8 oz mushrooms, finely chopped",
+    "food": "mushrooms",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11260",
+     "description": "Mushrooms, white, raw"
+    },
+    "grams": [
+     226.8,
+     226.8
+    ],
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "3 tbsp uncooked sticky or jasmine rice, for toasted rice powder",
@@ -54745,25 +55121,54 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "extra-firm tofu and mushrooms, finely chopped (about 1 lb total)"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 518.4,
+    "protein_g": 40.8,
+    "carbs_g": 70.3,
+    "fat_g": 14.2,
+    "saturated_fat_g": 2.5,
+    "fiber_g": 13.7,
+    "sugar_g": null,
+    "sodium_mg": 2694.8
+   },
+   "per_serving": {
+    "calories": 129.6,
+    "protein_g": 10.2,
+    "carbs_g": 17.6,
+    "fat_g": 3.5,
+    "saturated_fat_g": 0.6,
+    "fiber_g": 3.4,
+    "sugar_g": null,
+    "sodium_mg": 673.7
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [
+    "sticky rice, lettuce cups, cucumber and long beans, to serve"
+   ],
+   "notes": [
+    "'Thai chili flakes': a range; nutrition uses the middle",
+    "'uncooked sticky or jasmine rice, for toasted rice powder': worked out with the first option, sticky rice",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 574,
    "dish_g": 832,
    "share": 0.689,
    "per_serving_g": 143,
-   "plants": 3
+   "plants": 4
   },
   "plant_packed": false
  },
  "larb|vegan": {
   "title": "Vegan Larb",
-  "fingerprint": "7a14bdf90c",
+  "fingerprint": "80ea43c40d",
   "ingredients": [
    {
-    "line": "1 lb extra-firm tofu and mushrooms, finely chopped (about 1 lb total)",
+    "line": "8 oz extra-firm tofu, finely chopped",
     "food": "tofu (extra-firm)",
     "group": "legume",
     "state": "raw",
@@ -54772,11 +55177,25 @@
      "description": "Tofu, extra firm, prepared with nigari"
     },
     "grams": [
-     453.6,
-     453.6
+     226.8,
+     226.8
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "one amount for tofu (extra-firm) and mushrooms: how much of each isn't given"
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "8 oz mushrooms, finely chopped",
+    "food": "mushrooms",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11260",
+     "description": "Mushrooms, white, raw"
+    },
+    "grams": [
+     226.8,
+     226.8
+    ],
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "3 tbsp uncooked sticky or jasmine rice, for toasted rice powder",
@@ -54937,16 +55356,45 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "extra-firm tofu and mushrooms, finely chopped (about 1 lb total)"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 518.4,
+    "protein_g": 40.8,
+    "carbs_g": 70.3,
+    "fat_g": 14.2,
+    "saturated_fat_g": 2.5,
+    "fiber_g": 13.7,
+    "sugar_g": null,
+    "sodium_mg": 2694.8
+   },
+   "per_serving": {
+    "calories": 129.6,
+    "protein_g": 10.2,
+    "carbs_g": 17.6,
+    "fat_g": 3.5,
+    "saturated_fat_g": 0.6,
+    "fiber_g": 3.4,
+    "sugar_g": null,
+    "sodium_mg": 673.7
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [
+    "sticky rice, lettuce cups, cucumber and long beans, to serve"
+   ],
+   "notes": [
+    "'Thai chili flakes': a range; nutrition uses the middle",
+    "'uncooked sticky or jasmine rice, for toasted rice powder': worked out with the first option, sticky rice",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 574,
    "dish_g": 832,
    "share": 0.689,
    "per_serving_g": 143,
-   "plants": 3
+   "plants": 4
   },
   "plant_packed": false
  },
@@ -73339,19 +73787,26 @@
  },
  "peanut-sesame-noodles-with-cucumber|regular": {
   "title": "Peanut Sesame Noodles with Cucumber",
-  "fingerprint": "e32174f90b",
+  "fingerprint": "4a9190070b",
   "ingredients": [
    {
-    "line": "12 oz wheat noodles",
-    "food": "fresh noodles",
+    "line": "12 oz dried wheat noodles or spaghetti",
+    "food": "pasta",
     "group": "grain",
-    "state": "raw",
+    "state": "dry",
+    "sr": {
+     "ndb": "20120",
+     "description": "Pasta, dry, enriched"
+    },
+    "alternatives": [
+     "fresh noodles",
+     "pasta"
+    ],
     "grams": [
      340.2,
      340.2
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: wheat noodles when fresh or dried isn't said"
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "1/3 cup smooth peanut butter",
@@ -73493,14 +73948,43 @@
     "how": "1 medium = 15 g (USDA: 1 medium (4-1/8\" long))"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "wheat noodles"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2067.0,
+    "protein_g": 70.9,
+    "carbs_g": 300.9,
+    "fat_g": 68.0,
+    "saturated_fat_g": 12.5,
+    "fiber_g": 18.5,
+    "sugar_g": 34.5,
+    "sodium_mg": 2684.1
+   },
+   "per_serving": {
+    "calories": 516.7,
+    "protein_g": 17.7,
+    "carbs_g": 75.2,
+    "fat_g": 17.0,
+    "saturated_fat_g": 3.1,
+    "fiber_g": 4.6,
+    "sugar_g": 8.6,
+    "sodium_mg": 671.0
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [
+    "rice vinegar (no USDA data)"
+   ],
+   "notes": [
+    "'dried wheat noodles or spaghetti': worked out with pasta, which the recipe names",
+    "'dried wheat noodles or spaghetti': worked out with the first option, pasta",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 231,
-   "dish_g": 867,
-   "share": 0.266,
+   "dish_g": 1207,
+   "share": 0.191,
    "per_serving_g": 58,
    "plants": 2
   },
@@ -80494,15 +80978,18 @@
   "ingredients": [
    {
     "line": "2 lb cleaned honeycomb beef tripe",
-    "food": "unnamed beef",
+    "food": "tripe",
     "group": "protein",
     "state": "raw",
+    "sr": {
+     "ndb": "13341",
+     "description": "Beef, variety meats and by-products, tripe, raw"
+    },
     "grams": [
      907.2,
      907.2
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: beef when the cut isn't named"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "1 1/2 lb beef bones or beef shank",
@@ -80686,10 +81173,48 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "cleaned honeycomb beef tripe"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2456.7,
+    "protein_g": 224.3,
+    "carbs_g": 79.0,
+    "fat_g": 135.1,
+    "saturated_fat_g": 58.6,
+    "fiber_g": 13.4,
+    "sugar_g": null,
+    "sodium_mg": 6068.5
+   },
+   "per_serving": {
+    "calories": 307.1,
+    "protein_g": 28.0,
+    "carbs_g": 9.9,
+    "fat_g": 16.9,
+    "saturated_fat_g": 7.3,
+    "fiber_g": 1.7,
+    "sugar_g": null,
+    "sodium_mg": 758.6
+   },
+   "servings": 8,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg"
+   ],
+   "left_out": [
+    "white wine vinegar, plus more to taste (no USDA data)",
+    "hot peppers and extra sour cream, to serve"
+   ],
+   "notes": [
+    "'beef bones or beef shank': worked out with beef shank, which the recipe names",
+    "'beef bones or beef shank': worked out with the first option, beef shank",
+    "rice vinegar isn't in USDA data, so every value is at least what's shown"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 405,
    "dish_g": 2246,
@@ -88795,19 +89320,26 @@
  },
  "spicy-peanut-chickpea-noodle-bowls|regular": {
   "title": "Spicy Peanut Chickpea Noodle Bowls",
-  "fingerprint": "e1df7ebb0c",
+  "fingerprint": "35b5769d0c",
   "ingredients": [
    {
-    "line": "10 oz wheat noodles",
-    "food": "fresh noodles",
+    "line": "10 oz dried wheat noodles or spaghetti",
+    "food": "pasta",
     "group": "grain",
-    "state": "raw",
+    "state": "dry",
+    "sr": {
+     "ndb": "20120",
+     "description": "Pasta, dry, enriched"
+    },
+    "alternatives": [
+     "fresh noodles",
+     "pasta"
+    ],
     "grams": [
      283.5,
      283.5
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: wheat noodles when fresh or dried isn't said"
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "1 can chickpeas (15 oz), drained and rinsed",
@@ -88967,14 +89499,42 @@
     "how": "1 cup = 146 g (USDA: 1 cup)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "wheat noodles"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2187.1,
+    "protein_g": 84.0,
+    "carbs_g": 330.7,
+    "fat_g": 64.6,
+    "saturated_fat_g": null,
+    "fiber_g": 35.3,
+    "sugar_g": 50.3,
+    "sodium_mg": 2767.9
+   },
+   "per_serving": {
+    "calories": 546.8,
+    "protein_g": 21.0,
+    "carbs_g": 82.7,
+    "fat_g": 16.2,
+    "saturated_fat_g": null,
+    "fiber_g": 8.8,
+    "sugar_g": 12.6,
+    "sodium_mg": 692.0
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "'dried wheat noodles or spaghetti': worked out with pasta, which the recipe names",
+    "'dried wheat noodles or spaghetti': worked out with the first option, pasta",
+    "soy sauce: sodium varies by brand; USDA's typical value is used",
+    "sriracha: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 547,
-   "dish_g": 1135,
-   "share": 0.482,
+   "dish_g": 1419,
+   "share": 0.386,
    "per_serving_g": 137,
    "plants": 4
   },
@@ -89912,19 +90472,22 @@
  },
  "sukiyaki-beef-tofu-hot-pot|regular": {
   "title": "Sukiyaki-Style Beef and Tofu Hot Pot",
-  "fingerprint": "529dd32b0a",
+  "fingerprint": "f8d2263d0a",
   "ingredients": [
    {
-    "line": "1 lb thinly sliced beef",
-    "food": "unnamed beef",
+    "line": "1 lb thinly sliced beef ribeye",
+    "food": "ribeye",
     "group": "protein",
     "state": "raw",
+    "sr": {
+     "ndb": "23201",
+     "description": "Beef, rib eye steak/roast, boneless, lip-on, separable lean and fat, trimmed to 1/8\" fat, all grades, raw"
+    },
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: beef when the cut isn't named"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "14 oz firm tofu, drained and cubed",
@@ -90053,7 +90616,6 @@
   ],
   "nutrition": null,
   "unknown": [
-   "thinly sliced beef",
    "shirataki noodles, drained and rinsed"
   ],
   "plant": {
@@ -91876,7 +92438,7 @@
  },
  "taiwanese-beef-noodle-soup|regular": {
   "title": "Taiwanese Beef Noodle Soup",
-  "fingerprint": "22d52a8d0c",
+  "fingerprint": "bf433c1d0c",
   "ingredients": [
    {
     "line": "2 1/2 lb beef shank, in chunks",
@@ -92043,16 +92605,19 @@
     "how": "1 stick = 2.6 g (Relish estimate)"
    },
    {
-    "line": "1 1/2 lb thick wheat noodles",
-    "food": "fresh noodles",
+    "line": "1 1/2 lb fresh thick wheat noodles",
+    "food": "fresh wheat noodles",
     "group": "grain",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2281472",
+     "description": "Korean Fresh Noodle (M) (Hanasia), branded"
+    },
     "grams": [
      680.4,
      680.4
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: wheat noodles when fresh or dried isn't said"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "4  baby bok choy",
@@ -92070,10 +92635,39 @@
     "how": "1 medium = 110 g (Relish estimate)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "thick wheat noodles"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 3402.7,
+    "protein_g": 218.5,
+    "carbs_g": 484.3,
+    "fat_g": 64.0,
+    "saturated_fat_g": 13.3,
+    "fiber_g": 13.1,
+    "sugar_g": null,
+    "sodium_mg": 7867.1
+   },
+   "per_serving": {
+    "calories": 567.1,
+    "protein_g": 36.4,
+    "carbs_g": 80.7,
+    "fat_g": 10.7,
+    "saturated_fat_g": 2.2,
+    "fiber_g": 2.2,
+    "sugar_g": null,
+    "sodium_mg": 1311.2
+   },
+   "servings": 6,
+   "at_least": [],
+   "left_out": [
+    "star anise (no USDA data)"
+   ],
+   "notes": [
+    "doubanjiang: one product's label in USDA's branded foods (Master)",
+    "fresh wheat noodles: one product's label in USDA's branded foods (Hanasia)",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 746,
    "dish_g": 2511,
