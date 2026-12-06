@@ -98,6 +98,8 @@ export default function MyRecipeScreen() {
       const { dataUrl } = await prepare_photo(shot.uri, shot.width, shot.height);
       const reply = await api.recipe_card(dataUrl);
       if (mine !== request.current) return;
+      // The camera closes either way; a problem shows under "Read a recipe card", where it can be read.
+      set_camera(null);
       if (reply.kind === "not_recipe") {
         set_card_problem(
           reply.reason === "unusable"
@@ -106,15 +108,14 @@ export default function MyRecipeScreen() {
         );
         return;
       }
-      set_camera(null);
       set_form(form_from_recipe(reply.dish_kind, reply.recipe));
       set_problem(null);
       set_note("Read from your photo. Check it against your recipe, fix anything that's wrong, then save.");
       scroll.current?.scrollTo({ y: 0, animated: true });
     } catch (error) {
       if (mine !== request.current) return;
+      set_camera(null);
       if (error instanceof ApiError && error.needsUpgrade) {
-        set_camera(null);
         router.push({ pathname: "/upgrade", params: { reason: "recipe_card" } });
       } else set_card_problem(error instanceof ApiError ? error.message : "That photo couldn't be read. Please try another one.");
     } finally {
@@ -328,7 +329,6 @@ export default function MyRecipeScreen() {
         }}
         onPhoto={(shot) => void (camera === "card" ? read_card(shot) : use_photo(shot))}
         confirm_label={camera === "card" ? (reading ? "Reading…" : "Read recipe") : "Use photo"}
-        message={camera === "card" ? card_problem : null}
         footnote={camera === "card" ? "Recipe card or cookbook page" : "A photo of your dish"}
       />
     </View>

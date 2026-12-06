@@ -5,7 +5,11 @@ import { createElement, type ReactElement } from "react";
 import { beforeEach, expect, it, vi } from "vitest";
 import type { Recipe, SavedRecipe } from "../src/recipes/types";
 
-type Instance = { type: unknown; props: Record<string, unknown>; findAllByProps: (p: Record<string, unknown>) => Instance[] };
+type Instance = {
+  type: unknown;
+  props: Record<string, unknown>;
+  findAllByProps: (p: Record<string, unknown>) => Instance[];
+};
 type Rendered = { root: Instance; toJSON: () => unknown; unmount: () => void };
 const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
   act: (fn: () => void | Promise<void>) => Promise<void>;
@@ -55,7 +59,7 @@ vi.mock("../src/ui/theme", async () => {
 });
 vi.mock("../src/camera/CameraSheet", async () => {
   const { createElement: h } = await import("react");
-  return { CameraSheet: (props: Record<string, unknown>) => h("CameraSheet", props) };
+  return { CameraSheet: (props: Record<string, unknown>) => h("CameraSheet", { ...props, testID: "camera" }) };
 });
 vi.mock("../src/photos/prepare", () => ({
   prepare_photo: async () => ({ dataUrl: "data:image/jpeg;base64,AAAA", fileUri: "file:///small.jpg" }),
@@ -160,7 +164,7 @@ it("reads a recipe card into the form for Premium, and sends a free account to t
   });
   await render();
   await press("Read a recipe card");
-  const sheet = () => tree.root.findAllByProps({ confirm_label: "Read recipe" })[0];
+  const sheet = () => tree.root.findAllByProps({ testID: "camera" })[0];
   expect(sheet().props.visible).toBe(true);
   await act(async () => (sheet().props.onPhoto as (p: object) => void)({ uri: "file:///card.jpg", width: 3000, height: 4000 }));
   expect(mocks.recipe_card).toHaveBeenCalledWith("data:image/jpeg;base64,AAAA");
@@ -169,11 +173,13 @@ it("reads a recipe card into the form for Premium, and sends a free account to t
   expect(shown()).toContain("Check it against your recipe");
   expect(tree.root.findAllByProps({ label: "Drink" })[0].props.selected).toBe(true);
 
-  // A photo with no recipe keeps the camera open with the reason.
+  // A photo with no recipe closes the camera and says why under the button, where it can be read.
   mocks.recipe_card.mockResolvedValue({ kind: "not_recipe", reason: "not_recipe" });
   await press("Read a recipe card");
   await act(async () => (sheet().props.onPhoto as (p: object) => void)({ uri: "file:///cat.jpg", width: 10, height: 10 }));
-  expect(sheet().props.message).toContain("doesn't look like a recipe");
+  expect(sheet().props.visible).toBe(false);
+  expect(shown()).toContain("doesn't look like a recipe");
+  expect(input("Name").props.value).toBe("Grandpa's Old Fashioned");
 
   await act(async () => tree.unmount());
   mocks.premium = false;
