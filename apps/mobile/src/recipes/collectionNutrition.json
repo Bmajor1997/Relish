@@ -554,17 +554,17 @@
   },
   "1604afdb0c": {
     "servings": 4,
-    "plant": { "qualifying_g": 120, "dish_g": 841, "share": 0.143, "per_serving_g": 30, "plants": 2 },
+    "plant": { "qualifying_g": 120, "dish_g": 838, "share": 0.143, "per_serving_g": 30, "plants": 2 },
     "nutrition": {
       "per_serving": {
-        "calories": 365.0,
+        "calories": 366.7,
         "protein_g": 21.6,
-        "carbs_g": 14.7,
-        "fat_g": 24.2,
+        "carbs_g": 15.0,
+        "fat_g": 24.3,
         "saturated_fat_g": 9.0,
-        "fiber_g": 2.0,
+        "fiber_g": 2.2,
         "sugar_g": null,
-        "sodium_mg": 1132.7
+        "sodium_mg": 1132.8
       },
       "at_least": [],
       "left_out": ["sticky rice, lettuce cups, cucumber and long beans, to serve"],
@@ -3372,17 +3372,17 @@
   },
   "7a14bdf90c": {
     "servings": 4,
-    "plant": { "qualifying_g": 574, "dish_g": 835, "share": 0.687, "per_serving_g": 143, "plants": 3 },
+    "plant": { "qualifying_g": 574, "dish_g": 832, "share": 0.689, "per_serving_g": 143, "plants": 3 },
     "nutrition": {
       "per_serving": {
-        "calories": 162.5,
-        "protein_g": 14.0,
-        "carbs_g": 16.1,
-        "fat_g": 6.2,
+        "calories": 164.2,
+        "protein_g": 14.1,
+        "carbs_g": 16.4,
+        "fat_g": 6.3,
         "saturated_fat_g": 1.1,
-        "fiber_g": 3.3,
+        "fiber_g": 3.4,
         "sugar_g": null,
-        "sodium_mg": 673.0
+        "sodium_mg": 673.1
       },
       "at_least": [],
       "left_out": ["sticky rice, lettuce cups, cucumber and long beans, to serve"],
@@ -5570,20 +5570,20 @@
   },
   "d2656bde08": {
     "servings": 12,
-    "plant": { "qualifying_g": 0, "dish_g": 1322, "share": 0.0, "per_serving_g": 0, "plants": 0 },
+    "plant": { "qualifying_g": 0, "dish_g": 1457, "share": 0.0, "per_serving_g": 0, "plants": 0 },
     "nutrition": {
       "per_serving": {
-        "calories": 405.1,
-        "protein_g": 12.0,
-        "carbs_g": 31.1,
-        "fat_g": 26.2,
+        "calories": 397.6,
+        "protein_g": 11.7,
+        "carbs_g": 29.5,
+        "fat_g": 26.1,
         "saturated_fat_g": 9.7,
-        "fiber_g": 2.7,
-        "sugar_g": 1.8,
-        "sodium_mg": 571.5
+        "fiber_g": 2.4,
+        "sugar_g": 0.8,
+        "sodium_mg": 569.8
       },
-      "at_least": [],
-      "left_out": [],
+      "at_least": ["sodium_mg"],
+      "left_out": ["red chile sauce (no USDA data)"],
       "notes": ["chicken broth: sodium varies by brand; USDA's typical value is used"]
     }
   },
