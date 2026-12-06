@@ -11965,18 +11965,15 @@
    },
    {
     "line": "2 tsp salt-free Cajun seasoning",
-    "food": "salt",
+    "food": "spice blend",
     "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "02047",
-     "description": "Salt, table"
-    },
     "grams": [
-     12.0,
-     12.0
+     5.0,
+     5.0
     ],
-    "how": "1 tsp = 6 g (USDA: 1 tsp)"
+    "how": "1 tsp = 2.5 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "1/2 tsp salt, divided",
@@ -12063,7 +12060,7 @@
     "saturated_fat_g": 5.2,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 6400.8
+    "sodium_mg": 1749.9
    },
    "per_serving": {
     "calories": 374.9,
@@ -12073,11 +12070,13 @@
     "saturated_fat_g": 1.3,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 1600.2
+    "sodium_mg": 437.5
    },
    "servings": 4,
    "at_least": [],
-   "left_out": [],
+   "left_out": [
+    "salt-free Cajun seasoning (no USDA data)"
+   ],
    "notes": [
     "basmati rice: canned or cooked, worked out from USDA's dry food at its cooked weight"
    ]
@@ -12085,8 +12084,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 248,
-   "dish_g": 1313,
-   "share": 0.188,
+   "dish_g": 1306,
+   "share": 0.189,
    "per_serving_g": 62,
    "plants": 2
   },
@@ -17076,18 +17075,18 @@
    },
    {
     "line": "1/4 cup oil-packed sun-dried tomatoes, drained and chopped",
-    "food": "vegetable oil",
-    "group": "fat",
+    "food": "sun-dried tomatoes",
+    "group": "vegetable",
     "state": "raw",
     "sr": {
-     "ndb": "04044",
-     "description": "Oil, soybean, salad or cooking"
+     "ndb": "11956",
+     "description": "Tomatoes, sun-dried, packed in oil, drained"
     },
     "grams": [
-     54.5,
-     54.5
+     27.5,
+     27.5
     ],
-    "how": "1 cup = 218 g (USDA: 1 cup)"
+    "how": "1 cup = 110 g (USDA: 1 cup)"
    },
    {
     "line": "1  onion, diced",
@@ -17204,24 +17203,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2291.9,
-    "protein_g": 157.3,
-    "carbs_g": 190.5,
-    "fat_g": 98.5,
-    "saturated_fat_g": 18.5,
-    "fiber_g": 19.9,
-    "sugar_g": 7.6,
-    "sodium_mg": 3158.1
+    "calories": 1868.7,
+    "protein_g": 158.7,
+    "carbs_g": 196.9,
+    "fat_g": 47.9,
+    "saturated_fat_g": 10.5,
+    "fiber_g": 21.5,
+    "sugar_g": null,
+    "sodium_mg": 3231.2
    },
    "per_serving": {
-    "calories": 573.0,
-    "protein_g": 39.3,
-    "carbs_g": 47.6,
-    "fat_g": 24.6,
-    "saturated_fat_g": 4.6,
-    "fiber_g": 5.0,
-    "sugar_g": 1.9,
-    "sodium_mg": 789.5
+    "calories": 467.2,
+    "protein_g": 39.7,
+    "carbs_g": 49.2,
+    "fat_g": 12.0,
+    "saturated_fat_g": 2.6,
+    "fiber_g": 5.4,
+    "sugar_g": null,
+    "sodium_mg": 807.8
    },
    "servings": 4,
    "at_least": [],
@@ -17230,11 +17229,11 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 408,
-   "dish_g": 1724,
-   "share": 0.237,
-   "per_serving_g": 102,
-   "plants": 3
+   "qualifying_g": 436,
+   "dish_g": 1697,
+   "share": 0.257,
+   "per_serving_g": 109,
+   "plants": 4
   },
   "plant_packed": false
  },
@@ -66329,23 +66328,24 @@
   "ingredients": [
    {
     "line": "6 cups chicken or vegetable stock, kept hot",
-    "food": "chicken",
-    "group": "protein",
-    "state": "raw",
+    "food": "chicken broth",
+    "group": "liquid",
+    "state": "as sold",
     "sr": {
-     "ndb": "05062",
-     "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw"
+     "ndb": "06194",
+     "description": "Soup, chicken broth, ready-to-serve"
     },
     "alternatives": [
+     "chicken broth",
      "chicken",
      "vegetable broth",
      "beef broth"
     ],
     "grams": [
-     840.0,
-     840.0
+     1494.0,
+     1494.0
     ],
-    "how": "1 cup = 140 g (Relish estimate)"
+    "how": "1 cup = 249 g (USDA: 1 cup)"
    },
    {
     "line": "3 tbsp butter",
@@ -66467,38 +66467,39 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2990.1,
-    "protein_g": 241.2,
-    "carbs_g": 260.9,
-    "fat_g": 93.8,
-    "saturated_fat_g": 40.6,
+    "calories": 2071.7,
+    "protein_g": 61.8,
+    "carbs_g": 267.4,
+    "fat_g": 74.9,
+    "saturated_fat_g": 36.1,
     "fiber_g": 8.3,
     "sugar_g": null,
-    "sodium_mg": 2034.0
+    "sodium_mg": 7198.7
    },
    "per_serving": {
-    "calories": 747.5,
-    "protein_g": 60.3,
-    "carbs_g": 65.2,
-    "fat_g": 23.5,
-    "saturated_fat_g": 10.2,
+    "calories": 517.9,
+    "protein_g": 15.4,
+    "carbs_g": 66.9,
+    "fat_g": 18.7,
+    "saturated_fat_g": 9.0,
     "fiber_g": 2.1,
     "sugar_g": null,
-    "sodium_mg": 508.5
+    "sodium_mg": 1799.7
    },
    "servings": 4,
    "at_least": [],
    "left_out": [],
    "notes": [
-    "'chicken or vegetable stock, kept hot': worked out with the first option, chicken",
+    "'chicken or vegetable stock, kept hot': worked out with the first option, chicken broth",
+    "chicken broth: sodium varies by brand; USDA's typical value is used",
     "parmesan: sodium varies by brand; USDA's typical value is used"
    ]
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 365,
-   "dish_g": 2165,
-   "share": 0.169,
+   "dish_g": 1325,
+   "share": 0.276,
    "per_serving_g": 91,
    "plants": 2
   },
@@ -92233,23 +92234,24 @@
   "ingredients": [
    {
     "line": "4 cups chicken or shrimp stock",
-    "food": "chicken",
-    "group": "protein",
-    "state": "raw",
+    "food": "chicken broth",
+    "group": "liquid",
+    "state": "as sold",
     "sr": {
-     "ndb": "05062",
-     "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw"
+     "ndb": "06194",
+     "description": "Soup, chicken broth, ready-to-serve"
     },
     "alternatives": [
+     "chicken broth",
      "chicken",
      "shrimp",
      "beef broth"
     ],
     "grams": [
-     560.0,
-     560.0
+     996.0,
+     996.0
     ],
-    "how": "1 cup = 140 g (Relish estimate)"
+    "how": "1 cup = 249 g (USDA: 1 cup)"
    },
    {
     "line": "2 stalks lemongrass, smashed and cut into pieces",
@@ -92395,24 +92397,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1183.4,
-    "protein_g": 228.1,
-    "carbs_g": 24.7,
-    "fat_g": 18.1,
-    "saturated_fat_g": 3.8,
+    "calories": 571.2,
+    "protein_g": 108.5,
+    "carbs_g": 29.0,
+    "fat_g": 5.5,
+    "saturated_fat_g": 0.8,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 5047.3
+    "sodium_mg": 8490.5
    },
    "per_serving": {
-    "calories": 295.9,
-    "protein_g": 57.0,
-    "carbs_g": 6.2,
-    "fat_g": 4.5,
-    "saturated_fat_g": 0.9,
+    "calories": 142.8,
+    "protein_g": 27.1,
+    "carbs_g": 7.3,
+    "fat_g": 1.4,
+    "saturated_fat_g": 0.2,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 1261.8
+    "sodium_mg": 2122.6
    },
    "servings": 4,
    "at_least": [],
@@ -92421,15 +92423,16 @@
     "makrut lime leaves, torn (no USDA data)"
    ],
    "notes": [
-    "'chicken or shrimp stock': worked out with the first option, chicken",
+    "'chicken or shrimp stock': worked out with the first option, chicken broth",
+    "chicken broth: sodium varies by brand; USDA's typical value is used",
     "fish sauce: sodium varies by brand; USDA's typical value is used"
    ]
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 227,
-   "dish_g": 1420,
-   "share": 0.16,
+   "dish_g": 860,
+   "share": 0.264,
    "per_serving_g": 57,
    "plants": 1
   },
@@ -92896,23 +92899,24 @@
    },
    {
     "line": "2 cups chicken or vegetable broth",
-    "food": "chicken",
-    "group": "protein",
-    "state": "raw",
+    "food": "chicken broth",
+    "group": "liquid",
+    "state": "as sold",
     "sr": {
-     "ndb": "05062",
-     "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw"
+     "ndb": "06194",
+     "description": "Soup, chicken broth, ready-to-serve"
     },
     "alternatives": [
+     "chicken broth",
      "chicken",
      "vegetable broth",
      "beef broth"
     ],
     "grams": [
-     280.0,
-     280.0
+     498.0,
+     498.0
     ],
-    "how": "1 cup = 140 g (Relish estimate)"
+    "how": "1 cup = 249 g (USDA: 1 cup)"
    },
    {
     "line": "1 tsp sugar",
@@ -92974,24 +92978,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1072.7,
-    "protein_g": 79.5,
-    "carbs_g": 74.4,
-    "fat_g": 56.2,
-    "saturated_fat_g": 30.6,
+    "calories": 766.6,
+    "protein_g": 19.6,
+    "carbs_g": 76.5,
+    "fat_g": 49.9,
+    "saturated_fat_g": 29.1,
     "fiber_g": 32.3,
-    "sugar_g": 51.2,
-    "sodium_mg": 2156.7
+    "sugar_g": 53.4,
+    "sodium_mg": 3878.3
    },
    "per_serving": {
-    "calories": 268.2,
-    "protein_g": 19.9,
-    "carbs_g": 18.6,
-    "fat_g": 14.0,
-    "saturated_fat_g": 7.6,
+    "calories": 191.6,
+    "protein_g": 4.9,
+    "carbs_g": 19.1,
+    "fat_g": 12.5,
+    "saturated_fat_g": 7.3,
     "fiber_g": 8.1,
-    "sugar_g": 12.8,
-    "sodium_mg": 539.2
+    "sugar_g": 13.3,
+    "sodium_mg": 969.6
    },
    "servings": 4,
    "at_least": [
@@ -92999,14 +93003,15 @@
    ],
    "left_out": [],
    "notes": [
-    "'chicken or vegetable broth': worked out with the first option, chicken"
+    "'chicken or vegetable broth': worked out with the first option, chicken broth",
+    "chicken broth: sodium varies by brand; USDA's typical value is used"
    ]
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 1698,
-   "dish_g": 2089,
-   "share": 0.813,
+   "dish_g": 1809,
+   "share": 0.938,
    "per_serving_g": 424,
    "plants": 2
   },
@@ -97055,7 +97060,7 @@
  },
  "vietnamese-banh-xeo|regular": {
   "title": "Vietnamese Bánh Xèo",
-  "fingerprint": "03b22cea09",
+  "fingerprint": "a89435dc0c",
   "ingredients": [
    {
     "line": "1 cup rice flour",
@@ -97170,7 +97175,7 @@
     "how": "1 cup = 104 g (USDA: 1 cup)"
    },
    {
-    "line": "oil, lettuce, mint, perilla and nuoc cham dipping sauce",
+    "line": "3 tbsp neutral oil, for the skillet",
     "food": "vegetable oil",
     "group": "fat",
     "state": "raw",
@@ -97178,47 +97183,65 @@
      "ndb": "04044",
      "description": "Oil, soybean, salad or cooking"
     },
-    "problem": "no amount",
-    "nutrition": "not measured; left out"
+    "grams": [
+     40.8,
+     40.8
+    ],
+    "how": "1 tbsp = 13.6 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1 head lettuce, leaves separated",
+    "food": "lettuce",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11251",
+     "description": "Lettuce, cos or romaine, raw"
+    },
+    "grams": [
+     626.0,
+     626.0
+    ],
+    "how": "1 head = 626 g (USDA: 1 head)"
+   },
+   {
+    "line": "1 cup mint and perilla leaves",
+    "food": "mint",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02065",
+     "description": "Spearmint, fresh"
+    },
+    "grams": [
+     91.2,
+     91.2
+    ],
+    "how": "1 cup = 91.2 g (USDA: 2 tbsp x 16)"
+   },
+   {
+    "line": "1/2 cup nuoc cham dipping sauce",
+    "food": "nuoc cham",
+    "group": "sauce",
+    "state": "raw",
+    "grams": [
+     125.0,
+     125.0
+    ],
+    "how": "1 cup = 250 g (Relish estimate)",
+    "problem": "no exact USDA food yet: nuoc cham"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 2354.0,
-    "protein_g": 91.7,
-    "carbs_g": 119.4,
-    "fat_g": 171.4,
-    "saturated_fat_g": 87.2,
-    "fiber_g": null,
-    "sugar_g": null,
-    "sodium_mg": 394.8
-   },
-   "per_serving": {
-    "calories": 588.5,
-    "protein_g": 22.9,
-    "carbs_g": 29.9,
-    "fat_g": 42.8,
-    "saturated_fat_g": 21.8,
-    "fiber_g": null,
-    "sugar_g": null,
-    "sodium_mg": 98.7
-   },
-   "servings": 4,
-   "at_least": [
-    "calories",
-    "fat_g",
-    "saturated_fat_g"
-   ],
-   "left_out": [],
-   "notes": []
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "nuoc cham dipping sauce"
+  ],
   "plant": {
-   "qualifying_g": 253,
-   "dish_g": 1075,
-   "share": 0.235,
-   "per_serving_g": 63,
-   "plants": 2
+   "qualifying_g": 879,
+   "dish_g": 1944,
+   "share": 0.452,
+   "per_serving_g": 220,
+   "plants": 3
   },
   "plant_packed": false
  },
@@ -97457,14 +97480,15 @@
    },
    {
     "line": "1 lb beef or goat, cooked, with its stock",
-    "food": "beef",
+    "food": "cooked beef",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "13809",
-     "description": "Beef, chuck, arm pot roast, separable lean and fat, trimmed to 1/8\" fat, all grades, raw"
+     "ndb": "13810",
+     "description": "Beef, chuck, arm pot roast, separable lean and fat, trimmed to 1/8\" fat, all grades, cooked, braised"
     },
     "alternatives": [
+     "cooked beef",
      "beef",
      "goat",
      "beef broth"

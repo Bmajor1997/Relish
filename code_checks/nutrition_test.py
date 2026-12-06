@@ -60,6 +60,12 @@ class Grams(unittest.TestCase):
         self.assertAlmostEqual(lo, 4 * 5 * 28.3495, places=1)
         self.assertEqual(lo, hi)
 
+    def test_whole_ingredient_names_beat_their_parts(self):
+        self.assertEqual(grams("2|cups|chicken or vegetable broth")[0], "chicken broth")
+        self.assertEqual(grams("1/2|cup|oil-packed sun-dried tomatoes, drained")[0], "sun-dried tomatoes")
+        food, _ = match_food(RESOLVED, "salt-free Cajun seasoning")
+        self.assertEqual(food.key, "spice blend")
+
     def test_the_first_named_food_wins(self):
         self.assertEqual(grams("2||dried red chilies, soaked in hot water")[0], "dried chiles")
         self.assertEqual(grams("4||large flour tortillas")[0], "flour tortillas")

@@ -10036,7 +10036,10 @@
       { "amount": "8", "unit": "oz", "item": "pork belly, thinly sliced" },
       { "amount": "8", "unit": "oz", "item": "shrimp, peeled" },
       { "amount": "2", "unit": "cups", "item": "bean sprouts" },
-      { "amount": "", "unit": "", "item": "oil, lettuce, mint, perilla and nuoc cham dipping sauce" }
+      { "amount": "3", "unit": "tbsp", "item": "neutral oil, for the skillet" },
+      { "amount": "1", "unit": "head", "item": "lettuce, leaves separated" },
+      { "amount": "1", "unit": "cup", "item": "mint and perilla leaves" },
+      { "amount": "1/2", "unit": "cup", "item": "nuoc cham dipping sauce" }
     ],
     "steps": [
       "Whisk the rice flour, coconut milk, water, turmeric, green onions and a pinch of salt. Rest 30 minutes.",

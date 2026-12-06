@@ -95,25 +95,6 @@
     }
   },
   "0325697012": { "servings": 4, "plant": { "qualifying_g": 0, "dish_g": 3099, "share": 0.0, "per_serving_g": 0, "plants": 0 } },
-  "03b22cea09": {
-    "servings": 4,
-    "plant": { "qualifying_g": 253, "dish_g": 1075, "share": 0.235, "per_serving_g": 63, "plants": 2 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 588.5,
-        "protein_g": 22.9,
-        "carbs_g": 29.9,
-        "fat_g": 42.8,
-        "saturated_fat_g": 21.8,
-        "fiber_g": null,
-        "sugar_g": null,
-        "sodium_mg": 98.7
-      },
-      "at_least": ["calories", "fat_g", "saturated_fat_g"],
-      "left_out": [],
-      "notes": []
-    }
-  },
   "041629f70e": { "servings": 4, "plant": { "qualifying_g": 370, "dish_g": 1392, "share": 0.266, "per_serving_g": 93, "plants": 2 } },
   "042f869207": {
     "servings": 4,
@@ -724,22 +705,23 @@
   },
   "16d7444c09": {
     "servings": 4,
-    "plant": { "qualifying_g": 365, "dish_g": 2165, "share": 0.169, "per_serving_g": 91, "plants": 2 },
+    "plant": { "qualifying_g": 365, "dish_g": 1325, "share": 0.276, "per_serving_g": 91, "plants": 2 },
     "nutrition": {
       "per_serving": {
-        "calories": 747.5,
-        "protein_g": 60.3,
-        "carbs_g": 65.2,
-        "fat_g": 23.5,
-        "saturated_fat_g": 10.2,
+        "calories": 517.9,
+        "protein_g": 15.4,
+        "carbs_g": 66.9,
+        "fat_g": 18.7,
+        "saturated_fat_g": 9.0,
         "fiber_g": 2.1,
         "sugar_g": null,
-        "sodium_mg": 508.5
+        "sodium_mg": 1799.7
       },
       "at_least": [],
       "left_out": [],
       "notes": [
-        "'chicken or vegetable stock, kept hot': worked out with the first option, chicken",
+        "'chicken or vegetable stock, kept hot': worked out with the first option, chicken broth",
+        "chicken broth: sodium varies by brand; USDA's typical value is used",
         "parmesan: sodium varies by brand; USDA's typical value is used"
       ]
     }
@@ -1644,22 +1626,23 @@
   },
   "3825b36b0b": {
     "servings": 4,
-    "plant": { "qualifying_g": 227, "dish_g": 1420, "share": 0.16, "per_serving_g": 57, "plants": 1 },
+    "plant": { "qualifying_g": 227, "dish_g": 860, "share": 0.264, "per_serving_g": 57, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 295.9,
-        "protein_g": 57.0,
-        "carbs_g": 6.2,
-        "fat_g": 4.5,
-        "saturated_fat_g": 0.9,
+        "calories": 142.8,
+        "protein_g": 27.1,
+        "carbs_g": 7.3,
+        "fat_g": 1.4,
+        "saturated_fat_g": 0.2,
         "fiber_g": null,
         "sugar_g": null,
-        "sodium_mg": 1261.8
+        "sodium_mg": 2122.6
       },
       "at_least": [],
       "left_out": ["galangal (no USDA data)", "makrut lime leaves, torn (no USDA data)"],
       "notes": [
-        "'chicken or shrimp stock': worked out with the first option, chicken",
+        "'chicken or shrimp stock': worked out with the first option, chicken broth",
+        "chicken broth: sodium varies by brand; USDA's typical value is used",
         "fish sauce: sodium varies by brand; USDA's typical value is used"
       ]
     }
@@ -3245,21 +3228,24 @@
   },
   "68acd63309": {
     "servings": 4,
-    "plant": { "qualifying_g": 1698, "dish_g": 2089, "share": 0.813, "per_serving_g": 424, "plants": 2 },
+    "plant": { "qualifying_g": 1698, "dish_g": 1809, "share": 0.938, "per_serving_g": 424, "plants": 2 },
     "nutrition": {
       "per_serving": {
-        "calories": 268.2,
-        "protein_g": 19.9,
-        "carbs_g": 18.6,
-        "fat_g": 14.0,
-        "saturated_fat_g": 7.6,
+        "calories": 191.6,
+        "protein_g": 4.9,
+        "carbs_g": 19.1,
+        "fat_g": 12.5,
+        "saturated_fat_g": 7.3,
         "fiber_g": 8.1,
-        "sugar_g": 12.8,
-        "sodium_mg": 539.2
+        "sugar_g": 13.3,
+        "sodium_mg": 969.6
       },
       "at_least": ["carbs_g"],
       "left_out": [],
-      "notes": ["'chicken or vegetable broth': worked out with the first option, chicken"]
+      "notes": [
+        "'chicken or vegetable broth': worked out with the first option, chicken broth",
+        "chicken broth: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
   "68e0ffb509": {
@@ -5082,6 +5068,7 @@
   },
   "a72f22950f": { "servings": 6, "plant": { "qualifying_g": 165, "dish_g": 1952, "share": 0.085, "per_serving_g": 28, "plants": 1 } },
   "a73bcb4e07": { "servings": 2, "plant": { "qualifying_g": 0, "dish_g": 803, "share": 0.0, "per_serving_g": 0, "plants": 0 } },
+  "a89435dc0c": { "servings": 4, "plant": { "qualifying_g": 879, "dish_g": 1944, "share": 0.452, "per_serving_g": 220, "plants": 3 } },
   "a91a10e508": { "servings": 4, "plant": { "qualifying_g": 1459, "dish_g": 1628, "share": 0.896, "per_serving_g": 365, "plants": 4 } },
   "a98295b50a": { "servings": 6, "plant": { "qualifying_g": 230, "dish_g": 1093, "share": 0.21, "per_serving_g": 38, "plants": 2 } },
   "a9c32f940c": { "servings": 4, "plant": { "qualifying_g": 665, "dish_g": 1505, "share": 0.442, "per_serving_g": 166, "plants": 3 } },
@@ -5765,7 +5752,7 @@
   },
   "c95c07f508": {
     "servings": 4,
-    "plant": { "qualifying_g": 248, "dish_g": 1313, "share": 0.188, "per_serving_g": 62, "plants": 2 },
+    "plant": { "qualifying_g": 248, "dish_g": 1306, "share": 0.189, "per_serving_g": 62, "plants": 2 },
     "nutrition": {
       "per_serving": {
         "calories": 374.9,
@@ -5775,10 +5762,10 @@
         "saturated_fat_g": 1.3,
         "fiber_g": null,
         "sugar_g": null,
-        "sodium_mg": 1600.2
+        "sodium_mg": 437.5
       },
       "at_least": [],
-      "left_out": [],
+      "left_out": ["salt-free Cajun seasoning (no USDA data)"],
       "notes": ["basmati rice: canned or cooked, worked out from USDA's dry food at its cooked weight"]
     }
   },
@@ -6311,17 +6298,17 @@
   },
   "de2f52c30c": {
     "servings": 4,
-    "plant": { "qualifying_g": 408, "dish_g": 1724, "share": 0.237, "per_serving_g": 102, "plants": 3 },
+    "plant": { "qualifying_g": 436, "dish_g": 1697, "share": 0.257, "per_serving_g": 109, "plants": 4 },
     "nutrition": {
       "per_serving": {
-        "calories": 573.0,
-        "protein_g": 39.3,
-        "carbs_g": 47.6,
-        "fat_g": 24.6,
-        "saturated_fat_g": 4.6,
-        "fiber_g": 5.0,
-        "sugar_g": 1.9,
-        "sodium_mg": 789.5
+        "calories": 467.2,
+        "protein_g": 39.7,
+        "carbs_g": 49.2,
+        "fat_g": 12.0,
+        "saturated_fat_g": 2.6,
+        "fiber_g": 5.4,
+        "sugar_g": null,
+        "sodium_mg": 807.8
       },
       "at_least": [],
       "left_out": [],
