@@ -16,6 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SUBSET = ROOT / "data" / "nutrition" / "sr28-subset.json"
+# Foods SR Legacy doesn't have, copied by FDC ID from FoodData Central's Foundation Foods and FNDDS (survey) data.
+FDC_FOODS = ROOT / "data" / "nutrition" / "fdc-foods.json"
 RULE = ROOT / "apps" / "mobile" / "src" / "recipes" / "plantPackedRule.json"
 
 NUTRIENTS = {  # SR nutrient number -> the app's key
@@ -220,7 +222,13 @@ def mixture(food, subset):
 
 
 def load_subset():
-    return json.loads(SUBSET.read_text(encoding="utf-8"))
+    subset = json.loads(SUBSET.read_text(encoding="utf-8"))
+    extra = json.loads(FDC_FOODS.read_text(encoding="utf-8"))["foods"]
+    clash = set(extra) & set(subset["foods"])
+    if clash:
+        raise SystemExit(f"FoodData Central and SR Legacy both describe: {sorted(clash)}")
+    subset["foods"].update(extra)
+    return subset
 
 
 def rule():
@@ -364,7 +372,9 @@ def measure_recipe(recipe, foods, subset):
         choice = re.search(r"\bor\b|\bsuch as\b", item.lower())
         # The choices start at the parenthesis that holds the "or", if there is one ("(cod, halibut or mahi-mahi)").
         options = choice and (re.search(r"\((?=[^()]*$)", item.lower()[: choice.start()]) or choice)
-        if food.pending and options:
+        # "8 flying fish fillets, or 1 1/2 lb white fish": the other choice has its own amount, so this one's doesn't fit it.
+        own_amount = options and re.match(r"\s*(?:or|such as)\s+\d", item.lower()[choice.start():])
+        if food.pending and options and not own_amount:
             # "firm white fish (cod, halibut or mahi-mahi)": use the first option the line names that USDA lists
             named = [f for f in mentioned if f is not food and not f.pending and f.group not in ("equipment", "seasoning")
                      and (f.sr or f.parts or f.group == "liquid") and f.pattern.search(item.lower()).start() > options.start()

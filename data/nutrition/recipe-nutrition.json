@@ -1500,7 +1500,6 @@
      "description": "Fish, catfish, channel, farmed, raw"
     },
     "alternatives": [
-     "white fish",
      "catfish",
      "tilapia",
      "cod"
@@ -1789,7 +1788,6 @@
     "steamed jasmine rice, to serve"
    ],
    "notes": [
-    "'firm white fish (catfish, tilapia or cod), cut into bite-size pieces': worked out with catfish, which the recipe names",
     "'firm white fish (catfish, tilapia or cod), cut into bite-size pieces': worked out with the first option, catfish",
     "'galangal or ginger, peeled and sliced': worked out with the first option, small herbs",
     "'palm or brown sugar': worked out with the first option, brown sugar",
@@ -2690,7 +2688,7 @@
      110.0
     ],
     "how": "1 cup = 110 g (Relish estimate)",
-    "problem": "no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone"
+    "problem": "no exact USDA food yet: white, vegetarian and vegan cheeses, cheese curds, frying cheese, mascarpone"
    },
    {
     "line": "2 cups shredded cooked beef, black beans or diced avocado, for filling",
@@ -6923,13 +6921,16 @@
     "line": "8 slices prosciutto",
     "food": "prosciutto",
     "group": "protein",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2705879",
+     "description": "Ham, prosciutto"
+    },
     "grams": [
-     112.0,
-     112.0
+     73.6,
+     73.6
     ],
-    "how": "1 slice = 14 g (Relish estimate)",
-    "problem": "no exact USDA food yet: prosciutto"
+    "how": "1 slice = 9.2 g (USDA: 1 thin slice)"
    },
    {
     "line": "1 sheet puff pastry (about 14 oz)",
@@ -6962,14 +6963,50 @@
     "how": "1 medium = 44 g (USDA: 1 medium)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "prosciutto"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 4985.3,
+    "protein_g": 288.8,
+    "carbs_g": 141.6,
+    "fat_g": 362.0,
+    "saturated_fat_g": 141.1,
+    "fiber_g": 12.1,
+    "sugar_g": 19.4,
+    "sodium_mg": 3449.9
+   },
+   "per_serving": {
+    "calories": 830.9,
+    "protein_g": 48.1,
+    "carbs_g": 23.6,
+    "fat_g": 60.3,
+    "saturated_fat_g": 23.5,
+    "fiber_g": 2.0,
+    "sugar_g": 3.2,
+    "sodium_mg": 575.0
+   },
+   "servings": 6,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [
+    "Dijon mustard (no USDA data)"
+   ],
+   "notes": [
+    "other mustards isn't in USDA data, so every value is at least what's shown"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 730,
-   "dish_g": 2351,
-   "share": 0.311,
+   "dish_g": 2312,
+   "share": 0.316,
    "per_serving_g": 122,
    "plants": 2
   },
@@ -7315,12 +7352,15 @@
     "food": "mixed berries",
     "group": "fruit",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2709271",
+     "description": "Berries, NFS"
+    },
     "grams": [
-     145.0,
-     145.0
+     150.0,
+     150.0
     ],
-    "how": "1 cup = 145 g (Relish estimate)",
-    "problem": "no exact USDA food yet: mixed berries (the kinds aren't named)"
+    "how": "1 cup = 150 g (USDA: 1 cup)"
    },
    {
     "line": "1 cup whipped cream",
@@ -7353,15 +7393,38 @@
     "how": "1 cup = 315 g (USDA: 1 cup)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mixed berries"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2668.4,
+    "protein_g": 55.7,
+    "carbs_g": 316.6,
+    "fat_g": 131.7,
+    "saturated_fat_g": 78.1,
+    "fiber_g": 9.8,
+    "sugar_g": 109.9,
+    "sodium_mg": 3700.8
+   },
+   "per_serving": {
+    "calories": 667.1,
+    "protein_g": 13.9,
+    "carbs_g": 79.2,
+    "fat_g": 32.9,
+    "saturated_fat_g": 19.5,
+    "fiber_g": 2.4,
+    "sugar_g": 27.5,
+    "sodium_mg": 925.2
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 145,
-   "dish_g": 1220,
-   "share": 0.119,
-   "per_serving_g": 36,
+   "qualifying_g": 150,
+   "dish_g": 1225,
+   "share": 0.122,
+   "per_serving_g": 38,
    "plants": 1
   },
   "plant_packed": false
@@ -7573,7 +7636,7 @@
      28.3
     ],
     "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: porcini, king oyster and wood ear mushrooms"
+    "problem": "no exact USDA food yet: porcini and wood ear mushrooms"
    },
    {
     "line": "1 cup boiling water, for the mushrooms",
@@ -7850,7 +7913,7 @@
      28.3
     ],
     "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: porcini, king oyster and wood ear mushrooms"
+    "problem": "no exact USDA food yet: porcini and wood ear mushrooms"
    },
    {
     "line": "1 cup boiling water, for the mushrooms",
@@ -8142,7 +8205,7 @@
      28.3
     ],
     "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: porcini, king oyster and wood ear mushrooms"
+    "problem": "no exact USDA food yet: porcini and wood ear mushrooms"
    },
    {
     "line": "1 cup boiling water, for the mushrooms",
@@ -18757,12 +18820,15 @@
     "food": "mixed mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2709793",
+     "description": "Mushrooms, raw"
+    },
     "grams": [
      1134.0,
      1134.0
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: mixed mushrooms (the kinds aren't named)"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "1 1/2 tsp salt, divided",
@@ -18971,10 +19037,36 @@
     "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mixed mushrooms (cremini, oyster, king oyster), thickly sliced"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2419.5,
+    "protein_g": 91.3,
+    "carbs_g": 303.3,
+    "fat_g": 96.2,
+    "saturated_fat_g": 34.9,
+    "fiber_g": 40.3,
+    "sugar_g": 50.5,
+    "sodium_mg": 4934.3
+   },
+   "per_serving": {
+    "calories": 604.9,
+    "protein_g": 22.8,
+    "carbs_g": 75.8,
+    "fat_g": 24.1,
+    "saturated_fat_g": 8.7,
+    "fiber_g": 10.1,
+    "sugar_g": 12.6,
+    "sodium_mg": 1233.6
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "'Hungarian wax or bell pepper, chopped': worked out with the first option, hungarian wax",
+    "vegetable broth: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 1584,
    "dish_g": 2241,
@@ -18993,12 +19085,15 @@
     "food": "mixed mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2709793",
+     "description": "Mushrooms, raw"
+    },
     "grams": [
      1134.0,
      1134.0
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: mixed mushrooms (the kinds aren't named)"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "1 1/2 tsp salt, divided",
@@ -19232,7 +19327,6 @@
   ],
   "nutrition": null,
   "unknown": [
-   "mixed mushrooms (cremini, oyster, king oyster), thickly sliced",
    "cashew cream"
   ],
   "plant": {
@@ -19638,15 +19732,18 @@
    },
    {
     "line": "2  poblano peppers, seeded and diced",
-    "food": "long green peppers",
+    "food": "poblano",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2747662",
+     "description": "Peppers, poblano, seeded, raw"
+    },
     "grams": [
-     90.0,
-     90.0
+     250.0,
+     250.0
     ],
-    "how": "1 medium = 45 g (Relish estimate)",
-    "problem": "no exact USDA food yet: poblano, Anaheim, sivri and other long peppers"
+    "how": "1 medium = 125 g (Relish estimate)"
    },
    {
     "line": "1  onion, diced",
@@ -19791,15 +19888,40 @@
     "how": "1 cup = 16 g (USDA: 0.25 cup)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "poblano peppers, seeded and diced"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1983.5,
+    "protein_g": 118.4,
+    "carbs_g": 215.2,
+    "fat_g": 74.3,
+    "saturated_fat_g": null,
+    "fiber_g": 20.3,
+    "sugar_g": 31.1,
+    "sodium_mg": 2881.9
+   },
+   "per_serving": {
+    "calories": 495.9,
+    "protein_g": 29.6,
+    "carbs_g": 53.8,
+    "fat_g": 18.6,
+    "saturated_fat_g": null,
+    "fiber_g": 5.1,
+    "sugar_g": 7.8,
+    "sodium_mg": 720.5
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "cheddar: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 742,
-   "dish_g": 1830,
-   "share": 0.405,
-   "per_serving_g": 185,
+   "qualifying_g": 902,
+   "dish_g": 1990,
+   "share": 0.453,
+   "per_serving_g": 225,
    "plants": 4
   },
   "plant_packed": false
@@ -24504,13 +24626,16 @@
     "line": "1 tbsp Shaoxing wine",
     "food": "shaoxing",
     "group": "liquid",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2710691",
+     "description": "Wine, rice"
+    },
     "grams": [
      15.0,
      15.0
     ],
-    "how": "1 tbsp = 15 g (Relish estimate)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "1 tbsp oyster sauce",
@@ -24562,29 +24687,28 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2508.4,
-    "protein_g": 161.4,
-    "carbs_g": 85.6,
+    "calories": 2528.5,
+    "protein_g": 161.5,
+    "carbs_g": 86.4,
     "fat_g": 165.6,
     "saturated_fat_g": 57.0,
     "fiber_g": 2.4,
     "sugar_g": 69.4,
-    "sodium_mg": 3876.5
+    "sodium_mg": 3876.8
    },
    "per_serving": {
-    "calories": 627.1,
-    "protein_g": 40.3,
-    "carbs_g": 21.4,
+    "calories": 632.1,
+    "protein_g": 40.4,
+    "carbs_g": 21.6,
     "fat_g": 41.4,
     "saturated_fat_g": 14.3,
     "fiber_g": 0.6,
     "sugar_g": 17.3,
-    "sodium_mg": 969.1
+    "sodium_mg": 969.2
    },
    "servings": 4,
    "at_least": [],
    "left_out": [
-    "Shaoxing wine (no USDA data)",
     "five-spice powder (no USDA data)",
     "red fermented bean curd or a few drops red food coloring (optional)"
    ],
@@ -25970,15 +26094,18 @@
   "ingredients": [
    {
     "line": "1 cup plain unsweetened nut-free dairy-free yogurt made from soy",
-    "food": "dairy-free substitute",
+    "food": "soy yogurt",
     "group": "dairy",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2707444",
+     "description": "Yogurt, soy"
+    },
     "grams": [
-     240.0,
-     240.0
+     245.0,
+     245.0
     ],
-    "how": "1 cup = 240 g (Relish estimate)",
-    "problem": "no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter)"
+    "how": "1 cup = 245 g (USDA: 1 cup)"
    },
    {
     "line": "1  garlic clove, finely grated",
@@ -26068,14 +26195,41 @@
     "how": "1 cup = 8.9 g (USDA: 1 cup sprigs)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "plain unsweetened nut-free dairy-free yogurt made from soy"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 816.2,
+    "protein_g": 30.0,
+    "carbs_g": 89.6,
+    "fat_g": 39.8,
+    "saturated_fat_g": 5.2,
+    "fiber_g": 18.4,
+    "sugar_g": 29.9,
+    "sodium_mg": 1197.5
+   },
+   "per_serving": {
+    "calories": 408.1,
+    "protein_g": 15.0,
+    "carbs_g": 44.8,
+    "fat_g": 19.9,
+    "saturated_fat_g": 2.6,
+    "fiber_g": 9.2,
+    "sugar_g": 15.0,
+    "sodium_mg": 598.8
+   },
+   "servings": 2,
+   "at_least": [],
+   "left_out": [
+    "Aleppo pepper flakes (no USDA data)"
+   ],
+   "notes": [
+    "sugar: USDA has no value for dill (a few grams), so it isn't counted"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 255,
-   "dish_g": 529,
-   "share": 0.483,
+   "dish_g": 534,
+   "share": 0.478,
    "per_serving_g": 128,
    "plants": 1
   },
@@ -28203,22 +28357,20 @@
   "ingredients": [
    {
     "line": "8  flying fish fillets, or 1 1/2 lb thin white fish fillets, such as tilapia",
-    "food": "tilapia",
+    "food": "flying fish",
     "group": "protein",
     "state": "raw",
-    "sr": {
-     "ndb": "15261",
-     "description": "Fish, tilapia, raw"
-    },
     "alternatives": [
+     "flying fish",
      "white fish",
      "tilapia"
     ],
     "grams": [
-     920.0,
-     920.0
+     480.0,
+     480.0
     ],
-    "how": "1 fillet = 115 g (Relish estimate)"
+    "how": "1 medium = 60 g (Relish estimate)",
+    "problem": "no exact USDA food yet: flying fish"
    },
    {
     "line": "2  limes, juiced",
@@ -28463,55 +28615,14 @@
     "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 2522.0,
-    "protein_g": 212.8,
-    "carbs_g": 246.1,
-    "fat_g": 79.3,
-    "saturated_fat_g": 42.7,
-    "fiber_g": 24.0,
-    "sugar_g": 31.7,
-    "sodium_mg": 5276.2
-   },
-   "per_serving": {
-    "calories": 630.5,
-    "protein_g": 53.2,
-    "carbs_g": 61.5,
-    "fat_g": 19.8,
-    "saturated_fat_g": 10.7,
-    "fiber_g": 6.0,
-    "sugar_g": 7.9,
-    "sodium_mg": 1319.1
-   },
-   "servings": 4,
-   "at_least": [
-    "calories",
-    "carbs_g",
-    "fat_g",
-    "fiber_g",
-    "protein_g",
-    "saturated_fat_g",
-    "sodium_mg",
-    "sugar_g"
-   ],
-   "left_out": [
-    "Bajan seasoning (green onion, thyme, parsley, garlic and hot pepper blended) (no USDA data)"
-   ],
-   "notes": [
-    "'fish or vegetable stock': worked out with the first option, vegetable broth",
-    "'flying fish fillets, or 1 1/2 lb thin white fish fillets, such as tilapia': worked out with the first option, tilapia",
-    "'flying fish fillets, or 1 1/2 lb thin white fish fillets, such as tilapia': worked out with tilapia, which the recipe names",
-    "hot sauce: sodium varies by brand; USDA's typical value is used",
-    "spice blend isn't in USDA data, so every value is at least what's shown",
-    "vegetable broth: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "flying fish fillets, or 1 1/2 lb thin white fish fillets, such as tilapia"
+  ],
   "plant": {
    "qualifying_g": 750,
-   "dish_g": 2814,
-   "share": 0.267,
+   "dish_g": 2374,
+   "share": 0.316,
    "per_serving_g": 188,
    "plants": 4
   },
@@ -29559,15 +29670,18 @@
   "ingredients": [
    {
     "line": "1 1/2 lb king oyster mushrooms, sliced lengthwise into 1/3-inch planks",
-    "food": "porcini",
+    "food": "king oyster mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2003599",
+     "description": "Mushroom, king oyster"
+    },
     "grams": [
      680.4,
      680.4
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: porcini, king oyster and wood ear mushrooms"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "2  limes, juiced, plus wedges to serve",
@@ -29767,10 +29881,44 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "king oyster mushrooms, sliced lengthwise into 1/3-inch planks"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1961.6,
+    "protein_g": 54.4,
+    "carbs_g": 221.3,
+    "fat_g": 100.0,
+    "saturated_fat_g": null,
+    "fiber_g": 26.6,
+    "sugar_g": null,
+    "sodium_mg": 3538.5
+   },
+   "per_serving": {
+    "calories": 490.4,
+    "protein_g": 13.6,
+    "carbs_g": 55.3,
+    "fat_g": 25.0,
+    "saturated_fat_g": null,
+    "fiber_g": 6.7,
+    "sugar_g": null,
+    "sodium_mg": 884.6
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "fat_g"
+   ],
+   "left_out": [
+    "limes, juiced, plus wedges to serve",
+    "French fries, coleslaw or peas and rice, to serve"
+   ],
+   "notes": [
+    "'French fries, coleslaw or peas and rice, to serve': worked out with the first option, french fries",
+    "ketchup: sodium varies by brand; USDA's typical value is used",
+    "mayonnaise: sodium varies by brand; USDA's typical value is used",
+    "oil soaked up in frying isn't counted"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 680,
    "dish_g": 1348,
@@ -29786,15 +29934,18 @@
   "ingredients": [
    {
     "line": "1 1/2 lb king oyster mushrooms, sliced lengthwise into 1/3-inch planks",
-    "food": "porcini",
+    "food": "king oyster mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2003599",
+     "description": "Mushroom, king oyster"
+    },
     "grams": [
      680.4,
      680.4
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: porcini, king oyster and wood ear mushrooms"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "2  limes, juiced, plus wedges to serve",
@@ -29946,16 +30097,19 @@
    },
    {
     "line": "1/2 cup vegan mayo",
-    "food": "dairy-free substitute",
+    "food": "vegan mayonnaise",
     "part_of": "1/2 cup vegan mayo mixed with 2 tbsp ketchup and hot sauce, for dipping",
-    "group": "dairy",
+    "group": "fat",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2710205",
+     "description": "Vegan mayonnaise"
+    },
     "grams": [
-     120.0,
-     120.0
+     112.5,
+     112.5
     ],
-    "how": "1 cup = 240 g (Relish estimate)",
-    "problem": "no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter)"
+    "how": "1 cup = 225 g (USDA: 1 cup)"
    },
    {
     "line": "2 tbsp ketchup and hot sauce, for dipping",
@@ -29992,15 +30146,47 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "king oyster mushrooms, sliced lengthwise into 1/3-inch planks",
-   "vegan mayo"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1358.2,
+    "protein_g": 40.8,
+    "carbs_g": 248.8,
+    "fat_g": 27.8,
+    "saturated_fat_g": null,
+    "fiber_g": 27.4,
+    "sugar_g": null,
+    "sodium_mg": 3251.0
+   },
+   "per_serving": {
+    "calories": 339.6,
+    "protein_g": 10.2,
+    "carbs_g": 62.2,
+    "fat_g": 6.9,
+    "saturated_fat_g": null,
+    "fiber_g": 6.8,
+    "sugar_g": null,
+    "sodium_mg": 812.8
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "fat_g"
+   ],
+   "left_out": [
+    "limes, juiced, plus wedges to serve",
+    "French fries, vinegar slaw or peas and rice, to serve"
+   ],
+   "notes": [
+    "'French fries, vinegar slaw or peas and rice, to serve': worked out with the first option, french fries",
+    "ketchup: sodium varies by brand; USDA's typical value is used",
+    "oil soaked up in frying isn't counted"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 680,
-   "dish_g": 1273,
-   "share": 0.534,
+   "dish_g": 1266,
+   "share": 0.538,
    "per_serving_g": 170,
    "plants": 1
   },
@@ -30234,7 +30420,7 @@
      36.7
     ],
     "how": "1 cup = 110 g (Relish estimate)",
-    "problem": "no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone"
+    "problem": "no exact USDA food yet: white, vegetarian and vegan cheeses, cheese curds, frying cheese, mascarpone"
    },
    {
     "line": "1 lb cremini mushrooms, sliced",
@@ -30994,7 +31180,6 @@
    "at_least": [],
    "left_out": [],
    "notes": [
-    "'firm white-fish fillets, such as cod (about 5 oz each)': worked out with cod, which the recipe names",
     "breadcrumbs: sodium varies by brand; USDA's typical value is used"
    ]
   },
@@ -32091,13 +32276,16 @@
     "line": "1 tbsp Shaoxing wine",
     "food": "shaoxing",
     "group": "liquid",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2710691",
+     "description": "Wine, rice"
+    },
     "grams": [
      15.0,
      15.0
     ],
-    "how": "1 tbsp = 15 g (Relish estimate)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "2 tsp sweet bean sauce or hoisin",
@@ -32312,12 +32500,15 @@
     "food": "mixed mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2709793",
+     "description": "Mushrooms, raw"
+    },
     "grams": [
      340.2,
      340.2
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: mixed mushrooms (the kinds aren't named)"
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "1 tbsp neutral oil",
@@ -32338,13 +32529,16 @@
     "line": "1 tbsp Shaoxing wine",
     "food": "shaoxing",
     "group": "liquid",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2710691",
+     "description": "Wine, rice"
+    },
     "grams": [
      15.0,
      15.0
     ],
-    "how": "1 tbsp = 15 g (Relish estimate)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "2 tsp sweet bean sauce or hoisin",
@@ -32538,7 +32732,6 @@
   ],
   "nutrition": null,
   "unknown": [
-   "mixed mushrooms and firm tofu, finely chopped",
    "chili oil with sediment",
    "fresh thin wheat noodles"
   ],
@@ -32560,12 +32753,15 @@
     "food": "mixed mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2709793",
+     "description": "Mushrooms, raw"
+    },
     "grams": [
      340.2,
      340.2
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: mixed mushrooms (the kinds aren't named)"
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "1 tbsp neutral oil",
@@ -32586,13 +32782,16 @@
     "line": "1 tbsp Shaoxing wine",
     "food": "shaoxing",
     "group": "liquid",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2710691",
+     "description": "Wine, rice"
+    },
     "grams": [
      15.0,
      15.0
     ],
-    "how": "1 tbsp = 15 g (Relish estimate)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "2 tsp sweet bean sauce or hoisin",
@@ -32786,7 +32985,6 @@
   ],
   "nutrition": null,
   "unknown": [
-   "mixed mushrooms and firm tofu, finely chopped",
    "chili oil with sediment",
    "fresh thin wheat noodles"
   ],
@@ -33741,13 +33939,16 @@
     "line": "1 tbsp Shaoxing wine",
     "food": "shaoxing",
     "group": "liquid",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2710691",
+     "description": "Wine, rice"
+    },
     "grams": [
      15.0,
      15.0
     ],
-    "how": "1 tbsp = 15 g (Relish estimate)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "40  round dumpling wrappers",
@@ -35165,15 +35366,18 @@
    },
    {
     "line": "1/4 cup vegan mayonnaise",
-    "food": "dairy-free substitute",
-    "group": "dairy",
+    "food": "vegan mayonnaise",
+    "group": "fat",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2710205",
+     "description": "Vegan mayonnaise"
+    },
     "grams": [
-     60.0,
-     60.0
+     56.2,
+     56.2
     ],
-    "how": "1 cup = 240 g (Relish estimate)",
-    "problem": "no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter)"
+    "how": "1 cup = 225 g (USDA: 1 cup)"
    },
    {
     "line": "1/4 cup dairy-free sour cream",
@@ -35249,14 +35453,13 @@
   ],
   "nutrition": null,
   "unknown": [
-   "vegan mayonnaise",
    "dairy-free sour cream",
    "finely crumbled vegan feta-style cheese"
   ],
   "plant": {
    "qualifying_g": 408,
-   "dish_g": 741,
-   "share": 0.551,
+   "dish_g": 737,
+   "share": 0.554,
    "per_serving_g": 102,
    "plants": 1
   },
@@ -38405,7 +38608,6 @@
      "description": "Fish, cod, Atlantic, raw"
     },
     "alternatives": [
-     "white fish",
      "cod",
      "halibut"
     ],
@@ -38715,7 +38917,6 @@
    "notes": [
     "'Mexican crema or sour cream': worked out with sour cream, which the recipe names",
     "'Mexican crema or sour cream': worked out with the first option, sour cream",
-    "'firm white fish (cod, halibut or mahi-mahi), cut into 4 x 1 inch strips': worked out with cod, which the recipe names",
     "'firm white fish (cod, halibut or mahi-mahi), cut into 4 x 1 inch strips': worked out with the first option, cod",
     "corn tortillas: sodium varies by brand; USDA's typical value is used",
     "mayonnaise: sodium varies by brand; USDA's typical value is used",
@@ -39706,7 +39907,7 @@
      320.0
     ],
     "how": "1 medium = 80 g (Relish estimate)",
-    "problem": "no exact USDA food yet: flatbreads (injera, naan and others)"
+    "problem": "no exact USDA food yet: flatbreads (naan and others)"
    },
    {
     "line": "4  lemon wedges",
@@ -40442,13 +40643,16 @@
     "line": "1 tbsp Shaoxing wine",
     "food": "shaoxing",
     "group": "liquid",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2710691",
+     "description": "Wine, rice"
+    },
     "grams": [
      15.0,
      15.0
     ],
-    "how": "1 tbsp = 15 g (Relish estimate)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "1  large egg white",
@@ -40705,19 +40909,19 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1540.9,
+    "calories": 1561.0,
     "protein_g": 146.1,
-    "carbs_g": 152.2,
+    "carbs_g": 153.0,
     "fat_g": 34.6,
     "saturated_fat_g": 8.5,
     "fiber_g": 3.9,
     "sugar_g": 44.7,
-    "sodium_mg": 3652.2
+    "sodium_mg": 3652.5
    },
    "per_serving": {
-    "calories": 385.2,
+    "calories": 390.3,
     "protein_g": 36.5,
-    "carbs_g": 38.1,
+    "carbs_g": 38.2,
     "fat_g": 8.6,
     "saturated_fat_g": 2.1,
     "fiber_g": 1.0,
@@ -40736,7 +40940,6 @@
     "sugar_g"
    ],
    "left_out": [
-    "Shaoxing wine (no USDA data)",
     "dark soy sauce (no USDA data)",
     "Chinese rice vinegar (no USDA data)",
     "toasted sesame seeds, to serve",
@@ -42417,7 +42620,7 @@
      226.8
     ],
     "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone"
+    "problem": "no exact USDA food yet: white, vegetarian and vegan cheeses, cheese curds, frying cheese, mascarpone"
    }
   ],
   "nutrition": null,
@@ -43585,24 +43788,50 @@
    },
    {
     "line": "1/4 cup grated cheese",
-    "food": "unnamed cheese",
+    "food": "grated cheese",
     "group": "dairy",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2705704",
+     "description": "Cheese, NFS"
+    },
     "grams": [
-     27.5,
-     27.5
+     28.2,
+     28.2
     ],
-    "how": "1 cup = 110 g (Relish estimate)",
-    "problem": "no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone"
+    "how": "1 cup = 113 g (USDA: 1 cup)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "grated cheese"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 3417.8,
+    "protein_g": 167.4,
+    "carbs_g": 343.5,
+    "fat_g": 151.8,
+    "saturated_fat_g": 66.4,
+    "fiber_g": 23.3,
+    "sugar_g": 60.6,
+    "sodium_mg": 3788.0
+   },
+   "per_serving": {
+    "calories": 569.6,
+    "protein_g": 27.9,
+    "carbs_g": 57.3,
+    "fat_g": 25.3,
+    "saturated_fat_g": 11.1,
+    "fiber_g": 3.9,
+    "sugar_g": 10.1,
+    "sodium_mg": 631.3
+   },
+   "servings": 6,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 594,
-   "dish_g": 2475,
+   "dish_g": 2476,
    "share": 0.24,
    "per_serving_g": 99,
    "plants": 2
@@ -43788,7 +44017,7 @@
      27.5
     ],
     "how": "1 cup = 110 g (Relish estimate)",
-    "problem": "no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone"
+    "problem": "no exact USDA food yet: white, vegetarian and vegan cheeses, cheese curds, frying cheese, mascarpone"
    }
   ],
   "nutrition": null,
@@ -44295,7 +44524,7 @@
      36.7
     ],
     "how": "1 cup = 110 g (Relish estimate)",
-    "problem": "no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone"
+    "problem": "no exact USDA food yet: white, vegetarian and vegan cheeses, cheese curds, frying cheese, mascarpone"
    },
    {
     "line": "1/4 tsp salt",
@@ -45272,7 +45501,7 @@
     },
     "alternatives": [
      "oyster mushrooms",
-     "porcini",
+     "king oyster mushrooms",
      "mushrooms"
     ],
     "grams": [
@@ -45508,7 +45737,7 @@
     },
     "alternatives": [
      "oyster mushrooms",
-     "porcini",
+     "king oyster mushrooms",
      "mushrooms"
     ],
     "grams": [
@@ -48811,7 +49040,7 @@
      180.0
     ],
     "how": "1 medium = 45 g (Relish estimate)",
-    "problem": "no exact USDA food yet: poblano, Anaheim, sivri and other long peppers"
+    "problem": "no exact USDA food yet: Anaheim, sivri and other long peppers"
    }
   ],
   "nutrition": null,
@@ -52389,7 +52618,7 @@
      320.0
     ],
     "how": "1 medium = 80 g (Relish estimate)",
-    "problem": "no exact USDA food yet: flatbreads (injera, naan and others)"
+    "problem": "no exact USDA food yet: flatbreads (naan and others)"
    }
   ],
   "nutrition": null,
@@ -52561,7 +52790,7 @@
      320.0
     ],
     "how": "1 medium = 80 g (Relish estimate)",
-    "problem": "no exact USDA food yet: flatbreads (injera, naan and others)"
+    "problem": "no exact USDA food yet: flatbreads (naan and others)"
    }
   ],
   "nutrition": null,
@@ -52937,13 +53166,16 @@
     "line": "1 cup tofu puffs, halved",
     "food": "fried tofu",
     "group": "legume",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2707448",
+     "description": "Soybean curd, deep fried"
+    },
     "grams": [
      100.0,
      100.0
     ],
-    "how": "1 cup = 100 g (Relish estimate)",
-    "problem": "no exact USDA food yet: fried tofu and tofu puffs"
+    "how": "1 cup = 100 g (Relish estimate)"
    },
    {
     "line": "8 oz rice vermicelli, soaked",
@@ -52990,8 +53222,7 @@
   ],
   "nutrition": null,
   "unknown": [
-   "laksa paste",
-   "tofu puffs, halved"
+   "laksa paste"
   ],
   "plant": {
    "qualifying_g": 308,
@@ -57421,7 +57652,7 @@
      226.8
     ],
     "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone"
+    "problem": "no exact USDA food yet: white, vegetarian and vegan cheeses, cheese curds, frying cheese, mascarpone"
    },
    {
     "line": "4  eggs",
@@ -57610,7 +57841,7 @@
      226.8
     ],
     "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone"
+    "problem": "no exact USDA food yet: white, vegetarian and vegan cheeses, cheese curds, frying cheese, mascarpone"
    },
    {
     "line": "4  eggs",
@@ -60234,15 +60465,18 @@
    },
    {
     "line": "2 cups shredded Oaxaca cheese",
-    "food": "unnamed cheese",
+    "food": "oaxaca cheese",
     "group": "dairy",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2647441",
+     "description": "Cheese, oaxaca, solid"
+    },
     "grams": [
-     220.0,
-     220.0
+     226.0,
+     226.0
     ],
-    "how": "1 cup = 110 g (Relish estimate)",
-    "problem": "no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone"
+    "how": "1 cup = 113 g (Relish estimate)"
    },
    {
     "line": "1  white onion, finely chopped",
@@ -60292,12 +60526,11 @@
   ],
   "nutrition": null,
   "unknown": [
-   "beef chuck and short ribs",
-   "shredded Oaxaca cheese"
+   "beef chuck and short ribs"
   ],
   "plant": {
    "qualifying_g": 589,
-   "dish_g": 3447,
+   "dish_g": 3453,
    "share": 0.171,
    "per_serving_g": 74,
    "plants": 2
@@ -60310,15 +60543,18 @@
   "ingredients": [
    {
     "line": "6  poblano chiles",
-    "food": "long green peppers",
+    "food": "poblano",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2747662",
+     "description": "Peppers, poblano, seeded, raw"
+    },
     "grams": [
-     270.0,
-     270.0
+     750.0,
+     750.0
     ],
-    "how": "1 medium = 45 g (Relish estimate)",
-    "problem": "no exact USDA food yet: poblano, Anaheim, sivri and other long peppers"
+    "how": "1 medium = 125 g (Relish estimate)"
    },
    {
     "line": "1 lb ground pork and beef",
@@ -60566,14 +60802,13 @@
   ],
   "nutrition": null,
   "unknown": [
-   "poblano chiles",
    "Mexican crema"
   ],
   "plant": {
-   "qualifying_g": 1289,
-   "dish_g": 2254,
-   "share": 0.572,
-   "per_serving_g": 215,
+   "qualifying_g": 1769,
+   "dish_g": 2734,
+   "share": 0.647,
+   "per_serving_g": 295,
    "plants": 8
   },
   "plant_packed": true
@@ -60708,15 +60943,18 @@
    },
    {
     "line": "4  injera flatbreads (teff, often mixed with wheat)",
-    "food": "flatbread",
+    "food": "injera",
     "group": "grain",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2707796",
+     "description": "Injera, Ethiopian bread"
+    },
     "grams": [
-     320.0,
-     320.0
+     508.0,
+     508.0
     ],
-    "how": "1 medium = 80 g (Relish estimate)",
-    "problem": "no exact USDA food yet: flatbreads (injera, naan and others)"
+    "how": "1 medium = 127 g (USDA: 1 injera (12\" dia))"
    },
    {
     "line": "2 tbsp chopped fresh parsley",
@@ -60734,14 +60972,41 @@
     "how": "1 cup = 60 g (USDA: 1 cup chopped)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "injera flatbreads (teff, often mixed with wheat)"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1529.2,
+    "protein_g": 64.2,
+    "carbs_g": 248.8,
+    "fat_g": 35.9,
+    "saturated_fat_g": 5.6,
+    "fiber_g": 45.2,
+    "sugar_g": null,
+    "sodium_mg": 2808.4
+   },
+   "per_serving": {
+    "calories": 382.3,
+    "protein_g": 16.1,
+    "carbs_g": 62.2,
+    "fat_g": 9.0,
+    "saturated_fat_g": 1.4,
+    "fiber_g": 11.3,
+    "sugar_g": null,
+    "sodium_mg": 702.1
+   },
+   "servings": 4,
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [
+    "berbere spice blend (no USDA data)"
+   ],
+   "notes": []
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 982,
-   "dish_g": 1362,
-   "share": 0.721,
+   "dish_g": 1550,
+   "share": 0.634,
    "per_serving_g": 245,
    "plants": 3
   },
@@ -62978,13 +63243,16 @@
     "line": "3  cubes of fried tofu (8 oz)",
     "food": "fried tofu",
     "group": "legume",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2707448",
+     "description": "Soybean curd, deep fried"
+    },
     "grams": [
      226.8,
      226.8
     ],
-    "how": "8 oz in all, as written",
-    "problem": "no exact USDA food yet: fried tofu and tofu puffs"
+    "how": "8 oz in all, as written"
    },
    {
     "line": "cilantro, lime wedges, chili flakes, fried onions and split pea fritters, to serve",
@@ -62999,10 +63267,40 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "cubes of fried tofu (8 oz)"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2615.0,
+    "protein_g": 97.1,
+    "carbs_g": 343.2,
+    "fat_g": 108.0,
+    "saturated_fat_g": 16.6,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 4276.0
+   },
+   "per_serving": {
+    "calories": 435.8,
+    "protein_g": 16.2,
+    "carbs_g": 57.2,
+    "fat_g": 18.0,
+    "saturated_fat_g": 2.8,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 712.7
+   },
+   "servings": 6,
+   "at_least": [],
+   "left_out": [
+    "sliced banana stem or banana blossom (optional)",
+    "cilantro, lime wedges, chili flakes, fried onions and split pea fritters, to serve"
+   ],
+   "notes": [
+    "miso: sodium varies by brand; USDA's typical value is used",
+    "rice noodles: canned or cooked, worked out from USDA's dry food at its cooked weight",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 1252,
    "dish_g": 2017,
@@ -64281,7 +64579,6 @@
      "description": "Fish, cod, Atlantic, raw"
     },
     "alternatives": [
-     "white fish",
      "cod",
      "halibut",
      "snapper"
@@ -64525,7 +64822,6 @@
     "steamed rice, to serve"
    ],
    "notes": [
-    "'firm white fish fillets (such as cod, halibut or snapper), cut into 2-inch pieces': worked out with cod, which the recipe names",
     "'firm white fish fillets (such as cod, halibut or snapper), cut into 2-inch pieces': worked out with the first option, cod"
    ]
   },
@@ -66658,12 +66954,15 @@
     "food": "mixed mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2709793",
+     "description": "Mushrooms, raw"
+    },
     "grams": [
      340.2,
      340.2
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: mixed mushrooms (the kinds aren't named)"
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "1  shallot, minced",
@@ -66738,10 +67037,37 @@
     "nutrition": "not measured; left out"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mixed mushrooms, sliced"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2102.3,
+    "protein_g": 61.1,
+    "carbs_g": 270.4,
+    "fat_g": 75.0,
+    "saturated_fat_g": 36.1,
+    "fiber_g": 10.7,
+    "sugar_g": null,
+    "sodium_mg": 7202.1
+   },
+   "per_serving": {
+    "calories": 525.6,
+    "protein_g": 15.3,
+    "carbs_g": 67.6,
+    "fat_g": 18.7,
+    "saturated_fat_g": 9.0,
+    "fiber_g": 2.7,
+    "sugar_g": null,
+    "sodium_mg": 1800.5
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "'chicken or vegetable stock, kept hot': worked out with the first option, chicken broth",
+    "chicken broth: sodium varies by brand; USDA's typical value is used",
+    "parmesan: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 365,
    "dish_g": 1325,
@@ -67085,13 +67411,16 @@
     "line": "1 cup pico de gallo",
     "food": "pico de gallo",
     "group": "vegetable",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2709737",
+     "description": "Salsa, pico de gallo"
+    },
     "grams": [
-     160.0,
-     160.0
+     240.0,
+     240.0
     ],
-    "how": "1 cup = 160 g (Relish estimate)",
-    "problem": "no exact USDA food yet: pico de gallo"
+    "how": "1 cup = 240 g (USDA: 1 cup)"
    },
    {
     "line": "1/2 cup sour cream",
@@ -67112,25 +67441,56 @@
     "line": "1 cup guacamole",
     "food": "guacamole",
     "group": "vegetable",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2709307",
+     "description": "Guacamole, NFS"
+    },
     "grams": [
      230.0,
      230.0
     ],
-    "how": "1 cup = 230 g (Relish estimate)",
-    "problem": "no exact USDA food yet: guacamole"
+    "how": "1 cup = 230 g (Relish estimate)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "pico de gallo",
-   "guacamole"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 4826.0,
+    "protein_g": 211.0,
+    "carbs_g": 320.1,
+    "fat_g": 307.9,
+    "saturated_fat_g": 116.2,
+    "fiber_g": 55.3,
+    "sugar_g": 17.0,
+    "sodium_mg": 7635.0
+   },
+   "per_serving": {
+    "calories": 804.3,
+    "protein_g": 35.2,
+    "carbs_g": 53.4,
+    "fat_g": 51.3,
+    "saturated_fat_g": 19.4,
+    "fiber_g": 9.2,
+    "sugar_g": 2.8,
+    "sodium_mg": 1272.5
+   },
+   "servings": 6,
+   "at_least": [],
+   "left_out": [
+    "gluten-free taco seasoning (such as McCormick Gluten Free) (no USDA data)"
+   ],
+   "notes": [
+    "black beans: drained, counted per gram with USDA's canned (solids and liquid) values",
+    "cheddar: sodium varies by brand; USDA's typical value is used",
+    "tortilla chips: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 645,
-   "dish_g": 1976,
-   "share": 0.327,
-   "per_serving_g": 108,
+   "qualifying_g": 725,
+   "dish_g": 2056,
+   "share": 0.353,
+   "per_serving_g": 121,
    "plants": 3
   },
   "plant_packed": false
@@ -68476,7 +68836,7 @@
     },
     "alternatives": [
      "oyster mushrooms",
-     "porcini",
+     "king oyster mushrooms",
      "mushrooms"
     ],
     "grams": [
@@ -68692,7 +69052,7 @@
     },
     "alternatives": [
      "oyster mushrooms",
-     "porcini",
+     "king oyster mushrooms",
      "mushrooms"
     ],
     "grams": [
@@ -69207,12 +69567,12 @@
    },
    {
     "line": "1 cup berries or sliced banana",
-    "food": "banana",
+    "food": "mixed berries",
     "group": "fruit",
     "state": "raw",
     "sr": {
-     "ndb": "09040",
-     "description": "Bananas, raw"
+     "ndb": "FDC 2709271",
+     "description": "Berries, NFS"
     },
     "alternatives": [
      "mixed berries",
@@ -69222,36 +69582,35 @@
      150.0,
      150.0
     ],
-    "how": "1 cup = 150 g (USDA: 1 cup, sliced)"
+    "how": "1 cup = 150 g (USDA: 1 cup)"
    }
   ],
   "nutrition": {
    "batch": {
-    "calories": 656.4,
-    "protein_g": 20.1,
-    "carbs_g": 119.2,
-    "fat_g": 13.7,
-    "saturated_fat_g": 5.6,
-    "fiber_g": 12.8,
-    "sugar_g": 48.7,
-    "sodium_mg": 257.6
+    "calories": 588.9,
+    "protein_g": 19.4,
+    "carbs_g": 99.8,
+    "fat_g": 13.6,
+    "saturated_fat_g": 5.5,
+    "fiber_g": 11.9,
+    "sugar_g": 39.7,
+    "sodium_mg": 256.1
    },
    "per_serving": {
-    "calories": 328.2,
-    "protein_g": 10.0,
-    "carbs_g": 59.6,
-    "fat_g": 6.9,
-    "saturated_fat_g": 2.8,
-    "fiber_g": 6.4,
-    "sugar_g": 24.4,
-    "sodium_mg": 128.8
+    "calories": 294.4,
+    "protein_g": 9.7,
+    "carbs_g": 49.9,
+    "fat_g": 6.8,
+    "saturated_fat_g": 2.7,
+    "fiber_g": 6.0,
+    "sugar_g": 19.9,
+    "sodium_mg": 128.0
    },
    "servings": 2,
    "at_least": [],
    "left_out": [],
    "notes": [
-    "'berries or sliced banana': worked out with banana, which the recipe names",
-    "'berries or sliced banana': worked out with the first option, banana",
+    "'berries or sliced banana': worked out with the first option, mixed berries",
     "'honey or maple syrup': worked out with the first option, honey"
    ]
   },
@@ -72862,7 +73221,6 @@
      "description": "Fish, sea bass, mixed species, raw"
     },
     "alternatives": [
-     "white fish",
      "sea bass",
      "halibut"
     ],
@@ -73017,7 +73375,6 @@
     "aji amarillo or habanero, minced (no USDA data)"
    ],
    "notes": [
-    "'very fresh firm white fish (such as sea bass or halibut), cubed': worked out with sea bass, which the recipe names",
     "'very fresh firm white fish (such as sea bass or halibut), cubed': worked out with the first option, sea bass"
    ]
   },
@@ -73787,15 +74144,18 @@
    },
    {
     "line": "2 cups mashed potatoes",
-    "food": "prepared potatoes",
+    "food": "mashed potatoes",
     "group": "potato",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2709492",
+     "description": "Potato, mashed, NFS"
+    },
     "grams": [
-     420.0,
-     420.0
+     500.0,
+     500.0
     ],
-    "how": "1 cup = 210 g (Relish estimate)",
-    "problem": "no exact USDA food yet: mashed potatoes and hash browns"
+    "how": "1 cup = 250 g (USDA: 1 cup)"
    },
    {
     "line": "1 cup shredded sharp cheddar",
@@ -73855,14 +74215,41 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mashed potatoes"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 3142.0,
+    "protein_g": 86.1,
+    "carbs_g": 393.6,
+    "fat_g": 134.9,
+    "saturated_fat_g": 75.1,
+    "fiber_g": 18.0,
+    "sugar_g": 21.0,
+    "sodium_mg": 2271.7
+   },
+   "per_serving": {
+    "calories": 523.7,
+    "protein_g": 14.4,
+    "carbs_g": 65.6,
+    "fat_g": 22.5,
+    "saturated_fat_g": 12.5,
+    "fiber_g": 3.0,
+    "sugar_g": 3.5,
+    "sodium_mg": 378.6
+   },
+   "servings": 6,
+   "at_least": [],
+   "left_out": [
+    "sour cream, to serve"
+   ],
+   "notes": [
+    "cheddar: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 110,
-   "dish_g": 1240,
-   "share": 0.089,
+   "dish_g": 1320,
+   "share": 0.083,
    "per_serving_g": 18,
    "plants": 1
   },
@@ -74001,12 +74388,15 @@
     "food": "mixed greens",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2709792",
+     "description": "Mixed salad greens, raw"
+    },
     "grams": [
-     120.0,
-     120.0
+     140.0,
+     140.0
     ],
-    "how": "1 cup = 30 g (Relish estimate)",
-    "problem": "no exact USDA food yet: mixed salad greens"
+    "how": "1 cup = 35 g (USDA: 1 cup)"
    },
    {
     "line": "4  lemon wedges",
@@ -74024,15 +74414,40 @@
     "how": "1 wedge = 7 g (USDA: 1 wedge or slice (1/8 of one 2-1/8\" dia lemon))"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mixed salad greens"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2016.0,
+    "protein_g": 105.9,
+    "carbs_g": 134.3,
+    "fat_g": 117.8,
+    "saturated_fat_g": 28.4,
+    "fiber_g": 18.2,
+    "sugar_g": 8.8,
+    "sodium_mg": 2282.3
+   },
+   "per_serving": {
+    "calories": 504.0,
+    "protein_g": 26.5,
+    "carbs_g": 33.6,
+    "fat_g": 29.4,
+    "saturated_fat_g": 7.1,
+    "fiber_g": 4.6,
+    "sugar_g": 2.2,
+    "sodium_mg": 570.6
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "'red pepper flakes, or to taste': worked out with the first option, cayenne"
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 120,
-   "dish_g": 1440,
-   "share": 0.083,
-   "per_serving_g": 30,
+   "qualifying_g": 140,
+   "dish_g": 1460,
+   "share": 0.096,
+   "per_serving_g": 35,
    "plants": 1
   },
   "plant_packed": false
@@ -74170,12 +74585,15 @@
     "food": "mixed greens",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2709792",
+     "description": "Mixed salad greens, raw"
+    },
     "grams": [
-     120.0,
-     120.0
+     140.0,
+     140.0
     ],
-    "how": "1 cup = 30 g (Relish estimate)",
-    "problem": "no exact USDA food yet: mixed salad greens"
+    "how": "1 cup = 35 g (USDA: 1 cup)"
    },
    {
     "line": "4  lemon wedges",
@@ -74193,15 +74611,40 @@
     "how": "1 wedge = 7 g (USDA: 1 wedge or slice (1/8 of one 2-1/8\" dia lemon))"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mixed salad greens"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1532.3,
+    "protein_g": 53.1,
+    "carbs_g": 249.7,
+    "fat_g": 41.1,
+    "saturated_fat_g": 5.1,
+    "fiber_g": 50.4,
+    "sugar_g": 29.2,
+    "sodium_mg": 2928.8
+   },
+   "per_serving": {
+    "calories": 383.1,
+    "protein_g": 13.3,
+    "carbs_g": 62.4,
+    "fat_g": 10.3,
+    "saturated_fat_g": 1.3,
+    "fiber_g": 12.6,
+    "sugar_g": 7.3,
+    "sodium_mg": 732.2
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "'red pepper flakes, or to taste': worked out with the first option, cayenne"
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 630,
-   "dish_g": 1412,
-   "share": 0.446,
-   "per_serving_g": 158,
+   "qualifying_g": 650,
+   "dish_g": 1432,
+   "share": 0.454,
+   "per_serving_g": 163,
    "plants": 2
   },
   "plant_packed": false
@@ -74339,12 +74782,15 @@
     "food": "mixed greens",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2709792",
+     "description": "Mixed salad greens, raw"
+    },
     "grams": [
-     120.0,
-     120.0
+     140.0,
+     140.0
     ],
-    "how": "1 cup = 30 g (Relish estimate)",
-    "problem": "no exact USDA food yet: mixed salad greens"
+    "how": "1 cup = 35 g (USDA: 1 cup)"
    },
    {
     "line": "4  lemon wedges",
@@ -74362,15 +74808,40 @@
     "how": "1 wedge = 7 g (USDA: 1 wedge or slice (1/8 of one 2-1/8\" dia lemon))"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mixed salad greens"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1532.3,
+    "protein_g": 53.1,
+    "carbs_g": 249.7,
+    "fat_g": 41.1,
+    "saturated_fat_g": 5.1,
+    "fiber_g": 50.4,
+    "sugar_g": 29.2,
+    "sodium_mg": 2928.8
+   },
+   "per_serving": {
+    "calories": 383.1,
+    "protein_g": 13.3,
+    "carbs_g": 62.4,
+    "fat_g": 10.3,
+    "saturated_fat_g": 1.3,
+    "fiber_g": 12.6,
+    "sugar_g": 7.3,
+    "sodium_mg": 732.2
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "'red pepper flakes, or to taste': worked out with the first option, cayenne"
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 630,
-   "dish_g": 1412,
-   "share": 0.446,
-   "per_serving_g": 158,
+   "qualifying_g": 650,
+   "dish_g": 1432,
+   "share": 0.454,
+   "per_serving_g": 163,
    "plants": 2
   },
   "plant_packed": false
@@ -75849,7 +76320,7 @@
      220.0
     ],
     "how": "1 cup = 110 g (Relish estimate)",
-    "problem": "no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone"
+    "problem": "no exact USDA food yet: white, vegetarian and vegan cheeses, cheese curds, frying cheese, mascarpone"
    },
    {
     "line": "kosher salt, to taste",
@@ -76320,6 +76791,10 @@
      "ndb": "01026",
      "description": "Cheese, mozzarella, whole milk"
     },
+    "alternatives": [
+     "mozzarella",
+     "oaxaca cheese"
+    ],
     "grams": [
      112.0,
      112.0
@@ -76441,6 +76916,7 @@
    ],
    "left_out": [],
    "notes": [
+    "'shredded mozzarella or quesillo': worked out with the first option, mozzarella",
     "mozzarella: sodium varies by brand; USDA's typical value is used",
     "refried beans: sodium varies by brand; USDA's typical value is used"
    ]
@@ -80851,12 +81327,15 @@
     "food": "farro",
     "group": "whole_grain",
     "state": "dry",
+    "sr": {
+     "ndb": "FDC 2710828",
+     "description": "Farro, pearled, dry, raw"
+    },
     "grams": [
      180.0,
      180.0
     ],
-    "how": "1 cup = 180 g (Relish estimate)",
-    "problem": "no exact USDA food yet: farro"
+    "how": "1 cup = 180 g (Relish estimate)"
    },
    {
     "line": "3 cups water",
@@ -81002,10 +81481,35 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "dry quick-cooking farro, rinsed"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2199.1,
+    "protein_g": 142.4,
+    "carbs_g": 170.4,
+    "fat_g": 109.3,
+    "saturated_fat_g": null,
+    "fiber_g": 20.7,
+    "sugar_g": null,
+    "sodium_mg": 1504.4
+   },
+   "per_serving": {
+    "calories": 549.8,
+    "protein_g": 35.6,
+    "carbs_g": 42.6,
+    "fat_g": 27.3,
+    "saturated_fat_g": null,
+    "fiber_g": 5.2,
+    "sugar_g": null,
+    "sodium_mg": 376.1
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [
+    "lemon wedges, to serve"
+   ],
+   "notes": []
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 913,
    "dish_g": 1570,
@@ -81024,12 +81528,15 @@
     "food": "farro",
     "group": "whole_grain",
     "state": "dry",
+    "sr": {
+     "ndb": "FDC 2710828",
+     "description": "Farro, pearled, dry, raw"
+    },
     "grams": [
      180.0,
      180.0
     ],
-    "how": "1 cup = 180 g (Relish estimate)",
-    "problem": "no exact USDA food yet: farro"
+    "how": "1 cup = 180 g (Relish estimate)"
    },
    {
     "line": "3 cups water",
@@ -81175,10 +81682,35 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "dry quick-cooking farro, rinsed"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1371.9,
+    "protein_g": 44.6,
+    "carbs_g": 228.8,
+    "fat_g": 39.5,
+    "saturated_fat_g": null,
+    "fiber_g": 36.8,
+    "sugar_g": null,
+    "sodium_mg": 1710.8
+   },
+   "per_serving": {
+    "calories": 343.0,
+    "protein_g": 11.2,
+    "carbs_g": 57.2,
+    "fat_g": 9.9,
+    "saturated_fat_g": null,
+    "fiber_g": 9.2,
+    "sugar_g": null,
+    "sodium_mg": 427.7
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [
+    "lemon wedges, to serve"
+   ],
+   "notes": []
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 1168,
    "dish_g": 1258,
@@ -81197,12 +81729,15 @@
     "food": "farro",
     "group": "whole_grain",
     "state": "dry",
+    "sr": {
+     "ndb": "FDC 2710828",
+     "description": "Farro, pearled, dry, raw"
+    },
     "grams": [
      180.0,
      180.0
     ],
-    "how": "1 cup = 180 g (Relish estimate)",
-    "problem": "no exact USDA food yet: farro"
+    "how": "1 cup = 180 g (Relish estimate)"
    },
    {
     "line": "3 cups water",
@@ -81348,10 +81883,35 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "dry quick-cooking farro, rinsed"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1371.9,
+    "protein_g": 44.6,
+    "carbs_g": 228.8,
+    "fat_g": 39.5,
+    "saturated_fat_g": null,
+    "fiber_g": 36.8,
+    "sugar_g": null,
+    "sodium_mg": 1710.8
+   },
+   "per_serving": {
+    "calories": 343.0,
+    "protein_g": 11.2,
+    "carbs_g": 57.2,
+    "fat_g": 9.9,
+    "saturated_fat_g": null,
+    "fiber_g": 9.2,
+    "sugar_g": null,
+    "sodium_mg": 427.7
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [
+    "lemon wedges, to serve"
+   ],
+   "notes": []
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 1168,
    "dish_g": 1258,
@@ -81736,15 +82296,18 @@
    },
    {
     "line": "2  king oyster mushrooms, sliced",
-    "food": "porcini",
+    "food": "king oyster mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2003599",
+     "description": "Mushroom, king oyster"
+    },
     "grams": [
      200.0,
      200.0
     ],
-    "how": "1 medium = 100 g (Relish estimate)",
-    "problem": "no exact USDA food yet: porcini, king oyster and wood ear mushrooms"
+    "how": "1 medium = 100 g (Relish estimate)"
    },
    {
     "line": "7 oz firm tofu, cut in large cubes",
@@ -81884,10 +82447,38 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "king oyster mushrooms, sliced"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 817.4,
+    "protein_g": 36.8,
+    "carbs_g": 157.5,
+    "fat_g": 10.2,
+    "saturated_fat_g": null,
+    "fiber_g": 17.2,
+    "sugar_g": null,
+    "sodium_mg": 51.3
+   },
+   "per_serving": {
+    "calories": 408.7,
+    "protein_g": 18.4,
+    "carbs_g": 78.8,
+    "fat_g": 5.1,
+    "saturated_fat_g": null,
+    "fiber_g": 8.6,
+    "sugar_g": null,
+    "sodium_mg": 25.6
+   },
+   "servings": 2,
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [
+    "fresh ginseng roots (or 2 tbsp dried ginseng) (no USDA data)",
+    "radish kimchi, to serve"
+   ],
+   "notes": []
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 481,
    "dish_g": 757,
@@ -81918,15 +82509,18 @@
    },
    {
     "line": "2  king oyster mushrooms, sliced",
-    "food": "porcini",
+    "food": "king oyster mushrooms",
     "group": "vegetable",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2003599",
+     "description": "Mushroom, king oyster"
+    },
     "grams": [
      200.0,
      200.0
     ],
-    "how": "1 medium = 100 g (Relish estimate)",
-    "problem": "no exact USDA food yet: porcini, king oyster and wood ear mushrooms"
+    "how": "1 medium = 100 g (Relish estimate)"
    },
    {
     "line": "7 oz firm tofu, cut in large cubes",
@@ -82066,10 +82660,38 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "king oyster mushrooms, sliced"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 817.4,
+    "protein_g": 36.8,
+    "carbs_g": 157.5,
+    "fat_g": 10.2,
+    "saturated_fat_g": null,
+    "fiber_g": 17.2,
+    "sugar_g": null,
+    "sodium_mg": 51.3
+   },
+   "per_serving": {
+    "calories": 408.7,
+    "protein_g": 18.4,
+    "carbs_g": 78.8,
+    "fat_g": 5.1,
+    "saturated_fat_g": null,
+    "fiber_g": 8.6,
+    "sugar_g": null,
+    "sodium_mg": 25.6
+   },
+   "servings": 2,
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [
+    "fresh ginseng roots (or 2 tbsp dried ginseng) (no USDA data)",
+    "radish kimchi, to serve"
+   ],
+   "notes": []
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 481,
    "dish_g": 757,
@@ -83360,12 +83982,15 @@
     "food": "white fish",
     "group": "protein",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2706223",
+     "description": "Fish, raw"
+    },
     "grams": [
      907.2,
      907.2
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: unnamed white fish (the recipe should name one)"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "1 cup parsley, garlic and chile, pounded (rof)",
@@ -83520,10 +84145,47 @@
     "how": "1 cup = 185 g (USDA: 1 cup)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "firm white fish steaks"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 4606.9,
+    "protein_g": 220.8,
+    "carbs_g": 698.7,
+    "fat_g": 101.3,
+    "saturated_fat_g": 18.3,
+    "fiber_g": 55.0,
+    "sugar_g": 63.0,
+    "sodium_mg": 1124.7
+   },
+   "per_serving": {
+    "calories": 767.8,
+    "protein_g": 36.8,
+    "carbs_g": 116.4,
+    "fat_g": 16.9,
+    "saturated_fat_g": 3.1,
+    "fiber_g": 9.2,
+    "sugar_g": 10.5,
+    "sodium_mg": 187.5
+   },
+   "servings": 6,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [
+    "gluten-free bouillon cubes (such as Herb-Ox) (no USDA data)"
+   ],
+   "notes": [
+    "'cassava or sweet potato, in chunks': worked out with the first option, cassava",
+    "vegetable stock cubes isn't in USDA data, so every value is at least what's shown"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 1444,
    "dish_g": 4569,
@@ -84574,15 +85236,18 @@
    },
    {
     "line": "4 cups mashed potatoes",
-    "food": "prepared potatoes",
+    "food": "mashed potatoes",
     "group": "potato",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2709492",
+     "description": "Potato, mashed, NFS"
+    },
     "grams": [
-     840.0,
-     840.0
+     1000.0,
+     1000.0
     ],
-    "how": "1 cup = 210 g (Relish estimate)",
-    "problem": "no exact USDA food yet: mashed potatoes and hash browns"
+    "how": "1 cup = 250 g (USDA: 1 cup)"
    },
    {
     "line": "1/2 cup shredded cheddar (optional)",
@@ -84601,14 +85266,42 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mashed potatoes"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 3378.0,
+    "protein_g": 149.6,
+    "carbs_g": 239.6,
+    "fat_g": 201.8,
+    "saturated_fat_g": 91.3,
+    "fiber_g": 25.2,
+    "sugar_g": 44.2,
+    "sodium_mg": 3814.3
+   },
+   "per_serving": {
+    "calories": 563.0,
+    "protein_g": 24.9,
+    "carbs_g": 39.9,
+    "fat_g": 33.6,
+    "saturated_fat_g": 15.2,
+    "fiber_g": 4.2,
+    "sugar_g": 7.4,
+    "sodium_mg": 635.7
+   },
+   "servings": 6,
+   "at_least": [],
+   "left_out": [
+    "shredded cheddar (optional)"
+   ],
+   "notes": [
+    "beef broth: sodium varies by brand; USDA's typical value is used",
+    "worcestershire: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 398,
-   "dish_g": 1957,
-   "share": 0.203,
+   "dish_g": 2117,
+   "share": 0.188,
    "per_serving_g": 66,
    "plants": 4
   },
@@ -88617,13 +89310,16 @@
     "line": "1 tsp Shaoxing wine",
     "food": "shaoxing",
     "group": "liquid",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2710691",
+     "description": "Wine, rice"
+    },
     "grams": [
      5.0,
      5.0
     ],
-    "how": "1 cup = 240 g (Relish estimate)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 cup = 240 g (USDA: 1 fl oz x 8)"
    },
    {
     "line": "1/4 tsp ground white pepper",
@@ -88868,19 +89564,19 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1883.7,
+    "calories": 1890.4,
     "protein_g": 90.1,
-    "carbs_g": 193.2,
+    "carbs_g": 193.4,
     "fat_g": 82.7,
     "saturated_fat_g": 28.5,
     "fiber_g": 7.6,
     "sugar_g": 89.9,
-    "sodium_mg": 1970.3
+    "sodium_mg": 1970.4
    },
    "per_serving": {
-    "calories": 470.9,
+    "calories": 472.6,
     "protein_g": 22.5,
-    "carbs_g": 48.3,
+    "carbs_g": 48.4,
     "fat_g": 20.7,
     "saturated_fat_g": 7.1,
     "fiber_g": 1.9,
@@ -88899,7 +89595,6 @@
     "sugar_g"
    ],
    "left_out": [
-    "Shaoxing wine (no USDA data)",
     "rice vinegar (no USDA data)",
     "steamed rice, to serve"
    ],
@@ -90165,13 +90860,16 @@
     "line": "2 tbsp Shaoxing wine",
     "food": "shaoxing",
     "group": "liquid",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2710691",
+     "description": "Wine, rice"
+    },
     "grams": [
      30.0,
      30.0
     ],
-    "how": "1 tbsp = 15 g (Relish estimate)",
-    "problem": "no exact USDA food yet: Shaoxing wine"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "3  star anise",
@@ -90233,7 +90931,6 @@
   "nutrition": null,
   "unknown": [
    "doubanjiang",
-   "Shaoxing wine",
    "thick wheat noodles"
   ],
   "plant": {
@@ -91956,7 +92653,7 @@
      453.6
     ],
     "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone"
+    "problem": "no exact USDA food yet: white, vegetarian and vegan cheeses, cheese curds, frying cheese, mascarpone"
    },
    {
     "line": "1 1/2 cups strong brewed espresso, cooled",
@@ -96354,7 +97051,7 @@
     },
     "alternatives": [
      "cremini",
-     "porcini",
+     "king oyster mushrooms",
      "mushrooms"
     ],
     "grams": [
@@ -96608,7 +97305,7 @@
     },
     "alternatives": [
      "cremini",
-     "porcini",
+     "king oyster mushrooms",
      "mushrooms"
     ],
     "grams": [
@@ -97657,12 +98354,15 @@
     "food": "farro",
     "group": "whole_grain",
     "state": "dry",
+    "sr": {
+     "ndb": "FDC 2710828",
+     "description": "Farro, pearled, dry, raw"
+    },
     "grams": [
      180.0,
      180.0
     ],
-    "how": "1 cup = 180 g (Relish estimate)",
-    "problem": "no exact USDA food yet: farro"
+    "how": "1 cup = 180 g (Relish estimate)"
    },
    {
     "line": "3 cups water",
@@ -97807,10 +98507,33 @@
     "how": "1 tsp = 2.3 g (USDA: 1 tsp, ground)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "dry farro wheat"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1840.5,
+    "protein_g": 36.8,
+    "carbs_g": 292.3,
+    "fat_g": 74.1,
+    "saturated_fat_g": null,
+    "fiber_g": 38.7,
+    "sugar_g": null,
+    "sodium_mg": 1804.0
+   },
+   "per_serving": {
+    "calories": 460.1,
+    "protein_g": 9.2,
+    "carbs_g": 73.1,
+    "fat_g": 18.5,
+    "saturated_fat_g": null,
+    "fiber_g": 9.7,
+    "sugar_g": null,
+    "sodium_mg": 451.0
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 1417,
    "dish_g": 1589,
@@ -97923,13 +98646,16 @@
     "line": "4 oz smoked fish, flaked",
     "food": "smoked fish",
     "group": "protein",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2706230",
+     "description": "Fish, smoked"
+    },
     "grams": [
      113.4,
      113.4
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: smoked fish (the kind isn't named)"
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "2 tbsp ground crayfish",
@@ -97983,10 +98709,49 @@
     "nutrition": "not measured; left out"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "smoked fish, flaked"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 3156.1,
+    "protein_g": 217.9,
+    "carbs_g": 49.0,
+    "fat_g": 238.1,
+    "saturated_fat_g": 86.3,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 1363.9
+   },
+   "per_serving": {
+    "calories": 526.0,
+    "protein_g": 36.3,
+    "carbs_g": 8.2,
+    "fat_g": 39.7,
+    "saturated_fat_g": 14.4,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 227.3
+   },
+   "servings": 6,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg"
+   ],
+   "left_out": [
+    "scotch bonnet peppers (no USDA data)",
+    "ground crayfish (no USDA data)",
+    "gluten-free bouillon cubes (such as Herb-Ox) (no USDA data)"
+   ],
+   "notes": [
+    "'beef or goat, cooked, with its stock': worked out with the first option, cooked beef",
+    "scotch bonnet isn't in USDA data, so every value is at least what's shown",
+    "shrimp paste isn't in USDA data, so every value is at least what's shown",
+    "vegetable stock cubes isn't in USDA data, so every value is at least what's shown"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 476,
    "dish_g": 1351,
@@ -98555,13 +99320,16 @@
     "line": "1 tbsp Shaoxing wine",
     "food": "shaoxing",
     "group": "liquid",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2710691",
+     "description": "Wine, rice"
+    },
     "grams": [
      15.0,
      15.0
     ],
-    "how": "1 tbsp = 15 g (Relish estimate)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "1 tsp toasted sesame oil",
@@ -98691,29 +99459,28 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1643.5,
-    "protein_g": 75.4,
-    "carbs_g": 202.3,
+    "calories": 1663.6,
+    "protein_g": 75.5,
+    "carbs_g": 203.1,
     "fat_g": 56.7,
     "saturated_fat_g": 19.4,
     "fiber_g": 7.9,
     "sugar_g": null,
-    "sodium_mg": 2261.6
+    "sodium_mg": 2261.9
    },
    "per_serving": {
-    "calories": 410.9,
+    "calories": 415.9,
     "protein_g": 18.9,
-    "carbs_g": 50.6,
+    "carbs_g": 50.8,
     "fat_g": 14.2,
     "saturated_fat_g": 4.8,
     "fiber_g": 2.0,
     "sugar_g": null,
-    "sodium_mg": 565.4
+    "sodium_mg": 565.5
    },
    "servings": 4,
    "at_least": [],
    "left_out": [
-    "Shaoxing wine (no USDA data)",
     "Chinese black vinegar, to serve",
     "fresh ginger cut into fine matchsticks, to serve"
    ],

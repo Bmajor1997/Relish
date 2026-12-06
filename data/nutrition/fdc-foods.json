@@ -1,0 +1,470 @@
+{
+ "source": "USDA ARS, FoodData Central: Foundation Foods (October 2026) and FNDDS 2021-2023 (October 2024), https://fdc.nal.usda.gov/download-datasets (public domain, CC0). Values copied per FDC ID; the energy for Foundation Foods is Atwater energy when no 1008 value is given.",
+ "foods": {
+  "Berries, NFS": {
+   "ndb": "FDC 2709271",
+   "dataset": "FNDDS 2021-2023 (October 2024)",
+   "per_100g": {
+    "203": 0.66,
+    "204": 0.25,
+    "205": 9.94,
+    "208": 44.0,
+    "269": 6.21,
+    "291": 2.0,
+    "307": 0.0,
+    "606": 0.008
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 150.0
+    }
+   ]
+  },
+  "Cheese, NFS": {
+   "ndb": "FDC 2705704",
+   "dataset": "FNDDS 2021-2023 (October 2024)",
+   "per_100g": {
+    "203": 20.7,
+    "204": 31.3,
+    "205": 4.33,
+    "208": 381.0,
+    "269": 2.08,
+    "291": 0.0,
+    "307": 964.0,
+    "606": 17.8
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cracker-size slice",
+     "g": 9.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cubic inch",
+     "g": 17.3
+    },
+    {
+     "amount": 1.0,
+     "desc": "stick",
+     "g": 28.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "slice",
+     "g": 21.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 113.0
+    }
+   ]
+  },
+  "Cheese, oaxaca, solid": {
+   "ndb": "FDC 2647441",
+   "dataset": "Foundation Foods (October 2026)",
+   "per_100g": {
+    "203": 22.1,
+    "204": 22.1,
+    "205": 2.4,
+    "208": 298.0,
+    "269": null,
+    "291": null,
+    "307": 734.0,
+    "606": 12.7
+   },
+   "weights": []
+  },
+  "Farro, pearled, dry, raw": {
+   "ndb": "FDC 2710828",
+   "dataset": "Foundation Foods (October 2026)",
+   "per_100g": {
+    "203": 12.6,
+    "204": 3.1,
+    "205": 72.1,
+    "208": 344.0,
+    "269": null,
+    "291": 7.31,
+    "307": 0.845,
+    "606": null
+   },
+   "weights": []
+  },
+  "Fish, raw": {
+   "ndb": "FDC 2706223",
+   "dataset": "FNDDS 2021-2023 (October 2024)",
+   "per_100g": {
+    "203": 17.2,
+    "204": 2.34,
+    "205": 0.0,
+    "208": 94.0,
+    "269": 0.0,
+    "291": 0.0,
+    "307": 83.0,
+    "606": 0.557
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 135.0
+    }
+   ]
+  },
+  "Fish, smoked": {
+   "ndb": "FDC 2706230",
+   "dataset": "FNDDS 2021-2023 (October 2024)",
+   "per_100g": {
+    "203": 25.2,
+    "204": 0.96,
+    "205": 0.0,
+    "208": 116.0,
+    "269": 0.0,
+    "291": 0.0,
+    "307": 763.0,
+    "606": 0.173
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cubic inch",
+     "g": 17.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 135.0
+    }
+   ]
+  },
+  "Guacamole, NFS": {
+   "ndb": "FDC 2709307",
+   "dataset": "FNDDS 2021-2023 (October 2024)",
+   "per_100g": {
+    "203": 1.95,
+    "204": 14.2,
+    "205": 8.45,
+    "208": 155.0,
+    "269": 0.72,
+    "291": 6.5,
+    "307": 344.0,
+    "606": 2.06
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "tablespoon",
+     "g": 15.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "individual container",
+     "g": 70.0
+    }
+   ]
+  },
+  "Ham, prosciutto": {
+   "ndb": "FDC 2705879",
+   "dataset": "FNDDS 2021-2023 (October 2024)",
+   "per_100g": {
+    "203": 27.8,
+    "204": 8.32,
+    "205": 0.3,
+    "208": 195.0,
+    "269": 0.0,
+    "291": 0.0,
+    "307": 2700.0,
+    "606": 2.78
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "oz, boneless",
+     "g": 28.35
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 56.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "thin slice",
+     "g": 9.2
+    },
+    {
+     "amount": 1.0,
+     "desc": "slice, NFS",
+     "g": 9.2
+    }
+   ]
+  },
+  "Injera, Ethiopian bread": {
+   "ndb": "FDC 2707796",
+   "dataset": "FNDDS 2021-2023 (October 2024)",
+   "per_100g": {
+    "203": 2.55,
+    "204": 0.68,
+    "205": 19.4,
+    "208": 93.0,
+    "269": 1.03,
+    "291": 2.8,
+    "307": 226.0,
+    "606": 0.177
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "injera (12\" dia)",
+     "g": 127.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup, pieces",
+     "g": 68.0
+    }
+   ]
+  },
+  "Mixed salad greens, raw": {
+   "ndb": "FDC 2709792",
+   "dataset": "FNDDS 2021-2023 (October 2024)",
+   "per_100g": {
+    "203": 1.31,
+    "204": 0.21,
+    "205": 3.43,
+    "208": 21.0,
+    "269": 0.97,
+    "291": 1.4,
+    "307": 41.0,
+    "606": 0.034
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 35.0
+    }
+   ]
+  },
+  "Mushroom, king oyster": {
+   "ndb": "FDC 2003599",
+   "dataset": "Foundation Foods (October 2026)",
+   "per_100g": {
+    "203": 2.41,
+    "204": 0.308,
+    "205": 8.5,
+    "208": 38.5,
+    "269": null,
+    "291": 3.01,
+    "307": 0.771,
+    "606": null
+   },
+   "weights": []
+  },
+  "Mushrooms, raw": {
+   "ndb": "FDC 2709793",
+   "dataset": "FNDDS 2021-2023 (October 2024)",
+   "per_100g": {
+    "203": 2.9,
+    "204": 0.35,
+    "205": 4.13,
+    "208": 31.0,
+    "269": 1.98,
+    "291": 1.7,
+    "307": 6.0,
+    "606": 0.05
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "whole",
+     "g": 18.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "piece/slice",
+     "g": 6.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 70.0
+    }
+   ]
+  },
+  "Peppers, poblano, seeded, raw": {
+   "ndb": "FDC 2747662",
+   "dataset": "Foundation Foods (October 2026)",
+   "per_100g": {
+    "203": 1.43,
+    "204": 0.191,
+    "205": 5.14,
+    "208": 28.0,
+    "269": 2.68,
+    "291": 2.07,
+    "307": 0.0,
+    "606": null
+   },
+   "weights": []
+  },
+  "Potato, mashed, NFS": {
+   "ndb": "FDC 2709492",
+   "dataset": "FNDDS 2021-2023 (October 2024)",
+   "per_100g": {
+    "203": 2.15,
+    "204": 4.07,
+    "205": 17.6,
+    "208": 114.0,
+    "269": 2.13,
+    "291": 1.2,
+    "307": 210.0,
+    "606": 2.15
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "potato, any size",
+     "g": 147.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 250.0
+    }
+   ]
+  },
+  "Salsa, pico de gallo": {
+   "ndb": "FDC 2709737",
+   "dataset": "FNDDS 2021-2023 (October 2024)",
+   "per_100g": {
+    "203": 0.71,
+    "204": 0.14,
+    "205": 3.7,
+    "208": 17.0,
+    "269": 2.13,
+    "291": 1.1,
+    "307": 443.0,
+    "606": 0.023
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 240.0
+    }
+   ]
+  },
+  "Soybean curd, deep fried": {
+   "ndb": "FDC 2707448",
+   "dataset": "FNDDS 2021-2023 (October 2024)",
+   "per_100g": {
+    "203": 18.8,
+    "204": 20.2,
+    "205": 8.86,
+    "208": 270.0,
+    "269": 2.72,
+    "291": 3.9,
+    "307": 16.0,
+    "606": 2.92
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "oz",
+     "g": 28.35
+    }
+   ]
+  },
+  "Vegan mayonnaise": {
+   "ndb": "FDC 2710205",
+   "dataset": "FNDDS 2021-2023 (October 2024)",
+   "per_100g": {
+    "203": 0.3,
+    "204": 19.2,
+    "205": 16.0,
+    "208": 232.0,
+    "269": 6.0,
+    "291": 0.0,
+    "307": 497.0,
+    "606": 3.3
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "dipping-size container",
+     "g": 28.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "tablespoon",
+     "g": 14.1
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 225.0
+    }
+   ]
+  },
+  "Wine, rice": {
+   "ndb": "FDC 2710691",
+   "dataset": "FNDDS 2021-2023 (October 2024)",
+   "per_100g": {
+    "203": 0.5,
+    "204": 0.0,
+    "205": 5.0,
+    "208": 134.0,
+    "269": 0.0,
+    "291": 0.0,
+    "307": 2.0,
+    "606": 0.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 30.0
+    }
+   ]
+  },
+  "Yogurt, soy": {
+   "ndb": "FDC 2707444",
+   "dataset": "FNDDS 2021-2023 (October 2024)",
+   "per_100g": {
+    "203": 4.83,
+    "204": 2.63,
+    "205": 12.3,
+    "208": 90.0,
+    "269": 8.04,
+    "291": 0.9,
+    "307": 30.0,
+    "606": 0.386
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "6 oz container",
+     "g": 170.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 245.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "container, NFS",
+     "g": 150.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "5.3 oz container",
+     "g": 150.0
+    }
+   ]
+  }
+ }
+}

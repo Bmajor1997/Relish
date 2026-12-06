@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nutrition_foods import FOODS  # noqa: E402
-from nutrition_rules import NUTRIENTS, SUBSET  # noqa: E402
+from nutrition_rules import FDC_FOODS, NUTRIENTS, SUBSET  # noqa: E402
 
 
 def rows(archive, name):
@@ -35,8 +35,11 @@ def main(path):
     names = {Path(n).name.upper(): n for n in archive.namelist()}
     by_desc = {r[2].lower(): r[0] for r in rows(archive, names["FOOD_DES.TXT"])}
     wanted, missing = {}, []
+    fdc = set(json.loads(FDC_FOODS.read_text(encoding="utf-8"))["foods"])
     for food in FOODS:
         for desc in ([food.sr] if food.sr else []) + [d for d, _ in food.parts]:
+            if desc in fdc:
+                continue  # copied from FoodData Central into data/nutrition/fdc-foods.json
             ndb = by_desc.get(desc.lower())
             if ndb is None:
                 missing.append(f"{food.key}: no SR Legacy food is described exactly {desc!r}")

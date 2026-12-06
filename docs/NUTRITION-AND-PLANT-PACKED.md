@@ -8,6 +8,11 @@ another.
 - **Source:** USDA Agricultural Research Service, *SR Legacy* (the final Standard Reference release, April 2018,
   now part of FoodData Central), ASCII files `sr28asc.zip` from https://fdc.nal.usda.gov/download-datasets/.
   Public domain (CC0).
+- **More foods:** for foods SR Legacy doesn't have, FoodData Central's *Foundation Foods* (October 2026) and *FNDDS
+  2021-2023* (survey foods, October 2024), copied by FDC ID into `data/nutrition/fdc-foods.json` (farro, Oaxaca cheese,
+  king oyster mushrooms, poblanos, injera, vegan mayonnaise, soy yogurt, fried tofu, Shaoxing (rice) wine, guacamole,
+  pico de gallo, prosciutto, smoked fish, mashed potatoes). FNDDS also has USDA's own "not further specified" foods,
+  used only when the recipe itself doesn't name a kind: cheese, fish, mushrooms, berries and mixed salad greens.
 - **Pinned:** `scripts/usda_subset.py path/to/sr28asc.zip` copies only the foods Relish uses into
   `data/nutrition/sr28-subset.json` (nutrients per 100 g and USDA's household weights), with the archive's
   SHA-256 (`8308fd1d…ee70a`). The build reads only this file. Nothing is downloaded during the build, and
@@ -56,8 +61,8 @@ Plant-packed label) worked out for other ingredients. Changing the recipe source
 | "A or B" | The first option, noted |
 | A main ingredient with no amount, or wording with no mapping | **No nutrition** for that recipe |
 | A nutrient USDA doesn't report for a main ingredient | That value shows **Not known**, never 0 |
-| A food SR Legacy doesn't list (farro, mirin, paneer…) | **No stand-in.** Up to about a tablespoon (15 g) of it is listed under "Not counted", and a salty one makes sodium a minimum. A seasoning (a spice blend, rice vinegar, Dijon mustard) up to 60 g is also listed there, and then every value is shown as a minimum. More than that means **no nutrition** for that recipe until the exact food is added |
-| A food named only loosely ("beef", "tortillas", "mixed berries") | Treated like a food SR Legacy doesn't list, never given a default kind |
+| A food USDA doesn't list (mirin, paneer, dashi…) | **No stand-in.** Up to about a tablespoon (15 g) of it is listed under "Not counted", and a salty one makes sodium a minimum. A seasoning (a spice blend, rice vinegar, Dijon mustard) up to 60 g is also listed there, and then every value is shown as a minimum. More than that means **no nutrition** for that recipe until the exact food is added |
+| A food named only loosely ("grated cheese", "mixed berries", "white fish") | USDA's own "not further specified" food when FNDDS has one; otherwise ("beef", "tortillas") treated like a food USDA doesn't list, never given a default kind |
 | A line measuring two foods ("1 lb mushrooms and 1 cup cooked lentils") | Each measured food is counted |
 | Bone-in cuts, ribs, chops, whole birds | Only the edible share, from USDA's own refuse figures where it has them |
 | A line naming options ("firm white fish (cod, halibut or mahi-mahi)") | The first option USDA lists, noted |
@@ -72,11 +77,14 @@ batch. SR Legacy has no **added sugars**, so they aren't shown.
 |---|---|---|
 | Meal recipes and versions in the app | 486 (394 meals) | |
 | With Plant-packed quantities | 486 | 100% |
-| With nutrition | 329 | 68% |
+| With nutrition | 353 | 73% |
 | Cocktails | none, by design | |
 
-Every ingredient now has an amount and a food mapping. The 157 recipes without nutrition use a food that SR Legacy
-doesn't have (nothing stands in for it), or name two foods with one shared amount. The most common are mirin (17), cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone (11), fresh wheat, ramen, udon and rice noodles (10), porcini, king oyster, wood ear and unnamed mixed mushrooms (9), curry and chili pastes (10), gochujang, harissa, sambal and other chili pastes (9), dashi (6), vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter) (6); `data/nutrition/coverage.md` lists them all.
+Every ingredient now has an amount and a food mapping. The 133 recipes without nutrition use a food that neither SR Legacy
+nor FoodData Central's Foundation and survey foods have (nothing stands in for it), or name two foods with one shared
+amount. The most common are mirin (17), fresh wheat, ramen, udon and rice noodles (10), gochujang, harissa, sambal and
+other chili pastes (10), curry pastes (10), white, vegetarian and vegan cheeses, cheese curds and mascarpone (9), and
+dashi (6); `data/nutrition/coverage.md` lists them all.
 
 To cover them: download FoodData Central's newer data (Foundation Foods, FNDDS and, for products like curry paste,
 Branded Foods) from https://fdc.nal.usda.gov/download-datasets/, add those foods to the subset with their FDC IDs,
