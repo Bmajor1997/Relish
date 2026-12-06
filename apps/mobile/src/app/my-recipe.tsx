@@ -248,6 +248,14 @@ export default function MyRecipeScreen() {
 
         {field("Name", "title", { placeholder: "e.g. Nana's chicken soup" })}
         {field("Description (optional)", "description", { placeholder: "A sentence about it" })}
+        {form.kind === "cocktail" && (
+          <>
+            {field("Glass (optional)", "glass", { placeholder: "e.g. Rocks glass" })}
+            {field("Garnish (optional)", "garnish", { placeholder: "e.g. Orange peel" })}
+            {form.alcoholic &&
+              field("Alcohol-free version (optional)", "non_alcoholic_version", { placeholder: "How to make it without alcohol" })}
+          </>
+        )}
         <View style={[styles.row, { marginTop: 14 }]}>
           {number_field("Serves", "servings")}
           {number_field("Prep minutes", "prep_minutes")}

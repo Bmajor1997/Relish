@@ -82,6 +82,13 @@ describe("the recipe form", () => {
       steps: "Pour.",
     });
     expect(drink.cocktail).toEqual({ glass: "", garnish: "", alcoholic: false, non_alcoholic_version: null });
+    // A drink read from a card keeps its glass, garnish and alcohol-free version through the form.
+    const card_drink: Recipe = {
+      ...soup,
+      title: "Old Fashioned",
+      cocktail: { glass: "Rocks glass", garnish: "Orange peel", alcoholic: true, non_alcoholic_version: "Use zero-proof whiskey." },
+    };
+    expect(recipe_from_form(form_from_recipe("cocktail", card_drink)).cocktail).toEqual(card_drink.cocktail);
   });
 
   it("goes back into the form as it was typed", () => {
@@ -107,6 +114,10 @@ describe("My Recipes in Saved", () => {
     expect(mine.mine).toBe(true);
     expect(mine.photo_uri).toBe("file:///kept/id4.jpg");
     expect((await saved.list()).length).toBe(4);
+    // Own recipes added first don't use up the free limit either.
+    const other = create_saved_recipes(memory(), "u2");
+    for (const title of ["X", "Y", "Z"]) await other.save_own("meal", { ...soup, title });
+    await expect(other.save("meal", { ...soup, title: "From Relish" }, null, { limit: 3 })).resolves.toBeTruthy();
 
     const renamed = await saved.save_own("meal", { ...soup, title: "Nana's soup" }, { id: mine.id });
     expect(renamed.id).toBe(mine.id);

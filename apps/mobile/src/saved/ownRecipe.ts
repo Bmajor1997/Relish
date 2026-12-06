@@ -6,8 +6,11 @@ import type { Ingredient, Kind, Recipe } from "../recipes/types";
 
 export type OwnRecipeForm = {
   kind: Kind;
-  /** Drinks only: whether it has alcohol. */
+  /** Drinks only: whether it has alcohol, the glass, the garnish and how to make it without alcohol. */
   alcoholic: boolean;
+  glass: string;
+  garnish: string;
+  non_alcoholic_version: string;
   title: string;
   description: string;
   servings: string;
@@ -21,6 +24,9 @@ export type OwnRecipeForm = {
 export const EMPTY_FORM: OwnRecipeForm = {
   kind: "meal",
   alcoholic: true,
+  glass: "",
+  garnish: "",
+  non_alcoholic_version: "",
   title: "",
   description: "",
   servings: "4",
@@ -154,7 +160,15 @@ export function recipe_from_form(form: OwnRecipeForm): Recipe {
       .map((line) => tidy(without_marker(line, true)).slice(0, 600))
       .filter(Boolean),
     allergens: [],
-    cocktail: form.kind === "cocktail" ? { glass: "", garnish: "", alcoholic: form.alcoholic, non_alcoholic_version: null } : null,
+    cocktail:
+      form.kind === "cocktail"
+        ? {
+            glass: tidy(form.glass).slice(0, 80),
+            garnish: tidy(form.garnish).slice(0, 120),
+            alcoholic: form.alcoholic,
+            non_alcoholic_version: (form.alcoholic && tidy(form.non_alcoholic_version).slice(0, 600)) || null,
+          }
+        : null,
     note: tidy(form.note).slice(0, 600),
   };
   return with_ingredient_allergens(recipe);
@@ -165,6 +179,9 @@ export function form_from_recipe(kind: Kind, recipe: Recipe): OwnRecipeForm {
   return {
     kind,
     alcoholic: recipe.cocktail?.alcoholic ?? true,
+    glass: recipe.cocktail?.glass ?? "",
+    garnish: recipe.cocktail?.garnish ?? "",
+    non_alcoholic_version: recipe.cocktail?.non_alcoholic_version ?? "",
     title: recipe.title,
     description: recipe.description,
     servings: recipe.servings ? String(recipe.servings) : "",

@@ -129,7 +129,8 @@ export function create_saved_recipes(
         // tells recipes apart by the name in lower case).
         const key = recipe.title.trim().toLowerCase();
         if (list.some((s) => s.mine && saved_key(s) === key)) throw new OwnRecipeNameError(recipe.title);
-        if (limit !== undefined && replaced.length === 0 && others.length >= limit) throw new SavedLimitError(limit);
+        // The free limit counts recipes from Relish only; the person's own recipes are outside it.
+        if (limit !== undefined && replaced.length === 0 && others.filter((s) => !s.mine).length >= limit) throw new SavedLimitError(limit);
         if (others.length >= MAX_SAVED) throw new Error(`You can save up to ${MAX_SAVED} recipes. Remove some to save more.`);
         const id = new_id();
         // A photo that isn't kept still lets the recipe save, just without its picture.
