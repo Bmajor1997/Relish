@@ -232,7 +232,10 @@ function SectionHeader({
   );
 }
 
-/** A slim row of shortcuts to the Kitchen tab's Plan, List and Pantry (Premium: a lock shows for a free account). */
+/**
+ * A slim row of shortcuts to the Kitchen tab's Plan, List and Pantry (Premium: a lock shows for a free account). Every
+ * button is the same width, in one row that scrolls sideways, so none wraps onto its own line.
+ */
 function KitchenShortcuts() {
   const { colors } = useTheme();
   const styles = useThemedStyles(create_styles);
@@ -243,7 +246,7 @@ function KitchenShortcuts() {
     { section: "pantry", label: "Pantry", icon: "nutrition-outline" },
   ];
   return (
-    <View style={styles.shortcuts}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.shortcuts} contentContainerStyle={styles.shortcutsRow}>
       {items.map((item) => (
         <Pressable
           key={item.section}
@@ -257,7 +260,7 @@ function KitchenShortcuts() {
           {premium === false && <Ionicons name="lock-closed" size={11} color={colors.muted} accessible={false} />}
         </Pressable>
       ))}
-    </View>
+    </ScrollView>
   );
 }
 
@@ -317,14 +320,18 @@ function TonightsPick({
 }
 
 const PICK_HEIGHT = 190;
+// Wide enough for "Shopping list" with its icon and lock at the app's largest text size before it wraps.
+const SHORTCUT_WIDTH = 156;
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     pad: { paddingHorizontal: 20 },
-    shortcuts: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
+    // The row reaches the screen edges so it can scroll; its padding keeps the first button lined up with the search bar.
+    shortcuts: { marginTop: 12, marginHorizontal: -20 },
+    shortcutsRow: { paddingHorizontal: 20, gap: 8 },
     shortcut: {
-      flexGrow: 1,
+      width: SHORTCUT_WIDTH,
       paddingHorizontal: 10,
       minHeight: 44,
       borderRadius: 20,

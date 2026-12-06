@@ -124,3 +124,25 @@ it("each See all opens its row afresh, even the same row twice, so earlier Explo
   expect(new Set(calls.map((c) => c.params.open)).size).toBe(3);
   tree.unmount();
 });
+
+it("shows Meal plan, Shopping list and Pantry as equal-width buttons in one sideways-scrolling row", async () => {
+  let tree!: Rendered;
+  await act(async () => {
+    tree = create(createElement(HomeScreen));
+  });
+  const labels = ["Open your meal plan", "Open your shopping list", "Open your pantry"];
+  const buttons = labels.map((l) => tree.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === l)[0]);
+  const style_of = (b: Instance) => {
+    const style = (b.props.style as (s: { pressed: boolean }) => object[])({ pressed: false });
+    return Object.assign({}, ...style.filter(Boolean)) as { width?: number; flexGrow?: number };
+  };
+  const widths = buttons.map((b) => style_of(b).width);
+  expect(widths[0]).toBeGreaterThan(0);
+  expect(new Set(widths).size).toBe(1);
+  expect(buttons.every((b) => style_of(b).flexGrow === undefined)).toBe(true);
+  // All three share one horizontal scroll row, so Pantry never drops onto a line of its own.
+  const rows = tree.root.findAll((i) => i.type === "ScrollView" && i.props.horizontal === true);
+  const row = rows.find((r) => labels.every((l) => r.findAll((i) => i.props.accessibilityLabel === l).length > 0));
+  expect(row).toBeDefined();
+  tree.unmount();
+});
