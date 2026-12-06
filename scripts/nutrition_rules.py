@@ -267,7 +267,7 @@ def unsplit_pair(foods, item, food):
     """'1 1/2 lb tofu and oyster mushrooms': two different kinds of food share one amount, so neither weight is known."""
     head = re.sub(r"\([^)]*\)", "", item.split(",")[0])
     halves = re.split(r"\s+and\s+", head)
-    if len(halves) != 2 or re.search(r"\b(?:with|made|blended|mixed)\b", head, re.I):
+    if len(halves) != 2 or re.search(r"\b(?:with|made)\b|\b(?:blended|mixed) with\b", head, re.I):
         return None
     whole_match = food.pattern.search(head.lower())
     if whole_match and " and " in whole_match.group(0):

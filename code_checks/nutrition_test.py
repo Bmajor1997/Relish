@@ -107,6 +107,8 @@ class Grams(unittest.TestCase):
         self.assertAlmostEqual(chickpeas["grams"][0], 15 * 28.3495 * 0.6, places=0)
         shared = measure_recipe(recipe(["1 1/2|lb|extra-firm tofu and oyster mushrooms, cut into pieces"], 4), RESOLVED, SUBSET)
         self.assertIsNone(shared["nutrition"])
+        mixed_pair = measure_recipe(recipe(["12|oz|mixed mushrooms and firm tofu, finely chopped"], 4), RESOLVED, SUBSET)
+        self.assertIsNone(mixed_pair["nutrition"])
         mixed = measure_recipe(recipe(["1/2|cup|frozen peas and diced carrots", "1|cup|basmati rice"], 4), RESOLVED, SUBSET)
         self.assertIsNotNone(mixed["nutrition"])
         self.assertEqual(match_food(RESOLVED, "yellow and orange carrots, cut into thick matchsticks")[0].key, "carrots")

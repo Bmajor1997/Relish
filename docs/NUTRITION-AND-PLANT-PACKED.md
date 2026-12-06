@@ -84,10 +84,10 @@ batch. SR Legacy has no **added sugars**, so they aren't shown.
 |---|---|---|
 | Meal recipes and versions in the app | 486 (394 meals) | |
 | With Plant-packed quantities | 486 | 100% |
-| With nutrition | 393 | 81% |
+| With nutrition | 391 | 80% |
 | Cocktails | none, by design | |
 
-Every ingredient now has an amount and a food mapping. The 93 recipes without nutrition use a food that USDA's data doesn't
+Every ingredient now has an amount and a food mapping. The 95 recipes without nutrition use a food that USDA's data doesn't
 have in any form (nothing stands in for it), or name two foods with one shared amount. The most common are dashi (6),
 harissa, sambal and other chili pastes (5), white and vegetarian cheeses (4), Japanese mayonnaise and okonomiyaki
 sauce (4), beef whose cut isn't named, porcini, and potato gnocchi (3 each); `data/nutrition/coverage.md` lists them all.

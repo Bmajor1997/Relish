@@ -32828,7 +32828,8 @@
      340.2,
      340.2
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "one amount for mixed mushrooms and tofu: how much of each isn't given"
    },
    {
     "line": "1 tbsp neutral oil",
@@ -33059,55 +33060,10 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 2503.7,
-    "protein_g": 61.1,
-    "carbs_g": 343.5,
-    "fat_g": 100.7,
-    "saturated_fat_g": 13.8,
-    "fiber_g": 13.1,
-    "sugar_g": null,
-    "sodium_mg": 4888.6
-   },
-   "per_serving": {
-    "calories": 625.9,
-    "protein_g": 15.3,
-    "carbs_g": 85.9,
-    "fat_g": 25.2,
-    "saturated_fat_g": 3.5,
-    "fiber_g": 3.3,
-    "sugar_g": null,
-    "sodium_mg": 1222.2
-   },
-   "servings": 4,
-   "at_least": [
-    "calories",
-    "carbs_g",
-    "fat_g",
-    "fiber_g",
-    "protein_g",
-    "saturated_fat_g",
-    "sodium_mg"
-   ],
-   "left_out": [
-    "sui mi ya cai (Sichuan preserved mustard greens) (no USDA data)",
-    "Chinkiang black vinegar (no USDA data)",
-    "ground toasted Sichuan peppercorns (no USDA data)",
-    "roasted peanuts, crushed, and sliced green onions, to serve"
-   ],
-   "notes": [
-    "'sweet bean sauce or hoisin': worked out with hoisin, which the recipe names",
-    "'sweet bean sauce or hoisin': worked out with the first option, hoisin",
-    "chili oil: one product's label in USDA's branded foods (Lee Kum Kee)",
-    "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
-    "fresh wheat noodles: one product's label in USDA's branded foods (Hanasia)",
-    "hoisin: sodium varies by brand; USDA's typical value is used",
-    "preserved mustard greens isn't in USDA data, so every value is at least what's shown",
-    "soy sauce: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "mixed mushrooms and firm tofu, finely chopped"
+  ],
   "plant": {
    "qualifying_g": 780,
    "dish_g": 1536,
@@ -33134,7 +33090,8 @@
      340.2,
      340.2
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "one amount for mixed mushrooms and tofu: how much of each isn't given"
    },
    {
     "line": "1 tbsp neutral oil",
@@ -33365,55 +33322,10 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 2503.7,
-    "protein_g": 61.1,
-    "carbs_g": 343.5,
-    "fat_g": 100.7,
-    "saturated_fat_g": 13.8,
-    "fiber_g": 13.1,
-    "sugar_g": null,
-    "sodium_mg": 4888.6
-   },
-   "per_serving": {
-    "calories": 625.9,
-    "protein_g": 15.3,
-    "carbs_g": 85.9,
-    "fat_g": 25.2,
-    "saturated_fat_g": 3.5,
-    "fiber_g": 3.3,
-    "sugar_g": null,
-    "sodium_mg": 1222.2
-   },
-   "servings": 4,
-   "at_least": [
-    "calories",
-    "carbs_g",
-    "fat_g",
-    "fiber_g",
-    "protein_g",
-    "saturated_fat_g",
-    "sodium_mg"
-   ],
-   "left_out": [
-    "sui mi ya cai (Sichuan preserved mustard greens) (no USDA data)",
-    "Chinkiang black vinegar (no USDA data)",
-    "ground toasted Sichuan peppercorns (no USDA data)",
-    "roasted peanuts, crushed, and sliced green onions, to serve"
-   ],
-   "notes": [
-    "'sweet bean sauce or hoisin': worked out with hoisin, which the recipe names",
-    "'sweet bean sauce or hoisin': worked out with the first option, hoisin",
-    "chili oil: one product's label in USDA's branded foods (Lee Kum Kee)",
-    "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
-    "fresh wheat noodles: one product's label in USDA's branded foods (Hanasia)",
-    "hoisin: sodium varies by brand; USDA's typical value is used",
-    "preserved mustard greens isn't in USDA data, so every value is at least what's shown",
-    "soy sauce: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "mixed mushrooms and firm tofu, finely chopped"
+  ],
   "plant": {
    "qualifying_g": 780,
    "dish_g": 1536,

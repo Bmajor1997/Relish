@@ -5,7 +5,7 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 394; recipes including vegetarian and vegan versions: 486
-- With nutrition: 393 (81%)
+- With nutrition: 391 (80%)
 - With Plant-packed quantities: 486 (100%)
 - Meeting the quantity thresholds: 139
 
@@ -17,6 +17,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 3 × no exact USDA food yet: instant brown rice (USDA lists only regular brown rice): 1 cup instant brown rice
 - 2 × one amount for tofu (extra-firm) and oyster mushrooms: how much of each isn't given: 1 1/2 lb extra-firm tofu and oyster mushrooms, cut into bite-size pieces
 - 2 × no exact USDA food yet: white and vegetarian cheeses: 1/3 cup grated vegetarian hard cheese
+- 2 × one amount for mixed mushrooms and tofu: how much of each isn't given: 12 oz mixed mushrooms and firm tofu, finely chopped
 - 2 × one amount for hearts of palm and oyster mushrooms: how much of each isn't given: 2 lb hearts of palm (2 cans) and oyster mushrooms, torn
 - 2 × no exact USDA food yet: flatbreads (naan and others): 4  wheat flatbreads
 - 2 × no exact USDA food yet: potato gnocchi: 1 lb vegan potato gnocchi
