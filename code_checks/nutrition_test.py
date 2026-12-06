@@ -74,6 +74,8 @@ class Grams(unittest.TestCase):
         self.assertEqual(grams("2||chicken bouillon cubes")[0], "chicken bouillon")
         self.assertEqual(grams("2|cans (15 oz)|kidney beans, drained")[0], "red kidney beans")
         self.assertEqual(grams("1|can (15 oz)|pinto beans, drained")[0], "pinto beans")
+        leaves = grams("1|jar (16 oz)|grape leaves, rinsed")[1][0]
+        self.assertLess(leaves, 16 * 28.3495 * 0.9)
         clams = measure_recipe(recipe(["3|cans (6.5 oz)|chopped clams, with juice"], 6), RESOLVED, SUBSET)
         self.assertEqual(clams["ingredients"][0]["food"], "canned clams")
         self.assertIsNone(clams["nutrition"])

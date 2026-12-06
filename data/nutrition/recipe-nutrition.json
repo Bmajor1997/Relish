@@ -2793,10 +2793,10 @@
      "description": "Grape leaves, canned"
     },
     "grams": [
-     453.6,
-     453.6
+     272.2,
+     272.2
     ],
-    "how": "16 oz container"
+    "how": "16 oz container, drained solids 60% of the can"
    },
    {
     "line": "1 lb ground beef",
@@ -2955,24 +2955,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1765.8,
-    "protein_g": 118.9,
-    "carbs_g": 153.0,
-    "fat_g": 79.0,
-    "saturated_fat_g": 28.1,
+    "calories": 1640.6,
+    "protein_g": 111.1,
+    "carbs_g": 131.7,
+    "fat_g": 75.5,
+    "saturated_fat_g": 27.6,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 17384.6
+    "sodium_mg": 12208.2
    },
    "per_serving": {
-    "calories": 294.3,
-    "protein_g": 19.8,
-    "carbs_g": 25.5,
-    "fat_g": 13.2,
-    "saturated_fat_g": 4.7,
+    "calories": 273.4,
+    "protein_g": 18.5,
+    "carbs_g": 22.0,
+    "fat_g": 12.6,
+    "saturated_fat_g": 4.6,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 2897.4
+    "sodium_mg": 2034.7
    },
    "servings": 6,
    "at_least": [],
@@ -2981,15 +2981,16 @@
     "grated garlic clove"
    ],
    "notes": [
-    "beef broth: sodium varies by brand; USDA's typical value is used"
+    "beef broth: sodium varies by brand; USDA's typical value is used",
+    "grape leaves: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
    ]
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 596,
-   "dish_g": 1625,
-   "share": 0.366,
-   "per_serving_g": 99,
+   "qualifying_g": 414,
+   "dish_g": 1444,
+   "share": 0.287,
+   "per_serving_g": 69,
    "plants": 3
   },
   "plant_packed": false

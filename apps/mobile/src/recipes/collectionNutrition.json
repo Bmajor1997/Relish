@@ -4635,21 +4635,24 @@
   },
   "a63e80710a": {
     "servings": 6,
-    "plant": { "qualifying_g": 596, "dish_g": 1625, "share": 0.366, "per_serving_g": 99, "plants": 3 },
+    "plant": { "qualifying_g": 414, "dish_g": 1444, "share": 0.287, "per_serving_g": 69, "plants": 3 },
     "nutrition": {
       "per_serving": {
-        "calories": 294.3,
-        "protein_g": 19.8,
-        "carbs_g": 25.5,
-        "fat_g": 13.2,
-        "saturated_fat_g": 4.7,
+        "calories": 273.4,
+        "protein_g": 18.5,
+        "carbs_g": 22.0,
+        "fat_g": 12.6,
+        "saturated_fat_g": 4.6,
         "fiber_g": null,
         "sugar_g": null,
-        "sodium_mg": 2897.4
+        "sodium_mg": 2034.7
       },
       "at_least": [],
       "left_out": ["plain yogurt", "grated garlic clove"],
-      "notes": ["beef broth: sodium varies by brand; USDA's typical value is used"]
+      "notes": [
+        "beef broth: sodium varies by brand; USDA's typical value is used",
+        "grape leaves: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+      ]
     }
   },
   "a72f22950f": { "servings": 6, "plant": { "qualifying_g": 501, "dish_g": 2343, "share": 0.214, "per_serving_g": 84, "plants": 1 } },

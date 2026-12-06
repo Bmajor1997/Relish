@@ -116,7 +116,7 @@ def grams_per(food, unit, item):
         g = oz * 28.3495
         how = f"{oz:g} oz container"
         drained = food.drained or (0.6 if food.group == "legume" else None)
-        if drained and re.search(r"\bdrained\b", item.lower()):
+        if drained and re.search(r"\b(?:drained|rinsed)\b", item.lower()):
             g *= drained
             how += f", drained solids {drained:.0%} of the can"
         return g, how
@@ -401,7 +401,7 @@ def measure_recipe(recipe, foods, subset):
                     batch[key] += v * g / 100
             if food.brand:
                 notes.add(f"{food.key}: sodium varies by brand; USDA's typical value is used")
-            if re.search(r"\bdrained\b", item.lower()) and food.drained and "drained" not in (food.sr or "").lower():
+            if re.search(r"\b(?:drained|rinsed)\b", item.lower()) and food.drained and "drained" not in (food.sr or "").lower():
                 notes.add(f"{food.key}: drained, counted per gram of beans with USDA's canned (beans and liquid) values")
         # --- Plant-packed quantities (conservative) ---
         if garnish or optional or food.group == "liquid":
