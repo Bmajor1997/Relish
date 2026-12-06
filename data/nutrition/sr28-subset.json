@@ -3845,6 +3845,26 @@
     }
    ]
   },
+  "Olives, pickled, canned or bottled, green": {
+   "ndb": "09195",
+   "per_100g": {
+    "208": 145.0,
+    "203": 1.03,
+    "205": 3.84,
+    "204": 15.32,
+    "606": 2.029,
+    "291": 3.3,
+    "269": 0.54,
+    "307": 1556.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "olive",
+     "g": 2.7
+    }
+   ]
+  },
   "Oranges, raw, all commercial varieties": {
    "ndb": "09200",
    "per_100g": {
@@ -6487,6 +6507,31 @@
      "amount": 1.0,
      "desc": "cup, cubes",
      "g": 140.0
+    }
+   ]
+  },
+  "Swamp cabbage, (skunk cabbage), raw": {
+   "ndb": "11503",
+   "per_100g": {
+    "208": 19.0,
+    "203": 2.6,
+    "205": 3.14,
+    "204": 0.2,
+    "606": null,
+    "291": 2.1,
+    "269": null,
+    "307": 113.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup, chopped",
+     "g": 56.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "shoot",
+     "g": 13.0
     }
    ]
   },

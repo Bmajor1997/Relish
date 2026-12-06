@@ -260,19 +260,19 @@
     "plant": { "qualifying_g": 1310, "dish_g": 1585, "share": 0.826, "per_serving_g": 327, "plants": 5 },
     "nutrition": {
       "per_serving": {
-        "calories": 321.6,
+        "calories": 325.0,
         "protein_g": 10.5,
-        "carbs_g": 43.8,
-        "fat_g": 13.0,
-        "saturated_fat_g": 1.9,
+        "carbs_g": 43.5,
+        "fat_g": 13.6,
+        "saturated_fat_g": 2.0,
         "fiber_g": 11.0,
         "sugar_g": 11.1,
-        "sodium_mg": 833.5
+        "sodium_mg": 926.3
       },
       "at_least": [],
       "left_out": [],
       "notes": [
-        "olives: sodium varies by brand; USDA's typical value is used",
+        "green olives: sodium varies by brand; USDA's typical value is used",
         "wheat bread: sodium varies by brand; USDA's typical value is used"
       ]
     }
@@ -486,7 +486,7 @@
       "notes": ["salsa: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "14a4c4050e": { "servings": 2, "plant": { "qualifying_g": 353, "dish_g": 1196, "share": 0.296, "per_serving_g": 177, "plants": 3 } },
+  "14a4c4050e": { "servings": 2, "plant": { "qualifying_g": 353, "dish_g": 1172, "share": 0.302, "per_serving_g": 177, "plants": 3 } },
   "14d4fc7f0c": {
     "servings": 4,
     "plant": { "qualifying_g": 664, "dish_g": 799, "share": 0.831, "per_serving_g": 166, "plants": 3 },
@@ -1539,29 +1539,7 @@
       ]
     }
   },
-  "3825b36b0b": {
-    "servings": 4,
-    "plant": { "qualifying_g": 227, "dish_g": 860, "share": 0.264, "per_serving_g": 57, "plants": 1 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 142.8,
-        "protein_g": 27.1,
-        "carbs_g": 7.3,
-        "fat_g": 1.4,
-        "saturated_fat_g": 0.2,
-        "fiber_g": null,
-        "sugar_g": null,
-        "sodium_mg": 2122.6
-      },
-      "at_least": [],
-      "left_out": ["galangal (no USDA data)", "makrut lime leaves, torn (no USDA data)"],
-      "notes": [
-        "'chicken or shrimp stock': worked out with the first option, chicken broth",
-        "chicken broth: sodium varies by brand; USDA's typical value is used",
-        "fish sauce: sodium varies by brand; USDA's typical value is used"
-      ]
-    }
-  },
+  "3825b36b0b": { "servings": 4, "plant": { "qualifying_g": 227, "dish_g": 867, "share": 0.262, "per_serving_g": 57, "plants": 1 } },
   "38bdad0c0a": {
     "servings": 6,
     "plant": { "qualifying_g": 1147, "dish_g": 2498, "share": 0.459, "per_serving_g": 191, "plants": 3 },
@@ -1797,23 +1775,24 @@
   "41e3464e0f": { "servings": 4, "plant": { "qualifying_g": 1584, "dish_g": 2241, "share": 0.707, "per_serving_g": 396, "plants": 4 } },
   "42c8e6590b": {
     "servings": 4,
-    "plant": { "qualifying_g": 160, "dish_g": 3099, "share": 0.052, "per_serving_g": 40, "plants": 1 },
+    "plant": { "qualifying_g": 160, "dish_g": 3214, "share": 0.05, "per_serving_g": 40, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 850.4,
-        "protein_g": 39.9,
-        "carbs_g": 11.7,
-        "fat_g": 72.8,
-        "saturated_fat_g": 26.0,
-        "fiber_g": 4.5,
-        "sugar_g": 3.4,
-        "sodium_mg": 1085.0
+        "calories": 810.2,
+        "protein_g": 38.4,
+        "carbs_g": 4.4,
+        "fat_g": 70.5,
+        "saturated_fat_g": 25.6,
+        "fiber_g": 0.8,
+        "sugar_g": 2.4,
+        "sodium_mg": 2208.4
       },
       "at_least": ["calories", "fat_g", "saturated_fat_g"],
       "left_out": [],
       "notes": [
         "'vegetable or canola oil, for frying': worked out with the first option, vegetable oil",
         "blue cheese: sodium varies by brand; USDA's typical value is used",
+        "hot sauce: sodium varies by brand; USDA's typical value is used",
         "mayonnaise: sodium varies by brand; USDA's typical value is used",
         "oil soaked up in frying isn't counted"
       ]
@@ -2311,18 +2290,18 @@
     "plant": { "qualifying_g": 1017, "dish_g": 1774, "share": 0.573, "per_serving_g": 254, "plants": 3 },
     "nutrition": {
       "per_serving": {
-        "calories": 380.1,
+        "calories": 383.6,
         "protein_g": 41.1,
-        "carbs_g": 26.6,
-        "fat_g": 12.1,
-        "saturated_fat_g": 2.6,
+        "carbs_g": 26.3,
+        "fat_g": 12.6,
+        "saturated_fat_g": 2.7,
         "fiber_g": 9.1,
         "sugar_g": null,
-        "sodium_mg": 1079.9
+        "sodium_mg": 1172.6
       },
       "at_least": [],
       "left_out": [],
-      "notes": ["olives: sodium varies by brand; USDA's typical value is used"]
+      "notes": ["green olives: sodium varies by brand; USDA's typical value is used"]
     }
   },
   "57127a9709": {
@@ -2897,7 +2876,7 @@
       "notes": ["low-sodium chicken broth: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "6777748811": { "servings": 6, "plant": { "qualifying_g": 1760, "dish_g": 1826, "share": 0.964, "per_serving_g": 293, "plants": 6 } },
+  "6777748811": { "servings": 6, "plant": { "qualifying_g": 1664, "dish_g": 1797, "share": 0.926, "per_serving_g": 277, "plants": 6 } },
   "684eecfe0c": {
     "servings": 4,
     "plant": { "qualifying_g": 211, "dish_g": 1623, "share": 0.13, "per_serving_g": 53, "plants": 2 },
@@ -3003,17 +2982,17 @@
   "69584b630c": { "servings": 4, "plant": { "qualifying_g": 680, "dish_g": 1525, "share": 0.446, "per_serving_g": 170, "plants": 2 } },
   "69a193ab12": {
     "servings": 4,
-    "plant": { "qualifying_g": 433, "dish_g": 2856, "share": 0.152, "per_serving_g": 108, "plants": 3 },
+    "plant": { "qualifying_g": 433, "dish_g": 2544, "share": 0.17, "per_serving_g": 108, "plants": 3 },
     "nutrition": {
       "per_serving": {
-        "calories": 622.8,
-        "protein_g": 44.7,
-        "carbs_g": 58.7,
+        "calories": 562.7,
+        "protein_g": 43.1,
+        "carbs_g": 45.1,
         "fat_g": 24.3,
         "saturated_fat_g": 10.1,
-        "fiber_g": 9.1,
-        "sugar_g": 9.1,
-        "sodium_mg": 522.1
+        "fiber_g": 7.5,
+        "sugar_g": 8.4,
+        "sodium_mg": 517.4
       },
       "at_least": ["sodium_mg"],
       "left_out": [
@@ -3889,17 +3868,17 @@
   },
   "88f9038b0f": {
     "servings": 4,
-    "plant": { "qualifying_g": 648, "dish_g": 1486, "share": 0.436, "per_serving_g": 162, "plants": 4 },
+    "plant": { "qualifying_g": 659, "dish_g": 1497, "share": 0.44, "per_serving_g": 165, "plants": 4 },
     "nutrition": {
       "per_serving": {
-        "calories": 521.8,
+        "calories": 523.0,
         "protein_g": 19.2,
-        "carbs_g": 73.7,
+        "carbs_g": 74.0,
         "fat_g": 17.6,
         "saturated_fat_g": 3.0,
         "fiber_g": 5.5,
-        "sugar_g": 7.0,
-        "sodium_mg": 436.3
+        "sugar_g": 7.1,
+        "sodium_mg": 438.2
       },
       "at_least": [],
       "left_out": [],
@@ -3935,17 +3914,17 @@
   },
   "89ca9b5f0e": {
     "servings": 6,
-    "plant": { "qualifying_g": 750, "dish_g": 2249, "share": 0.334, "per_serving_g": 125, "plants": 1 },
+    "plant": { "qualifying_g": 750, "dish_g": 2249, "share": 0.333, "per_serving_g": 125, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 577.7,
+        "calories": 581.2,
         "protein_g": 31.5,
-        "carbs_g": 16.0,
-        "fat_g": 43.2,
-        "saturated_fat_g": 10.4,
+        "carbs_g": 15.8,
+        "fat_g": 43.8,
+        "saturated_fat_g": 10.5,
         "fiber_g": 2.7,
-        "sugar_g": 6.2,
-        "sodium_mg": 987.9
+        "sugar_g": 6.3,
+        "sodium_mg": 1080.7
       },
       "at_least": ["sodium_mg"],
       "left_out": [
@@ -3956,7 +3935,7 @@
       "notes": [
         "'peanut or neutral oil, divided': worked out with the first option, peanut oil",
         "bouillon: sodium varies by brand; USDA's typical value is used",
-        "olives: sodium varies by brand; USDA's typical value is used",
+        "green olives: sodium varies by brand; USDA's typical value is used",
         "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
       ]
     }
@@ -4036,7 +4015,7 @@
       ]
     }
   },
-  "8e332cdc0a": { "servings": 6, "plant": { "qualifying_g": 1396, "dish_g": 2197, "share": 0.635, "per_serving_g": 233, "plants": 5 } },
+  "8e332cdc0a": { "servings": 6, "plant": { "qualifying_g": 1396, "dish_g": 2309, "share": 0.605, "per_serving_g": 233, "plants": 5 } },
   "8ecb2ad90c": {
     "servings": 4,
     "plant": { "qualifying_g": 0, "dish_g": 3883, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -4433,7 +4412,7 @@
       "notes": []
     }
   },
-  "9d6cf6b70e": { "servings": 2, "plant": { "qualifying_g": 552, "dish_g": 1258, "share": 0.439, "per_serving_g": 276, "plants": 3 } },
+  "9d6cf6b70e": { "servings": 2, "plant": { "qualifying_g": 552, "dish_g": 1234, "share": 0.447, "per_serving_g": 276, "plants": 3 } },
   "9e6c58680b": {
     "servings": 4,
     "plant": { "qualifying_g": 356, "dish_g": 2105, "share": 0.169, "per_serving_g": 89, "plants": 2 },
@@ -4809,25 +4788,7 @@
       ]
     }
   },
-  "afd7291c0d": {
-    "servings": 6,
-    "plant": { "qualifying_g": 662, "dish_g": 1030, "share": 0.642, "per_serving_g": 110, "plants": 3 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 346.5,
-        "protein_g": 11.5,
-        "carbs_g": 59.6,
-        "fat_g": 7.5,
-        "saturated_fat_g": 1.0,
-        "fiber_g": 8.6,
-        "sugar_g": 7.3,
-        "sodium_mg": 326.4
-      },
-      "at_least": [],
-      "left_out": [],
-      "notes": ["hot sauce: sodium varies by brand; USDA's typical value is used"]
-    }
-  },
+  "afd7291c0d": { "servings": 6, "plant": { "qualifying_g": 620, "dish_g": 1084, "share": 0.572, "per_serving_g": 103, "plants": 2 } },
   "aff4e3d914": {
     "servings": 4,
     "plant": { "qualifying_g": 30, "dish_g": 1908, "share": 0.016, "per_serving_g": 8, "plants": 1 },
@@ -5517,7 +5478,7 @@
       ]
     }
   },
-  "cec8cbc70c": { "servings": 2, "plant": { "qualifying_g": 104, "dish_g": 1351, "share": 0.077, "per_serving_g": 52, "plants": 1 } },
+  "cec8cbc70c": { "servings": 2, "plant": { "qualifying_g": 104, "dish_g": 1263, "share": 0.082, "per_serving_g": 52, "plants": 1 } },
   "cee0107909": { "servings": 6, "plant": { "qualifying_g": 604, "dish_g": 1813, "share": 0.333, "per_serving_g": 101, "plants": 2 } },
   "cf15f0aa06": {
     "servings": 6,
@@ -5602,21 +5563,22 @@
   "d1595a800b": { "servings": 4, "plant": { "qualifying_g": 291, "dish_g": 815, "share": 0.357, "per_serving_g": 73, "plants": 2 } },
   "d1c409af10": {
     "servings": 6,
-    "plant": { "qualifying_g": 1019, "dish_g": 2222, "share": 0.459, "per_serving_g": 170, "plants": 4 },
+    "plant": { "qualifying_g": 923, "dish_g": 2194, "share": 0.421, "per_serving_g": 154, "plants": 4 },
     "nutrition": {
       "per_serving": {
-        "calories": 442.0,
-        "protein_g": 42.3,
-        "carbs_g": 12.5,
-        "fat_g": 23.0,
-        "saturated_fat_g": 7.5,
-        "fiber_g": 3.0,
-        "sugar_g": 6.3,
-        "sodium_mg": 1027.2
+        "calories": 454.6,
+        "protein_g": 42.2,
+        "carbs_g": 12.1,
+        "fat_g": 24.6,
+        "saturated_fat_g": 7.7,
+        "fiber_g": 3.1,
+        "sugar_g": 6.0,
+        "sodium_mg": 1200.0
       },
       "at_least": [],
       "left_out": ["capers (optional)", "white rice, black beans and fried sweet plantains, to serve"],
       "notes": [
+        "green olives: sodium varies by brand; USDA's typical value is used",
         "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted",
         "tomato sauce: sodium varies by brand; USDA's typical value is used"
       ]
@@ -6755,14 +6717,14 @@
     "plant": { "qualifying_g": 2536, "dish_g": 2956, "share": 0.858, "per_serving_g": 423, "plants": 3 },
     "nutrition": {
       "per_serving": {
-        "calories": 468.4,
+        "calories": 471.8,
         "protein_g": 29.5,
-        "carbs_g": 34.7,
-        "fat_g": 27.1,
-        "saturated_fat_g": 4.5,
+        "carbs_g": 34.5,
+        "fat_g": 27.7,
+        "saturated_fat_g": 4.6,
         "fiber_g": 9.5,
         "sugar_g": 10.8,
-        "sodium_mg": 947.2
+        "sodium_mg": 1039.9
       },
       "at_least": ["sodium_mg"],
       "left_out": [
@@ -6772,7 +6734,7 @@
       ],
       "notes": [
         "'peanut or neutral oil, divided': worked out with the first option, peanut oil",
-        "olives: sodium varies by brand; USDA's typical value is used",
+        "green olives: sodium varies by brand; USDA's typical value is used",
         "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted",
         "vegetable broth: sodium varies by brand; USDA's typical value is used"
       ]

@@ -5,7 +5,7 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 394; recipes including vegetarian and vegan versions: 486
-- With nutrition: 340 (70%)
+- With nutrition: 338 (70%)
 - With Plant-packed quantities: 486 (100%)
 - Meeting the quantity thresholds: 134
 
@@ -158,6 +158,9 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: pickled mustard greens, turnips, carrots and onions: 1/2 cup pickled mustard greens
 - 1 × no exact USDA food yet: chili oil and annatto oil: 2 tbsp chili oil
 - 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 16 oz mascarpone, at room temperature
+- 1 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 1 tbsp Thai chili paste (nam prik pao)
+- 1 × no exact USDA food yet: tamarind sauce: 1/4 cup tamarind sauce
+- 1 × no exact USDA food yet: chutneys: 1/4 cup mango chutney
 - 1 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 1 tbsp harissa
 - 1 × no exact USDA food yet: nuoc cham: 1/2 cup nuoc cham dipping sauce
 - 1 × no exact USDA food yet: farro: 1 cup dry farro wheat

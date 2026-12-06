@@ -5512,18 +5512,18 @@
    },
    {
     "line": "1/4 cup chopped green olives",
-    "food": "olives",
+    "food": "green olives",
     "group": "fat",
     "state": "raw",
     "sr": {
-     "ndb": "09193",
-     "description": "Olives, ripe, canned (small-extra large)"
+     "ndb": "09195",
+     "description": "Olives, pickled, canned or bottled, green"
     },
     "grams": [
-     33.6,
-     33.6
+     33.8,
+     33.8
     ],
-    "how": "1 cup = 134.4 g (USDA: 1 tbsp x 16)"
+    "how": "1 cup = 135 g (Relish estimate)"
    },
    {
     "line": "2  hard-boiled eggs, chopped",
@@ -10482,18 +10482,18 @@
    },
    {
     "line": "2/3 cup Frank's RedHot Original cayenne pepper sauce",
-    "food": "cayenne",
-    "group": "seasoning",
+    "food": "hot sauce",
+    "group": "sauce",
     "state": "raw",
     "sr": {
-     "ndb": "02031",
-     "description": "Spices, pepper, red or cayenne"
+     "ndb": "06168",
+     "description": "Sauce, ready-to-serve, pepper or hot"
     },
     "grams": [
-     56.5,
-     56.5
+     170.7,
+     170.7
     ],
-    "how": "1 cup = 84.8 g (USDA: 1 tbsp x 16)"
+    "how": "1 cup = 256 g (Relish estimate x 16)"
    },
    {
     "line": "5 tbsp unsalted butter",
@@ -10603,24 +10603,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 3401.7,
-    "protein_g": 159.5,
-    "carbs_g": 46.8,
-    "fat_g": 291.1,
-    "saturated_fat_g": 104.2,
-    "fiber_g": 18.0,
-    "sugar_g": 13.4,
-    "sodium_mg": 4339.9
+    "calories": 3240.7,
+    "protein_g": 153.6,
+    "carbs_g": 17.8,
+    "fat_g": 282.0,
+    "saturated_fat_g": 102.4,
+    "fiber_g": 3.2,
+    "sugar_g": 9.7,
+    "sodium_mg": 8833.6
    },
    "per_serving": {
-    "calories": 850.4,
-    "protein_g": 39.9,
-    "carbs_g": 11.7,
-    "fat_g": 72.8,
-    "saturated_fat_g": 26.0,
-    "fiber_g": 4.5,
-    "sugar_g": 3.4,
-    "sodium_mg": 1085.0
+    "calories": 810.2,
+    "protein_g": 38.4,
+    "carbs_g": 4.4,
+    "fat_g": 70.5,
+    "saturated_fat_g": 25.6,
+    "fiber_g": 0.8,
+    "sugar_g": 2.4,
+    "sodium_mg": 2208.4
    },
    "servings": 4,
    "at_least": [
@@ -10632,6 +10632,7 @@
    "notes": [
     "'vegetable or canola oil, for frying': worked out with the first option, vegetable oil",
     "blue cheese: sodium varies by brand; USDA's typical value is used",
+    "hot sauce: sodium varies by brand; USDA's typical value is used",
     "mayonnaise: sodium varies by brand; USDA's typical value is used",
     "oil soaked up in frying isn't counted"
    ]
@@ -10639,8 +10640,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 160,
-   "dish_g": 3099,
-   "share": 0.052,
+   "dish_g": 3214,
+   "share": 0.05,
    "per_serving_g": 40,
    "plants": 1
   },
@@ -13800,18 +13801,18 @@
    },
    {
     "line": "1/3 cup pitted green olives, sliced",
-    "food": "olives",
+    "food": "green olives",
     "group": "fat",
     "state": "raw",
     "sr": {
-     "ndb": "09193",
-     "description": "Olives, ripe, canned (small-extra large)"
+     "ndb": "09195",
+     "description": "Olives, pickled, canned or bottled, green"
     },
     "grams": [
-     44.8,
-     44.8
+     45.0,
+     45.0
     ],
-    "how": "1 cup = 134.4 g (USDA: 1 tbsp x 16)"
+    "how": "1 cup = 135 g (Relish estimate)"
    },
    {
     "line": "2 tbsp drained capers",
@@ -13906,30 +13907,30 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1286.3,
-    "protein_g": 42.0,
-    "carbs_g": 175.0,
-    "fat_g": 52.2,
-    "saturated_fat_g": 7.8,
+    "calories": 1300.0,
+    "protein_g": 42.1,
+    "carbs_g": 173.9,
+    "fat_g": 54.3,
+    "saturated_fat_g": 8.0,
     "fiber_g": 44.1,
-    "sugar_g": 44.3,
-    "sodium_mg": 3334.1
+    "sugar_g": 44.5,
+    "sodium_mg": 3705.1
    },
    "per_serving": {
-    "calories": 321.6,
+    "calories": 325.0,
     "protein_g": 10.5,
-    "carbs_g": 43.8,
-    "fat_g": 13.0,
-    "saturated_fat_g": 1.9,
+    "carbs_g": 43.5,
+    "fat_g": 13.6,
+    "saturated_fat_g": 2.0,
     "fiber_g": 11.0,
     "sugar_g": 11.1,
-    "sodium_mg": 833.5
+    "sodium_mg": 926.3
    },
    "servings": 4,
    "at_least": [],
    "left_out": [],
    "notes": [
-    "olives: sodium varies by brand; USDA's typical value is used",
+    "green olives: sodium varies by brand; USDA's typical value is used",
     "wheat bread: sodium varies by brand; USDA's typical value is used"
    ]
   },
@@ -22759,18 +22760,18 @@
    },
    {
     "line": "1/2 cup green olives",
-    "food": "olives",
+    "food": "green olives",
     "group": "fat",
     "state": "raw",
     "sr": {
-     "ndb": "09193",
-     "description": "Olives, ripe, canned (small-extra large)"
+     "ndb": "09195",
+     "description": "Olives, pickled, canned or bottled, green"
     },
     "grams": [
-     67.2,
-     67.2
+     67.5,
+     67.5
     ],
-    "how": "1 cup = 134.4 g (USDA: 1 tbsp x 16)"
+    "how": "1 cup = 135 g (Relish estimate)"
    },
    {
     "line": "1 1/2 tsp salt",
@@ -22819,24 +22820,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 3466.4,
-    "protein_g": 188.7,
-    "carbs_g": 96.2,
-    "fat_g": 259.4,
-    "saturated_fat_g": 62.4,
+    "calories": 3487.0,
+    "protein_g": 188.9,
+    "carbs_g": 94.6,
+    "fat_g": 262.6,
+    "saturated_fat_g": 62.8,
     "fiber_g": 16.4,
-    "sugar_g": 37.3,
-    "sodium_mg": 5927.6
+    "sugar_g": 37.7,
+    "sodium_mg": 6484.0
    },
    "per_serving": {
-    "calories": 577.7,
+    "calories": 581.2,
     "protein_g": 31.5,
-    "carbs_g": 16.0,
-    "fat_g": 43.2,
-    "saturated_fat_g": 10.4,
+    "carbs_g": 15.8,
+    "fat_g": 43.8,
+    "saturated_fat_g": 10.5,
     "fiber_g": 2.7,
-    "sugar_g": 6.2,
-    "sodium_mg": 987.9
+    "sugar_g": 6.3,
+    "sodium_mg": 1080.7
    },
    "servings": 6,
    "at_least": [
@@ -22850,7 +22851,7 @@
    "notes": [
     "'peanut or neutral oil, divided': worked out with the first option, peanut oil",
     "bouillon: sodium varies by brand; USDA's typical value is used",
-    "olives: sodium varies by brand; USDA's typical value is used",
+    "green olives: sodium varies by brand; USDA's typical value is used",
     "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
    ]
   },
@@ -22858,7 +22859,7 @@
   "plant": {
    "qualifying_g": 750,
    "dish_g": 2249,
-   "share": 0.334,
+   "share": 0.333,
    "per_serving_g": 125,
    "plants": 1
   },
@@ -23042,18 +23043,18 @@
    },
    {
     "line": "1/2 cup green olives",
-    "food": "olives",
+    "food": "green olives",
     "group": "fat",
     "state": "raw",
     "sr": {
-     "ndb": "09193",
-     "description": "Olives, ripe, canned (small-extra large)"
+     "ndb": "09195",
+     "description": "Olives, pickled, canned or bottled, green"
     },
     "grams": [
-     67.2,
-     67.2
+     67.5,
+     67.5
     ],
-    "how": "1 cup = 134.4 g (USDA: 1 tbsp x 16)"
+    "how": "1 cup = 135 g (Relish estimate)"
    },
    {
     "line": "1 1/2 tsp salt",
@@ -23102,24 +23103,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2810.4,
-    "protein_g": 176.8,
-    "carbs_g": 208.4,
-    "fat_g": 162.8,
-    "saturated_fat_g": 27.0,
-    "fiber_g": 56.7,
-    "sugar_g": 64.7,
-    "sodium_mg": 5683.2
+    "calories": 2831.0,
+    "protein_g": 176.9,
+    "carbs_g": 206.8,
+    "fat_g": 165.9,
+    "saturated_fat_g": 27.5,
+    "fiber_g": 56.8,
+    "sugar_g": 65.0,
+    "sodium_mg": 6239.6
    },
    "per_serving": {
-    "calories": 468.4,
+    "calories": 471.8,
     "protein_g": 29.5,
-    "carbs_g": 34.7,
-    "fat_g": 27.1,
-    "saturated_fat_g": 4.5,
+    "carbs_g": 34.5,
+    "fat_g": 27.7,
+    "saturated_fat_g": 4.6,
     "fiber_g": 9.5,
     "sugar_g": 10.8,
-    "sodium_mg": 947.2
+    "sodium_mg": 1039.9
    },
    "servings": 6,
    "at_least": [
@@ -23132,7 +23133,7 @@
    ],
    "notes": [
     "'peanut or neutral oil, divided': worked out with the first option, peanut oil",
-    "olives: sodium varies by brand; USDA's typical value is used",
+    "green olives: sodium varies by brand; USDA's typical value is used",
     "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted",
     "vegetable broth: sodium varies by brand; USDA's typical value is used"
    ]
@@ -23325,18 +23326,18 @@
    },
    {
     "line": "1/2 cup green olives",
-    "food": "olives",
+    "food": "green olives",
     "group": "fat",
     "state": "raw",
     "sr": {
-     "ndb": "09193",
-     "description": "Olives, ripe, canned (small-extra large)"
+     "ndb": "09195",
+     "description": "Olives, pickled, canned or bottled, green"
     },
     "grams": [
-     67.2,
-     67.2
+     67.5,
+     67.5
     ],
-    "how": "1 cup = 134.4 g (USDA: 1 tbsp x 16)"
+    "how": "1 cup = 135 g (Relish estimate)"
    },
    {
     "line": "1 1/2 tsp salt",
@@ -23385,24 +23386,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2810.4,
-    "protein_g": 176.8,
-    "carbs_g": 208.4,
-    "fat_g": 162.8,
-    "saturated_fat_g": 27.0,
-    "fiber_g": 56.7,
-    "sugar_g": 64.7,
-    "sodium_mg": 5683.2
+    "calories": 2831.0,
+    "protein_g": 176.9,
+    "carbs_g": 206.8,
+    "fat_g": 165.9,
+    "saturated_fat_g": 27.5,
+    "fiber_g": 56.8,
+    "sugar_g": 65.0,
+    "sodium_mg": 6239.6
    },
    "per_serving": {
-    "calories": 468.4,
+    "calories": 471.8,
     "protein_g": 29.5,
-    "carbs_g": 34.7,
-    "fat_g": 27.1,
-    "saturated_fat_g": 4.5,
+    "carbs_g": 34.5,
+    "fat_g": 27.7,
+    "saturated_fat_g": 4.6,
     "fiber_g": 9.5,
     "sugar_g": 10.8,
-    "sodium_mg": 947.2
+    "sodium_mg": 1039.9
    },
    "servings": 6,
    "at_least": [
@@ -23415,7 +23416,7 @@
    ],
    "notes": [
     "'peanut or neutral oil, divided': worked out with the first option, peanut oil",
-    "olives: sodium varies by brand; USDA's typical value is used",
+    "green olives: sodium varies by brand; USDA's typical value is used",
     "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted",
     "vegetable broth: sodium varies by brand; USDA's typical value is used"
    ]
@@ -31556,10 +31557,10 @@
      "description": "Carrots, raw"
     },
     "grams": [
-     50.0,
-     50.0
+     61.0,
+     61.0
     ],
-    "how": "1 small = 50 g (USDA: 1 small (5-1/2\" long))"
+    "how": "1 medium = 61 g (USDA: 1 medium)"
    },
    {
     "line": "1  small potato, diced small",
@@ -31676,24 +31677,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2087.3,
-    "protein_g": 76.6,
-    "carbs_g": 294.9,
+    "calories": 2091.8,
+    "protein_g": 76.7,
+    "carbs_g": 296.0,
     "fat_g": 70.4,
     "saturated_fat_g": 12.0,
-    "fiber_g": 21.8,
-    "sugar_g": 27.9,
-    "sodium_mg": 1745.1
+    "fiber_g": 22.1,
+    "sugar_g": 28.4,
+    "sodium_mg": 1752.7
    },
    "per_serving": {
-    "calories": 521.8,
+    "calories": 523.0,
     "protein_g": 19.2,
-    "carbs_g": 73.7,
+    "carbs_g": 74.0,
     "fat_g": 17.6,
     "saturated_fat_g": 3.0,
     "fiber_g": 5.5,
-    "sugar_g": 7.0,
-    "sodium_mg": 436.3
+    "sugar_g": 7.1,
+    "sodium_mg": 438.2
    },
    "servings": 4,
    "at_least": [],
@@ -31706,10 +31707,10 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 648,
-   "dish_g": 1486,
-   "share": 0.436,
-   "per_serving_g": 162,
+   "qualifying_g": 659,
+   "dish_g": 1497,
+   "share": 0.44,
+   "per_serving_g": 165,
    "plants": 4
   },
   "plant_packed": false
@@ -37372,10 +37373,24 @@
    },
    {
     "line": "2 cups water spinach or bok choy",
-    "food": "water",
-    "group": "liquid",
+    "food": "water spinach",
+    "group": "vegetable",
     "state": "raw",
-    "nutrition": "water: none, and left out of the dish weight"
+    "sr": {
+     "ndb": "11503",
+     "description": "Swamp cabbage, (skunk cabbage), raw"
+    },
+    "alternatives": [
+     "water spinach",
+     "water",
+     "spinach",
+     "bok choy"
+    ],
+    "grams": [
+     112.0,
+     112.0
+    ],
+    "how": "1 cup = 56 g (USDA: 1 cup, chopped)"
    },
    {
     "line": "2  long green chiles",
@@ -37414,8 +37429,8 @@
   ],
   "plant": {
    "qualifying_g": 1396,
-   "dish_g": 2197,
-   "share": 0.635,
+   "dish_g": 2309,
+   "share": 0.605,
    "per_serving_g": 233,
    "plants": 5
   },
@@ -49336,10 +49351,10 @@
      "description": "Potatoes, flesh and skin, raw"
     },
     "grams": [
-     738.0,
-     738.0
+     426.0,
+     426.0
     ],
-    "how": "1 large = 369 g (USDA: 1 Potato large (3\" to 4-1/4\" dia))"
+    "how": "1 medium = 213 g (USDA: 1 Potato medium (2-1/4\" to 3-1/4\" dia))"
    },
    {
     "line": "1 tbsp grated fresh ginger",
@@ -49531,24 +49546,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2491.2,
-    "protein_g": 178.9,
-    "carbs_g": 234.8,
-    "fat_g": 97.3,
+    "calories": 2251.0,
+    "protein_g": 172.5,
+    "carbs_g": 180.3,
+    "fat_g": 97.0,
     "saturated_fat_g": 40.5,
-    "fiber_g": 36.4,
-    "sugar_g": 36.2,
-    "sodium_mg": 2088.3
+    "fiber_g": 29.9,
+    "sugar_g": 33.7,
+    "sodium_mg": 2069.6
    },
    "per_serving": {
-    "calories": 622.8,
-    "protein_g": 44.7,
-    "carbs_g": 58.7,
+    "calories": 562.7,
+    "protein_g": 43.1,
+    "carbs_g": 45.1,
     "fat_g": 24.3,
     "saturated_fat_g": 10.1,
-    "fiber_g": 9.1,
-    "sugar_g": 9.1,
-    "sodium_mg": 522.1
+    "fiber_g": 7.5,
+    "sugar_g": 8.4,
+    "sodium_mg": 517.4
    },
    "servings": 4,
    "at_least": [
@@ -49568,8 +49583,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 433,
-   "dish_g": 2856,
-   "share": 0.152,
+   "dish_g": 2544,
+   "share": 0.17,
    "per_serving_g": 108,
    "plants": 3
   },
@@ -50996,22 +51011,25 @@
    },
    {
     "line": "3/4 cup kombu dashi or mushroom broth",
-    "food": "seaweed",
-    "group": "seasoning",
-    "state": "raw",
+    "food": "vegetable broth",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "06700",
+     "description": "Soup, vegetable broth, ready to serve"
+    },
     "alternatives": [
-     "seaweed",
      "dashi",
+     "seaweed",
      "vegetable broth",
      "mushrooms",
      "beef broth"
     ],
     "grams": [
-     24.0,
-     24.0
+     165.8,
+     165.8
     ],
-    "how": "1 cup = 32 g (Relish estimate x 16)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 cup = 221 g (USDA: 1 cup)"
    },
    {
     "line": "2 tbsp soy sauce",
@@ -51122,8 +51140,8 @@
   ],
   "plant": {
    "qualifying_g": 353,
-   "dish_g": 1196,
-   "share": 0.296,
+   "dish_g": 1172,
+   "share": 0.302,
    "per_serving_g": 177,
    "plants": 3
   },
@@ -51214,22 +51232,25 @@
    },
    {
     "line": "3/4 cup kombu dashi or mushroom broth",
-    "food": "seaweed",
-    "group": "seasoning",
-    "state": "raw",
+    "food": "vegetable broth",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "06700",
+     "description": "Soup, vegetable broth, ready to serve"
+    },
     "alternatives": [
-     "seaweed",
      "dashi",
+     "seaweed",
      "vegetable broth",
      "mushrooms",
      "beef broth"
     ],
     "grams": [
-     24.0,
-     24.0
+     165.8,
+     165.8
     ],
-    "how": "1 cup = 32 g (Relish estimate x 16)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 cup = 221 g (USDA: 1 cup)"
    },
    {
     "line": "2 tbsp soy sauce",
@@ -51357,8 +51378,8 @@
   ],
   "plant": {
    "qualifying_g": 552,
-   "dish_g": 1258,
-   "share": 0.439,
+   "dish_g": 1234,
+   "share": 0.447,
    "per_serving_g": 276,
    "plants": 3
   },
@@ -57255,18 +57276,18 @@
    },
    {
     "line": "1 cup garlic chives, cut",
-    "food": "garlic",
+    "food": "chives",
     "group": "seasoning",
     "state": "raw",
     "sr": {
-     "ndb": "11215",
-     "description": "Garlic, raw"
+     "ndb": "11156",
+     "description": "Chives, raw"
     },
     "grams": [
-     136.0,
-     136.0
+     48.0,
+     48.0
     ],
-    "how": "1 cup = 136 g (USDA: 1 cup)"
+    "how": "1 cup = 48 g (USDA: 1 tbsp chopped x 16)"
    }
   ],
   "nutrition": null,
@@ -57276,8 +57297,8 @@
   ],
   "plant": {
    "qualifying_g": 104,
-   "dish_g": 1351,
-   "share": 0.077,
+   "dish_g": 1263,
+   "share": 0.082,
    "per_serving_g": 52,
    "plants": 1
   },
@@ -79823,18 +79844,18 @@
    },
    {
     "line": "1/2 cup pimiento-stuffed green olives, halved",
-    "food": "pimiento",
-    "group": "vegetable",
+    "food": "green olives",
+    "group": "fat",
     "state": "raw",
     "sr": {
-     "ndb": "11943",
-     "description": "Pimento, canned"
+     "ndb": "09195",
+     "description": "Olives, pickled, canned or bottled, green"
     },
     "grams": [
-     96.0,
-     96.0
+     67.5,
+     67.5
     ],
-    "how": "1 cup = 192 g (USDA: 1 cup)"
+    "how": "1 cup = 135 g (Relish estimate)"
    },
    {
     "line": "1 tbsp capers (optional)",
@@ -79867,24 +79888,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2651.8,
-    "protein_g": 253.6,
-    "carbs_g": 74.7,
-    "fat_g": 137.7,
-    "saturated_fat_g": 45.1,
-    "fiber_g": 18.3,
-    "sugar_g": 38.0,
-    "sodium_mg": 6163.2
+    "calories": 2727.6,
+    "protein_g": 253.2,
+    "carbs_g": 72.4,
+    "fat_g": 147.8,
+    "saturated_fat_g": 46.5,
+    "fiber_g": 18.7,
+    "sugar_g": 35.8,
+    "sodium_mg": 7200.1
    },
    "per_serving": {
-    "calories": 442.0,
-    "protein_g": 42.3,
-    "carbs_g": 12.5,
-    "fat_g": 23.0,
-    "saturated_fat_g": 7.5,
-    "fiber_g": 3.0,
-    "sugar_g": 6.3,
-    "sodium_mg": 1027.2
+    "calories": 454.6,
+    "protein_g": 42.2,
+    "carbs_g": 12.1,
+    "fat_g": 24.6,
+    "saturated_fat_g": 7.7,
+    "fiber_g": 3.1,
+    "sugar_g": 6.0,
+    "sodium_mg": 1200.0
    },
    "servings": 6,
    "at_least": [],
@@ -79893,16 +79914,17 @@
     "white rice, black beans and fried sweet plantains, to serve"
    ],
    "notes": [
+    "green olives: sodium varies by brand; USDA's typical value is used",
     "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted",
     "tomato sauce: sodium varies by brand; USDA's typical value is used"
    ]
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 1019,
-   "dish_g": 2222,
-   "share": 0.459,
-   "per_serving_g": 170,
+   "qualifying_g": 923,
+   "dish_g": 2194,
+   "share": 0.421,
+   "per_serving_g": 154,
    "plants": 4
   },
   "plant_packed": false
@@ -80102,18 +80124,18 @@
    },
    {
     "line": "1/2 cup pimiento-stuffed green olives, halved",
-    "food": "pimiento",
-    "group": "vegetable",
+    "food": "green olives",
+    "group": "fat",
     "state": "raw",
     "sr": {
-     "ndb": "11943",
-     "description": "Pimento, canned"
+     "ndb": "09195",
+     "description": "Olives, pickled, canned or bottled, green"
     },
     "grams": [
-     96.0,
-     96.0
+     67.5,
+     67.5
     ],
-    "how": "1 cup = 192 g (USDA: 1 cup)"
+    "how": "1 cup = 135 g (Relish estimate)"
    },
    {
     "line": "1 tbsp capers (optional)",
@@ -80165,10 +80187,10 @@
    "oyster mushrooms, shredded by hand"
   ],
   "plant": {
-   "qualifying_g": 1760,
-   "dish_g": 1826,
-   "share": 0.964,
-   "per_serving_g": 293,
+   "qualifying_g": 1664,
+   "dish_g": 1797,
+   "share": 0.926,
+   "per_serving_g": 277,
    "plants": 6
   },
   "plant_packed": true
@@ -80368,18 +80390,18 @@
    },
    {
     "line": "1/2 cup pimiento-stuffed green olives, halved",
-    "food": "pimiento",
-    "group": "vegetable",
+    "food": "green olives",
+    "group": "fat",
     "state": "raw",
     "sr": {
-     "ndb": "11943",
-     "description": "Pimento, canned"
+     "ndb": "09195",
+     "description": "Olives, pickled, canned or bottled, green"
     },
     "grams": [
-     96.0,
-     96.0
+     67.5,
+     67.5
     ],
-    "how": "1 cup = 192 g (USDA: 1 cup)"
+    "how": "1 cup = 135 g (Relish estimate)"
    },
    {
     "line": "1 tbsp capers (optional)",
@@ -80431,10 +80453,10 @@
    "oyster mushrooms, shredded by hand"
   ],
   "plant": {
-   "qualifying_g": 1760,
-   "dish_g": 1826,
-   "share": 0.964,
-   "per_serving_g": 293,
+   "qualifying_g": 1664,
+   "dish_g": 1797,
+   "share": 0.926,
+   "per_serving_g": 277,
    "plants": 6
   },
   "plant_packed": true
@@ -92563,18 +92585,15 @@
    },
    {
     "line": "1 tbsp Thai chili paste (nam prik pao)",
-    "food": "thai chiles",
-    "group": "seasoning",
+    "food": "chili pastes",
+    "group": "sauce",
     "state": "raw",
-    "sr": {
-     "ndb": "11819",
-     "description": "Peppers, hot chili, red, raw"
-    },
     "grams": [
-     9.4,
-     9.4
+     16.0,
+     16.0
     ],
-    "how": "1 cup = 150 g (USDA: 0.5 cup, chopped or diced)"
+    "how": "1 tbsp = 16 g (Relish estimate)",
+    "problem": "no exact USDA food yet: gochujang, harissa, sambal and other chili pastes"
    },
    {
     "line": "cilantro",
@@ -92589,44 +92608,14 @@
     "nutrition": "not measured; left out"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 571.2,
-    "protein_g": 108.5,
-    "carbs_g": 29.0,
-    "fat_g": 5.5,
-    "saturated_fat_g": 0.8,
-    "fiber_g": null,
-    "sugar_g": null,
-    "sodium_mg": 8490.5
-   },
-   "per_serving": {
-    "calories": 142.8,
-    "protein_g": 27.1,
-    "carbs_g": 7.3,
-    "fat_g": 1.4,
-    "saturated_fat_g": 0.2,
-    "fiber_g": null,
-    "sugar_g": null,
-    "sodium_mg": 2122.6
-   },
-   "servings": 4,
-   "at_least": [],
-   "left_out": [
-    "galangal (no USDA data)",
-    "makrut lime leaves, torn (no USDA data)"
-   ],
-   "notes": [
-    "'chicken or shrimp stock': worked out with the first option, chicken broth",
-    "chicken broth: sodium varies by brand; USDA's typical value is used",
-    "fish sauce: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "Thai chili paste (nam prik pao)"
+  ],
   "plant": {
    "qualifying_g": 227,
-   "dish_g": 860,
-   "share": 0.264,
+   "dish_g": 867,
+   "share": 0.262,
    "per_serving_g": 57,
    "plants": 1
   },
@@ -92863,18 +92852,18 @@
    },
    {
     "line": "1/3 cup pitted green olives, sliced",
-    "food": "olives",
+    "food": "green olives",
     "group": "fat",
     "state": "raw",
     "sr": {
-     "ndb": "09193",
-     "description": "Olives, ripe, canned (small-extra large)"
+     "ndb": "09195",
+     "description": "Olives, pickled, canned or bottled, green"
     },
     "grams": [
-     44.8,
-     44.8
+     45.0,
+     45.0
     ],
-    "how": "1 cup = 134.4 g (USDA: 1 tbsp x 16)"
+    "how": "1 cup = 135 g (Relish estimate)"
    },
    {
     "line": "1  onion, diced",
@@ -92991,30 +92980,30 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1520.5,
-    "protein_g": 164.4,
-    "carbs_g": 106.5,
-    "fat_g": 48.4,
-    "saturated_fat_g": 10.4,
+    "calories": 1534.2,
+    "protein_g": 164.5,
+    "carbs_g": 105.4,
+    "fat_g": 50.5,
+    "saturated_fat_g": 10.7,
     "fiber_g": 36.3,
     "sugar_g": null,
-    "sodium_mg": 4319.6
+    "sodium_mg": 4690.6
    },
    "per_serving": {
-    "calories": 380.1,
+    "calories": 383.6,
     "protein_g": 41.1,
-    "carbs_g": 26.6,
-    "fat_g": 12.1,
-    "saturated_fat_g": 2.6,
+    "carbs_g": 26.3,
+    "fat_g": 12.6,
+    "saturated_fat_g": 2.7,
     "fiber_g": 9.1,
     "sugar_g": null,
-    "sodium_mg": 1079.9
+    "sodium_mg": 1172.6
    },
    "servings": 4,
    "at_least": [],
    "left_out": [],
    "notes": [
-    "olives: sodium varies by brand; USDA's typical value is used"
+    "green olives: sodium varies by brand; USDA's typical value is used"
    ]
   },
   "unknown": [],
@@ -93628,33 +93617,27 @@
    },
    {
     "line": "1/4 cup tamarind sauce",
-    "food": "tamarind",
-    "group": "fruit_juice",
+    "food": "tamarind sauce",
+    "group": "sauce",
     "state": "raw",
-    "sr": {
-     "ndb": "09322",
-     "description": "Tamarinds, raw"
-    },
     "grams": [
-     30.0,
-     30.0
+     62.5,
+     62.5
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, pulp)"
+    "how": "1 cup = 250 g (Relish estimate)",
+    "problem": "no exact USDA food yet: tamarind sauce"
    },
    {
     "line": "1/4 cup mango chutney",
-    "food": "mango",
-    "group": "fruit",
+    "food": "chutney",
+    "group": "sauce",
     "state": "raw",
-    "sr": {
-     "ndb": "09176",
-     "description": "Mangos, raw"
-    },
     "grams": [
-     41.2,
-     41.2
+     62.5,
+     62.5
     ],
-    "how": "1 cup = 165 g (USDA: 1 cup pieces)"
+    "how": "1 cup = 250 g (Relish estimate)",
+    "problem": "no exact USDA food yet: chutneys"
    },
    {
     "line": "2 tbsp pepper sauce",
@@ -93672,41 +93655,17 @@
     "how": "1 tbsp = 16 g (Relish estimate)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 2079.3,
-    "protein_g": 68.8,
-    "carbs_g": 357.4,
-    "fat_g": 45.3,
-    "saturated_fat_g": 6.2,
-    "fiber_g": 51.8,
-    "sugar_g": 44.0,
-    "sodium_mg": 1958.5
-   },
-   "per_serving": {
-    "calories": 346.5,
-    "protein_g": 11.5,
-    "carbs_g": 59.6,
-    "fat_g": 7.5,
-    "saturated_fat_g": 1.0,
-    "fiber_g": 8.6,
-    "sugar_g": 7.3,
-    "sodium_mg": 326.4
-   },
-   "servings": 6,
-   "at_least": [],
-   "left_out": [],
-   "notes": [
-    "hot sauce: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "tamarind sauce",
+   "mango chutney"
+  ],
   "plant": {
-   "qualifying_g": 662,
-   "dish_g": 1030,
-   "share": 0.642,
-   "per_serving_g": 110,
-   "plants": 3
+   "qualifying_g": 620,
+   "dish_g": 1084,
+   "share": 0.572,
+   "per_serving_g": 103,
+   "plants": 2
   },
   "plant_packed": false
  },

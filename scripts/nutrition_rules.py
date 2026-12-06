@@ -125,7 +125,10 @@ def grams_per(food, unit, item):
     if base in ("", "small", "medium", "large", "whole"):
         size = base if base in ("small", "large") else None
         if not size:
-            m = re.search(r"\b(small|medium|large|big)\b", item.lower())
+            # Only a size that describes the food itself counts ("2 large onions"), not how it's cut ("cut into large
+            # chunks"), so look before the first comma, parenthesis or cutting word.
+            head = re.split(r",|\(|\b(?:cut|into|in|halved|sliced|diced|chopped)\b", item.lower(), maxsplit=1)[0]
+            m = re.search(r"\b(small|medium|large|big)\b", head)
             size = {"big": "large"}.get(m[1], m[1]) if m else "medium"
         if not food.each:
             raise Unknown(f"no weight for one {food.key}")

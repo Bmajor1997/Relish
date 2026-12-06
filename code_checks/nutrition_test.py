@@ -164,6 +164,10 @@ class Nutrition(unittest.TestCase):
         self.assertEqual(grams("2|cups|cooked long-grain rice")[0], "cooked rice")
         self.assertEqual(grams("1|lb|cooked lobster meat")[0], "cooked lobster")
 
+    def test_a_cut_size_isnt_the_foods_size(self):
+        self.assertEqual(grams("2||Yukon Gold potatoes, cut into large chunks")[1], grams("2||Yukon Gold potatoes")[1])
+        self.assertGreater(grams("2||large potatoes")[1][0], grams("2||potatoes")[1][0])
+
     def test_cup_weights_follow_the_form_written(self):
         self.assertAlmostEqual(grams("1|cup|heavy cream")[1][0], 238, delta=1)
         self.assertAlmostEqual(grams("1|cup|small macaroni")[1][0], 122, delta=1)
