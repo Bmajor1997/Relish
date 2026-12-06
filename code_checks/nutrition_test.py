@@ -81,7 +81,7 @@ class Grams(unittest.TestCase):
         self.assertEqual(match_food(RESOLVED, "Thai chili flakes")[0].key, "cayenne")
         self.assertEqual(match_food(RESOLVED, "makrut (kaffir) lime leaves, torn")[0].key, "small herbs")
         self.assertEqual(match_food(RESOLVED, "dried limes (loomi), pierced with a knife")[0].key, "small herbs")
-        self.assertEqual(match_food(RESOLVED, "dried porcini mushrooms")[0].key, "porcini")
+        self.assertEqual(match_food(RESOLVED, "dried porcini mushrooms")[0].key, "dried porcini")
         self.assertEqual(match_food(RESOLVED, "dried shiitake mushrooms")[0].key, "dried shiitake")
         self.assertEqual(match_food(RESOLVED, "oyster or king oyster mushrooms, torn")[0].key, "oyster mushrooms")
         self.assertEqual(match_food(RESOLVED, "king oyster mushrooms, sliced")[0].key, "king oyster mushrooms")

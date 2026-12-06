@@ -15,7 +15,8 @@ another.
   used only when the recipe itself doesn't name a kind: cheese, fish, mushrooms, berries and mixed salad greens.
 - **Branded foods:** for store-bought foods that only exist as products (mirin, gochujang, curry pastes, fresh udon,
   ramen and rice noodles, mascarpone, cheese curds, vegan cheese, smoked tofu, andouille, linguiça, pizza dough, chili
-  oil, tonkatsu sauce, dark soy sauce, palm sugar and a few more), one product from FoodData Central's *Branded Foods*:
+  oil, tonkatsu and okonomiyaki sauce, dark soy and sweet soy sauce, palm sugar, jaggery, piloncillo, gnocchi,
+  dried porcini, tostadas, dumpling wrappers, crema, halloumi, pancetta, guanciale, rice vinegar and others), one product from FoodData Central's *Branded Foods*:
   among the labels named exactly for that food, the one closest to the middle on calories, protein, carbohydrate, fat
   and sodium, with a complete label where one was available. Its brand is named in the recipe's notes. A liquid sold by
   volume has values per 100 ml, and 1 ml is counted as 1 g. A nutrient a label leaves out stays unknown, except where
@@ -84,13 +85,12 @@ batch. SR Legacy has no **added sugars**, so they aren't shown.
 |---|---|---|
 | Meal recipes and versions in the app | 486 (394 meals) | |
 | With Plant-packed quantities | 486 | 100% |
-| With nutrition | 405 | 83% |
+| With nutrition | 442 | 91% |
 | Cocktails | none, by design | |
 
-Every ingredient now has an amount and a food mapping. The 81 recipes without nutrition use a food that USDA's data doesn't
+Every ingredient now has an amount and a food mapping. The 44 recipes without nutrition use a food that USDA's data doesn't
 have in any form (nothing stands in for it). The most common are dashi (6), harissa, sambal and other chili pastes
-(5), Japanese mayonnaise and okonomiyaki sauce (4), and porcini, vegetarian hard cheese, potato gnocchi, dairy-free
-substitutes and flatbreads (3 each); `data/nutrition/coverage.md` lists them all.
+(5), vegetarian hard cheese, wheat flatbreads, and takoyaki sauce and Japanese mayonnaise (3 each); `data/nutrition/coverage.md` lists them all.
 
 To cover them: download FoodData Central's newer data (Foundation Foods, FNDDS and, for products like curry paste,
 Branded Foods) from https://fdc.nal.usda.gov/download-datasets/, add those foods to the subset with their FDC IDs,
