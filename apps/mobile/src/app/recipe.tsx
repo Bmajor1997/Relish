@@ -35,7 +35,7 @@ import { RelatedRecipes } from "../recipes/RelatedRecipes";
 import { useOpenRelatedRecipe } from "../recipes/useOpenRelatedRecipe";
 import { bundled_diet_profile } from "../recipes/dietProfile";
 import { diet_profile } from "../recipes/diets";
-import { format_ingredient, format_minutes, recipe_as_text, total_time_line } from "../recipes/format";
+import { format_ingredient, format_minutes, recipe_as_text, serve_line, total_time_line } from "../recipes/format";
 import { scale_amount } from "../recipes/scale";
 import { ingredients_heading, METHOD_HAS_AMOUNTS } from "../recipes/servingInfo";
 import { ReportRecipe } from "../recipes/ReportRecipe";
@@ -1021,13 +1021,10 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             </>
           )}
 
-          {!!recipe.cocktail?.glass.trim() && (
+          {!!(recipe.cocktail?.glass.trim() || recipe.cocktail?.garnish.trim()) && (
             <View style={styles.serve}>
               <Ionicons name="wine-outline" size={22} color={colors.accentInk} />
-              <Text style={[type.body, { flex: 1 }]}>
-                Serve in a {recipe.cocktail!.glass.toLowerCase()}
-                {recipe.cocktail!.garnish ? `, garnished with ${recipe.cocktail!.garnish.toLowerCase()}` : ""}.
-              </Text>
+              <Text style={[type.body, { flex: 1 }]}>{serve_line(recipe.cocktail!)}</Text>
             </View>
           )}
 
@@ -1043,6 +1040,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             diet={diet ?? logged_diet({ version: current.loggedVersion, recipe: current.loggedRecipe }, recipe)}
             bundled_id={bundled_cover_id}
             saved_id={current.savedId}
+            mine={mine}
           />
           <Text style={type.heading} accessibilityRole="header">
             Ingredients

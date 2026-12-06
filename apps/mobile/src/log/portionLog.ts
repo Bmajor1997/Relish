@@ -27,6 +27,8 @@ export type PortionEntry = {
   nutrition?: LoggedNutrition;
   bundled_id?: string;
   saved_id?: string;
+  /** The person's own recipe (My Recipes), so it reopens as theirs. */
+  mine?: boolean;
 };
 
 export const MIN_AMOUNT = 0.25;
@@ -127,6 +129,7 @@ export function parse_entries(v: unknown): PortionEntry[] {
           ...(nutrition ? { nutrition } : {}),
           ...(typeof x.bundled_id === "string" ? { bundled_id: x.bundled_id } : {}),
           ...(typeof x.saved_id === "string" ? { saved_id: x.saved_id } : {}),
+          ...(x.mine === true ? { mine: true } : {}),
         },
       ];
     } catch {
@@ -185,6 +188,7 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
           ...(entry.kind === "meal" && entry.nutrition ? { nutrition: entry.nutrition } : {}),
           ...(entry.bundled_id ? { bundled_id: entry.bundled_id } : {}),
           ...(entry.saved_id ? { saved_id: entry.saved_id } : {}),
+          ...(entry.mine ? { mine: true } : {}),
         };
         return [...entries, clean];
       }).then((entries) => entries.find((e) => e.id === id)!);

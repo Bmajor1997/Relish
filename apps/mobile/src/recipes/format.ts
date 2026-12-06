@@ -71,3 +71,11 @@ export function recipe_as_text(recipe: Recipe, details: ShareDetails = {}): stri
   if (details.store_url) lines.push(`Get Relish: ${details.store_url}`);
   return lines.join("\n");
 }
+
+/** "Serve in a rocks glass, garnished with orange peel." Either part can be missing on someone's own drink. */
+export function serve_line({ glass, garnish }: { glass: string; garnish: string }): string {
+  const g = glass.trim().toLowerCase();
+  const n = garnish.trim().toLowerCase();
+  if (g && n) return `Serve in a ${g}, garnished with ${n}.`;
+  return g ? `Serve in a ${g}.` : `Garnish with ${n}.`;
+}

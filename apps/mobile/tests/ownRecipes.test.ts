@@ -165,3 +165,23 @@ describe("a recipe card read by the server", () => {
     expect(() => parse_recipe_card({ kind: "recipe", dish_kind: "dessert", recipe: soup })).toThrow();
   });
 });
+
+describe("own recipes elsewhere", () => {
+  it("writes the serving line with a glass, a garnish or both", async () => {
+    const { serve_line } = await import("../src/recipes/format");
+    expect(serve_line({ glass: "Rocks glass", garnish: "Orange peel" })).toBe("Serve in a rocks glass, garnished with orange peel.");
+    expect(serve_line({ glass: "", garnish: "Orange peel" })).toBe("Garnish with orange peel.");
+    expect(serve_line({ glass: "Coupe", garnish: "" })).toBe("Serve in a coupe.");
+  });
+
+  it("keeps a logged own recipe marked as theirs, so it reopens as theirs", async () => {
+    const { log_entry_for } = await import("../src/log/logEntry");
+    const entry = log_entry_for("meal", soup, { diet: null, amount: 1, at: "2026-12-06T12:00", saved_id: "own1", mine: true });
+    expect(entry.mine).toBe(true);
+    const set_current = vi.fn();
+    vi.doMock("expo-router", () => ({ router: { push: vi.fn() } }));
+    const { open_logged_recipe } = await import("../src/log/openLogged");
+    await open_logged_recipe({ ...entry, id: "e1" }, set_current);
+    expect(set_current.mock.calls[0][0]).toMatchObject({ mine: true, recipe: soup });
+  });
+});
