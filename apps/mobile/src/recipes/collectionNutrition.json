@@ -113,8 +113,57 @@
       "notes": ["corn tortillas: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "0325697012": { "servings": 4, "plant": { "qualifying_g": 0, "dish_g": 2681, "share": 0.0, "per_serving_g": 0, "plants": 0 } },
-  "041629f70e": { "servings": 4, "plant": { "qualifying_g": 370, "dish_g": 1392, "share": 0.266, "per_serving_g": 93, "plants": 2 } },
+  "0325697012": {
+    "servings": 4,
+    "plant": { "qualifying_g": 0, "dish_g": 2736, "share": 0.0, "per_serving_g": 0, "plants": 0 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 518.5,
+        "protein_g": 23.9,
+        "carbs_g": 70.4,
+        "fat_g": 15.9,
+        "saturated_fat_g": 4.4,
+        "fiber_g": 1.4,
+        "sugar_g": 26.0,
+        "sodium_mg": 1479.7
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": ["toasted sesame seeds, to serve", "scallions, sliced, to serve"],
+      "notes": [
+        "'chicken wings and drumettes, or boneless thighs cut into 2-inch pieces': worked out with the first option, wings",
+        "'vegetable or canola oil, for frying': worked out with the first option, vegetable oil",
+        "gochujang: one product's label in USDA's branded foods (Chung Jung One)",
+        "ketchup: sodium varies by brand; USDA's typical value is used",
+        "oil soaked up in frying isn't counted",
+        "potato starch: one product's label in USDA's branded foods (Bob's Red Mill)",
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "041629f70e": {
+    "servings": 4,
+    "plant": { "qualifying_g": 370, "dish_g": 1290, "share": 0.287, "per_serving_g": 93, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 482.4,
+        "protein_g": 29.9,
+        "carbs_g": 37.2,
+        "fat_g": 24.1,
+        "saturated_fat_g": 7.3,
+        "fiber_g": 3.8,
+        "sugar_g": 7.0,
+        "sodium_mg": 1212.5
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used",
+        "udon: one product's label in USDA's branded foods (Nasoya)"
+      ]
+    }
+  },
   "042f869207": {
     "servings": 4,
     "plant": { "qualifying_g": 0, "dish_g": 1493, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -217,7 +266,29 @@
       ]
     }
   },
-  "08cca6660a": { "servings": 4, "plant": { "qualifying_g": 674, "dish_g": 1323, "share": 0.509, "per_serving_g": 168, "plants": 3 } },
+  "08cca6660a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 684, "dish_g": 1333, "share": 0.513, "per_serving_g": 171, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 307.1,
+        "protein_g": 31.7,
+        "carbs_g": 33.1,
+        "fat_g": 6.0,
+        "saturated_fat_g": 0.9,
+        "fiber_g": 4.6,
+        "sugar_g": 5.7,
+        "sodium_mg": 432.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "instant brown rice: one product's label in USDA's branded foods (Ahold)",
+        "miso: sodium varies by brand; USDA's typical value is used",
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)"
+      ]
+    }
+  },
   "08ea84e709": {
     "servings": 8,
     "plant": { "qualifying_g": 0, "dish_g": 1253, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -237,7 +308,6 @@
       "notes": []
     }
   },
-  "08fee4660f": { "servings": 6, "plant": { "qualifying_g": 1729, "dish_g": 2652, "share": 0.652, "per_serving_g": 288, "plants": 3 } },
   "093ec13d0e": {
     "servings": 4,
     "plant": { "qualifying_g": 1310, "dish_g": 1585, "share": 0.826, "per_serving_g": 327, "plants": 5 },
@@ -267,21 +337,17 @@
     "plant": { "qualifying_g": 0, "dish_g": 1093, "share": 0.0, "per_serving_g": 0, "plants": 0 },
     "nutrition": {
       "per_serving": {
-        "calories": 627.1,
-        "protein_g": 40.3,
-        "carbs_g": 21.4,
+        "calories": 632.1,
+        "protein_g": 40.4,
+        "carbs_g": 21.6,
         "fat_g": 41.4,
         "saturated_fat_g": 14.3,
         "fiber_g": 0.6,
         "sugar_g": 17.3,
-        "sodium_mg": 969.1
+        "sodium_mg": 969.2
       },
       "at_least": [],
-      "left_out": [
-        "Shaoxing wine (no USDA data)",
-        "five-spice powder (no USDA data)",
-        "red fermented bean curd or a few drops red food coloring (optional)"
-      ],
+      "left_out": ["five-spice powder (no USDA data)", "red fermented bean curd or a few drops red food coloring (optional)"],
       "notes": [
         "hoisin: sodium varies by brand; USDA's typical value is used",
         "oyster sauce: sodium varies by brand; USDA's typical value is used",
@@ -305,15 +371,14 @@
         "sugar_g": null,
         "sodium_mg": 782.6
       },
-      "at_least": ["calories", "carbs_g", "fat_g", "protein_g", "saturated_fat_g", "sodium_mg"],
+      "at_least": ["sodium_mg"],
       "left_out": [
-        "unseasoned rice vinegar (no USDA data)",
         "nori, cut in half crosswise (no USDA data)",
         "wasabi paste, to serve",
         "pickled ginger, to serve",
         "soy sauce, to serve"
       ],
-      "notes": ["rice vinegar isn't in USDA data, so every value is at least what's shown"]
+      "notes": ["rice vinegar: one product's label in USDA's branded foods (Patchun)"]
     }
   },
   "10302fe80c": {
@@ -338,7 +403,28 @@
       ]
     }
   },
-  "109d862909": { "servings": 4, "plant": { "qualifying_g": 30, "dish_g": 913, "share": 0.033, "per_serving_g": 8, "plants": 1 } },
+  "109d862909": {
+    "servings": 4,
+    "plant": { "qualifying_g": 30, "dish_g": 901, "share": 0.033, "per_serving_g": 8, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 335.1,
+        "protein_g": 35.5,
+        "carbs_g": 18.0,
+        "fat_g": 10.9,
+        "saturated_fat_g": 2.5,
+        "fiber_g": null,
+        "sugar_g": 11.9,
+        "sodium_mg": 1432.3
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "mirin: one product's label in USDA's branded foods (Mizkan)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "10d163f60b": {
     "servings": 4,
     "plant": { "qualifying_g": 238, "dish_g": 1273, "share": 0.187, "per_serving_g": 60, "plants": 1 },
@@ -354,11 +440,36 @@
         "sodium_mg": 724.7
       },
       "at_least": [],
-      "left_out": ["rice vinegar (no USDA data)"],
-      "notes": ["soy sauce: sodium varies by brand; USDA's typical value is used"]
+      "left_out": [],
+      "notes": [
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
-  "11d099ea0d": { "servings": 4, "plant": { "qualifying_g": 324, "dish_g": 1532, "share": 0.211, "per_serving_g": 81, "plants": 3 } },
+  "11d099ea0d": {
+    "servings": 4,
+    "plant": { "qualifying_g": 324, "dish_g": 1523, "share": 0.212, "per_serving_g": 81, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 494.7,
+        "protein_g": 25.8,
+        "carbs_g": 60.6,
+        "fat_g": 15.8,
+        "saturated_fat_g": 3.5,
+        "fiber_g": 2.2,
+        "sugar_g": 11.6,
+        "sodium_mg": 896.0
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": ["shrimp paste (terasi) (no USDA data)", "fried shallots (no USDA data)"],
+      "notes": [
+        "'chicken or shrimp, diced': worked out with the first option, chicken",
+        "kecap manis: one product's label in USDA's branded foods (Conimex)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "1235afae06": {
     "servings": 2,
     "plant": { "qualifying_g": 206, "dish_g": 580, "share": 0.355, "per_serving_g": 103, "plants": 2 },
@@ -382,7 +493,28 @@
       ]
     }
   },
-  "126261ab0a": { "servings": 4, "plant": { "qualifying_g": 828, "dish_g": 1096, "share": 0.756, "per_serving_g": 207, "plants": 5 } },
+  "126261ab0a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 828, "dish_g": 1096, "share": 0.756, "per_serving_g": 207, "plants": 5 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 254.1,
+        "protein_g": 14.6,
+        "carbs_g": 16.4,
+        "fat_g": 14.7,
+        "saturated_fat_g": 4.0,
+        "fiber_g": 3.7,
+        "sugar_g": 7.4,
+        "sodium_mg": 138.3
+      },
+      "at_least": ["carbs_g"],
+      "left_out": ["scotch bonnet, minced (no USDA data)"],
+      "notes": [
+        "ackee: drained, counted per gram with USDA's canned (solids and liquid) values",
+        "ackee: one product's label in USDA's branded foods (Grace)"
+      ]
+    }
+  },
   "12e45c0d0b": {
     "servings": 4,
     "plant": { "qualifying_g": 1545, "dish_g": 1733, "share": 0.892, "per_serving_g": 386, "plants": 3 },
@@ -419,15 +551,14 @@
         "sugar_g": null,
         "sodium_mg": 803.4
       },
-      "at_least": ["calories", "carbs_g", "fat_g", "protein_g", "saturated_fat_g", "sodium_mg"],
+      "at_least": ["sodium_mg"],
       "left_out": [
-        "unseasoned rice vinegar (no USDA data)",
         "nori, cut in half crosswise (no USDA data)",
         "wasabi paste, to serve",
         "pickled ginger, to serve",
         "soy sauce, to serve"
       ],
-      "notes": ["rice vinegar isn't in USDA data, so every value is at least what's shown"]
+      "notes": ["rice vinegar: one product's label in USDA's branded foods (Patchun)"]
     }
   },
   "13359a3b0c": {
@@ -449,8 +580,44 @@
       "notes": ["'green peppers (Turkish sivri or Anaheim), chopped': worked out with the first option, green pepper"]
     }
   },
-  "139e1eee0b": { "servings": 4, "plant": { "qualifying_g": 913, "dish_g": 1570, "share": 0.581, "per_serving_g": 228, "plants": 3 } },
-  "13e35f6f07": { "servings": 2, "plant": { "qualifying_g": 255, "dish_g": 529, "share": 0.483, "per_serving_g": 128, "plants": 1 } },
+  "139e1eee0b": {
+    "servings": 4,
+    "plant": { "qualifying_g": 913, "dish_g": 1570, "share": 0.581, "per_serving_g": 228, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 549.8,
+        "protein_g": 35.6,
+        "carbs_g": 42.6,
+        "fat_g": 27.3,
+        "saturated_fat_g": null,
+        "fiber_g": 5.2,
+        "sugar_g": null,
+        "sodium_mg": 376.1
+      },
+      "at_least": [],
+      "left_out": ["lemon wedges, to serve"],
+      "notes": []
+    }
+  },
+  "13e35f6f07": {
+    "servings": 2,
+    "plant": { "qualifying_g": 255, "dish_g": 534, "share": 0.478, "per_serving_g": 128, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 408.1,
+        "protein_g": 15.0,
+        "carbs_g": 44.8,
+        "fat_g": 19.9,
+        "saturated_fat_g": 2.6,
+        "fiber_g": 9.2,
+        "sugar_g": 15.0,
+        "sodium_mg": 598.8
+      },
+      "at_least": [],
+      "left_out": ["Aleppo pepper flakes (no USDA data)"],
+      "notes": ["sugar: USDA has no value for dill (a few grams), so it isn't counted"]
+    }
+  },
   "14273d5408": {
     "servings": 4,
     "plant": { "qualifying_g": 1035, "dish_g": 1498, "share": 0.691, "per_serving_g": 259, "plants": 3 },
@@ -473,7 +640,33 @@
       ]
     }
   },
-  "14a4c4050e": { "servings": 2, "plant": { "qualifying_g": 353, "dish_g": 1172, "share": 0.302, "per_serving_g": 177, "plants": 3 } },
+  "14a4c4050e": {
+    "servings": 2,
+    "plant": { "qualifying_g": 353, "dish_g": 1166, "share": 0.303, "per_serving_g": 177, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 865.1,
+        "protein_g": 40.6,
+        "carbs_g": 129.5,
+        "fat_g": 19.4,
+        "saturated_fat_g": 4.9,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 2253.6
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": [],
+      "notes": [
+        "'kombu dashi or mushroom broth': worked out with mushroom broth, which the recipe names",
+        "'kombu dashi or mushroom broth': worked out with the first option, mushroom broth",
+        "breadcrumbs: sodium varies by brand; USDA's typical value is used",
+        "mirin: one product's label in USDA's branded foods (Mizkan)",
+        "mushroom broth: one product's label in USDA's branded foods (Pacific Foods)",
+        "oil soaked up in frying isn't counted",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "14d4fc7f0c": {
     "servings": 4,
     "plant": { "qualifying_g": 664, "dish_g": 799, "share": 0.831, "per_serving_g": 166, "plants": 3 },
@@ -674,9 +867,70 @@
       ]
     }
   },
-  "16d7444c09": { "servings": 4, "plant": { "qualifying_g": 365, "dish_g": 1325, "share": 0.276, "per_serving_g": 91, "plants": 2 } },
-  "16f264020d": { "servings": 6, "plant": { "qualifying_g": 751, "dish_g": 2845, "share": 0.264, "per_serving_g": 125, "plants": 5 } },
-  "171b4b590d": { "servings": 2, "plant": { "qualifying_g": 481, "dish_g": 757, "share": 0.636, "per_serving_g": 241, "plants": 4 } },
+  "16d7444c09": {
+    "servings": 4,
+    "plant": { "qualifying_g": 365, "dish_g": 1325, "share": 0.276, "per_serving_g": 91, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 525.6,
+        "protein_g": 15.3,
+        "carbs_g": 67.6,
+        "fat_g": 18.7,
+        "saturated_fat_g": 9.0,
+        "fiber_g": 2.7,
+        "sugar_g": null,
+        "sodium_mg": 1800.5
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'chicken or vegetable stock, kept hot': worked out with the first option, chicken broth",
+        "chicken broth: sodium varies by brand; USDA's typical value is used",
+        "parmesan: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "16f264020d": {
+    "servings": 6,
+    "plant": { "qualifying_g": 751, "dish_g": 2845, "share": 0.264, "per_serving_g": 125, "plants": 5 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 493.0,
+        "protein_g": 43.5,
+        "carbs_g": 44.9,
+        "fat_g": 15.0,
+        "saturated_fat_g": 4.7,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 1118.7
+      },
+      "at_least": [],
+      "left_out": ["Creole seasoning (no USDA data)"],
+      "notes": [
+        "andouille: one product's label in USDA's branded foods (Aidells)",
+        "chicken broth: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "171b4b590d": {
+    "servings": 2,
+    "plant": { "qualifying_g": 481, "dish_g": 757, "share": 0.636, "per_serving_g": 241, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 408.7,
+        "protein_g": 18.4,
+        "carbs_g": 78.8,
+        "fat_g": 5.1,
+        "saturated_fat_g": null,
+        "fiber_g": 8.6,
+        "sugar_g": null,
+        "sodium_mg": 25.6
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": ["fresh ginseng roots (or 2 tbsp dried ginseng) (no USDA data)", "radish kimchi, to serve"],
+      "notes": []
+    }
+  },
   "1736262f03": {
     "servings": 4,
     "plant": { "qualifying_g": 0, "dish_g": 927, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -699,7 +953,30 @@
       ]
     }
   },
-  "17c7c3700c": { "servings": 4, "plant": { "qualifying_g": 866, "dish_g": 1866, "share": 0.464, "per_serving_g": 216, "plants": 2 } },
+  "17c7c3700c": {
+    "servings": 4,
+    "plant": { "qualifying_g": 866, "dish_g": 1866, "share": 0.464, "per_serving_g": 216, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 883.9,
+        "protein_g": 32.8,
+        "carbs_g": 63.8,
+        "fat_g": 58.3,
+        "saturated_fat_g": 26.4,
+        "fiber_g": 4.8,
+        "sugar_g": 31.4,
+        "sodium_mg": 2721.4
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": ["avocado, sliced, to serve"],
+      "notes": [
+        "'white or apple cider vinegar': worked out with the first option, cider vinegar",
+        "frying cheese: one product's label in USDA's branded foods (Giant)",
+        "oil soaked up in frying isn't counted",
+        "salami: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "18061c7009": {
     "servings": 8,
     "plant": { "qualifying_g": 138, "dish_g": 1905, "share": 0.072, "per_serving_g": 17, "plants": 3 },
@@ -898,32 +1175,56 @@
         "sodium_mg": 810.0
       },
       "at_least": [],
-      "left_out": ["Chinese five-spice powder (no USDA data)", "rice vinegar (no USDA data)"],
-      "notes": ["soy sauce: sodium varies by brand; USDA's typical value is used"]
+      "left_out": ["Chinese five-spice powder (no USDA data)"],
+      "notes": [
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
-  "1fa206c90b": { "servings": 6, "plant": { "qualifying_g": 398, "dish_g": 1957, "share": 0.203, "per_serving_g": 66, "plants": 4 } },
+  "1fa206c90b": {
+    "servings": 6,
+    "plant": { "qualifying_g": 398, "dish_g": 2117, "share": 0.188, "per_serving_g": 66, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 563.0,
+        "protein_g": 24.9,
+        "carbs_g": 39.9,
+        "fat_g": 33.6,
+        "saturated_fat_g": 15.2,
+        "fiber_g": 4.2,
+        "sugar_g": 7.4,
+        "sodium_mg": 635.7
+      },
+      "at_least": [],
+      "left_out": ["shredded cheddar (optional)"],
+      "notes": [
+        "beef broth: sodium varies by brand; USDA's typical value is used",
+        "worcestershire: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "1fbadec513": {
     "servings": 4,
     "plant": { "qualifying_g": 339, "dish_g": 2008, "share": 0.169, "per_serving_g": 85, "plants": 4 },
     "nutrition": {
       "per_serving": {
-        "calories": 470.9,
+        "calories": 472.6,
         "protein_g": 22.5,
-        "carbs_g": 48.3,
+        "carbs_g": 48.4,
         "fat_g": 20.7,
         "saturated_fat_g": 7.1,
         "fiber_g": 1.9,
         "sugar_g": 22.5,
         "sodium_mg": 492.6
       },
-      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
-      "left_out": ["Shaoxing wine (no USDA data)", "rice vinegar (no USDA data)", "steamed rice, to serve"],
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": ["steamed rice, to serve"],
       "notes": [
         "'vegetable or canola oil, for frying': worked out with the first option, vegetable oil",
         "ketchup: sodium varies by brand; USDA's typical value is used",
         "oil soaked up in frying isn't counted",
-        "rice vinegar isn't in USDA data, so every value is at least what's shown",
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)",
         "soy sauce: sodium varies by brand; USDA's typical value is used",
         "sugar: USDA has no value for white pepper (a few grams), so it isn't counted"
       ]
@@ -967,7 +1268,6 @@
       "notes": ["cheddar: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "22d52a8d0c": { "servings": 6, "plant": { "qualifying_g": 746, "dish_g": 2507, "share": 0.298, "per_serving_g": 124, "plants": 3 } },
   "23be10970d": {
     "servings": 4,
     "plant": { "qualifying_g": 197, "dish_g": 1072, "share": 0.184, "per_serving_g": 49, "plants": 3 },
@@ -992,7 +1292,7 @@
       ]
     }
   },
-  "241369630f": { "servings": 8, "plant": { "qualifying_g": 589, "dish_g": 3447, "share": 0.171, "per_serving_g": 74, "plants": 2 } },
+  "241369630f": { "servings": 8, "plant": { "qualifying_g": 589, "dish_g": 3453, "share": 0.171, "per_serving_g": 74, "plants": 2 } },
   "253460c509": {
     "servings": 4,
     "plant": { "qualifying_g": 1375, "dish_g": 1474, "share": 0.933, "per_serving_g": 344, "plants": 4 },
@@ -1146,7 +1446,29 @@
       ]
     }
   },
-  "2bcd56d70a": { "servings": 4, "plant": { "qualifying_g": 269, "dish_g": 1851, "share": 0.145, "per_serving_g": 67, "plants": 2 } },
+  "2bcd56d70a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 269, "dish_g": 1848, "share": 0.146, "per_serving_g": 67, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 654.2,
+        "protein_g": 39.1,
+        "carbs_g": 14.1,
+        "fat_g": 51.4,
+        "saturated_fat_g": 38.6,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 1160.8
+      },
+      "at_least": [],
+      "left_out": ["makrut lime leaves (no USDA data)"],
+      "notes": [
+        "fish sauce: sodium varies by brand; USDA's typical value is used",
+        "green curry paste: one product's label in USDA's branded foods (Maesri)",
+        "palm sugar: one product's label in USDA's branded foods (Dragonfly)"
+      ]
+    }
+  },
   "2bf6e44d0a": {
     "servings": 4,
     "plant": { "qualifying_g": 960, "dish_g": 1574, "share": 0.61, "per_serving_g": 240, "plants": 3 },
@@ -1207,7 +1529,33 @@
       "notes": ["soy sauce: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "2ce9921612": { "servings": 4, "plant": { "qualifying_g": 461, "dish_g": 2344, "share": 0.197, "per_serving_g": 115, "plants": 2 } },
+  "2ce9921612": {
+    "servings": 4,
+    "plant": { "qualifying_g": 461, "dish_g": 2344, "share": 0.197, "per_serving_g": 115, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 987.4,
+        "protein_g": 28.2,
+        "carbs_g": 98.7,
+        "fat_g": 54.9,
+        "saturated_fat_g": 18.0,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 959.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "protein_g", "saturated_fat_g", "sodium_mg"],
+      "left_out": [
+        "pandan leaves, tied in a knot (no USDA data)",
+        "belacan (shrimp paste), toasted (no USDA data)",
+        "tamarind water (no USDA data)"
+      ],
+      "notes": [
+        "'palm or brown sugar': worked out with the first option, brown sugar",
+        "dried anchovies: one product's label in USDA's branded foods (Mama Lycha)",
+        "tamarind water isn't in USDA data, so every value is at least what's shown"
+      ]
+    }
+  },
   "2d3abdf90b": {
     "servings": 4,
     "plant": { "qualifying_g": 933, "dish_g": 1419, "share": 0.657, "per_serving_g": 233, "plants": 5 },
@@ -1249,9 +1597,56 @@
       "notes": []
     }
   },
-  "2e75aeb40e": { "servings": 4, "plant": { "qualifying_g": 480, "dish_g": 2774, "share": 0.173, "per_serving_g": 120, "plants": 4 } },
-  "2eaff9570d": { "servings": 4, "plant": { "qualifying_g": 872, "dish_g": 1637, "share": 0.533, "per_serving_g": 218, "plants": 5 } },
-  "2f0722c610": { "servings": 4, "plant": { "qualifying_g": 120, "dish_g": 1816, "share": 0.066, "per_serving_g": 30, "plants": 2 } },
+  "2e75aeb40e": { "servings": 4, "plant": { "qualifying_g": 480, "dish_g": 2762, "share": 0.174, "per_serving_g": 120, "plants": 4 } },
+  "2eaff9570d": {
+    "servings": 4,
+    "plant": { "qualifying_g": 872, "dish_g": 1631, "share": 0.535, "per_serving_g": 218, "plants": 5 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 469.4,
+        "protein_g": 25.1,
+        "carbs_g": 40.3,
+        "fat_g": 26.2,
+        "saturated_fat_g": 5.0,
+        "fiber_g": 8.1,
+        "sugar_g": 14.2,
+        "sodium_mg": 453.0
+      },
+      "at_least": [],
+      "left_out": ["wheat-free prawn crackers (check the label; optional)"],
+      "notes": ["kecap manis: one product's label in USDA's branded foods (Conimex)"]
+    }
+  },
+  "2f0722c610": {
+    "servings": 4,
+    "plant": { "qualifying_g": 120, "dish_g": 1668, "share": 0.072, "per_serving_g": 30, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 636.1,
+        "protein_g": 58.0,
+        "carbs_g": 51.9,
+        "fat_g": 21.7,
+        "saturated_fat_g": 5.2,
+        "fiber_g": null,
+        "sugar_g": 10.9,
+        "sodium_mg": 2385.6
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": [
+        "kombu (dried kelp), optional",
+        "sake or dry sherry (optional)",
+        "nori, cut into rectangles (no USDA data)",
+        "chili oil and toasted sesame seeds, to serve"
+      ],
+      "notes": [
+        "'baby spinach or bok choy': worked out with the first option, spinach",
+        "fresh ramen: one product's label in USDA's branded foods (Annie Chun's)",
+        "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used",
+        "mirin: one product's label in USDA's branded foods (Mizkan)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "2facd4eb07": {
     "servings": 4,
     "plant": { "qualifying_g": 228, "dish_g": 311, "share": 0.734, "per_serving_g": 57, "plants": 2 },
@@ -1379,31 +1774,34 @@
         "sodium_mg": 710.5
       },
       "at_least": [],
-      "left_out": ["rice vinegar (no USDA data)"],
-      "notes": ["soy sauce: sodium varies by brand; USDA's typical value is used"]
+      "left_out": [],
+      "notes": [
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
   "340a80f208": {
     "servings": 4,
-    "plant": { "qualifying_g": 408, "dish_g": 679, "share": 0.601, "per_serving_g": 102, "plants": 1 },
+    "plant": { "qualifying_g": 408, "dish_g": 678, "share": 0.602, "per_serving_g": 102, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 306.4,
-        "protein_g": 7.5,
-        "carbs_g": 22.4,
-        "fat_g": 22.8,
-        "saturated_fat_g": 7.1,
+        "calories": 307.9,
+        "protein_g": 7.6,
+        "carbs_g": 22.7,
+        "fat_g": 22.6,
+        "saturated_fat_g": 7.4,
         "fiber_g": 2.5,
         "sugar_g": 8.0,
-        "sodium_mg": 294.2
+        "sodium_mg": 344.8
       },
       "at_least": ["calories", "carbs_g", "fiber_g"],
       "left_out": [],
       "notes": [
-        "'Mexican crema or sour cream': worked out with sour cream, which the recipe names",
-        "'Mexican crema or sour cream': worked out with the first option, sour cream",
+        "'Mexican crema or sour cream': worked out with the first option, crema",
         "'ancho or guajillo chile powder, plus more to serve': worked out with the first option, ancho chiles",
         "cotija: sodium varies by brand; USDA's typical value is used",
+        "crema: one product's label in USDA's branded foods (Lakeview Farms)",
         "mayonnaise: sodium varies by brand; USDA's typical value is used"
       ]
     }
@@ -1468,9 +1866,91 @@
       "notes": []
     }
   },
-  "35d45b070d": { "servings": 4, "plant": { "qualifying_g": 742, "dish_g": 1830, "share": 0.405, "per_serving_g": 185, "plants": 4 } },
-  "370de0270a": { "servings": 4, "plant": { "qualifying_g": 630, "dish_g": 1412, "share": 0.446, "per_serving_g": 158, "plants": 2 } },
-  "37493ad50a": { "servings": 4, "plant": { "qualifying_g": 110, "dish_g": 2454, "share": 0.045, "per_serving_g": 28, "plants": 1 } },
+  "35b5769d0c": {
+    "servings": 4,
+    "plant": { "qualifying_g": 547, "dish_g": 1419, "share": 0.386, "per_serving_g": 137, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 546.8,
+        "protein_g": 21.0,
+        "carbs_g": 82.7,
+        "fat_g": 16.2,
+        "saturated_fat_g": null,
+        "fiber_g": 8.8,
+        "sugar_g": 12.6,
+        "sodium_mg": 692.0
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'dried wheat noodles or spaghetti': worked out with pasta, which the recipe names",
+        "'dried wheat noodles or spaghetti': worked out with the first option, pasta",
+        "soy sauce: sodium varies by brand; USDA's typical value is used",
+        "sriracha: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "35d45b070d": {
+    "servings": 4,
+    "plant": { "qualifying_g": 902, "dish_g": 1990, "share": 0.453, "per_serving_g": 225, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 495.9,
+        "protein_g": 29.6,
+        "carbs_g": 53.8,
+        "fat_g": 18.6,
+        "saturated_fat_g": null,
+        "fiber_g": 5.1,
+        "sugar_g": 7.8,
+        "sodium_mg": 720.5
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": ["cheddar: sodium varies by brand; USDA's typical value is used"]
+    }
+  },
+  "370de0270a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 650, "dish_g": 1432, "share": 0.454, "per_serving_g": 163, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 383.1,
+        "protein_g": 13.3,
+        "carbs_g": 62.4,
+        "fat_g": 10.3,
+        "saturated_fat_g": 1.3,
+        "fiber_g": 12.6,
+        "sugar_g": 7.3,
+        "sodium_mg": 732.2
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": ["'red pepper flakes, or to taste': worked out with the first option, cayenne"]
+    }
+  },
+  "37493ad50a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 110, "dish_g": 2450, "share": 0.045, "per_serving_g": 28, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 1198.1,
+        "protein_g": 56.6,
+        "carbs_g": 44.6,
+        "fat_g": 90.8,
+        "saturated_fat_g": 54.1,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 1739.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'palm or brown sugar': worked out with the first option, brown sugar",
+        "fish sauce: sodium varies by brand; USDA's typical value is used",
+        "massaman curry paste: one product's label in USDA's branded foods (Mae Ploy)"
+      ]
+    }
+  },
   "37586a4908": {
     "servings": 4,
     "plant": { "qualifying_g": 454, "dish_g": 1235, "share": 0.367, "per_serving_g": 113, "plants": 1 },
@@ -1512,7 +1992,31 @@
       "notes": ["chicken broth: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "37f0906b0e": { "servings": 4, "plant": { "qualifying_g": 574, "dish_g": 1991, "share": 0.288, "per_serving_g": 143, "plants": 4 } },
+  "37f0906b0e": {
+    "servings": 4,
+    "plant": { "qualifying_g": 574, "dish_g": 1986, "share": 0.289, "per_serving_g": 143, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 600.6,
+        "protein_g": 52.8,
+        "carbs_g": 44.8,
+        "fat_g": 23.1,
+        "saturated_fat_g": 4.7,
+        "fiber_g": 3.7,
+        "sugar_g": 5.9,
+        "sodium_mg": 773.7
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'tahini sauce or garlic sauce': worked out with garlic sauce, which the recipe names",
+        "'tahini sauce or garlic sauce': worked out with the first option, garlic sauce",
+        "garlic sauce: one product's label in USDA's branded foods (Garlily)",
+        "pickles: sodium varies by brand; USDA's typical value is used",
+        "pita: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "3825b36b0b": { "servings": 4, "plant": { "qualifying_g": 227, "dish_g": 867, "share": 0.262, "per_serving_g": 57, "plants": 1 } },
   "38bdad0c0a": {
     "servings": 6,
@@ -1555,7 +2059,25 @@
       ]
     }
   },
-  "39ff51df0b": { "servings": 4, "plant": { "qualifying_g": 145, "dish_g": 1220, "share": 0.119, "per_serving_g": 36, "plants": 1 } },
+  "39ff51df0b": {
+    "servings": 4,
+    "plant": { "qualifying_g": 150, "dish_g": 1225, "share": 0.122, "per_serving_g": 38, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 667.1,
+        "protein_g": 13.9,
+        "carbs_g": 79.2,
+        "fat_g": 32.9,
+        "saturated_fat_g": 19.5,
+        "fiber_g": 2.4,
+        "sugar_g": 27.5,
+        "sodium_mg": 925.2
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
   "3a27b99209": {
     "servings": 4,
     "plant": { "qualifying_g": 106, "dish_g": 935, "share": 0.113, "per_serving_g": 26, "plants": 2 },
@@ -1644,7 +2166,29 @@
       ]
     }
   },
-  "3d8c6aee0e": { "servings": 8, "plant": { "qualifying_g": 405, "dish_g": 2246, "share": 0.18, "per_serving_g": 51, "plants": 4 } },
+  "3d8c6aee0e": {
+    "servings": 8,
+    "plant": { "qualifying_g": 405, "dish_g": 2246, "share": 0.18, "per_serving_g": 51, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 307.1,
+        "protein_g": 28.0,
+        "carbs_g": 9.9,
+        "fat_g": 16.9,
+        "saturated_fat_g": 7.3,
+        "fiber_g": 1.7,
+        "sugar_g": null,
+        "sodium_mg": 758.6
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg"],
+      "left_out": ["white wine vinegar, plus more to taste (no USDA data)", "hot peppers and extra sour cream, to serve"],
+      "notes": [
+        "'beef bones or beef shank': worked out with beef shank, which the recipe names",
+        "'beef bones or beef shank': worked out with the first option, beef shank",
+        "other vinegars isn't in USDA data, so every value is at least what's shown"
+      ]
+    }
+  },
   "3e1393d60d": { "servings": 4, "plant": { "qualifying_g": 30, "dish_g": 513, "share": 0.058, "per_serving_g": 8, "plants": 1 } },
   "3e373a8c0e": {
     "servings": 4,
@@ -1670,7 +2214,25 @@
     }
   },
   "3ee5ce8d0e": { "servings": 4, "plant": { "qualifying_g": 732, "dish_g": 1789, "share": 0.409, "per_serving_g": 183, "plants": 6 } },
-  "3fbc61640a": { "servings": 4, "plant": { "qualifying_g": 120, "dish_g": 1440, "share": 0.083, "per_serving_g": 30, "plants": 1 } },
+  "3fbc61640a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 140, "dish_g": 1460, "share": 0.096, "per_serving_g": 35, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 504.0,
+        "protein_g": 26.5,
+        "carbs_g": 33.6,
+        "fat_g": 29.4,
+        "saturated_fat_g": 7.1,
+        "fiber_g": 4.6,
+        "sugar_g": 2.2,
+        "sodium_mg": 570.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": ["'red pepper flakes, or to taste': worked out with the first option, cayenne"]
+    }
+  },
   "3fee4f3309": {
     "servings": 4,
     "plant": { "qualifying_g": 454, "dish_g": 1231, "share": 0.369, "per_serving_g": 113, "plants": 1 },
@@ -1709,7 +2271,25 @@
       "notes": []
     }
   },
-  "408f1d9706": { "servings": 8, "plant": { "qualifying_g": 0, "dish_g": 957, "share": 0.0, "per_serving_g": 0, "plants": 0 } },
+  "408f1d9706": {
+    "servings": 8,
+    "plant": { "qualifying_g": 0, "dish_g": 957, "share": 0.0, "per_serving_g": 0, "plants": 0 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 405.0,
+        "protein_g": 7.7,
+        "carbs_g": 30.1,
+        "fat_g": 27.4,
+        "saturated_fat_g": 16.7,
+        "fiber_g": 0.2,
+        "sugar_g": null,
+        "sodium_mg": 97.0
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": ["mascarpone: one product's label in USDA's branded foods (Galbani)"]
+    }
+  },
   "41315a2d0f": {
     "servings": 6,
     "plant": { "qualifying_g": 822, "dish_g": 2652, "share": 0.31, "per_serving_g": 137, "plants": 2 },
@@ -1766,13 +2346,34 @@
       "left_out": ["white wine vinegar, plus more to taste (no USDA data)", "hot peppers and extra sour cream, to serve"],
       "notes": [
         "'sunflower or olive oil': worked out with the first option, olive oil",
-        "rice vinegar isn't in USDA data, so every value is at least what's shown",
+        "other vinegars isn't in USDA data, so every value is at least what's shown",
         "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted",
         "vegetable broth: sodium varies by brand; USDA's typical value is used"
       ]
     }
   },
-  "41e3464e0f": { "servings": 4, "plant": { "qualifying_g": 1584, "dish_g": 2241, "share": 0.707, "per_serving_g": 396, "plants": 4 } },
+  "41e3464e0f": {
+    "servings": 4,
+    "plant": { "qualifying_g": 1584, "dish_g": 2241, "share": 0.707, "per_serving_g": 396, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 604.9,
+        "protein_g": 22.8,
+        "carbs_g": 75.8,
+        "fat_g": 24.1,
+        "saturated_fat_g": 8.7,
+        "fiber_g": 10.1,
+        "sugar_g": 12.6,
+        "sodium_mg": 1233.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'Hungarian wax or bell pepper, chopped': worked out with the first option, hungarian wax",
+        "vegetable broth: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "42c8e6590b": {
     "servings": 4,
     "plant": { "qualifying_g": 160, "dish_g": 3214, "share": 0.05, "per_serving_g": 40, "plants": 1 },
@@ -1875,7 +2476,7 @@
       ]
     }
   },
-  "43d3ac6309": { "servings": 4, "plant": { "qualifying_g": 45, "dish_g": 806, "share": 0.056, "per_serving_g": 11, "plants": 1 } },
+  "43d3ac6309": { "servings": 4, "plant": { "qualifying_g": 45, "dish_g": 818, "share": 0.055, "per_serving_g": 11, "plants": 1 } },
   "44ad43250d": {
     "servings": 6,
     "plant": { "qualifying_g": 110, "dish_g": 1686, "share": 0.065, "per_serving_g": 18, "plants": 1 },
@@ -1983,7 +2584,7 @@
       "notes": ["lentils (canned): drained, counted per gram with USDA's canned (solids and liquid) values"]
     }
   },
-  "481fbbb608": { "servings": 4, "plant": { "qualifying_g": 408, "dish_g": 741, "share": 0.551, "per_serving_g": 102, "plants": 1 } },
+  "481fbbb608": { "servings": 4, "plant": { "qualifying_g": 408, "dish_g": 733, "share": 0.557, "per_serving_g": 102, "plants": 1 } },
   "492e1f7907": {
     "servings": 4,
     "plant": { "qualifying_g": 394, "dish_g": 810, "share": 0.486, "per_serving_g": 98, "plants": 2 },
@@ -2057,8 +2658,30 @@
       ]
     }
   },
-  "4ac8602b0d": { "servings": 4, "plant": { "qualifying_g": 960, "dish_g": 2153, "share": 0.446, "per_serving_g": 240, "plants": 3 } },
-  "4c7f9ba806": { "servings": 4, "plant": { "qualifying_g": 0, "dish_g": 1666, "share": 0.0, "per_serving_g": 0, "plants": 0 } },
+  "4a9190070b": {
+    "servings": 4,
+    "plant": { "qualifying_g": 231, "dish_g": 1207, "share": 0.191, "per_serving_g": 58, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 516.7,
+        "protein_g": 17.7,
+        "carbs_g": 75.2,
+        "fat_g": 17.0,
+        "saturated_fat_g": 3.1,
+        "fiber_g": 4.6,
+        "sugar_g": 8.6,
+        "sodium_mg": 671.0
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'dried wheat noodles or spaghetti': worked out with pasta, which the recipe names",
+        "'dried wheat noodles or spaghetti': worked out with the first option, pasta",
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "4cb4dc440b": {
     "servings": 4,
     "plant": { "qualifying_g": 364, "dish_g": 1162, "share": 0.313, "per_serving_g": 91, "plants": 2 },
@@ -2075,10 +2698,7 @@
       },
       "at_least": [],
       "left_out": [],
-      "notes": [
-        "'firm white-fish fillets, such as cod (about 5 oz each)': worked out with cod, which the recipe names",
-        "breadcrumbs: sodium varies by brand; USDA's typical value is used"
-      ]
+      "notes": ["breadcrumbs: sodium varies by brand; USDA's typical value is used"]
     }
   },
   "4cd7f4b00c": {
@@ -2160,9 +2780,52 @@
       "notes": ["sugar: USDA has no value for coriander seed (a few grams), so it isn't counted"]
     }
   },
-  "500bc62f0a": { "servings": 2, "plant": { "qualifying_g": 554, "dish_g": 693, "share": 0.798, "per_serving_g": 277, "plants": 3 } },
-  "5196f41f0c": { "servings": 8, "plant": { "qualifying_g": 240, "dish_g": 2934, "share": 0.082, "per_serving_g": 30, "plants": 2 } },
-  "529dd32b0a": { "servings": 4, "plant": { "qualifying_g": 973, "dish_g": 1794, "share": 0.542, "per_serving_g": 243, "plants": 4 } },
+  "500bc62f0a": {
+    "servings": 2,
+    "plant": { "qualifying_g": 554, "dish_g": 693, "share": 0.798, "per_serving_g": 277, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 263.9,
+        "protein_g": 7.7,
+        "carbs_g": 41.8,
+        "fat_g": 9.9,
+        "saturated_fat_g": 1.6,
+        "fiber_g": 6.4,
+        "sugar_g": 28.3,
+        "sodium_mg": 922.1
+      },
+      "at_least": [],
+      "left_out": ["tamarind paste (optional)"],
+      "notes": [
+        "'Thai bird's eye chilies, to taste': a range; nutrition uses the middle",
+        "palm sugar: one product's label in USDA's branded foods (Dragonfly)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "5196f41f0c": {
+    "servings": 8,
+    "plant": { "qualifying_g": 240, "dish_g": 2934, "share": 0.082, "per_serving_g": 30, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 696.2,
+        "protein_g": 43.0,
+        "carbs_g": 34.4,
+        "fat_g": 42.4,
+        "saturated_fat_g": 14.4,
+        "fiber_g": 4.8,
+        "sugar_g": 5.0,
+        "sodium_mg": 1145.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "achiote paste: one product's label in USDA's branded foods (Milpas)",
+        "corn tortillas: sodium varies by brand; USDA's typical value is used",
+        "salsa: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "52a14f1e09": {
     "servings": 4,
     "plant": { "qualifying_g": 342, "dish_g": 1286, "share": 0.266, "per_serving_g": 86, "plants": 3 },
@@ -2179,17 +2842,86 @@
       },
       "at_least": [],
       "left_out": ["aji amarillo or habanero, minced (no USDA data)"],
+      "notes": ["'very fresh firm white fish (such as sea bass or halibut), cubed': worked out with the first option, sea bass"]
+    }
+  },
+  "52c39a7909": { "servings": 2, "plant": { "qualifying_g": 55, "dish_g": 916, "share": 0.06, "per_serving_g": 28, "plants": 1 } },
+  "52ff44eb11": {
+    "servings": 4,
+    "plant": { "qualifying_g": 440, "dish_g": 1672, "share": 0.263, "per_serving_g": 110, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 824.4,
+        "protein_g": 27.2,
+        "carbs_g": 82.5,
+        "fat_g": 42.9,
+        "saturated_fat_g": 10.1,
+        "fiber_g": 1.8,
+        "sugar_g": null,
+        "sodium_mg": 1302.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg"],
+      "left_out": [
+        "sui mi ya cai (Sichuan preserved mustard greens) (no USDA data)",
+        "ground toasted Sichuan peppercorns (no USDA data)",
+        "roasted peanuts, crushed, and sliced green onions, to serve"
+      ],
       "notes": [
-        "'very fresh firm white fish (such as sea bass or halibut), cubed': worked out with sea bass, which the recipe names",
-        "'very fresh firm white fish (such as sea bass or halibut), cubed': worked out with the first option, sea bass"
+        "'sweet bean sauce or hoisin': worked out with hoisin, which the recipe names",
+        "'sweet bean sauce or hoisin': worked out with the first option, hoisin",
+        "black vinegar: one product's label in USDA's branded foods (Emperor)",
+        "chili oil: one product's label in USDA's branded foods (Lee Kum Kee)",
+        "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
+        "fresh wheat noodles: one product's label in USDA's branded foods (Hanasia)",
+        "hoisin: sodium varies by brand; USDA's typical value is used",
+        "preserved mustard greens isn't in USDA data, so every value is at least what's shown",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
       ]
     }
   },
-  "52c39a7909": { "servings": 2, "plant": { "qualifying_g": 55, "dish_g": 922, "share": 0.06, "per_serving_g": 28, "plants": 1 } },
-  "52ff44eb11": { "servings": 4, "plant": { "qualifying_g": 440, "dish_g": 1665, "share": 0.264, "per_serving_g": 110, "plants": 1 } },
-  "537603260c": { "servings": 4, "plant": { "qualifying_g": 1093, "dish_g": 1866, "share": 0.586, "per_serving_g": 273, "plants": 3 } },
+  "537603260c": {
+    "servings": 4,
+    "plant": { "qualifying_g": 1093, "dish_g": 1866, "share": 0.586, "per_serving_g": 273, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 655.4,
+        "protein_g": 21.7,
+        "carbs_g": 65.3,
+        "fat_g": 37.5,
+        "saturated_fat_g": 19.0,
+        "fiber_g": 5.5,
+        "sugar_g": 32.1,
+        "sodium_mg": 1654.9
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": ["avocado, sliced, to serve"],
+      "notes": [
+        "'white or apple cider vinegar': worked out with the first option, cider vinegar",
+        "frying cheese: one product's label in USDA's branded foods (Giant)",
+        "oil soaked up in frying isn't counted"
+      ]
+    }
+  },
   "5377071f0b": { "servings": 4, "plant": { "qualifying_g": 756, "dish_g": 1188, "share": 0.637, "per_serving_g": 189, "plants": 2 } },
-  "537c1ee709": { "servings": 4, "plant": { "qualifying_g": 1701, "dish_g": 2996, "share": 0.568, "per_serving_g": 425, "plants": 2 } },
+  "537c1ee709": {
+    "servings": 4,
+    "plant": { "qualifying_g": 1701, "dish_g": 2996, "share": 0.568, "per_serving_g": 425, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 627.2,
+        "protein_g": 22.6,
+        "carbs_g": 106.8,
+        "fat_g": 14.0,
+        "saturated_fat_g": 4.4,
+        "fiber_g": 14.3,
+        "sugar_g": 16.9,
+        "sodium_mg": 1321.1
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": [],
+      "notes": ["oil soaked up in frying isn't counted", "ricotta salata: one product's label in USDA's branded foods (Belgioioso)"]
+    }
+  },
   "540564880a": {
     "servings": 4,
     "plant": { "qualifying_g": 0, "dish_g": 669, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -2212,7 +2944,32 @@
       ]
     }
   },
-  "54d9c93d12": { "servings": 6, "plant": { "qualifying_g": 1252, "dish_g": 2017, "share": 0.621, "per_serving_g": 209, "plants": 3 } },
+  "54d9c93d12": {
+    "servings": 6,
+    "plant": { "qualifying_g": 1252, "dish_g": 2017, "share": 0.621, "per_serving_g": 209, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 435.8,
+        "protein_g": 16.2,
+        "carbs_g": 57.2,
+        "fat_g": 18.0,
+        "saturated_fat_g": 2.8,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 712.7
+      },
+      "at_least": [],
+      "left_out": [
+        "sliced banana stem or banana blossom (optional)",
+        "cilantro, lime wedges, chili flakes, fried onions and split pea fritters, to serve"
+      ],
+      "notes": [
+        "miso: sodium varies by brand; USDA's typical value is used",
+        "rice noodles: canned or cooked, worked out from USDA's dry food at its cooked weight",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "54faf0e00a": {
     "servings": 4,
     "plant": { "qualifying_g": 0, "dish_g": 1127, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -2412,9 +3169,57 @@
       "notes": ["oil soaked up in frying isn't counted"]
     }
   },
-  "5a0520400c": { "servings": 4, "plant": { "qualifying_g": 120, "dish_g": 2027, "share": 0.059, "per_serving_g": 30, "plants": 2 } },
-  "5a4e108c11": { "servings": 4, "plant": { "qualifying_g": 815, "dish_g": 1330, "share": 0.613, "per_serving_g": 204, "plants": 3 } },
-  "5b4e47b00d": { "servings": 4, "plant": { "qualifying_g": 278, "dish_g": 1150, "share": 0.241, "per_serving_g": 69, "plants": 3 } },
+  "5a0520400c": {
+    "servings": 4,
+    "plant": { "qualifying_g": 120, "dish_g": 2028, "share": 0.059, "per_serving_g": 30, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 1024.1,
+        "protein_g": 34.7,
+        "carbs_g": 78.6,
+        "fat_g": 66.1,
+        "saturated_fat_g": 41.7,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 1735.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "chicken broth: sodium varies by brand; USDA's typical value is used",
+        "chili oil: one product's label in USDA's branded foods (Lee Kum Kee)",
+        "fish sauce: sodium varies by brand; USDA's typical value is used",
+        "palm sugar: one product's label in USDA's branded foods (Dragonfly)",
+        "pickled mustard greens: one product's label in USDA's branded foods (Akiyama)",
+        "red curry paste: one product's label in USDA's branded foods (Thai Kitchen)"
+      ]
+    }
+  },
+  "5b4e47b00d": {
+    "servings": 4,
+    "plant": { "qualifying_g": 278, "dish_g": 1150, "share": 0.241, "per_serving_g": 69, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 379.6,
+        "protein_g": 28.0,
+        "carbs_g": 29.7,
+        "fat_g": 16.3,
+        "saturated_fat_g": 3.4,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 1221.9
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "dinner rolls: sodium varies by brand; USDA's typical value is used",
+        "fish sauce: sodium varies by brand; USDA's typical value is used",
+        "mayonnaise: sodium varies by brand; USDA's typical value is used",
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "5baddf4c0c": {
     "servings": 6,
     "plant": { "qualifying_g": 801, "dish_g": 1023, "share": 0.783, "per_serving_g": 133, "plants": 2 },
@@ -2439,7 +3244,28 @@
       ]
     }
   },
-  "5bcc2daf06": { "servings": 2, "plant": { "qualifying_g": 121, "dish_g": 828, "share": 0.146, "per_serving_g": 60, "plants": 1 } },
+  "5bcc2daf06": {
+    "servings": 2,
+    "plant": { "qualifying_g": 121, "dish_g": 828, "share": 0.146, "per_serving_g": 60, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 977.1,
+        "protein_g": 46.0,
+        "carbs_g": 102.4,
+        "fat_g": 36.2,
+        "saturated_fat_g": 15.9,
+        "fiber_g": 9.1,
+        "sugar_g": 3.8,
+        "sodium_mg": 2418.8
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "mozzarella: sodium varies by brand; USDA's typical value is used",
+        "pizza dough: one product's label in USDA's branded foods (Martin's)"
+      ]
+    }
+  },
   "5bd0a6830a": {
     "servings": 4,
     "plant": { "qualifying_g": 178, "dish_g": 880, "share": 0.202, "per_serving_g": 44, "plants": 1 },
@@ -2459,7 +3285,30 @@
       "notes": []
     }
   },
-  "5bdee04b05": { "servings": 4, "plant": { "qualifying_g": 0, "dish_g": 896, "share": 0.0, "per_serving_g": 0, "plants": 0 } },
+  "5bdee04b05": {
+    "servings": 4,
+    "plant": { "qualifying_g": 0, "dish_g": 896, "share": 0.0, "per_serving_g": 0, "plants": 0 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 660.5,
+        "protein_g": 27.4,
+        "carbs_g": 50.8,
+        "fat_g": 35.4,
+        "saturated_fat_g": 20.0,
+        "fiber_g": 4.0,
+        "sugar_g": 2.1,
+        "sodium_mg": 1213.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'pizza or bread dough': worked out with the first option, pizza dough",
+        "feta: sodium varies by brand; USDA's typical value is used",
+        "mozzarella: sodium varies by brand; USDA's typical value is used",
+        "pizza dough: one product's label in USDA's branded foods (Martin's)"
+      ]
+    }
+  },
   "5e338f350b": {
     "servings": 4,
     "plant": { "qualifying_g": 171, "dish_g": 383, "share": 0.447, "per_serving_g": 43, "plants": 2 },
@@ -2480,8 +3329,34 @@
     }
   },
   "5ef6a9a30f": { "servings": 4, "plant": { "qualifying_g": 1584, "dish_g": 2143, "share": 0.739, "per_serving_g": 396, "plants": 4 } },
-  "5fedc8560a": { "servings": 4, "plant": { "qualifying_g": 361, "dish_g": 973, "share": 0.371, "per_serving_g": 90, "plants": 3 } },
-  "5ff3b8480c": { "servings": 8, "plant": { "qualifying_g": 1199, "dish_g": 3545, "share": 0.338, "per_serving_g": 150, "plants": 2 } },
+  "5ff3b8480c": {
+    "servings": 8,
+    "plant": { "qualifying_g": 1199, "dish_g": 3545, "share": 0.338, "per_serving_g": 150, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 580.3,
+        "protein_g": 36.1,
+        "carbs_g": 37.2,
+        "fat_g": 32.1,
+        "saturated_fat_g": 10.9,
+        "fiber_g": 14.9,
+        "sugar_g": 2.1,
+        "sodium_mg": 785.5
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": [
+        "cooked white rice, to serve",
+        "collard greens, sliced and sautéed, to serve",
+        "farofa (toasted manioc meal), to serve",
+        "oranges, sliced, to serve"
+      ],
+      "notes": [
+        "bacon: sodium varies by brand; USDA's typical value is used",
+        "linguica: one product's label in USDA's branded foods (Silva)",
+        "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
+      ]
+    }
+  },
   "60628f2a09": {
     "servings": 16,
     "plant": { "qualifying_g": 0, "dish_g": 624, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -2520,6 +3395,35 @@
       "notes": [
         "'vegetable or canola oil, for frying': worked out with the first option, vegetable oil",
         "oil soaked up in frying isn't counted"
+      ]
+    }
+  },
+  "6129628b12": {
+    "servings": 4,
+    "plant": { "qualifying_g": 778, "dish_g": 1335, "share": 0.583, "per_serving_g": 194, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 373.7,
+        "protein_g": 16.8,
+        "carbs_g": 18.6,
+        "fat_g": 29.5,
+        "saturated_fat_g": 21.9,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 445.2
+      },
+      "at_least": ["carbs_g"],
+      "left_out": [
+        "galangal or ginger, peeled and sliced (no USDA data)",
+        "makrut lime leaves, stems removed (2 for garnish)",
+        "red chili, cut in thin strips, to garnish",
+        "steamed jasmine rice, to serve"
+      ],
+      "notes": [
+        "'galangal or ginger, peeled and sliced': worked out with the first option, small herbs",
+        "'palm or brown sugar': worked out with the first option, brown sugar",
+        "miso: sodium varies by brand; USDA's typical value is used",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
       ]
     }
   },
@@ -2632,6 +3536,28 @@
     }
   },
   "6268d4400a": { "servings": 4, "plant": { "qualifying_g": 119, "dish_g": 1544, "share": 0.077, "per_serving_g": 30, "plants": 2 } },
+  "62dc335a0c": {
+    "servings": 4,
+    "plant": { "qualifying_g": 421, "dish_g": 1808, "share": 0.233, "per_serving_g": 105, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 597.1,
+        "protein_g": 26.4,
+        "carbs_g": 75.1,
+        "fat_g": 20.6,
+        "saturated_fat_g": 5.8,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 928.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "gochujang: one product's label in USDA's branded foods (Chung Jung One)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "62e2c0a00b": {
     "servings": 6,
     "plant": { "qualifying_g": 1380, "dish_g": 2367, "share": 0.583, "per_serving_g": 230, "plants": 4 },
@@ -2754,7 +3680,25 @@
       "notes": ["pita: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "657657250b": { "servings": 4, "plant": { "qualifying_g": 1168, "dish_g": 1258, "share": 0.928, "per_serving_g": 292, "plants": 4 } },
+  "657657250b": {
+    "servings": 4,
+    "plant": { "qualifying_g": 1168, "dish_g": 1258, "share": 0.928, "per_serving_g": 292, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 343.0,
+        "protein_g": 11.2,
+        "carbs_g": 57.2,
+        "fat_g": 9.9,
+        "saturated_fat_g": null,
+        "fiber_g": 9.2,
+        "sugar_g": null,
+        "sodium_mg": 427.7
+      },
+      "at_least": [],
+      "left_out": ["lemon wedges, to serve"],
+      "notes": []
+    }
+  },
   "658848470f": {
     "servings": 4,
     "plant": { "qualifying_g": 1618, "dish_g": 2105, "share": 0.769, "per_serving_g": 405, "plants": 5 },
@@ -2867,8 +3811,54 @@
       ]
     }
   },
-  "67762bc60a": { "servings": 4, "plant": { "qualifying_g": 728, "dish_g": 1147, "share": 0.635, "per_serving_g": 182, "plants": 4 } },
-  "6777748811": { "servings": 6, "plant": { "qualifying_g": 1639, "dish_g": 1772, "share": 0.925, "per_serving_g": 273, "plants": 6 } },
+  "67762bc60a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 717, "dish_g": 1136, "share": 0.631, "per_serving_g": 179, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 459.2,
+        "protein_g": 30.8,
+        "carbs_g": 36.1,
+        "fat_g": 22.4,
+        "saturated_fat_g": 9.6,
+        "fiber_g": 3.2,
+        "sugar_g": 4.1,
+        "sodium_mg": 196.5
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": [],
+      "notes": [
+        "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used",
+        "wild rice blend: one product's label in USDA's branded foods (Wegmans)"
+      ]
+    }
+  },
+  "6777748811": {
+    "servings": 6,
+    "plant": { "qualifying_g": 1639, "dish_g": 1772, "share": 0.925, "per_serving_g": 273, "plants": 6 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 185.8,
+        "protein_g": 3.1,
+        "carbs_g": 18.3,
+        "fat_g": 10.0,
+        "saturated_fat_g": 1.3,
+        "fiber_g": 7.3,
+        "sugar_g": 7.6,
+        "sodium_mg": 1185.9
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": ["capers (optional)", "white rice, black beans and fried sweet plantains, to serve"],
+      "notes": [
+        "green olives: sodium varies by brand; USDA's typical value is used",
+        "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted",
+        "tomato sauce: sodium varies by brand; USDA's typical value is used",
+        "vegetable broth: sodium varies by brand; USDA's typical value is used",
+        "young jackfruit: drained, counted per gram with USDA's canned (solids and liquid) values",
+        "young jackfruit: one product's label in USDA's branded foods (Chef's Choice)"
+      ]
+    }
+  },
   "684eecfe0c": {
     "servings": 4,
     "plant": { "qualifying_g": 211, "dish_g": 1623, "share": 0.13, "per_serving_g": 53, "plants": 2 },
@@ -2971,7 +3961,37 @@
       "notes": []
     }
   },
-  "69584b630c": { "servings": 4, "plant": { "qualifying_g": 649, "dish_g": 1161, "share": 0.559, "per_serving_g": 162, "plants": 2 } },
+  "69584b630c": {
+    "servings": 4,
+    "plant": { "qualifying_g": 649, "dish_g": 1162, "share": 0.559, "per_serving_g": 162, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 293.0,
+        "protein_g": 14.0,
+        "carbs_g": 15.6,
+        "fat_g": 22.6,
+        "saturated_fat_g": 16.9,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 759.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "protein_g", "saturated_fat_g", "sodium_mg"],
+      "left_out": [
+        "thin slices of fresh galangal (no USDA data)",
+        "makrut (kaffir) lime leaves, torn (no USDA data)",
+        "cilantro leaves, to serve"
+      ],
+      "notes": [
+        "'Thai bird's eye chilies, smashed': a range; nutrition uses the middle",
+        "'oyster or straw mushrooms, torn into bite-size pieces': worked out with the first option, oyster mushrooms",
+        "'palm sugar or light brown sugar': worked out with the first option, palm sugar",
+        "low-sodium vegetable broth: one product's label in USDA's branded foods (Pacific Foods)",
+        "palm sugar: one product's label in USDA's branded foods (Dragonfly)",
+        "small herbs isn't in USDA data, so every value is at least what's shown",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "69a193ab12": {
     "servings": 4,
     "plant": { "qualifying_g": 433, "dish_g": 2544, "share": 0.17, "per_serving_g": 108, "plants": 3 },
@@ -3021,7 +4041,35 @@
       ]
     }
   },
-  "6bf768c70e": { "servings": 4, "plant": { "qualifying_g": 626, "dish_g": 2742, "share": 0.228, "per_serving_g": 156, "plants": 5 } },
+  "6bf768c70e": {
+    "servings": 4,
+    "plant": { "qualifying_g": 626, "dish_g": 2730, "share": 0.229, "per_serving_g": 156, "plants": 5 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 279.8,
+        "protein_g": 7.8,
+        "carbs_g": 58.5,
+        "fat_g": 0.9,
+        "saturated_fat_g": null,
+        "fiber_g": null,
+        "sugar_g": 10.0,
+        "sodium_mg": 994.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "protein_g", "sodium_mg", "sugar_g"],
+      "left_out": [
+        "kombu broth (a 4-inch piece of kombu (no USDA data)",
+        "finely grated daikon radish, to serve",
+        "finely grated fresh ginger, to serve"
+      ],
+      "notes": [
+        "'vegetable or canola oil, for frying': worked out with the first option, vegetable oil",
+        "mirin: one product's label in USDA's branded foods (Mizkan)",
+        "oil soaked up in frying isn't counted",
+        "seaweed isn't in USDA data, so every value is at least what's shown",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "6c2974d70f": {
     "servings": 4,
     "plant": { "qualifying_g": 250, "dish_g": 963, "share": 0.26, "per_serving_g": 62, "plants": 2 },
@@ -3066,7 +4114,25 @@
       ]
     }
   },
-  "6d877a0e0b": { "servings": 4, "plant": { "qualifying_g": 1417, "dish_g": 1589, "share": 0.892, "per_serving_g": 354, "plants": 3 } },
+  "6d877a0e0b": {
+    "servings": 4,
+    "plant": { "qualifying_g": 1417, "dish_g": 1589, "share": 0.892, "per_serving_g": 354, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 460.1,
+        "protein_g": 9.2,
+        "carbs_g": 73.1,
+        "fat_g": 18.5,
+        "saturated_fat_g": null,
+        "fiber_g": 9.7,
+        "sugar_g": null,
+        "sodium_mg": 451.0
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
   "6d8e59220b": {
     "servings": 6,
     "plant": { "qualifying_g": 570, "dish_g": 2460, "share": 0.232, "per_serving_g": 95, "plants": 3 },
@@ -3086,32 +4152,7 @@
       "notes": ["'lard or oil': worked out with the first option, lard", "beef broth: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "6e4f6d9211": {
-    "servings": 4,
-    "plant": { "qualifying_g": 750, "dish_g": 2814, "share": 0.267, "per_serving_g": 188, "plants": 4 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 630.5,
-        "protein_g": 53.2,
-        "carbs_g": 61.5,
-        "fat_g": 19.8,
-        "saturated_fat_g": 10.7,
-        "fiber_g": 6.0,
-        "sugar_g": 7.9,
-        "sodium_mg": 1319.1
-      },
-      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
-      "left_out": ["Bajan seasoning (green onion, thyme, parsley, garlic and hot pepper blended) (no USDA data)"],
-      "notes": [
-        "'fish or vegetable stock': worked out with the first option, vegetable broth",
-        "'flying fish fillets, or 1 1/2 lb thin white fish fillets, such as tilapia': worked out with the first option, tilapia",
-        "'flying fish fillets, or 1 1/2 lb thin white fish fillets, such as tilapia': worked out with tilapia, which the recipe names",
-        "hot sauce: sodium varies by brand; USDA's typical value is used",
-        "spice blend isn't in USDA data, so every value is at least what's shown",
-        "vegetable broth: sodium varies by brand; USDA's typical value is used"
-      ]
-    }
-  },
+  "6e4f6d9211": { "servings": 4, "plant": { "qualifying_g": 750, "dish_g": 2374, "share": 0.316, "per_serving_g": 188, "plants": 4 } },
   "6e5e7e460b": {
     "servings": 6,
     "plant": { "qualifying_g": 312, "dish_g": 1283, "share": 0.243, "per_serving_g": 52, "plants": 3 },
@@ -3149,9 +4190,10 @@
         "sodium_mg": 1350.2
       },
       "at_least": [],
-      "left_out": ["rice vinegar (no USDA data)"],
+      "left_out": [],
       "notes": [
         "miso: sodium varies by brand; USDA's typical value is used",
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)",
         "soy sauce: sodium varies by brand; USDA's typical value is used"
       ]
     }
@@ -3175,9 +4217,70 @@
       "notes": ["sugar: USDA has no value for coriander seed (a few grams), so it isn't counted"]
     }
   },
-  "7038b96609": { "servings": 6, "plant": { "qualifying_g": 110, "dish_g": 1240, "share": 0.089, "per_serving_g": 18, "plants": 1 } },
-  "70d0070910": { "servings": 6, "plant": { "qualifying_g": 1289, "dish_g": 2254, "share": 0.572, "per_serving_g": 215, "plants": 8 } },
-  "7173bd4e0a": { "servings": 4, "plant": { "qualifying_g": 120, "dish_g": 1082, "share": 0.111, "per_serving_g": 30, "plants": 1 } },
+  "7038b96609": {
+    "servings": 6,
+    "plant": { "qualifying_g": 110, "dish_g": 1320, "share": 0.083, "per_serving_g": 18, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 523.7,
+        "protein_g": 14.4,
+        "carbs_g": 65.6,
+        "fat_g": 22.5,
+        "saturated_fat_g": 12.5,
+        "fiber_g": 3.0,
+        "sugar_g": 3.5,
+        "sodium_mg": 378.6
+      },
+      "at_least": [],
+      "left_out": ["sour cream, to serve"],
+      "notes": ["cheddar: sodium varies by brand; USDA's typical value is used"]
+    }
+  },
+  "70d0070910": {
+    "servings": 6,
+    "plant": { "qualifying_g": 1769, "dish_g": 2726, "share": 0.649, "per_serving_g": 295, "plants": 8 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 615.4,
+        "protein_g": 25.0,
+        "carbs_g": 44.0,
+        "fat_g": 39.9,
+        "saturated_fat_g": null,
+        "fiber_g": 8.7,
+        "sugar_g": null,
+        "sodium_mg": 371.2
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'queso fresco or goat cheese': worked out with the first option, queso fresco",
+        "crema: one product's label in USDA's branded foods (Lakeview Farms)",
+        "queso fresco: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "7173bd4e0a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 120, "dish_g": 1058, "share": 0.113, "per_serving_g": 30, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 357.5,
+        "protein_g": 36.7,
+        "carbs_g": 24.0,
+        "fat_g": 8.4,
+        "saturated_fat_g": 2.1,
+        "fiber_g": null,
+        "sugar_g": 12.3,
+        "sodium_mg": 2118.1
+      },
+      "at_least": [],
+      "left_out": ["shichimi togarashi, to serve (optional)"],
+      "notes": [
+        "mirin: one product's label in USDA's branded foods (Mizkan)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "7229d13908": {
     "servings": 4,
     "plant": { "qualifying_g": 0, "dish_g": 1854, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -3199,7 +4302,7 @@
   },
   "7364e25e0f": {
     "servings": 6,
-    "plant": { "qualifying_g": 366, "dish_g": 3216, "share": 0.114, "per_serving_g": 61, "plants": 2 },
+    "plant": { "qualifying_g": 366, "dish_g": 3205, "share": 0.114, "per_serving_g": 61, "plants": 2 },
     "nutrition": {
       "per_serving": {
         "calories": 500.7,
@@ -3219,13 +4322,30 @@
         "ripe avocados, sliced, to serve"
       ],
       "notes": [
-        "'Mexican crema or heavy cream, to serve': worked out with heavy cream, which the recipe names",
-        "'Mexican crema or heavy cream, to serve': worked out with the first option, heavy cream",
+        "'Mexican crema or heavy cream, to serve': worked out with the first option, crema",
         "'bone-in chicken breasts or thighs': worked out with the first option, chicken thighs (bone-in)"
       ]
     }
   },
-  "736fd2100c": { "servings": 6, "plant": { "qualifying_g": 594, "dish_g": 2475, "share": 0.24, "per_serving_g": 99, "plants": 2 } },
+  "736fd2100c": {
+    "servings": 6,
+    "plant": { "qualifying_g": 594, "dish_g": 2476, "share": 0.24, "per_serving_g": 99, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 569.6,
+        "protein_g": 27.9,
+        "carbs_g": 57.3,
+        "fat_g": 25.3,
+        "saturated_fat_g": 11.1,
+        "fiber_g": 3.9,
+        "sugar_g": 10.1,
+        "sodium_mg": 631.3
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
   "740b2e060f": {
     "servings": 8,
     "plant": { "qualifying_g": 1361, "dish_g": 2146, "share": 0.634, "per_serving_g": 170, "plants": 1 },
@@ -3262,7 +4382,7 @@
       "at_least": ["sodium_mg"],
       "left_out": ["salt, for the rice water, plus more to taste", "dairy-free yogurt or Shirazi salad, to serve"],
       "notes": [
-        "'dairy-free yogurt or Shirazi salad, to serve': worked out with the first option, dairy-free substitute",
+        "'dairy-free yogurt or Shirazi salad, to serve': worked out with the first option, dairy-free yogurt",
         "salt in cooking water that's drained isn't counted",
         "sugar: USDA has no value for saffron (a few grams), so it isn't counted"
       ]
@@ -3287,9 +4407,52 @@
       "notes": ["parmesan: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "75af838806": { "servings": 4, "plant": { "qualifying_g": 0, "dish_g": 1434, "share": 0.0, "per_serving_g": 0, "plants": 0 } },
-  "75dc838307": { "servings": 2, "plant": { "qualifying_g": 30, "dish_g": 497, "share": 0.06, "per_serving_g": 15, "plants": 1 } },
-  "7895b00411": { "servings": 6, "plant": { "qualifying_g": 1273, "dish_g": 1936, "share": 0.657, "per_serving_g": 212, "plants": 5 } },
+  "75af838806": {
+    "servings": 4,
+    "plant": { "qualifying_g": 0, "dish_g": 1434, "share": 0.0, "per_serving_g": 0, "plants": 0 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 849.6,
+        "protein_g": 31.6,
+        "carbs_g": 86.6,
+        "fat_g": 41.5,
+        "saturated_fat_g": 15.7,
+        "fiber_g": 3.8,
+        "sugar_g": 3.4,
+        "sodium_mg": 907.3
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'guanciale or pancetta, diced': worked out with the first option, guanciale",
+        "guanciale: one product's label in USDA's branded foods (Maestri)",
+        "pecorino: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "75dc838307": { "servings": 2, "plant": { "qualifying_g": 30, "dish_g": 491, "share": 0.061, "per_serving_g": 15, "plants": 1 } },
+  "7895b00411": {
+    "servings": 6,
+    "plant": { "qualifying_g": 1273, "dish_g": 1917, "share": 0.664, "per_serving_g": 212, "plants": 5 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 369.3,
+        "protein_g": 15.0,
+        "carbs_g": 60.3,
+        "fat_g": 8.4,
+        "saturated_fat_g": 3.6,
+        "fiber_g": 10.2,
+        "sugar_g": 6.7,
+        "sodium_mg": 697.5
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "dairy-free yogurt: one product's label in USDA's branded foods (Kite Hill)",
+        "sugar: USDA has no value for coriander seed, dried mint (a few grams), so it isn't counted"
+      ]
+    }
+  },
   "78d6104608": {
     "servings": 2,
     "plant": { "qualifying_g": 0, "dish_g": 601, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -3396,8 +4559,25 @@
       "notes": ["vegetable broth: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "7a14bdf90c": { "servings": 4, "plant": { "qualifying_g": 574, "dish_g": 832, "share": 0.689, "per_serving_g": 143, "plants": 3 } },
-  "7a2140a90a": { "servings": 4, "plant": { "qualifying_g": 350, "dish_g": 1097, "share": 0.319, "per_serving_g": 88, "plants": 2 } },
+  "7a2140a90a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 350, "dish_g": 1097, "share": 0.319, "per_serving_g": 88, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 422.7,
+        "protein_g": 18.5,
+        "carbs_g": 39.9,
+        "fat_g": 21.4,
+        "saturated_fat_g": 11.2,
+        "fiber_g": 3.1,
+        "sugar_g": null,
+        "sodium_mg": 842.0
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": ["halloumi: one product's label in USDA's branded foods (Golden Star)"]
+    }
+  },
   "7a333fc00d": { "servings": 4, "plant": { "qualifying_g": 746, "dish_g": 1872, "share": 0.399, "per_serving_g": 186, "plants": 3 } },
   "7ad4625c0f": {
     "servings": 12,
@@ -3521,7 +4701,29 @@
       "notes": ["vegetable broth: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "8071f5b40a": { "servings": 2, "plant": { "qualifying_g": 397, "dish_g": 1182, "share": 0.336, "per_serving_g": 198, "plants": 1 } },
+  "8071f5b40a": {
+    "servings": 2,
+    "plant": { "qualifying_g": 397, "dish_g": 1182, "share": 0.336, "per_serving_g": 198, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 1206.8,
+        "protein_g": 54.9,
+        "carbs_g": 106.0,
+        "fat_g": 56.3,
+        "saturated_fat_g": 23.4,
+        "fiber_g": 11.8,
+        "sugar_g": 6.3,
+        "sodium_mg": 3207.6
+      },
+      "at_least": [],
+      "left_out": ["semolina or flour, for dusting the peel (not eaten)", "grated Parmesan, red pepper flakes and fresh basil, to serve"],
+      "notes": [
+        "mozzarella: sodium varies by brand; USDA's typical value is used",
+        "pepperoni: sodium varies by brand; USDA's typical value is used",
+        "pizza dough: one product's label in USDA's branded foods (Martin's)"
+      ]
+    }
+  },
   "809765050b": {
     "servings": 4,
     "plant": { "qualifying_g": 509, "dish_g": 1514, "share": 0.336, "per_serving_g": 127, "plants": 3 },
@@ -3537,8 +4739,11 @@
         "sodium_mg": 542.9
       },
       "at_least": [],
-      "left_out": ["rice vinegar (no USDA data)"],
-      "notes": ["soy sauce: sodium varies by brand; USDA's typical value is used"]
+      "left_out": [],
+      "notes": [
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
   "80a90f4615": {
@@ -3588,9 +4793,71 @@
       ]
     }
   },
-  "80e347c00a": { "servings": 4, "plant": { "qualifying_g": 394, "dish_g": 934, "share": 0.422, "per_serving_g": 98, "plants": 3 } },
+  "80e347c00a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 394, "dish_g": 940, "share": 0.419, "per_serving_g": 98, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 304.8,
+        "protein_g": 23.2,
+        "carbs_g": 11.2,
+        "fat_g": 18.4,
+        "saturated_fat_g": 6.7,
+        "fiber_g": 1.4,
+        "sugar_g": 5.9,
+        "sodium_mg": 699.9
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "gochujang: one product's label in USDA's branded foods (Chung Jung One)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "80ea43c40d": {
+    "servings": 4,
+    "plant": { "qualifying_g": 574, "dish_g": 832, "share": 0.689, "per_serving_g": 143, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 129.6,
+        "protein_g": 10.2,
+        "carbs_g": 17.6,
+        "fat_g": 3.5,
+        "saturated_fat_g": 0.6,
+        "fiber_g": 3.4,
+        "sugar_g": null,
+        "sodium_mg": 673.7
+      },
+      "at_least": [],
+      "left_out": ["sticky rice, lettuce cups, cucumber and long beans, to serve"],
+      "notes": [
+        "'Thai chili flakes': a range; nutrition uses the middle",
+        "'uncooked sticky or jasmine rice, for toasted rice powder': worked out with the first option, sticky rice",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "80f0a2060c": { "servings": 4, "plant": { "qualifying_g": 665, "dish_g": 1623, "share": 0.409, "per_serving_g": 166, "plants": 3 } },
-  "815aa0730b": { "servings": 4, "plant": { "qualifying_g": 982, "dish_g": 1362, "share": 0.721, "per_serving_g": 245, "plants": 3 } },
+  "815aa0730b": {
+    "servings": 4,
+    "plant": { "qualifying_g": 982, "dish_g": 1550, "share": 0.634, "per_serving_g": 245, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 382.3,
+        "protein_g": 16.1,
+        "carbs_g": 62.2,
+        "fat_g": 9.0,
+        "saturated_fat_g": 1.4,
+        "fiber_g": 11.3,
+        "sugar_g": null,
+        "sodium_mg": 702.1
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": ["berbere spice blend (no USDA data)"],
+      "notes": []
+    }
+  },
   "81eb2c2909": {
     "servings": 4,
     "plant": { "qualifying_g": 0, "dish_g": 922, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -3634,7 +4901,25 @@
     }
   },
   "82b747660a": { "servings": 4, "plant": { "qualifying_g": 291, "dish_g": 987, "share": 0.295, "per_serving_g": 73, "plants": 2 } },
-  "82caeef70c": { "servings": 4, "plant": { "qualifying_g": 606, "dish_g": 1634, "share": 0.371, "per_serving_g": 151, "plants": 3 } },
+  "82caeef70c": {
+    "servings": 4,
+    "plant": { "qualifying_g": 606, "dish_g": 1632, "share": 0.371, "per_serving_g": 151, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 530.4,
+        "protein_g": 15.8,
+        "carbs_g": 56.3,
+        "fat_g": 28.7,
+        "saturated_fat_g": 19.5,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 642.6
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": [],
+      "notes": ["red curry paste: one product's label in USDA's branded foods (Thai Kitchen)"]
+    }
+  },
   "82d6d4fc11": {
     "servings": 6,
     "plant": { "qualifying_g": 1197, "dish_g": 2883, "share": 0.415, "per_serving_g": 200, "plants": 5 },
@@ -3675,9 +4960,10 @@
         "sodium_mg": 281.1
       },
       "at_least": [],
-      "left_out": ["rice vinegar (no USDA data)"],
+      "left_out": [],
       "notes": [
         "'tuna steaks (4 to 5 oz each), about 3/4 inch thick': a range; nutrition uses the middle",
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)",
         "soy sauce: sodium varies by brand; USDA's typical value is used"
       ]
     }
@@ -3720,7 +5006,35 @@
       "notes": ["'dry white wine (such as Pinot Grigio or Sauvignon Blanc)': worked out with the first option, white wine"]
     }
   },
-  "85389f9f0e": { "servings": 4, "plant": { "qualifying_g": 626, "dish_g": 2760, "share": 0.227, "per_serving_g": 156, "plants": 5 } },
+  "85389f9f0e": {
+    "servings": 4,
+    "plant": { "qualifying_g": 626, "dish_g": 2748, "share": 0.228, "per_serving_g": 156, "plants": 5 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 267.2,
+        "protein_g": 9.3,
+        "carbs_g": 51.3,
+        "fat_g": 2.1,
+        "saturated_fat_g": null,
+        "fiber_g": null,
+        "sugar_g": 10.0,
+        "sodium_mg": 1011.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "protein_g", "sodium_mg", "sugar_g"],
+      "left_out": [
+        "kombu broth (a 4-inch piece of kombu (no USDA data)",
+        "finely grated daikon radish, to serve",
+        "finely grated fresh ginger, to serve"
+      ],
+      "notes": [
+        "'vegetable or canola oil, for frying': worked out with the first option, vegetable oil",
+        "mirin: one product's label in USDA's branded foods (Mizkan)",
+        "oil soaked up in frying isn't counted",
+        "seaweed isn't in USDA data, so every value is at least what's shown",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "863cdd5d0c": {
     "servings": 6,
     "plant": { "qualifying_g": 903, "dish_g": 2106, "share": 0.429, "per_serving_g": 150, "plants": 3 },
@@ -3769,7 +5083,30 @@
       ]
     }
   },
-  "86c8f0fb12": { "servings": 8, "plant": { "qualifying_g": 1667, "dish_g": 2756, "share": 0.605, "per_serving_g": 208, "plants": 6 } },
+  "86c8f0fb12": {
+    "servings": 8,
+    "plant": { "qualifying_g": 1667, "dish_g": 2756, "share": 0.605, "per_serving_g": 208, "plants": 6 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 521.4,
+        "protein_g": 23.9,
+        "carbs_g": 22.2,
+        "fat_g": 35.3,
+        "saturated_fat_g": 12.3,
+        "fiber_g": 7.0,
+        "sugar_g": null,
+        "sodium_mg": 1729.4
+      },
+      "at_least": [],
+      "left_out": ["juniper berries, lightly crushed (no USDA data)", "rye bread or boiled potatoes, to serve"],
+      "notes": [
+        "'rye bread or boiled potatoes, to serve': worked out with the first option, rye bread",
+        "bacon: sodium varies by brand; USDA's typical value is used",
+        "dried porcini: one product's label in USDA's branded foods (Melissa's)",
+        "kielbasa: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "87143c050a": {
     "servings": 4,
     "plant": { "qualifying_g": 1017, "dish_g": 1309, "share": 0.777, "per_serving_g": 254, "plants": 3 },
@@ -3908,25 +5245,25 @@
   "8b1a0fc40a": { "servings": 6, "plant": { "qualifying_g": 475, "dish_g": 1196, "share": 0.397, "per_serving_g": 79, "plants": 3 } },
   "8bf18b4a09": {
     "servings": 4,
-    "plant": { "qualifying_g": 28, "dish_g": 1058, "share": 0.026, "per_serving_g": 7, "plants": 1 },
+    "plant": { "qualifying_g": 28, "dish_g": 1056, "share": 0.026, "per_serving_g": 7, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 416.2,
-        "protein_g": 14.6,
-        "carbs_g": 39.4,
-        "fat_g": 23.5,
-        "saturated_fat_g": 6.7,
+        "calories": 417.7,
+        "protein_g": 14.8,
+        "carbs_g": 39.7,
+        "fat_g": 23.3,
+        "saturated_fat_g": 7.0,
         "fiber_g": 4.9,
         "sugar_g": 7.0,
-        "sodium_mg": 1367.8
+        "sodium_mg": 1418.4
       },
       "at_least": [],
       "left_out": [],
       "notes": [
-        "'Mexican crema or sour cream': worked out with sour cream, which the recipe names",
-        "'Mexican crema or sour cream': worked out with the first option, sour cream",
+        "'Mexican crema or sour cream': worked out with the first option, crema",
         "'red chile or tomato salsa': worked out with the first option, salsa",
         "chicken broth: sodium varies by brand; USDA's typical value is used",
+        "crema: one product's label in USDA's branded foods (Lakeview Farms)",
         "queso fresco: sodium varies by brand; USDA's typical value is used",
         "salsa: sodium varies by brand; USDA's typical value is used",
         "tortilla chips: sodium varies by brand; USDA's typical value is used"
@@ -4005,6 +5342,28 @@
       ]
     }
   },
+  "8f3a83e106": {
+    "servings": 4,
+    "plant": { "qualifying_g": 0, "dish_g": 1668, "share": 0.0, "per_serving_g": 0, "plants": 0 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 615.9,
+        "protein_g": 32.9,
+        "carbs_g": 63.0,
+        "fat_g": 24.5,
+        "saturated_fat_g": 9.7,
+        "fiber_g": 3.1,
+        "sugar_g": 1.6,
+        "sodium_mg": 797.4
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'shredded cooked beef, black beans or diced avocado, for filling': worked out with the first option, cooked beef",
+        "mozzarella: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "8f67c91708": {
     "servings": 4,
     "plant": { "qualifying_g": 0, "dish_g": 1737, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -4032,20 +5391,19 @@
     "plant": { "qualifying_g": 231, "dish_g": 498, "share": 0.464, "per_serving_g": 116, "plants": 2 },
     "nutrition": {
       "per_serving": {
-        "calories": 328.2,
-        "protein_g": 10.0,
-        "carbs_g": 59.6,
-        "fat_g": 6.9,
-        "saturated_fat_g": 2.8,
-        "fiber_g": 6.4,
-        "sugar_g": 24.4,
-        "sodium_mg": 128.8
+        "calories": 294.4,
+        "protein_g": 9.7,
+        "carbs_g": 49.9,
+        "fat_g": 6.8,
+        "saturated_fat_g": 2.7,
+        "fiber_g": 6.0,
+        "sugar_g": 19.9,
+        "sodium_mg": 128.0
       },
       "at_least": [],
       "left_out": [],
       "notes": [
-        "'berries or sliced banana': worked out with banana, which the recipe names",
-        "'berries or sliced banana': worked out with the first option, banana",
+        "'berries or sliced banana': worked out with the first option, mixed berries",
         "'honey or maple syrup': worked out with the first option, honey"
       ]
     }
@@ -4183,18 +5541,21 @@
     "plant": { "qualifying_g": 200, "dish_g": 2329, "share": 0.086, "per_serving_g": 33, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 843.2,
+        "calories": 850.5,
         "protein_g": 40.8,
-        "carbs_g": 16.1,
+        "carbs_g": 17.9,
         "fat_g": 70.2,
         "saturated_fat_g": 42.4,
         "fiber_g": null,
         "sugar_g": null,
-        "sodium_mg": 142.9
+        "sodium_mg": 147.5
       },
       "at_least": ["calories", "carbs_g", "fat_g", "protein_g", "saturated_fat_g", "sodium_mg"],
-      "left_out": ["galangal (no USDA data)", "makrut lime leaves (no USDA data)", "palm sugar (no USDA data)"],
-      "notes": ["small herbs isn't in USDA data, so every value is at least what's shown"]
+      "left_out": ["galangal (no USDA data)", "makrut lime leaves (no USDA data)"],
+      "notes": [
+        "palm sugar: one product's label in USDA's branded foods (Dragonfly)",
+        "small herbs isn't in USDA data, so every value is at least what's shown"
+      ]
     }
   },
   "950e48c109": {
@@ -4295,6 +5656,35 @@
       "notes": ["lentils (canned): drained, counted per gram with USDA's canned (solids and liquid) values"]
     }
   },
+  "986b7f4f12": {
+    "servings": 4,
+    "plant": { "qualifying_g": 778, "dish_g": 1293, "share": 0.602, "per_serving_g": 194, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 363.5,
+        "protein_g": 15.2,
+        "carbs_g": 20.3,
+        "fat_g": 28.3,
+        "saturated_fat_g": 21.5,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 427.7
+      },
+      "at_least": ["carbs_g"],
+      "left_out": [
+        "galangal or ginger, peeled and sliced (no USDA data)",
+        "makrut lime leaves, stems removed (2 for garnish)",
+        "red chili, cut in thin strips, to garnish",
+        "steamed jasmine rice, to serve"
+      ],
+      "notes": [
+        "'galangal or ginger, peeled and sliced': worked out with the first option, small herbs",
+        "'palm or brown sugar': worked out with the first option, brown sugar",
+        "miso: sodium varies by brand; USDA's typical value is used",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "9a1130890e": {
     "servings": 4,
     "plant": { "qualifying_g": 1722, "dish_g": 1825, "share": 0.944, "per_serving_g": 431, "plants": 5 },
@@ -4382,8 +5772,11 @@
         "sodium_mg": 324.4
       },
       "at_least": [],
-      "left_out": ["rice vinegar (no USDA data)"],
-      "notes": ["miso: sodium varies by brand; USDA's typical value is used"]
+      "left_out": [],
+      "notes": [
+        "miso: sodium varies by brand; USDA's typical value is used",
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)"
+      ]
     }
   },
   "9c25cb2f07": {
@@ -4405,7 +5798,34 @@
       "notes": []
     }
   },
-  "9d6cf6b70e": { "servings": 2, "plant": { "qualifying_g": 552, "dish_g": 1234, "share": 0.447, "per_serving_g": 276, "plants": 3 } },
+  "9d6cf6b70e": {
+    "servings": 2,
+    "plant": { "qualifying_g": 552, "dish_g": 1228, "share": 0.45, "per_serving_g": 276, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 865.9,
+        "protein_g": 35.9,
+        "carbs_g": 147.3,
+        "fat_g": 13.8,
+        "saturated_fat_g": 2.5,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 2134.2
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": [],
+      "notes": [
+        "'kombu dashi or mushroom broth': worked out with mushroom broth, which the recipe names",
+        "'kombu dashi or mushroom broth': worked out with the first option, mushroom broth",
+        "breadcrumbs: sodium varies by brand; USDA's typical value is used",
+        "mirin: one product's label in USDA's branded foods (Mizkan)",
+        "mushroom broth: one product's label in USDA's branded foods (Pacific Foods)",
+        "oil soaked up in frying isn't counted",
+        "silken tofu: sodium varies by brand; USDA's typical value is used",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "9e6c58680b": {
     "servings": 4,
     "plant": { "qualifying_g": 356, "dish_g": 2105, "share": 0.169, "per_serving_g": 89, "plants": 2 },
@@ -4425,7 +5845,81 @@
       "notes": ["soy sauce: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "9f146b290a": { "servings": 4, "plant": { "qualifying_g": 1070, "dish_g": 1153, "share": 0.928, "per_serving_g": 268, "plants": 4 } },
+  "9f144e6612": {
+    "servings": 4,
+    "plant": { "qualifying_g": 780, "dish_g": 1672, "share": 0.467, "per_serving_g": 195, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 647.0,
+        "protein_g": 17.9,
+        "carbs_g": 85.4,
+        "fat_g": 26.8,
+        "saturated_fat_g": 3.8,
+        "fiber_g": 2.9,
+        "sugar_g": null,
+        "sodium_mg": 1262.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg"],
+      "left_out": [
+        "sui mi ya cai (Sichuan preserved mustard greens) (no USDA data)",
+        "ground toasted Sichuan peppercorns (no USDA data)",
+        "roasted peanuts, crushed, and sliced green onions, to serve"
+      ],
+      "notes": [
+        "'sweet bean sauce or hoisin': worked out with hoisin, which the recipe names",
+        "'sweet bean sauce or hoisin': worked out with the first option, hoisin",
+        "black vinegar: one product's label in USDA's branded foods (Emperor)",
+        "chili oil: one product's label in USDA's branded foods (Lee Kum Kee)",
+        "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
+        "fresh wheat noodles: one product's label in USDA's branded foods (Hanasia)",
+        "hoisin: sodium varies by brand; USDA's typical value is used",
+        "preserved mustard greens isn't in USDA data, so every value is at least what's shown",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "9f146b290a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 1080, "dish_g": 1163, "share": 0.929, "per_serving_g": 270, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 268.2,
+        "protein_g": 15.4,
+        "carbs_g": 35.9,
+        "fat_g": 9.2,
+        "saturated_fat_g": 1.5,
+        "fiber_g": 5.5,
+        "sugar_g": 6.2,
+        "sodium_mg": 368.0
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "instant brown rice: one product's label in USDA's branded foods (Ahold)",
+        "miso: sodium varies by brand; USDA's typical value is used",
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)"
+      ]
+    }
+  },
+  "9fb8af300d": {
+    "servings": 4,
+    "plant": { "qualifying_g": 960, "dish_g": 2154, "share": 0.446, "per_serving_g": 240, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 368.1,
+        "protein_g": 12.9,
+        "carbs_g": 49.0,
+        "fat_g": 14.5,
+        "saturated_fat_g": 6.5,
+        "fiber_g": 4.7,
+        "sugar_g": 12.5,
+        "sodium_mg": 698.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": ["cheddar: sodium varies by brand; USDA's typical value is used"]
+    }
+  },
   "a0dc26a00b": {
     "servings": 4,
     "plant": { "qualifying_g": 1017, "dish_g": 1955, "share": 0.52, "per_serving_g": 254, "plants": 3 },
@@ -4445,7 +5939,29 @@
       "notes": ["wheat bread: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "a2317df50a": { "servings": 4, "plant": { "qualifying_g": 197, "dish_g": 1103, "share": 0.179, "per_serving_g": 49, "plants": 2 } },
+  "a2317df50a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 197, "dish_g": 1103, "share": 0.179, "per_serving_g": 49, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 619.7,
+        "protein_g": 29.0,
+        "carbs_g": 48.5,
+        "fat_g": 34.7,
+        "saturated_fat_g": 10.2,
+        "fiber_g": 3.4,
+        "sugar_g": null,
+        "sodium_mg": 1167.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "dumpling wrappers: one product's label in USDA's branded foods (Wei-Chuan)",
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "a285c0e80d": {
     "servings": 6,
     "plant": { "qualifying_g": 1599, "dish_g": 2171, "share": 0.736, "per_serving_g": 266, "plants": 5 },
@@ -4484,8 +6000,52 @@
       "notes": []
     }
   },
-  "a37019990a": { "servings": 4, "plant": { "qualifying_g": 1051, "dish_g": 1231, "share": 0.854, "per_serving_g": 263, "plants": 4 } },
-  "a398dd670b": { "servings": 4, "plant": { "qualifying_g": 364, "dish_g": 1522, "share": 0.239, "per_serving_g": 91, "plants": 1 } },
+  "a37019990a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 1051, "dish_g": 1255, "share": 0.837, "per_serving_g": 263, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 368.9,
+        "protein_g": 11.8,
+        "carbs_g": 52.6,
+        "fat_g": 14.1,
+        "saturated_fat_g": 3.7,
+        "fiber_g": 15.9,
+        "sugar_g": 3.8,
+        "sodium_mg": 1000.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "black beans: drained, counted per gram with USDA's canned (solids and liquid) values",
+        "tostadas: one product's label in USDA's branded foods (Mission)"
+      ]
+    }
+  },
+  "a398dd670b": {
+    "servings": 4,
+    "plant": { "qualifying_g": 364, "dish_g": 1380, "share": 0.264, "per_serving_g": 91, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 532.5,
+        "protein_g": 29.9,
+        "carbs_g": 69.4,
+        "fat_g": 15.2,
+        "saturated_fat_g": 2.9,
+        "fiber_g": 8.5,
+        "sugar_g": 7.7,
+        "sodium_mg": 1170.3
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "fresh rice noodles: one product's label in USDA's branded foods (Trader Joe's)",
+        "kecap manis: one product's label in USDA's branded foods (Conimex)",
+        "oyster sauce: sodium varies by brand; USDA's typical value is used",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "a3a00ff70d": {
     "servings": 8,
     "plant": { "qualifying_g": 2151, "dish_g": 3695, "share": 0.582, "per_serving_g": 269, "plants": 3 },
@@ -4615,18 +6175,21 @@
     "plant": { "qualifying_g": 60, "dish_g": 945, "share": 0.063, "per_serving_g": 15, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 412.5,
-        "protein_g": 39.4,
-        "carbs_g": 12.4,
+        "calories": 413.7,
+        "protein_g": 39.5,
+        "carbs_g": 12.5,
         "fat_g": 23.1,
         "saturated_fat_g": 4.4,
         "fiber_g": 2.5,
         "sugar_g": 5.0,
-        "sodium_mg": 826.2
+        "sodium_mg": 863.7
       },
       "at_least": [],
-      "left_out": ["Chinkiang black vinegar (no USDA data)", "Sichuan peppercorns (no USDA data)"],
-      "notes": ["soy sauce: sodium varies by brand; USDA's typical value is used"]
+      "left_out": ["Sichuan peppercorns (no USDA data)"],
+      "notes": [
+        "black vinegar: one product's label in USDA's branded foods (Emperor)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
   "a63e80710a": {
@@ -4651,27 +6214,183 @@
       ]
     }
   },
-  "a72f22950f": { "servings": 6, "plant": { "qualifying_g": 501, "dish_g": 2343, "share": 0.214, "per_serving_g": 84, "plants": 1 } },
-  "a73bcb4e07": { "servings": 2, "plant": { "qualifying_g": 0, "dish_g": 803, "share": 0.0, "per_serving_g": 0, "plants": 0 } },
-  "a89435dc0c": { "servings": 4, "plant": { "qualifying_g": 879, "dish_g": 1977, "share": 0.445, "per_serving_g": 220, "plants": 3 } },
-  "a91a10e508": { "servings": 4, "plant": { "qualifying_g": 1483, "dish_g": 1652, "share": 0.897, "per_serving_g": 371, "plants": 4 } },
-  "a98295b50a": { "servings": 6, "plant": { "qualifying_g": 476, "dish_g": 1351, "share": 0.352, "per_serving_g": 79, "plants": 3 } },
-  "a9c32f940c": { "servings": 4, "plant": { "qualifying_g": 665, "dish_g": 1623, "share": 0.41, "per_serving_g": 166, "plants": 3 } },
-  "a9f3561f0d": { "servings": 4, "plant": { "qualifying_g": 680, "dish_g": 1273, "share": 0.534, "per_serving_g": 170, "plants": 1 } },
-  "aa0287e009": { "servings": 6, "plant": { "qualifying_g": 645, "dish_g": 1976, "share": 0.327, "per_serving_g": 108, "plants": 3 } },
-  "aa7983060c": {
-    "servings": 4,
-    "plant": { "qualifying_g": 151, "dish_g": 1123, "share": 0.135, "per_serving_g": 38, "plants": 1 },
+  "a72f22950f": {
+    "servings": 6,
+    "plant": { "qualifying_g": 501, "dish_g": 2343, "share": 0.214, "per_serving_g": 84, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 356.6,
+        "calories": 716.9,
+        "protein_g": 38.1,
+        "carbs_g": 49.2,
+        "fat_g": 41.2,
+        "saturated_fat_g": 12.9,
+        "fiber_g": 7.5,
+        "sugar_g": null,
+        "sodium_mg": 744.0
+      },
+      "at_least": [],
+      "left_out": ["white onion", "onion finely chopped, to serve", "chopped cilantro, to serve", "lime wedges and salsa verde, to serve"],
+      "notes": [
+        "achiote paste: one product's label in USDA's branded foods (Milpas)",
+        "corn tortillas: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "a73bcb4e07": {
+    "servings": 2,
+    "plant": { "qualifying_g": 0, "dish_g": 791, "share": 0.0, "per_serving_g": 0, "plants": 0 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 708.9,
+        "protein_g": 34.3,
+        "carbs_g": 91.7,
+        "fat_g": 17.5,
+        "saturated_fat_g": 3.6,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 2025.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "mirin: one product's label in USDA's branded foods (Mizkan)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "a89435dc0c": { "servings": 4, "plant": { "qualifying_g": 879, "dish_g": 1977, "share": 0.445, "per_serving_g": 220, "plants": 3 } },
+  "a91a10e508": {
+    "servings": 4,
+    "plant": { "qualifying_g": 1483, "dish_g": 1640, "share": 0.904, "per_serving_g": 371, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 267.8,
+        "protein_g": 22.7,
+        "carbs_g": 27.9,
+        "fat_g": 9.0,
+        "saturated_fat_g": null,
+        "fiber_g": null,
+        "sugar_g": 12.7,
+        "sodium_mg": 1307.5
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "mirin: one product's label in USDA's branded foods (Mizkan)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "a98295b50a": {
+    "servings": 6,
+    "plant": { "qualifying_g": 476, "dish_g": 1351, "share": 0.352, "per_serving_g": 79, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 526.0,
+        "protein_g": 36.3,
+        "carbs_g": 8.2,
+        "fat_g": 39.7,
+        "saturated_fat_g": 14.4,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 227.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "protein_g", "saturated_fat_g", "sodium_mg"],
+      "left_out": [
+        "scotch bonnet peppers (no USDA data)",
+        "ground crayfish (no USDA data)",
+        "gluten-free bouillon cubes (such as Herb-Ox) (no USDA data)"
+      ],
+      "notes": [
+        "'beef or goat, cooked, with its stock': worked out with the first option, cooked beef",
+        "scotch bonnet isn't in USDA data, so every value is at least what's shown",
+        "shrimp paste isn't in USDA data, so every value is at least what's shown",
+        "vegetable stock cubes isn't in USDA data, so every value is at least what's shown"
+      ]
+    }
+  },
+  "a9c32f940c": {
+    "servings": 4,
+    "plant": { "qualifying_g": 665, "dish_g": 1623, "share": 0.41, "per_serving_g": 166, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 662.7,
+        "protein_g": 33.1,
+        "carbs_g": 47.7,
+        "fat_g": 38.4,
+        "saturated_fat_g": 19.5,
+        "fiber_g": 7.6,
+        "sugar_g": 6.7,
+        "sodium_mg": 1533.3
+      },
+      "at_least": [],
+      "left_out": ["rye bread and butter, to serve"],
+      "notes": [
+        "smoked tofu: one product's label in USDA's branded foods (Tofu Yu)",
+        "sugar: USDA has no value for allspice, bay leaf, dill (a few grams), so it isn't counted",
+        "vegetable broth: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "a9f3561f0d": {
+    "servings": 4,
+    "plant": { "qualifying_g": 680, "dish_g": 1266, "share": 0.538, "per_serving_g": 170, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 339.6,
+        "protein_g": 10.2,
+        "carbs_g": 62.2,
+        "fat_g": 6.9,
+        "saturated_fat_g": null,
+        "fiber_g": 6.8,
+        "sugar_g": null,
+        "sodium_mg": 812.8
+      },
+      "at_least": ["calories", "fat_g"],
+      "left_out": ["limes, juiced, plus wedges to serve", "French fries, vinegar slaw or peas and rice, to serve"],
+      "notes": [
+        "'French fries, vinegar slaw or peas and rice, to serve': worked out with the first option, french fries",
+        "ketchup: sodium varies by brand; USDA's typical value is used",
+        "oil soaked up in frying isn't counted"
+      ]
+    }
+  },
+  "aa0287e009": {
+    "servings": 6,
+    "plant": { "qualifying_g": 725, "dish_g": 2056, "share": 0.353, "per_serving_g": 121, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 804.3,
+        "protein_g": 35.2,
+        "carbs_g": 53.4,
+        "fat_g": 51.3,
+        "saturated_fat_g": 19.4,
+        "fiber_g": 9.2,
+        "sugar_g": 2.8,
+        "sodium_mg": 1272.5
+      },
+      "at_least": [],
+      "left_out": ["gluten-free taco seasoning (such as McCormick Gluten Free) (no USDA data)"],
+      "notes": [
+        "black beans: drained, counted per gram with USDA's canned (solids and liquid) values",
+        "cheddar: sodium varies by brand; USDA's typical value is used",
+        "tortilla chips: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "aa7983060c": {
+    "servings": 4,
+    "plant": { "qualifying_g": 151, "dish_g": 1124, "share": 0.135, "per_serving_g": 38, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 357.2,
         "protein_g": 28.6,
-        "carbs_g": 10.9,
+        "carbs_g": 11.1,
         "fat_g": 23.7,
         "saturated_fat_g": 17.5,
         "fiber_g": null,
         "sugar_g": null,
-        "sodium_mg": 1222.6
+        "sodium_mg": 1224.6
       },
       "at_least": ["calories", "carbs_g", "fat_g", "protein_g", "saturated_fat_g", "sodium_mg"],
       "left_out": [
@@ -4682,10 +6401,10 @@
       "notes": [
         "'Thai bird's eye chilies, smashed': a range; nutrition uses the middle",
         "'oyster or straw mushrooms, torn into bite-size pieces': worked out with the first option, oyster mushrooms",
-        "'palm sugar or light brown sugar': worked out with brown sugar, which the recipe names",
-        "'palm sugar or light brown sugar': worked out with the first option, brown sugar",
+        "'palm sugar or light brown sugar': worked out with the first option, palm sugar",
         "fish sauce: sodium varies by brand; USDA's typical value is used",
         "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used",
+        "palm sugar: one product's label in USDA's branded foods (Dragonfly)",
         "small herbs isn't in USDA data, so every value is at least what's shown"
       ]
     }
@@ -4772,36 +6491,53 @@
       ]
     }
   },
-  "afd7291c0d": { "servings": 6, "plant": { "qualifying_g": 620, "dish_g": 1084, "share": 0.572, "per_serving_g": 103, "plants": 2 } },
-  "aff4e3d914": {
-    "servings": 4,
-    "plant": { "qualifying_g": 30, "dish_g": 1891, "share": 0.016, "per_serving_g": 8, "plants": 1 },
+  "afd7291c0d": {
+    "servings": 6,
+    "plant": { "qualifying_g": 620, "dish_g": 1102, "share": 0.563, "per_serving_g": 103, "plants": 2 },
     "nutrition": {
       "per_serving": {
-        "calories": 385.2,
-        "protein_g": 36.5,
-        "carbs_g": 38.1,
+        "calories": 376.3,
+        "protein_g": 11.3,
+        "carbs_g": 66.3,
+        "fat_g": 7.5,
+        "saturated_fat_g": 1.0,
+        "fiber_g": 8.3,
+        "sugar_g": 13.3,
+        "sodium_mg": 413.2
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "hot sauce: sodium varies by brand; USDA's typical value is used",
+        "mango chutney: one product's label in USDA's branded foods (Napoleon)",
+        "tamarind sauce: one product's label in USDA's branded foods (Eastern Eats)"
+      ]
+    }
+  },
+  "aff4e3d914": {
+    "servings": 4,
+    "plant": { "qualifying_g": 30, "dish_g": 1890, "share": 0.016, "per_serving_g": 8, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 392.3,
+        "protein_g": 36.6,
+        "carbs_g": 38.7,
         "fat_g": 8.6,
         "saturated_fat_g": 2.1,
         "fiber_g": 1.0,
-        "sugar_g": 11.2,
-        "sodium_mg": 913.1
+        "sugar_g": 11.3,
+        "sodium_mg": 1000.6
       },
-      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
-      "left_out": [
-        "Shaoxing wine (no USDA data)",
-        "dark soy sauce (no USDA data)",
-        "Chinese rice vinegar (no USDA data)",
-        "toasted sesame seeds, to serve",
-        "steamed rice, to serve"
-      ],
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": ["toasted sesame seeds, to serve", "steamed rice, to serve"],
       "notes": [
         "'small dried red chilies': a range; nutrition uses the middle",
         "'vegetable or canola oil, for frying': worked out with the first option, vegetable oil",
+        "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
         "hoisin: sodium varies by brand; USDA's typical value is used",
         "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used",
         "oil soaked up in frying isn't counted",
-        "rice vinegar isn't in USDA data, so every value is at least what's shown",
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)",
         "soy sauce: sodium varies by brand; USDA's typical value is used"
       ]
     }
@@ -4848,7 +6584,7 @@
       ]
     }
   },
-  "b0e2adc70e": { "servings": 4, "plant": { "qualifying_g": 782, "dish_g": 1130, "share": 0.692, "per_serving_g": 195, "plants": 4 } },
+  "b0e2adc70e": { "servings": 4, "plant": { "qualifying_g": 782, "dish_g": 1134, "share": 0.689, "per_serving_g": 195, "plants": 4 } },
   "b1981f870b": {
     "servings": 4,
     "plant": { "qualifying_g": 161, "dish_g": 383, "share": 0.42, "per_serving_g": 40, "plants": 2 },
@@ -4864,8 +6600,11 @@
         "sodium_mg": 600.4
       },
       "at_least": [],
-      "left_out": ["rice vinegar (no USDA data)"],
-      "notes": ["soy sauce: sodium varies by brand; USDA's typical value is used"]
+      "left_out": [],
+      "notes": [
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
   "b1f6c77b0c": {
@@ -4891,7 +6630,28 @@
       ]
     }
   },
-  "b2086a350b": { "servings": 6, "plant": { "qualifying_g": 1444, "dish_g": 4569, "share": 0.316, "per_serving_g": 241, "plants": 5 } },
+  "b2086a350b": {
+    "servings": 6,
+    "plant": { "qualifying_g": 1444, "dish_g": 4569, "share": 0.316, "per_serving_g": 241, "plants": 5 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 767.8,
+        "protein_g": 36.8,
+        "carbs_g": 116.4,
+        "fat_g": 16.9,
+        "saturated_fat_g": 3.1,
+        "fiber_g": 9.2,
+        "sugar_g": 10.5,
+        "sodium_mg": 187.5
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["gluten-free bouillon cubes (such as Herb-Ox) (no USDA data)"],
+      "notes": [
+        "'cassava or sweet potato, in chunks': worked out with the first option, cassava",
+        "vegetable stock cubes isn't in USDA data, so every value is at least what's shown"
+      ]
+    }
+  },
   "b30a368e0f": {
     "servings": 6,
     "plant": { "qualifying_g": 55, "dish_g": 2850, "share": 0.019, "per_serving_g": 9, "plants": 1 },
@@ -4911,7 +6671,30 @@
       "notes": ["'skinless cod or haddock fillet': worked out with the first option, cod"]
     }
   },
-  "b349313212": { "servings": 8, "plant": { "qualifying_g": 2574, "dish_g": 2761, "share": 0.932, "per_serving_g": 322, "plants": 7 } },
+  "b349313212": {
+    "servings": 8,
+    "plant": { "qualifying_g": 2574, "dish_g": 2761, "share": 0.932, "per_serving_g": 322, "plants": 7 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 436.3,
+        "protein_g": 18.3,
+        "carbs_g": 27.8,
+        "fat_g": 27.1,
+        "saturated_fat_g": 4.0,
+        "fiber_g": 8.9,
+        "sugar_g": 11.1,
+        "sodium_mg": 1159.2
+      },
+      "at_least": [],
+      "left_out": ["juniper berries, lightly crushed (no USDA data)", "rye bread or boiled potatoes, to serve"],
+      "notes": [
+        "'rye bread or boiled potatoes, to serve': worked out with the first option, rye bread",
+        "dried porcini: one product's label in USDA's branded foods (Melissa's)",
+        "smoked tofu: one product's label in USDA's branded foods (Tofu Yu)",
+        "sugar: USDA has no value for allspice, bay leaf (a few grams), so it isn't counted"
+      ]
+    }
+  },
   "b3915ed90a": {
     "servings": 4,
     "plant": { "qualifying_g": 110, "dish_g": 949, "share": 0.116, "per_serving_g": 28, "plants": 1 },
@@ -4931,8 +6714,75 @@
       "notes": []
     }
   },
-  "b42753610d": { "servings": 4, "plant": { "qualifying_g": 680, "dish_g": 1348, "share": 0.505, "per_serving_g": 170, "plants": 1 } },
-  "b54141f10c": { "servings": 4, "plant": { "qualifying_g": 484, "dish_g": 687, "share": 0.704, "per_serving_g": 121, "plants": 2 } },
+  "b42753610d": {
+    "servings": 4,
+    "plant": { "qualifying_g": 680, "dish_g": 1348, "share": 0.505, "per_serving_g": 170, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 490.4,
+        "protein_g": 13.6,
+        "carbs_g": 55.3,
+        "fat_g": 25.0,
+        "saturated_fat_g": null,
+        "fiber_g": 6.7,
+        "sugar_g": null,
+        "sodium_mg": 884.6
+      },
+      "at_least": ["calories", "fat_g"],
+      "left_out": ["limes, juiced, plus wedges to serve", "French fries, coleslaw or peas and rice, to serve"],
+      "notes": [
+        "'French fries, coleslaw or peas and rice, to serve': worked out with the first option, french fries",
+        "ketchup: sodium varies by brand; USDA's typical value is used",
+        "mayonnaise: sodium varies by brand; USDA's typical value is used",
+        "oil soaked up in frying isn't counted"
+      ]
+    }
+  },
+  "b511fee80c": {
+    "servings": 6,
+    "plant": { "qualifying_g": 1147, "dish_g": 2575, "share": 0.445, "per_serving_g": 191, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 513.2,
+        "protein_g": 22.3,
+        "carbs_g": 75.2,
+        "fat_g": 14.4,
+        "saturated_fat_g": 6.8,
+        "fiber_g": 11.2,
+        "sugar_g": 11.7,
+        "sodium_mg": 786.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "cheddar: sodium varies by brand; USDA's typical value is used",
+        "lentils (canned): drained, counted per gram with USDA's canned (solids and liquid) values"
+      ]
+    }
+  },
+  "b54141f10c": {
+    "servings": 4,
+    "plant": { "qualifying_g": 484, "dish_g": 691, "share": 0.7, "per_serving_g": 121, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 234.7,
+        "protein_g": 14.7,
+        "carbs_g": 6.2,
+        "fat_g": 17.5,
+        "saturated_fat_g": 3.9,
+        "fiber_g": 0.8,
+        "sugar_g": null,
+        "sodium_mg": 416.7
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": ["fermented black beans, chopped (no USDA data)", "ground Sichuan peppercorns (no USDA data)"],
+      "notes": [
+        "chicken broth: sodium varies by brand; USDA's typical value is used",
+        "doubanjiang: one product's label in USDA's branded foods (Master)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "b64926a10b": { "servings": 4, "plant": { "qualifying_g": 308, "dish_g": 1669, "share": 0.185, "per_serving_g": 77, "plants": 2 } },
   "b770d26013": {
     "servings": 4,
@@ -5020,6 +6870,7 @@
       "at_least": ["sodium_mg"],
       "left_out": [],
       "notes": [
+        "'shredded mozzarella or quesillo': worked out with the first option, mozzarella",
         "mozzarella: sodium varies by brand; USDA's typical value is used",
         "refried beans: sodium varies by brand; USDA's typical value is used"
       ]
@@ -5040,8 +6891,11 @@
         "sodium_mg": 447.8
       },
       "at_least": [],
-      "left_out": ["rice vinegar (no USDA data)"],
-      "notes": ["soy sauce: sodium varies by brand; USDA's typical value is used"]
+      "left_out": [],
+      "notes": [
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
   "bcf389600c": {
@@ -5080,6 +6934,29 @@
       "at_least": ["sodium_mg"],
       "left_out": ["Dijon mustard (no USDA data)"],
       "notes": []
+    }
+  },
+  "bf433c1d0c": {
+    "servings": 6,
+    "plant": { "qualifying_g": 746, "dish_g": 2511, "share": 0.297, "per_serving_g": 124, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 567.1,
+        "protein_g": 36.4,
+        "carbs_g": 80.7,
+        "fat_g": 10.7,
+        "saturated_fat_g": 2.2,
+        "fiber_g": 2.2,
+        "sugar_g": null,
+        "sodium_mg": 1311.2
+      },
+      "at_least": [],
+      "left_out": ["star anise (no USDA data)"],
+      "notes": [
+        "doubanjiang: one product's label in USDA's branded foods (Master)",
+        "fresh wheat noodles: one product's label in USDA's branded foods (Hanasia)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
   "c17bb10a0a": { "servings": 4, "plant": { "qualifying_g": 671, "dish_g": 2062, "share": 0.325, "per_serving_g": 168, "plants": 2 } },
@@ -5312,8 +7189,30 @@
       "notes": []
     }
   },
-  "c96d7aa30a": { "servings": 4, "plant": { "qualifying_g": 1233, "dish_g": 2406, "share": 0.512, "per_serving_g": 308, "plants": 2 } },
-  "c9c4045c0b": { "servings": 2, "plant": { "qualifying_g": 325, "dish_g": 740, "share": 0.439, "per_serving_g": 162, "plants": 2 } },
+  "c96d7aa30a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 1233, "dish_g": 2406, "share": 0.512, "per_serving_g": 308, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 503.2,
+        "protein_g": 26.4,
+        "carbs_g": 46.3,
+        "fat_g": 25.3,
+        "saturated_fat_g": 11.7,
+        "fiber_g": 15.9,
+        "sugar_g": 10.8,
+        "sodium_mg": 1282.8
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": ["lemon wedges, to serve"],
+      "notes": [
+        "'green or brown lentils (15 oz each), drained and rinsed': worked out with the first option, lentils (canned)",
+        "halloumi: one product's label in USDA's branded foods (Golden Star)",
+        "lentils (canned): drained, counted per gram with USDA's canned (solids and liquid) values"
+      ]
+    }
+  },
+  "c9c4045c0b": { "servings": 2, "plant": { "qualifying_g": 325, "dish_g": 742, "share": 0.438, "per_serving_g": 162, "plants": 2 } },
   "ca6021500b": {
     "servings": 4,
     "plant": { "qualifying_g": 313, "dish_g": 1028, "share": 0.305, "per_serving_g": 78, "plants": 3 },
@@ -5356,7 +7255,29 @@
       ]
     }
   },
-  "cb382a7f0b": { "servings": 2, "plant": { "qualifying_g": 554, "dish_g": 689, "share": 0.804, "per_serving_g": 277, "plants": 3 } },
+  "cb382a7f0b": {
+    "servings": 2,
+    "plant": { "qualifying_g": 554, "dish_g": 689, "share": 0.804, "per_serving_g": 277, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 234.0,
+        "protein_g": 6.2,
+        "carbs_g": 40.4,
+        "fat_g": 7.5,
+        "saturated_fat_g": 1.3,
+        "fiber_g": 5.8,
+        "sugar_g": 28.6,
+        "sodium_mg": 1456.1
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": ["small dried shrimp (no USDA data)", "tamarind paste (optional)"],
+      "notes": [
+        "'Thai bird's eye chilies, to taste': a range; nutrition uses the middle",
+        "fish sauce: sodium varies by brand; USDA's typical value is used",
+        "palm sugar: one product's label in USDA's branded foods (Dragonfly)"
+      ]
+    }
+  },
   "cbac28730d": {
     "servings": 4,
     "plant": { "qualifying_g": 762, "dish_g": 1251, "share": 0.609, "per_serving_g": 191, "plants": 3 },
@@ -5414,20 +7335,42 @@
       "notes": ["pecorino: sodium varies by brand; USDA's typical value is used", "salt in cooking water that's drained isn't counted"]
     }
   },
-  "cce3262209": { "servings": 4, "plant": { "qualifying_g": 145, "dish_g": 828, "share": 0.175, "per_serving_g": 36, "plants": 2 } },
-  "cd126a0d12": {
+  "cce3262209": {
     "servings": 4,
-    "plant": { "qualifying_g": 484, "dish_g": 1969, "share": 0.246, "per_serving_g": 121, "plants": 3 },
+    "plant": { "qualifying_g": 145, "dish_g": 828, "share": 0.175, "per_serving_g": 36, "plants": 2 },
     "nutrition": {
       "per_serving": {
-        "calories": 713.4,
-        "protein_g": 40.8,
-        "carbs_g": 70.5,
-        "fat_g": 30.0,
-        "saturated_fat_g": 6.8,
+        "calories": 431.9,
+        "protein_g": 9.4,
+        "carbs_g": 47.4,
+        "fat_g": 24.1,
+        "saturated_fat_g": 12.0,
+        "fiber_g": 2.9,
+        "sugar_g": null,
+        "sodium_mg": 601.4
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": [],
+      "notes": [
+        "gnocchi: one product's label in USDA's branded foods (Garofalo)",
+        "parmesan: sodium varies by brand; USDA's typical value is used",
+        "vegetable broth: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "cd126a0d12": {
+    "servings": 4,
+    "plant": { "qualifying_g": 484, "dish_g": 1966, "share": 0.246, "per_serving_g": 121, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 716.4,
+        "protein_g": 41.1,
+        "carbs_g": 71.1,
+        "fat_g": 29.4,
+        "saturated_fat_g": 7.4,
         "fiber_g": 7.9,
         "sugar_g": 5.6,
-        "sodium_mg": 1316.1
+        "sodium_mg": 1417.2
       },
       "at_least": ["calories", "fat_g", "saturated_fat_g"],
       "left_out": [
@@ -5436,18 +7379,66 @@
         "chopped cilantro, plus leaves to serve"
       ],
       "notes": [
-        "'Mexican crema or sour cream': worked out with sour cream, which the recipe names",
-        "'Mexican crema or sour cream': worked out with the first option, sour cream",
-        "'firm white fish (cod, halibut or mahi-mahi), cut into 4 x 1 inch strips': worked out with cod, which the recipe names",
+        "'Mexican crema or sour cream': worked out with the first option, crema",
         "'firm white fish (cod, halibut or mahi-mahi), cut into 4 x 1 inch strips': worked out with the first option, cod",
         "corn tortillas: sodium varies by brand; USDA's typical value is used",
+        "crema: one product's label in USDA's branded foods (Lakeview Farms)",
         "mayonnaise: sodium varies by brand; USDA's typical value is used",
         "oil soaked up in frying isn't counted"
       ]
     }
   },
-  "cec8cbc70c": { "servings": 2, "plant": { "qualifying_g": 104, "dish_g": 1263, "share": 0.082, "per_serving_g": 52, "plants": 1 } },
-  "cee0107909": { "servings": 6, "plant": { "qualifying_g": 604, "dish_g": 1813, "share": 0.333, "per_serving_g": 101, "plants": 2 } },
+  "cec8cbc70c": {
+    "servings": 2,
+    "plant": { "qualifying_g": 104, "dish_g": 1121, "share": 0.093, "per_serving_g": 52, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 972.3,
+        "protein_g": 47.5,
+        "carbs_g": 124.0,
+        "fat_g": 31.8,
+        "saturated_fat_g": 11.6,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 2973.3
+      },
+      "at_least": [],
+      "left_out": ["chili paste (no USDA data)"],
+      "notes": [
+        "'lard or oil': worked out with the first option, lard",
+        "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
+        "fresh rice noodles: one product's label in USDA's branded foods (Trader Joe's)",
+        "oyster sauce: sodium varies by brand; USDA's typical value is used",
+        "sausage: sodium varies by brand; USDA's typical value is used",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "cee0107909": {
+    "servings": 6,
+    "plant": { "qualifying_g": 604, "dish_g": 1813, "share": 0.333, "per_serving_g": 101, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 320.1,
+        "protein_g": 11.8,
+        "carbs_g": 34.0,
+        "fat_g": 16.4,
+        "saturated_fat_g": 3.7,
+        "fiber_g": 7.0,
+        "sugar_g": 2.7,
+        "sodium_mg": 1162.9
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": ["black pepper and crusty cornbread (broa), to serve"],
+      "notes": [
+        "'Portuguese chouriço or linguiça, thinly sliced': worked out with linguica, which the recipe names",
+        "'Portuguese chouriço or linguiça, thinly sliced': worked out with the first option, linguica",
+        "'collard greens or lacinato kale, stems removed': worked out with the first option, collards",
+        "'floury potatoes (Yukon Gold or russet), peeled and cut in chunks': worked out with the first option, potatoes",
+        "linguica: one product's label in USDA's branded foods (Silva)"
+      ]
+    }
+  },
   "cf15f0aa06": {
     "servings": 6,
     "plant": { "qualifying_g": 0, "dish_g": 942, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -5594,7 +7585,28 @@
       ]
     }
   },
-  "d76040850d": { "servings": 8, "plant": { "qualifying_g": 457, "dish_g": 3105, "share": 0.147, "per_serving_g": 57, "plants": 3 } },
+  "d76040850d": {
+    "servings": 8,
+    "plant": { "qualifying_g": 457, "dish_g": 3129, "share": 0.146, "per_serving_g": 57, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 601.5,
+        "protein_g": 33.4,
+        "carbs_g": 37.5,
+        "fat_g": 35.1,
+        "saturated_fat_g": 12.1,
+        "fiber_g": 6.8,
+        "sugar_g": null,
+        "sodium_mg": 623.0
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": [],
+      "notes": [
+        "hominy: drained, counted per gram with USDA's canned (solids and liquid) values",
+        "tostadas: one product's label in USDA's branded foods (Mission)"
+      ]
+    }
+  },
   "d788bbed07": {
     "servings": 2,
     "plant": { "qualifying_g": 147, "dish_g": 664, "share": 0.221, "per_serving_g": 74, "plants": 2 },
@@ -5682,7 +7694,6 @@
         "steamed jasmine rice, to serve"
       ],
       "notes": [
-        "'firm white fish (catfish, tilapia or cod), cut into bite-size pieces': worked out with catfish, which the recipe names",
         "'firm white fish (catfish, tilapia or cod), cut into bite-size pieces': worked out with the first option, catfish",
         "'galangal or ginger, peeled and sliced': worked out with the first option, small herbs",
         "'palm or brown sugar': worked out with the first option, brown sugar",
@@ -5690,23 +7701,23 @@
       ]
     }
   },
-  "d98468480e": { "servings": 2, "plant": { "qualifying_g": 70, "dish_g": 1172, "share": 0.06, "per_serving_g": 35, "plants": 2 } },
+  "d98468480e": { "servings": 2, "plant": { "qualifying_g": 70, "dish_g": 1166, "share": 0.06, "per_serving_g": 35, "plants": 2 } },
   "d9e2894f10": {
     "servings": 4,
     "plant": { "qualifying_g": 30, "dish_g": 612, "share": 0.049, "per_serving_g": 8, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 410.9,
+        "calories": 415.9,
         "protein_g": 18.9,
-        "carbs_g": 50.6,
+        "carbs_g": 50.8,
         "fat_g": 14.2,
         "saturated_fat_g": 4.8,
         "fiber_g": 2.0,
         "sugar_g": null,
-        "sodium_mg": 565.4
+        "sodium_mg": 565.5
       },
       "at_least": [],
-      "left_out": ["Shaoxing wine (no USDA data)", "Chinese black vinegar, to serve", "fresh ginger cut into fine matchsticks, to serve"],
+      "left_out": ["Chinese black vinegar, to serve", "fresh ginger cut into fine matchsticks, to serve"],
       "notes": [
         "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used",
         "soy sauce: sodium varies by brand; USDA's typical value is used"
@@ -5752,8 +7763,47 @@
       "notes": []
     }
   },
-  "dbbaad1b0c": { "servings": 4, "plant": { "qualifying_g": 463, "dish_g": 1595, "share": 0.29, "per_serving_g": 116, "plants": 3 } },
-  "dcd8149709": { "servings": 6, "plant": { "qualifying_g": 730, "dish_g": 2351, "share": 0.311, "per_serving_g": 122, "plants": 2 } },
+  "dbbaad1b0c": {
+    "servings": 4,
+    "plant": { "qualifying_g": 463, "dish_g": 1600, "share": 0.289, "per_serving_g": 116, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 534.3,
+        "protein_g": 28.0,
+        "carbs_g": 60.4,
+        "fat_g": 19.1,
+        "saturated_fat_g": 4.1,
+        "fiber_g": 3.2,
+        "sugar_g": 9.5,
+        "sodium_mg": 676.2
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "soy sauce: sodium varies by brand; USDA's typical value is used",
+        "sweet chili sauce: one product's label in USDA's branded foods (Sun Luck)"
+      ]
+    }
+  },
+  "dcd8149709": {
+    "servings": 6,
+    "plant": { "qualifying_g": 730, "dish_g": 2312, "share": 0.316, "per_serving_g": 122, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 830.9,
+        "protein_g": 48.1,
+        "carbs_g": 23.6,
+        "fat_g": 60.3,
+        "saturated_fat_g": 23.5,
+        "fiber_g": 2.0,
+        "sugar_g": 3.2,
+        "sodium_mg": 575.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["Dijon mustard (no USDA data)"],
+      "notes": ["other mustards isn't in USDA data, so every value is at least what's shown"]
+    }
+  },
   "dd73050d08": {
     "servings": 4,
     "plant": { "qualifying_g": 0, "dish_g": 1335, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -5830,7 +7880,28 @@
       "notes": []
     }
   },
-  "e1df7ebb0c": { "servings": 4, "plant": { "qualifying_g": 547, "dish_g": 1135, "share": 0.482, "per_serving_g": 137, "plants": 4 } },
+  "e19dcfa50a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 361, "dish_g": 974, "share": 0.37, "per_serving_g": 90, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 331.1,
+        "protein_g": 9.4,
+        "carbs_g": 50.4,
+        "fat_g": 10.1,
+        "saturated_fat_g": 4.3,
+        "fiber_g": 3.8,
+        "sugar_g": null,
+        "sodium_mg": 957.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "cheddar: sodium varies by brand; USDA's typical value is used",
+        "vegetable broth: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "e22addbe0b": {
     "servings": 4,
     "plant": { "qualifying_g": 70, "dish_g": 1020, "share": 0.069, "per_serving_g": 18, "plants": 1 },
@@ -5897,8 +7968,28 @@
       ]
     }
   },
-  "e31d880709": { "servings": 4, "plant": { "qualifying_g": 319, "dish_g": 1445, "share": 0.221, "per_serving_g": 80, "plants": 2 } },
-  "e32174f90b": { "servings": 4, "plant": { "qualifying_g": 231, "dish_g": 867, "share": 0.266, "per_serving_g": 58, "plants": 2 } },
+  "e31d880709": {
+    "servings": 4,
+    "plant": { "qualifying_g": 319, "dish_g": 1442, "share": 0.221, "per_serving_g": 80, "plants": 2 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 523.9,
+        "protein_g": 36.9,
+        "carbs_g": 43.9,
+        "fat_g": 21.2,
+        "saturated_fat_g": null,
+        "fiber_g": null,
+        "sugar_g": 6.3,
+        "sodium_mg": 772.9
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "mirin: one product's label in USDA's branded foods (Mizkan)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "e344981708": {
     "servings": 6,
     "plant": { "qualifying_g": 0, "dish_g": 1668, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -5922,7 +8013,6 @@
       ]
     }
   },
-  "e3b83d6411": { "servings": 4, "plant": { "qualifying_g": 815, "dish_g": 1372, "share": 0.594, "per_serving_g": 204, "plants": 3 } },
   "e3d8dd130a": { "servings": 4, "plant": { "qualifying_g": 291, "dish_g": 2480, "share": 0.117, "per_serving_g": 73, "plants": 2 } },
   "e3eba5fe09": {
     "servings": 4,
@@ -5943,7 +8033,6 @@
       "notes": ["chicken broth: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "e3fa648a0c": { "servings": 6, "plant": { "qualifying_g": 1147, "dish_g": 2574, "share": 0.446, "per_serving_g": 191, "plants": 3 } },
   "e4294d6708": {
     "servings": 8,
     "plant": { "qualifying_g": 0, "dish_g": 3207, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -5969,7 +8058,6 @@
       ]
     }
   },
-  "e44ce42711": { "servings": 4, "plant": { "qualifying_g": 780, "dish_g": 1665, "share": 0.468, "per_serving_g": 195, "plants": 2 } },
   "e4b12a0a0b": {
     "servings": 4,
     "plant": { "qualifying_g": 632, "dish_g": 1316, "share": 0.48, "per_serving_g": 158, "plants": 3 },
@@ -5991,25 +8079,25 @@
   },
   "e54b90fc08": {
     "servings": 4,
-    "plant": { "qualifying_g": 408, "dish_g": 679, "share": 0.601, "per_serving_g": 102, "plants": 1 },
+    "plant": { "qualifying_g": 408, "dish_g": 678, "share": 0.602, "per_serving_g": 102, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 306.4,
-        "protein_g": 7.5,
-        "carbs_g": 22.4,
-        "fat_g": 22.8,
-        "saturated_fat_g": 7.1,
+        "calories": 307.9,
+        "protein_g": 7.6,
+        "carbs_g": 22.7,
+        "fat_g": 22.6,
+        "saturated_fat_g": 7.4,
         "fiber_g": 2.5,
         "sugar_g": 8.0,
-        "sodium_mg": 294.2
+        "sodium_mg": 344.8
       },
       "at_least": ["calories", "carbs_g", "fiber_g"],
       "left_out": [],
       "notes": [
-        "'Mexican crema or sour cream': worked out with sour cream, which the recipe names",
-        "'Mexican crema or sour cream': worked out with the first option, sour cream",
+        "'Mexican crema or sour cream': worked out with the first option, crema",
         "'ancho or guajillo chile powder, plus more to serve': worked out with the first option, ancho chiles",
         "cotija: sodium varies by brand; USDA's typical value is used",
+        "crema: one product's label in USDA's branded foods (Lakeview Farms)",
         "mayonnaise: sodium varies by brand; USDA's typical value is used"
       ]
     }
@@ -6035,7 +8123,31 @@
       ]
     }
   },
-  "e5b423590a": { "servings": 4, "plant": { "qualifying_g": 0, "dish_g": 3184, "share": 0.0, "per_serving_g": 0, "plants": 0 } },
+  "e5b423590a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 0, "dish_g": 3204, "share": 0.0, "per_serving_g": 0, "plants": 0 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 575.6,
+        "protein_g": 23.4,
+        "carbs_g": 59.8,
+        "fat_g": 26.4,
+        "saturated_fat_g": 16.3,
+        "fiber_g": 4.0,
+        "sugar_g": 2.1,
+        "sodium_mg": 945.6
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g", "sodium_mg"],
+      "left_out": [],
+      "notes": [
+        "'vegetable or canola oil, for frying': worked out with the first option, vegetable oil",
+        "beef broth: sodium varies by brand; USDA's typical value is used",
+        "cheese curds: one product's label in USDA's branded foods (Holiday)",
+        "chicken broth: sodium varies by brand; USDA's typical value is used",
+        "oil soaked up in frying isn't counted"
+      ]
+    }
+  },
   "e5d019770a": { "servings": 6, "plant": { "qualifying_g": 1260, "dish_g": 2178, "share": 0.578, "per_serving_g": 210, "plants": 4 } },
   "e66683b609": {
     "servings": 4,
@@ -6376,8 +8488,51 @@
       ]
     }
   },
-  "f22329ba09": { "servings": 4, "plant": { "qualifying_g": 210, "dish_g": 2108, "share": 0.1, "per_serving_g": 52, "plants": 1 } },
-  "f2468fec0b": { "servings": 4, "plant": { "qualifying_g": 345, "dish_g": 873, "share": 0.395, "per_serving_g": 86, "plants": 4 } },
+  "f22329ba09": {
+    "servings": 4,
+    "plant": { "qualifying_g": 210, "dish_g": 2100, "share": 0.1, "per_serving_g": 52, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 896.2,
+        "protein_g": 47.2,
+        "carbs_g": 120.3,
+        "fat_g": 24.0,
+        "saturated_fat_g": 7.8,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 915.6
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": [],
+      "notes": [
+        "breadcrumbs: sodium varies by brand; USDA's typical value is used",
+        "oil soaked up in frying isn't counted",
+        "tonkatsu sauce: one product's label in USDA's branded foods (Bull-Dog)"
+      ]
+    }
+  },
+  "f2468fec0b": {
+    "servings": 4,
+    "plant": { "qualifying_g": 345, "dish_g": 1326, "share": 0.26, "per_serving_g": 86, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 427.9,
+        "protein_g": 11.9,
+        "carbs_g": 64.5,
+        "fat_g": 13.7,
+        "saturated_fat_g": null,
+        "fiber_g": 4.6,
+        "sugar_g": 9.0,
+        "sodium_mg": 924.2
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "soy sauce: sodium varies by brand; USDA's typical value is used",
+        "sweet potato noodles: one product's label in USDA's branded foods (Chung Jung One)"
+      ]
+    }
+  },
   "f2ffc00e0c": {
     "servings": 6,
     "plant": { "qualifying_g": 834, "dish_g": 2434, "share": 0.343, "per_serving_g": 139, "plants": 4 },
@@ -6440,7 +8595,28 @@
       "notes": ["vegetable broth: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "f4c9791708": { "servings": 4, "plant": { "qualifying_g": 794, "dish_g": 1503, "share": 0.528, "per_serving_g": 198, "plants": 1 } },
+  "f4c9791708": {
+    "servings": 4,
+    "plant": { "qualifying_g": 794, "dish_g": 1503, "share": 0.528, "per_serving_g": 198, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 452.3,
+        "protein_g": 20.8,
+        "carbs_g": 56.8,
+        "fat_g": 17.4,
+        "saturated_fat_g": 8.0,
+        "fiber_g": 5.4,
+        "sugar_g": 9.3,
+        "sodium_mg": 1355.9
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "gnocchi: one product's label in USDA's branded foods (Garofalo)",
+        "mozzarella: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "f4d9051c0d": { "servings": 4, "plant": { "qualifying_g": 0, "dish_g": 1348, "share": 0.0, "per_serving_g": 0, "plants": 0 } },
   "f502096809": {
     "servings": 6,
@@ -6523,14 +8699,13 @@
       "at_least": [],
       "left_out": ["malagueta or other small hot chile, minced (optional)", "steamed rice, to serve"],
       "notes": [
-        "'firm white fish fillets (such as cod, halibut or snapper), cut into 2-inch pieces': worked out with cod, which the recipe names",
         "'firm white fish fillets (such as cod, halibut or snapper), cut into 2-inch pieces': worked out with the first option, cod"
       ]
     }
   },
   "f5ff45660f": {
     "servings": 6,
-    "plant": { "qualifying_g": 621, "dish_g": 2754, "share": 0.226, "per_serving_g": 104, "plants": 3 },
+    "plant": { "qualifying_g": 621, "dish_g": 2744, "share": 0.226, "per_serving_g": 104, "plants": 3 },
     "nutrition": {
       "per_serving": {
         "calories": 303.6,
@@ -6550,8 +8725,7 @@
         "ripe avocados, sliced, to serve"
       ],
       "notes": [
-        "'Mexican crema or heavy cream, to serve': worked out with heavy cream, which the recipe names",
-        "'Mexican crema or heavy cream, to serve': worked out with the first option, heavy cream",
+        "'Mexican crema or heavy cream, to serve': worked out with the first option, crema",
         "'white beans or hearts of palm, drained': worked out with the first option, white beans",
         "vegetable broth: sodium varies by brand; USDA's typical value is used",
         "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
@@ -6582,7 +8756,29 @@
       ]
     }
   },
-  "f6cbef1f0e": { "servings": 8, "plant": { "qualifying_g": 409, "dish_g": 2591, "share": 0.158, "per_serving_g": 51, "plants": 4 } },
+  "f6cbef1f0e": {
+    "servings": 8,
+    "plant": { "qualifying_g": 409, "dish_g": 2591, "share": 0.158, "per_serving_g": 51, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 551.5,
+        "protein_g": 35.6,
+        "carbs_g": 33.7,
+        "fat_g": 29.9,
+        "saturated_fat_g": 7.2,
+        "fiber_g": 1.8,
+        "sugar_g": 2.9,
+        "sodium_mg": 1450.1
+      },
+      "at_least": [],
+      "left_out": ["Cajun seasoning (no USDA data)", "filé powder (optional)"],
+      "notes": [
+        "andouille: one product's label in USDA's branded foods (Aidells)",
+        "chicken broth: sodium varies by brand; USDA's typical value is used",
+        "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
+      ]
+    }
+  },
   "f6d0166a08": {
     "servings": 4,
     "plant": { "qualifying_g": 0, "dish_g": 637, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -6602,7 +8798,28 @@
       "notes": []
     }
   },
-  "f727b0f908": { "servings": 4, "plant": { "qualifying_g": 794, "dish_g": 1503, "share": 0.528, "per_serving_g": 198, "plants": 1 } },
+  "f727b0f908": {
+    "servings": 4,
+    "plant": { "qualifying_g": 794, "dish_g": 1503, "share": 0.528, "per_serving_g": 198, "plants": 1 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 444.4,
+        "protein_g": 8.3,
+        "carbs_g": 67.7,
+        "fat_g": 16.9,
+        "saturated_fat_g": 7.6,
+        "fiber_g": 7.5,
+        "sugar_g": 8.8,
+        "sodium_mg": 1567.4
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "gnocchi: one product's label in USDA's branded foods (Garofalo)",
+        "vegan cheese: one product's label in USDA's branded foods (Follow Your Heart)"
+      ]
+    }
+  },
   "f7f49fbd0e": {
     "servings": 6,
     "plant": { "qualifying_g": 2366, "dish_g": 2796, "share": 0.846, "per_serving_g": 394, "plants": 3 },
@@ -6629,6 +8846,29 @@
         "green olives: sodium varies by brand; USDA's typical value is used",
         "other mustards isn't in USDA data, so every value is at least what's shown",
         "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
+      ]
+    }
+  },
+  "f8d2263d0a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 973, "dish_g": 1782, "share": 0.546, "per_serving_g": 243, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 461.9,
+        "protein_g": 34.5,
+        "carbs_g": 24.5,
+        "fat_g": 25.9,
+        "saturated_fat_g": null,
+        "fiber_g": null,
+        "sugar_g": 11.5,
+        "sodium_mg": 1349.7
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "mirin: one product's label in USDA's branded foods (Mizkan)",
+        "shirataki: one product's label in USDA's branded foods (Skinny)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
       ]
     }
   },
@@ -6696,7 +8936,28 @@
       ]
     }
   },
-  "f9afbaf20a": { "servings": 4, "plant": { "qualifying_g": 0, "dish_g": 1274, "share": 0.0, "per_serving_g": 0, "plants": 0 } },
+  "f9afbaf20a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 0, "dish_g": 1273, "share": 0.0, "per_serving_g": 0, "plants": 0 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 614.1,
+        "protein_g": 43.6,
+        "carbs_g": 15.5,
+        "fat_g": 44.3,
+        "saturated_fat_g": 23.3,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 722.7
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "red curry paste: one product's label in USDA's branded foods (Thai Kitchen)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "fa48714e09": {
     "servings": 4,
     "plant": { "qualifying_g": 0, "dish_g": 1568, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -6763,6 +9024,25 @@
       "notes": ["vegetable broth: sodium varies by brand; USDA's typical value is used"]
     }
   },
+  "fafa26f310": {
+    "servings": 6,
+    "plant": { "qualifying_g": 1702, "dish_g": 2624, "share": 0.649, "per_serving_g": 284, "plants": 4 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 309.9,
+        "protein_g": 7.4,
+        "carbs_g": 60.5,
+        "fat_g": 6.1,
+        "saturated_fat_g": 1.0,
+        "fiber_g": 7.7,
+        "sugar_g": null,
+        "sodium_mg": 1162.6
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": ["limes, juiced, plus wedges to serve", "plantain chips (chifles), popcorn and hot sauce, to serve"],
+      "notes": ["hearts of palm: drained, counted per gram with USDA's canned (solids and liquid) values"]
+    }
+  },
   "fb51031207": {
     "servings": 4,
     "plant": { "qualifying_g": 0, "dish_g": 1697, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -6785,7 +9065,30 @@
       ]
     }
   },
-  "fb6b50490c": { "servings": 4, "plant": { "qualifying_g": 261, "dish_g": 1623, "share": 0.161, "per_serving_g": 65, "plants": 3 } },
+  "fb6b50490c": {
+    "servings": 4,
+    "plant": { "qualifying_g": 261, "dish_g": 1620, "share": 0.161, "per_serving_g": 65, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 573.8,
+        "protein_g": 39.8,
+        "carbs_g": 69.1,
+        "fat_g": 14.9,
+        "saturated_fat_g": 2.9,
+        "fiber_g": 4.6,
+        "sugar_g": 5.2,
+        "sodium_mg": 1133.0
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'lo mein or egg noodles': worked out with the first option, egg noodles",
+        "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
+        "oyster sauce: sodium varies by brand; USDA's typical value is used",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "fb78713d07": {
     "servings": 4,
     "plant": { "qualifying_g": 530, "dish_g": 1108, "share": 0.478, "per_serving_g": 132, "plants": 2 },
@@ -6805,7 +9108,6 @@
       "notes": ["vegetable broth: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "fb9d21220c": { "servings": 4, "plant": { "qualifying_g": 421, "dish_g": 1796, "share": 0.234, "per_serving_g": 105, "plants": 4 } },
   "fd09bc8c0e": {
     "servings": 8,
     "plant": { "qualifying_g": 1011, "dish_g": 1295, "share": 0.78, "per_serving_g": 126, "plants": 5 },
@@ -6824,7 +9126,7 @@
       "left_out": ["white wine vinegar, plus more to taste (no USDA data)", "hot peppers, to serve"],
       "notes": [
         "'sunflower or olive oil': worked out with the first option, olive oil",
-        "rice vinegar isn't in USDA data, so every value is at least what's shown",
+        "other vinegars isn't in USDA data, so every value is at least what's shown",
         "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted",
         "vegetable broth: sodium varies by brand; USDA's typical value is used"
       ]
@@ -6867,11 +9169,11 @@
         "sugar_g": 20.7,
         "sodium_mg": 841.3
       },
-      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
-      "left_out": ["rice vinegar (no USDA data)"],
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": [],
       "notes": [
         "oil soaked up in frying isn't counted",
-        "rice vinegar isn't in USDA data, so every value is at least what's shown",
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)",
         "soy sauce: sodium varies by brand; USDA's typical value is used",
         "sugar: USDA has no value for orange zest (a few grams), so it isn't counted"
       ]

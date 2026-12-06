@@ -8,6 +8,19 @@ another.
 - **Source:** USDA Agricultural Research Service, *SR Legacy* (the final Standard Reference release, April 2018,
   now part of FoodData Central), ASCII files `sr28asc.zip` from https://fdc.nal.usda.gov/download-datasets/.
   Public domain (CC0).
+- **More foods:** for foods SR Legacy doesn't have, FoodData Central's *Foundation Foods* (October 2026) and *FNDDS
+  2021-2023* (survey foods, October 2024), copied by FDC ID into `data/nutrition/fdc-foods.json` (farro, Oaxaca cheese,
+  king oyster mushrooms, poblanos, injera, vegan mayonnaise, soy yogurt, fried tofu, Shaoxing (rice) wine, guacamole,
+  pico de gallo, prosciutto, smoked fish, mashed potatoes). FNDDS also has USDA's own "not further specified" foods,
+  used only when the recipe itself doesn't name a kind: cheese, fish, mushrooms, berries and mixed salad greens.
+- **Branded foods:** for store-bought foods that only exist as products (mirin, gochujang, curry pastes, fresh udon,
+  ramen and rice noodles, mascarpone, cheese curds, vegan cheese, smoked tofu, andouille, linguiça, pizza dough, chili
+  oil, tonkatsu and okonomiyaki sauce, dark soy and sweet soy sauce, palm sugar, jaggery, piloncillo, gnocchi,
+  dried porcini, tostadas, dumpling wrappers, crema, halloumi, pancetta, guanciale, rice vinegar and others), one product from FoodData Central's *Branded Foods*:
+  among the labels named exactly for that food, the one closest to the middle on calories, protein, carbohydrate, fat
+  and sodium, with a complete label where one was available. Its brand is named in the recipe's notes. A liquid sold by
+  volume has values per 100 ml, and 1 ml is counted as 1 g. A nutrient a label leaves out stays unknown, except where
+  it must be zero (no saturated fat without fat; no fiber or sugar without carbohydrate).
 - **Pinned:** `scripts/usda_subset.py path/to/sr28asc.zip` copies only the foods Relish uses into
   `data/nutrition/sr28-subset.json` (nutrients per 100 g and USDA's household weights), with the archive's
   SHA-256 (`8308fd1d…ee70a`). The build reads only this file. Nothing is downloaded during the build, and
@@ -56,8 +69,8 @@ Plant-packed label) worked out for other ingredients. Changing the recipe source
 | "A or B" | The first option, noted |
 | A main ingredient with no amount, or wording with no mapping | **No nutrition** for that recipe |
 | A nutrient USDA doesn't report for a main ingredient | That value shows **Not known**, never 0 |
-| A food SR Legacy doesn't list (farro, mirin, paneer…) | **No stand-in.** Up to about a tablespoon (15 g) of it is listed under "Not counted", and a salty one makes sodium a minimum. A seasoning (a spice blend, rice vinegar, Dijon mustard) up to 60 g is also listed there, and then every value is shown as a minimum. More than that means **no nutrition** for that recipe until the exact food is added |
-| A food named only loosely ("beef", "tortillas", "mixed berries") | Treated like a food SR Legacy doesn't list, never given a default kind |
+| A food USDA doesn't list (mirin, paneer, dashi…) | **No stand-in.** Up to about a tablespoon (15 g) of it is listed under "Not counted", and a salty one makes sodium a minimum. A seasoning (a spice blend, rice vinegar, Dijon mustard) up to 60 g is also listed there, and then every value is shown as a minimum. More than that means **no nutrition** for that recipe until the exact food is added |
+| A food named only loosely ("grated cheese", "mixed berries", "white fish") | USDA's own "not further specified" food when FNDDS has one; otherwise ("beef", "tortillas") treated like a food USDA doesn't list, never given a default kind |
 | A line measuring two foods ("1 lb mushrooms and 1 cup cooked lentils") | Each measured food is counted |
 | Bone-in cuts, ribs, chops, whole birds | Only the edible share, from USDA's own refuse figures where it has them |
 | A line naming options ("firm white fish (cod, halibut or mahi-mahi)") | The first option USDA lists, noted |
@@ -72,11 +85,12 @@ batch. SR Legacy has no **added sugars**, so they aren't shown.
 |---|---|---|
 | Meal recipes and versions in the app | 486 (394 meals) | |
 | With Plant-packed quantities | 486 | 100% |
-| With nutrition | 329 | 68% |
+| With nutrition | 445 | 92% |
 | Cocktails | none, by design | |
 
-Every ingredient now has an amount and a food mapping. The 157 recipes without nutrition use a food that SR Legacy
-doesn't have (nothing stands in for it), or name two foods with one shared amount. The most common are mirin (17), cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone (11), fresh wheat, ramen, udon and rice noodles (10), porcini, king oyster, wood ear and unnamed mixed mushrooms (9), curry and chili pastes (10), gochujang, harissa, sambal and other chili pastes (9), dashi (6), vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter) (6); `data/nutrition/coverage.md` lists them all.
+Every ingredient now has an amount and a food mapping. The 41 recipes without nutrition use a food that USDA's data doesn't
+have in any form (nothing stands in for it). The most common are dashi (6), harissa, sambal and other chili pastes
+(5), wheat flatbreads, and takoyaki sauce and Japanese mayonnaise (3 each); `data/nutrition/coverage.md` lists them all.
 
 To cover them: download FoodData Central's newer data (Foundation Foods, FNDDS and, for products like curry paste,
 Branded Foods) from https://fdc.nal.usda.gov/download-datasets/, add those foods to the subset with their FDC IDs,
@@ -121,7 +135,7 @@ Compared with the old entry-count rule (regular recipes):
   Ceviche (27%), Salmon with Orange-Fennel Salad (42%), Senegalese thieboudienne (32%), Sopa de Fideo (49%), Sweet
   Chili Salmon Noodle Salad (29%), Tabbouleh (130 g a serving: parsley counts as an herb), Turkish lahmacun (41%),
   Venezuelan pabellón criollo (48%).
-- Premium vegetarian versions: 88 → 81 labelled; vegan: 90 → 82.
+- Premium vegetarian versions: 88 → 80 labelled; vegan: 90 → 81.
 - **Recipe cleanup done:** 36 ingredient lines that had no amount ("salsa and sour cream", "tortilla chips") were
   split and given amounts in `data/recipes/src/` (37 lines in all), and three recipes now name the white fish they suggest.
 

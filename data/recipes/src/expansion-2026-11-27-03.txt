@@ -159,7 +159,7 @@ S Refrigerate beets and lentils promptly for up to 3 days. Keep arugula, cheese,
 T Halloumi is salty; season the couscous lightly. Select vegetarian-rennet halloumi if required.
 S Keep couscous salad refrigerated for up to 2 days. Halloumi is best cooked just before serving; refrigerate leftovers promptly.
 
-@ green-pea-spinach-risotto | Green Pea Spinach Risotto | 4 | 10 | 30 | milk | Soft arborio rice, green peas and spinach finished with butter and vegetarian hard cheese.
+@ green-pea-spinach-risotto | Green Pea Spinach Risotto | 4 | 10 | 30 | milk | Soft arborio rice, green peas and spinach finished with butter and aged white cheddar.
 - 1 | cup | arborio rice
 - 1 | tbsp | olive oil
 - 1 |  | small onion, finely diced
@@ -167,7 +167,7 @@ S Keep couscous salad refrigerated for up to 2 days. Halloumi is best cooked jus
 - 1 1/2 | cups | frozen peas
 - 3 | cups | baby spinach, chopped
 - 1 | tbsp | butter
-- 1/3 | cup | grated vegetarian hard cheese
+- 1/3 | cup | grated aged white cheddar
 - 1/4 | tsp | salt
 - 1/4 | tsp | black pepper
 # Keep broth hot in a small pan. Heat oil in a saucepan over medium heat and soften onion for 5 minutes.

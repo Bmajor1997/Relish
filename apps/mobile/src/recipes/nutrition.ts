@@ -1,5 +1,5 @@
 // Nutrition and Plant-packed quantities worked out during the catalog build (scripts/build_nutrition.py) from USDA
-// SR Legacy data and checked-in ingredient mappings. No AI and no internet: the numbers ship inside the app.
+// SR Legacy and FoodData Central data and checked-in ingredient mappings. No AI and no internet: the numbers ship inside the app.
 //
 // Each entry is found by the recipe's fingerprint: its servings and every ingredient line exactly as written. A
 // vegetarian or vegan version, a personal copy someone edited, or a recipe from the server has a different fingerprint,
@@ -30,7 +30,7 @@ export type BuiltFacts = {
 };
 
 /** Where the numbers come from, shown with them. */
-export const NUTRITION_SOURCE = "Worked out from USDA FoodData Central (SR Legacy) values for the ingredients as written.";
+export const NUTRITION_SOURCE = "Worked out from USDA FoodData Central values for the ingredients as written.";
 
 /**
  * FNV-1a over the servings and the ingredient lines, as scripts/nutrition_rules.py `fingerprint` writes it. Any change

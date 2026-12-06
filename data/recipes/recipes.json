@@ -1165,9 +1165,14 @@
     "cook_minutes": 20,
     "ingredients": [
      {
-      "amount": "1 1/2",
-      "unit": "lb",
-      "item": "extra-firm tofu and oyster mushrooms, cut into bite-size pieces"
+      "amount": "12",
+      "unit": "oz",
+      "item": "extra-firm tofu, cut into bite-size pieces"
+     },
+     {
+      "amount": "12",
+      "unit": "oz",
+      "item": "oyster mushrooms, cut into bite-size pieces"
      },
      {
       "amount": "2",
@@ -1280,9 +1285,14 @@
     "cook_minutes": 20,
     "ingredients": [
      {
-      "amount": "1 1/2",
-      "unit": "lb",
-      "item": "extra-firm tofu and oyster mushrooms, cut into bite-size pieces"
+      "amount": "12",
+      "unit": "oz",
+      "item": "extra-firm tofu, cut into bite-size pieces"
+     },
+     {
+      "amount": "12",
+      "unit": "oz",
+      "item": "oyster mushrooms, cut into bite-size pieces"
      },
      {
       "amount": "2",
@@ -2193,7 +2203,7 @@
     {
      "amount": "1",
      "unit": "cup",
-     "item": "shredded white cheese"
+     "item": "shredded mozzarella"
     },
     {
      "amount": "2",
@@ -4930,7 +4940,7 @@
     {
      "amount": "8",
      "unit": "oz",
-     "item": "ground or thinly sliced beef"
+     "item": "thinly sliced beef sirloin"
     },
     {
      "amount": "2",
@@ -18650,7 +18660,7 @@
     {
      "amount": "1/3",
      "unit": "cup",
-     "item": "grated vegetarian hard cheese"
+     "item": "grated aged white cheddar"
     },
     {
      "amount": "1",
@@ -20032,9 +20042,14 @@
     "cook_minutes": 15,
     "ingredients": [
      {
-      "amount": "12",
+      "amount": "6",
       "unit": "oz",
-      "item": "mixed mushrooms and firm tofu, finely chopped"
+      "item": "firm tofu, finely chopped"
+     },
+     {
+      "amount": "6",
+      "unit": "oz",
+      "item": "mixed mushrooms, finely chopped"
      },
      {
       "amount": "1",
@@ -20148,9 +20163,14 @@
     "cook_minutes": 15,
     "ingredients": [
      {
-      "amount": "12",
+      "amount": "6",
       "unit": "oz",
-      "item": "mixed mushrooms and firm tofu, finely chopped"
+      "item": "firm tofu, finely chopped"
+     },
+     {
+      "amount": "6",
+      "unit": "oz",
+      "item": "mixed mushrooms, finely chopped"
      },
      {
       "amount": "1",
@@ -22267,8 +22287,13 @@
     "ingredients": [
      {
       "amount": "2",
+      "unit": "cans (14 oz)",
+      "item": "hearts of palm, drained and torn"
+     },
+     {
+      "amount": "1",
       "unit": "lb",
-      "item": "hearts of palm (2 cans) and oyster mushrooms, torn"
+      "item": "oyster mushrooms, torn"
      },
      {
       "amount": "1 1/2",
@@ -22368,8 +22393,13 @@
     "ingredients": [
      {
       "amount": "2",
+      "unit": "cans (14 oz)",
+      "item": "hearts of palm, drained and torn"
+     },
+     {
+      "amount": "1",
       "unit": "lb",
-      "item": "hearts of palm (2 cans) and oyster mushrooms, torn"
+      "item": "oyster mushrooms, torn"
      },
      {
       "amount": "1 1/2",
@@ -27716,7 +27746,7 @@
      {
       "amount": "1/4",
       "unit": "cup",
-      "item": "grated vegetarian cheese"
+      "item": "grated aged white cheddar"
      }
     ],
     "steps": [
@@ -27892,7 +27922,7 @@
   "kind": "meal",
   "recipe": {
    "title": "Green Pea Spinach Risotto",
-   "description": "Soft arborio rice, green peas and spinach finished with butter and vegetarian hard cheese.",
+   "description": "Soft arborio rice, green peas and spinach finished with butter and aged white cheddar.",
    "servings": 4,
    "prep_minutes": 10,
    "cook_minutes": 30,
@@ -27935,7 +27965,7 @@
     {
      "amount": "1/3",
      "unit": "cup",
-     "item": "grated vegetarian hard cheese"
+     "item": "grated aged white cheddar"
     },
     {
      "amount": "1/4",
@@ -34497,9 +34527,14 @@
     "cook_minutes": 15,
     "ingredients": [
      {
-      "amount": "1",
-      "unit": "lb",
-      "item": "extra-firm tofu and mushrooms, finely chopped (about 1 lb total)"
+      "amount": "8",
+      "unit": "oz",
+      "item": "extra-firm tofu, finely chopped"
+     },
+     {
+      "amount": "8",
+      "unit": "oz",
+      "item": "mushrooms, finely chopped"
      },
      {
       "amount": "3",
@@ -34586,9 +34621,14 @@
     "cook_minutes": 15,
     "ingredients": [
      {
-      "amount": "1",
-      "unit": "lb",
-      "item": "extra-firm tofu and mushrooms, finely chopped (about 1 lb total)"
+      "amount": "8",
+      "unit": "oz",
+      "item": "extra-firm tofu, finely chopped"
+     },
+     {
+      "amount": "8",
+      "unit": "oz",
+      "item": "mushrooms, finely chopped"
      },
      {
       "amount": "3",
@@ -45602,7 +45642,7 @@
     {
      "amount": "12",
      "unit": "oz",
-     "item": "wheat noodles"
+     "item": "dried wheat noodles or spaghetti"
     },
     {
      "amount": "1/3",
@@ -56866,7 +56906,7 @@
     {
      "amount": "10",
      "unit": "oz",
-     "item": "wheat noodles"
+     "item": "dried wheat noodles or spaghetti"
     },
     {
      "amount": "1",
@@ -57790,7 +57830,7 @@
     {
      "amount": "1",
      "unit": "lb",
-     "item": "thinly sliced beef"
+     "item": "thinly sliced beef ribeye"
     },
     {
      "amount": "14",
@@ -58664,7 +58704,7 @@
     {
      "amount": "1 1/2",
      "unit": "lb",
-     "item": "thick wheat noodles"
+     "item": "fresh thick wheat noodles"
     },
     {
      "amount": "4",

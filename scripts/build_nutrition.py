@@ -5,7 +5,7 @@
 
 For every meal in the app and each of its written vegetarian and vegan versions it maps every ingredient line to a
 USDA SR Legacy food (scripts/nutrition_foods.py), converts the amount to edible grams, and adds up the nutrients from
-data/nutrition/sr28-subset.json. Nothing is fetched from the internet and no AI is used.
+data/nutrition/sr28-subset.json and data/nutrition/fdc-foods.json. Nothing is fetched from the internet and no AI is used.
 
 It writes:
   apps/mobile/src/recipes/collectionNutrition.json  what the app needs, keyed by the recipe's fingerprint (its servings

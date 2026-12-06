@@ -16,6 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SUBSET = ROOT / "data" / "nutrition" / "sr28-subset.json"
+# Foods SR Legacy doesn't have, copied by FDC ID from FoodData Central's Foundation Foods and FNDDS (survey) data.
+FDC_FOODS = ROOT / "data" / "nutrition" / "fdc-foods.json"
 RULE = ROOT / "apps" / "mobile" / "src" / "recipes" / "plantPackedRule.json"
 
 NUTRIENTS = {  # SR nutrient number -> the app's key
@@ -220,7 +222,13 @@ def mixture(food, subset):
 
 
 def load_subset():
-    return json.loads(SUBSET.read_text(encoding="utf-8"))
+    subset = json.loads(SUBSET.read_text(encoding="utf-8"))
+    extra = json.loads(FDC_FOODS.read_text(encoding="utf-8"))["foods"]
+    clash = set(extra) & set(subset["foods"])
+    if clash:
+        raise SystemExit(f"FoodData Central and SR Legacy both describe: {sorted(clash)}")
+    subset["foods"].update(extra)
+    return subset
 
 
 def rule():
@@ -259,7 +267,7 @@ def unsplit_pair(foods, item, food):
     """'1 1/2 lb tofu and oyster mushrooms': two different kinds of food share one amount, so neither weight is known."""
     head = re.sub(r"\([^)]*\)", "", item.split(",")[0])
     halves = re.split(r"\s+and\s+", head)
-    if len(halves) != 2 or re.search(r"\b(?:with|made|blended|mixed)\b", head, re.I):
+    if len(halves) != 2 or re.search(r"\b(?:with|made)\b|\b(?:blended|mixed) with\b", head, re.I):
         return None
     whole_match = food.pattern.search(head.lower())
     if whole_match and " and " in whole_match.group(0):
@@ -364,7 +372,9 @@ def measure_recipe(recipe, foods, subset):
         choice = re.search(r"\bor\b|\bsuch as\b", item.lower())
         # The choices start at the parenthesis that holds the "or", if there is one ("(cod, halibut or mahi-mahi)").
         options = choice and (re.search(r"\((?=[^()]*$)", item.lower()[: choice.start()]) or choice)
-        if food.pending and options:
+        # "8 flying fish fillets, or 1 1/2 lb white fish": the other choice has its own amount, so this one's doesn't fit it.
+        own_amount = options and re.match(r"\s*(?:or|such as)\s+\d", item.lower()[choice.start():])
+        if food.pending and options and not own_amount:
             # "firm white fish (cod, halibut or mahi-mahi)": use the first option the line names that USDA lists
             named = [f for f in mentioned if f is not food and not f.pending and f.group not in ("equipment", "seasoning")
                      and (f.sr or f.parts or f.group == "liquid") and f.pattern.search(item.lower()).start() > options.start()
@@ -464,6 +474,8 @@ def measure_recipe(recipe, foods, subset):
                         could_add[NUTRIENTS[k]] += v * food.unmeasured_max / 100
             if food.brand:
                 notes.add(f"{food.key}: sodium varies by brand; USDA's typical value is used")
+            if (food.sr or "").endswith(", branded"):
+                notes.add(f"{food.key}: one product's label in USDA's branded foods ({food.sr.rsplit(' (', 1)[1].split(')')[0]})")
             if re.search(r"\b(?:drained|rinsed)\b", item.lower()) and food.drained and "drained" not in (food.sr or "").lower():
                 notes.add(f"{food.key}: drained, counted per gram with USDA's canned (solids and liquid) values")
         # --- Plant-packed quantities (conservative) ---
