@@ -38,6 +38,9 @@ describe("the recipe form", () => {
     expect(parse_ingredient_line("1 1/2 cups flour")).toEqual({ amount: "1 1/2", unit: "cups", item: "flour" });
     expect(parse_ingredient_line("2 Tablespoons olive oil")).toEqual({ amount: "2", unit: "tbsp", item: "olive oil" });
     expect(parse_ingredient_line("½ tsp. salt")).toEqual({ amount: "½", unit: "tsp", item: "salt" });
+    expect(parse_ingredient_line("1 ½ cups flour")).toEqual({ amount: "1½", unit: "cups", item: "flour" });
+    expect(parse_ingredient_line("1½ cups flour")).toEqual({ amount: "1½", unit: "cups", item: "flour" });
+    expect(parse_ingredient_line("1 ½-2 cups stock")).toEqual({ amount: "1½-2", unit: "cups", item: "stock" });
     expect(parse_ingredient_line("2-3 cloves garlic, minced")).toEqual({ amount: "2-3", unit: "cloves", item: "garlic, minced" });
     expect(parse_ingredient_line("1 lb of ground beef")).toEqual({ amount: "1", unit: "lb", item: "ground beef" });
     expect(parse_ingredient_line("2 fl oz lime juice")).toEqual({ amount: "2", unit: "fl oz", item: "lime juice" });

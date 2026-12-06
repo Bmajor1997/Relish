@@ -95,7 +95,7 @@ const UNIT_WORDS: Record<string, string> = {
 };
 
 // "1", "1 1/2", "1/2", "½", "1½", "1.5", "2-3", "2 to 3".
-const NUMBER = String.raw`(?:\d+(?:\.\d+)?(?:\s+\d+/\d+)?|\d+/\d+|\d*[½⅓⅔¼¾⅛⅜⅝⅞])`;
+const NUMBER = String.raw`(?:\d*\s*[½⅓⅔¼¾⅛⅜⅝⅞]|\d+(?:\.\d+)?(?:\s+\d+/\d+)?|\d+/\d+)`;
 // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
 const AMOUNT = new RegExp(String.raw`^(${NUMBER}(?:\s*(?:-|–|to)\s*${NUMBER})?)\s+(.*)$`, "i");
 
@@ -109,7 +109,13 @@ export function parse_ingredient_line(line: string): Ingredient {
   const text = tidy(without_marker(line, false));
   const match = AMOUNT.exec(text);
   if (!match) return { amount: "", unit: "", item: text };
-  const amount = tidy(match[1].replace(/\s*(?:-|–)\s*/, "-").replace(/\s+to\s+/i, " to "));
+  // "1 ½" is written "1½", as the servings counter reads it.
+  const amount = tidy(
+    match[1]
+      .replace(/\s*(?:-|–)\s*/, "-")
+      .replace(/\s+to\s+/i, " to ")
+      .replace(/(\d)\s+([½⅓⅔¼¾⅛⅜⅝⅞])/g, "$1$2"),
+  );
   const rest = match[2];
   const two = /^(fl\.?\s*oz\.?)\s+(.*)$/i.exec(rest);
   if (two) return { amount, unit: "fl oz", item: tidy(two[2]) };
