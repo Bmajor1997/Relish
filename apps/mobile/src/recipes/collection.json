@@ -5032,9 +5032,13 @@
       { "amount": "1", "unit": "", "item": "avocado, diced" },
       { "amount": "1", "unit": "cup", "item": "cherry tomatoes, halved" },
       { "amount": "1/2", "unit": "cup", "item": "crumbled blue cheese" },
-      { "amount": "1/2", "unit": "cup", "item": "red wine vinaigrette" }
+      { "amount": "6", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "2", "unit": "tbsp", "item": "red wine vinegar" },
+      { "amount": "1", "unit": "tsp", "item": "Dijon mustard" },
+      { "amount": "1/4", "unit": "tsp", "item": "salt" }
     ],
     "steps": [
+      "Whisk the olive oil, vinegar, mustard and salt into a vinaigrette.",
       "Spread the romaine on a platter.",
       "Arrange the chicken, bacon, eggs, avocado, tomatoes and blue cheese in rows on top.",
       "Drizzle with vinaigrette at the table and toss."

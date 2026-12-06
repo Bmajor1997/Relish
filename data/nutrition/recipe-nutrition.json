@@ -26375,7 +26375,7 @@
  },
  "cobb-salad|regular": {
   "title": "Cobb Salad",
-  "fingerprint": "573c245e08",
+  "fingerprint": "e4b12a0a0b",
   "ingredients": [
    {
     "line": "6 cups chopped romaine",
@@ -26483,45 +26483,91 @@
     "how": "1 cup = 135 g (USDA: 1 cup, crumbled, not packed)"
    },
    {
-    "line": "1/2 cup red wine vinaigrette",
-    "food": "red wine",
-    "group": "liquid",
-    "state": "as sold",
+    "line": "6 tbsp olive oil",
+    "food": "olive oil",
+    "group": "fat",
+    "state": "raw",
     "sr": {
-     "ndb": "14096",
-     "description": "Alcoholic beverage, wine, table, red"
+     "ndb": "04053",
+     "description": "Oil, olive, salad or cooking"
     },
     "grams": [
-     117.6,
-     117.6
+     81.0,
+     81.0
     ],
-    "how": "1 cup = 235.2 g (USDA: 1 fl oz x 8)"
+    "how": "1 tbsp = 13.5 g (USDA: 1 tablespoon)"
+   },
+   {
+    "line": "2 tbsp red wine vinegar",
+    "food": "red wine vinegar",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02068",
+     "description": "Vinegar, red wine"
+    },
+    "grams": [
+     29.8,
+     29.8
+    ],
+    "how": "1 tbsp = 14.9 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1 tsp Dijon mustard",
+    "food": "other mustards",
+    "group": "seasoning",
+    "state": "raw",
+    "grams": [
+     5.0,
+     5.0
+    ],
+    "how": "1 tsp = 5 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
+   },
+   {
+    "line": "1/4 tsp salt",
+    "food": "salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     1.5,
+     1.5
+    ],
+    "how": "1 tsp = 6 g (USDA: 1 tsp)"
    }
   ],
   "nutrition": {
    "batch": {
-    "calories": 1822.0,
-    "protein_g": 146.6,
-    "carbs_g": 39.7,
-    "fat_g": 110.9,
-    "saturated_fat_g": 35.9,
+    "calories": 2443.8,
+    "protein_g": 146.5,
+    "carbs_g": 36.7,
+    "fat_g": 191.9,
+    "saturated_fat_g": 47.1,
     "fiber_g": 21.2,
-    "sugar_g": 11.3,
-    "sodium_mg": 2411.1
+    "sugar_g": 10.6,
+    "sodium_mg": 2991.8
    },
    "per_serving": {
-    "calories": 455.5,
-    "protein_g": 36.7,
-    "carbs_g": 9.9,
-    "fat_g": 27.7,
-    "saturated_fat_g": 9.0,
+    "calories": 610.9,
+    "protein_g": 36.6,
+    "carbs_g": 9.2,
+    "fat_g": 48.0,
+    "saturated_fat_g": 11.8,
     "fiber_g": 5.3,
-    "sugar_g": 2.8,
-    "sodium_mg": 602.8
+    "sugar_g": 2.7,
+    "sodium_mg": 747.9
    },
    "servings": 4,
-   "at_least": [],
-   "left_out": [],
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [
+    "Dijon mustard (no USDA data)"
+   ],
    "notes": [
     "blue cheese: sodium varies by brand; USDA's typical value is used"
    ]
@@ -26529,12 +26575,12 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 632,
-   "dish_g": 1198,
-   "share": 0.527,
+   "dish_g": 1316,
+   "share": 0.48,
    "per_serving_g": 158,
    "plants": 3
   },
-  "plant_packed": true
+  "plant_packed": false
  },
  "cochinita-pibil|regular": {
   "title": "Cochinita Pibil",

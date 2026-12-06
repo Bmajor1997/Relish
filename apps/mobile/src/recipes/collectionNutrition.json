@@ -2343,25 +2343,6 @@
       "notes": []
     }
   },
-  "573c245e08": {
-    "servings": 4,
-    "plant": { "qualifying_g": 632, "dish_g": 1198, "share": 0.527, "per_serving_g": 158, "plants": 3 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 455.5,
-        "protein_g": 36.7,
-        "carbs_g": 9.9,
-        "fat_g": 27.7,
-        "saturated_fat_g": 9.0,
-        "fiber_g": 5.3,
-        "sugar_g": 2.8,
-        "sodium_mg": 602.8
-      },
-      "at_least": [],
-      "left_out": [],
-      "notes": ["blue cheese: sodium varies by brand; USDA's typical value is used"]
-    }
-  },
   "581814270c": {
     "servings": 4,
     "plant": { "qualifying_g": 825, "dish_g": 1401, "share": 0.589, "per_serving_g": 206, "plants": 3 },
@@ -6060,6 +6041,25 @@
     }
   },
   "e44ce42711": { "servings": 4, "plant": { "qualifying_g": 780, "dish_g": 1665, "share": 0.468, "per_serving_g": 195, "plants": 2 } },
+  "e4b12a0a0b": {
+    "servings": 4,
+    "plant": { "qualifying_g": 632, "dish_g": 1316, "share": 0.48, "per_serving_g": 158, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 610.9,
+        "protein_g": 36.6,
+        "carbs_g": 9.2,
+        "fat_g": 48.0,
+        "saturated_fat_g": 11.8,
+        "fiber_g": 5.3,
+        "sugar_g": 2.7,
+        "sodium_mg": 747.9
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": ["Dijon mustard (no USDA data)"],
+      "notes": ["blue cheese: sodium varies by brand; USDA's typical value is used"]
+    }
+  },
   "e54b90fc08": {
     "servings": 4,
     "plant": { "qualifying_g": 408, "dish_g": 679, "share": 0.601, "per_serving_g": 102, "plants": 1 },
