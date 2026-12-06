@@ -3607,6 +3607,51 @@
     }
    ]
   },
+  "Pears, raw": {
+   "ndb": "09252",
+   "per_100g": {
+    "208": 57.0,
+    "203": 0.36,
+    "205": 15.23,
+    "204": 0.14,
+    "606": 0.022,
+    "291": 3.1,
+    "269": 9.75,
+    "307": 1.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup, slices",
+     "g": 140.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup, cubes",
+     "g": 161.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "small",
+     "g": 148.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "medium",
+     "g": 178.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "large",
+     "g": 230.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "NLEA serving",
+     "g": 166.0
+    }
+   ]
+  },
   "Pineapple, raw, all varieties": {
    "ndb": "09266",
    "per_100g": {

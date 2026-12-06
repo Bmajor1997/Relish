@@ -119,6 +119,17 @@ class Nutrition(unittest.TestCase):
         self.assertIsNone(bones["nutrition"])
         self.assertEqual(grams("3|lb|chicken wings, split into flats and drumettes")[0], "wings")
 
+    def test_every_measured_food_on_a_combined_line_counts(self):
+        both = measure_recipe(recipe(["1|lb|finely chopped mushrooms and 1 cup cooked brown lentils"], 4), RESOLVED, SUBSET)
+        self.assertEqual([r["food"] for r in both["ingredients"]], ["mushrooms", "lentils (canned)"])
+        momos = measure_recipe(recipe(["1|lb|finely chopped cabbage, squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu"], 4),
+                               RESOLVED, SUBSET)
+        self.assertEqual([r["food"] for r in momos["ingredients"]], ["cabbage", "carrots", "tofu"])
+        more = measure_recipe(recipe(["1/4|cup|soy sauce, plus 2 tbsp for the eggs"], 2), RESOLVED, SUBSET)
+        self.assertEqual([r["food"] for r in more["ingredients"]], ["soy sauce", "soy sauce"])
+        self.assertEqual(grams("2||heads romaine, chopped")[1][0], 2 * grams("1|head|romaine")[1][0])
+        self.assertEqual(grams("20||spring roll wrappers")[0], "spring roll wrappers")
+
     def test_not_canned_means_dry(self):
         dry = measure_recipe(recipe(["2|cups|dried chickpeas, soaked overnight (not canned)"], 1), RESOLVED, SUBSET)
         plain = measure_recipe(recipe(["2|cups|dried chickpeas"], 1), RESOLVED, SUBSET)

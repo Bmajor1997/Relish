@@ -5,7 +5,7 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 394; recipes including vegetarian and vegan versions: 486
-- With nutrition: 359 (74%)
+- With nutrition: 357 (73%)
 - With Plant-packed quantities: 486 (100%)
 - Meeting the quantity thresholds: 132
 
@@ -21,7 +21,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 3 × no exact USDA food yet: farro: 1 cup dry quick-cooking farro, rinsed
 - 3 × no exact USDA food yet: palm sugar, jaggery, piloncillo and coconut sugar: 1 1/2 tbsp palm sugar, finely chopped
 - 2 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 3 tbsp gochujang
-- 2 × no exact USDA food yet: smoked tofu: 1 lb smoked tofu, cubed, and 2 tsp smoked paprika
+- 2 × no exact USDA food yet: smoked tofu: 1 lb smoked tofu, cubed
 - 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 1/2 lb king oyster mushrooms, sliced lengthwise into 1/3-inch planks
 - 2 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 1/3 cup grated vegetarian hard cheese
 - 2 × no exact USDA food yet: smoked tofu: 1 lb smoked tofu, cut into 1-inch cubes
@@ -32,6 +32,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 2 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 8 oz queso de freír (frying cheese), sliced 1/2 inch thick
 - 2 × no exact USDA food yet: raw pizza dough: 1 lb pizza dough
 - 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 1/2 lb oyster mushrooms, torn
+- 2 × no exact USDA food yet: mirin: 1 tbsp mirin
 - 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 1/2 lb oyster mushrooms, torn into strips
 - 2 × no exact USDA food yet: young green jackfruit in brine: 2 cans (20 oz) young green jackfruit in brine, drained and rinsed
 - 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 8 oz oyster mushrooms, shredded by hand
@@ -52,7 +53,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1 cup plain unsweetened nut-free dairy-free yogurt made from soy
 - 1 × no exact USDA food yet: curry and chili pastes: 3 1/2 oz achiote paste
 - 1 × no exact USDA food yet: curry and chili pastes: 2 tbsp vegan red curry paste
-- 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1/2 cup vegan mayo mixed with 2 tbsp ketchup and hot sauce, for dipping
+- 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1/2 cup vegan mayo
 - 1 × no exact USDA food yet: potato gnocchi: 1 lb shelf-stable potato gnocchi
 - 1 × no exact USDA food yet: halloumi: 8 oz halloumi, cut into 8 slices
 - 1 × no exact USDA food yet: dumpling wrappers: 40  round dumpling wrappers
@@ -106,17 +107,21 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: ricotta salata: 3 oz ricotta salata, grated
 - 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 12 oz wheat noodles
 - 1 × no exact USDA food yet: raw pizza dough: 1 lb pizza dough, at room temperature for 1 hour
-- 1 × no exact USDA food yet: bones simmered for stock (what they give the broth isn't known): 4 lb beef bones (knuckle and marrow), plus 1 lb oxtail if you can find it
+- 1 × no exact USDA food yet: bones simmered for stock (what they give the broth isn't known): 4 lb beef bones (knuckle and marrow)
+- 1 × no exact USDA food yet: oxtail: 1 lb oxtail if you can find it
 - 1 × no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise: 1/4 cup tonkatsu sauce
 - 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 2 cups fresh cheese curds, at room temperature
 - 1 × no exact USDA food yet: tostada shells: 8  tostadas
 - 1 × no food mapping: coleslaw, to serve
-- 1 × no exact USDA food yet: mirin: 3 tbsp mirin, plus 1 tbsp for the eggs
+- 1 × no exact USDA food yet: mirin: 3 tbsp mirin
 - 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 4 portions fresh ramen noodles (about 1 lb)
 - 1 × no exact USDA food yet: halloumi: 8 oz vegetarian halloumi cheese, sliced
 - 1 × no exact USDA food yet: unnamed white fish (the recipe should name one): 2 lb firm white fish steaks
 - 1 × no exact USDA food yet: pancetta and guanciale: 6 oz guanciale or pancetta, diced
 - 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 10 oz wheat noodles
+- 1 × no exact USDA food yet: spring roll and rice paper wrappers: 20  spring roll wrappers
+- 1 × no exact USDA food yet: cooked chicken curry: 8 oz cooked chicken curry, shredded
+- 1 × no exact USDA food yet: cooked chicken curry: 1/2 cup cooked chicken curry, shredded
 - 1 × no exact USDA food yet: sweet potato starch and shirataki noodles: 7 oz shirataki noodles, drained and rinsed
 - 1 × no exact USDA food yet: sweet chili sauce: 3 tbsp sweet chili sauce
 - 1 × no exact USDA food yet: curry and chili pastes: 2 tbsp achiote paste
@@ -127,7 +132,6 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise: 1/4 cup takoyaki sauce
 - 1 × no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise: 2 tbsp Japanese mayonnaise
 - 1 × no exact USDA food yet: dashi: 1 cup dashi
-- 1 × no exact USDA food yet: mirin: 1 tbsp mirin
 - 1 × no exact USDA food yet: curry and chili pastes: 3 tbsp green curry paste
 - 1 × no exact USDA food yet: curry and chili pastes: 3 tbsp red curry paste
 - 1 × no exact USDA food yet: pickled mustard greens, turnips, carrots and onions: 1/2 cup pickled mustard greens

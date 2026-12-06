@@ -1521,8 +1521,12 @@
      "small herbs",
      "ginger"
     ],
-    "problem": "no weight for a inch of small herbs",
-    "nutrition": "not measured; left out"
+    "grams": [
+     15.0,
+     15.0
+    ],
+    "how": "1 inch = 15 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "1 inch fresh turmeric, or 1 tsp ground",
@@ -1606,8 +1610,9 @@
     "nutrition": "not in USDA data: listed as not counted"
    },
    {
-    "line": "1 1/2 cups coconut milk, plus 1/4 cup thick coconut cream for topping",
+    "line": "1 1/2 cups coconut milk",
     "food": "coconut milk",
+    "part_of": "1 1/2 cups coconut milk, plus 1/4 cup thick coconut cream for topping",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -1617,6 +1622,22 @@
     "grams": [
      339.0,
      339.0
+    ],
+    "how": "1 cup = 226 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/4 cup thick coconut cream for topping",
+    "food": "coconut milk",
+    "part_of": "1 1/2 cups coconut milk, plus 1/4 cup thick coconut cream for topping",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "12118",
+     "description": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)"
+    },
+    "grams": [
+     56.5,
+     56.5
     ],
     "how": "1 cup = 226 g (USDA: 1 cup)"
    },
@@ -1722,24 +1743,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1709.8,
-    "protein_g": 123.3,
-    "carbs_g": 46.3,
-    "fat_g": 118.1,
-    "saturated_fat_g": 74.7,
+    "calories": 1821.1,
+    "protein_g": 124.5,
+    "carbs_g": 47.9,
+    "fat_g": 130.2,
+    "saturated_fat_g": 85.4,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 2965.1
+    "sodium_mg": 2972.4
    },
    "per_serving": {
-    "calories": 427.4,
-    "protein_g": 30.8,
-    "carbs_g": 11.6,
-    "fat_g": 29.5,
-    "saturated_fat_g": 18.7,
+    "calories": 455.3,
+    "protein_g": 31.1,
+    "carbs_g": 12.0,
+    "fat_g": 32.5,
+    "saturated_fat_g": 21.4,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 741.3
+    "sodium_mg": 743.1
    },
    "servings": 4,
    "at_least": [
@@ -1747,6 +1768,7 @@
     "sodium_mg"
    ],
    "left_out": [
+    "galangal or ginger, peeled and sliced (no USDA data)",
     "makrut lime leaves, stems removed (2 for garnish)",
     "shrimp paste (no USDA data)",
     "red chili, cut in thin strips, to garnish",
@@ -1763,8 +1785,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 135,
-   "dish_g": 1304,
-   "share": 0.103,
+   "dish_g": 1371,
+   "share": 0.098,
    "per_serving_g": 34,
    "plants": 2
   },
@@ -1813,8 +1835,12 @@
      "small herbs",
      "ginger"
     ],
-    "problem": "no weight for a inch of small herbs",
-    "nutrition": "not measured; left out"
+    "grams": [
+     15.0,
+     15.0
+    ],
+    "how": "1 inch = 15 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "1 inch fresh turmeric, or 1 tsp ground",
@@ -1901,8 +1927,9 @@
     "how": "1 cup = 275 g (USDA: 1 cup)"
    },
    {
-    "line": "1 1/2 cups coconut milk, plus 1/4 cup thick coconut cream for topping",
+    "line": "1 1/2 cups coconut milk",
     "food": "coconut milk",
+    "part_of": "1 1/2 cups coconut milk, plus 1/4 cup thick coconut cream for topping",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -1912,6 +1939,22 @@
     "grams": [
      339.0,
      339.0
+    ],
+    "how": "1 cup = 226 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/4 cup thick coconut cream for topping",
+    "food": "coconut milk",
+    "part_of": "1 1/2 cups coconut milk, plus 1/4 cup thick coconut cream for topping",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "12118",
+     "description": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)"
+    },
+    "grams": [
+     56.5,
+     56.5
     ],
     "how": "1 cup = 226 g (USDA: 1 cup)"
    },
@@ -2017,30 +2060,31 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1479.4,
-    "protein_g": 88.9,
-    "carbs_g": 56.0,
-    "fat_g": 114.0,
-    "saturated_fat_g": 72.1,
+    "calories": 1590.7,
+    "protein_g": 90.1,
+    "carbs_g": 57.6,
+    "fat_g": 126.0,
+    "saturated_fat_g": 82.8,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 1737.6
+    "sodium_mg": 1745.0
    },
    "per_serving": {
-    "calories": 369.9,
-    "protein_g": 22.2,
-    "carbs_g": 14.0,
-    "fat_g": 28.5,
-    "saturated_fat_g": 18.0,
+    "calories": 397.7,
+    "protein_g": 22.5,
+    "carbs_g": 14.4,
+    "fat_g": 31.5,
+    "saturated_fat_g": 20.7,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 434.4
+    "sodium_mg": 436.2
    },
    "servings": 4,
    "at_least": [
     "carbs_g"
    ],
    "left_out": [
+    "galangal or ginger, peeled and sliced (no USDA data)",
     "makrut lime leaves, stems removed (2 for garnish)",
     "red chili, cut in thin strips, to garnish",
     "steamed jasmine rice, to serve"
@@ -2055,8 +2099,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 815,
-   "dish_g": 1302,
-   "share": 0.626,
+   "dish_g": 1369,
+   "share": 0.596,
    "per_serving_g": 204,
    "plants": 3
   },
@@ -2105,8 +2149,12 @@
      "small herbs",
      "ginger"
     ],
-    "problem": "no weight for a inch of small herbs",
-    "nutrition": "not measured; left out"
+    "grams": [
+     15.0,
+     15.0
+    ],
+    "how": "1 inch = 15 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "1 inch fresh turmeric, or 1 tsp ground",
@@ -2193,8 +2241,9 @@
     "how": "1 cup = 275 g (USDA: 1 cup)"
    },
    {
-    "line": "1 1/2 cups coconut milk, plus 1/4 cup thick coconut cream for topping",
+    "line": "1 1/2 cups coconut milk",
     "food": "coconut milk",
+    "part_of": "1 1/2 cups coconut milk, plus 1/4 cup thick coconut cream for topping",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -2204,6 +2253,22 @@
     "grams": [
      339.0,
      339.0
+    ],
+    "how": "1 cup = 226 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/4 cup thick coconut cream for topping",
+    "food": "coconut milk",
+    "part_of": "1 1/2 cups coconut milk, plus 1/4 cup thick coconut cream for topping",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "12118",
+     "description": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)"
+    },
+    "grams": [
+     56.5,
+     56.5
     ],
     "how": "1 cup = 226 g (USDA: 1 cup)"
    },
@@ -2309,30 +2374,31 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1438.4,
-    "protein_g": 82.7,
-    "carbs_g": 62.9,
-    "fat_g": 109.2,
-    "saturated_fat_g": 70.6,
+    "calories": 1549.7,
+    "protein_g": 83.8,
+    "carbs_g": 64.5,
+    "fat_g": 121.3,
+    "saturated_fat_g": 81.3,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 1667.3
+    "sodium_mg": 1674.7
    },
    "per_serving": {
-    "calories": 359.6,
-    "protein_g": 20.7,
-    "carbs_g": 15.7,
-    "fat_g": 27.3,
-    "saturated_fat_g": 17.6,
+    "calories": 387.4,
+    "protein_g": 20.9,
+    "carbs_g": 16.1,
+    "fat_g": 30.3,
+    "saturated_fat_g": 20.3,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 416.8
+    "sodium_mg": 418.7
    },
    "servings": 4,
    "at_least": [
     "carbs_g"
    ],
    "left_out": [
+    "galangal or ginger, peeled and sliced (no USDA data)",
     "makrut lime leaves, stems removed (2 for garnish)",
     "red chili, cut in thin strips, to garnish",
     "steamed jasmine rice, to serve"
@@ -2347,8 +2413,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 815,
-   "dish_g": 1260,
-   "share": 0.647,
+   "dish_g": 1327,
+   "share": 0.615,
    "per_serving_g": 204,
    "plants": 3
   },
@@ -2855,8 +2921,9 @@
     "how": "1 medium = 47 g (Relish estimate)"
    },
    {
-    "line": "1 cup plain yogurt mixed with 1 grated garlic clove, to serve",
+    "line": "1 cup plain yogurt",
     "food": "yogurt",
+    "part_of": "1 cup plain yogurt mixed with 1 grated garlic clove, to serve",
     "group": "dairy",
     "state": "raw",
     "sr": {
@@ -2868,6 +2935,23 @@
      245.0
     ],
     "how": "1 cup = 245 g (USDA: 1 cup (8 fl oz))",
+    "nutrition": "left out (garnish, optional or for serving)"
+   },
+   {
+    "line": "1  grated garlic clove",
+    "food": "garlic",
+    "part_of": "1 cup plain yogurt mixed with 1 grated garlic clove, to serve",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11215",
+     "description": "Garlic, raw"
+    },
+    "grams": [
+     3.0,
+     3.0
+    ],
+    "how": "1 clove = 3 g (USDA: 1 clove)",
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
@@ -2895,7 +2979,8 @@
    "servings": 6,
    "at_least": [],
    "left_out": [
-    "plain yogurt mixed with 1 grated garlic clove, to serve"
+    "plain yogurt",
+    "grated garlic clove"
    ],
    "notes": [
     "beef broth: sodium varies by brand; USDA's typical value is used"
@@ -2904,8 +2989,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 596,
-   "dish_g": 1622,
-   "share": 0.367,
+   "dish_g": 1625,
+   "share": 0.366,
    "per_serving_g": 99,
    "plants": 3
   },
@@ -3690,8 +3775,11 @@
      "ndb": "02010",
      "description": "Spices, cinnamon, ground"
     },
-    "problem": "no weight for one cinnamon",
-    "nutrition": "not measured; left out"
+    "grams": [
+     2.6,
+     2.6
+    ],
+    "how": "1 stick = 2.6 g (Relish estimate)"
    },
    {
     "line": "4 cups walnuts, finely chopped",
@@ -3786,22 +3874,22 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 7609.5,
-    "protein_g": 106.2,
-    "carbs_g": 714.8,
+    "calories": 7615.9,
+    "protein_g": 106.3,
+    "carbs_g": 716.9,
     "fat_g": 516.7,
     "saturated_fat_g": 152.0,
-    "fiber_g": 43.3,
-    "sugar_g": 419.0,
-    "sodium_mg": 3671.4
+    "fiber_g": 44.7,
+    "sugar_g": 419.1,
+    "sodium_mg": 3671.7
    },
    "per_serving": {
-    "calories": 317.1,
+    "calories": 317.3,
     "protein_g": 4.4,
-    "carbs_g": 29.8,
+    "carbs_g": 29.9,
     "fat_g": 21.5,
     "saturated_fat_g": 6.3,
-    "fiber_g": 1.8,
+    "fiber_g": 1.9,
     "sugar_g": 17.5,
     "sodium_mg": 153.0
    },
@@ -3813,7 +3901,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 1610,
+   "dish_g": 1608,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -4185,8 +4273,9 @@
     "how": "1 cup = 116 g (USDA: 1 cup slices)"
    },
    {
-    "line": "1/2 cup rice vinegar with 2 tbsp sugar",
+    "line": "1/2 cup rice vinegar",
     "food": "rice vinegar",
+    "part_of": "1/2 cup rice vinegar with 2 tbsp sugar",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -4198,6 +4287,22 @@
      119.0
     ],
     "how": "1 cup = 238 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tbsp sugar",
+    "food": "sugar",
+    "part_of": "1/2 cup rice vinegar with 2 tbsp sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     25.0,
+     25.0
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
    },
    {
     "line": "4  Vietnamese baguettes or soft French rolls",
@@ -4277,19 +4382,19 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1969.2,
+    "calories": 2066.0,
     "protein_g": 96.3,
-    "carbs_g": 93.8,
+    "carbs_g": 118.8,
     "fat_g": 130.7,
     "saturated_fat_g": 36.4,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 4948.6
+    "sodium_mg": 4948.9
    },
    "per_serving": {
-    "calories": 492.3,
+    "calories": 516.5,
     "protein_g": 24.1,
-    "carbs_g": 23.4,
+    "carbs_g": 29.7,
     "fat_g": 32.7,
     "saturated_fat_g": 9.1,
     "fiber_g": null,
@@ -4309,8 +4414,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 278,
-   "dish_g": 1124,
-   "share": 0.247,
+   "dish_g": 1149,
+   "share": 0.242,
    "per_serving_g": 69,
    "plants": 3
   },
@@ -4622,8 +4727,9 @@
     "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
-    "line": "2 sprigs thyme and 1 bay leaf",
+    "line": "2 sprigs thyme",
     "food": "thyme",
+    "part_of": "2 sprigs thyme and 1 bay leaf",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -4635,6 +4741,22 @@
      1.0
     ],
     "how": "1 sprig = 0.5 g (Relish estimate)"
+   },
+   {
+    "line": "1  bay leaf",
+    "food": "bay leaf",
+    "part_of": "2 sprigs thyme and 1 bay leaf",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02004",
+     "description": "Spices, bay leaf"
+    },
+    "grams": [
+     0.2,
+     0.2
+    ],
+    "how": "1 medium = 0.2 g (Relish estimate)"
    },
    {
     "line": "2  carrots, sliced",
@@ -4699,9 +4821,9 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 5340.0,
+    "calories": 5340.6,
     "protein_g": 308.5,
-    "carbs_g": 97.3,
+    "carbs_g": 97.5,
     "fat_g": 350.0,
     "saturated_fat_g": 144.2,
     "fiber_g": 14.9,
@@ -4709,7 +4831,7 @@
     "sodium_mg": 4194.1
    },
    "per_serving": {
-    "calories": 890.0,
+    "calories": 890.1,
     "protein_g": 51.4,
     "carbs_g": 16.2,
     "fat_g": 58.3,
@@ -4723,13 +4845,14 @@
    "left_out": [],
    "notes": [
     "bacon: sodium varies by brand; USDA's typical value is used",
-    "beef broth: sodium varies by brand; USDA's typical value is used"
+    "beef broth: sodium varies by brand; USDA's typical value is used",
+    "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
    ]
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 834,
-   "dish_g": 2433,
+   "dish_g": 2434,
    "share": 0.343,
    "per_serving_g": 139,
    "plants": 4
@@ -5818,8 +5941,9 @@
     "how": "1 lb = 453.592 g"
    },
    {
-    "line": "2 tbsp flour mixed with 1/4 cup water",
+    "line": "2 tbsp flour",
     "food": "flour",
+    "part_of": "2 tbsp flour mixed with 1/4 cup water",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -5831,6 +5955,14 @@
      15.6
     ],
     "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/4 cup water",
+    "food": "water",
+    "part_of": "2 tbsp flour mixed with 1/4 cup water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
    }
   ],
   "nutrition": {
@@ -7904,8 +8036,9 @@
     "how": "1 lb = 453.592 g"
    },
    {
-    "line": "1 lb smoked tofu, cubed, and 2 tsp smoked paprika",
+    "line": "1 lb smoked tofu, cubed",
     "food": "smoked tofu",
+    "part_of": "1 lb smoked tofu, cubed, and 2 tsp smoked paprika",
     "group": "legume",
     "state": "raw",
     "grams": [
@@ -7914,6 +8047,22 @@
     ],
     "how": "1 lb = 453.592 g",
     "problem": "no exact USDA food yet: smoked tofu"
+   },
+   {
+    "line": "2 tsp smoked paprika",
+    "food": "smoked paprika",
+    "part_of": "1 lb smoked tofu, cubed, and 2 tsp smoked paprika",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02028",
+     "description": "Spices, paprika"
+    },
+    "grams": [
+     4.6,
+     4.6
+    ],
+    "how": "1 tsp = 2.3 g (USDA: 1 tsp)"
    },
    {
     "line": "1  large onion, chopped",
@@ -8112,12 +8261,12 @@
   ],
   "nutrition": null,
   "unknown": [
-   "smoked tofu, cubed, and 2 tsp smoked paprika"
+   "smoked tofu, cubed"
   ],
   "plant": {
    "qualifying_g": 2574,
-   "dish_g": 2756,
-   "share": 0.934,
+   "dish_g": 2761,
+   "share": 0.932,
    "per_serving_g": 322,
    "plants": 7
   },
@@ -8180,8 +8329,9 @@
     "how": "1 lb = 453.592 g"
    },
    {
-    "line": "1 lb smoked tofu, cubed, and 2 tsp smoked paprika",
+    "line": "1 lb smoked tofu, cubed",
     "food": "smoked tofu",
+    "part_of": "1 lb smoked tofu, cubed, and 2 tsp smoked paprika",
     "group": "legume",
     "state": "raw",
     "grams": [
@@ -8190,6 +8340,22 @@
     ],
     "how": "1 lb = 453.592 g",
     "problem": "no exact USDA food yet: smoked tofu"
+   },
+   {
+    "line": "2 tsp smoked paprika",
+    "food": "smoked paprika",
+    "part_of": "1 lb smoked tofu, cubed, and 2 tsp smoked paprika",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02028",
+     "description": "Spices, paprika"
+    },
+    "grams": [
+     4.6,
+     4.6
+    ],
+    "how": "1 tsp = 2.3 g (USDA: 1 tsp)"
    },
    {
     "line": "1  large onion, chopped",
@@ -8388,12 +8554,12 @@
   ],
   "nutrition": null,
   "unknown": [
-   "smoked tofu, cubed, and 2 tsp smoked paprika"
+   "smoked tofu, cubed"
   ],
   "plant": {
    "qualifying_g": 2574,
-   "dish_g": 2756,
-   "share": 0.934,
+   "dish_g": 2761,
+   "share": 0.932,
    "per_serving_g": 322,
    "plants": 7
   },
@@ -11457,10 +11623,10 @@
      "description": "Cabbage, raw"
     },
     "grams": [
-     1248.0,
-     1248.0
+     908.0,
+     908.0
     ],
-    "how": "1 large = 1248 g (USDA: 1 head, large (about 7\" dia))"
+    "how": "1 head = 908 g (USDA: 1 head, medium (about 5-3/4\" dia))"
    },
    {
     "line": "1 lb ground beef",
@@ -11612,24 +11778,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2814.8,
-    "protein_g": 163.5,
-    "carbs_g": 283.8,
-    "fat_g": 121.0,
-    "saturated_fat_g": 44.9,
-    "fiber_g": 51.0,
+    "calories": 2729.8,
+    "protein_g": 159.2,
+    "carbs_g": 264.0,
+    "fat_g": 120.7,
+    "saturated_fat_g": 44.8,
+    "fiber_g": 42.5,
     "sugar_g": null,
-    "sodium_mg": 2149.4
+    "sodium_mg": 2088.2
    },
    "per_serving": {
-    "calories": 469.1,
-    "protein_g": 27.3,
-    "carbs_g": 47.3,
-    "fat_g": 20.2,
+    "calories": 455.0,
+    "protein_g": 26.5,
+    "carbs_g": 44.0,
+    "fat_g": 20.1,
     "saturated_fat_g": 7.5,
-    "fiber_g": 8.5,
+    "fiber_g": 7.1,
     "sugar_g": null,
-    "sodium_mg": 358.2
+    "sodium_mg": 348.0
    },
    "servings": 6,
    "at_least": [
@@ -11640,10 +11806,10 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 2152,
-   "dish_g": 3321,
-   "share": 0.648,
-   "per_serving_g": 359,
+   "qualifying_g": 1812,
+   "dish_g": 2981,
+   "share": 0.608,
+   "per_serving_g": 302,
    "plants": 3
   },
   "plant_packed": true
@@ -11764,10 +11930,10 @@
      "description": "Lettuce, cos or romaine, raw"
     },
     "grams": [
-     12.0,
-     12.0
+     1252.0,
+     1252.0
     ],
-    "how": "1 medium = 6 g (USDA: 1 leaf inner)"
+    "how": "1 head = 626 g (USDA: 1 head)"
    },
    {
     "line": "2 cups cubed day-old bread",
@@ -11907,24 +12073,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1727.2,
-    "protein_g": 27.8,
-    "carbs_g": 54.8,
-    "fat_g": 157.5,
-    "saturated_fat_g": 28.8,
-    "fiber_g": 3.0,
-    "sugar_g": 5.8,
-    "sodium_mg": 1704.1
+    "calories": 1938.0,
+    "protein_g": 43.0,
+    "carbs_g": 95.6,
+    "fat_g": 161.2,
+    "saturated_fat_g": 29.3,
+    "fiber_g": 29.0,
+    "sugar_g": 20.6,
+    "sodium_mg": 1803.3
    },
    "per_serving": {
-    "calories": 431.8,
-    "protein_g": 6.9,
-    "carbs_g": 13.7,
-    "fat_g": 39.4,
-    "saturated_fat_g": 7.2,
-    "fiber_g": 0.7,
-    "sugar_g": 1.5,
-    "sodium_mg": 426.0
+    "calories": 484.5,
+    "protein_g": 10.8,
+    "carbs_g": 23.9,
+    "fat_g": 40.3,
+    "saturated_fat_g": 7.3,
+    "fiber_g": 7.3,
+    "sugar_g": 5.1,
+    "sodium_mg": 450.8
    },
    "servings": 4,
    "at_least": [],
@@ -11937,10 +12103,10 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 12,
-   "dish_g": 335,
-   "share": 0.036,
-   "per_serving_g": 3,
+   "qualifying_g": 1252,
+   "dish_g": 1575,
+   "share": 0.795,
+   "per_serving_g": 313,
    "plants": 1
   },
   "plant_packed": false
@@ -12729,8 +12895,11 @@
      "ndb": "02010",
      "description": "Spices, cinnamon, ground"
     },
-    "problem": "no weight for one cinnamon",
-    "nutrition": "not measured; left out"
+    "grams": [
+     2.6,
+     2.6
+    ],
+    "how": "1 stick = 2.6 g (Relish estimate)"
    },
    {
     "line": "4  whole cloves",
@@ -12886,22 +13055,22 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 4923.8,
-    "protein_g": 255.0,
-    "carbs_g": 219.7,
-    "fat_g": 336.2,
+    "calories": 4930.2,
+    "protein_g": 255.1,
+    "carbs_g": 221.8,
+    "fat_g": 336.3,
     "saturated_fat_g": 133.4,
-    "fiber_g": 33.2,
+    "fiber_g": 34.6,
     "sugar_g": 59.0,
-    "sodium_mg": 4440.4
+    "sodium_mg": 4440.7
    },
    "per_serving": {
-    "calories": 820.6,
+    "calories": 821.7,
     "protein_g": 42.5,
-    "carbs_g": 36.6,
+    "carbs_g": 37.0,
     "fat_g": 56.0,
     "saturated_fat_g": 22.2,
-    "fiber_g": 5.5,
+    "fiber_g": 5.8,
     "sugar_g": 9.8,
     "sodium_mg": 740.1
    },
@@ -12918,7 +13087,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 1239,
-   "dish_g": 3383,
+   "dish_g": 3382,
    "share": 0.366,
    "per_serving_g": 207,
    "plants": 2
@@ -12998,8 +13167,11 @@
      "ndb": "02010",
      "description": "Spices, cinnamon, ground"
     },
-    "problem": "no weight for one cinnamon",
-    "nutrition": "not measured; left out"
+    "grams": [
+     2.6,
+     2.6
+    ],
+    "how": "1 stick = 2.6 g (Relish estimate)"
    },
    {
     "line": "4  whole cloves",
@@ -13200,22 +13372,22 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2019.2,
-    "protein_g": 64.1,
-    "carbs_g": 339.9,
+    "calories": 2025.6,
+    "protein_g": 64.2,
+    "carbs_g": 342.0,
     "fat_g": 57.2,
     "saturated_fat_g": 8.3,
-    "fiber_g": 69.3,
-    "sugar_g": 88.7,
-    "sodium_mg": 5350.6
+    "fiber_g": 70.6,
+    "sugar_g": 88.8,
+    "sodium_mg": 5350.8
    },
    "per_serving": {
-    "calories": 336.5,
+    "calories": 337.6,
     "protein_g": 10.7,
-    "carbs_g": 56.6,
+    "carbs_g": 57.0,
     "fat_g": 9.5,
     "saturated_fat_g": 1.4,
-    "fiber_g": 11.5,
+    "fiber_g": 11.8,
     "sugar_g": 14.8,
     "sodium_mg": 891.8
    },
@@ -13233,7 +13405,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 2203,
-   "dish_g": 2744,
+   "dish_g": 2743,
    "share": 0.803,
    "per_serving_g": 367,
    "plants": 4
@@ -13313,8 +13485,11 @@
      "ndb": "02010",
      "description": "Spices, cinnamon, ground"
     },
-    "problem": "no weight for one cinnamon",
-    "nutrition": "not measured; left out"
+    "grams": [
+     2.6,
+     2.6
+    ],
+    "how": "1 stick = 2.6 g (Relish estimate)"
    },
    {
     "line": "4  whole cloves",
@@ -13515,22 +13690,22 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2019.2,
-    "protein_g": 64.1,
-    "carbs_g": 339.9,
+    "calories": 2025.6,
+    "protein_g": 64.2,
+    "carbs_g": 342.0,
     "fat_g": 57.2,
     "saturated_fat_g": 8.3,
-    "fiber_g": 69.3,
-    "sugar_g": 88.7,
-    "sodium_mg": 5350.6
+    "fiber_g": 70.6,
+    "sugar_g": 88.8,
+    "sodium_mg": 5350.8
    },
    "per_serving": {
-    "calories": 336.5,
+    "calories": 337.6,
     "protein_g": 10.7,
-    "carbs_g": 56.6,
+    "carbs_g": 57.0,
     "fat_g": 9.5,
     "saturated_fat_g": 1.4,
-    "fiber_g": 11.5,
+    "fiber_g": 11.8,
     "sugar_g": 14.8,
     "sodium_mg": 891.8
    },
@@ -13548,7 +13723,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 2203,
-   "dish_g": 2744,
+   "dish_g": 2743,
    "share": 0.803,
    "per_serving_g": 367,
    "plants": 4
@@ -13976,7 +14151,11 @@
      "ndb": "02010",
      "description": "Spices, cinnamon, ground"
     },
-    "problem": "no weight for one cinnamon",
+    "grams": [
+     2.6,
+     2.6
+    ],
+    "how": "1 stick = 2.6 g (Relish estimate)",
     "nutrition": "left out (garnish, optional or for serving)"
    },
    {
@@ -19081,8 +19260,9 @@
     "how": "1 cup = 221 g (USDA: 1 cup)"
    },
    {
-    "line": "3/4 cup cashew cream with 1 tsp lemon juice",
+    "line": "3/4 cup cashew cream",
     "food": "cashews",
+    "part_of": "3/4 cup cashew cream with 1 tsp lemon juice",
     "group": "nut",
     "state": "raw",
     "sr": {
@@ -19094,6 +19274,22 @@
      102.8
     ],
     "how": "1 cup = 137 g (Relish estimate)"
+   },
+   {
+    "line": "1 tsp lemon juice",
+    "food": "lemon juice",
+    "part_of": "3/4 cup cashew cream with 1 tsp lemon juice",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09152",
+     "description": "Lemon juice, raw"
+    },
+    "grams": [
+     5.1,
+     5.1
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
    },
    {
     "line": "1 tbsp flour",
@@ -19141,8 +19337,17 @@
     "how": "1 tbsp = 13.5 g (USDA: 1 tablespoon)"
    },
    {
-    "line": "1/2 cup water, plus 2 tbsp more, for the nokedli",
+    "line": "1/2 cup water",
     "food": "water",
+    "part_of": "1/2 cup water, plus 2 tbsp more, for the nokedli",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "2 tbsp water",
+    "food": "water",
+    "part_of": "1/2 cup water, plus 2 tbsp more, for the nokedli",
     "group": "liquid",
     "state": "raw",
     "nutrition": "water: none, and left out of the dish weight"
@@ -19165,24 +19370,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2705.2,
+    "calories": 2706.3,
     "protein_g": 89.1,
-    "carbs_g": 315.4,
+    "carbs_g": 315.8,
     "fat_g": 136.0,
     "saturated_fat_g": 20.9,
     "fiber_g": 35.8,
-    "sugar_g": 50.1,
+    "sugar_g": 50.3,
     "sodium_mg": 4578.6
    },
    "per_serving": {
-    "calories": 676.3,
+    "calories": 676.6,
     "protein_g": 22.3,
     "carbs_g": 78.9,
     "fat_g": 34.0,
     "saturated_fat_g": 5.2,
     "fiber_g": 8.9,
-    "sugar_g": 12.5,
-    "sodium_mg": 1144.6
+    "sugar_g": 12.6,
+    "sodium_mg": 1144.7
    },
    "servings": 4,
    "at_least": [],
@@ -19195,8 +19400,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 1584,
-   "dish_g": 2061,
-   "share": 0.769,
+   "dish_g": 2066,
+   "share": 0.767,
    "per_serving_g": 396,
    "plants": 4
   },
@@ -22665,8 +22870,9 @@
     "how": "1 cup = 134.4 g (USDA: 1 tbsp x 16)"
    },
    {
-    "line": "1 1/2 tsp salt and 1 tsp black pepper",
+    "line": "1 1/2 tsp salt",
     "food": "salt",
+    "part_of": "1 1/2 tsp salt and 1 tsp black pepper",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -22678,6 +22884,22 @@
      9.0
     ],
     "how": "1 tsp = 6 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1 tsp black pepper",
+    "food": "black pepper",
+    "part_of": "1 1/2 tsp salt and 1 tsp black pepper",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02030",
+     "description": "Spices, pepper, black"
+    },
+    "grams": [
+     2.3,
+     2.3
+    ],
+    "how": "1 tsp = 2.3 g (USDA: 1 tsp, ground)"
    },
    {
     "line": "white or broken rice, to serve",
@@ -22694,22 +22916,22 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 3487.6,
-    "protein_g": 190.2,
-    "carbs_g": 97.4,
+    "calories": 3493.4,
+    "protein_g": 190.4,
+    "carbs_g": 98.8,
     "fat_g": 260.9,
-    "saturated_fat_g": 62.4,
-    "fiber_g": 17.6,
-    "sugar_g": 37.7,
-    "sodium_mg": 6424.0
+    "saturated_fat_g": 62.5,
+    "fiber_g": 18.2,
+    "sugar_g": 37.8,
+    "sodium_mg": 6424.4
    },
    "per_serving": {
-    "calories": 581.3,
+    "calories": 582.2,
     "protein_g": 31.7,
-    "carbs_g": 16.2,
+    "carbs_g": 16.5,
     "fat_g": 43.5,
     "saturated_fat_g": 10.4,
-    "fiber_g": 2.9,
+    "fiber_g": 3.0,
     "sugar_g": 6.3,
     "sodium_mg": 1070.7
    },
@@ -22730,7 +22952,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 750,
-   "dish_g": 2246,
+   "dish_g": 2249,
    "share": 0.334,
    "per_serving_g": 125,
    "plants": 1
@@ -22742,8 +22964,9 @@
   "fingerprint": "f7f49fbd0e",
   "ingredients": [
    {
-    "line": "3 lb extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained",
+    "line": "3 lb extra-firm tofu, pressed and cut into thick slabs",
     "food": "tofu (extra-firm)",
+    "part_of": "3 lb extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained",
     "group": "legume",
     "state": "raw",
     "sr": {
@@ -22755,6 +22978,22 @@
      1360.8
     ],
     "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "1 can (15 oz) chickpeas",
+    "food": "chickpeas (canned)",
+    "part_of": "3 lb extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained",
+    "group": "legume",
+    "state": "canned",
+    "sr": {
+     "ndb": "16359",
+     "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained, rinsed in tap water"
+    },
+    "grams": [
+     425.2,
+     425.2
+    ],
+    "how": "15 oz container"
    },
    {
     "line": "4  lemons, juiced",
@@ -22915,8 +23154,9 @@
     "how": "1 cup = 134.4 g (USDA: 1 tbsp x 16)"
    },
    {
-    "line": "1 1/2 tsp salt and 1 tsp black pepper",
+    "line": "1 1/2 tsp salt",
     "food": "salt",
+    "part_of": "1 1/2 tsp salt and 1 tsp black pepper",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -22928,6 +23168,22 @@
      9.0
     ],
     "how": "1 tsp = 6 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1 tsp black pepper",
+    "food": "black pepper",
+    "part_of": "1 1/2 tsp salt and 1 tsp black pepper",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02030",
+     "description": "Spices, pepper, black"
+    },
+    "grams": [
+     2.3,
+     2.3
+    ],
+    "how": "1 tsp = 2.3 g (USDA: 1 tsp, ground)"
    },
    {
     "line": "white or broken rice, to serve",
@@ -22944,24 +23200,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2244.8,
-    "protein_g": 148.3,
-    "carbs_g": 112.3,
-    "fat_g": 153.7,
-    "saturated_fat_g": 26.2,
-    "fiber_g": 31.2,
-    "sugar_g": 48.1,
-    "sodium_mg": 5278.0
+    "calories": 2837.4,
+    "protein_g": 178.5,
+    "carbs_g": 211.0,
+    "fat_g": 164.3,
+    "saturated_fat_g": 27.1,
+    "fiber_g": 58.5,
+    "sugar_g": 65.1,
+    "sodium_mg": 6180.0
    },
    "per_serving": {
-    "calories": 374.1,
-    "protein_g": 24.7,
-    "carbs_g": 18.7,
-    "fat_g": 25.6,
-    "saturated_fat_g": 4.4,
-    "fiber_g": 5.2,
-    "sugar_g": 8.0,
-    "sodium_mg": 879.7
+    "calories": 472.9,
+    "protein_g": 29.7,
+    "carbs_g": 35.2,
+    "fat_g": 27.4,
+    "saturated_fat_g": 4.5,
+    "fiber_g": 9.8,
+    "sugar_g": 10.8,
+    "sodium_mg": 1030.0
    },
    "servings": 6,
    "at_least": [],
@@ -22979,11 +23235,11 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 2111,
-   "dish_g": 2528,
-   "share": 0.835,
-   "per_serving_g": 352,
-   "plants": 2
+   "qualifying_g": 2536,
+   "dish_g": 2956,
+   "share": 0.858,
+   "per_serving_g": 423,
+   "plants": 3
   },
   "plant_packed": true
  },
@@ -22992,8 +23248,9 @@
   "fingerprint": "f7f49fbd0e",
   "ingredients": [
    {
-    "line": "3 lb extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained",
+    "line": "3 lb extra-firm tofu, pressed and cut into thick slabs",
     "food": "tofu (extra-firm)",
+    "part_of": "3 lb extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained",
     "group": "legume",
     "state": "raw",
     "sr": {
@@ -23005,6 +23262,22 @@
      1360.8
     ],
     "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "1 can (15 oz) chickpeas",
+    "food": "chickpeas (canned)",
+    "part_of": "3 lb extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained",
+    "group": "legume",
+    "state": "canned",
+    "sr": {
+     "ndb": "16359",
+     "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained, rinsed in tap water"
+    },
+    "grams": [
+     425.2,
+     425.2
+    ],
+    "how": "15 oz container"
    },
    {
     "line": "4  lemons, juiced",
@@ -23165,8 +23438,9 @@
     "how": "1 cup = 134.4 g (USDA: 1 tbsp x 16)"
    },
    {
-    "line": "1 1/2 tsp salt and 1 tsp black pepper",
+    "line": "1 1/2 tsp salt",
     "food": "salt",
+    "part_of": "1 1/2 tsp salt and 1 tsp black pepper",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -23178,6 +23452,22 @@
      9.0
     ],
     "how": "1 tsp = 6 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1 tsp black pepper",
+    "food": "black pepper",
+    "part_of": "1 1/2 tsp salt and 1 tsp black pepper",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02030",
+     "description": "Spices, pepper, black"
+    },
+    "grams": [
+     2.3,
+     2.3
+    ],
+    "how": "1 tsp = 2.3 g (USDA: 1 tsp, ground)"
    },
    {
     "line": "white or broken rice, to serve",
@@ -23194,24 +23484,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2244.8,
-    "protein_g": 148.3,
-    "carbs_g": 112.3,
-    "fat_g": 153.7,
-    "saturated_fat_g": 26.2,
-    "fiber_g": 31.2,
-    "sugar_g": 48.1,
-    "sodium_mg": 5278.0
+    "calories": 2837.4,
+    "protein_g": 178.5,
+    "carbs_g": 211.0,
+    "fat_g": 164.3,
+    "saturated_fat_g": 27.1,
+    "fiber_g": 58.5,
+    "sugar_g": 65.1,
+    "sodium_mg": 6180.0
    },
    "per_serving": {
-    "calories": 374.1,
-    "protein_g": 24.7,
-    "carbs_g": 18.7,
-    "fat_g": 25.6,
-    "saturated_fat_g": 4.4,
-    "fiber_g": 5.2,
-    "sugar_g": 8.0,
-    "sodium_mg": 879.7
+    "calories": 472.9,
+    "protein_g": 29.7,
+    "carbs_g": 35.2,
+    "fat_g": 27.4,
+    "saturated_fat_g": 4.5,
+    "fiber_g": 9.8,
+    "sugar_g": 10.8,
+    "sodium_mg": 1030.0
    },
    "servings": 6,
    "at_least": [],
@@ -23229,11 +23519,11 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 2111,
-   "dish_g": 2528,
-   "share": 0.835,
-   "per_serving_g": 352,
-   "plants": 2
+   "qualifying_g": 2536,
+   "dish_g": 2956,
+   "share": 0.858,
+   "per_serving_g": 423,
+   "plants": 3
   },
   "plant_packed": true
  },
@@ -24627,8 +24917,9 @@
     "how": "1 cup = 255 g (USDA: 1 cup)"
    },
    {
-    "line": "1 tbsp cornstarch mixed with 2 tbsp water",
+    "line": "1 tbsp cornstarch",
     "food": "cornstarch",
+    "part_of": "1 tbsp cornstarch mixed with 2 tbsp water",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -24640,6 +24931,14 @@
      8.0
     ],
     "how": "1 cup = 128 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tbsp water",
+    "food": "water",
+    "part_of": "1 tbsp cornstarch mixed with 2 tbsp water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
    },
    {
     "line": "1 tsp ground Sichuan peppercorns",
@@ -27742,8 +28041,9 @@
     "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
-    "line": "2 sprigs thyme and 1 bay leaf",
+    "line": "2 sprigs thyme",
     "food": "thyme",
+    "part_of": "2 sprigs thyme and 1 bay leaf",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -27755,6 +28055,22 @@
      1.0
     ],
     "how": "1 sprig = 0.5 g (Relish estimate)"
+   },
+   {
+    "line": "1  bay leaf",
+    "food": "bay leaf",
+    "part_of": "2 sprigs thyme and 1 bay leaf",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02004",
+     "description": "Spices, bay leaf"
+    },
+    "grams": [
+     0.2,
+     0.2
+    ],
+    "how": "1 medium = 0.2 g (Relish estimate)"
    },
    {
     "line": "10 oz mushrooms, quartered",
@@ -27804,17 +28120,17 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 4374.5,
+    "calories": 4375.1,
     "protein_g": 246.4,
-    "carbs_g": 76.0,
+    "carbs_g": 76.2,
     "fat_g": 301.1,
     "saturated_fat_g": 94.3,
-    "fiber_g": 9.9,
+    "fiber_g": 10.0,
     "sugar_g": 27.4,
-    "sodium_mg": 3313.9
+    "sodium_mg": 3314.0
    },
    "per_serving": {
-    "calories": 729.1,
+    "calories": 729.2,
     "protein_g": 41.1,
     "carbs_g": 12.7,
     "fat_g": 50.2,
@@ -27828,7 +28144,8 @@
    "left_out": [],
    "notes": [
     "bacon: sodium varies by brand; USDA's typical value is used",
-    "chicken broth: sodium varies by brand; USDA's typical value is used"
+    "chicken broth: sodium varies by brand; USDA's typical value is used",
+    "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
    ]
   },
   "unknown": [],
@@ -29291,8 +29608,9 @@
     "nutrition": "frying oil: left out; the amount soaked up isn't known"
    },
    {
-    "line": "1/2 cup mayonnaise mixed with 2 tbsp ketchup and hot sauce, for dipping",
+    "line": "1/2 cup mayonnaise",
     "food": "mayonnaise",
+    "part_of": "1/2 cup mayonnaise mixed with 2 tbsp ketchup and hot sauce, for dipping",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -29304,6 +29622,22 @@
      110.0
     ],
     "how": "1 cup = 220 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tbsp ketchup and hot sauce",
+    "food": "ketchup",
+    "part_of": "1/2 cup mayonnaise mixed with 2 tbsp ketchup and hot sauce, for dipping",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "11935",
+     "description": "Catsup"
+    },
+    "grams": [
+     34.0,
+     34.0
+    ],
+    "how": "1 tbsp = 17 g (USDA: 1 tbsp)"
    },
    {
     "line": "French fries, coleslaw or peas and rice, to serve",
@@ -29325,24 +29659,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2549.8,
-    "protein_g": 216.6,
-    "carbs_g": 165.7,
+    "calories": 2584.2,
+    "protein_g": 216.9,
+    "carbs_g": 175.0,
     "fat_g": 106.1,
-    "saturated_fat_g": 21.1,
-    "fiber_g": 6.1,
-    "sugar_g": 7.8,
-    "sodium_mg": 4265.8
+    "saturated_fat_g": 21.2,
+    "fiber_g": 6.2,
+    "sugar_g": 15.1,
+    "sodium_mg": 4574.2
    },
    "per_serving": {
-    "calories": 637.5,
-    "protein_g": 54.1,
-    "carbs_g": 41.4,
+    "calories": 646.0,
+    "protein_g": 54.2,
+    "carbs_g": 43.7,
     "fat_g": 26.5,
     "saturated_fat_g": 5.3,
     "fiber_g": 1.5,
-    "sugar_g": 2.0,
-    "sodium_mg": 1066.5
+    "sugar_g": 3.8,
+    "sodium_mg": 1143.5
    },
    "servings": 4,
    "at_least": [
@@ -29356,6 +29690,7 @@
    ],
    "notes": [
     "'French fries, coleslaw or peas and rice, to serve': worked out with the first option, french fries",
+    "ketchup: sodium varies by brand; USDA's typical value is used",
     "mayonnaise: sodium varies by brand; USDA's typical value is used",
     "oil soaked up in frying isn't counted"
    ]
@@ -29363,7 +29698,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 1314,
+   "dish_g": 1348,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -29535,8 +29870,9 @@
     "nutrition": "frying oil: left out; the amount soaked up isn't known"
    },
    {
-    "line": "1/2 cup mayonnaise mixed with 2 tbsp ketchup and hot sauce, for dipping",
+    "line": "1/2 cup mayonnaise",
     "food": "mayonnaise",
+    "part_of": "1/2 cup mayonnaise mixed with 2 tbsp ketchup and hot sauce, for dipping",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -29548,6 +29884,22 @@
      110.0
     ],
     "how": "1 cup = 220 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tbsp ketchup and hot sauce",
+    "food": "ketchup",
+    "part_of": "1/2 cup mayonnaise mixed with 2 tbsp ketchup and hot sauce, for dipping",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "11935",
+     "description": "Catsup"
+    },
+    "grams": [
+     34.0,
+     34.0
+    ],
+    "how": "1 tbsp = 17 g (USDA: 1 tbsp)"
    },
    {
     "line": "French fries, coleslaw or peas and rice, to serve",
@@ -29573,8 +29925,8 @@
   ],
   "plant": {
    "qualifying_g": 680,
-   "dish_g": 1314,
-   "share": 0.518,
+   "dish_g": 1348,
+   "share": 0.505,
    "per_serving_g": 170,
    "plants": 1
   },
@@ -29745,8 +30097,9 @@
     "nutrition": "frying oil: left out; the amount soaked up isn't known"
    },
    {
-    "line": "1/2 cup vegan mayo mixed with 2 tbsp ketchup and hot sauce, for dipping",
+    "line": "1/2 cup vegan mayo",
     "food": "dairy-free substitute",
+    "part_of": "1/2 cup vegan mayo mixed with 2 tbsp ketchup and hot sauce, for dipping",
     "group": "dairy",
     "state": "raw",
     "grams": [
@@ -29755,6 +30108,22 @@
     ],
     "how": "1 cup = 240 g (Relish estimate)",
     "problem": "no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter)"
+   },
+   {
+    "line": "2 tbsp ketchup and hot sauce",
+    "food": "ketchup",
+    "part_of": "1/2 cup vegan mayo mixed with 2 tbsp ketchup and hot sauce, for dipping",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "11935",
+     "description": "Catsup"
+    },
+    "grams": [
+     34.0,
+     34.0
+    ],
+    "how": "1 tbsp = 17 g (USDA: 1 tbsp)"
    },
    {
     "line": "French fries, vinegar slaw or peas and rice, to serve",
@@ -29778,12 +30147,12 @@
   "nutrition": null,
   "unknown": [
    "king oyster mushrooms, sliced lengthwise into 1/3-inch planks",
-   "vegan mayo mixed with 2 tbsp ketchup and hot sauce, for dipping"
+   "vegan mayo"
   ],
   "plant": {
    "qualifying_g": 680,
-   "dish_g": 1239,
-   "share": 0.549,
+   "dish_g": 1273,
+   "share": 0.534,
    "per_serving_g": 170,
    "plants": 1
   },
@@ -33597,8 +33966,9 @@
     "how": "1 tbsp = 13.6 g (USDA: 1 tbsp)"
    },
    {
-    "line": "3 tbsp soy sauce and 1 tbsp rice vinegar, for dipping",
+    "line": "3 tbsp soy sauce",
     "food": "soy sauce",
+    "part_of": "3 tbsp soy sauce and 1 tbsp rice vinegar, for dipping",
     "group": "sauce",
     "state": "raw",
     "sr": {
@@ -33610,6 +33980,22 @@
      48.0
     ],
     "how": "1 tbsp = 16 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1 tbsp rice vinegar",
+    "food": "rice vinegar",
+    "part_of": "3 tbsp soy sauce and 1 tbsp rice vinegar, for dipping",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02053",
+     "description": "Vinegar, distilled"
+    },
+    "grams": [
+     14.9,
+     14.9
+    ],
+    "how": "1 tbsp = 14.9 g (USDA: 1 tbsp)"
    }
   ],
   "nutrition": null,
@@ -33618,8 +34004,8 @@
   ],
   "plant": {
    "qualifying_g": 185,
-   "dish_g": 1076,
-   "share": 0.172,
+   "dish_g": 1091,
+   "share": 0.17,
    "per_serving_g": 46,
    "plants": 2
   },
@@ -38296,8 +38682,9 @@
     "how": "1 tsp = 6 g (USDA: 1 tsp)"
    },
    {
-    "line": "1 cup all-purpose flour, plus 1/4 cup for dusting",
+    "line": "1 cup all-purpose flour",
     "food": "flour",
+    "part_of": "1 cup all-purpose flour, plus 1/4 cup for dusting",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -38307,6 +38694,22 @@
     "grams": [
      125.0,
      125.0
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/4 cup all-purpose flour",
+    "food": "flour",
+    "part_of": "1 cup all-purpose flour, plus 1/4 cup for dusting",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     31.2,
+     31.2
     ],
     "how": "1 cup = 125 g (USDA: 1 cup)"
    },
@@ -38530,24 +38933,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2739.8,
-    "protein_g": 160.1,
-    "carbs_g": 258.0,
-    "fat_g": 119.6,
-    "saturated_fat_g": 27.1,
-    "fiber_g": 30.8,
-    "sugar_g": 22.4,
-    "sodium_mg": 5263.8
+    "calories": 2853.6,
+    "protein_g": 163.3,
+    "carbs_g": 281.8,
+    "fat_g": 119.9,
+    "saturated_fat_g": 27.2,
+    "fiber_g": 31.7,
+    "sugar_g": 22.5,
+    "sodium_mg": 5264.4
    },
    "per_serving": {
-    "calories": 685.0,
-    "protein_g": 40.0,
-    "carbs_g": 64.5,
-    "fat_g": 29.9,
+    "calories": 713.4,
+    "protein_g": 40.8,
+    "carbs_g": 70.5,
+    "fat_g": 30.0,
     "saturated_fat_g": 6.8,
-    "fiber_g": 7.7,
+    "fiber_g": 7.9,
     "sugar_g": 5.6,
-    "sodium_mg": 1315.9
+    "sodium_mg": 1316.1
    },
    "servings": 4,
    "at_least": [
@@ -38573,8 +38976,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 484,
-   "dish_g": 1938,
-   "share": 0.249,
+   "dish_g": 1969,
+   "share": 0.246,
    "per_serving_g": 121,
    "plants": 3
   },
@@ -42424,10 +42827,10 @@
      "description": "Lettuce, butterhead (includes boston and bibb types), raw"
     },
     "grams": [
-     7.5,
-     7.5
+     163.0,
+     163.0
     ],
-    "how": "1 leaf = 7.5 g (USDA: 1 leaf, medium)"
+    "how": "1 head = 163 g (USDA: 1 head (5\" dia))"
    },
    {
     "line": "1  cucumber, thinly sliced",
@@ -42465,10 +42868,10 @@
    "gochujang"
   ],
   "plant": {
-   "qualifying_g": 238,
-   "dish_g": 778,
-   "share": 0.306,
-   "per_serving_g": 60,
+   "qualifying_g": 394,
+   "dish_g": 934,
+   "share": 0.422,
+   "per_serving_g": 98,
    "plants": 3
   },
   "plant_packed": false
@@ -48117,8 +48520,9 @@
     "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
-    "line": "2 inch ginger and 2 inch galangal",
+    "line": "2 inch ginger",
     "food": "ginger",
+    "part_of": "2 inch ginger and 2 inch galangal",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -48130,6 +48534,19 @@
      30.0
     ],
     "how": "1 inch = 15 g (Relish estimate)"
+   },
+   {
+    "line": "2 inch galangal",
+    "food": "small herbs",
+    "part_of": "2 inch ginger and 2 inch galangal",
+    "group": "seasoning",
+    "state": "raw",
+    "grams": [
+     30.0,
+     30.0
+    ],
+    "how": "1 inch = 15 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "10  dried red chiles, soaked",
@@ -48270,6 +48687,7 @@
    "servings": 6,
    "at_least": [],
    "left_out": [
+    "galangal (no USDA data)",
     "makrut lime leaves (no USDA data)",
     "palm sugar (no USDA data)"
    ],
@@ -48278,8 +48696,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 200,
-   "dish_g": 2299,
-   "share": 0.087,
+   "dish_g": 2329,
+   "share": 0.086,
    "per_serving_g": 33,
    "plants": 1
   },
@@ -50373,8 +50791,11 @@
      "ndb": "02010",
      "description": "Spices, cinnamon, ground"
     },
-    "problem": "no weight for one cinnamon",
-    "nutrition": "not measured; left out"
+    "grams": [
+     2.6,
+     2.6
+    ],
+    "how": "1 stick = 2.6 g (Relish estimate)"
    },
    {
     "line": "6  green cardamom pods, cracked",
@@ -50519,24 +50940,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 5017.2,
-    "protein_g": 227.2,
-    "carbs_g": 484.8,
+    "calories": 5023.6,
+    "protein_g": 227.3,
+    "carbs_g": 486.9,
     "fat_g": 239.5,
-    "saturated_fat_g": 57.3,
-    "fiber_g": 26.1,
-    "sugar_g": 59.5,
-    "sodium_mg": 5640.1
+    "saturated_fat_g": 57.4,
+    "fiber_g": 27.5,
+    "sugar_g": 59.6,
+    "sodium_mg": 5640.3
    },
    "per_serving": {
-    "calories": 836.2,
+    "calories": 837.3,
     "protein_g": 37.9,
-    "carbs_g": 80.8,
+    "carbs_g": 81.1,
     "fat_g": 39.9,
     "saturated_fat_g": 9.6,
-    "fiber_g": 4.4,
+    "fiber_g": 4.6,
     "sugar_g": 9.9,
-    "sodium_mg": 940.0
+    "sodium_mg": 940.1
    },
    "servings": 6,
    "at_least": [],
@@ -50551,7 +50972,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 614,
-   "dish_g": 3340,
+   "dish_g": 3338,
    "share": 0.184,
    "per_serving_g": 102,
    "plants": 4
@@ -51164,8 +51585,9 @@
     "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
    },
    {
-    "line": "7 oz silken tofu, blended with 1 tbsp cornstarch, a pinch of turmeric and a pinch of salt",
+    "line": "7 oz silken tofu",
     "food": "silken tofu",
+    "part_of": "7 oz silken tofu, blended with 1 tbsp cornstarch, a pinch of turmeric and a pinch of salt",
     "group": "legume",
     "state": "raw",
     "sr": {
@@ -51177,6 +51599,22 @@
      198.4
     ],
     "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "1 tbsp cornstarch",
+    "food": "cornstarch",
+    "part_of": "7 oz silken tofu, blended with 1 tbsp cornstarch, a pinch of turmeric and a pinch of salt",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20027",
+     "description": "Cornstarch"
+    },
+    "grams": [
+     8.0,
+     8.0
+    ],
+    "how": "1 cup = 128 g (USDA: 1 cup)"
    },
    {
     "line": "1  green onion, sliced",
@@ -51215,8 +51653,8 @@
   ],
   "plant": {
    "qualifying_g": 552,
-   "dish_g": 1250,
-   "share": 0.442,
+   "dish_g": 1258,
+   "share": 0.439,
    "per_serving_g": 276,
    "plants": 3
   },
@@ -54383,8 +54821,9 @@
     "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
    },
    {
-    "line": "1 tsp allspice and 1 tsp cinnamon",
+    "line": "1 tsp allspice",
     "food": "allspice",
+    "part_of": "1 tsp allspice and 1 tsp cinnamon",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -54396,6 +54835,22 @@
      1.9
     ],
     "how": "1 tsp = 1.9 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1 tsp cinnamon",
+    "food": "cinnamon",
+    "part_of": "1 tsp allspice and 1 tsp cinnamon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02010",
+     "description": "Spices, cinnamon, ground"
+    },
+    "grams": [
+     2.6,
+     2.6
+    ],
+    "how": "1 tsp = 2.6 g (USDA: 1 tsp)"
    },
    {
     "line": "1/2 lb ground lamb, for the filling",
@@ -54473,22 +54928,22 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2670.9,
-    "protein_g": 138.7,
-    "carbs_g": 134.0,
+    "calories": 2677.3,
+    "protein_g": 138.8,
+    "carbs_g": 136.1,
     "fat_g": 179.0,
     "saturated_fat_g": 65.8,
-    "fiber_g": 23.3,
-    "sugar_g": 11.5,
-    "sodium_mg": 450.0
+    "fiber_g": 24.7,
+    "sugar_g": 11.6,
+    "sodium_mg": 450.3
    },
    "per_serving": {
-    "calories": 445.1,
+    "calories": 446.2,
     "protein_g": 23.1,
-    "carbs_g": 22.3,
+    "carbs_g": 22.7,
     "fat_g": 29.8,
     "saturated_fat_g": 11.0,
-    "fiber_g": 3.9,
+    "fiber_g": 4.1,
     "sugar_g": 1.9,
     "sodium_mg": 75.0
    },
@@ -54510,8 +54965,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 584,
-   "dish_g": 1562,
-   "share": 0.374,
+   "dish_g": 1565,
+   "share": 0.373,
    "per_serving_g": 97,
    "plants": 2
   },
@@ -56704,8 +57159,9 @@
     "how": "1 tsp = 6 g (USDA: 1 tsp)"
    },
    {
-    "line": "1/2 cup panko breadcrumbs mixed with 1 tbsp melted butter",
+    "line": "1/2 cup panko breadcrumbs",
     "food": "breadcrumbs",
+    "part_of": "1/2 cup panko breadcrumbs mixed with 1 tbsp melted butter",
     "group": "grain",
     "state": "raw",
     "sr": {
@@ -56717,28 +57173,44 @@
      54.0
     ],
     "how": "1 cup = 108 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 tbsp melted butter",
+    "food": "butter",
+    "part_of": "1/2 cup panko breadcrumbs mixed with 1 tbsp melted butter",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01001",
+     "description": "Butter, salted"
+    },
+    "grams": [
+     14.2,
+     14.2
+    ],
+    "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
    }
   ],
   "nutrition": {
    "batch": {
-    "calories": 4692.7,
-    "protein_g": 196.7,
-    "carbs_g": 450.8,
-    "fat_g": 230.6,
-    "saturated_fat_g": 130.1,
+    "calories": 4794.5,
+    "protein_g": 196.8,
+    "carbs_g": 450.9,
+    "fat_g": 242.1,
+    "saturated_fat_g": 137.4,
     "fiber_g": 18.0,
     "sugar_g": 54.8,
-    "sodium_mg": 6435.3
+    "sodium_mg": 6526.7
    },
    "per_serving": {
-    "calories": 586.6,
+    "calories": 599.3,
     "protein_g": 24.6,
     "carbs_g": 56.4,
-    "fat_g": 28.8,
-    "saturated_fat_g": 16.3,
+    "fat_g": 30.3,
+    "saturated_fat_g": 17.2,
     "fiber_g": 2.2,
     "sugar_g": 6.8,
-    "sodium_mg": 804.4
+    "sodium_mg": 815.8
    },
    "servings": 8,
    "at_least": [],
@@ -56752,7 +57224,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 2380,
+   "dish_g": 2395,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -58285,8 +58757,9 @@
     "nutrition": "water: none, and left out of the dish weight"
    },
    {
-    "line": "1 lb finely chopped mushrooms and 1 cup cooked brown lentils",
+    "line": "1 lb finely chopped mushrooms",
     "food": "mushrooms",
+    "part_of": "1 lb finely chopped mushrooms and 1 cup cooked brown lentils",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -58298,6 +58771,22 @@
      453.6
     ],
     "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "1 cup cooked brown lentils",
+    "food": "lentils (canned)",
+    "part_of": "1 lb finely chopped mushrooms and 1 cup cooked brown lentils",
+    "group": "legume",
+    "state": "cooked",
+    "sr": {
+     "ndb": "16370",
+     "description": "Lentils, mature seeds, cooked, boiled, with salt"
+    },
+    "grams": [
+     198.0,
+     198.0
+    ],
+    "how": "1 cup = 198 g (USDA: 1 cup)"
    },
    {
     "line": "2  onions, finely chopped",
@@ -58497,24 +58986,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1992.2,
-    "protein_g": 81.4,
-    "carbs_g": 324.8,
-    "fat_g": 45.7,
-    "saturated_fat_g": 12.1,
-    "fiber_g": 45.7,
-    "sugar_g": 52.8,
-    "sodium_mg": 3731.6
+    "calories": 2217.9,
+    "protein_g": 99.3,
+    "carbs_g": 363.5,
+    "fat_g": 46.4,
+    "saturated_fat_g": 12.3,
+    "fiber_g": 61.4,
+    "sugar_g": 56.4,
+    "sodium_mg": 4202.8
    },
    "per_serving": {
-    "calories": 332.0,
-    "protein_g": 13.6,
-    "carbs_g": 54.1,
-    "fat_g": 7.6,
+    "calories": 369.7,
+    "protein_g": 16.5,
+    "carbs_g": 60.6,
+    "fat_g": 7.7,
     "saturated_fat_g": 2.0,
-    "fiber_g": 7.6,
-    "sugar_g": 8.8,
-    "sodium_mg": 621.9
+    "fiber_g": 10.2,
+    "sugar_g": 9.4,
+    "sodium_mg": 700.5
    },
    "servings": 6,
    "at_least": [],
@@ -58525,11 +59014,11 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 1075,
-   "dish_g": 1744,
-   "share": 0.616,
-   "per_serving_g": 179,
-   "plants": 4
+   "qualifying_g": 1273,
+   "dish_g": 1942,
+   "share": 0.655,
+   "per_serving_g": 212,
+   "plants": 5
   },
   "plant_packed": true
  },
@@ -58575,8 +59064,9 @@
     "nutrition": "water: none, and left out of the dish weight"
    },
    {
-    "line": "1 lb finely chopped mushrooms and 1 cup cooked brown lentils",
+    "line": "1 lb finely chopped mushrooms",
     "food": "mushrooms",
+    "part_of": "1 lb finely chopped mushrooms and 1 cup cooked brown lentils",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -58588,6 +59078,22 @@
      453.6
     ],
     "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "1 cup cooked brown lentils",
+    "food": "lentils (canned)",
+    "part_of": "1 lb finely chopped mushrooms and 1 cup cooked brown lentils",
+    "group": "legume",
+    "state": "cooked",
+    "sr": {
+     "ndb": "16370",
+     "description": "Lentils, mature seeds, cooked, boiled, with salt"
+    },
+    "grams": [
+     198.0,
+     198.0
+    ],
+    "how": "1 cup = 198 g (USDA: 1 cup)"
    },
    {
     "line": "2  onions, finely chopped",
@@ -58787,11 +59293,11 @@
    "plain unsweetened dairy-free yogurt"
   ],
   "plant": {
-   "qualifying_g": 1075,
-   "dish_g": 1738,
-   "share": 0.618,
-   "per_serving_g": 179,
-   "plants": 4
+   "qualifying_g": 1273,
+   "dish_g": 1936,
+   "share": 0.657,
+   "per_serving_g": 212,
+   "plants": 5
   },
   "plant_packed": true
  },
@@ -59483,8 +59989,11 @@
      "ndb": "02010",
      "description": "Spices, cinnamon, ground"
     },
-    "problem": "no weight for one cinnamon",
-    "nutrition": "not measured; left out"
+    "grams": [
+     2.6,
+     2.6
+    ],
+    "how": "1 stick = 2.6 g (Relish estimate)"
    },
    {
     "line": "1/2 cup roasted peanuts",
@@ -59508,7 +60017,7 @@
   ],
   "plant": {
    "qualifying_g": 110,
-   "dish_g": 2456,
+   "dish_g": 2454,
    "share": 0.045,
    "per_serving_g": 28,
    "plants": 1
@@ -60160,8 +60669,9 @@
     "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
    },
    {
-    "line": "1  apple and 1 pear, diced",
+    "line": "1  apple",
     "food": "apple",
+    "part_of": "1  apple and 1 pear, diced",
     "group": "fruit",
     "state": "raw",
     "sr": {
@@ -60173,6 +60683,22 @@
      182.0
     ],
     "how": "1 medium = 182 g (USDA: 1 medium (3\" dia))"
+   },
+   {
+    "line": "1  pear",
+    "food": "pear",
+    "part_of": "1  apple and 1 pear, diced",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09252",
+     "description": "Pears, raw"
+    },
+    "grams": [
+     178.0,
+     178.0
+    ],
+    "how": "1 medium = 178 g (USDA: 1 medium)"
    },
    {
     "line": "1  peach or plantain, diced",
@@ -60362,11 +60888,11 @@
    "Mexican crema"
   ],
   "plant": {
-   "qualifying_g": 1111,
-   "dish_g": 2076,
-   "share": 0.535,
-   "per_serving_g": 185,
-   "plants": 7
+   "qualifying_g": 1289,
+   "dish_g": 2254,
+   "share": 0.572,
+   "per_serving_g": 215,
+   "plants": 8
   },
   "plant_packed": true
  },
@@ -61934,8 +62460,9 @@
     "nutrition": "water: none, and left out of the dish weight"
    },
    {
-    "line": "3 stalks lemongrass, bruised, plus 1 stalk finely chopped",
+    "line": "3 stalks lemongrass, bruised",
     "food": "lemongrass",
+    "part_of": "3 stalks lemongrass, bruised, plus 1 stalk finely chopped",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -61945,6 +62472,22 @@
     "grams": [
      60.0,
      60.0
+    ],
+    "how": "1 stalk = 20 g (Relish estimate)"
+   },
+   {
+    "line": "1 stalk lemongrass, bruised",
+    "food": "lemongrass",
+    "part_of": "3 stalks lemongrass, bruised, plus 1 stalk finely chopped",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11972",
+     "description": "Lemon grass (citronella), raw"
+    },
+    "grams": [
+     20.0,
+     20.0
     ],
     "how": "1 stalk = 20 g (Relish estimate)"
    },
@@ -62051,8 +62594,9 @@
     "nutrition": "not in USDA data: listed as not counted"
    },
    {
-    "line": "1 tsp paprika and 1/2 tsp chili flakes",
+    "line": "1 tsp paprika",
     "food": "smoked paprika",
+    "part_of": "1 tsp paprika and 1/2 tsp chili flakes",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -62064,6 +62608,22 @@
      2.3
     ],
     "how": "1 tsp = 2.3 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/2 tsp chili flakes",
+    "food": "cayenne",
+    "part_of": "1 tsp paprika and 1/2 tsp chili flakes",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02031",
+     "description": "Spices, pepper, red or cayenne"
+    },
+    "grams": [
+     0.9,
+     0.9
+    ],
+    "how": "1 tsp = 1.8 g (USDA: 1 tsp)"
    },
    {
     "line": "1/4 cup rice flour, toasted in a dry pan until golden",
@@ -62171,24 +62731,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2727.7,
-    "protein_g": 152.8,
-    "carbs_g": 271.8,
-    "fat_g": 111.4,
-    "saturated_fat_g": 22.4,
+    "calories": 2750.3,
+    "protein_g": 153.2,
+    "carbs_g": 277.4,
+    "fat_g": 111.7,
+    "saturated_fat_g": 22.5,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 6907.7
+    "sodium_mg": 6909.2
    },
    "per_serving": {
-    "calories": 454.6,
+    "calories": 458.4,
     "protein_g": 25.5,
-    "carbs_g": 45.3,
+    "carbs_g": 46.2,
     "fat_g": 18.6,
     "saturated_fat_g": 3.7,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 1151.3
+    "sodium_mg": 1151.5
    },
    "servings": 6,
    "at_least": [
@@ -62207,8 +62767,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 420,
-   "dish_g": 1975,
-   "share": 0.213,
+   "dish_g": 1996,
+   "share": 0.21,
    "per_serving_g": 70,
    "plants": 1
   },
@@ -62238,8 +62798,9 @@
     "nutrition": "water: none, and left out of the dish weight"
    },
    {
-    "line": "3 stalks lemongrass, bruised, plus 1 stalk finely chopped",
+    "line": "3 stalks lemongrass, bruised",
     "food": "lemongrass",
+    "part_of": "3 stalks lemongrass, bruised, plus 1 stalk finely chopped",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -62249,6 +62810,22 @@
     "grams": [
      60.0,
      60.0
+    ],
+    "how": "1 stalk = 20 g (Relish estimate)"
+   },
+   {
+    "line": "1 stalk lemongrass, bruised",
+    "food": "lemongrass",
+    "part_of": "3 stalks lemongrass, bruised, plus 1 stalk finely chopped",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11972",
+     "description": "Lemon grass (citronella), raw"
+    },
+    "grams": [
+     20.0,
+     20.0
     ],
     "how": "1 stalk = 20 g (Relish estimate)"
    },
@@ -62358,8 +62935,9 @@
     "how": "1 cup = 275 g (USDA: 1 cup)"
    },
    {
-    "line": "1 tsp paprika and 1/2 tsp chili flakes",
+    "line": "1 tsp paprika",
     "food": "smoked paprika",
+    "part_of": "1 tsp paprika and 1/2 tsp chili flakes",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -62371,6 +62949,22 @@
      2.3
     ],
     "how": "1 tsp = 2.3 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/2 tsp chili flakes",
+    "food": "cayenne",
+    "part_of": "1 tsp paprika and 1/2 tsp chili flakes",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02031",
+     "description": "Spices, pepper, red or cayenne"
+    },
+    "grams": [
+     0.9,
+     0.9
+    ],
+    "how": "1 tsp = 1.8 g (USDA: 1 tsp)"
    },
    {
     "line": "1/4 cup rice flour, toasted in a dry pan until golden",
@@ -62482,8 +63076,8 @@
   ],
   "plant": {
    "qualifying_g": 1100,
-   "dish_g": 1968,
-   "share": 0.559,
+   "dish_g": 1988,
+   "share": 0.553,
    "per_serving_g": 183,
    "plants": 2
   },
@@ -62513,8 +63107,9 @@
     "nutrition": "water: none, and left out of the dish weight"
    },
    {
-    "line": "3 stalks lemongrass, bruised, plus 1 stalk finely chopped",
+    "line": "3 stalks lemongrass, bruised",
     "food": "lemongrass",
+    "part_of": "3 stalks lemongrass, bruised, plus 1 stalk finely chopped",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -62524,6 +63119,22 @@
     "grams": [
      60.0,
      60.0
+    ],
+    "how": "1 stalk = 20 g (Relish estimate)"
+   },
+   {
+    "line": "1 stalk lemongrass, bruised",
+    "food": "lemongrass",
+    "part_of": "3 stalks lemongrass, bruised, plus 1 stalk finely chopped",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11972",
+     "description": "Lemon grass (citronella), raw"
+    },
+    "grams": [
+     20.0,
+     20.0
     ],
     "how": "1 stalk = 20 g (Relish estimate)"
    },
@@ -62633,8 +63244,9 @@
     "how": "1 cup = 275 g (USDA: 1 cup)"
    },
    {
-    "line": "1 tsp paprika and 1/2 tsp chili flakes",
+    "line": "1 tsp paprika",
     "food": "smoked paprika",
+    "part_of": "1 tsp paprika and 1/2 tsp chili flakes",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -62646,6 +63258,22 @@
      2.3
     ],
     "how": "1 tsp = 2.3 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/2 tsp chili flakes",
+    "food": "cayenne",
+    "part_of": "1 tsp paprika and 1/2 tsp chili flakes",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02031",
+     "description": "Spices, pepper, red or cayenne"
+    },
+    "grams": [
+     0.9,
+     0.9
+    ],
+    "how": "1 tsp = 1.8 g (USDA: 1 tsp)"
    },
    {
     "line": "1/4 cup rice flour, toasted in a dry pan until golden",
@@ -62757,8 +63385,8 @@
   ],
   "plant": {
    "qualifying_g": 1327,
-   "dish_g": 2062,
-   "share": 0.644,
+   "dish_g": 2083,
+   "share": 0.637,
    "per_serving_g": 221,
    "plants": 3
   },
@@ -62919,8 +63547,9 @@
     "how": "1 medium = 123 g (USDA: 1 medium whole (2-3/5\" dia))"
    },
    {
-    "line": "1/2  onion and 3 garlic cloves, roasted",
+    "line": "1/2  onion",
     "food": "onion",
+    "part_of": "1/2  onion and 3 garlic cloves, roasted",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -62932,6 +63561,22 @@
      55.0
     ],
     "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
+   },
+   {
+    "line": "3  garlic cloves",
+    "food": "garlic",
+    "part_of": "1/2  onion and 3 garlic cloves, roasted",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11215",
+     "description": "Garlic, raw"
+    },
+    "grams": [
+     9.0,
+     9.0
+    ],
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1/2 tsp each cinnamon, cloves and cumin",
@@ -62981,24 +63626,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 3122.0,
-    "protein_g": 204.8,
-    "carbs_g": 152.7,
-    "fat_g": 191.2,
+    "calories": 3135.4,
+    "protein_g": 205.4,
+    "carbs_g": 155.7,
+    "fat_g": 191.3,
     "saturated_fat_g": 55.6,
-    "fiber_g": 33.5,
+    "fiber_g": 33.7,
     "sugar_g": null,
-    "sodium_mg": 3631.0
+    "sodium_mg": 3632.5
    },
    "per_serving": {
-    "calories": 520.3,
-    "protein_g": 34.1,
-    "carbs_g": 25.5,
+    "calories": 522.6,
+    "protein_g": 34.2,
+    "carbs_g": 25.9,
     "fat_g": 31.9,
     "saturated_fat_g": 9.3,
     "fiber_g": 5.6,
     "sugar_g": null,
-    "sodium_mg": 605.2
+    "sodium_mg": 605.4
    },
    "servings": 6,
    "at_least": [],
@@ -63012,8 +63657,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 342,
-   "dish_g": 1491,
-   "share": 0.23,
+   "dish_g": 1500,
+   "share": 0.228,
    "per_serving_g": 57,
    "plants": 3
   },
@@ -63355,8 +64000,9 @@
     "nutrition": "water: none, and left out of the dish weight"
    },
    {
-    "line": "1 lb finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu",
+    "line": "1 lb finely chopped cabbage, salted 10 minutes and squeezed dry",
     "food": "cabbage",
+    "part_of": "1 lb finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -63368,6 +64014,38 @@
      453.6
     ],
     "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "1  grated carrot",
+    "food": "carrots",
+    "part_of": "1 lb finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11124",
+     "description": "Carrots, raw"
+    },
+    "grams": [
+     61.0,
+     61.0
+    ],
+    "how": "1 medium = 61 g (USDA: 1 medium)"
+   },
+   {
+    "line": "7 oz crumbled firm tofu",
+    "food": "tofu",
+    "part_of": "1 lb finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu",
+    "group": "legume",
+    "state": "raw",
+    "sr": {
+     "ndb": "16126",
+     "description": "Tofu, firm, prepared with calcium sulfate and magnesium chloride (nigari)"
+    },
+    "grams": [
+     198.4,
+     198.4
+    ],
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "1  red onion, finely chopped",
@@ -63594,24 +64272,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1590.0,
-    "protein_g": 43.5,
-    "carbs_g": 260.9,
-    "fat_g": 45.5,
-    "saturated_fat_g": 7.0,
-    "fiber_g": 31.1,
-    "sugar_g": 31.9,
-    "sodium_mg": 3620.1
+    "calories": 1769.8,
+    "protein_g": 62.0,
+    "carbs_g": 272.4,
+    "fat_g": 53.9,
+    "saturated_fat_g": 8.5,
+    "fiber_g": 34.6,
+    "sugar_g": 36.0,
+    "sodium_mg": 3686.0
    },
    "per_serving": {
-    "calories": 265.0,
-    "protein_g": 7.3,
-    "carbs_g": 43.5,
-    "fat_g": 7.6,
-    "saturated_fat_g": 1.2,
-    "fiber_g": 5.2,
-    "sugar_g": 5.3,
-    "sodium_mg": 603.4
+    "calories": 295.0,
+    "protein_g": 10.3,
+    "carbs_g": 45.4,
+    "fat_g": 9.0,
+    "saturated_fat_g": 1.4,
+    "fiber_g": 5.8,
+    "sugar_g": 6.0,
+    "sodium_mg": 614.3
    },
    "servings": 6,
    "at_least": [],
@@ -63624,11 +64302,11 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 978,
-   "dish_g": 1336,
-   "share": 0.732,
-   "per_serving_g": 163,
-   "plants": 4
+   "qualifying_g": 1237,
+   "dish_g": 1595,
+   "share": 0.775,
+   "per_serving_g": 206,
+   "plants": 6
   },
   "plant_packed": true
  },
@@ -63659,8 +64337,9 @@
     "nutrition": "water: none, and left out of the dish weight"
    },
    {
-    "line": "1 lb finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu",
+    "line": "1 lb finely chopped cabbage, salted 10 minutes and squeezed dry",
     "food": "cabbage",
+    "part_of": "1 lb finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -63672,6 +64351,38 @@
      453.6
     ],
     "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "1  grated carrot",
+    "food": "carrots",
+    "part_of": "1 lb finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11124",
+     "description": "Carrots, raw"
+    },
+    "grams": [
+     61.0,
+     61.0
+    ],
+    "how": "1 medium = 61 g (USDA: 1 medium)"
+   },
+   {
+    "line": "7 oz crumbled firm tofu",
+    "food": "tofu",
+    "part_of": "1 lb finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu",
+    "group": "legume",
+    "state": "raw",
+    "sr": {
+     "ndb": "16126",
+     "description": "Tofu, firm, prepared with calcium sulfate and magnesium chloride (nigari)"
+    },
+    "grams": [
+     198.4,
+     198.4
+    ],
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "1  red onion, finely chopped",
@@ -63898,24 +64609,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1590.0,
-    "protein_g": 43.5,
-    "carbs_g": 260.9,
-    "fat_g": 45.5,
-    "saturated_fat_g": 7.0,
-    "fiber_g": 31.1,
-    "sugar_g": 31.9,
-    "sodium_mg": 3620.1
+    "calories": 1769.8,
+    "protein_g": 62.0,
+    "carbs_g": 272.4,
+    "fat_g": 53.9,
+    "saturated_fat_g": 8.5,
+    "fiber_g": 34.6,
+    "sugar_g": 36.0,
+    "sodium_mg": 3686.0
    },
    "per_serving": {
-    "calories": 265.0,
-    "protein_g": 7.3,
-    "carbs_g": 43.5,
-    "fat_g": 7.6,
-    "saturated_fat_g": 1.2,
-    "fiber_g": 5.2,
-    "sugar_g": 5.3,
-    "sodium_mg": 603.4
+    "calories": 295.0,
+    "protein_g": 10.3,
+    "carbs_g": 45.4,
+    "fat_g": 9.0,
+    "saturated_fat_g": 1.4,
+    "fiber_g": 5.8,
+    "sugar_g": 6.0,
+    "sodium_mg": 614.3
    },
    "servings": 6,
    "at_least": [],
@@ -63928,11 +64639,11 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 978,
-   "dish_g": 1336,
-   "share": 0.732,
-   "per_serving_g": 163,
-   "plants": 4
+   "qualifying_g": 1237,
+   "dish_g": 1595,
+   "share": 0.775,
+   "per_serving_g": 206,
+   "plants": 6
   },
   "plant_packed": true
  },
@@ -64624,8 +65335,9 @@
     "how": "1 cup = 16 g (USDA: 0.25 cup)"
    },
    {
-    "line": "2 tbsp flour mixed with 1/2 cup water",
+    "line": "2 tbsp flour",
     "food": "flour",
+    "part_of": "2 tbsp flour mixed with 1/2 cup water",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -64637,6 +65349,14 @@
      15.6
     ],
     "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/2 cup water",
+    "food": "water",
+    "part_of": "2 tbsp flour mixed with 1/2 cup water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
    },
    {
     "line": "lemon wedges",
@@ -69398,8 +70118,9 @@
     "how": "1 tsp = 2 g (USDA: 1 tsp)"
    },
    {
-    "line": "1 tbsp cornstarch mixed with 2 tbsp water",
+    "line": "1 tbsp cornstarch",
     "food": "cornstarch",
+    "part_of": "1 tbsp cornstarch mixed with 2 tbsp water",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -69411,6 +70132,14 @@
      8.0
     ],
     "how": "1 cup = 128 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tbsp water",
+    "food": "water",
+    "part_of": "1 tbsp cornstarch mixed with 2 tbsp water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
    }
   ],
   "nutrition": {
@@ -70459,23 +71188,28 @@
     "how": "1 tsp = 1.8 g (USDA: 1 tsp)"
    },
    {
-    "line": "1/3 cup atta or all-purpose flour mixed with 1 cup water",
+    "line": "1/3 cup atta or all-purpose flour",
     "food": "flour",
+    "part_of": "1/3 cup atta or all-purpose flour mixed with 1 cup water",
     "group": "grain",
     "state": "dry",
     "sr": {
      "ndb": "20081",
      "description": "Wheat flour, white, all-purpose, enriched, bleached"
     },
-    "alternatives": [
-     "flour",
-     "water"
-    ],
     "grams": [
      41.7,
      41.7
     ],
     "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 cup water",
+    "food": "water",
+    "part_of": "1/3 cup atta or all-purpose flour mixed with 1 cup water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
    },
    {
     "line": "salt",
@@ -70531,7 +71265,6 @@
     "nihari masala (no USDA data)"
    ],
    "notes": [
-    "'atta or all-purpose flour mixed with 1 cup water': worked out with the first option, flour",
     "'ghee or oil': worked out with the first option, ghee"
    ]
   },
@@ -71104,8 +71837,9 @@
     "how": "1 tsp = 6 g (USDA: 1 tsp)"
    },
    {
-    "line": "1/2 cup olive oil, for frying, plus 2 tbsp",
+    "line": "1/2 cup olive oil, for frying",
     "food": "olive oil",
+    "part_of": "1/2 cup olive oil, for frying, plus 2 tbsp",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -71117,6 +71851,23 @@
      108.0
     ],
     "how": "1 cup = 216 g (USDA: 1 cup)",
+    "nutrition": "frying oil: left out; the amount soaked up isn't known"
+   },
+   {
+    "line": "2 tbsp olive oil",
+    "food": "olive oil",
+    "part_of": "1/2 cup olive oil, for frying, plus 2 tbsp",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04053",
+     "description": "Oil, olive, salad or cooking"
+    },
+    "grams": [
+     27.0,
+     27.0
+    ],
+    "how": "1 tbsp = 13.5 g (USDA: 1 tablespoon)",
     "nutrition": "frying oil: left out; the amount soaked up isn't known"
    },
    {
@@ -71210,8 +71961,8 @@
   ],
   "plant": {
    "qualifying_g": 1701,
-   "dish_g": 2969,
-   "share": 0.573,
+   "dish_g": 2996,
+   "share": 0.568,
    "per_serving_g": 425,
    "plants": 2
   },
@@ -71252,8 +72003,9 @@
     "how": "1 tsp = 6 g (USDA: 1 tsp)"
    },
    {
-    "line": "1/2 cup olive oil, for frying, plus 2 tbsp",
+    "line": "1/2 cup olive oil, for frying",
     "food": "olive oil",
+    "part_of": "1/2 cup olive oil, for frying, plus 2 tbsp",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -71265,6 +72017,23 @@
      108.0
     ],
     "how": "1 cup = 216 g (USDA: 1 cup)",
+    "nutrition": "frying oil: left out; the amount soaked up isn't known"
+   },
+   {
+    "line": "2 tbsp olive oil",
+    "food": "olive oil",
+    "part_of": "1/2 cup olive oil, for frying, plus 2 tbsp",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04053",
+     "description": "Oil, olive, salad or cooking"
+    },
+    "grams": [
+     27.0,
+     27.0
+    ],
+    "how": "1 tbsp = 13.5 g (USDA: 1 tablespoon)",
     "nutrition": "frying oil: left out; the amount soaked up isn't known"
    },
    {
@@ -71391,8 +72160,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 1701,
-   "dish_g": 2969,
-   "share": 0.573,
+   "dish_g": 2996,
+   "share": 0.568,
    "per_serving_g": 425,
    "plants": 2
   },
@@ -72935,8 +73704,9 @@
   "fingerprint": "7d2b286a17",
   "ingredients": [
    {
-    "line": "4 lb beef bones (knuckle and marrow), plus 1 lb oxtail if you can find it",
+    "line": "4 lb beef bones (knuckle and marrow)",
     "food": "soup bones",
+    "part_of": "4 lb beef bones (knuckle and marrow), plus 1 lb oxtail if you can find it",
     "group": "liquid",
     "state": "raw",
     "grams": [
@@ -72945,6 +73715,19 @@
     ],
     "how": "1 lb = 453.592 g",
     "problem": "no exact USDA food yet: bones simmered for stock (what they give the broth isn't known)"
+   },
+   {
+    "line": "1 lb oxtail if you can find it",
+    "food": "oxtail",
+    "part_of": "4 lb beef bones (knuckle and marrow), plus 1 lb oxtail if you can find it",
+    "group": "protein",
+    "state": "raw",
+    "grams": [
+     204.1,
+     204.1
+    ],
+    "how": "1 lb = 453.592 g, 45% edible (bones)",
+    "problem": "no exact USDA food yet: oxtail"
    },
    {
     "line": "1 1/2 lb beef brisket or chuck, in one piece",
@@ -73016,8 +73799,11 @@
      "ndb": "02010",
      "description": "Spices, cinnamon, ground"
     },
-    "problem": "no weight for one cinnamon",
-    "nutrition": "not measured; left out"
+    "grams": [
+     2.6,
+     2.6
+    ],
+    "how": "1 stick = 2.6 g (Relish estimate)"
    },
    {
     "line": "6  whole cloves",
@@ -73280,12 +74066,13 @@
   ],
   "nutrition": null,
   "unknown": [
-   "beef bones (knuckle and marrow), plus 1 lb oxtail if you can find it"
+   "beef bones (knuckle and marrow)",
+   "oxtail if you can find it"
   ],
   "plant": {
    "qualifying_g": 638,
-   "dish_g": 3718,
-   "share": 0.172,
+   "dish_g": 3920,
+   "share": 0.163,
    "per_serving_g": 106,
    "plants": 3
   },
@@ -74558,8 +75345,9 @@
     "how": "1 cup = 125 g (USDA: 1 cup)"
    },
    {
-    "line": "2  large eggs, beaten with 1 tbsp water",
+    "line": "2  large eggs, beaten",
     "food": "eggs",
+    "part_of": "2  large eggs, beaten with 1 tbsp water",
     "group": "protein",
     "state": "raw",
     "sr": {
@@ -74571,6 +75359,14 @@
      100.0
     ],
     "how": "1 large = 50 g (USDA: 1 large)"
+   },
+   {
+    "line": "1 tbsp water",
+    "food": "water",
+    "part_of": "2  large eggs, beaten with 1 tbsp water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
    },
    {
     "line": "1 1/2 cups fine dry breadcrumbs",
@@ -76053,8 +76849,25 @@
     "how": "1 cup = 125 g (USDA: 1 cup)"
    },
    {
-    "line": "1/2 tsp kosher salt, plus 1/2 tsp for the custard",
+    "line": "1/2 tsp kosher salt",
     "food": "kosher salt",
+    "part_of": "1/2 tsp kosher salt, plus 1/2 tsp for the custard",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     2.4,
+     2.4
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "1/2 tsp kosher salt",
+    "food": "kosher salt",
+    "part_of": "1/2 tsp kosher salt, plus 1/2 tsp for the custard",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -76204,7 +77017,7 @@
     "saturated_fat_g": 124.4,
     "fiber_g": 4.4,
     "sugar_g": 13.4,
-    "sodium_mg": 3103.4
+    "sodium_mg": 4033.6
    },
    "per_serving": {
     "calories": 491.4,
@@ -76214,7 +77027,7 @@
     "saturated_fat_g": 20.7,
     "fiber_g": 0.7,
     "sugar_g": 2.2,
-    "sodium_mg": 517.2
+    "sodium_mg": 672.3
    },
    "servings": 6,
    "at_least": [],
@@ -76226,7 +77039,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 882,
+   "dish_g": 884,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -76306,8 +77119,9 @@
     "how": "1 medium = 15 g (USDA: 1 medium (4-1/8\" long))"
    },
    {
-    "line": "1/4 cup soy sauce, plus 2 tbsp for the eggs",
+    "line": "1/4 cup soy sauce",
     "food": "soy sauce",
+    "part_of": "1/4 cup soy sauce, plus 2 tbsp for the eggs",
     "group": "sauce",
     "state": "raw",
     "sr": {
@@ -76321,13 +77135,43 @@
     "how": "1 cup = 255 g (USDA: 1 cup)"
    },
    {
-    "line": "3 tbsp mirin, plus 1 tbsp for the eggs",
+    "line": "2 tbsp soy sauce",
+    "food": "soy sauce",
+    "part_of": "1/4 cup soy sauce, plus 2 tbsp for the eggs",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "16123",
+     "description": "Soy sauce made from soy and wheat (shoyu)"
+    },
+    "grams": [
+     32.0,
+     32.0
+    ],
+    "how": "1 tbsp = 16 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "3 tbsp mirin",
     "food": "mirin",
+    "part_of": "3 tbsp mirin, plus 1 tbsp for the eggs",
     "group": "sweetener",
     "state": "raw",
     "grams": [
      54.0,
      54.0
+    ],
+    "how": "1 tbsp = 18 g (Relish estimate)",
+    "problem": "no exact USDA food yet: mirin"
+   },
+   {
+    "line": "1 tbsp mirin",
+    "food": "mirin",
+    "part_of": "3 tbsp mirin, plus 1 tbsp for the eggs",
+    "group": "sweetener",
+    "state": "raw",
+    "grams": [
+     18.0,
+     18.0
     ],
     "how": "1 tbsp = 18 g (Relish estimate)",
     "problem": "no exact USDA food yet: mirin"
@@ -76462,13 +77306,14 @@
   ],
   "nutrition": null,
   "unknown": [
-   "mirin, plus 1 tbsp for the eggs",
+   "mirin",
+   "mirin",
    "fresh ramen noodles (about 1 lb)"
   ],
   "plant": {
    "qualifying_g": 120,
-   "dish_g": 1766,
-   "share": 0.068,
+   "dish_g": 1816,
+   "share": 0.066,
    "per_serving_g": 30,
    "plants": 2
   },
@@ -85757,8 +86602,9 @@
     "how": "1 tbsp = 16 g (Relish estimate)"
    },
    {
-    "line": "1 tbsp kosher salt, plus 2 tsp for the flour",
+    "line": "1 tbsp kosher salt",
     "food": "kosher salt",
+    "part_of": "1 tbsp kosher salt, plus 2 tsp for the flour",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -85770,6 +86616,22 @@
      18.2
     ],
     "how": "1 cup = 292 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tsp kosher salt",
+    "food": "kosher salt",
+    "part_of": "1 tbsp kosher salt, plus 2 tsp for the flour",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     9.6,
+     9.6
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
    },
    {
     "line": "2 cups all-purpose flour",
@@ -85906,7 +86768,7 @@
     "saturated_fat_g": 60.1,
     "fiber_g": 11.9,
     "sugar_g": 25.8,
-    "sodium_mg": 9889.3
+    "sodium_mg": 13610.1
    },
    "per_serving": {
     "calories": 1047.5,
@@ -85916,7 +86778,7 @@
     "saturated_fat_g": 15.0,
     "fiber_g": 3.0,
     "sugar_g": 6.5,
-    "sodium_mg": 2472.3
+    "sodium_mg": 3402.5
    },
    "servings": 4,
    "at_least": [
@@ -85934,7 +86796,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 3873,
+   "dish_g": 3883,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -86976,22 +87838,20 @@
    },
    {
     "line": "20  spring roll wrappers",
-    "food": "dinner rolls",
+    "food": "spring roll wrappers",
     "group": "grain",
     "state": "raw",
-    "sr": {
-     "ndb": "18342",
-     "description": "Rolls, dinner, plain, commercially prepared (includes brown-and-serve)"
-    },
     "grams": [
-     560.0,
-     560.0
+     200.0,
+     200.0
     ],
-    "how": "1 medium = 28 g (USDA: 1 roll (1 oz))"
+    "how": "1 medium = 10 g (Relish estimate)",
+    "problem": "no exact USDA food yet: spring roll and rice paper wrappers"
    },
    {
-    "line": "1 tbsp flour mixed with 2 tbsp water",
+    "line": "1 tbsp flour",
     "food": "flour",
+    "part_of": "1 tbsp flour mixed with 2 tbsp water",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -87003,6 +87863,14 @@
      7.8
     ],
     "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tbsp water",
+    "food": "water",
+    "part_of": "1 tbsp flour mixed with 2 tbsp water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
    },
    {
     "line": "vegetable oil, for frying",
@@ -87025,46 +87893,14 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 2105.9,
-    "protein_g": 69.6,
-    "carbs_g": 376.4,
-    "fat_g": 37.3,
-    "saturated_fat_g": null,
-    "fiber_g": 20.4,
-    "sugar_g": 45.7,
-    "sodium_mg": 4461.2
-   },
-   "per_serving": {
-    "calories": 351.0,
-    "protein_g": 11.6,
-    "carbs_g": 62.7,
-    "fat_g": 6.2,
-    "saturated_fat_g": null,
-    "fiber_g": 3.4,
-    "sugar_g": 7.6,
-    "sodium_mg": 743.5
-   },
-   "servings": 6,
-   "at_least": [
-    "calories",
-    "fat_g"
-   ],
-   "left_out": [
-    "sweet chili sauce, to serve"
-   ],
-   "notes": [
-    "dinner rolls: sodium varies by brand; USDA's typical value is used",
-    "oil soaked up in frying isn't counted",
-    "soy sauce: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "spring roll wrappers"
+  ],
   "plant": {
    "qualifying_g": 322,
-   "dish_g": 1116,
-   "share": 0.289,
+   "dish_g": 756,
+   "share": 0.426,
    "per_serving_g": 54,
    "plants": 4
   },
@@ -87094,19 +87930,30 @@
     "how": "1 medium = 80 g (Relish estimate)"
    },
    {
-    "line": "8 oz cooked chicken curry, shredded, with 1/2 cup sauce",
-    "food": "cooked chicken",
+    "line": "8 oz cooked chicken curry, shredded",
+    "food": "chicken curry",
+    "part_of": "8 oz cooked chicken curry, shredded, with 1/2 cup sauce",
     "group": "protein",
     "state": "raw",
-    "sr": {
-     "ndb": "05013",
-     "description": "Chicken, broilers or fryers, meat only, roasted"
-    },
     "grams": [
      226.8,
      226.8
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: cooked chicken curry"
+   },
+   {
+    "line": "1/2 cup cooked chicken curry, shredded",
+    "food": "chicken curry",
+    "part_of": "8 oz cooked chicken curry, shredded, with 1/2 cup sauce",
+    "group": "protein",
+    "state": "raw",
+    "grams": [
+     120.0,
+     120.0
+    ],
+    "how": "1 cup = 240 g (Relish estimate)",
+    "problem": "no exact USDA food yet: cooked chicken curry"
    },
    {
     "line": "3 tbsp oil",
@@ -87238,43 +88085,15 @@
     "nutrition": "not measured; left out"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 2243.6,
-    "protein_g": 111.5,
-    "carbs_g": 191.5,
-    "fat_g": 115.0,
-    "saturated_fat_g": 34.5,
-    "fiber_g": 40.7,
-    "sugar_g": 33.9,
-    "sodium_mg": 1950.2
-   },
-   "per_serving": {
-    "calories": 560.9,
-    "protein_g": 27.9,
-    "carbs_g": 47.9,
-    "fat_g": 28.7,
-    "saturated_fat_g": 8.6,
-    "fiber_g": 10.2,
-    "sugar_g": 8.5,
-    "sodium_mg": 487.6
-   },
-   "servings": 4,
-   "at_least": [
-    "sodium_mg"
-   ],
-   "left_out": [
-    "curry leaves (no USDA data)"
-   ],
-   "notes": [
-    "'paratha or roti, cut into thin strips': worked out with the first option, paratha"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "cooked chicken curry, shredded",
+   "cooked chicken curry, shredded"
+  ],
   "plant": {
    "qualifying_g": 400,
-   "dish_g": 1239,
-   "share": 0.323,
+   "dish_g": 1359,
+   "share": 0.294,
    "per_serving_g": 100,
    "plants": 4
   },
@@ -88323,8 +89142,9 @@
     "nutrition": "water: none, and left out of the dish weight"
    },
    {
-    "line": "1 tsp cornstarch, mixed with 1 tbsp water",
+    "line": "1 tsp cornstarch",
     "food": "cornstarch",
+    "part_of": "1 tsp cornstarch, mixed with 1 tbsp water",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -88336,6 +89156,14 @@
      2.7
     ],
     "how": "1 cup = 128 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 tbsp water",
+    "food": "water",
+    "part_of": "1 tsp cornstarch, mixed with 1 tbsp water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
    },
    {
     "line": "steamed rice, to serve",
@@ -89276,8 +90104,9 @@
     "how": "1 medium = 17 g (USDA: 1 pepper)"
    },
    {
-    "line": "1 cup fresh or canned pineapple chunks, plus 6 thin rounds of fresh pineapple for grilling",
+    "line": "1 cup fresh or canned pineapple chunks",
     "food": "pineapple",
+    "part_of": "1 cup fresh or canned pineapple chunks, plus 6 thin rounds of fresh pineapple for grilling",
     "group": "fruit",
     "state": "raw",
     "sr": {
@@ -89289,6 +90118,22 @@
      165.0
     ],
     "how": "1 cup = 165 g (USDA: 1 cup, chunks)"
+   },
+   {
+    "line": "6  thin rounds of fresh pineapple for grilling",
+    "food": "pineapple",
+    "part_of": "1 cup fresh or canned pineapple chunks, plus 6 thin rounds of fresh pineapple for grilling",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09266",
+     "description": "Pineapple, raw, all varieties"
+    },
+    "grams": [
+     336.0,
+     336.0
+    ],
+    "how": "1 medium = 56 g (Relish estimate)"
    },
    {
     "line": "2 tbsp achiote paste",
@@ -89318,8 +90163,26 @@
     "how": "1 tbsp = 14.9 g (USDA: 1 tbsp)"
    },
    {
-    "line": "1/2  white onion, plus 1/2 onion finely chopped, to serve",
+    "line": "1/2  white onion",
     "food": "onion",
+    "part_of": "1/2  white onion, plus 1/2 onion finely chopped, to serve",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11282",
+     "description": "Onions, raw"
+    },
+    "grams": [
+     55.0,
+     55.0
+    ],
+    "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))",
+    "nutrition": "left out (garnish, optional or for serving)"
+   },
+   {
+    "line": "1/2  onion finely chopped",
+    "food": "onion",
+    "part_of": "1/2  white onion, plus 1/2 onion finely chopped, to serve",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -89472,10 +90335,10 @@
    "achiote paste"
   ],
   "plant": {
-   "qualifying_g": 165,
-   "dish_g": 1952,
-   "share": 0.085,
-   "per_serving_g": 28,
+   "qualifying_g": 501,
+   "dish_g": 2343,
+   "share": 0.214,
+   "per_serving_g": 84,
    "plants": 1
   },
   "plant_packed": false
@@ -89614,8 +90477,9 @@
     "problem": "no exact USDA food yet: Shaoxing wine"
    },
    {
-    "line": "3  star anise and 1 cinnamon stick",
+    "line": "3  star anise",
     "food": "small herbs",
+    "part_of": "3  star anise and 1 cinnamon stick",
     "group": "seasoning",
     "state": "raw",
     "grams": [
@@ -89624,6 +90488,22 @@
     ],
     "how": "1 medium = 0.5 g (Relish estimate)",
     "nutrition": "not in USDA data: listed as not counted"
+   },
+   {
+    "line": "1  cinnamon stick",
+    "food": "cinnamon",
+    "part_of": "3  star anise and 1 cinnamon stick",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02010",
+     "description": "Spices, cinnamon, ground"
+    },
+    "grams": [
+     2.6,
+     2.6
+    ],
+    "how": "1 stick = 2.6 g (Relish estimate)"
    },
    {
     "line": "1 1/2 lb thick wheat noodles",
@@ -89661,7 +90541,7 @@
   ],
   "plant": {
    "qualifying_g": 746,
-   "dish_g": 2505,
+   "dish_g": 2507,
    "share": 0.298,
    "per_serving_g": 124,
    "plants": 3
@@ -90097,8 +90977,9 @@
     "how": "1 small = 118 g (USDA: 1 small)"
    },
    {
-    "line": "1 cup all-purpose flour, plus 1/4 cup for dusting",
+    "line": "1 cup all-purpose flour",
     "food": "flour",
+    "part_of": "1 cup all-purpose flour, plus 1/4 cup for dusting",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -90108,6 +90989,22 @@
     "grams": [
      125.0,
      125.0
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/4 cup all-purpose flour",
+    "food": "flour",
+    "part_of": "1 cup all-purpose flour, plus 1/4 cup for dusting",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     31.2,
+     31.2
     ],
     "how": "1 cup = 125 g (USDA: 1 cup)"
    },
@@ -90232,8 +91129,8 @@
   ],
   "plant": {
    "qualifying_g": 480,
-   "dish_g": 2743,
-   "share": 0.175,
+   "dish_g": 2774,
+   "share": 0.173,
    "per_serving_g": 120,
    "plants": 4
   },
@@ -90319,8 +91216,9 @@
     "how": "1 small = 70 g (USDA: 1 small)"
    },
    {
-    "line": "1 cup all-purpose flour, plus 1/4 cup for dusting",
+    "line": "1 cup all-purpose flour",
     "food": "flour",
+    "part_of": "1 cup all-purpose flour, plus 1/4 cup for dusting",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -90330,6 +91228,22 @@
     "grams": [
      125.0,
      125.0
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/4 cup all-purpose flour",
+    "food": "flour",
+    "part_of": "1 cup all-purpose flour, plus 1/4 cup for dusting",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     31.2,
+     31.2
     ],
     "how": "1 cup = 125 g (USDA: 1 cup)"
    },
@@ -90453,8 +91367,8 @@
   ],
   "plant": {
    "qualifying_g": 626,
-   "dish_g": 2729,
-   "share": 0.229,
+   "dish_g": 2760,
+   "share": 0.227,
    "per_serving_g": 156,
    "plants": 5
   },
@@ -90540,8 +91454,9 @@
     "how": "1 small = 70 g (USDA: 1 small)"
    },
    {
-    "line": "1 cup all-purpose flour, plus 1/4 cup for dusting",
+    "line": "1 cup all-purpose flour",
     "food": "flour",
+    "part_of": "1 cup all-purpose flour, plus 1/4 cup for dusting",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -90551,6 +91466,22 @@
     "grams": [
      125.0,
      125.0
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/4 cup all-purpose flour",
+    "food": "flour",
+    "part_of": "1 cup all-purpose flour, plus 1/4 cup for dusting",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     31.2,
+     31.2
     ],
     "how": "1 cup = 125 g (USDA: 1 cup)"
    },
@@ -90674,8 +91605,8 @@
   ],
   "plant": {
    "qualifying_g": 626,
-   "dish_g": 2711,
-   "share": 0.231,
+   "dish_g": 2742,
+   "share": 0.228,
    "per_serving_g": 156,
    "plants": 5
   },
@@ -97334,8 +98265,9 @@
     "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
    },
    {
-    "line": "2  scotch bonnet peppers, blended with 2 tomatoes",
+    "line": "2  scotch bonnet peppers",
     "food": "scotch bonnet",
+    "part_of": "2  scotch bonnet peppers, blended with 2 tomatoes",
     "group": "seasoning",
     "state": "raw",
     "grams": [
@@ -97344,6 +98276,22 @@
     ],
     "how": "1 medium = 9 g (Relish estimate)",
     "nutrition": "not in USDA data: listed as not counted"
+   },
+   {
+    "line": "2  tomatoes",
+    "food": "tomatoes",
+    "part_of": "2  scotch bonnet peppers, blended with 2 tomatoes",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11529",
+     "description": "Tomatoes, red, ripe, raw, year round average"
+    },
+    "grams": [
+     246.0,
+     246.0
+    ],
+    "how": "1 medium = 123 g (USDA: 1 medium whole (2-3/5\" dia))"
    },
    {
     "line": "1 lb beef or goat, cooked, with its stock",
@@ -97438,11 +98386,11 @@
    "smoked fish, flaked"
   ],
   "plant": {
-   "qualifying_g": 230,
-   "dish_g": 1093,
-   "share": 0.21,
-   "per_serving_g": 38,
-   "plants": 2
+   "qualifying_g": 476,
+   "dish_g": 1339,
+   "share": 0.355,
+   "per_serving_g": 79,
+   "plants": 3
   },
   "plant_packed": false
  },

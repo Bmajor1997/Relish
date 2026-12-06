@@ -148,7 +148,7 @@ def ingredient_grams(food, ingredient):
     if not unit.strip():
         # "8 | | large green cabbage leaves": a piece word in the item ("leaves", "cloves", "stalks") is the unit when
         # the food has a weight for it, so it isn't read as eight whole heads.
-        piece = re.search(r"\b(leaves|leaf|cloves?|stalks?|ribs?|slices?|sprigs?|sheets?|ears?|fillets?|pods?)\b", item.lower())
+        piece = re.search(r"\b(leaves|leaf|cloves?|stalks?|ribs?|slices?|sprigs?|sheets?|ears?|fillets?|pods?|heads?|sticks?)\b", item.lower())
         if piece:
             word = {"leaves": "leaf"}.get(piece[1], piece[1].rstrip("s"))
             if word in food.units:
@@ -231,6 +231,34 @@ def fingerprint(servings, ingredients):
     return f"{h:08x}{len(ingredients):02x}"
 
 
+SECOND = re.compile(
+    r"(?:,\s*)?\b(?:and|with|plus|mixed with|blended with)\s+(?P<amount>\d+(?:\s+\d+/\d+|/\d+|\.\d+)?)\s*"
+    r"(?:(?P<unit>cups?|oz|lb|tbsp|tsp|g|inch|stalks?|cloves?|sprigs?|cans? \(\d+(?:\.\d+)? oz\)|cans?)\b)?\s*"
+    r"(?P<item>[^,;]*?)(?=\s+(?:and|with|plus)\s+\d|\s*[,;]|$)",
+    re.I,
+)
+
+
+def expand_lines(ingredients, foods):
+    """Splits a line that measures more than one food ("1 lb mushrooms and 1 cup cooked lentils", "1/4 cup soy sauce,
+    plus 2 tbsp for the eggs") into its parts, so every measured food is counted. Yields (part, whole line)."""
+    for ingredient in ingredients:
+        item = ingredient["item"]
+        parts = list(SECOND.finditer(item))
+        if not parts or not ingredient["amount"].strip():
+            yield ingredient, ingredient
+            continue
+        main = {**ingredient, "item": item[: parts[0].start()].strip(" ,")}
+        yield main, ingredient
+        for m in parts:
+            sub_item = m["item"].strip()
+            more = not sub_item or re.match(r"(?:for|more|to)\b", sub_item.lower())
+            sub_food, _ = match_food(foods, sub_item) if not more else (None, [])
+            # "plus 2 tbsp for the eggs", "plus 1 stalk finely chopped": more of the same food (not what it's for)
+            name = sub_item if sub_food else re.sub(r",?\s*for (?:deep[- ]|shallow[- ])?frying\b.*", "", main["item"])
+            yield {"amount": m["amount"], "unit": (m["unit"] or "").strip(), "item": name}, ingredient
+
+
 def measure_recipe(recipe, foods, subset):
     """Everything the build stores for one meal recipe or version.
 
@@ -246,13 +274,16 @@ def measure_recipe(recipe, foods, subset):
     plant_q_lo = plant_total_hi = 0.0
     plant_names = set()
     plant_problem = None
-    for ingredient in recipe["ingredients"]:
+    for ingredient, whole in expand_lines(recipe["ingredients"], foods):
         item = ingredient["item"]
         food, mentioned = match_food(foods, item)
         row = {"line": f'{ingredient["amount"]} {ingredient["unit"]} {item}'.strip(), "food": None}
+        if whole is not ingredient:
+            row["part_of"] = f'{whole["amount"]} {whole["unit"]} {whole["item"]}'.strip()
         rows.append(row)
-        # "olive oil, plus more to serve": the measured part is in the dish; only the extra is for the table
-        flags = re.sub(r"\bplus (?:more|extra)\b[^,;()]*", "", item)
+        # "olive oil, plus more to serve": the measured part is in the dish; only the extra is for the table. A part of a
+        # combined line keeps the whole line's "to serve" or "optional".
+        flags = re.sub(r"\bplus (?:more|extra)\b[^,;()]*", "", whole["item"] if whole is not ingredient else item)
         garnish, optional, serving = bool(GARNISH.search(flags)), bool(OPTIONAL.search(flags)), bool(SERVING.search(flags))
         frying = bool(FRYING.search(flags))
         side = garnish or optional or serving

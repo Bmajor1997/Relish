@@ -69,10 +69,10 @@ batch. SR Legacy has no **added sugars**, so they aren't shown.
 |---|---|---|
 | Meal recipes and versions in the app | 486 (394 meals) | |
 | With Plant-packed quantities | 486 | 100% |
-| With nutrition | 359 | 74% |
+| With nutrition | 357 | 73% |
 | Cocktails | none, by design | |
 
-Every ingredient now has an amount and a food mapping. The 127 recipes without nutrition all use a food that
+Every ingredient now has an amount and a food mapping. The 129 recipes without nutrition all use a food that
 SR Legacy doesn't have and that nothing stands in for. The most common are mirin (15 recipes), cheeses the recipe
 doesn't name or vegan cheese (11), curry and chili pastes (10), gochujang, harissa and sambal (9), fresh noodles
 (8), dashi (6), flatbreads (4), farro (4) and pizza dough (3); `data/nutrition/coverage.md` lists them all.
