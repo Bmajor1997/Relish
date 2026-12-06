@@ -146,6 +146,13 @@ class Nutrition(unittest.TestCase):
         unsalted = measure_recipe(recipe(["1|cup|unsalted butter"], 1), RESOLVED, SUBSET)["nutrition"]["per_serving"]["sodium_mg"]
         self.assertLess(unsalted, salted / 10)
 
+    def test_an_option_is_never_part_of_another_options_name(self):
+        dough = measure_recipe(recipe(["1|lb|pizza or bread dough"], 4), RESOLVED, SUBSET)
+        self.assertEqual(dough["ingredients"][0]["food"], "pizza dough")
+        self.assertIsNone(dough["nutrition"])
+        dough = measure_recipe(recipe(["1|lb|store-bought pizza dough, or bread dough"], 4), RESOLVED, SUBSET)
+        self.assertIsNone(dough["nutrition"])
+
     def test_not_canned_means_dry(self):
         dry = measure_recipe(recipe(["2|cups|dried chickpeas, soaked overnight (not canned)"], 1), RESOLVED, SUBSET)
         plain = measure_recipe(recipe(["2|cups|dried chickpeas"], 1), RESOLVED, SUBSET)

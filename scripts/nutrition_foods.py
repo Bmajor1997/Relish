@@ -483,7 +483,7 @@ FOODS = [
     F("unnamed tortillas", r"\btortillas?\b(?! chips| strips)|\bwraps?\b", None, "grain", each=30, pending="tortillas when corn or flour isn't named"),
     F("flour tortillas", r"\b(?:large )?flour tortillas?\b", "Tortillas, ready-to-bake or -fry, flour, refrigerated", "grain",
       each="tortilla", brand=True),
-    F("pizza dough", r"\bpizza dough\b|\bbread dough\b", None, "grain", state="as sold", pending="raw pizza dough"),
+    F("pizza dough", r"\b(?:pizza|bread)(?: or (?:pizza|bread))? dough\b", None, "grain", state="as sold", pending="raw pizza dough"),
     F("empanada dough", r"\bempanada (?:dough|discs|rounds)\b", None, "grain", each=40, pending="empanada dough"),
     F("dumpling wrappers", r"\bdumpling (?:wrappers|skins)\b|\bgyoza wrappers\b", None, "grain", each=8, pending="dumpling wrappers"),
     F("spring roll wrappers", r"\b(?:spring roll|rice paper|lumpia) (?:wrappers|sheets|skins)\b|\brice paper\b", None, "grain", each=10,

@@ -525,31 +525,7 @@
       "notes": []
     }
   },
-  "155fe9cb0b": {
-    "servings": 6,
-    "plant": { "qualifying_g": 969, "dish_g": 1475, "share": 0.657, "per_serving_g": 162, "plants": 3 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 168.5,
-        "protein_g": 5.7,
-        "carbs_g": 38.4,
-        "fat_g": 0.8,
-        "saturated_fat_g": 0.2,
-        "fiber_g": 5.8,
-        "sugar_g": 8.3,
-        "sodium_mg": 833.2
-      },
-      "at_least": [],
-      "left_out": ["Scotch bonnet peppers, minced (to taste) (no USDA data)"],
-      "notes": [
-        "'oyster or king oyster mushrooms, torn into big pieces': worked out with mushrooms, which the recipe names",
-        "'oyster or king oyster mushrooms, torn into big pieces': worked out with the first option, mushrooms",
-        "'uziza, utazi or scent leaves (or basil), chopped': worked out with the first option, small herbs",
-        "'yam or potato, peeled and cut in chunks': worked out with the first option, yam",
-        "vegetable broth: sodium varies by brand; USDA's typical value is used"
-      ]
-    }
-  },
+  "155fe9cb0b": { "servings": 6, "plant": { "qualifying_g": 969, "dish_g": 1475, "share": 0.657, "per_serving_g": 162, "plants": 3 } },
   "15da4d160b": {
     "servings": 4,
     "plant": { "qualifying_g": 317, "dish_g": 1354, "share": 0.234, "per_serving_g": 79, "plants": 3 },
@@ -2501,34 +2477,7 @@
       ]
     }
   },
-  "5baddf4c0c": {
-    "servings": 6,
-    "plant": { "qualifying_g": 850, "dish_g": 1103, "share": 0.771, "per_serving_g": 142, "plants": 2 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 118.4,
-        "protein_g": 9.3,
-        "carbs_g": 14.3,
-        "fat_g": 3.8,
-        "saturated_fat_g": 0.7,
-        "fiber_g": 1.9,
-        "sugar_g": 2.0,
-        "sodium_mg": 592.1
-      },
-      "at_least": ["calories", "fat_g", "saturated_fat_g"],
-      "left_out": [
-        "sour orange juice, or half orange and half lime juice (no USDA data)",
-        "Scotch bonnet chili, finely chopped (optional)",
-        "pikliz, fried plantains and rice, to serve"
-      ],
-      "notes": [
-        "'oyster or king oyster mushrooms, torn into large pieces': worked out with mushrooms, which the recipe names",
-        "'oyster or king oyster mushrooms, torn into large pieces': worked out with the first option, mushrooms",
-        "'sour orange juice, or half orange and half lime juice': worked out with the first option, sour orange juice",
-        "oil soaked up in frying isn't counted"
-      ]
-    }
-  },
+  "5baddf4c0c": { "servings": 6, "plant": { "qualifying_g": 850, "dish_g": 1103, "share": 0.771, "per_serving_g": 142, "plants": 2 } },
   "5bcc2daf06": { "servings": 2, "plant": { "qualifying_g": 121, "dish_g": 828, "share": 0.146, "per_serving_g": 60, "plants": 1 } },
   "5bd0a6830a": {
     "servings": 4,
@@ -2549,31 +2498,7 @@
       "notes": []
     }
   },
-  "5bdee04b05": {
-    "servings": 4,
-    "plant": { "qualifying_g": 0, "dish_g": 896, "share": 0.0, "per_serving_g": 0, "plants": 0 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 683.2,
-        "protein_g": 27.5,
-        "carbs_g": 59.1,
-        "fat_g": 37.2,
-        "saturated_fat_g": 20.8,
-        "fiber_g": 3.1,
-        "sugar_g": 8.5,
-        "sodium_mg": 1262.3
-      },
-      "at_least": [],
-      "left_out": [],
-      "notes": [
-        "'pizza or bread dough': worked out with bread, which the recipe names",
-        "'pizza or bread dough': worked out with the first option, bread",
-        "bread: sodium varies by brand; USDA's typical value is used",
-        "feta: sodium varies by brand; USDA's typical value is used",
-        "mozzarella: sodium varies by brand; USDA's typical value is used"
-      ]
-    }
-  },
+  "5bdee04b05": { "servings": 4, "plant": { "qualifying_g": 0, "dish_g": 896, "share": 0.0, "per_serving_g": 0, "plants": 0 } },
   "5e338f350b": {
     "servings": 4,
     "plant": { "qualifying_g": 171, "dish_g": 383, "share": 0.447, "per_serving_g": 43, "plants": 2 },

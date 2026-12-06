@@ -5,7 +5,7 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 394; recipes including vegetarian and vegan versions: 486
-- With nutrition: 347 (71%)
+- With nutrition: 342 (70%)
 - With Plant-packed quantities: 486 (100%)
 - Meeting the quantity thresholds: 132
 
@@ -29,11 +29,13 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 2 × no exact USDA food yet: smoked tofu: 1 lb smoked tofu, cut into 1-inch cubes
 - 2 × no exact USDA food yet: flatbreads (injera, naan and others): 4  wheat flatbreads
 - 2 × no exact USDA food yet: potato gnocchi: 1 lb vegan potato gnocchi
+- 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 lb oyster or king oyster mushrooms, torn into large pieces
 - 2 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 1 1/2 tbsp harissa paste
 - 2 × no exact USDA food yet: dashi: 3/4 cup dashi
 - 2 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 8 oz queso de freír (frying cheese), sliced 1/2 inch thick
 - 2 × no exact USDA food yet: raw pizza dough: 1 lb pizza dough
 - 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 1/2 lb oyster mushrooms, torn
+- 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 1/2 lb oyster or king oyster mushrooms, torn into big pieces
 - 2 × no exact USDA food yet: mirin: 1 tbsp mirin
 - 2 × no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms: 1 1/2 lb oyster mushrooms, torn into strips
 - 2 × no exact USDA food yet: young green jackfruit in brine: 2 cans (20 oz) young green jackfruit in brine, drained and rinsed
@@ -68,6 +70,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: oxtail: 3 lb oxtail, in pieces
 - 1 × no exact USDA food yet: chili oil and annatto oil: 2 tbsp annatto oil or 1 tsp annatto powder
 - 1 × no exact USDA food yet: oat cream and oat milk: 1 cup oat cream, for cooking
+- 1 × no exact USDA food yet: raw pizza dough: 1 lb pizza or bread dough
 - 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 8 oz nut-free vegan cheese
 - 1 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 1 1/2 tbsp gochujang
 - 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 1/4 cup grated cheese

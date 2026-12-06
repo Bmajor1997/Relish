@@ -40897,13 +40897,9 @@
   "ingredients": [
    {
     "line": "1 lb pizza or bread dough",
-    "food": "bread",
+    "food": "pizza dough",
     "group": "grain",
     "state": "as sold",
-    "sr": {
-     "ndb": "18069",
-     "description": "Bread, white, commercially prepared (includes soft bread crumbs)"
-    },
     "alternatives": [
      "pizza dough",
      "bread"
@@ -40912,7 +40908,8 @@
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g"
+    "how": "1 lb = 453.592 g",
+    "problem": "no exact USDA food yet: raw pizza dough"
    },
    {
     "line": "1 1/2 cups shredded low-moisture mozzarella",
@@ -40975,39 +40972,10 @@
     "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 2732.8,
-    "protein_g": 110.0,
-    "carbs_g": 236.5,
-    "fat_g": 148.7,
-    "saturated_fat_g": 83.4,
-    "fiber_g": 12.2,
-    "sugar_g": 34.0,
-    "sodium_mg": 5049.3
-   },
-   "per_serving": {
-    "calories": 683.2,
-    "protein_g": 27.5,
-    "carbs_g": 59.1,
-    "fat_g": 37.2,
-    "saturated_fat_g": 20.8,
-    "fiber_g": 3.1,
-    "sugar_g": 8.5,
-    "sodium_mg": 1262.3
-   },
-   "servings": 4,
-   "at_least": [],
-   "left_out": [],
-   "notes": [
-    "'pizza or bread dough': worked out with bread, which the recipe names",
-    "'pizza or bread dough': worked out with the first option, bread",
-    "bread: sodium varies by brand; USDA's typical value is used",
-    "feta: sodium varies by brand; USDA's typical value is used",
-    "mozzarella: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "pizza or bread dough"
+  ],
   "plant": {
    "qualifying_g": 0,
    "dish_g": 896,
@@ -45417,13 +45385,9 @@
   "ingredients": [
    {
     "line": "1 lb oyster or king oyster mushrooms, torn into large pieces",
-    "food": "mushrooms",
+    "food": "porcini",
     "group": "vegetable",
     "state": "raw",
-    "sr": {
-     "ndb": "11260",
-     "description": "Mushrooms, white, raw"
-    },
     "alternatives": [
      "porcini",
      "mushrooms"
@@ -45432,7 +45396,8 @@
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g"
+    "how": "1 lb = 453.592 g",
+    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
    },
    {
     "line": "14 oz extra-firm tofu, pressed and cut in 1 1/2-inch cubes",
@@ -45595,46 +45560,10 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 710.3,
-    "protein_g": 55.8,
-    "carbs_g": 85.9,
-    "fat_g": 22.9,
-    "saturated_fat_g": 4.0,
-    "fiber_g": 11.3,
-    "sugar_g": 12.2,
-    "sodium_mg": 3552.4
-   },
-   "per_serving": {
-    "calories": 118.4,
-    "protein_g": 9.3,
-    "carbs_g": 14.3,
-    "fat_g": 3.8,
-    "saturated_fat_g": 0.7,
-    "fiber_g": 1.9,
-    "sugar_g": 2.0,
-    "sodium_mg": 592.1
-   },
-   "servings": 6,
-   "at_least": [
-    "calories",
-    "fat_g",
-    "saturated_fat_g"
-   ],
-   "left_out": [
-    "sour orange juice, or half orange and half lime juice (no USDA data)",
-    "Scotch bonnet chili, finely chopped (optional)",
-    "pikliz, fried plantains and rice, to serve"
-   ],
-   "notes": [
-    "'oyster or king oyster mushrooms, torn into large pieces': worked out with mushrooms, which the recipe names",
-    "'oyster or king oyster mushrooms, torn into large pieces': worked out with the first option, mushrooms",
-    "'sour orange juice, or half orange and half lime juice': worked out with the first option, sour orange juice",
-    "oil soaked up in frying isn't counted"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "oyster or king oyster mushrooms, torn into large pieces"
+  ],
   "plant": {
    "qualifying_g": 850,
    "dish_g": 1103,
@@ -45650,13 +45579,9 @@
   "ingredients": [
    {
     "line": "1 lb oyster or king oyster mushrooms, torn into large pieces",
-    "food": "mushrooms",
+    "food": "porcini",
     "group": "vegetable",
     "state": "raw",
-    "sr": {
-     "ndb": "11260",
-     "description": "Mushrooms, white, raw"
-    },
     "alternatives": [
      "porcini",
      "mushrooms"
@@ -45665,7 +45590,8 @@
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g"
+    "how": "1 lb = 453.592 g",
+    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
    },
    {
     "line": "14 oz extra-firm tofu, pressed and cut in 1 1/2-inch cubes",
@@ -45828,46 +45754,10 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 710.3,
-    "protein_g": 55.8,
-    "carbs_g": 85.9,
-    "fat_g": 22.9,
-    "saturated_fat_g": 4.0,
-    "fiber_g": 11.3,
-    "sugar_g": 12.2,
-    "sodium_mg": 3552.4
-   },
-   "per_serving": {
-    "calories": 118.4,
-    "protein_g": 9.3,
-    "carbs_g": 14.3,
-    "fat_g": 3.8,
-    "saturated_fat_g": 0.7,
-    "fiber_g": 1.9,
-    "sugar_g": 2.0,
-    "sodium_mg": 592.1
-   },
-   "servings": 6,
-   "at_least": [
-    "calories",
-    "fat_g",
-    "saturated_fat_g"
-   ],
-   "left_out": [
-    "sour orange juice, or half orange and half lime juice (no USDA data)",
-    "Scotch bonnet chili, finely chopped (optional)",
-    "pikliz, fried plantains and rice, to serve"
-   ],
-   "notes": [
-    "'oyster or king oyster mushrooms, torn into large pieces': worked out with mushrooms, which the recipe names",
-    "'oyster or king oyster mushrooms, torn into large pieces': worked out with the first option, mushrooms",
-    "'sour orange juice, or half orange and half lime juice': worked out with the first option, sour orange juice",
-    "oil soaked up in frying isn't counted"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "oyster or king oyster mushrooms, torn into large pieces"
+  ],
   "plant": {
    "qualifying_g": 850,
    "dish_g": 1103,
@@ -68672,13 +68562,9 @@
   "ingredients": [
    {
     "line": "1 1/2 lb oyster or king oyster mushrooms, torn into big pieces",
-    "food": "mushrooms",
+    "food": "porcini",
     "group": "vegetable",
     "state": "raw",
-    "sr": {
-     "ndb": "11260",
-     "description": "Mushrooms, white, raw"
-    },
     "alternatives": [
      "porcini",
      "mushrooms"
@@ -68687,7 +68573,8 @@
      680.4,
      680.4
     ],
-    "how": "1 lb = 453.592 g"
+    "how": "1 lb = 453.592 g",
+    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
    },
    {
     "line": "1  green plantain, peeled and cut in chunks",
@@ -68830,41 +68717,10 @@
     "nutrition": "not measured; left out"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 1010.7,
-    "protein_g": 34.2,
-    "carbs_g": 230.4,
-    "fat_g": 4.7,
-    "saturated_fat_g": 1.1,
-    "fiber_g": 35.0,
-    "sugar_g": 50.1,
-    "sodium_mg": 4999.0
-   },
-   "per_serving": {
-    "calories": 168.5,
-    "protein_g": 5.7,
-    "carbs_g": 38.4,
-    "fat_g": 0.8,
-    "saturated_fat_g": 0.2,
-    "fiber_g": 5.8,
-    "sugar_g": 8.3,
-    "sodium_mg": 833.2
-   },
-   "servings": 6,
-   "at_least": [],
-   "left_out": [
-    "Scotch bonnet peppers, minced (to taste) (no USDA data)"
-   ],
-   "notes": [
-    "'oyster or king oyster mushrooms, torn into big pieces': worked out with mushrooms, which the recipe names",
-    "'oyster or king oyster mushrooms, torn into big pieces': worked out with the first option, mushrooms",
-    "'uziza, utazi or scent leaves (or basil), chopped': worked out with the first option, small herbs",
-    "'yam or potato, peeled and cut in chunks': worked out with the first option, yam",
-    "vegetable broth: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "oyster or king oyster mushrooms, torn into big pieces"
+  ],
   "plant": {
    "qualifying_g": 969,
    "dish_g": 1475,
@@ -68880,13 +68736,9 @@
   "ingredients": [
    {
     "line": "1 1/2 lb oyster or king oyster mushrooms, torn into big pieces",
-    "food": "mushrooms",
+    "food": "porcini",
     "group": "vegetable",
     "state": "raw",
-    "sr": {
-     "ndb": "11260",
-     "description": "Mushrooms, white, raw"
-    },
     "alternatives": [
      "porcini",
      "mushrooms"
@@ -68895,7 +68747,8 @@
      680.4,
      680.4
     ],
-    "how": "1 lb = 453.592 g"
+    "how": "1 lb = 453.592 g",
+    "problem": "no exact USDA food yet: porcini, oyster, chanterelle, wood ear and enoki mushrooms"
    },
    {
     "line": "1  green plantain, peeled and cut in chunks",
@@ -69038,41 +68891,10 @@
     "nutrition": "not measured; left out"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 1010.7,
-    "protein_g": 34.2,
-    "carbs_g": 230.4,
-    "fat_g": 4.7,
-    "saturated_fat_g": 1.1,
-    "fiber_g": 35.0,
-    "sugar_g": 50.1,
-    "sodium_mg": 4999.0
-   },
-   "per_serving": {
-    "calories": 168.5,
-    "protein_g": 5.7,
-    "carbs_g": 38.4,
-    "fat_g": 0.8,
-    "saturated_fat_g": 0.2,
-    "fiber_g": 5.8,
-    "sugar_g": 8.3,
-    "sodium_mg": 833.2
-   },
-   "servings": 6,
-   "at_least": [],
-   "left_out": [
-    "Scotch bonnet peppers, minced (to taste) (no USDA data)"
-   ],
-   "notes": [
-    "'oyster or king oyster mushrooms, torn into big pieces': worked out with mushrooms, which the recipe names",
-    "'oyster or king oyster mushrooms, torn into big pieces': worked out with the first option, mushrooms",
-    "'uziza, utazi or scent leaves (or basil), chopped': worked out with the first option, small herbs",
-    "'yam or potato, peeled and cut in chunks': worked out with the first option, yam",
-    "vegetable broth: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "oyster or king oyster mushrooms, torn into big pieces"
+  ],
   "plant": {
    "qualifying_g": 969,
    "dish_g": 1475,

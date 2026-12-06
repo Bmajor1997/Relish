@@ -221,6 +221,23 @@ def match_food(foods, item):
     return (found[0] if found else None), found
 
 
+def longest_at(foods, text, start):
+    """The food whose name starts at `start` and runs longest ("bread dough", not "bread", in "pizza or bread dough")."""
+    best, length = None, -1
+    for f in foods:
+        for m in f.pattern.finditer(text):
+            if m.start() == start and m.end() - m.start() > length:
+                best, length = f, m.end() - m.start()
+    return best
+
+
+def inside(outer, inner, text):
+    """True when `inner`'s name is part of `outer`'s ("mushrooms" in "king oyster mushrooms", "bread" in "pizza or bread
+    dough"), so it isn't a separate option."""
+    o, i = outer.pattern.search(text), inner.pattern.search(text)
+    return bool(o and i and o.start() <= i.start() < o.end())
+
+
 def fingerprint(servings, ingredients):
     """The app's recipe_fingerprint (nutrition.ts): FNV-1a over the servings and every ingredient as written."""
     text = f"{servings}\n" + "\n".join(f'{i["amount"]}|{i["unit"]}|{i["item"]}' for i in ingredients)
@@ -303,7 +320,9 @@ def measure_recipe(recipe, foods, subset):
         if food.pending and options:
             # "firm white fish (cod, halibut or mahi-mahi)": use the first option the line names that USDA lists
             named = [f for f in mentioned if f is not food and not f.pending and f.group not in ("equipment", "seasoning")
-                     and (f.sr or f.parts or f.group == "liquid") and f.pattern.search(item.lower()).start() > options.start()]
+                     and (f.sr or f.parts or f.group == "liquid") and f.pattern.search(item.lower()).start() > options.start()
+                     and longest_at(foods, item.lower(), f.pattern.search(item.lower()).start()) is f
+                     and not inside(food, f, item.lower())]
             if named:
                 notes.add(f"'{item}': worked out with {named[0].key}, which the recipe names")
                 food = named[0]
