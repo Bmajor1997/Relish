@@ -1147,7 +1147,8 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             />
           )}
 
-          <RateRecipe key={`${kind}|${dishName}`} kind={kind} dish={dishName} />
+          {/* Ratings are kept by dish name and feed Relish's recipe feedback, so someone's own recipe isn't rated. */}
+          {!mine && <RateRecipe key={`${kind}|${dishName}`} kind={kind} dish={dishName} />}
 
           {/* Below the rating: other meals and cocktails that go with this one (related.ts). */}
           {!!related.length && (

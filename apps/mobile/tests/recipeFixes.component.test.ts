@@ -766,6 +766,7 @@ it("shows someone's own recipe with Edit instead of Save, its own labels and all
   expect(shown).toContain("Worked out from the ingredients you wrote.");
   expect(shown).toContain("Your own recipe, in My Recipes.");
   expect(mocks.add_recent).not.toHaveBeenCalled();
+  expect(shown).not.toContain("Rate this recipe");
 });
 
 it("never marks a Relish recipe as Saved because the person's own recipe has the same name", async () => {
