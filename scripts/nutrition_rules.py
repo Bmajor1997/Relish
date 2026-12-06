@@ -187,6 +187,8 @@ def ingredient_grams(food, ingredient):
 GARNISH = re.compile(r"\b(?:garnish|to garnish|for garnish)\b", re.I)
 OPTIONAL = re.compile(r"\boptional\b|\bnot eaten\b|\bfor the steamer\b|\bfor lining\b", re.I)
 FRYING = re.compile(r"\bfor (?:deep[- ]|shallow[- ]|pan[- ])?frying\b|\bfor the fryer\b|\bdeep-frying\b", re.I)
+# Salt for water that is drained away: how much the food keeps isn't known.
+DISCARDED = re.compile(r"\bfor (?:the )?(?:rice |pasta |cooking |boiling )?water\b|\bfor boiling\b", re.I)
 SERVING = re.compile(r"\b(?:for serving|to serve|serve with|for the table|on the side)\b", re.I)
 
 
@@ -375,6 +377,12 @@ def measure_recipe(recipe, foods, subset):
         elif side:
             excluded.append(item)
             row["nutrition"] = "left out (garnish, optional or for serving)"
+        elif food.group == "seasoning" and DISCARDED.search(flags):
+            excluded.append(item)
+            row["nutrition"] = "left out: most goes down the drain with the cooking water"
+            notes.add(f"{food.key} in cooking water that's drained isn't counted")
+            if sr:
+                lower_bound.update(NUTRIENTS[k] for k, v in sr["per_100g"].items() if v)
         elif lo is None:
             if food.unmeasured_max is not None:
                 row["nutrition"] = "not measured; left out"

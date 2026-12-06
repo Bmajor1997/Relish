@@ -653,11 +653,14 @@
         "saturated_fat_g": null,
         "fiber_g": 7.2,
         "sugar_g": 32.1,
-        "sodium_mg": 2457.6
+        "sodium_mg": 99.9
       },
       "at_least": ["sodium_mg"],
-      "left_out": ["plain yogurt or Shirazi salad, to serve"],
-      "notes": ["sugar: USDA has no value for saffron (a few grams), so it isn't counted"]
+      "left_out": ["salt, for the rice water, plus more to taste", "plain yogurt or Shirazi salad, to serve"],
+      "notes": [
+        "salt in cooking water that's drained isn't counted",
+        "sugar: USDA has no value for saffron (a few grams), so it isn't counted"
+      ]
     }
   },
   "16bea7930c": {
@@ -3290,12 +3293,13 @@
         "saturated_fat_g": null,
         "fiber_g": 7.2,
         "sugar_g": 32.1,
-        "sodium_mg": 2366.6
+        "sodium_mg": 8.8
       },
       "at_least": ["sodium_mg"],
-      "left_out": ["dairy-free yogurt or Shirazi salad, to serve"],
+      "left_out": ["salt, for the rice water, plus more to taste", "dairy-free yogurt or Shirazi salad, to serve"],
       "notes": [
         "'dairy-free yogurt or Shirazi salad, to serve': worked out with the first option, dairy-free substitute",
+        "salt in cooking water that's drained isn't counted",
         "sugar: USDA has no value for saffron (a few grams), so it isn't counted"
       ]
     }
@@ -5469,8 +5473,8 @@
         "sodium_mg": 721.8
       },
       "at_least": ["sodium_mg"],
-      "left_out": [],
-      "notes": ["pecorino: sodium varies by brand; USDA's typical value is used"]
+      "left_out": ["salt, for the pasta water"],
+      "notes": ["pecorino: sodium varies by brand; USDA's typical value is used", "salt in cooking water that's drained isn't counted"]
     }
   },
   "cce3262209": { "servings": 4, "plant": { "qualifying_g": 145, "dish_g": 828, "share": 0.175, "per_serving_g": 36, "plants": 2 } },
@@ -6388,11 +6392,11 @@
         "saturated_fat_g": 1.3,
         "fiber_g": 7.1,
         "sugar_g": 5.2,
-        "sodium_mg": 534.7
+        "sodium_mg": 244.1
       },
-      "at_least": [],
-      "left_out": [],
-      "notes": []
+      "at_least": ["sodium_mg"],
+      "left_out": ["salt, plus water for boiling pasta"],
+      "notes": ["salt in cooking water that's drained isn't counted"]
     }
   },
   "f0ea259809": {
