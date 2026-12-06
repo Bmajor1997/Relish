@@ -201,9 +201,9 @@ class Nutrition(unittest.TestCase):
     def test_an_option_is_never_part_of_another_options_name(self):
         dough = measure_recipe(recipe(["1|lb|pizza or bread dough"], 4), RESOLVED, SUBSET)
         self.assertEqual(dough["ingredients"][0]["food"], "pizza dough")
-        self.assertIsNone(dough["nutrition"])
+        self.assertNotIn("Bread", dough["ingredients"][0]["sr"]["description"])
         dough = measure_recipe(recipe(["1|lb|store-bought pizza dough, or bread dough"], 4), RESOLVED, SUBSET)
-        self.assertIsNone(dough["nutrition"])
+        self.assertEqual(dough["ingredients"][0]["food"], "pizza dough")
 
     def test_cooked_foods_use_cooked_values(self):
         key, (lo, _) = grams("6|slices|cooked bacon")
@@ -280,6 +280,10 @@ class PlantPacked(unittest.TestCase):
         flying = measure_recipe(recipe(["8||flying fish fillets, or 1 1/2 lb thin white fish fillets, such as tilapia"], 4), RESOLVED, SUBSET)
         self.assertEqual(flying["ingredients"][0]["food"], "flying fish")
         self.assertIsNone(flying["nutrition"])
+        for text, food in (("1/4|cup|mirin", "mirin"), ("1|tbsp|gochujang (Korean chili paste)", "gochujang"),
+                           ("12|oz|fresh wheat udon noodles", "udon"), ("16|oz|mascarpone, at room temperature", "mascarpone"),
+                           ("1 1/2|lb|thick wheat noodles", "fresh noodles")):
+            self.assertEqual(measure_recipe(recipe([text], 4), RESOLVED, SUBSET)["ingredients"][0]["food"], food, text)
         plain_fish = measure_recipe(recipe(["2|lb|firm white fish steaks"], 4), RESOLVED, SUBSET)
         self.assertEqual(plain_fish["ingredients"][0]["food"], "white fish")
         self.assertIsNotNone(plain_fish["nutrition"])

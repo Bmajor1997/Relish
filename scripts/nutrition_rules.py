@@ -474,6 +474,8 @@ def measure_recipe(recipe, foods, subset):
                         could_add[NUTRIENTS[k]] += v * food.unmeasured_max / 100
             if food.brand:
                 notes.add(f"{food.key}: sodium varies by brand; USDA's typical value is used")
+            if (food.sr or "").endswith(", branded"):
+                notes.add(f"{food.key}: one product's label in USDA's branded foods ({food.sr.rsplit(' (', 1)[1].split(')')[0]})")
             if re.search(r"\b(?:drained|rinsed)\b", item.lower()) and food.drained and "drained" not in (food.sr or "").lower():
                 notes.add(f"{food.key}: drained, counted per gram with USDA's canned (solids and liquid) values")
         # --- Plant-packed quantities (conservative) ---

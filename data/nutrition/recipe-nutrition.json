@@ -2688,7 +2688,7 @@
      110.0
     ],
     "how": "1 cup = 110 g (Relish estimate)",
-    "problem": "no exact USDA food yet: white, vegetarian and vegan cheeses, cheese curds, frying cheese, mascarpone"
+    "problem": "no exact USDA food yet: white and vegetarian cheeses"
    },
    {
     "line": "2 cups shredded cooked beef, black beans or diced avocado, for filling",
@@ -4781,15 +4781,18 @@
   "ingredients": [
    {
     "line": "12 oz fresh wheat udon noodles",
-    "food": "fresh noodles",
+    "food": "udon",
     "group": "grain",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 1974989",
+     "description": "Udon Original Japanese-Style Noodles, Udon Original (Nasoya), branded"
+    },
     "grams": [
      340.2,
      340.2
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: fresh wheat, ramen, udon and rice noodles"
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "1 lb beef sirloin, thinly sliced across the grain",
@@ -4976,14 +4979,42 @@
     "how": "1 cup = 144 g (USDA: 1 cup)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "fresh wheat udon noodles"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1929.6,
+    "protein_g": 119.6,
+    "carbs_g": 148.9,
+    "fat_g": 96.4,
+    "saturated_fat_g": 29.3,
+    "fiber_g": 15.4,
+    "sugar_g": 27.9,
+    "sodium_mg": 4849.8
+   },
+   "per_serving": {
+    "calories": 482.4,
+    "protein_g": 29.9,
+    "carbs_g": 37.2,
+    "fat_g": 24.1,
+    "saturated_fat_g": 7.3,
+    "fiber_g": 3.8,
+    "sugar_g": 7.0,
+    "sodium_mg": 1212.5
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [
+    "rice vinegar (no USDA data)"
+   ],
+   "notes": [
+    "soy sauce: sodium varies by brand; USDA's typical value is used",
+    "udon: one product's label in USDA's branded foods (Nasoya)"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 370,
-   "dish_g": 1392,
-   "share": 0.266,
+   "dish_g": 1290,
+   "share": 0.287,
    "per_serving_g": 93,
    "plants": 2
   },
@@ -7582,15 +7613,18 @@
    },
    {
     "line": "3 tbsp gochujang",
-    "food": "chili pastes",
+    "food": "gochujang",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2113732",
+     "description": "Sunchang Gochujang Red Pepper Paste, Medium Hot (Chung Jung One), branded"
+    },
     "grams": [
-     48.0,
-     48.0
+     60.0,
+     60.0
     ],
-    "how": "1 tbsp = 16 g (Relish estimate)",
-    "problem": "no exact USDA food yet: gochujang, harissa, sambal and other chili pastes"
+    "how": "1 tbsp = 20 g (Relish estimate)"
    },
    {
     "line": "1 tbsp sesame seeds",
@@ -7610,13 +7644,12 @@
   ],
   "nutrition": null,
   "unknown": [
-   "ground or thinly sliced beef",
-   "gochujang"
+   "ground or thinly sliced beef"
   ],
   "plant": {
    "qualifying_g": 421,
-   "dish_g": 1796,
-   "share": 0.234,
+   "dish_g": 1808,
+   "share": 0.233,
    "per_serving_g": 105,
    "plants": 4
   },
@@ -7957,13 +7990,16 @@
     "food": "smoked tofu",
     "part_of": "1 lb smoked tofu, cubed, and 2 tsp smoked paprika",
     "group": "legume",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2438030",
+     "description": "Extra Firm Tofu Smoked Five Spice (Tofu Yu), branded"
+    },
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: smoked tofu"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "2 tsp smoked paprika",
@@ -8179,8 +8215,7 @@
   ],
   "nutrition": null,
   "unknown": [
-   "dried porcini mushrooms",
-   "smoked tofu, cubed"
+   "dried porcini mushrooms"
   ],
   "plant": {
    "qualifying_g": 2574,
@@ -8249,13 +8284,16 @@
     "food": "smoked tofu",
     "part_of": "1 lb smoked tofu, cubed, and 2 tsp smoked paprika",
     "group": "legume",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2438030",
+     "description": "Extra Firm Tofu Smoked Five Spice (Tofu Yu), branded"
+    },
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: smoked tofu"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "2 tsp smoked paprika",
@@ -8471,8 +8509,7 @@
   ],
   "nutrition": null,
   "unknown": [
-   "dried porcini mushrooms",
-   "smoked tofu, cubed"
+   "dried porcini mushrooms"
   ],
   "plant": {
    "qualifying_g": 2574,
@@ -9747,15 +9784,18 @@
    },
    {
     "line": "1 lb smoked sausage (linguiça), sliced",
-    "food": "other sausage",
+    "food": "linguica",
     "group": "protein",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 1943952",
+     "description": "Linguica Portuguese Sausage (Silva), branded"
+    },
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: andouille, chouriço and linguiça"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "1 lb pork shoulder, cubed",
@@ -9883,10 +9923,44 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "smoked sausage (linguiça), sliced"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 4642.1,
+    "protein_g": 288.5,
+    "carbs_g": 297.8,
+    "fat_g": 256.8,
+    "saturated_fat_g": 87.4,
+    "fiber_g": 119.3,
+    "sugar_g": 17.2,
+    "sodium_mg": 6284.2
+   },
+   "per_serving": {
+    "calories": 580.3,
+    "protein_g": 36.1,
+    "carbs_g": 37.2,
+    "fat_g": 32.1,
+    "saturated_fat_g": 10.9,
+    "fiber_g": 14.9,
+    "sugar_g": 2.1,
+    "sodium_mg": 785.5
+   },
+   "servings": 8,
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [
+    "cooked white rice, to serve",
+    "collard greens, sliced and sautéed, to serve",
+    "farofa (toasted manioc meal), to serve",
+    "oranges, sliced, to serve"
+   ],
+   "notes": [
+    "bacon: sodium varies by brand; USDA's typical value is used",
+    "linguica: one product's label in USDA's branded foods (Silva)",
+    "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 1199,
    "dish_g": 3545,
@@ -12213,15 +12287,22 @@
    },
    {
     "line": "8 oz Portuguese chouriço or linguiça, thinly sliced",
-    "food": "other sausage",
+    "food": "linguica",
     "group": "protein",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 1943952",
+     "description": "Linguica Portuguese Sausage (Silva), branded"
+    },
+    "alternatives": [
+     "other sausage",
+     "linguica"
+    ],
     "grams": [
      226.8,
      226.8
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: andouille, chouriço and linguiça"
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "1  large onion, chopped",
@@ -12326,10 +12407,43 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "Portuguese chouriço or linguiça, thinly sliced"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1920.6,
+    "protein_g": 71.0,
+    "carbs_g": 204.3,
+    "fat_g": 98.4,
+    "saturated_fat_g": 22.2,
+    "fiber_g": 42.0,
+    "sugar_g": 16.0,
+    "sodium_mg": 6977.4
+   },
+   "per_serving": {
+    "calories": 320.1,
+    "protein_g": 11.8,
+    "carbs_g": 34.0,
+    "fat_g": 16.4,
+    "saturated_fat_g": 3.7,
+    "fiber_g": 7.0,
+    "sugar_g": 2.7,
+    "sodium_mg": 1162.9
+   },
+   "servings": 6,
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [
+    "black pepper and crusty cornbread (broa), to serve"
+   ],
+   "notes": [
+    "'Portuguese chouriço or linguiça, thinly sliced': worked out with linguica, which the recipe names",
+    "'Portuguese chouriço or linguiça, thinly sliced': worked out with the first option, linguica",
+    "'collard greens or lacinato kale, stems removed': worked out with the first option, collards",
+    "'floury potatoes (Yukon Gold or russet), peeled and cut in chunks': worked out with the first option, potatoes",
+    "linguica: one product's label in USDA's branded foods (Silva)"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 604,
    "dish_g": 1813,
@@ -20428,15 +20542,18 @@
    },
    {
     "line": "1 tbsp red curry paste",
-    "food": "curry paste",
+    "food": "red curry paste",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2034463",
+     "description": "Red Curry Paste (Thai Kitchen), branded"
+    },
     "grams": [
-     16.0,
-     16.0
+     15.0,
+     15.0
     ],
-    "how": "1 tbsp = 16 g (Relish estimate)",
-    "problem": "no exact USDA food yet: curry and chili pastes"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "1 tbsp lime juice",
@@ -20461,13 +20578,39 @@
     "nutrition": "not food"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "red curry paste"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2456.3,
+    "protein_g": 174.3,
+    "carbs_g": 61.9,
+    "fat_g": 177.0,
+    "saturated_fat_g": 93.3,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 2890.9
+   },
+   "per_serving": {
+    "calories": 614.1,
+    "protein_g": 43.6,
+    "carbs_g": 15.5,
+    "fat_g": 44.3,
+    "saturated_fat_g": 23.3,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 722.7
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "red curry paste: one product's label in USDA's branded foods (Thai Kitchen)",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 1274,
+   "dish_g": 1273,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -20951,13 +21094,16 @@
     "line": "1/4 cup mirin",
     "food": "mirin",
     "group": "sweetener",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2114521",
+     "description": "Mirin Sweet Cooking Seasoning, Mirin (Mizkan), branded"
+    },
     "grams": [
-     72.0,
-     72.0
+     60.0,
+     60.0
     ],
-    "how": "1 cup = 288 g (Relish estimate x 16)",
-    "problem": "no exact USDA food yet: mirin"
+    "how": "1 cup = 240 g (Relish estimate)"
    },
    {
     "line": "2 tbsp sake",
@@ -21050,13 +21196,39 @@
     "how": "1 medium = 15 g (USDA: 1 medium (4-1/8\" long))"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mirin"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1340.4,
+    "protein_g": 142.0,
+    "carbs_g": 71.9,
+    "fat_g": 43.7,
+    "saturated_fat_g": 9.9,
+    "fiber_g": null,
+    "sugar_g": 47.7,
+    "sodium_mg": 5729.3
+   },
+   "per_serving": {
+    "calories": 335.1,
+    "protein_g": 35.5,
+    "carbs_g": 18.0,
+    "fat_g": 10.9,
+    "saturated_fat_g": 2.5,
+    "fiber_g": null,
+    "sugar_g": 11.9,
+    "sodium_mg": 1432.3
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "mirin: one product's label in USDA's branded foods (Mizkan)",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 30,
-   "dish_g": 913,
+   "dish_g": 901,
    "share": 0.033,
    "per_serving_g": 8,
    "plants": 1
@@ -24779,15 +24951,18 @@
    },
    {
     "line": "2 tbsp doubanjiang (spicy bean paste)",
-    "food": "curry paste",
+    "food": "doubanjiang",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2370175",
+     "description": "Fermented Bean Sauce With Chili (Master), branded"
+    },
     "grams": [
-     32.0,
-     32.0
+     36.0,
+     36.0
     ],
-    "how": "1 tbsp = 16 g (Relish estimate)",
-    "problem": "no exact USDA food yet: curry and chili pastes"
+    "how": "1 tbsp = 18 g (Relish estimate)"
    },
    {
     "line": "1 tbsp fermented black beans, chopped",
@@ -24913,14 +25088,46 @@
     "how": "1 medium = 15 g (USDA: 1 medium (4-1/8\" long))"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "doubanjiang (spicy bean paste)"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 938.8,
+    "protein_g": 58.9,
+    "carbs_g": 24.8,
+    "fat_g": 70.1,
+    "saturated_fat_g": 15.7,
+    "fiber_g": 3.2,
+    "sugar_g": null,
+    "sodium_mg": 1666.7
+   },
+   "per_serving": {
+    "calories": 234.7,
+    "protein_g": 14.7,
+    "carbs_g": 6.2,
+    "fat_g": 17.5,
+    "saturated_fat_g": 3.9,
+    "fiber_g": 0.8,
+    "sugar_g": null,
+    "sodium_mg": 416.7
+   },
+   "servings": 4,
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [
+    "fermented black beans, chopped (no USDA data)",
+    "ground Sichuan peppercorns (no USDA data)"
+   ],
+   "notes": [
+    "chicken broth: sodium varies by brand; USDA's typical value is used",
+    "doubanjiang: one product's label in USDA's branded foods (Master)",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 484,
-   "dish_g": 687,
-   "share": 0.704,
+   "dish_g": 691,
+   "share": 0.7,
    "per_serving_g": 121,
    "plants": 2
   },
@@ -26776,15 +26983,18 @@
    },
    {
     "line": "3 1/2 oz achiote paste",
-    "food": "curry paste",
+    "food": "achiote paste",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 1941120",
+     "description": "Spiced Annatto Seed Paste, Achiote (Milpas), branded"
+    },
     "grams": [
      99.2,
      99.2
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: curry and chili pastes"
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "1 cup orange juice",
@@ -26929,10 +27139,37 @@
     "how": "1 cup = 260 g (USDA: 0.5 cup)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "achiote paste"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 5569.4,
+    "protein_g": 344.2,
+    "carbs_g": 275.5,
+    "fat_g": 338.8,
+    "saturated_fat_g": 115.2,
+    "fiber_g": 38.3,
+    "sugar_g": 40.3,
+    "sodium_mg": 9165.1
+   },
+   "per_serving": {
+    "calories": 696.2,
+    "protein_g": 43.0,
+    "carbs_g": 34.4,
+    "fat_g": 42.4,
+    "saturated_fat_g": 14.4,
+    "fiber_g": 4.8,
+    "sugar_g": 5.0,
+    "sodium_mg": 1145.6
+   },
+   "servings": 8,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "achiote paste: one product's label in USDA's branded foods (Milpas)",
+    "corn tortillas: sodium varies by brand; USDA's typical value is used",
+    "salsa: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 240,
    "dish_g": 2934,
@@ -27008,15 +27245,18 @@
    },
    {
     "line": "2 tbsp vegan red curry paste",
-    "food": "curry paste",
+    "food": "red curry paste",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2034463",
+     "description": "Red Curry Paste (Thai Kitchen), branded"
+    },
     "grams": [
-     32.0,
-     32.0
+     30.0,
+     30.0
     ],
-    "how": "1 tbsp = 16 g (Relish estimate)",
-    "problem": "no exact USDA food yet: curry and chili pastes"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "1 can coconut milk (13.5 oz)",
@@ -27116,13 +27356,40 @@
     "how": "1 wedge = 8.375 g (Relish estimate)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "vegan red curry paste"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2121.5,
+    "protein_g": 63.2,
+    "carbs_g": 225.3,
+    "fat_g": 114.9,
+    "saturated_fat_g": 78.1,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 2570.6
+   },
+   "per_serving": {
+    "calories": 530.4,
+    "protein_g": 15.8,
+    "carbs_g": 56.3,
+    "fat_g": 28.7,
+    "saturated_fat_g": 19.5,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 642.6
+   },
+   "servings": 4,
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [],
+   "notes": [
+    "red curry paste: one product's label in USDA's branded foods (Thai Kitchen)"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 606,
-   "dish_g": 1634,
+   "dish_g": 1632,
    "share": 0.371,
    "per_serving_g": 151,
    "plants": 3
@@ -30420,7 +30687,7 @@
      36.7
     ],
     "how": "1 cup = 110 g (Relish estimate)",
-    "problem": "no exact USDA food yet: white, vegetarian and vegan cheeses, cheese curds, frying cheese, mascarpone"
+    "problem": "no exact USDA food yet: white and vegetarian cheeses"
    },
    {
     "line": "1 lb cremini mushrooms, sliced",
@@ -32311,12 +32578,15 @@
     "food": "dark soy sauce",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2392749",
+     "description": "Mushroom Flavored Dark Soy Sauce (Lee Kum Kee), branded"
+    },
     "grams": [
-     6.0,
-     6.0
+     5.0,
+     5.0
     ],
-    "how": "1 tsp = 6 g (Relish estimate / 3)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 tsp = 5 g (Relish estimate)"
    },
    {
     "line": "1/3 cup sui mi ya cai (Sichuan preserved mustard greens)",
@@ -32365,12 +32635,15 @@
     "food": "chili oil",
     "group": "fat",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2084850",
+     "description": "Chili Oil (Lee Kum Kee), branded"
+    },
     "grams": [
-     52.0,
-     52.0
+     60.0,
+     60.0
     ],
-    "how": "1 tbsp = 13 g (Relish estimate)",
-    "problem": "no exact USDA food yet: chili oil and annatto oil"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "1 tbsp Chinkiang black vinegar",
@@ -32435,15 +32708,18 @@
    },
    {
     "line": "1 lb fresh thin wheat noodles",
-    "food": "fresh noodles",
+    "food": "fresh wheat noodles",
     "group": "grain",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2281472",
+     "description": "Korean Fresh Noodle (M) (Hanasia), branded"
+    },
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: fresh wheat, ramen, udon and rice noodles"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "4 heads baby bok choy, halved",
@@ -32477,15 +32753,59 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "chili oil with sediment",
-   "fresh thin wheat noodles"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 3293.0,
+    "protein_g": 108.7,
+    "carbs_g": 329.4,
+    "fat_g": 171.6,
+    "saturated_fat_g": 40.4,
+    "fiber_g": 7.3,
+    "sugar_g": null,
+    "sodium_mg": 5058.7
+   },
+   "per_serving": {
+    "calories": 823.2,
+    "protein_g": 27.2,
+    "carbs_g": 82.4,
+    "fat_g": 42.9,
+    "saturated_fat_g": 10.1,
+    "fiber_g": 1.8,
+    "sugar_g": null,
+    "sodium_mg": 1264.7
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg"
+   ],
+   "left_out": [
+    "sui mi ya cai (Sichuan preserved mustard greens) (no USDA data)",
+    "Chinkiang black vinegar (no USDA data)",
+    "ground toasted Sichuan peppercorns (no USDA data)",
+    "roasted peanuts, crushed, and sliced green onions, to serve"
+   ],
+   "notes": [
+    "'sweet bean sauce or hoisin': worked out with hoisin, which the recipe names",
+    "'sweet bean sauce or hoisin': worked out with the first option, hoisin",
+    "chili oil: one product's label in USDA's branded foods (Lee Kum Kee)",
+    "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
+    "fresh wheat noodles: one product's label in USDA's branded foods (Hanasia)",
+    "hoisin: sodium varies by brand; USDA's typical value is used",
+    "preserved mustard greens isn't in USDA data, so every value is at least what's shown",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 440,
-   "dish_g": 1665,
-   "share": 0.264,
+   "dish_g": 1536,
+   "share": 0.286,
    "per_serving_g": 110,
    "plants": 1
   },
@@ -32564,12 +32884,15 @@
     "food": "dark soy sauce",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2392749",
+     "description": "Mushroom Flavored Dark Soy Sauce (Lee Kum Kee), branded"
+    },
     "grams": [
-     6.0,
-     6.0
+     5.0,
+     5.0
     ],
-    "how": "1 tsp = 6 g (Relish estimate / 3)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 tsp = 5 g (Relish estimate)"
    },
    {
     "line": "1/3 cup sui mi ya cai (Sichuan preserved mustard greens)",
@@ -32618,12 +32941,15 @@
     "food": "chili oil",
     "group": "fat",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2084850",
+     "description": "Chili Oil (Lee Kum Kee), branded"
+    },
     "grams": [
-     52.0,
-     52.0
+     60.0,
+     60.0
     ],
-    "how": "1 tbsp = 13 g (Relish estimate)",
-    "problem": "no exact USDA food yet: chili oil and annatto oil"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "1 tbsp Chinkiang black vinegar",
@@ -32688,15 +33014,18 @@
    },
    {
     "line": "1 lb fresh thin wheat noodles",
-    "food": "fresh noodles",
+    "food": "fresh wheat noodles",
     "group": "grain",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2281472",
+     "description": "Korean Fresh Noodle (M) (Hanasia), branded"
+    },
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: fresh wheat, ramen, udon and rice noodles"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "4 heads baby bok choy, halved",
@@ -32730,19 +33059,63 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "chili oil with sediment",
-   "fresh thin wheat noodles"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2503.7,
+    "protein_g": 61.1,
+    "carbs_g": 343.5,
+    "fat_g": 100.7,
+    "saturated_fat_g": 13.8,
+    "fiber_g": 13.1,
+    "sugar_g": null,
+    "sodium_mg": 4888.6
+   },
+   "per_serving": {
+    "calories": 625.9,
+    "protein_g": 15.3,
+    "carbs_g": 85.9,
+    "fat_g": 25.2,
+    "saturated_fat_g": 3.5,
+    "fiber_g": 3.3,
+    "sugar_g": null,
+    "sodium_mg": 1222.2
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg"
+   ],
+   "left_out": [
+    "sui mi ya cai (Sichuan preserved mustard greens) (no USDA data)",
+    "Chinkiang black vinegar (no USDA data)",
+    "ground toasted Sichuan peppercorns (no USDA data)",
+    "roasted peanuts, crushed, and sliced green onions, to serve"
+   ],
+   "notes": [
+    "'sweet bean sauce or hoisin': worked out with hoisin, which the recipe names",
+    "'sweet bean sauce or hoisin': worked out with the first option, hoisin",
+    "chili oil: one product's label in USDA's branded foods (Lee Kum Kee)",
+    "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
+    "fresh wheat noodles: one product's label in USDA's branded foods (Hanasia)",
+    "hoisin: sodium varies by brand; USDA's typical value is used",
+    "preserved mustard greens isn't in USDA data, so every value is at least what's shown",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 780,
-   "dish_g": 1665,
-   "share": 0.468,
+   "dish_g": 1536,
+   "share": 0.508,
    "per_serving_g": 195,
    "plants": 2
   },
-  "plant_packed": false
+  "plant_packed": true
  },
  "dan-dan-noodles|vegan": {
   "title": "Vegan Dan Dan Noodles",
@@ -32817,12 +33190,15 @@
     "food": "dark soy sauce",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2392749",
+     "description": "Mushroom Flavored Dark Soy Sauce (Lee Kum Kee), branded"
+    },
     "grams": [
-     6.0,
-     6.0
+     5.0,
+     5.0
     ],
-    "how": "1 tsp = 6 g (Relish estimate / 3)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 tsp = 5 g (Relish estimate)"
    },
    {
     "line": "1/3 cup sui mi ya cai (Sichuan preserved mustard greens)",
@@ -32871,12 +33247,15 @@
     "food": "chili oil",
     "group": "fat",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2084850",
+     "description": "Chili Oil (Lee Kum Kee), branded"
+    },
     "grams": [
-     52.0,
-     52.0
+     60.0,
+     60.0
     ],
-    "how": "1 tbsp = 13 g (Relish estimate)",
-    "problem": "no exact USDA food yet: chili oil and annatto oil"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "1 tbsp Chinkiang black vinegar",
@@ -32941,15 +33320,18 @@
    },
    {
     "line": "1 lb fresh thin wheat noodles",
-    "food": "fresh noodles",
+    "food": "fresh wheat noodles",
     "group": "grain",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2281472",
+     "description": "Korean Fresh Noodle (M) (Hanasia), branded"
+    },
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: fresh wheat, ramen, udon and rice noodles"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "4 heads baby bok choy, halved",
@@ -32983,19 +33365,63 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "chili oil with sediment",
-   "fresh thin wheat noodles"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2503.7,
+    "protein_g": 61.1,
+    "carbs_g": 343.5,
+    "fat_g": 100.7,
+    "saturated_fat_g": 13.8,
+    "fiber_g": 13.1,
+    "sugar_g": null,
+    "sodium_mg": 4888.6
+   },
+   "per_serving": {
+    "calories": 625.9,
+    "protein_g": 15.3,
+    "carbs_g": 85.9,
+    "fat_g": 25.2,
+    "saturated_fat_g": 3.5,
+    "fiber_g": 3.3,
+    "sugar_g": null,
+    "sodium_mg": 1222.2
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg"
+   ],
+   "left_out": [
+    "sui mi ya cai (Sichuan preserved mustard greens) (no USDA data)",
+    "Chinkiang black vinegar (no USDA data)",
+    "ground toasted Sichuan peppercorns (no USDA data)",
+    "roasted peanuts, crushed, and sliced green onions, to serve"
+   ],
+   "notes": [
+    "'sweet bean sauce or hoisin': worked out with hoisin, which the recipe names",
+    "'sweet bean sauce or hoisin': worked out with the first option, hoisin",
+    "chili oil: one product's label in USDA's branded foods (Lee Kum Kee)",
+    "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
+    "fresh wheat noodles: one product's label in USDA's branded foods (Hanasia)",
+    "hoisin: sodium varies by brand; USDA's typical value is used",
+    "preserved mustard greens isn't in USDA data, so every value is at least what's shown",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 780,
-   "dish_g": 1665,
-   "share": 0.468,
+   "dish_g": 1536,
+   "share": 0.508,
    "per_serving_g": 195,
    "plants": 2
   },
-  "plant_packed": false
+  "plant_packed": true
  },
  "dominican-inspired-chicken-sancocho|regular": {
   "title": "Chicken Sancocho with Yuca and Corn",
@@ -37054,11 +37480,11 @@
    },
    {
     "line": "2 tbsp annatto oil or 1 tsp annatto powder",
-    "food": "chili oil",
+    "food": "annatto oil",
     "group": "fat",
     "state": "raw",
     "alternatives": [
-     "chili oil",
+     "annatto oil",
      "vegetable oil"
     ],
     "grams": [
@@ -37066,7 +37492,7 @@
      26.0
     ],
     "how": "1 tbsp = 13 g (Relish estimate)",
-    "problem": "no exact USDA food yet: chili oil and annatto oil"
+    "problem": "no exact USDA food yet: annatto oil"
    },
    {
     "line": "1 bunch long beans, cut",
@@ -37784,13 +38210,16 @@
     "line": "1 lb smoked tofu, cut into 1-inch cubes",
     "food": "smoked tofu",
     "group": "legume",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2438030",
+     "description": "Extra Firm Tofu Smoked Five Spice (Tofu Yu), branded"
+    },
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: smoked tofu"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "2 tbsp butter",
@@ -37955,10 +38384,39 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "smoked tofu, cut into 1-inch cubes"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2651.0,
+    "protein_g": 132.3,
+    "carbs_g": 191.0,
+    "fat_g": 153.5,
+    "saturated_fat_g": 77.9,
+    "fiber_g": 30.5,
+    "sugar_g": 26.7,
+    "sodium_mg": 6133.3
+   },
+   "per_serving": {
+    "calories": 662.7,
+    "protein_g": 33.1,
+    "carbs_g": 47.7,
+    "fat_g": 38.4,
+    "saturated_fat_g": 19.5,
+    "fiber_g": 7.6,
+    "sugar_g": 6.7,
+    "sodium_mg": 1533.3
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [
+    "rye bread and butter, to serve"
+   ],
+   "notes": [
+    "smoked tofu: one product's label in USDA's branded foods (Tofu Yu)",
+    "sugar: USDA has no value for allspice, bay leaf, dill (a few grams), so it isn't counted",
+    "vegetable broth: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 665,
    "dish_g": 1623,
@@ -37976,13 +38434,16 @@
     "line": "1 lb smoked tofu, cut into 1-inch cubes",
     "food": "smoked tofu",
     "group": "legume",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2438030",
+     "description": "Extra Firm Tofu Smoked Five Spice (Tofu Yu), branded"
+    },
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: smoked tofu"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "2 tbsp olive oil",
@@ -38146,7 +38607,6 @@
   ],
   "nutrition": null,
   "unknown": [
-   "smoked tofu, cut into 1-inch cubes",
    "oat cream, for cooking"
   ],
   "plant": {
@@ -40739,12 +41199,15 @@
     "food": "dark soy sauce",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2392749",
+     "description": "Mushroom Flavored Dark Soy Sauce (Lee Kum Kee), branded"
+    },
     "grams": [
-     6.0,
-     6.0
+     5.0,
+     5.0
     ],
-    "how": "1 tsp = 6 g (Relish estimate / 3)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 tsp = 5 g (Relish estimate)"
    },
    {
     "line": "2 1/2 tbsp Chinese rice vinegar",
@@ -40909,24 +41372,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1561.0,
-    "protein_g": 146.1,
-    "carbs_g": 153.0,
+    "calories": 1569.4,
+    "protein_g": 146.5,
+    "carbs_g": 154.6,
     "fat_g": 34.6,
     "saturated_fat_g": 8.5,
     "fiber_g": 3.9,
-    "sugar_g": 44.7,
-    "sodium_mg": 3652.5
+    "sugar_g": 45.0,
+    "sodium_mg": 4002.5
    },
    "per_serving": {
-    "calories": 390.3,
-    "protein_g": 36.5,
-    "carbs_g": 38.2,
+    "calories": 392.3,
+    "protein_g": 36.6,
+    "carbs_g": 38.7,
     "fat_g": 8.6,
     "saturated_fat_g": 2.1,
     "fiber_g": 1.0,
-    "sugar_g": 11.2,
-    "sodium_mg": 913.1
+    "sugar_g": 11.3,
+    "sodium_mg": 1000.6
    },
    "servings": 4,
    "at_least": [
@@ -40940,7 +41403,6 @@
     "sugar_g"
    ],
    "left_out": [
-    "dark soy sauce (no USDA data)",
     "Chinese rice vinegar (no USDA data)",
     "toasted sesame seeds, to serve",
     "steamed rice, to serve"
@@ -40948,6 +41410,7 @@
    "notes": [
     "'small dried red chilies': a range; nutrition uses the middle",
     "'vegetable or canola oil, for frying': worked out with the first option, vegetable oil",
+    "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
     "hoisin: sodium varies by brand; USDA's typical value is used",
     "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used",
     "oil soaked up in frying isn't counted",
@@ -40958,7 +41421,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 30,
-   "dish_g": 1891,
+   "dish_g": 1890,
    "share": 0.016,
    "per_serving_g": 8,
    "plants": 1
@@ -40974,16 +41437,20 @@
     "food": "pizza dough",
     "group": "grain",
     "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2256961",
+     "description": "Pizza Dough (Martin's), branded"
+    },
     "alternatives": [
      "pizza dough",
+     "bread dough",
      "bread"
     ],
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: raw pizza dough"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "1 1/2 cups shredded low-moisture mozzarella",
@@ -41046,10 +41513,38 @@
     "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "pizza or bread dough"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2642.1,
+    "protein_g": 109.6,
+    "carbs_g": 203.3,
+    "fat_g": 141.5,
+    "saturated_fat_g": 80.2,
+    "fiber_g": 15.9,
+    "sugar_g": 8.3,
+    "sodium_mg": 4854.3
+   },
+   "per_serving": {
+    "calories": 660.5,
+    "protein_g": 27.4,
+    "carbs_g": 50.8,
+    "fat_g": 35.4,
+    "saturated_fat_g": 20.0,
+    "fiber_g": 4.0,
+    "sugar_g": 2.1,
+    "sodium_mg": 1213.6
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "'pizza or bread dough': worked out with the first option, pizza dough",
+    "feta: sodium varies by brand; USDA's typical value is used",
+    "mozzarella: sodium varies by brand; USDA's typical value is used",
+    "pizza dough: one product's label in USDA's branded foods (Martin's)"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 0,
    "dish_g": 896,
@@ -42612,21 +43107,23 @@
    },
    {
     "line": "8 oz nut-free vegan cheese",
-    "food": "unnamed cheese",
+    "food": "vegan cheese",
     "group": "dairy",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 1939859",
+     "description": "Mozzarella Cheese Alternative Shreds, Vegan Gourmet (Follow Your Heart), branded"
+    },
     "grams": [
      226.8,
      226.8
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: white, vegetarian and vegan cheeses, cheese curds, frying cheese, mascarpone"
+    "how": "1 oz = 28.3495 g"
    }
   ],
   "nutrition": null,
   "unknown": [
-   "vegan potato gnocchi",
-   "nut-free vegan cheese"
+   "vegan potato gnocchi"
   ],
   "plant": {
    "qualifying_g": 794,
@@ -42688,15 +43185,18 @@
    },
    {
     "line": "1 1/2 tbsp gochujang",
-    "food": "chili pastes",
+    "food": "gochujang",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2113732",
+     "description": "Sunchang Gochujang Red Pepper Paste, Medium Hot (Chung Jung One), branded"
+    },
     "grams": [
-     24.0,
-     24.0
+     30.0,
+     30.0
     ],
-    "how": "1 tbsp = 16 g (Relish estimate)",
-    "problem": "no exact USDA food yet: gochujang, harissa, sambal and other chili pastes"
+    "how": "1 tbsp = 20 g (Relish estimate)"
    },
    {
     "line": "2 tbsp soy sauce",
@@ -42789,14 +43289,40 @@
     "how": "1 medium = 15 g (USDA: 1 medium (4-1/8\" long))"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "gochujang"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1219.3,
+    "protein_g": 93.0,
+    "carbs_g": 44.7,
+    "fat_g": 73.5,
+    "saturated_fat_g": 26.7,
+    "fiber_g": 5.6,
+    "sugar_g": 23.7,
+    "sodium_mg": 2799.8
+   },
+   "per_serving": {
+    "calories": 304.8,
+    "protein_g": 23.2,
+    "carbs_g": 11.2,
+    "fat_g": 18.4,
+    "saturated_fat_g": 6.7,
+    "fiber_g": 1.4,
+    "sugar_g": 5.9,
+    "sodium_mg": 699.9
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "gochujang: one product's label in USDA's branded foods (Chung Jung One)",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 394,
-   "dish_g": 934,
-   "share": 0.422,
+   "dish_g": 940,
+   "share": 0.419,
    "per_serving_g": 98,
    "plants": 3
   },
@@ -44017,7 +44543,7 @@
      27.5
     ],
     "how": "1 cup = 110 g (Relish estimate)",
-    "problem": "no exact USDA food yet: white, vegetarian and vegan cheeses, cheese curds, frying cheese, mascarpone"
+    "problem": "no exact USDA food yet: white and vegetarian cheeses"
    }
   ],
   "nutrition": null,
@@ -44524,7 +45050,7 @@
      36.7
     ],
     "how": "1 cup = 110 g (Relish estimate)",
-    "problem": "no exact USDA food yet: white, vegetarian and vegan cheeses, cheese curds, frying cheese, mascarpone"
+    "problem": "no exact USDA food yet: white and vegetarian cheeses"
    },
    {
     "line": "1/4 tsp salt",
@@ -45148,15 +45674,18 @@
    },
    {
     "line": "1 lb gluten-free andouille sausage (such as Aidells Cajun Style), sliced",
-    "food": "other sausage",
+    "food": "andouille",
     "group": "protein",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2793492",
+     "description": "Fully Cooked Smoked Cajun-Style Andouille Pork Sausage (Aidells), branded"
+    },
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: andouille, chouriço and linguiça"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "2 tsp Cajun seasoning",
@@ -45228,10 +45757,40 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "gluten-free andouille sausage (such as Aidells Cajun Style), sliced"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 4412.1,
+    "protein_g": 284.8,
+    "carbs_g": 269.8,
+    "fat_g": 238.9,
+    "saturated_fat_g": 57.2,
+    "fiber_g": 14.0,
+    "sugar_g": 22.9,
+    "sodium_mg": 11600.5
+   },
+   "per_serving": {
+    "calories": 551.5,
+    "protein_g": 35.6,
+    "carbs_g": 33.7,
+    "fat_g": 29.9,
+    "saturated_fat_g": 7.2,
+    "fiber_g": 1.8,
+    "sugar_g": 2.9,
+    "sodium_mg": 1450.1
+   },
+   "servings": 8,
+   "at_least": [],
+   "left_out": [
+    "Cajun seasoning (no USDA data)",
+    "filé powder (optional)"
+   ],
+   "notes": [
+    "andouille: one product's label in USDA's branded foods (Aidells)",
+    "chicken broth: sodium varies by brand; USDA's typical value is used",
+    "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 409,
    "dish_g": 2591,
@@ -46017,7 +46576,7 @@
      24.0
     ],
     "how": "1 tbsp = 16 g (Relish estimate)",
-    "problem": "no exact USDA food yet: gochujang, harissa, sambal and other chili pastes"
+    "problem": "no exact USDA food yet: harissa, sambal and other chili pastes"
    },
    {
     "line": "1/2 tsp salt",
@@ -46214,7 +46773,7 @@
      16.0
     ],
     "how": "1 tbsp = 16 g (Relish estimate)",
-    "problem": "no exact USDA food yet: gochujang, harissa, sambal and other chili pastes"
+    "problem": "no exact USDA food yet: harissa, sambal and other chili pastes"
    },
    {
     "line": "1/2 tsp salt",
@@ -46327,7 +46886,7 @@
      24.0
     ],
     "how": "1 tbsp = 16 g (Relish estimate)",
-    "problem": "no exact USDA food yet: gochujang, harissa, sambal and other chili pastes"
+    "problem": "no exact USDA food yet: harissa, sambal and other chili pastes"
    },
    {
     "line": "1 tbsp olive oil",
@@ -48615,12 +49174,15 @@
     "food": "palm sugar",
     "group": "sweetener",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2033749",
+     "description": "Palm Sugar (Dragonfly), branded"
+    },
     "grams": [
      13.0,
      13.0
     ],
-    "how": "1 tbsp = 13 g (Relish estimate)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 tbsp = 13 g (Relish estimate)"
    },
    {
     "line": "2 tbsp oil",
@@ -48640,24 +49202,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 5059.0,
+    "calories": 5102.9,
     "protein_g": 244.9,
-    "carbs_g": 96.5,
+    "carbs_g": 107.5,
     "fat_g": 421.4,
     "saturated_fat_g": 254.5,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 857.3
+    "sodium_mg": 884.7
    },
    "per_serving": {
-    "calories": 843.2,
+    "calories": 850.5,
     "protein_g": 40.8,
-    "carbs_g": 16.1,
+    "carbs_g": 17.9,
     "fat_g": 70.2,
     "saturated_fat_g": 42.4,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 142.9
+    "sodium_mg": 147.5
    },
    "servings": 6,
    "at_least": [
@@ -48670,10 +49232,10 @@
    ],
    "left_out": [
     "galangal (no USDA data)",
-    "makrut lime leaves (no USDA data)",
-    "palm sugar (no USDA data)"
+    "makrut lime leaves (no USDA data)"
    ],
    "notes": [
+    "palm sugar: one product's label in USDA's branded foods (Dragonfly)",
     "small herbs isn't in USDA data, so every value is at least what's shown"
    ]
   },
@@ -49339,15 +49901,18 @@
   "ingredients": [
    {
     "line": "12 oz gluten-free andouille sausage (such as Aidells Cajun Style), sliced",
-    "food": "other sausage",
+    "food": "andouille",
     "group": "protein",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2793492",
+     "description": "Fully Cooked Smoked Cajun-Style Andouille Pork Sausage (Aidells), branded"
+    },
     "grams": [
      340.2,
      340.2
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: andouille, chouriço and linguiça"
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "1 lb boneless chicken thighs, diced",
@@ -49527,10 +50092,38 @@
     "how": "1 medium = 15 g (USDA: 1 medium (4-1/8\" long))"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "gluten-free andouille sausage (such as Aidells Cajun Style), sliced"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2957.9,
+    "protein_g": 261.2,
+    "carbs_g": 269.1,
+    "fat_g": 90.0,
+    "saturated_fat_g": 28.2,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 6711.9
+   },
+   "per_serving": {
+    "calories": 493.0,
+    "protein_g": 43.5,
+    "carbs_g": 44.9,
+    "fat_g": 15.0,
+    "saturated_fat_g": 4.7,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 1118.7
+   },
+   "servings": 6,
+   "at_least": [],
+   "left_out": [
+    "Creole seasoning (no USDA data)"
+   ],
+   "notes": [
+    "andouille: one product's label in USDA's branded foods (Aidells)",
+    "chicken broth: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 751,
    "dish_g": 2845,
@@ -49918,13 +50511,16 @@
     "line": "2 tbsp mirin",
     "food": "mirin",
     "group": "sweetener",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2114521",
+     "description": "Mirin Sweet Cooking Seasoning, Mirin (Mizkan), branded"
+    },
     "grams": [
-     36.0,
-     36.0
+     30.0,
+     30.0
     ],
-    "how": "1 tbsp = 18 g (Relish estimate)",
-    "problem": "no exact USDA food yet: mirin"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "1 tbsp sugar",
@@ -49990,12 +50586,11 @@
   ],
   "nutrition": null,
   "unknown": [
-   "dashi",
-   "mirin"
+   "dashi"
   ],
   "plant": {
    "qualifying_g": 55,
-   "dish_g": 922,
+   "dish_g": 916,
    "share": 0.06,
    "per_serving_g": 28,
    "plants": 1
@@ -50052,13 +50647,16 @@
     "line": "2 tbsp mirin",
     "food": "mirin",
     "group": "sweetener",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2114521",
+     "description": "Mirin Sweet Cooking Seasoning, Mirin (Mizkan), branded"
+    },
     "grams": [
-     36.0,
-     36.0
+     30.0,
+     30.0
     ],
-    "how": "1 tbsp = 18 g (Relish estimate)",
-    "problem": "no exact USDA food yet: mirin"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "2  green onions, thinly sliced",
@@ -50098,13 +50696,12 @@
   ],
   "nutrition": null,
   "unknown": [
-   "dashi",
-   "mirin"
+   "dashi"
   ],
   "plant": {
    "qualifying_g": 30,
-   "dish_g": 497,
-   "share": 0.06,
+   "dish_g": 491,
+   "share": 0.061,
    "per_serving_g": 15,
    "plants": 1
   },
@@ -50148,13 +50745,16 @@
     "line": "1/4 cup mirin",
     "food": "mirin",
     "group": "sweetener",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2114521",
+     "description": "Mirin Sweet Cooking Seasoning, Mirin (Mizkan), branded"
+    },
     "grams": [
-     72.0,
-     72.0
+     60.0,
+     60.0
     ],
-    "how": "1 cup = 288 g (Relish estimate x 16)",
-    "problem": "no exact USDA food yet: mirin"
+    "how": "1 cup = 240 g (Relish estimate)"
    },
    {
     "line": "2 tbsp sugar",
@@ -50210,13 +50810,39 @@
     "nutrition": "not measured; left out"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mirin"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1417.8,
+    "protein_g": 68.6,
+    "carbs_g": 183.4,
+    "fat_g": 35.0,
+    "saturated_fat_g": 7.1,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 4050.2
+   },
+   "per_serving": {
+    "calories": 708.9,
+    "protein_g": 34.3,
+    "carbs_g": 91.7,
+    "fat_g": 17.5,
+    "saturated_fat_g": 3.6,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 2025.1
+   },
+   "servings": 2,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "mirin: one product's label in USDA's branded foods (Mizkan)",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 803,
+   "dish_g": 791,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -51081,13 +51707,16 @@
     "line": "2 tbsp mirin",
     "food": "mirin",
     "group": "sweetener",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2114521",
+     "description": "Mirin Sweet Cooking Seasoning, Mirin (Mizkan), branded"
+    },
     "grams": [
-     36.0,
-     36.0
+     30.0,
+     30.0
     ],
-    "how": "1 tbsp = 18 g (Relish estimate)",
-    "problem": "no exact USDA food yet: mirin"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "2 tsp sugar",
@@ -51167,12 +51796,11 @@
   ],
   "nutrition": null,
   "unknown": [
-   "dashi",
-   "mirin"
+   "dashi"
   ],
   "plant": {
    "qualifying_g": 70,
-   "dish_g": 1172,
+   "dish_g": 1166,
    "share": 0.06,
    "per_serving_g": 35,
    "plants": 2
@@ -51311,13 +51939,16 @@
     "line": "2 tbsp mirin",
     "food": "mirin",
     "group": "sweetener",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2114521",
+     "description": "Mirin Sweet Cooking Seasoning, Mirin (Mizkan), branded"
+    },
     "grams": [
-     36.0,
-     36.0
+     30.0,
+     30.0
     ],
-    "how": "1 tbsp = 18 g (Relish estimate)",
-    "problem": "no exact USDA food yet: mirin"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "2 tsp sugar",
@@ -51395,14 +52026,49 @@
     "how": "1 cup = 205 g (USDA: 1 cup)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mirin"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1739.2,
+    "protein_g": 83.3,
+    "carbs_g": 258.3,
+    "fat_g": 39.1,
+    "saturated_fat_g": 9.9,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 4847.3
+   },
+   "per_serving": {
+    "calories": 869.6,
+    "protein_g": 41.6,
+    "carbs_g": 129.1,
+    "fat_g": 19.6,
+    "saturated_fat_g": 5.0,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 2423.7
+   },
+   "servings": 2,
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "'kombu dashi or mushroom broth': worked out with beef broth, which the recipe names",
+    "'kombu dashi or mushroom broth': worked out with the first option, beef broth",
+    "beef broth: sodium varies by brand; USDA's typical value is used",
+    "breadcrumbs: sodium varies by brand; USDA's typical value is used",
+    "mirin: one product's label in USDA's branded foods (Mizkan)",
+    "oil soaked up in frying isn't counted",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 353,
-   "dish_g": 1172,
-   "share": 0.302,
+   "dish_g": 1166,
+   "share": 0.303,
    "per_serving_g": 177,
    "plants": 3
   },
@@ -51532,13 +52198,16 @@
     "line": "2 tbsp mirin",
     "food": "mirin",
     "group": "sweetener",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2114521",
+     "description": "Mirin Sweet Cooking Seasoning, Mirin (Mizkan), branded"
+    },
     "grams": [
-     36.0,
-     36.0
+     30.0,
+     30.0
     ],
-    "how": "1 tbsp = 18 g (Relish estimate)",
-    "problem": "no exact USDA food yet: mirin"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "2 tsp sugar",
@@ -51633,14 +52302,50 @@
     "how": "1 cup = 205 g (USDA: 1 cup)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mirin"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1740.9,
+    "protein_g": 73.9,
+    "carbs_g": 293.9,
+    "fat_g": 28.1,
+    "saturated_fat_g": 5.2,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 4608.7
+   },
+   "per_serving": {
+    "calories": 870.4,
+    "protein_g": 37.0,
+    "carbs_g": 147.0,
+    "fat_g": 14.0,
+    "saturated_fat_g": 2.6,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 2304.3
+   },
+   "servings": 2,
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "'kombu dashi or mushroom broth': worked out with beef broth, which the recipe names",
+    "'kombu dashi or mushroom broth': worked out with the first option, beef broth",
+    "beef broth: sodium varies by brand; USDA's typical value is used",
+    "breadcrumbs: sodium varies by brand; USDA's typical value is used",
+    "mirin: one product's label in USDA's branded foods (Mizkan)",
+    "oil soaked up in frying isn't counted",
+    "silken tofu: sodium varies by brand; USDA's typical value is used",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 552,
-   "dish_g": 1234,
-   "share": 0.447,
+   "dish_g": 1228,
+   "share": 0.45,
    "per_serving_g": 276,
    "plants": 3
   },
@@ -51739,15 +52444,18 @@
    },
    {
     "line": "1 tbsp gochujang (Korean chili paste)",
-    "food": "chili pastes",
+    "food": "gochujang",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2113732",
+     "description": "Sunchang Gochujang Red Pepper Paste, Medium Hot (Chung Jung One), branded"
+    },
     "grams": [
-     16.0,
-     16.0
+     20.0,
+     20.0
     ],
-    "how": "1 tbsp = 16 g (Relish estimate)",
-    "problem": "no exact USDA food yet: gochujang, harissa, sambal and other chili pastes"
+    "how": "1 tbsp = 20 g (Relish estimate)"
    },
    {
     "line": "1 tsp sugar",
@@ -51862,13 +52570,12 @@
   ],
   "nutrition": null,
   "unknown": [
-   "kimchi juice from the jar",
-   "gochujang (Korean chili paste)"
+   "kimchi juice from the jar"
   ],
   "plant": {
    "qualifying_g": 782,
-   "dish_g": 1130,
-   "share": 0.692,
+   "dish_g": 1134,
+   "share": 0.689,
    "per_serving_g": 195,
    "plants": 4
   },
@@ -52028,15 +52735,18 @@
    },
    {
     "line": "1/4 cup gochujang (Korean chili paste)",
-    "food": "chili pastes",
+    "food": "gochujang",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2113732",
+     "description": "Sunchang Gochujang Red Pepper Paste, Medium Hot (Chung Jung One), branded"
+    },
     "grams": [
-     64.0,
-     64.0
+     80.0,
+     80.0
     ],
-    "how": "1 cup = 256 g (Relish estimate x 16)",
-    "problem": "no exact USDA food yet: gochujang, harissa, sambal and other chili pastes"
+    "how": "1 cup = 320 g (Relish estimate x 16)"
    },
    {
     "line": "1/4 cup ketchup",
@@ -52145,12 +52855,11 @@
   ],
   "nutrition": null,
   "unknown": [
-   "potato starch",
-   "gochujang (Korean chili paste)"
+   "potato starch"
   ],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 2681,
+   "dish_g": 2697,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -52356,15 +53065,18 @@
    },
    {
     "line": "3 tbsp gochujang",
-    "food": "chili pastes",
+    "food": "gochujang",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2113732",
+     "description": "Sunchang Gochujang Red Pepper Paste, Medium Hot (Chung Jung One), branded"
+    },
     "grams": [
-     48.0,
-     48.0
+     60.0,
+     60.0
     ],
-    "how": "1 tbsp = 16 g (Relish estimate)",
-    "problem": "no exact USDA food yet: gochujang, harissa, sambal and other chili pastes"
+    "how": "1 tbsp = 20 g (Relish estimate)"
    },
    {
     "line": "1 tbsp gochugaru (Korean chile flakes)",
@@ -52457,13 +53169,12 @@
   "nutrition": null,
   "unknown": [
    "cylindrical rice cakes (tteok)",
-   "gochujang",
    "fish cakes, sliced"
   ],
   "plant": {
    "qualifying_g": 45,
-   "dish_g": 806,
-   "share": 0.056,
+   "dish_g": 818,
+   "share": 0.055,
    "per_serving_g": 11,
    "plants": 1
   },
@@ -53070,7 +53781,7 @@
      48.0
     ],
     "how": "1 tbsp = 16 g (Relish estimate)",
-    "problem": "no exact USDA food yet: curry and chili pastes"
+    "problem": "no exact USDA food yet: other curry pastes and chipotles in adobo"
    },
    {
     "line": "1 tbsp oil",
@@ -56263,12 +56974,15 @@
     "food": "dark soy sauce",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2392749",
+     "description": "Mushroom Flavored Dark Soy Sauce (Lee Kum Kee), branded"
+    },
     "grams": [
-     18.0,
-     18.0
+     15.0,
+     15.0
     ],
-    "how": "1 tbsp = 18 g (Relish estimate)",
-    "problem": "no exact USDA food yet: dark soy sauce"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "1 tsp sugar",
@@ -56376,13 +57090,41 @@
     "how": "1 medium = 15 g (USDA: 1 medium (4-1/8\" long))"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "dark soy sauce"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2295.3,
+    "protein_g": 159.2,
+    "carbs_g": 276.3,
+    "fat_g": 59.5,
+    "saturated_fat_g": 11.6,
+    "fiber_g": 18.6,
+    "sugar_g": 20.6,
+    "sodium_mg": 4532.1
+   },
+   "per_serving": {
+    "calories": 573.8,
+    "protein_g": 39.8,
+    "carbs_g": 69.1,
+    "fat_g": 14.9,
+    "saturated_fat_g": 2.9,
+    "fiber_g": 4.6,
+    "sugar_g": 5.2,
+    "sodium_mg": 1133.0
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "'lo mein or egg noodles': worked out with the first option, egg noodles",
+    "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
+    "oyster sauce: sodium varies by brand; USDA's typical value is used",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 261,
-   "dish_g": 1623,
+   "dish_g": 1620,
    "share": 0.161,
    "per_serving_g": 65,
    "plants": 3
@@ -57334,15 +58076,18 @@
   "ingredients": [
    {
     "line": "1 lb fresh flat rice noodles",
-    "food": "fresh noodles",
+    "food": "fresh rice noodles",
     "group": "grain",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 1851488",
+     "description": "Fresh Rice Noodles (Trader Joe's), branded"
+    },
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: fresh wheat, ramen, udon and rice noodles"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "8 oz shrimp, peeled",
@@ -57413,12 +58158,15 @@
     "food": "dark soy sauce",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2392749",
+     "description": "Mushroom Flavored Dark Soy Sauce (Lee Kum Kee), branded"
+    },
     "grams": [
-     36.0,
-     36.0
+     30.0,
+     30.0
     ],
-    "how": "1 tbsp = 18 g (Relish estimate)",
-    "problem": "no exact USDA food yet: dark soy sauce"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "1 tbsp light soy sauce",
@@ -57508,15 +58256,46 @@
     "how": "1 cup = 48 g (USDA: 1 tbsp chopped x 16)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "fresh flat rice noodles",
-   "dark soy sauce"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1944.6,
+    "protein_g": 95.0,
+    "carbs_g": 248.0,
+    "fat_g": 63.6,
+    "saturated_fat_g": 23.1,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 5946.6
+   },
+   "per_serving": {
+    "calories": 972.3,
+    "protein_g": 47.5,
+    "carbs_g": 124.0,
+    "fat_g": 31.8,
+    "saturated_fat_g": 11.6,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 2973.3
+   },
+   "servings": 2,
+   "at_least": [],
+   "left_out": [
+    "chili paste (no USDA data)"
+   ],
+   "notes": [
+    "'lard or oil': worked out with the first option, lard",
+    "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
+    "fresh rice noodles: one product's label in USDA's branded foods (Trader Joe's)",
+    "oyster sauce: sodium varies by brand; USDA's typical value is used",
+    "sausage: sodium varies by brand; USDA's typical value is used",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 104,
-   "dish_g": 1263,
-   "share": 0.082,
+   "dish_g": 1121,
+   "share": 0.093,
    "per_serving_g": 52,
    "plants": 1
   },
@@ -57644,15 +58423,18 @@
    },
    {
     "line": "8 oz queso de freír (frying cheese), sliced 1/2 inch thick",
-    "food": "unnamed cheese",
+    "food": "frying cheese",
     "group": "dairy",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 1886732",
+     "description": "Queso Para Freir Semi-Hard Cheese (Giant), branded"
+    },
     "grams": [
      226.8,
      226.8
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: white, vegetarian and vegan cheeses, cheese curds, frying cheese, mascarpone"
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "4  eggs",
@@ -57698,10 +58480,44 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "queso de freír (frying cheese), sliced 1/2 inch thick"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 3535.6,
+    "protein_g": 131.3,
+    "carbs_g": 255.0,
+    "fat_g": 233.2,
+    "saturated_fat_g": 105.7,
+    "fiber_g": 19.0,
+    "sugar_g": 125.5,
+    "sodium_mg": 10885.7
+   },
+   "per_serving": {
+    "calories": 883.9,
+    "protein_g": 32.8,
+    "carbs_g": 63.8,
+    "fat_g": 58.3,
+    "saturated_fat_g": 26.4,
+    "fiber_g": 4.8,
+    "sugar_g": 31.4,
+    "sodium_mg": 2721.4
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
+   "left_out": [
+    "avocado, sliced, to serve"
+   ],
+   "notes": [
+    "'white or apple cider vinegar': worked out with the first option, cider vinegar",
+    "frying cheese: one product's label in USDA's branded foods (Giant)",
+    "oil soaked up in frying isn't counted",
+    "salami: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 866,
    "dish_g": 1866,
@@ -57833,15 +58649,18 @@
    },
    {
     "line": "8 oz queso de freír (frying cheese), sliced 1/2 inch thick",
-    "food": "unnamed cheese",
+    "food": "frying cheese",
     "group": "dairy",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 1886732",
+     "description": "Queso Para Freir Semi-Hard Cheese (Giant), branded"
+    },
     "grams": [
      226.8,
      226.8
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: white, vegetarian and vegan cheeses, cheese curds, frying cheese, mascarpone"
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "4  eggs",
@@ -57887,10 +58706,43 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "queso de freír (frying cheese), sliced 1/2 inch thick"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2621.6,
+    "protein_g": 86.9,
+    "carbs_g": 261.1,
+    "fat_g": 150.1,
+    "saturated_fat_g": 76.1,
+    "fiber_g": 22.0,
+    "sugar_g": 128.5,
+    "sodium_mg": 6619.7
+   },
+   "per_serving": {
+    "calories": 655.4,
+    "protein_g": 21.7,
+    "carbs_g": 65.3,
+    "fat_g": 37.5,
+    "saturated_fat_g": 19.0,
+    "fiber_g": 5.5,
+    "sugar_g": 32.1,
+    "sodium_mg": 1654.9
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
+   "left_out": [
+    "avocado, sliced, to serve"
+   ],
+   "notes": [
+    "'white or apple cider vinegar': worked out with the first option, cider vinegar",
+    "frying cheese: one product's label in USDA's branded foods (Giant)",
+    "oil soaked up in frying isn't counted"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 1093,
    "dish_g": 1866,
@@ -59387,12 +60239,15 @@
     "food": "pizza dough",
     "group": "grain",
     "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2256961",
+     "description": "Pizza Dough (Martin's), branded"
+    },
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: raw pizza dough"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "1/2 cup crushed San Marzano tomatoes",
@@ -59467,10 +60322,36 @@
     "nutrition": "not measured; left out"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "pizza dough"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1954.3,
+    "protein_g": 92.0,
+    "carbs_g": 204.7,
+    "fat_g": 72.5,
+    "saturated_fat_g": 31.7,
+    "fiber_g": 18.2,
+    "sugar_g": 7.7,
+    "sodium_mg": 4837.6
+   },
+   "per_serving": {
+    "calories": 977.1,
+    "protein_g": 46.0,
+    "carbs_g": 102.4,
+    "fat_g": 36.2,
+    "saturated_fat_g": 15.9,
+    "fiber_g": 9.1,
+    "sugar_g": 3.8,
+    "sodium_mg": 2418.8
+   },
+   "servings": 2,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "mozzarella: sodium varies by brand; USDA's typical value is used",
+    "pizza dough: one product's label in USDA's branded foods (Martin's)"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 121,
    "dish_g": 828,
@@ -59813,7 +60694,7 @@
      64.0
     ],
     "how": "1 cup = 256 g (Relish estimate x 16)",
-    "problem": "no exact USDA food yet: curry and chili pastes"
+    "problem": "no exact USDA food yet: other curry pastes and chipotles in adobo"
    },
    {
     "line": "1 lb potatoes, cubed",
@@ -69740,7 +70621,7 @@
      34.0
     ],
     "how": "1 tbsp = 17 g (Relish estimate)",
-    "problem": "no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise"
+    "problem": "no exact USDA food yet: okonomiyaki and takoyaki sauces and Japanese mayonnaise"
    },
    {
     "line": "1 tbsp Japanese mayonnaise",
@@ -69752,7 +70633,7 @@
      17.0
     ],
     "how": "1 tbsp = 17 g (Relish estimate)",
-    "problem": "no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise"
+    "problem": "no exact USDA food yet: okonomiyaki and takoyaki sauces and Japanese mayonnaise"
    },
    {
     "line": "1/2 cup bonito flakes",
@@ -70410,15 +71291,18 @@
   "ingredients": [
    {
     "line": "1 lb fresh wide rice noodles",
-    "food": "fresh noodles",
+    "food": "fresh rice noodles",
     "group": "grain",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 1851488",
+     "description": "Fresh Rice Noodles (Trader Joe's), branded"
+    },
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: fresh wheat, ramen, udon and rice noodles"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "12 oz chicken breast, thinly sliced",
@@ -70437,7 +71321,7 @@
    },
    {
     "line": "2 tbsp dark sweet soy sauce",
-    "food": "dark soy sauce",
+    "food": "dark sweet soy sauce",
     "group": "sauce",
     "state": "raw",
     "grams": [
@@ -70445,7 +71329,7 @@
      36.0
     ],
     "how": "1 tbsp = 18 g (Relish estimate)",
-    "problem": "no exact USDA food yet: dark soy sauce"
+    "problem": "no exact USDA food yet: dark sweet soy sauce"
    },
    {
     "line": "1 tbsp oyster sauce",
@@ -70567,13 +71451,12 @@
   ],
   "nutrition": null,
   "unknown": [
-   "fresh wide rice noodles",
    "dark sweet soy sauce"
   ],
   "plant": {
    "qualifying_g": 364,
-   "dish_g": 1522,
-   "share": 0.239,
+   "dish_g": 1386,
+   "share": 0.263,
    "per_serving_g": 91,
    "plants": 1
   },
@@ -72556,7 +73439,7 @@
      340.2
     ],
     "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: fresh wheat, ramen, udon and rice noodles"
+    "problem": "no exact USDA food yet: wheat noodles when fresh or dried isn't said"
    },
    {
     "line": "1/3 cup smooth peanut butter",
@@ -72720,12 +73603,15 @@
     "food": "pizza dough",
     "group": "grain",
     "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2256961",
+     "description": "Pizza Dough (Martin's), branded"
+    },
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: raw pizza dough"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "1 can (14 oz) whole peeled tomatoes, drained",
@@ -72861,10 +73747,40 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "pizza dough, at room temperature for 1 hour"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2413.5,
+    "protein_g": 109.8,
+    "carbs_g": 212.0,
+    "fat_g": 112.5,
+    "saturated_fat_g": 46.9,
+    "fiber_g": 23.7,
+    "sugar_g": 12.5,
+    "sodium_mg": 6415.1
+   },
+   "per_serving": {
+    "calories": 1206.8,
+    "protein_g": 54.9,
+    "carbs_g": 106.0,
+    "fat_g": 56.3,
+    "saturated_fat_g": 23.4,
+    "fiber_g": 11.8,
+    "sugar_g": 6.3,
+    "sodium_mg": 3207.6
+   },
+   "servings": 2,
+   "at_least": [],
+   "left_out": [
+    "semolina or flour, for dusting the peel (not eaten)",
+    "grated Parmesan, red pepper flakes and fresh basil, to serve"
+   ],
+   "notes": [
+    "mozzarella: sodium varies by brand; USDA's typical value is used",
+    "pepperoni: sodium varies by brand; USDA's typical value is used",
+    "pizza dough: one product's label in USDA's branded foods (Martin's)"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 397,
    "dish_g": 1182,
@@ -75146,15 +76062,18 @@
    },
    {
     "line": "1/4 cup tonkatsu sauce",
-    "food": "japanese sauces",
+    "food": "tonkatsu sauce",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2455990",
+     "description": "Vegetable & Fruit Tonkatsu Sauce (Bull-Dog), branded"
+    },
     "grams": [
-     68.0,
-     68.0
+     60.0,
+     60.0
     ],
-    "how": "1 cup = 272 g (Relish estimate x 16)",
-    "problem": "no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise"
+    "how": "1 cup = 240 g (Relish estimate)"
    },
    {
     "line": "4 cups cooked Japanese short-grain rice",
@@ -75187,13 +76106,44 @@
     "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "tonkatsu sauce"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 3584.8,
+    "protein_g": 188.9,
+    "carbs_g": 481.1,
+    "fat_g": 96.1,
+    "saturated_fat_g": 31.0,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 3662.5
+   },
+   "per_serving": {
+    "calories": 896.2,
+    "protein_g": 47.2,
+    "carbs_g": 120.3,
+    "fat_g": 24.0,
+    "saturated_fat_g": 7.8,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 915.6
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "breadcrumbs: sodium varies by brand; USDA's typical value is used",
+    "oil soaked up in frying isn't counted",
+    "tonkatsu sauce: one product's label in USDA's branded foods (Bull-Dog)"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 210,
-   "dish_g": 2108,
+   "dish_g": 2100,
    "share": 0.1,
    "per_serving_g": 52,
    "plants": 1
@@ -76312,15 +77262,18 @@
    },
    {
     "line": "2 cups fresh cheese curds, at room temperature",
-    "food": "unnamed cheese",
+    "food": "cheese curds",
     "group": "dairy",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2058197",
+     "description": "Cheese Curds (Holiday), branded"
+    },
     "grams": [
-     220.0,
-     220.0
+     240.0,
+     240.0
     ],
-    "how": "1 cup = 110 g (Relish estimate)",
-    "problem": "no exact USDA food yet: white, vegetarian and vegan cheeses, cheese curds, frying cheese, mascarpone"
+    "how": "1 cup = 120 g (Relish estimate)"
    },
    {
     "line": "kosher salt, to taste",
@@ -76335,13 +77288,47 @@
     "nutrition": "not measured; left out"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "fresh cheese curds, at room temperature"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2302.3,
+    "protein_g": 93.7,
+    "carbs_g": 239.4,
+    "fat_g": 105.8,
+    "saturated_fat_g": 65.3,
+    "fiber_g": 15.9,
+    "sugar_g": 8.2,
+    "sodium_mg": 3782.3
+   },
+   "per_serving": {
+    "calories": 575.6,
+    "protein_g": 23.4,
+    "carbs_g": 59.8,
+    "fat_g": 26.4,
+    "saturated_fat_g": 16.3,
+    "fiber_g": 4.0,
+    "sugar_g": 2.1,
+    "sodium_mg": 945.6
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g",
+    "sodium_mg"
+   ],
+   "left_out": [],
+   "notes": [
+    "'vegetable or canola oil, for frying': worked out with the first option, vegetable oil",
+    "beef broth: sodium varies by brand; USDA's typical value is used",
+    "cheese curds: one product's label in USDA's branded foods (Holiday)",
+    "chicken broth: sodium varies by brand; USDA's typical value is used",
+    "oil soaked up in frying isn't counted"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 3184,
+   "dish_g": 3204,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -77257,26 +78244,32 @@
     "food": "mirin",
     "part_of": "3 tbsp mirin, plus 1 tbsp for the eggs",
     "group": "sweetener",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2114521",
+     "description": "Mirin Sweet Cooking Seasoning, Mirin (Mizkan), branded"
+    },
     "grams": [
-     54.0,
-     54.0
+     45.0,
+     45.0
     ],
-    "how": "1 tbsp = 18 g (Relish estimate)",
-    "problem": "no exact USDA food yet: mirin"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "1 tbsp mirin",
     "food": "mirin",
     "part_of": "3 tbsp mirin, plus 1 tbsp for the eggs",
     "group": "sweetener",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2114521",
+     "description": "Mirin Sweet Cooking Seasoning, Mirin (Mizkan), branded"
+    },
     "grams": [
-     18.0,
-     18.0
+     15.0,
+     15.0
     ],
-    "how": "1 tbsp = 18 g (Relish estimate)",
-    "problem": "no exact USDA food yet: mirin"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "1 tbsp sake or dry sherry (optional)",
@@ -77341,15 +78334,18 @@
    },
    {
     "line": "4 portions fresh ramen noodles (about 1 lb)",
-    "food": "fresh noodles",
+    "food": "fresh ramen",
     "group": "grain",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2083415",
+     "description": "Fresh Cooked Ramen Noodles (Annie Chun's), branded"
+    },
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 lb in all, as written",
-    "problem": "no exact USDA food yet: fresh wheat, ramen, udon and rice noodles"
+    "how": "1 lb in all, as written"
    },
    {
     "line": "2 tsp toasted sesame oil",
@@ -77402,20 +78398,58 @@
     "food": "chili oil",
     "group": "fat",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2084850",
+     "description": "Chili Oil (Lee Kum Kee), branded"
+    },
     "problem": "no amount",
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mirin",
-   "mirin",
-   "fresh ramen noodles (about 1 lb)"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2544.4,
+    "protein_g": 231.9,
+    "carbs_g": 207.7,
+    "fat_g": 87.0,
+    "saturated_fat_g": 20.9,
+    "fiber_g": null,
+    "sugar_g": 43.7,
+    "sodium_mg": 9542.4
+   },
+   "per_serving": {
+    "calories": 636.1,
+    "protein_g": 58.0,
+    "carbs_g": 51.9,
+    "fat_g": 21.7,
+    "saturated_fat_g": 5.2,
+    "fiber_g": null,
+    "sugar_g": 10.9,
+    "sodium_mg": 2385.6
+   },
+   "servings": 4,
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [
+    "kombu (dried kelp), optional",
+    "sake or dry sherry (optional)",
+    "nori, cut into rectangles (no USDA data)",
+    "chili oil and toasted sesame seeds, to serve"
+   ],
+   "notes": [
+    "'baby spinach or bok choy': worked out with the first option, spinach",
+    "fresh ramen: one product's label in USDA's branded foods (Annie Chun's)",
+    "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used",
+    "mirin: one product's label in USDA's branded foods (Mizkan)",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 120,
-   "dish_g": 1816,
-   "share": 0.066,
+   "dish_g": 1668,
+   "share": 0.072,
    "per_serving_g": 30,
    "plants": 2
   },
@@ -86021,12 +87055,15 @@
     "food": "palm sugar",
     "group": "sweetener",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2033749",
+     "description": "Palm Sugar (Dragonfly), branded"
+    },
     "grams": [
      19.5,
      19.5
     ],
-    "how": "1 tbsp = 13 g (Relish estimate)",
-    "problem": "no exact USDA food yet: palm sugar, jaggery, piloncillo and coconut sugar"
+    "how": "1 tbsp = 13 g (Relish estimate)"
    },
    {
     "line": "3  yard-long beans or 6 green beans, cut into 2-inch pieces",
@@ -86132,10 +87169,42 @@
     "how": "1 medium = 17 g (USDA: 1 cherry)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "palm sugar, finely chopped"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 468.0,
+    "protein_g": 12.3,
+    "carbs_g": 80.7,
+    "fat_g": 15.0,
+    "saturated_fat_g": 2.5,
+    "fiber_g": 11.7,
+    "sugar_g": 57.1,
+    "sodium_mg": 2912.1
+   },
+   "per_serving": {
+    "calories": 234.0,
+    "protein_g": 6.2,
+    "carbs_g": 40.4,
+    "fat_g": 7.5,
+    "saturated_fat_g": 1.3,
+    "fiber_g": 5.8,
+    "sugar_g": 28.6,
+    "sodium_mg": 1456.1
+   },
+   "servings": 2,
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [
+    "small dried shrimp (no USDA data)",
+    "tamarind paste (optional)"
+   ],
+   "notes": [
+    "'Thai bird's eye chilies, to taste': a range; nutrition uses the middle",
+    "fish sauce: sodium varies by brand; USDA's typical value is used",
+    "palm sugar: one product's label in USDA's branded foods (Dragonfly)"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 554,
    "dish_g": 689,
@@ -86199,12 +87268,15 @@
     "food": "palm sugar",
     "group": "sweetener",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2033749",
+     "description": "Palm Sugar (Dragonfly), branded"
+    },
     "grams": [
      19.5,
      19.5
     ],
-    "how": "1 tbsp = 13 g (Relish estimate)",
-    "problem": "no exact USDA food yet: palm sugar, jaggery, piloncillo and coconut sugar"
+    "how": "1 tbsp = 13 g (Relish estimate)"
    },
    {
     "line": "3  yard-long beans or 6 green beans, cut into 2-inch pieces",
@@ -86298,10 +87370,39 @@
     "how": "1 medium = 17 g (USDA: 1 cherry)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "palm sugar, finely chopped"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 527.8,
+    "protein_g": 15.4,
+    "carbs_g": 83.5,
+    "fat_g": 19.8,
+    "saturated_fat_g": 3.2,
+    "fiber_g": 12.7,
+    "sugar_g": 56.5,
+    "sodium_mg": 1844.2
+   },
+   "per_serving": {
+    "calories": 263.9,
+    "protein_g": 7.7,
+    "carbs_g": 41.8,
+    "fat_g": 9.9,
+    "saturated_fat_g": 1.6,
+    "fiber_g": 6.4,
+    "sugar_g": 28.3,
+    "sodium_mg": 922.1
+   },
+   "servings": 2,
+   "at_least": [],
+   "left_out": [
+    "tamarind paste (optional)"
+   ],
+   "notes": [
+    "'Thai bird's eye chilies, to taste': a range; nutrition uses the middle",
+    "palm sugar: one product's label in USDA's branded foods (Dragonfly)",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 554,
    "dish_g": 693,
@@ -86365,12 +87466,15 @@
     "food": "palm sugar",
     "group": "sweetener",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2033749",
+     "description": "Palm Sugar (Dragonfly), branded"
+    },
     "grams": [
      19.5,
      19.5
     ],
-    "how": "1 tbsp = 13 g (Relish estimate)",
-    "problem": "no exact USDA food yet: palm sugar, jaggery, piloncillo and coconut sugar"
+    "how": "1 tbsp = 13 g (Relish estimate)"
    },
    {
     "line": "3  yard-long beans or 6 green beans, cut into 2-inch pieces",
@@ -86464,10 +87568,39 @@
     "how": "1 medium = 17 g (USDA: 1 cherry)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "palm sugar, finely chopped"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 527.8,
+    "protein_g": 15.4,
+    "carbs_g": 83.5,
+    "fat_g": 19.8,
+    "saturated_fat_g": 3.2,
+    "fiber_g": 12.7,
+    "sugar_g": 56.5,
+    "sodium_mg": 1844.2
+   },
+   "per_serving": {
+    "calories": 263.9,
+    "protein_g": 7.7,
+    "carbs_g": 41.8,
+    "fat_g": 9.9,
+    "saturated_fat_g": 1.6,
+    "fiber_g": 6.4,
+    "sugar_g": 28.3,
+    "sodium_mg": 922.1
+   },
+   "servings": 2,
+   "at_least": [],
+   "left_out": [
+    "tamarind paste (optional)"
+   ],
+   "notes": [
+    "'Thai bird's eye chilies, to taste': a range; nutrition uses the middle",
+    "palm sugar: one product's label in USDA's branded foods (Dragonfly)",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 554,
    "dish_g": 693,
@@ -87762,7 +88895,7 @@
      283.5
     ],
     "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: fresh wheat, ramen, udon and rice noodles"
+    "problem": "no exact USDA food yet: wheat noodles when fresh or dried isn't said"
    },
    {
     "line": "1 can chickpeas (15 oz), drained and rinsed",
@@ -88972,13 +90105,16 @@
     "line": "1/4 cup mirin",
     "food": "mirin",
     "group": "sweetener",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2114521",
+     "description": "Mirin Sweet Cooking Seasoning, Mirin (Mizkan), branded"
+    },
     "grams": [
-     72.0,
-     72.0
+     60.0,
+     60.0
     ],
-    "how": "1 cup = 288 g (Relish estimate x 16)",
-    "problem": "no exact USDA food yet: mirin"
+    "how": "1 cup = 240 g (Relish estimate)"
    },
    {
     "line": "1 tbsp sugar",
@@ -89006,13 +90142,12 @@
   "nutrition": null,
   "unknown": [
    "thinly sliced beef",
-   "shirataki noodles, drained and rinsed",
-   "mirin"
+   "shirataki noodles, drained and rinsed"
   ],
   "plant": {
    "qualifying_g": 973,
-   "dish_g": 1794,
-   "share": 0.542,
+   "dish_g": 1782,
+   "share": 0.546,
    "per_serving_g": 243,
    "plants": 4
   },
@@ -89101,13 +90236,16 @@
     "line": "1/4 cup mirin",
     "food": "mirin",
     "group": "sweetener",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2114521",
+     "description": "Mirin Sweet Cooking Seasoning, Mirin (Mizkan), branded"
+    },
     "grams": [
-     72.0,
-     72.0
+     60.0,
+     60.0
     ],
-    "how": "1 cup = 288 g (Relish estimate x 16)",
-    "problem": "no exact USDA food yet: mirin"
+    "how": "1 cup = 240 g (Relish estimate)"
    },
    {
     "line": "1 tbsp sugar",
@@ -89132,14 +90270,40 @@
     "nutrition": "water: none, and left out of the dish weight"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mirin"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1071.3,
+    "protein_g": 90.8,
+    "carbs_g": 111.5,
+    "fat_g": 35.9,
+    "saturated_fat_g": null,
+    "fiber_g": null,
+    "sugar_g": 51.0,
+    "sodium_mg": 5229.8
+   },
+   "per_serving": {
+    "calories": 267.8,
+    "protein_g": 22.7,
+    "carbs_g": 27.9,
+    "fat_g": 9.0,
+    "saturated_fat_g": null,
+    "fiber_g": null,
+    "sugar_g": 12.7,
+    "sodium_mg": 1307.5
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "mirin: one product's label in USDA's branded foods (Mizkan)",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 1483,
-   "dish_g": 1652,
-   "share": 0.897,
+   "dish_g": 1640,
+   "share": 0.904,
    "per_serving_g": 371,
    "plants": 4
   },
@@ -89228,13 +90392,16 @@
     "line": "1/4 cup mirin",
     "food": "mirin",
     "group": "sweetener",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2114521",
+     "description": "Mirin Sweet Cooking Seasoning, Mirin (Mizkan), branded"
+    },
     "grams": [
-     72.0,
-     72.0
+     60.0,
+     60.0
     ],
-    "how": "1 cup = 288 g (Relish estimate x 16)",
-    "problem": "no exact USDA food yet: mirin"
+    "how": "1 cup = 240 g (Relish estimate)"
    },
    {
     "line": "1 tbsp sugar",
@@ -89259,14 +90426,40 @@
     "nutrition": "water: none, and left out of the dish weight"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mirin"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1071.3,
+    "protein_g": 90.8,
+    "carbs_g": 111.5,
+    "fat_g": 35.9,
+    "saturated_fat_g": null,
+    "fiber_g": null,
+    "sugar_g": 51.0,
+    "sodium_mg": 5229.8
+   },
+   "per_serving": {
+    "calories": 267.8,
+    "protein_g": 22.7,
+    "carbs_g": 27.9,
+    "fat_g": 9.0,
+    "saturated_fat_g": null,
+    "fiber_g": null,
+    "sugar_g": 12.7,
+    "sodium_mg": 1307.5
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "mirin: one product's label in USDA's branded foods (Mizkan)",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 1483,
-   "dish_g": 1652,
-   "share": 0.897,
+   "dish_g": 1640,
+   "share": 0.904,
    "per_serving_g": 371,
    "plants": 4
   },
@@ -90529,15 +91722,18 @@
    },
    {
     "line": "2 tbsp achiote paste",
-    "food": "curry paste",
+    "food": "achiote paste",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 1941120",
+     "description": "Spiced Annatto Seed Paste, Achiote (Milpas), branded"
+    },
     "grams": [
      32.0,
      32.0
     ],
-    "how": "1 tbsp = 16 g (Relish estimate)",
-    "problem": "no exact USDA food yet: curry and chili pastes"
+    "how": "1 tbsp = 16 g (Relish estimate)"
    },
    {
     "line": "3 tbsp white vinegar",
@@ -90722,10 +91918,41 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "achiote paste"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 4301.3,
+    "protein_g": 228.5,
+    "carbs_g": 295.3,
+    "fat_g": 247.3,
+    "saturated_fat_g": 77.3,
+    "fiber_g": 45.3,
+    "sugar_g": null,
+    "sodium_mg": 4464.3
+   },
+   "per_serving": {
+    "calories": 716.9,
+    "protein_g": 38.1,
+    "carbs_g": 49.2,
+    "fat_g": 41.2,
+    "saturated_fat_g": 12.9,
+    "fiber_g": 7.5,
+    "sugar_g": null,
+    "sodium_mg": 744.0
+   },
+   "servings": 6,
+   "at_least": [],
+   "left_out": [
+    "white onion",
+    "onion finely chopped, to serve",
+    "chopped cilantro, to serve",
+    "lime wedges and salsa verde, to serve"
+   ],
+   "notes": [
+    "achiote paste: one product's label in USDA's branded foods (Milpas)",
+    "corn tortillas: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 501,
    "dish_g": 2343,
@@ -90816,15 +92043,18 @@
    },
    {
     "line": "2 tbsp doubanjiang",
-    "food": "curry paste",
+    "food": "doubanjiang",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2370175",
+     "description": "Fermented Bean Sauce With Chili (Master), branded"
+    },
     "grams": [
-     32.0,
-     32.0
+     36.0,
+     36.0
     ],
-    "how": "1 tbsp = 16 g (Relish estimate)",
-    "problem": "no exact USDA food yet: curry and chili pastes"
+    "how": "1 tbsp = 18 g (Relish estimate)"
    },
    {
     "line": "2  tomatoes, quartered",
@@ -90910,7 +92140,7 @@
      680.4
     ],
     "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: fresh wheat, ramen, udon and rice noodles"
+    "problem": "no exact USDA food yet: wheat noodles when fresh or dried isn't said"
    },
    {
     "line": "4  baby bok choy",
@@ -90930,13 +92160,12 @@
   ],
   "nutrition": null,
   "unknown": [
-   "doubanjiang",
    "thick wheat noodles"
   ],
   "plant": {
    "qualifying_g": 746,
-   "dish_g": 2507,
-   "share": 0.298,
+   "dish_g": 2511,
+   "share": 0.297,
    "per_serving_g": 124,
    "plants": 3
   },
@@ -91082,7 +92311,7 @@
      68.0
     ],
     "how": "1 cup = 272 g (Relish estimate x 16)",
-    "problem": "no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise"
+    "problem": "no exact USDA food yet: okonomiyaki and takoyaki sauces and Japanese mayonnaise"
    },
    {
     "line": "2 tbsp Japanese mayonnaise",
@@ -91094,7 +92323,7 @@
      34.0
     ],
     "how": "1 tbsp = 17 g (Relish estimate)",
-    "problem": "no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise"
+    "problem": "no exact USDA food yet: okonomiyaki and takoyaki sauces and Japanese mayonnaise"
    },
    {
     "line": "1/2 cup bonito flakes",
@@ -91447,13 +92676,16 @@
     "line": "1/4 cup mirin",
     "food": "mirin",
     "group": "sweetener",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2114521",
+     "description": "Mirin Sweet Cooking Seasoning, Mirin (Mizkan), branded"
+    },
     "grams": [
-     72.0,
-     72.0
+     60.0,
+     60.0
     ],
-    "how": "1 cup = 288 g (Relish estimate x 16)",
-    "problem": "no exact USDA food yet: mirin"
+    "how": "1 cup = 240 g (Relish estimate)"
    },
    {
     "line": "2 tbsp finely grated daikon radish, to serve",
@@ -91490,13 +92722,12 @@
   ],
   "nutrition": null,
   "unknown": [
-   "dashi",
-   "mirin"
+   "dashi"
   ],
   "plant": {
    "qualifying_g": 480,
-   "dish_g": 2774,
-   "share": 0.173,
+   "dish_g": 2762,
+   "share": 0.174,
    "per_serving_g": 120,
    "plants": 4
   },
@@ -91695,13 +92926,16 @@
     "line": "1/4 cup mirin",
     "food": "mirin",
     "group": "sweetener",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2114521",
+     "description": "Mirin Sweet Cooking Seasoning, Mirin (Mizkan), branded"
+    },
     "grams": [
-     72.0,
-     72.0
+     60.0,
+     60.0
     ],
-    "how": "1 cup = 288 g (Relish estimate x 16)",
-    "problem": "no exact USDA food yet: mirin"
+    "how": "1 cup = 240 g (Relish estimate)"
    },
    {
     "line": "2 tbsp finely grated daikon radish, to serve",
@@ -91736,14 +92970,54 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mirin"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1068.7,
+    "protein_g": 37.3,
+    "carbs_g": 205.3,
+    "fat_g": 8.5,
+    "saturated_fat_g": null,
+    "fiber_g": null,
+    "sugar_g": 40.0,
+    "sodium_mg": 4044.9
+   },
+   "per_serving": {
+    "calories": 267.2,
+    "protein_g": 9.3,
+    "carbs_g": 51.3,
+    "fat_g": 2.1,
+    "saturated_fat_g": null,
+    "fiber_g": null,
+    "sugar_g": 10.0,
+    "sodium_mg": 1011.2
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "protein_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [
+    "kombu broth (a 4-inch piece of kombu (no USDA data)",
+    "finely grated daikon radish, to serve",
+    "finely grated fresh ginger, to serve"
+   ],
+   "notes": [
+    "'vegetable or canola oil, for frying': worked out with the first option, vegetable oil",
+    "mirin: one product's label in USDA's branded foods (Mizkan)",
+    "oil soaked up in frying isn't counted",
+    "seaweed isn't in USDA data, so every value is at least what's shown",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 626,
-   "dish_g": 2760,
-   "share": 0.227,
+   "dish_g": 2748,
+   "share": 0.228,
    "per_serving_g": 156,
    "plants": 5
   },
@@ -91942,13 +93216,16 @@
     "line": "1/4 cup mirin",
     "food": "mirin",
     "group": "sweetener",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2114521",
+     "description": "Mirin Sweet Cooking Seasoning, Mirin (Mizkan), branded"
+    },
     "grams": [
-     72.0,
-     72.0
+     60.0,
+     60.0
     ],
-    "how": "1 cup = 288 g (Relish estimate x 16)",
-    "problem": "no exact USDA food yet: mirin"
+    "how": "1 cup = 240 g (Relish estimate)"
    },
    {
     "line": "2 tbsp finely grated daikon radish, to serve",
@@ -91983,14 +93260,54 @@
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mirin"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1119.1,
+    "protein_g": 31.1,
+    "carbs_g": 234.2,
+    "fat_g": 3.8,
+    "saturated_fat_g": null,
+    "fiber_g": null,
+    "sugar_g": 39.8,
+    "sodium_mg": 3976.8
+   },
+   "per_serving": {
+    "calories": 279.8,
+    "protein_g": 7.8,
+    "carbs_g": 58.5,
+    "fat_g": 0.9,
+    "saturated_fat_g": null,
+    "fiber_g": null,
+    "sugar_g": 10.0,
+    "sodium_mg": 994.2
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "protein_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [
+    "kombu broth (a 4-inch piece of kombu (no USDA data)",
+    "finely grated daikon radish, to serve",
+    "finely grated fresh ginger, to serve"
+   ],
+   "notes": [
+    "'vegetable or canola oil, for frying': worked out with the first option, vegetable oil",
+    "mirin: one product's label in USDA's branded foods (Mizkan)",
+    "oil soaked up in frying isn't counted",
+    "seaweed isn't in USDA data, so every value is at least what's shown",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 626,
-   "dish_g": 2742,
-   "share": 0.228,
+   "dish_g": 2730,
+   "share": 0.229,
    "per_serving_g": 156,
    "plants": 5
   },
@@ -92034,13 +93351,16 @@
     "line": "1 tbsp mirin",
     "food": "mirin",
     "group": "sweetener",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2114521",
+     "description": "Mirin Sweet Cooking Seasoning, Mirin (Mizkan), branded"
+    },
     "grams": [
-     18.0,
-     18.0
+     15.0,
+     15.0
     ],
-    "how": "1 tbsp = 18 g (Relish estimate)",
-    "problem": "no exact USDA food yet: mirin"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "1 tbsp brown sugar",
@@ -92133,13 +93453,39 @@
     "how": "1 cup = 144 g (USDA: 1 cup)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mirin"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2095.8,
+    "protein_g": 147.6,
+    "carbs_g": 175.7,
+    "fat_g": 85.0,
+    "saturated_fat_g": null,
+    "fiber_g": null,
+    "sugar_g": 25.1,
+    "sodium_mg": 3091.5
+   },
+   "per_serving": {
+    "calories": 523.9,
+    "protein_g": 36.9,
+    "carbs_g": 43.9,
+    "fat_g": 21.2,
+    "saturated_fat_g": null,
+    "fiber_g": null,
+    "sugar_g": 6.3,
+    "sodium_mg": 772.9
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "mirin: one product's label in USDA's branded foods (Mizkan)",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 319,
-   "dish_g": 1445,
+   "dish_g": 1442,
    "share": 0.221,
    "per_serving_g": 80,
    "plants": 2
@@ -92283,15 +93629,18 @@
    },
    {
     "line": "3 tbsp green curry paste",
-    "food": "curry paste",
+    "food": "green curry paste",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 577105",
+     "description": "Maesri, Green Curry Paste (Maesri), branded"
+    },
     "grams": [
-     48.0,
-     48.0
+     45.0,
+     45.0
     ],
-    "how": "1 tbsp = 16 g (Relish estimate)",
-    "problem": "no exact USDA food yet: curry and chili pastes"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "2 cans (13.5 oz) coconut milk",
@@ -92385,12 +93734,15 @@
     "food": "palm sugar",
     "group": "sweetener",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2033749",
+     "description": "Palm Sugar (Dragonfly), branded"
+    },
     "grams": [
      13.0,
      13.0
     ],
-    "how": "1 tbsp = 13 g (Relish estimate)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 tbsp = 13 g (Relish estimate)"
    },
    {
     "line": "1 cup Thai basil leaves",
@@ -92408,14 +93760,43 @@
     "how": "1 cup = 24 g (USDA: 0.25 cup leaves, whole)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "green curry paste"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2617.0,
+    "protein_g": 156.4,
+    "carbs_g": 56.2,
+    "fat_g": 205.7,
+    "saturated_fat_g": 154.5,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 4643.4
+   },
+   "per_serving": {
+    "calories": 654.2,
+    "protein_g": 39.1,
+    "carbs_g": 14.1,
+    "fat_g": 51.4,
+    "saturated_fat_g": 38.6,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 1160.8
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [
+    "makrut lime leaves (no USDA data)"
+   ],
+   "notes": [
+    "fish sauce: sodium varies by brand; USDA's typical value is used",
+    "green curry paste: one product's label in USDA's branded foods (Maesri)",
+    "palm sugar: one product's label in USDA's branded foods (Dragonfly)"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 269,
-   "dish_g": 1851,
-   "share": 0.145,
+   "dish_g": 1848,
+   "share": 0.146,
    "per_serving_g": 67,
    "plants": 2
   },
@@ -92442,15 +93823,18 @@
    },
    {
     "line": "3 tbsp red curry paste",
-    "food": "curry paste",
+    "food": "red curry paste",
     "group": "sauce",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2034463",
+     "description": "Red Curry Paste (Thai Kitchen), branded"
+    },
     "grams": [
-     48.0,
-     48.0
+     45.0,
+     45.0
     ],
-    "how": "1 tbsp = 16 g (Relish estimate)",
-    "problem": "no exact USDA food yet: curry and chili pastes"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
     "line": "2 tsp curry powder",
@@ -92517,12 +93901,15 @@
     "food": "palm sugar",
     "group": "sweetener",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2033749",
+     "description": "Palm Sugar (Dragonfly), branded"
+    },
     "grams": [
      13.0,
      13.0
     ],
-    "how": "1 tbsp = 13 g (Relish estimate)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "how": "1 tbsp = 13 g (Relish estimate)"
    },
    {
     "line": "1 lb fresh egg noodles",
@@ -92586,23 +93973,24 @@
     "food": "chili oil",
     "group": "fat",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2084850",
+     "description": "Chili Oil (Lee Kum Kee), branded"
+    },
     "grams": [
-     26.0,
-     26.0
+     30.0,
+     30.0
     ],
-    "how": "1 tbsp = 13 g (Relish estimate)",
-    "problem": "no exact USDA food yet: chili oil and annatto oil"
+    "how": "1 tbsp = 15 g (Relish estimate)"
    }
   ],
   "nutrition": null,
   "unknown": [
-   "red curry paste",
-   "pickled mustard greens",
-   "chili oil"
+   "pickled mustard greens"
   ],
   "plant": {
    "qualifying_g": 120,
-   "dish_g": 2027,
+   "dish_g": 2028,
    "share": 0.059,
    "per_serving_g": 30,
    "plants": 2
@@ -92645,15 +94033,18 @@
    },
    {
     "line": "16 oz mascarpone, at room temperature",
-    "food": "unnamed cheese",
+    "food": "mascarpone",
     "group": "dairy",
     "state": "raw",
+    "sr": {
+     "ndb": "FDC 2604491",
+     "description": "Mascarpone Cheese (Galbani), branded"
+    },
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: white, vegetarian and vegan cheeses, cheese curds, frying cheese, mascarpone"
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "1 1/2 cups strong brewed espresso, cooled",
@@ -92698,10 +94089,35 @@
     "nutrition": "not measured; left out"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mascarpone, at room temperature"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 3239.7,
+    "protein_g": 61.7,
+    "carbs_g": 240.9,
+    "fat_g": 219.2,
+    "saturated_fat_g": 133.7,
+    "fiber_g": 2.0,
+    "sugar_g": null,
+    "sodium_mg": 776.1
+   },
+   "per_serving": {
+    "calories": 405.0,
+    "protein_g": 7.7,
+    "carbs_g": 30.1,
+    "fat_g": 27.4,
+    "saturated_fat_g": 16.7,
+    "fiber_g": 0.2,
+    "sugar_g": null,
+    "sodium_mg": 97.0
+   },
+   "servings": 8,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "mascarpone: one product's label in USDA's branded foods (Galbani)"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 0,
    "dish_g": 957,
@@ -92851,12 +94267,12 @@
    },
    {
     "line": "1 tsp palm sugar or light brown sugar",
-    "food": "brown sugar",
+    "food": "palm sugar",
     "group": "sweetener",
     "state": "raw",
     "sr": {
-     "ndb": "19334",
-     "description": "Sugars, brown"
+     "ndb": "FDC 2033749",
+     "description": "Palm Sugar (Dragonfly), branded"
     },
     "alternatives": [
      "palm sugar",
@@ -92864,10 +94280,10 @@
      "brown sugar"
     ],
     "grams": [
-     3.0,
-     3.0
+     4.2,
+     4.2
     ],
-    "how": "1 tsp = 3 g (USDA: 1 tsp unpacked)"
+    "how": "1 cup = 200 g (Relish estimate)"
    },
    {
     "line": "3 tbsp fresh lime juice, plus more to taste",
@@ -92903,24 +94319,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1426.3,
+    "calories": 1428.9,
     "protein_g": 114.4,
-    "carbs_g": 43.7,
+    "carbs_g": 44.3,
     "fat_g": 94.7,
     "saturated_fat_g": 70.1,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 4890.3
+    "sodium_mg": 4898.2
    },
    "per_serving": {
-    "calories": 356.6,
+    "calories": 357.2,
     "protein_g": 28.6,
-    "carbs_g": 10.9,
+    "carbs_g": 11.1,
     "fat_g": 23.7,
     "saturated_fat_g": 17.5,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 1222.6
+    "sodium_mg": 1224.6
    },
    "servings": 4,
    "at_least": [
@@ -92939,17 +94355,17 @@
    "notes": [
     "'Thai bird's eye chilies, smashed': a range; nutrition uses the middle",
     "'oyster or straw mushrooms, torn into bite-size pieces': worked out with the first option, oyster mushrooms",
-    "'palm sugar or light brown sugar': worked out with brown sugar, which the recipe names",
-    "'palm sugar or light brown sugar': worked out with the first option, brown sugar",
+    "'palm sugar or light brown sugar': worked out with the first option, palm sugar",
     "fish sauce: sodium varies by brand; USDA's typical value is used",
     "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used",
+    "palm sugar: one product's label in USDA's branded foods (Dragonfly)",
     "small herbs isn't in USDA data, so every value is at least what's shown"
    ]
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 151,
-   "dish_g": 1123,
+   "dish_g": 1124,
    "share": 0.135,
    "per_serving_g": 38,
    "plants": 1
@@ -93093,12 +94509,12 @@
    },
    {
     "line": "1 tsp palm sugar or light brown sugar",
-    "food": "brown sugar",
+    "food": "palm sugar",
     "group": "sweetener",
     "state": "raw",
     "sr": {
-     "ndb": "19334",
-     "description": "Sugars, brown"
+     "ndb": "FDC 2033749",
+     "description": "Palm Sugar (Dragonfly), branded"
     },
     "alternatives": [
      "palm sugar",
@@ -93106,10 +94522,10 @@
      "brown sugar"
     ],
     "grams": [
-     3.0,
-     3.0
+     4.2,
+     4.2
     ],
-    "how": "1 tsp = 3 g (USDA: 1 tsp unpacked)"
+    "how": "1 cup = 200 g (Relish estimate)"
    },
    {
     "line": "3 tbsp fresh lime juice, plus more to taste",
@@ -93149,7 +94565,7 @@
   ],
   "plant": {
    "qualifying_g": 649,
-   "dish_g": 1161,
+   "dish_g": 1162,
    "share": 0.559,
    "per_serving_g": 162,
    "plants": 2
@@ -93293,12 +94709,12 @@
    },
    {
     "line": "1 tsp palm sugar or light brown sugar",
-    "food": "brown sugar",
+    "food": "palm sugar",
     "group": "sweetener",
     "state": "raw",
     "sr": {
-     "ndb": "19334",
-     "description": "Sugars, brown"
+     "ndb": "FDC 2033749",
+     "description": "Palm Sugar (Dragonfly), branded"
     },
     "alternatives": [
      "palm sugar",
@@ -93306,10 +94722,10 @@
      "brown sugar"
     ],
     "grams": [
-     3.0,
-     3.0
+     4.2,
+     4.2
     ],
-    "how": "1 tsp = 3 g (USDA: 1 tsp unpacked)"
+    "how": "1 cup = 200 g (Relish estimate)"
    },
    {
     "line": "3 tbsp fresh lime juice, plus more to taste",
@@ -93349,7 +94765,7 @@
   ],
   "plant": {
    "qualifying_g": 649,
-   "dish_g": 1161,
+   "dish_g": 1162,
    "share": 0.559,
    "per_serving_g": 162,
    "plants": 2
@@ -93505,7 +94921,7 @@
      16.0
     ],
     "how": "1 tbsp = 16 g (Relish estimate)",
-    "problem": "no exact USDA food yet: gochujang, harissa, sambal and other chili pastes"
+    "problem": "no exact USDA food yet: harissa, sambal and other chili pastes"
    },
    {
     "line": "cilantro",
@@ -95240,7 +96656,7 @@
      16.0
     ],
     "how": "1 tbsp = 16 g (Relish estimate)",
-    "problem": "no exact USDA food yet: gochujang, harissa, sambal and other chili pastes"
+    "problem": "no exact USDA food yet: harissa, sambal and other chili pastes"
    },
    {
     "line": "1 tsp each paprika and caraway",
@@ -96408,12 +97824,15 @@
     "food": "pizza dough",
     "group": "grain",
     "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2256961",
+     "description": "Pizza Dough (Martin's), branded"
+    },
     "grams": [
      453.6,
      453.6
     ],
-    "how": "1 lb = 453.592 g",
-    "problem": "no exact USDA food yet: raw pizza dough"
+    "how": "1 lb = 453.592 g"
    },
    {
     "line": "8 oz ground lamb",
@@ -96547,7 +97966,6 @@
   ],
   "nutrition": null,
   "unknown": [
-   "pizza dough",
    "red pepper paste"
   ],
   "plant": {
@@ -99678,13 +101096,16 @@
     "line": "1/2 cup mirin",
     "food": "mirin",
     "group": "sweetener",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2114521",
+     "description": "Mirin Sweet Cooking Seasoning, Mirin (Mizkan), branded"
+    },
     "grams": [
-     144.0,
-     144.0
+     120.0,
+     120.0
     ],
-    "how": "1 cup = 288 g (Relish estimate x 16)",
-    "problem": "no exact USDA food yet: mirin"
+    "how": "1 cup = 240 g (Relish estimate)"
    },
    {
     "line": "1/4 cup sake",
@@ -99754,14 +101175,42 @@
     "nutrition": "not food"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "mirin"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1430.2,
+    "protein_g": 146.6,
+    "carbs_g": 95.9,
+    "fat_g": 33.5,
+    "saturated_fat_g": 8.3,
+    "fiber_g": null,
+    "sugar_g": 49.1,
+    "sodium_mg": 8472.4
+   },
+   "per_serving": {
+    "calories": 357.5,
+    "protein_g": 36.7,
+    "carbs_g": 24.0,
+    "fat_g": 8.4,
+    "saturated_fat_g": 2.1,
+    "fiber_g": null,
+    "sugar_g": 12.3,
+    "sodium_mg": 2118.1
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [
+    "shichimi togarashi, to serve (optional)"
+   ],
+   "notes": [
+    "mirin: one product's label in USDA's branded foods (Mizkan)",
+    "soy sauce: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 120,
-   "dish_g": 1082,
-   "share": 0.111,
+   "dish_g": 1058,
+   "share": 0.113,
    "per_serving_g": 30,
    "plants": 1
   },

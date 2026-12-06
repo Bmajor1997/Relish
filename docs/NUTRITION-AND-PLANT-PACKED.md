@@ -13,6 +13,13 @@ another.
   king oyster mushrooms, poblanos, injera, vegan mayonnaise, soy yogurt, fried tofu, Shaoxing (rice) wine, guacamole,
   pico de gallo, prosciutto, smoked fish, mashed potatoes). FNDDS also has USDA's own "not further specified" foods,
   used only when the recipe itself doesn't name a kind: cheese, fish, mushrooms, berries and mixed salad greens.
+- **Branded foods:** for store-bought foods that only exist as products (mirin, gochujang, curry pastes, fresh udon,
+  ramen and rice noodles, mascarpone, cheese curds, vegan cheese, smoked tofu, andouille, linguiça, pizza dough, chili
+  oil, tonkatsu sauce, dark soy sauce, palm sugar and a few more), one product from FoodData Central's *Branded Foods*:
+  among the labels named exactly for that food, the one closest to the middle on calories, protein, carbohydrate, fat
+  and sodium, with a complete label where one was available. Its brand is named in the recipe's notes. A liquid sold by
+  volume has values per 100 ml, and 1 ml is counted as 1 g. A nutrient a label leaves out stays unknown, except where
+  it must be zero (no saturated fat without fat; no fiber or sugar without carbohydrate).
 - **Pinned:** `scripts/usda_subset.py path/to/sr28asc.zip` copies only the foods Relish uses into
   `data/nutrition/sr28-subset.json` (nutrients per 100 g and USDA's household weights), with the archive's
   SHA-256 (`8308fd1d…ee70a`). The build reads only this file. Nothing is downloaded during the build, and
@@ -77,14 +84,13 @@ batch. SR Legacy has no **added sugars**, so they aren't shown.
 |---|---|---|
 | Meal recipes and versions in the app | 486 (394 meals) | |
 | With Plant-packed quantities | 486 | 100% |
-| With nutrition | 353 | 73% |
+| With nutrition | 393 | 81% |
 | Cocktails | none, by design | |
 
-Every ingredient now has an amount and a food mapping. The 133 recipes without nutrition use a food that neither SR Legacy
-nor FoodData Central's Foundation and survey foods have (nothing stands in for it), or name two foods with one shared
-amount. The most common are mirin (17), fresh wheat, ramen, udon and rice noodles (10), gochujang, harissa, sambal and
-other chili pastes (10), curry pastes (10), white, vegetarian and vegan cheeses, cheese curds and mascarpone (9), and
-dashi (6); `data/nutrition/coverage.md` lists them all.
+Every ingredient now has an amount and a food mapping. The 93 recipes without nutrition use a food that USDA's data doesn't
+have in any form (nothing stands in for it), or name two foods with one shared amount. The most common are dashi (6),
+harissa, sambal and other chili pastes (5), white and vegetarian cheeses (4), Japanese mayonnaise and okonomiyaki
+sauce (4), beef whose cut isn't named, porcini, and potato gnocchi (3 each); `data/nutrition/coverage.md` lists them all.
 
 To cover them: download FoodData Central's newer data (Foundation Foods, FNDDS and, for products like curry paste,
 Branded Foods) from https://fdc.nal.usda.gov/download-datasets/, add those foods to the subset with their FDC IDs,
