@@ -102,6 +102,9 @@ def grams_per(food, unit, item):
         if base in ("tbsp", "tablespoon", "tablespoons") and food.tbsp:
             g, how = food.tbsp
             return g, f"1 tbsp = {g:g} g ({how})"
+        for word, (g, how) in food.cup_words.items():
+            if word in item.lower():
+                return g * VOLUME_CUPS[base], f"1 cup = {g:g} g ({how})"
         if food.cup:
             g, how = food.cup
             return g * VOLUME_CUPS[base], f"1 cup = {g:g} g ({how})"

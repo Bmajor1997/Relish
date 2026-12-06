@@ -162,6 +162,11 @@ class Nutrition(unittest.TestCase):
         self.assertEqual(grams("2|cups|cooked long-grain rice")[0], "cooked rice")
         self.assertEqual(grams("1|lb|cooked lobster meat")[0], "cooked lobster")
 
+    def test_cup_weights_follow_the_form_written(self):
+        self.assertAlmostEqual(grams("1|cup|heavy cream")[1][0], 238, delta=1)
+        self.assertAlmostEqual(grams("1|cup|small macaroni")[1][0], 122, delta=1)
+        self.assertAlmostEqual(grams("1|cup|cubed day-old bread")[1][0], 35, delta=1)
+
     def test_not_canned_means_dry(self):
         dry = measure_recipe(recipe(["2|cups|dried chickpeas, soaked overnight (not canned)"], 1), RESOLVED, SUBSET)
         plain = measure_recipe(recipe(["2|cups|dried chickpeas"], 1), RESOLVED, SUBSET)

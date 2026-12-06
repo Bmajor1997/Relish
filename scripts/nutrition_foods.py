@@ -14,6 +14,7 @@ Each F(...) is one food:
                weight description ("cup, chopped"); left out, the first SR "cup" weight is used
   each         grams of one: a number, an SR description start, or {"small": .., "medium": .., "large": ..}
   units        grams of other units: {"clove": "clove", "stalk": 40}
+  cup_words    a cup's weight when the line says how it's cut or shaped: {"elbow": "cup elbows", "cubed": "cup, cubes"}
   can_oz       net ounces of a can when the line doesn't say
   drained      share of a can's net weight left after draining ("drained" in the line)
   cooked_yield dry grains, pasta and legumes: cooked weight per dry weight, so the dish is compared as eaten
@@ -33,7 +34,7 @@ PROBLEMS = []  # weight specs that match no USDA household weight; build_nutriti
 
 class F:
     def __init__(self, key, match, sr, group, state="raw", cup=None, tbsp=None, tsp=None, each=None, units=None, can_oz=None,
-                 drained=None, cooked_yield=None, unmeasured=None, brand=False, plant_name=None, edible=None, pending=None, parts=None, salty=False):
+                 drained=None, cooked_yield=None, unmeasured=None, brand=False, plant_name=None, edible=None, pending=None, parts=None, salty=False, cup_words=None):
         self.key, self.pattern, self.sr, self.group, self.state = key, re.compile(match), sr, group, state
         self.cup_spec, self.tbsp_spec, self.tsp_spec, self.each_spec = cup, tbsp, tsp, each
         self.units_spec = units or {}
@@ -41,6 +42,7 @@ class F:
         self.unmeasured_max, self.brand, self.plant_name = unmeasured, brand, plant_name
         self.edible = edible
         self.pending, self.parts, self.salty = pending, parts or [], salty
+        self.cup_words_spec, self.cup_words = cup_words or {}, {}
         self.cup = self.tbsp = self.tsp = self.each = None
         self.units = {}
 
@@ -77,6 +79,7 @@ class F:
         elif e is not None:
             self.each = {"medium": pick(e)}
         self.units = {k: pick(v) for k, v in self.units_spec.items()}
+        self.cup_words = {k: pick(v) for k, v in self.cup_words_spec.items()}
         return self
 
 
@@ -452,7 +455,7 @@ FOODS = [
     F("freekeh", r"\bfreekeh\b", None, "whole_grain", state="dry", cup=160, cooked_yield=2.6, plant_name="freekeh", pending="freekeh"),
     F("barley", r"\bbarley\b", "Barley, pearled, raw", "grain", state="dry", cup="cup", cooked_yield=3.3),
     F("whole-wheat pasta", r"\bwhole[- ]wheat (?:pasta|spaghetti|penne|noodles)", "Pasta, whole-wheat, dry",
-      "whole_grain", state="dry", cup="cup", cooked_yield=2.3, plant_name="whole-wheat pasta"),
+      "whole_grain", state="dry", cup=None, cup_words={"macaroni": "cup elbows", "elbow": "cup elbows", "penne": "cup penne", "shell": "cup shells", "rotini": "cup rotini", "spaghetti": "cup spaghetti"}, cooked_yield=2.3, plant_name="whole-wheat pasta"),
     F("whole-wheat bread", r"\bwhole[- ](?:wheat|grain) (?:bread|pita|tortilla)", "Bread, whole-wheat, commercially prepared", "whole_grain",
       state="as sold", each="slice", units={"slice": "slice"}, plant_name="whole-wheat bread", brand=True),
     F("cooked rice", r"\b(?:cooked|steamed|leftover|day-old),? (?:[\w-]+,? )*rice\b|\brice, (?:hot|cooked)\b",
@@ -473,7 +476,7 @@ FOODS = [
     F("soba", r"\bsoba\b", "Noodles, japanese, soba, dry", "grain", state="dry", cooked_yield=2.3),
     F("egg noodles", r"\begg noodles\b", "Noodles, egg, dry, enriched", "grain", state="dry", cup="cup", cooked_yield=2.3),
     F("pasta", r"\bpasta\b|\bspaghetti\b|\blinguine\b|\bpenne\b|\brigatoni\b|\bfusilli\b|\bmacaroni\b|\borzo\b|\bfettuccine\b|\blasagna noodles\b|\btagliatelle\b|\bditalini\b|\bfideo|\bziti\b",
-      "Pasta, dry, enriched", "grain", state="dry", cup="cup", cooked_yield=2.3),
+      "Pasta, dry, enriched", "grain", state="dry", cup=None, cup_words={"macaroni": "cup elbows", "elbow": "cup elbows", "penne": "cup penne", "shell": "cup shells", "rotini": "cup rotini", "farfalle": "cup farfalle", "spaghetti": "cup spaghetti"}, cooked_yield=2.3),
     F("chickpea flour", r"\b(?:chickpea|gram|besan) flour\b|\bbesan\b", "Chickpea flour (besan)", "grain", state="dry", cup="cup"),
     F("rice flour", r"\b(?:glutinous )?rice flour\b", "Rice flour, white, unenriched", "grain", state="dry", cup="cup"),
     F("whole-wheat flour", r"\bwhole[- ]wheat flour\b|\batta\b", "Wheat flour, whole-grain", "whole_grain", state="dry", cup="cup", plant_name="whole-wheat flour"),
@@ -517,7 +520,7 @@ FOODS = [
       brand=True),
     F("flatbread", r"\bflatbreads?\b|\binjera\b|\brougag\b|\bnaan\b", None, "grain", each=80, pending="flatbreads (injera, naan and others)"),
     F("bread", r"\b(?:white |sandwich |white sandwich |day-old )?bread\b", "Bread, white, commercially prepared (includes soft bread crumbs)", "grain",
-      state="as sold", each=25, units={"slice": "slice"}, brand=True),
+      state="as sold", each=25, units={"slice": "slice"}, cup_words={"cube": "cup, cubes", "crumb": "cup, crumbs"}, brand=True),
     # --- protein -----------------------------------------------------------------------------------------------------
     F("pickles", r"\bpickles?\b(?! (?:mustard|ginger|onion|turnip))|\bdill pickles?\b|\bgherkins?\b|\bcornichons\b", "Pickles, cucumber, dill or kosher dill", "vegetable",
       cup="cup, chopped or diced", each=35, units={"slice": 7, "spear": 35}, plant_name="pickles", brand=True),
@@ -659,7 +662,7 @@ FOODS = [
     F("crema", r"\bcrema\b|\bcr[eè]me fra[iî]che\b", None, "dairy", cup=240, tbsp=15, pending="Mexican crema and crème fraîche"),
     F("sour cream", r"\bsour cream\b", "Cream, sour, cultured", "dairy", cup="cup"),
     F("whipped cream", r"\bwhipped cream\b", "Cream, whipped, cream topping, pressurized", "dairy", cup="cup"),
-    F("heavy cream", r"\bheavy cream\b|\bdouble cream\b|\bwhipping cream\b", "Cream, fluid, heavy whipping", "dairy", cup="cup"),
+    F("heavy cream", r"\bheavy cream\b|\bdouble cream\b|\bwhipping cream\b", "Cream, fluid, heavy whipping", "dairy", cup="cup, fluid"),
     F("coconut cream", r"\b(?:thick )?coconut cream\b", "Nuts, coconut cream, raw (liquid expressed from grated meat)", "fat", cup="cup"),
     F("coconut milk", r"\bcoconut milk\b", "Nuts, coconut milk, canned (liquid expressed from grated meat and water)", "fat",
       cup="cup", can_oz=13.5),

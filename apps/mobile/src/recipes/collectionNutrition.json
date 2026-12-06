@@ -98,17 +98,17 @@
   "041629f70e": { "servings": 4, "plant": { "qualifying_g": 370, "dish_g": 1392, "share": 0.266, "per_serving_g": 93, "plants": 2 } },
   "042f869207": {
     "servings": 4,
-    "plant": { "qualifying_g": 0, "dish_g": 1375, "share": 0.0, "per_serving_g": 0, "plants": 0 },
+    "plant": { "qualifying_g": 0, "dish_g": 1493, "share": 0.0, "per_serving_g": 0, "plants": 0 },
     "nutrition": {
       "per_serving": {
-        "calories": 782.9,
-        "protein_g": 26.5,
-        "carbs_g": 90.9,
-        "fat_g": 34.5,
-        "saturated_fat_g": 20.3,
+        "calories": 883.2,
+        "protein_g": 27.3,
+        "carbs_g": 91.7,
+        "fat_g": 45.2,
+        "saturated_fat_g": 27.1,
         "fiber_g": 3.7,
-        "sugar_g": 3.9,
-        "sodium_mg": 783.3
+        "sugar_g": 4.8,
+        "sodium_mg": 791.2
       },
       "at_least": [],
       "left_out": [],
@@ -753,17 +753,17 @@
   },
   "19b23f160a": {
     "servings": 6,
-    "plant": { "qualifying_g": 190, "dish_g": 1518, "share": 0.125, "per_serving_g": 32, "plants": 2 },
+    "plant": { "qualifying_g": 190, "dish_g": 1695, "share": 0.112, "per_serving_g": 32, "plants": 2 },
     "nutrition": {
       "per_serving": {
-        "calories": 342.6,
-        "protein_g": 19.3,
-        "carbs_g": 22.8,
-        "fat_g": 19.3,
-        "saturated_fat_g": 9.6,
+        "calories": 442.9,
+        "protein_g": 20.1,
+        "carbs_g": 23.6,
+        "fat_g": 29.9,
+        "saturated_fat_g": 16.4,
         "fiber_g": 2.2,
-        "sugar_g": 2.6,
-        "sodium_mg": 864.0
+        "sugar_g": 3.5,
+        "sodium_mg": 871.9
       },
       "at_least": ["sodium_mg"],
       "left_out": [],
@@ -2478,17 +2478,17 @@
   "5bcc2daf06": { "servings": 2, "plant": { "qualifying_g": 121, "dish_g": 828, "share": 0.146, "per_serving_g": 60, "plants": 1 } },
   "5bd0a6830a": {
     "servings": 4,
-    "plant": { "qualifying_g": 178, "dish_g": 840, "share": 0.212, "per_serving_g": 44, "plants": 1 },
+    "plant": { "qualifying_g": 178, "dish_g": 880, "share": 0.202, "per_serving_g": 44, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 287.6,
-        "protein_g": 32.9,
-        "carbs_g": 6.8,
-        "fat_g": 13.7,
-        "saturated_fat_g": 5.4,
+        "calories": 321.0,
+        "protein_g": 33.2,
+        "carbs_g": 7.1,
+        "fat_g": 17.3,
+        "saturated_fat_g": 7.7,
         "fiber_g": 0.9,
-        "sugar_g": 2.0,
-        "sodium_mg": 535.4
+        "sugar_g": 2.3,
+        "sodium_mg": 538.0
       },
       "at_least": ["sodium_mg"],
       "left_out": ["Dijon mustard (no USDA data)"],
@@ -2539,17 +2539,17 @@
   },
   "60e239c90c": {
     "servings": 6,
-    "plant": { "qualifying_g": 0, "dish_g": 2482, "share": 0.0, "per_serving_g": 0, "plants": 0 },
+    "plant": { "qualifying_g": 0, "dish_g": 2571, "share": 0.0, "per_serving_g": 0, "plants": 0 },
     "nutrition": {
       "per_serving": {
-        "calories": 482.8,
-        "protein_g": 7.0,
-        "carbs_g": 54.3,
-        "fat_g": 26.8,
-        "saturated_fat_g": 15.6,
+        "calories": 532.9,
+        "protein_g": 7.4,
+        "carbs_g": 54.7,
+        "fat_g": 32.1,
+        "saturated_fat_g": 19.0,
         "fiber_g": 2.5,
-        "sugar_g": 34.7,
-        "sodium_mg": 237.6
+        "sugar_g": 35.1,
+        "sodium_mg": 241.6
       },
       "at_least": ["calories", "fat_g", "saturated_fat_g"],
       "left_out": [],
@@ -2880,17 +2880,17 @@
   },
   "67762bc60a": {
     "servings": 4,
-    "plant": { "qualifying_g": 312, "dish_g": 1088, "share": 0.287, "per_serving_g": 78, "plants": 3 },
+    "plant": { "qualifying_g": 312, "dish_g": 1147, "share": 0.272, "per_serving_g": 78, "plants": 3 },
     "nutrition": {
       "per_serving": {
-        "calories": 415.5,
-        "protein_g": 29.9,
-        "carbs_g": 37.9,
-        "fat_g": 16.1,
-        "saturated_fat_g": 6.0,
+        "calories": 465.6,
+        "protein_g": 30.3,
+        "carbs_g": 38.3,
+        "fat_g": 21.5,
+        "saturated_fat_g": 9.4,
         "fiber_g": 2.1,
-        "sugar_g": 3.8,
-        "sodium_mg": 194.3
+        "sugar_g": 4.2,
+        "sodium_mg": 198.2
       },
       "at_least": ["sodium_mg"],
       "left_out": [],
@@ -2900,17 +2900,17 @@
   "6777748811": { "servings": 6, "plant": { "qualifying_g": 1760, "dish_g": 1826, "share": 0.964, "per_serving_g": 293, "plants": 6 } },
   "684eecfe0c": {
     "servings": 4,
-    "plant": { "qualifying_g": 211, "dish_g": 1505, "share": 0.14, "per_serving_g": 53, "plants": 2 },
+    "plant": { "qualifying_g": 211, "dish_g": 1623, "share": 0.13, "per_serving_g": 53, "plants": 2 },
     "nutrition": {
       "per_serving": {
-        "calories": 557.9,
-        "protein_g": 28.8,
-        "carbs_g": 38.9,
-        "fat_g": 32.3,
-        "saturated_fat_g": 14.1,
+        "calories": 658.2,
+        "protein_g": 29.6,
+        "carbs_g": 39.7,
+        "fat_g": 42.9,
+        "saturated_fat_g": 20.9,
         "fiber_g": 4.9,
-        "sugar_g": 5.8,
-        "sodium_mg": 1392.7
+        "sugar_g": 6.7,
+        "sodium_mg": 1400.7
       },
       "at_least": [],
       "left_out": ["rye bread and butter, to serve"],
@@ -2961,17 +2961,17 @@
   },
   "68acd63309": {
     "servings": 4,
-    "plant": { "qualifying_g": 1698, "dish_g": 1811, "share": 0.937, "per_serving_g": 424, "plants": 2 },
+    "plant": { "qualifying_g": 1698, "dish_g": 1870, "share": 0.908, "per_serving_g": 424, "plants": 2 },
     "nutrition": {
       "per_serving": {
-        "calories": 191.6,
-        "protein_g": 4.9,
-        "carbs_g": 19.1,
-        "fat_g": 12.5,
-        "saturated_fat_g": 7.3,
+        "calories": 241.8,
+        "protein_g": 5.3,
+        "carbs_g": 19.5,
+        "fat_g": 17.8,
+        "saturated_fat_g": 10.7,
         "fiber_g": 8.1,
-        "sugar_g": 13.3,
-        "sodium_mg": 969.6
+        "sugar_g": 13.8,
+        "sodium_mg": 973.6
       },
       "at_least": ["sodium_mg"],
       "left_out": [],
@@ -3221,7 +3221,7 @@
   },
   "7364e25e0f": {
     "servings": 6,
-    "plant": { "qualifying_g": 366, "dish_g": 3127, "share": 0.117, "per_serving_g": 61, "plants": 2 },
+    "plant": { "qualifying_g": 366, "dish_g": 3216, "share": 0.114, "per_serving_g": 61, "plants": 2 },
     "nutrition": {
       "per_serving": {
         "calories": 500.7,
@@ -3332,17 +3332,17 @@
   },
   "790210ea0c": {
     "servings": 4,
-    "plant": { "qualifying_g": 507, "dish_g": 1448, "share": 0.35, "per_serving_g": 127, "plants": 2 },
+    "plant": { "qualifying_g": 507, "dish_g": 1507, "share": 0.336, "per_serving_g": 127, "plants": 2 },
     "nutrition": {
       "per_serving": {
-        "calories": 413.3,
-        "protein_g": 37.4,
-        "carbs_g": 16.1,
-        "fat_g": 22.4,
-        "saturated_fat_g": 11.5,
+        "calories": 463.5,
+        "protein_g": 37.8,
+        "carbs_g": 16.5,
+        "fat_g": 27.8,
+        "saturated_fat_g": 14.9,
         "fiber_g": 2.8,
-        "sugar_g": 9.0,
-        "sodium_mg": 278.4
+        "sugar_g": 9.4,
+        "sodium_mg": 282.4
       },
       "at_least": ["sodium_mg"],
       "left_out": ["garam masala (no USDA data)"],
@@ -3463,17 +3463,17 @@
   },
   "7b699af60a": {
     "servings": 4,
-    "plant": { "qualifying_g": 1252, "dish_g": 1575, "share": 0.795, "per_serving_g": 313, "plants": 1 },
+    "plant": { "qualifying_g": 1252, "dish_g": 1555, "share": 0.805, "per_serving_g": 313, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 483.8,
-        "protein_g": 10.7,
-        "carbs_g": 23.8,
-        "fat_g": 40.3,
+        "calories": 470.5,
+        "protein_g": 10.3,
+        "carbs_g": 21.3,
+        "fat_g": 40.1,
         "saturated_fat_g": 7.3,
-        "fiber_g": 7.2,
-        "sugar_g": 5.1,
-        "sodium_mg": 437.0
+        "fiber_g": 7.1,
+        "sugar_g": 4.9,
+        "sodium_mg": 412.5
       },
       "at_least": ["sodium_mg"],
       "left_out": ["Dijon mustard (no USDA data)"],
@@ -3827,6 +3827,28 @@
       ]
     }
   },
+  "87143c050a": {
+    "servings": 4,
+    "plant": { "qualifying_g": 1017, "dish_g": 1309, "share": 0.777, "per_serving_g": 254, "plants": 3 },
+    "nutrition": {
+      "per_serving": {
+        "calories": 352.9,
+        "protein_g": 14.5,
+        "carbs_g": 59.2,
+        "fat_g": 7.5,
+        "saturated_fat_g": 0.9,
+        "fiber_g": 11.5,
+        "sugar_g": 10.8,
+        "sodium_mg": 1333.7
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "sugar: USDA has no value for rosemary (a few grams), so it isn't counted",
+        "vegetable broth: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "87af34fc08": {
     "servings": 4,
     "plant": { "qualifying_g": 680, "dish_g": 1563, "share": 0.435, "per_serving_g": 170, "plants": 1 },
@@ -4106,17 +4128,17 @@
   },
   "9124eead09": {
     "servings": 4,
-    "plant": { "qualifying_g": 0, "dish_g": 1558, "share": 0.0, "per_serving_g": 0, "plants": 0 },
+    "plant": { "qualifying_g": 0, "dish_g": 1735, "share": 0.0, "per_serving_g": 0, "plants": 0 },
     "nutrition": {
       "per_serving": {
-        "calories": 828.2,
-        "protein_g": 43.9,
-        "carbs_g": 69.6,
-        "fat_g": 40.9,
-        "saturated_fat_g": 21.9,
+        "calories": 978.7,
+        "protein_g": 45.2,
+        "carbs_g": 70.8,
+        "fat_g": 56.8,
+        "saturated_fat_g": 32.1,
         "fiber_g": 2.8,
-        "sugar_g": 3.6,
-        "sodium_mg": 694.8
+        "sugar_g": 4.9,
+        "sodium_mg": 706.8
       },
       "at_least": ["sodium_mg"],
       "left_out": ["Italian seasoning (no USDA data)"],
@@ -4367,7 +4389,7 @@
     }
   },
   "9aab7a3412": { "servings": 6, "plant": { "qualifying_g": 1100, "dish_g": 2015, "share": 0.546, "per_serving_g": 183, "plants": 2 } },
-  "9b909d3e0b": { "servings": 4, "plant": { "qualifying_g": 687, "dish_g": 1032, "share": 0.665, "per_serving_g": 172, "plants": 3 } },
+  "9b909d3e0b": { "servings": 4, "plant": { "qualifying_g": 687, "dish_g": 1054, "share": 0.651, "per_serving_g": 172, "plants": 3 } },
   "9b95a43d12": {
     "servings": 6,
     "plant": { "qualifying_g": 420, "dish_g": 2022, "share": 0.208, "per_serving_g": 70, "plants": 1 },
@@ -4698,7 +4720,7 @@
   "a89435dc0c": { "servings": 4, "plant": { "qualifying_g": 879, "dish_g": 1977, "share": 0.445, "per_serving_g": 220, "plants": 3 } },
   "a91a10e508": { "servings": 4, "plant": { "qualifying_g": 1483, "dish_g": 1652, "share": 0.897, "per_serving_g": 371, "plants": 4 } },
   "a98295b50a": { "servings": 6, "plant": { "qualifying_g": 476, "dish_g": 1339, "share": 0.355, "per_serving_g": 79, "plants": 3 } },
-  "a9c32f940c": { "servings": 4, "plant": { "qualifying_g": 665, "dish_g": 1505, "share": 0.442, "per_serving_g": 166, "plants": 3 } },
+  "a9c32f940c": { "servings": 4, "plant": { "qualifying_g": 665, "dish_g": 1623, "share": 0.41, "per_serving_g": 166, "plants": 3 } },
   "a9f3561f0d": { "servings": 4, "plant": { "qualifying_g": 680, "dish_g": 1273, "share": 0.534, "per_serving_g": 170, "plants": 1 } },
   "aa0287e009": { "servings": 6, "plant": { "qualifying_g": 645, "dish_g": 1976, "share": 0.327, "per_serving_g": 108, "plants": 3 } },
   "aa7983060c": {
@@ -4987,17 +5009,17 @@
   "b54141f10c": { "servings": 4, "plant": { "qualifying_g": 484, "dish_g": 687, "share": 0.704, "per_serving_g": 121, "plants": 2 } },
   "b55a3ea50b": {
     "servings": 6,
-    "plant": { "qualifying_g": 1380, "dish_g": 2295, "share": 0.601, "per_serving_g": 230, "plants": 4 },
+    "plant": { "qualifying_g": 1380, "dish_g": 2367, "share": 0.583, "per_serving_g": 230, "plants": 4 },
     "nutrition": {
       "per_serving": {
-        "calories": 537.3,
-        "protein_g": 16.5,
-        "carbs_g": 73.9,
-        "fat_g": 20.3,
-        "saturated_fat_g": 3.1,
-        "fiber_g": 8.8,
-        "sugar_g": 6.9,
-        "sodium_mg": 432.9
+        "calories": 556.5,
+        "protein_g": 17.2,
+        "carbs_g": 77.8,
+        "fat_g": 20.4,
+        "saturated_fat_g": 3.2,
+        "fiber_g": 9.0,
+        "sugar_g": 7.0,
+        "sodium_mg": 433.2
       },
       "at_least": [],
       "left_out": [],
@@ -5007,17 +5029,17 @@
   "b64926a10b": { "servings": 4, "plant": { "qualifying_g": 308, "dish_g": 1669, "share": 0.185, "per_serving_g": 77, "plants": 2 } },
   "b770d26013": {
     "servings": 4,
-    "plant": { "qualifying_g": 960, "dish_g": 2251, "share": 0.426, "per_serving_g": 240, "plants": 2 },
+    "plant": { "qualifying_g": 960, "dish_g": 2340, "share": 0.41, "per_serving_g": 240, "plants": 2 },
     "nutrition": {
       "per_serving": {
-        "calories": 557.9,
-        "protein_g": 51.4,
-        "carbs_g": 25.8,
-        "fat_g": 28.7,
-        "saturated_fat_g": 14.3,
+        "calories": 633.1,
+        "protein_g": 52.0,
+        "carbs_g": 26.4,
+        "fat_g": 36.6,
+        "saturated_fat_g": 19.4,
         "fiber_g": 5.2,
-        "sugar_g": 15.0,
-        "sodium_mg": 1559.3
+        "sugar_g": 15.6,
+        "sodium_mg": 1565.3
       },
       "at_least": [],
       "left_out": [
@@ -5156,17 +5178,17 @@
   "c17bb10a0a": { "servings": 4, "plant": { "qualifying_g": 680, "dish_g": 2055, "share": 0.331, "per_serving_g": 170, "plants": 3 } },
   "c2212b9b0b": {
     "servings": 6,
-    "plant": { "qualifying_g": 0, "dish_g": 884, "share": 0.0, "per_serving_g": 0, "plants": 0 },
+    "plant": { "qualifying_g": 0, "dish_g": 1032, "share": 0.0, "per_serving_g": 0, "plants": 0 },
     "nutrition": {
       "per_serving": {
-        "calories": 491.4,
-        "protein_g": 11.4,
-        "carbs_g": 22.3,
-        "fat_g": 39.7,
-        "saturated_fat_g": 20.6,
+        "calories": 575.0,
+        "protein_g": 12.1,
+        "carbs_g": 22.9,
+        "fat_g": 48.6,
+        "saturated_fat_g": 26.2,
         "fiber_g": 0.7,
-        "sugar_g": 2.2,
-        "sodium_mg": 552.7
+        "sugar_g": 3.0,
+        "sodium_mg": 559.4
       },
       "at_least": [],
       "left_out": [],
@@ -5304,17 +5326,17 @@
   },
   "c5f8a9600b": {
     "servings": 6,
-    "plant": { "qualifying_g": 950, "dish_g": 1082, "share": 0.878, "per_serving_g": 158, "plants": 4 },
+    "plant": { "qualifying_g": 950, "dish_g": 1141, "share": 0.833, "per_serving_g": 158, "plants": 4 },
     "nutrition": {
       "per_serving": {
-        "calories": 252.1,
-        "protein_g": 11.2,
-        "carbs_g": 31.8,
-        "fat_g": 10.0,
-        "saturated_fat_g": 6.1,
+        "calories": 285.5,
+        "protein_g": 11.5,
+        "carbs_g": 32.0,
+        "fat_g": 13.5,
+        "saturated_fat_g": 8.3,
         "fiber_g": 6.7,
-        "sugar_g": 4.0,
-        "sodium_mg": 65.4
+        "sugar_g": 4.3,
+        "sodium_mg": 68.0
       },
       "at_least": ["sodium_mg"],
       "left_out": ["garam masala (no USDA data)"],
@@ -5484,7 +5506,7 @@
       "notes": ["pecorino: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "cce3262209": { "servings": 4, "plant": { "qualifying_g": 145, "dish_g": 739, "share": 0.196, "per_serving_g": 36, "plants": 2 } },
+  "cce3262209": { "servings": 4, "plant": { "qualifying_g": 145, "dish_g": 828, "share": 0.175, "per_serving_g": 36, "plants": 2 } },
   "cd126a0d12": {
     "servings": 4,
     "plant": { "qualifying_g": 484, "dish_g": 1969, "share": 0.246, "per_serving_g": 121, "plants": 3 },
@@ -5520,17 +5542,17 @@
   "cee0107909": { "servings": 6, "plant": { "qualifying_g": 604, "dish_g": 1813, "share": 0.333, "per_serving_g": 101, "plants": 2 } },
   "cf15f0aa06": {
     "servings": 6,
-    "plant": { "qualifying_g": 0, "dish_g": 588, "share": 0.0, "per_serving_g": 0, "plants": 0 },
+    "plant": { "qualifying_g": 0, "dish_g": 942, "share": 0.0, "per_serving_g": 0, "plants": 0 },
     "nutrition": {
       "per_serving": {
-        "calories": 339.5,
-        "protein_g": 4.4,
-        "carbs_g": 23.1,
-        "fat_g": 26.2,
-        "saturated_fat_g": 15.4,
+        "calories": 540.1,
+        "protein_g": 6.1,
+        "carbs_g": 24.7,
+        "fat_g": 47.4,
+        "saturated_fat_g": 29.0,
         "fiber_g": 0.0,
-        "sugar_g": 22.7,
-        "sodium_mg": 48.8
+        "sugar_g": 24.4,
+        "sodium_mg": 64.7
       },
       "at_least": [],
       "left_out": ["vanilla bean, split and seeds scraped (or 2 tsp vanilla extract) (no USDA data)"],
@@ -5840,28 +5862,6 @@
     }
   },
   "dbbaad1b0c": { "servings": 4, "plant": { "qualifying_g": 463, "dish_g": 1595, "share": 0.29, "per_serving_g": 116, "plants": 3 } },
-  "dc5a30430a": {
-    "servings": 4,
-    "plant": { "qualifying_g": 1017, "dish_g": 1258, "share": 0.809, "per_serving_g": 254, "plants": 3 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 332.1,
-        "protein_g": 13.7,
-        "carbs_g": 55.0,
-        "fat_g": 7.4,
-        "saturated_fat_g": 0.9,
-        "fiber_g": 11.3,
-        "sugar_g": 10.7,
-        "sodium_mg": 1333.4
-      },
-      "at_least": [],
-      "left_out": [],
-      "notes": [
-        "sugar: USDA has no value for rosemary (a few grams), so it isn't counted",
-        "vegetable broth: sodium varies by brand; USDA's typical value is used"
-      ]
-    }
-  },
   "dcd8149709": { "servings": 6, "plant": { "qualifying_g": 730, "dish_g": 2351, "share": 0.311, "per_serving_g": 122, "plants": 2 } },
   "dd73050d08": {
     "servings": 4,
@@ -6700,7 +6700,7 @@
   },
   "f5ff45660f": {
     "servings": 6,
-    "plant": { "qualifying_g": 621, "dish_g": 2666, "share": 0.233, "per_serving_g": 104, "plants": 3 },
+    "plant": { "qualifying_g": 621, "dish_g": 2754, "share": 0.226, "per_serving_g": 104, "plants": 3 },
     "nutrition": {
       "per_serving": {
         "calories": 303.6,

@@ -23668,7 +23668,7 @@
       { "amount": "1", "unit": "can", "item": "diced tomatoes (14 oz)" },
       { "amount": "2", "unit": "cans", "item": "chickpeas (15 oz each), drained and rinsed" },
       { "amount": "4", "unit": "cups", "item": "vegetable broth" },
-      { "amount": "1", "unit": "cup", "item": "dry small wheat pasta" },
+      { "amount": "4", "unit": "oz", "item": "dry small wheat pasta, such as ditalini (about 1 cup)" },
       { "amount": "1/2", "unit": "tsp", "item": "salt, plus more to taste" },
       { "amount": "2", "unit": "tbsp", "item": "chopped fresh parsley" }
     ],

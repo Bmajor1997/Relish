@@ -647,10 +647,10 @@
      "heavy cream"
     ],
     "grams": [
-     90.0,
-     90.0
+     178.5,
+     178.5
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, whipped)",
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))",
     "nutrition": "left out (garnish, optional or for serving)"
    },
    {
@@ -724,8 +724,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 366,
-   "dish_g": 3127,
-   "share": 0.117,
+   "dish_g": 3216,
+   "share": 0.114,
    "per_serving_g": 61,
    "plants": 2
   },
@@ -927,10 +927,10 @@
      "heavy cream"
     ],
     "grams": [
-     90.0,
-     90.0
+     178.5,
+     178.5
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, whipped)",
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))",
     "nutrition": "left out (garnish, optional or for serving)"
    },
    {
@@ -1005,8 +1005,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 621,
-   "dish_g": 2666,
-   "share": 0.233,
+   "dish_g": 2754,
+   "share": 0.226,
    "per_serving_g": 104,
    "plants": 3
   },
@@ -10979,10 +10979,10 @@
      "description": "Cream, fluid, heavy whipping"
     },
     "grams": [
-     60.0,
-     60.0
+     119.0,
+     119.0
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, whipped)"
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    },
    {
     "line": "1 tsp dried fenugreek leaves (kasuri methi)",
@@ -11029,24 +11029,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1653.4,
-    "protein_g": 149.5,
-    "carbs_g": 64.5,
-    "fat_g": 89.8,
-    "saturated_fat_g": 46.0,
+    "calories": 1854.0,
+    "protein_g": 151.2,
+    "carbs_g": 66.1,
+    "fat_g": 111.1,
+    "saturated_fat_g": 59.6,
     "fiber_g": 11.1,
-    "sugar_g": 35.9,
-    "sodium_mg": 1113.7
+    "sugar_g": 37.6,
+    "sodium_mg": 1129.6
    },
    "per_serving": {
-    "calories": 413.3,
-    "protein_g": 37.4,
-    "carbs_g": 16.1,
-    "fat_g": 22.4,
-    "saturated_fat_g": 11.5,
+    "calories": 463.5,
+    "protein_g": 37.8,
+    "carbs_g": 16.5,
+    "fat_g": 27.8,
+    "saturated_fat_g": 14.9,
     "fiber_g": 2.8,
-    "sugar_g": 9.0,
-    "sodium_mg": 278.4
+    "sugar_g": 9.4,
+    "sodium_mg": 282.4
    },
    "servings": 4,
    "at_least": [
@@ -11062,8 +11062,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 507,
-   "dish_g": 1448,
-   "share": 0.35,
+   "dish_g": 1507,
+   "share": 0.336,
    "per_serving_g": 127,
    "plants": 2
   },
@@ -11887,10 +11887,10 @@
      "description": "Bread, white, commercially prepared (includes soft bread crumbs)"
     },
     "grams": [
-     90.0,
-     90.0
+     70.0,
+     70.0
     ],
-    "how": "1 cup = 45 g (USDA: 1 cup, crumbs)"
+    "how": "1 cup = 35 g (USDA: 1 cup, cubes)"
    },
    {
     "line": "2 tbsp olive oil, for the croutons",
@@ -12012,24 +12012,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1935.0,
-    "protein_g": 42.8,
-    "carbs_g": 95.3,
-    "fat_g": 161.0,
-    "saturated_fat_g": 29.3,
-    "fiber_g": 28.8,
-    "sugar_g": 20.5,
-    "sodium_mg": 1748.1
+    "calories": 1881.8,
+    "protein_g": 41.1,
+    "carbs_g": 85.4,
+    "fat_g": 160.3,
+    "saturated_fat_g": 29.1,
+    "fiber_g": 28.3,
+    "sugar_g": 19.4,
+    "sodium_mg": 1650.1
    },
    "per_serving": {
-    "calories": 483.8,
-    "protein_g": 10.7,
-    "carbs_g": 23.8,
-    "fat_g": 40.3,
+    "calories": 470.5,
+    "protein_g": 10.3,
+    "carbs_g": 21.3,
+    "fat_g": 40.1,
     "saturated_fat_g": 7.3,
-    "fiber_g": 7.2,
-    "sugar_g": 5.1,
-    "sodium_mg": 437.0
+    "fiber_g": 7.1,
+    "sugar_g": 4.9,
+    "sodium_mg": 412.5
    },
    "servings": 4,
    "at_least": [
@@ -12046,8 +12046,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 1252,
-   "dish_g": 1575,
-   "share": 0.795,
+   "dish_g": 1555,
+   "share": 0.805,
    "per_serving_g": 313,
    "plants": 1
   },
@@ -16789,10 +16789,10 @@
      "description": "Cream, fluid, heavy whipping"
     },
     "grams": [
-     180.0,
-     180.0
+     357.0,
+     357.0
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, whipped)"
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    },
    {
     "line": "1 1/4 cups grated Parmesan",
@@ -16824,24 +16824,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 3312.8,
-    "protein_g": 175.7,
-    "carbs_g": 278.4,
-    "fat_g": 163.4,
-    "saturated_fat_g": 87.6,
+    "calories": 3914.6,
+    "protein_g": 180.8,
+    "carbs_g": 283.2,
+    "fat_g": 227.3,
+    "saturated_fat_g": 128.4,
     "fiber_g": 11.0,
-    "sugar_g": 14.5,
-    "sodium_mg": 2779.2
+    "sugar_g": 19.7,
+    "sodium_mg": 2827.0
    },
    "per_serving": {
-    "calories": 828.2,
-    "protein_g": 43.9,
-    "carbs_g": 69.6,
-    "fat_g": 40.9,
-    "saturated_fat_g": 21.9,
+    "calories": 978.7,
+    "protein_g": 45.2,
+    "carbs_g": 70.8,
+    "fat_g": 56.8,
+    "saturated_fat_g": 32.1,
     "fiber_g": 2.8,
-    "sugar_g": 3.6,
-    "sodium_mg": 694.8
+    "sugar_g": 4.9,
+    "sodium_mg": 706.8
    },
    "servings": 4,
    "at_least": [
@@ -16857,7 +16857,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 1558,
+   "dish_g": 1735,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -21301,10 +21301,10 @@
      "description": "Cream, fluid, heavy whipping"
     },
     "grams": [
-     90.0,
-     90.0
+     178.5,
+     178.5
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, whipped)"
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    },
    {
     "line": "1 tsp dried fenugreek leaves (kasuri methi), crushed (optional)",
@@ -21337,24 +21337,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2231.7,
-    "protein_g": 205.6,
-    "carbs_g": 103.1,
-    "fat_g": 114.6,
-    "saturated_fat_g": 57.1,
+    "calories": 2532.6,
+    "protein_g": 208.1,
+    "carbs_g": 105.6,
+    "fat_g": 146.6,
+    "saturated_fat_g": 77.5,
     "fiber_g": 20.9,
-    "sugar_g": 59.8,
-    "sodium_mg": 6237.1
+    "sugar_g": 62.4,
+    "sodium_mg": 6261.0
    },
    "per_serving": {
-    "calories": 557.9,
-    "protein_g": 51.4,
-    "carbs_g": 25.8,
-    "fat_g": 28.7,
-    "saturated_fat_g": 14.3,
+    "calories": 633.1,
+    "protein_g": 52.0,
+    "carbs_g": 26.4,
+    "fat_g": 36.6,
+    "saturated_fat_g": 19.4,
     "fiber_g": 5.2,
-    "sugar_g": 15.0,
-    "sodium_mg": 1559.3
+    "sugar_g": 15.6,
+    "sodium_mg": 1565.3
    },
    "servings": 4,
    "at_least": [],
@@ -21372,8 +21372,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 960,
-   "dish_g": 2251,
-   "share": 0.426,
+   "dish_g": 2340,
+   "share": 0.41,
    "per_serving_g": 240,
    "plants": 2
   },
@@ -22327,10 +22327,10 @@
      "description": "Cream, fluid, heavy whipping"
     },
     "grams": [
-     40.0,
-     40.0
+     79.3,
+     79.3
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, whipped)"
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    },
    {
     "line": "1 tbsp Dijon mustard",
@@ -22392,24 +22392,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1150.3,
-    "protein_g": 131.8,
-    "carbs_g": 27.1,
-    "fat_g": 54.9,
-    "saturated_fat_g": 21.7,
+    "calories": 1284.0,
+    "protein_g": 132.9,
+    "carbs_g": 28.2,
+    "fat_g": 69.1,
+    "saturated_fat_g": 30.7,
     "fiber_g": 3.6,
-    "sugar_g": 8.2,
-    "sodium_mg": 2141.5
+    "sugar_g": 9.3,
+    "sodium_mg": 2152.2
    },
    "per_serving": {
-    "calories": 287.6,
-    "protein_g": 32.9,
-    "carbs_g": 6.8,
-    "fat_g": 13.7,
-    "saturated_fat_g": 5.4,
+    "calories": 321.0,
+    "protein_g": 33.2,
+    "carbs_g": 7.1,
+    "fat_g": 17.3,
+    "saturated_fat_g": 7.7,
     "fiber_g": 0.9,
-    "sugar_g": 2.0,
-    "sodium_mg": 535.4
+    "sugar_g": 2.3,
+    "sodium_mg": 538.0
    },
    "servings": 4,
    "at_least": [
@@ -22423,8 +22423,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 178,
-   "dish_g": 840,
-   "share": 0.212,
+   "dish_g": 880,
+   "share": 0.202,
    "per_serving_g": 44,
    "plants": 1
   },
@@ -25822,32 +25822,32 @@
      "description": "Cream, fluid, heavy whipping"
     },
     "grams": [
-     90.0,
-     90.0
+     178.5,
+     178.5
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, whipped)"
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    }
   ],
   "nutrition": {
    "batch": {
-    "calories": 2896.8,
-    "protein_g": 42.2,
-    "carbs_g": 325.6,
-    "fat_g": 160.6,
-    "saturated_fat_g": 93.6,
+    "calories": 3197.7,
+    "protein_g": 44.7,
+    "carbs_g": 328.0,
+    "fat_g": 192.5,
+    "saturated_fat_g": 114.0,
     "fiber_g": 15.2,
-    "sugar_g": 208.0,
-    "sodium_mg": 1425.8
+    "sugar_g": 210.6,
+    "sodium_mg": 1449.7
    },
    "per_serving": {
-    "calories": 482.8,
-    "protein_g": 7.0,
-    "carbs_g": 54.3,
-    "fat_g": 26.8,
-    "saturated_fat_g": 15.6,
+    "calories": 532.9,
+    "protein_g": 7.4,
+    "carbs_g": 54.7,
+    "fat_g": 32.1,
+    "saturated_fat_g": 19.0,
     "fiber_g": 2.5,
-    "sugar_g": 34.7,
-    "sodium_mg": 237.6
+    "sugar_g": 35.1,
+    "sodium_mg": 241.6
    },
    "servings": 6,
    "at_least": [
@@ -25864,7 +25864,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 2482,
+   "dish_g": 2571,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -26279,10 +26279,10 @@
      "description": "Cream, fluid, heavy whipping"
     },
     "grams": [
-     180.0,
-     180.0
+     357.0,
+     357.0
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, whipped)"
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    },
    {
     "line": "1  bay leaf",
@@ -26314,24 +26314,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2055.5,
-    "protein_g": 115.7,
-    "carbs_g": 136.6,
-    "fat_g": 115.7,
-    "saturated_fat_g": 57.6,
+    "calories": 2657.3,
+    "protein_g": 120.7,
+    "carbs_g": 141.4,
+    "fat_g": 179.6,
+    "saturated_fat_g": 98.4,
     "fiber_g": 13.4,
-    "sugar_g": 15.9,
-    "sodium_mg": 5183.8
+    "sugar_g": 21.1,
+    "sodium_mg": 5231.6
    },
    "per_serving": {
-    "calories": 342.6,
-    "protein_g": 19.3,
-    "carbs_g": 22.8,
-    "fat_g": 19.3,
-    "saturated_fat_g": 9.6,
+    "calories": 442.9,
+    "protein_g": 20.1,
+    "carbs_g": 23.6,
+    "fat_g": 29.9,
+    "saturated_fat_g": 16.4,
     "fiber_g": 2.2,
-    "sugar_g": 2.6,
-    "sodium_mg": 864.0
+    "sugar_g": 3.5,
+    "sodium_mg": 871.9
    },
    "servings": 6,
    "at_least": [
@@ -26347,8 +26347,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 190,
-   "dish_g": 1518,
-   "share": 0.125,
+   "dish_g": 1695,
+   "share": 0.112,
    "per_serving_g": 32,
    "plants": 2
   },
@@ -30169,10 +30169,10 @@
      "description": "Cream, fluid, heavy whipping"
     },
     "grams": [
-     60.0,
-     60.0
+     119.0,
+     119.0
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, whipped)"
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    },
    {
     "line": "1/2 tsp dried thyme",
@@ -30204,24 +30204,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1662.0,
-    "protein_g": 119.5,
-    "carbs_g": 151.6,
-    "fat_g": 64.6,
-    "saturated_fat_g": 23.9,
+    "calories": 1862.6,
+    "protein_g": 121.2,
+    "carbs_g": 153.2,
+    "fat_g": 85.9,
+    "saturated_fat_g": 37.5,
     "fiber_g": 8.6,
-    "sugar_g": 15.0,
-    "sodium_mg": 777.1
+    "sugar_g": 16.7,
+    "sodium_mg": 793.0
    },
    "per_serving": {
-    "calories": 415.5,
-    "protein_g": 29.9,
-    "carbs_g": 37.9,
-    "fat_g": 16.1,
-    "saturated_fat_g": 6.0,
+    "calories": 465.6,
+    "protein_g": 30.3,
+    "carbs_g": 38.3,
+    "fat_g": 21.5,
+    "saturated_fat_g": 9.4,
     "fiber_g": 2.1,
-    "sugar_g": 3.8,
-    "sodium_mg": 194.3
+    "sugar_g": 4.2,
+    "sodium_mg": 198.2
    },
    "servings": 4,
    "at_least": [
@@ -30235,8 +30235,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 312,
-   "dish_g": 1088,
-   "share": 0.287,
+   "dish_g": 1147,
+   "share": 0.272,
    "per_serving_g": 78,
    "plants": 3
   },
@@ -30515,10 +30515,10 @@
      "description": "Cream, fluid, heavy whipping"
     },
     "grams": [
-     90.0,
-     90.0
+     178.5,
+     178.5
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, whipped)"
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    },
    {
     "line": "1/2 cup vegetable broth",
@@ -30584,8 +30584,8 @@
   ],
   "plant": {
    "qualifying_g": 145,
-   "dish_g": 739,
-   "share": 0.196,
+   "dish_g": 828,
+   "share": 0.175,
    "per_serving_g": 36,
    "plants": 2
   },
@@ -30605,10 +30605,10 @@
      "description": "Cream, fluid, heavy whipping"
     },
     "grams": [
-     360.0,
-     360.0
+     714.0,
+     714.0
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, whipped)"
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    },
    {
     "line": "1  vanilla bean, split and seeds scraped (or 2 tsp vanilla extract)",
@@ -30685,24 +30685,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2037.0,
-    "protein_g": 26.4,
-    "carbs_g": 138.7,
-    "fat_g": 157.0,
-    "saturated_fat_g": 92.7,
+    "calories": 3240.6,
+    "protein_g": 36.5,
+    "carbs_g": 148.4,
+    "fat_g": 284.7,
+    "saturated_fat_g": 174.2,
     "fiber_g": 0.0,
-    "sugar_g": 136.0,
-    "sodium_mg": 292.8
+    "sugar_g": 146.4,
+    "sodium_mg": 388.3
    },
    "per_serving": {
-    "calories": 339.5,
-    "protein_g": 4.4,
-    "carbs_g": 23.1,
-    "fat_g": 26.2,
-    "saturated_fat_g": 15.4,
+    "calories": 540.1,
+    "protein_g": 6.1,
+    "carbs_g": 24.7,
+    "fat_g": 47.4,
+    "saturated_fat_g": 29.0,
     "fiber_g": 0.0,
-    "sugar_g": 22.7,
-    "sodium_mg": 48.8
+    "sugar_g": 24.4,
+    "sodium_mg": 64.7
    },
    "servings": 6,
    "at_least": [],
@@ -30714,7 +30714,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 588,
+   "dish_g": 942,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -32042,10 +32042,10 @@
      "description": "Cream, fluid, heavy whipping"
     },
     "grams": [
-     60.0,
-     60.0
+     119.0,
+     119.0
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, whipped)"
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    },
    {
     "line": "1 tsp dried fenugreek leaves",
@@ -32077,24 +32077,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1512.3,
-    "protein_g": 67.2,
-    "carbs_g": 190.6,
-    "fat_g": 59.9,
-    "saturated_fat_g": 36.3,
+    "calories": 1712.9,
+    "protein_g": 68.9,
+    "carbs_g": 192.2,
+    "fat_g": 81.2,
+    "saturated_fat_g": 49.9,
     "fiber_g": 40.3,
-    "sugar_g": 23.8,
-    "sodium_mg": 392.3
+    "sugar_g": 25.6,
+    "sodium_mg": 408.3
    },
    "per_serving": {
-    "calories": 252.1,
-    "protein_g": 11.2,
-    "carbs_g": 31.8,
-    "fat_g": 10.0,
-    "saturated_fat_g": 6.1,
+    "calories": 285.5,
+    "protein_g": 11.5,
+    "carbs_g": 32.0,
+    "fat_g": 13.5,
+    "saturated_fat_g": 8.3,
     "fiber_g": 6.7,
-    "sugar_g": 4.0,
-    "sodium_mg": 65.4
+    "sugar_g": 4.3,
+    "sodium_mg": 68.0
    },
    "servings": 6,
    "at_least": [
@@ -32110,8 +32110,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 950,
-   "dish_g": 1082,
-   "share": 0.878,
+   "dish_g": 1141,
+   "share": 0.833,
    "per_serving_g": 158,
    "plants": 4
   },
@@ -34655,10 +34655,10 @@
      "description": "Pasta, dry, enriched"
     },
     "grams": [
-     91.0,
-     91.0
+     122.0,
+     122.0
     ],
-    "how": "1 cup = 91 g (USDA: 1 cup spaghetti)"
+    "how": "1 cup = 122 g (USDA: 1 cup elbows)"
    },
    {
     "line": "2  onions, thinly sliced",
@@ -34783,24 +34783,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 3223.9,
-    "protein_g": 98.9,
-    "carbs_g": 443.4,
-    "fat_g": 122.1,
-    "saturated_fat_g": 18.8,
-    "fiber_g": 52.7,
-    "sugar_g": 41.5,
-    "sodium_mg": 2597.5
+    "calories": 3338.9,
+    "protein_g": 102.9,
+    "carbs_g": 466.5,
+    "fat_g": 122.6,
+    "saturated_fat_g": 18.9,
+    "fiber_g": 53.7,
+    "sugar_g": 42.3,
+    "sodium_mg": 2599.4
    },
    "per_serving": {
-    "calories": 537.3,
-    "protein_g": 16.5,
-    "carbs_g": 73.9,
-    "fat_g": 20.3,
-    "saturated_fat_g": 3.1,
-    "fiber_g": 8.8,
-    "sugar_g": 6.9,
-    "sodium_mg": 432.9
+    "calories": 556.5,
+    "protein_g": 17.2,
+    "carbs_g": 77.8,
+    "fat_g": 20.4,
+    "saturated_fat_g": 3.2,
+    "fiber_g": 9.0,
+    "sugar_g": 7.0,
+    "sodium_mg": 433.2
    },
    "servings": 6,
    "at_least": [],
@@ -34812,8 +34812,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 1380,
-   "dish_g": 2295,
-   "share": 0.601,
+   "dish_g": 2367,
+   "share": 0.583,
    "per_serving_g": 230,
    "plants": 4
   },
@@ -36759,10 +36759,10 @@
      "description": "Cream, fluid, heavy whipping"
     },
     "grams": [
-     120.0,
-     120.0
+     238.0,
+     238.0
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, whipped)"
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    },
    {
     "line": "1 1/2 cups finely grated Parmesan",
@@ -36827,24 +36827,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 3131.6,
-    "protein_g": 105.8,
-    "carbs_g": 363.6,
-    "fat_g": 138.1,
-    "saturated_fat_g": 81.2,
+    "calories": 3532.8,
+    "protein_g": 109.2,
+    "carbs_g": 366.8,
+    "fat_g": 180.6,
+    "saturated_fat_g": 108.4,
     "fiber_g": 14.8,
-    "sugar_g": 15.8,
-    "sodium_mg": 3133.1
+    "sugar_g": 19.2,
+    "sodium_mg": 3164.9
    },
    "per_serving": {
-    "calories": 782.9,
-    "protein_g": 26.5,
-    "carbs_g": 90.9,
-    "fat_g": 34.5,
-    "saturated_fat_g": 20.3,
+    "calories": 883.2,
+    "protein_g": 27.3,
+    "carbs_g": 91.7,
+    "fat_g": 45.2,
+    "saturated_fat_g": 27.1,
     "fiber_g": 3.7,
-    "sugar_g": 3.9,
-    "sodium_mg": 783.3
+    "sugar_g": 4.8,
+    "sodium_mg": 791.2
    },
    "servings": 4,
    "at_least": [],
@@ -36856,7 +36856,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 1375,
+   "dish_g": 1493,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -37588,10 +37588,10 @@
      "description": "Cream, fluid, heavy whipping"
     },
     "grams": [
-     120.0,
-     120.0
+     238.0,
+     238.0
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, whipped)"
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    },
    {
     "line": "1/2 cup chopped fresh dill, divided",
@@ -37638,24 +37638,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2231.6,
-    "protein_g": 115.0,
-    "carbs_g": 155.7,
-    "fat_g": 129.1,
-    "saturated_fat_g": 56.6,
+    "calories": 2632.8,
+    "protein_g": 118.4,
+    "carbs_g": 158.9,
+    "fat_g": 171.7,
+    "saturated_fat_g": 83.8,
     "fiber_g": 19.6,
-    "sugar_g": 23.2,
-    "sodium_mg": 5570.8
+    "sugar_g": 26.7,
+    "sodium_mg": 5602.6
    },
    "per_serving": {
-    "calories": 557.9,
-    "protein_g": 28.8,
-    "carbs_g": 38.9,
-    "fat_g": 32.3,
-    "saturated_fat_g": 14.1,
+    "calories": 658.2,
+    "protein_g": 29.6,
+    "carbs_g": 39.7,
+    "fat_g": 42.9,
+    "saturated_fat_g": 20.9,
     "fiber_g": 4.9,
-    "sugar_g": 5.8,
-    "sodium_mg": 1392.7
+    "sugar_g": 6.7,
+    "sodium_mg": 1400.7
    },
    "servings": 4,
    "at_least": [],
@@ -37671,8 +37671,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 211,
-   "dish_g": 1505,
-   "share": 0.14,
+   "dish_g": 1623,
+   "share": 0.13,
    "per_serving_g": 53,
    "plants": 2
   },
@@ -37809,10 +37809,10 @@
      "description": "Cream, fluid, heavy whipping"
     },
     "grams": [
-     120.0,
-     120.0
+     238.0,
+     238.0
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, whipped)"
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    },
    {
     "line": "1/2 cup chopped fresh dill, divided",
@@ -37863,8 +37863,8 @@
   ],
   "plant": {
    "qualifying_g": 665,
-   "dish_g": 1505,
-   "share": 0.442,
+   "dish_g": 1623,
+   "share": 0.41,
    "per_serving_g": 166,
    "plants": 3
   },
@@ -71026,10 +71026,10 @@
      "description": "Cream, fluid, heavy whipping"
     },
     "grams": [
-     22.5,
-     22.5
+     44.6,
+     44.6
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, whipped)"
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    },
    {
     "line": "salt",
@@ -71050,8 +71050,8 @@
   ],
   "plant": {
    "qualifying_g": 687,
-   "dish_g": 1032,
-   "share": 0.665,
+   "dish_g": 1054,
+   "share": 0.651,
    "per_serving_g": 172,
    "plants": 3
   },
@@ -71770,7 +71770,7 @@
  },
  "pasta-e-ceci-rosemary|regular": {
   "title": "Pasta e Ceci",
-  "fingerprint": "dc5a30430a",
+  "fingerprint": "87143c050a",
   "ingredients": [
    {
     "line": "1 tbsp olive oil",
@@ -71878,7 +71878,7 @@
     "how": "1 cup = 221 g (USDA: 1 cup)"
    },
    {
-    "line": "1 cup dry small wheat pasta",
+    "line": "4 oz dry small wheat pasta, such as ditalini (about 1 cup)",
     "food": "pasta",
     "group": "grain",
     "state": "dry",
@@ -71887,10 +71887,10 @@
      "description": "Pasta, dry, enriched"
     },
     "grams": [
-     91.0,
-     91.0
+     113.4,
+     113.4
     ],
-    "how": "1 cup = 91 g (USDA: 1 cup spaghetti)"
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "1/2 tsp salt, plus more to taste",
@@ -71925,24 +71925,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1328.5,
-    "protein_g": 54.9,
-    "carbs_g": 220.1,
-    "fat_g": 29.5,
-    "saturated_fat_g": 3.7,
-    "fiber_g": 45.4,
-    "sugar_g": 42.6,
-    "sodium_mg": 5333.6
+    "calories": 1411.6,
+    "protein_g": 57.8,
+    "carbs_g": 236.9,
+    "fat_g": 29.8,
+    "saturated_fat_g": 3.8,
+    "fiber_g": 46.1,
+    "sugar_g": 43.2,
+    "sodium_mg": 5334.9
    },
    "per_serving": {
-    "calories": 332.1,
-    "protein_g": 13.7,
-    "carbs_g": 55.0,
-    "fat_g": 7.4,
+    "calories": 352.9,
+    "protein_g": 14.5,
+    "carbs_g": 59.2,
+    "fat_g": 7.5,
     "saturated_fat_g": 0.9,
-    "fiber_g": 11.3,
-    "sugar_g": 10.7,
-    "sodium_mg": 1333.4
+    "fiber_g": 11.5,
+    "sugar_g": 10.8,
+    "sodium_mg": 1333.7
    },
    "servings": 4,
    "at_least": [],
@@ -71955,8 +71955,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 1017,
-   "dish_g": 1258,
-   "share": 0.809,
+   "dish_g": 1309,
+   "share": 0.777,
    "per_serving_g": 254,
    "plants": 3
   },
@@ -76531,10 +76531,10 @@
      "description": "Cream, fluid, heavy whipping"
     },
     "grams": [
-     150.0,
-     150.0
+     297.5,
+     297.5
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, whipped)"
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    },
    {
     "line": "1/2 cup whole milk",
@@ -76584,24 +76584,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2948.4,
-    "protein_g": 68.3,
-    "carbs_g": 133.6,
-    "fat_g": 238.1,
-    "saturated_fat_g": 123.4,
+    "calories": 3449.9,
+    "protein_g": 72.5,
+    "carbs_g": 137.7,
+    "fat_g": 291.3,
+    "saturated_fat_g": 157.4,
     "fiber_g": 4.4,
-    "sugar_g": 13.4,
-    "sodium_mg": 3316.3
+    "sugar_g": 17.7,
+    "sodium_mg": 3356.1
    },
    "per_serving": {
-    "calories": 491.4,
-    "protein_g": 11.4,
-    "carbs_g": 22.3,
-    "fat_g": 39.7,
-    "saturated_fat_g": 20.6,
+    "calories": 575.0,
+    "protein_g": 12.1,
+    "carbs_g": 22.9,
+    "fat_g": 48.6,
+    "saturated_fat_g": 26.2,
     "fiber_g": 0.7,
-    "sugar_g": 2.2,
-    "sodium_mg": 552.7
+    "sugar_g": 3.0,
+    "sodium_mg": 559.4
    },
    "servings": 6,
    "at_least": [],
@@ -76613,7 +76613,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 884,
+   "dish_g": 1032,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -93166,10 +93166,10 @@
      "description": "Cream, fluid, heavy whipping"
     },
     "grams": [
-     60.0,
-     60.0
+     119.0,
+     119.0
     ],
-    "how": "1 cup = 120 g (USDA: 1 cup, whipped)"
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    },
    {
     "line": "1/4 cup fresh basil",
@@ -93201,24 +93201,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 766.6,
-    "protein_g": 19.6,
-    "carbs_g": 76.5,
-    "fat_g": 49.9,
-    "saturated_fat_g": 29.1,
+    "calories": 967.2,
+    "protein_g": 21.3,
+    "carbs_g": 78.2,
+    "fat_g": 71.2,
+    "saturated_fat_g": 42.7,
     "fiber_g": 32.3,
-    "sugar_g": 53.4,
-    "sodium_mg": 3878.3
+    "sugar_g": 55.1,
+    "sodium_mg": 3894.2
    },
    "per_serving": {
-    "calories": 191.6,
-    "protein_g": 4.9,
-    "carbs_g": 19.1,
-    "fat_g": 12.5,
-    "saturated_fat_g": 7.3,
+    "calories": 241.8,
+    "protein_g": 5.3,
+    "carbs_g": 19.5,
+    "fat_g": 17.8,
+    "saturated_fat_g": 10.7,
     "fiber_g": 8.1,
-    "sugar_g": 13.3,
-    "sodium_mg": 969.6
+    "sugar_g": 13.8,
+    "sodium_mg": 973.6
    },
    "servings": 4,
    "at_least": [
@@ -93233,8 +93233,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 1698,
-   "dish_g": 1811,
-   "share": 0.937,
+   "dish_g": 1870,
+   "share": 0.908,
    "per_serving_g": 424,
    "plants": 2
   },
