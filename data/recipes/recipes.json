@@ -2196,9 +2196,9 @@
      "item": "shredded white cheese"
     },
     {
-     "amount": "",
-     "unit": "",
-     "item": "fillings: shredded beef, black beans or avocado"
+     "amount": "2",
+     "unit": "cups",
+     "item": "shredded cooked beef, black beans or diced avocado, for filling"
     }
    ],
    "steps": [
@@ -3184,9 +3184,19 @@
      "item": "mayonnaise"
     },
     {
-     "amount": "",
+     "amount": "1/2",
      "unit": "",
-     "item": "cucumber, cilantro and jalapeño slices"
+     "item": "cucumber, thinly sliced"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "cilantro sprigs"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "jalapeño, thinly sliced"
     }
    ],
    "steps": [
@@ -4269,9 +4279,14 @@
      "item": "shredded cheddar"
     },
     {
-     "amount": "",
-     "unit": "",
-     "item": "salsa and sour cream"
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "salsa"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "sour cream"
     }
    ],
    "steps": [
@@ -4691,9 +4706,19 @@
      "item": "vanilla extract"
     },
     {
-     "amount": "",
-     "unit": "",
-     "item": "berries, whipped cream and maple syrup"
+     "amount": "1",
+     "unit": "cup",
+     "item": "mixed berries"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "whipped cream"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "maple syrup"
     }
    ],
    "steps": [
@@ -7743,8 +7768,8 @@
      "item": "caraway seeds"
     },
     {
-     "amount": "",
-     "unit": "",
+     "amount": "1/4",
+     "unit": "cup",
      "item": "spicy brown mustard"
     }
    ],
@@ -7814,9 +7839,24 @@
      "item": "salt and pepper"
     },
     {
-     "amount": "",
+     "amount": "4",
+     "unit": "cups",
+     "item": "cooked white rice, to serve"
+    },
+    {
+     "amount": "1",
+     "unit": "bunch",
+     "item": "collard greens, sliced and sautéed, to serve"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "farofa (toasted manioc meal), to serve"
+    },
+    {
+     "amount": "2",
      "unit": "",
-     "item": "rice, sautéed collard greens, farofa and orange slices"
+     "item": "oranges, sliced, to serve"
     }
    ],
    "steps": [
@@ -8437,9 +8477,24 @@
      "item": "rice vermicelli, cooked"
     },
     {
-     "amount": "",
+     "amount": "1",
+     "unit": "head",
+     "item": "lettuce, leaves separated"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "mint, cilantro and Thai basil leaves"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "pickled carrot"
+    },
+    {
+     "amount": "2",
      "unit": "",
-     "item": "lettuce, mint, cilantro, Thai basil, pickled carrot and chiles"
+     "item": "red chiles, sliced"
     }
    ],
    "steps": [
@@ -11366,14 +11421,39 @@
      "item": "black pepper"
     },
     {
-     "amount": "",
-     "unit": "",
-     "item": "lettuce, tomato, onion and pickles"
+     "amount": "4",
+     "unit": "leaves",
+     "item": "lettuce"
     },
     {
-     "amount": "",
+     "amount": "1",
      "unit": "",
-     "item": "ketchup, mustard and mayonnaise"
+     "item": "tomato, sliced"
+    },
+    {
+     "amount": "1/2",
+     "unit": "",
+     "item": "onion, thinly sliced"
+    },
+    {
+     "amount": "8",
+     "unit": "slices",
+     "item": "dill pickle"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "ketchup"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "yellow mustard"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "mayonnaise"
     }
    ],
    "steps": [
@@ -13443,9 +13523,24 @@
      "item": "pitas"
     },
     {
-     "amount": "",
+     "amount": "2",
      "unit": "",
-     "item": "tomatoes, cucumber, onion and pickles"
+     "item": "tomatoes, sliced"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "cucumber, sliced"
+    },
+    {
+     "amount": "1/2",
+     "unit": "",
+     "item": "onion, thinly sliced"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "sliced pickles"
     }
    ],
    "steps": [
@@ -13528,8 +13623,8 @@
      "item": "chopped cilantro"
     },
     {
-     "amount": "",
-     "unit": "",
+     "amount": "1/2",
+     "unit": "cup",
      "item": "salsa verde"
     }
    ],
@@ -14055,9 +14150,24 @@
      "item": "lime, juiced"
     },
     {
-     "amount": "",
+     "amount": "1",
+     "unit": "cup",
+     "item": "tortilla strips"
+    },
+    {
+     "amount": "1",
      "unit": "",
-     "item": "tortilla strips, avocado, cheese and cilantro"
+     "item": "avocado, diced"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "shredded Monterey Jack"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "chopped cilantro"
     }
    ],
    "steps": [
@@ -16163,12 +16273,28 @@
      "item": "crumbled blue cheese"
     },
     {
-     "amount": "1/2",
-     "unit": "cup",
-     "item": "red wine vinaigrette"
+     "amount": "6",
+     "unit": "tbsp",
+     "item": "olive oil"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "red wine vinegar"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "Dijon mustard"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "salt"
     }
    ],
    "steps": [
+    "Whisk the olive oil, vinegar, mustard and salt into a vinaigrette.",
     "Spread the romaine on a platter.",
     "Arrange the chicken, bacon, eggs, avocado, tomatoes and blue cheese in rows on top.",
     "Drizzle with vinaigrette at the table and toss."
@@ -16244,9 +16370,14 @@
      "item": "red onion, thinly sliced and soaked in lime juice with salt"
     },
     {
-     "amount": "",
+     "amount": "16",
      "unit": "",
-     "item": "corn tortillas and habanero salsa"
+     "item": "corn tortillas, warmed"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "habanero salsa"
     }
    ],
    "steps": [
@@ -17446,7 +17577,7 @@
     {
      "amount": "8",
      "unit": "",
-     "item": "flying fish fillets, or 1 1/2 lb thin white fish fillets"
+     "item": "flying fish fillets, or 1 1/2 lb thin white fish fillets, such as tilapia"
     },
     {
      "amount": "2",
@@ -18812,7 +18943,7 @@
     {
      "amount": "4",
      "unit": "",
-     "item": "firm white-fish fillets (about 5 oz each)"
+     "item": "firm white-fish fillets, such as cod (about 5 oz each)"
     },
     {
      "amount": "1/4",
@@ -21672,7 +21803,7 @@
     {
      "amount": "1/2",
      "unit": "cup",
-     "item": "vegetable oil"
+     "item": "vegetable oil, for frying the onions (some is kept for cooking)"
     },
     {
      "amount": "1",
@@ -22638,9 +22769,24 @@
      "item": "lemon, juiced"
     },
     {
-     "amount": "",
+     "amount": "4",
      "unit": "",
-     "item": "pita, tomatoes, cucumber and pickles"
+     "item": "pitas, warmed"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "tomatoes, diced"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "cucumber, diced"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "sliced pickles"
     }
    ],
    "steps": [
@@ -24585,9 +24731,14 @@
      "item": "butter"
     },
     {
-     "amount": "",
-     "unit": "",
-     "item": "maple syrup and powdered sugar"
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "maple syrup"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "powdered sugar"
     }
    ],
    "steps": [
@@ -28143,8 +28294,8 @@
      "item": "salt"
     },
     {
-     "amount": "",
-     "unit": "",
+     "amount": "1",
+     "unit": "bag (8 oz)",
      "item": "tortilla chips"
     }
    ],
@@ -28355,9 +28506,14 @@
      "item": "green onions, sliced"
     },
     {
-     "amount": "",
-     "unit": "",
-     "item": "cooked white rice and filé powder"
+     "amount": "4",
+     "unit": "cups",
+     "item": "cooked white rice"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "filé powder (optional)"
     }
    ],
    "steps": [
@@ -30613,9 +30769,19 @@
      "item": "toor dal"
     },
     {
-     "amount": "1",
+     "amount": "1/3",
      "unit": "cup",
-     "item": "mixed vegetables (drumstick, carrot, pumpkin)"
+     "item": "drumstick (moringa pod) pieces"
+    },
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "diced carrot"
+    },
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "diced pumpkin"
     },
     {
      "amount": "1",
@@ -31169,9 +31335,14 @@
      "item": "paprika"
     },
     {
-     "amount": "",
+     "amount": "2",
      "unit": "",
-     "item": "grilled tomatoes and peppers"
+     "item": "tomatoes, halved and grilled"
+    },
+    {
+     "amount": "4",
+     "unit": "",
+     "item": "long green peppers, grilled"
     }
    ],
    "steps": [
@@ -32647,8 +32818,8 @@
     },
     {
      "amount": "2",
-     "unit": "servings",
-     "item": "steamed Japanese short-grain rice"
+     "unit": "cups",
+     "item": "cooked Japanese short-grain rice"
     }
    ],
    "steps": [
@@ -32752,8 +32923,8 @@
      },
      {
       "amount": "2",
-      "unit": "servings",
-      "item": "steamed Japanese short-grain rice"
+      "unit": "cups",
+      "item": "cooked Japanese short-grain rice"
      }
     ],
     "steps": [
@@ -32853,8 +33024,8 @@
      },
      {
       "amount": "2",
-      "unit": "servings",
-      "item": "steamed Japanese short-grain rice"
+      "unit": "cups",
+      "item": "cooked Japanese short-grain rice"
      }
     ],
     "steps": [
@@ -35754,9 +35925,14 @@
      "item": "chopped cilantro"
     },
     {
-     "amount": "",
-     "unit": "",
-     "item": "French fries and white rice"
+     "amount": "1",
+     "unit": "lb",
+     "item": "frozen French fries, baked"
+    },
+    {
+     "amount": "3",
+     "unit": "cups",
+     "item": "cooked white rice"
     }
    ],
    "steps": [
@@ -38363,9 +38539,19 @@
      "item": "shredded Oaxaca cheese"
     },
     {
-     "amount": "",
+     "amount": "1",
      "unit": "",
-     "item": "chopped onion, cilantro and lime"
+     "item": "white onion, finely chopped"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "chopped cilantro"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "limes, cut into wedges"
     }
    ],
    "steps": [
@@ -38455,14 +38641,24 @@
      "item": "milk"
     },
     {
-     "amount": "",
-     "unit": "",
-     "item": "pomegranate seeds and parsley"
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "pomegranate seeds"
     },
     {
-     "amount": "",
-     "unit": "",
-     "item": "a pinch each of sugar and salt, for the sauce"
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "parsley leaves"
+    },
+    {
+     "amount": "1",
+     "unit": "pinch",
+     "item": "sugar, for the sauce"
+    },
+    {
+     "amount": "1",
+     "unit": "pinch",
+     "item": "salt, for the sauce"
     }
    ],
    "steps": [
@@ -42304,9 +42500,19 @@
      "item": "large eggs, fried"
     },
     {
-     "amount": "",
+     "amount": "1/2",
      "unit": "",
-     "item": "cucumber, tomato and fried shallots"
+     "item": "cucumber, sliced"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "tomato, sliced"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "fried shallots"
     }
    ],
    "steps": [
@@ -43169,9 +43375,19 @@
      "item": "oil"
     },
     {
-     "amount": "",
+     "amount": "1",
      "unit": "",
-     "item": "sliced red onion, tomatoes and cabbage"
+     "item": "red onion, thinly sliced"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "tomatoes, sliced"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "shredded cabbage"
     }
    ],
    "steps": [
@@ -43345,9 +43561,24 @@
      "item": "oil"
     },
     {
-     "amount": "",
-     "unit": "",
-     "item": "okonomiyaki sauce, Japanese mayo, bonito flakes and aonori"
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "okonomiyaki sauce"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "Japanese mayonnaise"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "bonito flakes"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "aonori"
     }
    ],
    "steps": [
@@ -45073,9 +45304,9 @@
      "item": "vegetable broth"
     },
     {
-     "amount": "1",
-     "unit": "cup",
-     "item": "dry small wheat pasta"
+     "amount": "4",
+     "unit": "oz",
+     "item": "dry small wheat pasta, such as ditalini (about 1 cup)"
     },
     {
      "amount": "1/2",
@@ -45969,9 +46200,9 @@
      "item": "cup-and-char style pepperoni (small, thick slices)"
     },
     {
-     "amount": "",
-     "unit": "",
-     "item": "semolina or flour, for the peel"
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "semolina or flour, for dusting the peel (not eaten)"
     },
     {
      "amount": "",
@@ -46104,9 +46335,14 @@
      "item": "cinnamon"
     },
     {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "pomegranate seeds"
+    },
+    {
      "amount": "",
      "unit": "",
-     "item": "pomegranate seeds and salt"
+     "item": "salt, to taste"
     }
    ],
    "steps": [
@@ -46197,7 +46433,7 @@
     {
      "amount": "1 1/2",
      "unit": "lb",
-     "item": "very fresh firm white fish, cubed"
+     "item": "very fresh firm white fish (such as sea bass or halibut), cubed"
     },
     {
      "amount": "1",
@@ -46476,9 +46712,34 @@
      "item": "small onion, sliced paper-thin and soaked in cold water"
     },
     {
-     "amount": "",
+     "amount": "2",
+     "unit": "cups",
+     "item": "bean sprouts"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "Thai basil leaves"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "cilantro leaves"
+    },
+    {
+     "amount": "4",
      "unit": "",
-     "item": "bean sprouts, Thai basil, cilantro, sliced green onion, lime wedges and sliced chilies"
+     "item": "green onions, sliced"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "limes, cut into wedges"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "red chilies, sliced"
     },
     {
      "amount": "",
@@ -48324,9 +48585,14 @@
      "item": "tonkatsu sauce"
     },
     {
-     "amount": "",
+     "amount": "4",
+     "unit": "cups",
+     "item": "cooked Japanese short-grain rice"
+    },
+    {
+     "amount": "1",
      "unit": "",
-     "item": "steamed rice and lemon wedges"
+     "item": "lemon, cut into wedges"
     }
    ],
    "steps": [
@@ -49113,9 +49379,29 @@
      "item": "salt"
     },
     {
-     "amount": "",
+     "amount": "3",
+     "unit": "cups",
+     "item": "shredded cabbage"
+    },
+    {
+     "amount": "6",
      "unit": "",
-     "item": "shredded cabbage, radishes, onion, lime and tostadas"
+     "item": "radishes, thinly sliced"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "white onion, finely chopped"
+    },
+    {
+     "amount": "3",
+     "unit": "",
+     "item": "limes, cut into wedges"
+    },
+    {
+     "amount": "8",
+     "unit": "",
+     "item": "tostadas"
     }
    ],
    "steps": [
@@ -58459,9 +58745,24 @@
      "item": "oil for the pan"
     },
     {
-     "amount": "",
-     "unit": "",
-     "item": "takoyaki sauce, Japanese mayo, bonito flakes and aonori"
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "takoyaki sauce"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "Japanese mayonnaise"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "bonito flakes"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "aonori"
     }
    ],
    "steps": [
@@ -59559,9 +59860,24 @@
      "item": "fresh egg noodles"
     },
     {
-     "amount": "",
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "pickled mustard greens"
+    },
+    {
+     "amount": "2",
      "unit": "",
-     "item": "pickled mustard greens, shallots, lime and chili oil"
+     "item": "shallots, thinly sliced"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "lime, cut into wedges"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "chili oil"
     }
    ],
    "steps": [
@@ -60807,7 +61123,7 @@
     {
      "amount": "1 1/2",
      "unit": "cups",
-     "item": "extra-virgin olive oil"
+     "item": "extra-virgin olive oil, for pan-frying (most is drained off and kept)"
     },
     {
      "amount": "1 1/2",
@@ -60866,7 +61182,7 @@
      {
       "amount": "1 1/2",
       "unit": "cups",
-      "item": "extra-virgin olive oil"
+      "item": "extra-virgin olive oil, for pan-frying (most is drained off and kept)"
      },
      {
       "amount": "1 1/2",
@@ -61070,9 +61386,19 @@
      "item": "curry powder"
     },
     {
-     "amount": "",
-     "unit": "",
-     "item": "tamarind sauce, mango chutney and pepper sauce"
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "tamarind sauce"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "mango chutney"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "pepper sauce"
     }
    ],
    "steps": [
@@ -62741,9 +63067,14 @@
      "item": "ripe plantains, sliced"
     },
     {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "long-grain white rice"
+    },
+    {
      "amount": "",
      "unit": "",
-     "item": "white rice and salt"
+     "item": "salt, to taste"
     }
    ],
    "steps": [
@@ -62928,9 +63259,24 @@
      "item": "bean sprouts"
     },
     {
-     "amount": "",
-     "unit": "",
-     "item": "oil, lettuce, mint, perilla and nuoc cham dipping sauce"
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "neutral oil, for the skillet"
+    },
+    {
+     "amount": "1",
+     "unit": "head",
+     "item": "lettuce, leaves separated"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "mint and perilla leaves"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "nuoc cham dipping sauce"
     }
    ],
    "steps": [

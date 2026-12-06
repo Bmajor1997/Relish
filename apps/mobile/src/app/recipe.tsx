@@ -37,12 +37,15 @@ import { bundled_diet_profile } from "../recipes/dietProfile";
 import { diet_profile } from "../recipes/diets";
 import { format_ingredient, format_minutes, recipe_as_text, total_time_line } from "../recipes/format";
 import { scale_amount } from "../recipes/scale";
+import { ingredients_heading, METHOD_HAS_AMOUNTS } from "../recipes/servingInfo";
 import { ReportRecipe } from "../recipes/ReportRecipe";
 import { curated_version } from "../recipes/curatedVersions";
 import { record_viewed } from "../recipes/recentItems";
 import { ADDITION_HINTS, type Addition, additions_for, is_premium_diet } from "../recipes/premiumVersions";
 import { useRecipePlanActions } from "../planner/RecipePlanActions";
 import { NutritionPanel } from "../recipes/NutritionPanel";
+import { AddToLog } from "../log/AddToLog";
+import { logged_diet } from "../log/portionLog";
 import { VegetableForwardLabel } from "../recipes/VegetableForwardLabel";
 import { RateRecipe } from "../recipes/RateRecipe";
 import { DIETS, type Diet, type Guess, type Kind, NO_IMAGE, type Recipe } from "../recipes/types";
@@ -1012,11 +1015,21 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               onPress={() => router.push({ pathname: "/cook", params: { servings: String(servings) } })}
             />
           </View>
+          <AddToLog
+            kind={kind}
+            recipe={recipe}
+            diet={diet ?? logged_diet({ version: current.loggedVersion, recipe: current.loggedRecipe }, recipe)}
+            bundled_id={bundled_cover_id}
+            saved_id={current.savedId}
+          />
           <Text style={type.heading} accessibilityRole="header">
             Ingredients
           </Text>
+          <Text style={type.muted} testID="ingredients-for" accessibilityLiveRegion="polite">
+            {ingredients_heading(kind, recipe, servings)}
+          </Text>
           {plan_actions.shopping_action}
-          {recipe.ingredients.length === 0 && <Text style={type.body}>Everything you need is in the method below.</Text>}
+          {recipe.ingredients.length === 0 && <Text style={type.body}>{METHOD_HAS_AMOUNTS}</Text>}
           {recipe.ingredients.map((ingredient, i) => {
             const scaled = scale_amount(ingredient.amount, factor);
             const amount = [scaled, ingredient.unit].filter((p) => p.trim()).join(" ");
@@ -1109,6 +1122,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           <NutritionPanel
             key={`${recipe.title}|${recipe.servings}|${recipe.ingredients.map((i) => `${i.amount} ${i.unit} ${i.item}`).join(";")}`}
             recipe={recipe}
+            kind={kind}
           />
 
           <RateRecipe key={`${kind}|${dishName}`} kind={kind} dish={dishName} />

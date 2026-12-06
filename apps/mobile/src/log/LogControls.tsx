@@ -1,0 +1,128 @@
+// The amount and the "when" controls shared by "Add to log" and the entry screen. Amounts move in quarters (¼, ½, ¾,
+// 1, 1¼…); the time moves in 15-minute steps and the day one day at a time, with "Now" to reset. No date picker
+// package is needed, and every control is a plain labelled button for screen readers.
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { day_label } from "../planner/mealPlan";
+import type { Kind } from "../recipes/types";
+import { useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { amount_label, at_date, clean_amount, local_at, MAX_AMOUNT, MIN_AMOUNT } from "./portionLog";
+
+const QUICK = [0.5, 1, 1.5, 2];
+
+/** "Today, 7:30 PM", "Yesterday, 12:15 PM", "Mon, Dec 1, 8:00 AM". */
+export function when_label(at: string, now: Date): string {
+  const date = at_date(at);
+  const time = date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  return `${day_label(at.slice(0, 10), now)}, ${time}`;
+}
+
+/** Moves a stored time by minutes (a day is 1440), never past now. */
+export function shift_at(at: string, minutes: number, now: Date): string {
+  const next = new Date(at_date(at).getTime() + minutes * 60000);
+  return local_at(next.getTime() > now.getTime() ? now : next);
+}
+
+function Step({ icon, label, onPress, disabled }: { icon: "remove" | "add"; label: string; onPress: () => void; disabled?: boolean }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      hitSlop={6}
+      style={({ pressed }) => [styles.step, (pressed || disabled) && { opacity: 0.5 }]}
+    >
+      <Ionicons name={icon} size={22} color={colors.text} />
+    </Pressable>
+  );
+}
+
+export function AmountControl({ kind, amount, on_change }: { kind: Kind; amount: number; on_change: (n: number) => void }) {
+  const { colors, type } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  const word = kind === "cocktail" ? "drinks" : "servings";
+  return (
+    <View>
+      <Text style={type.label}>{kind === "cocktail" ? "How many drinks" : "How much"}</Text>
+      <View style={styles.row}>
+        <Step
+          icon="remove"
+          label={`Fewer ${word}`}
+          disabled={amount <= MIN_AMOUNT}
+          onPress={() => on_change(clean_amount(amount - 0.25))}
+        />
+        <Text style={styles.value} accessibilityLiveRegion="polite" testID="log-amount">
+          {amount_label(kind, amount)}
+        </Text>
+        <Step icon="add" label={`More ${word}`} disabled={amount >= MAX_AMOUNT} onPress={() => on_change(clean_amount(amount + 0.25))} />
+      </View>
+      <View style={styles.chips}>
+        {QUICK.map((n) => (
+          <Pressable
+            key={n}
+            accessibilityRole="button"
+            accessibilityState={{ selected: amount === n }}
+            accessibilityLabel={amount_label(kind, n)}
+            onPress={() => on_change(n)}
+            style={[styles.chip, amount === n && { backgroundColor: colors.accent }]}
+          >
+            <Text style={[styles.chipText, amount === n && { color: colors.accentText }]}>{amount_label(kind, n)}</Text>
+          </Pressable>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+export function WhenControl({ at, now, on_change }: { at: string; now: Date; on_change: (at: string) => void }) {
+  const { type } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  const latest = at >= local_at(now);
+  return (
+    <View>
+      <Text style={type.label}>When</Text>
+      <Text style={[styles.value, { textAlign: "left", marginTop: 4 }]} accessibilityLiveRegion="polite" testID="log-when">
+        {when_label(at, now)}
+      </Text>
+      <View style={styles.row}>
+        <Step icon="remove" label="A day earlier" onPress={() => on_change(shift_at(at, -1440, now))} />
+        <Text style={type.muted}>Day</Text>
+        <Step icon="add" label="A day later" disabled={latest} onPress={() => on_change(shift_at(at, 1440, now))} />
+        <View style={{ width: 12 }} />
+        <Step icon="remove" label="15 minutes earlier" onPress={() => on_change(shift_at(at, -15, now))} />
+        <Text style={type.muted}>Time</Text>
+        <Step icon="add" label="15 minutes later" disabled={latest} onPress={() => on_change(shift_at(at, 15, now))} />
+      </View>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Set to now"
+        onPress={() => on_change(local_at(now))}
+        style={{ paddingVertical: 6 }}
+      >
+        <Text style={styles.link}>Now</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+const create_styles = (colors: Palette) =>
+  StyleSheet.create({
+    row: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 8, flexWrap: "wrap" },
+    step: {
+      width: 44,
+      height: 44,
+      borderRadius: 22,
+      backgroundColor: colors.surface,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    value: { color: colors.text, fontSize: 18, fontWeight: "700", minWidth: 120, textAlign: "center" },
+    chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 },
+    chip: { minHeight: 40, paddingHorizontal: 14, borderRadius: 20, backgroundColor: colors.surface, justifyContent: "center" },
+    chipText: { color: colors.text, fontWeight: "600" },
+    link: { color: colors.accentInk, fontWeight: "600", fontSize: 16 },
+  });

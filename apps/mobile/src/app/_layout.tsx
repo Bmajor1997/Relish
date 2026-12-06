@@ -73,6 +73,7 @@ function Screens() {
           <Stack.Screen name="plan" options={{ title: "Meal plan" }} />
           <Stack.Screen name="shopping" options={{ title: "Shopping list" }} />
           <Stack.Screen name="pantry" options={{ title: "Pantry" }} />
+          <Stack.Screen name="log-entry" options={{ title: "Log entry" }} />
           <Stack.Screen name="settings/[category]" options={{ headerShown: false }} />
           <Stack.Screen name="feedback/[kind]" options={{ headerShown: false }} />
           {/* The paywall draws its own close button. */}

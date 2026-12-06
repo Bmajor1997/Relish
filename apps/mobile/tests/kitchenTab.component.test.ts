@@ -33,6 +33,7 @@ vi.mock("../src/saved/SavedView", () => ({ SavedView: () => createElement("Text"
 vi.mock("../src/planner/PlanView", () => ({ PlanView: () => createElement("Text", null, "PLAN VIEW") }));
 vi.mock("../src/planner/ShoppingView", () => ({ ShoppingView: () => createElement("Text", null, "LIST VIEW") }));
 vi.mock("../src/planner/PantryView", () => ({ PantryView: () => createElement("Text", null, "PANTRY VIEW") }));
+vi.mock("../src/log/LogView", () => ({ LogView: () => createElement("Text", null, "LOG VIEW") }));
 const { default: KitchenScreen } = await import("../src/app/(tabs)/saved");
 const { open_kitchen } = await import("../src/planner/kitchen");
 

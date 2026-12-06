@@ -23,7 +23,7 @@ export function VegetableForwardLabel({ recipe, kind }: { recipe: RuleRecipe; ki
       <View accessible accessibilityLabel={`${VEGETABLE_FORWARD}. ${VEGETABLE_FORWARD_NOTE}`}>
         <CardLabel label={VEGETABLE_FORWARD} />
         <Text style={[type.muted, { marginTop: 6 }]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-          {`Ingredient-based selection. ${VEGETABLE_FORWARD_NOTE}`}
+          {`Measured by weight. ${VEGETABLE_FORWARD_NOTE}`}
         </Text>
       </View>
       <Pressable

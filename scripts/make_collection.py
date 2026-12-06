@@ -108,3 +108,9 @@ size = sum(f.stat().st_size for f in OUT.glob("*.jpg"))
 print(f"{len(stems)} dishes bundled; photos {size / 1e6:.1f} MB")
 
 write_fingerprints()
+
+# Nutrition and Plant-packed quantities for every bundled meal and version (scripts/build_nutrition.py), from the
+# checked-in USDA subset: no download, no AI.
+import build_nutrition  # noqa: E402
+
+build_nutrition.main()

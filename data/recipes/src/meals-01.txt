@@ -455,7 +455,10 @@ T Check the enchilada sauce label if you avoid wheat: some brands thicken it wit
 - 1 | can (15 oz) | black beans, drained
 - 1 | cup | corn
 - 1 | | lime, juiced
-- | | tortilla strips, avocado, cheese and cilantro
+- 1 | cup | tortilla strips
+- 1 | | avocado, diced
+- 1/2 | cup | shredded Monterey Jack
+- 1/4 | cup | chopped cilantro
 # Cook the onion, garlic and jalapeño in oil until soft. Add the spices for 1 minute.
 # Add the tomatoes, broth and chicken and simmer 20 minutes, until the chicken reaches 165°F.
 # Shred the chicken and return it with the beans and corn. Simmer 5 minutes and add the lime juice.
@@ -489,7 +492,7 @@ T Check the enchilada sauce label if you avoid wheat: some brands thicken it wit
 - 1 | | Roma tomato, diced
 - 2 | tbsp | chopped cilantro
 - 1/2 | tsp | salt
-- | | tortilla chips
+- 1 | bag (8 oz) | tortilla chips
 # Halve the avocados, remove the pits and scoop into a bowl.
 # Mash with a fork, leaving some chunks, and stir in the lime juice and salt.
 # Fold in the onion, jalapeño, tomato and cilantro. Taste and adjust.
@@ -523,7 +526,8 @@ T Check the enchilada sauce label if you avoid wheat: some brands thicken it wit
 - 2 | tsp | Cajun seasoning
 - 2 | | bay leaves
 - 4 | | green onions, sliced
-- | | cooked white rice and filé powder
+- 4 | cups | cooked white rice
+- 1 | tsp | filé powder (optional)
 # Whisk the oil and flour in a heavy pot over medium heat, stirring constantly for 30 to 40 minutes until the roux is the color of dark chocolate.
 # Add the onion, pepper and celery and cook 5 minutes, then the garlic.
 # Slowly whisk in the stock, then add the chicken, sausage, seasoning and bay leaves.
