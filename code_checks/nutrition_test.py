@@ -76,6 +76,9 @@ class Grams(unittest.TestCase):
         self.assertEqual(grams("1|can (15 oz)|pinto beans, drained")[0], "pinto beans")
         leaves = grams("1|jar (16 oz)|grape leaves, rinsed")[1][0]
         self.assertLess(leaves, 16 * 28.3495 * 0.9)
+        self.assertAlmostEqual(grams("1|tbsp|kosher salt")[1][0], grams("3|tsp|kosher salt")[1][0])
+        salted = measure_recipe(recipe(["1|lb|potatoes", "2|tsp|salt, plus more to taste"], 4), RESOLVED, SUBSET)
+        self.assertIn("sodium_mg", salted["nutrition"]["at_least"])
         clams = measure_recipe(recipe(["3|cans (6.5 oz)|chopped clams, with juice"], 6), RESOLVED, SUBSET)
         self.assertEqual(clams["ingredients"][0]["food"], "canned clams")
         self.assertIsNone(clams["nutrition"])

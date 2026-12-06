@@ -119,7 +119,7 @@ FOODS = [
     F("red wine", r"\bred wine\b(?! vinegar)|\bwine\b(?! vinegar)", "Alcoholic beverage, wine, table, red", "liquid", state="as sold",
       cup="fl oz"),
     # --- seasonings --------------------------------------------------------------------------------------------------
-    F("kosher salt", r"\b(?:kosher|coarse|flaky|sea) salt\b", "Salt, table", "seasoning", tsp=4.8, unmeasured=6),
+    F("kosher salt", r"\b(?:kosher|coarse|flaky|sea) salt\b", "Salt, table", "seasoning", cup=230.4, tbsp=14.4, tsp=4.8, unmeasured=6),
     F("salt", r"\bsalt\b(?! pork| cod|-free)", "Salt, table", "seasoning", tsp="tsp", unmeasured=6),
     F("white pepper", r"\bwhite pepper\b", "Spices, pepper, white", "seasoning", tsp="tsp", **SPICE),
     F("black pepper", r"\b(?:black|white|ground) pepper\b|\bpeppercorns?\b|^pepper\b|\band pepper\b",

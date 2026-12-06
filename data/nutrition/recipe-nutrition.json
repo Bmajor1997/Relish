@@ -210,7 +210,9 @@
     "sodium_mg": 2457.6
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [
     "plain yogurt or Shirazi salad, to serve"
    ],
@@ -439,7 +441,9 @@
     "sodium_mg": 2366.6
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [
     "dairy-free yogurt or Shirazi salad, to serve"
    ],
@@ -708,7 +712,9 @@
     "sodium_mg": 904.2
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [
     "dried guascas (no USDA data)",
     "Mexican crema or heavy cream, to serve",
@@ -988,7 +994,9 @@
     "sodium_mg": 2042.3
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [
     "dried guascas (no USDA data)",
     "Mexican crema or heavy cream, to serve",
@@ -1000,7 +1008,7 @@
     "'Mexican crema or heavy cream, to serve': worked out with the first option, heavy cream",
     "'white beans or hearts of palm, drained': worked out with the first option, white beans",
     "vegetable broth: sodium varies by brand; USDA's typical value is used",
-    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -1262,7 +1270,9 @@
     "sodium_mg": 2042.3
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [
     "dried guascas (no USDA data)",
     "cashew cream (soaked cashews blended with water and lemon), to serve",
@@ -1272,7 +1282,7 @@
    "notes": [
     "'white beans or hearts of palm, drained': worked out with the first option, white beans",
     "vegetable broth: sodium varies by brand; USDA's typical value is used",
-    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -2982,7 +2992,7 @@
    ],
    "notes": [
     "beef broth: sodium varies by brand; USDA's typical value is used",
-    "grape leaves: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "grape leaves: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -4480,10 +4490,10 @@
      "description": "Salt, table"
     },
     "grams": [
-     18.2,
-     18.2
+     14.4,
+     14.4
     ],
-    "how": "1 cup = 292 g (USDA: 1 cup)"
+    "how": "1 tbsp = 14.4 g (Relish estimate)"
    },
    {
     "line": "2 tsp garlic powder",
@@ -4586,7 +4596,7 @@
     "saturated_fat_g": 83.1,
     "fiber_g": 9.0,
     "sugar_g": 170.7,
-    "sodium_mg": 12819.7
+    "sodium_mg": 11327.5
    },
    "per_serving": {
     "calories": 1028.1,
@@ -4596,7 +4606,7 @@
     "saturated_fat_g": 20.8,
     "fiber_g": 2.3,
     "sugar_g": 42.7,
-    "sodium_mg": 3204.9
+    "sodium_mg": 2831.9
    },
    "servings": 4,
    "at_least": [],
@@ -4610,7 +4620,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 1926,
+   "dish_g": 1923,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -5415,7 +5425,7 @@
     "gluten-free taco seasoning (such as McCormick Gluten Free) (no USDA data)"
    ],
    "notes": [
-    "black beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values",
+    "black beans: drained, counted per gram with USDA's canned (solids and liquid) values",
     "cheddar: sodium varies by brand; USDA's typical value is used",
     "flour tortillas: sodium varies by brand; USDA's typical value is used",
     "salsa: sodium varies by brand; USDA's typical value is used"
@@ -6897,7 +6907,7 @@
    "at_least": [],
    "left_out": [],
    "notes": [
-    "lima beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "lima beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -7249,7 +7259,9 @@
     "sodium_mg": 1290.0
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "sugar: USDA has no value for dill (a few grams), so it isn't counted",
@@ -9565,7 +9577,9 @@
     "sodium_mg": 876.1
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [
     "sour cream, to serve"
    ],
@@ -12537,14 +12551,16 @@
     "sodium_mg": 943.6
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [
     "black pepper and crusty cornbread (broa), to serve"
    ],
    "notes": [
     "'collard greens or lacinato kale, stems removed': worked out with the first option, collards",
     "'floury potatoes (Yukon Gold or russet), peeled and cut in chunks': worked out with the first option, potatoes",
-    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -12731,14 +12747,16 @@
     "sodium_mg": 943.6
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [
     "black pepper and crusty cornbread (broa), to serve"
    ],
    "notes": [
     "'collard greens or lacinato kale, stems removed': worked out with the first option, collards",
     "'floury potatoes (Yukon Gold or russet), peeled and cut in chunks': worked out with the first option, potatoes",
-    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -13038,7 +13056,9 @@
     "sodium_mg": 714.4
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [
     "steamed rice and chopped parsley, to serve"
    ],
@@ -13356,7 +13376,9 @@
     "sodium_mg": 891.8
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [
     "steamed rice and chopped parsley, to serve"
    ],
@@ -13674,7 +13696,9 @@
     "sodium_mg": 891.8
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [
     "steamed rice and chopped parsley, to serve"
    ],
@@ -13931,12 +13955,14 @@
     "sodium_mg": 926.3
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "green olives: sodium varies by brand; USDA's typical value is used",
     "wheat bread: sodium varies by brand; USDA's typical value is used",
-    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -13978,10 +14004,10 @@
      "description": "Salt, table"
     },
     "grams": [
-     18.2,
-     18.2
+     14.4,
+     14.4
     ],
-    "how": "1 cup = 292 g (USDA: 1 cup)"
+    "how": "1 tbsp = 14.4 g (Relish estimate)"
    },
    {
     "line": "1 tsp ground cumin",
@@ -14167,7 +14193,7 @@
     "saturated_fat_g": 135.2,
     "fiber_g": 30.6,
     "sugar_g": 20.6,
-    "sodium_mg": 8437.0
+    "sodium_mg": 6944.9
    },
    "per_serving": {
     "calories": 716.0,
@@ -14177,7 +14203,7 @@
     "saturated_fat_g": 16.9,
     "fiber_g": 3.8,
     "sugar_g": 2.6,
-    "sodium_mg": 1054.6
+    "sodium_mg": 868.1
    },
    "servings": 8,
    "at_least": [],
@@ -14194,7 +14220,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 241,
-   "dish_g": 2532,
+   "dish_g": 2528,
    "share": 0.095,
    "per_serving_g": 30,
    "plants": 2
@@ -17035,7 +17061,7 @@
    "at_least": [],
    "left_out": [],
    "notes": [
-    "black beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values",
+    "black beans: drained, counted per gram with USDA's canned (solids and liquid) values",
     "corn tortillas: sodium varies by brand; USDA's typical value is used",
     "enchilada sauce: sodium varies by brand; USDA's typical value is used",
     "monterey jack: sodium varies by brand; USDA's typical value is used"
@@ -22207,7 +22233,7 @@
    "at_least": [],
    "left_out": [],
    "notes": [
-    "black beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values",
+    "black beans: drained, counted per gram with USDA's canned (solids and liquid) values",
     "chicken broth: sodium varies by brand; USDA's typical value is used",
     "monterey jack: sodium varies by brand; USDA's typical value is used",
     "tortilla chips: sodium varies by brand; USDA's typical value is used"
@@ -23582,7 +23608,9 @@
     "sodium_mg": 1260.5
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "wheat bread: sodium varies by brand; USDA's typical value is used"
@@ -24072,7 +24100,9 @@
     "sodium_mg": 708.2
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": []
   },
@@ -28180,7 +28210,9 @@
     "sodium_mg": 802.8
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "vegetable broth: sodium varies by brand; USDA's typical value is used"
@@ -31385,7 +31417,7 @@
    "at_least": [],
    "left_out": [],
    "notes": [
-    "lentils (canned): drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "lentils (canned): drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -32997,7 +33029,9 @@
     "sodium_mg": 694.6
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "'peeled pumpkin or butternut squash, cubed': worked out with the first option, pumpkin",
@@ -33210,7 +33244,9 @@
     "sodium_mg": 1578.7
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "'peeled pumpkin or butternut squash, cubed': worked out with the first option, pumpkin",
@@ -33423,7 +33459,9 @@
     "sodium_mg": 1578.7
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "'peeled pumpkin or butternut squash, cubed': worked out with the first option, pumpkin",
@@ -35486,7 +35524,9 @@
     "sodium_mg": 880.4
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [
     "limes, juiced, plus wedges to serve",
     "plantain chips (chifles), popcorn and hot sauce, to serve"
@@ -35745,7 +35785,9 @@
     "sodium_mg": 1456.5
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [
     "limes, juiced, plus wedges to serve",
     "plantain chips (chifles), popcorn and hot sauce, to serve"
@@ -36004,7 +36046,9 @@
     "sodium_mg": 1456.5
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [
     "limes, juiced, plus wedges to serve",
     "plantain chips (chifles), popcorn and hot sauce, to serve"
@@ -36637,7 +36681,9 @@
     "sodium_mg": 568.3
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "wheat bread: sodium varies by brand; USDA's typical value is used"
@@ -39949,10 +39995,12 @@
     "sodium_mg": 788.8
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
-    "black beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "black beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -40227,7 +40275,9 @@
     "sodium_mg": 625.0
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "vegetable broth: sodium varies by brand; USDA's typical value is used"
@@ -40415,7 +40465,7 @@
    "at_least": [],
    "left_out": [],
    "notes": [
-    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -41247,7 +41297,9 @@
     "sodium_mg": 589.1
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "sugar: USDA has no value for coriander seed, fenugreek (a few grams), so it isn't counted"
@@ -44000,7 +44052,7 @@
    "at_least": [],
    "left_out": [],
    "notes": [
-    "lentils (canned): drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "lentils (canned): drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -46516,7 +46568,9 @@
     "sodium_mg": 311.5
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "black-eyed peas: canned or cooked, worked out from USDA's dry food at its cooked weight"
@@ -46864,7 +46918,9 @@
     "sodium_mg": 614.9
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [
     "ground cumin (optional)",
     "extra-virgin olive oil, paprika and chopped parsley, to serve",
@@ -55153,7 +55209,9 @@
     "sodium_mg": 678.0
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "sugar: USDA has no value for dill (a few grams), so it isn't counted",
@@ -55901,7 +55959,7 @@
    "at_least": [],
    "left_out": [],
    "notes": [
-    "lentils (canned): drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "lentils (canned): drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -60008,7 +60066,7 @@
    "left_out": [],
    "notes": [
     "feta: sodium varies by brand; USDA's typical value is used",
-    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -65660,7 +65718,9 @@
     "sodium_mg": 303.3
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": []
   },
@@ -65828,7 +65888,9 @@
     "sodium_mg": 445.0
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": []
   },
@@ -66982,7 +67044,7 @@
    "at_least": [],
    "left_out": [],
    "notes": [
-    "lentils (canned): drained, counted per gram of beans with USDA's canned (beans and liquid) values",
+    "lentils (canned): drained, counted per gram with USDA's canned (solids and liquid) values",
     "soy sauce: sodium varies by brand; USDA's typical value is used"
    ]
   },
@@ -71139,7 +71201,9 @@
     "sodium_mg": 643.0
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "baguette: sodium varies by brand; USDA's typical value is used"
@@ -71865,7 +71929,9 @@
     "sodium_mg": 1333.7
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "sugar: USDA has no value for rosemary (a few grams), so it isn't counted",
@@ -77538,7 +77604,7 @@
    ],
    "notes": [
     "goat cheese: sodium varies by brand; USDA's typical value is used",
-    "lentils (canned): drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "lentils (canned): drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -77903,13 +77969,15 @@
     "sodium_mg": 601.3
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [
     "lemon wedges, to serve"
    ],
    "notes": [
     "'green or brown lentils (15 oz each), drained and rinsed': worked out with the first option, lentils (canned)",
-    "lentils (canned): drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "lentils (canned): drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -78463,7 +78531,7 @@
    "left_out": [],
    "notes": [
     "vegetable broth: sodium varies by brand; USDA's typical value is used",
-    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -78723,7 +78791,7 @@
    "at_least": [],
    "left_out": [],
    "notes": [
-    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -78916,7 +78984,7 @@
    "at_least": [],
    "left_out": [],
    "notes": [
-    "lentils (canned): drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "lentils (canned): drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -79843,7 +79911,9 @@
     "sodium_mg": 1200.0
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [
     "capers (optional)",
     "white rice, black beans and fried sweet plantains, to serve"
@@ -80595,7 +80665,9 @@
     "sodium_mg": 561.2
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "wheat bread: sodium varies by brand; USDA's typical value is used"
@@ -82455,7 +82527,9 @@
     "sodium_mg": 1130.0
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "'low-sodium lamb or beef broth': worked out with the first option, low-sodium beef broth",
@@ -82634,11 +82708,13 @@
     "sodium_mg": 1519.8
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "vegetable broth: sodium varies by brand; USDA's typical value is used",
-    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -82813,11 +82889,13 @@
     "sodium_mg": 1519.8
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "vegetable broth: sodium varies by brand; USDA's typical value is used",
-    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -85017,7 +85095,7 @@
    "at_least": [],
    "left_out": [],
    "notes": [
-    "black beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "black beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -85736,7 +85814,9 @@
     "sodium_mg": 999.8
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "'dry vegan wheat fideo or broken thin vegan wheat vermicelli': worked out with the first option, pasta",
@@ -86042,10 +86122,10 @@
      "description": "Salt, table"
     },
     "grams": [
-     18.2,
-     18.2
+     14.4,
+     14.4
     ],
-    "how": "1 cup = 292 g (USDA: 1 cup)"
+    "how": "1 tbsp = 14.4 g (Relish estimate)"
    },
    {
     "line": "2 tsp kosher salt",
@@ -86198,7 +86278,7 @@
     "saturated_fat_g": 60.1,
     "fiber_g": 11.9,
     "sugar_g": 25.8,
-    "sodium_mg": 13610.1
+    "sodium_mg": 12117.9
    },
    "per_serving": {
     "calories": 1047.5,
@@ -86208,7 +86288,7 @@
     "saturated_fat_g": 15.0,
     "fiber_g": 3.0,
     "sugar_g": 6.5,
-    "sodium_mg": 3402.5
+    "sodium_mg": 3029.5
    },
    "servings": 4,
    "at_least": [
@@ -86226,7 +86306,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 3883,
+   "dish_g": 3879,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -89292,7 +89372,7 @@
    "at_least": [],
    "left_out": [],
    "notes": [
-    "black beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "black beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -91219,10 +91299,10 @@
      "description": "Salt, table"
     },
     "grams": [
-     73.0,
-     73.0
+     57.6,
+     57.6
     ],
-    "how": "1 cup = 292 g (USDA: 1 cup)"
+    "how": "1 cup = 230.4 g (Relish estimate)"
    },
    {
     "line": "1/4 cup coarsely ground black pepper",
@@ -91275,7 +91355,7 @@
     "saturated_fat_g": 487.6,
     "fiber_g": 7.0,
     "sugar_g": 0.2,
-    "sodium_mg": 31510.3
+    "sodium_mg": 25541.6
    },
    "per_serving": {
     "calories": 1262.2,
@@ -91285,7 +91365,7 @@
     "saturated_fat_g": 40.6,
     "fiber_g": 0.6,
     "sugar_g": 0.0,
-    "sodium_mg": 2625.9
+    "sodium_mg": 2128.5
    },
    "servings": 12,
    "at_least": [],
@@ -91297,7 +91377,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 5544,
+   "dish_g": 5528,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -92942,7 +93022,7 @@
    "left_out": [],
    "notes": [
     "green olives: sodium varies by brand; USDA's typical value is used",
-    "lima beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "lima beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -94490,7 +94570,7 @@
     "plain yogurt, optional"
    ],
    "notes": [
-    "black beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values",
+    "black beans: drained, counted per gram with USDA's canned (solids and liquid) values",
     "salsa: sodium varies by brand; USDA's typical value is used"
    ]
   },
@@ -95757,12 +95837,14 @@
     "sodium_mg": 1689.0
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "vegetable broth: sodium varies by brand; USDA's typical value is used",
     "wheat bread: sodium varies by brand; USDA's typical value is used",
-    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
@@ -96909,7 +96991,9 @@
     "sodium_mg": 1322.6
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "sodium_mg"
+   ],
    "left_out": [],
    "notes": [
     "vegetable broth: sodium varies by brand; USDA's typical value is used"
@@ -97868,7 +97952,7 @@
    "left_out": [],
    "notes": [
     "pesto: sodium varies by brand; USDA's typical value is used",
-    "white beans: drained, counted per gram of beans with USDA's canned (beans and liquid) values"
+    "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],

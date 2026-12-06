@@ -399,10 +399,15 @@ def measure_recipe(recipe, foods, subset):
                     missing_nutrient.add(key)
                 else:
                     batch[key] += v * g / 100
+            if food.unmeasured_max is not None and re.search(r"\bmore\b[^;]*\bto taste\b", row["line"].lower()):
+                # "2 tsp salt, plus more to taste": the extra isn't measured, so it can still raise the total.
+                for k, v in sr["per_100g"].items():
+                    if v:
+                        could_add[NUTRIENTS[k]] += v * food.unmeasured_max / 100
             if food.brand:
                 notes.add(f"{food.key}: sodium varies by brand; USDA's typical value is used")
             if re.search(r"\b(?:drained|rinsed)\b", item.lower()) and food.drained and "drained" not in (food.sr or "").lower():
-                notes.add(f"{food.key}: drained, counted per gram of beans with USDA's canned (beans and liquid) values")
+                notes.add(f"{food.key}: drained, counted per gram with USDA's canned (solids and liquid) values")
         # --- Plant-packed quantities (conservative) ---
         if garnish or optional or food.group == "liquid":
             continue
