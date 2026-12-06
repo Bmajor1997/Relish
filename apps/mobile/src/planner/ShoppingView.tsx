@@ -216,29 +216,43 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
       )}
       {problem && <Notice tone="error">{problem}</Notice>}
       {note && <Notice>{note}</Notice>}
+      {/* Two ways to add, one under the other: type a single item and send it with the arrow, or add every
+          ingredient of a recipe at once. */}
       <View style={styles.addRow}>
         <TextInput
           value={text}
           onChangeText={set_text}
-          placeholder="Add an item"
+          placeholder="Type an item to add"
           placeholderTextColor={colors.muted}
           style={styles.input}
-          accessibilityLabel="Add an item"
+          accessibilityLabel="Type an item to add"
           returnKeyType="done"
           onSubmitEditing={add_typed}
           maxLength={120}
         />
         <Pressable accessibilityRole="button" accessibilityLabel="Add item" onPress={add_typed} style={styles.addButton}>
-          <Ionicons name="add" size={22} color={colors.accentText} />
+          <Ionicons name="arrow-forward" size={22} color={colors.accentText} />
         </Pressable>
       </View>
-      <Button label="Add a recipe's ingredients" variant="secondary" onPress={() => set_picking(true)} />
+      <View style={styles.orRow} accessible={false} importantForAccessibility="no-hide-descendants">
+        <View style={styles.orLine} />
+        <Text style={type.muted}>or</Text>
+        <View style={styles.orLine} />
+      </View>
+      <Button
+        label="Add all of a recipe's ingredients"
+        hint="Choose a saved recipe; what your pantry has is left out"
+        variant="secondary"
+        onPress={() => set_picking(true)}
+      />
       {!items.length && !load_failed && (
         <View style={{ marginTop: 16 }}>
           <Text style={type.heading} accessibilityRole="header">
             Your list is empty
           </Text>
-          <Text style={type.muted}>Type an item above, add a recipe&apos;s ingredients, or plan the week and make one list from it.</Text>
+          <Text style={type.muted}>
+            Type an item above, add all of a recipe&apos;s ingredients, or plan the week and make one list from it.
+          </Text>
           {removed ? undo_row : null}
           <Button label="Plan the week" variant="secondary" onPress={() => open_kitchen("plan")} />
           {planned_meals > 0 && (
@@ -409,6 +423,8 @@ const create_styles = (colors: Palette) =>
       fontSize: 16,
     },
     addButton: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.accent, alignItems: "center", justifyContent: "center" },
+    orRow: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 10, marginBottom: 2 },
+    orLine: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: colors.muted },
     backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)" },
     iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
     undo: { paddingHorizontal: 12, borderRadius: 14, backgroundColor: colors.surface },

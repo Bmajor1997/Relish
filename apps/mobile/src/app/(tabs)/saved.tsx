@@ -3,8 +3,8 @@
 // open a section with the `section` parameter. The route keeps its name, so links to /saved still work.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useLocalSearchParams } from "expo-router";
-import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { type ComponentRef, useEffect, useRef, useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PremiumGate } from "../../paywall/PremiumGate";
 import { usePremium } from "../../paywall/usePremium";
@@ -47,12 +47,26 @@ export default function KitchenScreen() {
     set_section(next);
   };
   const back = () => choose("saved");
+  // Bring the open section into view, so one opened from elsewhere ("View log") isn't hidden off the edge of the row.
+  const tabs_ref = useRef<ComponentRef<typeof ScrollView>>(null);
+  useEffect(() => {
+    const at = KITCHEN_SECTIONS.indexOf(section);
+    tabs_ref.current?.scrollTo({ x: Math.max(0, at * (TAB_WIDTH + TAB_GAP) - TAB_WIDTH), animated: true });
+  }, [section]);
   return (
     <View style={[styles.screen, { paddingTop: insets.top + 16 }]}>
       <Text style={[type.display, styles.pad]} accessibilityRole="header">
         Kitchen
       </Text>
-      <View style={[styles.tabs, styles.pad]} accessibilityRole="tablist">
+      {/* One row that scrolls sideways, every section the same width, so none drops onto a line of its own. */}
+      <ScrollView
+        ref={tabs_ref}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.tabs}
+        contentContainerStyle={styles.tabsRow}
+        accessibilityRole="tablist"
+      >
         {KITCHEN_SECTIONS.map((s) => {
           const selected = s === section;
           const locked = premium === false && PREMIUM_SECTIONS.includes(s);
@@ -70,7 +84,7 @@ export default function KitchenScreen() {
             </Pressable>
           );
         })}
-      </View>
+      </ScrollView>
       <View style={{ flex: 1 }}>
         {section === "saved" && <SavedView />}
         {section === "plan" && (
@@ -99,13 +113,18 @@ export default function KitchenScreen() {
   );
 }
 
+// Wide enough for "Shopping list" with its lock at the app's text size; the same for every section.
+const TAB_WIDTH = 136;
+const TAB_GAP = 6;
+
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     pad: { paddingHorizontal: 20 },
-    tabs: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 12, marginBottom: 6 },
+    tabs: { flexGrow: 0, marginTop: 12, marginBottom: 6 },
+    tabsRow: { paddingHorizontal: 20, gap: TAB_GAP },
     tab: {
-      flexGrow: 1,
+      width: TAB_WIDTH,
       minHeight: 44,
       paddingHorizontal: 8,
       borderRadius: 20,

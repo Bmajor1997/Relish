@@ -59,13 +59,26 @@ export const shopping_unit = (unit: string): string => {
   const u = unit.trim().toLowerCase().replace(/\.$/, "");
   return UNITS[u] ?? u;
 };
-/** "Roma tomato, diced (about 1 cup)" → "Roma tomato": the ingredient as the recipe wrote it, without its preparation. */
-export const shopping_display_name = (item: string): string =>
-  item
+// Words that only describe the cut, written before a comma ("boneless, skinless chicken thighs"): not a name on their own.
+const CUT_WORDS = /^(?:boneless|skinless|bone-in|skin-on)$/i;
+
+/**
+ * "Roma tomato, diced (about 1 cup)" → "Roma tomato": the ingredient as the recipe wrote it, without its preparation.
+ * "boneless, skinless chicken thighs, cut into pieces" → "boneless skinless chicken thighs": a part that is only a cut
+ * word joins the next part, so the name keeps its noun.
+ */
+export const shopping_display_name = (item: string): string => {
+  const parts = item
     .replace(/\([^)]*\)/g, " ")
-    .split(/,|\bfor serving\b|\bto serve\b/i)[0]
-    .replace(/\s+/g, " ")
-    .trim();
+    .split(/,|\bfor serving\b|\bto serve\b/i)
+    .map((part) => part.replace(/\s+/g, " ").trim());
+  const words: string[] = [];
+  for (const part of parts) {
+    words.push(part);
+    if (!CUT_WORDS.test(part)) break;
+  }
+  return words.join(" ").replace(/\s+/g, " ").trim();
+};
 /** "Onion, finely diced (about 1 cup)" → "onion": the name used to match the same ingredient across recipes. */
 export const shopping_name = (item: string): string => shopping_display_name(item).toLowerCase();
 const key_of = (name: string, unit: string) => `${name.toLowerCase()}|${unit}`;

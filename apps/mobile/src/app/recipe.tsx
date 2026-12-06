@@ -493,7 +493,9 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   const coverUri = current.localPhoto ?? cover.uri;
   const cover_dish = dish_by_id(bundled_cover_id);
   const regular_cover_title = cover_dish?.name ?? (standard?.recipe ?? original)?.title;
-  const regular_cover = diet !== null || addition !== null || Boolean(current.coverDishId);
+  // A logged regular recipe is the photo's own recipe, so it doesn't need "Photo shows the regular recipe".
+  const logged_regular = current.loggedVersion !== undefined && current.loggedVersion.toLowerCase() === "regular";
+  const regular_cover = diet !== null || addition !== null || (Boolean(current.coverDishId) && !logged_regular);
   const cover_label = regular_cover ? `Photo of ${regular_cover_title ?? "the regular recipe"}` : `Photo of ${recipe.title}`;
   // A saved recipe whose kept photo went missing gets its library photo back in Saved once it's found here.
   useEffect(() => {

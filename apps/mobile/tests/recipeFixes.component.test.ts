@@ -406,6 +406,16 @@ describe("a dish that opened in the person's diet version", () => {
     await press("vegan");
     expect(text()).not.toContain("Photo shows the regular recipe");
   });
+
+  it("doesn't say the photo shows the regular recipe on a logged regular recipe, only on a logged version", async () => {
+    mocks.camera.photosLeft = null;
+    mocks.cover_uri = "file:///pasta-bake.jpg";
+    await open(ready(PASTA, "meal", { picked: true, coverDishId: "pasta-bake", loggedVersion: "Regular" }));
+    expect(text()).not.toContain("Photo shows the regular recipe");
+    const vegan = { ...PASTA, title: "Vegan pasta bake" };
+    await open(ready(vegan, "meal", { picked: true, coverDishId: "pasta-bake", loggedVersion: "Vegan" }));
+    expect(text()).toContain("Photo shows the regular recipe");
+  });
 });
 
 describe("correcting the dish after choosing a version", () => {

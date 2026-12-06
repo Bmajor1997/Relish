@@ -19,6 +19,7 @@ vi.mock("react-native", () => ({
   View: "View",
   Text: "Text",
   Pressable: "Pressable",
+  ScrollView: "ScrollView",
   StyleSheet: { create: (v: unknown) => v },
   // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method name
   BackHandler: { addEventListener: () => ({ remove: () => undefined }) },
@@ -97,15 +98,24 @@ it("open_kitchen goes to the Kitchen tab's section, a new request each time", ()
   expect(second.params.section).toBe("pantry");
 });
 
-it("keeps all four section tabs readable by allowing the row to wrap", async () => {
+it("shows every section the same width in one row that scrolls sideways, so Portion log never drops below", async () => {
   await act(async () => {
     tree = create(createElement(KitchenScreen));
   });
-  for (const label of ["Saved", "Meal plan", "Shopping list", "Pantry"]) {
+  const widths = new Set<number>();
+  for (const label of ["Saved", "Meal plan", "Shopping list", "Pantry", "Portion log"]) {
     const t = tab(label);
-    expect((t.props.style as { minHeight: number }[])[0].minHeight).toBeGreaterThanOrEqual(44);
+    const style = (t.props.style as ({ minHeight?: number; width?: number; flexGrow?: number } | false)[])[0] as {
+      minHeight: number;
+      width: number;
+      flexGrow?: number;
+    };
+    expect(style.minHeight).toBeGreaterThanOrEqual(44);
+    expect(style.flexGrow).toBeUndefined();
+    widths.add(style.width);
     expect(t.props.accessibilityState).toEqual({ selected: label === "Saved" });
   }
+  expect(widths.size).toBe(1);
   const tabs = tree.root.findAllByProps({ accessibilityRole: "tablist" })[0];
-  expect(tabs.props.style).toEqual(expect.arrayContaining([expect.objectContaining({ flexWrap: "wrap" })]));
+  expect(tabs.props.horizontal).toBe(true);
 });

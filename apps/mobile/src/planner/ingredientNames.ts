@@ -42,6 +42,8 @@ const SYNONYMS: Record<string, string> = {
   "unsalted butter": "butter",
   "salted butter": "butter",
   "large egg": "egg",
+  // "3 garlic cloves" is garlic; "cloves" alone stays the spice.
+  "garlic clove": "garlic",
 };
 // Words whose plural isn't just the singular plus "s".
 const SINGULAR: Record<string, string> = {
