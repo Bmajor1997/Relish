@@ -5,9 +5,9 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 394; recipes including vegetarian and vegan versions: 486
-- With nutrition: 333 (69%)
+- With nutrition: 329 (68%)
 - With Plant-packed quantities: 486 (100%)
-- Meeting the quantity thresholds: 136
+- Meeting the quantity thresholds: 137
 
 ## Lines that need a food mapping or an amount
 
@@ -18,6 +18,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 3 × no exact USDA food yet: porcini, king oyster and wood ear mushrooms: 1 oz dried porcini mushrooms
 - 3 × no exact USDA food yet: chili oil and annatto oil: 4 tbsp chili oil with sediment
 - 3 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 1 lb fresh thin wheat noodles
+- 3 × no exact USDA food yet: instant brown rice (USDA lists only regular brown rice): 1 cup instant brown rice
 - 3 × no exact USDA food yet: mixed salad greens: 4 cups mixed salad greens
 - 3 × no exact USDA food yet: farro: 1 cup dry quick-cooking farro, rinsed
 - 3 × no exact USDA food yet: palm sugar, jaggery, piloncillo and coconut sugar: 1 1/2 tbsp palm sugar, finely chopped
@@ -67,6 +68,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: curry and chili pastes: 2 tbsp vegan red curry paste
 - 1 × no exact USDA food yet: raw conch (USDA lists only cooked conch): 1 1/2 lb cleaned conch meat (4 to 6 conchs)
 - 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1/2 cup vegan mayo
+- 1 × no exact USDA food yet: wild rice blend (the grains and their shares aren't given): 3/4 cup uncooked wild-rice blend
 - 1 × no exact USDA food yet: potato gnocchi: 1 lb shelf-stable potato gnocchi
 - 1 × no exact USDA food yet: halloumi: 8 oz halloumi, cut into 8 slices
 - 1 × no exact USDA food yet: dumpling wrappers: 40  round dumpling wrappers

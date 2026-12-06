@@ -30028,18 +30028,15 @@
    },
    {
     "line": "3/4 cup uncooked wild-rice blend",
-    "food": "basmati rice",
-    "group": "grain",
+    "food": "wild rice blend",
+    "group": "whole_grain",
     "state": "dry",
-    "sr": {
-     "ndb": "20044",
-     "description": "Rice, white, long-grain, regular, raw, enriched"
-    },
     "grams": [
      138.8,
      138.8
     ],
-    "how": "1 cup = 185 g (USDA: 1 cup)"
+    "how": "1 cup = 185 g (Relish estimate)",
+    "problem": "no exact USDA food yet: wild rice blend (the grains and their shares aren't given)"
    },
    {
     "line": "5 cups low-sodium chicken broth",
@@ -30114,45 +30111,18 @@
     "nutrition": "not measured; left out"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 1862.6,
-    "protein_g": 121.2,
-    "carbs_g": 153.2,
-    "fat_g": 85.9,
-    "saturated_fat_g": 37.5,
-    "fiber_g": 8.6,
-    "sugar_g": 16.7,
-    "sodium_mg": 793.0
-   },
-   "per_serving": {
-    "calories": 465.6,
-    "protein_g": 30.3,
-    "carbs_g": 38.3,
-    "fat_g": 21.5,
-    "saturated_fat_g": 9.4,
-    "fiber_g": 2.1,
-    "sugar_g": 4.2,
-    "sodium_mg": 198.2
-   },
-   "servings": 4,
-   "at_least": [
-    "sodium_mg"
-   ],
-   "left_out": [],
-   "notes": [
-    "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "uncooked wild-rice blend"
+  ],
   "plant": {
-   "qualifying_g": 312,
+   "qualifying_g": 728,
    "dish_g": 1147,
-   "share": 0.272,
-   "per_serving_g": 78,
-   "plants": 3
+   "share": 0.635,
+   "per_serving_g": 182,
+   "plants": 4
   },
-  "plant_packed": false
+  "plant_packed": true
  },
  "creamy-polenta-with-mushroom-ragout|regular": {
   "title": "Creamy Polenta with Mushroom Ragout",
@@ -50166,12 +50136,12 @@
   "ingredients": [
    {
     "line": "2 cups long-grain parboiled rice, rinsed",
-    "food": "basmati rice",
+    "food": "parboiled rice",
     "group": "grain",
     "state": "dry",
     "sr": {
-     "ndb": "20044",
-     "description": "Rice, white, long-grain, regular, raw, enriched"
+     "ndb": "20046",
+     "description": "Rice, white, long-grain, parboiled, enriched, dry"
     },
     "grams": [
      370.0,
@@ -50341,24 +50311,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2319.3,
-    "protein_g": 41.8,
-    "carbs_g": 360.0,
-    "fat_g": 79.5,
-    "saturated_fat_g": 12.6,
-    "fiber_g": 25.7,
-    "sugar_g": 39.1,
-    "sodium_mg": 3295.7
+    "calories": 2352.6,
+    "protein_g": 43.2,
+    "carbs_g": 363.5,
+    "fat_g": 80.9,
+    "saturated_fat_g": 13.0,
+    "fiber_g": 27.5,
+    "sugar_g": 39.9,
+    "sodium_mg": 3284.6
    },
    "per_serving": {
-    "calories": 386.6,
-    "protein_g": 7.0,
-    "carbs_g": 60.0,
-    "fat_g": 13.2,
-    "saturated_fat_g": 2.1,
-    "fiber_g": 4.3,
-    "sugar_g": 6.5,
-    "sodium_mg": 549.3
+    "calories": 392.1,
+    "protein_g": 7.2,
+    "carbs_g": 60.6,
+    "fat_g": 13.5,
+    "saturated_fat_g": 2.2,
+    "fiber_g": 4.6,
+    "sugar_g": 6.6,
+    "sodium_mg": 547.4
    },
    "servings": 6,
    "at_least": [
@@ -60742,15 +60712,12 @@
     "food": "instant brown rice",
     "group": "whole_grain",
     "state": "dry",
-    "sr": {
-     "ndb": "20036",
-     "description": "Rice, brown, long-grain, raw"
-    },
     "grams": [
      95.0,
      95.0
     ],
-    "how": "1 cup = 95 g (Relish estimate)"
+    "how": "1 cup = 95 g (Relish estimate)",
+    "problem": "no exact USDA food yet: instant brown rice (USDA lists only regular brown rice)"
    },
    {
     "line": "1 1/2 cups water, or as directed on the rice package",
@@ -60869,37 +60836,10 @@
     "how": "1 medium = 15 g (USDA: 1 medium (4-1/8\" long))"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 1216.9,
-    "protein_g": 125.8,
-    "carbs_g": 126.8,
-    "fat_g": 24.2,
-    "saturated_fat_g": 4.0,
-    "fiber_g": 17.8,
-    "sugar_g": 23.2,
-    "sodium_mg": 1735.3
-   },
-   "per_serving": {
-    "calories": 304.2,
-    "protein_g": 31.5,
-    "carbs_g": 31.7,
-    "fat_g": 6.1,
-    "saturated_fat_g": 1.0,
-    "fiber_g": 4.5,
-    "sugar_g": 5.8,
-    "sodium_mg": 433.8
-   },
-   "servings": 4,
-   "at_least": [],
-   "left_out": [
-    "rice vinegar (no USDA data)"
-   ],
-   "notes": [
-    "miso: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "instant brown rice"
+  ],
   "plant": {
    "qualifying_g": 674,
    "dish_g": 1323,
@@ -60918,15 +60858,12 @@
     "food": "instant brown rice",
     "group": "whole_grain",
     "state": "dry",
-    "sr": {
-     "ndb": "20036",
-     "description": "Rice, brown, long-grain, raw"
-    },
     "grams": [
      95.0,
      95.0
     ],
-    "how": "1 cup = 95 g (Relish estimate)"
+    "how": "1 cup = 95 g (Relish estimate)",
+    "problem": "no exact USDA food yet: instant brown rice (USDA lists only regular brown rice)"
    },
    {
     "line": "1 1/2 cups water, or as directed on the rice package",
@@ -61045,37 +60982,10 @@
     "how": "1 medium = 15 g (USDA: 1 medium (4-1/8\" long))"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 1061.6,
-    "protein_g": 60.7,
-    "carbs_g": 138.1,
-    "fat_g": 37.0,
-    "saturated_fat_g": 6.4,
-    "fiber_g": 21.4,
-    "sugar_g": 25.6,
-    "sodium_mg": 1476.8
-   },
-   "per_serving": {
-    "calories": 265.4,
-    "protein_g": 15.2,
-    "carbs_g": 34.5,
-    "fat_g": 9.2,
-    "saturated_fat_g": 1.6,
-    "fiber_g": 5.4,
-    "sugar_g": 6.4,
-    "sodium_mg": 369.2
-   },
-   "servings": 4,
-   "at_least": [],
-   "left_out": [
-    "rice vinegar (no USDA data)"
-   ],
-   "notes": [
-    "miso: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "instant brown rice"
+  ],
   "plant": {
    "qualifying_g": 1070,
    "dish_g": 1153,
@@ -61094,15 +61004,12 @@
     "food": "instant brown rice",
     "group": "whole_grain",
     "state": "dry",
-    "sr": {
-     "ndb": "20036",
-     "description": "Rice, brown, long-grain, raw"
-    },
     "grams": [
      95.0,
      95.0
     ],
-    "how": "1 cup = 95 g (Relish estimate)"
+    "how": "1 cup = 95 g (Relish estimate)",
+    "problem": "no exact USDA food yet: instant brown rice (USDA lists only regular brown rice)"
    },
    {
     "line": "1 1/2 cups water, or as directed on the rice package",
@@ -61221,37 +61128,10 @@
     "how": "1 medium = 15 g (USDA: 1 medium (4-1/8\" long))"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 1061.6,
-    "protein_g": 60.7,
-    "carbs_g": 138.1,
-    "fat_g": 37.0,
-    "saturated_fat_g": 6.4,
-    "fiber_g": 21.4,
-    "sugar_g": 25.6,
-    "sodium_mg": 1476.8
-   },
-   "per_serving": {
-    "calories": 265.4,
-    "protein_g": 15.2,
-    "carbs_g": 34.5,
-    "fat_g": 9.2,
-    "saturated_fat_g": 1.6,
-    "fiber_g": 5.4,
-    "sugar_g": 6.4,
-    "sodium_mg": 369.2
-   },
-   "servings": 4,
-   "at_least": [],
-   "left_out": [
-    "rice vinegar (no USDA data)"
-   ],
-   "notes": [
-    "miso: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "instant brown rice"
+  ],
   "plant": {
    "qualifying_g": 1070,
    "dish_g": 1153,
@@ -78559,10 +78439,10 @@
      "description": "Peppers, sweet, red, canned, solids and liquids"
     },
     "grams": [
-     340.2,
-     340.2
+     204.1,
+     204.1
     ],
-    "how": "12 oz container"
+    "how": "12 oz container, drained solids 60% of the can"
    },
    {
     "line": "2 cans (15 oz each) cannellini beans, drained",
@@ -78639,24 +78519,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 855.0,
-    "protein_g": 43.2,
-    "carbs_g": 141.5,
-    "fat_g": 16.8,
-    "saturated_fat_g": 2.7,
-    "fiber_g": 31.0,
+    "calories": 830.5,
+    "protein_g": 42.1,
+    "carbs_g": 136.2,
+    "fat_g": 16.4,
+    "saturated_fat_g": 2.6,
+    "fiber_g": 29.4,
     "sugar_g": null,
-    "sodium_mg": 8361.3
+    "sodium_mg": 6498.4
    },
    "per_serving": {
-    "calories": 213.7,
-    "protein_g": 10.8,
-    "carbs_g": 35.4,
-    "fat_g": 4.2,
+    "calories": 207.6,
+    "protein_g": 10.5,
+    "carbs_g": 34.1,
+    "fat_g": 4.1,
     "saturated_fat_g": 0.7,
-    "fiber_g": 7.8,
+    "fiber_g": 7.3,
     "sugar_g": null,
-    "sodium_mg": 2090.3
+    "sodium_mg": 1624.6
    },
    "servings": 4,
    "at_least": [
@@ -78664,16 +78544,17 @@
    ],
    "left_out": [],
    "notes": [
+    "roasted red peppers: drained, counted per gram with USDA's canned (solids and liquid) values",
     "vegetable broth: sodium varies by brand; USDA's typical value is used",
     "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 960,
-   "dish_g": 1002,
-   "share": 0.958,
-   "per_serving_g": 240,
+   "qualifying_g": 824,
+   "dish_g": 866,
+   "share": 0.952,
+   "per_serving_g": 206,
    "plants": 3
   },
   "plant_packed": true
@@ -78737,10 +78618,10 @@
      "description": "Peppers, sweet, red, canned, solids and liquids"
     },
     "grams": [
-     340.2,
-     340.2
+     204.1,
+     204.1
     ],
-    "how": "12 oz container"
+    "how": "12 oz container, drained solids 60% of the can"
    },
    {
     "line": "1 can crushed tomatoes (28 oz)",
@@ -78902,38 +78783,39 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1794.3,
-    "protein_g": 146.7,
-    "carbs_g": 196.7,
-    "fat_g": 56.5,
-    "saturated_fat_g": 12.4,
-    "fiber_g": 49.4,
+    "calories": 1769.8,
+    "protein_g": 145.6,
+    "carbs_g": 191.4,
+    "fat_g": 56.1,
+    "saturated_fat_g": 12.3,
+    "fiber_g": 47.8,
     "sugar_g": null,
-    "sodium_mg": 9032.2
+    "sodium_mg": 7169.2
    },
    "per_serving": {
-    "calories": 448.6,
-    "protein_g": 36.7,
-    "carbs_g": 49.2,
-    "fat_g": 14.1,
+    "calories": 442.5,
+    "protein_g": 36.4,
+    "carbs_g": 47.8,
+    "fat_g": 14.0,
     "saturated_fat_g": 3.1,
-    "fiber_g": 12.4,
+    "fiber_g": 11.9,
     "sugar_g": null,
-    "sodium_mg": 2258.0
+    "sodium_mg": 1792.3
    },
    "servings": 4,
    "at_least": [],
    "left_out": [],
    "notes": [
+    "roasted red peppers: drained, counted per gram with USDA's canned (solids and liquid) values",
     "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
    ]
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 1754,
-   "dish_g": 2241,
-   "share": 0.783,
-   "per_serving_g": 439,
+   "qualifying_g": 1618,
+   "dish_g": 2105,
+   "share": 0.769,
+   "per_serving_g": 405,
    "plants": 5
   },
   "plant_packed": true

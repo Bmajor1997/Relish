@@ -217,25 +217,7 @@
       ]
     }
   },
-  "08cca6660a": {
-    "servings": 4,
-    "plant": { "qualifying_g": 674, "dish_g": 1323, "share": 0.509, "per_serving_g": 168, "plants": 3 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 304.2,
-        "protein_g": 31.5,
-        "carbs_g": 31.7,
-        "fat_g": 6.1,
-        "saturated_fat_g": 1.0,
-        "fiber_g": 4.5,
-        "sugar_g": 5.8,
-        "sodium_mg": 433.8
-      },
-      "at_least": [],
-      "left_out": ["rice vinegar (no USDA data)"],
-      "notes": ["miso: sodium varies by brand; USDA's typical value is used"]
-    }
-  },
+  "08cca6660a": { "servings": 4, "plant": { "qualifying_g": 674, "dish_g": 1323, "share": 0.509, "per_serving_g": 168, "plants": 3 } },
   "08ea84e709": {
     "servings": 8,
     "plant": { "qualifying_g": 0, "dish_g": 1253, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -2775,21 +2757,24 @@
   "657657250b": { "servings": 4, "plant": { "qualifying_g": 1168, "dish_g": 1258, "share": 0.928, "per_serving_g": 292, "plants": 4 } },
   "658848470f": {
     "servings": 4,
-    "plant": { "qualifying_g": 1754, "dish_g": 2241, "share": 0.783, "per_serving_g": 439, "plants": 5 },
+    "plant": { "qualifying_g": 1618, "dish_g": 2105, "share": 0.769, "per_serving_g": 405, "plants": 5 },
     "nutrition": {
       "per_serving": {
-        "calories": 448.6,
-        "protein_g": 36.7,
-        "carbs_g": 49.2,
-        "fat_g": 14.1,
+        "calories": 442.5,
+        "protein_g": 36.4,
+        "carbs_g": 47.8,
+        "fat_g": 14.0,
         "saturated_fat_g": 3.1,
-        "fiber_g": 12.4,
+        "fiber_g": 11.9,
         "sugar_g": null,
-        "sodium_mg": 2258.0
+        "sodium_mg": 1792.3
       },
       "at_least": [],
       "left_out": [],
-      "notes": ["white beans: drained, counted per gram with USDA's canned (solids and liquid) values"]
+      "notes": [
+        "roasted red peppers: drained, counted per gram with USDA's canned (solids and liquid) values",
+        "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
+      ]
     }
   },
   "66571bff11": {
@@ -2882,25 +2867,7 @@
       ]
     }
   },
-  "67762bc60a": {
-    "servings": 4,
-    "plant": { "qualifying_g": 312, "dish_g": 1147, "share": 0.272, "per_serving_g": 78, "plants": 3 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 465.6,
-        "protein_g": 30.3,
-        "carbs_g": 38.3,
-        "fat_g": 21.5,
-        "saturated_fat_g": 9.4,
-        "fiber_g": 2.1,
-        "sugar_g": 4.2,
-        "sodium_mg": 198.2
-      },
-      "at_least": ["sodium_mg"],
-      "left_out": [],
-      "notes": ["low-sodium chicken broth: sodium varies by brand; USDA's typical value is used"]
-    }
-  },
+  "67762bc60a": { "servings": 4, "plant": { "qualifying_g": 728, "dish_g": 1147, "share": 0.635, "per_serving_g": 182, "plants": 4 } },
   "6777748811": { "servings": 6, "plant": { "qualifying_g": 1639, "dish_g": 1772, "share": 0.925, "per_serving_g": 273, "plants": 6 } },
   "684eecfe0c": {
     "servings": 4,
@@ -3600,21 +3567,22 @@
   },
   "80ae946209": {
     "servings": 4,
-    "plant": { "qualifying_g": 960, "dish_g": 1002, "share": 0.958, "per_serving_g": 240, "plants": 3 },
+    "plant": { "qualifying_g": 824, "dish_g": 866, "share": 0.952, "per_serving_g": 206, "plants": 3 },
     "nutrition": {
       "per_serving": {
-        "calories": 213.7,
-        "protein_g": 10.8,
-        "carbs_g": 35.4,
-        "fat_g": 4.2,
+        "calories": 207.6,
+        "protein_g": 10.5,
+        "carbs_g": 34.1,
+        "fat_g": 4.1,
         "saturated_fat_g": 0.7,
-        "fiber_g": 7.8,
+        "fiber_g": 7.3,
         "sugar_g": null,
-        "sodium_mg": 2090.3
+        "sodium_mg": 1624.6
       },
       "at_least": ["sodium_mg"],
       "left_out": [],
       "notes": [
+        "roasted red peppers: drained, counted per gram with USDA's canned (solids and liquid) values",
         "vegetable broth: sodium varies by brand; USDA's typical value is used",
         "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
       ]
@@ -3758,14 +3726,14 @@
     "plant": { "qualifying_g": 903, "dish_g": 2106, "share": 0.429, "per_serving_g": 150, "plants": 3 },
     "nutrition": {
       "per_serving": {
-        "calories": 386.6,
-        "protein_g": 7.0,
-        "carbs_g": 60.0,
-        "fat_g": 13.2,
-        "saturated_fat_g": 2.1,
-        "fiber_g": 4.3,
-        "sugar_g": 6.5,
-        "sodium_mg": 549.3
+        "calories": 392.1,
+        "protein_g": 7.2,
+        "carbs_g": 60.6,
+        "fat_g": 13.5,
+        "saturated_fat_g": 2.2,
+        "fiber_g": 4.6,
+        "sugar_g": 6.6,
+        "sodium_mg": 547.4
       },
       "at_least": ["sodium_mg"],
       "left_out": ["scotch bonnet pepper (no USDA data)"],
@@ -4457,25 +4425,7 @@
       "notes": ["soy sauce: sodium varies by brand; USDA's typical value is used"]
     }
   },
-  "9f146b290a": {
-    "servings": 4,
-    "plant": { "qualifying_g": 1070, "dish_g": 1153, "share": 0.928, "per_serving_g": 268, "plants": 4 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 265.4,
-        "protein_g": 15.2,
-        "carbs_g": 34.5,
-        "fat_g": 9.2,
-        "saturated_fat_g": 1.6,
-        "fiber_g": 5.4,
-        "sugar_g": 6.4,
-        "sodium_mg": 369.2
-      },
-      "at_least": [],
-      "left_out": ["rice vinegar (no USDA data)"],
-      "notes": ["miso: sodium varies by brand; USDA's typical value is used"]
-    }
-  },
+  "9f146b290a": { "servings": 4, "plant": { "qualifying_g": 1070, "dish_g": 1153, "share": 0.928, "per_serving_g": 268, "plants": 4 } },
   "a0dc26a00b": {
     "servings": 4,
     "plant": { "qualifying_g": 1017, "dish_g": 1955, "share": 0.52, "per_serving_g": 254, "plants": 3 },
