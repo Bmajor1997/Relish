@@ -185,7 +185,9 @@ export function create_saved_recipes(
         const entry_id = existing?.id ?? new_id();
         let photo = existing?.photo_uri ?? null;
         if (photo_uri === null) photo = null;
-        else if (photo_uri && photo_uri !== existing?.photo_uri) photo = await photos.keep_photo(photo_uri, entry_id).catch(() => photo);
+        // A changed photo goes to a file of its own, so the old one is only removed once the new one is kept and saved.
+        else if (photo_uri && photo_uri !== existing?.photo_uri)
+          photo = await photos.keep_photo(photo_uri, existing ? `${entry_id}-${new_id()}` : entry_id).catch(() => photo);
         const at = now().toISOString();
         const entry: SavedRecipe = {
           id: entry_id,

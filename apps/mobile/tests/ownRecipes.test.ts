@@ -130,9 +130,13 @@ describe("My Recipes in Saved", () => {
     const gone = JSON.parse(storage.data.get(removed_storage_name("u1")) ?? "[]") as { key: string }[];
     expect(gone.map((r) => r.key)).toContain("nana's chicken soup");
 
+    // A new photo is kept in a file of its own before the old one goes.
+    const changed = await saved.save_own("meal", { ...soup, title: "Nana's soup" }, { id: mine.id, photo_uri: "file:///cache/new.jpg" });
+    expect(changed.photo_uri).toBe("file:///kept/id4-id5.jpg");
+    expect(removed).toEqual(["file:///kept/id4.jpg"]);
     await saved.save_own("meal", { ...soup, title: "Nana's soup" }, { id: mine.id, photo_uri: null });
     expect((await saved.find(mine.id))?.photo_uri).toBeNull();
-    expect(removed).toEqual(["file:///kept/id4.jpg"]);
+    expect(removed).toEqual(["file:///kept/id4.jpg", "file:///kept/id4-id5.jpg"]);
   });
 
   it("never lets two saved recipes share a name, either way round", async () => {
