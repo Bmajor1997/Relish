@@ -69,6 +69,8 @@ class Grams(unittest.TestCase):
         self.assertEqual(grams("2|cups|chicken or vegetable broth")[0], "chicken broth")
         self.assertEqual(grams("1/2|cup|oil-packed sun-dried tomatoes, drained")[0], "sun-dried tomatoes")
         self.assertEqual(grams("30||square egg wonton wrappers")[0], "wonton wrappers")
+        self.assertEqual(grams("1/4|cup|basil pesto made with vegetarian hard cheese and pine nuts")[0], "pesto")
+        self.assertEqual(grams("1|packet (1.4 oz)|sinigang tamarind soup mix")[0], "soup mix")
         food, _ = match_food(RESOLVED, "salt-free Cajun seasoning")
         self.assertEqual(food.key, "spice blend")
 

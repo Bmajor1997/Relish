@@ -4036,28 +4036,7 @@
       ]
     }
   },
-  "8e332cdc0a": {
-    "servings": 6,
-    "plant": { "qualifying_g": 1396, "dish_g": 2197, "share": 0.635, "per_serving_g": 233, "plants": 5 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 373.7,
-        "protein_g": 19.6,
-        "carbs_g": 18.7,
-        "fat_g": 25.2,
-        "saturated_fat_g": 8.1,
-        "fiber_g": 5.6,
-        "sugar_g": 10.8,
-        "sodium_mg": 578.4
-      },
-      "at_least": [],
-      "left_out": [],
-      "notes": [
-        "'pork spareribs or belly, in pieces': worked out with the first option, spareribs",
-        "fish sauce: sodium varies by brand; USDA's typical value is used"
-      ]
-    }
-  },
+  "8e332cdc0a": { "servings": 6, "plant": { "qualifying_g": 1396, "dish_g": 2197, "share": 0.635, "per_serving_g": 233, "plants": 5 } },
   "8ecb2ad90c": {
     "servings": 4,
     "plant": { "qualifying_g": 0, "dish_g": 3883, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -6284,21 +6263,21 @@
   },
   "eaf574b10b": {
     "servings": 4,
-    "plant": { "qualifying_g": 729, "dish_g": 774, "share": 0.943, "per_serving_g": 182, "plants": 4 },
+    "plant": { "qualifying_g": 729, "dish_g": 831, "share": 0.878, "per_serving_g": 182, "plants": 4 },
     "nutrition": {
       "per_serving": {
-        "calories": 202.2,
-        "protein_g": 10.4,
-        "carbs_g": 33.0,
-        "fat_g": 4.0,
-        "saturated_fat_g": 0.6,
-        "fiber_g": 7.6,
-        "sugar_g": 2.6,
-        "sodium_mg": 741.1
+        "calories": 267.7,
+        "protein_g": 11.9,
+        "carbs_g": 34.6,
+        "fat_g": 9.9,
+        "saturated_fat_g": 1.7,
+        "fiber_g": 7.8,
+        "sugar_g": 3.6,
+        "sodium_mg": 836.0
       },
       "at_least": [],
       "left_out": [],
-      "notes": []
+      "notes": ["pesto: sodium varies by brand; USDA's typical value is used"]
     }
   },
   "eb518a460c": {

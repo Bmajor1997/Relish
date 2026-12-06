@@ -37315,18 +37315,15 @@
    },
    {
     "line": "1 packet (1.4 oz) sinigang tamarind soup mix",
-    "food": "tamarind",
-    "group": "fruit_juice",
+    "food": "soup mix",
+    "group": "sauce",
     "state": "raw",
-    "sr": {
-     "ndb": "09322",
-     "description": "Tamarinds, raw"
-    },
     "grams": [
      39.7,
      39.7
     ],
-    "how": "1.4 oz container"
+    "how": "1.4 oz container",
+    "problem": "no exact USDA food yet: soup and seasoning mixes"
    },
    {
     "line": "1  daikon radish, sliced",
@@ -37411,36 +37408,10 @@
     "how": "1 tbsp = 18 g (USDA: 1 tbsp)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 2242.0,
-    "protein_g": 117.4,
-    "carbs_g": 112.3,
-    "fat_g": 151.3,
-    "saturated_fat_g": 48.4,
-    "fiber_g": 33.9,
-    "sugar_g": 65.0,
-    "sodium_mg": 3470.2
-   },
-   "per_serving": {
-    "calories": 373.7,
-    "protein_g": 19.6,
-    "carbs_g": 18.7,
-    "fat_g": 25.2,
-    "saturated_fat_g": 8.1,
-    "fiber_g": 5.6,
-    "sugar_g": 10.8,
-    "sodium_mg": 578.4
-   },
-   "servings": 6,
-   "at_least": [],
-   "left_out": [],
-   "notes": [
-    "'pork spareribs or belly, in pieces': worked out with the first option, spareribs",
-    "fish sauce: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "sinigang tamarind soup mix"
+  ],
   "plant": {
    "qualifying_g": 1396,
    "dish_g": 2197,
@@ -97917,18 +97888,18 @@
    },
    {
     "line": "1/4 cup basil pesto made with vegetarian hard cheese and pine nuts",
-    "food": "basil",
-    "group": "seasoning",
+    "food": "pesto",
+    "group": "sauce",
     "state": "raw",
     "sr": {
-     "ndb": "02044",
-     "description": "Basil, fresh"
+     "ndb": "06626",
+     "description": "Sauce, pesto, ready-to-serve, refrigerated"
     },
     "grams": [
-     6.0,
-     6.0
+     63.0,
+     63.0
     ],
-    "how": "1 cup = 24 g (USDA: 0.25 cup leaves, whole)"
+    "how": "1 cup = 252 g (USDA: 0.25 cup)"
    },
    {
     "line": "1/2 tsp salt",
@@ -97978,35 +97949,37 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 808.7,
-    "protein_g": 41.6,
-    "carbs_g": 132.1,
-    "fat_g": 15.8,
-    "saturated_fat_g": 2.4,
-    "fiber_g": 30.2,
-    "sugar_g": 10.6,
-    "sodium_mg": 2964.3
+    "calories": 1070.7,
+    "protein_g": 47.6,
+    "carbs_g": 138.3,
+    "fat_g": 39.5,
+    "saturated_fat_g": 6.8,
+    "fiber_g": 31.3,
+    "sugar_g": 14.6,
+    "sodium_mg": 3343.9
    },
    "per_serving": {
-    "calories": 202.2,
-    "protein_g": 10.4,
-    "carbs_g": 33.0,
-    "fat_g": 4.0,
-    "saturated_fat_g": 0.6,
-    "fiber_g": 7.6,
-    "sugar_g": 2.6,
-    "sodium_mg": 741.1
+    "calories": 267.7,
+    "protein_g": 11.9,
+    "carbs_g": 34.6,
+    "fat_g": 9.9,
+    "saturated_fat_g": 1.7,
+    "fiber_g": 7.8,
+    "sugar_g": 3.6,
+    "sodium_mg": 836.0
    },
    "servings": 4,
    "at_least": [],
    "left_out": [],
-   "notes": []
+   "notes": [
+    "pesto: sodium varies by brand; USDA's typical value is used"
+   ]
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 729,
-   "dish_g": 774,
-   "share": 0.943,
+   "dish_g": 831,
+   "share": 0.878,
    "per_serving_g": 182,
    "plants": 4
   },

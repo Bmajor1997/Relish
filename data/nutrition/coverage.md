@@ -5,7 +5,7 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 394; recipes including vegetarian and vegan versions: 486
-- With nutrition: 341 (70%)
+- With nutrition: 340 (70%)
 - With Plant-packed quantities: 486 (100%)
 - Meeting the quantity thresholds: 134
 
@@ -70,6 +70,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1/2 cup finely crumbled vegan feta-style cheese
 - 1 × no exact USDA food yet: oxtail: 3 lb oxtail, in pieces
 - 1 × no exact USDA food yet: chili oil and annatto oil: 2 tbsp annatto oil or 1 tsp annatto powder
+- 1 × no exact USDA food yet: soup and seasoning mixes: 1 packet (1.4 oz) sinigang tamarind soup mix
 - 1 × no exact USDA food yet: oat cream and oat milk: 1 cup oat cream, for cooking
 - 1 × no exact USDA food yet: raw pizza dough: 1 lb pizza or bread dough
 - 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 8 oz nut-free vegan cheese
