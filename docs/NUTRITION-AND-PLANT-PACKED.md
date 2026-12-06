@@ -56,7 +56,7 @@ Plant-packed label) worked out for other ingredients. Changing the recipe source
 | "A or B" | The first option, noted |
 | A main ingredient with no amount, or wording with no mapping | **No nutrition** for that recipe |
 | A nutrient USDA doesn't report for a main ingredient | That value shows **Not known**, never 0 |
-| A food SR Legacy doesn't list (farro, mirin, paneer…) | **No stand-in.** A seasoning (a spice blend, rice vinegar, Dijon mustard, nori) or up to about a tablespoon of anything else is listed under "Not counted", and a salty one makes sodium a minimum; more than that means **no nutrition** for that recipe until the exact food is added |
+| A food SR Legacy doesn't list (farro, mirin, paneer…) | **No stand-in.** Up to about a tablespoon (15 g) of it is listed under "Not counted", and a salty one makes sodium a minimum. A seasoning (a spice blend, rice vinegar, Dijon mustard) up to 60 g is also listed there, and then every value is shown as a minimum. More than that means **no nutrition** for that recipe until the exact food is added |
 | A food named only loosely ("beef", "tortillas", "mixed berries") | Treated like a food SR Legacy doesn't list, never given a default kind |
 | A line measuring two foods ("1 lb mushrooms and 1 cup cooked lentils") | Each measured food is counted |
 | Bone-in cuts, ribs, chops, whole birds | Only the edible share, from USDA's own refuse figures where it has them |
@@ -72,10 +72,10 @@ batch. SR Legacy has no **added sugars**, so they aren't shown.
 |---|---|---|
 | Meal recipes and versions in the app | 486 (394 meals) | |
 | With Plant-packed quantities | 486 | 100% |
-| With nutrition | 335 | 69% |
+| With nutrition | 333 | 69% |
 | Cocktails | none, by design | |
 
-Every ingredient now has an amount and a food mapping. The 151 recipes without nutrition use a food that SR Legacy
+Every ingredient now has an amount and a food mapping. The 153 recipes without nutrition use a food that SR Legacy
 doesn't have (nothing stands in for it), or name two foods with one shared amount. The most common are mirin (17), cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone (11), fresh wheat, ramen, udon and rice noodles (10), porcini, king oyster, wood ear and unnamed mixed mushrooms (9), curry and chili pastes (10), gochujang, harissa, sambal and other chili pastes (9), dashi (6), vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter) (6); `data/nutrition/coverage.md` lists them all.
 
 To cover them: download FoodData Central's newer data (Foundation Foods, FNDDS and, for products like curry paste,

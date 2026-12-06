@@ -5,7 +5,7 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 394; recipes including vegetarian and vegan versions: 486
-- With nutrition: 335 (69%)
+- With nutrition: 333 (69%)
 - With Plant-packed quantities: 486 (100%)
 - Meeting the quantity thresholds: 136
 
@@ -43,6 +43,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 2 × no exact USDA food yet: porcini, king oyster and wood ear mushrooms: 2  king oyster mushrooms, sliced
 - 2 × no exact USDA food yet: low-sodium vegetable broth: 2 cups low-sodium vegetable broth
 - 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 1 cup shredded white cheese
+- 1 × no exact USDA food yet: rice vinegar: 1/2 cup rice vinegar
 - 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 12 oz fresh wheat udon noodles
 - 1 × no exact USDA food yet: empanada dough: 12  empanada dough rounds
 - 1 × no exact USDA food yet: prosciutto: 8 slices prosciutto
@@ -93,6 +94,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: andouille, chouriço and linguiça: 12 oz gluten-free andouille sausage (such as Aidells Cajun Style), sliced
 - 1 × no exact USDA food yet: dashi: 1/2 cup dashi
 - 1 × no exact USDA food yet: sweet potato starch and shirataki noodles: 8 oz sweet potato starch noodles (dangmyeon)
+- 1 × no exact USDA food yet: kimchi juice: 1/3 cup kimchi juice from the jar
 - 1 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 1 tbsp gochujang (Korean chili paste)
 - 1 × no exact USDA food yet: potato starch, tapioca starch and arrowroot: 3/4 cup potato starch
 - 1 × no exact USDA food yet: gochujang, harissa, sambal and other chili pastes: 1/4 cup gochujang (Korean chili paste)
@@ -156,6 +158,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: dashi: 1 1/2 cups dashi
 - 1 × no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise: 1/4 cup takoyaki sauce
 - 1 × no exact USDA food yet: Japanese tonkatsu, okonomiyaki and takoyaki sauces and Japanese mayonnaise: 2 tbsp Japanese mayonnaise
+- 1 × no exact USDA food yet: red or green chile sauce (a cooked sauce, not raw peppers): 1 1/2 cups red chile sauce
 - 1 × no exact USDA food yet: dashi: 1 cup dashi
 - 1 × no exact USDA food yet: curry and chili pastes: 3 tbsp green curry paste
 - 1 × no exact USDA food yet: curry and chili pastes: 3 tbsp red curry paste

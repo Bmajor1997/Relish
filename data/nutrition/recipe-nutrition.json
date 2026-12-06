@@ -4232,7 +4232,7 @@
      120.0
     ],
     "how": "1 cup = 240 g (Relish estimate x 16)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "problem": "no exact USDA food yet: rice vinegar"
    },
    {
     "line": "2 tbsp sugar",
@@ -4326,40 +4326,10 @@
     "how": "1 medium = 14 g (USDA: 1 pepper)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 1518.4,
-    "protein_g": 112.1,
-    "carbs_g": 118.7,
-    "fat_g": 65.1,
-    "saturated_fat_g": 13.5,
-    "fiber_g": null,
-    "sugar_g": null,
-    "sodium_mg": 4887.5
-   },
-   "per_serving": {
-    "calories": 379.6,
-    "protein_g": 28.0,
-    "carbs_g": 29.7,
-    "fat_g": 16.3,
-    "saturated_fat_g": 3.4,
-    "fiber_g": null,
-    "sugar_g": null,
-    "sodium_mg": 1221.9
-   },
-   "servings": 4,
-   "at_least": [],
-   "left_out": [
-    "rice vinegar (no USDA data)"
-   ],
-   "notes": [
-    "dinner rolls: sodium varies by brand; USDA's typical value is used",
-    "fish sauce: sodium varies by brand; USDA's typical value is used",
-    "mayonnaise: sodium varies by brand; USDA's typical value is used",
-    "soy sauce: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "rice vinegar"
+  ],
   "plant": {
    "qualifying_g": 278,
    "dish_g": 1150,
@@ -9633,14 +9603,22 @@
    },
    "servings": 4,
    "at_least": [
-    "sodium_mg"
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
    ],
    "left_out": [
     "spicy brown mustard (no USDA data)"
    ],
    "notes": [
     "'butter or oil': worked out with the first option, butter",
-    "bratwurst: sodium varies by brand; USDA's typical value is used"
+    "bratwurst: sodium varies by brand; USDA's typical value is used",
+    "other mustards isn't in USDA data, so every value is at least what's shown"
    ]
   },
   "unknown": [],
@@ -22744,7 +22722,14 @@
    },
    "servings": 6,
    "at_least": [
-    "sodium_mg"
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
    ],
    "left_out": [
     "Dijon mustard, divided (no USDA data)",
@@ -22755,6 +22740,7 @@
    "notes": [
     "'peanut or neutral oil, divided': worked out with the first option, peanut oil",
     "green olives: sodium varies by brand; USDA's typical value is used",
+    "other mustards isn't in USDA data, so every value is at least what's shown",
     "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
    ]
   },
@@ -23024,7 +23010,14 @@
    },
    "servings": 6,
    "at_least": [
-    "sodium_mg"
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
    ],
    "left_out": [
     "Dijon mustard, divided (no USDA data)",
@@ -23035,6 +23028,7 @@
    "notes": [
     "'peanut or neutral oil, divided': worked out with the first option, peanut oil",
     "green olives: sodium varies by brand; USDA's typical value is used",
+    "other mustards isn't in USDA data, so every value is at least what's shown",
     "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
    ]
   },
@@ -23304,7 +23298,14 @@
    },
    "servings": 6,
    "at_least": [
-    "sodium_mg"
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
    ],
    "left_out": [
     "Dijon mustard, divided (no USDA data)",
@@ -23315,6 +23316,7 @@
    "notes": [
     "'peanut or neutral oil, divided': worked out with the first option, peanut oil",
     "green olives: sodium varies by brand; USDA's typical value is used",
+    "other mustards isn't in USDA data, so every value is at least what's shown",
     "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
    ]
   },
@@ -28457,7 +28459,16 @@
     "sodium_mg": 1319.1
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
    "left_out": [
     "Bajan seasoning (green onion, thyme, parsley, garlic and hot pepper blended) (no USDA data)"
    ],
@@ -28466,6 +28477,7 @@
     "'flying fish fillets, or 1 1/2 lb thin white fish fillets, such as tilapia': worked out with the first option, tilapia",
     "'flying fish fillets, or 1 1/2 lb thin white fish fillets, such as tilapia': worked out with tilapia, which the recipe names",
     "hot sauce: sodium varies by brand; USDA's typical value is used",
+    "spice blend isn't in USDA data, so every value is at least what's shown",
     "vegetable broth: sodium varies by brand; USDA's typical value is used"
    ]
   },
@@ -28750,12 +28762,22 @@
     "sodium_mg": 1205.5
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
    "left_out": [
     "Bajan seasoning (green onion, thyme, parsley, garlic and hot pepper blended) (no USDA data)"
    ],
    "notes": [
     "hot sauce: sodium varies by brand; USDA's typical value is used",
+    "spice blend isn't in USDA data, so every value is at least what's shown",
     "vegetable broth: sodium varies by brand; USDA's typical value is used"
    ]
   },
@@ -29040,12 +29062,22 @@
     "sodium_mg": 1091.7
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
    "left_out": [
     "Bajan seasoning (green onion, thyme, parsley, garlic and hot pepper blended) (no USDA data)"
    ],
    "notes": [
     "hot sauce: sodium varies by brand; USDA's typical value is used",
+    "spice blend isn't in USDA data, so every value is at least what's shown",
     "vegetable broth: sodium varies by brand; USDA's typical value is used"
    ]
   },
@@ -31771,7 +31803,14 @@
    },
    "servings": 4,
    "at_least": [
-    "sodium_mg"
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
    ],
    "left_out": [
     "Dijon mustard (no USDA data)"
@@ -31780,6 +31819,7 @@
     "bread: sodium varies by brand; USDA's typical value is used",
     "gruyere: sodium varies by brand; USDA's typical value is used",
     "ham: sodium varies by brand; USDA's typical value is used",
+    "other mustards isn't in USDA data, so every value is at least what's shown",
     "sugar: USDA has no value for white pepper (a few grams), so it isn't counted"
    ]
   },
@@ -33562,13 +33602,21 @@
    },
    "servings": 6,
    "at_least": [
-    "sodium_mg"
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
    ],
    "left_out": [
     "berbere spice (no USDA data)"
    ],
    "notes": [
-    "chicken broth: sodium varies by brand; USDA's typical value is used"
+    "chicken broth: sodium varies by brand; USDA's typical value is used",
+    "spice blend isn't in USDA data, so every value is at least what's shown"
    ]
   },
   "unknown": [],
@@ -40665,8 +40713,13 @@
    "servings": 4,
    "at_least": [
     "calories",
+    "carbs_g",
     "fat_g",
-    "saturated_fat_g"
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
    ],
    "left_out": [
     "Shaoxing wine (no USDA data)",
@@ -40681,6 +40734,7 @@
     "hoisin: sodium varies by brand; USDA's typical value is used",
     "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used",
     "oil soaked up in frying isn't counted",
+    "rice vinegar isn't in USDA data, so every value is at least what's shown",
     "soy sauce: sodium varies by brand; USDA's typical value is used"
    ]
   },
@@ -46296,12 +46350,21 @@
    },
    "servings": 4,
    "at_least": [
-    "sodium_mg"
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
    ],
    "left_out": [
     "Dijon mustard (no USDA data)"
    ],
-   "notes": []
+   "notes": [
+    "other mustards isn't in USDA data, so every value is at least what's shown"
+   ]
   },
   "unknown": [],
   "plant": {
@@ -48354,13 +48417,22 @@
     "sodium_mg": 142.9
    },
    "servings": 6,
-   "at_least": [],
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg"
+   ],
    "left_out": [
     "galangal (no USDA data)",
     "makrut lime leaves (no USDA data)",
     "palm sugar (no USDA data)"
    ],
-   "notes": []
+   "notes": [
+    "small herbs isn't in USDA data, so every value is at least what's shown"
+   ]
   },
   "unknown": [],
   "plant": {
@@ -51375,7 +51447,7 @@
      80.0
     ],
     "how": "1 cup = 240 g (Relish estimate)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "problem": "no exact USDA food yet: kimchi juice"
    },
    {
     "line": "1/2  onion, sliced",
@@ -51547,6 +51619,7 @@
   ],
   "nutrition": null,
   "unknown": [
+   "kimchi juice from the jar",
    "gochujang (Korean chili paste)"
   ],
   "plant": {
@@ -67909,7 +67982,14 @@
     "sodium_mg": 726.5
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg"
+   ],
    "left_out": [
     "pandan leaves, tied in a knot (no USDA data)",
     "tamarind water (no USDA data)"
@@ -67917,7 +67997,8 @@
    "notes": [
     "'palm or brown sugar': worked out with the first option, brown sugar",
     "'white miso or a little extra salt': worked out with the first option, miso",
-    "miso: sodium varies by brand; USDA's typical value is used"
+    "miso: sodium varies by brand; USDA's typical value is used",
+    "tamarind water isn't in USDA data, so every value is at least what's shown"
    ]
   },
   "unknown": [],
@@ -68221,7 +68302,14 @@
     "sodium_mg": 669.3
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg"
+   ],
    "left_out": [
     "pandan leaves, tied in a knot (no USDA data)",
     "tamarind water (no USDA data)"
@@ -68229,7 +68317,8 @@
    "notes": [
     "'palm or brown sugar': worked out with the first option, brown sugar",
     "'white miso or a little extra salt': worked out with the first option, miso",
-    "miso: sodium varies by brand; USDA's typical value is used"
+    "miso: sodium varies by brand; USDA's typical value is used",
+    "tamarind water isn't in USDA data, so every value is at least what's shown"
    ]
   },
   "unknown": [],
@@ -68417,6 +68506,12 @@
    },
    "servings": 6,
    "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
     "sodium_mg"
    ],
    "left_out": [
@@ -68427,7 +68522,9 @@
    ],
    "notes": [
     "'boiled yam, plantain or rice, to serve': worked out with the first option, yam",
-    "'uziza, utazi or scent leaves (or basil), chopped': worked out with the first option, small herbs"
+    "'uziza, utazi or scent leaves (or basil), chopped': worked out with the first option, small herbs",
+    "scotch bonnet isn't in USDA data, so every value is at least what's shown",
+    "vegetable stock cubes isn't in USDA data, so every value is at least what's shown"
    ]
   },
   "unknown": [],
@@ -68625,7 +68722,14 @@
    },
    "servings": 6,
    "at_least": [
-    "sodium_mg"
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
    ],
    "left_out": [
     "Scotch bonnet peppers, minced (to taste) (no USDA data)",
@@ -68634,7 +68738,9 @@
    "notes": [
     "'oyster or king oyster mushrooms, torn into big pieces': worked out with the first option, oyster mushrooms",
     "'uziza, utazi or scent leaves (or basil), chopped': worked out with the first option, small herbs",
-    "'yam or potato, peeled and cut in chunks': worked out with the first option, yam"
+    "'yam or potato, peeled and cut in chunks': worked out with the first option, yam",
+    "scotch bonnet isn't in USDA data, so every value is at least what's shown",
+    "vegetable stock cubes isn't in USDA data, so every value is at least what's shown"
    ]
   },
   "unknown": [],
@@ -68832,7 +68938,14 @@
    },
    "servings": 6,
    "at_least": [
-    "sodium_mg"
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
    ],
    "left_out": [
     "Scotch bonnet peppers, minced (to taste) (no USDA data)",
@@ -68841,7 +68954,9 @@
    "notes": [
     "'oyster or king oyster mushrooms, torn into big pieces': worked out with the first option, oyster mushrooms",
     "'uziza, utazi or scent leaves (or basil), chopped': worked out with the first option, small herbs",
-    "'yam or potato, peeled and cut in chunks': worked out with the first option, yam"
+    "'yam or potato, peeled and cut in chunks': worked out with the first option, yam",
+    "scotch bonnet isn't in USDA data, so every value is at least what's shown",
+    "vegetable stock cubes isn't in USDA data, so every value is at least what's shown"
    ]
   },
   "unknown": [],
@@ -69750,14 +69865,20 @@
    "servings": 4,
    "at_least": [
     "calories",
+    "carbs_g",
     "fat_g",
-    "saturated_fat_g"
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
    ],
    "left_out": [
     "rice vinegar (no USDA data)"
    ],
    "notes": [
     "oil soaked up in frying isn't counted",
+    "rice vinegar isn't in USDA data, so every value is at least what's shown",
     "soy sauce: sodium varies by brand; USDA's typical value is used",
     "sugar: USDA has no value for orange zest (a few grams), so it isn't counted"
    ]
@@ -70848,6 +70969,12 @@
    },
    "servings": 6,
    "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
     "sodium_mg"
    ],
    "left_out": [
@@ -70855,7 +70982,8 @@
    ],
    "notes": [
     "'atta or all-purpose flour': worked out with the first option, whole-wheat flour",
-    "'ghee or oil': worked out with the first option, ghee"
+    "'ghee or oil': worked out with the first option, ghee",
+    "spice blend isn't in USDA data, so every value is at least what's shown"
    ]
   },
   "unknown": [],
@@ -79446,7 +79574,14 @@
    },
    "servings": 8,
    "at_least": [
-    "sodium_mg"
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
    ],
    "left_out": [
     "white wine vinegar, plus more to taste (no USDA data)",
@@ -79454,6 +79589,7 @@
    ],
    "notes": [
     "'sunflower or olive oil': worked out with the first option, olive oil",
+    "rice vinegar isn't in USDA data, so every value is at least what's shown",
     "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted",
     "vegetable broth: sodium varies by brand; USDA's typical value is used"
    ]
@@ -79700,7 +79836,14 @@
    },
    "servings": 8,
    "at_least": [
-    "sodium_mg"
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
    ],
    "left_out": [
     "white wine vinegar, plus more to taste (no USDA data)",
@@ -79708,6 +79851,7 @@
    ],
    "notes": [
     "'sunflower or olive oil': worked out with the first option, olive oil",
+    "rice vinegar isn't in USDA data, so every value is at least what's shown",
     "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted",
     "vegetable broth: sodium varies by brand; USDA's typical value is used"
    ]
@@ -88794,8 +88938,13 @@
    "servings": 4,
    "at_least": [
     "calories",
+    "carbs_g",
     "fat_g",
-    "saturated_fat_g"
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
    ],
    "left_out": [
     "Shaoxing wine (no USDA data)",
@@ -88806,6 +88955,7 @@
     "'vegetable or canola oil, for frying': worked out with the first option, vegetable oil",
     "ketchup: sodium varies by brand; USDA's typical value is used",
     "oil soaked up in frying isn't counted",
+    "rice vinegar isn't in USDA data, so every value is at least what's shown",
     "soy sauce: sodium varies by brand; USDA's typical value is used",
     "sugar: USDA has no value for white pepper (a few grams), so it isn't counted"
    ]
@@ -90448,42 +90598,13 @@
      360.0
     ],
     "how": "1 cup = 240 g (Relish estimate)",
-    "nutrition": "not in USDA data: listed as not counted"
+    "problem": "no exact USDA food yet: red or green chile sauce (a cooked sauce, not raw peppers)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 4771.8,
-    "protein_g": 140.3,
-    "carbs_g": 353.9,
-    "fat_g": 313.0,
-    "saturated_fat_g": 115.9,
-    "fiber_g": 29.2,
-    "sugar_g": 10.0,
-    "sodium_mg": 6837.5
-   },
-   "per_serving": {
-    "calories": 397.6,
-    "protein_g": 11.7,
-    "carbs_g": 29.5,
-    "fat_g": 26.1,
-    "saturated_fat_g": 9.7,
-    "fiber_g": 2.4,
-    "sugar_g": 0.8,
-    "sodium_mg": 569.8
-   },
-   "servings": 12,
-   "at_least": [
-    "sodium_mg"
-   ],
-   "left_out": [
-    "red chile sauce (no USDA data)"
-   ],
-   "notes": [
-    "chicken broth: sodium varies by brand; USDA's typical value is used"
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "red chile sauce"
+  ],
   "plant": {
    "qualifying_g": 0,
    "dish_g": 1457,
@@ -92135,7 +92256,14 @@
     "sodium_mg": 1222.6
    },
    "servings": 4,
-   "at_least": [],
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg"
+   ],
    "left_out": [
     "thin slices of fresh galangal (no USDA data)",
     "makrut (kaffir) lime leaves, torn (no USDA data)",
@@ -92147,7 +92275,8 @@
     "'palm sugar or light brown sugar': worked out with brown sugar, which the recipe names",
     "'palm sugar or light brown sugar': worked out with the first option, brown sugar",
     "fish sauce: sodium varies by brand; USDA's typical value is used",
-    "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used"
+    "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used",
+    "small herbs isn't in USDA data, so every value is at least what's shown"
    ]
   },
   "unknown": [],
@@ -93962,6 +94091,11 @@
    },
    "servings": 3,
    "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "protein_g",
+    "saturated_fat_g",
     "sodium_mg"
    ],
    "left_out": [
@@ -93971,7 +94105,9 @@
     "pickled ginger, to serve",
     "soy sauce, to serve"
    ],
-   "notes": []
+   "notes": [
+    "rice vinegar isn't in USDA data, so every value is at least what's shown"
+   ]
   },
   "unknown": [],
   "plant": {
@@ -94145,6 +94281,11 @@
    },
    "servings": 3,
    "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "protein_g",
+    "saturated_fat_g",
     "sodium_mg"
    ],
    "left_out": [
@@ -94154,7 +94295,9 @@
     "pickled ginger, to serve",
     "soy sauce, to serve"
    ],
-   "notes": []
+   "notes": [
+    "rice vinegar isn't in USDA data, so every value is at least what's shown"
+   ]
   },
   "unknown": [],
   "plant": {
@@ -94328,6 +94471,11 @@
    },
    "servings": 3,
    "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "protein_g",
+    "saturated_fat_g",
     "sodium_mg"
    ],
    "left_out": [
@@ -94337,7 +94485,9 @@
     "pickled ginger, to serve",
     "soy sauce, to serve"
    ],
-   "notes": []
+   "notes": [
+    "rice vinegar isn't in USDA data, so every value is at least what's shown"
+   ]
   },
   "unknown": [],
   "plant": {

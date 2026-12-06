@@ -203,6 +203,9 @@ SERVING = re.compile(r"\b(?:for serving|to serve|serve with|for the table|on the
 
 
 SEASONING_G = 15  # up to about a tablespoon of something USDA doesn't list is named as not counted
+# A seasoning USDA doesn't list (vinegar, mustard, a spice blend) is left out up to this much, with every value shown
+# as a minimum; more than this and the recipe has no nutrition.
+SEASONING_MAX_G = 60
 
 
 def mixture(food, subset):
@@ -425,12 +428,16 @@ def measure_recipe(recipe, foods, subset):
                         could_add[NUTRIENTS[k]] += v * food.unmeasured_max / 100
             else:
                 unknown_main.append(item)
-        elif sr is None and (food.group == "seasoning" or hi <= SEASONING_G):
+        elif sr is None and (hi <= SEASONING_G or (food.group == "seasoning" and hi <= SEASONING_MAX_G)):
             # A few grams of something USDA doesn't list: named under "Not counted", never given made-up values.
             excluded.append(f"{item} (no USDA data)")
             row["nutrition"] = "not in USDA data: listed as not counted"
             if food.salty:
                 lower_bound.add("sodium_mg")
+            if hi > SEASONING_G:
+                # More than a pinch of an unknown seasoning: everything it adds is missing, so every value is a minimum.
+                lower_bound.update(NUTRIENTS.values())
+                notes.add(f"{food.key} isn't in USDA data, so every value is at least what's shown")
         elif sr is None:
             row["problem"] = f"no exact USDA food yet: {food.pending or food.key}"
             unknown_main.append(item)
