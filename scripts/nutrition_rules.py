@@ -304,8 +304,12 @@ def expand_lines(ingredients, foods):
             continue
         main = {**ingredient, "item": item[: parts[0].start()].strip(" ,")}
         yield main, ingredient
-        for m in parts:
+        for n, m in enumerate(parts):
             sub_item = m["item"].strip()
+            # "plus 1 can (15 oz) chickpeas, drained": how it's prepared stays with the food it follows.
+            tail = item[m.end(): parts[n + 1].start() if n + 1 < len(parts) else len(item)].strip()
+            if sub_item and tail.startswith(","):
+                sub_item = f"{sub_item}{tail}"
             more = not sub_item or re.match(r"(?:for|more|to)\b", sub_item.lower())
             sub_food, _ = match_food(foods, sub_item) if not more else (None, [])
             # "plus 2 tbsp for the eggs", "plus 1 stalk finely chopped": more of the same food (not what it's for)

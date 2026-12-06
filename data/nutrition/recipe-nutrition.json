@@ -2884,7 +2884,7 @@
     "nutrition": "left out (garnish, optional or for serving)"
    },
    {
-    "line": "1  grated garlic clove",
+    "line": "1  grated garlic clove, to serve",
     "food": "garlic",
     "part_of": "1 cup plain yogurt mixed with 1 grated garlic clove, to serve",
     "group": "seasoning",
@@ -2926,7 +2926,7 @@
    "at_least": [],
    "left_out": [
     "plain yogurt",
-    "grated garlic clove"
+    "grated garlic clove, to serve"
    ],
    "notes": [
     "beef broth: sodium varies by brand; USDA's typical value is used",
@@ -22789,7 +22789,7 @@
     "how": "1 lb = 453.592 g"
    },
    {
-    "line": "1 can (15 oz) chickpeas",
+    "line": "1 can (15 oz) chickpeas, drained",
     "food": "chickpeas (canned)",
     "part_of": "3 lb extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained",
     "group": "legume",
@@ -22799,10 +22799,10 @@
      "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained, rinsed in tap water"
     },
     "grams": [
-     425.2,
-     425.2
+     255.1,
+     255.1
     ],
-    "how": "15 oz container"
+    "how": "15 oz container, drained solids 60% of the can"
    },
    {
     "line": "4  lemons, juiced",
@@ -23003,24 +23003,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2819.0,
-    "protein_g": 176.4,
-    "carbs_g": 204.5,
-    "fat_g": 165.8,
-    "saturated_fat_g": 27.4,
-    "fiber_g": 56.8,
-    "sugar_g": 63.7,
-    "sodium_mg": 5529.2
+    "calories": 2584.2,
+    "protein_g": 164.4,
+    "carbs_g": 165.6,
+    "fat_g": 161.6,
+    "saturated_fat_g": 27.0,
+    "fiber_g": 46.1,
+    "sugar_g": 56.9,
+    "sodium_mg": 5168.6
    },
    "per_serving": {
-    "calories": 469.8,
-    "protein_g": 29.4,
-    "carbs_g": 34.1,
-    "fat_g": 27.6,
-    "saturated_fat_g": 4.6,
-    "fiber_g": 9.5,
-    "sugar_g": 10.6,
-    "sodium_mg": 921.5
+    "calories": 430.7,
+    "protein_g": 27.4,
+    "carbs_g": 27.6,
+    "fat_g": 26.9,
+    "saturated_fat_g": 4.5,
+    "fiber_g": 7.7,
+    "sugar_g": 9.5,
+    "sodium_mg": 861.4
    },
    "servings": 6,
    "at_least": [
@@ -23040,10 +23040,10 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 2536,
-   "dish_g": 2966,
-   "share": 0.855,
-   "per_serving_g": 423,
+   "qualifying_g": 2366,
+   "dish_g": 2796,
+   "share": 0.846,
+   "per_serving_g": 394,
    "plants": 3
   },
   "plant_packed": true
@@ -23069,7 +23069,7 @@
     "how": "1 lb = 453.592 g"
    },
    {
-    "line": "1 can (15 oz) chickpeas",
+    "line": "1 can (15 oz) chickpeas, drained",
     "food": "chickpeas (canned)",
     "part_of": "3 lb extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained",
     "group": "legume",
@@ -23079,10 +23079,10 @@
      "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained, rinsed in tap water"
     },
     "grams": [
-     425.2,
-     425.2
+     255.1,
+     255.1
     ],
-    "how": "15 oz container"
+    "how": "15 oz container, drained solids 60% of the can"
    },
    {
     "line": "4  lemons, juiced",
@@ -23283,24 +23283,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2819.0,
-    "protein_g": 176.4,
-    "carbs_g": 204.5,
-    "fat_g": 165.8,
-    "saturated_fat_g": 27.4,
-    "fiber_g": 56.8,
-    "sugar_g": 63.7,
-    "sodium_mg": 5529.2
+    "calories": 2584.2,
+    "protein_g": 164.4,
+    "carbs_g": 165.6,
+    "fat_g": 161.6,
+    "saturated_fat_g": 27.0,
+    "fiber_g": 46.1,
+    "sugar_g": 56.9,
+    "sodium_mg": 5168.6
    },
    "per_serving": {
-    "calories": 469.8,
-    "protein_g": 29.4,
-    "carbs_g": 34.1,
-    "fat_g": 27.6,
-    "saturated_fat_g": 4.6,
-    "fiber_g": 9.5,
-    "sugar_g": 10.6,
-    "sodium_mg": 921.5
+    "calories": 430.7,
+    "protein_g": 27.4,
+    "carbs_g": 27.6,
+    "fat_g": 26.9,
+    "saturated_fat_g": 4.5,
+    "fiber_g": 7.7,
+    "sugar_g": 9.5,
+    "sodium_mg": 861.4
    },
    "servings": 6,
    "at_least": [
@@ -23320,10 +23320,10 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 2536,
-   "dish_g": 2966,
-   "share": 0.855,
-   "per_serving_g": 423,
+   "qualifying_g": 2366,
+   "dish_g": 2796,
+   "share": 0.846,
+   "per_serving_g": 394,
    "plants": 3
   },
   "plant_packed": true
@@ -29388,7 +29388,7 @@
     "how": "1 cup = 220 g (USDA: 1 cup)"
    },
    {
-    "line": "2 tbsp ketchup and hot sauce",
+    "line": "2 tbsp ketchup and hot sauce, for dipping",
     "food": "ketchup",
     "part_of": "1/2 cup mayonnaise mixed with 2 tbsp ketchup and hot sauce, for dipping",
     "group": "sauce",
@@ -29650,7 +29650,7 @@
     "how": "1 cup = 220 g (USDA: 1 cup)"
    },
    {
-    "line": "2 tbsp ketchup and hot sauce",
+    "line": "2 tbsp ketchup and hot sauce, for dipping",
     "food": "ketchup",
     "part_of": "1/2 cup mayonnaise mixed with 2 tbsp ketchup and hot sauce, for dipping",
     "group": "sauce",
@@ -29874,7 +29874,7 @@
     "problem": "no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter)"
    },
    {
-    "line": "2 tbsp ketchup and hot sauce",
+    "line": "2 tbsp ketchup and hot sauce, for dipping",
     "food": "ketchup",
     "part_of": "1/2 cup vegan mayo mixed with 2 tbsp ketchup and hot sauce, for dipping",
     "group": "sauce",
@@ -33723,7 +33723,7 @@
     "how": "1 tbsp = 16 g (USDA: 1 tbsp)"
    },
    {
-    "line": "1 tbsp rice vinegar",
+    "line": "1 tbsp rice vinegar, for dipping",
     "food": "rice vinegar",
     "part_of": "3 tbsp soy sauce and 1 tbsp rice vinegar, for dipping",
     "group": "seasoning",
@@ -51264,7 +51264,7 @@
     "how": "1 oz = 28.3495 g"
    },
    {
-    "line": "1 tbsp cornstarch",
+    "line": "1 tbsp cornstarch, a pinch of turmeric and a pinch of salt",
     "food": "cornstarch",
     "part_of": "7 oz silken tofu, blended with 1 tbsp cornstarch, a pinch of turmeric and a pinch of salt",
     "group": "grain",
@@ -60272,7 +60272,7 @@
     "how": "1 medium = 182 g (USDA: 1 medium (3\" dia))"
    },
    {
-    "line": "1  pear",
+    "line": "1  pear, diced",
     "food": "pear",
     "part_of": "1  apple and 1 pear, diced",
     "group": "fruit",
@@ -63178,7 +63178,7 @@
     "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
    },
    {
-    "line": "3  garlic cloves",
+    "line": "3  garlic cloves, roasted",
     "food": "garlic",
     "part_of": "1/2  onion and 3 garlic cloves, roasted",
     "group": "seasoning",
@@ -89769,7 +89769,7 @@
     "nutrition": "left out (garnish, optional or for serving)"
    },
    {
-    "line": "1/2  onion finely chopped",
+    "line": "1/2  onion finely chopped, to serve",
     "food": "onion",
     "part_of": "1/2  white onion, plus 1/2 onion finely chopped, to serve",
     "group": "vegetable",

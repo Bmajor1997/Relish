@@ -4718,7 +4718,7 @@
         "sodium_mg": 2034.7
       },
       "at_least": [],
-      "left_out": ["plain yogurt", "grated garlic clove"],
+      "left_out": ["plain yogurt", "grated garlic clove, to serve"],
       "notes": [
         "beef broth: sodium varies by brand; USDA's typical value is used",
         "grape leaves: drained, counted per gram with USDA's canned (solids and liquid) values"
@@ -6699,17 +6699,17 @@
   "f727b0f908": { "servings": 4, "plant": { "qualifying_g": 794, "dish_g": 1503, "share": 0.528, "per_serving_g": 198, "plants": 1 } },
   "f7f49fbd0e": {
     "servings": 6,
-    "plant": { "qualifying_g": 2536, "dish_g": 2966, "share": 0.855, "per_serving_g": 423, "plants": 3 },
+    "plant": { "qualifying_g": 2366, "dish_g": 2796, "share": 0.846, "per_serving_g": 394, "plants": 3 },
     "nutrition": {
       "per_serving": {
-        "calories": 469.8,
-        "protein_g": 29.4,
-        "carbs_g": 34.1,
-        "fat_g": 27.6,
-        "saturated_fat_g": 4.6,
-        "fiber_g": 9.5,
-        "sugar_g": 10.6,
-        "sodium_mg": 921.5
+        "calories": 430.7,
+        "protein_g": 27.4,
+        "carbs_g": 27.6,
+        "fat_g": 26.9,
+        "saturated_fat_g": 4.5,
+        "fiber_g": 7.7,
+        "sugar_g": 9.5,
+        "sodium_mg": 861.4
       },
       "at_least": ["sodium_mg"],
       "left_out": [
