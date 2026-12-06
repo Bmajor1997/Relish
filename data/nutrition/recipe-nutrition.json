@@ -1534,7 +1534,7 @@
      2.0,
      2.0
     ],
-    "how": "1 medium = 0.5 g (Relish estimate)",
+    "how": "1 leaf = 0.5 g (Relish estimate)",
     "nutrition": "left out (garnish, optional or for serving)"
    },
    {
@@ -1826,7 +1826,7 @@
      2.0,
      2.0
     ],
-    "how": "1 medium = 0.5 g (Relish estimate)",
+    "how": "1 leaf = 0.5 g (Relish estimate)",
     "nutrition": "left out (garnish, optional or for serving)"
    },
    {
@@ -2118,7 +2118,7 @@
      2.0,
      2.0
     ],
-    "how": "1 medium = 0.5 g (Relish estimate)",
+    "how": "1 leaf = 0.5 g (Relish estimate)",
     "nutrition": "left out (garnish, optional or for serving)"
    },
    {
@@ -2962,7 +2962,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "2 tbsp olive oil",
@@ -3168,7 +3168,7 @@
      3.0,
      3.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1/2 tsp salt",
@@ -3361,7 +3361,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "3/4 tsp salt",
@@ -4859,7 +4859,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tsp cornstarch",
@@ -6631,7 +6631,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "2 tbsp olive oil",
@@ -9082,7 +9082,7 @@
      24.0,
      24.0
     ],
-    "how": "1 medium = 6 g (USDA: 1 leaf inner)"
+    "how": "1 leaf = 6 g (USDA: 1 leaf inner)"
    },
    {
     "line": "1  large ripe tomato, sliced",
@@ -10476,7 +10476,7 @@
      160.0,
      160.0
     ],
-    "how": "1 medium = 40 g (USDA: 1 stalk, medium (7-1/2\" - 8\" long))"
+    "how": "1 stalk = 40 g (USDA: 1 stalk, medium (7-1/2\" - 8\" long))"
    }
   ],
   "nutrition": {
@@ -11811,7 +11811,7 @@
      8.0,
      8.0
     ],
-    "how": "1 medium = 4 g (Relish estimate)"
+    "how": "1 fillet = 4 g (Relish estimate)"
    },
    {
     "line": "1 clove garlic",
@@ -13601,7 +13601,7 @@
      80.0,
      80.0
     ],
-    "how": "1 medium = 40 g (USDA: 1 stalk, medium (7-1/2\" - 8\" long))"
+    "how": "1 stalk = 40 g (USDA: 1 stalk, medium (7-1/2\" - 8\" long))"
    },
    {
     "line": "2  garlic cloves, minced",
@@ -13616,7 +13616,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 can diced tomatoes (14.5 oz)",
@@ -13751,7 +13751,7 @@
      116.0,
      116.0
     ],
-    "how": "1 medium = 29 g (Relish estimate)"
+    "how": "1 slice = 29 g (USDA: 1 slice)"
    }
   ],
   "nutrition": {
@@ -16278,7 +16278,7 @@
      3.0,
      3.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "2 tbsp fresh lemon juice",
@@ -17116,7 +17116,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tbsp olive oil",
@@ -21313,7 +21313,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "2 tbsp fresh ginger, cut into matchsticks",
@@ -21507,7 +21507,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "2 tbsp fresh ginger, cut into matchsticks",
@@ -21701,7 +21701,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "2 tbsp fresh ginger, cut into matchsticks",
@@ -23268,7 +23268,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tbsp curry powder",
@@ -23528,7 +23528,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tbsp olive oil",
@@ -23736,7 +23736,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tsp ground cumin",
@@ -25690,7 +25690,7 @@
      3.0,
      3.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1/4 tsp salt",
@@ -25861,7 +25861,7 @@
      3.0,
      3.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1/4 tsp salt",
@@ -26232,7 +26232,7 @@
      24.0,
      24.0
     ],
-    "how": "1 medium = 6 g (USDA: 1 leaf inner)"
+    "how": "1 leaf = 6 g (USDA: 1 leaf inner)"
    },
    {
     "line": "1  tomato, sliced",
@@ -26951,7 +26951,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1  lime, zested and juiced",
@@ -27082,7 +27082,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tbsp grated ginger",
@@ -27340,7 +27340,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tbsp grated ginger",
@@ -27893,7 +27893,7 @@
      40.0,
      40.0
     ],
-    "how": "1 medium = 40 g (USDA: 1 stalk, medium (7-1/2\" - 8\" long))"
+    "how": "1 stalk = 40 g (USDA: 1 stalk, medium (7-1/2\" - 8\" long))"
    },
    {
     "line": "2  garlic cloves, minced",
@@ -27908,7 +27908,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 lb Yukon Gold potatoes, diced into 1/2-inch pieces",
@@ -28075,7 +28075,7 @@
      920.0,
      920.0
     ],
-    "how": "1 medium = 115 g (Relish estimate)"
+    "how": "1 fillet = 115 g (Relish estimate)"
    },
    {
     "line": "2  limes, juiced",
@@ -28271,7 +28271,7 @@
      120.0,
      120.0
     ],
-    "how": "1 medium = 12 g (Relish estimate)"
+    "how": "1 pod = 12 g (Relish estimate)"
    },
    {
     "line": "4 cups water, for the cou-cou",
@@ -28564,7 +28564,7 @@
      120.0,
      120.0
     ],
-    "how": "1 medium = 12 g (Relish estimate)"
+    "how": "1 pod = 12 g (Relish estimate)"
    },
    {
     "line": "4 cups water, for the cou-cou",
@@ -28854,7 +28854,7 @@
      120.0,
      120.0
     ],
-    "how": "1 medium = 12 g (Relish estimate)"
+    "how": "1 pod = 12 g (Relish estimate)"
    },
    {
     "line": "4 cups water, for the cou-cou",
@@ -29858,7 +29858,7 @@
      80.0,
      80.0
     ],
-    "how": "1 medium = 40 g (USDA: 1 stalk, medium (7-1/2\" - 8\" long))"
+    "how": "1 stalk = 40 g (USDA: 1 stalk, medium (7-1/2\" - 8\" long))"
    },
    {
     "line": "3/4 cup uncooked wild-rice blend",
@@ -30097,7 +30097,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 can diced tomatoes (14 oz)",
@@ -30235,7 +30235,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1/2 cup drained sun-dried tomatoes, chopped",
@@ -31593,10 +31593,10 @@
      "description": "Bread, white, commercially prepared (includes soft bread crumbs)"
     },
     "grams": [
-     200.0,
-     200.0
+     232.0,
+     232.0
     ],
-    "how": "1 medium = 25 g (Relish estimate)"
+    "how": "1 slice = 29 g (USDA: 1 slice)"
    },
    {
     "line": "2 tbsp Dijon mustard",
@@ -31646,24 +31646,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2342.4,
-    "protein_g": 137.5,
-    "carbs_g": 139.9,
-    "fat_g": 135.7,
-    "saturated_fat_g": 72.5,
-    "fiber_g": 10.1,
-    "sugar_g": 31.0,
-    "sodium_mg": 6328.3
+    "calories": 2427.6,
+    "protein_g": 140.3,
+    "carbs_g": 155.8,
+    "fat_g": 136.8,
+    "saturated_fat_g": 72.7,
+    "fiber_g": 11.0,
+    "sugar_g": 32.8,
+    "sodium_mg": 6485.1
    },
    "per_serving": {
-    "calories": 585.6,
-    "protein_g": 34.4,
-    "carbs_g": 35.0,
-    "fat_g": 33.9,
-    "saturated_fat_g": 18.1,
-    "fiber_g": 2.5,
-    "sugar_g": 7.7,
-    "sodium_mg": 1582.1
+    "calories": 606.9,
+    "protein_g": 35.1,
+    "carbs_g": 38.9,
+    "fat_g": 34.2,
+    "saturated_fat_g": 18.2,
+    "fiber_g": 2.7,
+    "sugar_g": 8.2,
+    "sodium_mg": 1621.3
    },
    "servings": 4,
    "at_least": [],
@@ -31679,7 +31679,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 1095,
+   "dish_g": 1127,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -32731,7 +32731,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "6 cups low-sodium chicken broth",
@@ -32795,7 +32795,7 @@
      204.0,
      204.0
     ],
-    "how": "1 medium = 102 g (USDA: 1 ear, medium (6-3/4\" to 7-1/2\" long) yields)"
+    "how": "1 ear = 102 g (USDA: 1 ear, medium (6-3/4\" to 7-1/2\" long) yields)"
    },
    {
     "line": "1 tsp dried oregano",
@@ -32929,7 +32929,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "6 cups vegetable broth",
@@ -32993,7 +32993,7 @@
      204.0,
      204.0
     ],
-    "how": "1 medium = 102 g (USDA: 1 ear, medium (6-3/4\" to 7-1/2\" long) yields)"
+    "how": "1 ear = 102 g (USDA: 1 ear, medium (6-3/4\" to 7-1/2\" long) yields)"
    },
    {
     "line": "1 can chickpeas (15 oz), drained and rinsed",
@@ -33142,7 +33142,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "6 cups vegetable broth",
@@ -33206,7 +33206,7 @@
      204.0,
      204.0
     ],
-    "how": "1 medium = 102 g (USDA: 1 ear, medium (6-3/4\" to 7-1/2\" long) yields)"
+    "how": "1 ear = 102 g (USDA: 1 ear, medium (6-3/4\" to 7-1/2\" long) yields)"
    },
    {
     "line": "1 can chickpeas (15 oz), drained and rinsed",
@@ -34630,7 +34630,7 @@
      408.0,
      408.0
     ],
-    "how": "1 medium = 102 g (USDA: 1 ear, medium (6-3/4\" to 7-1/2\" long) yields)"
+    "how": "1 ear = 102 g (USDA: 1 ear, medium (6-3/4\" to 7-1/2\" long) yields)"
    },
    {
     "line": "1 tbsp vegetable oil",
@@ -34807,7 +34807,7 @@
      408.0,
      408.0
     ],
-    "how": "1 medium = 102 g (USDA: 1 ear, medium (6-3/4\" to 7-1/2\" long) yields)"
+    "how": "1 ear = 102 g (USDA: 1 ear, medium (6-3/4\" to 7-1/2\" long) yields)"
    },
    {
     "line": "1 tbsp vegetable oil",
@@ -34984,7 +34984,7 @@
      408.0,
      408.0
     ],
-    "how": "1 medium = 102 g (USDA: 1 ear, medium (6-3/4\" to 7-1/2\" long) yields)"
+    "how": "1 ear = 102 g (USDA: 1 ear, medium (6-3/4\" to 7-1/2\" long) yields)"
    },
    {
     "line": "1 tbsp vegetable oil",
@@ -36352,7 +36352,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 lb green beans, trimmed",
@@ -39486,7 +39486,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tsp ground cumin",
@@ -39666,7 +39666,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "2 cans black beans (15 oz each), drained and rinsed",
@@ -39996,7 +39996,7 @@
      12.0,
      12.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1/2 tsp salt, plus more to taste",
@@ -40144,7 +40144,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "2 tbsp olive oil",
@@ -40968,7 +40968,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tsp ground coriander",
@@ -41392,7 +41392,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "3 tbsp soy sauce",
@@ -41547,7 +41547,7 @@
      60.0,
      60.0
     ],
-    "how": "1 large = 7.5 g (USDA: 1 leaf, medium)"
+    "how": "1 leaf = 7.5 g (USDA: 1 leaf, medium)"
    },
    {
     "line": "1  carrot, grated",
@@ -41637,7 +41637,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "2 tbsp soy sauce",
@@ -42089,7 +42089,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 can crushed tomatoes (28 oz)",
@@ -42252,7 +42252,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 can crushed tomatoes (28 oz)",
@@ -42387,7 +42387,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tbsp grated ginger",
@@ -42474,7 +42474,7 @@
      7.5,
      7.5
     ],
-    "how": "1 medium = 7.5 g (USDA: 1 leaf, medium)"
+    "how": "1 leaf = 7.5 g (USDA: 1 leaf, medium)"
    },
    {
     "line": "1  cucumber, thinly sliced",
@@ -42794,7 +42794,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 can crushed tomatoes (14.5 oz)",
@@ -42891,7 +42891,7 @@
      116.0,
      116.0
     ],
-    "how": "1 medium = 29 g (Relish estimate)"
+    "how": "1 slice = 29 g (USDA: 1 slice)"
    }
   ],
   "nutrition": {
@@ -42995,7 +42995,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 can crushed tomatoes (14.5 oz)",
@@ -43092,7 +43092,7 @@
      116.0,
      116.0
     ],
-    "how": "1 medium = 29 g (Relish estimate)"
+    "how": "1 slice = 29 g (USDA: 1 slice)"
    }
   ],
   "nutrition": {
@@ -43196,7 +43196,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 can crushed tomatoes (14.5 oz)",
@@ -43293,7 +43293,7 @@
      116.0,
      116.0
     ],
-    "how": "1 medium = 29 g (Relish estimate)"
+    "how": "1 slice = 29 g (USDA: 1 slice)"
    }
   ],
   "nutrition": {
@@ -46205,7 +46205,7 @@
      3.0,
      3.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1/2 tsp dried thyme",
@@ -46390,7 +46390,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "2 cans black-eyed peas (15 oz each), drained and rinsed",
@@ -47677,7 +47677,7 @@
      5.0,
      5.0
     ],
-    "how": "1 medium = 0.5 g (Relish estimate)",
+    "how": "1 leaf = 0.5 g (Relish estimate)",
     "nutrition": "not in USDA data: listed as not counted"
    },
    {
@@ -48245,7 +48245,7 @@
      3.0,
      3.0
     ],
-    "how": "1 medium = 0.5 g (Relish estimate)",
+    "how": "1 leaf = 0.5 g (Relish estimate)",
     "nutrition": "not in USDA data: listed as not counted"
    },
    {
@@ -54613,7 +54613,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 can chickpeas (15 oz), drained and rinsed",
@@ -54957,7 +54957,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 cup long-grain white rice, rinsed",
@@ -55166,7 +55166,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1  lemon, zested and juiced",
@@ -55373,7 +55373,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1  lemon, juiced and zested",
@@ -55549,7 +55549,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1  lemon, zested and juiced",
@@ -55710,7 +55710,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1/2 tsp ground cumin",
@@ -56391,7 +56391,7 @@
      30.0,
      30.0
     ],
-    "how": "1 medium = 7.5 g (USDA: 1 leaf, medium)",
+    "how": "1 leaf = 7.5 g (USDA: 1 leaf, medium)",
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
@@ -59222,7 +59222,7 @@
      5.0,
      5.0
     ],
-    "how": "1 medium = 0.5 g (Relish estimate)",
+    "how": "1 leaf = 0.5 g (Relish estimate)",
     "nutrition": "not in USDA data: listed as not counted"
    },
    {
@@ -59847,7 +59847,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "2 tbsp olive oil",
@@ -60507,7 +60507,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tbsp fresh ginger, minced",
@@ -64375,7 +64375,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tbsp olive oil",
@@ -64826,7 +64826,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tsp cumin",
@@ -65626,7 +65626,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "2 1/2 cups vegetable broth",
@@ -65787,7 +65787,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "8 oz mushrooms, sliced",
@@ -65996,7 +65996,7 @@
      80.0,
      80.0
     ],
-    "how": "1 medium = 40 g (USDA: 1 stalk, medium (7-1/2\" - 8\" long))"
+    "how": "1 stalk = 40 g (USDA: 1 stalk, medium (7-1/2\" - 8\" long))"
    },
    {
     "line": "2  garlic cloves, minced",
@@ -66011,7 +66011,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "3/4 cup pearl barley, rinsed",
@@ -66123,10 +66123,10 @@
      "description": "Cabbage, raw"
     },
     "grams": [
-     9984.0,
-     9984.0
+     264.0,
+     264.0
     ],
-    "how": "1 large = 1248 g (USDA: 1 head, large (about 7\" dia))"
+    "how": "1 leaf = 33 g (USDA: 1 leaf, large)"
    },
    {
     "line": "3/4 cup quick-cooking barley",
@@ -66208,7 +66208,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tsp dried thyme",
@@ -66288,24 +66288,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 3527.3,
-    "protein_g": 159.6,
-    "carbs_g": 752.1,
-    "fat_g": 41.1,
-    "saturated_fat_g": 7.9,
-    "fiber_g": 287.2,
-    "sugar_g": 351.3,
-    "sodium_mg": 3895.8
+    "calories": 1097.3,
+    "protein_g": 35.2,
+    "carbs_g": 188.3,
+    "fat_g": 31.4,
+    "saturated_fat_g": 4.6,
+    "fiber_g": 44.2,
+    "sugar_g": 40.2,
+    "sodium_mg": 2146.2
    },
    "per_serving": {
-    "calories": 881.8,
-    "protein_g": 39.9,
-    "carbs_g": 188.0,
-    "fat_g": 10.3,
-    "saturated_fat_g": 2.0,
-    "fiber_g": 71.8,
-    "sugar_g": 87.8,
-    "sodium_mg": 973.9
+    "calories": 274.3,
+    "protein_g": 8.8,
+    "carbs_g": 47.1,
+    "fat_g": 7.9,
+    "saturated_fat_g": 1.1,
+    "fiber_g": 11.1,
+    "sugar_g": 10.1,
+    "sodium_mg": 536.5
    },
    "servings": 4,
    "at_least": [],
@@ -66314,10 +66314,10 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 10805,
-   "dish_g": 11345,
-   "share": 0.952,
-   "per_serving_g": 2701,
+   "qualifying_g": 1085,
+   "dish_g": 1625,
+   "share": 0.668,
+   "per_serving_g": 271,
    "plants": 4
   },
   "plant_packed": true
@@ -66567,7 +66567,7 @@
      60.0,
      60.0
     ],
-    "how": "1 large = 7.5 g (USDA: 1 leaf, medium)"
+    "how": "1 leaf = 7.5 g (USDA: 1 leaf, medium)"
    },
    {
     "line": "1  carrot, grated",
@@ -66612,7 +66612,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tbsp grated ginger",
@@ -67146,7 +67146,7 @@
      1.5,
      1.5
     ],
-    "how": "1 medium = 0.5 g (Relish estimate)",
+    "how": "1 leaf = 0.5 g (Relish estimate)",
     "nutrition": "not in USDA data: listed as not counted"
    },
    {
@@ -67421,7 +67421,7 @@
      1.5,
      1.5
     ],
-    "how": "1 medium = 0.5 g (Relish estimate)",
+    "how": "1 leaf = 0.5 g (Relish estimate)",
     "nutrition": "not in USDA data: listed as not counted"
    },
    {
@@ -67735,7 +67735,7 @@
      1.5,
      1.5
     ],
-    "how": "1 medium = 0.5 g (Relish estimate)",
+    "how": "1 leaf = 0.5 g (Relish estimate)",
     "nutrition": "not in USDA data: listed as not counted"
    },
    {
@@ -71090,8 +71090,11 @@
      "ndb": "02042",
      "description": "Spices, thyme, dried"
     },
-    "problem": "no weight for one thyme",
-    "nutrition": "not measured; left out"
+    "grams": [
+     2.0,
+     2.0
+    ],
+    "how": "1 sprig = 0.5 g (Relish estimate)"
    },
    {
     "line": "1/4 cup water",
@@ -71103,36 +71106,34 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1821.2,
-    "protein_g": 100.1,
-    "carbs_g": 62.8,
-    "fat_g": 130.2,
-    "saturated_fat_g": 39.3,
-    "fiber_g": 12.0,
-    "sugar_g": 42.8,
-    "sodium_mg": 2123.7
+    "calories": 1826.7,
+    "protein_g": 100.3,
+    "carbs_g": 64.1,
+    "fat_g": 130.3,
+    "saturated_fat_g": 39.4,
+    "fiber_g": 12.7,
+    "sugar_g": 42.9,
+    "sodium_mg": 2124.8
    },
    "per_serving": {
-    "calories": 455.3,
-    "protein_g": 25.0,
-    "carbs_g": 15.7,
-    "fat_g": 32.5,
+    "calories": 456.7,
+    "protein_g": 25.1,
+    "carbs_g": 16.0,
+    "fat_g": 32.6,
     "saturated_fat_g": 9.8,
-    "fiber_g": 3.0,
+    "fiber_g": 3.2,
     "sugar_g": 10.7,
-    "sodium_mg": 530.9
+    "sodium_mg": 531.2
    },
    "servings": 4,
-   "at_least": [
-    "carbs_g"
-   ],
+   "at_least": [],
    "left_out": [],
    "notes": []
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 474,
-   "dish_g": 1081,
+   "dish_g": 1079,
    "share": 0.439,
    "per_serving_g": 118,
    "plants": 2
@@ -71515,7 +71516,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tsp chopped fresh rosemary",
@@ -71709,7 +71710,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "3  anchovy fillets",
@@ -71724,7 +71725,7 @@
      12.0,
      12.0
     ],
-    "how": "1 medium = 4 g (Relish estimate)"
+    "how": "1 fillet = 4 g (Relish estimate)"
    },
    {
     "line": "1/4 tsp red pepper flakes",
@@ -73643,7 +73644,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tsp smoked paprika",
@@ -73812,7 +73813,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tsp smoked paprika",
@@ -73981,7 +73982,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tsp smoked paprika",
@@ -74180,7 +74181,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "2 tbsp soy sauce",
@@ -77748,7 +77749,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "2 tbsp olive oil, divided",
@@ -78109,7 +78110,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 jar (12 oz) roasted red peppers, drained",
@@ -78344,7 +78345,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tbsp olive oil",
@@ -78587,7 +78588,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tsp dried oregano",
@@ -80283,7 +80284,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 can diced tomatoes (14 oz)",
@@ -83725,7 +83726,7 @@
      1.5,
      1.5
     ],
-    "how": "1 small = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    }
   ],
   "nutrition": {
@@ -84713,7 +84714,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 can black beans (15 oz), drained and rinsed",
@@ -85433,7 +85434,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 can crushed tomatoes (14.5 oz)",
@@ -86486,7 +86487,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tbsp olive oil",
@@ -86886,7 +86887,7 @@
      3.0,
      3.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 cup ricotta",
@@ -87344,7 +87345,7 @@
      5.0,
      5.0
     ],
-    "how": "1 medium = 0.5 g (Relish estimate)",
+    "how": "1 leaf = 0.5 g (Relish estimate)",
     "nutrition": "not in USDA data: listed as not counted"
    },
    {
@@ -88790,7 +88791,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 lb sweet potatoes, peeled and diced",
@@ -89018,7 +89019,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tbsp olive oil",
@@ -91180,7 +91181,7 @@
      2.0,
      2.0
     ],
-    "how": "1 medium = 0.5 g (Relish estimate)",
+    "how": "1 leaf = 0.5 g (Relish estimate)",
     "nutrition": "not in USDA data: listed as not counted"
    },
    {
@@ -91599,10 +91600,10 @@
     "group": "seasoning",
     "state": "raw",
     "grams": [
-     6.0,
-     6.0
+     24.0,
+     24.0
     ],
-    "how": "1 medium = 0.5 g (Relish estimate)",
+    "how": "1 slice = 2 g (Relish estimate)",
     "nutrition": "not in USDA data: listed as not counted"
    },
    {
@@ -91755,8 +91756,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 170,
-   "dish_g": 1456,
-   "share": 0.117,
+   "dish_g": 1474,
+   "share": 0.115,
    "per_serving_g": 43,
    "plants": 1
   },
@@ -91832,10 +91833,10 @@
     "group": "seasoning",
     "state": "raw",
     "grams": [
-     6.0,
-     6.0
+     24.0,
+     24.0
     ],
-    "how": "1 medium = 0.5 g (Relish estimate)",
+    "how": "1 slice = 2 g (Relish estimate)",
     "nutrition": "not in USDA data: listed as not counted"
    },
    {
@@ -91988,8 +91989,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 680,
-   "dish_g": 1507,
-   "share": 0.452,
+   "dish_g": 1525,
+   "share": 0.446,
    "per_serving_g": 170,
    "plants": 2
   },
@@ -92065,10 +92066,10 @@
     "group": "seasoning",
     "state": "raw",
     "grams": [
-     6.0,
-     6.0
+     24.0,
+     24.0
     ],
-    "how": "1 medium = 0.5 g (Relish estimate)",
+    "how": "1 slice = 2 g (Relish estimate)",
     "nutrition": "not in USDA data: listed as not counted"
    },
    {
@@ -92221,8 +92222,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 680,
-   "dish_g": 1507,
-   "share": 0.452,
+   "dish_g": 1525,
+   "share": 0.446,
    "per_serving_g": 170,
    "plants": 2
   },
@@ -92289,7 +92290,7 @@
      3.0,
      3.0
     ],
-    "how": "1 medium = 0.5 g (Relish estimate)",
+    "how": "1 leaf = 0.5 g (Relish estimate)",
     "nutrition": "not in USDA data: listed as not counted"
    },
    {
@@ -92515,7 +92516,7 @@
      3.0,
      3.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1/2 tsp salt",
@@ -92710,7 +92711,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tbsp olive oil",
@@ -95257,7 +95258,7 @@
      24.0,
      24.0
     ],
-    "how": "1 medium = 6 g (USDA: 1 leaf inner)"
+    "how": "1 leaf = 6 g (USDA: 1 leaf inner)"
    }
   ],
   "nutrition": {
@@ -95525,7 +95526,7 @@
      80.0,
      80.0
     ],
-    "how": "1 medium = 40 g (USDA: 1 stalk, medium (7-1/2\" - 8\" long))"
+    "how": "1 stalk = 40 g (USDA: 1 stalk, medium (7-1/2\" - 8\" long))"
    },
    {
     "line": "3  garlic cloves, minced",
@@ -95540,7 +95541,7 @@
      9.0,
      9.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 can diced tomatoes (14.5 oz)",
@@ -95645,7 +95646,7 @@
      116.0,
      116.0
     ],
-    "how": "1 medium = 29 g (Relish estimate)"
+    "how": "1 slice = 29 g (USDA: 1 slice)"
    }
   ],
   "nutrition": {
@@ -96707,7 +96708,7 @@
      80.0,
      80.0
     ],
-    "how": "1 medium = 40 g (USDA: 1 stalk, medium (7-1/2\" - 8\" long))"
+    "how": "1 stalk = 40 g (USDA: 1 stalk, medium (7-1/2\" - 8\" long))"
    },
    {
     "line": "2  garlic cloves, minced",
@@ -96722,7 +96723,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 1/2 cups dried green split peas, rinsed and picked over",
@@ -97656,7 +97657,7 @@
      6.0,
      6.0
     ],
-    "how": "1 medium = 3 g (USDA: 1 clove)"
+    "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
     "line": "1 tbsp olive oil",
@@ -97918,18 +97919,18 @@
    },
    {
     "line": "30  square egg wonton wrappers",
-    "food": "eggs",
-    "group": "protein",
+    "food": "wonton wrappers",
+    "group": "grain",
     "state": "raw",
     "sr": {
-     "ndb": "01123",
-     "description": "Egg, whole, raw, fresh"
+     "ndb": "18368",
+     "description": "Wonton wrappers (includes egg roll wrappers)"
     },
     "grams": [
-     1320.0,
-     1320.0
+     240.0,
+     240.0
     ],
-    "how": "1 medium = 44 g (USDA: 1 medium)"
+    "how": "1 medium = 8 g (Relish estimate)"
    },
    {
     "line": "6 cups low-sodium chicken broth",
@@ -97955,8 +97956,11 @@
      "ndb": "11216",
      "description": "Ginger root, raw"
     },
-    "problem": "no weight for one ginger",
-    "nutrition": "not measured; left out"
+    "grams": [
+     9.0,
+     9.0
+    ],
+    "how": "1 slice = 3 g (Relish estimate)"
    },
    {
     "line": "2  baby bok choy, halved",
@@ -98003,24 +98007,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2888.1,
-    "protein_g": 259.4,
-    "carbs_g": 27.1,
-    "fat_g": 187.5,
-    "saturated_fat_g": 61.8,
+    "calories": 1706.1,
+    "protein_g": 117.2,
+    "carbs_g": 158.1,
+    "fat_g": 65.6,
+    "saturated_fat_g": 21.2,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 10007.3
+    "sodium_mg": 9506.9
    },
    "per_serving": {
-    "calories": 722.0,
-    "protein_g": 64.8,
-    "carbs_g": 6.8,
-    "fat_g": 46.9,
-    "saturated_fat_g": 15.4,
+    "calories": 426.5,
+    "protein_g": 29.3,
+    "carbs_g": 39.5,
+    "fat_g": 16.4,
+    "saturated_fat_g": 5.3,
     "fiber_g": null,
     "sugar_g": null,
-    "sodium_mg": 2501.8
+    "sodium_mg": 2376.7
    },
    "servings": 4,
    "at_least": [
@@ -98035,8 +98039,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 250,
-   "dish_g": 2057,
-   "share": 0.122,
+   "dish_g": 980,
+   "share": 0.255,
    "per_serving_g": 62,
    "plants": 2
   },

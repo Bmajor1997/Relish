@@ -146,6 +146,14 @@ def ingredient_grams(food, ingredient):
         if m:
             unit, item = m[1], m[2]
     if not unit.strip():
+        # "8 | | large green cabbage leaves": a piece word in the item ("leaves", "cloves", "stalks") is the unit when
+        # the food has a weight for it, so it isn't read as eight whole heads.
+        piece = re.search(r"\b(leaves|leaf|cloves?|stalks?|ribs?|slices?|sprigs?|sheets?|ears?|fillets?|pods?)\b", item.lower())
+        if piece:
+            word = {"leaves": "leaf"}.get(piece[1], piece[1].rstrip("s"))
+            if word in food.units:
+                unit = word
+    if not unit.strip():
         # "1 | | tbsp cornstarch": the unit was written at the start of the item
         m = re.match(r"(tbsp|tsp|cups?|oz|lb)\b\s*(.*)", item)
         if m:

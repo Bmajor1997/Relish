@@ -455,7 +455,7 @@ FOODS = [
     F("pizza dough", r"\bpizza dough\b|\bbread dough\b", None, "grain", state="as sold", pending="raw pizza dough"),
     F("empanada dough", r"\bempanada (?:dough|discs|rounds)\b", None, "grain", each=40, pending="empanada dough"),
     F("dumpling wrappers", r"\bdumpling (?:wrappers|skins)\b|\bgyoza wrappers\b", None, "grain", each=8, pending="dumpling wrappers"),
-    F("wonton wrappers", r"\bwonton wrappers\b|\begg roll wrappers\b", "Wonton wrappers (includes egg roll wrappers)", "grain", each=8),
+    F("wonton wrappers", r"\b(?:square )?(?:egg )?wonton wrappers\b|\begg roll wrappers\b", "Wonton wrappers (includes egg roll wrappers)", "grain", each=8),
     F("mandarin pancakes", r"\bmandarin pancakes\b", None, "grain", each=15, pending="mandarin pancakes"),
     F("paratha", r"\bparatha\b", "Bread, paratha, whole wheat, commercially prepared, frozen", "grain", each=80),
     F("roti", r"\broti\b|\bchapati\b", "Bread, chapati or roti, plain, commercially prepared", "grain", each=68),

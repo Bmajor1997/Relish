@@ -60,9 +60,15 @@ class Grams(unittest.TestCase):
         self.assertAlmostEqual(lo, 4 * 5 * 28.3495, places=1)
         self.assertEqual(lo, hi)
 
+    def test_a_piece_word_in_the_item_is_its_unit(self):
+        key, (lo, _) = grams("8||large green cabbage leaves")
+        self.assertEqual(key, "cabbage")
+        self.assertLess(lo, 8 * 100)  # eight leaves, not eight whole heads
+
     def test_whole_ingredient_names_beat_their_parts(self):
         self.assertEqual(grams("2|cups|chicken or vegetable broth")[0], "chicken broth")
         self.assertEqual(grams("1/2|cup|oil-packed sun-dried tomatoes, drained")[0], "sun-dried tomatoes")
+        self.assertEqual(grams("30||square egg wonton wrappers")[0], "wonton wrappers")
         food, _ = match_food(RESOLVED, "salt-free Cajun seasoning")
         self.assertEqual(food.key, "spice blend")
 
