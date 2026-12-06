@@ -4427,18 +4427,18 @@
   "ingredients": [
    {
     "line": "2 racks baby back pork ribs (about 5 lb total)",
-    "food": "pork",
+    "food": "back ribs",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "10070",
-     "description": "Pork, fresh, shoulder, whole, separable lean and fat, raw"
+     "ndb": "10192",
+     "description": "Pork, fresh, backribs, separable lean and fat, raw"
     },
     "grams": [
-     2268.0,
-     2268.0
+     1428.8,
+     1428.8
     ],
-    "how": "5 lb in all, as written"
+    "how": "5 lb in all, as written, 63% edible"
    },
    {
     "line": "2 tbsp brown sugar",
@@ -4579,24 +4579,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 6264.2,
-    "protein_g": 396.3,
+    "calories": 4112.4,
+    "protein_g": 279.1,
     "carbs_g": 216.7,
-    "fat_g": 412.1,
-    "saturated_fat_g": 142.0,
+    "fat_g": 237.5,
+    "saturated_fat_g": 83.1,
     "fiber_g": 9.0,
     "sugar_g": 170.7,
-    "sodium_mg": 13050.8
+    "sodium_mg": 12819.7
    },
    "per_serving": {
-    "calories": 1566.1,
-    "protein_g": 99.1,
+    "calories": 1028.1,
+    "protein_g": 69.8,
     "carbs_g": 54.2,
-    "fat_g": 103.0,
-    "saturated_fat_g": 35.5,
+    "fat_g": 59.4,
+    "saturated_fat_g": 20.8,
     "fiber_g": 2.3,
     "sugar_g": 42.7,
-    "sodium_mg": 3262.7
+    "sodium_mg": 3204.9
    },
    "servings": 4,
    "at_least": [],
@@ -4610,7 +4610,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 2766,
+   "dish_g": 1926,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -7395,18 +7395,15 @@
    },
    {
     "line": "1 cup mixed berries",
-    "food": "berries",
+    "food": "mixed berries",
     "group": "fruit",
     "state": "raw",
-    "sr": {
-     "ndb": "09050",
-     "description": "Blueberries, raw"
-    },
     "grams": [
-     148.0,
-     148.0
+     145.0,
+     145.0
     ],
-    "how": "1 cup = 148 g (USDA: 1 cup)"
+    "how": "1 cup = 145 g (Relish estimate)",
+    "problem": "no exact USDA food yet: mixed berries (the kinds aren't named)"
    },
    {
     "line": "1 cup whipped cream",
@@ -7439,38 +7436,15 @@
     "how": "1 cup = 315 g (USDA: 1 cup)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 2686.7,
-    "protein_g": 55.8,
-    "carbs_g": 323.1,
-    "fat_g": 131.8,
-    "saturated_fat_g": 78.1,
-    "fiber_g": 10.3,
-    "sugar_g": 115.3,
-    "sodium_mg": 3702.3
-   },
-   "per_serving": {
-    "calories": 671.7,
-    "protein_g": 14.0,
-    "carbs_g": 80.8,
-    "fat_g": 32.9,
-    "saturated_fat_g": 19.5,
-    "fiber_g": 2.6,
-    "sugar_g": 28.8,
-    "sodium_mg": 925.6
-   },
-   "servings": 4,
-   "at_least": [],
-   "left_out": [],
-   "notes": []
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "mixed berries"
+  ],
   "plant": {
-   "qualifying_g": 148,
-   "dish_g": 1223,
-   "share": 0.121,
-   "per_serving_g": 37,
+   "qualifying_g": 145,
+   "dish_g": 1220,
+   "share": 0.119,
+   "per_serving_g": 36,
    "plants": 1
   },
   "plant_packed": false
@@ -12798,18 +12772,22 @@
   "ingredients": [
    {
     "line": "3 lb lamb neck or shoulder chops, cut into large pieces",
-    "food": "lamb",
+    "food": "lamb chops",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "17035",
-     "description": "Lamb, domestic, shoulder, whole (arm and blade), separable lean and fat, trimmed to 1/4\" fat, choice, raw"
+     "ndb": "17412",
+     "description": "Lamb, New Zealand, imported, neck chops, separable lean and fat, raw"
     },
-    "grams": [
-     1360.8,
-     1360.8
+    "alternatives": [
+     "lamb chops",
+     "lamb"
     ],
-    "how": "1 lb = 453.592 g"
+    "grams": [
+     925.3,
+     925.3
+    ],
+    "how": "1 lb = 453.592 g, 68% edible (bones)"
    },
    {
     "line": "2 tbsp flour, for dusting",
@@ -13055,24 +13033,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 4930.2,
-    "protein_g": 255.1,
-    "carbs_g": 221.8,
-    "fat_g": 336.3,
-    "saturated_fat_g": 133.4,
+    "calories": 3475.3,
+    "protein_g": 190.8,
+    "carbs_g": 223.1,
+    "fat_g": 210.0,
+    "saturated_fat_g": 76.6,
     "fiber_g": 34.6,
     "sugar_g": 59.0,
-    "sodium_mg": 4440.7
+    "sodium_mg": 4286.1
    },
    "per_serving": {
-    "calories": 821.7,
-    "protein_g": 42.5,
-    "carbs_g": 37.0,
-    "fat_g": 56.0,
-    "saturated_fat_g": 22.2,
+    "calories": 579.2,
+    "protein_g": 31.8,
+    "carbs_g": 37.2,
+    "fat_g": 35.0,
+    "saturated_fat_g": 12.8,
     "fiber_g": 5.8,
     "sugar_g": 9.8,
-    "sodium_mg": 740.1
+    "sodium_mg": 714.4
    },
    "servings": 6,
    "at_least": [],
@@ -13081,14 +13059,15 @@
    ],
    "notes": [
     "'chili flakes or 1 fresh green chili, chopped': worked out with the first option, cayenne",
+    "'lamb neck or shoulder chops, cut into large pieces': worked out with the first option, lamb chops",
     "sugar: USDA has no value for bay leaf, cardamom (a few grams), so it isn't counted"
    ]
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 1239,
-   "dish_g": 3382,
-   "share": 0.366,
+   "dish_g": 2946,
+   "share": 0.421,
    "per_serving_g": 207,
    "plants": 2
   },
@@ -37410,18 +37389,22 @@
   "ingredients": [
    {
     "line": "2 lb pork spareribs or belly, in pieces",
-    "food": "pork",
+    "food": "spareribs",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "10070",
-     "description": "Pork, fresh, shoulder, whole, separable lean and fat, raw"
+     "ndb": "10088",
+     "description": "Pork, fresh, spareribs, separable lean and fat, raw"
     },
-    "grams": [
-     907.2,
-     907.2
+    "alternatives": [
+     "spareribs",
+     "pork"
     ],
-    "how": "1 lb = 453.592 g"
+    "grams": [
+     635.0,
+     635.0
+    ],
+    "how": "1 lb = 453.592 g, 70% edible (bones)"
    },
    {
     "line": "1  onion, quartered",
@@ -37553,37 +37536,38 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2623.9,
-    "protein_g": 175.0,
+    "calories": 2242.0,
+    "protein_g": 117.4,
     "carbs_g": 112.3,
-    "fat_g": 165.9,
-    "saturated_fat_g": 57.2,
+    "fat_g": 151.3,
+    "saturated_fat_g": 48.4,
     "fiber_g": 33.9,
     "sugar_g": 65.0,
-    "sodium_mg": 3545.5
+    "sodium_mg": 3470.2
    },
    "per_serving": {
-    "calories": 437.3,
-    "protein_g": 29.2,
+    "calories": 373.7,
+    "protein_g": 19.6,
     "carbs_g": 18.7,
-    "fat_g": 27.7,
-    "saturated_fat_g": 9.5,
+    "fat_g": 25.2,
+    "saturated_fat_g": 8.1,
     "fiber_g": 5.6,
     "sugar_g": 10.8,
-    "sodium_mg": 590.9
+    "sodium_mg": 578.4
    },
    "servings": 6,
    "at_least": [],
    "left_out": [],
    "notes": [
+    "'pork spareribs or belly, in pieces': worked out with the first option, spareribs",
     "fish sauce: sodium varies by brand; USDA's typical value is used"
    ]
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 1396,
-   "dish_g": 2469,
-   "share": 0.565,
+   "dish_g": 2197,
+   "share": 0.635,
    "per_serving_g": 233,
    "plants": 5
   },
@@ -60388,18 +60372,15 @@
   "ingredients": [
    {
     "line": "4 lb beef chuck and short ribs",
-    "food": "beef",
+    "food": "bone-in short ribs",
     "group": "protein",
     "state": "raw",
-    "sr": {
-     "ndb": "13809",
-     "description": "Beef, chuck, arm pot roast, separable lean and fat, trimmed to 1/8\" fat, all grades, raw"
-    },
     "grams": [
      1814.4,
      1814.4
     ],
-    "how": "1 lb = 453.592 g"
+    "how": "1 lb = 453.592 g",
+    "problem": "no exact USDA food yet: bone-in short ribs"
    },
    {
     "line": "6  guajillo chiles, stemmed and seeded",
@@ -60611,6 +60592,7 @@
   ],
   "nutrition": null,
   "unknown": [
+   "beef chuck and short ribs",
    "shredded Oaxaca cheese"
   ],
   "plant": {
@@ -69582,59 +69564,60 @@
    },
    {
     "line": "1 cup berries or sliced banana",
-    "food": "berries",
+    "food": "banana",
     "group": "fruit",
     "state": "raw",
     "sr": {
-     "ndb": "09050",
-     "description": "Blueberries, raw"
+     "ndb": "09040",
+     "description": "Bananas, raw"
     },
     "alternatives": [
-     "berries",
+     "mixed berries",
      "banana"
     ],
     "grams": [
-     148.0,
-     148.0
+     150.0,
+     150.0
     ],
-    "how": "1 cup = 148 g (USDA: 1 cup)"
+    "how": "1 cup = 150 g (USDA: 1 cup, sliced)"
    }
   ],
   "nutrition": {
    "batch": {
-    "calories": 607.2,
-    "protein_g": 19.5,
-    "carbs_g": 106.3,
+    "calories": 656.4,
+    "protein_g": 20.1,
+    "carbs_g": 119.2,
     "fat_g": 13.7,
-    "saturated_fat_g": 5.5,
-    "fiber_g": 12.5,
-    "sugar_g": 45.1,
+    "saturated_fat_g": 5.6,
+    "fiber_g": 12.8,
+    "sugar_g": 48.7,
     "sodium_mg": 257.6
    },
    "per_serving": {
-    "calories": 303.6,
-    "protein_g": 9.8,
-    "carbs_g": 53.2,
+    "calories": 328.2,
+    "protein_g": 10.0,
+    "carbs_g": 59.6,
     "fat_g": 6.9,
-    "saturated_fat_g": 2.7,
-    "fiber_g": 6.2,
-    "sugar_g": 22.6,
+    "saturated_fat_g": 2.8,
+    "fiber_g": 6.4,
+    "sugar_g": 24.4,
     "sodium_mg": 128.8
    },
    "servings": 2,
    "at_least": [],
    "left_out": [],
    "notes": [
-    "'berries or sliced banana': worked out with the first option, berries",
+    "'berries or sliced banana': worked out with banana, which the recipe names",
+    "'berries or sliced banana': worked out with the first option, banana",
     "'honey or maple syrup': worked out with the first option, honey"
    ]
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 229,
-   "dish_g": 496,
-   "share": 0.462,
-   "per_serving_g": 114,
+   "qualifying_g": 231,
+   "dish_g": 498,
+   "share": 0.464,
+   "per_serving_g": 116,
    "plants": 2
   },
   "plant_packed": false
@@ -73731,16 +73714,16 @@
    },
    {
     "line": "1 1/2 lb beef brisket or chuck, in one piece",
-    "food": "beef",
+    "food": "brisket",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "13809",
-     "description": "Beef, chuck, arm pot roast, separable lean and fat, trimmed to 1/8\" fat, all grades, raw"
+     "ndb": "13805",
+     "description": "Beef, brisket, flat half, separable lean and fat, trimmed to 1/8\" fat, all grades, raw"
     },
     "alternatives": [
-     "beef",
-     "brisket"
+     "brisket",
+     "beef"
     ],
     "grams": [
      680.4,
@@ -79449,22 +79432,23 @@
    },
    {
     "line": "1 1/2 lb beef bones or beef shank",
-    "food": "beef",
+    "food": "beef shank",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "13809",
-     "description": "Beef, chuck, arm pot roast, separable lean and fat, trimmed to 1/8\" fat, all grades, raw"
+     "ndb": "13227",
+     "description": "Beef, shank crosscuts, separable lean only, trimmed to 1/4\" fat, choice, raw"
     },
     "alternatives": [
+     "soup bones",
      "beef",
      "beef shank"
     ],
     "grams": [
-     680.4,
-     680.4
+     408.2,
+     408.2
     ],
-    "how": "1 lb = 453.592 g"
+    "how": "1 lb = 453.592 g, 60% edible (bones)"
    },
    {
     "line": "2  carrots, peeled",
@@ -79634,24 +79618,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 5047.5,
-    "protein_g": 331.3,
+    "calories": 3909.9,
+    "protein_g": 289.2,
     "carbs_g": 79.0,
-    "fat_g": 371.4,
-    "saturated_fat_g": 156.9,
+    "fat_g": 264.7,
+    "saturated_fat_g": 112.7,
     "fiber_g": 13.4,
-    "sugar_g": 29.9,
-    "sodium_mg": 5916.8
+    "sugar_g": null,
+    "sodium_mg": 5752.2
    },
    "per_serving": {
-    "calories": 630.9,
-    "protein_g": 41.4,
+    "calories": 488.7,
+    "protein_g": 36.2,
     "carbs_g": 9.9,
-    "fat_g": 46.4,
-    "saturated_fat_g": 19.6,
+    "fat_g": 33.1,
+    "saturated_fat_g": 14.1,
     "fiber_g": 1.7,
-    "sugar_g": 3.7,
-    "sodium_mg": 739.6
+    "sugar_g": null,
+    "sodium_mg": 719.0
    },
    "servings": 8,
    "at_least": [],
@@ -79659,15 +79643,15 @@
     "hot peppers and extra sour cream, to serve"
    ],
    "notes": [
-    "'beef bones or beef shank': worked out with the first option, beef",
-    "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
+    "'beef bones or beef shank': worked out with beef shank, which the recipe names",
+    "'beef bones or beef shank': worked out with the first option, beef shank"
    ]
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 405,
-   "dish_g": 2517,
-   "share": 0.161,
+   "dish_g": 2245,
+   "share": 0.18,
    "per_serving_g": 51,
    "plants": 4
   },
@@ -81894,18 +81878,18 @@
    },
    {
     "line": "4  dried jujubes (red dates)",
-    "food": "dates",
+    "food": "jujubes",
     "group": "fruit",
     "state": "raw",
     "sr": {
-     "ndb": "09421",
-     "description": "Dates, medjool"
+     "ndb": "09147",
+     "description": "Jujube, Chinese, fresh, dried"
     },
     "grams": [
-     96.0,
-     96.0
+     16.0,
+     16.0
     ],
-    "how": "1 medium = 24 g (USDA: 1 date, pitted)"
+    "how": "1 medium = 4 g (Relish estimate)"
    },
    {
     "line": "16 cloves garlic, peeled",
@@ -81982,24 +81966,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2331.8,
-    "protein_g": 151.9,
-    "carbs_g": 167.7,
-    "fat_g": 115.5,
+    "calories": 2110.9,
+    "protein_g": 150.9,
+    "carbs_g": 107.4,
+    "fat_g": 115.4,
     "saturated_fat_g": null,
-    "fiber_g": 11.1,
+    "fiber_g": 5.6,
     "sugar_g": null,
-    "sodium_mg": 520.0
+    "sodium_mg": 519.8
    },
    "per_serving": {
-    "calories": 1165.9,
-    "protein_g": 75.9,
-    "carbs_g": 83.9,
-    "fat_g": 57.8,
+    "calories": 1055.4,
+    "protein_g": 75.4,
+    "carbs_g": 53.7,
+    "fat_g": 57.7,
     "saturated_fat_g": null,
-    "fiber_g": 5.5,
+    "fiber_g": 2.8,
     "sugar_g": null,
-    "sodium_mg": 260.0
+    "sodium_mg": 259.9
    },
    "servings": 2,
    "at_least": [
@@ -82013,10 +81997,10 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 126,
-   "dish_g": 1213,
-   "share": 0.104,
-   "per_serving_g": 63,
+   "qualifying_g": 46,
+   "dish_g": 1133,
+   "share": 0.041,
+   "per_serving_g": 23,
    "plants": 2
   },
   "plant_packed": false
@@ -82096,18 +82080,18 @@
    },
    {
     "line": "6  dried jujubes (red dates)",
-    "food": "dates",
+    "food": "jujubes",
     "group": "fruit",
     "state": "raw",
     "sr": {
-     "ndb": "09421",
-     "description": "Dates, medjool"
+     "ndb": "09147",
+     "description": "Jujube, Chinese, fresh, dried"
     },
     "grams": [
-     144.0,
-     144.0
+     24.0,
+     24.0
     ],
-    "how": "1 medium = 24 g (USDA: 1 date, pitted)"
+    "how": "1 medium = 4 g (Relish estimate)"
    },
    {
     "line": "16 cloves garlic, peeled",
@@ -82195,10 +82179,10 @@
    "king oyster mushrooms, sliced"
   ],
   "plant": {
-   "qualifying_g": 601,
-   "dish_g": 877,
-   "share": 0.686,
-   "per_serving_g": 301,
+   "qualifying_g": 481,
+   "dish_g": 757,
+   "share": 0.636,
+   "per_serving_g": 241,
    "plants": 4
   },
   "plant_packed": true
@@ -82278,18 +82262,18 @@
    },
    {
     "line": "6  dried jujubes (red dates)",
-    "food": "dates",
+    "food": "jujubes",
     "group": "fruit",
     "state": "raw",
     "sr": {
-     "ndb": "09421",
-     "description": "Dates, medjool"
+     "ndb": "09147",
+     "description": "Jujube, Chinese, fresh, dried"
     },
     "grams": [
-     144.0,
-     144.0
+     24.0,
+     24.0
     ],
-    "how": "1 medium = 24 g (USDA: 1 date, pitted)"
+    "how": "1 medium = 4 g (Relish estimate)"
    },
    {
     "line": "16 cloves garlic, peeled",
@@ -82377,10 +82361,10 @@
    "king oyster mushrooms, sliced"
   ],
   "plant": {
-   "qualifying_g": 601,
-   "dish_g": 877,
-   "share": 0.686,
-   "per_serving_g": 301,
+   "qualifying_g": 481,
+   "dish_g": 757,
+   "share": 0.636,
+   "per_serving_g": 241,
    "plants": 4
   },
   "plant_packed": true
@@ -91768,12 +91752,12 @@
   "ingredients": [
    {
     "line": "1  whole packer beef brisket (12 to 14 lb)",
-    "food": "beef",
+    "food": "brisket",
     "group": "protein",
     "state": "raw",
     "sr": {
-     "ndb": "13809",
-     "description": "Beef, chuck, arm pot roast, separable lean and fat, trimmed to 1/8\" fat, all grades, raw"
+     "ndb": "13805",
+     "description": "Beef, brisket, flat half, separable lean and fat, trimmed to 1/8\" fat, all grades, raw"
     },
     "grams": [
      5443.1,
@@ -91840,24 +91824,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 13350.4,
-    "protein_g": 1049.6,
+    "calories": 15146.7,
+    "protein_g": 979.4,
     "carbs_g": 17.7,
-    "fat_g": 979.6,
-    "saturated_fat_g": 395.2,
+    "fat_g": 1208.2,
+    "saturated_fat_g": 487.6,
     "fiber_g": 7.0,
     "sugar_g": 0.2,
-    "sodium_mg": 31673.6
+    "sodium_mg": 31510.3
    },
    "per_serving": {
-    "calories": 1112.5,
-    "protein_g": 87.5,
+    "calories": 1262.2,
+    "protein_g": 81.6,
     "carbs_g": 1.5,
-    "fat_g": 81.6,
-    "saturated_fat_g": 32.9,
+    "fat_g": 100.7,
+    "saturated_fat_g": 40.6,
     "fiber_g": 0.6,
     "sugar_g": 0.0,
-    "sodium_mg": 2639.5
+    "sodium_mg": 2625.9
    },
    "servings": 12,
    "at_least": [],

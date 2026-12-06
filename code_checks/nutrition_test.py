@@ -130,6 +130,14 @@ class Nutrition(unittest.TestCase):
         self.assertEqual(grams("2||heads romaine, chopped")[1][0], 2 * grams("1|head|romaine")[1][0])
         self.assertEqual(grams("20||spring roll wrappers")[0], "spring roll wrappers")
 
+    def test_bone_in_cuts_count_only_their_meat(self):
+        key, (lo, _) = grams("2|racks|baby back pork ribs (about 5 lb total)")
+        self.assertEqual(key, "back ribs")
+        self.assertAlmostEqual(lo, 5 * 453.592 * 0.63, delta=1)
+        self.assertEqual(grams("3|lb|lamb neck or shoulder chops")[0], "lamb chops")
+        self.assertEqual(grams("4|lb|beef chuck and short ribs")[0], "bone-in short ribs")
+        self.assertEqual(grams("1||whole packer beef brisket (12 to 14 lb)")[0], "brisket")
+
     def test_not_canned_means_dry(self):
         dry = measure_recipe(recipe(["2|cups|dried chickpeas, soaked overnight (not canned)"], 1), RESOLVED, SUBSET)
         plain = measure_recipe(recipe(["2|cups|dried chickpeas"], 1), RESOLVED, SUBSET)

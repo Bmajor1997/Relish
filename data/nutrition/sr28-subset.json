@@ -3322,6 +3322,20 @@
     }
    ]
   },
+  "Jujube, Chinese, fresh, dried": {
+   "ndb": "09147",
+   "per_100g": {
+    "208": 281.0,
+    "203": 4.72,
+    "205": 72.52,
+    "204": 0.5,
+    "606": null,
+    "291": 6.0,
+    "269": null,
+    "307": 5.0
+   },
+   "weights": []
+  },
   "Lemons, raw, without peel": {
    "ndb": "09150",
    "per_100g": {
@@ -3812,6 +3826,101 @@
     }
    ]
   },
+  "Raspberries, raw": {
+   "ndb": "09302",
+   "per_100g": {
+    "208": 52.0,
+    "203": 1.2,
+    "205": 11.94,
+    "204": 0.65,
+    "606": 0.019,
+    "291": 6.5,
+    "269": 4.42,
+    "307": 1.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 123.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "pint as purchased, yields",
+     "g": 312.0
+    },
+    {
+     "amount": 10.0,
+     "desc": "raspberries",
+     "g": 19.0
+    }
+   ]
+  },
+  "Strawberries, raw": {
+   "ndb": "09316",
+   "per_100g": {
+    "208": 32.0,
+    "203": 0.67,
+    "205": 7.68,
+    "204": 0.3,
+    "606": 0.015,
+    "291": 2.0,
+    "269": 4.89,
+    "307": 1.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup, halves",
+     "g": 152.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup, pureed",
+     "g": 232.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup, sliced",
+     "g": 166.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup, whole",
+     "g": 144.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "extra large (1-5/8\" dia)",
+     "g": 27.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "large (1-3/8\" dia)",
+     "g": 18.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "medium (1-1/4\" dia)",
+     "g": 12.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "pint as purchased, yields",
+     "g": 357.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "small (1\" dia)",
+     "g": 7.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "NLEA serving",
+     "g": 147.0
+    }
+   ]
+  },
   "Tamarinds, raw": {
    "ndb": "09322",
    "per_100g": {
@@ -3957,6 +4066,26 @@
     }
    ]
   },
+  "Pork, fresh, spareribs, separable lean and fat, raw": {
+   "ndb": "10088",
+   "per_100g": {
+    "208": 277.0,
+    "203": 15.47,
+    "205": 0.0,
+    "204": 23.4,
+    "606": 7.529,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 81.0
+   },
+   "weights": [
+    {
+     "amount": 3.0,
+     "desc": "oz",
+     "g": 85.0
+    }
+   ]
+  },
   "Pork, cured, bacon, unprepared": {
    "ndb": "10123",
    "per_100g": {
@@ -4034,6 +4163,26 @@
      "amount": 1.0,
      "desc": "chop",
      "g": 170.0
+    }
+   ]
+  },
+  "Pork, fresh, backribs, separable lean and fat, raw": {
+   "ndb": "10192",
+   "per_100g": {
+    "208": 224.0,
+    "203": 19.07,
+    "205": 0.0,
+    "204": 16.33,
+    "606": 5.783,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 87.0
+   },
+   "weights": [
+    {
+     "amount": 3.0,
+     "desc": "oz",
+     "g": 85.0
     }
    ]
   },
@@ -8659,6 +8808,26 @@
      "amount": 1.0,
      "desc": "lb",
      "g": 453.6
+    }
+   ]
+  },
+  "Lamb, New Zealand, imported, neck chops, separable lean and fat, raw": {
+   "ndb": "17412",
+   "per_100g": {
+    "208": 231.0,
+    "203": 17.43,
+    "205": 0.14,
+    "204": 17.9,
+    "606": 7.514,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 73.0
+   },
+   "weights": [
+    {
+     "amount": 4.0,
+     "desc": "oz",
+     "g": 113.0
     }
    ]
   },

@@ -5,7 +5,7 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 394; recipes including vegetarian and vegan versions: 486
-- With nutrition: 357 (73%)
+- With nutrition: 356 (73%)
 - With Plant-packed quantities: 486 (100%)
 - Meeting the quantity thresholds: 132
 
@@ -41,6 +41,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: fresh wheat, ramen, udon and rice noodles: 12 oz fresh wheat udon noodles
 - 1 × no exact USDA food yet: empanada dough: 12  empanada dough rounds
 - 1 × no exact USDA food yet: prosciutto: 8 slices prosciutto
+- 1 × no exact USDA food yet: mixed berries (the kinds aren't named): 1 cup mixed berries
 - 1 × no exact USDA food yet: tostada shells: 8  gluten-free corn tostada shells
 - 1 × no food mapping: 1 cup farofa (toasted manioc meal), to serve
 - 1 × no exact USDA food yet: pickled mustard greens, turnips, carrots and onions: 1/2 cup pickled carrot
@@ -91,6 +92,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1 1/2 cups plain unsweetened dairy-free yogurt
 - 1 × no exact USDA food yet: fermented rice and lentil batter: 3 cups dosa batter (fermented rice and urad dal)
 - 1 × no exact USDA food yet: curry and chili pastes: 1/4 cup massaman curry paste
+- 1 × no exact USDA food yet: bone-in short ribs: 4 lb beef chuck and short ribs
 - 1 × no exact USDA food yet: cheeses the recipe doesn't name, vegan cheese, cheese curds, Oaxaca cheese, mascarpone: 2 cups shredded Oaxaca cheese
 - 1 × no exact USDA food yet: poblano, Anaheim, sivri and other long peppers: 6  poblano chiles
 - 1 × no exact USDA food yet: Mexican crema and crème fraîche: 1/2 cup Mexican crema
