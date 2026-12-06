@@ -22703,18 +22703,15 @@
    },
    {
     "line": "1  gluten-free stock cube (such as Herb-Ox)",
-    "food": "bouillon",
+    "food": "vegetable stock cubes",
     "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "06075",
-     "description": "Soup, beef broth or bouillon, powder, dry"
-    },
     "grams": [
-     4.0,
-     4.0
+     10.0,
+     10.0
     ],
-    "how": "1 medium = 4 g (Relish estimate)"
+    "how": "1 medium = 10 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "1 cup water",
@@ -22785,24 +22782,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 3487.0,
-    "protein_g": 188.9,
-    "carbs_g": 94.6,
-    "fat_g": 262.6,
-    "saturated_fat_g": 62.8,
+    "calories": 3478.5,
+    "protein_g": 188.2,
+    "carbs_g": 93.9,
+    "fat_g": 262.3,
+    "saturated_fat_g": 62.6,
     "fiber_g": 16.4,
-    "sugar_g": 37.7,
-    "sodium_mg": 6484.0
+    "sugar_g": 37.0,
+    "sodium_mg": 5444.0
    },
    "per_serving": {
-    "calories": 581.2,
-    "protein_g": 31.5,
-    "carbs_g": 15.8,
-    "fat_g": 43.8,
-    "saturated_fat_g": 10.5,
+    "calories": 579.7,
+    "protein_g": 31.4,
+    "carbs_g": 15.6,
+    "fat_g": 43.7,
+    "saturated_fat_g": 10.4,
     "fiber_g": 2.7,
-    "sugar_g": 6.3,
-    "sodium_mg": 1080.7
+    "sugar_g": 6.2,
+    "sodium_mg": 907.3
    },
    "servings": 6,
    "at_least": [
@@ -22811,11 +22808,11 @@
    "left_out": [
     "Dijon mustard, divided (no USDA data)",
     "Scotch bonnet chili, left whole and pricked (no USDA data)",
+    "gluten-free stock cube (such as Herb-Ox) (no USDA data)",
     "white or broken rice, to serve"
    ],
    "notes": [
     "'peanut or neutral oil, divided': worked out with the first option, peanut oil",
-    "bouillon: sodium varies by brand; USDA's typical value is used",
     "green olives: sodium varies by brand; USDA's typical value is used",
     "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
    ]
@@ -22823,7 +22820,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 750,
-   "dish_g": 2249,
+   "dish_g": 2255,
    "share": 0.333,
    "per_serving_g": 125,
    "plants": 1
@@ -22986,18 +22983,15 @@
    },
    {
     "line": "1  gluten-free vegetable stock cube (such as Herb-Ox)",
-    "food": "vegetable broth",
-    "group": "liquid",
-    "state": "as sold",
-    "sr": {
-     "ndb": "06700",
-     "description": "Soup, vegetable broth, ready to serve"
-    },
+    "food": "vegetable stock cubes",
+    "group": "seasoning",
+    "state": "raw",
     "grams": [
-     240.0,
-     240.0
+     10.0,
+     10.0
     ],
-    "how": "1 medium = 240 g (Relish estimate)"
+    "how": "1 medium = 10 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "1 cup water",
@@ -23068,24 +23062,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2831.0,
-    "protein_g": 176.9,
-    "carbs_g": 206.8,
-    "fat_g": 165.9,
-    "saturated_fat_g": 27.5,
+    "calories": 2819.0,
+    "protein_g": 176.4,
+    "carbs_g": 204.5,
+    "fat_g": 165.8,
+    "saturated_fat_g": 27.4,
     "fiber_g": 56.8,
-    "sugar_g": 65.0,
-    "sodium_mg": 6239.6
+    "sugar_g": 63.7,
+    "sodium_mg": 5529.2
    },
    "per_serving": {
-    "calories": 471.8,
-    "protein_g": 29.5,
-    "carbs_g": 34.5,
-    "fat_g": 27.7,
+    "calories": 469.8,
+    "protein_g": 29.4,
+    "carbs_g": 34.1,
+    "fat_g": 27.6,
     "saturated_fat_g": 4.6,
     "fiber_g": 9.5,
-    "sugar_g": 10.8,
-    "sodium_mg": 1039.9
+    "sugar_g": 10.6,
+    "sodium_mg": 921.5
    },
    "servings": 6,
    "at_least": [
@@ -23094,20 +23088,20 @@
    "left_out": [
     "Dijon mustard, divided (no USDA data)",
     "Scotch bonnet chili, left whole and pricked (no USDA data)",
+    "gluten-free vegetable stock cube (such as Herb-Ox) (no USDA data)",
     "white or broken rice, to serve"
    ],
    "notes": [
     "'peanut or neutral oil, divided': worked out with the first option, peanut oil",
     "green olives: sodium varies by brand; USDA's typical value is used",
-    "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted",
-    "vegetable broth: sodium varies by brand; USDA's typical value is used"
+    "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
    ]
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 2536,
-   "dish_g": 2956,
-   "share": 0.858,
+   "dish_g": 2966,
+   "share": 0.855,
    "per_serving_g": 423,
    "plants": 3
   },
@@ -23269,18 +23263,15 @@
    },
    {
     "line": "1  gluten-free vegetable stock cube (such as Herb-Ox)",
-    "food": "vegetable broth",
-    "group": "liquid",
-    "state": "as sold",
-    "sr": {
-     "ndb": "06700",
-     "description": "Soup, vegetable broth, ready to serve"
-    },
+    "food": "vegetable stock cubes",
+    "group": "seasoning",
+    "state": "raw",
     "grams": [
-     240.0,
-     240.0
+     10.0,
+     10.0
     ],
-    "how": "1 medium = 240 g (Relish estimate)"
+    "how": "1 medium = 10 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "1 cup water",
@@ -23351,24 +23342,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2831.0,
-    "protein_g": 176.9,
-    "carbs_g": 206.8,
-    "fat_g": 165.9,
-    "saturated_fat_g": 27.5,
+    "calories": 2819.0,
+    "protein_g": 176.4,
+    "carbs_g": 204.5,
+    "fat_g": 165.8,
+    "saturated_fat_g": 27.4,
     "fiber_g": 56.8,
-    "sugar_g": 65.0,
-    "sodium_mg": 6239.6
+    "sugar_g": 63.7,
+    "sodium_mg": 5529.2
    },
    "per_serving": {
-    "calories": 471.8,
-    "protein_g": 29.5,
-    "carbs_g": 34.5,
-    "fat_g": 27.7,
+    "calories": 469.8,
+    "protein_g": 29.4,
+    "carbs_g": 34.1,
+    "fat_g": 27.6,
     "saturated_fat_g": 4.6,
     "fiber_g": 9.5,
-    "sugar_g": 10.8,
-    "sodium_mg": 1039.9
+    "sugar_g": 10.6,
+    "sodium_mg": 921.5
    },
    "servings": 6,
    "at_least": [
@@ -23377,20 +23368,20 @@
    "left_out": [
     "Dijon mustard, divided (no USDA data)",
     "Scotch bonnet chili, left whole and pricked (no USDA data)",
+    "gluten-free vegetable stock cube (such as Herb-Ox) (no USDA data)",
     "white or broken rice, to serve"
    ],
    "notes": [
     "'peanut or neutral oil, divided': worked out with the first option, peanut oil",
     "green olives: sodium varies by brand; USDA's typical value is used",
-    "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted",
-    "vegetable broth: sodium varies by brand; USDA's typical value is used"
+    "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
    ]
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 2536,
-   "dish_g": 2956,
-   "share": 0.858,
+   "dish_g": 2966,
+   "share": 0.855,
    "per_serving_g": 423,
    "plants": 3
   },
@@ -68353,18 +68344,15 @@
    },
    {
     "line": "2  gluten-free stock cubes (such as Herb-Ox)",
-    "food": "bouillon",
+    "food": "vegetable stock cubes",
     "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "06075",
-     "description": "Soup, beef broth or bouillon, powder, dry"
-    },
     "grams": [
-     8.0,
-     8.0
+     20.0,
+     20.0
     ],
-    "how": "1 medium = 4 g (Relish estimate)"
+    "how": "1 medium = 10 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "1 1/2 tsp salt",
@@ -68420,24 +68408,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 965.7,
-    "protein_g": 167.6,
-    "carbs_g": 21.6,
-    "fat_g": 19.7,
-    "saturated_fat_g": 6.2,
+    "calories": 948.7,
+    "protein_g": 166.3,
+    "carbs_g": 20.2,
+    "fat_g": 18.9,
+    "saturated_fat_g": 5.9,
     "fiber_g": 5.5,
     "sugar_g": null,
-    "sodium_mg": 6227.1
+    "sodium_mg": 4147.1
    },
    "per_serving": {
-    "calories": 161.0,
-    "protein_g": 27.9,
-    "carbs_g": 3.6,
-    "fat_g": 3.3,
+    "calories": 158.1,
+    "protein_g": 27.7,
+    "carbs_g": 3.4,
+    "fat_g": 3.2,
     "saturated_fat_g": 1.0,
     "fiber_g": 0.9,
     "sugar_g": null,
-    "sodium_mg": 1037.8
+    "sodium_mg": 691.2
    },
    "servings": 6,
    "at_least": [
@@ -68446,19 +68434,19 @@
    "left_out": [
     "Scotch bonnet peppers, minced (to taste) (no USDA data)",
     "ground crayfish (no USDA data)",
+    "gluten-free stock cubes (such as Herb-Ox) (no USDA data)",
     "boiled yam, plantain or rice, to serve"
    ],
    "notes": [
     "'boiled yam, plantain or rice, to serve': worked out with the first option, yam",
-    "'uziza, utazi or scent leaves (or basil), chopped': worked out with the first option, small herbs",
-    "bouillon: sodium varies by brand; USDA's typical value is used"
+    "'uziza, utazi or scent leaves (or basil), chopped': worked out with the first option, small herbs"
    ]
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 110,
-   "dish_g": 979,
-   "share": 0.112,
+   "dish_g": 991,
+   "share": 0.111,
    "per_serving_g": 18,
    "plants": 1
   },
@@ -68577,18 +68565,15 @@
    },
    {
     "line": "2  vegetable stock cubes",
-    "food": "vegetable broth",
-    "group": "liquid",
-    "state": "as sold",
-    "sr": {
-     "ndb": "06700",
-     "description": "Soup, vegetable broth, ready to serve"
-    },
+    "food": "vegetable stock cubes",
+    "group": "seasoning",
+    "state": "raw",
     "grams": [
-     480.0,
-     480.0
+     20.0,
+     20.0
     ],
-    "how": "1 medium = 240 g (Relish estimate)"
+    "how": "1 medium = 10 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "1 1/2 tsp salt",
@@ -68631,8 +68616,8 @@
   ],
   "plant": {
    "qualifying_g": 969,
-   "dish_g": 1475,
-   "share": 0.657,
+   "dish_g": 1495,
+   "share": 0.649,
    "per_serving_g": 162,
    "plants": 3
   },
@@ -68751,18 +68736,15 @@
    },
    {
     "line": "2  vegetable stock cubes",
-    "food": "vegetable broth",
-    "group": "liquid",
-    "state": "as sold",
-    "sr": {
-     "ndb": "06700",
-     "description": "Soup, vegetable broth, ready to serve"
-    },
+    "food": "vegetable stock cubes",
+    "group": "seasoning",
+    "state": "raw",
     "grams": [
-     480.0,
-     480.0
+     20.0,
+     20.0
     ],
-    "how": "1 medium = 240 g (Relish estimate)"
+    "how": "1 medium = 10 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "1 1/2 tsp salt",
@@ -68805,8 +68787,8 @@
   ],
   "plant": {
    "qualifying_g": 969,
-   "dish_g": 1475,
-   "share": 0.657,
+   "dish_g": 1495,
+   "share": 0.649,
    "per_serving_g": 162,
    "plants": 3
   },
@@ -68923,18 +68905,15 @@
    },
    {
     "line": "1  gluten-free bouillon cube (such as Herb-Ox), crushed",
-    "food": "bouillon",
+    "food": "vegetable stock cubes",
     "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "06075",
-     "description": "Soup, beef broth or bouillon, powder, dry"
-    },
     "grams": [
-     4.0,
-     4.0
+     10.0,
+     10.0
     ],
-    "how": "1 medium = 4 g (Relish estimate)"
+    "how": "1 medium = 10 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "2 tbsp oil",
@@ -68999,37 +68978,39 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2217.7,
-    "protein_g": 163.8,
-    "carbs_g": 54.3,
-    "fat_g": 152.3,
-    "saturated_fat_g": 45.4,
+    "calories": 2209.2,
+    "protein_g": 163.2,
+    "carbs_g": 53.6,
+    "fat_g": 152.0,
+    "saturated_fat_g": 45.2,
     "fiber_g": 18.2,
-    "sugar_g": 21.0,
-    "sodium_mg": 1449.3
+    "sugar_g": 20.4,
+    "sodium_mg": 409.3
    },
    "per_serving": {
-    "calories": 554.4,
-    "protein_g": 41.0,
-    "carbs_g": 13.6,
-    "fat_g": 38.1,
+    "calories": 552.3,
+    "protein_g": 40.8,
+    "carbs_g": 13.4,
+    "fat_g": 38.0,
     "saturated_fat_g": 11.3,
     "fiber_g": 4.6,
-    "sugar_g": 5.3,
-    "sodium_mg": 362.3
+    "sugar_g": 5.1,
+    "sodium_mg": 102.3
    },
    "servings": 4,
-   "at_least": [],
-   "left_out": [],
-   "notes": [
-    "bouillon: sodium varies by brand; USDA's typical value is used"
-   ]
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [
+    "gluten-free bouillon cube (such as Herb-Ox), crushed (no USDA data)"
+   ],
+   "notes": []
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 496,
-   "dish_g": 1296,
-   "share": 0.383,
+   "dish_g": 1302,
+   "share": 0.381,
    "per_serving_g": 124,
    "plants": 3
   },
@@ -83269,18 +83250,15 @@
    },
    {
     "line": "2  gluten-free bouillon cubes (such as Herb-Ox)",
-    "food": "bouillon",
+    "food": "vegetable stock cubes",
     "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "06075",
-     "description": "Soup, beef broth or bouillon, powder, dry"
-    },
     "grams": [
-     8.0,
-     8.0
+     20.0,
+     20.0
     ],
-    "how": "1 medium = 4 g (Relish estimate)"
+    "how": "1 medium = 10 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "3 cups broken jasmine rice, rinsed",
@@ -83304,8 +83282,8 @@
   ],
   "plant": {
    "qualifying_g": 1444,
-   "dish_g": 4557,
-   "share": 0.317,
+   "dish_g": 4569,
+   "share": 0.316,
    "per_serving_g": 241,
    "plants": 5
   },
@@ -97644,18 +97622,15 @@
    },
    {
     "line": "2  gluten-free bouillon cubes (such as Herb-Ox)",
-    "food": "bouillon",
+    "food": "vegetable stock cubes",
     "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "06075",
-     "description": "Soup, beef broth or bouillon, powder, dry"
-    },
     "grams": [
-     8.0,
-     8.0
+     20.0,
+     20.0
     ],
-    "how": "1 medium = 4 g (Relish estimate)"
+    "how": "1 medium = 10 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "4 cups chopped spinach or bitterleaf",
@@ -97691,8 +97666,8 @@
   ],
   "plant": {
    "qualifying_g": 476,
-   "dish_g": 1339,
-   "share": 0.355,
+   "dish_g": 1351,
+   "share": 0.352,
    "per_serving_g": 79,
    "plants": 3
   },

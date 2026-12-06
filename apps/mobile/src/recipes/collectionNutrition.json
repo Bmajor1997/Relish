@@ -525,7 +525,7 @@
       "notes": []
     }
   },
-  "155fe9cb0b": { "servings": 6, "plant": { "qualifying_g": 969, "dish_g": 1475, "share": 0.657, "per_serving_g": 162, "plants": 3 } },
+  "155fe9cb0b": { "servings": 6, "plant": { "qualifying_g": 969, "dish_g": 1495, "share": 0.649, "per_serving_g": 162, "plants": 3 } },
   "15da4d160b": {
     "servings": 4,
     "plant": { "qualifying_g": 317, "dish_g": 1354, "share": 0.234, "per_serving_g": 79, "plants": 3 },
@@ -1826,28 +1826,28 @@
   },
   "43b1350a0b": {
     "servings": 6,
-    "plant": { "qualifying_g": 110, "dish_g": 979, "share": 0.112, "per_serving_g": 18, "plants": 1 },
+    "plant": { "qualifying_g": 110, "dish_g": 991, "share": 0.111, "per_serving_g": 18, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 161.0,
-        "protein_g": 27.9,
-        "carbs_g": 3.6,
-        "fat_g": 3.3,
+        "calories": 158.1,
+        "protein_g": 27.7,
+        "carbs_g": 3.4,
+        "fat_g": 3.2,
         "saturated_fat_g": 1.0,
         "fiber_g": 0.9,
         "sugar_g": null,
-        "sodium_mg": 1037.8
+        "sodium_mg": 691.2
       },
       "at_least": ["sodium_mg"],
       "left_out": [
         "Scotch bonnet peppers, minced (to taste) (no USDA data)",
         "ground crayfish (no USDA data)",
+        "gluten-free stock cubes (such as Herb-Ox) (no USDA data)",
         "boiled yam, plantain or rice, to serve"
       ],
       "notes": [
         "'boiled yam, plantain or rice, to serve': worked out with the first option, yam",
-        "'uziza, utazi or scent leaves (or basil), chopped': worked out with the first option, small herbs",
-        "bouillon: sodium varies by brand; USDA's typical value is used"
+        "'uziza, utazi or scent leaves (or basil), chopped': worked out with the first option, small herbs"
       ]
     }
   },
@@ -2518,21 +2518,21 @@
   },
   "612f27760c": {
     "servings": 4,
-    "plant": { "qualifying_g": 496, "dish_g": 1296, "share": 0.383, "per_serving_g": 124, "plants": 3 },
+    "plant": { "qualifying_g": 496, "dish_g": 1302, "share": 0.381, "per_serving_g": 124, "plants": 3 },
     "nutrition": {
       "per_serving": {
-        "calories": 554.4,
-        "protein_g": 41.0,
-        "carbs_g": 13.6,
-        "fat_g": 38.1,
+        "calories": 552.3,
+        "protein_g": 40.8,
+        "carbs_g": 13.4,
+        "fat_g": 38.0,
         "saturated_fat_g": 11.3,
         "fiber_g": 4.6,
-        "sugar_g": 5.3,
-        "sodium_mg": 362.3
+        "sugar_g": 5.1,
+        "sodium_mg": 102.3
       },
-      "at_least": [],
-      "left_out": [],
-      "notes": ["bouillon: sodium varies by brand; USDA's typical value is used"]
+      "at_least": ["sodium_mg"],
+      "left_out": ["gluten-free bouillon cube (such as Herb-Ox), crushed (no USDA data)"],
+      "notes": []
     }
   },
   "613e4bf00b": {
@@ -3892,27 +3892,27 @@
   },
   "89ca9b5f0e": {
     "servings": 6,
-    "plant": { "qualifying_g": 750, "dish_g": 2249, "share": 0.333, "per_serving_g": 125, "plants": 1 },
+    "plant": { "qualifying_g": 750, "dish_g": 2255, "share": 0.333, "per_serving_g": 125, "plants": 1 },
     "nutrition": {
       "per_serving": {
-        "calories": 581.2,
-        "protein_g": 31.5,
-        "carbs_g": 15.8,
-        "fat_g": 43.8,
-        "saturated_fat_g": 10.5,
+        "calories": 579.7,
+        "protein_g": 31.4,
+        "carbs_g": 15.6,
+        "fat_g": 43.7,
+        "saturated_fat_g": 10.4,
         "fiber_g": 2.7,
-        "sugar_g": 6.3,
-        "sodium_mg": 1080.7
+        "sugar_g": 6.2,
+        "sodium_mg": 907.3
       },
       "at_least": ["sodium_mg"],
       "left_out": [
         "Dijon mustard, divided (no USDA data)",
         "Scotch bonnet chili, left whole and pricked (no USDA data)",
+        "gluten-free stock cube (such as Herb-Ox) (no USDA data)",
         "white or broken rice, to serve"
       ],
       "notes": [
         "'peanut or neutral oil, divided': worked out with the first option, peanut oil",
-        "bouillon: sodium varies by brand; USDA's typical value is used",
         "green olives: sodium varies by brand; USDA's typical value is used",
         "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
       ]
@@ -4656,7 +4656,7 @@
   "a73bcb4e07": { "servings": 2, "plant": { "qualifying_g": 0, "dish_g": 803, "share": 0.0, "per_serving_g": 0, "plants": 0 } },
   "a89435dc0c": { "servings": 4, "plant": { "qualifying_g": 879, "dish_g": 1977, "share": 0.445, "per_serving_g": 220, "plants": 3 } },
   "a91a10e508": { "servings": 4, "plant": { "qualifying_g": 1483, "dish_g": 1652, "share": 0.897, "per_serving_g": 371, "plants": 4 } },
-  "a98295b50a": { "servings": 6, "plant": { "qualifying_g": 476, "dish_g": 1339, "share": 0.355, "per_serving_g": 79, "plants": 3 } },
+  "a98295b50a": { "servings": 6, "plant": { "qualifying_g": 476, "dish_g": 1351, "share": 0.352, "per_serving_g": 79, "plants": 3 } },
   "a9c32f940c": { "servings": 4, "plant": { "qualifying_g": 665, "dish_g": 1623, "share": 0.41, "per_serving_g": 166, "plants": 3 } },
   "a9f3561f0d": { "servings": 4, "plant": { "qualifying_g": 680, "dish_g": 1273, "share": 0.534, "per_serving_g": 170, "plants": 1 } },
   "aa0287e009": { "servings": 6, "plant": { "qualifying_g": 645, "dish_g": 1976, "share": 0.327, "per_serving_g": 108, "plants": 3 } },
@@ -4884,7 +4884,7 @@
       ]
     }
   },
-  "b2086a350b": { "servings": 6, "plant": { "qualifying_g": 1444, "dish_g": 4557, "share": 0.317, "per_serving_g": 241, "plants": 5 } },
+  "b2086a350b": { "servings": 6, "plant": { "qualifying_g": 1444, "dish_g": 4569, "share": 0.316, "per_serving_g": 241, "plants": 5 } },
   "b30a368e0f": {
     "servings": 6,
     "plant": { "qualifying_g": 55, "dish_g": 2850, "share": 0.019, "per_serving_g": 9, "plants": 1 },
@@ -6693,29 +6693,29 @@
   "f727b0f908": { "servings": 4, "plant": { "qualifying_g": 794, "dish_g": 1503, "share": 0.528, "per_serving_g": 198, "plants": 1 } },
   "f7f49fbd0e": {
     "servings": 6,
-    "plant": { "qualifying_g": 2536, "dish_g": 2956, "share": 0.858, "per_serving_g": 423, "plants": 3 },
+    "plant": { "qualifying_g": 2536, "dish_g": 2966, "share": 0.855, "per_serving_g": 423, "plants": 3 },
     "nutrition": {
       "per_serving": {
-        "calories": 471.8,
-        "protein_g": 29.5,
-        "carbs_g": 34.5,
-        "fat_g": 27.7,
+        "calories": 469.8,
+        "protein_g": 29.4,
+        "carbs_g": 34.1,
+        "fat_g": 27.6,
         "saturated_fat_g": 4.6,
         "fiber_g": 9.5,
-        "sugar_g": 10.8,
-        "sodium_mg": 1039.9
+        "sugar_g": 10.6,
+        "sodium_mg": 921.5
       },
       "at_least": ["sodium_mg"],
       "left_out": [
         "Dijon mustard, divided (no USDA data)",
         "Scotch bonnet chili, left whole and pricked (no USDA data)",
+        "gluten-free vegetable stock cube (such as Herb-Ox) (no USDA data)",
         "white or broken rice, to serve"
       ],
       "notes": [
         "'peanut or neutral oil, divided': worked out with the first option, peanut oil",
         "green olives: sodium varies by brand; USDA's typical value is used",
-        "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted",
-        "vegetable broth: sodium varies by brand; USDA's typical value is used"
+        "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
       ]
     }
   },
