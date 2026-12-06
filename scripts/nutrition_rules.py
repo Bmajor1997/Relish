@@ -168,15 +168,23 @@ def ingredient_grams(food, ingredient):
     if base in ("", "slab", "slabs", "piece", "pieces", "fillet", "fillets", "steak", "steaks", "chop", "chops", "rack", "racks", "loaf",
                 "cubes", "cube", "small", "medium", "large", "whole", "portions", "portion", "servings", "serving"):
         # A count with the weight written beside it: "(about 5 oz each)", "(about 3/4 lb)", "about 5 lb total"
-        each = re.search(r"(\d+(?:\.\d+)?(?:\s+\d/\d)?|\d/\d)\s*(oz|lb)s? each\b", item)
-        total = re.search(r"(?:\(|\babout )(?:about )?(\d+(?:\.\d+)?(?:\s+\d/\d)?|\d/\d)(?:\s*(?:to|-)\s*[\d/ ]+)?\s*(oz|lb)s?\b(?! each)", item)
+        # A range like "(4 to 5 lb)" keeps both ends: nutrition uses the middle, Plant-packed the careful end.
+        num = r"(\d+(?:\.\d+)?(?:\s+\d/\d)?|\d/\d)"
+        each = re.search(num + r"(?:\s*(?:to|-)\s*" + num + r")?\s*(oz|lb)s? each\b", item)
+        total = re.search(r"(?:\(|\babout )(?:about )?" + num + r"(?:\s*(?:to|-)\s*" + num + r")?\s*(oz|lb)s?\b(?! each)", item)
         edible = food.edible or 1.0
+
+        def span(m):
+            lo = quantity(m[1]) * WEIGHT_UNITS[m[3]] * edible
+            hi = quantity(m[2]) * WEIGHT_UNITS[m[3]] * edible if m[2] else lo
+            words = f"{m[1]} to {m[2]} {m[3]}" if m[2] else f"{m[1]} {m[3]}"
+            return lo, hi, words
         if each:
-            g = quantity(each[1]) * WEIGHT_UNITS[each[2]] * edible
-            return (r[0] * g, r[1] * g), f"{each[1]} {each[2]} each, as written"
+            lo, hi, words = span(each)
+            return (r[0] * lo, r[1] * hi), f"{words} each, as written"
         if total and r[0] == r[1]:
-            g = quantity(total[1]) * WEIGHT_UNITS[total[2]] * edible
-            return (g, g), f"{total[1]} {total[2]} in all, as written" + (f", {edible:.0%} edible" if edible < 1 else "")
+            lo, hi, words = span(total)
+            return (lo, hi), f"{words} in all, as written" + (f", {edible:.0%} edible" if edible < 1 else "")
     per, how = grams_per(food, unit, item)
     if food.edible and re.sub(r"\s*\(.*\)$", "", unit.lower().strip()) in WEIGHT_UNITS:
         per *= food.edible

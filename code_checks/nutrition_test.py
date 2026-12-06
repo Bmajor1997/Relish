@@ -85,6 +85,8 @@ class Grams(unittest.TestCase):
         self.assertEqual(match_food(RESOLVED, "dried shiitake mushrooms")[0].key, "dried shiitake")
         self.assertEqual(match_food(RESOLVED, "oyster or king oyster mushrooms, torn")[0].key, "oyster mushrooms")
         self.assertEqual(match_food(RESOLVED, "king oyster mushrooms, sliced")[0].key, "porcini")
+        lo, hi = grams("1||whole chicken (4 to 5 lb)")[1]
+        self.assertAlmostEqual(hi / lo, 5 / 4)
         shared = measure_recipe(recipe(["1 1/2|lb|extra-firm tofu and oyster mushrooms, cut into pieces"], 4), RESOLVED, SUBSET)
         self.assertIsNone(shared["nutrition"])
         mixed = measure_recipe(recipe(["1/2|cup|frozen peas and diced carrots", "1|cup|basmati rice"], 4), RESOLVED, SUBSET)

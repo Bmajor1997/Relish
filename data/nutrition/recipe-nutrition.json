@@ -24798,9 +24798,9 @@
     },
     "grams": [
      1360.8,
-     1360.8
+     1632.9
     ],
-    "how": "5 lb in all, as written, 60% edible"
+    "how": "5 to 6 lb in all, as written, 60% edible"
    },
    {
     "line": "1 tbsp five-spice powder",
@@ -24935,8 +24935,8 @@
   ],
   "plant": {
    "qualifying_g": 291,
-   "dish_g": 2208,
-   "share": 0.132,
+   "dish_g": 2480,
+   "share": 0.117,
    "per_serving_g": 73,
    "plants": 2
   },
@@ -77284,9 +77284,9 @@
     },
     "grams": [
      1233.8,
-     1233.8
+     1542.2
     ],
-    "how": "4 lb in all, as written, 68% edible"
+    "how": "4 to 5 lb in all, as written, 68% edible"
    },
    {
     "line": "3 tbsp butter, softened",
@@ -77385,36 +77385,37 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 3045.8,
-    "protein_g": 233.4,
+    "calories": 3377.3,
+    "protein_g": 262.1,
     "carbs_g": 21.4,
-    "fat_g": 221.0,
-    "saturated_fat_g": 75.2,
+    "fat_g": 244.2,
+    "saturated_fat_g": 81.9,
     "fiber_g": 3.8,
     "sugar_g": 1.9,
-    "sodium_mg": 4867.8
+    "sodium_mg": 4975.8
    },
    "per_serving": {
-    "calories": 761.4,
-    "protein_g": 58.4,
+    "calories": 844.3,
+    "protein_g": 65.5,
     "carbs_g": 5.4,
-    "fat_g": 55.2,
-    "saturated_fat_g": 18.8,
+    "fat_g": 61.0,
+    "saturated_fat_g": 20.5,
     "fiber_g": 0.9,
     "sugar_g": 0.5,
-    "sodium_mg": 1217.0
+    "sodium_mg": 1244.0
    },
    "servings": 4,
    "at_least": [],
    "left_out": [],
    "notes": [
-    "'thyme or rosemary': worked out with the first option, thyme"
+    "'thyme or rosemary': worked out with the first option, thyme",
+    "'whole chicken (4 to 5 lb)': a range; nutrition uses the middle"
    ]
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 1388,
+   "dish_g": 1697,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0
@@ -81289,10 +81290,10 @@
      "description": "Fish, salmon, Atlantic, farmed, raw"
     },
     "grams": [
-     680.4,
+     567.0,
      680.4
     ],
-    "how": "6 oz each, as written"
+    "how": "5 to 6 oz each, as written"
    },
    {
     "line": "3 tbsp olive oil, divided",
@@ -81417,29 +81418,30 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2027.3,
-    "protein_g": 146.2,
+    "calories": 1909.4,
+    "protein_g": 134.7,
     "carbs_g": 53.6,
-    "fat_g": 136.6,
-    "saturated_fat_g": 27.1,
+    "fat_g": 129.0,
+    "saturated_fat_g": 25.4,
     "fiber_g": 15.8,
     "sugar_g": 35.3,
-    "sodium_mg": 2531.5
+    "sodium_mg": 2498.0
    },
    "per_serving": {
-    "calories": 506.8,
-    "protein_g": 36.6,
+    "calories": 477.4,
+    "protein_g": 33.7,
     "carbs_g": 13.4,
-    "fat_g": 34.2,
-    "saturated_fat_g": 6.8,
+    "fat_g": 32.3,
+    "saturated_fat_g": 6.4,
     "fiber_g": 3.9,
     "sugar_g": 8.8,
-    "sodium_mg": 632.9
+    "sodium_mg": 624.5
    },
    "servings": 4,
    "at_least": [],
    "left_out": [],
    "notes": [
+    "'salmon fillets (5 to 6 oz each)': a range; nutrition uses the middle",
     "olives: sodium varies by brand; USDA's typical value is used"
    ]
   },
@@ -83100,10 +83102,10 @@
      "description": "Fish, tuna, fresh, yellowfin, raw"
     },
     "grams": [
-     567.0,
+     453.6,
      567.0
     ],
-    "how": "5 oz each, as written"
+    "how": "4 to 5 oz each, as written"
    },
    {
     "line": "2 tbsp sesame seeds",
@@ -83225,24 +83227,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 1509.6,
-    "protein_g": 157.5,
+    "calories": 1447.8,
+    "protein_g": 143.7,
     "carbs_g": 149.3,
-    "fat_g": 27.0,
-    "saturated_fat_g": 4.8,
+    "fat_g": 26.7,
+    "saturated_fat_g": 4.7,
     "fiber_g": 6.0,
     "sugar_g": 4.7,
-    "sodium_mg": 1149.9
+    "sodium_mg": 1124.4
    },
    "per_serving": {
-    "calories": 377.4,
-    "protein_g": 39.4,
+    "calories": 361.9,
+    "protein_g": 35.9,
     "carbs_g": 37.3,
-    "fat_g": 6.8,
+    "fat_g": 6.7,
     "saturated_fat_g": 1.2,
     "fiber_g": 1.5,
     "sugar_g": 1.2,
-    "sodium_mg": 287.5
+    "sodium_mg": 281.1
    },
    "servings": 4,
    "at_least": [],
@@ -83250,6 +83252,7 @@
     "rice vinegar (no USDA data)"
    ],
    "notes": [
+    "'tuna steaks (4 to 5 oz each), about 3/4 inch thick': a range; nutrition uses the middle",
     "soy sauce: sodium varies by brand; USDA's typical value is used"
    ]
   },
@@ -91364,9 +91367,9 @@
     },
     "grams": [
      5443.1,
-     5443.1
+     6350.3
     ],
-    "how": "12 lb in all, as written"
+    "how": "12 to 14 lb in all, as written"
    },
    {
     "line": "1/4 cup kosher salt",
@@ -91427,36 +91430,38 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 15146.7,
-    "protein_g": 979.4,
+    "calories": 16403.1,
+    "protein_g": 1060.7,
     "carbs_g": 17.7,
-    "fat_g": 1208.2,
-    "saturated_fat_g": 487.6,
+    "fat_g": 1308.8,
+    "saturated_fat_g": 528.2,
     "fiber_g": 7.0,
     "sugar_g": 0.2,
-    "sodium_mg": 25541.6
+    "sodium_mg": 25809.2
    },
    "per_serving": {
-    "calories": 1262.2,
-    "protein_g": 81.6,
+    "calories": 1366.9,
+    "protein_g": 88.4,
     "carbs_g": 1.5,
-    "fat_g": 100.7,
-    "saturated_fat_g": 40.6,
+    "fat_g": 109.1,
+    "saturated_fat_g": 44.0,
     "fiber_g": 0.6,
     "sugar_g": 0.0,
-    "sodium_mg": 2128.5
+    "sodium_mg": 2150.8
    },
    "servings": 12,
    "at_least": [],
    "left_out": [
     "pickles and sliced onion, to serve (optional)"
    ],
-   "notes": []
+   "notes": [
+    "'whole packer beef brisket (12 to 14 lb)': a range; nutrition uses the middle"
+   ]
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 5528,
+   "dish_g": 6435,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0

@@ -3110,18 +3110,21 @@
     "plant": { "qualifying_g": 556, "dish_g": 1331, "share": 0.418, "per_serving_g": 139, "plants": 3 },
     "nutrition": {
       "per_serving": {
-        "calories": 506.8,
-        "protein_g": 36.6,
+        "calories": 477.4,
+        "protein_g": 33.7,
         "carbs_g": 13.4,
-        "fat_g": 34.2,
-        "saturated_fat_g": 6.8,
+        "fat_g": 32.3,
+        "saturated_fat_g": 6.4,
         "fiber_g": 3.9,
         "sugar_g": 8.8,
-        "sodium_mg": 632.9
+        "sodium_mg": 624.5
       },
       "at_least": [],
       "left_out": [],
-      "notes": ["olives: sodium varies by brand; USDA's typical value is used"]
+      "notes": [
+        "'salmon fillets (5 to 6 oz each)': a range; nutrition uses the middle",
+        "olives: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
   "6d877a0e0b": { "servings": 4, "plant": { "qualifying_g": 1417, "dish_g": 1589, "share": 0.892, "per_serving_g": 354, "plants": 3 } },
@@ -3720,18 +3723,21 @@
     "plant": { "qualifying_g": 231, "dish_g": 1340, "share": 0.172, "per_serving_g": 58, "plants": 2 },
     "nutrition": {
       "per_serving": {
-        "calories": 377.4,
-        "protein_g": 39.4,
+        "calories": 361.9,
+        "protein_g": 35.9,
         "carbs_g": 37.3,
-        "fat_g": 6.8,
+        "fat_g": 6.7,
         "saturated_fat_g": 1.2,
         "fiber_g": 1.5,
         "sugar_g": 1.2,
-        "sodium_mg": 287.5
+        "sodium_mg": 281.1
       },
       "at_least": [],
       "left_out": ["rice vinegar (no USDA data)"],
-      "notes": ["soy sauce: sodium varies by brand; USDA's typical value is used"]
+      "notes": [
+        "'tuna steaks (4 to 5 oz each), about 3/4 inch thick': a range; nutrition uses the middle",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
   "8367031f08": {
@@ -6007,7 +6013,7 @@
     }
   },
   "e3b83d6411": { "servings": 4, "plant": { "qualifying_g": 815, "dish_g": 1372, "share": 0.594, "per_serving_g": 204, "plants": 3 } },
-  "e3d8dd130a": { "servings": 4, "plant": { "qualifying_g": 291, "dish_g": 2208, "share": 0.132, "per_serving_g": 73, "plants": 2 } },
+  "e3d8dd130a": { "servings": 4, "plant": { "qualifying_g": 291, "dish_g": 2480, "share": 0.117, "per_serving_g": 73, "plants": 2 } },
   "e3eba5fe09": {
     "servings": 4,
     "plant": { "qualifying_g": 0, "dish_g": 596, "share": 0.0, "per_serving_g": 0, "plants": 0 },
@@ -6275,21 +6281,21 @@
   },
   "eb7fc7e206": {
     "servings": 12,
-    "plant": { "qualifying_g": 0, "dish_g": 5528, "share": 0.0, "per_serving_g": 0, "plants": 0 },
+    "plant": { "qualifying_g": 0, "dish_g": 6435, "share": 0.0, "per_serving_g": 0, "plants": 0 },
     "nutrition": {
       "per_serving": {
-        "calories": 1262.2,
-        "protein_g": 81.6,
+        "calories": 1366.9,
+        "protein_g": 88.4,
         "carbs_g": 1.5,
-        "fat_g": 100.7,
-        "saturated_fat_g": 40.6,
+        "fat_g": 109.1,
+        "saturated_fat_g": 44.0,
         "fiber_g": 0.6,
         "sugar_g": 0.0,
-        "sodium_mg": 2128.5
+        "sodium_mg": 2150.8
       },
       "at_least": [],
       "left_out": ["pickles and sliced onion, to serve (optional)"],
-      "notes": []
+      "notes": ["'whole packer beef brisket (12 to 14 lb)': a range; nutrition uses the middle"]
     }
   },
   "ebb2c1e309": {
@@ -6852,21 +6858,24 @@
   },
   "fb51031207": {
     "servings": 4,
-    "plant": { "qualifying_g": 0, "dish_g": 1388, "share": 0.0, "per_serving_g": 0, "plants": 0 },
+    "plant": { "qualifying_g": 0, "dish_g": 1697, "share": 0.0, "per_serving_g": 0, "plants": 0 },
     "nutrition": {
       "per_serving": {
-        "calories": 761.4,
-        "protein_g": 58.4,
+        "calories": 844.3,
+        "protein_g": 65.5,
         "carbs_g": 5.4,
-        "fat_g": 55.2,
-        "saturated_fat_g": 18.8,
+        "fat_g": 61.0,
+        "saturated_fat_g": 20.5,
         "fiber_g": 0.9,
         "sugar_g": 0.5,
-        "sodium_mg": 1217.0
+        "sodium_mg": 1244.0
       },
       "at_least": [],
       "left_out": [],
-      "notes": ["'thyme or rosemary': worked out with the first option, thyme"]
+      "notes": [
+        "'thyme or rosemary': worked out with the first option, thyme",
+        "'whole chicken (4 to 5 lb)': a range; nutrition uses the middle"
+      ]
     }
   },
   "fb6b50490c": { "servings": 4, "plant": { "qualifying_g": 261, "dish_g": 1623, "share": 0.161, "per_serving_g": 65, "plants": 3 } },
