@@ -181,7 +181,7 @@ it("gives an empty list a next step, and still asks before clearing (Cancel keep
   expect(mocks.navigate).toHaveBeenCalledWith(expect.objectContaining({ params: expect.objectContaining({ section: "plan" }) }));
 
   await act(async () => {
-    (by_label("Add an item").props.onChangeText as (t: string) => void)("eggs");
+    (by_label("Type an item to add").props.onChangeText as (t: string) => void)("eggs");
   });
   await press("Add item");
   await press("Clear the list");
@@ -191,6 +191,20 @@ it("gives an empty list a next step, and still asks before clearing (Cancel keep
   await press("Clear the list");
   await press("Yes, clear the list");
   expect(await shopping.list()).toEqual([]);
+});
+
+it("says to type an item, sends it with an arrow, and offers a whole recipe under an 'or'", async () => {
+  await act(async () => {
+    tree = create(createElement(ShoppingView));
+  });
+  const input = by_label("Type an item to add");
+  expect(input.props.placeholder).toBe("Type an item to add");
+  const send = by_label("Add item");
+  expect(send.findAllByProps({ name: "arrow-forward" })).not.toHaveLength(0);
+  expect(send.findAllByProps({ name: "add" })).toHaveLength(0);
+  expect(shown()).toContain('"or"');
+  expect(by_label("Add all of a recipe's ingredients")).toBeDefined();
+  expect(by_label("Add a recipe's ingredients")).toBeUndefined();
 });
 
 it("gives Remove and the tick box 44-point targets", async () => {
