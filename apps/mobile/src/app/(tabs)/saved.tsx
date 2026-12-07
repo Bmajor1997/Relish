@@ -1,10 +1,9 @@
 // The Kitchen tab (it was Saved): everything personal in one place, as sections across the top. Saved and the
 // optional Portion log are free; Plan, List and Pantry are Premium, each checked when shown, with the paywall for a free account. Home's shortcuts
 // open a section with the `section` parameter. The route keeps its name, so links to /saved still work.
-import Ionicons from "@expo/vector-icons/Ionicons";
 import { useLocalSearchParams } from "expo-router";
-import { type ComponentRef, useEffect, useRef, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PremiumGate } from "../../paywall/PremiumGate";
 import { usePremium } from "../../paywall/usePremium";
@@ -24,6 +23,7 @@ const LABELS: Record<KitchenSection, string> = {
   log: "Portion log",
 };
 const PREMIUM_SECTIONS: readonly KitchenSection[] = ["plan", "list", "pantry"];
+const SHORT_LABELS = { saved: "Saved", plan: "Plan", list: "List", pantry: "Pantry", log: "Log" };
 
 export default function KitchenScreen() {
   const { colors, type } = useTheme();
@@ -47,26 +47,12 @@ export default function KitchenScreen() {
     set_section(next);
   };
   const back = () => choose("saved");
-  // Bring the open section into view, so one opened from elsewhere ("View log") isn't hidden off the edge of the row.
-  const tabs_ref = useRef<ComponentRef<typeof ScrollView>>(null);
-  useEffect(() => {
-    const at = KITCHEN_SECTIONS.indexOf(section);
-    tabs_ref.current?.scrollTo({ x: Math.max(0, at * (TAB_WIDTH + TAB_GAP) - TAB_WIDTH), animated: true });
-  }, [section]);
   return (
     <View style={[styles.screen, { paddingTop: insets.top + 16 }]}>
       <Text style={[type.display, styles.pad]} accessibilityRole="header">
         Kitchen
       </Text>
-      {/* One row that scrolls sideways, every section the same width, so none drops onto a line of its own. */}
-      <ScrollView
-        ref={tabs_ref}
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={styles.tabs}
-        contentContainerStyle={styles.tabsRow}
-        accessibilityRole="tablist"
-      >
+      <View style={styles.tabsRow} accessibilityRole="tablist">
         {KITCHEN_SECTIONS.map((s) => {
           const selected = s === section;
           const locked = premium === false && PREMIUM_SECTIONS.includes(s);
@@ -79,12 +65,11 @@ export default function KitchenScreen() {
               onPress={() => choose(s)}
               style={[styles.tab, selected && { backgroundColor: colors.accent }]}
             >
-              <Text style={[styles.tabLabel, selected && { color: colors.accentText }]}>{LABELS[s]}</Text>
-              {locked && <Ionicons name="lock-closed" size={11} color={selected ? colors.accentText : colors.muted} accessible={false} />}
+              <Text style={[styles.tabLabel, selected && { color: colors.accentText }]}>{SHORT_LABELS[s]}</Text>
             </Pressable>
           );
         })}
-      </ScrollView>
+      </View>
       <View style={{ flex: 1 }}>
         {section === "saved" && <SavedView />}
         {section === "plan" && (
@@ -113,20 +98,24 @@ export default function KitchenScreen() {
   );
 }
 
-// Wide enough for "Shopping list" with its lock at the app's text size; the same for every section.
-const TAB_WIDTH = 136;
-const TAB_GAP = 6;
-
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     pad: { paddingHorizontal: 20 },
-    tabs: { flexGrow: 0, marginTop: 12, marginBottom: 6 },
-    tabsRow: { paddingHorizontal: 20, gap: TAB_GAP },
+    tabsRow: {
+      flexDirection: "row",
+      marginHorizontal: 16,
+      marginTop: 16,
+      marginBottom: 6,
+      padding: 4,
+      borderRadius: 20,
+      backgroundColor: colors.surface,
+      gap: 2,
+    },
     tab: {
-      width: TAB_WIDTH,
+      flex: 1,
       minHeight: 44,
-      paddingHorizontal: 8,
+      paddingHorizontal: 2,
       borderRadius: 20,
       backgroundColor: colors.surface,
       flexDirection: "row",
@@ -134,5 +123,5 @@ const create_styles = (colors: Palette) =>
       justifyContent: "center",
       gap: 4,
     },
-    tabLabel: { color: colors.text, fontSize: 15, fontWeight: "600", flexShrink: 1 },
+    tabLabel: { color: colors.text, fontSize: 13, fontWeight: "600", flexShrink: 1, textAlign: "center" },
   });

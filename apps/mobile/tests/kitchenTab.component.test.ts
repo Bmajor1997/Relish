@@ -98,24 +98,29 @@ it("open_kitchen goes to the Kitchen tab's section, a new request each time", ()
   expect(second.params.section).toBe("pantry");
 });
 
-it("shows every section the same width in one row that scrolls sideways, so Portion log never drops below", async () => {
+it("shows every section the same flexible width in a single non-scrolling row", async () => {
   await act(async () => {
     tree = create(createElement(KitchenScreen));
   });
   const widths = new Set<number>();
   for (const label of ["Saved", "Meal plan", "Shopping list", "Pantry", "Portion log"]) {
     const t = tab(label);
-    const style = (t.props.style as ({ minHeight?: number; width?: number; flexGrow?: number } | false)[])[0] as {
+    const style = (t.props.style as ({ minHeight?: number; width?: number; flex?: number; flexGrow?: number } | false)[])[0] as {
       minHeight: number;
       width: number;
+      flex: number;
       flexGrow?: number;
     };
     expect(style.minHeight).toBeGreaterThanOrEqual(44);
-    expect(style.flexGrow).toBeUndefined();
+    expect(style.flex).toBe(1);
+    expect(style.width).toBeUndefined();
     widths.add(style.width);
     expect(t.props.accessibilityState).toEqual({ selected: label === "Saved" });
   }
   expect(widths.size).toBe(1);
   const tabs = tree.root.findAllByProps({ accessibilityRole: "tablist" })[0];
-  expect(tabs.props.horizontal).toBe(true);
+  expect(tabs.props.horizontal).toBeUndefined();
+  expect(shown()).toContain("Plan");
+  expect(shown()).toContain("List");
+  expect(shown()).toContain("Log");
 });
