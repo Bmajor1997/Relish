@@ -12,6 +12,7 @@ import {
   DEFAULT_PLAN,
   FREE_TRIAL_DAYS,
   PLANS,
+  ALWAYS_FREE,
   PREMIUM_FEATURES,
   type PaywallReason,
   type PlanId,
@@ -65,7 +66,10 @@ export function Paywall({ reason, onClose }: { reason: PaywallReason; onClose: (
     if (outcome.kind === "failed") return set_notice({ text: outcome.message, tone: "error" });
     if (outcome.kind === "purchased" && outcome.premium) {
       set_premium(true);
-      set_notice({ text: "You're Premium. Unlimited photos and saves, every version, and the planning tools are on.", tone: "muted" });
+      set_notice({
+        text: "You're Premium. Unlimited scans and saves, My Recipes, every version, and the planning tools are on.",
+        tone: "muted",
+      });
     }
   }
 
@@ -90,12 +94,18 @@ export function Paywall({ reason, onClose }: { reason: PaywallReason; onClose: (
       </Text>
       <View style={styles.features} accessibilityRole="list">
         {PREMIUM_FEATURES.map((feature) => (
-          <View key={feature} style={styles.feature}>
-            <Ionicons name="checkmark-circle" size={20} color={colors.accentInk} accessible={false} />
-            <Text style={[type.body, { flex: 1 }]}>{feature}</Text>
+          <View key={feature.title} style={styles.feature} accessible accessibilityLabel={`${feature.title}. ${feature.detail}`}>
+            <View style={styles.featureIcon}>
+              <Ionicons name={feature.icon as keyof typeof Ionicons.glyphMap} size={20} color={colors.accentInk} accessible={false} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.featureTitle}>{feature.title}</Text>
+              <Text style={type.muted}>{feature.detail}</Text>
+            </View>
           </View>
         ))}
       </View>
+      <Text style={[type.muted, styles.alwaysFree]}>{ALWAYS_FREE}</Text>
 
       <View accessibilityRole="radiogroup" style={styles.plans}>
         {PLAN_ORDER.map((id) => {
@@ -161,8 +171,18 @@ const create_styles = (colors: Palette) =>
     screen: { flex: 1, backgroundColor: colors.background },
     content: { flexGrow: 1, paddingHorizontal: 24 },
     topBar: { flexDirection: "row", justifyContent: "flex-end" },
-    features: { marginTop: 12, gap: 8 },
-    feature: { flexDirection: "row", alignItems: "center", gap: 10 },
+    features: { marginTop: 16, gap: 12 },
+    feature: { flexDirection: "row", alignItems: "center", gap: 12 },
+    featureIcon: {
+      width: 36,
+      height: 36,
+      borderRadius: 12,
+      backgroundColor: colors.accentTint,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    featureTitle: { color: colors.text, fontSize: 16, fontWeight: "700" },
+    alwaysFree: { marginTop: 14, fontSize: 13 },
     close: {
       width: 44,
       height: 44,

@@ -103,7 +103,9 @@ The person's photo is used only to recognise the dish, then discarded. Every rec
 Approved on 2026-11-15 from three options (plan picker, Free vs Pro table, photo packs); the plan picker won. It opens after the 3 free photos, or when a free account tries to save a 4th recipe (`apps/mobile/src/app/upgrade.tsx`), in the black-and-grapefruit look:
 
 - a close button at the top right, and the drink-and-plate art on a dark card,
-- "You've used your 3 free photos" (or "You've saved your 3 free recipes"), the title **Keep snapping. Keep cooking.** and one line on what Pro gives: unlimited photos, every saved recipe, and diet versions,
+- "You've used your 3 free photos" (or "You've saved your 3 free recipes", "You've added your 3 free recipes", or the Premium tool that was tapped) and the title **Keep snapping. Keep cooking.**,
+- what Premium adds (updated 2026-12-06), each with an icon, a name and one line: **Unlimited scans** (any dish, drink or recipe card), **My Recipes** (all your family recipes, backed up), **Every diet version** (vegetarian, vegan, add meat or dairy), **Plan the week** (meal planner and one shopping list), **Cook from your pantry** (see what you can make tonight), **Nutrition for any recipe** (estimates for recipes from your photos) and **Unlimited Saved** (in folders, synced to your account),
+- one small line on what stays free: "Always free: allergens, nutrition on Relish recipes, Plant-packed and your Portion log.",
 - two plan choices, **Yearly** ($24.99 / year · just $2.08 / month, with a "Save 48%" badge, selected first) and **Monthly** ($3.99 / month),
 - a **Start 7-day free trial** button, the trial terms for the selected plan ("Free for 7 days, then $24.99 / year. Cancel anytime in Google Play.") and **Restore purchase**.
 

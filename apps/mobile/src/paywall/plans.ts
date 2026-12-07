@@ -52,16 +52,25 @@ export const PAYWALL_REASONS: readonly PaywallReason[] = [
   "tools",
 ];
 
-/** What Premium includes, in the order the paywall lists it. Allergen warnings, cook mode and sharing stay free. */
-export const PREMIUM_FEATURES = [
-  "Unlimited recipe scans and saved recipes",
-  "All your family recipes in My Recipes, backed up",
-  "Vegetarian, vegan, and meat or dairy versions",
-  "Meal planner and shopping lists",
-  "Pantry, with recipes you can make from it",
-  "Nutrition estimates for every recipe",
-  "Saved folders, synced to your account",
-] as const;
+/** One thing Premium adds, as the paywall shows it: an icon (Ionicons name), a short name and one line. */
+export type PremiumFeature = { icon: string; title: string; detail: string };
+
+/**
+ * What Premium includes, in the order the paywall lists it (decided 2026-12-06). What stays free is said once, under
+ * the list (ALWAYS_FREE): allergens, cook mode and sharing never appear here.
+ */
+export const PREMIUM_FEATURES: readonly PremiumFeature[] = [
+  { icon: "camera-outline", title: "Unlimited scans", detail: "Any dish, drink or recipe card" },
+  { icon: "book-outline", title: "My Recipes", detail: "All your family recipes, backed up" },
+  { icon: "leaf-outline", title: "Every diet version", detail: "Vegetarian, vegan, add meat or dairy" },
+  { icon: "calendar-outline", title: "Plan the week", detail: "Meal planner and one shopping list" },
+  { icon: "basket-outline", title: "Cook from your pantry", detail: "See what you can make tonight" },
+  { icon: "nutrition-outline", title: "Nutrition for any recipe", detail: "Estimates for recipes from your photos" },
+  { icon: "bookmark-outline", title: "Unlimited Saved", detail: "In folders, synced to your account" },
+];
+
+/** The line under the list, so nobody thinks the app stops working without Premium. */
+export const ALWAYS_FREE = "Always free: allergens, nutrition on Relish recipes, Plant-packed and your Portion log.";
 
 const TOOL_EYEBROWS: Partial<Record<PaywallReason, string>> = {
   folders: "SAVED FOLDERS WITH PREMIUM",
