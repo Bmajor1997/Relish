@@ -11,6 +11,7 @@ import { CameraSheet, type Photo } from "../camera/CameraSheet";
 import { prepare_photo } from "../photos/prepare";
 import { bundled_photo_uri, bundled_recipe, find_bundled_dish } from "../recipes/bundled";
 import { NO_IMAGE, type PantryIdea, type PantryIdeas } from "../recipes/types";
+import { ActionRow } from "../ui/ActionRow";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
 export function PantryPhoto({
@@ -92,8 +93,14 @@ export function PantryPhoto({
   return (
     <View>
       {problem && <Notice tone="error">{problem}</Notice>}
-      <Button label={found ? "Try another photo" : "Add from a photo"} variant="secondary" busy={busy} onPress={() => set_camera(true)} />
-      {busy && <Text style={[type.muted, { marginTop: 8 }]}>Looking at what you have…</Text>}
+      <ActionRow
+        icon="camera-outline"
+        title={found ? "Try another photo" : "Add from a photo"}
+        detail={busy ? "Looking at what you have…" : "Snap your fridge, pantry or shelf"}
+        hint="Finds the ingredients in a photo, for you to tick and add"
+        busy={busy}
+        onPress={() => set_camera(true)}
+      />
       {found && (
         <View style={styles.box}>
           <Text style={type.body}>{"Tick what's really there, then add it. A photo can miss or misread things."}</Text>

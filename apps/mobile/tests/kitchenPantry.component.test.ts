@@ -126,17 +126,20 @@ beforeEach(() => {
 
 it("sums up the pantry and jumps to What you can make", async () => {
   await render();
-  expect(shown()).toContain("2 ingredients · 2 recipe matches");
+  // One tappable row: the matches and the ingredients they come from (no separate button).
+  expect(shown()).toContain("2 recipes you can make");
+  expect(shown()).toContain("From your 2 ingredients");
+  expect(tree.root.findAllByProps({ label: "See what you can make" })).toHaveLength(0);
   // Found on the emulator, 2026-11-30: the summary drawn above the form pushed the box and Add button down after the
   // first item, so the next tap missed. The form now comes first; the summary appears below it.
   const json = shown();
   expect(json.indexOf("Ingredient, e.g. eggs")).toBeGreaterThan(-1);
-  expect(json.indexOf("Ingredient, e.g. eggs")).toBeLessThan(json.indexOf("2 ingredients · 2 recipe matches"));
-  expect(json.indexOf("Add to pantry")).toBeLessThan(json.indexOf("2 ingredients · 2 recipe matches"));
+  expect(json.indexOf("Ingredient, e.g. eggs")).toBeLessThan(json.indexOf("2 recipes you can make"));
+  expect(json.indexOf("Add to pantry")).toBeLessThan(json.indexOf("2 recipes you can make"));
   // The section reports where it is; the button scrolls there.
   const section = tree.root.findAllByProps({}).find((n) => typeof n.props.onLayout === "function")!;
   await act(async () => (section.props.onLayout as (e: unknown) => void)({ nativeEvent: { layout: { y: 640 } } }));
-  await press({ label: "See what you can make" });
+  await press({ title: "2 recipes you can make" });
   expect(mocks.scroll_to).toHaveBeenCalledWith({ y: 640, animated: true });
 });
 

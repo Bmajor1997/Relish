@@ -13,6 +13,7 @@ import { pantry_keys, type PantryItem } from "../planner/pantryInventory";
 import { best_matches, coverage_text, type RecipeMatch } from "../planner/pantryMatch";
 import { ShoppingListFullError } from "../planner/shoppingList";
 import { PantryPhoto } from "../planner/PantryPhoto";
+import { ActionRow } from "../ui/ActionRow";
 import type { Kind, SavedRecipe } from "../recipes/types";
 import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
@@ -189,23 +190,21 @@ export function PantryView() {
           under the person's finger (the summary appearing above it after the first item made the next tap miss). */}
       {problem && <Notice tone="error">{problem}</Notice>}
       {note && <Notice>{note}</Notice>}
-      {!!items.length && (
-        <View style={styles.summary} accessible={false}>
-          <Text style={[type.body, { fontWeight: "600" }]}>
-            {`${plural(items.length, "ingredient")} · ${
-              all_matches.length ? plural(all_matches.length, "recipe match", "recipe matches") : "no recipe matches yet"
-            }`}
-          </Text>
-          {!!all_matches.length && (
-            <Button
-              label="See what you can make"
-              variant="secondary"
-              hint="Scrolls to the recipes that use your ingredients"
-              onPress={() => scroll.current?.scrollTo({ y: matches_at.current, animated: true })}
-            />
-          )}
-        </View>
-      )}
+      {/* The summary is the way to the matches: one tappable row instead of a summary plus a button. */}
+      {!!items.length &&
+        (all_matches.length ? (
+          <ActionRow
+            icon="restaurant-outline"
+            title={`${plural(all_matches.length, "recipe")} you can make`}
+            detail={`From your ${plural(items.length, "ingredient")}`}
+            hint="Scrolls to the recipes that use your ingredients"
+            onPress={() => scroll.current?.scrollTo({ y: matches_at.current, animated: true })}
+          />
+        ) : (
+          <View style={styles.summary}>
+            <Text style={[type.body, { fontWeight: "600" }]}>{`${plural(items.length, "ingredient")} · no recipe matches yet`}</Text>
+          </View>
+        ))}
 
       <Text style={type.heading} accessibilityRole="header">
         {`In your pantry (${items.length})`}

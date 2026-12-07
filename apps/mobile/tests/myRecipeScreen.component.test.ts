@@ -94,7 +94,10 @@ const type_in = async (label: string, text: string) =>
     (input(label).props.onChangeText as (t: string) => void)(text);
   });
 const press = async (label: string) => {
-  const target = tree.root.findAllByProps({ label })[0] ?? tree.root.findAllByProps({ accessibilityLabel: label })[0];
+  const target =
+    tree.root.findAllByProps({ label })[0] ??
+    tree.root.findAllByProps({ title: label })[0] ??
+    tree.root.findAllByProps({ accessibilityLabel: label })[0];
   if (!target) throw new Error(`No ${label} in ${shown()}`);
   await act(async () => {
     await (target.props.onPress as () => Promise<void> | void)();

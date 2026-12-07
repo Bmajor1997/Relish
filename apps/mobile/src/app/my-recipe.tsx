@@ -20,6 +20,7 @@ import { ingredient_allergens, MAJOR_ALLERGENS } from "../recipes/allergenRisk";
 import { DRINK_ALLERGENS, EMPTY_FORM, form_from_recipe, form_problem, recipe_from_form, type OwnRecipeForm } from "../saved/ownRecipe";
 import { saved_as_current } from "../saved/savedCover";
 import { OwnRecipeLimitError } from "../saved/savedRecipes";
+import { ActionRow } from "../ui/ActionRow";
 import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
 type CameraFor = "card" | "photo" | null;
@@ -290,32 +291,20 @@ export default function MyRecipeScreen() {
         {!editing_id && (
           <>
             {/* One compact row: a photo of a recipe card or cookbook page fills in the form. */}
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Read a recipe card"
-              accessibilityHint="Takes a photo of a recipe card or cookbook page and fills in the form"
-              accessibilityState={{ busy: reading, disabled: reading }}
-              disabled={reading}
+            <ActionRow
+              icon="camera-outline"
+              title="Read a recipe card"
+              detail={
+                typeof photosLeft === "number"
+                  ? photosLeft > 0
+                    ? `Uses 1 free scan (${photosLeft} left)`
+                    : "Free scans used: unlimited with Premium"
+                  : "Fill this in from a photo"
+              }
+              hint="Takes a photo of a recipe card or cookbook page and fills in the form"
+              busy={reading}
               onPress={start_card}
-              style={({ pressed }) => [styles.cardRow, pressed && { opacity: 0.8 }]}
-            >
-              <Ionicons name="camera-outline" size={20} color={colors.accentInk} accessible={false} />
-              <View style={{ flex: 1 }}>
-                <Text style={styles.cardTitle}>Read a recipe card</Text>
-                <Text style={type.muted} numberOfLines={1}>
-                  {typeof photosLeft === "number"
-                    ? photosLeft > 0
-                      ? `Uses 1 free scan (${photosLeft} left)`
-                      : "Free scans used: unlimited with Premium"
-                    : "Fill this in from a photo"}
-                </Text>
-              </View>
-              {reading ? (
-                <ActivityIndicator color={colors.accentInk} accessible={false} />
-              ) : (
-                <Ionicons name="chevron-forward" size={18} color={colors.muted} accessible={false} />
-              )}
-            </Pressable>
+            />
             {card_problem && camera === null && <Notice tone="error">{card_problem}</Notice>}
           </>
         )}
@@ -491,17 +480,6 @@ export default function MyRecipeScreen() {
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
-    cardRow: {
-      flexDirection: "row",
-      alignItems: "center",
-      gap: 12,
-      minHeight: 56,
-      paddingHorizontal: 14,
-      paddingVertical: 10,
-      borderRadius: 14,
-      backgroundColor: colors.surface,
-    },
-    cardTitle: { color: colors.text, fontSize: 16, fontWeight: "700" },
     textLink: { minHeight: 44, justifyContent: "center" },
     linkText: { color: colors.accentInk, fontSize: 16, fontWeight: "600" },
     chips: { flexDirection: "row", flexWrap: "wrap", marginTop: 8 },
