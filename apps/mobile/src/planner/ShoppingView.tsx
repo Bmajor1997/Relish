@@ -307,7 +307,8 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
                 variant="secondary"
                 onPress={async () => {
                   if (await apply(shopping?.clear_all())) {
-                    set_planned_meals(0);
+                    // Re-read the plan too, so this week's meals are offered again instead of "Nothing planned?".
+                    await reload();
                     set_note("List cleared. You can add ingredients from Meal plan again.");
                   }
                 }}
@@ -360,7 +361,9 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
                   set_note(null);
                   void apply(shopping?.clear_all()).then((ok) => {
                     if (!ok) return;
-                    set_planned_meals(0);
+                    // Found on the emulator, 2026-12-07: after clearing, the planned meals had to be offered again; the
+                    // stale "nothing pending" left the empty list saying "Nothing planned?" with a meal planned.
+                    void reload();
                     set_note("Cleared your shopping list.");
                   });
                 }}

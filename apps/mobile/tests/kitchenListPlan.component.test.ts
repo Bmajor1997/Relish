@@ -329,4 +329,10 @@ it("adds this week's planned meals from an empty list without leaving it, once",
   expect(mocks.navigate).not.toHaveBeenCalled();
   expect((await shopping.list()).map((i) => i.name).sort()).toEqual(["onions", "rice"]);
   expect(shown()).toContain("Added ingredients for 1 recipe.");
+  // Found on the emulator, 2026-12-07: clearing the list offered the planned meal again, not "Nothing planned?".
+  await press("Clear the list");
+  await press("Yes, clear the list");
+  await act(async () => {});
+  expect(shown()).not.toContain("Nothing planned?");
+  expect(shown()).toContain("Add ingredients for 1 planned meal");
 });
