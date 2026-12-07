@@ -68,9 +68,12 @@ export default function MyRecipeScreen() {
       live = false;
     };
   }, [saved, editing_id]);
+  // Whether this form is still open: a reply that arrives after it closes never opens a recipe or moves the screen.
+  const open = useRef(true);
   useEffect(
     () => () => {
       request.current += 1;
+      open.current = false;
     },
     [],
   );
@@ -177,17 +180,23 @@ export default function MyRecipeScreen() {
               (a) => a.premium,
               () => check().catch(() => false),
             );
+      // Closed before the plan was known: nothing is saved.
+      if (!open.current) return;
       const entry = await saved.save_own(form.kind, recipe_from_form(form), {
         ...(is_premium ? {} : { limit: FREE_OWN_RECIPES }),
         ...(editing_id ? { id: editing_id } : {}),
         ...(photo.changed ? { photo_uri: photo.uri } : {}),
       });
       if (premium) void saved_sync?.sync().catch(() => {});
-      set_current(await saved_as_current(entry));
+      const opened = await saved_as_current(entry);
+      // Saved either way; only a form that is still open opens the recipe.
+      if (!open.current) return;
+      set_current(opened);
       // The recipe opens in place of this form, so Back goes to where the person was before.
       if (editing_id) router.back();
       else router.replace("/recipe");
     } catch (error) {
+      if (!open.current) return;
       if (error instanceof OwnRecipeLimitError) {
         // The form stays as typed, so it can be saved after upgrading.
         set_problem(error.message);
@@ -205,6 +214,7 @@ export default function MyRecipeScreen() {
     try {
       await saved.remove(editing_id);
       if (premium) void saved_sync?.sync().catch(() => {});
+      if (!open.current) return;
       router.navigate({ pathname: "/saved", params: { section: "saved", at: String(Date.now()) } });
     } catch {
       set_problem("Couldn't delete your recipe. Please try again.");

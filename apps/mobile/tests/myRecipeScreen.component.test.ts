@@ -290,3 +290,20 @@ it("shows allergens the ingredients name as ticked, and saves one the cook ticks
   await press("Save to My Recipes");
   expect((mocks.save_own.mock.calls[0][1] as Recipe).allergens).toEqual(["milk", "fish"]);
 });
+
+it("does nothing when the form is closed while its save is still waiting for the plan", async () => {
+  mocks.premium = false;
+  let answer: (v: object) => void = () => {};
+  mocks.allowance.mockImplementation(() => new Promise((resolve) => (answer = resolve)));
+  await render();
+  await type_in("Name", "Toast");
+  await type_in("Ingredients", "bread");
+  await type_in("Steps", "Toast it.");
+  const pending = press("Save to My Recipes");
+  await act(async () => tree.unmount());
+  await act(async () => answer({ premium: false, free_photos_left: 3, free_photos_total: 3 }));
+  await pending;
+  expect(mocks.save_own).not.toHaveBeenCalled();
+  expect(mocks.set_current).not.toHaveBeenCalled();
+  expect(mocks.replace).not.toHaveBeenCalled();
+});
