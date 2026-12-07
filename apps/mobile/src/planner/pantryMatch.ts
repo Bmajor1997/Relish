@@ -1,7 +1,7 @@
 // "What can I make?" from the pantry (Premium): saved and library recipes ranked by how much of them the pantry
 // covers. Each ingredient is "have", "maybe" (shares a word with a pantry item, so the person checks) or missing.
 import type { Ingredient, Kind, Recipe } from "../recipes/types";
-import { always_on_hand, match_ingredient, type MatchStrength } from "./ingredientNames";
+import { always_on_hand, ingredient_key, match_ingredient, type MatchStrength } from "./ingredientNames";
 
 export type MatchedIngredient = { ingredient: Ingredient; strength: MatchStrength; with?: string };
 export type RecipeMatch = {
@@ -83,8 +83,8 @@ export function coverage_text(m: RecipeMatch): string {
  */
 export function pantry_groups(matches: RecipeMatch[]): { ready: RecipeMatch[]; almost: RecipeMatch[] } {
   const basic = (entry: MatchedIngredient) =>
-    /^(?:salt|(?:black |ground )?pepper|water|(?:olive |vegetable |cooking |canola )?oil)(?:,? to taste)?$/i.test(
-      entry.ingredient.item.trim(),
+    /^(?:(?:kosher |sea |table )?salt(?: and (?:ground )?(?:black )?pepper)?|(?:ground )?(?:black )?pepper|water|(?:olive |vegetable |cooking |canola )?oil)$/i.test(
+      ingredient_key(entry.ingredient.item),
     );
   const measured = matches.map((m) => ({
     ...m,

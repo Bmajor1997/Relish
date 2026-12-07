@@ -29,3 +29,9 @@ it("keeps similar-name checks uncertain and excludes only basic cooking staples"
   expect(input.missing).toHaveLength(5);
   expect(pantry_groups([match(["chili oil", "bell pepper", "lemon", "parsley"])]).ready).toEqual([]);
 });
+
+it("uses the existing name normalizer for salt, pepper and oil variants", () => {
+  const result = pantry_groups([match(["kosher salt", "extra-virgin olive oil", "salt and freshly ground black pepper", "lemon"])]);
+  expect(result.ready).toHaveLength(1);
+  expect(result.ready[0].missing.map((entry) => entry.ingredient.item)).toEqual(["lemon"]);
+});
