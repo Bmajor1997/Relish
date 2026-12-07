@@ -803,3 +803,13 @@ it("keeps the free plan's own-recipe limit when a logged own recipe is saved aga
   expect(mocks.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "own_recipes" } });
   expect(mocks.saved_list).toHaveLength(3);
 });
+
+it("shows a dash for times someone's own recipe leaves out, and no total", async () => {
+  const own = { ...PASTA, title: "Quick toast", prep_minutes: 0, cook_minutes: 0 };
+  mocks.saved_list = [{ id: "own1", kind: "meal", recipe: own, photo_uri: null, mine: true } as never];
+  await open(ready(own, "meal", { guesses: [], savedId: "own1", mine: true }));
+  const shown = text();
+  expect(shown).not.toContain("No cooking");
+  expect(shown).not.toContain("Under a minute");
+  expect(shown).toContain("—");
+});

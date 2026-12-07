@@ -293,17 +293,43 @@ it("shows allergens the ingredients name as ticked, and saves one the cook ticks
 
 it("does nothing when the form is closed while its save is still waiting for the plan", async () => {
   mocks.premium = false;
+  const own = (title: string) => ({ id: title, kind: "meal", mine: true, recipe: { title } });
+  mocks.list.mockResolvedValue([own("A"), own("B"), own("C")]);
   let answer: (v: object) => void = () => {};
   mocks.allowance.mockImplementation(() => new Promise((resolve) => (answer = resolve)));
   await render();
   await type_in("Name", "Toast");
   await type_in("Ingredients", "bread");
   await type_in("Steps", "Toast it.");
-  const pending = press("Save to My Recipes");
+  // Started outside act, so the form can be closed while the save is still waiting.
+  const save = tree.root.findAllByProps({ label: "Save to My Recipes" })[0].props.onPress as () => Promise<void>;
+  const pending = save();
   await act(async () => tree.unmount());
   await act(async () => answer({ premium: false, free_photos_left: 3, free_photos_total: 3 }));
   await pending;
   expect(mocks.save_own).not.toHaveBeenCalled();
   expect(mocks.set_current).not.toHaveBeenCalled();
   expect(mocks.replace).not.toHaveBeenCalled();
+});
+
+it("saves straight away on the free plan while under the limit, without waiting for the server", async () => {
+  mocks.premium = false;
+  mocks.allowance.mockImplementation(() => new Promise(() => {}));
+  await render();
+  await type_in("Name", "Toast");
+  await type_in("Ingredients", "bread");
+  await type_in("Steps", "Toast it.");
+  await press("Save to My Recipes");
+  expect(mocks.allowance).not.toHaveBeenCalled();
+  expect(mocks.save_own.mock.calls[0][2]).toEqual({});
+  expect(mocks.replace).toHaveBeenCalledWith("/recipe");
+});
+
+it("starts a drink at 1 serving with drink examples", async () => {
+  await render();
+  await press("Drink");
+  expect(input("Serves").props.value).toBe("1");
+  expect(input("Name").props.placeholder).toContain("Old Fashioned");
+  await press("Meal");
+  expect(input("Serves").props.value).toBe("4");
 });

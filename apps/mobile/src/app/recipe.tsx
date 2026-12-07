@@ -958,12 +958,16 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           {!!guesses.length && !current.picked && <ManualCorrection initialKind={kind} />}
 
           <View style={styles.stats}>
-            <Stat label="Prep" value={format_minutes(recipe.prep_minutes)} />
-            <Stat label="Cook" value={format_minutes(recipe.cook_minutes)} />
+            {/* No prep time is shown as a dash, never "No cooking". Someone's own recipe may give no times at all: a
+                time it leaves out is a dash, and there's no total. */}
+            <Stat label="Prep" value={recipe.prep_minutes > 0 ? format_minutes(recipe.prep_minutes) : "—"} />
+            <Stat label="Cook" value={mine && recipe.cook_minutes <= 0 ? "—" : format_minutes(recipe.cook_minutes)} />
             {!!recipe.wait_minutes && <Stat label="Wait" value={format_minutes(recipe.wait_minutes)} />}
             <Stat label="Serves" value={String(servings)} />
           </View>
-          <Text style={styles.totalTime}>{total_time_line(recipe)}</Text>
+          {!(mine && recipe.prep_minutes + recipe.cook_minutes + (recipe.wait_minutes ?? 0) <= 0) && (
+            <Text style={styles.totalTime}>{total_time_line(recipe)}</Text>
+          )}
           <Pressable
             accessibilityRole="link"
             accessibilityLabel="Allergens"

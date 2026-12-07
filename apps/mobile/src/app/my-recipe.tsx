@@ -173,8 +173,10 @@ export default function MyRecipeScreen() {
     try {
       // The free limit is checked only when adding. A free answer is checked with the server, so someone who has just
       // upgraded on the paywall can save; a plan that can't be checked at all counts as free.
-      const is_premium =
-        editing_id || premium === true
+      // Under the free limit there is nothing to check, so saving never waits on the server.
+      const own = editing_id || premium === true ? 0 : (await saved.list()).filter((s) => s.mine).length;
+      const no_limit =
+        editing_id || premium === true || own < FREE_OWN_RECIPES
           ? true
           : await api.allowance().then(
               (a) => a.premium,
@@ -183,7 +185,7 @@ export default function MyRecipeScreen() {
       // Closed before the plan was known: nothing is saved.
       if (!open.current) return;
       const entry = await saved.save_own(form.kind, recipe_from_form(form), {
-        ...(is_premium ? {} : { limit: FREE_OWN_RECIPES }),
+        ...(no_limit ? {} : { limit: FREE_OWN_RECIPES }),
         ...(editing_id ? { id: editing_id } : {}),
         ...(photo.changed ? { photo_uri: photo.uri } : {}),
       });
@@ -224,6 +226,7 @@ export default function MyRecipeScreen() {
   const title = editing_id ? "Edit your recipe" : "Add your recipe";
   // What the ingredients typed so far name, worked out the same way as on saving.
   const detected = ingredient_allergens(recipe_from_form(form));
+  const drink = form.kind === "cocktail";
   const at_limit = !editing_id && premium === false && own_count !== null && own_count >= FREE_OWN_RECIPES;
   if (!loaded)
     return (
@@ -303,8 +306,19 @@ export default function MyRecipeScreen() {
 
         <Text style={[type.label, { marginTop: 16 }]}>THIS IS A</Text>
         <View style={styles.chips} accessibilityRole="radiogroup">
-          <Chip label="Meal" selected={form.kind === "meal"} onPress={() => update({ kind: "meal" })} />
-          <Chip label="Drink" selected={form.kind === "cocktail"} onPress={() => update({ kind: "cocktail" })} />
+          <Chip
+            label="Meal"
+            selected={form.kind === "meal"}
+            onPress={() =>
+              update({ kind: "meal", ...(form.kind === "cocktail" && form.servings === "1" ? { servings: EMPTY_FORM.servings } : {}) })
+            }
+          />
+          <Chip
+            label="Drink"
+            selected={form.kind === "cocktail"}
+            // A drink is usually made one at a time: a serving count left at the meal default becomes 1.
+            onPress={() => update({ kind: "cocktail", ...(form.servings === EMPTY_FORM.servings ? { servings: "1" } : {}) })}
+          />
         </View>
         {form.kind === "cocktail" && (
           <View style={styles.chips} accessibilityLabel="Does it have alcohol?">
@@ -313,7 +327,7 @@ export default function MyRecipeScreen() {
           </View>
         )}
 
-        {field("Name", "title", { placeholder: "e.g. Nana's chicken soup" })}
+        {field("Name", "title", { placeholder: drink ? "e.g. Grandpa's Old Fashioned" : "e.g. Nana's chicken soup" })}
         {field("Description (optional)", "description", { placeholder: "A sentence about it" })}
         {form.kind === "cocktail" && (
           <>
@@ -331,12 +345,16 @@ export default function MyRecipeScreen() {
         {field("Ingredients", "ingredients", {
           lines: 6,
           hint: "One per line, amount first, e.g. 1 1/2 cups flour",
-          placeholder: "2 cups chicken broth\n1 onion, chopped\nSalt to taste",
+          placeholder: drink
+            ? "2 oz bourbon\n1 tsp simple syrup\n2 dashes bitters"
+            : "2 cups chicken broth\n1 onion, chopped\nSalt to taste",
         })}
         {field("Steps", "steps", {
           lines: 6,
           hint: "One step per line",
-          placeholder: "Heat the oil in a large pot.\nAdd the onion and cook until soft.",
+          placeholder: drink
+            ? "Stir everything with ice until cold.\nStrain into a glass over a large cube."
+            : "Heat the oil in a large pot.\nAdd the onion and cook until soft.",
         })}
         {field("Notes (optional)", "note", { lines: 2, placeholder: "Tips, swaps, where it's from" })}
 
@@ -405,7 +423,11 @@ export default function MyRecipeScreen() {
               accessibilityRole="button"
               accessibilityLabel="Delete recipe"
               accessibilityHint="Asks before deleting"
-              onPress={() => set_confirm_delete(true)}
+              onPress={() => {
+                set_confirm_delete(true);
+                // The question opens below the button: bring it into view.
+                setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 50);
+              }}
               style={styles.deleteLink}
             >
               <Text style={[type.body, { color: colors.danger, fontWeight: "600" }]}>Delete recipe</Text>
