@@ -135,6 +135,19 @@ export function parse_amount(text: string): { low: number; high: number } | null
   return n === null ? null : { low: n, high: n };
 }
 
+/** Quantity-only column, independent of the ingredient's singular or plural name. */
+export function shopping_amount(item: ShoppingItem): string {
+  const top = item.high ?? item.quantity;
+  const amount =
+    item.quantity === null
+      ? ""
+      : item.high !== undefined
+        ? `${format_quantity(item.quantity)}-${format_quantity(item.high)}`
+        : format_quantity(item.quantity);
+  const unit = item.unit && top !== null && top > 1 && PLURAL.has(item.unit) ? `${item.unit}s` : item.unit;
+  return [amount, unit, item.extra.length ? `(${item.extra.join(" + ")})` : ""].filter(Boolean).join(" ");
+}
+
 /** One line as the list shows it: "1 1/2 cups rice", "2-4 jalapeño slices", "salt (a pinch)". */
 export function shopping_label(item: ShoppingItem): string {
   const top = item.high ?? item.quantity;

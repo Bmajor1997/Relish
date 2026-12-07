@@ -2,7 +2,7 @@
 // the shop and cleared afterwards. What the pantry already has is left out when a recipe is added.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
-import { type ComponentRef, type ReactNode, useCallback, useRef, useState } from "react";
+import { type ComponentRef, useCallback, useRef, useState } from "react";
 import { ActivityIndicator, BackHandler, Modal, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../AppContext";
@@ -14,7 +14,12 @@ import { pantry_keys } from "../planner/pantryInventory";
 import { add_planned_to_list, planned_not_on_list } from "../planner/planToList";
 import type { Candidate } from "../planner/pantryMatch";
 import { RecipePicker } from "../planner/RecipePicker";
-import { shopping_label, shopping_list_text, ShoppingListFullError, type ShoppingItem } from "../planner/shoppingList";
+import { shopping_amount, shopping_label, shopping_list_text, ShoppingListFullError, type ShoppingItem } from "../planner/shoppingList";
+import { KitchenHeader, KitchenSheet } from "../ui/KitchenHeader";
+import { UndoBar } from "../ui/UndoBar";
+import { SwipeRow } from "../ui/SwipeRow";
+import { ActionRow } from "../ui/ActionRow";
+import { group_by_aisle } from "./aisles";
 import { format_quantity } from "../recipes/scale";
 import type { SavedRecipe } from "../recipes/types";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
@@ -31,12 +36,15 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
   const [editing, set_editing] = useState<ShoppingItem | null>(null);
   // "Clear the list" asks first, in place under the button (no pop-up), and clears only on "Yes, clear the list".
   const [confirming_clear, set_confirming_clear] = useState(false);
+  const [menu, set_menu] = useState(false);
+  const [cart_open, set_cart_open] = useState(false);
   const [text, set_text] = useState("");
   const [problem, set_problem] = useState<string | null>(null);
   const [note, set_note] = useState<string | null>(initial_note ?? (typeof params.note === "string" ? params.note.slice(0, 400) : null));
   // The item just removed and where it was, for Undo. Any other change to the list ends the chance to undo it, so
   // Undo always puts back exactly what was removed, once.
   const [removed, set_removed] = useState<{ item: ShoppingItem; index: number } | null>(null);
+  const expire_undo = useCallback(() => set_removed(null), []);
   // The list couldn't be read: say so with Try again, instead of showing an empty list.
   const [load_failed, set_load_failed] = useState(false);
   // Planned meals remembered as already added. With an empty list this is the only way to add them again.
@@ -89,7 +97,10 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
       void reload();
       // Leaving the list (another tab, or the app) closes an unanswered "Clear the list?", so it is never waiting
       // there on return; nothing is removed unless "Yes, clear the list" is tapped.
-      return () => set_confirming_clear(false);
+      return () => {
+        set_confirming_clear(false);
+        set_menu(false);
+      };
     }, [reload]),
   );
   // While "Clear the list?" is open, Android's back button closes it instead of leaving the Kitchen tab.
@@ -170,233 +181,250 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
     );
   const left = items.filter((i) => !i.checked);
   const done = items.filter((i) => i.checked);
-  // Undo shows where the removed item was, among the items to buy or those in the cart.
-  const undo_row = removed && (
-    <View key={`undo-${removed.item.id}`} style={[styles.row, styles.undo]} accessibilityLiveRegion="polite">
-      <Text style={[type.body, { flex: 1 }]}>{`Removed ${shopping_label(removed.item)}.`}</Text>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`Undo removing ${removed.item.label ?? removed.item.name}`}
-        onPress={() => void undo()}
-        style={styles.undoButton}
-      >
-        <Text style={[type.body, { color: colors.accentInk, fontWeight: "700" }]}>Undo</Text>
-      </Pressable>
-    </View>
-  );
-  const with_undo = (list: ShoppingItem[], checked: boolean) => {
-    const rows: ReactNode[] = list.map(row);
-    if (!removed || !items.length || removed.item.checked !== checked) return rows;
-    const before = items.slice(0, removed.index).filter((i) => i.checked === checked).length;
-    rows.splice(before, 0, undo_row);
-    return rows;
-  };
   function row(item: ShoppingItem) {
     return (
-      <View key={item.id} style={styles.row}>
-        <Pressable
-          accessibilityRole="checkbox"
-          accessibilityState={{ checked: item.checked }}
-          accessibilityLabel={shopping_label(item)}
-          onPress={() => void apply(shopping?.toggle(item.id))}
-          style={styles.iconButton}
-        >
-          <Ionicons
-            name={item.checked ? "checkbox" : "square-outline"}
-            size={24}
-            color={item.checked ? colors.muted : colors.accentInk}
-            accessible={false}
-          />
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`Edit ${shopping_label(item)}`}
-          onPress={() => set_editing(item)}
-          style={{ flex: 1 }}
-        >
-          <Text style={[type.body, item.checked && { textDecorationLine: "line-through", color: colors.muted }]}>
-            {shopping_label(item)}
-          </Text>
-          {!!item.from.length && <Text style={type.muted}>For {item.from.join(", ")}</Text>}
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`Remove ${item.label ?? item.name}`}
-          onPress={() => void remove(item)}
-          style={styles.iconButton}
-        >
-          <Ionicons name="close" size={20} color={colors.muted} />
-        </Pressable>
-      </View>
+      <SwipeRow key={item.id} on_delete={() => void remove(item)}>
+        <View style={styles.row}>
+          <Pressable
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: item.checked }}
+            accessibilityLabel={shopping_label(item)}
+            onPress={() => void apply(shopping?.toggle(item.id))}
+            style={styles.iconButton}
+          >
+            <Ionicons
+              name={item.checked ? "checkbox" : "square-outline"}
+              size={24}
+              color={item.checked ? colors.muted : colors.accentInk}
+              accessible={false}
+            />
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Edit ${shopping_label(item)}`}
+            accessibilityHint="Tap to edit. Swipe left or use Delete to remove."
+            accessibilityActions={[{ name: "delete", label: "Delete" }]}
+            onAccessibilityAction={(event) => {
+              if (event.nativeEvent.actionName === "delete") void remove(item);
+            }}
+            onPress={() => set_editing(item)}
+            style={{ flex: 1, minHeight: 44, justifyContent: "center" }}
+          >
+            <Text style={[type.body, item.checked && { textDecorationLine: "line-through", color: colors.muted }]}>
+              {item.label ?? item.name}
+            </Text>
+            {!!item.from.length && <Text style={type.muted}>For {item.from.join(", ")}</Text>}
+          </Pressable>
+          <Text style={[type.muted, { maxWidth: "35%", textAlign: "right" }]}>{shopping_amount(item)}</Text>
+        </View>
+      </SwipeRow>
     );
   }
 
   return (
-    <ScrollView
-      ref={scroll}
-      style={styles.screen}
-      contentContainerStyle={{ padding: 20, paddingBottom: 40 }}
-      keyboardShouldPersistTaps="handled"
-    >
-      <Text style={type.muted}>The same ingredient in the same unit is added together. Tap an item to change it.</Text>
-      {load_failed && (
-        <View style={styles.confirm}>
-          <Text style={type.error} accessibilityRole="alert">
-            {"Couldn't load your shopping list. Nothing on it has been removed."}
-          </Text>
-          <Button label="Try again" variant="secondary" onPress={() => void reload()} />
-        </View>
-      )}
-      {problem && <Notice tone="error">{problem}</Notice>}
-      {note && <Notice>{note}</Notice>}
-      {/* Type a single item and send it with the arrow. Adding a whole recipe is a small link under the list
-          (most people do it from the recipe's own page). */}
-      <View style={styles.addRow}>
-        <TextInput
-          value={text}
-          onChangeText={set_text}
-          placeholder="Type an item to add"
-          placeholderTextColor={colors.muted}
-          style={styles.input}
-          accessibilityLabel="Type an item to add"
-          returnKeyType="done"
-          onSubmitEditing={add_typed}
-          maxLength={120}
-        />
-        <Pressable accessibilityRole="button" accessibilityLabel="Add item" onPress={add_typed} style={styles.addButton}>
-          <Ionicons name="arrow-forward" size={22} color={colors.accentText} />
-        </Pressable>
-      </View>
-      {!items.length && !load_failed && (
-        <View style={{ marginTop: 16 }}>
-          <Text style={type.heading} accessibilityRole="header">
-            Your list is empty
-          </Text>
-          <Text style={type.muted}>Type an item above, or add the ingredients of a saved recipe or of your planned meals.</Text>
-          {removed ? undo_row : null}
-          {pending.length > 0 ? (
-            <Button
-              label={`Add ingredients for ${pending.length} planned ${pending.length === 1 ? "meal" : "meals"}`}
-              hint="From your meal plan for the next 7 days; what your pantry has is left out"
-              busy={adding_planned}
-              onPress={() => void add_pending()}
-            />
-          ) : (
-            planned_meals === 0 && (
-              <Pressable
-                accessibilityRole="link"
-                accessibilityLabel="Plan your week"
-                onPress={() => open_kitchen("plan")}
-                style={styles.planLink}
-                hitSlop={8}
-              >
-                <Text style={type.muted}>
-                  {"Nothing planned? "}
-                  <Text style={{ color: colors.accentInk, fontWeight: "600" }}>Plan your week →</Text>
-                </Text>
-              </Pressable>
-            )
-          )}
-          {planned_meals > 0 && (
-            <>
-              <Text style={type.muted}>
-                {`${planned_meals} planned ${planned_meals === 1 ? "meal was" : "meals were"} added before, so ${planned_meals === 1 ? "it isn't" : "they aren't"} added again.`}
-              </Text>
-              <Button
-                label="Let planned meals be added again"
-                variant="secondary"
-                onPress={async () => {
-                  if (await apply(shopping?.clear_all())) {
-                    // Re-read the plan too, so this week's meals are offered again instead of "Nothing planned?".
-                    await reload();
-                    set_note("List cleared. You can add ingredients from Meal plan again.");
-                  }
-                }}
-              />
-            </>
-          )}
-        </View>
-      )}
-      {with_undo(left, false)}
-      {(!!done.length || (!!items.length && removed?.item.checked)) && (
-        <>
-          <Text style={type.heading} accessibilityRole="header">
-            In the cart
-          </Text>
-          {with_undo(done, true)}
-        </>
-      )}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Add from a saved recipe"
-        accessibilityHint="Adds that recipe's ingredients, leaving out what your pantry has"
-        onPress={() => set_picking(true)}
-        style={styles.recipeLink}
-        hitSlop={8}
+    <View style={styles.screen}>
+      <ScrollView
+        ref={scroll}
+        style={styles.screen}
+        contentContainerStyle={{ padding: 20, paddingBottom: 40 }}
+        keyboardShouldPersistTaps="handled"
       >
-        <Ionicons name="add" size={18} color={colors.accentInk} />
-        <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>Add from a saved recipe</Text>
-      </Pressable>
-      {!!items.length && (
-        <>
-          <Button label="Share list" onPress={() => void share()} />
-          {!!done.length && <Button label="Clear ticked items" variant="secondary" onPress={() => void apply(shopping?.clear_checked())} />}
-          {confirming_clear ? (
-            <View
-              style={styles.confirm}
-              accessibilityLiveRegion="polite"
-              // It opens at the end of a long list: scrolled into view, so its buttons aren't left below the screen.
-              onLayout={() => scroll.current?.scrollToEnd({ animated: true })}
-            >
-              <Text style={type.body} accessibilityRole="alert">
-                {`Remove all ${items.length} ${items.length === 1 ? "item" : "items"} from your shopping list, ticked or not? This can't be undone.`}
-              </Text>
-              <Button label="Cancel" variant="secondary" onPress={() => set_confirming_clear(false)} />
+        <KitchenHeader
+          count={`${left.length} ${left.length === 1 ? "item" : "items"} to buy`}
+          help="The same ingredient in the same unit is added together. Tap an item to edit it; swipe left or use Delete to remove it."
+          action_label="Shopping list actions"
+          on_action={() => set_menu(true)}
+        />
+        {load_failed && (
+          <View style={styles.confirm}>
+            <Text style={type.error} accessibilityRole="alert">
+              {"Couldn't load your shopping list. Nothing on it has been removed."}
+            </Text>
+            <Button label="Try again" variant="secondary" onPress={() => void reload()} />
+          </View>
+        )}
+        {problem && <Notice tone="error">{problem}</Notice>}
+        {note && <Notice>{note}</Notice>}
+        {/* Type a single item and send it with the arrow. Adding a whole recipe is a small link under the list
+          (most people do it from the recipe's own page). */}
+        <View style={styles.addRow}>
+          <TextInput
+            value={text}
+            onChangeText={set_text}
+            placeholder="Type an item to add"
+            placeholderTextColor={colors.muted}
+            style={styles.input}
+            accessibilityLabel="Type an item to add"
+            returnKeyType="done"
+            onSubmitEditing={add_typed}
+            maxLength={120}
+          />
+          <Pressable accessibilityRole="button" accessibilityLabel="Add item" onPress={add_typed} style={styles.addButton}>
+            <Ionicons name="arrow-forward" size={22} color={colors.accentInk} />
+          </Pressable>
+        </View>
+        {!items.length && !load_failed && (
+          <View style={{ marginTop: 16 }}>
+            <Text style={type.heading} accessibilityRole="header">
+              Your list is empty
+            </Text>
+            <Text style={type.muted}>Type an item above, or add the ingredients of a saved recipe or of your planned meals.</Text>
+
+            {pending.length > 0 ? (
               <Button
-                label="Yes, clear the list"
-                hint="Removes every item from your shopping list"
+                label={`Add ingredients for ${pending.length} planned ${pending.length === 1 ? "meal" : "meals"}`}
+                hint="From your meal plan for the next 7 days; what your pantry has is left out"
+                busy={adding_planned}
+                onPress={() => void add_pending()}
+              />
+            ) : (
+              planned_meals === 0 && (
+                <Pressable
+                  accessibilityRole="link"
+                  accessibilityLabel="Plan your week"
+                  onPress={() => open_kitchen("plan")}
+                  style={styles.planLink}
+                  hitSlop={8}
+                >
+                  <Text style={type.muted}>
+                    {"Nothing planned? "}
+                    <Text style={{ color: colors.accentInk, fontWeight: "600" }}>Plan your week →</Text>
+                  </Text>
+                </Pressable>
+              )
+            )}
+            {planned_meals > 0 && (
+              <>
+                <Text style={type.muted}>
+                  {`${planned_meals} planned ${planned_meals === 1 ? "meal was" : "meals were"} added before, so ${planned_meals === 1 ? "it isn't" : "they aren't"} added again.`}
+                </Text>
+                <Button
+                  label="Let planned meals be added again"
+                  variant="secondary"
+                  onPress={async () => {
+                    if (await apply(shopping?.clear_all())) {
+                      // Re-read the plan too, so this week's meals are offered again instead of "Nothing planned?".
+                      await reload();
+                      set_note("List cleared. You can add ingredients from Meal plan again.");
+                    }
+                  }}
+                />
+              </>
+            )}
+          </View>
+        )}
+        {group_by_aisle(left).map((group) => (
+          <View key={group.aisle}>
+            <Text style={type.heading} accessibilityRole="header">
+              {group.aisle}
+            </Text>
+            {group.items.map(row)}
+          </View>
+        ))}
+        {!!done.length && (
+          <>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`In the cart (${done.length})`}
+              accessibilityState={{ expanded: cart_open }}
+              onPress={() => set_cart_open(!cart_open)}
+              style={{ minHeight: 48, justifyContent: "center" }}
+            >
+              <Text style={type.heading}>{`In the cart (${done.length}) ${cart_open ? "−" : "+"}`}</Text>
+            </Pressable>
+            {cart_open && done.map(row)}
+          </>
+        )}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Add from a saved recipe"
+          accessibilityHint="Adds that recipe's ingredients, leaving out what your pantry has"
+          onPress={() => set_picking(true)}
+          style={styles.recipeLink}
+          hitSlop={8}
+        >
+          <Ionicons name="add" size={18} color={colors.accentInk} />
+          <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>Add from a saved recipe</Text>
+        </Pressable>
+        {menu && (
+          <KitchenSheet
+            title="Shopping list actions"
+            on_close={() => {
+              set_menu(false);
+              set_confirming_clear(false);
+            }}
+          >
+            <Text style={type.muted}>
+              The same ingredient in the same unit is added together. Tap to edit; swipe left or use Delete to remove.
+            </Text>
+            {!!items.length && (
+              <ActionRow
+                title="Share list"
+                icon="share-outline"
                 onPress={() => {
-                  set_confirming_clear(false);
-                  // A message about what was added before (the planner's "already on your list") no longer applies.
-                  set_note(null);
-                  void apply(shopping?.clear_all()).then((ok) => {
-                    if (!ok) return;
-                    // Found on the emulator, 2026-12-07: after clearing, the planned meals had to be offered again; the
-                    // stale "nothing pending" left the empty list saying "Nothing planned?" with a meal planned.
-                    void reload();
-                    set_note("Cleared your shopping list.");
-                  });
+                  set_menu(false);
+                  void share();
                 }}
               />
-            </View>
-          ) : (
-            <Button
-              label="Clear the list"
-              variant="secondary"
-              hint="Asks before removing every item"
-              onPress={() => set_confirming_clear(true)}
-            />
-          )}
-        </>
-      )}
-      {picking && (
-        <RecipePicker
-          title="Add ingredients from"
-          items={recipes}
-          on_pick={(c) => void add_recipe(c)}
-          on_close={() => set_picking(false)}
-        />
-      )}
-      {editing && (
-        <EditItem
-          item={editing}
-          on_save={async (input) => {
-            if (await apply(shopping?.update(editing.id, input))) set_editing(null);
-          }}
-          on_close={() => set_editing(null)}
-        />
-      )}
-    </ScrollView>
+            )}
+            {!!done.length && (
+              <ActionRow
+                title="Clear ticked items"
+                icon="checkmark-done-outline"
+                onPress={() => {
+                  set_menu(false);
+                  void apply(shopping?.clear_checked());
+                }}
+              />
+            )}
+            {!!items.length &&
+              (!confirming_clear ? (
+                <ActionRow title="Clear the list" icon="trash-outline" onPress={() => set_confirming_clear(true)} />
+              ) : (
+                <View accessibilityLiveRegion="polite">
+                  <Text
+                    style={type.body}
+                    accessibilityRole="alert"
+                  >{`Remove all ${items.length} ${items.length === 1 ? "item" : "items"} from your shopping list, ticked or not? This can't be undone.`}</Text>
+                  <Button label="Cancel" variant="secondary" onPress={() => set_confirming_clear(false)} />
+                  <Button
+                    label="Yes, clear the list"
+                    onPress={() => {
+                      set_confirming_clear(false);
+                      set_menu(false);
+                      set_note(null);
+                      void apply(shopping?.clear_all()).then((ok) => {
+                        if (ok) {
+                          void reload();
+                          set_note("Cleared your shopping list.");
+                        }
+                      });
+                    }}
+                  />
+                </View>
+              ))}
+          </KitchenSheet>
+        )}
+        {picking && (
+          <RecipePicker
+            title="Add ingredients from"
+            items={recipes}
+            on_pick={(c) => void add_recipe(c)}
+            on_close={() => set_picking(false)}
+          />
+        )}
+        {editing && (
+          <EditItem
+            item={editing}
+            on_save={async (input) => {
+              if (await apply(shopping?.update(editing.id, input))) set_editing(null);
+            }}
+            on_close={() => set_editing(null)}
+          />
+        )}
+      </ScrollView>
+      {removed && <UndoBar name={removed.item.label ?? removed.item.name} on_undo={() => void undo()} on_expire={expire_undo} />}
+    </View>
   );
 }
 
@@ -478,13 +506,11 @@ const create_styles = (colors: Palette) =>
       color: colors.text,
       fontSize: 16,
     },
-    addButton: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.accent, alignItems: "center", justifyContent: "center" },
+    addButton: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" },
     planLink: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start", marginTop: 4 },
     recipeLink: { flexDirection: "row", alignItems: "center", gap: 4, alignSelf: "flex-start", minHeight: 44, marginTop: 8 },
-    backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)" },
+    backdrop: { flex: 1, backgroundColor: colors.scrim },
     iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
-    undo: { paddingHorizontal: 12, borderRadius: 14, backgroundColor: colors.surface },
-    undoButton: { minHeight: 44, minWidth: 64, alignItems: "center", justifyContent: "center" },
     confirm: { marginTop: 12, padding: 14, borderRadius: 16, backgroundColor: colors.surface, gap: 4 },
     sheet: { backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 6 },
   });
