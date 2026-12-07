@@ -201,12 +201,40 @@ export function create_meal_plan(
         ];
       });
     },
+    /** Swap recipes in the same slot. A new identity lets its ingredients be added independently of the old recipe. */
+    replace(id: string, item: Pick<PlannedRecipe, "kind" | "recipe" | "saved_id" | "bundled_id" | "ai" | "mine" | "servings">) {
+      return change((entries) =>
+        entries.map((entry) => {
+          if (entry.id !== id) return entry;
+          if (
+            entries.some(
+              (other) =>
+                other.id !== id &&
+                other.day === entry.day &&
+                other.meal === entry.meal &&
+                other.recipe.title.trim().toLowerCase() === item.recipe.title.trim().toLowerCase(),
+            )
+          )
+            throw new Error("That recipe is already planned for this meal.");
+          if (JSON.stringify(entry.recipe) === JSON.stringify(item.recipe) && entry.servings === item.servings) return entry;
+          return { ...item, id: new_id(), day: entry.day, meal: entry.meal };
+        }),
+      );
+    },
     /** Moves an entry to another day or meal. */
     move(id: string, target: PlanTarget) {
       return change((entries) => {
         if (!entries.some((e) => e.id === id)) return entries;
         check_target(target, entries, id);
         return entries.map((e) => (e.id === id ? { ...e, ...target } : e));
+      });
+    },
+    restore(entry: PlannedRecipe) {
+      return change((entries) => {
+        if (entries.some((e) => e.id === entry.id)) return entries;
+        check_target(entry, entries);
+        if (entries.length >= MAX_ENTRIES) throw new PlanFullError("The plan is full. Remove a recipe first.");
+        return [...entries, entry];
       });
     },
     remove: (id: string) => change((entries) => entries.filter((e) => e.id !== id)),
