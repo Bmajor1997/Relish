@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect } from "expo-router";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { FlatList, Image, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../../AppContext";
@@ -12,10 +12,8 @@ import { type SavedRecipe } from "../../recipes/types";
 import { first_working, generated_as_current, saved_photo_of, type ViewedItem, viewed_items } from "../../recipes/recentItems";
 import { useCardLabel, useOpenWallDish, useOpeningDiet } from "../../recipes/useOpenWallDish";
 import { useOnboarding } from "../../onboarding/OnboardingProvider";
-import { usePremium } from "../../paywall/usePremium";
-import { type KitchenSection, open_kitchen } from "../../planner/kitchen";
-import { SegmentedTabs } from "../../ui/SegmentedTabs";
-import { HOME_TAB_DELAY } from "../../ui/segmentedMotion";
+import { open_kitchen } from "../../planner/kitchen";
+import { KitchenCard } from "../../home/KitchenCard";
 import { greeting } from "../../ui/greeting";
 import { CardLabel } from "../../ui/CardLabel";
 import { PhotoCard } from "../../ui/PhotoCard";
@@ -106,12 +104,17 @@ export default function HomeScreen() {
           <Ionicons name="search" size={20} color={colors.muted} accessible={false} />
           <Text style={[type.muted, { fontSize: 16 }]}>Search by recipe or ingredient</Text>
         </Pressable>
-        <KitchenShortcuts />
       </View>
 
       <PhotoWall />
 
       <TonightsPick pairing={pick} on_open={open} meal_label={card_label(pick.meal)} />
+
+      {/* The meal plan, shopping list and pantry, each with where it stands; each row opens its Kitchen tab. */}
+      <SectionHeader title="Your kitchen" />
+      <View style={styles.pad}>
+        <KitchenCard today={clock.now} />
+      </View>
 
       {shelves.map((shelf) => (
         <View key={shelf.id}>
@@ -230,48 +233,6 @@ function SectionHeader({
           <Text style={styles.seeAll}>See all</Text>
         </Pressable>
       )}
-    </View>
-  );
-}
-
-/** A single connected shortcut bar. Only the newest tap navigates, after its center-out arrival. */
-function KitchenShortcuts() {
-  const { premium } = usePremium();
-  const [selected, set_selected] = useState<string | null>(null);
-  const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useFocusEffect(
-    useCallback(() => {
-      set_selected(null);
-      return () => {
-        if (pending.current) clearTimeout(pending.current);
-        pending.current = null;
-      };
-    }, []),
-  );
-  const choose = (key: string) => {
-    if (pending.current) clearTimeout(pending.current);
-    set_selected(key);
-    pending.current = setTimeout(() => {
-      pending.current = null;
-      open_kitchen(key as KitchenSection);
-    }, HOME_TAB_DELAY);
-  };
-  return (
-    <View style={{ marginTop: 12 }}>
-      <SegmentedTabs
-        role="buttons"
-        accessibility_label="Kitchen shortcuts"
-        selected_key={selected}
-        onSelect={choose}
-        items={[
-          { key: "plan", label: "Plan", accessibility_label: "Meal plan" },
-          { key: "list", label: "List", accessibility_label: "Shopping list" },
-          { key: "pantry", label: "Pantry", accessibility_label: "Pantry" },
-        ].map((item) => ({
-          ...item,
-          accessibility_label: premium === false ? `${item.accessibility_label}, part of Premium` : item.accessibility_label,
-        }))}
-      />
     </View>
   );
 }

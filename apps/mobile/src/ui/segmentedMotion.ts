@@ -19,4 +19,3 @@ export function segment_move(from: number | null, to: number, reduced: boolean) 
     total: distant ? 380 : 300,
   };
 }
-export const HOME_TAB_DELAY = 200;
