@@ -3,7 +3,19 @@ import { Pressable, Text, View } from "react-native";
 import { useTheme } from "./theme";
 
 /** A single removal snapshot, owned by the caller. Failed restores keep the bar available. */
-export function UndoBar({ name, on_undo, on_expire }: { name: string; on_undo: () => void; on_expire: () => void }) {
+export function UndoBar({
+  name,
+  on_undo,
+  on_expire,
+  message,
+  undo_label,
+}: {
+  name: string;
+  on_undo: () => void;
+  on_expire: () => void;
+  message?: string;
+  undo_label?: string;
+}) {
   const { colors, type } = useTheme();
   useEffect(() => {
     const timer = setTimeout(on_expire, 5000);
@@ -23,10 +35,10 @@ export function UndoBar({ name, on_undo, on_expire }: { name: string; on_undo: (
         margin: 12,
       }}
     >
-      <Text style={[type.body, { flex: 1 }]}>{`Removed ${name} · Undo`}</Text>
+      <Text style={[type.body, { flex: 1 }]}>{message ?? `Removed ${name} · Undo`}</Text>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`Undo removing ${name}`}
+        accessibilityLabel={undo_label ?? `Undo removing ${name}`}
         onPress={on_undo}
         style={{ minWidth: 64, minHeight: 44, justifyContent: "center", alignItems: "center" }}
       >

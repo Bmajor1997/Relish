@@ -39,12 +39,15 @@ export async function open_candidate(
   candidate: Candidate,
   saved: SavedRecipe[],
   set_current: (value: CurrentRecipe | null) => void,
+  destination: "/recipe" | "/cook" = "/recipe",
+  is_current: () => boolean = () => true,
 ): Promise<void> {
   const kept = candidate.saved_id ? saved.find((s) => s.id === candidate.saved_id) : undefined;
   // A planned recipe opens at the servings it was planned for (the planner says "For 6" and shops for 6).
   const planned = candidate.servings ? { servings: candidate.servings } : {};
+  let next_current: CurrentRecipe;
   if (kept) {
-    set_current({ ...(await saved_as_current(kept)), ...planned });
+    next_current = { ...(await saved_as_current(kept)), ...planned };
   } else {
     // Someone's own recipe never borrows a library dish, even one with the same name.
     const dish = candidate.mine ? undefined : (dish_by_id(candidate.bundled_id) ?? undefined);
@@ -55,7 +58,7 @@ export async function open_candidate(
     const standard = dish && library && library.title === candidate.recipe.title ? dish : null;
     const authored = dish && library && (!candidate.ai || standard) ? current_bundled_copy(dish, library, candidate.recipe.title) : null;
     const guesses = [{ name: standard?.name ?? candidate.recipe.title, confidence: "high" as const, image: NO_IMAGE }];
-    set_current({
+    next_current = {
       status: "ready",
       kind: candidate.kind,
       // The library's recipe as it is now, so a later correction (wording, an allergen) reaches a planned copy too.
@@ -72,7 +75,9 @@ export async function open_candidate(
       // Someone's own recipe that has left Saved still opens as theirs.
       ...(candidate.mine ? { mine: true, ownCoverId: candidate.saved_id ?? candidate.recipe.title } : {}),
       ...planned,
-    });
+    };
   }
-  router.push("/recipe");
+  if (!is_current()) return;
+  set_current(next_current);
+  router.push(destination);
 }
