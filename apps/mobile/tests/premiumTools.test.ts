@@ -3,7 +3,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { ApiError } from "../src/api/client";
 import { clear_account_device_data } from "../src/auth/deleteAccount";
-import { PAYWALL_REASONS, PREMIUM_FEATURES, paywall_eyebrow } from "../src/paywall/plans";
+import { ALWAYS_FREE, PAYWALL_REASONS, PREMIUM_FEATURES, paywall_eyebrow } from "../src/paywall/plans";
 import { create_meal_plan, day_key, day_label, week_ahead } from "../src/planner/mealPlan";
 import { create_pantry } from "../src/planner/pantryInventory";
 import {
@@ -322,7 +322,18 @@ describe("paywall and account data", () => {
   it("names each Premium tool on the paywall, and keeps allergy safety out of Premium", () => {
     for (const reason of PAYWALL_REASONS) expect(paywall_eyebrow(reason)).toMatch(/\S/);
     expect(paywall_eyebrow("planner")).toBe("MEAL PLANS AND SHOPPING LISTS WITH PREMIUM");
-    expect(PREMIUM_FEATURES.join(" ")).not.toMatch(/allergen|cook mode|shar/i);
+    const listed = PREMIUM_FEATURES.map((f) => `${f.title} ${f.detail}`).join(" ");
+    expect(listed).not.toMatch(/allergen|cook mode|shar|portion log|plant-packed/i);
+    expect(PREMIUM_FEATURES.map((f) => f.title)).toEqual([
+      "Unlimited scans",
+      "My Recipes",
+      "Every diet version",
+      "Plan the week",
+      "Cook from your pantry",
+      "Nutrition for any recipe",
+      "Unlimited Saved",
+    ]);
+    expect(ALWAYS_FREE).toMatch(/allergens.*nutrition on Relish recipes.*Plant-packed.*Portion log/);
   });
 
   it("deleting the account clears its plan, pantry, shopping list and removed-recipe record on this phone", async () => {

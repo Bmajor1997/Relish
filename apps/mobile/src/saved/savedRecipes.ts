@@ -1,7 +1,7 @@
 // Saved recipes belong to the signed-in account: each account has its own list, so people who share a phone never
 // see each other's recipes or share one free limit. The lists live on the phone for now (see docs/PROJECT-PLAN.md:
 // account sync comes later). Each recipe can keep its own photo, stored privately on the phone (see photoStore.ts).
-import { parse_saved_list } from "../recipes/parse";
+import { parse_recipe, parse_saved_list } from "../recipes/parse";
 import { merge_saved, parse_removed, saved_key, type RemovedRecipe } from "./savedMerge";
 import type { Kind, Recipe, SavedRecipe } from "../recipes/types";
 
@@ -30,6 +30,19 @@ const queues = new WeakMap<KeyValueStorage, Map<string, Promise<unknown>>>();
 export class SavedLimitError extends Error {
   constructor(readonly limit: number) {
     super(`The free plan keeps up to ${limit} saved recipes.`);
+  }
+}
+/** The free plan's own recipes are all used: Premium adds more. */
+export class OwnRecipeLimitError extends Error {
+  constructor(readonly limit: number) {
+    super(`Free accounts can add ${limit} of their own recipes. Premium keeps all of them, backed up.`);
+  }
+}
+
+/** Another saved recipe already has this name (names are how Saved tells recipes apart). */
+export class OwnRecipeNameError extends Error {
+  constructor(readonly title: string) {
+    super(`You already have a recipe called "${title}" in Saved. Give this one a different name.`);
   }
 }
 const no_photos: PhotoStore = { keep_photo: async (uri) => uri, remove_photo: () => {} };
@@ -119,7 +132,12 @@ export function create_saved_recipes(
         // Saving the same recipe twice moves it to the top instead of making a copy.
         const replaced = list.filter((s) => s.recipe.title === recipe.title);
         const others = list.filter((s) => s.recipe.title !== recipe.title);
-        if (limit !== undefined && replaced.length === 0 && others.length >= limit) throw new SavedLimitError(limit);
+        // Never replace the person's own recipe with one of the same name from Relish, whatever its capitals (sync
+        // tells recipes apart by the name in lower case).
+        const key = recipe.title.trim().toLowerCase();
+        if (list.some((s) => s.mine && saved_key(s) === key)) throw new OwnRecipeNameError(recipe.title);
+        // The free limit counts recipes from Relish only; the person's own recipes are outside it.
+        if (limit !== undefined && replaced.length === 0 && others.filter((s) => !s.mine).length >= limit) throw new SavedLimitError(limit);
         if (others.length >= MAX_SAVED) throw new Error(`You can save up to ${MAX_SAVED} recipes. Remove some to save more.`);
         const id = new_id();
         // A photo that isn't kept still lets the recipe save, just without its picture.
@@ -149,6 +167,60 @@ export function create_saved_recipes(
         const removed = await read_removed();
         if (removed.some((r) => r.key === saved_key(entry))) await write_removed(removed.filter((r) => r.key !== saved_key(entry)));
         for (const old of replaced) if (old.photo_uri) remove_unused(old.photo_uri, next);
+        return entry;
+      });
+    },
+    /**
+     * Adds the person's own recipe, or changes one (`id`). Own recipes have their own free limit (`limit`, left out for
+     * Premium), separate from the saved-recipe one, and it only stops adding a new one. `photo_uri`: a new photo to keep, null to take its photo away, or leave it out to keep the one it has.
+     * Names are unique in Saved (synced copies are matched by name), so a name another saved recipe has is refused.
+     */
+    save_own(
+      kind: Kind,
+      recipe: Recipe,
+      { id, photo_uri, limit }: { id?: string; photo_uri?: string | null; limit?: number } = {},
+    ): Promise<SavedRecipe> {
+      return one_at_a_time(async () => {
+        const list = await read();
+        const existing = id ? list.find((s) => s.id === id && s.mine) : undefined;
+        if (id && !existing) throw new Error("That recipe is no longer in Saved.");
+        const key = recipe.title.trim().toLowerCase();
+        if (list.some((s) => s.id !== existing?.id && saved_key(s) === key)) throw new OwnRecipeNameError(recipe.title);
+        // Kept only if it reads back the way every saved recipe is read (limits on lengths and counts).
+        try {
+          parse_recipe(recipe);
+        } catch {
+          throw new Error("That recipe is too long to save. Shorten some ingredients or steps.");
+        }
+        // The free plan's limit is on adding: own recipes already there can always be opened, changed and planned.
+        if (!existing && limit !== undefined && list.filter((s) => s.mine).length >= limit) throw new OwnRecipeLimitError(limit);
+        if (!existing && list.length >= MAX_SAVED) throw new Error(`You can save up to ${MAX_SAVED} recipes. Remove some to save more.`);
+        const entry_id = existing?.id ?? new_id();
+        let photo = existing?.photo_uri ?? null;
+        if (photo_uri === null) photo = null;
+        // A changed photo goes to a file of its own, so the old one is only removed once the new one is kept and saved.
+        else if (photo_uri && photo_uri !== existing?.photo_uri)
+          photo = await photos.keep_photo(photo_uri, existing ? `${entry_id}-${new_id()}` : entry_id).catch(() => photo);
+        const at = now().toISOString();
+        const entry: SavedRecipe = {
+          id: entry_id,
+          saved_at: existing?.saved_at ?? at,
+          updated_at: at,
+          kind,
+          recipe,
+          photo_uri: photo,
+          mine: true,
+          ...(existing?.folder ? { folder: existing.folder } : {}),
+        };
+        const next = existing ? list.map((s) => (s.id === existing.id ? entry : s)) : [entry, ...list];
+        await write(next);
+        const removed = await read_removed();
+        // Renamed: the old name counts as removed, so a synced copy under it doesn't come back as a second recipe.
+        const old_key = existing && saved_key(existing) !== key ? saved_key(existing) : null;
+        const kept_removed = removed.filter((r) => r.key !== key);
+        if (old_key) kept_removed.push({ key: old_key, at });
+        if (old_key || kept_removed.length !== removed.length) await write_removed(kept_removed);
+        if (existing?.photo_uri && existing.photo_uri !== photo) remove_unused(existing.photo_uri, next);
         return entry;
       });
     },
@@ -233,6 +305,9 @@ export const SIGNED_OUT_SAVED: SavedRecipes = {
   list: async () => [],
   save: async () => {
     throw new Error("Sign in to save recipes.");
+  },
+  save_own: async () => {
+    throw new Error("Sign in to add your own recipes.");
   },
   remove: async () => {},
   set_folder: async () => {},

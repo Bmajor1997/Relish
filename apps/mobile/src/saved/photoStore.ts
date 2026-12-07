@@ -1,5 +1,5 @@
 // Cover photos of saved recipes are kept on this phone, in the app's private storage, so Saved works offline.
-// They are the shared library photos from the server, never the person's own photo.
+// They are the shared library photos from the server, or a photo the person added to one of their own recipes.
 import { Directory, File, Paths } from "expo-file-system";
 
 const folder = () => {

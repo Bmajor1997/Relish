@@ -1,7 +1,7 @@
 // "What can I make?" from the pantry (Premium): saved and library recipes ranked by how much of them the pantry
 // covers. Each ingredient is "have", "maybe" (shares a word with a pantry item, so the person checks) or missing.
 import type { Ingredient, Kind, Recipe } from "../recipes/types";
-import { always_on_hand, match_ingredient, type MatchStrength } from "./ingredientNames";
+import { always_on_hand, ingredient_key, match_ingredient, type MatchStrength } from "./ingredientNames";
 
 export type MatchedIngredient = { ingredient: Ingredient; strength: MatchStrength; with?: string };
 export type RecipeMatch = {
@@ -15,7 +15,16 @@ export type RecipeMatch = {
   missing: MatchedIngredient[];
 };
 /** A recipe to plan, match or open. `ai`: made with AI, so it keeps the reminder to check it when reopened. */
-export type Candidate = { kind: Kind; recipe: Recipe; saved_id?: string; bundled_id?: string; ai?: boolean; servings?: number };
+export type Candidate = {
+  kind: Kind;
+  recipe: Recipe;
+  saved_id?: string;
+  bundled_id?: string;
+  ai?: boolean;
+  /** The person's own recipe (My Recipes). */
+  mine?: boolean;
+  servings?: number;
+};
 
 /** How one recipe's ingredients compare with the pantry. Water and ice are left out: nobody stocks them. */
 export function match_recipe(candidate: Candidate, pantry_keys: Map<string, string>): RecipeMatch {
@@ -67,4 +76,22 @@ export function coverage_text(m: RecipeMatch): string {
   const total = m.have.length + m.maybe.length + m.missing.length;
   const maybe = m.maybe.length ? `, ${m.maybe.length} to check` : "";
   return `Have ${m.have.length} of ${total}${maybe}`;
+}
+
+/** Kitchen's near-ready groups: basic cooking staples don't hide otherwise useful matches.
+ * Similar names still need checking, so they count towards what's needed, never as certainly on hand.
+ */
+export function pantry_groups(matches: RecipeMatch[]): { ready: RecipeMatch[]; almost: RecipeMatch[] } {
+  const basic = (entry: MatchedIngredient) =>
+    /^(?:(?:kosher |sea |table )?salt(?: and (?:ground )?(?:black )?pepper)?|(?:ground )?(?:black )?pepper|water|(?:olive |vegetable |cooking |canola )?oil)$/i.test(
+      ingredient_key(entry.ingredient.item),
+    );
+  const measured = matches.map((m) => ({
+    ...m,
+    have: m.have.filter((i) => !basic(i)),
+    maybe: m.maybe.filter((i) => !basic(i)),
+    missing: m.missing.filter((i) => !basic(i)),
+  }));
+  const needed = (m: RecipeMatch) => m.missing.length + m.maybe.length;
+  return { ready: measured.filter((m) => needed(m) <= 1), almost: measured.filter((m) => needed(m) >= 2 && needed(m) <= 3) };
 }

@@ -35,6 +35,7 @@ vi.mock("expo-router", async () => {
 });
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("react-native", () => ({
+  PanResponder: { create: (handlers: unknown) => ({ panHandlers: handlers }) },
   View: "View",
   Text: "Text",
   Pressable: "Pressable",
@@ -61,6 +62,7 @@ vi.mock("../src/planner/candidates", () => ({ open_candidate: vi.fn() }));
 vi.mock("../src/AppContext", () => ({
   useApp: () => ({ shopping: mocks.shopping, plan: mocks.plan, saved: mocks.saved, pantry: mocks.pantry, set_current: vi.fn() }),
 }));
+vi.mock("../src/planner/RecipePreview", () => ({ RecipePreview: () => null }));
 const { ShoppingView } = await import("../src/planner/ShoppingView");
 const { PlanView: Plan } = await import("../src/planner/PlanView");
 const PlanView = Plan as (props: { on_list_ready?: (note: string) => void }) => ReactElement;
@@ -92,6 +94,22 @@ let tree: Rendered;
 const shown = () => JSON.stringify(tree.toJSON());
 const by_label = (label: string) => tree.root.findAllByProps({ label })[0] ?? tree.root.findAllByProps({ accessibilityLabel: label })[0];
 const press = async (label: string) => {
+  if (label.startsWith("Remove ")) {
+    const name = label.slice(7);
+    const edit = tree.root
+      .findAllByProps({ accessibilityRole: "button" })
+      .filter((node) => typeof node.props.onAccessibilityAction === "function")
+      .find((node) => String(node.props.accessibilityLabel).endsWith(name));
+    if (!edit) throw new Error(`No delete action for ${name}`);
+    await act(async () => {
+      (edit.props.onAccessibilityAction as (e: unknown) => void)({ nativeEvent: { actionName: "delete" } });
+    });
+    return;
+  }
+  if (label === "Clear the list" && !by_label(label))
+    await act(async () => {
+      (by_label("Shopping list actions").props.onPress as () => void)();
+    });
   const target = by_label(label);
   if (!target) throw new Error(`No control "${label}" in ${shown()}`);
   await act(async () => {
@@ -120,15 +138,12 @@ it("offers Undo after removing an item, and Undo puts back that exact item once"
     tree = create(createElement(ShoppingView));
   });
   await press("Remove limes");
-  expect(shown()).toContain("Removed 2 limes.");
+  expect(shown()).toContain("Removed limes · Undo");
   expect((await shopping.list()).map((i) => i.name)).toEqual(["rice", "onion"]);
-  // The Undo row stands where the item was, between rice and onion.
-  const rows = JSON.stringify(tree.toJSON());
-  expect(rows.indexOf("Removed 2 limes.")).toBeGreaterThan(rows.indexOf("Edit 1 cup rice"));
-  expect(rows.indexOf("Removed 2 limes.")).toBeLessThan(rows.indexOf("Edit 1 onion"));
+  // Undo stays below the scrolling list, within reach.
   await press("Undo removing limes");
   expect((await shopping.list()).map(shopping_label)).toEqual(["1 cup rice", "2 limes", "1 onion"]);
-  expect(shown()).not.toContain("Removed 2 limes.");
+  expect(shown()).not.toContain("Removed limes · Undo");
   expect(tree.root.findAllByProps({ accessibilityLabel: "Undo removing limes" })).toHaveLength(0);
 });
 
@@ -139,7 +154,7 @@ it("ends the chance to undo once the list changes again, so Undo can't bring bac
     tree = create(createElement(ShoppingView));
   });
   await press("Remove rice");
-  expect(shown()).toContain("Removed 1 cup rice.");
+  expect(shown()).toContain("Removed rice · Undo");
   await press("milk");
   expect(tree.root.findAllByProps({ accessibilityLabel: "Undo removing rice" })).toHaveLength(0);
   expect((await shopping.list()).map((i) => i.name)).toEqual(["milk"]);
@@ -173,11 +188,15 @@ it("says the list couldn't load (not that it is empty) and loads it with Try aga
 });
 
 it("gives an empty list a next step, and still asks before clearing (Cancel keeps the list)", async () => {
+  mocks.plan = { list: async () => [] };
   await act(async () => {
     tree = create(createElement(ShoppingView));
   });
   expect(shown()).toContain("Your list is empty");
-  await press("Plan the week");
+  // Nothing planned: only a small link to the Meal plan, no big button.
+  expect(shown()).toContain("Nothing planned? ");
+  expect(by_label("Add ingredients for 1 planned meal")).toBeUndefined();
+  await press("Plan your week");
   expect(mocks.navigate).toHaveBeenCalledWith(expect.objectContaining({ params: expect.objectContaining({ section: "plan" }) }));
 
   await act(async () => {
@@ -193,7 +212,8 @@ it("gives an empty list a next step, and still asks before clearing (Cancel keep
   expect(await shopping.list()).toEqual([]);
 });
 
-it("says to type an item, sends it with an arrow, and offers a whole recipe under an 'or'", async () => {
+it("says to type an item and sends it with an arrow; a whole recipe is a small link under the list", async () => {
+  await shopping.add_item("milk");
   await act(async () => {
     tree = create(createElement(ShoppingView));
   });
@@ -202,17 +222,22 @@ it("says to type an item, sends it with an arrow, and offers a whole recipe unde
   const send = by_label("Add item");
   expect(send.findAllByProps({ name: "arrow-forward" })).not.toHaveLength(0);
   expect(send.findAllByProps({ name: "add" })).toHaveLength(0);
-  expect(shown()).toContain('"or"');
-  expect(by_label("Add all of a recipe's ingredients")).toBeDefined();
-  expect(by_label("Add a recipe's ingredients")).toBeUndefined();
+  expect(shown()).not.toContain('"or"');
+  expect(by_label("Add all of a recipe's ingredients")).toBeUndefined();
+  // The link sits under the items, above Share list.
+  const text = shown();
+  expect(text.indexOf("Add from a saved recipe")).toBeGreaterThan(text.indexOf("milk"));
+  expect(by_label("Shopping list actions")).toBeTruthy();
+  expect(by_label("Share list")).toBeUndefined();
+  expect(by_label("Add from a saved recipe").props.accessibilityRole).toBe("button");
 });
 
-it("gives Remove and the tick box 44-point targets", async () => {
+it("gives the editable row and tick box 44-point targets", async () => {
   await shopping.add_item("milk");
   await act(async () => {
     tree = create(createElement(ShoppingView));
   });
-  for (const label of ["Remove milk", "milk"]) {
+  for (const label of ["milk"]) {
     const style = by_label(label).props.style as { width: number; height: number };
     expect(style.width).toBeGreaterThanOrEqual(44);
     expect(style.height).toBeGreaterThanOrEqual(44);
@@ -307,4 +332,121 @@ it("choosing one picker result plans it and closes the picker in one step", asyn
   expect(add).toHaveBeenCalledWith(expect.objectContaining({ meal: "dinner" }), candidate);
   expect(picker()).toHaveLength(0);
   tree.unmount();
+});
+
+it("adds this week's planned meals from an empty list without leaving it, once", async () => {
+  mocks.plan = { list: async () => [entry("p1"), { ...entry("p2"), day: day_key(new Date(Date.now() + 30 * 86400000)) }] };
+  await act(async () => {
+    tree = create(createElement(ShoppingView));
+  });
+  // Only the meal in the next 7 days counts.
+  expect(shown()).not.toContain("Nothing planned?");
+  await press("Add ingredients for 1 planned meal");
+  expect(mocks.navigate).not.toHaveBeenCalled();
+  expect((await shopping.list()).map((i) => i.name).sort()).toEqual(["onions", "rice"]);
+  expect(shown()).toContain("Added ingredients for 1 recipe.");
+  // Found on the emulator, 2026-12-07: clearing the list offered the planned meal again, not "Nothing planned?".
+  await press("Clear the list");
+  await press("Yes, clear the list");
+  await act(async () => {});
+  expect(shown()).not.toContain("Nothing planned?");
+  expect(shown()).toContain("Add ingredients for 1 planned meal");
+});
+
+it("groups shopping by aisle and keeps ticked items collapsed until requested", async () => {
+  for (const name of ["gin", "lime", "chicken broth", "cheddar"]) await shopping.add_item(name);
+  await act(async () => {
+    tree = create(createElement(ShoppingView));
+  });
+  const text = shown();
+  expect(text.indexOf('"Produce"')).toBeLessThan(text.indexOf('"Dairy & eggs"'));
+  expect(text.indexOf('"Dairy & eggs"')).toBeLessThan(text.indexOf('"Pantry staples"'));
+  expect(text.indexOf('"Pantry staples"')).toBeLessThan(text.indexOf('"Drinks & bar"'));
+  await press("gin");
+  expect(by_label("Edit gin")).toBeUndefined();
+  expect(by_label("In the cart (1)").props.accessibilityState).toEqual({ expanded: false });
+  await press("In the cart (1)");
+  expect(by_label("Edit gin")).toBeTruthy();
+  await press("Shopping list actions");
+  await press("Share list");
+  const { Share } = await import("react-native");
+  expect(Share.share).toHaveBeenCalledWith(expect.objectContaining({ title: "Shopping list" }));
+  await press("Shopping list actions");
+  await press("Clear ticked items");
+  expect((await shopping.list()).map((item) => item.name)).not.toContain("gin");
+});
+
+it("shows seven date tabs with planned dots, allows day selection and later weeks", async () => {
+  const tomorrow = day_key(new Date(Date.now() + 86400000));
+  mocks.plan = {
+    list: async () => [entry("today"), { ...entry("tomorrow"), day: tomorrow, recipe: { ...curry, title: "Tomorrow curry" } }],
+  };
+  await act(async () => {
+    tree = create(createElement(PlanView));
+  });
+  const dates = tree.root.findAllByProps({ accessibilityRole: "tab" });
+  expect(dates).toHaveLength(7);
+  expect(dates[0].props.accessibilityState).toEqual({ selected: true });
+  expect(String(dates[0].props.accessibilityLabel)).toContain("1 planned meal");
+  expect(tree.root.findAllByProps({ testID: `plan-dot-${today}` })).toHaveLength(1);
+  await act(async () => {
+    (dates[1].props.onPress as () => void)();
+  });
+  expect(shown()).toContain("Tomorrow curry");
+  expect(tree.root.findAllByProps({ accessibilityRole: "tab" })[1].props.accessibilityState).toEqual({ selected: true });
+  await press("Next week");
+  expect(tree.root.findAllByProps({ accessibilityRole: "tab" })).toHaveLength(7);
+  await press("Previous week");
+  expect(shown()).toContain("Curry");
+});
+
+it("removes a planned meal with Undo, and offers a separate recipe swap and day move", async () => {
+  const { create_meal_plan } = await import("../src/planner/mealPlan");
+  const plan = create_meal_plan(memory(), "alice");
+  await plan.add({ day: today, meal: "dinner" }, { kind: "meal", recipe: curry });
+  mocks.plan = plan;
+  await act(async () => {
+    tree = create(createElement(PlanView));
+  });
+  // Plan removal is a visible button, while shopping deletion is a row accessibility action.
+  const remove = by_label("Remove Curry from Dinner");
+  await act(async () => {
+    (remove.props.onPress as () => void)();
+  });
+  expect(await plan.list()).toEqual([]);
+  await press("Undo removing Curry");
+  expect(await plan.list()).toHaveLength(1);
+  expect(by_label("Move Curry")).toBeTruthy();
+  await press("Swap Curry");
+  const picker = tree.root.findAllByProps({ title: "Add to Dinner, Today" })[0];
+  await act(async () => {
+    (picker.props.on_pick as (c: unknown) => void)({ kind: "meal", recipe: { ...curry, title: "New curry" } });
+  });
+  expect((await plan.list())[0].recipe.title).toBe("New curry");
+});
+
+it("a failed swap cannot replace the old target when Add is used afterward", async () => {
+  const { create_meal_plan } = await import("../src/planner/mealPlan");
+  const plan = create_meal_plan(memory(), "alice");
+  const soup = { kind: "meal" as const, recipe: { ...curry, title: "Soup" } };
+  await plan.add({ day: today, meal: "dinner" }, { kind: "meal", recipe: curry });
+  await plan.add({ day: today, meal: "dinner" }, soup);
+  mocks.plan = plan;
+  await act(async () => {
+    tree = create(createElement(PlanView));
+  });
+  await press("Swap Curry");
+  const picker = () => tree.root.findAllByProps({ title: "Add to Dinner, Today" })[0];
+  await act(async () => {
+    (picker().props.on_pick as (c: unknown) => void)(soup);
+  });
+  expect(shown()).toContain("already planned for this meal");
+  await press("Add a recipe to Lunch, Today");
+  const lunch = tree.root.findAllByProps({ title: "Add to Lunch, Today" })[0];
+  await act(async () => {
+    (lunch.props.on_pick as (c: unknown) => void)({ kind: "meal", recipe: { ...curry, title: "Salad" } });
+  });
+  const entries = await plan.list();
+  expect(entries.filter((e) => e.meal === "dinner").map((e) => e.recipe.title)).toEqual(["Curry", "Soup"]);
+  expect(entries.find((e) => e.meal === "lunch")?.recipe.title).toBe("Salad");
 });

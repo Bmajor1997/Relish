@@ -13,7 +13,8 @@ export function log_entry_for(
     at,
     bundled_id,
     saved_id,
-  }: { diet: Diet | null; amount: number; at: string; bundled_id?: string | null; saved_id?: string | null },
+    mine,
+  }: { diet: Diet | null; amount: number; at: string; bundled_id?: string | null; saved_id?: string | null; mine?: boolean },
 ): NewEntry {
   const facts = kind === "meal" && !recipe.cocktail ? built_facts(recipe) : null;
   return {
@@ -25,5 +26,6 @@ export function log_entry_for(
     ...(facts?.nutrition ? { nutrition: { per_serving: facts.nutrition.per_serving, at_least: facts.nutrition.at_least } } : {}),
     ...(bundled_id ? { bundled_id } : {}),
     ...(saved_id ? { saved_id } : {}),
+    ...(mine ? { mine: true } : {}),
   };
 }

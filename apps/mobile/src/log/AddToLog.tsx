@@ -19,12 +19,15 @@ export function AddToLog({
   diet,
   bundled_id,
   saved_id,
+  mine,
 }: {
   kind: Kind;
   recipe: Recipe;
   diet: Diet | null;
   bundled_id?: string | null;
   saved_id?: string | null;
+  /** The person's own recipe, so the entry reopens as theirs. */
+  mine?: boolean;
 }) {
   const { log } = useApp();
   const { type } = useTheme();
@@ -52,7 +55,7 @@ export function AddToLog({
     set_busy(true);
     set_problem(null);
     try {
-      await log.add(log_entry_for(kind, recipe, { diet, amount, at, bundled_id, saved_id }));
+      await log.add(log_entry_for(kind, recipe, { diet, amount, at, bundled_id, saved_id, mine }));
       set_open(false);
       set_done(`Logged ${amount_label(kind, amount)} of ${recipe.title}.`);
     } catch (error) {

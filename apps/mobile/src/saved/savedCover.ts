@@ -8,8 +8,9 @@ import { dish_by_id } from "../recipes/dishById";
 import { with_ingredient_allergens } from "../recipes/allergenRisk";
 import { NO_IMAGE, type SavedRecipe } from "../recipes/types";
 
-/** The bundled dish a saved recipe came from, or null for one made with AI. */
+/** The bundled dish a saved recipe came from, or null for one made with AI or the person's own. */
 export function saved_bundled_dish(item: SavedRecipe): CollectionDish | null {
+  if (item.mine) return null;
   if (item.bundled_id) return dish_by_id(item.bundled_id);
   // Saved before the dish id was kept: recipes made with AI never take a bundled dish's photo.
   return item.ai ? null : find_bundled_dish(item.kind, item.recipe.title);
@@ -44,6 +45,7 @@ export async function saved_as_current(item: SavedRecipe): Promise<Extract<Curre
     localPhoto: dish ? await bundled_photo_uri(dish) : item.photo_uri,
     savedId: item.id,
     ai: item.ai,
+    ...(item.mine ? { mine: true, ownCoverId: item.id } : {}),
     ...(dish ? (standard ? { bundledId: dish.id } : { coverDishId: dish.id }) : {}),
   };
 }

@@ -54,6 +54,8 @@ export type SavedRecipe = {
   photo_uri: string | null;
   /** Made with AI, so reopening it still shows the reminder to check ingredients and allergens. */
   ai?: boolean;
+  /** The person's own recipe, typed in or read from a recipe card: edited from its page, never matched to a bundled dish. */
+  mine?: boolean;
   /** The bundled collection dish it came from: its photo ships with the app, so it never needs a copy. */
   bundled_id?: string;
   /** The shared library photo's path on the server (/images/….jpg), to recover the cover if the copy is missing. */
@@ -82,3 +84,11 @@ export type PantryIdea = { name: string; kind: Kind; uses: string[]; missing: st
 export type PantryIdeas =
   | { kind: "food"; ingredients: string[]; ideas: PantryIdea[] }
   | { kind: "not_food"; reason: "not_food" | "unusable"; ingredients: []; ideas: [] };
+
+/** A photo of the person's own recipe, read by the server: the recipe to check and save, or why there isn't one. */
+export type RecipeCard = (
+  { kind: "recipe"; dish_kind: Kind; recipe: Recipe } | { kind: "not_recipe"; reason: "not_recipe" | "unusable" }
+) & {
+  /** Free photos left after this one (a card uses one); null with Premium or when not sent. */
+  free_photos_left: number | null;
+};

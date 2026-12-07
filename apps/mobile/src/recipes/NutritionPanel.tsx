@@ -11,6 +11,61 @@ import { built_facts, nutrient_rows, NUTRITION_SOURCE, type BuiltFacts } from ".
 import type { Kind, Nutrition, Recipe } from "./types";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
+/** Shown first, for every recipe: what most people look for. The rest opens with "See all nutrition facts". */
+export const MAIN_NUTRIENTS: readonly string[] = ["calories", "protein_g", "carbs_g", "fat_g"];
+
+type Row = { key: string; label: string; value: string };
+
+/**
+ * The nutrition numbers as tiles: calories, protein, carbs and fat, then a button that shows the rest (saturated fat,
+ * fiber, sugar, sodium). Used on the recipe page and in the Portion log so every recipe shows them the same way.
+ */
+export function NutrientGrid({ rows }: { rows: readonly Row[] }) {
+  const { type } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  const [all, set_all] = useState(false);
+  const main = rows.filter((row) => MAIN_NUTRIENTS.includes(row.key));
+  const more = rows.filter((row) => !MAIN_NUTRIENTS.includes(row.key));
+  const tile = (row: Row) => (
+    <View
+      key={row.key}
+      style={styles.cell}
+      accessible
+      accessibilityLabel={`${row.label}: ${row.value.endsWith("+") ? `at least ${row.value.slice(0, -1)}` : row.value}`}
+    >
+      <Text style={styles.value}>{row.value}</Text>
+      <Text style={type.muted}>{row.label}</Text>
+    </View>
+  );
+  return (
+    <>
+      <View style={styles.grid} accessibilityRole="summary">
+        {main.map(tile)}
+      </View>
+      {more.length > 0 && (
+        <>
+          {all && (
+            <View style={styles.grid} testID="more-nutrition">
+              {more.map(tile)}
+            </View>
+          )}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={all ? "Hide other nutrition facts" : "See all nutrition facts"}
+            accessibilityState={{ expanded: all }}
+            onPress={() => set_all(!all)}
+            style={{ paddingVertical: 8, minHeight: 44, justifyContent: "center" }}
+          >
+            <Text style={styles.link}>
+              {all ? "Hide other nutrition facts" : `See all nutrition facts (${more.map((row) => row.label.toLowerCase()).join(", ")})`}
+            </Text>
+          </Pressable>
+        </>
+      )}
+    </>
+  );
+}
+
 const ROWS: { key: keyof Omit<Nutrition, "confidence" | "note">; label: string; unit: string }[] = [
   { key: "calories", label: "Calories", unit: "" },
   { key: "protein_g", label: "Protein", unit: "g" },
@@ -21,8 +76,8 @@ const ROWS: { key: keyof Omit<Nutrition, "confidence" | "note">; label: string; 
   { key: "sodium_mg", label: "Sodium", unit: "mg" },
 ];
 
-export function nutrition_rows(n: Nutrition): { label: string; value: string }[] {
-  return ROWS.map(({ key, label, unit }) => ({ label, value: `${Math.round(n[key])}${unit ? ` ${unit}` : ""}` }));
+export function nutrition_rows(n: Nutrition): Row[] {
+  return ROWS.map(({ key, label, unit }) => ({ key, label, value: `${Math.round(n[key])}${unit ? ` ${unit}` : ""}` }));
 }
 
 /** The basis line: per serving, and why it doesn't change when the batch does. */
@@ -51,19 +106,7 @@ function BuiltNutrition({ facts }: { facts: BuiltFacts }) {
         Nutrition
       </Text>
       <Text style={type.muted}>{per_serving_basis(facts.servings)}</Text>
-      <View style={styles.grid} accessibilityRole="summary">
-        {rows.map((row) => (
-          <View
-            key={row.key}
-            style={styles.cell}
-            accessible
-            accessibilityLabel={`${row.label}: ${row.value.endsWith("+") ? `at least ${row.value.slice(0, -1)}` : row.value}`}
-          >
-            <Text style={styles.value}>{row.value}</Text>
-            <Text style={type.muted}>{row.label}</Text>
-          </View>
-        ))}
-      </View>
+      <NutrientGrid rows={rows} />
       {n.at_least.length > 0 && (
         <Text style={[type.muted, { marginTop: 6 }]}>{"+ means at least: salt to taste or oil soaked up in frying isn't counted."}</Text>
       )}
@@ -96,7 +139,6 @@ function BuiltNutrition({ facts }: { facts: BuiltFacts }) {
 
 function EstimatedNutrition({ recipe }: { recipe: Recipe }) {
   const { type } = useTheme();
-  const styles = useThemedStyles(create_styles);
   const { api } = useApp();
   const { premium, require_premium } = usePremium();
   const [nutrition, set_nutrition] = useState<Nutrition | null>(null);
@@ -134,14 +176,7 @@ function EstimatedNutrition({ recipe }: { recipe: Recipe }) {
       {nutrition ? (
         <>
           <Text style={type.muted}>{`AI estimate for one serving (of ${recipe.servings || 1}), not checked against a food database.`}</Text>
-          <View style={styles.grid} accessibilityRole="summary">
-            {nutrition_rows(nutrition).map((row) => (
-              <View key={row.label} style={styles.cell} accessible accessibilityLabel={`${row.label}: ${row.value}`}>
-                <Text style={styles.value}>{row.value}</Text>
-                <Text style={type.muted}>{row.label}</Text>
-              </View>
-            ))}
-          </View>
+          <NutrientGrid rows={nutrition_rows(nutrition)} />
           <Text style={[type.muted, { marginTop: 6 }]}>
             {[
               nutrition.confidence === "low" ? "A rough estimate: some amounts in the recipe are vague." : "",
@@ -173,7 +208,8 @@ function EstimatedNutrition({ recipe }: { recipe: Recipe }) {
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     grid: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 8 },
-    cell: { minWidth: 92, flexGrow: 1, padding: 10, borderRadius: 12, backgroundColor: colors.surface },
+    // Two tiles to a row (2 by 2 for the main four and for the rest), so none is left alone at full width.
+    cell: { flexBasis: "40%", flexGrow: 1, padding: 10, borderRadius: 12, backgroundColor: colors.surface },
     value: { color: colors.text, fontSize: 18, fontWeight: "700" },
     link: { color: colors.accentInk, fontWeight: "600" },
   });

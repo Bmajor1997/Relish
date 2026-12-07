@@ -100,6 +100,59 @@ test("pantry ideas return names only, and a photo with no food says so", async (
   assert.equal(s.store.records().filter((r) => r.feature === "pantry").length, 2);
 });
 
+const CARD = {
+  kind: "recipe",
+  dish_kind: "meal",
+  recipe: {
+    title: "Grandma's Peanut Cookies", description: "", servings: 24, prep_minutes: 15, cook_minutes: 10,
+    ingredients: [{ amount: "1", unit: "cup", item: "peanut butter" }, { amount: "1", unit: "", item: "egg" }, { amount: "1", unit: "cup", item: "sugar" }],
+    steps: ["Mix everything.", "Bake at 350°F for 10 minutes."], allergens: [], cocktail: { glass: "x", garnish: "", alcoholic: true, non_alcoholic_version: null }, note: "",
+  },
+};
+
+test("a recipe card is copied into a checked recipe with its allergens, and a photo with no recipe says so", async (t) => {
+  const s = await start({ reply: (n) => (n === 1 ? CARD : n === 2 ? { kind: "unusable", dish_kind: "meal", recipe: null } : { kind: "recipe", dish_kind: "meal", recipe: { ...CARD.recipe, steps: [] } }) });
+  t.after(s.close);
+  const r = await s.call("/api/recipe-card", { body: { image: JPEG } });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.kind, "recipe");
+  assert.equal(r.json.dish_kind, "meal");
+  assert.equal(r.json.recipe.title, "Grandma's Peanut Cookies");
+  assert.deepEqual(r.json.recipe.allergens, ["eggs", "peanuts"], "found from the ingredients even when the reply listed none");
+  assert.equal(r.json.recipe.cocktail, null, "a meal never keeps drink details");
+  assert.match(s.calls[0].instructions, /Keep the cook's own amounts/);
+  assert.equal(s.calls[0].input[0].content[1].detail, "high");
+  assert.deepEqual((await s.call("/api/recipe-card", { body: { image: JPEG } })).json, { kind: "not_recipe", reason: "unusable", free_photos_left: null });
+  assert.equal((await s.call("/api/recipe-card", { body: { image: JPEG } })).status, 502, "a recipe with no steps is refused");
+  assert.equal((await s.call("/api/recipe-card", { body: { image: "data:text/plain;base64,aGk=" } })).status, 400);
+  assert.equal(s.store.records().filter((x) => x.feature === "recipe_card").length, 3);
+});
+
+test("on the free plan a recipe card uses one of the free photos, given back when there's no recipe, and never adds diet versions", async (t) => {
+  const s = await start({ premium: async () => false, reply: (n) => (n === 2 ? { kind: "not_recipe", dish_kind: "meal", recipe: null } : CARD) });
+  t.after(s.close);
+  const first = await s.call("/api/recipe-card", { body: { image: JPEG } });
+  assert.equal(first.status, 200);
+  assert.equal(first.json.free_photos_left, 2);
+  const none = await s.call("/api/recipe-card", { body: { image: JPEG } });
+  assert.equal(none.json.kind, "not_recipe");
+  assert.equal(none.json.free_photos_left, 2, "a photo with no recipe is given back");
+  assert.equal((await s.call("/api/recipe-card", { body: { image: JPEG } })).json.free_photos_left, 1);
+  assert.equal((await s.call("/api/recipe-card", { body: { image: JPEG } })).json.free_photos_left, 0);
+  const out = await s.call("/api/recipe-card", { body: { image: JPEG } });
+  assert.equal(out.status, 402);
+  assert.equal(out.json.code, "FREE_PHOTOS_USED");
+  assert.equal(s.calls.length, 4, "no AI request once the free photos are used");
+});
+
+test("Saved sync keeps a person's own recipe marked as theirs", async (t) => {
+  const s = await start(); t.after(s.close);
+  await s.call("/api/saved-sync", { body: { base_version: 0, items: [item("a", "Nana's Stew", { mine: true }), item("b", "Soup", { mine: "yes" })], removed: [] } });
+  const got = (await s.call("/api/saved-sync")).json;
+  assert.equal(got.items.find((x) => x.id === "a").mine, true);
+  assert.equal(got.items.find((x) => x.id === "b").mine, undefined);
+});
+
 const item = (id, title, extra = {}) => ({ id, saved_at: "2026-11-27T10:00:00.000Z", kind: "meal", recipe: { title, ingredients: [] }, photo_uri: "file:///phone/only.jpg", ...extra });
 
 test("Saved sync keeps the account's list, drops phone-only photos, refuses stale versions, and reads back after Premium ends", async (t) => {

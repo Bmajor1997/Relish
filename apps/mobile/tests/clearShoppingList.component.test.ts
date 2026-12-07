@@ -41,6 +41,7 @@ vi.mock("expo-router", async () => {
 });
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("react-native", () => ({
+  PanResponder: { create: (handlers: unknown) => ({ panHandlers: handlers }) },
   View: "View",
   Text: "Text",
   Pressable: "Pressable",
@@ -70,6 +71,7 @@ vi.mock("../src/planner/RecipePicker", () => ({ RecipePicker: () => null }));
 vi.mock("../src/AppContext", () => ({
   useApp: () => ({ shopping: mocks.shopping, saved: mocks.saved, pantry: mocks.pantry }),
 }));
+vi.mock("../src/planner/RecipePreview", () => ({ RecipePreview: () => null }));
 const { ShoppingView } = await import("../src/planner/ShoppingView");
 
 const memory = () => {
@@ -82,11 +84,16 @@ const memory = () => {
 };
 let tree: Rendered;
 const shown = () => JSON.stringify(tree.toJSON());
-const button = (label: string) => tree.root.findAllByProps({ label })[0];
-const press = async (label: string) =>
-  act(async () => {
+const button = (label: string) => tree.root.findAllByProps({ label })[0] ?? tree.root.findAllByProps({ accessibilityLabel: label })[0];
+const press = async (label: string) => {
+  if (label === "Clear the list" && !button(label))
+    await act(async () => {
+      (button("Shopping list actions").props.onPress as () => void)();
+    });
+  await act(async () => {
     await (button(label).props.onPress as () => Promise<void> | void)();
   });
+};
 const render = async (initial_note?: string) =>
   act(async () => {
     tree = create(createElement(ShoppingView as (props: { initial_note?: string | null }) => ReactElement, { initial_note }));

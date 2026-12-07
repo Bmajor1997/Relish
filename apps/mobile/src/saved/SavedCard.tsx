@@ -8,6 +8,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { useApp } from "../AppContext";
 import { total_minutes } from "../recipes/search";
 import type { SavedRecipe } from "../recipes/types";
+import { RecipeCover } from "../ui/RecipeCover";
 import { PhotoCard } from "../ui/PhotoCard";
 import { saved_as_current, saved_cover } from "./savedCover";
 
@@ -17,7 +18,9 @@ export function SavedCard({
   height,
   on_long_press,
   folders_locked = false,
+  kitchen = false,
 }: {
+  kitchen?: boolean;
   item: SavedRecipe;
   width: number;
   height: number;
@@ -28,32 +31,53 @@ export function SavedCard({
 }) {
   const { api, set_current } = useApp();
   const cover = saved_cover(item, (path) => api.image_uri(path));
-  const card = (
-    <PhotoCard
-      title={item.recipe.title}
-      kind={item.kind}
-      minutes={total_minutes(item)}
-      photoUri={cover.uri}
-      photoSource={cover.source}
-      fallbackUri={cover.fallback_uri}
-      width={width}
-      height={height}
-      onLongPress={on_long_press}
-      longPressHint={
-        on_long_press ? (item.folder ? `In ${item.folder}. Hold to move it to another folder` : "Hold to move it to a folder") : undefined
-      }
-      onPress={() => {
-        void saved_as_current(item).then((current) => {
-          set_current(current);
-          router.push("/recipe");
-        });
-      }}
-    />
-  );
+  const open = () => {
+    void saved_as_current(item).then((current) => {
+      set_current(current);
+      router.push("/recipe");
+    });
+  };
+  const card =
+    kitchen && item.mine && !cover.uri && !cover.source ? (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Open ${item.recipe.title}`}
+        accessibilityHint={on_long_press ? "Hold to move to a folder" : undefined}
+        accessibilityActions={on_long_press ? [{ name: "longpress", label: "Move to folder" }] : undefined}
+        onAccessibilityAction={(event) => {
+          if (event.nativeEvent.actionName === "longpress") on_long_press?.();
+        }}
+        onPress={open}
+        onLongPress={on_long_press}
+      >
+        <RecipeCover id={item.id} title={item.recipe.title} kind={item.kind} width={width} height={height} />
+      </Pressable>
+    ) : (
+      <PhotoCard
+        title={item.recipe.title}
+        kind={item.kind}
+        minutes={total_minutes(item)}
+        photoUri={cover.uri}
+        photoSource={cover.source}
+        fallbackUri={cover.fallback_uri}
+        width={width}
+        height={height}
+        onLongPress={on_long_press}
+        longPressHint={
+          on_long_press ? (item.folder ? `In ${item.folder}. Hold to move it to another folder` : "Hold to move it to a folder") : undefined
+        }
+        onPress={() => {
+          void saved_as_current(item).then((current) => {
+            set_current(current);
+            router.push("/recipe");
+          });
+        }}
+      />
+    );
   if (!on_long_press) return card;
   const title = item.recipe.title;
   return (
-    <View style={{ width, height }}>
+    <View style={{ width, minHeight: height }}>
       {card}
       <Pressable
         accessibilityRole="button"

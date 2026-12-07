@@ -13,9 +13,13 @@ export type Plan = {
 
 export const FREE_TRIAL_DAYS = 7;
 
-/** What the free plan includes: 3 photos (counted on the server) and up to 3 recipes in Saved (counted on the phone). */
+/**
+ * What the free plan includes: 3 photos (counted on the server; reading a recipe card uses one too), up to 3 Relish
+ * recipes in Saved and up to 3 of the person's own recipes in My Recipes (both counted on the phone).
+ */
 export const FREE_PHOTOS = 3;
 export const FREE_SAVED_RECIPES = 3;
+export const FREE_OWN_RECIPES = 3;
 
 /**
  * The free-photo line under the start screen's buttons. Nobody is signed in there, so no account's count is known: a
@@ -32,10 +36,12 @@ export function start_offer(returning: boolean): string {
  * Why the paywall opened: the free photos ran out, Saved is full, a Premium version or tool was tapped, or "See
  * Premium" in the first-launch tour.
  */
-export type PaywallReason = "photos" | "saved" | "versions" | "intro" | "folders" | "planner" | "nutrition" | "pantry" | "sync" | "tools";
+export type PaywallReason =
+  "photos" | "saved" | "own_recipes" | "versions" | "intro" | "folders" | "planner" | "nutrition" | "pantry" | "sync" | "tools";
 export const PAYWALL_REASONS: readonly PaywallReason[] = [
   "photos",
   "saved",
+  "own_recipes",
   "versions",
   "intro",
   "folders",
@@ -46,15 +52,25 @@ export const PAYWALL_REASONS: readonly PaywallReason[] = [
   "tools",
 ];
 
-/** What Premium includes, in the order the paywall lists it. Allergen warnings, cook mode and sharing stay free. */
-export const PREMIUM_FEATURES = [
-  "Unlimited recipe scans and saved recipes",
-  "Vegetarian, vegan, and meat or dairy versions",
-  "Meal planner and shopping lists",
-  "Pantry, with recipes you can make from it",
-  "Nutrition estimates for every recipe",
-  "Saved folders, synced to your account",
-] as const;
+/** One thing Premium adds, as the paywall shows it: an icon (Ionicons name), a short name and one line. */
+export type PremiumFeature = { icon: string; title: string; detail: string };
+
+/**
+ * What Premium includes, in the order the paywall lists it (decided 2026-12-06). What stays free is said once, under
+ * the list (ALWAYS_FREE): allergens, cook mode and sharing never appear here.
+ */
+export const PREMIUM_FEATURES: readonly PremiumFeature[] = [
+  { icon: "camera-outline", title: "Unlimited scans", detail: "Any dish, drink or recipe card" },
+  { icon: "book-outline", title: "My Recipes", detail: "All your family recipes, backed up" },
+  { icon: "leaf-outline", title: "Every diet version", detail: "Vegetarian, vegan, add meat or dairy" },
+  { icon: "calendar-outline", title: "Plan the week", detail: "Meal planner and one shopping list" },
+  { icon: "basket-outline", title: "Cook from your pantry", detail: "See what you can make tonight" },
+  { icon: "nutrition-outline", title: "Nutrition for any recipe", detail: "Estimates for recipes from your photos" },
+  { icon: "bookmark-outline", title: "Unlimited Saved", detail: "In folders, synced to your account" },
+];
+
+/** The line under the list, so nobody thinks the app stops working without Premium. */
+export const ALWAYS_FREE = "Always free: allergens, nutrition on Relish recipes, Plant-packed and your Portion log.";
 
 const TOOL_EYEBROWS: Partial<Record<PaywallReason, string>> = {
   folders: "SAVED FOLDERS WITH PREMIUM",
@@ -68,6 +84,7 @@ const TOOL_EYEBROWS: Partial<Record<PaywallReason, string>> = {
 export function paywall_eyebrow(reason: PaywallReason): string {
   if (reason === "intro") return "RELISH PREMIUM";
   if (reason === "versions") return "MORE DIET VERSIONS WITH PREMIUM";
+  if (reason === "own_recipes") return `YOU'VE ADDED YOUR ${FREE_OWN_RECIPES} FREE RECIPES`;
   const tool = TOOL_EYEBROWS[reason];
   if (tool) return tool;
   return reason === "saved" ? `YOU'VE SAVED YOUR ${FREE_SAVED_RECIPES} FREE RECIPES` : `YOU'VE USED YOUR ${FREE_PHOTOS} FREE PHOTOS`;

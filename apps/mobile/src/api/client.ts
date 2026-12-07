@@ -1,9 +1,28 @@
 // Talks to the Recipeak backend. The OpenAI key never reaches the phone: only the user's Firebase ID token is sent.
-import { parse_allowance, parse_dish_image, parse_identification, parse_nutrition, parse_pantry, parse_recipe } from "../recipes/parse";
+import {
+  parse_allowance,
+  parse_dish_image,
+  parse_identification,
+  parse_nutrition,
+  parse_pantry,
+  parse_recipe,
+  parse_recipe_card,
+} from "../recipes/parse";
 import type { FeedbackKind } from "../feedback/feedback";
 import type { ReportReason } from "../feedback/recipeReport";
 import type { Addition } from "../recipes/premiumVersions";
-import type { Allowance, Diet, DishImage, Identification, Kind, Nutrition, PantryIdeas, Recipe, SavedRecipe } from "../recipes/types";
+import type {
+  Allowance,
+  Diet,
+  DishImage,
+  Identification,
+  Kind,
+  Nutrition,
+  PantryIdeas,
+  Recipe,
+  RecipeCard,
+  SavedRecipe,
+} from "../recipes/types";
 
 export class ApiError extends Error {
   constructor(
@@ -166,6 +185,10 @@ export function create_api({ baseUrl, id_token, fetch_impl = fetch, timeoutMs = 
     /** "What can I make?": ingredients in a fridge or pantry photo and dishes that use them. Premium only. */
     async pantry(imageDataUrl: string): Promise<PantryIdeas> {
       return parse_pantry(await request("/api/pantry", { method: "POST", body: { image: imageDataUrl } }));
+    },
+    /** A photo of the person's own recipe (a card, a cookbook page) read into a recipe to check and save. Premium only. */
+    async recipe_card(imageDataUrl: string): Promise<RecipeCard> {
+      return parse_recipe_card(await request("/api/recipe-card", { method: "POST", body: { image: imageDataUrl } }));
     },
     /** This account's Saved list as kept on the server (Premium), with its version and removed recipes. */
     async saved_sync_get(expected_uid: string): Promise<SyncedSaved> {

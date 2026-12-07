@@ -118,7 +118,9 @@ it("goes from a recipe into the log and from Kitchen back to the entry and its r
   // 2. Kitchen's Log lists it and opens it.
   const kitchen = await render(createElement(LogView));
   expect(JSON.stringify(kitchen.toJSON())).toContain("Chana Masala");
+  await press(kitchen, "About this section");
   expect(JSON.stringify(kitchen.toJSON())).toContain("isn't synced");
+  await press(kitchen, "Close sheet");
   const row = kitchen.root.findAllByProps({ testID: `log-entry-${entry.id}` })[0];
   await act(async () => (row.props.onPress as () => void)());
   expect(mocks.push).toHaveBeenCalledWith({ pathname: "/log-entry", params: { id: entry.id } });
@@ -146,7 +148,10 @@ it("goes from a recipe into the log and from Kitchen back to the entry and its r
   );
   expect(mocks.push).toHaveBeenLastCalledWith("/recipe");
   await press(screen, "Delete entry");
-  await press(screen, "Yes, delete it");
+  expect(await log.list()).toHaveLength(0);
+  await press(screen, `Undo removing ${CHANA.title}`);
+  expect(await log.list()).toHaveLength(1);
+  await press(screen, "Delete entry");
   expect(await log.list()).toEqual([]);
 });
 
@@ -163,7 +168,13 @@ it("shows the build's per-serving nutrition for a bundled meal, and the AI estim
   const shown = JSON.stringify(built.toJSON());
   expect(built.root.findAllByProps({ testID: "built-nutrition" })).toHaveLength(1);
   expect(shown).toContain(per_serving_basis(CHANA.servings));
-  expect(shown).toContain("Saturated fat");
+  // Calories, protein, carbs and fat first; the rest behind "See all nutrition facts".
+  expect(shown).toContain("Calories");
+  expect(shown).toContain("Protein");
+  expect(shown).not.toContain('"Saturated fat"');
+  await press(built, "See all nutrition facts");
+  expect(JSON.stringify(built.toJSON())).toContain("Saturated fat");
+  expect(JSON.stringify(built.toJSON())).toContain("Sodium");
   expect(shown).not.toContain("Estimate nutrition");
   await press(built, "How it's worked out");
   expect(JSON.stringify(built.toJSON())).toContain("USDA FoodData Central");
@@ -172,4 +183,34 @@ it("shows the build's per-serving nutrition for a bundled meal, and the AI estim
   const estimate = await render(createElement(NutritionPanel, { recipe: edited, kind: "meal" }));
   expect(estimate.root.findAllByProps({ testID: "built-nutrition" })).toHaveLength(0);
   expect(JSON.stringify(estimate.toJSON())).toContain("An AI estimate");
+});
+
+it("Undo expiry cannot close a recipe opened above the deleted log entry", async () => {
+  const log = create_portion_log(memory_storage(), "alice");
+  const entry = await log.add({
+    kind: "meal",
+    recipe: CHANA,
+    amount: 1,
+    version: "Regular",
+    at: "2026-12-07T18:00",
+    bundled_id: "chana-masala",
+  });
+  mocks.app = { log, set_current: vi.fn() };
+  mocks.params = { id: entry.id };
+  const screen = await render(createElement(LogEntryScreen));
+  vi.useFakeTimers();
+  try {
+    await press(screen, "Delete entry");
+    await press(screen, "Open recipe");
+    expect(mocks.push).toHaveBeenLastCalledWith("/recipe");
+    await act(async () => {
+      vi.advanceTimersByTime(5000);
+    });
+    expect(mocks.back).not.toHaveBeenCalled();
+    expect(JSON.stringify(screen.toJSON())).toContain("isn't in your log any more");
+    expect(await log.list()).toEqual([]);
+  } finally {
+    await act(async () => screen.unmount());
+    vi.useRealTimers();
+  }
 });

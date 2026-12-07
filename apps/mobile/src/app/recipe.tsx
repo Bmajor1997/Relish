@@ -26,7 +26,7 @@ import { ApiError } from "../api/client";
 import { useCamera } from "../camera/CameraProvider";
 import { diets_for_kind, or_list } from "../onboarding/onboarding";
 import { useOnboarding } from "../onboarding/OnboardingProvider";
-import { FREE_SAVED_RECIPES } from "../paywall/plans";
+import { FREE_OWN_RECIPES, FREE_SAVED_RECIPES } from "../paywall/plans";
 import { bundled_photo_uri, bundled_recipe, bundled_version, find_bundled_dish } from "../recipes/bundled";
 import { possible_allergen_line } from "../recipes/allergenRisk";
 import type { CollectionDish } from "../recipes/collectionPhotos";
@@ -35,7 +35,7 @@ import { RelatedRecipes } from "../recipes/RelatedRecipes";
 import { useOpenRelatedRecipe } from "../recipes/useOpenRelatedRecipe";
 import { bundled_diet_profile } from "../recipes/dietProfile";
 import { diet_profile } from "../recipes/diets";
-import { format_ingredient, format_minutes, recipe_as_text, total_time_line } from "../recipes/format";
+import { format_ingredient, format_minutes, recipe_as_text, serve_line, total_time_line } from "../recipes/format";
 import { scale_amount } from "../recipes/scale";
 import { ingredients_heading, METHOD_HAS_AMOUNTS } from "../recipes/servingInfo";
 import { ReportRecipe } from "../recipes/ReportRecipe";
@@ -51,9 +51,10 @@ import { RateRecipe } from "../recipes/RateRecipe";
 import { DIETS, type Diet, type Guess, type Kind, NO_IMAGE, type Recipe } from "../recipes/types";
 import { useDishImage } from "../recipes/useDishImage";
 import { usePreferences } from "../settings/PreferencesProvider";
-import { SavedLimitError } from "../saved/savedRecipes";
+import { OwnRecipeLimitError, SavedLimitError } from "../saved/savedRecipes";
 import { STORE_URL } from "../settings/legalLinks";
 import { useTips } from "../tips/TipsProvider";
+import { RecipeCover } from "../ui/RecipeCover";
 import { FocusedCover } from "../ui/FocusedCover";
 import { TipBubble } from "../ui/TipBubble";
 import { Button, Chip, fonts, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
@@ -479,7 +480,8 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     saved
       .list()
       .then((list) => {
-        const match = list.find((s) => s.kind === kind && s.recipe.title === recipe.title);
+        // Someone's own recipe is only "Saved" on its own page, never for a Relish recipe of the same name.
+        const match = list.find((s) => s.kind === kind && s.recipe.title === recipe.title && Boolean(s.mine) === Boolean(current.mine));
         if (live && active() && match)
           set_current({ ...current, savedId: match.id, localPhoto: current.localPhoto ?? match.photo_uri ?? null });
       })
@@ -489,7 +491,11 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     };
   }, [saved, current, kind, recipe.title, set_current, recipe_requests]);
 
-  const cover = useDishImage(api, kind, dishName, current.image, { lookUp: !current.localPhoto && current.image.status === "unavailable" });
+  const mine = current.mine === true;
+  // Someone's own recipe has only the photo they added: no library photo is looked up or made for it.
+  const cover = useDishImage(api, kind, dishName, current.image, {
+    lookUp: !mine && !current.localPhoto && current.image.status === "unavailable",
+  });
   const coverUri = current.localPhoto ?? cover.uri;
   const cover_dish = dish_by_id(bundled_cover_id);
   const regular_cover_title = cover_dish?.name ?? (standard?.recipe ?? original)?.title;
@@ -503,8 +509,8 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   }, [saved, current.savedId, current.localPhoto, cover.path]);
   // Recorded again once a photo that was still being made is ready, so Home shows it too.
   useEffect(() => {
-    if (record) record_viewed(recent, current, dishName, cover.path);
-  }, [recent, current, dishName, record, cover.path]);
+    if (record && !mine) record_viewed(recent, current, dishName, cover.path);
+  }, [recent, current, dishName, record, cover.path, mine]);
   const factor = servings / (recipe.servings || 1);
   const coverHeight = Math.min(Math.round(height * 0.42), 400);
 
@@ -530,8 +536,8 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     return diet === null && dish && regular ? bundled_diet_profile(dish.id, regular, kind) : diet_profile(base, kind);
   }, [current.bundledId, kind, diet, base]);
   // Only from the standard recipe: a vegetarian version of a meat dish doesn't get "Make it non-vegetarian".
-  const additions = diet === null ? additions_for(profile, kind) : [];
-  const tapHint = myDiets.filter((d) => d !== diet && (profile.options.includes(d) || profile.status[d]?.status === "review"));
+  const additions = diet === null && !mine ? additions_for(profile, kind) : [];
+  const tapHint = mine ? [] : myDiets.filter((d) => d !== diet && (profile.options.includes(d) || profile.status[d]?.status === "review"));
   const dietUnverified = diet !== null && !profile.fits.includes(diet);
 
   async function load_version(index: number, nextDiet: Diet | null) {
@@ -709,6 +715,15 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         sync_saved();
         if (!active()) return;
         set_current({ ...current, savedId: null });
+      } else if (mine) {
+        // Someone's own recipe opened from the Portion log after it left Saved: it goes back to My Recipes as theirs,
+        // within the free plan's own-recipe limit.
+        const limit = (await is_subscriber()) ? undefined : FREE_OWN_RECIPES;
+        if (!active()) return;
+        const entry = await saved.save_own(kind, recipe, limit === undefined ? {} : { limit });
+        sync_saved();
+        if (!active()) return;
+        set_current({ ...current, savedId: entry.id });
       } else {
         // Saved with its cover photo, downloaded to the phone so Saved works offline. Free accounts keep up to 3
         // recipes, however they found them (a photo or the Home wall); photosLeft is null only for subscribers.
@@ -730,6 +745,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     } catch (error) {
       if (!active()) return;
       if (error instanceof SavedLimitError) router.push({ pathname: "/upgrade", params: { reason: "saved" } });
+      else if (error instanceof OwnRecipeLimitError) router.push({ pathname: "/upgrade", params: { reason: "own_recipes" } });
       else
         set_save_problem(
           error instanceof ApiError ? "Couldn't check your plan to save this recipe. Please try again." : (error as Error).message,
@@ -755,9 +771,12 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   // A written version shown as a sentence (no ingredient list) can't be checked for other diets, so it offers only the
   // way back to the original rather than versions of a drink that may already fit them.
   const sentence_only = diet !== null && recipe.ingredients.length === 0;
-  const choices = sentence_only
-    ? [diet]
-    : DIETS.filter((d) => profile.options.includes(d) || profile.status[d]?.status === "review" || d === diet);
+  // Someone's own recipe has no AI versions: it shows its "Already …" labels only.
+  const choices = mine
+    ? []
+    : sentence_only
+      ? [diet]
+      : DIETS.filter((d) => profile.options.includes(d) || profile.status[d]?.status === "review" || d === diet);
 
   const fixed_yield = recipe.ingredients.length === 0;
   // Keep the meal plan button beside Save. The shopping action sits with the ingredients it uses.
@@ -768,6 +787,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     saved_id: current.savedId,
     bundled_id: bundled_cover_id,
     ai: current.ai,
+    mine,
   });
   const compact_save = width < 400 && plan_actions.buttons !== null;
   // Use a compact stepper on very narrow screens so the actions stay in reach.
@@ -807,28 +827,40 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         </View>
         <View style={styles.actionsRow}>
           {plan_actions.buttons}
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={current.savedId ? "Saved. Tap to remove from Saved" : "Save recipe"}
-            accessibilityState={{ disabled: preferences.busy || busy }}
-            disabled={preferences.busy || busy}
-            onPress={toggle_save}
-            style={({ pressed }) => [
-              styles.save,
-              compact_save && styles.saveCompact,
-              current.savedId && styles.saved,
-              pressed && { opacity: 0.8 },
-            ]}
-          >
-            <Ionicons
-              name={current.savedId ? "bookmark" : "bookmark-outline"}
-              size={20}
-              color={current.savedId ? colors.text : colors.accentText}
-            />
-            {!compact_save && (
-              <Text style={[styles.saveText, current.savedId && { color: colors.text }]}>{current.savedId ? "Saved" : "Save"}</Text>
-            )}
-          </Pressable>
+          {mine && current.savedId ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Edit your recipe"
+              onPress={() => router.push({ pathname: "/my-recipe", params: { id: current.savedId } })}
+              style={({ pressed }) => [styles.save, compact_save && styles.saveCompact, pressed && { opacity: 0.8 }]}
+            >
+              <Ionicons name="create-outline" size={20} color={colors.accentText} />
+              {!compact_save && <Text style={styles.saveText}>Edit</Text>}
+            </Pressable>
+          ) : (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={current.savedId ? "Saved. Tap to remove from Saved" : "Save recipe"}
+              accessibilityState={{ disabled: preferences.busy || busy }}
+              disabled={preferences.busy || busy}
+              onPress={toggle_save}
+              style={({ pressed }) => [
+                styles.save,
+                compact_save && styles.saveCompact,
+                current.savedId && styles.saved,
+                pressed && { opacity: 0.8 },
+              ]}
+            >
+              <Ionicons
+                name={current.savedId ? "bookmark" : "bookmark-outline"}
+                size={20}
+                color={current.savedId ? colors.text : colors.accentText}
+              />
+              {!compact_save && (
+                <Text style={[styles.saveText, current.savedId && { color: colors.text }]}>{current.savedId ? "Saved" : "Save"}</Text>
+              )}
+            </Pressable>
+          )}
         </View>
       </View>
     </View>
@@ -854,7 +886,15 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
       <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 110 + insets.bottom }}>
         {/* Cover photo from the shared library; the app's art shows while it's being created. */}
         <View style={[styles.cover, { width, height: coverHeight }]}>
-          {coverUri ? (
+          {mine && !coverUri ? (
+            <RecipeCover
+              id={current.ownCoverId ?? current.savedId ?? recipe.title}
+              title={recipe.title}
+              kind={kind}
+              width={width}
+              height={coverHeight}
+            />
+          ) : coverUri ? (
             <FocusedCover uri={coverUri} width={width} height={coverHeight} label={cover_label} />
           ) : (
             <View style={[StyleSheet.absoluteFill, styles.placeholder]}>
@@ -868,7 +908,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             </View>
           )}
           <LinearGradient colors={["rgba(0,0,0,0.4)", "rgba(0,0,0,0)"]} locations={[0, 0.3]} style={StyleSheet.absoluteFill} />
-          {coverUri && (
+          {coverUri && !mine && (
             <View style={styles.aiLabel}>
               <Text style={styles.aiLabelText}>AI-generated image</Text>
             </View>
@@ -927,12 +967,16 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           {!!guesses.length && !current.picked && <ManualCorrection initialKind={kind} />}
 
           <View style={styles.stats}>
-            <Stat label="Prep" value={format_minutes(recipe.prep_minutes)} />
-            <Stat label="Cook" value={format_minutes(recipe.cook_minutes)} />
+            {/* No prep time is shown as a dash, never "No cooking". Someone's own recipe may give no times at all: a
+                time it leaves out is a dash, and there's no total. */}
+            <Stat label="Prep" value={recipe.prep_minutes > 0 ? format_minutes(recipe.prep_minutes) : "—"} />
+            <Stat label="Cook" value={mine && recipe.cook_minutes <= 0 ? "—" : format_minutes(recipe.cook_minutes)} />
             {!!recipe.wait_minutes && <Stat label="Wait" value={format_minutes(recipe.wait_minutes)} />}
             <Stat label="Serves" value={String(servings)} />
           </View>
-          <Text style={styles.totalTime}>{total_time_line(recipe)}</Text>
+          {!(mine && recipe.prep_minutes + recipe.cook_minutes + (recipe.wait_minutes ?? 0) <= 0) && (
+            <Text style={styles.totalTime}>{total_time_line(recipe)}</Text>
+          )}
           <Pressable
             accessibilityRole="link"
             accessibilityLabel="Allergens"
@@ -1001,13 +1045,10 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             </>
           )}
 
-          {recipe.cocktail && (
+          {!!(recipe.cocktail?.glass.trim() || recipe.cocktail?.garnish.trim()) && (
             <View style={styles.serve}>
               <Ionicons name="wine-outline" size={22} color={colors.accentInk} />
-              <Text style={[type.body, { flex: 1 }]}>
-                Serve in a {recipe.cocktail.glass.toLowerCase()}
-                {recipe.cocktail.garnish ? `, garnished with ${recipe.cocktail.garnish.toLowerCase()}` : ""}.
-              </Text>
+              <Text style={[type.body, { flex: 1 }]}>{serve_line(recipe.cocktail!)}</Text>
             </View>
           )}
 
@@ -1023,6 +1064,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             diet={diet ?? logged_diet({ version: current.loggedVersion, recipe: current.loggedRecipe }, recipe)}
             bundled_id={bundled_cover_id}
             saved_id={current.savedId}
+            mine={mine}
           />
           <Text style={type.heading} accessibilityRole="header">
             Ingredients
@@ -1115,19 +1157,22 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             </Text>
             {!!maybeAllergens && <Text style={[type.body, { marginTop: 4 }]}>{maybeAllergens}</Text>}
             <Text style={[type.muted, { marginTop: 4 }]}>
-              {
-                "A photo can't show every ingredient. Check labels if allergies matter. Leaving an ingredient out doesn't remove traces of it from shared kitchens or packaged foods."
-              }
+              {mine
+                ? "Worked out from the ingredients you wrote. Check labels if allergies matter. Leaving an ingredient out doesn't remove traces of it from shared kitchens or packaged foods."
+                : "A photo can't show every ingredient. Check labels if allergies matter. Leaving an ingredient out doesn't remove traces of it from shared kitchens or packaged foods."}
             </Text>
           </View>
 
-          <NutritionPanel
-            key={`${recipe.title}|${recipe.servings}|${recipe.ingredients.map((i) => `${i.amount} ${i.unit} ${i.item}`).join(";")}`}
-            recipe={recipe}
-            kind={kind}
-          />
+          {!mine && (
+            <NutritionPanel
+              key={`${recipe.title}|${recipe.servings}|${recipe.ingredients.map((i) => `${i.amount} ${i.unit} ${i.item}`).join(";")}`}
+              recipe={recipe}
+              kind={kind}
+            />
+          )}
 
-          <RateRecipe key={`${kind}|${dishName}`} kind={kind} dish={dishName} />
+          {/* Ratings are kept by dish name and feed Relish's recipe feedback, so someone's own recipe isn't rated. */}
+          {!mine && <RateRecipe key={`${kind}|${dishName}`} kind={kind} dish={dishName} />}
 
           {/* Below the rating: other meals and cocktails that go with this one (related.ts). */}
           {!!related.length && (
@@ -1152,21 +1197,27 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               </Notice>
             </View>
           )}
-          <Text style={[type.muted, { marginTop: 16 }]}>
-            This is a representative recipe for this {kind === "cocktail" ? "drink" : "dish"}, not the exact recipe from the restaurant or
-            bar.
-          </Text>
+          {mine ? (
+            <Text style={[type.muted, { marginTop: 16 }]}>Your own recipe, in My Recipes. Tap Edit to change it.</Text>
+          ) : (
+            <>
+              <Text style={[type.muted, { marginTop: 16 }]}>
+                This is a representative recipe for this {kind === "cocktail" ? "drink" : "dish"}, not the exact recipe from the restaurant
+                or bar.
+              </Text>
 
-          <View style={{ marginTop: 16 }}>
-            <ReportRecipe
-              key={`${kind}|${dishName}|${diet ?? ""}`}
-              kind={kind}
-              dish={dishName}
-              diet={diet}
-              recipe={recipe}
-              servings={servings}
-            />
-          </View>
+              <View style={{ marginTop: 16 }}>
+                <ReportRecipe
+                  key={`${kind}|${dishName}|${diet ?? ""}`}
+                  kind={kind}
+                  dish={dishName}
+                  diet={diet}
+                  recipe={recipe}
+                  servings={servings}
+                />
+              </View>
+            </>
+          )}
         </View>
       </ScrollView>
     </Sheet>

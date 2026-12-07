@@ -29,6 +29,8 @@ export type PlannedRecipe = {
   servings?: number;
   /** Made with AI, so it reopens with the reminder to check ingredients and allergens. */
   ai?: boolean;
+  /** The person's own recipe (My Recipes), so it reopens as theirs even after it leaves Saved. */
+  mine?: boolean;
 };
 export type PlanTarget = { day: string; meal: Meal };
 
@@ -97,6 +99,7 @@ function parse_entries(v: unknown, oldest: string): PlannedRecipe[] {
             ? { servings: x.servings as number }
             : {}),
           ...(x.ai === true ? { ai: true } : {}),
+          ...(x.mine === true ? { mine: true } : {}),
         },
       ];
     } catch {
@@ -164,7 +167,15 @@ export function create_meal_plan(
     /** Adds a recipe to a day and meal. The same recipe twice in one meal is kept once. */
     add(
       target: PlanTarget,
-      item: { kind: Kind; recipe: Recipe; saved_id?: string | null; bundled_id?: string | null; servings?: number; ai?: boolean },
+      item: {
+        kind: Kind;
+        recipe: Recipe;
+        saved_id?: string | null;
+        bundled_id?: string | null;
+        servings?: number;
+        ai?: boolean;
+        mine?: boolean;
+      },
     ) {
       return change((entries) => {
         const title = item.recipe.title.trim().toLowerCase();
@@ -185,9 +196,30 @@ export function create_meal_plan(
               ? { servings: Math.min(50, Math.max(1, item.servings)) }
               : {}),
             ...(item.ai ? { ai: true } : {}),
+            ...(item.mine ? { mine: true } : {}),
           },
         ];
       });
+    },
+    /** Swap recipes in the same slot. A new identity lets its ingredients be added independently of the old recipe. */
+    replace(id: string, item: Pick<PlannedRecipe, "kind" | "recipe" | "saved_id" | "bundled_id" | "ai" | "mine" | "servings">) {
+      return change((entries) =>
+        entries.map((entry) => {
+          if (entry.id !== id) return entry;
+          if (
+            entries.some(
+              (other) =>
+                other.id !== id &&
+                other.day === entry.day &&
+                other.meal === entry.meal &&
+                other.recipe.title.trim().toLowerCase() === item.recipe.title.trim().toLowerCase(),
+            )
+          )
+            throw new Error("That recipe is already planned for this meal.");
+          if (JSON.stringify(entry.recipe) === JSON.stringify(item.recipe) && entry.servings === item.servings) return entry;
+          return { ...item, id: new_id(), day: entry.day, meal: entry.meal };
+        }),
+      );
     },
     /** Moves an entry to another day or meal. */
     move(id: string, target: PlanTarget) {
@@ -195,6 +227,14 @@ export function create_meal_plan(
         if (!entries.some((e) => e.id === id)) return entries;
         check_target(target, entries, id);
         return entries.map((e) => (e.id === id ? { ...e, ...target } : e));
+      });
+    },
+    restore(entry: PlannedRecipe) {
+      return change((entries) => {
+        if (entries.some((e) => e.id === entry.id)) return entries;
+        check_target(entry, entries);
+        if (entries.length >= MAX_ENTRIES) throw new PlanFullError("The plan is full. Remove a recipe first.");
+        return [...entries, entry];
       });
     },
     remove: (id: string) => change((entries) => entries.filter((e) => e.id !== id)),

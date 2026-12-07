@@ -135,6 +135,19 @@ export function parse_amount(text: string): { low: number; high: number } | null
   return n === null ? null : { low: n, high: n };
 }
 
+/** Quantity-only column, independent of the ingredient's singular or plural name. */
+export function shopping_amount(item: ShoppingItem): string {
+  const top = item.high ?? item.quantity;
+  const amount =
+    item.quantity === null
+      ? ""
+      : item.high !== undefined
+        ? `${format_quantity(item.quantity)}-${format_quantity(item.high)}`
+        : format_quantity(item.quantity);
+  const unit = item.unit && top !== null && top > 1 && PLURAL.has(item.unit) ? `${item.unit}s` : item.unit;
+  return [amount, unit, item.extra.length ? `(${item.extra.join(" + ")})` : ""].filter(Boolean).join(" ");
+}
+
 /** One line as the list shows it: "1 1/2 cups rice", "2-4 jalapeño slices", "salt (a pinch)". */
 export function shopping_label(item: ShoppingItem): string {
   const top = item.high ?? item.quantity;
@@ -306,6 +319,8 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
     list: async () => (await one_at_a_time(read)).items,
     /** How many planned meals are remembered as already added (each is skipped by `add_planned` until the list is cleared). */
     planned_meals: async () => Object.keys((await one_at_a_time(read)).planned).length,
+    /** Servings of each planned meal already on the list, by plan entry id. */
+    planned_on_list: async (): Promise<Record<string, number>> => ({ ...(await one_at_a_time(read)).planned }),
     /**
      * Adds the meal plan's recipes for the week. Each planned meal is added once: a meal already on the list adds
      * nothing again (tapping twice, coming back later, or after planning one more meal), and one whose servings went

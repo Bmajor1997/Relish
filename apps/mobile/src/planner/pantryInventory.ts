@@ -115,6 +115,16 @@ export function create_pantry(
         );
       });
     },
+    restore(item: PantryItem) {
+      return one_at_a_time(async () => {
+        const items = await read();
+        if (items.some((i) => i.id === item.id)) return items;
+        if (items.some((i) => ingredient_key(i.name) === ingredient_key(item.name)))
+          throw new Error(`${item.name} is already in your pantry.`);
+        if (items.length >= MAX_ITEMS) throw new Error("Your pantry is full. Remove an ingredient first.");
+        return write([...items, item]);
+      });
+    },
     remove: (id: string) => one_at_a_time(async () => write((await read()).filter((i) => i.id !== id))),
   };
 }

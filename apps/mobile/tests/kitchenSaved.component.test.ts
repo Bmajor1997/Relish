@@ -31,6 +31,8 @@ vi.mock("react-native", async () => {
   // FlatList's own prop names, read through a plain record.
   type ListProps = Record<string, unknown> & { data: SavedRecipe[] };
   return {
+    Modal: "Modal",
+    ScrollView: "ScrollView",
     View: "View",
     Text: "Text",
     Pressable: "Pressable",
@@ -48,6 +50,7 @@ vi.mock("react-native", async () => {
     },
   };
 });
+vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 vi.mock("../src/ui/theme", () => ({
   useTheme: () => ({ colors: {}, type: {} }),
   useThemedStyles: (f: (c: object) => unknown) => f({}),
@@ -182,7 +185,9 @@ it("keeps the recipes on screen when a later refresh fails, with Try again", asy
     .mockRejectedValueOnce(new Error("disk"))
     .mockResolvedValue([recipe("Curry")]);
   await render();
-  expect(shown()).toContain("Tap the folder on a recipe, or hold the recipe");
+  await press(control("Kitchen actions and help"));
+  expect(shown()).toContain("Tap the folder on a recipe, or hold it");
+  await press(control("Close sheet"));
   // Moving reloads Saved; that reload fails.
   await press(control("Move Curry to a folder"));
   const sheet = tree.root.findAllByProps({ title: "Curry" }).find((n) => typeof n.props.on_choose === "function")!;
@@ -194,4 +199,25 @@ it("keeps the recipes on screen when a later refresh fails, with Try again", asy
   expect(shown()).not.toContain("No saved recipes match");
   await press(tree.root.findAllByProps({ label: "Try again" })[0]);
   expect(shown()).not.toContain("Couldn't refresh");
+});
+
+it("offers Add your own and a My Recipes filter that shows only the person's own recipes", async () => {
+  mocks.list.mockResolvedValue([recipe("Curry"), { ...recipe("Nana's Stew"), mine: true }]);
+  await render();
+  await press(control("Kitchen actions and help"));
+  await press(control("Add your own recipe"));
+  expect(mocks.push).toHaveBeenCalledWith("/my-recipe");
+  const chip = tree.root.findAllByProps({ label: "My Recipes" })[0];
+  await press(chip);
+  expect(shown()).toContain("Nana's Stew");
+  expect(shown()).not.toContain('"Curry"');
+
+  // With none of their own yet, the filter says how to add one.
+  mocks.list.mockResolvedValue([recipe("Curry")]);
+  await act(async () => tree.unmount());
+  await render();
+  await press(tree.root.findAllByProps({ label: "My Recipes" })[0]);
+  expect(shown()).toContain("Recipes you add yourself show here");
+  await press(tree.root.findAllByProps({ title: "Add your own recipe" })[0]);
+  expect(mocks.push).toHaveBeenLastCalledWith("/my-recipe");
 });

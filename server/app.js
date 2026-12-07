@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { PremiumVerificationError } from "./premium_access.js";
 import {
   MAX_SYNC_BODY, nutrition_key, nutrition_payload, pantry_payload, parse_nutrition_request, premium_tools_error, validate_nutrition,
-  validate_pantry,
+  validate_pantry, recipe_card_payload, validate_recipe_card,
 } from "./premium_tools.js";
 import {
   DEFAULT_MODEL, MAX_IMAGE_BYTES, PREMIUM_DIETS, addition_payload, adds_what_it_promised, identify_payload, parse_addition_request,
@@ -236,6 +236,21 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
     return validate_pantry(JSON.parse(text));
   }
 
+  // A photo of the person's own recipe (a card, a cookbook page) read into a recipe they check and save themselves.
+  // Unlimited with Premium; on the free plan it uses one of the free photos, given back when no recipe could be read.
+  // The photo isn't kept, and nothing is saved on the server.
+  async function recipe_card(user, body, signal) {
+    const image = parse_image(body?.image);
+    if (!image) throw new HttpError(400, "Send a JPEG, PNG or WebP photo under 4 MB.");
+    const is_premium = await premium(user.uid);
+    const { text, request_id } = await call_openai({ fetch_impl, store, env, user_id: user.uid, feature: "recipe_card", premium: is_premium,
+      payload: recipe_card_payload(image, model), signal });
+    let card;
+    try { card = validate_recipe_card(JSON.parse(text)); } catch (error) { store.release_photo(request_id); throw error; }
+    if (card.kind !== "recipe") store.release_photo(request_id);
+    return { ...card, free_photos_left: is_premium ? null : store.free_photos_left(user.uid) };
+  }
+
   // Saved, kept with the account so it follows a Premium account to another phone. Reading it back is allowed after
   // Premium ends, so nothing saved is ever lost; changing it needs Premium.
   const saved_sync_get = async (user) => store.saved_sync.get(user.uid);
@@ -293,6 +308,7 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
     "POST /api/recipe-addition": { handler: addition, max_body: 65_536 },
     "POST /api/nutrition": { handler: nutrition, max_body: 32_768 },
     "POST /api/pantry": { handler: pantry, max_body: MAX_IDENTIFY_BODY },
+    "POST /api/recipe-card": { handler: recipe_card, max_body: MAX_IDENTIFY_BODY },
     "GET /api/saved-sync": { handler: saved_sync_get, max_body: 0 },
     "POST /api/saved-sync": { handler: saved_sync_put, max_body: MAX_SYNC_BODY },
     "GET /api/explore": { handler: async () => ({ dishes: curated_catalog() }), max_body: 0 },
