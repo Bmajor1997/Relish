@@ -6,7 +6,7 @@ import { filter_saved } from "../src/recipes/search";
 import type { Recipe } from "../src/recipes/types";
 import { EMPTY_FORM, form_from_recipe, form_problem, parse_ingredient_line, recipe_from_form } from "../src/saved/ownRecipe";
 import { saved_as_current, saved_cover } from "../src/saved/savedCover";
-import { create_saved_recipes, OwnRecipeNameError, removed_storage_name } from "../src/saved/savedRecipes";
+import { create_saved_recipes, OwnRecipeLimitError, OwnRecipeNameError, removed_storage_name } from "../src/saved/savedRecipes";
 
 vi.mock("expo-asset", () => ({
   // eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset's own method names
@@ -139,6 +139,18 @@ describe("My Recipes in Saved", () => {
     expect(removed).toEqual(["file:///kept/id4.jpg", "file:///kept/id4-id5.jpg"]);
   });
 
+  it("lets a free account add 3 of its own recipes, still change them, and add more with Premium", async () => {
+    const saved = create_saved_recipes(memory(), "u1");
+    const added = [];
+    for (const title of ["One", "Two", "Three"]) added.push(await saved.save_own("meal", { ...soup, title }, { limit: 3 }));
+    // Relish recipes have their own limit, so a saved one doesn't use up an own-recipe slot.
+    await saved.save("meal", { ...soup, title: "From Relish" }, null, { limit: 3 });
+    await expect(saved.save_own("meal", { ...soup, title: "Four" }, { limit: 3 })).rejects.toBeInstanceOf(OwnRecipeLimitError);
+    await expect(saved.save_own("meal", { ...soup, title: "Three, renamed" }, { id: added[2].id, limit: 3 })).resolves.toBeTruthy();
+    await expect(saved.save_own("meal", { ...soup, title: "Four" })).resolves.toBeTruthy();
+    expect((await saved.list()).filter((s) => s.mine)).toHaveLength(4);
+  });
+
   it("never lets two saved recipes share a name, either way round", async () => {
     const saved = create_saved_recipes(memory(), "u1");
     await saved.save("meal", { ...soup, title: "Paella" });
@@ -166,7 +178,12 @@ describe("My Recipes in Saved", () => {
 
 describe("a recipe card read by the server", () => {
   it("is checked again on the phone", () => {
-    expect(parse_recipe_card({ kind: "not_recipe", reason: "unusable" })).toEqual({ kind: "not_recipe", reason: "unusable" });
+    expect(parse_recipe_card({ kind: "not_recipe", reason: "unusable", free_photos_left: 2 })).toEqual({
+      kind: "not_recipe",
+      reason: "unusable",
+      free_photos_left: 2,
+    });
+    expect(parse_recipe_card({ kind: "not_recipe", reason: "unusable" }).free_photos_left).toBeNull();
     const card = parse_recipe_card({ kind: "recipe", dish_kind: "meal", recipe: soup });
     expect(card.kind === "recipe" && card.recipe.title).toBe("Nana's chicken soup");
     expect(() => parse_recipe_card({ kind: "recipe", dish_kind: "dessert", recipe: soup })).toThrow();

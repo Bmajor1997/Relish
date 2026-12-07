@@ -13,9 +13,13 @@ export type Plan = {
 
 export const FREE_TRIAL_DAYS = 7;
 
-/** What the free plan includes: 3 photos (counted on the server) and up to 3 recipes in Saved (counted on the phone). */
+/**
+ * What the free plan includes: 3 photos (counted on the server; reading a recipe card uses one too), up to 3 Relish
+ * recipes in Saved and up to 3 of the person's own recipes in My Recipes (both counted on the phone).
+ */
 export const FREE_PHOTOS = 3;
 export const FREE_SAVED_RECIPES = 3;
+export const FREE_OWN_RECIPES = 3;
 
 /**
  * The free-photo line under the start screen's buttons. Nobody is signed in there, so no account's count is known: a
@@ -33,10 +37,11 @@ export function start_offer(returning: boolean): string {
  * Premium" in the first-launch tour.
  */
 export type PaywallReason =
-  "photos" | "saved" | "versions" | "intro" | "folders" | "planner" | "nutrition" | "pantry" | "sync" | "tools" | "recipe_card";
+  "photos" | "saved" | "own_recipes" | "versions" | "intro" | "folders" | "planner" | "nutrition" | "pantry" | "sync" | "tools";
 export const PAYWALL_REASONS: readonly PaywallReason[] = [
   "photos",
   "saved",
+  "own_recipes",
   "versions",
   "intro",
   "folders",
@@ -45,12 +50,12 @@ export const PAYWALL_REASONS: readonly PaywallReason[] = [
   "pantry",
   "sync",
   "tools",
-  "recipe_card",
 ];
 
 /** What Premium includes, in the order the paywall lists it. Allergen warnings, cook mode and sharing stay free. */
 export const PREMIUM_FEATURES = [
   "Unlimited recipe scans and saved recipes",
+  "All your family recipes in My Recipes, backed up",
   "Vegetarian, vegan, and meat or dairy versions",
   "Meal planner and shopping lists",
   "Pantry, with recipes you can make from it",
@@ -64,13 +69,13 @@ const TOOL_EYEBROWS: Partial<Record<PaywallReason, string>> = {
   nutrition: "NUTRITION ESTIMATES WITH PREMIUM",
   pantry: "YOUR PANTRY AND WHAT TO MAKE, WITH PREMIUM",
   sync: "SYNC SAVED TO YOUR ACCOUNT WITH PREMIUM",
-  recipe_card: "READ YOUR RECIPE CARDS WITH PREMIUM",
   tools: "PART OF RELISH PREMIUM",
 };
 
 export function paywall_eyebrow(reason: PaywallReason): string {
   if (reason === "intro") return "RELISH PREMIUM";
   if (reason === "versions") return "MORE DIET VERSIONS WITH PREMIUM";
+  if (reason === "own_recipes") return `YOU'VE ADDED YOUR ${FREE_OWN_RECIPES} FREE RECIPES`;
   const tool = TOOL_EYEBROWS[reason];
   if (tool) return tool;
   return reason === "saved" ? `YOU'VE SAVED YOUR ${FREE_SAVED_RECIPES} FREE RECIPES` : `YOU'VE USED YOUR ${FREE_PHOTOS} FREE PHOTOS`;

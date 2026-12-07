@@ -48,7 +48,7 @@ async function start({ reply, premium = async () => true } = {}) {
 
 test("a free account is sent to Premium before any AI request, for nutrition, pantry ideas and saving to sync", async (t) => {
   const s = await start({ reply: NUTRITION, premium: async () => false }); t.after(s.close);
-  for (const [path, body] of [["/api/nutrition", RECIPE], ["/api/pantry", { image: JPEG }], ["/api/recipe-card", { image: JPEG }], ["/api/saved-sync", { base_version: 0, items: [], removed: [] }]]) {
+  for (const [path, body] of [["/api/nutrition", RECIPE], ["/api/pantry", { image: JPEG }], ["/api/saved-sync", { base_version: 0, items: [], removed: [] }]]) {
     const r = await s.call(path, { body });
     assert.equal(r.status, 402, path);
     assert.equal(r.json.code, "PREMIUM_TOOLS", path);
@@ -122,10 +122,27 @@ test("a recipe card is copied into a checked recipe with its allergens, and a ph
   assert.equal(r.json.recipe.cocktail, null, "a meal never keeps drink details");
   assert.match(s.calls[0].instructions, /Keep the cook's own amounts/);
   assert.equal(s.calls[0].input[0].content[1].detail, "high");
-  assert.deepEqual((await s.call("/api/recipe-card", { body: { image: JPEG } })).json, { kind: "not_recipe", reason: "unusable" });
+  assert.deepEqual((await s.call("/api/recipe-card", { body: { image: JPEG } })).json, { kind: "not_recipe", reason: "unusable", free_photos_left: null });
   assert.equal((await s.call("/api/recipe-card", { body: { image: JPEG } })).status, 502, "a recipe with no steps is refused");
   assert.equal((await s.call("/api/recipe-card", { body: { image: "data:text/plain;base64,aGk=" } })).status, 400);
   assert.equal(s.store.records().filter((x) => x.feature === "recipe_card").length, 3);
+});
+
+test("on the free plan a recipe card uses one of the free photos, given back when there's no recipe, and never adds diet versions", async (t) => {
+  const s = await start({ premium: async () => false, reply: (n) => (n === 2 ? { kind: "not_recipe", dish_kind: "meal", recipe: null } : CARD) });
+  t.after(s.close);
+  const first = await s.call("/api/recipe-card", { body: { image: JPEG } });
+  assert.equal(first.status, 200);
+  assert.equal(first.json.free_photos_left, 2);
+  const none = await s.call("/api/recipe-card", { body: { image: JPEG } });
+  assert.equal(none.json.kind, "not_recipe");
+  assert.equal(none.json.free_photos_left, 2, "a photo with no recipe is given back");
+  assert.equal((await s.call("/api/recipe-card", { body: { image: JPEG } })).json.free_photos_left, 1);
+  assert.equal((await s.call("/api/recipe-card", { body: { image: JPEG } })).json.free_photos_left, 0);
+  const out = await s.call("/api/recipe-card", { body: { image: JPEG } });
+  assert.equal(out.status, 402);
+  assert.equal(out.json.code, "FREE_PHOTOS_USED");
+  assert.equal(s.calls.length, 4, "no AI request once the free photos are used");
 });
 
 test("Saved sync keeps a person's own recipe marked as theirs", async (t) => {

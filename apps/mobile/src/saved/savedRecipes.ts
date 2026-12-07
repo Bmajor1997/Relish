@@ -32,6 +32,13 @@ export class SavedLimitError extends Error {
     super(`The free plan keeps up to ${limit} saved recipes.`);
   }
 }
+/** The free plan's own recipes are all used: Premium adds more. */
+export class OwnRecipeLimitError extends Error {
+  constructor(readonly limit: number) {
+    super(`Free accounts can add ${limit} of their own recipes. Premium keeps all of them, backed up.`);
+  }
+}
+
 /** Another saved recipe already has this name (names are how Saved tells recipes apart). */
 export class OwnRecipeNameError extends Error {
   constructor(readonly title: string) {
@@ -164,11 +171,15 @@ export function create_saved_recipes(
       });
     },
     /**
-     * Adds the person's own recipe, or changes one (`id`). Free on every plan, so the free saved-recipe limit doesn't
-     * apply. `photo_uri`: a new photo to keep, null to take its photo away, or leave it out to keep the one it has.
+     * Adds the person's own recipe, or changes one (`id`). Own recipes have their own free limit (`limit`, left out for
+     * Premium), separate from the saved-recipe one, and it only stops adding a new one. `photo_uri`: a new photo to keep, null to take its photo away, or leave it out to keep the one it has.
      * Names are unique in Saved (synced copies are matched by name), so a name another saved recipe has is refused.
      */
-    save_own(kind: Kind, recipe: Recipe, { id, photo_uri }: { id?: string; photo_uri?: string | null } = {}): Promise<SavedRecipe> {
+    save_own(
+      kind: Kind,
+      recipe: Recipe,
+      { id, photo_uri, limit }: { id?: string; photo_uri?: string | null; limit?: number } = {},
+    ): Promise<SavedRecipe> {
       return one_at_a_time(async () => {
         const list = await read();
         const existing = id ? list.find((s) => s.id === id && s.mine) : undefined;
@@ -181,6 +192,8 @@ export function create_saved_recipes(
         } catch {
           throw new Error("That recipe is too long to save. Shorten some ingredients or steps.");
         }
+        // The free plan's limit is on adding: own recipes already there can always be opened, changed and planned.
+        if (!existing && limit !== undefined && list.filter((s) => s.mine).length >= limit) throw new OwnRecipeLimitError(limit);
         if (!existing && list.length >= MAX_SAVED) throw new Error(`You can save up to ${MAX_SAVED} recipes. Remove some to save more.`);
         const entry_id = existing?.id ?? new_id();
         let photo = existing?.photo_uri ?? null;

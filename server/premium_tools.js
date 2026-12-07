@@ -6,7 +6,7 @@ import { AiLimitError, HttpError } from "./errors.js";
 import { DEFAULT_MODEL, RECIPE_SCHEMA, validate_recipe, with_detected_allergens } from "./recipe_ai.js";
 
 export const premium_tools_error = () =>
-  new AiLimitError("Nutrition estimates, pantry ideas, reading recipe cards and Saved sync are part of Premium.", "PREMIUM_TOOLS");
+  new AiLimitError("Nutrition estimates, pantry ideas and Saved sync are part of Premium.", "PREMIUM_TOOLS");
 
 const str = (description) => ({ type: "string", description });
 const clean = (value, max) => {
