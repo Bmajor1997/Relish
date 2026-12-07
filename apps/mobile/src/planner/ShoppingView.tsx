@@ -216,8 +216,8 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
       )}
       {problem && <Notice tone="error">{problem}</Notice>}
       {note && <Notice>{note}</Notice>}
-      {/* Two ways to add, one under the other: type a single item and send it with the arrow, or add every
-          ingredient of a recipe at once. */}
+      {/* Type a single item and send it with the arrow. Adding a whole recipe is a small link under the list
+          (most people do it from the recipe's own page). */}
       <View style={styles.addRow}>
         <TextInput
           value={text}
@@ -234,25 +234,12 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
           <Ionicons name="arrow-forward" size={22} color={colors.accentText} />
         </Pressable>
       </View>
-      <View style={styles.orRow} accessible={false} importantForAccessibility="no-hide-descendants">
-        <View style={styles.orLine} />
-        <Text style={type.muted}>or</Text>
-        <View style={styles.orLine} />
-      </View>
-      <Button
-        label="Add all of a recipe's ingredients"
-        hint="Choose a saved recipe; what your pantry has is left out"
-        variant="secondary"
-        onPress={() => set_picking(true)}
-      />
       {!items.length && !load_failed && (
         <View style={{ marginTop: 16 }}>
           <Text style={type.heading} accessibilityRole="header">
             Your list is empty
           </Text>
-          <Text style={type.muted}>
-            Type an item above, add all of a recipe&apos;s ingredients, or plan the week and make one list from it.
-          </Text>
+          <Text style={type.muted}>Type an item above, add one of your saved recipes, or plan the week and make one list from it.</Text>
           {removed ? undo_row : null}
           <Button label="Plan the week" variant="secondary" onPress={() => open_kitchen("plan")} />
           {planned_meals > 0 && (
@@ -283,6 +270,17 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
           {with_undo(done, true)}
         </>
       )}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Add from a saved recipe"
+        accessibilityHint="Adds that recipe's ingredients, leaving out what your pantry has"
+        onPress={() => set_picking(true)}
+        style={styles.recipeLink}
+        hitSlop={8}
+      >
+        <Ionicons name="add" size={18} color={colors.accentInk} />
+        <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>Add from a saved recipe</Text>
+      </Pressable>
       {!!items.length && (
         <>
           <Button label="Share list" onPress={() => void share()} />
@@ -423,8 +421,7 @@ const create_styles = (colors: Palette) =>
       fontSize: 16,
     },
     addButton: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.accent, alignItems: "center", justifyContent: "center" },
-    orRow: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 10, marginBottom: 2 },
-    orLine: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: colors.muted },
+    recipeLink: { flexDirection: "row", alignItems: "center", gap: 4, alignSelf: "flex-start", minHeight: 44, marginTop: 8 },
     backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)" },
     iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
     undo: { paddingHorizontal: 12, borderRadius: 14, backgroundColor: colors.surface },

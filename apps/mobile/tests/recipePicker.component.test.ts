@@ -1,4 +1,4 @@
-// The recipe picker (Plan's "Add a dinner", the List's "Add all of a recipe's ingredients") rises above the keyboard while you
+// The recipe picker (Plan's "Add a dinner", the List's "Add from a saved recipe") rises above the keyboard while you
 // search. On Android it is drawn edge to edge, so its window doesn't shrink for the keyboard, and the whole sheet used to
 // sit hidden behind it (found on the emulator, 2026-11-30). Search, choosing and closing still work.
 import { createRequire } from "node:module";
