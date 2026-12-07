@@ -1,8 +1,10 @@
 // One Portion log entry: change how much or when, delete it, or open the recipe as it was logged. A meal shows the
 // nutrition it was logged with, scaled to the amount; a drink shows only the drink and its version.
 import { router, useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { UndoBar } from "../ui/UndoBar";
+import { ActionRow } from "../ui/ActionRow";
 import { useApp } from "../AppContext";
 import { open_logged_recipe } from "../log/openLogged";
 import { AmountControl, WhenControl } from "../log/LogControls";
@@ -20,7 +22,11 @@ export default function LogEntryScreen() {
   const [amount, set_amount] = useState(1);
   const [at, set_at] = useState("");
   const [busy, set_busy] = useState(false);
-  const [confirming, set_confirming] = useState(false);
+  const [removed, set_removed] = useState<PortionEntry | null>(null);
+  const expire_undo = useCallback(() => {
+    set_removed(null);
+    router.back();
+  }, []);
   const [problem, set_problem] = useState<string | null>(null);
 
   useEffect(() => {
@@ -67,7 +73,8 @@ export default function LogEntryScreen() {
     set_busy(true);
     try {
       await log.remove(entry.id);
-      router.back();
+      set_removed(entry);
+      set_busy(false);
     } catch {
       set_problem("Couldn't delete it. Please try again.");
       set_busy(false);
@@ -75,39 +82,47 @@ export default function LogEntryScreen() {
   }
   const rows = entry.nutrition ? nutrient_rows(scale_nutrients(entry.nutrition.per_serving, amount), entry.nutrition.at_least) : [];
   return (
-    <ScrollView contentContainerStyle={styles.pad}>
-      <Text style={[type.heading, { marginTop: 0 }]} accessibilityRole="header">
-        {entry.recipe.title}
-      </Text>
-      <Text style={type.muted}>{`${entry.kind === "cocktail" ? "Drink" : "Meal"} · ${entry.version} version`}</Text>
-      <View style={{ height: 16 }} />
-      <AmountControl kind={entry.kind} amount={amount} on_change={set_amount} />
-      <View style={{ height: 16 }} />
-      <WhenControl at={at} now={new Date()} on_change={set_at} />
-      {entry.kind === "meal" && entry.nutrition && (
-        <View testID="log-nutrition">
-          <Text style={type.heading}>Nutrition</Text>
-          <Text style={type.muted}>{`For ${amount_label("meal", amount)}, from the recipe as you logged it.`}</Text>
-          <NutrientGrid rows={rows} />
-        </View>
+    <View style={{ flex: 1 }}>
+      <ScrollView contentContainerStyle={styles.pad}>
+        <Text style={[type.heading, { marginTop: 0 }]} accessibilityRole="header">
+          {entry.recipe.title}
+        </Text>
+        <Text style={type.muted}>{`${entry.kind === "cocktail" ? "Drink" : "Meal"} · ${entry.version} version`}</Text>
+        <View style={{ height: 16 }} />
+        <AmountControl kind={entry.kind} amount={amount} on_change={set_amount} />
+        <View style={{ height: 16 }} />
+        <WhenControl at={at} now={new Date()} on_change={set_at} />
+        {entry.kind === "meal" && entry.nutrition && (
+          <View testID="log-nutrition">
+            <Text style={type.heading}>Nutrition</Text>
+            <Text style={type.muted}>{`For ${amount_label("meal", amount)}, from the recipe as you logged it.`}</Text>
+            <NutrientGrid rows={rows} />
+          </View>
+        )}
+        {entry.kind === "meal" && !entry.nutrition && (
+          <Text style={[type.muted, { marginTop: 12 }]}>{"This recipe had no nutrition worked out when you logged it."}</Text>
+        )}
+        {problem && <Notice tone="error">{problem}</Notice>}
+        <View style={{ height: 12 }} />
+        <Button label="Save changes" busy={busy} disabled={!changed || !!removed} onPress={() => void save()} />
+        <ActionRow icon="book-outline" title="Open recipe" onPress={() => void open_logged_recipe(entry, set_current)} />
+        {!removed && <ActionRow icon="trash-outline" title="Delete entry" onPress={() => void remove()} />}
+      </ScrollView>
+      {removed && (
+        <UndoBar
+          name={removed.recipe.title}
+          on_expire={expire_undo}
+          on_undo={() => {
+            void log
+              .restore(removed)
+              .then(() => {
+                set_removed(null);
+              })
+              .catch(() => set_problem("Couldn't restore it. Please try again."));
+          }}
+        />
       )}
-      {entry.kind === "meal" && !entry.nutrition && (
-        <Text style={[type.muted, { marginTop: 12 }]}>{"This recipe had no nutrition worked out when you logged it."}</Text>
-      )}
-      {problem && <Notice tone="error">{problem}</Notice>}
-      <View style={{ height: 12 }} />
-      <Button label="Save changes" busy={busy} disabled={!changed} onPress={() => void save()} />
-      <Button label="Open recipe" variant="secondary" onPress={() => void open_logged_recipe(entry, set_current)} />
-      {confirming ? (
-        <>
-          <Text style={[type.body, { marginTop: 12 }]}>{"Delete this entry? This can't be undone."}</Text>
-          <Button label="Yes, delete it" busy={busy} onPress={() => void remove()} />
-          <Button label="Keep it" variant="secondary" onPress={() => set_confirming(false)} />
-        </>
-      ) : (
-        <Button label="Delete entry" variant="secondary" onPress={() => set_confirming(true)} />
-      )}
-    </ScrollView>
+    </View>
   );
 }
 

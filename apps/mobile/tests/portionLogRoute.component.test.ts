@@ -118,7 +118,9 @@ it("goes from a recipe into the log and from Kitchen back to the entry and its r
   // 2. Kitchen's Log lists it and opens it.
   const kitchen = await render(createElement(LogView));
   expect(JSON.stringify(kitchen.toJSON())).toContain("Chana Masala");
+  await press(kitchen, "About this section");
   expect(JSON.stringify(kitchen.toJSON())).toContain("isn't synced");
+  await press(kitchen, "Close sheet");
   const row = kitchen.root.findAllByProps({ testID: `log-entry-${entry.id}` })[0];
   await act(async () => (row.props.onPress as () => void)());
   expect(mocks.push).toHaveBeenCalledWith({ pathname: "/log-entry", params: { id: entry.id } });
@@ -146,7 +148,10 @@ it("goes from a recipe into the log and from Kitchen back to the entry and its r
   );
   expect(mocks.push).toHaveBeenLastCalledWith("/recipe");
   await press(screen, "Delete entry");
-  await press(screen, "Yes, delete it");
+  expect(await log.list()).toHaveLength(0);
+  await press(screen, `Undo removing ${CHANA.title}`);
+  expect(await log.list()).toHaveLength(1);
+  await press(screen, "Delete entry");
   expect(await log.list()).toEqual([]);
 });
 

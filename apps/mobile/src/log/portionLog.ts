@@ -204,6 +204,13 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
         ),
       );
     },
+    restore(entry: PortionEntry) {
+      return change((entries) => {
+        if (entries.some((e) => e.id === entry.id)) return entries;
+        if (entries.length >= MAX_ENTRIES) throw new LogFullError("Your log is full. Remove an entry first.");
+        return [...entries, entry];
+      });
+    },
     remove: (id: string) => change((entries) => entries.filter((e) => e.id !== id)),
   };
 }

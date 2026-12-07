@@ -25,7 +25,7 @@ export async function open_logged_recipe(entry: PortionEntry, set_current: (valu
     // Its photo, but opened as itself, so labels and options come from the logged copy.
     ...(dish ? { coverDishId: dish.id } : {}),
     // The person's own recipe opens as theirs (Edit, no AI versions or library photo); the page finds it in Saved.
-    ...(entry.mine ? { mine: true } : {}),
+    ...(entry.mine ? { mine: true, ownCoverId: entry.saved_id ?? entry.recipe.title } : {}),
   });
   router.push("/recipe");
 }
