@@ -89,8 +89,9 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
   // It is released if the call fails, crashes, or the photo turns out not to be food or drink.
   const photos_used = (user_id) => db.prepare(
     "SELECT COUNT(*) AS n FROM ai_usage WHERE user_id=? AND free_photo=1 AND photo_counted=1").get(user_id).n;
+  // Diet versions and other matches come with dish photos only, not with recipe cards.
   const counted_photos = (user_id) => db.prepare(
-    "SELECT COUNT(*) AS n FROM ai_usage WHERE user_id=? AND free_photo=1 AND photo_counted=1 AND status='completed'").get(user_id).n;
+    "SELECT COUNT(*) AS n FROM ai_usage WHERE user_id=? AND free_photo=1 AND photo_counted=1 AND status='completed' AND feature<>'recipe_card'").get(user_id).n;
   const followups_used = (user_id) => db.prepare(
     "SELECT COUNT(*) AS n FROM ai_usage WHERE user_id=? AND feature='recipe' AND status<>'rejected'").get(user_id).n;
 
@@ -145,8 +146,8 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
       const reserved_tokens = input_bound + output_bound;
       const reserved_cost = estimate_cost({ input_tokens: input_bound, output_tokens: output_bound, cached_tokens: 0, cache_write_tokens: 0 },
         { ...rates, input: Math.max(rates.input, rates.cached, rates.cache_write) });
-      // A photo, or a name typed in place of a photo that couldn't be read, uses one of the free photos.
-      const free_photo = (feature === "identify" || feature === "correction") && !premium ? 1 : 0;
+      // A photo, a name typed in place of a photo that couldn't be read, or a recipe card uses one of the free photos.
+      const free_photo = (feature === "identify" || feature === "correction" || feature === "recipe_card") && !premium ? 1 : 0;
       db.exec("BEGIN IMMEDIATE");
       try {
         // A crashed call stops holding capacity (and a free photo) but keeps its cost reservation.

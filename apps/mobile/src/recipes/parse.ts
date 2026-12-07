@@ -146,9 +146,10 @@ export function parse_pantry(v: unknown): PantryIdeas {
 /** The server's reading of a recipe card, checked again. */
 export function parse_recipe_card(v: unknown): RecipeCard {
   if (!is_object(v)) throw new Error("Invalid reply");
-  if (v.kind === "not_recipe") return { kind: "not_recipe", reason: v.reason === "unusable" ? "unusable" : "not_recipe" };
+  const left = { free_photos_left: v.free_photos_left === undefined ? null : photos_left(v.free_photos_left) };
+  if (v.kind === "not_recipe") return { kind: "not_recipe", reason: v.reason === "unusable" ? "unusable" : "not_recipe", ...left };
   if (v.kind !== "recipe" || (v.dish_kind !== "meal" && v.dish_kind !== "cocktail")) throw new Error("Invalid reply");
-  return { kind: "recipe", dish_kind: v.dish_kind, recipe: parse_recipe(v.recipe) };
+  return { kind: "recipe", dish_kind: v.dish_kind, recipe: parse_recipe(v.recipe), ...left };
 }
 
 /** Saved data on the phone can be old or damaged; skip anything that doesn't check out rather than crash. */

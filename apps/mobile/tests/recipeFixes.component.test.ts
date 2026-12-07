@@ -164,7 +164,11 @@ const fake_saved = {
     mocks.saved_list = [entry, ...mocks.saved_list.filter((s) => s.recipe.title !== recipe.title)];
     return entry;
   },
-  save_own: async (kind: string, recipe: Recipe) => {
+  save_own: async (kind: string, recipe: Recipe, options: { limit?: number } = {}) => {
+    if (options.limit !== undefined && mocks.saved_list.filter((s) => (s as { mine?: boolean }).mine).length >= options.limit) {
+      const { OwnRecipeLimitError } = await import("../src/saved/savedRecipes");
+      throw new OwnRecipeLimitError(options.limit);
+    }
     const entry = { id: `own${mocks.saved_list.length + 1}`, kind, recipe, photo_uri: null, mine: true };
     mocks.saved_list = [entry, ...mocks.saved_list];
     return entry;
@@ -787,4 +791,15 @@ it("saves a logged own recipe that left Saved back into My Recipes as the person
   await act(async () => (save.props.onPress as () => Promise<void>)());
   expect(mocks.saved_list).toEqual([expect.objectContaining({ mine: true, recipe: own })]);
   expect(tree!.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === "Edit your recipe")).toHaveLength(1);
+});
+
+it("keeps the free plan's own-recipe limit when a logged own recipe is saved again", async () => {
+  const own = { ...PASTA, title: "Mom's pasta bake" };
+  const other = (title: string) => ({ id: title, kind: "meal", recipe: { ...PASTA, title }, photo_uri: null, mine: true }) as never;
+  mocks.saved_list = [other("A"), other("B"), other("C")];
+  await open(ready(own, "meal", { guesses: [], mine: true, picked: true, loggedVersion: "Regular", loggedRecipe: own }));
+  const save = tree!.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === "Save recipe")[0];
+  await act(async () => (save.props.onPress as () => Promise<void>)());
+  expect(mocks.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "own_recipes" } });
+  expect(mocks.saved_list).toHaveLength(3);
 });

@@ -29,6 +29,10 @@ const mocks = vi.hoisted(() => ({
   recipe_card: vi.fn(),
   set_current: vi.fn(),
   premium: true as boolean,
+  photos_left: null as number | null | undefined,
+  refresh_allowance: vi.fn(),
+  list: vi.fn(),
+  allowance: vi.fn(),
 }));
 vi.mock("expo-router", () => ({
   router: { push: mocks.push, replace: mocks.replace, back: mocks.back, navigate: mocks.navigate },
@@ -65,22 +69,18 @@ vi.mock("../src/photos/prepare", () => ({
   prepare_photo: async () => ({ dataUrl: "data:image/jpeg;base64,AAAA", fileUri: "file:///small.jpg" }),
 }));
 vi.mock("../src/paywall/usePremium", () => ({
-  usePremium: () => ({
-    premium: mocks.premium,
-    require_premium: async (reason: string) => {
-      if (mocks.premium) return true;
-      mocks.push({ pathname: "/upgrade", params: { reason } });
-      return false;
-    },
-  }),
+  usePremium: () => ({ premium: mocks.premium, check: async () => mocks.premium }),
+}));
+vi.mock("../src/camera/CameraProvider", () => ({
+  useCamera: () => ({ photosLeft: mocks.photos_left, refresh_allowance: mocks.refresh_allowance }),
 }));
 vi.mock("../src/saved/savedCover", () => ({ saved_as_current: async (item: SavedRecipe) => ({ status: "ready", savedId: item.id }) }));
 // The same objects every render, as the app's context gives them.
 const app = vi.hoisted(() => ({ value: null as unknown }));
 vi.mock("../src/AppContext", () => ({ useApp: () => app.value }));
 app.value = {
-  api: { recipe_card: mocks.recipe_card },
-  saved: { save_own: mocks.save_own, find: mocks.find, remove: mocks.remove },
+  api: { recipe_card: mocks.recipe_card, allowance: mocks.allowance },
+  saved: { save_own: mocks.save_own, find: mocks.find, remove: mocks.remove, list: mocks.list },
   saved_sync: null,
   set_current: mocks.set_current,
 };
@@ -109,6 +109,9 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.params = {};
   mocks.premium = true;
+  mocks.photos_left = null;
+  mocks.list.mockResolvedValue([]);
+  mocks.allowance.mockImplementation(async () => ({ premium: mocks.premium, free_photos_left: 3, free_photos_total: 3 }));
   mocks.save_own.mockImplementation(async (kind: string, recipe: Recipe) => ({ id: "own1", kind, recipe, mine: true }));
 });
 
@@ -174,6 +177,7 @@ it("reads a recipe card into the form for Premium, and sends a free account to t
   });
   expect(mocks.recipe_card).toHaveBeenCalledWith("data:image/jpeg;base64,AAAA");
   expect(mocks.recipe_card).toHaveBeenCalledTimes(1);
+  expect(shown()).not.toContain("free scans");
   expect(input("Name").props.value).toBe("Grandpa's Old Fashioned");
   expect(input("Ingredients").props.value).toBe("2 oz bourbon");
   expect(shown()).toContain("Check it against your recipe");
@@ -188,13 +192,27 @@ it("reads a recipe card into the form for Premium, and sends a free account to t
   expect(input("Name").props.value).toBe("Grandpa's Old Fashioned");
 
   await act(async () => tree.unmount());
+});
+
+it("on the free plan, reads a card with a free scan and says how many are left, then sends to Premium when none are", async () => {
   mocks.premium = false;
-  mocks.recipe_card.mockClear();
+  mocks.photos_left = 2;
+  mocks.recipe_card.mockResolvedValue({ kind: "not_recipe", reason: "not_recipe", free_photos_left: 2 });
   await render();
-  expect(tree.root.findAllByProps({ label: "Read a recipe card (Premium)" }).length).toBeGreaterThan(0);
-  await press("Read a recipe card (Premium)");
-  expect(mocks.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "recipe_card" } });
-  expect(mocks.recipe_card).not.toHaveBeenCalled();
+  expect(shown()).toContain("Uses 1 of your free scans (2 left). Unlimited with Premium.");
+  await press("Read a recipe card");
+  const sheet = () => tree.root.findAllByProps({ testID: "camera" })[0];
+  expect(sheet().props.visible).toBe(true);
+  await act(async () => (sheet().props.onPhoto as (p: object) => void)({ uri: "file:///c.jpg", width: 10, height: 10 }));
+  expect(mocks.refresh_allowance).toHaveBeenCalled();
+
+  await act(async () => tree.unmount());
+  mocks.photos_left = 0;
+  await render();
+  expect(shown()).toContain("You've used your free scans.");
+  await press("Read a recipe card");
+  expect(mocks.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "photos" } });
+  expect(tree.root.findAllByProps({ testID: "camera" })[0].props.visible).toBe(false);
 });
 
 it("changes an own recipe in place, and deletes it only after asking", async () => {
@@ -232,4 +250,29 @@ it("changes an own recipe in place, and deletes it only after asking", async () 
   await press("Yes, delete it");
   expect(mocks.remove).toHaveBeenCalledWith("own1");
   expect(mocks.navigate).toHaveBeenCalledWith({ pathname: "/saved", params: { section: "saved", at: expect.any(String) } });
+});
+
+it("lets a free account add 3 of its own recipes: at the limit it says so, and saving opens Premium with the form kept", async () => {
+  mocks.premium = false;
+  mocks.photos_left = 3;
+  const own = (title: string) => ({ id: title, kind: "meal", mine: true, recipe: { title } });
+  mocks.list.mockResolvedValue([own("A"), own("B"), own("C")]);
+  const { OwnRecipeLimitError } = await import("../src/saved/savedRecipes");
+  mocks.save_own.mockRejectedValue(new OwnRecipeLimitError(3));
+  await render();
+  expect(shown()).toContain("Free accounts can add 3 of their own recipes, and you've added 3.");
+  await type_in("Name", "Four");
+  await type_in("Ingredients", "rice");
+  await type_in("Steps", "Cook.");
+  await press("Save to My Recipes");
+  expect(mocks.save_own.mock.calls[0][2]).toEqual({ limit: 3 });
+  expect(mocks.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "own_recipes" } });
+  expect(input("Name").props.value).toBe("Four");
+
+  // Upgraded on the paywall: the server says Premium, so the same form saves with no limit.
+  mocks.allowance.mockResolvedValue({ premium: true, free_photos_left: null, free_photos_total: 3 });
+  mocks.save_own.mockImplementation(async (kind: string, recipe: Recipe) => ({ id: "own4", kind, recipe, mine: true }));
+  await press("Save to My Recipes");
+  expect(mocks.save_own.mock.calls[1][2]).toEqual({});
+  expect(mocks.replace).toHaveBeenCalledWith("/recipe");
 });

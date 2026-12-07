@@ -86,4 +86,9 @@ export type PantryIdeas =
   | { kind: "not_food"; reason: "not_food" | "unusable"; ingredients: []; ideas: [] };
 
 /** A photo of the person's own recipe, read by the server: the recipe to check and save, or why there isn't one. */
-export type RecipeCard = { kind: "recipe"; dish_kind: Kind; recipe: Recipe } | { kind: "not_recipe"; reason: "not_recipe" | "unusable" };
+export type RecipeCard = (
+  { kind: "recipe"; dish_kind: Kind; recipe: Recipe } | { kind: "not_recipe"; reason: "not_recipe" | "unusable" }
+) & {
+  /** Free photos left after this one (a card uses one); null with Premium or when not sent. */
+  free_photos_left: number | null;
+};

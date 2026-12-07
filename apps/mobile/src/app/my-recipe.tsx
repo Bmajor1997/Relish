@@ -1,6 +1,7 @@
-// "Your recipe": the person adds one of their own recipes to Saved, or changes one they added. Typing it in is free;
-// reading it from a photo of a recipe card or cookbook page uses AI and is part of Premium (checked again by the
-// server). Their recipes show under "My Recipes" in Saved and work like any saved recipe (meal plan, shopping list,
+// "Your recipe": the person adds one of their own recipes to Saved, or changes one they added. The free plan can add
+// up to 3 (FREE_OWN_RECIPES) and Premium any number; ones already added can always be changed. Reading a recipe from a
+// photo of a recipe card or cookbook page uses AI: on the free plan it uses one of the free photo scans (counted by the
+// server), and it is unlimited with Premium. Their recipes show under "My Recipes" in Saved and work like any saved recipe (meal plan, shopping list,
 // Portion log), with allergens and diet labels from the ingredients. Opened with `id` to change one, and with
 // `scan=1` to start with the card camera.
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -11,10 +12,13 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../AppContext";
 import { ApiError } from "../api/client";
 import { CameraSheet, type Photo } from "../camera/CameraSheet";
+import { useCamera } from "../camera/CameraProvider";
+import { FREE_OWN_RECIPES } from "../paywall/plans";
 import { usePremium } from "../paywall/usePremium";
 import { prepare_photo } from "../photos/prepare";
 import { EMPTY_FORM, form_from_recipe, form_problem, recipe_from_form, type OwnRecipeForm } from "../saved/ownRecipe";
 import { saved_as_current } from "../saved/savedCover";
+import { OwnRecipeLimitError } from "../saved/savedRecipes";
 import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
 type CameraFor = "card" | "photo" | null;
@@ -24,7 +28,10 @@ export default function MyRecipeScreen() {
   const styles = useThemedStyles(create_styles);
   const insets = useSafeAreaInsets();
   const { api, saved, saved_sync, set_current } = useApp();
-  const { premium, require_premium } = usePremium();
+  const { premium, check } = usePremium();
+  const { photosLeft, refresh_allowance } = useCamera();
+  // How many own recipes there are, so a free account at its limit is told before typing one in.
+  const [own_count, set_own_count] = useState<number | null>(null);
   const params = useLocalSearchParams<{ id?: string; scan?: string }>();
   const editing_id = typeof params.id === "string" && params.id ? params.id : null;
   const [form, set_form] = useState<OwnRecipeForm>(EMPTY_FORM);
@@ -71,7 +78,7 @@ export default function MyRecipeScreen() {
   useEffect(() => {
     if (params.scan === "1" && !editing_id && !asked_scan.current) {
       asked_scan.current = true;
-      void start_card();
+      start_card();
     }
     // Only on opening.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -82,13 +89,23 @@ export default function MyRecipeScreen() {
     set_form((f) => ({ ...f, ...change }));
   };
 
-  async function start_card() {
+  useEffect(() => {
+    if (editing_id) return;
+    let live = true;
+    void saved
+      .list()
+      .then((list) => live && set_own_count(list.filter((s) => s.mine).length))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [saved, editing_id]);
+
+  function start_card() {
     set_card_problem(null);
-    try {
-      if (await require_premium("recipe_card")) set_camera("card");
-    } catch {
-      set_card_problem("Couldn't check your plan. Please try again.");
-    }
+    // Free scans used up: Premium reads as many as they like.
+    if (photosLeft === 0) router.push({ pathname: "/upgrade", params: { reason: "photos" } });
+    else set_camera("card");
   }
 
   async function read_card(shot: Photo) {
@@ -102,6 +119,8 @@ export default function MyRecipeScreen() {
     try {
       const { dataUrl } = await prepare_photo(shot.uri, shot.width, shot.height);
       const reply = await api.recipe_card(dataUrl);
+      // A free scan was used (or given back): the count on Home, the camera and here follows.
+      if (reply.free_photos_left !== null) refresh_allowance();
       if (mine !== request.current) return;
       // A problem shows under "Read a recipe card", where it can be read.
       if (reply.kind === "not_recipe") {
@@ -119,7 +138,8 @@ export default function MyRecipeScreen() {
     } catch (error) {
       if (mine !== request.current) return;
       if (error instanceof ApiError && error.needsUpgrade) {
-        router.push({ pathname: "/upgrade", params: { reason: "recipe_card" } });
+        refresh_allowance();
+        router.push({ pathname: "/upgrade", params: { reason: "photos" } });
       } else set_card_problem(error instanceof ApiError ? error.message : "That photo couldn't be read. Please try another one.");
     } finally {
       in_flight.current = false;
@@ -147,7 +167,17 @@ export default function MyRecipeScreen() {
     set_saving(true);
     set_problem(null);
     try {
+      // The free limit is checked only when adding. A free answer is checked with the server, so someone who has just
+      // upgraded on the paywall can save; a plan that can't be checked at all counts as free.
+      const is_premium =
+        editing_id || premium === true
+          ? true
+          : await api.allowance().then(
+              (a) => a.premium,
+              () => check().catch(() => false),
+            );
       const entry = await saved.save_own(form.kind, recipe_from_form(form), {
+        ...(is_premium ? {} : { limit: FREE_OWN_RECIPES }),
         ...(editing_id ? { id: editing_id } : {}),
         ...(photo.changed ? { photo_uri: photo.uri } : {}),
       });
@@ -157,6 +187,12 @@ export default function MyRecipeScreen() {
       if (editing_id) router.back();
       else router.replace("/recipe");
     } catch (error) {
+      if (error instanceof OwnRecipeLimitError) {
+        // The form stays as typed, so it can be saved after upgrading.
+        set_problem(error.message);
+        router.push({ pathname: "/upgrade", params: { reason: "own_recipes" } });
+        return;
+      }
       set_problem((error as Error).message || "Couldn't save your recipe. Please try again.");
     } finally {
       set_saving(false);
@@ -175,6 +211,7 @@ export default function MyRecipeScreen() {
   }
 
   const title = editing_id ? "Edit your recipe" : "Add your recipe";
+  const at_limit = !editing_id && premium === false && own_count !== null && own_count >= FREE_OWN_RECIPES;
   if (!loaded)
     return (
       <View style={[styles.screen, { justifyContent: "center" }]}>
@@ -228,14 +265,26 @@ export default function MyRecipeScreen() {
           <View style={styles.cardBox}>
             <Text style={type.body}>Have it on a recipe card or in a cookbook? Take a photo and Relish fills this in for you.</Text>
             <Button
-              label={premium === false ? "Read a recipe card (Premium)" : "Read a recipe card"}
+              label="Read a recipe card"
               variant="secondary"
               busy={reading}
               hint="Takes a photo of a recipe card or cookbook page and fills in the form"
-              onPress={() => void start_card()}
+              onPress={start_card}
             />
+            {typeof photosLeft === "number" && (
+              <Text style={type.muted}>
+                {photosLeft > 0
+                  ? `Uses 1 of your free scans (${photosLeft} left). Unlimited with Premium.`
+                  : "You've used your free scans. Reading cards is unlimited with Premium."}
+              </Text>
+            )}
             {card_problem && camera === null && <Notice tone="error">{card_problem}</Notice>}
           </View>
+        )}
+        {at_limit && (
+          <Notice>
+            {`Free accounts can add ${FREE_OWN_RECIPES} of their own recipes, and you've added ${own_count}. You can still change those. Premium keeps all your family recipes, backed up.`}
+          </Notice>
         )}
         {note && <Notice>{note}</Notice>}
 

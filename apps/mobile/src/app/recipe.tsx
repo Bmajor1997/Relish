@@ -26,7 +26,7 @@ import { ApiError } from "../api/client";
 import { useCamera } from "../camera/CameraProvider";
 import { diets_for_kind, or_list } from "../onboarding/onboarding";
 import { useOnboarding } from "../onboarding/OnboardingProvider";
-import { FREE_SAVED_RECIPES } from "../paywall/plans";
+import { FREE_OWN_RECIPES, FREE_SAVED_RECIPES } from "../paywall/plans";
 import { bundled_photo_uri, bundled_recipe, bundled_version, find_bundled_dish } from "../recipes/bundled";
 import { possible_allergen_line } from "../recipes/allergenRisk";
 import type { CollectionDish } from "../recipes/collectionPhotos";
@@ -51,7 +51,7 @@ import { RateRecipe } from "../recipes/RateRecipe";
 import { DIETS, type Diet, type Guess, type Kind, NO_IMAGE, type Recipe } from "../recipes/types";
 import { useDishImage } from "../recipes/useDishImage";
 import { usePreferences } from "../settings/PreferencesProvider";
-import { SavedLimitError } from "../saved/savedRecipes";
+import { OwnRecipeLimitError, SavedLimitError } from "../saved/savedRecipes";
 import { STORE_URL } from "../settings/legalLinks";
 import { useTips } from "../tips/TipsProvider";
 import { FocusedCover } from "../ui/FocusedCover";
@@ -715,8 +715,11 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         if (!active()) return;
         set_current({ ...current, savedId: null });
       } else if (mine) {
-        // Someone's own recipe opened from the Portion log after it left Saved: it goes back to My Recipes as theirs.
-        const entry = await saved.save_own(kind, recipe);
+        // Someone's own recipe opened from the Portion log after it left Saved: it goes back to My Recipes as theirs,
+        // within the free plan's own-recipe limit.
+        const limit = (await is_subscriber()) ? undefined : FREE_OWN_RECIPES;
+        if (!active()) return;
+        const entry = await saved.save_own(kind, recipe, limit === undefined ? {} : { limit });
         sync_saved();
         if (!active()) return;
         set_current({ ...current, savedId: entry.id });
@@ -741,6 +744,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     } catch (error) {
       if (!active()) return;
       if (error instanceof SavedLimitError) router.push({ pathname: "/upgrade", params: { reason: "saved" } });
+      else if (error instanceof OwnRecipeLimitError) router.push({ pathname: "/upgrade", params: { reason: "own_recipes" } });
       else
         set_save_problem(
           error instanceof ApiError ? "Couldn't check your plan to save this recipe. Please try again." : (error as Error).message,
