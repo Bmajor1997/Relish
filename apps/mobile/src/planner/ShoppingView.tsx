@@ -8,7 +8,10 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../AppContext";
 import { open_kitchen } from "../planner/kitchen";
 import { match_ingredient } from "../planner/ingredientNames";
+import type { PlannedRecipe } from "../planner/mealPlan";
+import { week_ahead } from "../planner/mealPlan";
 import { pantry_keys } from "../planner/pantryInventory";
+import { add_planned_to_list, planned_not_on_list } from "../planner/planToList";
 import type { Candidate } from "../planner/pantryMatch";
 import { RecipePicker } from "../planner/RecipePicker";
 import { shopping_label, shopping_list_text, ShoppingListFullError, type ShoppingItem } from "../planner/shoppingList";
@@ -20,7 +23,7 @@ import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/t
 export function ShoppingView({ initial_note }: { initial_note?: string | null } = {}) {
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
-  const { shopping, saved, pantry } = useApp();
+  const { shopping, saved, pantry, plan } = useApp();
   const params = useLocalSearchParams<{ note?: string }>();
   const [items, set_items] = useState<ShoppingItem[] | null>(null);
   const [recipes, set_recipes] = useState<SavedRecipe[]>([]);
@@ -38,19 +41,49 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
   const [load_failed, set_load_failed] = useState(false);
   // Planned meals remembered as already added. With an empty list this is the only way to add them again.
   const [planned_meals, set_planned_meals] = useState(0);
+  // This week's planned meals not on the list yet: an empty list offers to add them right here.
+  const [pending, set_pending] = useState<PlannedRecipe[]>([]);
+  const [adding_planned, set_adding_planned] = useState(false);
 
   const reload = useCallback(async () => {
     try {
-      const [list, kept, planned] = await Promise.all([shopping?.list() ?? [], saved.list(), shopping?.planned_meals() ?? 0]);
+      const [list, kept, planned, entries, on_list] = await Promise.all([
+        shopping?.list() ?? [],
+        saved.list(),
+        shopping?.planned_meals() ?? 0,
+        plan?.list().catch(() => []) ?? [],
+        shopping?.planned_on_list() ?? {},
+      ]);
+      const week = new Set(week_ahead(new Date()));
       set_items(list);
       set_planned_meals(planned);
+      set_pending(
+        planned_not_on_list(
+          entries.filter((e) => week.has(e.day)),
+          on_list,
+        ),
+      );
       set_recipes(kept);
       set_load_failed(false);
     } catch {
       set_items((shown) => shown ?? []);
       set_load_failed(true);
     }
-  }, [shopping, saved]);
+  }, [shopping, saved, plan]);
+
+  async function add_pending() {
+    if (!shopping || adding_planned || !pending.length) return;
+    set_adding_planned(true);
+    set_problem(null);
+    try {
+      set_note(await add_planned_to_list(shopping, (await pantry?.list()) ?? [], pending));
+      await reload();
+    } catch (error) {
+      set_problem(error instanceof ShoppingListFullError ? error.message : "Couldn't add the planned meals. Please try again.");
+    } finally {
+      set_adding_planned(false);
+    }
+  }
   useFocusEffect(
     useCallback(() => {
       void reload();
@@ -239,9 +272,31 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
           <Text style={type.heading} accessibilityRole="header">
             Your list is empty
           </Text>
-          <Text style={type.muted}>Type an item above, add one of your saved recipes, or plan the week and make one list from it.</Text>
+          <Text style={type.muted}>Type an item above, or add the ingredients of a saved recipe or of your planned meals.</Text>
           {removed ? undo_row : null}
-          <Button label="Plan the week" variant="secondary" onPress={() => open_kitchen("plan")} />
+          {pending.length > 0 ? (
+            <Button
+              label={`Add ingredients for ${pending.length} planned ${pending.length === 1 ? "meal" : "meals"}`}
+              hint="From your meal plan for the next 7 days; what your pantry has is left out"
+              busy={adding_planned}
+              onPress={() => void add_pending()}
+            />
+          ) : (
+            planned_meals === 0 && (
+              <Pressable
+                accessibilityRole="link"
+                accessibilityLabel="Plan your week"
+                onPress={() => open_kitchen("plan")}
+                style={styles.planLink}
+                hitSlop={8}
+              >
+                <Text style={type.muted}>
+                  {"Nothing planned? "}
+                  <Text style={{ color: colors.accentInk, fontWeight: "600" }}>Plan your week →</Text>
+                </Text>
+              </Pressable>
+            )
+          )}
           {planned_meals > 0 && (
             <>
               <Text style={type.muted}>
@@ -421,6 +476,7 @@ const create_styles = (colors: Palette) =>
       fontSize: 16,
     },
     addButton: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.accent, alignItems: "center", justifyContent: "center" },
+    planLink: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start", marginTop: 4 },
     recipeLink: { flexDirection: "row", alignItems: "center", gap: 4, alignSelf: "flex-start", minHeight: 44, marginTop: 8 },
     backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)" },
     iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },

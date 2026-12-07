@@ -173,11 +173,15 @@ it("says the list couldn't load (not that it is empty) and loads it with Try aga
 });
 
 it("gives an empty list a next step, and still asks before clearing (Cancel keeps the list)", async () => {
+  mocks.plan = { list: async () => [] };
   await act(async () => {
     tree = create(createElement(ShoppingView));
   });
   expect(shown()).toContain("Your list is empty");
-  await press("Plan the week");
+  // Nothing planned: only a small link to the Meal plan, no big button.
+  expect(shown()).toContain("Nothing planned? ");
+  expect(by_label("Add ingredients for 1 planned meal")).toBeUndefined();
+  await press("Plan your week");
   expect(mocks.navigate).toHaveBeenCalledWith(expect.objectContaining({ params: expect.objectContaining({ section: "plan" }) }));
 
   await act(async () => {
@@ -312,4 +316,17 @@ it("choosing one picker result plans it and closes the picker in one step", asyn
   expect(add).toHaveBeenCalledWith(expect.objectContaining({ meal: "dinner" }), candidate);
   expect(picker()).toHaveLength(0);
   tree.unmount();
+});
+
+it("adds this week's planned meals from an empty list without leaving it, once", async () => {
+  mocks.plan = { list: async () => [entry("p1"), { ...entry("p2"), day: day_key(new Date(Date.now() + 30 * 86400000)) }] };
+  await act(async () => {
+    tree = create(createElement(ShoppingView));
+  });
+  // Only the meal in the next 7 days counts.
+  expect(shown()).not.toContain("Nothing planned?");
+  await press("Add ingredients for 1 planned meal");
+  expect(mocks.navigate).not.toHaveBeenCalled();
+  expect((await shopping.list()).map((i) => i.name).sort()).toEqual(["onions", "rice"]);
+  expect(shown()).toContain("Added ingredients for 1 recipe.");
 });

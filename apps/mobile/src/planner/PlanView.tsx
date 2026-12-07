@@ -6,7 +6,6 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { open_candidate } from "../planner/candidates";
-import { match_ingredient } from "../planner/ingredientNames";
 import {
   day_in_sentence,
   day_label,
@@ -18,9 +17,9 @@ import {
   plan_days,
   week_ahead,
 } from "../planner/mealPlan";
-import { pantry_keys } from "../planner/pantryInventory";
 import type { Candidate } from "../planner/pantryMatch";
 import { PlanSheet } from "../planner/PlanSheet";
+import { add_planned_to_list } from "../planner/planToList";
 import { RecipePicker } from "../planner/RecipePicker";
 import { ShoppingListFullError } from "../planner/shoppingList";
 import type { SavedRecipe } from "../recipes/types";
@@ -96,25 +95,8 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
     set_busy(true);
     set_problem(null);
     try {
-      // Only what the pantry certainly has is left out; a possible match ("chicken" for "chicken thighs") is still listed.
-      const have = pantry_keys((await pantry?.list()) ?? []);
-      // Each planned meal goes on the list once: meals already there are not added again.
-      const { skipped, added, already, covered } = await shopping.add_planned(
-        this_week.map((e) => ({ id: e.id, recipe: e.recipe, servings: e.servings })),
-        { skip: (item) => match_ingredient(item, have).strength === "have" },
-      );
-      const recipes = (n: number) => `${n} ${n === 1 ? "recipe" : "recipes"}`;
-      const message =
-        !added && !covered
-          ? "This week's recipes are already on your list."
-          : [
-              added ? `Added ingredients for ${recipes(added)}.` : "",
-              already ? `${recipes(already)} already on your list ${already === 1 ? "was" : "were"} not added again.` : "",
-              covered ? `Your pantry has everything for ${recipes(covered)}.` : "",
-              skipped.length ? `Left out what your pantry has: ${skipped.join(", ")}.` : "",
-            ]
-              .filter(Boolean)
-              .join(" ");
+      // Each planned meal goes on the list once; only what the pantry certainly has is left out.
+      const message = await add_planned_to_list(shopping, (await pantry?.list()) ?? [], this_week);
       if (on_list_ready) on_list_ready(message);
       else router.push({ pathname: "/shopping", params: { note: message } });
     } catch (error) {

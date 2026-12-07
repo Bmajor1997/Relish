@@ -306,6 +306,8 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
     list: async () => (await one_at_a_time(read)).items,
     /** How many planned meals are remembered as already added (each is skipped by `add_planned` until the list is cleared). */
     planned_meals: async () => Object.keys((await one_at_a_time(read)).planned).length,
+    /** Servings of each planned meal already on the list, by plan entry id. */
+    planned_on_list: async (): Promise<Record<string, number>> => ({ ...(await one_at_a_time(read)).planned }),
     /**
      * Adds the meal plan's recipes for the week. Each planned meal is added once: a meal already on the list adds
      * nothing again (tapping twice, coming back later, or after planning one more meal), and one whose servings went
