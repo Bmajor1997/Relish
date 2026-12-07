@@ -1,6 +1,7 @@
 // A compact tappable row: an icon, a bold title, one short line under it, and an arrow (or a spinner while busy).
 // Used for secondary actions that would otherwise be another full-width button: "Read a recipe card", "Add from a
-// photo" in the Pantry, and the Pantry's "recipes you can make" summary. Primary actions stay Buttons.
+// photo" in the Pantry, and the Pantry's "recipes you can make" summary. Primary actions stay Buttons. `grouped` rows
+// stack inside one card (Home's "Your kitchen"), which draws the background and the dividers between them.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import { useTheme, useThemedStyles, type Palette } from "./theme";
@@ -12,6 +13,9 @@ export function ActionRow({
   onPress,
   busy = false,
   hint,
+  label,
+  grouped = false,
+  pending = false,
 }: {
   /** An Ionicons name. */
   icon: string;
@@ -20,26 +24,36 @@ export function ActionRow({
   onPress: () => void;
   busy?: boolean;
   hint?: string;
+  /** What screen readers say, when it should differ from the title and detail as written. */
+  label?: string;
+  /** Inside a card with other rows: no background, corners or gap of its own, and the detail wraps in full. */
+  grouped?: boolean;
+  /** The detail is still loading: a quiet placeholder line shows in its place (no spinner, nothing read aloud). */
+  pending?: boolean;
 }) {
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={detail ? `${title}. ${detail}` : title}
+      accessibilityLabel={label ?? (detail ? `${title}. ${detail}` : title)}
       accessibilityHint={hint}
       accessibilityState={{ busy, disabled: busy }}
       disabled={busy}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, pressed && { opacity: 0.8 }]}
+      style={({ pressed }) => [styles.row, grouped && styles.grouped, pressed && { opacity: 0.8 }]}
     >
       <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={20} color={colors.accentInk} accessible={false} />
       <View style={{ flex: 1 }}>
         <Text style={styles.title}>{title}</Text>
-        {!!detail && (
-          <Text style={type.muted} numberOfLines={2}>
-            {detail}
-          </Text>
+        {pending && !detail ? (
+          <View style={styles.placeholder} accessible={false} />
+        ) : (
+          !!detail && (
+            <Text style={type.muted} numberOfLines={grouped ? undefined : 2}>
+              {detail}
+            </Text>
+          )
         )}
       </View>
       {busy ? (
@@ -64,5 +78,8 @@ const create_styles = (colors: Palette) =>
       borderRadius: 14,
       backgroundColor: colors.surface,
     },
+    grouped: { marginTop: 0, borderRadius: 0, backgroundColor: "transparent" },
     title: { color: colors.text, fontSize: 16, fontWeight: "700" },
+    // About the height of one muted line, so the row doesn't jump when the status arrives.
+    placeholder: { width: 110, height: 10, marginVertical: 5, borderRadius: 5, backgroundColor: colors.raised },
   });

@@ -1,4 +1,4 @@
-// Home's search bar sits at the top, right under "What are you having?" and above Plan / List / Pantry, and opens
+// Home's search bar sits at the top, right under "What are you having?" and above the photo wall, and opens
 // Explore with the search box ready. The old "Explore the collection" card (a photo collage and the same search bar)
 // at the bottom of Home is gone: the photo wall already shows the collection, and the Explore tab opens it.
 import { createRequire } from "node:module";
@@ -70,7 +70,7 @@ const { default: HomeScreen } = await import("../src/app/(tabs)/index");
 
 const text_of = (node: Instance | string): string => (typeof node === "string" ? node : node.children.map((c) => text_of(c)).join(""));
 
-it("puts the search bar at the top, under the title and above the Kitchen shortcuts, and opens Explore ready to type", async () => {
+it("puts the search bar at the top, under the title and above the photo wall, and opens Explore ready to type", async () => {
   let tree!: Rendered;
   await act(async () => {
     tree = create(createElement(HomeScreen));
@@ -80,13 +80,13 @@ it("puts the search bar at the top, under the title and above the Kitchen shortc
   expect(search).toHaveLength(1);
   expect(search[0].props.accessibilityRole).toBe("search");
 
-  // Order on screen: title, search, Plan / List / Pantry, then the photo wall and the rest of Home.
+  // Order on screen: title, search, then the photo wall and the rest of Home (Plan / List / Pantry are further down,
+  // in the "Your kitchen" card below Tonight's pick: see homeKitchenCard.component.test.ts).
   const shown = JSON.stringify(tree.toJSON());
   const at = (s: string) => shown.indexOf(s);
   expect(at("What are you having")).toBeGreaterThan(-1);
   expect(at("What are you having")).toBeLessThan(at(label));
-  expect(at(label)).toBeLessThan(at('"Meal plan"'));
-  expect(at('"Pantry"')).toBeLessThan(at('"PhotoWall"'));
+  expect(at(label)).toBeLessThan(at('"PhotoWall"'));
   expect(at("Tonight's pick")).toBeGreaterThan(at(label));
 
   await act(async () => (search[0].props.onPress as () => void)());
@@ -123,54 +123,4 @@ it("each See all opens its row afresh, even the same row twice, so earlier Explo
   expect(calls[2].params.shelf).not.toBe(calls[0].params.shelf);
   expect(new Set(calls.map((c) => c.params.open)).size).toBe(3);
   tree.unmount();
-});
-
-it("shows all shortcuts in one equal-width non-scrolling bar, and only the latest tap navigates after 200 ms", async () => {
-  vi.useFakeTimers();
-  mocks.navigate.mockClear();
-  let tree!: Rendered;
-  await act(async () => {
-    tree = create(createElement(HomeScreen));
-  });
-  const labels = ["Meal plan", "Shopping list", "Pantry"];
-  const buttons = labels.map(
-    (label) => tree.root.findAll((node) => node.type === "Pressable" && node.props.accessibilityLabel === label)[0],
-  );
-  for (const button of buttons) {
-    expect(button.props.accessibilityRole).toBe("button");
-    expect(button.props.accessibilityState).toEqual({ selected: false });
-    expect(button.props.style).toMatchObject({ flex: 1, minHeight: 44 });
-  }
-  expect(
-    tree.root.findAll(
-      (node) =>
-        node.type === "ScrollView" &&
-        node.props.horizontal === true &&
-        labels.every((label) => node.findAll((child) => child.props.accessibilityLabel === label).length),
-    ),
-  ).toHaveLength(0);
-  await act(async () => {
-    (buttons[0].props.onPress as () => void)();
-    vi.advanceTimersByTime(100);
-  });
-  expect(mocks.navigate).not.toHaveBeenCalled();
-  await act(async () => {
-    (buttons[1].props.onPress as () => void)();
-    vi.advanceTimersByTime(199);
-  });
-  expect(mocks.navigate).not.toHaveBeenCalled();
-  await act(async () => {
-    vi.advanceTimersByTime(1);
-  });
-  expect(mocks.navigate).toHaveBeenCalledTimes(1);
-  expect(mocks.navigate).toHaveBeenCalledWith({ pathname: "/saved", params: { section: "list", at: expect.any(String) } });
-  await act(async () => {
-    (buttons[2].props.onPress as () => void)();
-    tree.unmount();
-  });
-  await act(async () => {
-    vi.advanceTimersByTime(250);
-  });
-  expect(mocks.navigate).toHaveBeenCalledTimes(1);
-  vi.useRealTimers();
 });
