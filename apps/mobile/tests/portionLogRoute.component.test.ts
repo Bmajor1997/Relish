@@ -163,7 +163,13 @@ it("shows the build's per-serving nutrition for a bundled meal, and the AI estim
   const shown = JSON.stringify(built.toJSON());
   expect(built.root.findAllByProps({ testID: "built-nutrition" })).toHaveLength(1);
   expect(shown).toContain(per_serving_basis(CHANA.servings));
-  expect(shown).toContain("Saturated fat");
+  // Calories, protein, carbs and fat first; the rest behind "See all nutrition facts".
+  expect(shown).toContain("Calories");
+  expect(shown).toContain("Protein");
+  expect(shown).not.toContain('"Saturated fat"');
+  await press(built, "See all nutrition facts");
+  expect(JSON.stringify(built.toJSON())).toContain("Saturated fat");
+  expect(JSON.stringify(built.toJSON())).toContain("Sodium");
   expect(shown).not.toContain("Estimate nutrition");
   await press(built, "How it's worked out");
   expect(JSON.stringify(built.toJSON())).toContain("USDA FoodData Central");

@@ -17,7 +17,7 @@ import { FREE_OWN_RECIPES } from "../paywall/plans";
 import { usePremium } from "../paywall/usePremium";
 import { prepare_photo } from "../photos/prepare";
 import { ingredient_allergens, MAJOR_ALLERGENS } from "../recipes/allergenRisk";
-import { EMPTY_FORM, form_from_recipe, form_problem, recipe_from_form, type OwnRecipeForm } from "../saved/ownRecipe";
+import { DRINK_ALLERGENS, EMPTY_FORM, form_from_recipe, form_problem, recipe_from_form, type OwnRecipeForm } from "../saved/ownRecipe";
 import { saved_as_current } from "../saved/savedCover";
 import { OwnRecipeLimitError } from "../saved/savedRecipes";
 import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
@@ -46,6 +46,7 @@ export default function MyRecipeScreen() {
   const [problem, set_problem] = useState<string | null>(null);
   const [saving, set_saving] = useState(false);
   const [confirm_delete, set_confirm_delete] = useState(false);
+  const [other_open_choice, set_other_open] = useState(false);
   const request = useRef(0);
   const in_flight = useRef(false);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -229,7 +230,13 @@ export default function MyRecipeScreen() {
   const title = editing_id ? "Edit your recipe" : "Add your recipe";
   // What the ingredients typed so far name, worked out the same way as on saving.
   const detected = ingredient_allergens(recipe_from_form(form));
+  // "Other" stays open while it has something written in.
+  const other_open = other_open_choice || form.other_allergens.trim() !== "";
   const drink = form.kind === "cocktail";
+  // A drink lists the few allergens drinks have, plus any its ingredients name or the cook ticked; a meal lists all nine.
+  const allergen_choices = drink
+    ? MAJOR_ALLERGENS.filter((a) => DRINK_ALLERGENS.includes(a) || detected.has(a) || form.allergens.includes(a))
+    : MAJOR_ALLERGENS;
   const at_limit = !editing_id && premium === false && own_count !== null && own_count >= FREE_OWN_RECIPES;
   if (!loaded)
     return (
@@ -281,24 +288,36 @@ export default function MyRecipeScreen() {
         contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 40 }}
       >
         {!editing_id && (
-          <View style={styles.cardBox}>
-            <Text style={type.body}>Have it on a recipe card or in a cookbook? Take a photo and Relish fills this in for you.</Text>
-            <Button
-              label="Read a recipe card"
-              variant="secondary"
-              busy={reading}
-              hint="Takes a photo of a recipe card or cookbook page and fills in the form"
+          <>
+            {/* One compact row: a photo of a recipe card or cookbook page fills in the form. */}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Read a recipe card"
+              accessibilityHint="Takes a photo of a recipe card or cookbook page and fills in the form"
+              accessibilityState={{ busy: reading, disabled: reading }}
+              disabled={reading}
               onPress={start_card}
-            />
-            {typeof photosLeft === "number" && (
-              <Text style={type.muted}>
-                {photosLeft > 0
-                  ? `Uses 1 of your free scans (${photosLeft} left). Unlimited with Premium.`
-                  : "You've used your free scans. Reading cards is unlimited with Premium."}
-              </Text>
-            )}
+              style={({ pressed }) => [styles.cardRow, pressed && { opacity: 0.8 }]}
+            >
+              <Ionicons name="camera-outline" size={20} color={colors.accentInk} accessible={false} />
+              <View style={{ flex: 1 }}>
+                <Text style={styles.cardTitle}>Read a recipe card</Text>
+                <Text style={type.muted} numberOfLines={1}>
+                  {typeof photosLeft === "number"
+                    ? photosLeft > 0
+                      ? `Uses 1 free scan (${photosLeft} left)`
+                      : "Free scans used: unlimited with Premium"
+                    : "Fill this in from a photo"}
+                </Text>
+              </View>
+              {reading ? (
+                <ActivityIndicator color={colors.accentInk} accessible={false} />
+              ) : (
+                <Ionicons name="chevron-forward" size={18} color={colors.muted} accessible={false} />
+              )}
+            </Pressable>
             {card_problem && camera === null && <Notice tone="error">{card_problem}</Notice>}
-          </View>
+          </>
         )}
         {at_limit && (
           <Notice>
@@ -363,10 +382,12 @@ export default function MyRecipeScreen() {
 
         <Text style={[type.label, { marginTop: 18 }]}>ALLERGENS</Text>
         <Text style={[type.muted, { marginTop: 2 }]}>
-          Ones your ingredients name are ticked for you. Tick any others it contains, like fish for hake.
+          {drink
+            ? "Ones your ingredients name are ticked for you. Tick any others, or add one under Other."
+            : "Ones your ingredients name are ticked for you. Tick any others it contains, like fish for hake."}
         </Text>
         <View style={styles.chips}>
-          {MAJOR_ALLERGENS.map((allergen) => {
+          {allergen_choices.map((allergen) => {
             const found = detected.has(allergen);
             const name = allergen[0].toUpperCase() + allergen.slice(1);
             return (
@@ -385,7 +406,20 @@ export default function MyRecipeScreen() {
               />
             );
           })}
+          <Chip label="Other" selected={other_open} onPress={() => set_other_open(!other_open)} />
         </View>
+        {other_open && (
+          <TextInput
+            value={form.other_allergens}
+            onChangeText={(text) => update({ other_allergens: text })}
+            placeholder="e.g. sulfites, celery"
+            placeholderTextColor={colors.muted}
+            accessibilityLabel="Other allergens"
+            accessibilityHint="Separate more than one with commas"
+            style={styles.input}
+            maxLength={100}
+          />
+        )}
 
         <Text style={[type.label, { marginTop: 18 }]}>PHOTO (OPTIONAL)</Text>
         <View style={styles.photoRow}>
@@ -396,9 +430,15 @@ export default function MyRecipeScreen() {
               <Ionicons name="image-outline" size={28} color={colors.muted} accessible={false} />
             </View>
           )}
-          <View style={{ flex: 1, gap: 6 }}>
-            <Button label={photo.uri ? "Change photo" : "Add a photo"} variant="secondary" onPress={() => set_camera("photo")} />
-            {photo.uri && <Button label="Remove photo" variant="secondary" onPress={() => set_photo({ uri: null, changed: true })} />}
+          <View style={{ flex: 1 }}>
+            <Pressable accessibilityRole="button" onPress={() => set_camera("photo")} style={styles.textLink}>
+              <Text style={styles.linkText}>{photo.uri ? "Change photo" : "Add a photo"}</Text>
+            </Pressable>
+            {photo.uri && (
+              <Pressable accessibilityRole="button" onPress={() => set_photo({ uri: null, changed: true })} style={styles.textLink}>
+                <Text style={[styles.linkText, { color: colors.muted }]}>Remove photo</Text>
+              </Pressable>
+            )}
           </View>
         </View>
 
@@ -451,7 +491,19 @@ export default function MyRecipeScreen() {
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
-    cardBox: { padding: 14, borderRadius: 16, backgroundColor: colors.surface, gap: 4 },
+    cardRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 12,
+      minHeight: 56,
+      paddingHorizontal: 14,
+      paddingVertical: 10,
+      borderRadius: 14,
+      backgroundColor: colors.surface,
+    },
+    cardTitle: { color: colors.text, fontSize: 16, fontWeight: "700" },
+    textLink: { minHeight: 44, justifyContent: "center" },
+    linkText: { color: colors.accentInk, fontSize: 16, fontWeight: "600" },
     chips: { flexDirection: "row", flexWrap: "wrap", marginTop: 8 },
     row: { flexDirection: "row", gap: 10 },
     input: {

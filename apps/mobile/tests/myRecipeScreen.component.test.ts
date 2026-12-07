@@ -199,7 +199,7 @@ it("on the free plan, reads a card with a free scan and says how many are left, 
   mocks.photos_left = 2;
   mocks.recipe_card.mockResolvedValue({ kind: "not_recipe", reason: "not_recipe", free_photos_left: 2 });
   await render();
-  expect(shown()).toContain("Uses 1 of your free scans (2 left). Unlimited with Premium.");
+  expect(shown()).toContain("Uses 1 free scan (2 left)");
   await press("Read a recipe card");
   const sheet = () => tree.root.findAllByProps({ testID: "camera" })[0];
   expect(sheet().props.visible).toBe(true);
@@ -209,7 +209,7 @@ it("on the free plan, reads a card with a free scan and says how many are left, 
   await act(async () => tree.unmount());
   mocks.photos_left = 0;
   await render();
-  expect(shown()).toContain("You've used your free scans.");
+  expect(shown()).toContain("Free scans used: unlimited with Premium");
   await press("Read a recipe card");
   expect(mocks.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "photos" } });
   expect(tree.root.findAllByProps({ testID: "camera" })[0].props.visible).toBe(false);
@@ -343,4 +343,23 @@ it("says plainly when the server can't read recipe cards", async () => {
   await act(async () => (sheet().props.onPhoto as (p: object) => void)({ uri: "file:///c.jpg", width: 10, height: 10 }));
   expect(shown()).toContain("Reading recipe cards isn't available right now.");
   expect(shown()).not.toContain("Not found.");
+});
+
+it("lists a drink's usual allergens with an Other box, and saves what is written there", async () => {
+  await render();
+  await press("Drink");
+  // The chips as drawn (the mocked Chip draws a "Chip" element with its label).
+  const labels = () => [...shown().matchAll(/"type":"Chip","props":\{[^}]*?"label":"([^"]+)"/g)].map((m) => m[1]);
+  expect(labels()).toEqual(expect.arrayContaining(["Milk", "Eggs", "Tree nuts", "Fish", "Other"]));
+  expect(labels()).not.toContain("Sesame");
+  expect(labels()).not.toContain("Peanuts");
+  await type_in("Name", "Pink Sour");
+  // An allergen the ingredients name is always listed, even one drinks rarely have.
+  await type_in("Ingredients", "2 oz gin\n1 tbsp sesame syrup");
+  expect(labels()).toContain("Sesame (in ingredients)");
+  await type_in("Steps", "Shake.");
+  await press("Other");
+  await type_in("Other allergens", "Sulfites, peanut");
+  await press("Save to My Recipes");
+  expect((mocks.save_own.mock.calls[0][1] as Recipe).allergens).toEqual(["peanuts", "sesame", "sulfites"]);
 });

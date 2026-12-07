@@ -59,7 +59,8 @@ export function parse_recipe(v: unknown): Recipe {
       : { wait_minutes: whole(v.wait_minutes, 10080), wait_for: str(v.wait_for, 60) }),
     ingredients: list(v.ingredients, 40, ingredient),
     steps: list(v.steps, 30, (s) => str(s)),
-    allergens: list(v.allergens, 9, (s) => str(s, 20)),
+    // The nine major allergens, plus up to three a cook wrote in on their own recipe ("sulfites").
+    allergens: list(v.allergens, 12, (s) => str(s, 30)),
     cocktail: cocktail(v.cocktail),
     note: str(v.note),
     tips: v.tips === undefined ? [] : list(v.tips, 8, (s) => str(s, 300)),

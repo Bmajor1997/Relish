@@ -4,7 +4,14 @@ import { find_bundled_dish } from "../src/recipes/bundled";
 import { parse_recipe_card, parse_saved_list } from "../src/recipes/parse";
 import { filter_saved } from "../src/recipes/search";
 import type { Recipe } from "../src/recipes/types";
-import { EMPTY_FORM, form_from_recipe, form_problem, parse_ingredient_line, recipe_from_form } from "../src/saved/ownRecipe";
+import {
+  EMPTY_FORM,
+  form_from_recipe,
+  form_problem,
+  parse_ingredient_line,
+  read_other_allergens,
+  recipe_from_form,
+} from "../src/saved/ownRecipe";
 import { saved_as_current, saved_cover } from "../src/saved/savedCover";
 import { create_saved_recipes, OwnRecipeLimitError, OwnRecipeNameError, removed_storage_name } from "../src/saved/savedRecipes";
 
@@ -102,6 +109,18 @@ describe("the recipe form", () => {
     // Ones the ingredients name are always kept, whatever is ticked.
     expect(recipe_from_form({ ...form, ingredients: "1 cup milk", allergens: [] }).allergens).toEqual(["milk"]);
     expect(recipe_from_form({ ...form, allergens: ["sesame", "not an allergen"] }).allergens).toEqual(["sesame"]);
+  });
+
+  it("reads other allergens written in, mapping other spellings of the nine and keeping up to three more", () => {
+    expect(read_other_allergens("Sulfites, peanut; dairy, celery, mustard, lupin")).toEqual({
+      majors: ["peanuts", "milk"],
+      rest: ["sulfites", "celery", "mustard"],
+    });
+    const form = { ...form_from_recipe("meal", soup), other_allergens: "sulfites" };
+    const recipe = recipe_from_form(form);
+    expect(recipe.allergens).toEqual(["eggs", "wheat", "sulfites"]);
+    expect(form_from_recipe("meal", recipe).other_allergens).toBe("sulfites");
+    expect(form_from_recipe("meal", recipe).allergens).toEqual(["eggs", "wheat"]);
   });
 
   it("goes back into the form as it was typed", () => {

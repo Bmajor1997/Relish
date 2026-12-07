@@ -7,6 +7,7 @@ import { useApp } from "../AppContext";
 import { open_logged_recipe } from "../log/openLogged";
 import { AmountControl, WhenControl } from "../log/LogControls";
 import { amount_label, type PortionEntry } from "../log/portionLog";
+import { NutrientGrid } from "../recipes/NutritionPanel";
 import { nutrient_rows, scale_nutrients } from "../recipes/nutrition";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
@@ -87,14 +88,7 @@ export default function LogEntryScreen() {
         <View testID="log-nutrition">
           <Text style={type.heading}>Nutrition</Text>
           <Text style={type.muted}>{`For ${amount_label("meal", amount)}, from the recipe as you logged it.`}</Text>
-          <View style={styles.grid}>
-            {rows.map((row) => (
-              <View key={row.key} style={styles.cell} accessible accessibilityLabel={`${row.label}: ${row.value}`}>
-                <Text style={styles.value}>{row.value}</Text>
-                <Text style={type.muted}>{row.label}</Text>
-              </View>
-            ))}
-          </View>
+          <NutrientGrid rows={rows} />
         </View>
       )}
       {entry.kind === "meal" && !entry.nutrition && (
@@ -120,7 +114,4 @@ export default function LogEntryScreen() {
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     pad: { padding: 20, paddingBottom: 40, backgroundColor: colors.background, flexGrow: 1 },
-    grid: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 8 },
-    cell: { minWidth: 92, flexGrow: 1, padding: 10, borderRadius: 12, backgroundColor: colors.surface },
-    value: { color: colors.text, fontSize: 18, fontWeight: "700" },
   });
