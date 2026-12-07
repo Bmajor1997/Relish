@@ -60,6 +60,8 @@ export function possible_allergen_line(recipe: Recipe): string {
 // curatedVersions.ts ("coconut yogurt", "apple butter", "vegan almond milk"), so a kept recipe is read as the server
 // reads a new one.
 const ALLERGEN_ORDER = ["milk", "eggs", "fish", "shellfish", "tree nuts", "peanuts", "wheat", "soy", "sesame"];
+/** The nine major US allergens, in the order recipes list them. */
+export const MAJOR_ALLERGENS: readonly string[] = ALLERGEN_ORDER;
 const ALLERGEN_WORDS: Record<string, RegExp> = {
   milk: /\b(?:milk|butter|buttermilk|cream|cheeses?|parmesan|parmigiano|pecorino|mozzarella|cheddar|feta|ricotta|mascarpone|paneer|halloumi|gruy[eè]re|brie|gouda|yogh?urt|ghee|cr[eè]me fra[iî]che|sour cream|half-and-half|whey|condensed milk|evaporated milk|irish cream|queso|cotija|crema)\b/,
   eggs: /\b(?:eggs?|egg (?:yolks?|whites?)|eggnog|mayonnaise|mayo|aioli|meringue)\b/,
@@ -99,6 +101,14 @@ function named_in(line: string): string[] {
       words.test((CHECKED_ON_FULL_NAME.has(allergen) ? raw : plain).replace(NOT_THIS_ALLERGEN[allergen] ?? /$^/, " ")),
     )
     .map(([allergen]) => allergen);
+}
+
+/** The allergens a recipe's own ingredient words name (not counting the list it already has). */
+export function ingredient_allergens(recipe: Pick<Recipe, "ingredients" | "cocktail">): Set<string> {
+  const named = new Set<string>();
+  for (const line of [...recipe.ingredients.map((i) => i.item), recipe.cocktail?.garnish ?? ""])
+    for (const allergen of named_in(line)) named.add(allergen);
+  return named;
 }
 
 /**

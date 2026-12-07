@@ -1,7 +1,7 @@
 // The person's own recipes: the form on the "Your recipe" screen turned into a recipe and back. Ingredients are typed
 // one per line ("1 1/2 cups flour") and steps one per line; the allergens come from the ingredients, read the way
 // every other recipe's are (allergenRisk.ts), and the diet labels from the same words on the recipe screen.
-import { with_ingredient_allergens } from "../recipes/allergenRisk";
+import { MAJOR_ALLERGENS, with_ingredient_allergens } from "../recipes/allergenRisk";
 import type { Ingredient, Kind, Recipe } from "../recipes/types";
 
 export type OwnRecipeForm = {
@@ -19,6 +19,11 @@ export type OwnRecipeForm = {
   ingredients: string;
   steps: string;
   note: string;
+  /**
+   * Allergens the cook ticked, or that came with the recipe (read from a card, or saved before). The ones the
+   * ingredients name are always added on saving, so this holds only what the words can't show (hake is fish).
+   */
+  allergens: string[];
 };
 
 export const EMPTY_FORM: OwnRecipeForm = {
@@ -35,6 +40,7 @@ export const EMPTY_FORM: OwnRecipeForm = {
   ingredients: "",
   steps: "",
   note: "",
+  allergens: [],
 };
 
 // The same limits as every saved recipe (parse_recipe in recipes/parse.ts), so one typed in is never dropped on reading.
@@ -165,7 +171,7 @@ export function recipe_from_form(form: OwnRecipeForm): Recipe {
       .slice(0, MAX_STEPS)
       .map((line) => tidy(without_marker(line, true)).slice(0, 600))
       .filter(Boolean),
-    allergens: [],
+    allergens: MAJOR_ALLERGENS.filter((a) => form.allergens.includes(a)),
     cocktail:
       form.kind === "cocktail"
         ? {
@@ -196,5 +202,6 @@ export function form_from_recipe(kind: Kind, recipe: Recipe): OwnRecipeForm {
     ingredients: recipe.ingredients.map((i) => [i.amount, i.unit, i.item].filter((p) => p.trim()).join(" ")).join("\n"),
     steps: recipe.steps.join("\n"),
     note: recipe.note,
+    allergens: [...recipe.allergens],
   };
 }

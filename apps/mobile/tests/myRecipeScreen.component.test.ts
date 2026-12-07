@@ -276,3 +276,17 @@ it("lets a free account add 3 of its own recipes: at the limit it says so, and s
   expect(mocks.save_own.mock.calls[1][2]).toEqual({});
   expect(mocks.replace).toHaveBeenCalledWith("/recipe");
 });
+
+it("shows allergens the ingredients name as ticked, and saves one the cook ticks", async () => {
+  await render();
+  await type_in("Name", "Hake stew");
+  await type_in("Ingredients", "1 lb hake\n1 cup milk");
+  await type_in("Steps", "Simmer.");
+  const chip = (label: string) => tree.root.findAllByProps({ label })[0];
+  expect(chip("Milk (in ingredients)").props.selected).toBe(true);
+  expect(chip("Fish").props.selected).toBe(false);
+  await press("Fish");
+  expect(chip("Fish").props.selected).toBe(true);
+  await press("Save to My Recipes");
+  expect((mocks.save_own.mock.calls[0][1] as Recipe).allergens).toEqual(["milk", "fish"]);
+});

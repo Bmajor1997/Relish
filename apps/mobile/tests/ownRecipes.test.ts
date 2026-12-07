@@ -94,6 +94,16 @@ describe("the recipe form", () => {
     expect(recipe_from_form(form_from_recipe("cocktail", card_drink)).cocktail).toEqual(card_drink.cocktail);
   });
 
+  it("keeps allergens the words can't show (hake is fish) through the form, and lets the cook untick them", () => {
+    const card: Recipe = { ...soup, title: "Hake stew", ingredients: [{ amount: "1", unit: "lb", item: "hake" }], allergens: ["fish"] };
+    const form = form_from_recipe("meal", card);
+    expect(recipe_from_form(form).allergens).toEqual(["fish"]);
+    expect(recipe_from_form({ ...form, allergens: [] }).allergens).toEqual([]);
+    // Ones the ingredients name are always kept, whatever is ticked.
+    expect(recipe_from_form({ ...form, ingredients: "1 cup milk", allergens: [] }).allergens).toEqual(["milk"]);
+    expect(recipe_from_form({ ...form, allergens: ["sesame", "not an allergen"] }).allergens).toEqual(["sesame"]);
+  });
+
   it("goes back into the form as it was typed", () => {
     const form = form_from_recipe("meal", soup);
     expect(form.ingredients.split("\n")[0]).toBe("2 lb chicken thighs");

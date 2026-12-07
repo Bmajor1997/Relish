@@ -16,6 +16,7 @@ import { useCamera } from "../camera/CameraProvider";
 import { FREE_OWN_RECIPES } from "../paywall/plans";
 import { usePremium } from "../paywall/usePremium";
 import { prepare_photo } from "../photos/prepare";
+import { ingredient_allergens, MAJOR_ALLERGENS } from "../recipes/allergenRisk";
 import { EMPTY_FORM, form_from_recipe, form_problem, recipe_from_form, type OwnRecipeForm } from "../saved/ownRecipe";
 import { saved_as_current } from "../saved/savedCover";
 import { OwnRecipeLimitError } from "../saved/savedRecipes";
@@ -211,6 +212,8 @@ export default function MyRecipeScreen() {
   }
 
   const title = editing_id ? "Edit your recipe" : "Add your recipe";
+  // What the ingredients typed so far name, worked out the same way as on saving.
+  const detected = ingredient_allergens(recipe_from_form(form));
   const at_limit = !editing_id && premium === false && own_count !== null && own_count >= FREE_OWN_RECIPES;
   if (!loaded)
     return (
@@ -327,6 +330,32 @@ export default function MyRecipeScreen() {
         })}
         {field("Notes (optional)", "note", { lines: 2, placeholder: "Tips, swaps, where it's from" })}
 
+        <Text style={[type.label, { marginTop: 18 }]}>ALLERGENS</Text>
+        <Text style={[type.muted, { marginTop: 2 }]}>
+          Ones your ingredients name are ticked for you. Tick any others it contains, like fish for hake.
+        </Text>
+        <View style={styles.chips}>
+          {MAJOR_ALLERGENS.map((allergen) => {
+            const found = detected.has(allergen);
+            const name = allergen[0].toUpperCase() + allergen.slice(1);
+            return (
+              <Chip
+                key={allergen}
+                label={found ? `${name} (in ingredients)` : name}
+                selected={found || form.allergens.includes(allergen)}
+                onPress={() => {
+                  if (found) return;
+                  update({
+                    allergens: form.allergens.includes(allergen)
+                      ? form.allergens.filter((a) => a !== allergen)
+                      : [...form.allergens, allergen],
+                  });
+                }}
+              />
+            );
+          })}
+        </View>
+
         <Text style={[type.label, { marginTop: 18 }]}>PHOTO (OPTIONAL)</Text>
         <View style={styles.photoRow}>
           {photo.uri ? (
@@ -343,7 +372,7 @@ export default function MyRecipeScreen() {
         </View>
 
         <Text style={[type.muted, { marginTop: 16 }]}>
-          {'Allergens and diet labels are worked out from your ingredients, so name each one ("chicken broth", "cheddar").'}
+          {'Diet labels are worked out from your ingredients, so name each one ("chicken broth", "cheddar").'}
         </Text>
         {problem && (
           <View accessibilityLiveRegion="polite">
