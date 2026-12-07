@@ -184,3 +184,33 @@ it("shows the build's per-serving nutrition for a bundled meal, and the AI estim
   expect(estimate.root.findAllByProps({ testID: "built-nutrition" })).toHaveLength(0);
   expect(JSON.stringify(estimate.toJSON())).toContain("An AI estimate");
 });
+
+it("Undo expiry cannot close a recipe opened above the deleted log entry", async () => {
+  const log = create_portion_log(memory_storage(), "alice");
+  const entry = await log.add({
+    kind: "meal",
+    recipe: CHANA,
+    amount: 1,
+    version: "Regular",
+    at: "2026-12-07T18:00",
+    bundled_id: "chana-masala",
+  });
+  mocks.app = { log, set_current: vi.fn() };
+  mocks.params = { id: entry.id };
+  const screen = await render(createElement(LogEntryScreen));
+  vi.useFakeTimers();
+  try {
+    await press(screen, "Delete entry");
+    await press(screen, "Open recipe");
+    expect(mocks.push).toHaveBeenLastCalledWith("/recipe");
+    await act(async () => {
+      vi.advanceTimersByTime(5000);
+    });
+    expect(mocks.back).not.toHaveBeenCalled();
+    expect(JSON.stringify(screen.toJSON())).toContain("isn't in your log any more");
+    expect(await log.list()).toEqual([]);
+  } finally {
+    await act(async () => screen.unmount());
+    vi.useRealTimers();
+  }
+});

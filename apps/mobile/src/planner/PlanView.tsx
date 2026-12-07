@@ -81,9 +81,10 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
   };
   async function add(meal: Meal, c: Candidate) {
     set_adding(null);
-    if (replacing) {
-      if (await run(plan?.replace(replacing.id, c))) set_replacing(null);
-    } else await run(plan?.add({ day, meal }, c));
+    const target = replacing;
+    set_replacing(null);
+    if (target) await run(plan?.replace(target.id, c));
+    else await run(plan?.add({ day, meal }, c));
   }
   async function move(entry: PlannedRecipe, target: PlanTarget) {
     if (await run(plan?.move(entry.id, target))) set_moving(null);

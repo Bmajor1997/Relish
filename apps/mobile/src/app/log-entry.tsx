@@ -25,7 +25,8 @@ export default function LogEntryScreen() {
   const [removed, set_removed] = useState<PortionEntry | null>(null);
   const expire_undo = useCallback(() => {
     set_removed(null);
-    router.back();
+    // This screen can stay mounted under an opened recipe. Expiry must never pop that route.
+    set_entry(null);
   }, []);
   const [problem, set_problem] = useState<string | null>(null);
 

@@ -424,3 +424,29 @@ it("removes a planned meal with Undo, and offers a separate recipe swap and day 
   });
   expect((await plan.list())[0].recipe.title).toBe("New curry");
 });
+
+it("a failed swap cannot replace the old target when Add is used afterward", async () => {
+  const { create_meal_plan } = await import("../src/planner/mealPlan");
+  const plan = create_meal_plan(memory(), "alice");
+  const soup = { kind: "meal" as const, recipe: { ...curry, title: "Soup" } };
+  await plan.add({ day: today, meal: "dinner" }, { kind: "meal", recipe: curry });
+  await plan.add({ day: today, meal: "dinner" }, soup);
+  mocks.plan = plan;
+  await act(async () => {
+    tree = create(createElement(PlanView));
+  });
+  await press("Swap Curry");
+  const picker = () => tree.root.findAllByProps({ title: "Add to Dinner, Today" })[0];
+  await act(async () => {
+    (picker().props.on_pick as (c: unknown) => void)(soup);
+  });
+  expect(shown()).toContain("already planned for this meal");
+  await press("Add a recipe to Lunch, Today");
+  const lunch = tree.root.findAllByProps({ title: "Add to Lunch, Today" })[0];
+  await act(async () => {
+    (lunch.props.on_pick as (c: unknown) => void)({ kind: "meal", recipe: { ...curry, title: "Salad" } });
+  });
+  const entries = await plan.list();
+  expect(entries.filter((e) => e.meal === "dinner").map((e) => e.recipe.title)).toEqual(["Curry", "Soup"]);
+  expect(entries.find((e) => e.meal === "lunch")?.recipe.title).toBe("Salad");
+});
