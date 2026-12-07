@@ -25,6 +25,7 @@ vi.mock("expo-router", async () => {
 });
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("react-native", () => ({
+  Image: "Image",
   View: "View",
   Text: "Text",
   Pressable: "Pressable",
@@ -127,19 +128,21 @@ beforeEach(() => {
 it("sums up the pantry and jumps to What you can make", async () => {
   await render();
   // One tappable row: the matches and the ingredients they come from (no separate button).
-  expect(shown()).toContain("2 recipes you can make");
-  expect(shown()).toContain("From your 2 ingredients");
+  expect(shown()).toContain("Find recipes for your pantry");
+  expect(shown()).toContain("2 in your pantry");
+  expect(shown()).toContain("Ready to cook");
+  expect(shown()).toContain("Almost there");
   expect(tree.root.findAllByProps({ label: "See what you can make" })).toHaveLength(0);
   // Found on the emulator, 2026-11-30: the summary drawn above the form pushed the box and Add button down after the
   // first item, so the next tap missed. The form now comes first; the summary appears below it.
   const json = shown();
   expect(json.indexOf("Ingredient, e.g. eggs")).toBeGreaterThan(-1);
-  expect(json.indexOf("Ingredient, e.g. eggs")).toBeLessThan(json.indexOf("2 recipes you can make"));
-  expect(json.indexOf("Add to pantry")).toBeLessThan(json.indexOf("2 recipes you can make"));
+  expect(json.indexOf("Ingredient, e.g. eggs")).toBeLessThan(json.indexOf("Find recipes for your pantry"));
+  expect(json.indexOf("Add to pantry")).toBeLessThan(json.indexOf("Find recipes for your pantry"));
   // The section reports where it is; the button scrolls there.
   const section = tree.root.findAllByProps({}).find((n) => typeof n.props.onLayout === "function")!;
   await act(async () => (section.props.onLayout as (e: unknown) => void)({ nativeEvent: { layout: { y: 640 } } }));
-  await press({ title: "2 recipes you can make" });
+  await press({ title: "Find recipes for your pantry" });
   expect(mocks.scroll_to).toHaveBeenCalledWith({ y: 640, animated: true });
 });
 
@@ -148,10 +151,12 @@ it("leads each match with the recipe and an honest coverage line, with the detai
   const card = shown();
   expect(card).toContain("Chicken rice");
   // A similar name is "to check", never counted as had; quantities aren't claimed.
-  expect(card).toContain("Meal · Have 1 of 3, 1 to check, 1 missing");
-  expect(card).toContain("Meal · Have 1 of 1");
-  expect(card).toContain("Counts compare ingredient names, not amounts");
-  expect(card).not.toContain("Missing: onion");
+  expect(card).toContain("Meal. Have 1 of 3, 1 to check, 1 missing");
+  expect(card).toContain("Meal. Have 1 of 1");
+  await press({ accessibilityLabel: "About this section" });
+  expect(shown()).toContain("Matches compare names, not quantities");
+  await press({ accessibilityLabel: "Close sheet" });
+  expect(card).toContain("Missing: onion");
   const toggle = tree.root.findAllByProps({ accessibilityLabel: "Show ingredients for Chicken rice" })[0];
   expect(toggle.props.accessibilityState).toEqual({ expanded: false });
   await press({ accessibilityLabel: "Show ingredients for Chicken rice" });
@@ -166,12 +171,12 @@ it("leads each match with the recipe and an honest coverage line, with the detai
 it("adds missing ingredients once, says so on the card, and offers View shopping list", async () => {
   await shopping.add_item("coffee");
   await render();
-  await press({ label: "Add missing ingredients" });
+  await press({ title: "Add missing ingredients" });
   expect(shown()).toContain("Added 1 missing ingredient to your shopping list.");
-  await press({ label: "Add missing ingredients" });
+  await press({ title: "Add missing ingredients" });
   expect(shown()).toContain("The missing ingredient is already on your shopping list.");
   expect((await shopping.list()).map(shopping_label)).toEqual(["coffee", "1 onion"]);
-  await press({ label: "View shopping list" });
+  await press({ title: "View shopping list" });
   expect(mocks.navigate).toHaveBeenCalledWith(expect.objectContaining({ params: expect.objectContaining({ section: "list" }) }));
 });
 
@@ -191,4 +196,55 @@ it("gives Remove a 44-point target", async () => {
   const style = remove.props.style as { width: number; height: number };
   expect(style.width).toBeGreaterThanOrEqual(44);
   expect(style.height).toBeGreaterThanOrEqual(44);
+});
+
+it("adds with one field, then edits an optional amount, with removal and Undo", async () => {
+  const { create_pantry } = await import("../src/planner/pantryInventory");
+  const pantry = create_pantry(memory(), "alice");
+  app.value = { ...(app.value as object), pantry };
+  await render();
+  expect(by({ accessibilityLabel: "Amount, optional" })).toHaveLength(0);
+  const input = by({ accessibilityLabel: "Ingredient" })[0];
+  await act(async () => {
+    (input.props.onChangeText as (s: string) => void)("lime");
+  });
+  await press({ accessibilityLabel: "Add to pantry" });
+  expect((await pantry.list())[0].name).toBe("lime");
+  await press({ accessibilityLabel: "Add amount for lime" });
+  await act(async () => {
+    (by({ accessibilityLabel: "Amount, optional" })[0].props.onChangeText as (s: string) => void)("2");
+  });
+  await press({ label: "Save" });
+  const [item] = await pantry.list();
+  expect(item.quantity).toBe("2");
+  await press({ accessibilityLabel: "Remove lime" });
+  expect(await pantry.list()).toEqual([]);
+  await press({ accessibilityLabel: "Undo removing lime" });
+  expect(await pantry.list()).toEqual([item]);
+});
+
+it("offers See all and excludes recipes needing four or more ingredients", async () => {
+  app.value = {
+    ...(app.value as object),
+    saved: {
+      list: async () => [
+        saved("Near rice", [
+          ["1", "cup", "rice"],
+          ["1", "", "onion"],
+        ]),
+        saved("Far rice", [
+          ["1", "cup", "rice"],
+          ["1", "", "onion"],
+          ["1", "", "lemon"],
+          ["1", "", "parsley"],
+          ["1", "", "carrot"],
+        ]),
+      ],
+    },
+  };
+  await render();
+  expect(shown()).toContain("Near rice");
+  expect(shown()).not.toContain("Far rice");
+  await press({ accessibilityLabel: "See all ready to cook recipes" });
+  expect(shown()).toContain("Close sheet");
 });

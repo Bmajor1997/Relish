@@ -77,3 +77,21 @@ export function coverage_text(m: RecipeMatch): string {
   const maybe = m.maybe.length ? `, ${m.maybe.length} to check` : "";
   return `Have ${m.have.length} of ${total}${maybe}`;
 }
+
+/** Kitchen's near-ready groups: basic cooking staples don't hide otherwise useful matches.
+ * Similar names still need checking, so they count towards what's needed, never as certainly on hand.
+ */
+export function pantry_groups(matches: RecipeMatch[]): { ready: RecipeMatch[]; almost: RecipeMatch[] } {
+  const basic = (entry: MatchedIngredient) =>
+    /^(?:salt|(?:black |ground )?pepper|water|(?:olive |vegetable |cooking |canola )?oil)(?:,? to taste)?$/i.test(
+      entry.ingredient.item.trim(),
+    );
+  const measured = matches.map((m) => ({
+    ...m,
+    have: m.have.filter((i) => !basic(i)),
+    maybe: m.maybe.filter((i) => !basic(i)),
+    missing: m.missing.filter((i) => !basic(i)),
+  }));
+  const needed = (m: RecipeMatch) => m.missing.length + m.maybe.length;
+  return { ready: measured.filter((m) => needed(m) <= 1), almost: measured.filter((m) => needed(m) >= 2 && needed(m) <= 3) };
+}
