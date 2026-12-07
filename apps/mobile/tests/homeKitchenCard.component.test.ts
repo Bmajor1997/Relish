@@ -271,7 +271,8 @@ describe("Home's Your kitchen card", () => {
     const plan_row = row(tree, "Meal plan");
     expect(plan_row.props.accessibilityLabel).toBe("Meal plan");
     expect(plan_row.findAll((i) => i.type === "View" && i.props.accessible === false)).toHaveLength(0);
-    expect(JSON.stringify(tree.toJSON()).toLowerCase()).not.toMatch(/error|couldn|failed/);
+    // The plan-aware hero reports its own load problem; this status row stays quiet.
+    expect(text_of(plan_row).toLowerCase()).not.toMatch(/error|couldn|failed/);
 
     release();
     await settle();

@@ -1,21 +1,21 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
-import { FlatList, Image, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { FlatList, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../../AppContext";
 import { photos_left_text, useCamera } from "../../camera/CameraProvider";
-import type { CollectionDish } from "../../recipes/collectionPhotos";
 import { vegetable_forward_dishes } from "../../recipes/cardLabel";
-import { dish_minutes, home_shelves, local_day, type Pairing, tonights_pick } from "../../recipes/shelves";
+import { dish_minutes, home_shelves, local_day, tonights_pick } from "../../recipes/shelves";
 import { type SavedRecipe } from "../../recipes/types";
 import { first_working, generated_as_current, saved_photo_of, type ViewedItem, viewed_items } from "../../recipes/recentItems";
 import { useCardLabel, useOpenWallDish, useOpeningDiet } from "../../recipes/useOpenWallDish";
 import { useOnboarding } from "../../onboarding/OnboardingProvider";
 import { open_kitchen } from "../../planner/kitchen";
+import { first_name, home_question } from "../../home/homeCopy";
 import { KitchenCard } from "../../home/KitchenCard";
+import { TonightCard } from "../../home/TonightCard";
 import { greeting } from "../../ui/greeting";
-import { CardLabel } from "../../ui/CardLabel";
 import { PhotoCard } from "../../ui/PhotoCard";
 import { SavedCard } from "../../saved/SavedCard";
 import { useTheme, useThemedStyles, type Palette } from "../../ui/theme";
@@ -46,7 +46,7 @@ const fresh_open = () => `${Date.now()}-${(see_all_taps += 1)}`;
 export default function HomeScreen() {
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
-  const { saved, set_current, recent: recently_viewed } = useApp();
+  const { user, saved, set_current, recent: recently_viewed } = useApp();
   const open = useOpenWallDish();
   // Home can stay open overnight, so the greeting and the day's picks follow the clock, not the first render.
   const clock = useLocalClock();
@@ -59,35 +59,67 @@ export default function HomeScreen() {
   const card_label = useCardLabel();
   const meal_diet = useOpeningDiet()("meal");
   const shelves = useMemo(() => home_shelves(day, 10, mix, vegetable_forward_dishes(meal_diet)), [day, mix, meal_diet]);
-  const [viewed, set_viewed] = useState<ViewedItem[]>([]);
+  const [viewed_snapshot, set_viewed_snapshot] = useState<{ store: typeof recently_viewed; items: ViewedItem[] } | null>(null);
+  const viewed = viewed_snapshot && viewed_snapshot.store === recently_viewed ? viewed_snapshot.items : [];
   const { photosLeft, refresh_allowance } = useCamera();
   const insets = useSafeAreaInsets();
-  const [all_saved, set_all_saved] = useState<SavedRecipe[]>([]);
+  const [saved_snapshot, set_saved_snapshot] = useState<{ store: typeof saved; items: SavedRecipe[] } | null>(null);
+  const all_saved = saved_snapshot && saved_snapshot.store === saved ? saved_snapshot.items : [];
+  const [scrolling, set_scrolling] = useState(false);
+  const [plan_revision, set_plan_revision] = useState(0);
   const recent = all_saved.slice(0, 8);
 
   useFocusEffect(
     useCallback(() => {
+      let live = true;
       clock_refresh();
       refresh_allowance();
       recently_viewed?.list().then(
-        (entries) => set_viewed(viewed_items(entries).slice(0, 8)),
-        () => set_viewed([]),
+        (entries) => {
+          if (live) set_viewed_snapshot({ store: recently_viewed, items: viewed_items(entries).slice(0, 8) });
+        },
+        () => {
+          if (live) set_viewed_snapshot({ store: recently_viewed, items: [] });
+        },
       );
-      saved.list().then(set_all_saved, () => set_all_saved([]));
+      saved.list().then(
+        (items) => {
+          if (live) set_saved_snapshot({ store: saved, items });
+        },
+        () => {
+          if (live) set_saved_snapshot({ store: saved, items: [] });
+        },
+      );
+      return () => {
+        live = false;
+      };
     }, [saved, refresh_allowance, recently_viewed, clock_refresh]),
   );
 
   const allowance = photos_left_text(photosLeft);
   const hour = clock.now.getHours();
-  const evening = hour >= 17;
+  const name = first_name(user);
+  const hello = `${greeting(hour)}${name ? `, ${name}` : ""}`;
+  const question = home_question(clock.now);
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: 32 }}>
+    <ScrollView
+      style={styles.screen}
+      onScrollBeginDrag={() => set_scrolling(true)}
+      onScrollEndDrag={() => set_scrolling(false)}
+      onMomentumScrollBegin={() => set_scrolling(true)}
+      onMomentumScrollEnd={() => set_scrolling(false)}
+      contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: 32 }}
+    >
       <View style={styles.pad}>
-        <Text style={type.muted}>{greeting(hour)}</Text>
-        <Text style={[type.display, { marginTop: 4 }]} accessibilityRole="header">
-          {evening ? "What are you having tonight?" : "What are you having?"}
-        </Text>
+        <View accessible accessibilityRole="header" accessibilityLabel={`${hello}. ${question}`}>
+          <Text style={type.muted} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            {hello}
+          </Text>
+          <Text style={[type.display, { marginTop: 4 }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            {question}
+          </Text>
+        </View>
         {allowance && (
           <View style={styles.badge}>
             <Text style={styles.badgeText}>{allowance}</Text>
@@ -96,9 +128,9 @@ export default function HomeScreen() {
         {/* Search the whole collection, right at the top: it opens Explore with the search box ready. */}
         <Pressable
           accessibilityRole="search"
-          accessibilityLabel="Search by recipe or ingredient"
-          accessibilityHint="Opens Explore with the search box ready"
-          onPress={() => router.navigate({ pathname: "/explore", params: { search: String(Date.now()) } })}
+          accessibilityLabel="Search recipes"
+          accessibilityHint="Opens search in Explore"
+          onPress={() => router.push({ pathname: "/explore", params: { search: fresh_open() } })}
           style={({ pressed }) => [styles.searchBar, pressed && { opacity: 0.7 }]}
         >
           <Ionicons name="search" size={20} color={colors.muted} accessible={false} />
@@ -106,14 +138,13 @@ export default function HomeScreen() {
         </Pressable>
       </View>
 
-      <PhotoWall />
+      <PhotoWall scrolling={scrolling} />
 
-      <TonightsPick pairing={pick} on_open={open} meal_label={card_label(pick.meal)} />
+      <TonightCard pairing={pick} now={clock.now} saved_items={all_saved} on_plan_change={() => set_plan_revision((value) => value + 1)} />
 
-      {/* The meal plan, shopping list and pantry, each with where it stands; each row opens its Kitchen tab. */}
       <SectionHeader title="Your kitchen" />
       <View style={styles.pad}>
-        <KitchenCard today={clock.now} />
+        <KitchenCard key={`${user?.uid ?? "signed-out"}|${plan_revision}`} today={clock.now} />
       </View>
 
       {shelves.map((shelf) => (
@@ -186,6 +217,7 @@ export default function HomeScreen() {
               accessibilityRole="link"
               accessibilityLabel="See all saved recipes"
               hitSlop={10}
+              style={{ minHeight: 44, minWidth: 44, justifyContent: "center" }}
               onPress={() => open_kitchen("saved")}
             >
               <Text style={styles.seeAll}>See all</Text>
@@ -229,70 +261,19 @@ function SectionHeader({
         {!!note && <Text style={[type.muted, { marginTop: 2 }]}>{note}</Text>}
       </View>
       {on_see_all && (
-        <Pressable accessibilityRole="link" accessibilityLabel={see_all} hitSlop={10} onPress={on_see_all}>
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={see_all}
+          hitSlop={10}
+          style={{ minHeight: 44, minWidth: 44, justifyContent: "center" }}
+          onPress={on_see_all}
+        >
           <Text style={styles.seeAll}>See all</Text>
         </Pressable>
       )}
     </View>
   );
 }
-
-/**
- * Tonight's pick: a meal and a drink that go together, changing every day. Each half opens its own recipe. The meal's
- * label ("Plant-packed") sits right under its photo and is part of what screen readers say for that photo.
- */
-function TonightsPick({
-  pairing,
-  on_open,
-  meal_label,
-}: {
-  pairing: Pairing;
-  on_open: (dish: CollectionDish) => void;
-  meal_label: string | null;
-}) {
-  const { type } = useTheme();
-  // Exact sizes: Android otherwise sizes bundled photos from the picture itself, and they spill over the text.
-  const half = Math.floor((useWindowDimensions().width - 20 * 2 - 2) / 2);
-  const styles = useThemedStyles(create_styles);
-  const { meal, drink, line } = pairing;
-  return (
-    <>
-      <SectionHeader title="Tonight's pick" />
-      <View style={styles.pad}>
-        <View style={styles.pickCard}>
-          <View style={styles.pickPhotos}>
-            {[meal, drink].map((dish) => (
-              <Pressable
-                key={dish.id}
-                accessibilityRole="button"
-                accessibilityLabel={`Open ${dish.name} recipe, ${dish.kind === "meal" ? "meal" : "drink"}${
-                  dish.kind === "meal" && meal_label ? `, ${meal_label.toLowerCase()}` : ""
-                }`}
-                onPress={() => on_open(dish)}
-                style={({ pressed }) => [{ width: half, height: PICK_HEIGHT, overflow: "hidden" }, pressed && { opacity: 0.8 }]}
-              >
-                <Image source={dish.source} style={{ width: half, height: PICK_HEIGHT }} resizeMode="cover" accessible={false} />
-              </Pressable>
-            ))}
-          </View>
-          {!!meal_label && (
-            <View style={{ width: half, paddingHorizontal: 14, paddingTop: 10 }}>
-              <CardLabel label={meal_label} />
-            </View>
-          )}
-          <View style={{ padding: 14, gap: 2 }}>
-            <Text style={type.title}>
-              {meal.name} + {drink.name}
-            </Text>
-            <Text style={type.muted}>{line}. Tap either photo for its recipe.</Text>
-          </View>
-        </View>
-      </View>
-    </>
-  );
-}
-
-const PICK_HEIGHT = 190;
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
@@ -307,7 +288,7 @@ const create_styles = (colors: Palette) =>
       backgroundColor: colors.surface,
     },
     badgeText: { color: colors.accentInk, fontSize: 13, fontWeight: "600" },
-    sectionHeader: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", marginTop: 28, marginBottom: 12 },
+    sectionHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 20, marginBottom: 12 },
     searchBar: {
       marginTop: 14,
       flexDirection: "row",
@@ -320,8 +301,6 @@ const create_styles = (colors: Palette) =>
       borderColor: colors.border,
       backgroundColor: colors.surface,
     },
-    pickCard: { backgroundColor: colors.surface, borderRadius: 18, overflow: "hidden" },
-    pickPhotos: { flexDirection: "row", height: PICK_HEIGHT, gap: 2 },
     recentChip: {
       flexDirection: "row",
       alignItems: "center",

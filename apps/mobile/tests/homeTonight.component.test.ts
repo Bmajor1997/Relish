@@ -1,0 +1,156 @@
+import { createRequire } from "node:module";
+import { createElement, useEffect, type ReactElement } from "react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { create_meal_plan } from "../src/planner/mealPlan";
+import type { MealPlanStore } from "../src/planner/mealPlan";
+type Node = {
+  type: unknown;
+  props: Record<string, unknown>;
+  children: (Node | string)[];
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- renderer API
+  findAll: (predicate: (node: Node) => boolean) => Node[];
+};
+type Tree = { root: Node; update: (node: ReactElement) => void; unmount: () => void };
+const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
+  act: (fn: () => void | Promise<void>) => Promise<void>;
+  create: (node: ReactElement) => Tree;
+};
+Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+const mocks = vi.hoisted(() => ({
+  plan: null as MealPlanStore | null,
+  premium: true,
+  open: vi.fn(),
+  require: vi.fn(),
+  focused: true,
+  current: vi.fn(),
+  changed: vi.fn(),
+}));
+vi.mock("expo-router", () => ({
+  useFocusEffect: (effect: () => () => void) => {
+    const focused = mocks.focused;
+    useEffect(() => (focused ? effect() : undefined), [effect, focused]);
+  },
+}));
+// eslint-disable-next-line @typescript-eslint/naming-convention -- Expo API
+vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
+vi.mock("expo-linear-gradient", () => ({ LinearGradient: "Gradient" }));
+vi.mock("react-native", () => ({
+  View: "View",
+  Text: "Text",
+  Pressable: "Pressable",
+  Image: "Image",
+  useWindowDimensions: () => ({ width: 411 }),
+  StyleSheet: { create: (value: unknown) => value },
+}));
+vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
+vi.mock("../src/ui/theme", () => ({ useTheme: () => ({ colors: {}, type: {} }) }));
+vi.mock("../src/AppContext", () => ({
+  useApp: () => ({ plan: mocks.plan, set_current: mocks.current, api: { image_uri: (path: string | null) => path } }),
+}));
+vi.mock("../src/paywall/usePremium", () => ({ usePremium: () => ({ premium: mocks.premium, require_premium: mocks.require }) }));
+vi.mock("../src/recipes/useOpenWallDish", () => ({ useOpeningDiet: () => () => null }));
+vi.mock("../src/planner/candidates", () => ({ open_candidate: mocks.open }));
+const { TonightCard, pairing_title } = await import("../src/home/TonightCard");
+const { tonights_pick } = await import("../src/recipes/shelves");
+const now = new Date(2026, 11, 7, 18);
+const pairing = tonights_pick(0);
+let tree: Tree;
+const text_of = (node: Node | string): string => (typeof node === "string" ? node : node.children.map(text_of).join(""));
+const render = () =>
+  act(async () => {
+    tree = create(createElement(TonightCard, { pairing, now, saved_items: [], on_plan_change: mocks.changed }));
+  });
+const tap = (label: string) =>
+  act(async () => {
+    const button = tree.root.findAll((node) => node.type === "Pressable" && node.props.accessibilityLabel === label)[0];
+    expect(button, label).toBeDefined();
+    await (button.props.onPress as () => void | Promise<void>)();
+  });
+beforeEach(() => {
+  vi.clearAllMocks();
+  mocks.premium = true;
+  mocks.focused = true;
+  mocks.require.mockResolvedValue(true);
+  const data = new Map<string, string>();
+  mocks.plan = create_meal_plan(
+    {
+      getItem: async (key) => data.get(key) ?? null,
+      setItem: async (key, value) => {
+        data.set(key, value);
+      },
+      removeItem: async (key) => {
+        data.delete(key);
+      },
+    },
+    "home",
+    { now: () => now },
+  );
+});
+afterEach(() => act(async () => tree?.unmount()));
+it("shows the full pairing title without ellipsis and opens the meal or the drink independently", async () => {
+  await render();
+  const title = tree.root.findAll((node) => node.type === "Text" && text_of(node) === pairing_title(pairing))[0];
+  expect(title).toBeDefined();
+  expect(title.props.numberOfLines).toBeUndefined();
+  expect(text_of(title)).not.toContain("…");
+  const hero = tree.root.findAll(
+    (node) => node.type === "Pressable" && String(node.props.accessibilityLabel).startsWith("Tonight's pick:"),
+  )[0];
+  await act(async () => {
+    (hero.props.onPress as () => void)();
+  });
+  expect(mocks.open.mock.calls[0][0].bundled_id).toBe(pairing.meal.id);
+  await tap(`Open ${pairing.drink.name} recipe, Drink`);
+  expect(mocks.open.mock.calls.at(-1)?.[0].bundled_id).toBe(pairing.drink.id);
+  await tap(`Cook ${pairing.meal.name} tonight`);
+  expect(mocks.open.mock.calls.at(-1)?.[3]).toBe("/cook");
+});
+it("adds both recipes to today's dinner, shows the planned meal and Undo, then undoes exactly that pairing", async () => {
+  await render();
+  await tap(`Add ${pairing.meal.name} to tonight's plan`);
+  expect(mocks.require).toHaveBeenCalledWith("planner");
+  const entries = await mocks.plan!.list();
+  expect(entries).toHaveLength(2);
+  expect(mocks.changed).toHaveBeenCalledTimes(1);
+  expect(entries.every((entry) => entry.day === "2026-12-07" && entry.meal === "dinner")).toBe(true);
+  expect(text_of(tree.root)).toContain("Added to tonight's dinner · Undo");
+  expect(text_of(tree.root)).toContain(`Tonight: ${entries[0].recipe.title}`);
+  expect(text_of(tree.root)).toContain(`Or try: ${pairing_title(pairing)}`);
+  await tap("Undo adding tonight's dinner");
+  expect(await mocks.plan!.list()).toHaveLength(0);
+});
+it("shows an existing personal dinner with a placeholder and keeps the suggestion as Or try", async () => {
+  const { explore_entries } = await import("../src/recipes/exploreCatalog");
+  const recipe = { ...explore_entries(null)[0].recipe, title: "Grandma's supper" };
+  await mocks.plan!.add({ day: "2026-12-07", meal: "dinner" }, { kind: "meal", recipe, mine: true, saved_id: "own-recipe" });
+  await render();
+  expect(text_of(tree.root)).toContain("Tonight: Grandma's supper");
+  expect(text_of(tree.root)).toContain(`Or try: ${pairing_title(pairing)}`);
+  await tap("Open Grandma's supper recipe");
+  expect(mocks.open.mock.calls[0][0]).toMatchObject({ mine: true, saved_id: "own-recipe" });
+});
+it("does not write a plan when Premium access is denied", async () => {
+  mocks.premium = false;
+  mocks.require.mockResolvedValue(false);
+  await render();
+  await tap(`Add ${pairing.meal.name} to tonight's plan`);
+  expect(await mocks.plan!.list()).toHaveLength(0);
+});
+it("does not add a pairing after Home loses focus while its Premium check is pending", async () => {
+  let finish: (allowed: boolean) => void = () => {};
+  mocks.require.mockReturnValue(
+    new Promise<boolean>((resolve) => {
+      finish = resolve;
+    }),
+  );
+  await render();
+  await tap(`Add ${pairing.meal.name} to tonight's plan`);
+  mocks.focused = false;
+  await act(async () => {
+    tree.update(createElement(TonightCard, { pairing, now, saved_items: [], on_plan_change: mocks.changed }));
+  });
+  await act(async () => {
+    finish(true);
+  });
+  expect(await mocks.plan!.list()).toHaveLength(0);
+});
