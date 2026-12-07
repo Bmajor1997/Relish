@@ -6,7 +6,8 @@ import { FlatList, KeyboardAvoidingView, Modal, Pressable, StyleSheet, Text, Tex
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { filter_by_words } from "../recipes/textSearch";
 import type { SavedRecipe } from "../recipes/types";
-import { Button, Chip, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { SegmentedTabs } from "../ui/SegmentedTabs";
+import { Button, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { library_candidates, saved_candidates } from "./candidates";
 import type { Candidate } from "./pantryMatch";
 
@@ -42,10 +43,15 @@ export function RecipePicker({
           <Text style={type.heading} accessibilityRole="header">
             {title}
           </Text>
-          <View style={styles.tabs} accessibilityRole="tablist">
-            <Chip label="Saved" selected={source === "saved"} onPress={() => set_source("saved")} />
-            <Chip label="All recipes" selected={source === "library"} onPress={() => set_source("library")} />
-          </View>
+          <SegmentedTabs
+            accessibility_label="Recipe source"
+            selected_key={source}
+            onSelect={(key) => set_source(key as "saved" | "library")}
+            items={[
+              { key: "saved", label: "Saved", accessibility_label: "Saved" },
+              { key: "library", label: "All recipes", accessibility_label: "All recipes" },
+            ]}
+          />
           <TextInput
             value={query}
             onChangeText={set_query}

@@ -19,7 +19,8 @@ import { ShoppingListFullError } from "../planner/shoppingList";
 import { PantryPhoto } from "../planner/PantryPhoto";
 import { ActionRow } from "../ui/ActionRow";
 import type { Kind, SavedRecipe } from "../recipes/types";
-import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { SegmentedTabs } from "../ui/SegmentedTabs";
+import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
 const ingredient_line = (m: RecipeMatch["have"][number]) => m.ingredient.item;
 // The best matches shown at once; the summary counts every match, so its number is never just the ones shown.
@@ -337,11 +338,16 @@ export function PantryView() {
             <Text style={type.heading} accessibilityRole="header">
               What you can make
             </Text>
-            <View style={styles.row} accessibilityRole="tablist">
-              <Chip label="All" selected={kind === null} onPress={() => set_kind(null)} />
-              <Chip label="Meals" selected={kind === "meal"} onPress={() => set_kind("meal")} />
-              <Chip label="Drinks" selected={kind === "cocktail"} onPress={() => set_kind("cocktail")} />
-            </View>
+            <SegmentedTabs
+              accessibility_label="Recipe type"
+              selected_key={kind ?? "all"}
+              items={[
+                { key: "all", label: "All", accessibility_label: "All recipes" },
+                { key: "meal", label: "Meals", accessibility_label: "Meals" },
+                { key: "cocktail", label: "Drinks", accessibility_label: "Drinks" },
+              ]}
+              onSelect={(key) => set_kind(key === "all" ? null : (key as "meal" | "cocktail"))}
+            />
             {!ready.length && !almost.length && <Text style={type.muted}>Add a few more ingredients to find a recipe close to ready.</Text>}
             {match_group("Ready to cook", ready, "ready")}
             {match_group("Almost there", almost, "almost")}

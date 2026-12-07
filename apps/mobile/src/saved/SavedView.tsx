@@ -16,6 +16,7 @@ import { usePremium } from "../paywall/usePremium";
 import { FolderSheet } from "./FolderSheet";
 import { SavedCard } from "./SavedCard";
 import { SyncLimitError } from "./savedSync";
+import { SegmentedTabs } from "../ui/SegmentedTabs";
 import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
 const FILTERS: { value: SavedFilter; label: string }[] = [
@@ -165,10 +166,13 @@ export function SavedView() {
               autoCorrect={false}
             />
           </View>
-          <View style={styles.filters} accessibilityRole="tablist">
-            {FILTERS.map((f) => (
-              <Chip key={f.value} label={f.label} selected={filter === f.value} onPress={() => set_filter(f.value)} />
-            ))}
+          <View style={{ marginTop: 14, marginBottom: 4 }}>
+            <SegmentedTabs
+              accessibility_label="Saved recipe type"
+              selected_key={filter}
+              items={FILTERS.map((item) => ({ key: item.value, label: item.label, accessibility_label: item.label }))}
+              onSelect={(key) => set_filter(key as SavedFilter)}
+            />
           </View>
           {folders.length > 0 && (
             <View style={styles.filters} accessibilityLabel="Folders">

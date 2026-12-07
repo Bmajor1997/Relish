@@ -388,7 +388,8 @@ it("shows seven date tabs with planned dots, allows day selection and later week
   expect(dates).toHaveLength(7);
   expect(dates[0].props.accessibilityState).toEqual({ selected: true });
   expect(String(dates[0].props.accessibilityLabel)).toContain("1 planned meal");
-  expect(tree.root.findAllByProps({ testID: `plan-dot-${today}` })).toHaveLength(1);
+  expect(JSON.stringify(dates[0].props.accessibilityLabel)).toContain("1 planned meal");
+  expect(shown()).toContain("•");
   await act(async () => {
     (dates[1].props.onPress as () => void)();
   });

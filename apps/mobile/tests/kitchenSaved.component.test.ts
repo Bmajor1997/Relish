@@ -207,7 +207,7 @@ it("offers Add your own and a My Recipes filter that shows only the person's own
   await press(control("Kitchen actions and help"));
   await press(control("Add your own recipe"));
   expect(mocks.push).toHaveBeenCalledWith("/my-recipe");
-  const chip = tree.root.findAllByProps({ label: "My Recipes" })[0];
+  const chip = tree.root.findAllByProps({ accessibilityLabel: "My Recipes, tab, 4 of 4" })[0];
   await press(chip);
   expect(shown()).toContain("Nana's Stew");
   expect(shown()).not.toContain('"Curry"');
@@ -216,7 +216,7 @@ it("offers Add your own and a My Recipes filter that shows only the person's own
   mocks.list.mockResolvedValue([recipe("Curry")]);
   await act(async () => tree.unmount());
   await render();
-  await press(tree.root.findAllByProps({ label: "My Recipes" })[0]);
+  await press(tree.root.findAllByProps({ accessibilityLabel: "My Recipes, tab, 4 of 4" })[0]);
   expect(shown()).toContain("Recipes you add yourself show here");
   await press(tree.root.findAllByProps({ title: "Add your own recipe" })[0]);
   expect(mocks.push).toHaveBeenLastCalledWith("/my-recipe");

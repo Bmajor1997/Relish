@@ -21,6 +21,7 @@ const { act, create } = createRequire(import.meta.url)("react-test-renderer") as
 };
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
+vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("react-native", async () => {
   const { createElement: h } = await import("react");
   type ListProps = Record<string, unknown> & { data: Candidate[] };

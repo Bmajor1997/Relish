@@ -1,5 +1,6 @@
 // The meal planner (Premium): recipes on a day and a meal, moved or removed as plans change, and one shopping list
 // for the week ahead that leaves out what the pantry already has.
+import { PlanDays } from "./PlanDays";
 import { KitchenHeader } from "../ui/KitchenHeader";
 import { UndoBar } from "../ui/UndoBar";
 import { RecipePreview } from "./RecipePreview";
@@ -40,9 +41,8 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
   // Every day a recipe can be planned for, so nothing planned is ever out of reach.
   const days = plan_days(today);
   const [day, set_day] = useState(days[0]);
-  const [week_offset, set_week_offset] = useState(0);
   const [removed, set_removed] = useState<PlannedRecipe | null>(null);
-  const expire_undo = useCallback(() => set_removed(null), []);
+  const expire_undo = useCallback(() => set_removed(null), [set_removed]);
   const [adding, set_adding] = useState<Meal | null>(null);
   const [moving, set_moving] = useState<PlannedRecipe | null>(null);
   const [replacing, set_replacing] = useState<PlannedRecipe | null>(null);
@@ -145,75 +145,7 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
             count={`${this_week.length} ${this_week.length === 1 ? "meal" : "meals"} this week`}
             help="Pick a day and add a recipe beside any meal. Move a recipe to change its day or slot. Add ingredients to your list once the week is planned."
           />
-          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Previous week"
-              disabled={week_offset === 0}
-              accessibilityState={{ disabled: week_offset === 0 }}
-              onPress={() => {
-                const offset = Math.max(0, week_offset - 7);
-                set_week_offset(offset);
-                set_day(days[offset]);
-              }}
-              style={styles.iconButton}
-            >
-              <Ionicons name="chevron-back" size={20} color={week_offset ? colors.accentInk : colors.muted} />
-            </Pressable>
-            <Text style={type.muted}>Week ahead</Text>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Next week"
-              disabled={week_offset + 7 >= days.length}
-              accessibilityState={{ disabled: week_offset + 7 >= days.length }}
-              onPress={() => {
-                const offset = week_offset + 7;
-                set_week_offset(offset);
-                set_day(days[offset]);
-              }}
-              style={styles.iconButton}
-            >
-              <Ionicons name="chevron-forward" size={20} color={colors.accentInk} />
-            </Pressable>
-          </View>
-          <View style={styles.days} accessibilityRole="tablist" accessibilityLabel="Day">
-            {days.slice(week_offset, week_offset + 7).map((d) => {
-              const date = new Date(`${d}T12:00:00`);
-              const count = counts.get(d) ?? 0;
-              return (
-                <Pressable
-                  key={d}
-                  accessibilityRole="tab"
-                  accessibilityState={{ selected: d === day }}
-                  accessibilityLabel={`${day_label(d, today)}${count ? `, ${count} planned ${count === 1 ? "meal" : "meals"}` : ", nothing planned"}`}
-                  onPress={() => set_day(d)}
-                  style={{
-                    flex: 1,
-                    minWidth: 44,
-                    minHeight: 64,
-                    paddingVertical: 8,
-                    borderRadius: 16,
-                    alignItems: "center",
-                    backgroundColor: d === day ? colors.accentTint : colors.surface,
-                  }}
-                >
-                  <Text style={[type.muted, { fontSize: 11 }]}>{date.toLocaleDateString("en-US", { weekday: "short" })}</Text>
-                  <Text style={[type.body, { fontWeight: "700" }]}>{date.getDate()}</Text>
-                  <View
-                    testID={`plan-dot-${d}`}
-                    accessibilityElementsHidden
-                    style={{
-                      width: 5,
-                      height: 5,
-                      borderRadius: 3,
-                      marginTop: 4,
-                      backgroundColor: count ? colors.accentInk : "transparent",
-                    }}
-                  />
-                </Pressable>
-              );
-            })}
-          </View>
+          <PlanDays days={days} day={day} onSelect={set_day} counts={counts} today={today} />
         </View>
         <View style={styles.pad}>
           {load_failed && (

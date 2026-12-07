@@ -1,9 +1,11 @@
 // Chooses a day (the next four weeks) and a meal, to add a recipe to the meal plan or move one already on it.
 // `inline` shows it in place instead of as a pop-up: on the recipe screen a pop-up never appears (see PR #118).
 import { useState } from "react";
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { PlanDays } from "./PlanDays";
+import { SegmentedTabs } from "../ui/SegmentedTabs";
 import { day_label, MEAL_LABELS, MEALS, plan_days, type Meal, type PlanTarget } from "./mealPlan";
 
 export function PlanSheet({
@@ -43,17 +45,14 @@ export function PlanSheet({
         {title}
       </Text>
       <Text style={[type.body, { marginTop: 10 }]}>Day</Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row} accessibilityLabel="Day">
-        {days.map((d) => (
-          <Chip key={d} label={day_label(d, today)} selected={d === day} onPress={() => set_day(d)} />
-        ))}
-      </ScrollView>
+      <PlanDays days={days} day={day} onSelect={set_day} today={today} />
       <Text style={[type.body, { marginTop: 6 }]}>Meal</Text>
-      <View style={[styles.row, { flexWrap: "wrap" }]} accessibilityLabel="Meal">
-        {MEALS.map((m) => (
-          <Chip key={m} label={MEAL_LABELS[m]} selected={m === meal} onPress={() => set_meal(m)} />
-        ))}
-      </View>
+      <SegmentedTabs
+        accessibility_label="Meal"
+        selected_key={meal}
+        onSelect={(key) => set_meal(key as Meal)}
+        items={MEALS.map((key) => ({ key, label: MEAL_LABELS[key], accessibility_label: MEAL_LABELS[key] }))}
+      />
       {problem && <Notice tone="error">{problem}</Notice>}
       <Button label={`${action}: ${day_label(day, today)}, ${MEAL_LABELS[meal]}`} busy={busy} onPress={() => on_choose({ day, meal })} />
       <Button label="Cancel" variant="secondary" onPress={on_close} />
