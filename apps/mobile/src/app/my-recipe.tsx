@@ -167,8 +167,15 @@ export default function MyRecipeScreen() {
     set_saving(true);
     set_problem(null);
     try {
-      // The free limit is checked only when adding; a plan that can't be checked counts as free.
-      const is_premium = editing_id ? true : await check().catch(() => false);
+      // The free limit is checked only when adding. A free answer is checked with the server, so someone who has just
+      // upgraded on the paywall can save; a plan that can't be checked at all counts as free.
+      const is_premium =
+        editing_id || premium === true
+          ? true
+          : await api.allowance().then(
+              (a) => a.premium,
+              () => check().catch(() => false),
+            );
       const entry = await saved.save_own(form.kind, recipe_from_form(form), {
         ...(is_premium ? {} : { limit: FREE_OWN_RECIPES }),
         ...(editing_id ? { id: editing_id } : {}),

@@ -32,6 +32,7 @@ const mocks = vi.hoisted(() => ({
   photos_left: null as number | null | undefined,
   refresh_allowance: vi.fn(),
   list: vi.fn(),
+  allowance: vi.fn(),
 }));
 vi.mock("expo-router", () => ({
   router: { push: mocks.push, replace: mocks.replace, back: mocks.back, navigate: mocks.navigate },
@@ -78,7 +79,7 @@ vi.mock("../src/saved/savedCover", () => ({ saved_as_current: async (item: Saved
 const app = vi.hoisted(() => ({ value: null as unknown }));
 vi.mock("../src/AppContext", () => ({ useApp: () => app.value }));
 app.value = {
-  api: { recipe_card: mocks.recipe_card },
+  api: { recipe_card: mocks.recipe_card, allowance: mocks.allowance },
   saved: { save_own: mocks.save_own, find: mocks.find, remove: mocks.remove, list: mocks.list },
   saved_sync: null,
   set_current: mocks.set_current,
@@ -110,6 +111,7 @@ beforeEach(() => {
   mocks.premium = true;
   mocks.photos_left = null;
   mocks.list.mockResolvedValue([]);
+  mocks.allowance.mockImplementation(async () => ({ premium: mocks.premium, free_photos_left: 3, free_photos_total: 3 }));
   mocks.save_own.mockImplementation(async (kind: string, recipe: Recipe) => ({ id: "own1", kind, recipe, mine: true }));
 });
 
@@ -266,4 +268,11 @@ it("lets a free account add 3 of its own recipes: at the limit it says so, and s
   expect(mocks.save_own.mock.calls[0][2]).toEqual({ limit: 3 });
   expect(mocks.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "own_recipes" } });
   expect(input("Name").props.value).toBe("Four");
+
+  // Upgraded on the paywall: the server says Premium, so the same form saves with no limit.
+  mocks.allowance.mockResolvedValue({ premium: true, free_photos_left: null, free_photos_total: 3 });
+  mocks.save_own.mockImplementation(async (kind: string, recipe: Recipe) => ({ id: "own4", kind, recipe, mine: true }));
+  await press("Save to My Recipes");
+  expect(mocks.save_own.mock.calls[1][2]).toEqual({});
+  expect(mocks.replace).toHaveBeenCalledWith("/recipe");
 });
