@@ -28,10 +28,7 @@ export function ExploreCard({
   const kind = dish.kind === "meal" ? "Meal" : "Drink";
   const time = minutes === null ? "Time unavailable" : minutes === 0 ? "Under 1 min" : format_minutes(minutes);
   return (
-    <View
-      testID={`explore-card-${dish.id}`}
-      style={{ width, flex: 1, backgroundColor: colors.surface, borderRadius: 16, overflow: "hidden" }}
-    >
+    <View testID={`explore-card-${dish.id}`} style={{ width, backgroundColor: colors.surface, borderRadius: 16, overflow: "hidden" }}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${title}, ${kind}, ${time}${label ? `, ${label.toLowerCase()}` : ""}${version ? `, ${version} version` : ""}${ingredient_match ? ", matched by ingredient" : ""}`}
