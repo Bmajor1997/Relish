@@ -9,7 +9,7 @@ import { clear_account_device_data, delete_account, delete_account_problem } fro
 import { confirm_method } from "../auth/confirmMethod";
 import { firebase } from "../auth/firebase";
 import { remove_photo } from "../saved/photoStore";
-import { FREE_SAVED_RECIPES } from "../paywall/plans";
+import { FREE_OWN_RECIPES, FREE_SAVED_RECIPES } from "../paywall/plans";
 import type { Allowance } from "../recipes/types";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { FEEDBACK_KINDS, FEEDBACK_TEXT, type FeedbackKind } from "../feedback/feedback";
@@ -581,7 +581,7 @@ function Usage() {
       {value && (
         <Text style={type.body}>
           {value.premium
-            ? "You have Premium: unlimited recipe scans, every saved recipe, and vegetarian, vegan, or meat and dairy versions of any dish."
+            ? "You have Premium: unlimited recipe scans and saved recipes, all your family recipes in My Recipes, every diet version, and the meal planner, pantry and nutrition tools."
             : value.free_photos_left == null
               ? "Free plan. Your recipe scan count is unavailable right now."
               : `Free plan: ${value.free_photos_left} of ${value.free_photos_total} free recipe scans left.`}
@@ -611,11 +611,11 @@ function Usage() {
         <Row label="Refresh" detail="Check your plan and photos again" icon="sync-outline" onPress={() => set_attempt((n) => n + 1)} />
       </Group>
       <Text style={type.muted}>
-        A photo counts when it returns a meal or drink. Failed requests and photos that aren’t food or drink don’t use a free photo. Opening
-        a Home photo-wall recipe is free.
+        A photo counts when it returns a meal, a drink or a recipe card&apos;s recipe. Failed requests and photos with none of those don’t
+        use a free photo. Opening a Home photo-wall recipe is free.
       </Text>
       <Text style={type.muted}>
-        {`The free plan also keeps up to ${FREE_SAVED_RECIPES} recipes in Saved, from photos or the Home photo wall. Saving another opens Premium.`}
+        {`The free plan also keeps up to ${FREE_SAVED_RECIPES} recipes in Saved, from photos or the Home photo wall, and up to ${FREE_OWN_RECIPES} of your own in My Recipes. Adding more opens Premium; the ones you have always stay yours.`}
       </Text>
     </>
   );

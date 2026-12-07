@@ -144,7 +144,10 @@ export default function MyRecipeScreen() {
       if (error instanceof ApiError && error.needsUpgrade) {
         refresh_allowance();
         router.push({ pathname: "/upgrade", params: { reason: "photos" } });
-      } else set_card_problem(error instanceof ApiError ? error.message : "That photo couldn't be read. Please try another one.");
+      } else if (error instanceof ApiError && error.status === 404)
+        // A server without card reading (an older one): say so plainly instead of "Not found."
+        set_card_problem("Reading recipe cards isn't available right now. You can still type your recipe in.");
+      else set_card_problem(error instanceof ApiError ? error.message : "That photo couldn't be read. Please try another one.");
     } finally {
       in_flight.current = false;
       if (mine === request.current) set_reading(false);

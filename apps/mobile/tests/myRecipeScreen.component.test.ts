@@ -333,3 +333,14 @@ it("starts a drink at 1 serving with drink examples", async () => {
   await press("Meal");
   expect(input("Serves").props.value).toBe("4");
 });
+
+it("says plainly when the server can't read recipe cards", async () => {
+  const { ApiError } = await import("../src/api/client");
+  mocks.recipe_card.mockRejectedValue(new ApiError("Not found.", 404));
+  await render();
+  await press("Read a recipe card");
+  const sheet = () => tree.root.findAllByProps({ testID: "camera" })[0];
+  await act(async () => (sheet().props.onPhoto as (p: object) => void)({ uri: "file:///c.jpg", width: 10, height: 10 }));
+  expect(shown()).toContain("Reading recipe cards isn't available right now.");
+  expect(shown()).not.toContain("Not found.");
+});
