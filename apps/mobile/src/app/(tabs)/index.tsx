@@ -12,8 +12,8 @@ import { type SavedRecipe } from "../../recipes/types";
 import { first_working, generated_as_current, saved_photo_of, type ViewedItem, viewed_items } from "../../recipes/recentItems";
 import { useCardLabel, useOpenWallDish, useOpeningDiet } from "../../recipes/useOpenWallDish";
 import { useOnboarding } from "../../onboarding/OnboardingProvider";
-import { usePremium } from "../../paywall/usePremium";
-import { type KitchenSection, open_kitchen } from "../../planner/kitchen";
+import { open_kitchen } from "../../planner/kitchen";
+import { KitchenCard } from "../../home/KitchenCard";
 import { greeting } from "../../ui/greeting";
 import { CardLabel } from "../../ui/CardLabel";
 import { PhotoCard } from "../../ui/PhotoCard";
@@ -104,12 +104,17 @@ export default function HomeScreen() {
           <Ionicons name="search" size={20} color={colors.muted} accessible={false} />
           <Text style={[type.muted, { fontSize: 16 }]}>Search by recipe or ingredient</Text>
         </Pressable>
-        <KitchenShortcuts />
       </View>
 
       <PhotoWall />
 
       <TonightsPick pairing={pick} on_open={open} meal_label={card_label(pick.meal)} />
+
+      {/* The meal plan, shopping list and pantry, each with where it stands; each row opens its Kitchen tab. */}
+      <SectionHeader title="Your kitchen" />
+      <View style={styles.pad}>
+        <KitchenCard today={clock.now} />
+      </View>
 
       {shelves.map((shelf) => (
         <View key={shelf.id}>
@@ -233,38 +238,6 @@ function SectionHeader({
 }
 
 /**
- * A slim row of shortcuts to the Kitchen tab's Plan, List and Pantry (Premium: a lock shows for a free account). Every
- * button is the same width, in one row that scrolls sideways, so none wraps onto its own line.
- */
-function KitchenShortcuts() {
-  const { colors } = useTheme();
-  const styles = useThemedStyles(create_styles);
-  const { premium } = usePremium();
-  const items: { section: KitchenSection; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
-    { section: "plan", label: "Meal plan", icon: "calendar-outline" },
-    { section: "list", label: "Shopping list", icon: "cart-outline" },
-    { section: "pantry", label: "Pantry", icon: "nutrition-outline" },
-  ];
-  return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.shortcuts} contentContainerStyle={styles.shortcutsRow}>
-      {items.map((item) => (
-        <Pressable
-          key={item.section}
-          accessibilityRole="button"
-          accessibilityLabel={premium === false ? `${item.label}, part of Premium` : `Open your ${item.label.toLowerCase()}`}
-          onPress={() => open_kitchen(item.section)}
-          style={({ pressed }) => [styles.shortcut, pressed && { opacity: 0.7 }]}
-        >
-          <Ionicons name={item.icon} size={18} color={colors.accentInk} accessible={false} />
-          <Text style={styles.shortcutText}>{item.label}</Text>
-          {premium === false && <Ionicons name="lock-closed" size={11} color={colors.muted} accessible={false} />}
-        </Pressable>
-      ))}
-    </ScrollView>
-  );
-}
-
-/**
  * Tonight's pick: a meal and a drink that go together, changing every day. Each half opens its own recipe. The meal's
  * label ("Plant-packed") sits right under its photo and is part of what screen readers say for that photo.
  */
@@ -320,28 +293,11 @@ function TonightsPick({
 }
 
 const PICK_HEIGHT = 190;
-// Wide enough for "Shopping list" with its icon and lock at the app's largest text size before it wraps.
-const SHORTCUT_WIDTH = 156;
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     pad: { paddingHorizontal: 20 },
-    // The row reaches the screen edges so it can scroll; its padding keeps the first button lined up with the search bar.
-    shortcuts: { marginTop: 12, marginHorizontal: -20 },
-    shortcutsRow: { paddingHorizontal: 20, gap: 8 },
-    shortcut: {
-      width: SHORTCUT_WIDTH,
-      paddingHorizontal: 10,
-      minHeight: 44,
-      borderRadius: 20,
-      backgroundColor: colors.surface,
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: 6,
-    },
-    shortcutText: { color: colors.text, fontSize: 15, fontWeight: "600" },
     badge: {
       alignSelf: "flex-start",
       marginTop: 10,

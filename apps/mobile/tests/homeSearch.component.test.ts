@@ -1,4 +1,4 @@
-// Home's search bar sits at the top, right under "What are you having?" and above Plan / List / Pantry, and opens
+// Home's search bar sits at the top, right under "What are you having?" and above the photo wall, and opens
 // Explore with the search box ready. The old "Explore the collection" card (a photo collage and the same search bar)
 // at the bottom of Home is gone: the photo wall already shows the collection, and the Explore tab opens it.
 import { createRequire } from "node:module";
@@ -70,7 +70,7 @@ const { default: HomeScreen } = await import("../src/app/(tabs)/index");
 
 const text_of = (node: Instance | string): string => (typeof node === "string" ? node : node.children.map((c) => text_of(c)).join(""));
 
-it("puts the search bar at the top, under the title and above the Kitchen shortcuts, and opens Explore ready to type", async () => {
+it("puts the search bar at the top, under the title and above the photo wall, and opens Explore ready to type", async () => {
   let tree!: Rendered;
   await act(async () => {
     tree = create(createElement(HomeScreen));
@@ -80,13 +80,13 @@ it("puts the search bar at the top, under the title and above the Kitchen shortc
   expect(search).toHaveLength(1);
   expect(search[0].props.accessibilityRole).toBe("search");
 
-  // Order on screen: title, search, Plan / List / Pantry, then the photo wall and the rest of Home.
+  // Order on screen: title, search, then the photo wall and the rest of Home (Plan / List / Pantry are further down,
+  // in the "Your kitchen" card below Tonight's pick: see homeKitchenCard.component.test.ts).
   const shown = JSON.stringify(tree.toJSON());
   const at = (s: string) => shown.indexOf(s);
   expect(at("What are you having")).toBeGreaterThan(-1);
   expect(at("What are you having")).toBeLessThan(at(label));
-  expect(at(label)).toBeLessThan(at('"Meal plan"'));
-  expect(at('"Pantry"')).toBeLessThan(at('"PhotoWall"'));
+  expect(at(label)).toBeLessThan(at('"PhotoWall"'));
   expect(at("Tonight's pick")).toBeGreaterThan(at(label));
 
   await act(async () => (search[0].props.onPress as () => void)());
@@ -122,27 +122,5 @@ it("each See all opens its row afresh, even the same row twice, so earlier Explo
   expect(calls[0].params.shelf).toBe(calls[1].params.shelf);
   expect(calls[2].params.shelf).not.toBe(calls[0].params.shelf);
   expect(new Set(calls.map((c) => c.params.open)).size).toBe(3);
-  tree.unmount();
-});
-
-it("shows Meal plan, Shopping list and Pantry as equal-width buttons in one sideways-scrolling row", async () => {
-  let tree!: Rendered;
-  await act(async () => {
-    tree = create(createElement(HomeScreen));
-  });
-  const labels = ["Open your meal plan", "Open your shopping list", "Open your pantry"];
-  const buttons = labels.map((l) => tree.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === l)[0]);
-  const style_of = (b: Instance) => {
-    const style = (b.props.style as (s: { pressed: boolean }) => object[])({ pressed: false });
-    return Object.assign({}, ...style.filter(Boolean)) as { width?: number; flexGrow?: number };
-  };
-  const widths = buttons.map((b) => style_of(b).width);
-  expect(widths[0]).toBeGreaterThan(0);
-  expect(new Set(widths).size).toBe(1);
-  expect(buttons.every((b) => style_of(b).flexGrow === undefined)).toBe(true);
-  // All three share one horizontal scroll row, so Pantry never drops onto a line of its own.
-  const rows = tree.root.findAll((i) => i.type === "ScrollView" && i.props.horizontal === true);
-  const row = rows.find((r) => labels.every((l) => r.findAll((i) => i.props.accessibilityLabel === l).length > 0));
-  expect(row).toBeDefined();
   tree.unmount();
 });
