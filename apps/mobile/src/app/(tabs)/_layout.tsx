@@ -2,6 +2,8 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { Tabs } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useCamera } from "../../camera/CameraProvider";
+import { kitchen_badge_text, kitchen_tab_label } from "../../home/kitchenStatus";
+import { useUntickedCount } from "../../planner/useUntickedCount";
 import { useTips } from "../../tips/TipsProvider";
 import { TipBubble } from "../../ui/TipBubble";
 import { useTheme, useThemedStyles, type Palette } from "../../ui/theme";
@@ -39,6 +41,8 @@ function SnapTabButton() {
 
 export default function TabsLayout() {
   const { colors } = useTheme();
+  // The shopping list's unticked items, on the Kitchen tab: kept current as items are added, ticked or removed.
+  const unticked = useUntickedCount() ?? 0;
   return (
     <View style={{ flex: 1 }}>
       <Tabs
@@ -65,6 +69,9 @@ export default function TabsLayout() {
           options={{
             title: "Kitchen",
             tabBarIcon: ({ color }) => <Ionicons name="restaurant-outline" size={26} color={color as string} />,
+            tabBarBadge: kitchen_badge_text(unticked),
+            tabBarBadgeStyle: { backgroundColor: colors.accent, color: colors.accentText, fontWeight: "700" },
+            tabBarAccessibilityLabel: kitchen_tab_label(unticked),
           }}
         />
         <Tabs.Screen

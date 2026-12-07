@@ -304,6 +304,8 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
       return { items: [], planned: {} };
     }
   }
+  // Told about every saved change (an item added, ticked or removed anywhere), so the Kitchen tab's badge keeps up.
+  const listeners = new Set<(items: ShoppingItem[]) => void>();
   const change_stored = (fn: (stored: Stored) => Stored) =>
     one_at_a_time(async () => {
       const stored = await read();
@@ -311,12 +313,20 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
       // Checked before saving: a recipe that doesn't fit adds nothing, rather than some of its ingredients.
       if (next.items.length > MAX_ITEMS && next.items.length > stored.items.length) throw new ShoppingListFullError();
       await storage.setItem(name, JSON.stringify(next));
+      for (const listener of listeners) listener(next.items);
       return next;
     });
   const change = async (fn: (items: ShoppingItem[]) => ShoppingItem[]) =>
     (await change_stored((stored) => ({ ...stored, items: fn(stored.items) }))).items;
   return {
     list: async () => (await one_at_a_time(read)).items,
+    /** Calls `listener` with the list after each saved change; returns a function that stops it. */
+    subscribe(listener: (items: ShoppingItem[]) => void): () => void {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
     /** How many planned meals are remembered as already added (each is skipped by `add_planned` until the list is cleared). */
     planned_meals: async () => Object.keys((await one_at_a_time(read)).planned).length,
     /** Servings of each planned meal already on the list, by plan entry id. */
