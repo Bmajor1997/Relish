@@ -2,9 +2,9 @@
 // a drink or a meal that doesn't qualify, once for screen readers, and from the version a Premium vegan will open.
 // The "Plant-packed meals" filter, search and Meals/Cocktails chips keep working.
 import { createRequire } from "node:module";
-import { createElement, type ReactElement, type ReactNode } from "react";
-import { beforeEach, expect, it, vi } from "vitest";
-import type { ExploreResult } from "../src/recipes/exploreCatalog";
+import { createElement, useEffect, type ReactElement, type ReactNode } from "react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import type { SavedRecipes } from "../src/saved/savedRecipes";
 
 type Instance = {
   type: unknown;
@@ -21,8 +21,12 @@ const { act, create } = createRequire(import.meta.url)("react-test-renderer") as
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
 const mocks = vi.hoisted(() => ({
+  saved: undefined as unknown as SavedRecipes,
+  current: vi.fn(),
+  allowance: vi.fn(),
+  storage: new Map<string, string>(),
   params: {} as Record<string, string>,
-  photos_left: 3 as number | null,
+  photos_left: 3 as number | null | undefined,
   diets: [] as string[],
   width: 320,
   font_scale: 1,
@@ -30,6 +34,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("expo-router", () => ({
   router: { push: vi.fn(), setParams: vi.fn() },
   useLocalSearchParams: () => mocks.params,
+  useFocusEffect: (effect: () => () => void) => useEffect(effect, [effect]),
 }));
 // eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset's own method name
 vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
@@ -37,7 +42,7 @@ vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 vi.mock("react-native", async () => {
   const { createElement: h } = await import("react");
-  type ListProps = Record<string, unknown> & { data: ExploreResult[] };
+  type ListProps = Record<string, unknown> & { data: unknown[] };
   return {
     View: "View",
     Text: "Text",
@@ -45,16 +50,18 @@ vi.mock("react-native", async () => {
     TextInput: "TextInput",
     Image: "Image",
     ScrollView: "ScrollView",
+    Modal: "Modal",
     StyleSheet: { create: (v: unknown) => v, absoluteFill: {} },
     useWindowDimensions: () => ({ width: mocks.width, height: 568, fontScale: mocks.font_scale }),
     FlatList: (p: ListProps) => {
-      const render_item = p["renderItem"] as (x: { item: ExploreResult }) => ReactNode;
+      const key_extractor = p["keyExtractor"] as (item: unknown) => string;
+      const render_item = p["renderItem"] as (x: { item: unknown }) => ReactNode;
       return h(
         "List",
-        { columns: p.numColumns },
+        { horizontal: p.horizontal, initial: p.initialNumToRender, window: p.windowSize },
         p.ListHeaderComponent as ReactNode,
         ...(p.data.length
-          ? p.data.map((item) => h("Row", { key: item.dish.id, id: item.dish.id }, render_item({ item })))
+          ? p.data.map((item) => h("Row", { key: key_extractor(item) }, render_item({ item })))
           : [p.ListEmptyComponent as ReactNode]),
       );
     },
@@ -64,247 +71,289 @@ vi.mock("../src/ui/theme", () => ({
   useTheme: () => ({ colors: {}, type: {} }),
   Chip: (props: { label: string }) => createElement("Chip", props),
 }));
-vi.mock("../src/AppContext", () => ({ useApp: () => ({ api: {}, set_current: vi.fn() }) }));
+vi.mock("@react-native-async-storage/async-storage", () => ({
+  default: {
+    getItem: async (key: string) => mocks.storage.get(key) ?? null,
+    setItem: async (key: string, value: string) => {
+      mocks.storage.set(key, value);
+    },
+    removeItem: async (key: string) => {
+      mocks.storage.delete(key);
+    },
+  },
+}));
+vi.mock("../src/AppContext", () => ({
+  useApp: () => ({ api: { allowance: mocks.allowance }, saved: mocks.saved, saved_sync: null, set_current: mocks.current }),
+}));
 vi.mock("../src/camera/CameraProvider", () => ({ useCamera: () => ({ photosLeft: mocks.photos_left }) }));
 vi.mock("../src/onboarding/OnboardingProvider", () => ({ useOnboarding: () => ({ values: { diets: mocks.diets } }) }));
+const { create_saved_recipes } = await import("../src/saved/savedRecipes");
+const { router } = await import("expo-router");
 const { default: ExploreScreen } = await import("../src/app/(tabs)/explore");
 
-let tree: Rendered;
+let tree: Rendered | undefined;
 const render = async () =>
   act(async () => {
     tree = create(createElement(ExploreScreen));
   });
-const text_of = (node: Instance | string): string => (typeof node === "string" ? node : node.children.map((c) => text_of(c)).join(""));
-const row = (id: string) => tree.root.findAll((i) => i.type === "Row" && i.props.id === id)[0];
-const card = (id: string) => row(id).findAll((i) => i.type === "Pressable")[0];
-const has_label = (id: string) => row(id).findAll((i) => i.props.testID === "card-label").length === 1;
-const search = async (text: string) =>
+const nodes = (predicate: (node: Instance) => boolean) => tree!.root.findAll(predicate);
+const text_of = (node: Instance | string): string => (typeof node === "string" ? node : node.children.map(text_of).join(""));
+const texts = () => nodes((node) => node.type === "Text").map(text_of);
+const row = (id: string) => nodes((node) => node.type === "View" && node.props.testID === `explore-card-${id}`)[0];
+const card = (id: string) => row(id).findAll((node) => node.type === "Pressable")[0];
+const has_label = (id: string) => row(id).findAll((node) => node.props.testID === "card-label").length === 1;
+const row_ids = () =>
+  nodes((node) => node.type === "View" && String(node.props.testID).startsWith("explore-card-")).map((node) =>
+    String(node.props.testID).replace("explore-card-", ""),
+  );
+const search = async (value: string) =>
   act(async () => {
-    (tree.root.findAll((i) => i.type === "TextInput")[0].props.onChangeText as (t: string) => void)(text);
+    (nodes((node) => node.type === "TextInput")[0].props.onChangeText as (text: string) => void)(value);
   });
-
-const tap_chip = async (label: string) =>
+const tap = async (label: string) =>
   act(async () => {
-    const chip = tree.root.findAll((i) => i.type === "Chip" && i.props.label === label)[0];
-    expect(chip, label).toBeDefined();
-    (chip.props.onPress as () => void)();
+    const node = nodes(
+      (node) =>
+        (node.type === "Chip" && node.props.label === label) || (node.type === "Pressable" && node.props.accessibilityLabel === label),
+    )[0];
+    expect(node, label).toBeDefined();
+    await (node.props.onPress as () => void | Promise<void>)();
   });
-const tap_action = async (label: string) =>
+const filters = () =>
+  tap(
+    nodes((node) => node.type === "Pressable" && String(node.props.accessibilityLabel).startsWith("Filters ·"))[0].props
+      .accessibilityLabel as string,
+  );
+const focus = () =>
   act(async () => {
-    const button = tree.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === label)[0];
-    expect(button, label).toBeDefined();
-    (button.props.onPress as () => void)();
+    (nodes((node) => node.type === "TextInput")[0].props.onFocus as () => void)();
   });
-const row_ids = () => tree.root.findAll((i) => i.type === "Row").map((r) => r.props.id);
-
+const show = () =>
+  act(async () => {
+    tree!.update(createElement(ExploreScreen));
+  });
 beforeEach(() => {
   mocks.params = {};
   mocks.photos_left = 3;
   mocks.diets = [];
   mocks.width = 320;
   mocks.font_scale = 1;
+  mocks.storage.clear();
+  mocks.current.mockClear();
+  vi.mocked(router.push).mockClear();
+  mocks.saved = create_saved_recipes(
+    {
+      getItem: async (key) => mocks.storage.get(key) ?? null,
+      setItem: async (key, value) => {
+        mocks.storage.set(key, value);
+      },
+      removeItem: async (key) => {
+        mocks.storage.delete(key);
+      },
+    },
+    "explore-test",
+  );
+});
+afterEach(async () => {
+  await act(async () => tree?.unmount());
+  tree = undefined;
 });
 
-it("shows the label on a qualifying meal's card before it is opened, and not on others", async () => {
+it("opens with curated rows and photo collections, with accessible See all and bounded horizontal lists", async () => {
   await render();
-  expect(has_label("chana-masala")).toBe(true);
-  expect(text_of(row("chana-masala"))).toContain("Plant-​packed");
-  for (const id of ["ropa-vieja", "fish-and-chips", "old-fashioned", "mojito"]) expect(has_label(id), id).toBe(false);
-  tree.unmount();
-});
-
-it("says the label once in the card's spoken label, and the label itself is hidden from screen readers", async () => {
-  await render();
-  const spoken = card("chana-masala").props.accessibilityLabel as string;
-  expect(spoken).toBe("Open Chana masala recipe, meal, Total 45 min, plant-packed");
-  expect(spoken.match(/plant-packed/gi)).toHaveLength(1);
-  const pill = row("chana-masala").findAll((i) => i.props.testID === "card-label")[0];
-  expect(pill.props.accessibilityElementsHidden).toBe(true);
-  expect(card("old-fashioned").props.accessibilityLabel).toBe("Open Old Fashioned recipe, cocktail, Total 3 min");
-  tree.unmount();
-});
-
-it("labels a Premium vegan's card from the vegan version that opens", async () => {
-  await render();
-  expect(has_label("ropa-vieja")).toBe(false);
-  tree.unmount();
-  mocks.photos_left = null; // a subscriber
-  mocks.diets = ["vegan"];
-  await render();
-  expect(has_label("ropa-vieja")).toBe(true);
-  tree.unmount();
-  // A free account with the same diet opens the regular recipe, so its card has no label.
-  mocks.photos_left = 3;
-  await render();
-  expect(has_label("ropa-vieja")).toBe(false);
-  tree.unmount();
-});
-
-it("keeps search, the Meals/Cocktails chips and the Plant-packed meals filter working", async () => {
-  mocks.params = { shelf: "vegetable-forward" };
-  await render();
-  const rows = tree.root.findAll((i) => i.type === "Row");
-  expect(rows.length).toBeGreaterThan(30);
-  for (const r of rows)
-    expect(
-      r.findAll((i) => i.props.testID === "card-label"),
-      String(r.props.id),
-    ).toHaveLength(1);
-  await search("chana");
-  expect(tree.root.findAll((i) => i.type === "Row").map((r) => r.props.id)).toEqual(["chana-masala"]);
-  tree.unmount();
-
-  mocks.params = {};
-  await render();
-  const cocktails = tree.root.findAll((i) => i.type === "Chip" && i.props.label === "Cocktails")[0];
-  await act(async () => (cocktails.props.onPress as () => void)());
-  expect(tree.root.findAll((i) => i.props.testID === "card-label")).toHaveLength(0);
-  tree.unmount();
-});
-
-it("keeps PR 128's rounded search count and shows exact result counts and times", async () => {
-  await render();
-  expect(tree.root.findAll((i) => i.type === "TextInput")[0].props.placeholder).toBe("Search by recipe or ingredient");
-  expect(tree.root.findAll((i) => i.type === "Text" && i.props.accessibilityLiveRegion === "polite").map(text_of)).toContain("800 recipes");
-  await tap_chip("Meals");
-  expect(row_ids()).toHaveLength(394);
-  expect(text_of(row("chana-masala"))).toContain("Total 45 min");
-  expect(text_of(row("chana-masala"))).not.toContain("Meal ·");
-  tree.unmount();
-});
-
-it("combines meal filters and clears them on an explicit kind change", async () => {
-  await render();
-  await tap_chip("Meals");
-  await tap_chip("30 min or less");
-  await tap_chip("Plant-packed");
-  expect(row_ids().length).toBeGreaterThan(0);
-  expect(row_ids()).not.toContain("chana-masala");
-  expect(row_ids()).not.toContain("old-fashioned");
-  const narrowed = row_ids();
-  await tap_chip("Meals");
-  expect(row_ids()).toEqual(narrowed);
-  await tap_chip("Cocktails");
-  expect(row_ids()).toHaveLength(406);
-  await tap_chip("Gin");
-  expect(row_ids()).toContain("negroni");
-  expect(row_ids()).not.toContain("margarita");
-  tree.unmount();
-});
-
-it("finds ingredients, explains empty results and offers recovery without discarding search", async () => {
-  await render();
-  await tap_chip("Meals");
-  await search("Cointreau");
-  expect(row_ids()).toHaveLength(0);
-  expect(
-    tree.root
-      .findAll((i) => i.type === "Text")
-      .map(text_of)
-      .join(" "),
-  ).toContain("Active filters: Meals");
-  await tap_chip("Search all recipes");
-  expect(row_ids()).toHaveLength(17);
-  expect(text_of(row("margarita"))).toContain("Ingredient match");
-  // Screen readers hear why it matched, as sighted people see it.
-  expect(card("margarita").props.accessibilityLabel).toMatch(/matched by ingredient/);
-  expect(tree.root.findAll((i) => i.type === "TextInput")[0].props.value).toBe("Cointreau");
-  await tap_action("Clear search");
-  expect(row_ids()).toHaveLength(800);
-  tree.unmount();
-});
-
-it("opens collections directly and resets to the complete catalog with Clear all", async () => {
-  await render();
-  await tap_chip("Classic cocktails");
+  expect(texts()).toContain("Collections");
+  expect(row_ids().length).toBeLessThan(150);
+  expect(nodes((node) => node.props.testID === "explore-grid-row")).toHaveLength(0);
+  expect(nodes((node) => node.type === "List" && Boolean(node.props.horizontal)).every((node) => Number(node.props.initial) <= 3)).toBe(
+    true,
+  );
+  await tap("See all Classic drinks");
+  expect(row_ids()).toHaveLength(20);
   expect(row_ids()).toContain("martini");
   expect(row_ids()).not.toContain("chana-masala");
-  await tap_action("Sort recipes: A–Z");
-  await tap_chip("Quickest");
-  expect(tree.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === "Sort recipes: Quickest")).toHaveLength(1);
-  await search("gin");
-  await tap_action("Clear search and all filters");
-  expect(row_ids()).toHaveLength(800);
-  expect(tree.root.findAll((i) => i.type === "TextInput")[0].props.value).toBe("");
-  tree.unmount();
+  await tap("Back to Explore");
+  expect(texts()).toContain("Collections");
 });
-
-it("distinguishes alcohol-free recipes from options and helps recover when no originals exist", async () => {
+it("shows Plant-packed once in spoken labels, quiet fixed-ratio covers, titles with two lines and total time", async () => {
   await render();
-  await tap_chip("Cocktails");
-  await tap_chip("Alcohol-free");
-  expect(row_ids()).toHaveLength(0);
-  await tap_chip("Show cocktails with alcohol-free versions");
-  expect(row_ids()).toHaveLength(281);
-  expect(
-    tree.root
-      .findAll((i) => i.type === "Text")
-      .map(text_of)
-      .join(" "),
-  ).toContain("Open a cocktail and choose its alcohol-free version");
-  tree.unmount();
-});
-
-it("switches to one column for narrow screens and larger accessibility text", async () => {
-  mocks.width = 411;
-  await render();
-  expect(tree.root.findAll((i) => i.type === "List")[0].props.columns).toBe(2);
-  await act(async () => {
-    mocks.font_scale = 1.8;
-    // A state change makes the renderer read the new device setting.
-    (tree.root.findAll((i) => i.type === "TextInput")[0].props.onChangeText as (t: string) => void)("chana");
-  });
-  expect(tree.root.findAll((i) => i.type === "List")[0].props.columns).toBe(1);
+  await tap("Meals");
   expect(has_label("chana-masala")).toBe(true);
-  tree.unmount();
+  expect(has_label("ropa-vieja")).toBe(false);
+  expect(card("chana-masala").props.accessibilityLabel).toBe("Chana masala, Meal, 45 min, plant-packed");
+  expect(row("chana-masala").findAll((node) => node.props.testID === "card-label")[0].props.accessibilityElementsHidden).toBe(true);
+  expect(row("chana-masala").findAll((node) => node.type === "Text" && node.props.numberOfLines === 2)).toHaveLength(1);
+  expect(text_of(row("chana-masala"))).toContain("Meal · 45 min");
+  expect(text_of(row("chana-masala"))).not.toContain("Total");
 });
-
-it("selected filter chips give screen readers their name, not a ×, and are marked removable", async () => {
+it("labels and saves the Premium vegan version that opens; free accounts keep the regular version", async () => {
+  mocks.photos_left = null;
+  mocks.diets = ["vegan"];
   await render();
-  await tap_chip("Meals");
-  for (const name of ["30 min or less", "Plant-packed", "Vegetarian"]) await tap_chip(name);
-  await tap_chip("Classic cocktails");
-  await tap_chip("Cocktails");
-  await tap_chip("Gin");
-  await tap_chip("Alcoholic");
-  const chips = tree.root.findAll((i) => i.type === "Chip");
-  const selected = chips.filter((c) => c.props.selected);
-  expect(selected.length).toBeGreaterThanOrEqual(3);
-  for (const c of chips) expect(String(c.props.label), String(c.props.label)).not.toContain("×");
-  for (const c of selected.filter((c) => !["All", "Meals", "Cocktails"].includes(String(c.props.label))))
-    expect(c.props.removable, String(c.props.label)).toBe(true);
-  tree.unmount();
+  await search("ropa vieja");
+  expect(has_label("ropa-vieja")).toBe(true);
+  await tap("Save Ropa Vieja");
+  expect((await mocks.saved.list())[0].recipe.title).toMatch(/vegan/i);
+  await act(async () => {
+    (card("ropa-vieja").props.onPress as () => void)();
+  });
+  expect(mocks.current.mock.calls.at(-1)?.[0]).toMatchObject({ status: "ready", diet: "vegan" });
+  mocks.photos_left = 3;
+  await show();
+  expect(has_label("ropa-vieja")).toBe(false);
 });
-
-it("a second See all of the same row starts afresh; coming back by the tab keeps the filters", async () => {
-  const selected = () =>
-    tree.root
-      .findAll((i) => i.type === "Chip" && Boolean(i.props.selected))
-      .map((c) => String(c.props.label))
-      .sort();
-  const query = () => tree.root.findAll((i) => i.type === "TextInput")[0].props.value;
-  const show = async () => act(async () => tree.update(createElement(ExploreScreen)));
+it("keeps meal/drink counts, recipe opening and combined filters, resetting incompatible filters on kind changes", async () => {
+  await render();
+  await tap("Meals");
+  expect(row_ids()).toHaveLength(394);
+  await filters();
+  await tap("30 min or less");
+  await tap("Plant-packed");
+  expect(row_ids().length).toBeGreaterThan(0);
+  expect(row_ids()).not.toContain("chana-masala");
+  expect(nodes((node) => node.type === "Pressable" && node.props.accessibilityLabel === "Filters · 2")).toHaveLength(1);
+  const count = row_ids().length;
+  expect(texts()).toContain(`Show ${count} recipes`);
+  await tap(`Show ${count} recipes`);
+  await tap("Meals");
+  expect(row_ids()).toHaveLength(count);
+  await tap("Drinks");
+  expect(row_ids()).toHaveLength(406);
+  await filters();
+  await tap("Gin");
+  expect(row_ids()).toContain("negroni");
+  expect(row_ids()).not.toContain("margarita");
+  await tap("Clear all");
+  expect(texts()).toContain("Collections");
+  await tap("Show 800 recipes");
+  expect(row_ids()).toHaveLength(800);
+});
+it("groups search by names and ingredients, hides empty headings and preserves the query when clearing filters", async () => {
+  await render();
+  await search("chicken");
+  expect(texts()).toContain("Recipes named chicken");
+  expect(texts()).toContain("Recipes that use chicken");
+  await tap("Meals");
+  await search("Cointreau");
+  expect(row_ids()).toHaveLength(0);
+  await tap("Search all recipes");
+  expect(row_ids()).toHaveLength(17);
+  expect(texts()).not.toContain("Recipes named Cointreau");
+  expect(texts()).toContain("Recipes that use Cointreau");
+  expect(card("margarita").props.accessibilityLabel).toContain("matched by ingredient");
+  expect(nodes((node) => node.type === "TextInput")[0].props.value).toBe("Cointreau");
+  expect(
+    nodes((node) => node.type === "Text" && node.props.accessibilityLiveRegion === "polite" && text_of(node) === "17 recipes"),
+  ).toHaveLength(1);
+});
+it("distinguishes alcohol-free originals from adaptations and provides recovery", async () => {
+  await render();
+  await tap("Drinks");
+  await filters();
+  await tap("Alcohol-free");
+  await tap("Show 0 recipes");
+  expect(row_ids()).toHaveLength(0);
+  await tap("Show drinks with alcohol-free versions");
+  expect(row_ids()).toHaveLength(281);
+  expect(texts()).toContain("Open a drink and choose its alcohol-free version.");
+});
+it("offers spelling recovery and collection cards on no results", async () => {
+  await render();
+  await search("chiken");
+  expect(row_ids()).toHaveLength(0);
+  expect(texts()).toContain("No recipes found for “chiken”.");
+  expect(texts()).toContain("Did you mean");
+  expect(texts()).toContain("Browse collections");
+  await tap("chicken");
+  expect(row_ids().length).toBeGreaterThan(0);
+});
+it("offers suggestions while typing and recent/popular searches without writing on every key", async () => {
+  await render();
+  await focus();
+  expect(texts()).toContain("Recent");
+  expect(texts()).toContain("Popular");
+  await search("chana");
+  expect(texts()).toContain("Suggestions");
+  expect(mocks.storage.size).toBe(0);
+  await tap("Chana masala");
+  expect(nodes((node) => node.type === "TextInput")[0].props.value).toBe("Chana masala");
+  await tap("Clear search");
+  await focus();
+  expect(nodes((node) => node.type === "Chip" && node.props.label === "Chana masala")).toHaveLength(1);
+  await tap("Clear recent searches");
+  expect(nodes((node) => node.type === "Chip" && node.props.label === "Chana masala")).toHaveLength(0);
+});
+it("bookmarks save and unsave, guard double taps, and route to the existing paywall at the free Saved limit", async () => {
+  await render();
+  await search("chana");
+  await tap("Save Chana masala");
+  expect(await mocks.saved.list()).toHaveLength(1);
+  await tap("Remove Chana masala from Saved");
+  expect(await mocks.saved.list()).toHaveLength(0);
+  for (const name of ["Chana masala", "Ropa Vieja", "Fish and chips"]) {
+    await search(name);
+    await tap(`Save ${name}`);
+  }
+  await search("Old Fashioned");
+  await tap("Save Old Fashioned");
+  expect(await mocks.saved.list()).toHaveLength(3);
+  expect(router.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "saved" } });
+});
+it("uses one column at large font sizes and retains Home route reset behavior", async () => {
+  mocks.width = 411;
   mocks.params = { shelf: "quick", open: "1" };
   await render();
-  expect(selected()).toEqual(["30 minutes or less", "Meals"]);
-  await tap_chip("Plant-packed");
+  expect(nodes((node) => node.props.testID === "explore-grid-row")[0].props.accessibilityLabel).toBe("2 column recipe grid");
+  await filters();
+  await tap("Plant-packed");
   await search("lentil");
-  // Back to Explore by the tab bar: the same link, so the person's filters and search stay.
   await show();
-  expect(selected()).toEqual(["30 minutes or less", "Meals", "Plant-packed"]);
-  expect(query()).toBe("lentil");
-  // Home's See all again, for the same row: it opens that row afresh.
+  expect(nodes((node) => node.type === "TextInput")[0].props.value).toBe("lentil");
   mocks.params = { shelf: "quick", open: "2" };
+  mocks.font_scale = 1.8;
   await show();
-  expect(selected()).toEqual(["30 minutes or less", "Meals"]);
-  expect(query()).toBe("");
-  // Another row: only that row.
-  await tap_chip("Vegetarian");
-  mocks.params = { shelf: "brunch", open: "3" };
+  expect(nodes((node) => node.type === "TextInput")[0].props.value).toBe("");
+  expect(nodes((node) => node.props.testID === "explore-grid-row")[0].props.accessibilityLabel).toBe("1 column recipe grid");
+  expect(nodes((node) => node.type === "Pressable" && node.props.accessibilityLabel === "Filters · 1")).toHaveLength(1);
+});
+it("uses Drinks display wording in controls, headings and shared card metadata", async () => {
+  await render();
+  await tap("Drinks");
+  await filters();
+  const labels = nodes((node) => node.type === "Text" || node.type === "Chip").map((node) => String(node.props.label ?? text_of(node)));
+  // Explore adapts display titles too, while opening and saving retain the bundled identity.
+  expect(labels.filter((label) => /\bcocktails?\b/i.test(label))).toEqual([]);
+  await search("Old Fashioned");
+  expect(card("old-fashioned").props.accessibilityLabel).toBe("Old Fashioned, Drink, 3 min");
+});
+it("ignores repeated bookmark taps while a save is pending", async () => {
+  const save = vi.spyOn(mocks.saved, "save");
+  await render();
+  await search("chana");
+  await act(async () => {
+    const button = nodes((node) => node.type === "Pressable" && node.props.accessibilityLabel === "Save Chana masala")[0];
+    (button.props.onPress as () => void)();
+    (button.props.onPress as () => void)();
+  });
+  expect(save).toHaveBeenCalledTimes(1);
+  expect(await mocks.saved.list()).toHaveLength(1);
+});
+it("cancels a pending plan check on account switch and never saves it into either account", async () => {
+  let finish: (result: { premium: boolean }) => void = () => {};
+  mocks.photos_left = undefined;
+  mocks.allowance.mockReturnValue(
+    new Promise<{ premium: boolean }>((resolve) => {
+      finish = resolve;
+    }),
+  );
+  const original = mocks.saved;
+  await render();
+  await search("chana");
+  await tap("Save Chana masala");
+  expect(mocks.allowance).toHaveBeenCalled();
+  mocks.saved = create_saved_recipes({ getItem: async () => null, setItem: async () => {}, removeItem: async () => {} }, "other-account");
   await show();
-  expect(selected()).toContain("Brunch");
-  expect(selected()).not.toContain("Vegetarian");
-  expect(selected()).not.toContain("30 minutes or less");
-  mocks.params = {};
-  tree.unmount();
+  await act(async () => finish({ premium: true }));
+  expect(await original.list()).toHaveLength(0);
+  expect(await mocks.saved.list()).toHaveLength(0);
+  expect(nodes((node) => node.type === "Pressable" && node.props.accessibilityLabel === "Save Chana masala")).toHaveLength(1);
 });

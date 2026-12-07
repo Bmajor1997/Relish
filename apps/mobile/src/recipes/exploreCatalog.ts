@@ -13,11 +13,12 @@ export type ExploreFilters = {
   kind: "all" | Kind;
   quick: boolean;
   plant: boolean;
-  diet: "vegetarian" | "vegan" | null;
+  diet: "vegetarian" | "vegan" | "gluten-free" | "dairy-free" | "nut-free" | null;
+  max_minutes?: number | null;
   spirit: Spirit | null;
   alcohol: AlcoholFilter | null;
   collection: ShelfId | null;
-  sort: "name" | "quickest";
+  sort: "recommended" | "name" | "quickest";
 };
 export const DEFAULT_EXPLORE_FILTERS: ExploreFilters = {
   kind: "all",
@@ -27,7 +28,8 @@ export const DEFAULT_EXPLORE_FILTERS: ExploreFilters = {
   spirit: null,
   alcohol: null,
   collection: null,
-  sort: "name",
+  sort: "recommended",
+  max_minutes: null,
 };
 export type ExploreEntry = {
   dish: CollectionDish;
@@ -37,6 +39,7 @@ export type ExploreEntry = {
   label: string | null;
   vegetarian: boolean;
   vegan: boolean;
+  fits?: readonly Diet[];
   spirits: Spirit[];
   names: string[];
   ingredients: string;
@@ -45,6 +48,13 @@ export type ExploreEntry = {
   ingredient_words: string[];
 };
 export type ExploreResult = ExploreEntry & { rank: number; ingredient_match: boolean };
+
+/** Explore display wording only; bundled identities, opening and storage keep their original names. */
+export const explore_title = (title: string): string =>
+  title.replace(
+    /\bcocktail(s)?\b/gi,
+    (word, plural: string | undefined) => `${word[0] === word[0].toUpperCase() ? "Drink" : "drink"}${plural ? "s" : ""}`,
+  );
 
 export const search_text = (text: string): string =>
   text
@@ -83,10 +93,11 @@ export function explore_entries(diet: Diet | null): ExploreEntry[] {
           label: card_label(dish, diet),
           vegetarian: profile.fits.includes("vegetarian"),
           vegan: profile.fits.includes("vegan"),
+          fits: profile.fits,
           spirits: dish.kind === "cocktail" ? recipe_spirits(opened.recipe) : [],
-          names: [dish.name, ...dish.aliases, opened.recipe.title].map(search_text),
+          names: [dish.name, explore_title(dish.name), ...dish.aliases, opened.recipe.title].map(search_text),
           ingredients: search_text(opened.recipe.ingredients.map((i) => i.item).join(" ")),
-          name_words: [dish.name, ...dish.aliases, opened.recipe.title].map(search_words),
+          name_words: [dish.name, explore_title(dish.name), ...dish.aliases, opened.recipe.title].map(search_words),
           ingredient_words: opened.recipe.ingredients.flatMap((i) => search_words(i.item)),
         });
       }
@@ -97,6 +108,31 @@ export function explore_entries(diet: Diet | null): ExploreEntry[] {
 }
 
 const shelf_ids = new Map(Object.entries(SHELVES).map(([id, shelf]) => [id, new Set(shelf.dishes.map((dish) => dish.id))]));
+
+export type Recommendation = { id: string; name: string; curated_cover: boolean; collections: number; rating?: number | null };
+/** No randomness or personal ratings: optional aggregate ratings only break an otherwise equal recommendation. */
+export function compare_recommended(a: Recommendation, b: Recommendation): number {
+  return (
+    Number(b.curated_cover) - Number(a.curated_cover) ||
+    b.collections - a.collections ||
+    (b.rating ?? -1) - (a.rating ?? -1) ||
+    a.name.localeCompare(b.name) ||
+    a.id.localeCompare(b.id)
+  );
+}
+const recommendations = new WeakMap<ExploreEntry, Recommendation>();
+function recommendation(entry: ExploreEntry): Recommendation {
+  const existing = recommendations.get(entry);
+  if (existing) return existing;
+  const value = {
+    id: entry.dish.id,
+    name: entry.dish.name,
+    curated_cover: !!entry.dish.source,
+    collections: [...shelf_ids.values()].filter((ids) => ids.has(entry.dish.id)).length,
+  };
+  recommendations.set(entry, value);
+  return value;
+}
 
 // Every word in the entries, to tell a word typed in full from part of one. Built once per list of entries.
 const indexes = new WeakMap<ExploreEntry[], SearchIndex>();
@@ -162,7 +198,17 @@ function filtered(entries: ExploreEntry[], filters: ExploreFilters, terms: Term[
       continue;
     if (filters.quick && (dish.kind !== "meal" || entry.minutes === null || entry.minutes > 30)) continue;
     if (filters.plant && (dish.kind !== "meal" || !entry.label)) continue;
-    if (filters.diet && (dish.kind !== "meal" || !entry[filters.diet])) continue;
+    if (filters.max_minutes && (entry.minutes === null || entry.minutes > filters.max_minutes)) continue;
+    if (
+      filters.diet &&
+      (dish.kind !== "meal" ||
+        !(
+          entry.fits?.includes(filters.diet) ||
+          (filters.diet === "vegetarian" && entry.vegetarian) ||
+          (filters.diet === "vegan" && entry.vegan)
+        ))
+    )
+      continue;
     if (filters.spirit && (dish.kind !== "cocktail" || !entry.spirits.includes(filters.spirit))) continue;
     if (filters.alcohol) {
       if (dish.kind !== "cocktail" || !recipe.cocktail) continue;
@@ -186,6 +232,7 @@ function filtered(entries: ExploreEntry[], filters: ExploreFilters, terms: Term[
   return results.sort(
     (a, b) =>
       a.rank - b.rank ||
+      (filters.sort === "recommended" ? compare_recommended(recommendation(a), recommendation(b)) : 0) ||
       (filters.sort === "quickest" ? (a.minutes ?? Infinity) - (b.minutes ?? Infinity) : 0) ||
       a.dish.name.localeCompare(b.dish.name) ||
       a.dish.id.localeCompare(b.dish.id),
