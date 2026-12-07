@@ -3,7 +3,7 @@ export const WALL_TILE = 118;
 export const WALL_GAP = 10;
 
 /** Seconds each photo takes to slide past, so the wall drifts slowly rather than racing. */
-const SECONDS_PER_PHOTO = 4;
+const SECONDS_PER_PHOTO = 25;
 
 /**
  * How one row of the wall moves. The row is drawn twice, end to end, and slides by exactly

@@ -4,9 +4,19 @@ vi.mock("react-native-reanimated", async () => {
   const { motion_mock } = await import("./motionControl");
   const { useRef } = await import("react");
   return {
-    default: { View: "AnimatedView", Text: "Text" },
+    default: { View: "AnimatedView", Text: "Text", Image: "Image" },
+    useFrameCallback: (_callback: unknown) => ({ setActive: (active: boolean) => motion_mock.active(active) }),
     useReducedMotion: () => motion_mock.reduced,
-    useSharedValue: (value: number) => useRef({ value }).current,
+    useSharedValue: (value: number) =>
+      useRef({
+        value,
+        get() {
+          return this.value;
+        },
+        set(next: number) {
+          this.value = next;
+        },
+      }).current,
     useAnimatedStyle: (style: () => object) => style(),
     interpolateColor: (amount: number, _range: number[], colors: string[]) => colors[amount >= 0.5 ? 1 : 0],
     cancelAnimation: vi.fn(),
