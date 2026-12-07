@@ -45,7 +45,7 @@ export async function saved_as_current(item: SavedRecipe): Promise<Extract<Curre
     localPhoto: dish ? await bundled_photo_uri(dish) : item.photo_uri,
     savedId: item.id,
     ai: item.ai,
-    ...(item.mine ? { mine: true } : {}),
+    ...(item.mine ? { mine: true, ownCoverId: item.id } : {}),
     ...(dish ? (standard ? { bundledId: dish.id } : { coverDishId: dish.id }) : {}),
   };
 }

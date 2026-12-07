@@ -1,9 +1,11 @@
 // The Saved section of the Kitchen tab: saved recipes with search, meal/drink filters and folders (Premium), synced
 // with the account for Premium and restored read-only without it.
+import { KitchenHeader } from "../ui/KitchenHeader";
+import { ActionRow } from "../ui/ActionRow";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, FlatList, Pressable, Share, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { ActivityIndicator, FlatList, Share, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useApp } from "../AppContext";
 import { useCamera } from "../camera/CameraProvider";
 import { with_ingredient_allergens } from "../recipes/allergenRisk";
@@ -133,32 +135,15 @@ export function SavedView() {
 
   const header = (
     <View>
-      {!!items?.length && (
-        <View style={styles.titleRow}>
-          <Text style={[type.muted, { flex: 1 }]}>{`${items.length} saved ${items.length === 1 ? "recipe" : "recipes"}`}</Text>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Add your own recipe"
-            hitSlop={8}
-            onPress={add_own}
-            style={styles.addOwn}
-          >
-            <Ionicons name="add" size={20} color={colors.accentInk} accessible={false} />
-            <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>Add your own</Text>
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Share all saved recipes"
-            accessibilityHint="Shares the recipe text, without photos"
-            hitSlop={8}
-            onPress={() => void share_all()}
-            style={styles.shareButton}
-          >
-            <Ionicons name="share-outline" size={22} color={colors.accentInk} />
-          </Pressable>
-        </View>
-      )}
-      {!!sync_note && <Text style={[type.muted, { marginTop: 8 }]}>{sync_note}</Text>}
+      <KitchenHeader
+        count={`${items?.length ?? 0} ${(items?.length ?? 0) === 1 ? "recipe" : "recipes"}`}
+        note={sync_note}
+        help="Save recipes to find them here. Tap the folder on a recipe, or hold it, to organize your folders. Premium keeps Saved synced with your account."
+        actions={[
+          { title: "Add your own recipe", icon: "add", onPress: add_own },
+          ...(items?.length ? [{ title: "Share all saved recipes", icon: "share-outline", onPress: () => void share_all() }] : []),
+        ]}
+      />
       {load_failed && items !== null && (
         <View>
           <Notice tone="error">{"Couldn't refresh your saved recipes. What's shown may be out of date."}</Notice>
@@ -193,9 +178,6 @@ export function SavedView() {
               ))}
             </View>
           )}
-          {premium === true && !folders.length && (
-            <Text style={type.muted}>Tap the folder on a recipe, or hold the recipe, to put it in a folder.</Text>
-          )}
         </>
       )}
     </View>
@@ -225,11 +207,13 @@ export function SavedView() {
     return (
       <View style={[styles.screen, { paddingHorizontal: 20 }]}>
         {header}
-        <Text style={type.heading}>No saved recipes yet</Text>
+        <Text style={type.heading} accessibilityRole="header">
+          No saved recipes yet
+        </Text>
         <Text style={type.muted}>Tap Save on a recipe to find it here again.</Text>
         <Button label="Browse recipes" onPress={() => router.navigate({ pathname: "/explore", params: { open: String(Date.now()) } })} />
-        <Button label="Open camera" variant="secondary" onPress={open_camera} />
-        <Button label="Add your own recipe" variant="secondary" onPress={add_own} />
+        <ActionRow icon="camera-outline" title="Open camera" onPress={open_camera} />
+        <ActionRow icon="add" title="Add your own recipe" onPress={add_own} />
       </View>
     );
   }
@@ -247,7 +231,7 @@ export function SavedView() {
             filter === "mine" && !items.some((s) => s.mine) ? (
               <View style={{ marginTop: 12 }}>
                 <Text style={type.muted}>{"Recipes you add yourself show here. Type one in, or read it from a recipe card."}</Text>
-                <Button label="Add your own recipe" variant="secondary" onPress={add_own} />
+                <ActionRow icon="add" title="Add your own recipe" onPress={add_own} />
               </View>
             ) : (
               <Text style={[type.muted, { marginTop: 12 }]}>No saved recipes match that search.</Text>
@@ -260,6 +244,7 @@ export function SavedView() {
         renderItem={({ item }) => (
           <SavedCard
             item={item}
+            kitchen
             width={cardWidth}
             height={cardWidth * 1.25}
             on_long_press={() => void start_move(item)}

@@ -54,6 +54,7 @@ import { usePreferences } from "../settings/PreferencesProvider";
 import { OwnRecipeLimitError, SavedLimitError } from "../saved/savedRecipes";
 import { STORE_URL } from "../settings/legalLinks";
 import { useTips } from "../tips/TipsProvider";
+import { RecipeCover } from "../ui/RecipeCover";
 import { FocusedCover } from "../ui/FocusedCover";
 import { TipBubble } from "../ui/TipBubble";
 import { Button, Chip, fonts, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
@@ -885,7 +886,15 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
       <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 110 + insets.bottom }}>
         {/* Cover photo from the shared library; the app's art shows while it's being created. */}
         <View style={[styles.cover, { width, height: coverHeight }]}>
-          {coverUri ? (
+          {mine && !coverUri ? (
+            <RecipeCover
+              id={current.ownCoverId ?? current.savedId ?? recipe.title}
+              title={recipe.title}
+              kind={kind}
+              width={width}
+              height={coverHeight}
+            />
+          ) : coverUri ? (
             <FocusedCover uri={coverUri} width={width} height={coverHeight} label={cover_label} />
           ) : (
             <View style={[StyleSheet.absoluteFill, styles.placeholder]}>

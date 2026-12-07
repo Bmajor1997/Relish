@@ -70,7 +70,7 @@ export async function open_candidate(
       // A copy of a recipe made with AI keeps its reminder to check ingredients and allergens, and Report.
       ...(candidate.ai ? { ai: true } : {}),
       // Someone's own recipe that has left Saved still opens as theirs.
-      ...(candidate.mine ? { mine: true } : {}),
+      ...(candidate.mine ? { mine: true, ownCoverId: candidate.saved_id ?? candidate.recipe.title } : {}),
       ...planned,
     });
   }
