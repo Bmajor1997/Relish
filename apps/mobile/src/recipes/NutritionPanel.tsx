@@ -208,7 +208,8 @@ function EstimatedNutrition({ recipe }: { recipe: Recipe }) {
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     grid: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 8 },
-    cell: { minWidth: 92, flexGrow: 1, padding: 10, borderRadius: 12, backgroundColor: colors.surface },
+    // Two tiles to a row (2 by 2 for the main four and for the rest), so none is left alone at full width.
+    cell: { flexBasis: "40%", flexGrow: 1, padding: 10, borderRadius: 12, backgroundColor: colors.surface },
     value: { color: colors.text, fontSize: 18, fontWeight: "700" },
     link: { color: colors.accentInk, fontWeight: "600" },
   });
