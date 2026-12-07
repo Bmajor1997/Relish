@@ -125,24 +125,52 @@ it("each See all opens its row afresh, even the same row twice, so earlier Explo
   tree.unmount();
 });
 
-it("shows Meal plan, Shopping list and Pantry as equal-width buttons in one sideways-scrolling row", async () => {
+it("shows all shortcuts in one equal-width non-scrolling bar, and only the latest tap navigates after 200 ms", async () => {
+  vi.useFakeTimers();
+  mocks.navigate.mockClear();
   let tree!: Rendered;
   await act(async () => {
     tree = create(createElement(HomeScreen));
   });
-  const labels = ["Open your meal plan", "Open your shopping list", "Open your pantry"];
-  const buttons = labels.map((l) => tree.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === l)[0]);
-  const style_of = (b: Instance) => {
-    const style = (b.props.style as (s: { pressed: boolean }) => object[])({ pressed: false });
-    return Object.assign({}, ...style.filter(Boolean)) as { width?: number; flexGrow?: number };
-  };
-  const widths = buttons.map((b) => style_of(b).width);
-  expect(widths[0]).toBeGreaterThan(0);
-  expect(new Set(widths).size).toBe(1);
-  expect(buttons.every((b) => style_of(b).flexGrow === undefined)).toBe(true);
-  // All three share one horizontal scroll row, so Pantry never drops onto a line of its own.
-  const rows = tree.root.findAll((i) => i.type === "ScrollView" && i.props.horizontal === true);
-  const row = rows.find((r) => labels.every((l) => r.findAll((i) => i.props.accessibilityLabel === l).length > 0));
-  expect(row).toBeDefined();
-  tree.unmount();
+  const labels = ["Meal plan", "Shopping list", "Pantry"];
+  const buttons = labels.map(
+    (label) => tree.root.findAll((node) => node.type === "Pressable" && node.props.accessibilityLabel === label)[0],
+  );
+  for (const button of buttons) {
+    expect(button.props.accessibilityRole).toBe("button");
+    expect(button.props.accessibilityState).toEqual({ selected: false });
+    expect(button.props.style).toMatchObject({ flex: 1, minHeight: 44 });
+  }
+  expect(
+    tree.root.findAll(
+      (node) =>
+        node.type === "ScrollView" &&
+        node.props.horizontal === true &&
+        labels.every((label) => node.findAll((child) => child.props.accessibilityLabel === label).length),
+    ),
+  ).toHaveLength(0);
+  await act(async () => {
+    (buttons[0].props.onPress as () => void)();
+    vi.advanceTimersByTime(100);
+  });
+  expect(mocks.navigate).not.toHaveBeenCalled();
+  await act(async () => {
+    (buttons[1].props.onPress as () => void)();
+    vi.advanceTimersByTime(199);
+  });
+  expect(mocks.navigate).not.toHaveBeenCalled();
+  await act(async () => {
+    vi.advanceTimersByTime(1);
+  });
+  expect(mocks.navigate).toHaveBeenCalledTimes(1);
+  expect(mocks.navigate).toHaveBeenCalledWith({ pathname: "/saved", params: { section: "list", at: expect.any(String) } });
+  await act(async () => {
+    (buttons[2].props.onPress as () => void)();
+    tree.unmount();
+  });
+  await act(async () => {
+    vi.advanceTimersByTime(250);
+  });
+  expect(mocks.navigate).toHaveBeenCalledTimes(1);
+  vi.useRealTimers();
 });

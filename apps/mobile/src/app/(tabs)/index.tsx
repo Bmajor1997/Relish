@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect } from "expo-router";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { FlatList, Image, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../../AppContext";
@@ -14,6 +14,8 @@ import { useCardLabel, useOpenWallDish, useOpeningDiet } from "../../recipes/use
 import { useOnboarding } from "../../onboarding/OnboardingProvider";
 import { usePremium } from "../../paywall/usePremium";
 import { type KitchenSection, open_kitchen } from "../../planner/kitchen";
+import { SegmentedTabs } from "../../ui/SegmentedTabs";
+import { HOME_TAB_DELAY } from "../../ui/segmentedMotion";
 import { greeting } from "../../ui/greeting";
 import { CardLabel } from "../../ui/CardLabel";
 import { PhotoCard } from "../../ui/PhotoCard";
@@ -232,35 +234,45 @@ function SectionHeader({
   );
 }
 
-/**
- * A slim row of shortcuts to the Kitchen tab's Plan, List and Pantry (Premium: a lock shows for a free account). Every
- * button is the same width, in one row that scrolls sideways, so none wraps onto its own line.
- */
+/** A single connected shortcut bar. Only the newest tap navigates, after its center-out arrival. */
 function KitchenShortcuts() {
-  const { colors } = useTheme();
-  const styles = useThemedStyles(create_styles);
   const { premium } = usePremium();
-  const items: { section: KitchenSection; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
-    { section: "plan", label: "Meal plan", icon: "calendar-outline" },
-    { section: "list", label: "Shopping list", icon: "cart-outline" },
-    { section: "pantry", label: "Pantry", icon: "nutrition-outline" },
-  ];
+  const [selected, set_selected] = useState<string | null>(null);
+  const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      set_selected(null);
+      return () => {
+        if (pending.current) clearTimeout(pending.current);
+        pending.current = null;
+      };
+    }, []),
+  );
+  const choose = (key: string) => {
+    if (pending.current) clearTimeout(pending.current);
+    set_selected(key);
+    pending.current = setTimeout(() => {
+      pending.current = null;
+      open_kitchen(key as KitchenSection);
+    }, HOME_TAB_DELAY);
+  };
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.shortcuts} contentContainerStyle={styles.shortcutsRow}>
-      {items.map((item) => (
-        <Pressable
-          key={item.section}
-          accessibilityRole="button"
-          accessibilityLabel={premium === false ? `${item.label}, part of Premium` : `Open your ${item.label.toLowerCase()}`}
-          onPress={() => open_kitchen(item.section)}
-          style={({ pressed }) => [styles.shortcut, pressed && { opacity: 0.7 }]}
-        >
-          <Ionicons name={item.icon} size={18} color={colors.accentInk} accessible={false} />
-          <Text style={styles.shortcutText}>{item.label}</Text>
-          {premium === false && <Ionicons name="lock-closed" size={11} color={colors.muted} accessible={false} />}
-        </Pressable>
-      ))}
-    </ScrollView>
+    <View style={{ marginTop: 12 }}>
+      <SegmentedTabs
+        role="buttons"
+        accessibility_label="Kitchen shortcuts"
+        selected_key={selected}
+        onSelect={choose}
+        items={[
+          { key: "plan", label: "Plan", accessibility_label: "Meal plan" },
+          { key: "list", label: "List", accessibility_label: "Shopping list" },
+          { key: "pantry", label: "Pantry", accessibility_label: "Pantry" },
+        ].map((item) => ({
+          ...item,
+          accessibility_label: premium === false ? `${item.accessibility_label}, part of Premium` : item.accessibility_label,
+        }))}
+      />
+    </View>
   );
 }
 
@@ -320,28 +332,11 @@ function TonightsPick({
 }
 
 const PICK_HEIGHT = 190;
-// Wide enough for "Shopping list" with its icon and lock at the app's largest text size before it wraps.
-const SHORTCUT_WIDTH = 156;
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     pad: { paddingHorizontal: 20 },
-    // The row reaches the screen edges so it can scroll; its padding keeps the first button lined up with the search bar.
-    shortcuts: { marginTop: 12, marginHorizontal: -20 },
-    shortcutsRow: { paddingHorizontal: 20, gap: 8 },
-    shortcut: {
-      width: SHORTCUT_WIDTH,
-      paddingHorizontal: 10,
-      minHeight: 44,
-      borderRadius: 20,
-      backgroundColor: colors.surface,
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: 6,
-    },
-    shortcutText: { color: colors.text, fontSize: 15, fontWeight: "600" },
     badge: {
       alignSelf: "flex-start",
       marginTop: 10,
