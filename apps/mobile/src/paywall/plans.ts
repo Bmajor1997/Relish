@@ -65,7 +65,9 @@ export const PREMIUM_FEATURES: readonly PremiumFeature[] = [
   { icon: "leaf-outline", title: "Every diet version", detail: "Vegetarian, vegan, add meat or dairy" },
   { icon: "calendar-outline", title: "Plan the week", detail: "Meal planner and one shopping list" },
   { icon: "basket-outline", title: "Cook from your pantry", detail: "See what you can make tonight" },
-  { icon: "nutrition-outline", title: "Nutrition for any recipe", detail: "Estimates for recipes from your photos" },
+  // Estimates are for dishes and drinks found from a photo; My Recipes (typed or from a recipe card) don't get one, so
+  // the line doesn't say "any recipe" (2026-12-07 audit F6).
+  { icon: "nutrition-outline", title: "Nutrition estimates", detail: "For dishes and drinks you snap" },
   { icon: "bookmark-outline", title: "Unlimited Saved", detail: "In folders, synced to your account" },
 ];
 

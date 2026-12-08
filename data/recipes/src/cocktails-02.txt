@@ -388,7 +388,7 @@ G tiki mug or Collins glass | mint sprig | y | -
 # Strain over a large cube in a rocks glass.
 G rocks glass | lemon peel | y | -
 
-@ shaft | Shaft | 1 | 3 | 0 | - | Espresso, rum, coffee liqueur and cream, a creamy coffee cocktail.
+@ shaft | Shaft | 1 | 3 | 0 | - | Espresso, aged rum and coffee liqueur, shaken hard for a frothy, dairy-free coffee cocktail.
 - 1 | oz | aged rum
 - 1 | oz | coffee liqueur
 - 1 | oz | fresh espresso

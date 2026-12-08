@@ -1293,28 +1293,6 @@
     }
   },
   "241369630f": { "servings": 8, "plant": { "qualifying_g": 589, "dish_g": 3453, "share": 0.171, "per_serving_g": 74, "plants": 2 } },
-  "253460c509": {
-    "servings": 4,
-    "plant": { "qualifying_g": 1375, "dish_g": 1474, "share": 0.933, "per_serving_g": 344, "plants": 4 },
-    "nutrition": {
-      "per_serving": {
-        "calories": 493.1,
-        "protein_g": 15.7,
-        "carbs_g": 71.0,
-        "fat_g": 19.3,
-        "saturated_fat_g": 9.2,
-        "fiber_g": 10.1,
-        "sugar_g": 22.7,
-        "sodium_mg": 198.2
-      },
-      "at_least": ["calories", "fat_g", "saturated_fat_g"],
-      "left_out": ["scotch bonnet, minced (no USDA data)"],
-      "notes": [
-        "black-eyed peas: canned or cooked, worked out from USDA's dry food at its cooked weight",
-        "oil soaked up in frying isn't counted"
-      ]
-    }
-  },
   "261cc8720c": {
     "servings": 4,
     "plant": { "qualifying_g": 315, "dish_g": 1335, "share": 0.236, "per_serving_g": 79, "plants": 2 },

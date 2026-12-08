@@ -4333,25 +4333,6 @@
     "make_ahead": "",
     "variations": []
   },
-  "black-rose": {
-    "title": "Black Rose",
-    "description": "Bourbon with grenadine and Peychaud's bitters.",
-    "servings": 1,
-    "prep_minutes": 3,
-    "cook_minutes": 0,
-    "ingredients": [
-      { "amount": "2", "unit": "oz", "item": "bourbon" },
-      { "amount": "1/4", "unit": "oz", "item": "grenadine" },
-      { "amount": "2", "unit": "dashes", "item": "Peychaud's bitters" }
-    ],
-    "steps": ["Stir everything with ice.", "Strain over ice in a rocks glass."],
-    "allergens": [],
-    "cocktail": { "glass": "rocks glass", "garnish": "flamed lemon peel", "alcoholic": true, "non_alcoholic_version": null },
-    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
-    "tips": [],
-    "make_ahead": "",
-    "variations": []
-  },
   "fitzgerald": {
     "title": "Fitzgerald",
     "description": "A gin sour with Angostura bitters.",
@@ -5368,7 +5349,7 @@
   },
   "shaft": {
     "title": "Shaft",
-    "description": "Espresso, rum, coffee liqueur and cream, a creamy coffee cocktail.",
+    "description": "Espresso, aged rum and coffee liqueur, shaken hard for a frothy, dairy-free coffee cocktail.",
     "servings": 1,
     "prep_minutes": 3,
     "cook_minutes": 0,
@@ -8635,36 +8616,6 @@
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "tips": ["Serve it the classic way, with fried ripe plantain and grilled or fried chicken."],
-    "make_ahead": "",
-    "variations": []
-  },
-  "ghanaian-red-red": {
-    "title": "Ghanaian Red Red",
-    "description": "Black-eyed peas stewed in red palm oil and tomato, served with fried plantains.",
-    "servings": 4,
-    "prep_minutes": 15,
-    "cook_minutes": 40,
-    "ingredients": [
-      { "amount": "2", "unit": "cans (15 oz)", "item": "black-eyed peas, drained" },
-      { "amount": "1/3", "unit": "cup", "item": "red palm oil" },
-      { "amount": "1", "unit": "", "item": "onion, chopped" },
-      { "amount": "2", "unit": "cloves", "item": "garlic, minced" },
-      { "amount": "1", "unit": "tbsp", "item": "grated ginger" },
-      { "amount": "1", "unit": "", "item": "scotch bonnet, minced" },
-      { "amount": "1", "unit": "can (14 oz)", "item": "crushed tomatoes" },
-      { "amount": "2", "unit": "", "item": "ripe plantains, sliced" },
-      { "amount": "", "unit": "", "item": "salt and oil for frying" }
-    ],
-    "steps": [
-      "Heat the palm oil and cook the onion, garlic, ginger and pepper until soft.",
-      "Add the tomatoes and simmer 15 minutes.",
-      "Add the black-eyed peas and 1/2 cup water and simmer 15 minutes, mashing a few. Season.",
-      "Fry the plantains until caramelized and serve alongside."
-    ],
-    "allergens": [],
-    "cocktail": null,
-    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-    "tips": [],
     "make_ahead": "",
     "variations": []
   },

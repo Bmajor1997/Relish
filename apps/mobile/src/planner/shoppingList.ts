@@ -1,9 +1,10 @@
 // The shopping list (Premium): ingredients from saved or planned recipes, with the same ingredient in the same unit
 // added together ("1 cup rice" and "1/2 cup rice" make "1 1/2 cups rice"). Kept on the phone for each account.
 import type { KeyValueStorage } from "../saved/savedRecipes";
-import { format_quantity, parse_quantity, scale_amount } from "../recipes/scale";
+import { format_quantity, parse_quantity, parse_range, scale_amount } from "../recipes/scale";
 import type { Ingredient, Recipe } from "../recipes/types";
 import { always_on_hand } from "./ingredientNames";
+import { one_at_a_time_for } from "../saved/keyQueue";
 
 export type ShoppingItem = {
   id: string;
@@ -123,14 +124,15 @@ export function plural_name(name: string): string {
     .join("");
 }
 
-/** An amount as a low and high end: "2" is 2 to 2, "1-2" or "1–2" is 1 to 2; null when it isn't a number. */
+/**
+ * An amount as a low and high end: "2" is 2 to 2; "1-2", "1–2" or "1 to 2" is 1 to 2. It uses the same range reader
+ * as scaling, so a recipe's "6 to 8" adds up across planned meals instead of being kept once as text. Null when it
+ * isn't a number.
+ */
 export function parse_amount(text: string): { low: number; high: number } | null {
   const t = text.trim();
-  const range = /^(.+?)\s*[-–]\s*(.+)$/.exec(t);
-  if (range) {
-    const [low, high] = [parse_quantity(range[1]), parse_quantity(range[2])];
-    if (low !== null && high !== null && high >= low) return { low, high };
-  }
+  const range = parse_range(t);
+  if (range && range.high >= range.low) return range;
   const n = parse_quantity(t);
   return n === null ? null : { low: n, high: n };
 }
@@ -285,15 +287,27 @@ function parse_stored(v: unknown): Stored {
 /** What adding the week's planned meals did, for the screen to say. */
 export type PlannedResult = { items: ShoppingItem[]; skipped: string[]; added: number; already: number; covered: number };
 
+type Listener = (items: ShoppingItem[]) => void;
+const all_listeners = new WeakMap<object, Map<string, Set<Listener>>>();
+function listeners_for(storage: object, key: string): Set<Listener> {
+  let by_key = all_listeners.get(storage);
+  if (!by_key) {
+    by_key = new Map();
+    all_listeners.set(storage, by_key);
+  }
+  let set = by_key.get(key);
+  if (!set) {
+    set = new Set();
+    by_key.set(key, set);
+  }
+  return set;
+}
+
 /** One account's shopping list on this phone. Changes run one at a time, so quick taps never undo each other. */
 export function create_shopping_list(storage: KeyValueStorage, uid: string, { new_id = random_id }: { new_id?: () => string } = {}) {
   const name = shopping_storage_name(uid);
-  let queue: Promise<unknown> = Promise.resolve();
-  const one_at_a_time = <T>(change: () => Promise<T>): Promise<T> => {
-    const run = queue.then(change);
-    queue = run.catch(() => undefined);
-    return run;
-  };
+  // Shared with every other store object for this account's list (see keyQueue.ts).
+  const one_at_a_time = one_at_a_time_for(storage, name);
   async function read(): Promise<Stored> {
     // A failed read is passed on, so a change stops instead of saving over the stored data; only data that can't be
     // parsed (damaged) is read as empty.
@@ -305,7 +319,8 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
     }
   }
   // Told about every saved change (an item added, ticked or removed anywhere), so the Kitchen tab's badge keeps up.
-  const listeners = new Set<(items: ShoppingItem[]) => void>();
+  // Shared like the queue, so a change finished by an earlier store object for this account still reaches the badge.
+  const listeners = listeners_for(storage, name);
   const change_stored = (fn: (stored: Stored) => Stored) =>
     one_at_a_time(async () => {
       const stored = await read();

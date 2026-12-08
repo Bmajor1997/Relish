@@ -119,7 +119,7 @@ it("goes from a recipe into the log and from Kitchen back to the entry and its r
   const kitchen = await render(createElement(LogView));
   expect(JSON.stringify(kitchen.toJSON())).toContain("Chana Masala");
   await press(kitchen, "About this section");
-  expect(JSON.stringify(kitchen.toJSON())).toContain("isn't synced");
+  expect(JSON.stringify(kitchen.toJSON())).toContain("never sent to Relish's servers");
   await press(kitchen, "Close sheet");
   const row = kitchen.root.findAllByProps({ testID: `log-entry-${entry.id}` })[0];
   await act(async () => (row.props.onPress as () => void)());

@@ -53,14 +53,24 @@ export function format_quantity(value: number): string {
   return whole ? `${whole} ${best[1]}` : best[1];
 }
 
+/**
+ * A range's two ends: "2-3", "2–3" or "6 to 8" (and "1/2 to 1"); null when the text isn't a range of two numbers.
+ * The one place ranges are read, so scaling and the shopping list agree on what a range is.
+ */
+export function parse_range(amount: string): { low: number; high: number } | null {
+  const range = /^(.+?)\s*(?:[-–]|\bto\b)\s*(.+)$/.exec(amount.trim());
+  if (!range) return null;
+  const [low, high] = [parse_quantity(range[1]), parse_quantity(range[2])];
+  return low !== null && high !== null ? { low, high } : null;
+}
+
 /** Scales "2", "1 1/2" or a range like "2-3" or "6 to 8"; returns the original text when it can't be scaled. */
 export function scale_amount(amount: string, factor: number): string {
   if (factor === 1 || !amount.trim()) return amount;
-  const range = /^(.+?)\s*(?:[-–]|\bto\b)\s*(.+)$/.exec(amount.trim());
+  const range = parse_range(amount);
   if (range) {
-    const [a, b] = [parse_quantity(range[1]), parse_quantity(range[2])];
     const joiner = /\bto\b/.test(amount) ? " to " : "-";
-    if (a !== null && b !== null) return `${format_quantity(a * factor)}${joiner}${format_quantity(b * factor)}`;
+    return `${format_quantity(range.low * factor)}${joiner}${format_quantity(range.high * factor)}`;
   }
   const n = parse_quantity(amount);
   return n === null ? amount : format_quantity(n * factor);

@@ -165,5 +165,7 @@ Compared with the old entry-count rule (regular recipes):
 - **Kitchen → Log:** entries by day, newest first. An entry opens to change the amount or time, delete it (with a
   confirmation), or open the recipe as it was logged.
 - **Storage:** on this phone, per account (`mealsandmixers.log.v1.<uid>` in AsyncStorage), like the meal plan.
-  **Not synced or backed up**, and the screen says so. Signing in as someone else shows their log; deleting the
+  **Never sent to Relish's servers.** The phone's own backup (Android Auto Backup, iCloud) may still copy it, as it
+  does other app data, and the screen and privacy policy say so (2026-12-07 audit F5: an earlier "not backed up"
+  promise didn't match Android's default backup). Signing in as someone else shows their log; deleting the
   account clears it. Signed out, "Add to log" asks you to sign in.

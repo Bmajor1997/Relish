@@ -49,9 +49,9 @@ const fixture = (id: string, name: string, ingredients: string, minutes: number 
 });
 
 it("preserves catalog records and filters by kind", () => {
-  expect(regular).toHaveLength(800);
-  expect(filter({ kind: "meal" })).toHaveLength(394);
-  expect(filter({ kind: "cocktail" })).toHaveLength(406);
+  expect(regular).toHaveLength(798);
+  expect(filter({ kind: "meal" })).toHaveLength(393);
+  expect(filter({ kind: "cocktail" })).toHaveLength(405);
 });
 
 it("uses total elapsed time, includes 30 minutes, and sorts unknown times last", () => {
