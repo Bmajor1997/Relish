@@ -1,6 +1,6 @@
 // Edit or delete a manual entry or a saved recipe portion.
 import { router, useLocalSearchParams } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { UndoBar } from "../ui/UndoBar";
 import { ActionRow } from "../ui/ActionRow";
@@ -31,6 +31,15 @@ export default function LogEntryScreen() {
     set_entry(null);
   }, []);
   const [problem, set_problem] = useState<string | null>(null);
+  // A save that finishes after the person pressed Back must not go Back again: that would close the screen they're on
+  // now. "Open recipe" and "Delete entry" wait while a save runs, so nothing else opens above this screen meanwhile.
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   useEffect(() => {
     let live = true;
@@ -71,7 +80,7 @@ export default function LogEntryScreen() {
     set_problem(null);
     try {
       await log.update(entry.id, { at, calories: value, ...(entry.manual ? { name } : { amount }) });
-      router.back();
+      if (mounted.current) router.back();
     } catch (error) {
       set_problem(error instanceof Error ? error.message : "Couldn't save the change. Please try again.");
     } finally {
@@ -135,8 +144,17 @@ export default function LogEntryScreen() {
         {problem && <Notice tone="error">{problem}</Notice>}
         <View style={{ height: 12 }} />
         <Button label="Save changes" busy={busy} disabled={!changed || !!removed} onPress={() => void save()} />
-        {!entry.manual && <ActionRow icon="book-outline" title="Open recipe" onPress={() => void open_logged_recipe(entry, set_current)} />}
-        {!removed && <ActionRow icon="trash-outline" title="Delete entry" onPress={() => void remove()} />}
+        {!entry.manual && (
+          <ActionRow
+            icon="book-outline"
+            title="Open recipe"
+            disabled={busy}
+            onPress={() => {
+              if (!busy) void open_logged_recipe(entry, set_current);
+            }}
+          />
+        )}
+        {!removed && <ActionRow icon="trash-outline" title="Delete entry" disabled={busy} onPress={() => void remove()} />}
       </ScrollView>
       {removed && (
         <UndoBar

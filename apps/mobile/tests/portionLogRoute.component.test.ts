@@ -38,6 +38,8 @@ vi.mock("expo-router", () => ({
 vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({ downloadAsync: async () => undefined, localUri: "file:///cover.jpg" }) } }));
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("react-native", () => ({
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method name
+  AppState: { addEventListener: () => ({ remove: () => undefined }) },
   Keyboard: { addListener: () => ({ remove: () => undefined }) },
   Platform: { OS: "android" },
   View: "View",
@@ -71,6 +73,7 @@ const { AddToLog } = await import("../src/log/AddToLog");
 const { LogView } = await import("../src/log/LogView");
 const { default: LogEntryScreen } = await import("../src/app/log-entry");
 const { NutritionPanel, per_serving_basis } = await import("../src/recipes/NutritionPanel");
+const { shift_at } = await import("../src/log/LogControls");
 const { built_facts } = await import("../src/recipes/nutrition");
 
 const CHANA = parse_recipe(recipes["chana-masala"]);
@@ -350,5 +353,80 @@ it("Undo expiry cannot close a recipe opened above the deleted log entry", async
   } finally {
     await act(async () => screen.unmount());
     vi.useRealTimers();
+  }
+});
+
+it("a save that finishes after the person left never goes Back again, and the recipe waits for the save", async () => {
+  const base = create_portion_log(memory_storage(), "alice");
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => (release = resolve));
+  const log = { ...base, update: async (...args: Parameters<typeof base.update>) => (await gate, base.update(...args)) };
+  const entry = await base.add({
+    kind: "meal",
+    recipe: CHANA,
+    amount: 1,
+    version: "Regular",
+    at: "2026-12-07T18:00",
+    bundled_id: "chana-masala",
+  });
+  mocks.app = { log, set_current: vi.fn() };
+  mocks.params = { id: entry.id };
+  const screen = await render(createElement(LogEntryScreen));
+  await press(screen, "More servings");
+  await press(screen, "Save changes");
+  const open = screen.root.findAllByProps({ accessibilityLabel: "Open recipe" }).find((node) => typeof node.props.onPress === "function")!;
+  expect(open.props.disabled).toBe(true);
+  await act(async () => screen.unmount()); // Back while saving
+  await act(async () => {
+    release();
+    await gate;
+  });
+  await vi.waitFor(async () => expect(((await base.get(entry.id)) as { amount?: number } | null)?.amount).toBe(1.25));
+  expect(mocks.back).not.toHaveBeenCalled();
+  expect(mocks.push).not.toHaveBeenCalledWith("/recipe");
+});
+
+it("moves today's calories to the new day at midnight while the log stays open", async () => {
+  vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+  try {
+    vi.setSystemTime(new Date(2026, 11, 7, 23, 58));
+    const log = create_portion_log(memory_storage(), "alice");
+    await log.set_goal(2000);
+    await log.add_manual({ kind: "meal", name: "Late soup", at: "2026-12-07T23:50", calories: 500 });
+    mocks.app = { log };
+    const view = await render(createElement(LogView));
+    expect(JSON.stringify(view.toJSON())).toContain("1,500 calories left");
+    await act(async () => {
+      vi.advanceTimersByTime(7 * 60000);
+    });
+    const after = JSON.stringify(view.toJSON());
+    expect(after).toContain("0 entries today");
+    expect(after).toContain("2,000 calories left");
+    expect(after).toContain("Yesterday");
+    await act(async () => view.unmount());
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it("steps the day and time by the wall clock across daylight-saving changes", () => {
+  const tz = process.env.TZ;
+  process.env.TZ = "America/New_York";
+  try {
+    const now = new Date(2026, 11, 8);
+    expect(shift_at("2026-03-07T19:30", 1440, now)).toBe("2026-03-08T19:30");
+    expect(shift_at("2026-03-09T19:30", -1440, now)).toBe("2026-03-08T19:30");
+    expect(shift_at("2026-10-31T19:30", 1440, now)).toBe("2026-11-01T19:30");
+    expect(shift_at("2026-11-02T08:00", -1440, now)).toBe("2026-11-01T08:00");
+    // Through the hour the clock skips, and the hour it repeats, each tap still moves the way it says.
+    expect(shift_at("2026-03-08T01:45", 15, now)).toBe("2026-03-08T03:00");
+    expect(shift_at("2026-03-08T03:00", -15, now)).toBe("2026-03-08T01:45");
+    expect(shift_at("2026-11-01T01:45", 15, now)).toBe("2026-11-01T02:00");
+    expect(shift_at("2026-11-01T02:00", -15, now)).toBe("2026-11-01T01:45");
+    // Never past now.
+    expect(shift_at("2026-12-07T23:50", 1440, now)).toBe("2026-12-08T00:00");
+  } finally {
+    if (tz === undefined) delete process.env.TZ;
+    else process.env.TZ = tz;
   }
 });

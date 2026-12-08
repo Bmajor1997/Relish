@@ -9,6 +9,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { day_key, day_label } from "../planner/mealPlan";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { useLocalClock } from "../ui/useLocalClock";
 import { entry_calories } from "./calories";
 import { calorie_total, DailyCalories, ManualLogForm, MissingCalorieAction } from "./CalorieLogControls";
 import { added_message, entry_title } from "./logDisplay";
@@ -59,6 +60,8 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
   const undoing = useRef(false);
   const expire_undo = useCallback(() => set_history(null), []);
   const [failed, set_failed] = useState(false);
+  // "Today" moves on at midnight and when the app comes back to the front, even if this screen stays open.
+  const { now, refresh: refresh_clock } = useLocalClock();
   const reload = useCallback(async () => {
     if (!log) return;
     try {
@@ -70,6 +73,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
   }, [log]);
   useFocusEffect(
     useCallback(() => {
+      refresh_clock();
       void reload();
       let focused = true;
       void log?.get_goal().then(
@@ -83,7 +87,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
       return () => {
         focused = false;
       };
-    }, [log, reload]),
+    }, [log, reload, refresh_clock]),
   );
 
   if (!log) {
@@ -124,7 +128,6 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
     if (unknown.length === 1) open_entry(unknown[0], true);
     else if (unknown.length > 1) set_sheet({ day });
   }
-  const now = new Date();
   const today = day_key(now);
   const today_entries = (entries ?? []).filter((entry) => entry.at.slice(0, 10) === today);
   return (

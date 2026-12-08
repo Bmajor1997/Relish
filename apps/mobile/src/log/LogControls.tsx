@@ -18,9 +18,24 @@ export function when_label(at: string, now: Date): string {
   return `${day_label(at.slice(0, 10), now)}, ${time}`;
 }
 
-/** Moves a stored time by minutes (a day is 1440), never past now. */
+/**
+ * Moves a stored time by minutes (a day is 1440), never past now. It steps the clock on the wall, not elapsed time, so
+ * "a day later" keeps the time of day across a daylight-saving change. Where that lands on a time the clock skips (or
+ * would step the wrong way through the repeated hour), it falls back to elapsed time, so each tap still moves the
+ * right way.
+ */
 export function shift_at(at: string, minutes: number, now: Date): string {
-  const next = new Date(at_date(at).getTime() + minutes * 60000);
+  const from = at_date(at);
+  const days = Math.trunc(minutes / 1440);
+  let next = new Date(
+    from.getFullYear(),
+    from.getMonth(),
+    from.getDate() + days,
+    from.getHours(),
+    from.getMinutes() + (minutes - days * 1440),
+  );
+  const wrong_way = minutes > 0 ? next.getTime() <= from.getTime() : next.getTime() >= from.getTime();
+  if (minutes !== 0 && wrong_way) next = new Date(from.getTime() + minutes * 60000);
   return local_at(next.getTime() > now.getTime() ? now : next);
 }
 
