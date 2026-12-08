@@ -448,7 +448,7 @@ describe("correcting the dish after choosing a version", () => {
     await open(ready(GIMLET, "cocktail", { bundledId: "gimlet" }));
     await press("non-alcoholic");
     expect(text()).toContain("Gimlet (non-alcoholic)");
-    // "Not the right dish?": it was a Moscow Mule, which Recipeak has.
+    // "Not the right dish?": it was a Moscow Mule, which Revel has.
     await press("Not the right dish? Enter its name");
     await act(async () => {
       (tree!.root.findByProps({ accessibilityLabel: "Dish or cocktail name" }).props.onChangeText as (v: string) => void)("Moscow Mule");
@@ -479,7 +479,7 @@ describe("a recipe opened from Saved", () => {
   });
 });
 
-describe("a typed dish name Recipeak doesn't have", () => {
+describe("a typed dish name Revel doesn't have", () => {
   async function type_name(name: string) {
     await press("Not the right dish? Enter its name");
     await act(async () => {
@@ -492,7 +492,7 @@ describe("a typed dish name Recipeak doesn't have", () => {
     await open(ready(PASTA, "meal"));
     await type_name("Ube cheesecake");
     expect(text()).toContain("We don't have this meal yet");
-    expect(text()).toContain("Relish doesn't have a recipe for Ube cheesecake yet.");
+    expect(text()).toContain("Revel doesn't have a recipe for Ube cheesecake yet.");
     expect(text()).toContain("check it a second time, and make a photo");
     expect(text()).toContain("extra recipes that come with each photo");
     expect(mocks.recipe).not.toHaveBeenCalled();
@@ -550,7 +550,7 @@ describe("typing another name on the question screen", () => {
     await open({ status: "ai-offer", kind: "meal", guesses: [guess("Ube tart"), guess("Ube pie"), guess("Ube cheesecake")] });
     await press("Ube cheesecake");
     await retype("Taro cake");
-    expect(text()).toContain("Relish doesn't have a recipe for Taro cake yet.");
+    expect(text()).toContain("Revel doesn't have a recipe for Taro cake yet.");
   });
 
   it("still stands in for the unreadable photo, so yes uses a free photo", async () => {
@@ -718,7 +718,7 @@ async function press_share() {
 
 describe("sharing", () => {
   // The "recipe or your photo?" question is an Android pop-up some phones never drew, so Share looked like it did
-  // nothing. A bundled recipe's cover is Relish's own picture, so it skips the question and shares the recipe at once.
+  // nothing. A bundled recipe's cover is Revel's own picture, so it skips the question and shares the recipe at once.
   it("shares a bundled recipe straight away, without asking about a photo that isn't the person's", async () => {
     vi.mocked(Share.share).mockResolvedValue({ action: "sharedAction", activityType: undefined });
     await open(ready(GIMLET, "cocktail", { picked: true, bundledId: "gimlet", localPhoto: "file:///bundled/gimlet.jpg" }));
@@ -778,7 +778,7 @@ it("shows someone's own recipe with Edit instead of Save, its own labels and all
   expect(shown).not.toContain("Rate this recipe");
 });
 
-it("never marks a Relish recipe as Saved because the person's own recipe has the same name", async () => {
+it("never marks a Revel recipe as Saved because the person's own recipe has the same name", async () => {
   mocks.saved_list = [{ id: "own1", kind: "meal", recipe: PASTA, photo_uri: null, mine: true } as never];
   await open(ready(PASTA, "meal"));
   expect(tree!.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === "Save recipe").length).toBe(1);

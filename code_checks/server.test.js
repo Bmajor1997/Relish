@@ -438,7 +438,7 @@ const KATSU = {
   steps: ["Bread the chicken.", "Fry to 165°F."], allergens: [], cocktail: null, note: "",
 };
 
-test("a recipe for a photo Recipeak doesn't have is written, checked a second time, and kept for everyone", async (t) => {
+test("a recipe for a photo Revel doesn't have is written, checked a second time, and kept for everyone", async (t) => {
   const s = await start({ reply: (n) => (n === 1 ? IDENTIFIED : n === 2 ? KATSU : { ...KATSU, note: "checked" }) }); t.after(s.close);
   assert.equal((await s.call("/api/identify", { body: { image: JPEG } })).status, 200);
   const made = await s.call("/api/recipe", { body: { name: "Chicken Katsu", kind: "meal" } });

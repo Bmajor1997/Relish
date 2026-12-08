@@ -140,7 +140,7 @@ describe("My Recipes in Saved", () => {
       new_id: () => `id${++n}`,
       photos: { keep_photo: async (uri, id) => (kept.push(uri), `file:///kept/${id}.jpg`), remove_photo: (uri) => void removed.push(uri) },
     });
-    // The free plan's limit (3) is for recipes from Relish; three are already saved.
+    // The free plan's limit (3) is for recipes from Revel; three are already saved.
     for (const title of ["A", "B", "C"]) await saved.save("meal", { ...soup, title }, null, { limit: 3 });
     const mine = await saved.save_own("meal", soup, { photo_uri: "file:///cache/photo.jpg" });
     expect(mine.mine).toBe(true);
@@ -149,7 +149,7 @@ describe("My Recipes in Saved", () => {
     // Own recipes added first don't use up the free limit either.
     const other = create_saved_recipes(memory(), "u2");
     for (const title of ["X", "Y", "Z"]) await other.save_own("meal", { ...soup, title });
-    await expect(other.save("meal", { ...soup, title: "From Relish" }, null, { limit: 3 })).resolves.toBeTruthy();
+    await expect(other.save("meal", { ...soup, title: "From Revel" }, null, { limit: 3 })).resolves.toBeTruthy();
 
     const renamed = await saved.save_own("meal", { ...soup, title: "Nana's soup" }, { id: mine.id });
     expect(renamed.id).toBe(mine.id);
@@ -172,8 +172,8 @@ describe("My Recipes in Saved", () => {
     const saved = create_saved_recipes(memory(), "u1");
     const added = [];
     for (const title of ["One", "Two", "Three"]) added.push(await saved.save_own("meal", { ...soup, title }, { limit: 3 }));
-    // Relish recipes have their own limit, so a saved one doesn't use up an own-recipe slot.
-    await saved.save("meal", { ...soup, title: "From Relish" }, null, { limit: 3 });
+    // Revel recipes have their own limit, so a saved one doesn't use up an own-recipe slot.
+    await saved.save("meal", { ...soup, title: "From Revel" }, null, { limit: 3 });
     await expect(saved.save_own("meal", { ...soup, title: "Four" }, { limit: 3 })).rejects.toBeInstanceOf(OwnRecipeLimitError);
     await expect(saved.save_own("meal", { ...soup, title: "Three, renamed" }, { id: added[2].id, limit: 3 })).resolves.toBeTruthy();
     await expect(saved.save_own("meal", { ...soup, title: "Four" })).resolves.toBeTruthy();
@@ -189,7 +189,7 @@ describe("My Recipes in Saved", () => {
     expect((await saved.list()).filter((s) => s.recipe.title.toLowerCase() === "gumbo").map((s) => s.mine)).toEqual([true]);
   });
 
-  it("is kept through the phone's storage, filtered as My Recipes, and never takes a Relish dish's photo", async () => {
+  it("is kept through the phone's storage, filtered as My Recipes, and never takes a Revel dish's photo", async () => {
     const dish = find_bundled_dish("meal", "Paella")!;
     expect(dish).toBeTruthy();
     const saved = create_saved_recipes(memory(), "u1");

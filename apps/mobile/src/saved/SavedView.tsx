@@ -118,7 +118,7 @@ export function SavedView() {
     sharing.current = true;
     try {
       await Share.share({
-        title: "My Relish recipes",
+        title: "My Revel recipes",
         message: items.map((item) => recipe_as_text(item.ai ? with_ingredient_allergens(item.recipe) : item.recipe)).join("\n\n—\n\n"),
       });
     } catch {

@@ -1,4 +1,4 @@
-// The recipes the planner, pantry matches and picker choose from: the account's Saved recipes and Relish's library.
+// The recipes the planner, pantry matches and picker choose from: the account's Saved recipes and Revel's library.
 import { router } from "expo-router";
 import type { CurrentRecipe } from "../AppContext";
 import { bundled_photo_uri, bundled_recipe, current_bundled_copy } from "../recipes/bundled";

@@ -97,7 +97,7 @@ export function parse_identification(v: unknown): Identification {
   if (v.kind !== "meal" && v.kind !== "cocktail") throw new Error("Invalid reply");
   const guesses = list(v.guesses, 3, guess);
   if (!guesses.length) throw new Error("Invalid reply");
-  // Only names: the app looks them up in Recipeak's recipes, and asks before making one with AI.
+  // Only names: the app looks them up in Revel's recipes, and asks before making one with AI.
   return { kind: v.kind, guesses, ...common };
 }
 

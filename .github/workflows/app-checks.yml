@@ -1,4 +1,4 @@
-name: Meals and Mixers App and Server Checks
+name: Revel App and Server Checks
 
 on:
   workflow_call:

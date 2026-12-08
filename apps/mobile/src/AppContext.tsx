@@ -25,7 +25,7 @@ export type CurrentRecipe =
   | { status: "loading"; photo?: number }
   | { status: "problem"; message: string; source?: "photo" | "wall" }
   /**
-   * A dish Recipeak doesn't have, from a photo or a typed name: asks before making a recipe and photo with AI.
+   * A dish Revel doesn't have, from a photo or a typed name: asks before making a recipe and photo with AI.
    * `typed` is a name typed in; `correction` means it stands in for a photo that couldn't be read (it uses a free
    * photo); `previous` is the screen to go back to if the person says no.
    */
@@ -51,7 +51,7 @@ export type CurrentRecipe =
       loggedVersion?: string;
       /** The recipe as it was logged, so the logged version applies only while that recipe is showing. */
       loggedRecipe?: Recipe;
-      /** Made with AI for a photo Recipeak didn't have, so the screen says so and asks the cook to check it. */
+      /** Made with AI for a photo Revel didn't have, so the screen says so and asks the cook to check it. */
       ai?: boolean;
       /** The person's own recipe (My Recipes): edited from its page, with no AI versions, estimate or library photo. */
       mine?: boolean;

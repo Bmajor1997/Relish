@@ -1,4 +1,4 @@
-# Relish continuation, 2026-11-30
+# Revel continuation, 2026-11-30
 
 ## Starting point and evidence
 
@@ -29,7 +29,7 @@ Home retains its Vegetable-forward meals row, Explore “See all,” accessible 
 
 The rule requires at least four ingredient entries, at least two qualifying plant entries and at least half of counted main entries qualifying; excludes deep-frying and processed meat; and rejects at least two tablespoons per serving of recognized sweeteners or rich ingredients. Unknown limited-ingredient quantities withhold the label. These are product heuristics, not a validated nutrition score. Forty-nine of 346 standard meals qualify after these corrections; no drinks qualify. Twenty explicit vegetarian/vegan versions gain the label and none loses a label held by its regular recipe. Rules run on the displayed recipe version.
 
-Limitations: ingredient wording and entry splitting affect classification. This does not measure portion proportions, sodium, total calories, saturated fat, overall dietary suitability or all preparation methods. Amounts are not converted across mass and volume without density information. A professionally validated general health rating would need complete standardized quantities and verified per-serving nutrition. Historical USDA MyPlate advice inspired the feature but does not validate counting recipe lines or Relish's tablespoon thresholds.
+Limitations: ingredient wording and entry splitting affect classification. This does not measure portion proportions, sodium, total calories, saturated fat, overall dietary suitability or all preparation methods. Amounts are not converted across mass and volume without density information. A professionally validated general health rating would need complete standardized quantities and verified per-serving nutrition. Historical USDA MyPlate advice inspired the feature but does not validate counting recipe lines or Revel's tablespoon thresholds.
 
 Guidance reviewed: American Heart Association cooking methods (https://www.heart.org/en/healthy-living/healthy-eating/cooking-skills/cooking/techniques/healthy-cooking-methods) and Health Canada's plate guidance (https://www.canada.ca/en/health-canada/services/food-guide/eating-support/cooking/make-healthy-meals-plate.html). These support general preparation/plate guidance, not this specific algorithm or its thresholds.
 

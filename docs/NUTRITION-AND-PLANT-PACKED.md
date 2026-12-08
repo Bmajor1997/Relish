@@ -21,7 +21,7 @@ another.
   and sodium, with a complete label where one was available. Its brand is named in the recipe's notes. A liquid sold by
   volume has values per 100 ml, and 1 ml is counted as 1 g. A nutrient a label leaves out stays unknown, except where
   it must be zero (no saturated fat without fat; no fiber or sugar without carbohydrate).
-- **Pinned:** `scripts/usda_subset.py path/to/sr28asc.zip` copies only the foods Relish uses into
+- **Pinned:** `scripts/usda_subset.py path/to/sr28asc.zip` copies only the foods Revel uses into
   `data/nutrition/sr28-subset.json` (nutrients per 100 g and USDA's household weights), with the archive's
   SHA-256 (`8308fd1d…ee70a`). The build reads only this file. Nothing is downloaded during the build, and
   nothing is looked up when someone opens a recipe.
@@ -45,7 +45,7 @@ Plant-packed label) worked out for other ingredients. Changing the recipe source
 **Grams.**
 
 - Weights (lb, oz, g) are used as written. Volumes and pieces use USDA's household weight for that food ("1 cup,
-  chopped" onion is 160 g; "1 medium" onion 110 g). Where USDA has none, a Relish estimate is used and marked as
+  chopped" onion is 160 g; "1 medium" onion 110 g). Where USDA has none, a Revel estimate is used and marked as
   one in the working.
 - A weight written beside a count wins: "4 cod fillets (about 5 oz each)".
 - Cans: the size in the line or a usual size for that food; "drained" keeps only the solids (60% for beans).

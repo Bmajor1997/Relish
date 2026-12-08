@@ -35,7 +35,7 @@ describe("first-launch tour answers", () => {
     expect(await store.load()).toEqual(answers);
   });
 
-  it("still reads answers saved before the Recipeak respelling", async () => {
+  it("still reads answers saved under the legacy onboarding key", async () => {
     const storage = memory();
     const answers = { done: true, interest: "meals" as const, diets: [], entry: "create" as const };
     storage.data.set("recipeek.onboarding.v1", JSON.stringify(answers));

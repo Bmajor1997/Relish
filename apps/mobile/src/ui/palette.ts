@@ -76,7 +76,7 @@ export const LIGHT_COLORS: Palette = {
   transparent: "transparent",
 };
 
-/** The colour of buttons, links and highlights, chosen in Settings: Recipeak's coral (the default) or blue. */
+/** The colour of buttons, links and highlights, chosen in Settings: Revel's coral (the default) or blue. */
 export type AccentColor = "coral" | "blue";
 export const ACCENT_COLORS: AccentColor[] = ["coral", "blue"];
 

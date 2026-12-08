@@ -10,7 +10,7 @@ Each F(...) is one food:
                dish weight; equipment (skewers, husks, paper) isn't food
   sr=None      with group seasoning: a few grams of something USDA doesn't list; it is shown as "not counted"
   state        how the SR food is prepared: raw, dry, canned, cooked, as sold
-  cup/tbsp/tsp grams in that measure: a number (a Relish estimate, noted in reports) or the start of an SR household
+  cup/tbsp/tsp grams in that measure: a number (a Revel estimate, noted in reports) or the start of an SR household
                weight description ("cup, chopped"); left out, the first SR "cup" weight is used
   each         grams of one: a number, an SR description start, or {"small": .., "medium": .., "large": ..}
   units        grams of other units: {"clove": "clove", "stalk": 40}
@@ -51,7 +51,7 @@ class F:
 
         def pick(spec, default_prefix=None):
             if isinstance(spec, (int, float)):
-                return float(spec), "Relish estimate"
+                return float(spec), "Revel estimate"
             prefix = spec or default_prefix
             if prefix is None:
                 return None

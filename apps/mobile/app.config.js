@@ -1,7 +1,7 @@
 /**
  * Build-time additions to app.json, set up the same way as Votic:
  * - Google Play (production) builds stop early if a setting the real app needs is missing (security/check-mobile-release.cjs).
- * - Release builds must be signed with Recipeak's private upload key (plugins/withUploadSigning.js).
+ * - Release builds must be signed with Revel's private upload key (plugins/withUploadSigning.js).
  * - Native Google Sign-In for iPhone is added when its URL scheme is provided (the reversed iOS client ID from Google Cloud,
  *   e.g. com.googleusercontent.apps.123-abc). Android needs no plugin. Without it, builds still work.
  */

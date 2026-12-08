@@ -14,7 +14,7 @@ export type Plan = {
 export const FREE_TRIAL_DAYS = 7;
 
 /**
- * What the free plan includes: 3 photos (counted on the server; reading a recipe card uses one too), up to 3 Relish
+ * What the free plan includes: 3 photos (counted on the server; reading a recipe card uses one too), up to 3 Revel
  * recipes in Saved and up to 3 of the person's own recipes in My Recipes (both counted on the phone).
  */
 export const FREE_PHOTOS = 3;
@@ -70,7 +70,7 @@ export const PREMIUM_FEATURES: readonly PremiumFeature[] = [
 ];
 
 /** The line under the list, so nobody thinks the app stops working without Premium. */
-export const ALWAYS_FREE = "Always free: allergens, nutrition on Relish recipes, Plant-packed and your Portion log.";
+export const ALWAYS_FREE = "Always free: allergens, nutrition on Revel recipes, Plant-packed and your Portion log.";
 
 const TOOL_EYEBROWS: Partial<Record<PaywallReason, string>> = {
   folders: "SAVED FOLDERS WITH PREMIUM",
@@ -78,11 +78,11 @@ const TOOL_EYEBROWS: Partial<Record<PaywallReason, string>> = {
   nutrition: "NUTRITION ESTIMATES WITH PREMIUM",
   pantry: "YOUR PANTRY AND WHAT TO MAKE, WITH PREMIUM",
   sync: "SYNC SAVED TO YOUR ACCOUNT WITH PREMIUM",
-  tools: "PART OF RELISH PREMIUM",
+  tools: "PART OF REVEL PREMIUM",
 };
 
 export function paywall_eyebrow(reason: PaywallReason): string {
-  if (reason === "intro") return "RELISH PREMIUM";
+  if (reason === "intro") return "REVEL PREMIUM";
   if (reason === "versions") return "MORE DIET VERSIONS WITH PREMIUM";
   if (reason === "own_recipes") return `YOU'VE ADDED YOUR ${FREE_OWN_RECIPES} FREE RECIPES`;
   const tool = TOOL_EYEBROWS[reason];

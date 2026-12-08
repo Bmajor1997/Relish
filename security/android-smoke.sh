@@ -22,14 +22,14 @@ for attempt in $(seq 1 30); do
   if grep -q 'Get started' android-smoke-ui.xml; then
     adb shell dumpsys activity activities > android-smoke-activity.txt
     grep -E 'mResumedActivity|topResumedActivity' android-smoke-activity.txt | grep -q "$package"
-    echo 'Bundled Recipeak opened its first-launch screen.'
+    echo 'Bundled Revel opened its first-launch screen.'
     exit 0
   fi
   # A busy CI emulator can freeze one of Android's own apps (its launcher, "Quickstep"), and that app's "isn't
   # responding" pop-up covers the screen, so the dump shows only the pop-up. Answer "Wait" for the other app and look
   # again; the app must still show its first-launch screen in time. A pop-up about this app itself still fails.
   if grep -q "isn.t responding" android-smoke-ui.xml; then
-    if grep -qE 'text="(Relish|Recipeak|Meals and Mixers)[^"]*isn.t responding' android-smoke-ui.xml; then
+    if grep -qE 'text="(Revel|Relish|Recipeak|Meals and Mixers)[^"]*isn.t responding' android-smoke-ui.xml; then
       echo 'The app itself stopped responding.' >&2
       break
     fi
@@ -46,7 +46,7 @@ for attempt in $(seq 1 30); do
   fi
   sleep 2
 done
-echo 'Recipeak did not render its first-launch screen within 60 seconds.' >&2
+echo 'Revel did not render its first-launch screen within 60 seconds.' >&2
 # Say why in the job log too, so a failure can be read without downloading the evidence: the app's own errors,
 # whether it is still running, and the words on screen.
 echo '--- app errors (ReactNativeJS, AndroidRuntime) ---' >&2

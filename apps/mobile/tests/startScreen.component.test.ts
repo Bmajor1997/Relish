@@ -21,6 +21,8 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true, __DEV__: false });
 const mocks = vi.hoisted(() => ({
   entry: "create" as "create" | "sign-in",
   update: vi.fn(),
+  sign_in: vi.fn(),
+  sign_in_with_google: vi.fn(),
   listener: null as null | ((user: { uid: string } | null) => void),
   storage: new Map<string, string>(),
 }));
@@ -32,6 +34,7 @@ vi.mock("react-native", () => ({
   Image: "Image",
   TextInput: "TextInput",
   Modal: "Modal",
+  Keyboard: { dismiss: vi.fn() },
   KeyboardAvoidingView: "KeyboardAvoidingView",
   Linking: { openURL: vi.fn() },
   Platform: { OS: "android" },
@@ -69,6 +72,8 @@ vi.mock("../src/auth/firebase", () => ({
   sign_in_problem: () => "",
   firebase: {
     apple_available: async () => false,
+    sign_in: mocks.sign_in,
+    sign_in_with_google: mocks.sign_in_with_google,
     subscribe: (listener: (user: { uid: string } | null) => void) => {
       mocks.listener = listener;
       return () => {};
@@ -96,6 +101,8 @@ const labels = () => tree!.root.findAllByProps({ accessibilityRole: "button" }).
 beforeEach(() => {
   mocks.entry = "create";
   mocks.update.mockReset();
+  mocks.sign_in.mockReset();
+  mocks.sign_in_with_google.mockReset();
   mocks.storage.clear();
 });
 afterEach(async () => {
@@ -123,8 +130,36 @@ describe("one start screen", () => {
     expect(tree!.root.findAllByProps({ testID: "start-screen" })).toHaveLength(1);
     expect(tree!.root.findAllByType("MovingPhotos")).toHaveLength(1);
     expect(JSON.stringify(tree!.toJSON())).toContain("Every dish has a ");
-    expect(labels()).toEqual(expect.arrayContaining(["Continue with Google", "Create account", "Log in"]));
+    expect(labels()).toEqual(expect.arrayContaining(["Continue with Google", "Continue with email", "Log in"]));
     expect(JSON.stringify(tree!.toJSON())).toContain("New accounts get 3 free recipe scans. No card needed.");
+  });
+
+  it("keeps the moving photos mounted through email sign-in and returns to Google on the same screen", async () => {
+    mocks.entry = "sign-in";
+    const SignIn = (await import("../src/app/sign-in")).default;
+    await render(createElement(SignIn));
+    const wall = tree!.root.findAllByType("MovingPhotos")[0];
+    const press = async (label: string) => {
+      const button = tree!.root.findAllByProps({ accessibilityLabel: label }).find((item) => item.type === "Pressable")!;
+      await act(async () => (button.props.onPress as () => void)());
+    };
+    await press("Log in with email");
+    expect(tree!.root.findAllByType("MovingPhotos")).toEqual([wall]);
+
+    for (const [label, value] of [
+      ["Email", "tester@example.com"],
+      ["Password", "sample-password"],
+    ]) {
+      const input = tree!.root.findByProps({ accessibilityLabel: label });
+      await act(async () => (input.props.onChangeText as (text: string) => void)(value));
+    }
+    await press("Log in");
+    expect(mocks.sign_in).toHaveBeenCalledWith("tester@example.com", "sample-password");
+    await press("Back to sign-in options");
+    expect(tree!.root.findAllByType("MovingPhotos")).toEqual([wall]);
+    expect(tree!.root.findAllByType("TextInput")).toHaveLength(0);
+    await press("Continue with Google");
+    expect(mocks.sign_in_with_google).toHaveBeenCalledOnce();
   });
 
   it("after signing out (a returning account), offers Log in first on that same screen", async () => {
@@ -141,7 +176,7 @@ describe("one start screen", () => {
   });
 });
 
-describe("Relish branding on the start screen", () => {
+describe("Revel branding on the start screen", () => {
   const SLOGAN = "Every dish has a recipe.";
   const DESCRIPTION = "Discover meals, explore cocktails, and turn your cravings into recipes.";
   // Every string the screen shows, joined the way it reads ("Every dish has a " + "recipe" + ".").
@@ -158,8 +193,8 @@ describe("Relish branding on the start screen", () => {
   const check = () => {
     const shown = words();
     expect(shown).toContain(SLOGAN);
-    expect(shown).not.toMatch(/Recipeak|Recipeek|Meals and Mixers|Inspiration for every appetite|Recipes from any meal/i);
-    expect(tree!.root.findAllByProps({ accessibilityLabel: "Relish" }).length).toBeGreaterThan(0);
+    expect(shown).not.toMatch(/Relish|Recipeak|Recipeek|Meals and Mixers|Inspiration for every appetite|Recipes from any meal/i);
+    expect(tree!.root.findAllByProps({ accessibilityLabel: "Revel" }).length).toBeGreaterThan(0);
     return shown;
   };
 

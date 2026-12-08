@@ -32,7 +32,7 @@ export type ShareDetails = {
   diet?: Diet | null;
   /** The person's own "I made this" note. */
   note?: string;
-  /** The app's store page, once Recipeak is published. */
+  /** The app's store page, once Revel is published. */
   store_url?: string | null;
 };
 
@@ -67,8 +67,8 @@ export function recipe_as_text(recipe: Recipe, details: ShareDetails = {}): stri
   if (recipe.note) lines.push("", `Note: ${recipe.note}`);
   const note = details.note?.trim();
   if (note) lines.push("", `My note: ${note}`);
-  lines.push("", "Made with Relish. A representative recipe, not the original restaurant or bar recipe.");
-  if (details.store_url) lines.push(`Get Relish: ${details.store_url}`);
+  lines.push("", "Made with Revel. A representative recipe, not the original restaurant or bar recipe.");
+  if (details.store_url) lines.push(`Get Revel: ${details.store_url}`);
   return lines.join("\n");
 }
 

@@ -1,7 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
-import { Image, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Image, Keyboard, Linking, Platform, Pressable, StyleSheet, Text, TextInput } from "react-native";
 import { firebase, firebaseConfigured, sign_in_problem, test_mode_available } from "../auth/firebase";
 import { legal_page_urls } from "../settings/legalLinks";
 import { useOnboarding } from "../onboarding/OnboardingProvider";
@@ -14,16 +13,15 @@ import { Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 const GOOGLE_G = require("../../assets/google-g.png");
 
 /**
- * Sign-in, on Relish's one start screen (StartScreen: the drifting photos and "Every dish has a recipe."): pill
- * buttons — Continue with Google and Create account — and a Log in link, or Log in first for someone returning.
- * Log in and Create account open the email form. Sign in with Apple joins them on iPhone. Signing out lands here.
+ * The moving-photo screen hosts Google, Apple and email sign-in. Email expands into a form on the same screen.
  */
 export default function SignIn() {
-  const { type, colors } = useTheme();
+  const { colors } = useTheme();
   const styles = useThemedStyles(create_styles);
   // The three choices first; Log in and Create account open the email form.
   const [step, set_step] = useState<"choose" | "sign-in" | "create">("choose");
-  const mode = step === "create" ? "create" : "sign-in";
+  const choosing = step === "choose";
+  const creating = step === "create";
   const [email, set_email] = useState("");
   const [password, set_password] = useState("");
   const [busy, set_busy] = useState(false);
@@ -50,11 +48,11 @@ export default function SignIn() {
   }
 
   async function submit() {
-    if (mode === "create" && password.length < 8) return set_message({ text: "Use a password with at least 8 characters.", tone: "error" });
+    if (creating && password.length < 8) return set_message({ text: "Use a password with at least 8 characters.", tone: "error" });
     set_busy(true);
     set_message(null);
     try {
-      if (mode === "create") await firebase.create_account(email, password);
+      if (creating) await firebase.create_account(email, password);
       else await firebase.sign_in(email, password);
     } catch (error) {
       set_message({ text: sign_in_problem(error), tone: "error" });
@@ -77,105 +75,105 @@ export default function SignIn() {
   const returning = useOnboarding().values.entry === "sign-in";
   const pages = legal_page_urls(process.env.EXPO_PUBLIC_API_BASE_URL);
   const open_form = (next: "sign-in" | "create") => {
+    Keyboard.dismiss();
     set_step(next);
+    set_password("");
     set_message(null);
   };
 
-  if (step === "choose")
-    return (
-      <StartScreen
-        subtitle={
-          returning
-            ? "Welcome back. Log in to see your saved recipes."
-            : "Discover meals, explore cocktails, and turn your cravings into recipes."
-        }
-        footer={
-          <>
-            <Text style={styles.reassure}>{start_offer(returning)}</Text>
-            {pages && (
-              <Text style={styles.legal}>
-                {"By continuing, you agree to the "}
-                <Text style={styles.legalLink} accessibilityRole="link" onPress={() => void Linking.openURL(pages.terms).catch(() => {})}>
-                  Terms
-                </Text>
-                {" and "}
-                <Text style={styles.legalLink} accessibilityRole="link" onPress={() => void Linking.openURL(pages.privacy).catch(() => {})}>
-                  Privacy Policy
-                </Text>
-                .
-              </Text>
-            )}
-          </>
-        }
-      >
-        {!firebaseConfigured && (
-          <Notice tone="error">{"Sign-in isn't set up in this build yet. Add the Firebase settings to apps/mobile/.env."}</Notice>
-        )}
-        {message && <Notice tone={message.tone}>{message.text}</Notice>}
-        {test_mode_available && <PillButton label="Continue in test mode" variant="outline" onPress={() => firebase.start_test_mode()} />}
-        {Platform.OS !== "web" && (
-          <PillButton
-            label={provider_busy === "google" ? "Opening…" : "Continue with Google"}
-            variant="filled"
-            icon={<Image source={GOOGLE_G} style={styles.googleG} accessible={false} />}
-            disabled={provider_busy !== null}
-            onPress={() => void continue_with("google")}
-          />
-        )}
-        {apple && (
-          <PillButton
-            label={provider_busy === "apple" ? "Opening…" : "Continue with Apple"}
-            variant="outline"
-            icon={<Ionicons name="logo-apple" size={20} color={colors.text} />}
-            disabled={provider_busy !== null}
-            onPress={() => void continue_with("apple")}
-          />
-        )}
-        <PillButton
-          label={returning ? "Log in with email" : "Create account"}
-          variant="accent"
-          disabled={provider_busy !== null}
-          onPress={() => open_form(returning ? "sign-in" : "create")}
-        />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={returning ? "Create account" : "Log in"}
-          accessibilityHint={returning ? "For people who are new to Relish" : "For people who already have an account"}
-          hitSlop={8}
-          disabled={provider_busy !== null}
-          onPress={() => open_form(returning ? "create" : "sign-in")}
-          style={styles.textLink}
-        >
-          <Text style={styles.linkMuted}>
-            {returning ? "New to Relish? " : "Already have an account? "}
-            <Text style={styles.linkStrong}>{returning ? "Create account" : "Log in"}</Text>
-          </Text>
-        </Pressable>
-      </StartScreen>
-    );
+  const subtitle = choosing
+    ? returning
+      ? "Welcome back. Log in to see your saved recipes."
+      : "Discover meals, explore cocktails, and turn your cravings into recipes."
+    : creating
+      ? "Use your email and a password with at least 8 characters."
+      : "Log in to your Revel account.";
 
   return (
-    <SafeAreaView style={styles.screen}>
-      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+    <StartScreen
+      heading={choosing ? undefined : creating ? "Create your account" : "Log in with email"}
+      subtitle={subtitle}
+      footer={
+        <>
+          {choosing && <Text style={styles.reassure}>{start_offer(returning)}</Text>}
+          {pages && (
+            <Text style={styles.legal}>
+              {"By continuing, you agree to the "}
+              <Text style={styles.legalLink} accessibilityRole="link" onPress={() => void Linking.openURL(pages.terms).catch(() => {})}>
+                Terms
+              </Text>
+              {" and "}
+              <Text style={styles.legalLink} accessibilityRole="link" onPress={() => void Linking.openURL(pages.privacy).catch(() => {})}>
+                Privacy Policy
+              </Text>
+              .
+            </Text>
+          )}
+        </>
+      }
+    >
+      {choosing ? (
+        <>
+          {!firebaseConfigured && (
+            <Notice tone="error">{"Sign-in isn't set up in this build yet. Add the Firebase settings to apps/mobile/.env."}</Notice>
+          )}
+          {message && <Notice tone={message.tone}>{message.text}</Notice>}
+          {test_mode_available && <PillButton label="Continue in test mode" variant="outline" onPress={() => firebase.start_test_mode()} />}
+          {Platform.OS !== "web" && (
+            <PillButton
+              label={provider_busy === "google" ? "Opening…" : "Continue with Google"}
+              variant="filled"
+              icon={<Image source={GOOGLE_G} style={styles.googleG} accessible={false} />}
+              disabled={provider_busy !== null}
+              onPress={() => void continue_with("google")}
+            />
+          )}
+          {apple && (
+            <PillButton
+              label={provider_busy === "apple" ? "Opening…" : "Continue with Apple"}
+              variant="outline"
+              icon={<Ionicons name="logo-apple" size={20} color={colors.text} />}
+              disabled={provider_busy !== null}
+              onPress={() => void continue_with("apple")}
+            />
+          )}
+          <PillButton
+            label={returning ? "Log in with email" : "Continue with email"}
+            variant="accent"
+            disabled={provider_busy !== null}
+            onPress={() => open_form(returning ? "sign-in" : "create")}
+          />
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Back"
+            accessibilityLabel={returning ? "Create account" : "Log in"}
+            accessibilityHint={returning ? "For people who are new to Revel" : "For people who already have an account"}
+            hitSlop={8}
+            disabled={provider_busy !== null}
+            onPress={() => open_form(returning ? "create" : "sign-in")}
+            style={styles.textLink}
+          >
+            <Text style={styles.linkMuted}>
+              {returning ? "New to Revel? " : "Already have an account? "}
+              <Text style={styles.linkStrong}>{returning ? "Create account" : "Log in"}</Text>
+            </Text>
+          </Pressable>
+        </>
+      ) : (
+        <>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Back to sign-in options"
             hitSlop={12}
             onPress={() => {
+              Keyboard.dismiss();
               set_step("choose");
+              set_password("");
               set_message(null);
             }}
             style={styles.back}
           >
             <Ionicons name="chevron-back" size={24} color={colors.text} />
           </Pressable>
-          <Text style={type.title} accessibilityRole="header">
-            {mode === "create" ? "Create your account" : "Log in"}
-          </Text>
-          <Text style={[type.muted, { marginTop: 6 }]}>
-            {mode === "create" ? "Use your email and a password with at least 8 characters." : "Log in to your Relish account."}
-          </Text>
           <Text style={styles.label}>Email</Text>
           <TextInput
             style={styles.input}
@@ -193,19 +191,21 @@ export default function SignIn() {
             value={password}
             onChangeText={set_password}
             secureTextEntry
-            autoComplete={mode === "create" ? "new-password" : "current-password"}
-            textContentType={mode === "create" ? "newPassword" : "password"}
+            autoComplete={creating ? "new-password" : "current-password"}
+            textContentType={creating ? "newPassword" : "password"}
             accessibilityLabel="Password"
-            onSubmitEditing={submit}
+            onSubmitEditing={() => {
+              if (!busy && email && password) void submit();
+            }}
           />
           {message && <Notice tone={message.tone}>{message.text}</Notice>}
           <PillButton
-            label={busy ? "One moment…" : mode === "create" ? "Create account" : "Log in"}
+            label={busy ? "One moment…" : creating ? "Create account" : "Log in"}
             variant="filled"
             disabled={busy || !email || !password}
             onPress={() => void submit()}
           />
-          {mode === "sign-in" && (
+          {!creating && (
             <Pressable accessibilityRole="button" hitSlop={8} onPress={() => void reset()} style={styles.textLink}>
               <Text style={styles.linkMuted}>
                 Forgot password? <Text style={styles.linkStrong}>Reset it</Text>
@@ -214,26 +214,24 @@ export default function SignIn() {
           )}
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={mode === "create" ? "Log in instead" : "Create account instead"}
+            accessibilityLabel={creating ? "Log in instead" : "Create account instead"}
             hitSlop={8}
-            onPress={() => open_form(mode === "create" ? "sign-in" : "create")}
+            onPress={() => open_form(creating ? "sign-in" : "create")}
             style={styles.textLink}
           >
             <Text style={styles.linkMuted}>
-              {mode === "create" ? "Already have an account? " : "New to Relish? "}
-              <Text style={styles.linkStrong}>{mode === "create" ? "Log in" : "Create account"}</Text>
+              {creating ? "Already have an account? " : "New to Revel? "}
+              <Text style={styles.linkStrong}>{creating ? "Log in" : "Create account"}</Text>
             </Text>
           </Pressable>
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+        </>
+      )}
+    </StartScreen>
   );
 }
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
-    screen: { flex: 1, backgroundColor: colors.background },
-    content: { padding: 24, paddingTop: 16 },
     reassure: { color: colors.muted, fontSize: 13, textAlign: "center" },
     legal: { color: colors.muted, fontSize: 12, lineHeight: 18, textAlign: "center", marginTop: 12 },
     legalLink: { color: colors.text, fontWeight: "600" },

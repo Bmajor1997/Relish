@@ -1,6 +1,6 @@
 name: Google Play App Bundle (upload-signed, for internal testing)
 
-# Builds the Android App Bundle (.aab) that Google Play needs, signed with Recipeak's private upload key, the same
+# Builds the Android App Bundle (.aab) that Google Play needs, signed with Revel's private upload key, the same
 # way as Votic. Run it by hand from the Actions tab. The upload key lives only in GitHub repository *secrets*
 # (never in this file or the repo):
 #   RECIPEAK_UPLOAD_KEYSTORE_BASE64  the .jks/.keystore file, base64-encoded

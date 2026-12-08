@@ -52,7 +52,7 @@ Sources for the rule:
 - **American Heart Association:** its guidance on cooking methods other than frying.
 - **WHO/IARC (2015):** its classification of processed meat.
 
-These are Relish's ingredient rules, not nutrition guidelines. The label is not a nutrition rating or medical
+These are Revel's ingredient rules, not nutrition guidelines. The label is not a nutrition rating or medical
 advice.
 
 ## The recipe the card opens
