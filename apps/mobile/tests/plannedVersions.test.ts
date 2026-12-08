@@ -52,3 +52,15 @@ it("opens the unchanged library recipe linked to its dish, as the library has it
   expect(opened.bundledId).toBe("chana-masala");
   expect(opened.recipe).toBe(library);
 });
+it("can open cooking directly and cancels stale Home openings before changing the current recipe or navigating", async () => {
+  const { router } = await import("expo-router");
+  const set_current = vi.fn();
+  vi.mocked(router.push).mockClear();
+  const candidate = { kind: "meal" as const, recipe: library, bundled_id: "chana-masala" };
+  await open_candidate(candidate, [], set_current, "/cook", () => false);
+  expect(set_current).not.toHaveBeenCalled();
+  expect(router.push).not.toHaveBeenCalled();
+  await open_candidate(candidate, [], set_current, "/cook", () => true);
+  expect(set_current).toHaveBeenCalledWith(expect.objectContaining({ status: "ready", bundledId: "chana-masala" }));
+  expect(router.push).toHaveBeenCalledWith("/cook");
+});

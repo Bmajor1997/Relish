@@ -14,7 +14,7 @@ describe("moving photo wall", () => {
   });
 
   it("drifts slowly", () => {
-    expect(row_motion(8, false).durationMs).toBeGreaterThanOrEqual(20_000);
+    expect(row_motion(8, false).durationMs).toBe(8 * 25_000);
   });
 
   it("bundles every photo the wall lists", () => {

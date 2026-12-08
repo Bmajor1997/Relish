@@ -1,4 +1,4 @@
-// Home's search bar sits at the top, right under "What are you having?" and above the photo wall, and opens
+// Home's search bar sits at the top, right under "What are you having?" and above Plan / List / Pantry, and opens
 // Explore with the search box ready. The old "Explore the collection" card (a photo collage and the same search bar)
 // at the bottom of Home is gone: the photo wall already shows the collection, and the Explore tab opens it.
 import { createRequire } from "node:module";
@@ -19,10 +19,10 @@ const { act, create } = createRequire(import.meta.url)("react-test-renderer") as
 };
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
-const mocks = vi.hoisted(() => ({ navigate: vi.fn() }));
+const mocks = vi.hoisted(() => ({ navigate: vi.fn(), push: vi.fn() }));
 vi.mock("expo-router", async () => {
   const { useEffect } = await import("react");
-  return { router: { navigate: mocks.navigate, push: vi.fn() }, useFocusEffect: (fn: () => void) => useEffect(fn, [fn]) };
+  return { router: { navigate: mocks.navigate, push: mocks.push }, useFocusEffect: (fn: () => void) => useEffect(fn, [fn]) };
 });
 // eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset's own method name
 vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
@@ -58,7 +58,13 @@ vi.mock("../src/ui/PhotoWall", () => ({ PhotoWall: () => createElement("PhotoWal
 vi.mock("../src/saved/SavedCard", () => ({ SavedCard: () => null }));
 // The same objects every render, as the app's providers give them (new ones each time would re-run Home's focus effect).
 const ctx = vi.hoisted(() => ({
-  app: { saved: { list: async () => [] }, set_current: () => undefined, recent: { list: async () => [] }, api: {} },
+  app: {
+    user: null as { displayName?: string | null; name?: string | null; email?: string | null } | null,
+    saved: { list: async () => [] },
+    set_current: () => undefined,
+    recent: { list: async () => [] },
+    api: {},
+  },
   camera: { photosLeft: null, refresh_allowance: () => undefined },
   onboarding: { values: { interest: "both", diets: [] } },
 }));
@@ -75,22 +81,23 @@ it("puts the search bar at the top, under the title and above the photo wall, an
   await act(async () => {
     tree = create(createElement(HomeScreen));
   });
-  const label = "Search by recipe or ingredient";
+  const label = "Search recipes";
   const search = tree.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === label);
   expect(search).toHaveLength(1);
   expect(search[0].props.accessibilityRole).toBe("search");
 
-  // Order on screen: title, search, then the photo wall and the rest of Home (Plan / List / Pantry are further down,
-  // in the "Your kitchen" card below Tonight's pick: see homeKitchenCard.component.test.ts).
+  // Order on screen: title, search, then the photo wall and the rest of Home.
   const shown = JSON.stringify(tree.toJSON());
   const at = (s: string) => shown.indexOf(s);
   expect(at("What are you having")).toBeGreaterThan(-1);
   expect(at("What are you having")).toBeLessThan(at(label));
   expect(at(label)).toBeLessThan(at('"PhotoWall"'));
+  expect(at("Your kitchen")).toBeGreaterThan(at("Tonight's pick"));
   expect(at("Tonight's pick")).toBeGreaterThan(at(label));
 
   await act(async () => (search[0].props.onPress as () => void)());
-  expect(mocks.navigate).toHaveBeenCalledWith({ pathname: "/explore", params: { search: expect.any(String) } });
+  expect(mocks.push).toHaveBeenCalledWith({ pathname: "/explore", params: { search: expect.any(String) } });
+  expect(search[0].props.accessibilityHint).toBe("Opens search in Explore");
   tree.unmount();
 });
 
@@ -123,4 +130,26 @@ it("each See all opens its row afresh, even the same row twice, so earlier Explo
   expect(calls[2].params.shelf).not.toBe(calls[0].params.shelf);
   expect(new Set(calls.map((c) => c.params.open)).size).toBe(3);
   tree.unmount();
+});
+
+it("reads the greeting and question as one heading with a first name, with no email fallback", async () => {
+  let tree!: Rendered;
+  ctx.app.user = { displayName: "Ben Major", email: "private@example.com" };
+  await act(async () => {
+    tree = create(createElement(HomeScreen));
+  });
+  expect(
+    tree.root.findAll(
+      (node) => node.props.accessibilityRole === "header" && node.props.accessibilityLabel === "Good afternoon, Ben. What are you having?",
+    ),
+  ).toHaveLength(1);
+  expect(JSON.stringify(tree.toJSON())).not.toContain("private@example.com");
+  await act(async () => tree.unmount());
+  ctx.app.user = { email: "private@example.com" };
+  await act(async () => {
+    tree = create(createElement(HomeScreen));
+  });
+  expect(tree.root.findAll((node) => node.props.accessibilityLabel === "Good afternoon. What are you having?")).toHaveLength(1);
+  await act(async () => tree.unmount());
+  ctx.app.user = null;
 });

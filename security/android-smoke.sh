@@ -25,6 +25,25 @@ for attempt in $(seq 1 30); do
     echo 'Bundled Recipeak opened its first-launch screen.'
     exit 0
   fi
+  # A busy CI emulator can freeze one of Android's own apps (its launcher, "Quickstep"), and that app's "isn't
+  # responding" pop-up covers the screen, so the dump shows only the pop-up. Answer "Wait" for the other app and look
+  # again; the app must still show its first-launch screen in time. A pop-up about this app itself still fails.
+  if grep -q "isn.t responding" android-smoke-ui.xml; then
+    if grep -qE 'text="(Relish|Recipeak|Meals and Mixers)[^"]*isn.t responding' android-smoke-ui.xml; then
+      echo 'The app itself stopped responding.' >&2
+      break
+    fi
+    # Each lookup may find nothing, which must not end the script (set -e): it just looks again.
+    wait_button=$(grep -o '<node [^>]*resource-id="android:id/aerr_wait"[^>]*>' android-smoke-ui.xml | head -n 1 || true)
+    [ -n "$wait_button" ] || wait_button=$(grep -o '<node [^>]*text="Wait"[^>]*>' android-smoke-ui.xml | head -n 1 || true)
+    bounds=$(grep -o 'bounds="[^"]*"' <<<"$wait_button" | grep -o '[0-9]\+' | tr '\n' ' ' || true)
+    x1='' y1='' x2='' y2=''
+    read -r x1 y1 x2 y2 _ <<<"$bounds" || true
+    if [ -n "$y2" ]; then
+      echo "Android showed: $(grep -o 'text="[^"]*isn.t responding"' android-smoke-ui.xml | head -n 1). Answering Wait." >&2
+      adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2)) || true
+    fi
+  fi
   sleep 2
 done
 echo 'Recipeak did not render its first-launch screen within 60 seconds.' >&2

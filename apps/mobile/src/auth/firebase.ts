@@ -25,7 +25,7 @@ import {
 } from "@firebase/auth";
 
 /** `providers` lists how the account signs in: "password", "google.com" and/or "apple.com". */
-export type AppUser = { uid: string; email: string | null; providers: string[] };
+export type AppUser = { uid: string; email: string | null; providers: string[]; displayName?: string | null; name?: string | null };
 
 // EXPO_PUBLIC_ values are public build settings (not secrets), inlined at build time by their full names.
 const firebaseConfig = {
@@ -142,7 +142,11 @@ export const firebase = {
       return () => test_listeners.delete(listener);
     }
     return onIdTokenChanged(auth(), (user) =>
-      listener(user ? { uid: user.uid, email: user.email, providers: user.providerData.map((item) => item.providerId) } : null),
+      listener(
+        user
+          ? { uid: user.uid, email: user.email, displayName: user.displayName, providers: user.providerData.map((item) => item.providerId) }
+          : null,
+      ),
     );
   },
   async sign_in(email: string, password: string) {

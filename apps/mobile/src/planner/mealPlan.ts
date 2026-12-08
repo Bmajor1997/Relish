@@ -32,6 +32,15 @@ export type PlannedRecipe = {
   /** The person's own recipe (My Recipes), so it reopens as theirs even after it leaves Saved. */
   mine?: boolean;
 };
+export type PlanInput = {
+  kind: Kind;
+  recipe: Recipe;
+  saved_id?: string | null;
+  bundled_id?: string | null;
+  servings?: number;
+  ai?: boolean;
+  mine?: boolean;
+};
 export type PlanTarget = { day: string; meal: Meal };
 
 export const MAX_PER_MEAL = 6;
@@ -162,45 +171,63 @@ export function create_meal_plan(
     if (entries.filter((e) => e.day === day && e.meal === meal && e.id !== moving).length >= MAX_PER_MEAL)
       throw new PlanFullError(`${MEAL_LABELS[meal]} already has ${MAX_PER_MEAL} recipes that day.`);
   };
+  function append_entry(entries: PlannedRecipe[], target: PlanTarget, item: PlanInput): PlannedRecipe[] {
+    const title = item.recipe.title.trim().toLowerCase();
+    if (entries.some((e) => e.day === target.day && e.meal === target.meal && e.recipe.title.trim().toLowerCase() === title))
+      return entries;
+    check_target(target, entries);
+    if (entries.length >= MAX_ENTRIES) throw new PlanFullError(`The plan can hold up to ${MAX_ENTRIES} recipes. Remove some first.`);
+    return [
+      ...entries,
+      {
+        id: new_id(),
+        ...target,
+        kind: item.kind,
+        recipe: item.recipe,
+        ...(item.saved_id ? { saved_id: item.saved_id } : {}),
+        ...(item.bundled_id ? { bundled_id: item.bundled_id } : {}),
+        ...(item.servings && Number.isInteger(item.servings) && item.servings !== item.recipe.servings
+          ? { servings: Math.min(50, Math.max(1, item.servings)) }
+          : {}),
+        ...(item.ai ? { ai: true } : {}),
+        ...(item.mine ? { mine: true } : {}),
+      },
+    ];
+  }
   return {
     list: () => one_at_a_time(read),
     /** Adds a recipe to a day and meal. The same recipe twice in one meal is kept once. */
-    add(
-      target: PlanTarget,
-      item: {
-        kind: Kind;
-        recipe: Recipe;
-        saved_id?: string | null;
-        bundled_id?: string | null;
-        servings?: number;
-        ai?: boolean;
-        mine?: boolean;
-      },
-    ) {
+    add: (target: PlanTarget, item: PlanInput) => change((entries) => append_entry(entries, target, item)),
+    /** One write: a pairing either fits completely, or nothing is changed. */
+    add_many(target: PlanTarget, items: PlanInput[]) {
+      let added: PlannedRecipe[] = [];
       return change((entries) => {
-        const title = item.recipe.title.trim().toLowerCase();
-        if (entries.some((e) => e.day === target.day && e.meal === target.meal && e.recipe.title.trim().toLowerCase() === title))
-          return entries;
-        check_target(target, entries);
-        if (entries.length >= MAX_ENTRIES) throw new PlanFullError(`The plan can hold up to ${MAX_ENTRIES} recipes. Remove some first.`);
-        return [
-          ...entries,
-          {
-            id: new_id(),
-            ...target,
-            kind: item.kind,
-            recipe: item.recipe,
-            ...(item.saved_id ? { saved_id: item.saved_id } : {}),
-            ...(item.bundled_id ? { bundled_id: item.bundled_id } : {}),
-            ...(item.servings && Number.isInteger(item.servings) && item.servings !== item.recipe.servings
-              ? { servings: Math.min(50, Math.max(1, item.servings)) }
-              : {}),
-            ...(item.ai ? { ai: true } : {}),
-            ...(item.mine ? { mine: true } : {}),
-          },
-        ];
-      });
+        const after = items.reduce((next, item) => append_entry(next, target, item), entries);
+        const existing = new Set(entries.map((entry) => entry.id));
+        added = after.filter((entry) => !existing.has(entry.id));
+        return after;
+      }).then((entries) => ({ entries, added }));
     },
+    /** Undo only entries this action added, and leave any later move or edit untouched. */
+    remove_unchanged: (snapshots: PlannedRecipe[]) =>
+      change((entries) =>
+        entries.filter(
+          (entry) =>
+            !snapshots.some(
+              (snapshot) =>
+                entry.id === snapshot.id &&
+                entry.day === snapshot.day &&
+                entry.meal === snapshot.meal &&
+                entry.kind === snapshot.kind &&
+                entry.servings === snapshot.servings &&
+                entry.saved_id === snapshot.saved_id &&
+                entry.bundled_id === snapshot.bundled_id &&
+                entry.ai === snapshot.ai &&
+                entry.mine === snapshot.mine &&
+                JSON.stringify(entry.recipe) === JSON.stringify(snapshot.recipe),
+            ),
+        ),
+      ),
     /** Swap recipes in the same slot. A new identity lets its ingredients be added independently of the old recipe. */
     replace(id: string, item: Pick<PlannedRecipe, "kind" | "recipe" | "saved_id" | "bundled_id" | "ai" | "mine" | "servings">) {
       return change((entries) =>

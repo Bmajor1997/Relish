@@ -1,0 +1,270 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Pressable, Text, useWindowDimensions, View } from "react-native";
+import { useFocusEffect } from "expo-router";
+import { LinearGradient } from "expo-linear-gradient";
+import { useApp } from "../AppContext";
+import { usePremium } from "../paywall/usePremium";
+import { day_key, type PlannedRecipe } from "../planner/mealPlan";
+import { open_candidate } from "../planner/candidates";
+import type { Candidate } from "../planner/pantryMatch";
+import { opening_recipe, card_label } from "../recipes/cardLabel";
+import { dish_by_id } from "../recipes/dishById";
+import { recipe_minutes } from "../recipes/exploreCatalog";
+import { format_minutes } from "../recipes/format";
+import type { Pairing } from "../recipes/shelves";
+import type { SavedRecipe } from "../recipes/types";
+import { useOpeningDiet } from "../recipes/useOpenWallDish";
+import { saved_cover } from "../saved/savedCover";
+import { CardLabel } from "../ui/CardLabel";
+import { RecipeCover } from "../ui/RecipeCover";
+import { UndoBar } from "../ui/UndoBar";
+import { useTheme } from "../ui/theme";
+import { planned_home_recipe } from "./homeCopy";
+
+export function pairing_title(pairing: Pairing): string {
+  const article = /^[aeiou]/i.test(pairing.drink.name) ? "an" : "a";
+  return `${pairing.meal.name}, with ${article} ${pairing.drink.name}`;
+}
+const time_text = (minutes: number | null) =>
+  minutes === null ? "Time unavailable" : minutes === 0 ? "Under 1 min" : format_minutes(minutes);
+
+/** The existing daily pairing, or today's plan, without changing how suggestions are chosen. */
+export function TonightCard({
+  pairing,
+  now,
+  saved_items,
+  on_plan_change,
+}: {
+  pairing: Pairing;
+  now: Date;
+  saved_items: SavedRecipe[];
+  on_plan_change?: () => void;
+}) {
+  const { colors, type } = useTheme();
+  const { width } = useWindowDimensions();
+  const tile = Math.max(1, width - 40);
+  const [cover_height, set_cover_height] = useState(tile * 0.75);
+  const { plan, api, set_current } = useApp();
+  const { premium, require_premium } = usePremium();
+  const opening_diet = useOpeningDiet();
+  const today = day_key(now);
+  const [snapshot, set_snapshot] = useState<{ store: typeof plan; day: string; entries: PlannedRecipe[] } | null>(null);
+  const [undo, set_undo] = useState<{ store: typeof plan; day: string; entries: PlannedRecipe[] } | null>(null);
+  const [problem, set_problem] = useState("");
+  const [busy, set_busy] = useState(false);
+  const pending = useRef(false);
+  const focused = useRef(false);
+  const opening = useRef(0);
+  const current = useRef(plan);
+  useEffect(() => {
+    current.current = plan;
+    return () => {
+      current.current = null;
+    };
+  }, [plan]);
+  const expire_undo = useCallback(() => set_undo(null), [set_undo]);
+  useFocusEffect(
+    useCallback(() => {
+      let live = true;
+      focused.current = true;
+      if (premium && plan)
+        void plan.list().then(
+          (entries) => {
+            if (live) set_snapshot({ store: plan, day: today, entries });
+          },
+          () => {
+            if (live) set_problem("Couldn't check today's plan. Your suggestions are still available.");
+          },
+        );
+      return () => {
+        live = false;
+        focused.current = false;
+      };
+    }, [plan, premium, today]),
+  );
+  const planned =
+    premium !== false && snapshot && snapshot.store === plan && snapshot.day === today ? planned_home_recipe(snapshot.entries, now) : null;
+  const suggestions = useMemo(
+    () =>
+      [pairing.meal, pairing.drink].flatMap((dish): Candidate[] => {
+        const opened = opening_recipe(dish, opening_diet(dish.kind));
+        return opened ? [{ kind: dish.kind, recipe: opened.recipe, bundled_id: dish.id }] : [];
+      }),
+    [pairing, opening_diet],
+  );
+  const candidate = planned ?? suggestions[0];
+  if (!candidate) return null;
+  const kept = candidate.saved_id ? saved_items.find((item) => item.id === candidate.saved_id) : undefined;
+  const cover = candidate.mine ? undefined : dish_by_id(candidate.bundled_id);
+  const artwork = kept ? saved_cover(kept, (path) => api.image_uri(path)) : { source: cover?.source, uri: null };
+  const plant_label = planned ? null : card_label(pairing.meal, opening_diet("meal"));
+  const title = planned ? `Tonight: ${candidate.recipe.title}` : pairing_title(pairing);
+  const minutes = recipe_minutes(candidate.recipe);
+  const metadata = `${candidate.kind === "meal" ? "Meal" : "Drink"} · ${time_text(minutes)}${!planned && suggestions[1] ? ` · Drink · ${time_text(recipe_minutes(suggestions[1].recipe))}` : ""}`;
+  const open = async (entry: Candidate, cooking = false) => {
+    const request = ++opening.current;
+    const is_current = () => focused.current && current.current === plan && opening.current === request;
+    try {
+      await open_candidate(entry, saved_items, set_current, cooking ? "/cook" : "/recipe", is_current);
+    } catch {
+      if (is_current()) set_problem("Couldn't open that recipe. Try again.");
+    }
+  };
+  const add = async () => {
+    if (pending.current) return;
+    pending.current = true;
+    set_busy(true);
+    set_problem("");
+    set_undo(null);
+    const store = plan;
+    try {
+      if (!(await require_premium("planner"))) return;
+      if (!store || !focused.current || current.current !== store) return;
+      const { entries: after, added } = await store.add_many({ day: today, meal: "dinner" }, suggestions);
+      if (current.current !== store) return;
+      set_snapshot({ store, day: today, entries: after });
+      on_plan_change?.();
+      if (added.length) set_undo({ store, day: today, entries: added });
+      else set_problem("Already in tonight's dinner.");
+    } catch (cause) {
+      if (current.current === store) set_problem(cause instanceof Error ? cause.message : "Couldn't add to your plan. Try again.");
+    } finally {
+      pending.current = false;
+      set_busy(false);
+    }
+  };
+  const undo_add = async () => {
+    if (!undo || undo.day !== today || !plan || undo.store !== plan || pending.current) return;
+    pending.current = true;
+    try {
+      const entries = await plan.remove_unchanged(undo.entries);
+      if (current.current !== plan) return;
+      set_snapshot({ store: plan, day: today, entries });
+      on_plan_change?.();
+      set_undo(null);
+    } catch {
+      if (current.current === plan) set_problem("Couldn't undo that addition. Try Undo again.");
+    } finally {
+      pending.current = false;
+    }
+  };
+  return (
+    <View style={{ marginTop: 20, paddingHorizontal: 20 }}>
+      <Text style={[type.heading, { marginTop: 0, marginBottom: 12 }]} accessibilityRole="header">
+        {"Tonight's pick"}
+      </Text>
+      <View style={{ backgroundColor: colors.surface, borderRadius: 16, overflow: "hidden" }}>
+        <View style={{ overflow: "hidden" }} onLayout={(event) => set_cover_height(event.nativeEvent.layout.height)}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${planned ? title : `Tonight's pick: ${title}`}. ${candidate.kind === "meal" ? "Meal" : "Drink"}, ${minutes === null ? "time unavailable" : `${minutes} minutes`}.${plant_label ? ` ${plant_label}.` : ""}`}
+            accessibilityHint="Opens the recipe"
+            onPress={() => void open(candidate)}
+            style={{ minHeight: tile * 0.75, paddingTop: tile * 0.38, justifyContent: "flex-end" }}
+          >
+            <View pointerEvents="none" style={{ position: "absolute", top: 0, bottom: 0, left: 0, right: 0 }}>
+              <RecipeCover
+                key={`${candidate.saved_id ?? candidate.bundled_id ?? candidate.recipe.title}|${artwork.uri ?? artwork.source ?? ""}|${tile}`}
+                id={candidate.saved_id ?? candidate.bundled_id ?? candidate.recipe.title}
+                title={candidate.recipe.title}
+                kind={candidate.kind}
+                source={artwork.source}
+                uri={artwork.uri}
+                width={tile}
+                height={Math.max(tile * 0.75, cover_height)}
+                fade_in
+              />
+            </View>
+            <View style={{ padding: 16, backgroundColor: colors.photoShade }}>
+              <LinearGradient
+                pointerEvents="none"
+                colors={[colors.transparent, colors.photoShade]}
+                style={{ position: "absolute", top: -40, height: 40, left: 0, right: 0 }}
+              />
+              <Text style={[type.title, { color: colors.photoText }]}>{title}</Text>
+              <Text style={[type.muted, { color: colors.photoText, opacity: 0.86, marginTop: 6 }]}>{metadata}</Text>
+            </View>
+          </Pressable>
+          {!planned && suggestions[1] && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Open ${pairing.drink.name} recipe, Drink`}
+              onPress={() => void open(suggestions[1])}
+              style={{
+                position: "absolute",
+                top: 12,
+                right: 12,
+                width: 60,
+                height: 60,
+                borderRadius: 30,
+                overflow: "hidden",
+                borderWidth: 2,
+                borderColor: colors.photoText,
+              }}
+            >
+              <RecipeCover
+                id={pairing.drink.id}
+                title={pairing.drink.name}
+                kind="cocktail"
+                source={pairing.drink.source}
+                width={56}
+                height={56}
+                fade_in
+              />
+            </Pressable>
+          )}
+        </View>
+        <View style={{ paddingHorizontal: 16, paddingBottom: 8 }}>
+          {!!plant_label && <CardLabel label={plant_label!} />}
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 16 }}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={planned ? `Open ${candidate.recipe.title} recipe` : `Cook ${pairing.meal.name} tonight`}
+              onPress={() => void open(candidate, !planned)}
+              style={{ minHeight: 44, justifyContent: "center" }}
+            >
+              <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>{planned ? "Open recipe" : "Cook tonight"}</Text>
+            </Pressable>
+            {!planned && (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`Add ${pairing.meal.name} to tonight's plan`}
+                accessibilityHint={`Also adds ${pairing.drink.name} to today's dinner`}
+                disabled={busy}
+                accessibilityState={{ disabled: busy, busy }}
+                onPress={() => void add()}
+                style={{ minHeight: 44, justifyContent: "center" }}
+              >
+                <Text style={[type.body, { color: colors.text, fontWeight: "600" }]}>{busy ? "Adding…" : "Add to plan"}</Text>
+              </Pressable>
+            )}
+          </View>
+          {planned && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Or try: ${pairing_title(pairing)}`}
+              onPress={() => void open(suggestions[0])}
+              style={{ minHeight: 44, justifyContent: "center" }}
+            >
+              <Text style={type.muted}>{`Or try: ${pairing_title(pairing)}`}</Text>
+            </Pressable>
+          )}
+        </View>
+      </View>
+      {!!problem && (
+        <Text style={type.muted} accessibilityLiveRegion="polite">
+          {problem}
+        </Text>
+      )}
+      {undo && undo.day === today && undo.store === plan && !!undo.entries.length && (
+        <UndoBar
+          name="tonight's dinner"
+          message="Added to tonight's dinner · Undo"
+          undo_label="Undo adding tonight's dinner"
+          on_undo={() => void undo_add()}
+          on_expire={expire_undo}
+        />
+      )}
+    </View>
+  );
+}

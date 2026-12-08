@@ -3,7 +3,7 @@
 // open a section with the `section` parameter. The route keeps its name, so links to /saved still work.
 import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PremiumGate } from "../../paywall/PremiumGate";
 import { usePremium } from "../../paywall/usePremium";
@@ -13,6 +13,7 @@ import { PlanView } from "../../planner/PlanView";
 import { ShoppingView } from "../../planner/ShoppingView";
 import { SavedView } from "../../saved/SavedView";
 import { LogView } from "../../log/LogView";
+import { SegmentedTabs } from "../../ui/SegmentedTabs";
 import { useTheme, useThemedStyles, type Palette } from "../../ui/theme";
 
 const LABELS: Record<KitchenSection, string> = {
@@ -26,7 +27,7 @@ const PREMIUM_SECTIONS: readonly KitchenSection[] = ["plan", "list", "pantry"];
 const SHORT_LABELS = { saved: "Saved", plan: "Plan", list: "List", pantry: "Pantry", log: "Log" };
 
 export default function KitchenScreen() {
-  const { colors, type } = useTheme();
+  const { type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const insets = useSafeAreaInsets();
   const { premium } = usePremium();
@@ -52,23 +53,17 @@ export default function KitchenScreen() {
       <Text style={[type.display, styles.pad]} accessibilityRole="header">
         Kitchen
       </Text>
-      <View style={styles.tabsRow} accessibilityRole="tablist">
-        {KITCHEN_SECTIONS.map((s) => {
-          const selected = s === section;
-          const locked = premium === false && PREMIUM_SECTIONS.includes(s);
-          return (
-            <Pressable
-              key={s}
-              accessibilityRole="tab"
-              accessibilityState={{ selected }}
-              accessibilityLabel={locked ? `${LABELS[s]}, part of Premium` : LABELS[s]}
-              onPress={() => choose(s)}
-              style={[styles.tab, selected && { backgroundColor: colors.accent }]}
-            >
-              <Text style={[styles.tabLabel, selected && { color: colors.accentText }]}>{SHORT_LABELS[s]}</Text>
-            </Pressable>
-          );
-        })}
+      <View style={styles.tabsRow}>
+        <SegmentedTabs
+          accessibility_label="Kitchen sections"
+          selected_key={section}
+          onSelect={(key) => choose(key as KitchenSection)}
+          items={KITCHEN_SECTIONS.map((key) => ({
+            key,
+            label: SHORT_LABELS[key],
+            accessibility_label: premium === false && PREMIUM_SECTIONS.includes(key) ? `${LABELS[key]}, part of Premium` : LABELS[key],
+          }))}
+        />
       </View>
       <View style={{ flex: 1 }}>
         {section === "saved" && <SavedView />}
@@ -102,26 +97,5 @@ const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     pad: { paddingHorizontal: 20 },
-    tabsRow: {
-      flexDirection: "row",
-      marginHorizontal: 16,
-      marginTop: 16,
-      marginBottom: 6,
-      padding: 4,
-      borderRadius: 20,
-      backgroundColor: colors.surface,
-      gap: 2,
-    },
-    tab: {
-      flex: 1,
-      minHeight: 44,
-      paddingHorizontal: 2,
-      borderRadius: 20,
-      backgroundColor: colors.surface,
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: 4,
-    },
-    tabLabel: { color: colors.text, fontSize: 13, fontWeight: "600", flexShrink: 1, textAlign: "center" },
+    tabsRow: { marginHorizontal: 16, marginTop: 16, marginBottom: 6 },
   });

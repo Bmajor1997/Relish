@@ -69,10 +69,10 @@ it("marks the Premium sections for a free account, never Saved", async () => {
   await act(async () => {
     tree = create(createElement(KitchenScreen));
   });
-  expect(tab("Meal plan").props.accessibilityLabel).toBe("Meal plan, part of Premium");
-  expect(tab("Shopping list").props.accessibilityLabel).toBe("Shopping list, part of Premium");
-  expect(tab("Pantry").props.accessibilityLabel).toBe("Pantry, part of Premium");
-  expect(tab("Saved").props.accessibilityLabel).toBe("Saved");
+  expect(tab("Meal plan").props.accessibilityLabel).toBe("Meal plan, part of Premium, tab, 2 of 5");
+  expect(tab("Shopping list").props.accessibilityLabel).toBe("Shopping list, part of Premium, tab, 3 of 5");
+  expect(tab("Pantry").props.accessibilityLabel).toBe("Pantry, part of Premium, tab, 4 of 5");
+  expect(tab("Saved").props.accessibilityLabel).toBe("Saved, tab, 1 of 5");
 });
 
 it("opens the section a shortcut asks for, also when the tab is already open", async () => {
@@ -105,12 +105,7 @@ it("shows every section the same flexible width in a single non-scrolling row", 
   const widths = new Set<number>();
   for (const label of ["Saved", "Meal plan", "Shopping list", "Pantry", "Portion log"]) {
     const t = tab(label);
-    const style = (t.props.style as ({ minHeight?: number; width?: number; flex?: number; flexGrow?: number } | false)[])[0] as {
-      minHeight: number;
-      width: number;
-      flex: number;
-      flexGrow?: number;
-    };
+    const style = t.props.style as { minHeight: number; width: number; flex: number; flexGrow?: number };
     expect(style.minHeight).toBeGreaterThanOrEqual(44);
     expect(style.flex).toBe(1);
     expect(style.width).toBeUndefined();

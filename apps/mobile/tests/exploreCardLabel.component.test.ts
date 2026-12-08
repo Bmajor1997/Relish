@@ -16,7 +16,10 @@ type Instance = {
 type Rendered = { root: Instance; unmount: () => void; update: (node: ReactElement) => void };
 const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
   act: (fn: () => void | Promise<void>) => Promise<void>;
-  create: (node: ReactElement) => Rendered;
+  create: (
+    node: ReactElement,
+    options?: { createNodeMock: (node: { type: unknown; props: Record<string, unknown> }) => unknown },
+  ) => Rendered;
 };
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
@@ -94,7 +97,19 @@ const { default: ExploreScreen } = await import("../src/app/(tabs)/explore");
 let tree: Rendered | undefined;
 const render = async () =>
   act(async () => {
-    tree = create(createElement(ExploreScreen));
+    tree = create(createElement(ExploreScreen), {
+      createNodeMock: (node) =>
+        node.type === "TextInput"
+          ? {
+              focus: () => {
+                (node.props.onFocus as () => void)();
+              },
+              blur: () => {
+                (node.props.onBlur as () => void)();
+              },
+            }
+          : null,
+    });
   });
 const nodes = (predicate: (node: Instance) => boolean) => tree!.root.findAll(predicate);
 const text_of = (node: Instance | string): string => (typeof node === "string" ? node : node.children.map(text_of).join(""));
@@ -356,4 +371,11 @@ it("cancels a pending plan check on account switch and never saves it into eithe
   expect(await original.list()).toHaveLength(0);
   expect(await mocks.saved.list()).toHaveLength(0);
   expect(nodes((node) => node.type === "Pressable" && node.props.accessibilityLabel === "Save Chana masala")).toHaveLength(1);
+});
+
+it("Home's search doorway focuses the native search input and shows Recent and Popular", async () => {
+  mocks.params = { search: "home-search-1" };
+  await render();
+  expect(texts()).toContain("Recent");
+  expect(texts()).toContain("Popular");
 });

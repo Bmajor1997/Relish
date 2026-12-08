@@ -13,6 +13,7 @@ export default defineConfig({
     },
   ],
   test: {
+    setupFiles: ["./tests/reanimatedMock.ts"],
     include: ["tests/**/*.test.ts"],
     environment: "node",
     coverage: {
