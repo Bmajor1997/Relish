@@ -40,6 +40,7 @@ vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("react-native", () => ({
   View: "View",
   Text: "Text",
+  TextInput: "TextInput",
   Pressable: "Pressable",
   ScrollView: "ScrollView",
   Modal: "Modal",
@@ -111,6 +112,7 @@ it("goes from a recipe into the log and from Kitchen back to the entry and its r
   await press(page, "More servings");
   await press(page, "Log 1½ servings");
   const [entry] = await log.list();
+  if (!entry || entry.manual) throw new Error("Expected a logged recipe.");
   expect(entry).toMatchObject({ kind: "meal", amount: 1.5, version: "Regular", bundled_id: "chana-masala" });
   expect(JSON.stringify(page.toJSON())).toContain("Logged 1½ servings of Chana Masala.");
   page.unmount();
@@ -135,12 +137,12 @@ it("goes from a recipe into the log and from Kitchen back to the entry and its r
   expect(text).toContain(String(calories));
   await press(screen, "Fewer servings");
   await press(screen, "Save changes");
-  expect((await log.get(entry.id))?.amount).toBe(1.25);
+  expect(await log.get(entry.id)).toMatchObject({ amount: 1.25 });
   await press(screen, "Open recipe");
   expect(set_current).toHaveBeenCalledWith(
     expect.objectContaining({
       status: "ready",
-      recipe: entry.recipe,
+      recipe: CHANA,
       coverDishId: "chana-masala",
       loggedVersion: "Regular",
       loggedRecipe: entry.recipe,
@@ -155,6 +157,29 @@ it("goes from a recipe into the log and from Kitchen back to the entry and its r
   expect(await log.list()).toEqual([]);
 });
 
+it("adds a manual drink and updates today's total and optional goal", async () => {
+  const log = create_portion_log(memory_storage(), "u1");
+  mocks.app = { log };
+  const kitchen = await render(createElement(LogView));
+  const type_into = async (label: string, value: string) => {
+    const input = kitchen.root.findAllByProps({ accessibilityLabel: label }).find((node) => typeof node.props.onChangeText === "function")!;
+    await act(async () => (input.props.onChangeText as (text: string) => void)(value));
+  };
+  await press(kitchen, "Set a calorie goal");
+  await type_into("Daily calorie goal", "2000");
+  await press(kitchen, "Save goal");
+  await press(kitchen, "Add food or drink");
+  await press(kitchen, "Drink");
+  await type_into("Food or drink name", "Smoothie");
+  await type_into("Calories eaten or drunk", "220");
+  await press(kitchen, "Save entry");
+  expect(await log.list()).toMatchObject([{ manual: true, kind: "cocktail", name: "Smoothie", calories: 220 }]);
+  const shown = JSON.stringify(kitchen.toJSON());
+  expect(shown).toContain("220 calories");
+  expect(shown).toContain("1,780 calories left");
+  await act(async () => kitchen.unmount());
+});
+
 it("asks a signed-out person to sign in instead of logging", async () => {
   mocks.app = { log: null, set_current: vi.fn() };
   const page = await render(createElement(AddToLog, { kind: "cocktail", recipe: CHANA, diet: null }));
@@ -163,7 +188,19 @@ it("asks a signed-out person to sign in instead of logging", async () => {
 });
 
 it("shows the build's per-serving nutrition for a bundled meal, and the AI estimate only as a labelled fallback", async () => {
-  mocks.app = { api: { nutrition: vi.fn() } };
+  const on_estimate = vi.fn();
+  const nutrition = vi.fn(async () => ({
+    calories: 180,
+    protein_g: 7,
+    carbs_g: 20,
+    fat_g: 8,
+    fiber_g: 1,
+    sugar_g: 1,
+    sodium_mg: 40,
+    confidence: "medium",
+    note: "",
+  }));
+  mocks.app = { api: { nutrition } };
   const built = await render(createElement(NutritionPanel, { recipe: CHANA, kind: "meal" }));
   const shown = JSON.stringify(built.toJSON());
   expect(built.root.findAllByProps({ testID: "built-nutrition" })).toHaveLength(1);
@@ -180,9 +217,12 @@ it("shows the build's per-serving nutrition for a bundled meal, and the AI estim
   expect(JSON.stringify(built.toJSON())).toContain("USDA FoodData Central");
 
   const edited = { ...CHANA, ingredients: CHANA.ingredients.map((i, n) => (n ? i : { ...i, amount: "7" })) };
-  const estimate = await render(createElement(NutritionPanel, { recipe: edited, kind: "meal" }));
+  const estimate = await render(createElement(NutritionPanel, { recipe: edited, kind: "meal", on_estimate }));
   expect(estimate.root.findAllByProps({ testID: "built-nutrition" })).toHaveLength(0);
   expect(JSON.stringify(estimate.toJSON())).toContain("An AI estimate");
+  expect(nutrition).not.toHaveBeenCalled();
+  await press(estimate, "Estimate nutrition");
+  expect(on_estimate).toHaveBeenCalledWith(180);
 });
 
 it("Undo expiry cannot close a recipe opened above the deleted log entry", async () => {

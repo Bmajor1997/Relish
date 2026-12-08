@@ -87,11 +87,19 @@ export function per_serving_basis(servings: number): string {
 }
 
 /** Give it a key that changes with the recipe, so another recipe or version never shows this one's numbers. */
-export function NutritionPanel({ recipe, kind = "meal" }: { recipe: Recipe; kind?: Kind }) {
+export function NutritionPanel({
+  recipe,
+  kind = "meal",
+  on_estimate,
+}: {
+  recipe: Recipe;
+  kind?: Kind;
+  on_estimate?: (calories: number) => void;
+}) {
   // Only meals have build numbers; a drink keeps the Premium estimate it always had.
   const facts = kind === "meal" && !recipe.cocktail ? built_facts(recipe) : null;
   if (facts?.nutrition) return <BuiltNutrition facts={facts} />;
-  return <EstimatedNutrition recipe={recipe} />;
+  return <EstimatedNutrition recipe={recipe} on_estimate={on_estimate} />;
 }
 
 function BuiltNutrition({ facts }: { facts: BuiltFacts }) {
@@ -137,7 +145,7 @@ function BuiltNutrition({ facts }: { facts: BuiltFacts }) {
   );
 }
 
-function EstimatedNutrition({ recipe }: { recipe: Recipe }) {
+function EstimatedNutrition({ recipe, on_estimate }: { recipe: Recipe; on_estimate?: (calories: number) => void }) {
   const { type } = useTheme();
   const { api } = useApp();
   const { premium, require_premium } = usePremium();
@@ -145,12 +153,12 @@ function EstimatedNutrition({ recipe }: { recipe: Recipe }) {
   const [busy, set_busy] = useState(false);
   const [problem, set_problem] = useState<string | null>(null);
   const live = useRef(true);
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    live.current = true;
+    return () => {
       live.current = false;
-    },
-    [],
-  );
+    };
+  }, []);
 
   async function estimate() {
     if (busy) return;
@@ -159,7 +167,10 @@ function EstimatedNutrition({ recipe }: { recipe: Recipe }) {
     try {
       if (!(await require_premium("nutrition"))) return;
       const made = await api.nutrition(recipe);
-      if (live.current) set_nutrition(made);
+      if (live.current) {
+        set_nutrition(made);
+        on_estimate?.(Math.round(made.calories));
+      }
     } catch (error) {
       if (!live.current) return;
       if (error instanceof ApiError && error.needsUpgrade) router.push({ pathname: "/upgrade", params: { reason: "nutrition" } });

@@ -438,6 +438,9 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   );
   // A recipe opened from the meal plan starts at the servings it was planned for.
   const [servings, set_servings] = useState(current.servings ?? (recipe.servings || 1));
+  const nutrition_key = JSON.stringify([kind, recipe.title, recipe.servings, recipe.ingredients, recipe.cocktail]);
+  const [calorie_estimate, set_calorie_estimate] = useState<{ key: string; calories: number } | null>(null);
+
   const [shownRecipe, set_shown_recipe] = useState(recipe);
   // "Make it non-vegetarian / non-vegan": which one is showing, and the recipe it was made from, so tapping it again
   // goes straight back without asking the server.
@@ -1065,6 +1068,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             bundled_id={bundled_cover_id}
             saved_id={current.savedId}
             mine={mine}
+            estimated_calories={calorie_estimate?.key === nutrition_key ? calorie_estimate.calories : undefined}
           />
           <Text style={type.heading} accessibilityRole="header">
             Ingredients
@@ -1165,7 +1169,8 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
 
           {!mine && (
             <NutritionPanel
-              key={`${recipe.title}|${recipe.servings}|${recipe.ingredients.map((i) => `${i.amount} ${i.unit} ${i.item}`).join(";")}`}
+              key={nutrition_key}
+              on_estimate={(calories) => set_calorie_estimate({ key: nutrition_key, calories })}
               recipe={recipe}
               kind={kind}
             />

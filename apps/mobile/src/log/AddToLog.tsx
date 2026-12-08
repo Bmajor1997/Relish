@@ -1,4 +1,4 @@
-// "Add to log" on a recipe page: the only way an entry is made. It opens a sheet for how much (servings or drinks,
+// "Add to log" on a recipe page opens a sheet for how much (servings or drinks,
 // in quarters) and when (default: one, now), then saves a copy of the recipe and version with the per-serving
 // nutrition shown on the page. Signed-out people are asked to sign in, because the log belongs to an account.
 import { router } from "expo-router";
@@ -9,7 +9,8 @@ import { useApp } from "../AppContext";
 import { open_kitchen } from "../planner/kitchen";
 import type { Diet, Kind, Recipe } from "../recipes/types";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
-import { AmountControl, WhenControl } from "./LogControls";
+import { AmountControl, PortionCaloriesInput, WhenControl } from "./LogControls";
+import { calorie_input, estimate_for_portion } from "./calories";
 import { log_entry_for } from "./logEntry";
 import { amount_label, local_at, version_label } from "./portionLog";
 
@@ -20,6 +21,7 @@ export function AddToLog({
   bundled_id,
   saved_id,
   mine,
+  estimated_calories,
 }: {
   kind: Kind;
   recipe: Recipe;
@@ -28,6 +30,7 @@ export function AddToLog({
   saved_id?: string | null;
   /** The person's own recipe, so the entry reopens as theirs. */
   mine?: boolean;
+  estimated_calories?: number;
 }) {
   const { log } = useApp();
   const { type } = useTheme();
@@ -35,6 +38,7 @@ export function AddToLog({
   const insets = useSafeAreaInsets();
   const [open, set_open] = useState(false);
   const [amount, set_amount] = useState(1);
+  const [calories, set_calories] = useState("");
   const [at, set_at] = useState(() => local_at(new Date()));
   const [busy, set_busy] = useState(false);
   const [problem, set_problem] = useState<string | null>(null);
@@ -46,16 +50,20 @@ export function AddToLog({
       return;
     }
     set_amount(1);
+    set_calories("");
     set_at(local_at(new Date()));
     set_problem(null);
     set_open(true);
   };
+  const entry = log_entry_for(kind, recipe, { diet, amount, at, bundled_id, saved_id, mine, estimated_calories });
   async function save() {
     if (!log || busy) return;
+    const override = calorie_input(calories);
+    if (override === undefined) return set_problem("Enter a whole number of calories.");
     set_busy(true);
     set_problem(null);
     try {
-      await log.add(log_entry_for(kind, recipe, { diet, amount, at, bundled_id, saved_id, mine }));
+      await log.add({ ...entry, ...(override !== null ? { calories: override } : {}) });
       set_open(false);
       set_done(`Logged ${amount_label(kind, amount)} of ${recipe.title}.`);
     } catch (error) {
@@ -87,6 +95,7 @@ export function AddToLog({
           <ScrollView
             style={styles.sheetScroll}
             contentContainerStyle={[styles.sheet, { paddingBottom: insets.bottom + 16 }]}
+            keyboardShouldPersistTaps="handled"
             accessibilityViewIsModal
           >
             <Text style={type.heading} accessibilityRole="header">
@@ -98,6 +107,7 @@ export function AddToLog({
             <View style={{ height: 12 }} />
             <AmountControl kind={kind} amount={amount} on_change={set_amount} />
             <View style={{ height: 16 }} />
+            <PortionCaloriesInput value={calories} estimate={estimate_for_portion(entry, amount)} on_change={set_calories} />
             <WhenControl at={at} now={new Date()} on_change={set_at} />
             <Text style={[type.muted, { marginTop: 10 }]}>{"Your log stays on this phone for your account. It isn't synced."}</Text>
             {problem && <Notice tone="error">{problem}</Notice>}

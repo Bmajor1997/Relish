@@ -1,4 +1,5 @@
 // What "Add to log" saves for a recipe page.
+import { valid_calories } from "./calories";
 import { built_facts } from "../recipes/nutrition";
 import type { Diet, Kind, Recipe } from "../recipes/types";
 import { version_label, type NewEntry } from "./portionLog";
@@ -14,7 +15,16 @@ export function log_entry_for(
     bundled_id,
     saved_id,
     mine,
-  }: { diet: Diet | null; amount: number; at: string; bundled_id?: string | null; saved_id?: string | null; mine?: boolean },
+    estimated_calories,
+  }: {
+    diet: Diet | null;
+    amount: number;
+    at: string;
+    bundled_id?: string | null;
+    saved_id?: string | null;
+    mine?: boolean;
+    estimated_calories?: number;
+  },
 ): NewEntry {
   const facts = kind === "meal" && !recipe.cocktail ? built_facts(recipe) : null;
   return {
@@ -23,6 +33,7 @@ export function log_entry_for(
     version: version_label(kind, recipe, diet),
     amount,
     at,
+    ...(valid_calories(estimated_calories) ? { calories_per_serving: estimated_calories } : {}),
     ...(facts?.nutrition ? { nutrition: { per_serving: facts.nutrition.per_serving, at_least: facts.nutrition.at_least } } : {}),
     ...(bundled_id ? { bundled_id } : {}),
     ...(saved_id ? { saved_id } : {}),

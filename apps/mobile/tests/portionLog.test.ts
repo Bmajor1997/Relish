@@ -1,3 +1,4 @@
+import { calorie_summary } from "../src/log/calories";
 // The optional Portion log: entries only from "Add to log", quarters of a serving or drink, a copy of the recipe and
 // version that later edits never change, drinks kept as drinks (alcohol-free stays alcohol-free) with no nutrition,
 // and private per account on this phone.
@@ -87,7 +88,8 @@ describe("the log", () => {
     recipe.title = "My chana masala";
     recipe.ingredients[0] = { ...recipe.ingredients[0], amount: "9" };
     expect(built_facts(recipe)).toBeNull();
-    const kept = await log.get(entry.id);
+    const stored = await log.get(entry.id);
+    const kept = stored?.manual ? null : stored;
     expect(kept?.recipe.title).toBe(CHANA.title);
     expect(kept?.recipe.ingredients[0].amount).toBe(CHANA.ingredients[0].amount);
     expect(kept?.nutrition?.per_serving).toEqual(built_facts(CHANA)!.nutrition!.per_serving);
@@ -146,6 +148,45 @@ describe("the log", () => {
     expect(diet_of_version("Regular")).toBeNull();
     expect(logged_diet({ version: "Vegan", recipe: vegan.recipe }, vegan.recipe)).toBe("vegan");
     expect(logged_diet({ version: "Vegan", recipe: vegan.recipe }, { ...vegan.recipe, title: "Chicken version" })).toBeNull();
+  });
+
+  it("totals recipe portions and manual drinks, and distinguishes missing calories from zero", async () => {
+    const log = create_portion_log(memory_storage(), "u1", { new_id: ids });
+    const meal = await log.add(log_entry_for("meal", CHANA, { diet: null, amount: 1.5, at: AT }));
+    const estimate = Math.round(built_facts(CHANA)!.nutrition!.per_serving.calories! * 1.5);
+    const drink = await log.add_manual({ kind: "cocktail", name: " Soda ", calories: 90, at: AT });
+    const cocktail = await log.add(log_entry_for("cocktail", MOJITO, { diet: null, amount: 2, at: AT }));
+    expect(await log.get(drink.id)).toMatchObject({ name: "Soda", manual: true });
+    expect(calorie_summary(await log.list())).toMatchObject({ total: estimate + 90, missing: 1 });
+    await log.update(cocktail.id, { calories: 0 });
+    await log.update(meal.id, { amount: 2, calories: 300 });
+    expect(calorie_summary(await log.list())).toEqual({ total: 390, missing: 0, at_least: false, estimated: false });
+    await log.update(meal.id, { calories: null, amount: 1.5 });
+    await log.remove(drink.id);
+    expect(calorie_summary(await log.list())).toMatchObject({ total: estimate, missing: 0 });
+    await log.restore(drink);
+    expect(calorie_summary(await log.list()).total).toBe(estimate + 90);
+  });
+
+  it("scales an available cocktail estimate without requiring one", async () => {
+    const log = create_portion_log(memory_storage(), "u1", { new_id: ids });
+    await log.add(log_entry_for("cocktail", MOJITO, { diet: null, amount: 1.5, at: AT, estimated_calories: 120 }));
+    expect(calorie_summary(await log.list())).toMatchObject({ total: 180, missing: 0, estimated: true });
+  });
+
+  it("persists an optional goal per account and removes it with the account", async () => {
+    const storage = memory_storage();
+    const log = create_portion_log(storage, "alice");
+    expect(await log.get_goal()).toBeNull();
+    expect(() => log.set_goal(0)).toThrow();
+    await log.set_goal(1900);
+    expect(await create_portion_log(storage, "alice").get_goal()).toBe(1900);
+    expect(await create_portion_log(storage, "bob").get_goal()).toBeNull();
+    await log.set_goal(null);
+    expect(await log.get_goal()).toBeNull();
+    await log.set_goal(2100);
+    await clear_account_device_data(storage, "alice", () => undefined);
+    expect(await log.get_goal()).toBeNull();
   });
 
   it("names versions the way a person would", () => {

@@ -7,7 +7,7 @@ import { removed_storage_name, saved_storage_name, type KeyValueStorage } from "
 import { plan_storage_name } from "../planner/mealPlan";
 import { shopping_storage_name } from "../planner/shoppingList";
 import { pantry_storage_name } from "../planner/pantryInventory";
-import { log_storage_name } from "../log/portionLog";
+import { calorie_goal_storage_name, log_storage_name } from "../log/portionLog";
 import { preferences_storage_name } from "../settings/preferences";
 
 export type DeleteAccountSteps = {
@@ -48,6 +48,7 @@ export async function clear_account_device_data(storage: KeyValueStorage, uid: s
     shopping_storage_name(uid),
     pantry_storage_name(uid),
     log_storage_name(uid),
+    calorie_goal_storage_name(uid),
     ratings_storage_name(uid),
     ...recent_storage_names(uid),
     preferences_storage_name(uid),
