@@ -2,6 +2,7 @@
 // each account. Adding something already there updates it instead of listing it twice.
 import type { KeyValueStorage } from "../saved/savedRecipes";
 import { ingredient_key } from "./ingredientNames";
+import { one_at_a_time_for } from "../saved/keyQueue";
 
 export type PantryItem = { id: string; name: string; quantity: string; unit: string; updated_at: string };
 
@@ -36,12 +37,8 @@ export function create_pantry(
   { now = () => new Date(), new_id = random_id }: { now?: () => Date; new_id?: () => string } = {},
 ) {
   const name = pantry_storage_name(uid);
-  let queue: Promise<unknown> = Promise.resolve();
-  const one_at_a_time = <T>(change: () => Promise<T>): Promise<T> => {
-    const run = queue.then(change);
-    queue = run.catch(() => undefined);
-    return run;
-  };
+  // Shared with every other store object for this account's list (see keyQueue.ts).
+  const one_at_a_time = one_at_a_time_for(storage, name);
   async function read(): Promise<PantryItem[]> {
     // A failed read is passed on, so a change stops instead of saving over the stored data; only data that can't be
     // parsed (damaged) is read as empty.

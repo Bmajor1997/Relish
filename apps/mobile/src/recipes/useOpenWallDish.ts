@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import { useApp } from "../AppContext";
 import { useCamera } from "../camera/CameraProvider";
 import { ApiError } from "../api/client";
@@ -26,21 +26,32 @@ export function useOpeningDiet(): (kind: Kind) => Diet | null {
  * Opens the recipe for a dish tapped on the Home photo wall or in Explore. It works like taking a photo: the recipe
  * screen slides up and shows the recipe. Dishes in the bundled collection open instantly with their own photo;
  * anything else is fetched from the server. It never uses a free photo.
+ *
+ * Only the latest open may publish: a later tap, Back, or a change of account makes an earlier open's late photo or
+ * server reply do nothing, so the recipe on screen is always the one chosen last.
  */
 export function useOpenWallDish() {
-  const { api, set_current } = useApp();
+  const { api, set_current, recipe_requests } = useApp();
   const opening_diet = useOpeningDiet();
+  // The latest open's guard. While it is still active, the recipe screen is already showing for it, so a second quick
+  // tap replaces the recipe there instead of pushing the screen again.
+  const latest = useRef<(() => boolean) | null>(null);
   return useCallback(
     async (dish: { name: string; kind: Kind }) => {
       const bundled = find_bundled_dish(dish.kind, dish.name);
+      const showing = latest.current?.() ?? false;
+      // set_current ends any earlier request; this open owns the recipe flow from here.
       set_current({ status: "loading", photo: bundled?.source });
-      router.push("/recipe");
+      const active = recipe_requests.capture();
+      latest.current = active;
+      if (!showing) router.push("/recipe");
       // A subscriber who eats vegetarian or vegan sees that version straight away: it is built in, so it costs nothing.
       // When the dish already fits, the regular recipe opens as it is.
       const opened = bundled ? opening_recipe(bundled, opening_diet(dish.kind)) : null;
       if (bundled && opened) {
         const { recipe, diet } = opened;
         const photo = await bundled_photo_uri(bundled);
+        if (!active()) return;
         set_current({
           status: "ready",
           kind: dish.kind,
@@ -58,6 +69,7 @@ export function useOpenWallDish() {
       }
       try {
         const { recipe: fetched, image } = await api.featured_recipe(dish.name, dish.kind);
+        if (!active()) return;
         set_current({
           status: "ready",
           kind: dish.kind,
@@ -72,6 +84,7 @@ export function useOpenWallDish() {
           ai: true,
         });
       } catch (error) {
+        if (!active()) return;
         set_current({
           status: "problem",
           source: "wall",
@@ -79,7 +92,7 @@ export function useOpenWallDish() {
         });
       }
     },
-    [api, set_current, opening_diet],
+    [api, set_current, opening_diet, recipe_requests],
   );
 }
 

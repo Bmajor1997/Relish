@@ -1221,7 +1221,9 @@
       "kind": "cocktail",
       "names": [
         "Black Rose"
-      ]
+      ],
+      "hidden": true,
+      "hidden_reason": "Shows a stemmed coupe with a blackberry; the recipe is a rocks-glass drink with a lemon peel (2026-12-07 audit F4)."
     },
     {
       "file": "fitzgerald.jpg",
@@ -2330,7 +2332,9 @@
       "kind": "meal",
       "names": [
         "Ghanaian red red"
-      ]
+      ],
+      "hidden": true,
+      "hidden_reason": "Shows a portion of fish beside the beans and plantains; the recipe has no fish (2026-12-07 audit F4)."
     },
     {
       "file": "senegalese-thieboudienne.jpg",

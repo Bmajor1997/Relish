@@ -4,6 +4,7 @@
 import { parse_recipe } from "../recipes/parse";
 import type { Kind, Recipe } from "../recipes/types";
 import type { KeyValueStorage } from "../saved/savedRecipes";
+import { one_at_a_time_for } from "../saved/keyQueue";
 
 export const MEALS = ["breakfast", "lunch", "dinner", "snack", "drinks"] as const;
 export type Meal = (typeof MEALS)[number];
@@ -135,12 +136,8 @@ export function create_meal_plan(
   { now = () => new Date(), new_id = random_id }: { now?: () => Date; new_id?: () => string } = {},
 ) {
   const name = plan_storage_name(uid);
-  let queue: Promise<unknown> = Promise.resolve();
-  const one_at_a_time = <T>(change: () => Promise<T>): Promise<T> => {
-    const run = queue.then(change);
-    queue = run.catch(() => undefined);
-    return run;
-  };
+  // Shared with every other store object for this account's list (see keyQueue.ts).
+  const one_at_a_time = one_at_a_time_for(storage, name);
   const bounds = () => {
     const t = now();
     return {

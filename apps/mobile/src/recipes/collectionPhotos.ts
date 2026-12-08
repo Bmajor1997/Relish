@@ -793,7 +793,6 @@ export const COLLECTION: CollectionDish[] = [
   },
   { id: "last-word", name: "Last Word", kind: "cocktail", aliases: [], source: require("../../assets/collection/last-word.jpg") },
   { id: "sidecar", name: "Sidecar", kind: "cocktail", aliases: [], source: require("../../assets/collection/sidecar.jpg") },
-  { id: "black-rose", name: "Black Rose", kind: "cocktail", aliases: [], source: require("../../assets/collection/black-rose.jpg") },
   { id: "fitzgerald", name: "Fitzgerald", kind: "cocktail", aliases: [], source: require("../../assets/collection/fitzgerald.jpg") },
   { id: "bahama-mama", name: "Bahama Mama", kind: "cocktail", aliases: [], source: require("../../assets/collection/bahama-mama.jpg") },
   { id: "man-o-war", name: "Man O' War", kind: "cocktail", aliases: [], source: require("../../assets/collection/man-o-war.jpg") },
@@ -1281,13 +1280,6 @@ export const COLLECTION: CollectionDish[] = [
     source: require("../../assets/collection/ethiopian-tibs.jpg"),
   },
   { id: "jollof-rice", name: "Jollof rice", kind: "meal", aliases: [], source: require("../../assets/collection/jollof-rice.jpg") },
-  {
-    id: "ghanaian-red-red",
-    name: "Ghanaian red red",
-    kind: "meal",
-    aliases: [],
-    source: require("../../assets/collection/ghanaian-red-red.jpg"),
-  },
   {
     id: "senegalese-thieboudienne",
     name: "Senegalese thieboudienne",

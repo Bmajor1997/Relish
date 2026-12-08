@@ -1135,22 +1135,6 @@
   "phash": "a55a44494d3fa3b5",
   "sha256": "3564603ea33a9a4c7b27e11663a2592861576cc647ad873ea24ad13a726d7745"
  },
- "black-rose.jpg": {
-  "crops": [
-   "b27c2e164b8546eb",
-   "50bcc6d2a9f4f20b",
-   "66d8dcaed329842b",
-   "4fb379ac520944eb",
-   "5c079351ab85c2fb",
-   "b25c2e576b55068b",
-   "683676e159f47a03",
-   "8e60b06eb7692c5b",
-   "3a4f5349be7b0443",
-   "b3d658a89c540afb"
-  ],
-  "phash": "b1590eb652a9d62b",
-  "sha256": "d3cec75b8f538b49583f35873e98800d4cf02521c9e227586e82a6a72f1c3e15"
- },
  "black-russian.jpg": {
   "crops": [
    "81f8ee68542bd3a5",
@@ -5022,22 +5006,6 @@
   ],
   "phash": "596d49ad41d54b55",
   "sha256": "ab162739b0f05172c5fb2c5f4f7705f0598cb67d4da8459183ac6975cf0c0eb1"
- },
- "ghanaian-red-red.jpg": {
-  "crops": [
-   "e49c5e6aef468701",
-   "34ccaeb6b3a253c1",
-   "0c28b4564e1e6f6f",
-   "5ba1955c6a7e8703",
-   "1b5eaba797968301",
-   "53314a6223de9797",
-   "7049775b29aaa3e1",
-   "554324545baacfab",
-   "133bb1d15a60d697",
-   "1df6111edb8e1349"
-  ],
-  "phash": "29ac9c5c72d6a3e1",
-  "sha256": "e8a8cfbab84c79ca95025a4707a8d6a8129dbebd9a9e24c3defd685f74338edd"
  },
  "gimlet.jpg": {
   "crops": [

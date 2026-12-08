@@ -86,7 +86,14 @@ vi.mock("@react-native-async-storage/async-storage", () => ({
   },
 }));
 vi.mock("../src/AppContext", () => ({
-  useApp: () => ({ api: { allowance: mocks.allowance }, saved: mocks.saved, saved_sync: null, set_current: mocks.current }),
+  // recipe_requests: opening a dish checks it is still the latest open, as the app's provider allows.
+  useApp: () => ({
+    api: { allowance: mocks.allowance },
+    saved: mocks.saved,
+    saved_sync: null,
+    set_current: mocks.current,
+    recipe_requests: { capture: () => () => true, invalidate: () => undefined },
+  }),
 }));
 vi.mock("../src/camera/CameraProvider", () => ({ useCamera: () => ({ photosLeft: mocks.photos_left }) }));
 vi.mock("../src/onboarding/OnboardingProvider", () => ({ useOnboarding: () => ({ values: { diets: mocks.diets } }) }));
@@ -219,7 +226,7 @@ it("labels and saves the Premium vegan version that opens; free accounts keep th
 it("keeps meal/drink counts, recipe opening and combined filters, resetting incompatible filters on kind changes", async () => {
   await render();
   await tap("Meals");
-  expect(row_ids()).toHaveLength(394);
+  expect(row_ids()).toHaveLength(393);
   await filters();
   await tap("30 min or less");
   await tap("Plant-packed");
@@ -232,15 +239,15 @@ it("keeps meal/drink counts, recipe opening and combined filters, resetting inco
   await tap("Meals");
   expect(row_ids()).toHaveLength(count);
   await tap("Drinks");
-  expect(row_ids()).toHaveLength(406);
+  expect(row_ids()).toHaveLength(405);
   await filters();
   await tap("Gin");
   expect(row_ids()).toContain("negroni");
   expect(row_ids()).not.toContain("margarita");
   await tap("Clear all");
   expect(texts()).toContain("Collections");
-  await tap("Show 800 recipes");
-  expect(row_ids()).toHaveLength(800);
+  await tap("Show 798 recipes");
+  expect(row_ids()).toHaveLength(798);
 });
 it("groups search by names and ingredients, hides empty headings and preserves the query when clearing filters", async () => {
   await render();

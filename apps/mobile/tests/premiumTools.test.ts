@@ -330,7 +330,7 @@ describe("paywall and account data", () => {
       "Every diet version",
       "Plan the week",
       "Cook from your pantry",
-      "Nutrition for any recipe",
+      "Nutrition estimates",
       "Unlimited Saved",
     ]);
     expect(ALWAYS_FREE).toMatch(/allergens.*nutrition on Relish recipes.*Plant-packed.*Portion log/);

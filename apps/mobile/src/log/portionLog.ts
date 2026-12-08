@@ -9,6 +9,7 @@ import { parse_recipe } from "../recipes/parse";
 import { NUTRIENT_KEYS, type NutrientKey, type NutrientValues } from "../recipes/nutrition";
 import type { Diet, Kind, Recipe } from "../recipes/types";
 import type { KeyValueStorage } from "../saved/savedRecipes";
+import { one_at_a_time_for } from "../saved/keyQueue";
 
 export type LoggedNutrition = { per_serving: NutrientValues; at_least: NutrientKey[] };
 
@@ -147,12 +148,8 @@ export type NewEntry = Omit<PortionEntry, "id">;
 
 export function create_portion_log(storage: KeyValueStorage, uid: string, { new_id = random_id }: { new_id?: () => string } = {}) {
   const name = log_storage_name(uid);
-  let queue: Promise<unknown> = Promise.resolve();
-  const one_at_a_time = <T>(change: () => Promise<T>): Promise<T> => {
-    const run = queue.then(change);
-    queue = run.catch(() => undefined);
-    return run;
-  };
+  // Shared with every other store object for this account's list (see keyQueue.ts).
+  const one_at_a_time = one_at_a_time_for(storage, name);
   async function read(): Promise<PortionEntry[]> {
     // A failed read is passed on, so a change stops instead of saving over the stored data.
     const raw = await storage.getItem(name);

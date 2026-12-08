@@ -30,7 +30,10 @@ export function entry_summary(e: PortionEntry): string {
   return `${amount_label(e.kind, e.amount)}${version} · ${time}`;
 }
 
-export const LOG_STORAGE_NOTE = "Only you can see your log. It's kept on this phone for your account and isn't synced or backed up.";
+// Relish never sends the log anywhere, but Android's own backup (and iCloud on iPhone), when it's on, copies app data,
+// so the note doesn't promise that nothing ever backs it up (2026-12-07 audit F5).
+export const LOG_STORAGE_NOTE =
+  "Only you can see your log in Relish. It's kept on this phone for your account and never sent to Relish's servers. Your phone's own backup may include it if you've turned that on.";
 
 export function LogView() {
   const { colors, type } = useTheme();
