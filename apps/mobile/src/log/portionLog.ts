@@ -1,36 +1,47 @@
-// The Portion log in Kitchen: an optional, private list of what a person chose to log having eaten or drunk. Nothing
-// is ever logged for them: planning, saving and shopping never add an entry, only "Add to log" does.
-//
-// Kept on this phone for each account (like the meal plan), not synced. Each entry keeps a copy of the recipe and the
-// version it was, the amount and the per-serving nutrition that was shown, so a later edit to the recipe (or an update
-// to the app's numbers) never changes an entry. Drinks are logged as drinks with their version (alcohol-free stays
-// alcohol-free) and never get nutrition, a health score or an alcohol figure. There are no targets.
+// The account’s local log preserves recipe snapshots and accepts manual entries alongside them.
 import { parse_recipe } from "../recipes/parse";
 import { NUTRIENT_KEYS, type NutrientKey, type NutrientValues } from "../recipes/nutrition";
 import type { Diet, Kind, Recipe } from "../recipes/types";
 import type { KeyValueStorage } from "../saved/savedRecipes";
+import { valid_calories } from "./calories";
 import { one_at_a_time_for } from "../saved/keyQueue";
 
 export type LoggedNutrition = { per_serving: NutrientValues; at_least: NutrientKey[] };
 
-export type PortionEntry = {
+type EntryBase = {
   id: string;
   kind: Kind;
+  /** When it was eaten or drunk, as a local date and time "YYYY-MM-DDTHH:MM". */
+  at: string;
+};
+
+export type ManualEntry = EntryBase & {
+  manual: true;
+  name: string;
+  calories: number;
+};
+
+export type PortionEntry = EntryBase & {
+  manual?: never;
   /** The recipe as it was when logged. */
   recipe: Recipe;
   /** The version that was open: "Regular", "Vegetarian", "Vegan", "Alcohol-free". */
   version: string;
   /** Servings for a meal, drinks for a cocktail; quarters allowed. */
   amount: number;
-  /** When it was eaten or drunk, as a local date and time "YYYY-MM-DDTHH:MM". */
-  at: string;
   /** The per-serving nutrition shown on the recipe page when it was logged (meals with build numbers only). */
   nutrition?: LoggedNutrition;
+  /** An estimate already displayed by the recipe's nutrition panel. */
+  calories_per_serving?: number;
+  /** A person-entered total for this portion, independent of serving changes. */
+  calories?: number;
   bundled_id?: string;
   saved_id?: string;
   /** The person's own recipe (My Recipes), so it reopens as theirs. */
   mine?: boolean;
 };
+
+export type LogEntry = PortionEntry | ManualEntry;
 
 export const MIN_AMOUNT = 0.25;
 export const MAX_AMOUNT = 20;
@@ -38,6 +49,7 @@ const MAX_ENTRIES = 500;
 const AT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 
 export const log_storage_name = (uid: string) => `mealsandmixers.log.v1.${encodeURIComponent(uid)}`;
+export const calorie_goal_storage_name = (uid: string) => `mealsandmixers.calorie-goal.v1.${encodeURIComponent(uid)}`;
 
 /** Rounds to the nearest quarter and keeps it in range. */
 export function clean_amount(n: number): number {
@@ -109,13 +121,18 @@ function parse_nutrition(v: unknown): LoggedNutrition | undefined {
   return { per_serving, at_least };
 }
 
-export function parse_entries(v: unknown): PortionEntry[] {
+export function parse_entries(v: unknown): LogEntry[] {
   if (!Array.isArray(v)) return [];
-  return v.flatMap((e): PortionEntry[] => {
+  return v.flatMap((e): LogEntry[] => {
     if (!e || typeof e !== "object") return [];
     const x = e as Record<string, unknown>;
     if (typeof x.id !== "string" || (x.kind !== "meal" && x.kind !== "cocktail")) return [];
-    if (typeof x.at !== "string" || !AT.test(x.at) || typeof x.amount !== "number") return [];
+    if (typeof x.at !== "string" || !AT.test(x.at)) return [];
+    if (x.manual === true) {
+      if (typeof x.name !== "string" || !x.name.trim() || !valid_calories(x.calories)) return [];
+      return [{ id: x.id, kind: x.kind, at: x.at, manual: true, name: x.name.trim().slice(0, 120), calories: x.calories }];
+    }
+    if (typeof x.amount !== "number") return [];
     if (typeof x.version !== "string" || !x.version || x.version.length > 40) return [];
     try {
       const nutrition = x.kind === "meal" ? parse_nutrition(x.nutrition) : undefined;
@@ -128,6 +145,8 @@ export function parse_entries(v: unknown): PortionEntry[] {
           amount: clean_amount(x.amount),
           at: x.at,
           ...(nutrition ? { nutrition } : {}),
+          ...(valid_calories(x.calories_per_serving) ? { calories_per_serving: x.calories_per_serving } : {}),
+          ...(valid_calories(x.calories) ? { calories: x.calories } : {}),
           ...(typeof x.bundled_id === "string" ? { bundled_id: x.bundled_id } : {}),
           ...(typeof x.saved_id === "string" ? { saved_id: x.saved_id } : {}),
           ...(x.mine === true ? { mine: true } : {}),
@@ -140,17 +159,23 @@ export function parse_entries(v: unknown): PortionEntry[] {
 }
 
 /** Newest first. */
-export const sort_log = (entries: PortionEntry[]) => [...entries].sort((a, b) => b.at.localeCompare(a.at) || b.id.localeCompare(a.id));
+export const sort_log = (entries: LogEntry[]) => [...entries].sort((a, b) => b.at.localeCompare(a.at) || b.id.localeCompare(a.id));
 
 export class LogFullError extends Error {}
 
 export type NewEntry = Omit<PortionEntry, "id">;
+type NewManualEntry = Omit<ManualEntry, "id" | "manual">;
+type EntryEdit = { amount?: number; at?: string; calories?: number | null; name?: string };
+
+function check_calories(calories: unknown) {
+  if (!valid_calories(calories)) throw new Error("Enter a whole number of calories.");
+}
 
 export function create_portion_log(storage: KeyValueStorage, uid: string, { new_id = random_id }: { new_id?: () => string } = {}) {
   const name = log_storage_name(uid);
   // Shared with every other store object for this account's list (see keyQueue.ts).
   const one_at_a_time = one_at_a_time_for(storage, name);
-  async function read(): Promise<PortionEntry[]> {
+  async function read(): Promise<LogEntry[]> {
     // A failed read is passed on, so a change stops instead of saving over the stored data.
     const raw = await storage.getItem(name);
     try {
@@ -159,49 +184,68 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
       return [];
     }
   }
-  const change = (fn: (entries: PortionEntry[]) => PortionEntry[]) =>
+  const change = (fn: (entries: LogEntry[]) => LogEntry[]) =>
     one_at_a_time(async () => {
       const next = sort_log(fn(await read()));
       await storage.setItem(name, JSON.stringify(next));
       return next;
     });
+  function append<T extends LogEntry>(entry: T): Promise<T> {
+    return change((entries) => {
+      if (entries.length >= MAX_ENTRIES) throw new LogFullError(`The log holds up to ${MAX_ENTRIES} entries. Delete some first.`);
+      return [...entries, entry];
+    }).then(() => entry);
+  }
+  const goal_key = calorie_goal_storage_name(uid);
   return {
     list: () => one_at_a_time(read),
     get: async (id: string) => (await one_at_a_time(read)).find((e) => e.id === id) ?? null,
-    /** Logs a portion. Only ever called from "Add to log". */
+    get_goal: () =>
+      one_at_a_time(async () => {
+        const raw = await storage.getItem(goal_key);
+        const value = raw === null ? null : Number(raw);
+        return valid_calories(value) && value > 0 ? value : null;
+      }),
+    set_goal(goal: number | null) {
+      if (goal !== null && (!valid_calories(goal) || goal === 0)) throw new Error("Enter a calorie goal greater than zero.");
+      return one_at_a_time(() => (goal === null ? storage.removeItem(goal_key) : storage.setItem(goal_key, String(goal))));
+    },
     add(entry: NewEntry) {
       if (!AT.test(entry.at)) throw new Error("Choose a date and time.");
-      const id = new_id();
-      return change((entries) => {
-        if (entries.length >= MAX_ENTRIES) throw new LogFullError(`The log holds up to ${MAX_ENTRIES} entries. Delete some first.`);
-        const clean: PortionEntry = {
-          id,
-          kind: entry.kind,
-          // A copy, so a later change to the recipe object never reaches the entry.
-          recipe: JSON.parse(JSON.stringify(entry.recipe)) as Recipe,
-          version: entry.version,
-          amount: clean_amount(entry.amount),
-          at: entry.at,
-          ...(entry.kind === "meal" && entry.nutrition ? { nutrition: entry.nutrition } : {}),
-          ...(entry.bundled_id ? { bundled_id: entry.bundled_id } : {}),
-          ...(entry.saved_id ? { saved_id: entry.saved_id } : {}),
-          ...(entry.mine ? { mine: true } : {}),
-        };
-        return [...entries, clean];
-      }).then((entries) => entries.find((e) => e.id === id)!);
+      if (entry.calories !== undefined) check_calories(entry.calories);
+      if (entry.calories_per_serving !== undefined) check_calories(entry.calories_per_serving);
+      const snapshot: PortionEntry = JSON.parse(JSON.stringify({ ...entry, id: new_id(), amount: clean_amount(entry.amount) }));
+      if (snapshot.kind === "cocktail") delete snapshot.nutrition;
+      return append(snapshot);
     },
-    /** Changes an entry's amount or time; the recipe, version and nutrition it was logged with stay as they were. */
-    update(id: string, edit: { amount?: number; at?: string }) {
+    add_manual(entry: NewManualEntry) {
+      if (!AT.test(entry.at)) throw new Error("Choose a date and time.");
+      check_calories(entry.calories);
+      const name = entry.name.trim().slice(0, 120);
+      if (!name) throw new Error("Enter a food or drink name.");
+      return append({ ...entry, id: new_id(), manual: true, name } satisfies ManualEntry);
+    },
+    update(id: string, edit: EntryEdit) {
       if (edit.at !== undefined && !AT.test(edit.at)) throw new Error("Choose a date and time.");
+      if (edit.calories !== undefined && edit.calories !== null) check_calories(edit.calories);
+      const name = edit.name?.trim().slice(0, 120);
+      if (name === "") throw new Error("Enter a food or drink name.");
       return change((entries) =>
-        entries.map((e) =>
-          e.id === id
-            ? { ...e, ...(edit.amount !== undefined ? { amount: clean_amount(edit.amount) } : {}), ...(edit.at ? { at: edit.at } : {}) }
-            : e,
-        ),
+        entries.map((e) => {
+          if (e.id !== id) return e;
+          const at = edit.at ?? e.at;
+          if (e.manual) {
+            if (edit.calories === null) throw new Error("Enter calories for this item.");
+            return { ...e, at, name: name ?? e.name, calories: edit.calories ?? e.calories };
+          }
+          const next = { ...e, at, amount: edit.amount !== undefined ? clean_amount(edit.amount) : e.amount };
+          if (edit.calories === null) delete next.calories;
+          else if (edit.calories !== undefined) next.calories = edit.calories;
+          return next;
+        }),
       );
     },
-    restore(entry: PortionEntry) {
+    restore(entry: LogEntry) {
       return change((entries) => {
         if (entries.some((e) => e.id === entry.id)) return entries;
         if (entries.length >= MAX_ENTRIES) throw new LogFullError("Your log is full. Remove an entry first.");

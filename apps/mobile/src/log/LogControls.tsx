@@ -2,7 +2,7 @@
 // 1, 1¼…); the time moves in 15-minute steps and the day one day at a time, with "Now" to reset. No date picker
 // package is needed, and every control is a plain labelled button for screen readers.
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { day_label } from "../planner/mealPlan";
 import type { Kind } from "../recipes/types";
 import { useTheme, useThemedStyles, type Palette } from "../ui/theme";
@@ -109,8 +109,79 @@ export function WhenControl({ at, now, on_change }: { at: string; now: Date; on_
   );
 }
 
+export function LogInput({
+  label,
+  value,
+  on_change,
+  numeric = false,
+  placeholder,
+}: {
+  label: string;
+  value: string;
+  on_change: (next: string) => void;
+  numeric?: boolean;
+  placeholder?: string;
+}) {
+  const { type, colors } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  return (
+    <View style={styles.field}>
+      <Text style={type.label}>{label}</Text>
+      <TextInput
+        accessibilityLabel={label}
+        value={value}
+        onChangeText={on_change}
+        keyboardType={numeric ? "number-pad" : "default"}
+        maxLength={numeric ? 5 : 120}
+        placeholder={placeholder}
+        placeholderTextColor={colors.muted}
+        style={styles.input}
+      />
+    </View>
+  );
+}
+
+export function PortionCaloriesInput({
+  value,
+  estimate,
+  on_change,
+}: {
+  value: string;
+  estimate: number | null;
+  on_change: (next: string) => void;
+}) {
+  const { type } = useTheme();
+  return (
+    <>
+      <LogInput
+        label="Calories for this portion"
+        value={value}
+        on_change={on_change}
+        numeric
+        placeholder={estimate === null ? "Unknown" : String(estimate)}
+      />
+      <Text style={type.muted}>
+        {estimate === null
+          ? "Leave blank if you don't know."
+          : `Estimated ${estimate.toLocaleString()} calories for this portion. Type a number to replace the estimate.`}
+      </Text>
+    </>
+  );
+}
+
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
+    field: { gap: 6, marginTop: 12 },
+    input: {
+      minHeight: 48,
+      paddingHorizontal: 12,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: 12,
+      color: colors.text,
+      backgroundColor: colors.surface,
+      fontSize: 16,
+    },
     row: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 8, flexWrap: "wrap" },
     step: {
       width: 44,

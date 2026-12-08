@@ -1,5 +1,4 @@
-// One Portion log entry: change how much or when, delete it, or open the recipe as it was logged. A meal shows the
-// nutrition it was logged with, scaled to the amount; a drink shows only the drink and its version.
+// Edit or delete a manual entry or a saved recipe portion.
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
@@ -7,8 +6,9 @@ import { UndoBar } from "../ui/UndoBar";
 import { ActionRow } from "../ui/ActionRow";
 import { useApp } from "../AppContext";
 import { open_logged_recipe } from "../log/openLogged";
-import { AmountControl, WhenControl } from "../log/LogControls";
-import { amount_label, type PortionEntry } from "../log/portionLog";
+import { AmountControl, LogInput, PortionCaloriesInput, WhenControl } from "../log/LogControls";
+import { calorie_input, estimate_for_portion } from "../log/calories";
+import { amount_label, type LogEntry } from "../log/portionLog";
 import { NutrientGrid } from "../recipes/NutritionPanel";
 import { nutrient_rows, scale_nutrients } from "../recipes/nutrition";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
@@ -18,11 +18,13 @@ export default function LogEntryScreen() {
   const styles = useThemedStyles(create_styles);
   const { log, set_current } = useApp();
   const { id } = useLocalSearchParams<{ id?: string }>();
-  const [entry, set_entry] = useState<PortionEntry | null | undefined>(undefined);
+  const [entry, set_entry] = useState<LogEntry | null | undefined>(undefined);
+  const [name, set_name] = useState("");
+  const [calories, set_calories] = useState("");
   const [amount, set_amount] = useState(1);
   const [at, set_at] = useState("");
   const [busy, set_busy] = useState(false);
-  const [removed, set_removed] = useState<PortionEntry | null>(null);
+  const [removed, set_removed] = useState<LogEntry | null>(null);
   const expire_undo = useCallback(() => {
     set_removed(null);
     // This screen can stay mounted under an opened recipe. Expiry must never pop that route.
@@ -37,7 +39,9 @@ export default function LogEntryScreen() {
       if (!live) return;
       set_entry(found);
       if (found) {
-        set_amount(found.amount);
+        set_name(found.manual ? found.name : "");
+        set_calories(found.calories === undefined ? "" : String(found.calories));
+        set_amount(found.manual ? 1 : found.amount);
         set_at(found.at);
       }
     })();
@@ -55,13 +59,18 @@ export default function LogEntryScreen() {
       </View>
     );
   }
-  const changed = amount !== entry.amount || at !== entry.at;
+  const title = entry.manual ? entry.name : entry.recipe.title;
+  const changed =
+    at !== entry.at || calories !== String(entry.calories ?? "") || (entry.manual ? name !== entry.name : amount !== entry.amount);
   async function save() {
-    if (!log || !entry) return;
+    if (!log || !entry || busy || removed) return;
+    const value = calorie_input(calories);
+    if (value === undefined || (entry.manual && value === null)) return set_problem("Enter a whole number of calories.");
+    if (entry.manual && !name.trim()) return set_problem("Enter a food or drink name.");
     set_busy(true);
     set_problem(null);
     try {
-      await log.update(entry.id, { amount, at });
+      await log.update(entry.id, { at, calories: value, ...(entry.manual ? { name } : { amount }) });
       router.back();
     } catch (error) {
       set_problem(error instanceof Error ? error.message : "Couldn't save the change. Please try again.");
@@ -70,7 +79,7 @@ export default function LogEntryScreen() {
     }
   }
   async function remove() {
-    if (!log || !entry) return;
+    if (!log || !entry || busy || removed) return;
     set_busy(true);
     try {
       await log.remove(entry.id);
@@ -81,37 +90,51 @@ export default function LogEntryScreen() {
       set_busy(false);
     }
   }
-  const rows = entry.nutrition ? nutrient_rows(scale_nutrients(entry.nutrition.per_serving, amount), entry.nutrition.at_least) : [];
+  const nutrition = entry.manual ? undefined : entry.nutrition;
+  const rows = nutrition
+    ? nutrient_rows(scale_nutrients(nutrition.per_serving, amount), nutrition.at_least).filter(
+        (row) => row.key !== "calories" || !calories.trim(),
+      )
+    : [];
   return (
     <View style={{ flex: 1 }}>
-      <ScrollView contentContainerStyle={styles.pad}>
+      <ScrollView contentContainerStyle={styles.pad} keyboardShouldPersistTaps="handled">
         <Text style={[type.heading, { marginTop: 0 }]} accessibilityRole="header">
-          {entry.recipe.title}
+          {title}
         </Text>
-        <Text style={type.muted}>{`${entry.kind === "cocktail" ? "Drink" : "Meal"} · ${entry.version} version`}</Text>
-        <View style={{ height: 16 }} />
-        <AmountControl kind={entry.kind} amount={amount} on_change={set_amount} />
+        <Text style={type.muted}>
+          {entry.manual ? "Manual entry" : `${entry.kind === "cocktail" ? "Drink" : "Meal"} · ${entry.version} version`}
+        </Text>
+        {entry.manual ? (
+          <>
+            <LogInput label="Food or drink name" value={name} on_change={set_name} />
+            <LogInput label="Calories eaten or drunk" value={calories} on_change={set_calories} numeric />
+          </>
+        ) : (
+          <>
+            <View style={{ height: 16 }} />
+            <AmountControl kind={entry.kind} amount={amount} on_change={set_amount} />
+            <PortionCaloriesInput value={calories} estimate={estimate_for_portion(entry, amount)} on_change={set_calories} />
+          </>
+        )}
         <View style={{ height: 16 }} />
         <WhenControl at={at} now={new Date()} on_change={set_at} />
-        {entry.kind === "meal" && entry.nutrition && (
+        {nutrition && rows.length > 0 && (
           <View testID="log-nutrition">
             <Text style={type.heading}>Nutrition</Text>
             <Text style={type.muted}>{`For ${amount_label("meal", amount)}, from the recipe as you logged it.`}</Text>
             <NutrientGrid rows={rows} />
           </View>
         )}
-        {entry.kind === "meal" && !entry.nutrition && (
-          <Text style={[type.muted, { marginTop: 12 }]}>{"This recipe had no nutrition worked out when you logged it."}</Text>
-        )}
         {problem && <Notice tone="error">{problem}</Notice>}
         <View style={{ height: 12 }} />
         <Button label="Save changes" busy={busy} disabled={!changed || !!removed} onPress={() => void save()} />
-        <ActionRow icon="book-outline" title="Open recipe" onPress={() => void open_logged_recipe(entry, set_current)} />
+        {!entry.manual && <ActionRow icon="book-outline" title="Open recipe" onPress={() => void open_logged_recipe(entry, set_current)} />}
         {!removed && <ActionRow icon="trash-outline" title="Delete entry" onPress={() => void remove()} />}
       </ScrollView>
       {removed && (
         <UndoBar
-          name={removed.recipe.title}
+          name={title}
           on_expire={expire_undo}
           on_undo={() => {
             void log
