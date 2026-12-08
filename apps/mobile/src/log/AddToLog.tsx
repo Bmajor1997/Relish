@@ -1,18 +1,17 @@
-// "Add to log" on a recipe page opens a sheet for how much (servings or drinks,
-// in quarters) and when (default: one, now), then saves a copy of the recipe and version with the per-serving
-// nutrition shown on the page. Signed-out people are asked to sign in, because the log belongs to an account.
 import { router } from "expo-router";
-import { useState } from "react";
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useCallback, useRef, useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { open_kitchen } from "../planner/kitchen";
 import type { Diet, Kind, Recipe } from "../recipes/types";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
-import { AmountControl, PortionCaloriesInput, WhenControl } from "./LogControls";
+import { UndoBar } from "../ui/UndoBar";
+import { AmountControl, CompactLogTime, LogInput, LogTextAction } from "./LogControls";
+import { LogSheet } from "./LogSheet";
 import { calorie_input, estimate_for_portion } from "./calories";
+import { added_message } from "./logDisplay";
 import { log_entry_for } from "./logEntry";
-import { amount_label, local_at, version_label } from "./portionLog";
+import { amount_label, local_at, version_label, type PortionEntry } from "./portionLog";
 
 export function AddToLog({
   kind,
@@ -28,21 +27,24 @@ export function AddToLog({
   diet: Diet | null;
   bundled_id?: string | null;
   saved_id?: string | null;
-  /** The person's own recipe, so the entry reopens as theirs. */
   mine?: boolean;
   estimated_calories?: number;
 }) {
   const { log } = useApp();
   const { type } = useTheme();
   const styles = useThemedStyles(create_styles);
-  const insets = useSafeAreaInsets();
   const [open, set_open] = useState(false);
   const [amount, set_amount] = useState(1);
   const [calories, set_calories] = useState("");
-  const [at, set_at] = useState(() => local_at(new Date()));
+  const [editing, set_editing] = useState(false);
+  const [at, set_at] = useState<string | null>(null);
   const [busy, set_busy] = useState(false);
   const [problem, set_problem] = useState<string | null>(null);
-  const [done, set_done] = useState<string | null>(null);
+  const [added, set_added] = useState<PortionEntry | null>(null);
+  const [undo_problem, set_undo_problem] = useState(false);
+  const saving = useRef(false);
+  const undoing = useRef(false);
+  const expire_undo = useCallback(() => set_added(null), []);
 
   const start = () => {
     if (!log) {
@@ -51,70 +53,127 @@ export function AddToLog({
     }
     set_amount(1);
     set_calories("");
-    set_at(local_at(new Date()));
+    set_editing(false);
+    set_at(null);
     set_problem(null);
+    set_undo_problem(false);
     set_open(true);
   };
-  const entry = log_entry_for(kind, recipe, { diet, amount, at, bundled_id, saved_id, mine, estimated_calories });
+  const entry = open ? log_entry_for(kind, recipe, { diet, amount, at: at ?? "", bundled_id, saved_id, mine, estimated_calories }) : null;
+  const estimate = entry ? estimate_for_portion(entry, amount) : null;
+  const lower_bound = entry?.nutrition?.at_least.includes("calories");
+  const estimate_label =
+    estimate === null ? "Calories unknown" : `${lower_bound ? "At least" : "About"} ${estimate.toLocaleString()} calories`;
+
   async function save() {
-    if (!log || busy) return;
+    if (!log || !entry || saving.current) return;
     const override = calorie_input(calories);
     if (override === undefined) return set_problem("Enter a whole number of calories.");
+    saving.current = true;
     set_busy(true);
     set_problem(null);
     try {
-      await log.add({ ...entry, ...(override !== null ? { calories: override } : {}) });
+      const logged = await log.add({
+        ...entry,
+        at: at ?? local_at(new Date()),
+        ...(override !== null ? { calories: override } : {}),
+      });
+      set_added(logged);
       set_open(false);
-      set_done(`Logged ${amount_label(kind, amount)} of ${recipe.title}.`);
     } catch (error) {
       set_problem(error instanceof Error ? error.message : "Couldn't add it to your log. Please try again.");
     } finally {
+      saving.current = false;
       set_busy(false);
     }
   }
 
+  async function undo() {
+    if (!log || !added || undoing.current) return;
+    undoing.current = true;
+    try {
+      await log.remove(added.id);
+      set_added((current) => (current?.id === added.id ? null : current));
+      set_undo_problem(false);
+    } catch {
+      set_undo_problem(true);
+    } finally {
+      undoing.current = false;
+    }
+  }
+
   return (
-    <View style={{ marginTop: 10 }}>
+    <View style={styles.section}>
       <Button
         label="Add to log"
         variant="secondary"
         onPress={start}
         hint="Records that you had this, in Kitchen’s Portion log. Optional."
       />
-      {done && (
-        <View style={styles.doneRow} accessibilityLiveRegion="polite">
-          <Text style={[type.muted, { flex: 1 }]}>{done}</Text>
-          <Pressable accessibilityRole="button" onPress={() => open_kitchen("log")} hitSlop={8}>
-            <Text style={styles.link}>View log</Text>
-          </Pressable>
-        </View>
+      {added && log && (
+        <>
+          <UndoBar
+            key={added.id}
+            name={recipe.title}
+            message={added_message(added)}
+            undo_label={`Undo adding ${added.recipe.title}`}
+            on_undo={() => void undo()}
+            on_expire={expire_undo}
+          />
+          <LogTextAction label="View log" on_press={() => open_kitchen("log")} />
+        </>
       )}
+      {undo_problem && <Notice tone="error">{"Couldn't undo the addition. You can remove it in Kitchen → Log."}</Notice>}
       {open && (
-        <Modal transparent visible animationType="slide" onRequestClose={() => set_open(false)} statusBarTranslucent>
-          <Pressable style={styles.backdrop} accessibilityRole="button" accessibilityLabel="Close" onPress={() => set_open(false)} />
-          <ScrollView
-            style={styles.sheetScroll}
-            contentContainerStyle={[styles.sheet, { paddingBottom: insets.bottom + 16 }]}
-            keyboardShouldPersistTaps="handled"
-            accessibilityViewIsModal
-          >
-            <Text style={type.heading} accessibilityRole="header">
-              Add to log
-            </Text>
-            <Text style={type.muted} numberOfLines={2}>
-              {`${recipe.title} · ${version_label(kind, recipe, diet)}`}
-            </Text>
-            <View style={{ height: 12 }} />
+        <LogSheet
+          title="Add to log"
+          busy={busy}
+          close={() => {
+            if (!saving.current) set_open(false);
+          }}
+          footer={
+            <>
+              {problem && <Notice tone="error">{problem}</Notice>}
+              <Button label={`Log ${amount_label(kind, amount)}`} busy={busy} onPress={() => void save()} />
+            </>
+          }
+        >
+          <Text style={type.muted}>{`${recipe.title} · ${version_label(kind, recipe, diet)}`}</Text>
+          <View style={styles.portion}>
             <AmountControl kind={kind} amount={amount} on_change={set_amount} />
-            <View style={{ height: 16 }} />
-            <PortionCaloriesInput value={calories} estimate={estimate_for_portion(entry, amount)} on_change={set_calories} />
-            <WhenControl at={at} now={new Date()} on_change={set_at} />
-            <Text style={[type.muted, { marginTop: 10 }]}>{"Your log stays on this phone for your account. It isn't synced."}</Text>
-            {problem && <Notice tone="error">{problem}</Notice>}
-            <Button label={`Log ${amount_label(kind, amount)}`} busy={busy} onPress={() => void save()} />
-            <Button label="Cancel" variant="secondary" onPress={() => set_open(false)} />
-          </ScrollView>
-        </Modal>
+            <View style={styles.calorieSummary} accessibilityLiveRegion="polite">
+              <Text style={type.body}>{calories.trim() ? "Using your entered total" : estimate_label}</Text>
+              {!editing && <LogTextAction label="Edit calories" on_press={() => set_editing(true)} />}
+            </View>
+            {editing && (
+              <>
+                <LogInput
+                  label="Calories for this portion"
+                  value={calories}
+                  on_change={set_calories}
+                  numeric
+                  placeholder={estimate === null ? "Unknown" : String(estimate)}
+                />
+                <Text style={type.muted}>
+                  {calories.trim()
+                    ? "Your entered total stays the same if you change the portion."
+                    : estimate === null
+                      ? "Leave blank if you don’t know."
+                      : "Enter a total for the portion you had."}
+                </Text>
+                <LogTextAction
+                  label={estimate === null ? "Leave calories unknown" : "Use estimate"}
+                  on_press={() => {
+                    set_calories("");
+                    set_editing(false);
+                    set_problem(null);
+                  }}
+                />
+              </>
+            )}
+          </View>
+          <CompactLogTime at={at} on_change={set_at} />
+        </LogSheet>
       )}
     </View>
   );
@@ -122,9 +181,14 @@ export function AddToLog({
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
-    backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)" },
-    sheetScroll: { flexGrow: 0, maxHeight: "85%", backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24 },
-    sheet: { padding: 20, gap: 4 },
-    doneRow: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 6 },
-    link: { color: colors.accentInk, fontWeight: "600", fontSize: 16 },
+    section: { marginTop: 10 },
+    portion: { marginTop: 12, padding: 14, borderRadius: 16, backgroundColor: colors.raised },
+    calorieSummary: {
+      marginTop: 8,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      columnGap: 12,
+      flexWrap: "wrap",
+    },
   });

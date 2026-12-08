@@ -79,42 +79,60 @@ export function KitchenHeader({
   );
 }
 
-export function KitchenSheet({ title, on_close, children }: { title: string; on_close: () => void; children: ReactNode }) {
+export function KitchenSheet({
+  title,
+  on_close,
+  children,
+  footer,
+  keyboard_height = 0,
+  animation = "slide",
+  close_disabled = false,
+}: {
+  title: string;
+  on_close: () => void;
+  children: ReactNode;
+  footer?: ReactNode;
+  keyboard_height?: number;
+  animation?: "slide" | "none";
+  close_disabled?: boolean;
+}) {
   const { colors, type } = useTheme();
   const insets = useSafeAreaInsets();
   return (
-    <Modal transparent visible animationType="slide" onRequestClose={on_close}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Close sheet"
-        onPress={on_close}
-        style={{ flex: 1, backgroundColor: colors.scrim }}
-      />
-      <View
-        accessibilityViewIsModal
-        style={{
-          backgroundColor: colors.background,
-          borderTopLeftRadius: 24,
-          borderTopRightRadius: 24,
-          padding: 20,
-          paddingBottom: insets.bottom + 16,
-          maxHeight: "85%",
-        }}
-      >
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-          <Text style={[type.heading, { flex: 1 }]} accessibilityRole="header">
-            {title}
-          </Text>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Close sheet"
-            onPress={on_close}
-            style={{ minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" }}
-          >
-            <Ionicons name="close" size={22} color={colors.text} accessible={false} />
-          </Pressable>
+    <Modal transparent visible animationType={animation} onRequestClose={on_close}>
+      <View style={{ flex: 1, paddingBottom: keyboard_height, backgroundColor: colors.scrim }}>
+        <Pressable accessible={false} disabled={close_disabled} onPress={on_close} style={{ flex: 1 }} />
+        <View
+          accessibilityViewIsModal
+          style={{
+            backgroundColor: colors.background,
+            borderTopLeftRadius: 24,
+            borderTopRightRadius: 24,
+            paddingHorizontal: 20,
+            paddingTop: 12,
+            paddingBottom: keyboard_height > 0 ? 8 : insets.bottom + 16,
+            maxHeight: keyboard_height > 0 ? "100%" : footer ? "90%" : "85%",
+          }}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+            <Text style={[type.heading, { flex: 1 }]} accessibilityRole="header">
+              {title}
+            </Text>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Close sheet"
+              disabled={close_disabled}
+              onPress={on_close}
+              style={{ minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" }}
+            >
+              <Ionicons name="close" size={22} color={colors.text} accessible={false} />
+            </Pressable>
+          </View>
+          <ScrollView keyboardShouldPersistTaps="handled" style={{ flexGrow: 0, flexShrink: 1 }}>
+            {children}
+          </ScrollView>
+          {footer && <View style={{ marginTop: 8, flexShrink: 0 }}>{footer}</View>}
         </View>
-        <ScrollView keyboardShouldPersistTaps="handled">{children}</ScrollView>
       </View>
     </Modal>
   );

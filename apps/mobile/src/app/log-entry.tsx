@@ -17,7 +17,7 @@ export default function LogEntryScreen() {
   const { type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const { log, set_current } = useApp();
-  const { id } = useLocalSearchParams<{ id?: string }>();
+  const { id, focus } = useLocalSearchParams<{ id?: string; focus?: string }>();
   const [entry, set_entry] = useState<LogEntry | null | undefined>(undefined);
   const [name, set_name] = useState("");
   const [calories, set_calories] = useState("");
@@ -114,7 +114,13 @@ export default function LogEntryScreen() {
           <>
             <View style={{ height: 16 }} />
             <AmountControl kind={entry.kind} amount={amount} on_change={set_amount} />
-            <PortionCaloriesInput value={calories} estimate={estimate_for_portion(entry, amount)} on_change={set_calories} />
+            <PortionCaloriesInput
+              value={calories}
+              estimate={estimate_for_portion(entry, amount)}
+              on_change={set_calories}
+              auto_focus={focus === "calories"}
+              at_least={nutrition?.at_least.includes("calories")}
+            />
           </>
         )}
         <View style={{ height: 16 }} />
