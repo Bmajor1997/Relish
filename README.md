@@ -1,6 +1,6 @@
 # Revel
 
-The app is called **Revel**. The code is hosted in `Bmajor1997/Relish`. The package ID and URL scheme keep the original `mealsandmixers` name so saved recipes and sign-ins keep working.
+The app is called **Revel**. The code is hosted in `Bmajor1997/Revel`. The package ID and URL scheme keep the original `mealsandmixers` name so saved recipes and sign-ins keep working.
 
 <p align="center">
   <img src="assets/app-icon.png" alt="Revel app icon: a white serif R inside the citrus camera ring, on near-black" width="256">

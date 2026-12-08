@@ -13,7 +13,7 @@ belong in secrets or on the server only.
 1. Firebase console → project Recipeak → **Authentication → Sign-in method → Google**. Turn it on if it's off.
 2. Open **Web SDK configuration** and copy the **Web client ID** (it ends in `.apps.googleusercontent.com`). Use the
    *Web* one, not an Android client ID.
-3. GitHub → Bmajor1997/Relish → **Settings → Secrets and variables → Actions → Variables → New repository variable**:
+3. GitHub → Bmajor1997/Revel → **Settings → Secrets and variables → Actions → Variables → New repository variable**:
    name `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`, value the Web client ID.
 4. For local development builds, put the same line in `apps/mobile/.env` (ignored by Git).
 

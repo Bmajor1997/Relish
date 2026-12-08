@@ -1,6 +1,6 @@
 # Revel — project plan
 
-Revel is the app's name. It was previously called Relish and Recipeak. The icon is the camera button's citrus ring with a serif R; redraw every size with `python3 scripts/make_app_icon.py`. The repository is `Bmajor1997/Relish`. Package IDs and the URL scheme keep the original `mealsandmixers` name on purpose; the onboarding store still reads answers saved under the old `recipeek.` key.
+Revel is the app's name. It was previously called Relish and Recipeak. The icon is the camera button's citrus ring with a serif R; redraw every size with `python3 scripts/make_app_icon.py`. The repository is `Bmajor1997/Revel`. Package IDs and the URL scheme keep the original `mealsandmixers` name on purpose; the onboarding store still reads answers saved under the old `recipeek.` key.
 
 Status: **approved; phase 1 in progress**, updated 2026-11-15.
 

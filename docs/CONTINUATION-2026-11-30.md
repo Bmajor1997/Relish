@@ -4,7 +4,7 @@
 
 Continued Claude's existing open PR #123, branch `fix/test-findings-and-lighter-meals-2026-11-30`, at `16cabd4e933df5f4aadabd614ed540325a60a15b`. Latest remote main was `262b5e49eb7bd3e99afc0a897c9757c1dd98b76c`, verified with git ls-remote. A fresh isolated clone was used; existing checkouts and their work were left intact. No merge or production deployment was performed.
 
-PR: https://github.com/Bmajor1997/Relish/pull/123
+PR: https://github.com/Bmajor1997/Revel/pull/123
 
 Claude had already implemented the six findings and the Home feature. The PR description and dated regression tests document the 2026-11-30 findings. The full original 2026-11-30 emulator report was not found locally or in the repository. Older 2026-11-27 E2E and 2026-11-29 recipe audits exist, but must not be treated as that missing report. Therefore this continuation verifies the six documented fixes, not an assertion that every original emulator journey has passed.
 

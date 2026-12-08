@@ -35,9 +35,14 @@ fi
 if [ ! -d /opt/recipeak/.git ]; then
   install -d -m 0755 /opt/recipeak
   git -C /opt/recipeak init
-  git -C /opt/recipeak remote add origin https://github.com/Bmajor1997/Recipeak.git
+  git -C /opt/recipeak remote add origin https://github.com/Bmajor1997/Revel.git
 fi
-[[ $(git -C /opt/recipeak remote get-url origin) == https://github.com/Bmajor1997/Recipeak.git ]] || { echo "Unexpected repository origin" >&2; exit 1; }
+case "$(git -C /opt/recipeak remote get-url origin)" in
+  https://github.com/Bmajor1997/Revel.git) ;;
+  https://github.com/Bmajor1997/Recipeak.git|https://github.com/Bmajor1997/Relish.git)
+    git -C /opt/recipeak remote set-url origin https://github.com/Bmajor1997/Revel.git ;;
+  *) echo "Unexpected repository origin" >&2; exit 1 ;;
+esac
 git -C /opt/recipeak -c core.hooksPath=/dev/null fetch --depth 1 origin "$COMMIT_SHA"
 [[ $(git -C /opt/recipeak rev-parse FETCH_HEAD) == "$COMMIT_SHA" ]] || exit 1
 git -C /opt/recipeak -c core.hooksPath=/dev/null checkout --force --detach "$COMMIT_SHA"
