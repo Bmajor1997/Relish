@@ -38,6 +38,8 @@ vi.mock("expo-router", () => ({
 vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({ downloadAsync: async () => undefined, localUri: "file:///cover.jpg" }) } }));
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("react-native", () => ({
+  Keyboard: { addListener: () => ({ remove: () => undefined }) },
+  Platform: { OS: "android" },
   View: "View",
   Text: "Text",
   TextInput: "TextInput",
@@ -55,6 +57,7 @@ vi.mock("../src/ui/theme", async () => {
     useThemedStyles: (f: (c: object) => unknown) => f({}),
     Button: ({ label, onPress, disabled }: { label: string; onPress: () => void; disabled?: boolean }) =>
       h("Pressable", { accessibilityLabel: label, onPress, disabled, testID: `button:${label}` }, h("Text", null, label)),
+    Chip: ({ label, onPress }: { label: string; onPress: () => void }) => h("Pressable", { accessibilityLabel: label, onPress }),
     Notice: ({ children }: { children: string }) => h("Text", null, children),
   };
 });
@@ -63,7 +66,7 @@ vi.mock("../src/paywall/usePremium", () => ({ usePremium: () => ({ premium: mock
 
 const recipes = (await import("../src/recipes/collection.json")).default as unknown as Record<string, unknown>;
 const { parse_recipe } = await import("../src/recipes/parse");
-const { create_portion_log } = await import("../src/log/portionLog");
+const { create_portion_log, local_at } = await import("../src/log/portionLog");
 const { AddToLog } = await import("../src/log/AddToLog");
 const { LogView } = await import("../src/log/LogView");
 const { default: LogEntryScreen } = await import("../src/app/log-entry");
@@ -83,6 +86,10 @@ const press = async (tree: Rendered, label: string) => {
   const found = tree.root.findAllByProps({ accessibilityLabel: label }).filter((i) => typeof i.props.onPress === "function");
   expect(found.length, label).toBeGreaterThan(0);
   await act(async () => (found[0].props.onPress as () => void)());
+};
+const type_into = async (tree: Rendered, label: string, value: string) => {
+  const input = tree.root.findAllByProps({ accessibilityLabel: label }).find((node) => typeof node.props.onChangeText === "function")!;
+  await act(async () => (input.props.onChangeText as (text: string) => void)(value));
 };
 const render = async (node: ReactElement) => {
   let tree!: Rendered;
@@ -114,7 +121,7 @@ it("goes from a recipe into the log and from Kitchen back to the entry and its r
   const [entry] = await log.list();
   if (!entry || entry.manual) throw new Error("Expected a logged recipe.");
   expect(entry).toMatchObject({ kind: "meal", amount: 1.5, version: "Regular", bundled_id: "chana-masala" });
-  expect(JSON.stringify(page.toJSON())).toContain("Logged 1½ servings of Chana Masala.");
+  expect(JSON.stringify(page.toJSON())).toContain("Chana Masala added to today’s log.");
   page.unmount();
 
   // 2. Kitchen's Log lists it and opens it.
@@ -161,23 +168,114 @@ it("adds a manual drink and updates today's total and optional goal", async () =
   const log = create_portion_log(memory_storage(), "u1");
   mocks.app = { log };
   const kitchen = await render(createElement(LogView));
-  const type_into = async (label: string, value: string) => {
-    const input = kitchen.root.findAllByProps({ accessibilityLabel: label }).find((node) => typeof node.props.onChangeText === "function")!;
-    await act(async () => (input.props.onChangeText as (text: string) => void)(value));
-  };
-  await press(kitchen, "Set a calorie goal");
-  await type_into("Daily calorie goal", "2000");
+  await press(kitchen, "Set a goal");
+  await type_into(kitchen, "Daily calorie goal", "2000");
   await press(kitchen, "Save goal");
   await press(kitchen, "Add food or drink");
   await press(kitchen, "Drink");
-  await type_into("Food or drink name", "Smoothie");
-  await type_into("Calories eaten or drunk", "220");
+  await type_into(kitchen, "Food or drink name", "Smoothie");
+  await type_into(kitchen, "Calories for what you had", "220");
   await press(kitchen, "Save entry");
   expect(await log.list()).toMatchObject([{ manual: true, kind: "cocktail", name: "Smoothie", calories: 220 }]);
   const shown = JSON.stringify(kitchen.toJSON());
   expect(shown).toContain("220 calories");
   expect(shown).toContain("1,780 calories left");
+  await press(kitchen, "Add food or drink");
+  await type_into(kitchen, "Food or drink name", "Sandwich");
+  await type_into(kitchen, "Calories for what you had", "300");
+  await press(kitchen, "When: Now");
+  await press(kitchen, "A day earlier");
+  const when = kitchen.root
+    .findAllByProps({ accessibilityRole: "button" })
+    .find((node) => String(node.props.accessibilityLabel).startsWith("When: Yesterday"))!;
+  await press(kitchen, String(when.props.accessibilityLabel));
+  await press(kitchen, "Save entry");
+  expect(await log.list()).toMatchObject([{ name: "Smoothie" }, { kind: "meal", name: "Sandwich", calories: 300 }]);
+  expect(JSON.stringify(kitchen.toJSON())).toContain("300 calories");
+  await press(kitchen, "Undo adding Sandwich");
+  expect(await log.list()).toMatchObject([{ name: "Smoothie" }]);
+  expect(JSON.stringify(kitchen.toJSON())).not.toContain("300 calories");
+  await press(kitchen, "Add food or drink");
+  await type_into(kitchen, "Food or drink name", "Yogurt");
+  await type_into(kitchen, "Calories for what you had", "120");
+  await press(kitchen, "Save entry");
+  expect(JSON.stringify(kitchen.toJSON())).toContain("340 calories");
+  await press(kitchen, "Undo adding Yogurt");
+  expect(JSON.stringify(kitchen.toJSON())).toContain("220 calories");
   await act(async () => kitchen.unmount());
+});
+
+it("opens the one missing entry directly or lets people select from only the missing entries", async () => {
+  const log = create_portion_log(memory_storage(), "alice");
+  const at = local_at(new Date());
+  await log.set_goal(2000);
+  await log.add_manual({ kind: "cocktail", name: "Zero soda", at, calories: 0 });
+  const first = await log.add({ kind: "cocktail", recipe: { ...CHANA, title: "First drink" }, amount: 1, at, version: "Regular" });
+  mocks.app = { log };
+  const one = await render(createElement(LogView));
+  expect(JSON.stringify(one.toJSON())).toContain("0 calories logged");
+  expect(JSON.stringify(one.toJSON())).not.toContain("calories left");
+  await press(one, "1 entry missing calories");
+  expect(mocks.push).toHaveBeenLastCalledWith({ pathname: "/log-entry", params: { id: first.id, focus: "calories" } });
+  await act(async () => one.unmount());
+
+  const second = await log.add({ kind: "cocktail", recipe: { ...CHANA, title: "Second drink" }, amount: 1, at, version: "Regular" });
+  const many = await render(createElement(LogView));
+  await press(many, "2 entries missing calories");
+  const choices = many.root
+    .findAllByProps({ accessibilityRole: "button" })
+    .filter((node) => String(node.props.accessibilityLabel).startsWith("Edit calories for"));
+  expect(choices.some((node) => String(node.props.accessibilityLabel).includes("Zero soda"))).toBe(false);
+  const choose = choices.find((node) => String(node.props.accessibilityLabel).includes("Second drink"))!;
+  await press(many, String(choose.props.accessibilityLabel));
+  expect(mocks.push).toHaveBeenLastCalledWith({ pathname: "/log-entry", params: { id: second.id, focus: "calories" } });
+  await act(async () => many.unmount());
+});
+
+it("recalculates the affected day after an entry is edited and moved", async () => {
+  const log = create_portion_log(memory_storage(), "alice");
+  const entry = await log.add_manual({ kind: "meal", name: "Soup", at: local_at(new Date()), calories: 300 });
+  mocks.app = { log };
+  mocks.params = { id: entry.id };
+  const editor = await render(createElement(LogEntryScreen));
+  await type_into(editor, "Calories eaten or drunk", "350");
+  await press(editor, "A day earlier");
+  await press(editor, "Save changes");
+  expect(mocks.back).toHaveBeenCalledOnce();
+  await act(async () => editor.unmount());
+  const kitchen = await render(createElement(LogView));
+  const shown = JSON.stringify(kitchen.toJSON());
+  expect(shown).toContain("0 entries today");
+  expect(shown).toContain("0 calories");
+  expect(shown).toContain("Yesterday");
+  expect(shown).toContain("350 calories");
+  await act(async () => kitchen.unmount());
+});
+
+it("scales a cocktail estimate, holds a manual override, and can reset or undo the logged entry", async () => {
+  const log = create_portion_log(memory_storage(), "alice");
+  mocks.app = { log, api: { nutrition: vi.fn() } };
+  const drink = { ...CHANA, title: "Mocktail" };
+  const sheet = await render(createElement(AddToLog, { kind: "cocktail", recipe: drink, diet: null, estimated_calories: 120 }));
+  await press(sheet, "Add to log");
+  await press(sheet, "½ drink");
+  expect(JSON.stringify(sheet.toJSON())).toContain("About 60 calories");
+  await press(sheet, "Edit calories");
+  await type_into(sheet, "Calories for this portion", "0");
+  await press(sheet, "2 drinks");
+  expect(JSON.stringify(sheet.toJSON())).toContain("Your entered total stays the same");
+  await press(sheet, "Log 2 drinks");
+  expect(await log.list()).toMatchObject([{ amount: 2, calories: 0 }]);
+  await press(sheet, "Add to log");
+  await press(sheet, "Edit calories");
+  await type_into(sheet, "Calories for this portion", "250");
+  await press(sheet, "Use estimate");
+  expect(JSON.stringify(sheet.toJSON())).toContain("About 120 calories");
+  await press(sheet, "Log 1 drink");
+  expect((await log.list()).filter((item) => item.calories === undefined)).toHaveLength(1);
+  await press(sheet, "Undo adding Mocktail");
+  expect(await log.list()).toMatchObject([{ amount: 2, calories: 0 }]);
+  await act(async () => sheet.unmount());
 });
 
 it("asks a signed-out person to sign in instead of logging", async () => {

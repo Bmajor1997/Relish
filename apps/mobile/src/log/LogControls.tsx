@@ -1,6 +1,7 @@
 // The amount and the "when" controls shared by "Add to log" and the entry screen. Amounts move in quarters (¼, ½, ¾,
 // 1, 1¼…); the time moves in 15-minute steps and the day one day at a time, with "Now" to reset. No date picker
 // package is needed, and every control is a plain labelled button for screen readers.
+import { useState } from "react";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { day_label } from "../planner/mealPlan";
@@ -78,7 +79,17 @@ export function AmountControl({ kind, amount, on_change }: { kind: Kind; amount:
   );
 }
 
-export function WhenControl({ at, now, on_change }: { at: string; now: Date; on_change: (at: string) => void }) {
+export function WhenControl({
+  at,
+  now,
+  on_change,
+  on_now,
+}: {
+  at: string;
+  now: Date;
+  on_change: (at: string) => void;
+  on_now?: () => void;
+}) {
   const { type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const latest = at >= local_at(now);
@@ -100,11 +111,45 @@ export function WhenControl({ at, now, on_change }: { at: string; now: Date; on_
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Set to now"
-        onPress={() => on_change(local_at(now))}
+        onPress={on_now ?? (() => on_change(local_at(now)))}
         style={{ paddingVertical: 6 }}
       >
         <Text style={styles.link}>Now</Text>
       </Pressable>
+    </View>
+  );
+}
+
+export function LogTextAction({ label, on_press }: { label: string; on_press: () => void }) {
+  const styles = useThemedStyles(create_styles);
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={on_press} style={styles.action}>
+      <Text style={styles.link}>{label}</Text>
+    </Pressable>
+  );
+}
+
+export function CompactLogTime({ at, on_change }: { at: string | null; on_change: (at: string | null) => void }) {
+  const { colors, type } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  const [expanded, set_expanded] = useState(false);
+  const now = new Date();
+  const label = at === null ? "Now" : when_label(at, now);
+  return (
+    <View style={styles.time}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`When: ${label}`}
+        accessibilityState={{ expanded }}
+        onPress={() => set_expanded(!expanded)}
+        style={styles.timeRow}
+      >
+        <Ionicons name="time-outline" size={20} color={colors.muted} accessible={false} />
+        <Text style={[type.body, { flex: 1 }]}>When</Text>
+        <Text style={[type.muted, { flexShrink: 1 }]}>{label}</Text>
+        <Ionicons name={expanded ? "chevron-up" : "chevron-down"} size={18} color={colors.muted} accessible={false} />
+      </Pressable>
+      {expanded && <WhenControl at={at ?? local_at(now)} now={now} on_change={on_change} on_now={() => on_change(null)} />}
     </View>
   );
 }
@@ -115,12 +160,14 @@ export function LogInput({
   on_change,
   numeric = false,
   placeholder,
+  auto_focus = false,
 }: {
   label: string;
   value: string;
   on_change: (next: string) => void;
   numeric?: boolean;
   placeholder?: string;
+  auto_focus?: boolean;
 }) {
   const { type, colors } = useTheme();
   const styles = useThemedStyles(create_styles);
@@ -129,6 +176,7 @@ export function LogInput({
       <Text style={type.label}>{label}</Text>
       <TextInput
         accessibilityLabel={label}
+        autoFocus={auto_focus}
         value={value}
         onChangeText={on_change}
         keyboardType={numeric ? "number-pad" : "default"}
@@ -145,10 +193,14 @@ export function PortionCaloriesInput({
   value,
   estimate,
   on_change,
+  auto_focus,
+  at_least = false,
 }: {
   value: string;
   estimate: number | null;
   on_change: (next: string) => void;
+  auto_focus?: boolean;
+  at_least?: boolean;
 }) {
   const { type } = useTheme();
   return (
@@ -158,12 +210,13 @@ export function PortionCaloriesInput({
         value={value}
         on_change={on_change}
         numeric
+        auto_focus={auto_focus}
         placeholder={estimate === null ? "Unknown" : String(estimate)}
       />
       <Text style={type.muted}>
         {estimate === null
           ? "Leave blank if you don't know."
-          : `Estimated ${estimate.toLocaleString()} calories for this portion. Type a number to replace the estimate.`}
+          : `${at_least ? "At least" : "Estimated"} ${estimate.toLocaleString()} calories for this portion. Type a number to replace the estimate.`}
       </Text>
     </>
   );
@@ -171,6 +224,9 @@ export function PortionCaloriesInput({
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
+    action: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start" },
+    time: { marginTop: 12, borderTopWidth: 1, borderTopColor: colors.border },
+    timeRow: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 8 },
     field: { gap: 6, marginTop: 12 },
     input: {
       minHeight: 48,
