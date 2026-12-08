@@ -16,6 +16,7 @@ export function ActionRow({
   label,
   grouped = false,
   pending = false,
+  disabled = false,
 }: {
   /** An Ionicons name. */
   icon: string;
@@ -30,6 +31,8 @@ export function ActionRow({
   grouped?: boolean;
   /** The detail is still loading: a quiet placeholder line shows in its place (no spinner, nothing read aloud). */
   pending?: boolean;
+  /** Not tappable for now (another action is still running); unlike `busy`, no spinner. */
+  disabled?: boolean;
 }) {
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
@@ -38,10 +41,10 @@ export function ActionRow({
       accessibilityRole="button"
       accessibilityLabel={label ?? (detail ? `${title}. ${detail}` : title)}
       accessibilityHint={hint}
-      accessibilityState={{ busy, disabled: busy }}
-      disabled={busy}
+      accessibilityState={{ busy, disabled: busy || disabled }}
+      disabled={busy || disabled}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, grouped && styles.grouped, pressed && { opacity: 0.8 }]}
+      style={({ pressed }) => [styles.row, grouped && styles.grouped, pressed && { opacity: 0.8 }, disabled && { opacity: 0.5 }]}
     >
       <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={20} color={colors.accentInk} accessible={false} />
       <View style={{ flex: 1 }}>
