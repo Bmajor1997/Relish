@@ -1,5 +1,5 @@
 // The rounded pill buttons on the start screen (Mindvalley-style, approved 2026-11-21): "filled" is white in dark mode
-// and near-black in light mode (Google asks for a white or black button), "accent" is Recipeak's coral, and "outline"
+// and near-black in light mode (Google asks for a white or black button), "accent" is Revel's coral, and "outline"
 // is the quieter choice.
 import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text } from "react-native";

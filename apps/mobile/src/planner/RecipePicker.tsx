@@ -1,4 +1,4 @@
-// Picks one recipe, from Saved or from Relish's whole library, for the meal planner and the shopping list.
+// Picks one recipe, from Saved or from Revel's whole library, for the meal planner and the shopping list.
 // The sheet rises above the keyboard while you search: Android draws this pop-up edge to edge, so its window doesn't
 // shrink for the keyboard on its own, and the whole sheet used to sit hidden behind it.
 import { useMemo, useState } from "react";
@@ -55,7 +55,7 @@ export function RecipePicker({
           <TextInput
             value={query}
             onChangeText={set_query}
-            placeholder={source === "saved" ? "Search your recipes" : "Search Relish's recipes"}
+            placeholder={source === "saved" ? "Search your recipes" : "Search Revel's recipes"}
             placeholderTextColor={colors.muted}
             style={styles.input}
             accessibilityLabel="Search recipes"

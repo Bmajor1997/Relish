@@ -38,7 +38,7 @@ function Column({ sources, width, still, reverse }: { sources: number[]; width: 
 }
 
 /**
- * The sign-in screen's background: columns of Recipeak's own cover photos drifting slowly upward and downward,
+ * The sign-in screen's background: columns of Revel's own cover photos drifting slowly upward and downward,
  * fading into the page behind the buttons. Decorative only: screen readers skip it, and it holds still when the
  * phone's Reduce Motion setting is on.
  */

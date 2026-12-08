@@ -69,7 +69,7 @@ export function CameraProvider({ children }: { children: ReactNode }) {
           set_current({ status: "problem", message: not_food_message(result.reason) });
           return;
         }
-        // A dish Recipeak already has opens straight away: a checked recipe and its photo, with no AI recipe.
+        // A dish Revel already has opens straight away: a checked recipe and its photo, with no AI recipe.
         const top = result.guesses[0];
         const dish = find_bundled_dish(result.kind, top.name);
         const recipe = dish && bundled_recipe(dish);

@@ -1,4 +1,4 @@
-# Settings in Recipeak
+# Settings in Revel
 
 The Settings tab adapts Votic's grouped settings navigation. Since 2026-11-20 it has four groups:
 
@@ -6,7 +6,7 @@ The Settings tab adapts Votic's grouped settings navigation. Since 2026-11-20 it
 | --- | --- |
 | Your account | **Account**: an account card (email, how you sign in, plan with See Premium), Change password (email accounts only), Sign out, and Delete account set apart at the bottom in red. **Premium**: the plan and free photos left, See Premium, Manage subscription (subscribers), Restore purchase, Refresh. |
 | Preferences | **Appearance & photos**: Match phone, Light or Dark; button colour Coral (default) or Blue; pause the Home photo wall; keep offline cover photos. **Cocktails, meals & diet**. |
-| Support | **Help** (how-to text and Show tips again), **Send feedback** (feature requests and bug reports, ported from Votic), Contact support (email), Rate Recipeak (once the app is on Google Play). |
+| Support | **Help** (how-to text and Show tips again), **Send feedback** (feature requests and bug reports, ported from Votic), Contact support (email), Rate Revel (once the app is on Google Play). |
 | About | Privacy policy and Terms of use (open the server's pages), then the app version and maker. |
 
 Saved recipes live only in the Saved tab, which has a Share button for all saved recipe text. The camera always keeps its own dark look and coral accent.
@@ -19,7 +19,7 @@ Saved recipes belong to the signed-in account (since 2026-11-15): each Firebase 
 
 - Reading/listening, narration voices, pronunciations, document scans, drafts, Recently Deleted, document import/backup, onboarding walkthroughs, and reading activity: these are Votic document-reader features without corresponding Meals & Mixers models/services.
 - Votic personalization: the target app supports explicit recipe diet versions and US units; it does not have Votic's answer-style/purpose service.
-- Credit packs and retention offers: Recipeak sells only the yearly and monthly plans.
+- Credit packs and retention offers: Revel sells only the yearly and monthly plans.
 - Temporary-file cleanup/storage-byte estimates: no equivalent safe cleanup/measurement service exists. Settings reports actual saved recipe/photo counts instead.
 
 ## Validation

@@ -1,10 +1,10 @@
-# Relish continuation, 2026-11-30
+# Revel continuation, 2026-11-30
 
 ## Starting point and evidence
 
 Continued Claude's existing open PR #123, branch `fix/test-findings-and-lighter-meals-2026-11-30`, at `16cabd4e933df5f4aadabd614ed540325a60a15b`. Latest remote main was `262b5e49eb7bd3e99afc0a897c9757c1dd98b76c`, verified with git ls-remote. A fresh isolated clone was used; existing checkouts and their work were left intact. No merge or production deployment was performed.
 
-PR: https://github.com/Bmajor1997/Relish/pull/123
+PR: https://github.com/Bmajor1997/Revel/pull/123
 
 Claude had already implemented the six findings and the Home feature. The PR description and dated regression tests document the 2026-11-30 findings. The full original 2026-11-30 emulator report was not found locally or in the repository. Older 2026-11-27 E2E and 2026-11-29 recipe audits exist, but must not be treated as that missing report. Therefore this continuation verifies the six documented fixes, not an assertion that every original emulator journey has passed.
 
@@ -29,7 +29,7 @@ Home retains its Vegetable-forward meals row, Explore “See all,” accessible 
 
 The rule requires at least four ingredient entries, at least two qualifying plant entries and at least half of counted main entries qualifying; excludes deep-frying and processed meat; and rejects at least two tablespoons per serving of recognized sweeteners or rich ingredients. Unknown limited-ingredient quantities withhold the label. These are product heuristics, not a validated nutrition score. Forty-nine of 346 standard meals qualify after these corrections; no drinks qualify. Twenty explicit vegetarian/vegan versions gain the label and none loses a label held by its regular recipe. Rules run on the displayed recipe version.
 
-Limitations: ingredient wording and entry splitting affect classification. This does not measure portion proportions, sodium, total calories, saturated fat, overall dietary suitability or all preparation methods. Amounts are not converted across mass and volume without density information. A professionally validated general health rating would need complete standardized quantities and verified per-serving nutrition. Historical USDA MyPlate advice inspired the feature but does not validate counting recipe lines or Relish's tablespoon thresholds.
+Limitations: ingredient wording and entry splitting affect classification. This does not measure portion proportions, sodium, total calories, saturated fat, overall dietary suitability or all preparation methods. Amounts are not converted across mass and volume without density information. A professionally validated general health rating would need complete standardized quantities and verified per-serving nutrition. Historical USDA MyPlate advice inspired the feature but does not validate counting recipe lines or Revel's tablespoon thresholds.
 
 Guidance reviewed: American Heart Association cooking methods (https://www.heart.org/en/healthy-living/healthy-eating/cooking-skills/cooking/techniques/healthy-cooking-methods) and Health Canada's plate guidance (https://www.canada.ca/en/health-canada/services/food-guide/eating-support/cooking/make-healthy-meals-plate.html). These support general preparation/plate guidance, not this specific algorithm or its thresholds.
 

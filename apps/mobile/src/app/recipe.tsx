@@ -127,7 +127,7 @@ export default function RecipeScreen() {
 }
 
 /**
- * A photo of a dish Recipeak doesn't have. Nothing more is made unless the person says yes: then the server writes a
+ * A photo of a dish Revel doesn't have. Nothing more is made unless the person says yes: then the server writes a
  * recipe, checks it a second time, makes its photo, and keeps both, so the next person gets them straight away.
  */
 function AiOffer({ current }: { current: Extract<CurrentRecipe, { status: "ai-offer" }> }) {
@@ -139,7 +139,7 @@ function AiOffer({ current }: { current: Extract<CurrentRecipe, { status: "ai-of
   // Set at once (state waits for the next render), so a second tap can never send a second request.
   const making = useRef(false);
   const [problem, set_problem] = useState<string | null>(null);
-  // The other guesses: ones Recipeak has open their own recipe; the rest can be chosen for the AI recipe instead.
+  // The other guesses: ones Revel has open their own recipe; the rest can be chosen for the AI recipe instead.
   const in_library = current.guesses.map((g) => find_bundled_dish(current.kind, g.name));
   const unknown = current.guesses.map((_, i) => i).filter((i) => !in_library[i]);
   const [target, set_target] = useState(unknown[0] ?? 0);
@@ -217,12 +217,12 @@ function AiOffer({ current }: { current: Extract<CurrentRecipe, { status: "ai-of
         </Text>
         <Text style={type.body}>
           {current.typed
-            ? `Relish doesn't have a recipe for ${current.guesses[0].name} yet.`
-            : `It looks like ${current.guesses[0].name}, but Relish doesn't have a recipe for it.`}
+            ? `Revel doesn't have a recipe for ${current.guesses[0].name} yet.`
+            : `It looks like ${current.guesses[0].name}, but Revel doesn't have a recipe for it.`}
         </Text>
         {in_library.some(Boolean) && (
           <>
-            <Text style={type.body}>Could it be one of these? Relish has them:</Text>
+            <Text style={type.body}>Could it be one of these? Revel has them:</Text>
             {in_library.map((dish, i) =>
               dish ? (
                 <Button
@@ -238,7 +238,7 @@ function AiOffer({ current }: { current: Extract<CurrentRecipe, { status: "ai-of
         )}
         {unknown.length > 1 && (
           <>
-            <Text style={type.body}>Which one should Relish make?</Text>
+            <Text style={type.body}>Which one should Revel make?</Text>
             <View style={styles.wrap}>
               {unknown.map((i) => (
                 <Chip key={i} label={current.guesses[i].name} selected={i === target} onPress={() => set_target(i)} />
@@ -248,9 +248,9 @@ function AiOffer({ current }: { current: Extract<CurrentRecipe, { status: "ai-of
         )}
         {unknown.length > 0 && (
           <>
-            <Text style={type.body}>{`Would you like Relish to make a recipe and a photo for ${name} with AI?`}</Text>
+            <Text style={type.body}>{`Would you like Revel to make a recipe and a photo for ${name} with AI?`}</Text>
             <Text style={type.muted}>
-              {`Relish will write the recipe, check it a second time, and make a photo of the ${what}. It can take up to a minute. ${ai_allowance_text(photosLeft, Boolean(current.correction))}`}
+              {`Revel will write the recipe, check it a second time, and make a photo of the ${what}. It can take up to a minute. ${ai_allowance_text(photosLeft, Boolean(current.correction))}`}
             </Text>
             <Notice>
               AI recipes are our best effort, checked twice before you see them. Still, check every ingredient and allergen before you cook
@@ -414,7 +414,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   const tips = useTips();
   // Shares the version on screen: its serving size, its diet version, the person's own note and, for a recipe from
   // their own photo, that photo. Android can't send text and a photo together, so it asks which one. A bundled recipe's
-  // cover is Relish's own picture, not the person's photo, so its recipe is shared straight away with no question
+  // cover is Revel's own picture, not the person's photo, so its recipe is shared straight away with no question
   // (that question was a pop-up some Android phones never drew, so Share looked like it did nothing).
   const share_recipe = async () => {
     tips.mark_seen("share");
@@ -480,7 +480,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     saved
       .list()
       .then((list) => {
-        // Someone's own recipe is only "Saved" on its own page, never for a Relish recipe of the same name.
+        // Someone's own recipe is only "Saved" on its own page, never for a Revel recipe of the same name.
         const match = list.find((s) => s.kind === kind && s.recipe.title === recipe.title && Boolean(s.mine) === Boolean(current.mine));
         if (live && active() && match)
           set_current({ ...current, savedId: match.id, localPhoto: current.localPhoto ?? match.photo_uri ?? null });
@@ -589,11 +589,11 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         set_addition(null);
         set_original(null);
         set_diet(nextDiet);
-        set_notice(`Relish's own ${nextDiet} version of this recipe.`);
+        set_notice(`Revel's own ${nextDiet} version of this recipe.`);
         set_current({ ...current, recipe: written, savedId: null, ai: standard_now?.ai });
         return;
       }
-      // Another guess that Recipeak already has opens its own checked recipe, with no AI request.
+      // Another guess that Revel already has opens its own checked recipe, with no AI request.
       const other = !same && !nextDiet && guess ? find_bundled_dish(kind, guess.name) : null;
       const other_recipe = other && bundled_recipe(other);
       if (other && other_recipe) {
@@ -1171,7 +1171,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             />
           )}
 
-          {/* Ratings are kept by dish name and feed Relish's recipe feedback, so someone's own recipe isn't rated. */}
+          {/* Ratings are kept by dish name and feed Revel's recipe feedback, so someone's own recipe isn't rated. */}
           {!mine && <RateRecipe key={`${kind}|${dishName}`} kind={kind} dish={dishName} />}
 
           {/* Below the rating: other meals and cocktails that go with this one (related.ts). */}
@@ -1243,7 +1243,7 @@ function ManualCorrection({ initialKind, correction = false }: { initialKind: Ki
     set_error(null);
     const active = recipe_requests.begin();
     try {
-      // A dish Recipeak has opens its own recipe, with no AI request (and no free photo used).
+      // A dish Revel has opens its own recipe, with no AI request (and no free photo used).
       const dish = find_bundled_dish(kind, clean);
       const library = dish && bundled_recipe(dish);
       if (dish && library) {
@@ -1263,7 +1263,7 @@ function ManualCorrection({ initialKind, correction = false }: { initialKind: Ki
         set_expanded(false);
         return;
       }
-      // Anything else asks first, like a photo of a dish Recipeak doesn't have: nothing is made or used until "yes".
+      // Anything else asks first, like a photo of a dish Revel doesn't have: nothing is made or used until "yes".
       set_current({
         status: "ai-offer",
         kind,

@@ -1,4 +1,4 @@
-name: Meals and Mixers Release SBOM
+name: Revel Release SBOM
 
 # Attaches a software bill of materials (every package in the release) to each published GitHub release.
 

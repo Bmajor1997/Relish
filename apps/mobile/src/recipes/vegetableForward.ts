@@ -27,7 +27,7 @@ export const VEGETABLE_FORWARD_CRITERIA = [
   "No processed meat, like bacon, ham or sausage.",
   "Under 2 tablespoons of sugar, honey or syrup a serving.",
   "Under 2 tablespoons of butter, cream, cheese or mayonnaise a serving.",
-  "No label when an amount can't be weighed. These are Relish's ingredient rules, not nutrition guidelines.",
+  "No label when an amount can't be weighed. These are Revel's ingredient rules, not nutrition guidelines.",
 ];
 const PROCESSED_MEAT =
   /\b(?:bacon|ham\b|hams|prosciutto|pancetta|salami|pepperoni|chorizo|sausages?|hot dogs?|frankfurters?|kielbasa|andouille|mortadella|bologna|corned beef|pastrami|guanciale|lardons?|spam|jerky|deli|luncheon|soppressata|speck|'?nduja|salt pork|salt cod|saltfish|bresaola|cured|smoked (?:pork|ham|turkey|sausage))\b/gi;

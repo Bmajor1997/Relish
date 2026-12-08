@@ -132,11 +132,11 @@ export function create_saved_recipes(
         // Saving the same recipe twice moves it to the top instead of making a copy.
         const replaced = list.filter((s) => s.recipe.title === recipe.title);
         const others = list.filter((s) => s.recipe.title !== recipe.title);
-        // Never replace the person's own recipe with one of the same name from Relish, whatever its capitals (sync
+        // Never replace the person's own recipe with one of the same name from Revel, whatever its capitals (sync
         // tells recipes apart by the name in lower case).
         const key = recipe.title.trim().toLowerCase();
         if (list.some((s) => s.mine && saved_key(s) === key)) throw new OwnRecipeNameError(recipe.title);
-        // The free limit counts recipes from Relish only; the person's own recipes are outside it.
+        // The free limit counts recipes from Revel only; the person's own recipes are outside it.
         if (limit !== undefined && replaced.length === 0 && others.filter((s) => !s.mine).length >= limit) throw new SavedLimitError(limit);
         if (others.length >= MAX_SAVED) throw new Error(`You can save up to ${MAX_SAVED} recipes. Remove some to save more.`);
         const id = new_id();

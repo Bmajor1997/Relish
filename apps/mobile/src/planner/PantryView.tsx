@@ -289,7 +289,7 @@ export function PantryView() {
         {!items.length && !load_failed && (
           <View>
             <Text style={type.muted}>
-              Nothing yet. Add what you have, by typing it or from a photo, and Relish shows the recipes you can make with it.
+              Nothing yet. Add what you have, by typing it or from a photo, and Revel shows the recipes you can make with it.
             </Text>
             <Button label="Add your first ingredient" variant="secondary" onPress={() => name_input.current?.focus()} />
           </View>

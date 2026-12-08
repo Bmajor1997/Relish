@@ -1,4 +1,4 @@
-// HTTP handler for the Recipeak backend. Plain Node http, like Votic: no framework to keep patched.
+// HTTP handler for the Revel backend. Plain Node http, like Votic: no framework to keep patched.
 import { AiLimitError, HttpError } from "./errors.js";
 import { ai_failure_reason, call_openai } from "./openai_gateway.js";
 import { curated_catalog, image_key } from "./dish_images.js";
@@ -73,7 +73,7 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
     let found;
     try { found = validate_identification(JSON.parse(text)); } catch (error) { store.release_photo(request_id); throw error; }
     if (found.kind === "not_food") store.release_photo(request_id);
-    // Only names come back: the app looks them up in Recipeak's recipes. A photo already in the library is sent along,
+    // Only names come back: the app looks them up in Revel's recipes. A photo already in the library is sent along,
     // but nothing new is made: an AI recipe and photo are only made if the person says yes (POST /api/recipe).
     const guesses = found.guesses.map((g) => ({ ...g, image: existing_photo(found.kind, g.name) }));
     return { ...found, guesses, free_photos_left: is_premium ? null : store.free_photos_left(user.uid), premium: is_premium };
@@ -109,7 +109,7 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
   }
 
   /**
-   * The standard recipe for a dish Recipeak doesn't have, made when the person agrees. It is written, then checked
+   * The standard recipe for a dish Revel doesn't have, made when the person agrees. It is written, then checked
    * by a second careful read and the allergen word list, and kept: the next person who photographs the same dish gets
    * it (and its photo) straight away, without another AI request.
    */

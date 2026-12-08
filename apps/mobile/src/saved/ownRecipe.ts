@@ -157,7 +157,7 @@ export function form_problem(form: OwnRecipeForm): string | null {
   return null;
 }
 
-/** Most drinks only ever contain these (Relish's 406 drinks: eggs 21, milk 17, tree nuts 11, fish 3, then 1 or 2). */
+/** Most drinks only ever contain these (Revel's 406 drinks: eggs 21, milk 17, tree nuts 11, fish 3, then 1 or 2). */
 export const DRINK_ALLERGENS: readonly string[] = ["milk", "eggs", "tree nuts", "fish"];
 const MAX_OTHER_ALLERGENS = 3;
 

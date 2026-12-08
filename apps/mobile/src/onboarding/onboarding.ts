@@ -14,7 +14,7 @@ export type Onboarding = { done: boolean; interest: Interest; diets: Diet[]; ent
 export const DEFAULT_ONBOARDING: Onboarding = { done: false, interest: "both", diets: [], entry: "create" };
 
 const KEY = "recipeak.onboarding.v1";
-// Answers saved before the app was respelled Recipeak, read once so nobody sees the tour again.
+// Answers saved under the original Recipeek key, read once so nobody sees the tour again.
 const OLD_KEY = "recipeek.onboarding.v1";
 
 const is_interest = (v: unknown): v is Interest => INTERESTS.includes(v as Interest);

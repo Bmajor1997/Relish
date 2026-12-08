@@ -1,4 +1,4 @@
-name: Meals and Mixers Code Quality & Security Checks
+name: Revel Code Quality & Security Checks
 
 # Ported from Votic's security-checks.yml. Language-specific steps (npm, licenses,
 # Trivy) switch on automatically once the files they scan exist.

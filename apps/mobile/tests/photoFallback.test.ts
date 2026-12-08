@@ -10,7 +10,7 @@ vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
 
 const source = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 
-describe("photo of a dish Recipeak may not have", () => {
+describe("photo of a dish Revel may not have", () => {
   it("reads a photo reply as names only, with no recipe", () => {
     const found = parse_identification({
       kind: "meal",
@@ -22,7 +22,7 @@ describe("photo of a dish Recipeak may not have", () => {
     expect(found.guesses[0].name).toBe("Chicken Katsu");
   });
 
-  it("finds library dishes by name or alias, and nothing for a dish Recipeak doesn't have", () => {
+  it("finds library dishes by name or alias, and nothing for a dish Revel doesn't have", () => {
     expect(find_bundled_dish("cocktail", "margarita")?.name).toBe("Margarita");
     expect(find_bundled_dish("meal", "Margarita")).toBeNull();
     expect(find_bundled_dish("meal", "Imaginary Test Dish")).toBeNull();
@@ -49,7 +49,7 @@ describe("photo of a dish Recipeak may not have", () => {
     const screen = source("../src/app/recipe.tsx");
     const offer = screen.slice(screen.indexOf("function AiOffer"), screen.indexOf("function Sheet("));
     expect(offer).toMatch(/Open \$\{dish\.name\}/);
-    expect(offer).toMatch(/Which one should Relish make\?/);
+    expect(offer).toMatch(/Which one should Revel make\?/);
     expect(offer).toMatch(/<ManualCorrection initialKind=\{current\.kind\}[^>]*\/>/);
   });
 

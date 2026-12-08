@@ -1,5 +1,5 @@
 // Subscriptions through RevenueCat, set up the same way as Votic (src/subscription/revenueCatService.ts there).
-// RevenueCat opens the official Google Play (or App Store) purchase sheet, so Recipeak never sees card details.
+// RevenueCat opens the official Google Play (or App Store) purchase sheet, so Revel never sees card details.
 // The phone only starts purchases; the recipe server decides who is Premium by asking RevenueCat itself
 // (server/premium_access.js), so nothing the phone says can unlock Premium on its own.
 import type { CustomerInfo, PurchasesPackage } from "react-native-purchases";
@@ -36,7 +36,7 @@ export type SubscriptionDeps = {
 
 export const SUBSCRIPTION_MESSAGES = {
   not_set_up: "Subscriptions aren't open yet. Your saved recipes are still here, and we'll let you know when you can subscribe.",
-  expo_go: "Buying needs the installed Relish app. Expo Go can't open the store's purchase sheet.",
+  expo_go: "Buying needs the installed Revel app. Expo Go can't open the store's purchase sheet.",
   signed_out: "Sign in first, so your subscription belongs to your account.",
   no_plan: "This plan isn't available right now. Please try again.",
   failed: "The purchase didn't finish. You haven't been charged. Please try again.",
@@ -47,7 +47,7 @@ export const SUBSCRIPTION_MESSAGES = {
   nothing_to_restore: "No subscription was found for this store account.",
 } as const;
 
-/** RevenueCat's standard package types for the two plans Recipeak sells. */
+/** RevenueCat's standard package types for the two plans Revel sells. */
 export function plan_for_package(item: Pick<PurchasesPackage, "packageType" | "identifier">): PlanId | null {
   if (item.packageType === "ANNUAL" || item.identifier === "$rc_annual") return "yearly";
   if (item.packageType === "MONTHLY" || item.identifier === "$rc_monthly") return "monthly";

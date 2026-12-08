@@ -1,4 +1,4 @@
-# Meals and Mixers security baseline
+# Revel security baseline
 
 Status: **adopted engineering targets, not a certification or claim of compliance**. Adapted from Votic's OWASP/NIST baseline.
 

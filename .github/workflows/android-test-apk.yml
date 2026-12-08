@@ -1,6 +1,6 @@
 name: Test APK for the emulator or a phone (not for Play)
 
-# Builds an installable Recipeak APK (JavaScript bundled, no Metro needed) on GitHub's computers, the same way as
+# Builds an installable Revel APK (JavaScript bundled, no Metro needed) on GitHub's computers, the same way as
 # Votic, so nothing has to be built on Windows. It includes everything Expo Go can't run: the app icon, the opening
 # screen, Google sign-in and RevenueCat purchases. Run it by hand from the Actions tab ("Run workflow"), then
 # download the APK from the run's Artifacts and drag it onto the emulator.

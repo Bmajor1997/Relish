@@ -1,6 +1,6 @@
 # Checks and review before merging
 
-`Assurance` is the entry point for pull requests, main-branch pushes and weekly scans. It always runs security checks; Recipeak also always runs backend, recipe and mobile checks. Native/build suites run when their input paths change. `Required assurance` fails for any failed/cancelled suite and for missing mandatory jobs. A skipped optional suite means its inputs did not change.
+`Assurance` is the entry point for pull requests, main-branch pushes and weekly scans. It always runs security checks; Revel also always runs backend, recipe and mobile checks. Native/build suites run when their input paths change. `Required assurance` fails for any failed/cancelled suite and for missing mandatory jobs. A skipped optional suite means its inputs did not change.
 
 Protect `main` with required pull requests, `Required assurance`, `Review readiness`, resolved conversations, and up-to-date checks. Do not permit force pushes, branch deletion or administrator bypass. These are repository settings, not something a YAML file enforces. A solo owner cannot supply their own independent approval; add a second reviewer before requiring a human approval count.
 

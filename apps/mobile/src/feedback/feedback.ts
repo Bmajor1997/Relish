@@ -1,4 +1,4 @@
-// Feature requests and bug reports, sent privately to the Recipeak team (ported from Votic's feedback form).
+// Feature requests and bug reports, sent privately to the Revel team (ported from Votic's feedback form).
 // The server keeps them in its private ledger for up to a year; the team reads them on the admin dashboard.
 
 export type FeedbackKind = "feature" | "bug";
@@ -8,13 +8,13 @@ export const is_feedback_kind = (value: unknown): value is FeedbackKind => FEEDB
 export const FEEDBACK_TEXT: Record<FeedbackKind, { title: string; detail: string; thanks: string }> = {
   feature: {
     title: "Suggest a Feature",
-    detail: "Suggest improvements to make Relish work better for you.",
-    thanks: "Thanks for your suggestion! Your feedback helps make Relish better.",
+    detail: "Suggest improvements to make Revel work better for you.",
+    thanks: "Thanks for your suggestion! Your feedback helps make Revel better.",
   },
   bug: {
     title: "Report a Bug",
-    detail: "Tell us about a problem you had in Relish.",
-    thanks: "Thanks for reporting this! Your feedback helps us fix Relish.",
+    detail: "Tell us about a problem you had in Revel.",
+    thanks: "Thanks for reporting this! Your feedback helps us fix Revel.",
   },
 };
 

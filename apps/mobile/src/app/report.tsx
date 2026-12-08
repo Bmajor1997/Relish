@@ -77,7 +77,7 @@ export default function ReportScreen() {
         <View style={{ gap: 12 }}>
           {/* The title on the recipe screen (its version, e.g. "Vegetarian Larb"), not the lowercase dish key. */}
           <Text style={type.body}>{reported.recipe?.title ?? reported.dish}</Text>
-          <Text style={type.muted}>Your report is private and goes only to the Relish team.</Text>
+          <Text style={type.muted}>Your report is private and goes only to the Revel team.</Text>
           <View accessibilityRole="radiogroup" accessibilityLabel="Why are you reporting this recipe?" style={{ gap: 4 }}>
             {REPORT_REASONS.map((option) => {
               const checked = reason === option.value;

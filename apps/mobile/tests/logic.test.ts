@@ -71,9 +71,9 @@ describe("formatting", () => {
     expect(text).toContain("1. Bread the chicken.");
     expect(text).toContain("Contains: milk, eggs, wheat");
     expect(text).toContain("not the original restaurant or bar recipe");
-    expect(text).toContain("Made with Relish");
+    expect(text).toContain("Made with Revel");
     expect(text).not.toContain("My note");
-    expect(text).not.toContain("Get Relish");
+    expect(text).not.toContain("Get Revel");
   });
 
   it("shares the version on screen: scaled servings, the diet version, the person's note and the store link", () => {
@@ -88,7 +88,7 @@ describe("formatting", () => {
     expect(text).toContain(`Serves ${base * 2}`);
     expect(text).toContain("• 4 lb chicken breasts");
     expect(text).toContain("My note: Less salt next time");
-    expect(text.trim().endsWith("Get Relish: https://play.google.com/store/apps/details?id=example")).toBe(true);
+    expect(text.trim().endsWith("Get Revel: https://play.google.com/store/apps/details?id=example")).toBe(true);
   });
 });
 

@@ -160,7 +160,7 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
                 Plan your week
               </Text>
               <Text style={type.muted}>
-                Pick a day, then tap + beside a meal to add a saved recipe or one from Relish. When the week is planned, make one shopping
+                Pick a day, then tap + beside a meal to add a saved recipe or one from Revel. When the week is planned, make one shopping
                 list for it.
               </Text>
               <ActionRow icon="add" title={`Add a dinner for ${day_in_sentence(day, today)}`} onPress={() => set_adding("dinner")} />

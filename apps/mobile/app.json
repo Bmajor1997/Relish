@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Relish",
+    "name": "Revel",
     "slug": "meals-and-mixers",
     "scheme": "mealsandmixers",
     "version": "0.1.0",
@@ -27,7 +27,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow Relish to photograph a meal or a cocktail so it can find a recipe.",
+          "cameraPermission": "Allow Revel to photograph a meal or a cocktail so it can find a recipe.",
           "recordAudioAndroid": false,
           "barcodeScannerEnabled": false
         }
@@ -35,7 +35,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow Relish to use a photo of a meal or a cocktail you choose, to find a recipe.",
+          "photosPermission": "Allow Revel to use a photo of a meal or a cocktail you choose, to find a recipe.",
           "microphonePermission": false
         }
       ],

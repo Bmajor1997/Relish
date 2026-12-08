@@ -1,4 +1,4 @@
-"""Copies the USDA foods Relish's nutrition uses out of the official SR Legacy release into a small checked-in file.
+"""Copies the USDA foods Revel's nutrition uses out of the official SR Legacy release into a small checked-in file.
 
     python3 scripts/usda_subset.py path/to/sr28asc.zip
 

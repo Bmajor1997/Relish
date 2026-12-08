@@ -1,7 +1,7 @@
 // "Report this recipe" at the bottom of the recipe screen. Tapping it opens the report form as its own screen
 // (src/app/report.tsx), which slides up like the paywall. It used to be a pop-up over the recipe, but some Android
 // phones never drew that pop-up, so the tap looked like it did nothing.
-// The report goes privately to the Relish team's feedback dashboard (see feedback/recipeReport.ts).
+// The report goes privately to the Revel team's feedback dashboard (see feedback/recipeReport.ts).
 import { Ionicons } from "@expo/vector-icons";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
@@ -32,13 +32,13 @@ export function ReportRecipe({
     }, [kind, dish, diet]),
   );
 
-  if (sent) return <Notice>Thanks for telling us. The Relish team will review this recipe.</Notice>;
+  if (sent) return <Notice>Thanks for telling us. The Revel team will review this recipe.</Notice>;
 
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel="Report this recipe"
-      accessibilityHint="Tell the Relish team if this recipe is offensive, unsafe or wrong"
+      accessibilityHint="Tell the Revel team if this recipe is offensive, unsafe or wrong"
       onPress={() => {
         start_report({ kind, dish, diet, recipe, servings });
         router.push("/report");

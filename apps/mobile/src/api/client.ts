@@ -1,4 +1,4 @@
-// Talks to the Recipeak backend. The OpenAI key never reaches the phone: only the user's Firebase ID token is sent.
+// Talks to the Revel backend. The OpenAI key never reaches the phone: only the user's Firebase ID token is sent.
 import {
   parse_allowance,
   parse_dish_image,
@@ -126,7 +126,7 @@ export function create_api({ baseUrl, id_token, fetch_impl = fetch, timeoutMs = 
       { correction = false }: { correction?: boolean } = {},
     ): Promise<{ recipe: Recipe; image: DishImage }> {
       const body = { name, kind, ...(diet ? { diet } : {}), ...(correction ? { correction: true } : {}) };
-      // A new recipe for a dish Recipeak doesn't have is written and then checked by a second AI request, each with
+      // A new recipe for a dish Revel doesn't have is written and then checked by a second AI request, each with
       // the server's own 60-second limit, so this waits long enough for both.
       const json = (await request("/api/recipe", { method: "POST", body, timeout_ms: RECIPE_TIMEOUT_MS })) as {
         recipe?: unknown;

@@ -1,7 +1,7 @@
 /**
- * When Recipeak asks the store for its review card (Google Play's in-app review, later the App Store's), the same
- * way as Votic: the store shows its own card, Recipeak never asks "Do you like Recipeak?" first (Google Play doesn't
- * allow that) and never learns whether a review was left. Recipeak only picks the moment: right after someone saves
+ * When Revel asks the store for its review card (Google Play's in-app review, later the App Store's), the same
+ * way as Votic: the store shows its own card, Revel never asks "Do you like Revel?" first (Google Play doesn't
+ * allow that) and never learns whether a review was left. Revel only picks the moment: right after someone saves
  * a recipe, once they've opened recipes on a few different days, and rarely.
  */
 export const STORE_REVIEW_KEY = "recipeak.store-review.v1";
