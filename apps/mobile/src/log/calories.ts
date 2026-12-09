@@ -1,4 +1,4 @@
-import type { LogEntry, PortionEntry } from "./portionLog";
+import type { FoodPortion, LogEntry, PortionEntry } from "./portionLog";
 
 const MAX_CALORIES = 99999;
 
@@ -19,8 +19,12 @@ export function estimate_for_portion(entry: Pick<PortionEntry, "nutrition" | "ca
   return per_serving == null ? null : Math.round(per_serving * amount);
 }
 
+export function estimate_for_food(portion: FoodPortion | undefined, amount = portion?.amount): number | null {
+  return portion && amount !== undefined ? Math.round(portion.calories_per_portion * amount) : null;
+}
+
 export function entry_calories(entry: LogEntry): number | null {
-  return entry.calories ?? (entry.manual ? null : estimate_for_portion(entry, entry.amount));
+  return entry.calories ?? (entry.manual ? estimate_for_food(entry.food_portion) : estimate_for_portion(entry, entry.amount));
 }
 
 export function calorie_summary(entries: LogEntry[]) {
@@ -32,9 +36,9 @@ export function calorie_summary(entries: LogEntry[]) {
     const value = entry_calories(entry);
     if (value === null) missing += 1;
     else total += value;
-    if (!entry.manual && entry.calories === undefined && value !== null) {
+    if (entry.calories === undefined && value !== null) {
       estimated = true;
-      at_least ||= entry.nutrition?.at_least.includes("calories") ?? false;
+      at_least ||= !entry.manual && (entry.nutrition?.at_least.includes("calories") ?? false);
     }
   }
   return { total, missing, at_least, estimated };

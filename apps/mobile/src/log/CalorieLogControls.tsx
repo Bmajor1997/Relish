@@ -1,11 +1,9 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import type { Kind } from "../recipes/types";
-import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { calorie_input, calorie_summary } from "./calories";
-import { CompactLogTime, LogInput, LogTextAction } from "./LogControls";
-import { LogSheet } from "./LogSheet";
-import { local_at, type LogEntry, type PortionLogStore } from "./portionLog";
+import { LogInput, LogTextAction } from "./LogControls";
+import type { LogEntry } from "./portionLog";
 
 export function calorie_total(entries: LogEntry[]) {
   const { total, missing, at_least, estimated } = calorie_summary(entries);
@@ -101,71 +99,7 @@ export function MissingCalorieAction({ count, on_press }: { count: number; on_pr
   return <LogTextAction label={`${count} ${count === 1 ? "entry" : "entries"} missing calories`} on_press={on_press} />;
 }
 
-export function ManualLogForm({
-  log,
-  on_saved,
-  on_cancel,
-}: {
-  log: PortionLogStore;
-  on_saved: (entry: LogEntry) => void;
-  on_cancel: () => void;
-}) {
-  const styles = useThemedStyles(create_styles);
-  const [kind, set_kind] = useState<Kind>("meal");
-  const [name, set_name] = useState("");
-  const [calories, set_calories] = useState("");
-  const [at, set_at] = useState<string | null>(null);
-  const saving = useRef(false);
-  const [busy, set_busy] = useState(false);
-  const [problem, set_problem] = useState("");
-
-  async function add() {
-    if (saving.current) return;
-    const value = calorie_input(calories);
-    if (!name.trim()) return set_problem("Enter a food or drink name.");
-    if (value == null) return set_problem("Enter a whole number of calories.");
-    saving.current = true;
-    set_busy(true);
-    set_problem("");
-    let entry;
-    try {
-      entry = await log.add_manual({ kind, name, calories: value, at: at ?? local_at(new Date()) });
-    } catch (error) {
-      set_problem(error instanceof Error ? error.message : "Couldn't add the entry. Please try again.");
-      saving.current = false;
-      set_busy(false);
-      return;
-    }
-    on_saved(entry);
-  }
-
-  return (
-    <LogSheet
-      title="Add food or drink"
-      close={() => {
-        if (!saving.current) on_cancel();
-      }}
-      busy={busy}
-      footer={
-        <>
-          {problem !== "" && <Notice tone="error">{problem}</Notice>}
-          <Button label="Save entry" busy={busy} onPress={() => void add()} />
-        </>
-      }
-    >
-      <View style={styles.choices}>
-        <Chip label="Food" selected={kind === "meal"} onPress={() => set_kind("meal")} />
-        <Chip label="Drink" selected={kind === "cocktail"} onPress={() => set_kind("cocktail")} />
-      </View>
-      <LogInput label="Food or drink name" value={name} on_change={set_name} />
-      <LogInput label="Calories for what you had" value={calories} on_change={set_calories} numeric />
-      <CompactLogTime at={at} on_change={set_at} />
-    </LogSheet>
-  );
-}
-
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     panel: { backgroundColor: colors.surface, padding: 16, borderRadius: 16, gap: 8, marginVertical: 8 },
-    choices: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   });

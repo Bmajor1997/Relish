@@ -1,0 +1,370 @@
+[
+  {
+    "title": "Banana",
+    "aliases": ["bananas"],
+    "kind": "meal",
+    "portion": "1 medium banana · 118 g",
+    "calories": 105.02,
+    "id": "NDB 09040"
+  },
+  {
+    "title": "Apple",
+    "aliases": ["apples"],
+    "kind": "meal",
+    "portion": "1 medium apple · 182 g",
+    "calories": 94.64,
+    "id": "NDB 09003"
+  },
+  {
+    "title": "Orange",
+    "aliases": ["oranges"],
+    "kind": "meal",
+    "portion": "1 medium orange · 131 g",
+    "calories": 61.57,
+    "id": "NDB 09200"
+  },
+  {
+    "title": "Blueberries",
+    "aliases": ["blueberry"],
+    "kind": "meal",
+    "portion": "1 cup · 148 g",
+    "calories": 84.36,
+    "id": "NDB 09050"
+  },
+  {
+    "title": "Strawberries",
+    "aliases": ["strawberry"],
+    "kind": "meal",
+    "portion": "1 cup of halves · 152 g",
+    "calories": 48.64,
+    "id": "NDB 09316"
+  },
+  {
+    "title": "Grapes",
+    "aliases": ["grape"],
+    "kind": "meal",
+    "portion": "1 cup · 151 g",
+    "calories": 104.19,
+    "id": "NDB 09132"
+  },
+  {
+    "title": "Pineapple",
+    "aliases": [],
+    "kind": "meal",
+    "portion": "1 cup of chunks · 165 g",
+    "calories": 82.5,
+    "id": "NDB 09266"
+  },
+  {
+    "title": "Avocado",
+    "aliases": ["avocados"],
+    "kind": "meal",
+    "portion": "1 cup, sliced · 146 g",
+    "calories": 233.6,
+    "id": "NDB 09037"
+  },
+  {
+    "title": "Carrot",
+    "aliases": ["carrots"],
+    "kind": "meal",
+    "portion": "1 medium carrot · 61 g",
+    "calories": 25.01,
+    "id": "NDB 11124"
+  },
+  {
+    "title": "Broccoli",
+    "aliases": [],
+    "kind": "meal",
+    "portion": "1 cup, chopped · 91 g",
+    "calories": 30.94,
+    "id": "NDB 11090"
+  },
+  {
+    "title": "Tomato",
+    "aliases": ["tomatoes"],
+    "kind": "meal",
+    "portion": "1 medium tomato · 123 g",
+    "calories": 22.14,
+    "id": "NDB 11529"
+  },
+  {
+    "title": "Whole-wheat toast",
+    "aliases": ["whole wheat bread", "wheat toast", "bread"],
+    "kind": "meal",
+    "portion": "1 slice of bread · 32 g",
+    "calories": 80.64,
+    "id": "NDB 18075"
+  },
+  {
+    "title": "Hard-boiled egg",
+    "aliases": ["boiled egg", "eggs"],
+    "kind": "meal",
+    "portion": "1 large egg · 50 g",
+    "calories": 77.5,
+    "id": "NDB 01129"
+  },
+  {
+    "title": "Fried egg",
+    "aliases": ["eggs"],
+    "kind": "meal",
+    "portion": "1 large egg · 46 g",
+    "calories": 90.16,
+    "id": "NDB 01128"
+  },
+  {
+    "title": "White rice, cooked",
+    "aliases": ["rice", "white rice", "cooked rice"],
+    "kind": "meal",
+    "portion": "1 cup · 158 g",
+    "calories": 205.4,
+    "id": "NDB 20045"
+  },
+  {
+    "title": "Black beans, canned",
+    "aliases": ["black beans"],
+    "kind": "meal",
+    "portion": "1 cup · 240 g",
+    "calories": 218.4,
+    "id": "NDB 16018"
+  },
+  {
+    "title": "Chickpeas, drained",
+    "aliases": ["garbanzo beans"],
+    "kind": "meal",
+    "portion": "1 cup · 152 g",
+    "calories": 209.76,
+    "id": "NDB 16359"
+  },
+  {
+    "title": "Lentils, cooked",
+    "aliases": ["cooked lentils"],
+    "kind": "meal",
+    "portion": "1 cup · 198 g",
+    "calories": 225.72,
+    "id": "NDB 16370"
+  },
+  {
+    "title": "Plain whole-milk yogurt",
+    "aliases": ["yogurt", "plain yogurt"],
+    "kind": "meal",
+    "portion": "1 cup · 245 g",
+    "calories": 149.45,
+    "id": "NDB 01116"
+  },
+  {
+    "title": "Cheddar cheese",
+    "aliases": ["cheddar"],
+    "kind": "meal",
+    "portion": "1 slice · 28 g",
+    "calories": 113.12,
+    "id": "NDB 01009"
+  },
+  {
+    "title": "Almonds",
+    "aliases": ["almond"],
+    "kind": "meal",
+    "portion": "1 oz · 28.35 g",
+    "calories": 164.1465,
+    "id": "NDB 12061"
+  },
+  {
+    "title": "Smooth peanut butter",
+    "aliases": ["peanut butter"],
+    "kind": "meal",
+    "portion": "2 tbsp · 32 g",
+    "calories": 191.36,
+    "id": "NDB 16398"
+  },
+  {
+    "title": "Orange juice",
+    "aliases": ["oj"],
+    "kind": "cocktail",
+    "portion": "1 cup · 248 g",
+    "calories": 111.6,
+    "id": "NDB 09206"
+  },
+  {
+    "title": "Whole milk",
+    "aliases": ["milk"],
+    "kind": "cocktail",
+    "portion": "1 cup · 244 g",
+    "calories": 148.84,
+    "id": "NDB 01077"
+  },
+  {
+    "title": "Black coffee",
+    "aliases": ["coffee", "brewed coffee"],
+    "kind": "cocktail",
+    "portion": "1 cup (8 fl oz) · 237 g",
+    "calories": 2.37,
+    "id": "NDB 14209"
+  },
+  {
+    "title": "Espresso",
+    "aliases": ["espresso shot"],
+    "kind": "cocktail",
+    "portion": "1 shot (1 fl oz) · 29.6 g",
+    "calories": 2.664,
+    "id": "NDB 14210"
+  },
+  {
+    "title": "Regular beer",
+    "aliases": ["beer"],
+    "kind": "cocktail",
+    "portion": "1 can · 356 g",
+    "calories": 153.08,
+    "id": "NDB 14003"
+  },
+  {
+    "title": "Red table wine",
+    "aliases": ["red wine", "wine"],
+    "kind": "cocktail",
+    "portion": "1 glass (5 fl oz) · 147 g",
+    "calories": 124.95,
+    "id": "NDB 14096"
+  },
+  {
+    "title": "White table wine",
+    "aliases": ["white wine", "wine"],
+    "kind": "cocktail",
+    "portion": "1 glass (5 fl oz) · 147 g",
+    "calories": 120.54,
+    "id": "NDB 14106"
+  },
+  {
+    "title": "Pear",
+    "aliases": ["pears"],
+    "kind": "meal",
+    "portion": "1 medium pear · 178 g",
+    "calories": 101.46,
+    "id": "NDB 09252"
+  },
+  {
+    "title": "Cucumber",
+    "aliases": ["cucumbers"],
+    "kind": "meal",
+    "portion": "1 cup, sliced · 52 g",
+    "calories": 7.8,
+    "id": "NDB 11205"
+  },
+  {
+    "title": "Raw spinach",
+    "aliases": ["spinach"],
+    "kind": "meal",
+    "portion": "1 cup · 30 g",
+    "calories": 6.9,
+    "id": "NDB 11457"
+  },
+  {
+    "title": "Boiled potato",
+    "aliases": ["potatoes"],
+    "kind": "meal",
+    "portion": "1 potato · 136 g",
+    "calories": 118.32,
+    "id": "NDB 11365"
+  },
+  {
+    "title": "Oven fries",
+    "aliases": ["french fries", "chips"],
+    "kind": "meal",
+    "portion": "76 g",
+    "calories": 120.08,
+    "id": "NDB 11403"
+  },
+  {
+    "title": "Tomato soup",
+    "aliases": ["soup", "canned tomato soup"],
+    "kind": "meal",
+    "portion": "1 cup · 248 g",
+    "calories": 79.36,
+    "id": "NDB 06559"
+  },
+  {
+    "title": "Firm tofu",
+    "aliases": ["tofu"],
+    "kind": "meal",
+    "portion": "1 cup · 126 g",
+    "calories": 98.28,
+    "id": "NDB 16126"
+  },
+  {
+    "title": "White bread",
+    "aliases": ["white toast"],
+    "kind": "meal",
+    "portion": "1 slice · 29 g",
+    "calories": 77.14,
+    "id": "NDB 18069"
+  },
+  {
+    "title": "Mozzarella",
+    "aliases": ["mozzarella cheese"],
+    "kind": "meal",
+    "portion": "1 oz · 28.35 g",
+    "calories": 85.05,
+    "id": "NDB 01026"
+  },
+  {
+    "title": "Flour tortilla",
+    "aliases": ["tortilla", "wrap"],
+    "kind": "meal",
+    "portion": "1 medium tortilla · 30 g",
+    "calories": 91.8,
+    "id": "NDB 18364"
+  },
+  {
+    "title": "Corn tortilla",
+    "aliases": ["tortilla"],
+    "kind": "meal",
+    "portion": "1 tortilla · 24 g",
+    "calories": 52.32,
+    "id": "NDB 18363"
+  },
+  {
+    "title": "Dark chocolate",
+    "aliases": ["chocolate"],
+    "kind": "meal",
+    "portion": "1 oz · 28.35 g",
+    "calories": 164.1465,
+    "id": "NDB 19903"
+  },
+  {
+    "title": "Chicken burrito",
+    "aliases": ["burrito with chicken", "burritos"],
+    "kind": "meal",
+    "portion": "100 g",
+    "calories": 209.0,
+    "id": "FDC 2708546"
+  },
+  {
+    "title": "Lemonade",
+    "aliases": ["lemon drink"],
+    "kind": "cocktail",
+    "portion": "1 cup · 247 g",
+    "calories": 98.8,
+    "id": "FDC 173217"
+  },
+  {
+    "title": "Margarita, typical",
+    "aliases": ["margarita", "classic margarita"],
+    "kind": "cocktail",
+    "portion": "1 drink · 225 g",
+    "calories": 274.5,
+    "id": "FDC 2710638"
+  },
+  {
+    "title": "Mojito, typical",
+    "aliases": ["mojito"],
+    "kind": "cocktail",
+    "portion": "1 drink · 225 g",
+    "calories": 137.25,
+    "id": "FDC 2710644"
+  },
+  {
+    "title": "Gin and tonic, typical",
+    "aliases": ["gin and tonic", "gin tonic"],
+    "kind": "cocktail",
+    "portion": "1 drink · 225 g",
+    "calories": 189.0,
+    "id": "FDC 2710633"
+  }
+]

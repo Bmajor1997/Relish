@@ -7,7 +7,7 @@ import { ActionRow } from "../ui/ActionRow";
 import { useApp } from "../AppContext";
 import { open_logged_recipe } from "../log/openLogged";
 import { AmountControl, LogInput, PortionCaloriesInput, WhenControl } from "../log/LogControls";
-import { calorie_input, estimate_for_portion } from "../log/calories";
+import { calorie_input, estimate_for_food, estimate_for_portion } from "../log/calories";
 import { amount_label, type LogEntry } from "../log/portionLog";
 import { NutrientGrid } from "../recipes/NutritionPanel";
 import { nutrient_rows, scale_nutrients } from "../recipes/nutrition";
@@ -50,7 +50,7 @@ export default function LogEntryScreen() {
       if (found) {
         set_name(found.manual ? found.name : "");
         set_calories(found.calories === undefined ? "" : String(found.calories));
-        set_amount(found.manual ? 1 : found.amount);
+        set_amount(found.manual ? (found.food_portion?.amount ?? 1) : found.amount);
         set_at(found.at);
       }
     })();
@@ -70,16 +70,18 @@ export default function LogEntryScreen() {
   }
   const title = entry.manual ? entry.name : entry.recipe.title;
   const changed =
-    at !== entry.at || calories !== String(entry.calories ?? "") || (entry.manual ? name !== entry.name : amount !== entry.amount);
+    at !== entry.at ||
+    calories !== String(entry.calories ?? "") ||
+    (entry.manual ? name !== entry.name || amount !== (entry.food_portion?.amount ?? 1) : amount !== entry.amount);
   async function save() {
     if (!log || !entry || busy || removed) return;
     const value = calorie_input(calories);
-    if (value === undefined || (entry.manual && value === null)) return set_problem("Enter a whole number of calories.");
+    if (value === undefined) return set_problem("Enter a whole number of calories.");
     if (entry.manual && !name.trim()) return set_problem("Enter a food or drink name.");
     set_busy(true);
     set_problem(null);
     try {
-      await log.update(entry.id, { at, calories: value, ...(entry.manual ? { name } : { amount }) });
+      await log.update(entry.id, { at, calories: value, amount, ...(entry.manual ? { name } : {}) });
       if (mounted.current) router.back();
     } catch (error) {
       set_problem(error instanceof Error ? error.message : "Couldn't save the change. Please try again.");
@@ -112,12 +114,27 @@ export default function LogEntryScreen() {
           {title}
         </Text>
         <Text style={type.muted}>
-          {entry.manual ? "Manual entry" : `${entry.kind === "cocktail" ? "Drink" : "Meal"} · ${entry.version} version`}
+          {entry.manual
+            ? entry.food_portion
+              ? "USDA estimate"
+              : "Manual entry"
+            : `${entry.kind === "cocktail" ? "Drink" : "Meal"} · ${entry.version} version`}
         </Text>
         {entry.manual ? (
           <>
             <LogInput label="Food or drink name" value={name} on_change={set_name} />
-            <LogInput label="Calories eaten or drunk" value={calories} on_change={set_calories} numeric />
+            {entry.food_portion && (
+              <>
+                <Text style={type.muted}>{`Each portion: ${entry.food_portion.label}`}</Text>
+                <AmountControl kind={entry.kind} amount={amount} on_change={set_amount} />
+              </>
+            )}
+            <PortionCaloriesInput
+              value={calories}
+              estimate={estimate_for_food(entry.food_portion, amount)}
+              on_change={set_calories}
+              auto_focus={focus === "calories"}
+            />
           </>
         ) : (
           <>
