@@ -23,6 +23,7 @@ import { ActionRow } from "../ui/ActionRow";
 import type { Kind, SavedRecipe } from "../recipes/types";
 import { SegmentedTabs } from "../ui/SegmentedTabs";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { IntroCard } from "../health/IntroCard";
 
 const ingredient_line = (m: RecipeMatch["have"][number]) => m.ingredient.item;
 // The best matches shown at once; the summary counts every match, so its number is never just the ones shown.
@@ -232,6 +233,7 @@ export function PantryView() {
           count={`${items.length} in your pantry`}
           help='Add ingredients by typing or from a photo. Amounts are optional. Matches compare names, not quantities. "To check" means a similar name: check it before cooking.'
         />
+        <IntroCard screen="pantry" />
         {load_failed && (
           <View>
             <Notice tone="error">{"Couldn't load your pantry. Nothing in it has been removed."}</Notice>

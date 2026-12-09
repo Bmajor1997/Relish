@@ -22,6 +22,7 @@ import { LogExtrasRow, TodayCard, WeekLookBack } from "./LogExtras";
 import { NUTRITION_DISCLAIMER } from "../health/copy";
 import { monday_to_sunday, week_look_back } from "../health/logFacts";
 import { useHealthSettings } from "../health/useHealth";
+import { IntroCard } from "../health/IntroCard";
 
 /** Entries grouped under their day, in the order given (newest first). */
 export function group_by_day(entries: LogEntry[]): { day: string; entries: LogEntry[] }[] {
@@ -200,6 +201,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
         >
           <Text style={[type.body, { marginTop: 8 }]}>{NUTRITION_DISCLAIMER}</Text>
         </KitchenHeader>
+        <IntroCard screen="log" />
         {failed && <Notice tone="error">{"Couldn't open your log. Please try again."}</Notice>}
         {/* One card for today: calories and the goal bar first (when shown), then protein, fiber, fruit and veg and water. */}
         {entries !== null && (

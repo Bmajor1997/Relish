@@ -222,3 +222,18 @@ it("never offers a side salad for a drink-only dinner", async () => {
   await tap(by("title", "Plan a balanced week"));
   expect(nodes((node) => node.type === "View" && node.props.testID === "balanced-pick")).toHaveLength(7);
 });
+
+it("offers Plan a balanced week in one place, and says the week's dinners are planned once they all are", async () => {
+  const rows = (title: string) => nodes((i) => i.type === "ActionRow" && i.props.title === title);
+  await render();
+  // An empty plan: still one row, under the week summary, not a second one in the intro.
+  expect(rows("Plan a balanced week")).toHaveLength(1);
+  const ids = ["cheeseburger", "chana-masala", "greek-salad", "ratatouille", "pad-thai", "lasagna", "carbonara"];
+  for (const [i, day] of days.entries()) await plan.add({ day, meal: "dinner" }, library(ids[i]) ?? library("chana-masala"));
+  await act(async () => tree.unmount());
+  await render();
+  expect(rows("Plan a balanced week")).toHaveLength(0);
+  const done = rows("Your week's dinners are planned");
+  expect(done).toHaveLength(1);
+  expect(done[0].props.disabled).toBe(true);
+});

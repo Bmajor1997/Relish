@@ -162,7 +162,10 @@ it("shows today's protein, fiber, fruit and veg and water in a compact row, and 
   expect(toggle.props.accessibilityState).toEqual({ expanded: false });
   expect(text(tree)).not.toMatch(/You logged something on/);
   await press(tree, "This week, Monday to Sunday");
-  expect(tree.root.findAllByProps({ accessibilityLabel: "This week, Monday to Sunday" }).filter((i) => i.props.onPress)[0].props.accessibilityState).toEqual({
+  expect(
+    tree.root.findAllByProps({ accessibilityLabel: "This week, Monday to Sunday" }).filter((i) => i.props.onPress)[0].props
+      .accessibilityState,
+  ).toEqual({
     expanded: true,
   });
   const facts = JSON.stringify((tree.toJSON() as object) ?? {});
@@ -176,11 +179,20 @@ it("puts today in one card, calories first, then Add food or drink, the entries 
   const tree = await render(with_settings(true, 12));
   await settle();
   const card = tree.root.findAllByProps({ testID: "log-today" })[0];
-  const card_text = JSON.stringify(card.findAll(() => true).map((i) => i.props.children).filter((c) => typeof c === "string"));
+  const card_text = JSON.stringify(
+    card
+      .findAll(() => true)
+      .map((i) => i.props.children)
+      .filter((c) => typeof c === "string"),
+  );
   expect(card_text.indexOf("Today")).toBeLessThan(card_text.indexOf("Calories"));
   expect(card.findAllByProps({ testID: "log-extras" })).toHaveLength(1);
-  expect(card.findAll((i) => i.props.accessibilityRole === "progressbar" || i.props.accessibilityLabel === "Add a glass of water").length).toBeGreaterThan(0);
-  expect(tree.root.findAllByProps({ accessibilityLabel: "Add a glass of water" })[0].props.accessibilityHint).toBe("Adds 12 fl oz to today. You can undo it.");
+  expect(
+    card.findAll((i) => i.props.accessibilityRole === "progressbar" || i.props.accessibilityLabel === "Add a glass of water").length,
+  ).toBeGreaterThan(0);
+  expect(tree.root.findAllByProps({ accessibilityLabel: "Add a glass of water" })[0].props.accessibilityHint).toBe(
+    "Adds 12 fl oz to today. You can undo it.",
+  );
   const all = text(tree);
   const order = ['"Today"', "Add food or drink", "Chicken salad", "This week"].map((t) => all.indexOf(t));
   expect(order.every((i) => i >= 0)).toBe(true);
@@ -193,7 +205,14 @@ it("with calories off, the Today card leads with the extras row", async () => {
   await settle();
   const card = tree.root.findAllByProps({ testID: "log-today" })[0];
   expect(card.findAllByProps({ testID: "log-extras" })).toHaveLength(1);
-  expect(JSON.stringify(card.findAll(() => true).map((i) => i.props.children).filter((c) => typeof c === "string"))).not.toMatch(/calorie/i);
+  expect(
+    JSON.stringify(
+      card
+        .findAll(() => true)
+        .map((i) => i.props.children)
+        .filter((c) => typeof c === "string"),
+    ),
+  ).not.toMatch(/calorie/i);
 });
 
 it("keeps calorie goals between 1,200 and 6,000 without changing the last goal", async () => {

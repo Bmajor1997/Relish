@@ -162,7 +162,8 @@ describe("Settings interactions", () => {
     await act(async () => (input().props.onChangeText as (t: string) => void)("1800"));
     await press(tree, "Save goal");
     expect(mocks.set_goal).toHaveBeenLastCalledWith(1800);
-    const size = (label: string) => tree.root.findAll((i) => i.props.accessibilityRole === "radio" && i.props.accessibilityLabel === label)[0];
+    const size = (label: string) =>
+      tree.root.findAll((i) => i.props.accessibilityRole === "radio" && i.props.accessibilityLabel === label)[0];
     expect(size("8 fl oz").props.accessibilityState).toEqual({ checked: true });
     await press(tree, "16 fl oz");
     const saved = JSON.parse(String(mocks.set.mock.calls.at(-1)![1])) as Record<string, unknown>;
@@ -194,6 +195,11 @@ describe("Settings interactions", () => {
     const tree = await render(createElement(SettingsDetails, { category: "help" }));
     expect(text(tree)).toContain("Nutrition and calories");
     expect(text(tree)).toContain("Calories and nutrition are estimates to guide you, not medical advice.");
+    // "What's new": the same lines as the one-time introductions.
+    expect(text(tree)).toContain("What's new");
+    const { WHATS_NEW } = await import("../src/health/copy");
+    for (const line of Object.values(WHATS_NEW)) expect(text(tree)).toContain(line.replace(/^New: /, ""));
+    expect(text(tree)).toContain("Health & nutrition");
   });
   it("handles unknown routes and returns to the hub without a history entry", async () => {
     mocks.category = "not-a-category";

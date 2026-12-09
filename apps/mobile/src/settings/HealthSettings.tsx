@@ -62,7 +62,11 @@ export function HealthSettings() {
               accessibilityLabel={`${size} fl oz`}
               accessibilityState={{ checked: selected }}
               onPress={() => update({ water_glass_fl_oz: size })}
-              style={[styles.size, { borderColor: selected ? colors.accent : colors.border }, selected && { backgroundColor: colors.accent }]}
+              style={[
+                styles.size,
+                { borderColor: selected ? colors.accent : colors.border },
+                selected && { backgroundColor: colors.accent },
+              ]}
             >
               <Text style={[type.body, { fontWeight: "600", color: selected ? colors.accentText : colors.text }]}>{`${size} fl oz`}</Text>
             </Pressable>
@@ -166,7 +170,15 @@ const create_styles = (colors: Palette) =>
     },
     toggle: { flexDirection: "row", alignItems: "center", gap: 12, padding: 14, minHeight: 56 },
     sizes: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-    size: { minHeight: 44, minWidth: 88, borderWidth: 1, borderRadius: 22, paddingHorizontal: 14, alignItems: "center", justifyContent: "center" },
+    size: {
+      minHeight: 44,
+      minWidth: 88,
+      borderWidth: 1,
+      borderRadius: 22,
+      paddingHorizontal: 14,
+      alignItems: "center",
+      justifyContent: "center",
+    },
     input: {
       minHeight: 48,
       borderWidth: 1,

@@ -36,6 +36,7 @@ import { health_facts } from "../../health/facts";
 import { goal_score, tilt_by_goals } from "../../health/goals";
 import { useHealthSettings } from "../../health/useHealth";
 import { VEGGIE_PACKED } from "../../health/copy";
+import { IntroCard } from "../../health/IntroCard";
 
 const recent_store = create_recent_searches(AsyncStorage);
 const DIETS = ["vegetarian", "vegan", "gluten-free", "dairy-free", "nut-free"] as const;
@@ -283,6 +284,7 @@ export default function ExploreScreen() {
           <Text style={{ color: colors.accentInk }} accessibilityLiveRegion="polite">{`Filters${count ? ` · ${count}` : ""}`}</Text>
         </Pressable>
       </View>
+      {curated && <IntroCard screen="explore" />}
       {!!bookmarks.error && (
         <Text accessibilityLiveRegion="polite" style={{ color: colors.danger }}>
           {bookmarks.error}

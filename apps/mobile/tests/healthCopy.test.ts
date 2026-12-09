@@ -15,6 +15,11 @@ const files = [
   join(root, "planner/PantryView.tsx"),
   join(root, "explore/ExploreCard.tsx"),
   join(root, "home/TonightCard.tsx"),
+  join(root, "settings/HealthSettings.tsx"),
+  join(root, "recipes/shelves.ts"),
+  join(root, "recipes/recipeNotice.ts"),
+  join(root, "app/(tabs)/index.tsx"),
+  join(root, "app/(tabs)/explore.tsx"),
 ];
 // The string literals in a file, without its comments.
 const strings = (source: string) =>

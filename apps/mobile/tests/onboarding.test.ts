@@ -26,7 +26,15 @@ describe("first-launch tour answers", () => {
   it("starts with the tour not done, an even mix and no diet", async () => {
     const store = create_onboarding_store(memory());
     expect(await store.load()).toEqual(DEFAULT_ONBOARDING);
-    expect(DEFAULT_ONBOARDING).toEqual({ done: false, interest: "both", diets: [], entry: "create", goals: [], show_calories: true, water_glass_fl_oz: 8 });
+    expect(DEFAULT_ONBOARDING).toEqual({
+      done: false,
+      interest: "both",
+      diets: [],
+      entry: "create",
+      goals: [],
+      show_calories: true,
+      water_glass_fl_oz: 8,
+    });
   });
 
   it("saves and reads back the answers", async () => {

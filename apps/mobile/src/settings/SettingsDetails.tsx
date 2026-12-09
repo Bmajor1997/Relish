@@ -15,7 +15,7 @@ import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/t
 import { FEEDBACK_KINDS, FEEDBACK_TEXT, type FeedbackKind } from "../feedback/feedback";
 import { DietPicker, InterestPicker } from "../onboarding/Choices";
 import { HealthSettings } from "./HealthSettings";
-import { NUTRITION_DISCLAIMER } from "../health/copy";
+import { NUTRITION_DISCLAIMER, WHATS_NEW } from "../health/copy";
 import { toggle_diet } from "../onboarding/onboarding";
 import { useOnboarding } from "../onboarding/OnboardingProvider";
 import { manage_subscription_url } from "./legalLinks";
@@ -25,6 +25,7 @@ import { useTips } from "../tips/TipsProvider";
 import { APPEARANCES, type Appearance } from "./preferences";
 import { ACCENT_COLORS, type AccentColor, palette_for } from "../ui/palette";
 import { CATEGORIES, type Category, Group, Row, SettingsScreen } from "./SettingsUI";
+import { INTRO_SCREENS } from "../health/introductions";
 
 /** How this account signs in, for the account card. */
 export function signed_in_with(providers: string[] | undefined): string {
@@ -673,6 +674,14 @@ function Help() {
         set a daily calorie goal and choose your water glass size in Settings, under Health &amp; nutrition.
       </Text>
       <Text style={type.body}>{NUTRITION_DISCLAIMER}</Text>
+      <Text accessibilityRole="header" style={type.heading}>
+        What&apos;s new
+      </Text>
+      <View testID="whats-new">
+        {INTRO_SCREENS.map((screen) => (
+          <Text key={screen} style={type.body}>{`• ${WHATS_NEW[screen].replace(/^New: /, "")}`}</Text>
+        ))}
+      </View>
       <Text accessibilityRole="header" style={type.heading}>
         Recipe guidance
       </Text>

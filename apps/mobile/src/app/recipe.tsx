@@ -71,6 +71,7 @@ import { ALCOHOL_FREE_VERSION, GLANCE_HINT, LIGHTER_BACK_ROW, LIGHTER_ROW } from
 import { ActionRow } from "../ui/ActionRow";
 import { bundled_lighter } from "../health/lighterVersion";
 import { useHealthSettings } from "../health/useHealth";
+import { IntroCard } from "../health/IntroCard";
 
 type Ready = Extract<CurrentRecipe, { status: "ready" }>;
 
@@ -1108,6 +1109,8 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           </Pressable>
 
           {top_notice && <Notice tone={top_notice.tone}>{top_notice.text}</Notice>}
+          {/* The recipe page's one-time introduction, only for Relish's own recipes (the glance line it describes). */}
+          {glance && !mine && <IntroCard screen="recipe" />}
 
           {/* The labels describe the standard recipe, so they're hidden while a meat or dairy version is showing. */}
           {profile.fits.length > 0 && !addition && (
