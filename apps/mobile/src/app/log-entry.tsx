@@ -155,7 +155,7 @@ export default function LogEntryScreen() {
         {nutrition && rows.length > 0 && (
           <View testID="log-nutrition">
             <Text style={type.heading}>Nutrition</Text>
-            <Text style={type.muted}>{`For ${amount_label("meal", amount)}, from the recipe as you logged it.`}</Text>
+            <Text style={type.muted}>{`For ${amount_label(entry.kind, amount)}, from the recipe as you logged it.`}</Text>
             <NutrientGrid rows={rows} />
           </View>
         )}

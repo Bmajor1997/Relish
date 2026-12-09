@@ -26,7 +26,7 @@ export function log_entry_for(
     estimated_calories?: number;
   },
 ): NewEntry {
-  const facts = kind === "meal" && !recipe.cocktail ? built_facts(recipe) : null;
+  const facts = built_facts(recipe);
   return {
     kind,
     recipe,

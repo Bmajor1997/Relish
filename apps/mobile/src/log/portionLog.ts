@@ -41,7 +41,7 @@ export type PortionEntry = EntryBase & {
   version: string;
   /** Servings for a meal, drinks for a cocktail; quarters allowed. */
   amount: number;
-  /** The per-serving nutrition shown on the recipe page when it was logged (meals with build numbers only). */
+  /** The per-serving nutrition shown on the recipe page when it was logged (meals and drinks with build numbers). */
   nutrition?: LoggedNutrition;
   /** An estimate already displayed by the recipe's nutrition panel. */
   calories_per_serving?: number;
@@ -176,7 +176,7 @@ export function parse_entries(v: unknown): LogEntry[] {
     if (typeof x.amount !== "number") return [];
     if (typeof x.version !== "string" || !x.version || x.version.length > 40) return [];
     try {
-      const nutrition = x.kind === "meal" ? parse_nutrition(x.nutrition) : undefined;
+      const nutrition = parse_nutrition(x.nutrition);
       return [
         {
           id: x.id,
@@ -315,7 +315,6 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
       if (entry.calories !== undefined) check_calories(entry.calories);
       if (entry.calories_per_serving !== undefined) check_calories(entry.calories_per_serving);
       const snapshot: PortionEntry = JSON.parse(JSON.stringify({ ...entry, id: new_id(), amount: clean_amount(entry.amount) }));
-      if (snapshot.kind === "cocktail") delete snapshot.nutrition;
       return append(snapshot);
     },
     add_manual(entry: NewManualEntry) {
