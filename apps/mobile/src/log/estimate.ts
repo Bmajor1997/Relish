@@ -47,7 +47,10 @@ export function portion_choices(estimate: CalorieEstimate) {
     base = 1;
   if (item) {
     const description = `${item.name} ${item.unit}`.toLowerCase();
-    if (/bottle|gatorade/.test(description)) {
+    if (/^(servings?|drinks?|portions?)$/.test(item.unit)) {
+      unit = item.unit.replace(/s$/, "");
+      base = item.quantity;
+    } else if (/bottle|gatorade/.test(description)) {
       unit = "bottle";
       base = /bottle/.test(item.unit) ? item.quantity : item.grams_or_ml / 591;
     } else if (/can|soda|coke|pepsi|beer/.test(description)) {

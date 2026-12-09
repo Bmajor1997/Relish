@@ -543,3 +543,35 @@ it("shows goal progress, gentle overage, estimated totals and pending status", a
   expect(JSON.stringify(screen.toJSON())).toContain("+ pending");
   await act(async () => screen.unmount());
 });
+
+it("recent multi-serving suggestions save the portion displayed instead of the old serving count", async () => {
+  const { ManualLogForm } = await import("../src/log/ManualLogForm");
+  for (const kind of ["meal", "cocktail"] as const) {
+    const log = create_portion_log(memory_storage(), `recent-${kind}`);
+    await log.add({ kind, recipe: CHANA, amount: 2, at: "2026-12-09T12:00", version: "Regular", calories_per_serving: 150 });
+    mocks.app = { log, user: { uid: `recent-${kind}` }, api: { calorie_estimate: vi.fn() } };
+    const saved = vi.fn();
+    const form = await render(createElement(ManualLogForm, { log, on_saved: saved, on_cancel: () => undefined }));
+    await type_into(form, "What did you have?", CHANA.title);
+    await press(form, CHANA.title);
+    expect(JSON.stringify(form.toJSON())).toContain(`2 ${kind === "meal" ? "servings" : "drinks"} ${CHANA.title}`);
+    await press(form, `1 ${kind === "meal" ? "serving" : "drink"}`);
+    expect(JSON.stringify(form.toJSON())).toContain("About 150 calories");
+    await press(form, "Save entry");
+    expect(saved.mock.calls[0][0]).toMatchObject({ amount: 1 });
+    await act(async () => form.unmount());
+  }
+});
+it("editing only an estimated entry's time keeps About in the entry and daily total", async () => {
+  const log = create_portion_log(memory_storage(), "time-estimate");
+  const entry = await log.add_manual({ name: "Estimated soup", kind: "meal", at: "2026-12-09T12:00", calories: 200, estimated: true });
+  mocks.app = { log };
+  mocks.params = { id: entry.id };
+  const screen = await render(createElement(LogEntryScreen));
+  await press(screen, "15 minutes earlier");
+  await press(screen, "Save changes");
+  expect(await log.get(entry.id)).toMatchObject({ at: "2026-12-09T11:45", estimated: true });
+  await act(async () => screen.unmount());
+  const { calorie_total } = await import("../src/log/CalorieLogControls");
+  expect(calorie_total(await log.list())).toContain("About 200");
+});

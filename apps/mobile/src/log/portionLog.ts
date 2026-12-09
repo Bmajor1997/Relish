@@ -283,10 +283,9 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
           if (e.manual) {
             if (edit.calories === null) throw new Error("Enter calories for this item.");
             const next = { ...e, at, name: name ?? e.name, calories: edit.calories ?? e.calories };
-            if (edit.calories !== undefined || (name !== undefined && name !== e.name)) {
-              delete next.pending;
-              delete next.estimated;
-            }
+            const changed_calories = edit.calories !== undefined && edit.calories !== e.calories;
+            if (changed_calories || (name !== undefined && name !== e.name)) delete next.pending;
+            if (changed_calories) delete next.estimated;
             return next;
           }
           const next = { ...e, at, amount: edit.amount !== undefined ? clean_amount(edit.amount) : e.amount };

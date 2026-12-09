@@ -85,7 +85,7 @@ export default function LogEntryScreen() {
     try {
       await log.update(entry.id, {
         at,
-        ...(entry.manual && value === null ? {} : { calories: value }),
+        ...(entry.manual && (value === null || value === entry.calories) ? {} : { calories: value }),
         ...(entry.manual ? { name } : { amount }),
       });
       if (mounted.current && focused.current) router.back();

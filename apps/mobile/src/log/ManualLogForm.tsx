@@ -11,7 +11,7 @@ import { calorie_input, entry_calories } from "./calories";
 import { entry_title } from "./logDisplay";
 import { CompactLogTime, LogInput, LogTextAction } from "./LogControls";
 import { LogSheet } from "./LogSheet";
-import { local_at, type LogEntry, type PortionLogStore } from "./portionLog";
+import { amount_label, local_at, type LogEntry, type PortionLogStore } from "./portionLog";
 import { guess_log_kind, portion_choices, scale_estimate, type CalorieEstimate } from "./estimate";
 import { fill_pending, request_calorie_estimate } from "./pendingEstimates";
 import type { Kind } from "../recipes/types";
@@ -184,13 +184,15 @@ export function ManualLogForm({
     set_multiplier(1);
     const recipe = item.dish ? opening_recipe(item.dish, null)?.recipe : null;
     const calories = item.entry ? entry_calories(item.entry) : recipe ? built_facts(recipe)?.nutrition?.per_serving.calories : null;
+    const quantity = item.entry && !item.entry.manual ? item.entry.amount : 1;
+    const unit = item.entry?.manual ? "portion" : next_kind === "cocktail" ? "drink" : "serving";
     if (calories != null)
       set_estimate({
         key: `${next_kind}|${item.label}`,
         answer: {
-          items: [{ name: item.label, quantity: 1, unit: "serving", grams_or_ml: 0, calories: Math.round(calories), confidence: "high" }],
+          items: [{ name: item.label, quantity, unit, grams_or_ml: 0, calories: Math.round(calories), confidence: "high" }],
           total_calories: Math.round(calories),
-          understood_as: item.label,
+          understood_as: `${item.entry?.manual ? "1 portion" : amount_label(next_kind, quantity)} ${item.label}`,
         },
       });
   }

@@ -68,3 +68,22 @@ it("pending survives storage, completes after closing, and never overwrites edit
   await log.fill_estimate(entry.id, "first", 999);
   expect(await log.get(entry.id)).toBeNull();
 });
+
+it("preserves estimated calories on time-only edits, including unchanged submitted values", async () => {
+  const log = store();
+  const entry = await log.add_manual({ name: "Soup", kind: "meal", at: "2026-12-09T12:00", calories: 200, estimated: true });
+  await log.update(entry.id, { at: "2026-12-09T13:00", calories: 200, name: "Soup" });
+  expect(await log.get(entry.id)).toMatchObject({ estimated: true, calories: 200 });
+  expect(calorie_summary(await log.list()).estimated).toBe(true);
+  await log.update(entry.id, { calories: 190 });
+  expect(await log.get(entry.id)).not.toHaveProperty("estimated");
+});
+
+it("uses explicit recipe servings and drinks before inferring household units from the title", () => {
+  const prior = {
+    ...answer,
+    items: [{ ...answer.items[0], name: "Red wine", unit: "drink", quantity: 2, grams_or_ml: 0 }],
+    understood_as: "2 drinks Red wine",
+  };
+  expect(portion_choices(prior)[1]).toEqual({ label: "1 drink", multiplier: 0.5 });
+});
