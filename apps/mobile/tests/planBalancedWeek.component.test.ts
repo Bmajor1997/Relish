@@ -195,3 +195,22 @@ it("doesn't suggest a side under a dinner that already has plenty of vegetables"
   await render();
   expect(nodes((i) => i.props.testID === "side-salad")).toHaveLength(0);
 });
+
+it("fills a dinner with only a drink while preserving existing meals and that drink through Undo", async () => {
+  const days = week_ahead(today);
+  const library = library_candidates();
+  const drink = library.find((candidate) => candidate.kind === "cocktail")!;
+  const meal = library.find((candidate) => candidate.bundled_id === "cheeseburger")!;
+  await plan.add({ day: days[0], meal: "dinner" }, drink);
+  await plan.add({ day: days[1], meal: "dinner" }, meal);
+  const before = await plan.list();
+  await render();
+  await tap(by("title", "Plan a balanced week"));
+  expect(nodes((node) => node.type === "View" && node.props.testID === "balanced-pick")).toHaveLength(6);
+  await tap(by("label", "Add 6 dinners to plan"));
+  const after = await plan.list();
+  expect(after.filter((entry) => entry.meal === "dinner" && entry.kind === "meal")).toHaveLength(7);
+  expect(after).toEqual(expect.arrayContaining(before));
+  await act(async () => (nodes((node) => node.type === "UndoBar")[0].props.on_undo as () => void)());
+  expect(await plan.list()).toEqual(before);
+});

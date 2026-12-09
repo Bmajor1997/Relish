@@ -120,7 +120,7 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
   const week_days = week_ahead(today);
   const week = new Set(week_days);
   const this_week = (entries ?? []).filter((e) => week.has(e.day));
-  const dinners = this_week.filter((e) => e.meal === "dinner");
+  const dinners = this_week.filter((e) => e.meal === "dinner" && e.kind === "meal");
   const summary = week_summary(dinners.map((d) => ({ facts: health_facts(d.recipe, "meal"), protein: main_protein(d.recipe) })));
   const empty_days = week_days.filter((d) => !dinners.some((e) => e.day === d));
   const so_far = week_so_far(dinners);
