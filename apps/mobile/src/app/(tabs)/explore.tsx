@@ -5,7 +5,8 @@ import { router, useLocalSearchParams } from "expo-router";
 import { type ComponentRef, useEffect, useMemo, useRef, useState } from "react";
 import { FlatList, Pressable, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { is_shelf_id, SHELVES, type ShelfId } from "../../recipes/shelves";
+import { is_dry_january, is_shelf_id, SHELVES, type ShelfId } from "../../recipes/shelves";
+import { explore_collection_order } from "../../health/rows";
 import {
   DEFAULT_EXPLORE_FILTERS,
   explore_entries,
@@ -87,7 +88,7 @@ export default function ExploreScreen() {
   useEffect(() => {
     list.current?.scrollToOffset({ offset: 0, animated: false });
   }, [filters, query, meal_diet]);
-  const { goals } = useHealthSettings();
+  const { goals, show_calories } = useHealthSettings();
   // Recommended order leans gently toward the person's health goals (none: unchanged). Search keeps its own order.
   const tilt = useMemo(
     () => (list: ExploreResult[], sort: ExploreFilters["sort"], searching: boolean) =>
@@ -100,16 +101,17 @@ export default function ExploreScreen() {
     () => tilt(explore_results(entries, filters, query), filters.sort, !!query.trim()),
     [entries, filters, query, tilt],
   );
+  const january = is_dry_january(new Date());
   const collections = useMemo(
     () =>
-      (Object.keys(SHELVES) as ShelfId[])
+      explore_collection_order(Object.keys(SHELVES) as ShelfId[], goals, { show_calories, january })
         .map((id) => ({
           id,
-          title: id === "more-drinks" ? "Drinks hour" : SHELVES[id].title,
+          title: id === "more-drinks" ? "Drinks hour" : id === "alcohol-free" ? "Alcohol-free and mocktails" : SHELVES[id].title,
           entries: tilt(explore_results(entries, filters_for_collection(DEFAULT_EXPLORE_FILTERS, id), ""), "recommended", false),
         }))
         .filter((collection) => collection.entries.length >= 6),
-    [entries, tilt],
+    [entries, tilt, goals, show_calories, january],
   );
   const count = active_filter_count(filters);
   const curated = !grid && !query.trim() && filters.kind === "all" && !count;

@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../../AppContext";
 import { photos_left_text, useCamera } from "../../camera/CameraProvider";
 import { vegetable_forward_dishes } from "../../recipes/cardLabel";
-import { dish_minutes, home_shelves, local_day } from "../../recipes/shelves";
+import { dish_minutes, home_shelves, is_dry_january, local_day } from "../../recipes/shelves";
 import { tonights_pick_for } from "../../health/tonight";
 import { useHealthSettings } from "../../health/useHealth";
 import { type SavedRecipe } from "../../recipes/types";
@@ -63,7 +63,9 @@ export default function HomeScreen() {
   // Each card's label is for the recipe it opens (a Premium vegetarian or vegan opens that version).
   const card_label = useCardLabel();
   const meal_diet = useOpeningDiet()("meal");
-  const shelves = useMemo(() => home_shelves(day, 10, mix, vegetable_forward_dishes(meal_diet)), [day, mix, meal_diet]);
+  // In January, a "Dry January" row comes first.
+  const january = is_dry_january(clock.now);
+  const shelves = useMemo(() => home_shelves(day, 10, mix, vegetable_forward_dishes(meal_diet), january), [day, mix, meal_diet, january]);
   const [viewed_snapshot, set_viewed_snapshot] = useState<{ store: typeof recently_viewed; items: ViewedItem[] } | null>(null);
   const viewed = viewed_snapshot && viewed_snapshot.store === recently_viewed ? viewed_snapshot.items : [];
   const { photosLeft, refresh_allowance } = useCamera();

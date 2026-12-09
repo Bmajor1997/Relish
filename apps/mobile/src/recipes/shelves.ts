@@ -4,6 +4,9 @@ import recipes from "./collection.json";
 import { COLLECTION, type CollectionDish } from "./collectionPhotos";
 import { is_vegetable_forward, type RuleRecipe, VEGETABLE_FORWARD_NOTE } from "./vegetableForward";
 import { dish_by_id } from "./dishById";
+import { recipe_badges, type Badge } from "../health/badges";
+import { health_facts } from "../health/facts";
+import type { Recipe } from "./types";
 
 type BundledRecipe = {
   prep_minutes: number;
@@ -84,7 +87,20 @@ export function tonights_pick(day = local_day()): Pairing {
   return ALL_PAIRINGS[((day % ALL_PAIRINGS.length) + ALL_PAIRINGS.length) % ALL_PAIRINGS.length];
 }
 
-export type ShelfId = "quick" | "classics" | "vegetable-forward" | "weekend" | "alcohol-free" | "brunch" | "more-drinks" | "more-meals";
+export type ShelfId =
+  | "quick"
+  | "classics"
+  | "vegetable-forward"
+  | "weekend"
+  | "alcohol-free"
+  | "brunch"
+  | "more-drinks"
+  | "more-meals"
+  | "high-protein"
+  | "under-500"
+  | "fiber-rich"
+  | "low-sugar-drinks"
+  | "dry-january";
 /** `note` is a short line under the row's title, when the title needs explaining. */
 export type Shelf = { id: ShelfId; title: string; note?: string; dishes: CollectionDish[] };
 
@@ -93,6 +109,16 @@ const CLASSICS = pick(
     " ",
   ),
 );
+/** The factual badges of a library dish's regular recipe (health/badges.ts), for the healthier rows. */
+const badges_of = (dish: CollectionDish): Badge[] =>
+  RECIPES[dish.id] ? recipe_badges(health_facts(RECIPES[dish.id] as unknown as Recipe, dish.kind)) : [];
+const with_badge = (kind: CollectionDish["kind"], badge: Badge) =>
+  COLLECTION.filter((d) => d.kind === kind && badges_of(d).includes(badge));
+const ALCOHOL_FREE_VERSIONS = COLLECTION.filter((d) => d.kind === "cocktail" && Boolean(RECIPES[d.id]?.cocktail?.non_alcoholic_version));
+
+/** Dry January: shown in January only (local time). */
+export const is_dry_january = (now: Date): boolean => now.getMonth() === 0;
+
 const BRUNCH = pick(
   "eggs-benedict french-toast buttermilk-pancakes belgian-waffles omelet scrambled-eggs huevos-rancheros shakshuka breakfast-burrito chilaquiles oatmeal masala-dosa jamaican-ackee-and-saltfish mimosa bellini bloody-mary bloody-caesar breakfast-martini ramos-gin-fizz irish-coffee".split(
     " ",
@@ -110,14 +136,34 @@ export const SHELVES: Record<ShelfId, { title: string; note?: string; dishes: Co
     dishes: COLLECTION.filter((d) => d.kind === "meal" && RECIPES[d.id] && is_vegetable_forward(RECIPES[d.id] as unknown as RuleRecipe)),
   },
   weekend: { title: "Weekend projects", dishes: COLLECTION.filter((d) => d.kind === "meal" && dish_minutes(d) >= 120) },
+  // Home calls this row "Mocktail hour"; Explore calls it "Alcohol-free and mocktails" (explore.tsx).
   "alcohol-free": {
-    title: "Drinks with alcohol-free versions",
-    dishes: COLLECTION.filter((d) => d.kind === "cocktail" && Boolean(RECIPES[d.id]?.cocktail?.non_alcoholic_version)),
+    title: "Mocktail hour",
+    note: "Open one and choose its alcohol-free version.",
+    dishes: ALCOHOL_FREE_VERSIONS,
   },
   brunch: { title: "Brunch", dishes: BRUNCH },
   // Extra rows for people who chose "Mostly cocktails" or "Mostly meals" in the first-launch tour.
   "more-drinks": { title: "More drinks for you", dishes: COLLECTION.filter((d) => d.kind === "cocktail") },
   "more-meals": { title: "More meals for you", dishes: COLLECTION.filter((d) => d.kind === "meal") },
+  // The healthier rows (health/badges.ts). Explore checks each card's own version; these are the regular recipes.
+  "high-protein": { title: "High-protein dinners", dishes: with_badge("meal", "high-protein") },
+  "under-500": { title: "Under 500 calories", dishes: with_badge("meal", "under-500") },
+  "fiber-rich": { title: "Fiber-rich meals", dishes: with_badge("meal", "fiber-rich") },
+  "low-sugar-drinks": { title: "Low-sugar drinks", dishes: with_badge("cocktail", "low-sugar") },
+  "dry-january": {
+    title: "Dry January",
+    note: "Drinks with alcohol-free versions, and meals under 500 calories.",
+    dishes: [...ALCOHOL_FREE_VERSIONS, ...with_badge("meal", "under-500")],
+  },
+};
+
+/** The rows Explore builds from the factual badges, and the badge each one needs. */
+export const BADGE_SHELVES: Partial<Record<ShelfId, { kind: CollectionDish["kind"]; badge: Badge }>> = {
+  "high-protein": { kind: "meal", badge: "high-protein" },
+  "under-500": { kind: "meal", badge: "under-500" },
+  "fiber-rich": { kind: "meal", badge: "fiber-rich" },
+  "low-sugar-drinks": { kind: "cocktail", badge: "low-sugar" },
 };
 
 /** What the person wants more of (from the first-launch tour). Both kinds always show; this changes the mix. */
@@ -144,6 +190,11 @@ const SHELF_SEED: Record<ShelfId, number> = {
   brunch: 4,
   "more-drinks": 5,
   "more-meals": 6,
+  "high-protein": 8,
+  "under-500": 9,
+  "fiber-rich": 10,
+  "low-sugar-drinks": 11,
+  "dry-january": 12,
 };
 
 /**
@@ -151,8 +202,14 @@ const SHELF_SEED: Record<ShelfId, number> = {
  * `vegetable_forward` replaces that row's dishes with the ones labelled for the recipes this person opens (a Premium
  * vegetarian or vegan opens those versions; see cardLabel.ts), so the row and its cards always agree.
  */
-export function home_shelves(day = local_day(), size = 10, mix: HomeMix = "both", vegetable_forward?: CollectionDish[]): Shelf[] {
-  return HOME_ROWS[mix].map((id) => ({
+export function home_shelves(
+  day = local_day(),
+  size = 10,
+  mix: HomeMix = "both",
+  vegetable_forward?: CollectionDish[],
+  january = false,
+): Shelf[] {
+  return [...(january ? (["dry-january"] as ShelfId[]) : []), ...HOME_ROWS[mix]].map((id) => ({
     id,
     title: SHELVES[id].title,
     note: SHELVES[id].note,

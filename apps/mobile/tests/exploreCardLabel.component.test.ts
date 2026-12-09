@@ -4,7 +4,7 @@ import { motion_mock } from "./motionControl";
 // The "Plant-packed meals" filter, search and Meals/Cocktails chips keep working.
 import { createRequire } from "node:module";
 import { createElement, useEffect, type ReactElement, type ReactNode } from "react";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SavedRecipes } from "../src/saved/savedRecipes";
 
 type Instance = {
@@ -101,6 +101,9 @@ vi.mock("../src/onboarding/OnboardingProvider", () => ({ useOnboarding: () => ({
 const { create_saved_recipes } = await import("../src/saved/savedRecipes");
 const { router } = await import("expo-router");
 const { default: ExploreScreen } = await import("../src/app/(tabs)/explore");
+const { OnboardingContext } = await import("../src/onboarding/onboardingContext");
+const { DEFAULT_ONBOARDING } = await import("../src/onboarding/onboarding");
+type HealthGoal = import("../src/health/goals").HealthGoal;
 
 let tree: Rendered | undefined;
 const render = async () =>
@@ -415,4 +418,51 @@ it("uses the shared moving pill in both Explore directions", async () => {
   await tap("All");
   expect(motion_mock.spring).toHaveBeenCalledTimes(2);
   expect(nodes((node) => node.props.label === "Back to Explore")).toHaveLength(0);
+});
+
+describe("the healthier rows", () => {
+  const with_answers = async (answers: { goals?: HealthGoal[]; show_calories?: boolean }) => {
+    const value = { loaded: true, values: { ...DEFAULT_ONBOARDING, done: true, ...answers }, update: () => {} };
+    await act(async () => {
+      tree = create(createElement(OnboardingContext.Provider, { value }, createElement(ExploreScreen)));
+    });
+  };
+  const collection_labels = () =>
+    nodes((node) => node.type === "Pressable" && node.props.accessibilityHint === "Opens this collection").map(
+      (node) => node.props.accessibilityLabel as string,
+    );
+  it("shows each row only with 6 or more recipes, with See all", async () => {
+    await render();
+    const labels = collection_labels();
+    for (const title of [
+      "High-protein dinners",
+      "Under 500 calories",
+      "Fiber-rich meals",
+      "Low-sugar drinks",
+      "Alcohol-free and mocktails",
+    ]) {
+      const label = labels.find((l) => l.startsWith(`${title}, `));
+      expect(label, title).toBeDefined();
+      expect(Number(/, (\d+) recipes$/.exec(label!)![1])).toBeGreaterThanOrEqual(6);
+      expect(nodes((node) => node.props.accessibilityLabel === `See all ${title}`)).toHaveLength(1);
+    }
+    for (const label of labels) expect(Number(/, (\d+) recipes$/.exec(label)![1])).toBeGreaterThanOrEqual(6);
+    await tap("See all High-protein dinners");
+    expect(row_ids().length).toBeGreaterThanOrEqual(6);
+    expect(row_ids()).not.toContain("margarita");
+  });
+  it("puts rows that match the person's goals first", async () => {
+    await with_answers({ goals: ["more-protein"] });
+    expect(collection_labels()[0]).toMatch(/^High-protein dinners, /);
+    await act(async () => tree!.unmount());
+    await with_answers({ goals: ["less-sugar"] });
+    expect(collection_labels()[0]).toMatch(/^Low-sugar drinks, /);
+  });
+  it("with Show calories off, no card or row mentions calories", async () => {
+    await with_answers({ show_calories: false });
+    expect(collection_labels().some((l) => /calorie/i.test(l))).toBe(false);
+    await tap("Meals");
+    expect(texts().join(" ")).not.toMatch(/calorie/i);
+    expect(nodes((node) => /calorie/i.test(String(node.props.accessibilityLabel ?? "")))).toHaveLength(0);
+  });
 });
