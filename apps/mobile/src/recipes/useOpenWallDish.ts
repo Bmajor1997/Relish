@@ -1,5 +1,6 @@
+import { useRecipeOpenGuard } from "./useRecipeOpenGuard";
 import { router } from "expo-router";
-import { useCallback, useRef } from "react";
+import { useCallback } from "react";
 import { useApp } from "../AppContext";
 import { useCamera } from "../camera/CameraProvider";
 import { ApiError } from "../api/client";
@@ -33,18 +34,15 @@ export function useOpeningDiet(): (kind: Kind) => Diet | null {
 export function useOpenWallDish() {
   const { api, set_current, recipe_requests } = useApp();
   const opening_diet = useOpeningDiet();
-  // The latest open's guard. While it is still active, the recipe screen is already showing for it, so a second quick
-  // tap replaces the recipe there instead of pushing the screen again.
-  const latest = useRef<(() => boolean) | null>(null);
+  const { claim } = useRecipeOpenGuard(recipe_requests);
   return useCallback(
     async (dish: { name: string; kind: Kind }) => {
+      if (!claim()) return;
       const bundled = find_bundled_dish(dish.kind, dish.name);
-      const showing = latest.current?.() ?? false;
       // set_current ends any earlier request; this open owns the recipe flow from here.
       set_current({ status: "loading", photo: bundled?.source });
       const active = recipe_requests.capture();
-      latest.current = active;
-      if (!showing) router.push("/recipe");
+      router.push("/recipe");
       // A subscriber who eats vegetarian or vegan sees that version straight away: it is built in, so it costs nothing.
       // When the dish already fits, the regular recipe opens as it is.
       const opened = bundled ? opening_recipe(bundled, opening_diet(dish.kind)) : null;
@@ -92,7 +90,7 @@ export function useOpenWallDish() {
         });
       }
     },
-    [api, set_current, opening_diet, recipe_requests],
+    [api, set_current, opening_diet, recipe_requests, claim],
   );
 }
 

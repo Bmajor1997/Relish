@@ -1,8 +1,8 @@
 // Edit or delete a manual entry or a saved recipe portion.
-import { router, useLocalSearchParams } from "expo-router";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-import { UndoBar } from "../ui/UndoBar";
+import { remember_removal } from "../log/removalUndo";
 import { ActionRow } from "../ui/ActionRow";
 import { useApp } from "../AppContext";
 import { open_logged_recipe } from "../log/openLogged";
@@ -24,16 +24,19 @@ export default function LogEntryScreen() {
   const [amount, set_amount] = useState(1);
   const [at, set_at] = useState("");
   const [busy, set_busy] = useState(false);
-  const [removed, set_removed] = useState<LogEntry | null>(null);
-  const expire_undo = useCallback(() => {
-    set_removed(null);
-    // This screen can stay mounted under an opened recipe. Expiry must never pop that route.
-    set_entry(null);
-  }, []);
   const [problem, set_problem] = useState<string | null>(null);
   // A save that finishes after the person pressed Back must not go Back again: that would close the screen they're on
   // now. "Open recipe" and "Delete entry" wait while a save runs, so nothing else opens above this screen meanwhile.
   const mounted = useRef(true);
+  const focused = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      focused.current = true;
+      return () => {
+        focused.current = false;
+      };
+    }, []),
+  );
   useEffect(() => {
     mounted.current = true;
     return () => {
@@ -72,15 +75,20 @@ export default function LogEntryScreen() {
   const changed =
     at !== entry.at || calories !== String(entry.calories ?? "") || (entry.manual ? name !== entry.name : amount !== entry.amount);
   async function save() {
-    if (!log || !entry || busy || removed) return;
+    if (!log || !entry || busy) return;
     const value = calorie_input(calories);
-    if (value === undefined || (entry.manual && value === null)) return set_problem("Enter a whole number of calories.");
+    if (value === undefined || (entry.manual && value === null && entry.calories !== undefined))
+      return set_problem("Enter a whole number of calories.");
     if (entry.manual && !name.trim()) return set_problem("Enter a food or drink name.");
     set_busy(true);
     set_problem(null);
     try {
-      await log.update(entry.id, { at, calories: value, ...(entry.manual ? { name } : { amount }) });
-      if (mounted.current) router.back();
+      await log.update(entry.id, {
+        at,
+        ...(entry.manual && value === null ? {} : { calories: value }),
+        ...(entry.manual ? { name } : { amount }),
+      });
+      if (mounted.current && focused.current) router.back();
     } catch (error) {
       set_problem(error instanceof Error ? error.message : "Couldn't save the change. Please try again.");
     } finally {
@@ -88,11 +96,12 @@ export default function LogEntryScreen() {
     }
   }
   async function remove() {
-    if (!log || !entry || busy || removed) return;
+    if (!log || !entry || busy) return;
     set_busy(true);
     try {
       await log.remove(entry.id);
-      set_removed(entry);
+      remember_removal(log, entry);
+      if (mounted.current && focused.current) router.back();
       set_busy(false);
     } catch {
       set_problem("Couldn't delete it. Please try again.");
@@ -143,7 +152,7 @@ export default function LogEntryScreen() {
         )}
         {problem && <Notice tone="error">{problem}</Notice>}
         <View style={{ height: 12 }} />
-        <Button label="Save changes" busy={busy} disabled={!changed || !!removed} onPress={() => void save()} />
+        <Button label="Save changes" busy={busy} disabled={!changed} onPress={() => void save()} />
         {!entry.manual && (
           <ActionRow
             icon="book-outline"
@@ -154,22 +163,8 @@ export default function LogEntryScreen() {
             }}
           />
         )}
-        {!removed && <ActionRow icon="trash-outline" title="Delete entry" disabled={busy} onPress={() => void remove()} />}
+        <ActionRow icon="trash-outline" title="Delete entry" disabled={busy} onPress={() => void remove()} />
       </ScrollView>
-      {removed && (
-        <UndoBar
-          name={title}
-          on_expire={expire_undo}
-          on_undo={() => {
-            void log
-              .restore(removed)
-              .then(() => {
-                set_removed(null);
-              })
-              .catch(() => set_problem("Couldn't restore it. Please try again."));
-          }}
-        />
-      )}
     </View>
   );
 }

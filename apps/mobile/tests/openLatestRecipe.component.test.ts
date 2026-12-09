@@ -20,7 +20,12 @@ const mocks = vi.hoisted(() => ({
   current: null as unknown,
   requests: null as unknown as ReturnType<typeof import("../src/recipes/recipeRequests").create_recipe_requests>,
 }));
-vi.mock("expo-router", () => ({ router: { push: mocks.push } }));
+vi.mock("expo-router", () => ({
+  router: { push: mocks.push },
+  useFocusEffect: (fn: () => void) => {
+    useEffect(fn, [fn]);
+  },
+}));
 // eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset interface
 vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
 vi.mock("../src/camera/CameraProvider", () => ({ useCamera: () => ({ photosLeft: 3 }) }));
@@ -74,19 +79,19 @@ const finish = async (id: string) => {
   });
 };
 
-it("keeps the latest choice when an earlier dish's photo arrives last, and pushes the screen once", async () => {
-  let a!: Promise<void>, b!: Promise<void>;
+it("two presses in the same tick open one recipe, including after its ready state invalidates the request token", async () => {
   await act(async () => {
-    a = open(first);
-    b = open(second);
+    void open(first);
+    void open(second);
   });
-  await finish(second.id);
-  expect(shown().bundledId).toBe(second.id);
-  await finish(first.id);
-  await act(async () => void (await Promise.all([a, b])));
-  expect(shown().status).toBe("ready");
-  expect(shown().bundledId).toBe(second.id);
   expect(mocks.push).toHaveBeenCalledTimes(1);
+  await finish(first.id);
+  await act(async () => {
+    void open(first);
+    void open(second);
+  });
+  expect(mocks.push).toHaveBeenCalledTimes(1);
+  expect(shown().bundledId).toBe(first.id);
   tree.unmount();
 });
 
@@ -112,6 +117,10 @@ it("after Back, the next open pushes the recipe screen again", async () => {
   await act(async () => void open(first));
   await finish(first.id);
   mocks.requests.invalidate();
+  tree.unmount();
+  await act(async () => {
+    tree = create(createElement(Probe, { on_open: keep_open }));
+  });
   await act(async () => void open(second));
   await finish(second.id);
   expect(mocks.push).toHaveBeenCalledTimes(2);

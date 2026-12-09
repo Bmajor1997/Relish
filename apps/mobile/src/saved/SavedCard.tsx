@@ -1,3 +1,4 @@
+import { useRecipeOpenGuard } from "../recipes/useRecipeOpenGuard";
 // A saved recipe's card, on Saved and on Home's "Recently saved", with its own cover photo (see savedCover.ts).
 // On Saved it also has a small folder button in its top corner, the visible way to "Move to folder" (holding the card
 // does the same). It sits beside the card, not inside it, so tapping it never opens the recipe and screen readers
@@ -29,13 +30,19 @@ export function SavedCard({
   /** Folders are part of Premium and this account doesn't have it: the button says so (it opens the paywall). */
   folders_locked?: boolean;
 }) {
-  const { api, set_current } = useApp();
+  const { api, set_current, recipe_requests } = useApp();
+  const { claim, release } = useRecipeOpenGuard(recipe_requests);
   const cover = saved_cover(item, (path) => api.image_uri(path));
   const open = () => {
-    void saved_as_current(item).then((current) => {
-      set_current(current);
-      router.push("/recipe");
-    });
+    if (!claim()) return;
+    const active = recipe_requests?.begin();
+    void saved_as_current(item)
+      .then((current) => {
+        if (active && !active()) return;
+        set_current(current);
+        router.push("/recipe");
+      })
+      .catch(release);
   };
   const card =
     kitchen && item.mine && !cover.uri && !cover.source ? (
@@ -66,12 +73,7 @@ export function SavedCard({
         longPressHint={
           on_long_press ? (item.folder ? `In ${item.folder}. Hold to move it to another folder` : "Hold to move it to a folder") : undefined
         }
-        onPress={() => {
-          void saved_as_current(item).then((current) => {
-            set_current(current);
-            router.push("/recipe");
-          });
-        }}
+        onPress={open}
       />
     );
   if (!on_long_press) return card;
