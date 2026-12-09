@@ -18,7 +18,9 @@ type EntryBase = {
 export type ManualEntry = EntryBase & {
   manual: true;
   name: string;
-  calories: number;
+  calories?: number;
+  estimated?: boolean;
+  pending?: { text: string; kind: "food" | "drink"; multiplier: number; token: string };
 };
 
 export type PortionEntry = EntryBase & {
@@ -129,8 +131,19 @@ export function parse_entries(v: unknown): LogEntry[] {
     if (typeof x.id !== "string" || (x.kind !== "meal" && x.kind !== "cocktail")) return [];
     if (typeof x.at !== "string" || !AT.test(x.at)) return [];
     if (x.manual === true) {
-      if (typeof x.name !== "string" || !x.name.trim() || !valid_calories(x.calories)) return [];
-      return [{ id: x.id, kind: x.kind, at: x.at, manual: true, name: x.name.trim().slice(0, 120), calories: x.calories }];
+      if (typeof x.name !== "string" || !x.name.trim() || (x.calories !== undefined && !valid_calories(x.calories))) return [];
+      return [
+        {
+          id: x.id,
+          kind: x.kind,
+          at: x.at,
+          manual: true,
+          name: x.name.trim().slice(0, 120),
+          ...(valid_calories(x.calories) ? { calories: x.calories } : {}),
+          ...(x.estimated === true ? { estimated: true } : {}),
+          ...(valid_pending(x.pending) ? { pending: x.pending } : {}),
+        },
+      ];
     }
     if (typeof x.amount !== "number") return [];
     if (typeof x.version !== "string" || !x.version || x.version.length > 40) return [];
@@ -167,12 +180,26 @@ export type NewEntry = Omit<PortionEntry, "id">;
 type NewManualEntry = Omit<ManualEntry, "id" | "manual">;
 type EntryEdit = { amount?: number; at?: string; calories?: number | null; name?: string };
 
+function valid_pending(value: unknown): value is NonNullable<ManualEntry["pending"]> {
+  if (!value || typeof value !== "object") return false;
+  const p = value as Record<string, unknown>;
+  return (
+    typeof p.text === "string" &&
+    p.text.length <= 500 &&
+    typeof p.token === "string" &&
+    ["food", "drink"].includes(p.kind as string) &&
+    typeof p.multiplier === "number" &&
+    p.multiplier > 0 &&
+    p.multiplier <= 20
+  );
+}
 function check_calories(calories: unknown) {
   if (!valid_calories(calories)) throw new Error("Enter a whole number of calories.");
 }
 
 export function create_portion_log(storage: KeyValueStorage, uid: string, { new_id = random_id }: { new_id?: () => string } = {}) {
   const name = log_storage_name(uid);
+  const listeners = new Set<() => void>();
   // Shared with every other store object for this account's list (see keyQueue.ts).
   const one_at_a_time = one_at_a_time_for(storage, name);
   async function read(): Promise<LogEntry[]> {
@@ -188,6 +215,7 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
     one_at_a_time(async () => {
       const next = sort_log(fn(await read()));
       await storage.setItem(name, JSON.stringify(next));
+      for (const listener of listeners) listener();
       return next;
     });
   function append<T extends LogEntry>(entry: T): Promise<T> {
@@ -198,6 +226,12 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
   }
   const goal_key = calorie_goal_storage_name(uid);
   return {
+    subscribe(listener: () => void) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
     list: () => one_at_a_time(read),
     get: async (id: string) => (await one_at_a_time(read)).find((e) => e.id === id) ?? null,
     get_goal: () =>
@@ -220,10 +254,22 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
     },
     add_manual(entry: NewManualEntry) {
       if (!AT.test(entry.at)) throw new Error("Choose a date and time.");
-      check_calories(entry.calories);
+      if (entry.calories !== undefined) check_calories(entry.calories);
+      if (entry.pending && !valid_pending(entry.pending)) throw new Error("Invalid pending estimate.");
       const name = entry.name.trim().slice(0, 120);
       if (!name) throw new Error("Enter a food or drink name.");
       return append({ ...entry, id: new_id(), manual: true, name } satisfies ManualEntry);
+    },
+    fill_estimate(id: string, token: string, calories: number) {
+      check_calories(calories);
+      return change((entries) =>
+        entries.map((e) => {
+          if (!e.manual || e.id !== id || e.pending?.token !== token || e.calories !== undefined) return e;
+          const next = { ...e, calories, estimated: true };
+          delete next.pending;
+          return next;
+        }),
+      );
     },
     update(id: string, edit: EntryEdit) {
       if (edit.at !== undefined && !AT.test(edit.at)) throw new Error("Choose a date and time.");
@@ -236,7 +282,12 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
           const at = edit.at ?? e.at;
           if (e.manual) {
             if (edit.calories === null) throw new Error("Enter calories for this item.");
-            return { ...e, at, name: name ?? e.name, calories: edit.calories ?? e.calories };
+            const next = { ...e, at, name: name ?? e.name, calories: edit.calories ?? e.calories };
+            if (edit.calories !== undefined || (name !== undefined && name !== e.name)) {
+              delete next.pending;
+              delete next.estimated;
+            }
+            return next;
           }
           const next = { ...e, at, amount: edit.amount !== undefined ? clean_amount(edit.amount) : e.amount };
           if (edit.calories === null) delete next.calories;

@@ -32,6 +32,7 @@ export function calorie_summary(entries: LogEntry[]) {
     const value = entry_calories(entry);
     if (value === null) missing += 1;
     else total += value;
+    if (entry.manual && entry.estimated && value !== null) estimated = true;
     if (!entry.manual && entry.calories === undefined && value !== null) {
       estimated = true;
       at_least ||= entry.nutrition?.at_least.includes("calories") ?? false;

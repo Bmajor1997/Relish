@@ -1,3 +1,4 @@
+import { parse_estimate } from "../log/estimate";
 // Talks to the Recipeak backend. The OpenAI key never reaches the phone: only the user's Firebase ID token is sent.
 import {
   parse_allowance,
@@ -205,6 +206,9 @@ export function create_api({ baseUrl, id_token, fetch_impl = fetch, timeoutMs = 
       const json = (await request("/api/saved-sync", { method: "POST", body: input, expected_uid })) as { version?: unknown };
       if (!Number.isSafeInteger(json?.version)) throw new ApiError("Couldn't sync your recipes. Please try again.", 0);
       return json!.version as number;
+    },
+    async calorie_estimate(text: string, kind: "food" | "drink", expected_uid: string) {
+      return parse_estimate(await request("/api/calorie-estimate", { method: "POST", body: { text, kind }, expected_uid }));
     },
     /** Deletes everything the recipe server keeps for this account. Needs a sign-in from the last few minutes. */
     async delete_account(expected_uid: string): Promise<void> {

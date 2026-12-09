@@ -1,0 +1,257 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Text, View } from "react-native";
+import { useApp } from "../AppContext";
+import { Button, Notice, useTheme } from "../ui/theme";
+import { SegmentedTabs } from "../ui/SegmentedTabs";
+import { COLLECTION } from "../recipes/collectionPhotos";
+import { opening_recipe } from "../recipes/cardLabel";
+import { built_facts } from "../recipes/nutrition";
+import { log_entry_for } from "./logEntry";
+import { calorie_input, entry_calories } from "./calories";
+import { entry_title } from "./logDisplay";
+import { CompactLogTime, LogInput, LogTextAction } from "./LogControls";
+import { LogSheet } from "./LogSheet";
+import { local_at, type LogEntry, type PortionLogStore } from "./portionLog";
+import { guess_log_kind, portion_choices, scale_estimate, type CalorieEstimate } from "./estimate";
+import { fill_pending, request_calorie_estimate } from "./pendingEstimates";
+import type { Kind } from "../recipes/types";
+const COMMON = [
+  "Water",
+  "Black coffee",
+  "Plain tea",
+  "20 oz Gatorade",
+  "2 eggs and toast",
+  "A glass of orange juice",
+  "A can of soda",
+  "A beer",
+  "A glass of wine",
+];
+export function ManualLogForm({
+  log,
+  on_saved,
+  on_cancel,
+}: {
+  log: PortionLogStore;
+  on_saved: (entry: LogEntry) => void;
+  on_cancel: () => void;
+}) {
+  const { api, user } = useApp();
+  const { type } = useTheme();
+  const [kind, set_kind] = useState<Kind>("meal");
+  const [name, set_name] = useState("");
+  const [override, set_override] = useState("");
+  const [editing, set_editing] = useState(false);
+  const [at, set_at] = useState<string | null>(null);
+  const [estimate, set_estimate] = useState<{ key: string; answer: CalorieEstimate } | null>(null);
+  const [multiplier, set_multiplier] = useState(1);
+  const [recent, set_recent] = useState<LogEntry[]>([]);
+  const [busy, set_busy] = useState(false);
+  const [problem, set_problem] = useState("");
+  const saving = useRef(false);
+  const mounted = useRef(true);
+  const [chosen, set_chosen] = useState<LogEntry | { dish_id: string } | null>(null);
+  const query_key = `${kind}|${name.trim()}`;
+  const latest_key = useRef(query_key);
+  useEffect(() => {
+    latest_key.current = query_key;
+  }, [query_key]);
+  const in_flight = useRef<{ key: string; promise: Promise<CalorieEstimate> } | null>(null);
+  const answer = estimate?.key === query_key ? estimate.answer : null;
+  useEffect(() => {
+    mounted.current = true;
+    void log
+      .list()
+      .then(set_recent)
+      .catch(() => undefined);
+    return () => {
+      mounted.current = false;
+    };
+  }, [log]);
+  function request_estimate() {
+    if (in_flight.current?.key === query_key) return in_flight.current.promise;
+    const key = query_key;
+    const promise = request_calorie_estimate(api, user?.uid ?? "", name, kind === "cocktail" ? "drink" : "food");
+    in_flight.current = { key, promise };
+    void promise.then(
+      (value) => {
+        if (mounted.current && latest_key.current === key) {
+          set_estimate({ key, answer: value });
+          set_problem("");
+        }
+      },
+      () => {
+        if (mounted.current && latest_key.current === key) set_problem("Couldn't estimate. You can type the calories.");
+      },
+    );
+    return promise;
+  }
+  useEffect(() => {
+    if (!name.trim() || chosen || override.trim()) return;
+    const timer = setTimeout(() => {
+      void request_estimate().catch(() => undefined);
+    }, 600);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- text and kind own the debounce; replies are key-guarded
+  }, [query_key, override]);
+  const suggestions = useMemo(() => {
+    const needle = name.trim().toLowerCase();
+    if (!needle || chosen) return [];
+    const seen = new Set<string>();
+    return [
+      ...recent
+        .filter((entry) => entry_title(entry).toLowerCase().includes(needle))
+        .map((entry) => ({ label: entry_title(entry), entry, dish: null })),
+      ...COLLECTION.filter((dish) => dish.name.toLowerCase().includes(needle)).map((dish) => ({ label: dish.name, entry: null, dish })),
+      ...COMMON.filter((label) => label.toLowerCase().includes(needle)).map((label) => ({ label, entry: null, dish: null })),
+    ]
+      .filter((item) => !seen.has(item.label.toLowerCase()) && Boolean(seen.add(item.label.toLowerCase())))
+      .slice(0, 6);
+  }, [name, recent, chosen]);
+  function change_name(text: string) {
+    set_chosen(null);
+    set_name(text);
+    set_kind(guess_log_kind(text));
+    set_multiplier(1);
+    set_problem("");
+  }
+  async function add() {
+    if (saving.current || !name.trim()) return;
+    const exact = calorie_input(override);
+    if (exact === undefined) return set_problem("Enter a whole number of calories.");
+    saving.current = true;
+    set_busy(true);
+    try {
+      let entry: LogEntry;
+      const selected = chosen;
+      if (selected && "dish_id" in selected) {
+        const dish = COLLECTION.find((item) => item.id === selected.dish_id)!;
+        const opened = opening_recipe(dish, null)!;
+        entry = await log.add({
+          ...log_entry_for(dish.kind, opened.recipe, {
+            diet: null,
+            amount: multiplier,
+            at: at ?? local_at(new Date()),
+            bundled_id: dish.id,
+          }),
+          ...(exact !== null ? { calories: exact } : {}),
+        });
+      } else if (selected && !selected.manual) {
+        const { id: _id, ...snapshot } = selected;
+        entry = await log.add({
+          ...snapshot,
+          at: at ?? local_at(new Date()),
+          amount: selected.amount * multiplier,
+          ...(exact !== null
+            ? { calories: exact }
+            : selected.calories !== undefined
+              ? { calories: Math.round(selected.calories * multiplier) }
+              : {}),
+        });
+      } else {
+        const pending =
+          exact === null && !answer
+            ? {
+                text: name,
+                kind: kind === "cocktail" ? ("drink" as const) : ("food" as const),
+                multiplier,
+                token: `${Date.now()}-${Math.random()}`,
+              }
+            : undefined;
+        entry = await log.add_manual({
+          kind,
+          name,
+          at: at ?? local_at(new Date()),
+          ...(exact !== null
+            ? { calories: exact }
+            : answer
+              ? { calories: scale_estimate(answer, multiplier), estimated: selected?.manual ? selected.estimated === true : true }
+              : { pending }),
+        });
+        if (entry.manual && entry.pending && user) void fill_pending(log, api, user.uid, entry);
+      }
+      on_saved(entry);
+    } catch (error) {
+      set_problem(error instanceof Error ? error.message : "Couldn't save your entry.");
+      saving.current = false;
+      set_busy(false);
+    }
+  }
+  function choose(item: (typeof suggestions)[number]) {
+    set_chosen(item.entry ?? (item.dish ? { dish_id: item.dish.id } : null));
+    set_name(item.label);
+    const next_kind = item.entry?.kind ?? item.dish?.kind ?? guess_log_kind(item.label);
+    set_kind(next_kind);
+    set_multiplier(1);
+    const recipe = item.dish ? opening_recipe(item.dish, null)?.recipe : null;
+    const calories = item.entry ? entry_calories(item.entry) : recipe ? built_facts(recipe)?.nutrition?.per_serving.calories : null;
+    if (calories != null)
+      set_estimate({
+        key: `${next_kind}|${item.label}`,
+        answer: {
+          items: [{ name: item.label, quantity: 1, unit: "serving", grams_or_ml: 0, calories: Math.round(calories), confidence: "high" }],
+          total_calories: Math.round(calories),
+          understood_as: item.label,
+        },
+      });
+  }
+  return (
+    <LogSheet
+      title="Add food or drink"
+      busy={busy}
+      close={() => {
+        if (!saving.current) on_cancel();
+      }}
+      footer={<Button label="Save entry" busy={busy} disabled={!name.trim()} onPress={() => void add()} />}
+    >
+      <LogInput
+        label="What did you have?"
+        value={name}
+        on_change={change_name}
+        placeholder="e.g. 20 oz Gatorade, 2 eggs and toast, a glass of orange juice"
+      />
+      <Text style={type.muted}>Automatic estimates send this description to the server and its AI provider.</Text>
+      <SegmentedTabs
+        items={[
+          { key: "meal", label: "Food", accessibility_label: "Food" },
+          { key: "cocktail", label: "Drink", accessibility_label: "Drink" },
+        ]}
+        selected_key={kind}
+        onSelect={(key) => {
+          set_kind(key as Kind);
+          set_chosen(null);
+        }}
+      />
+      {suggestions.map((item) => (
+        <LogTextAction key={item.label} label={item.label} on_press={() => choose(item)} />
+      ))}
+      <View accessibilityLiveRegion="polite" style={{ gap: 8, marginTop: 12 }}>
+        {answer ? (
+          <>
+            <Text style={type.heading}>
+              {override.trim()
+                ? `${override} calories · Your total`
+                : `About ${scale_estimate(answer, multiplier).toLocaleString()} calories`}
+            </Text>
+            <Text style={type.muted}>{answer.understood_as}</Text>
+            {answer.items.length > 1 &&
+              answer.items.map((item, index) => (
+                <Text key={index} style={type.body}>{`${item.name} · ${Math.round(item.calories * multiplier)} calories`}</Text>
+              ))}
+            <Text style={type.label}>How much</Text>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+              {portion_choices(answer).map((portion) => (
+                <Button key={portion.label} label={portion.label} variant="secondary" onPress={() => set_multiplier(portion.multiplier)} />
+              ))}
+            </View>
+          </>
+        ) : name.trim() ? (
+          <Text style={type.muted}>Calories pending</Text>
+        ) : null}
+        {!!problem && <Notice tone="error">{problem}</Notice>}
+      </View>
+      <LogTextAction label="Edit calories" on_press={() => set_editing(true)} />
+      {editing && <LogInput label="Calories for what you had" value={override} on_change={set_override} numeric />}
+      <CompactLogTime at={at} on_change={set_at} />
+    </LogSheet>
+  );
+}
