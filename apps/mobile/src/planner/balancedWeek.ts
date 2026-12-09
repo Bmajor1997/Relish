@@ -26,7 +26,11 @@ function in_their_version(c: Candidate, diets: readonly Diet[]): Candidate {
   const diet = diets.includes("vegan") ? "vegan" : diets.includes("vegetarian") ? "vegetarian" : null;
   if (!diet || !c.bundled_id || !(BUNDLED_DIETS as readonly string[]).includes(diet)) return c;
   const version = bundled_version(c.bundled_id, diet);
-  return version ? { ...c, recipe: version.recipe } : c;
+  if (!version || version.already) return c;
+  // The diet version is a library recipe, not the saved copy: without the saved reference, opening the planned dinner
+  // shows this version, never the saved regular one (2026-12-09 review).
+  const { saved_id: _saved, ...library } = c;
+  return { ...library, recipe: version.recipe };
 }
 
 /** Whether a candidate meets every diet chosen in Settings (as its own version, when it has one). */

@@ -1,0 +1,47 @@
+// "Plan a balanced week" for a vegetarian who saved a dish's regular recipe: the week plans the vegetarian version,
+// and opening that planned dinner opens the vegetarian version, never the saved regular one (2026-12-09 review).
+import { describe, expect, it, vi } from "vitest";
+import type { CurrentRecipe } from "../src/AppContext";
+import type { SavedRecipe } from "../src/recipes/types";
+
+// eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset's own class name
+vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({ downloadAsync: async () => undefined, localUri: "file:///cover.jpg" }) } }));
+vi.mock("expo-router", () => ({ router: { push: vi.fn() } }));
+const { bundled_version } = await import("../src/recipes/bundled");
+const { dinner_candidates } = await import("../src/planner/balancedWeek");
+const { open_candidate, saved_candidates } = await import("../src/planner/candidates");
+const { diet_profile } = await import("../src/recipes/diets");
+
+describe("diet versions in the balanced week", () => {
+  it("plans and opens the vegetarian version of a saved regular dish", async () => {
+    const id = "chicken-paprikash";
+    const regular = bundled_version(id, null)!.recipe;
+    const veggie = bundled_version(id, "vegetarian")!;
+    expect(veggie.already).toBe(false);
+    const saved: SavedRecipe[] = [
+      {
+        id: "s1",
+        kind: "meal",
+        recipe: regular,
+        bundled_id: id,
+        saved_at: "2026-12-01T00:00:00.000Z",
+        photo_uri: null,
+      } as unknown as SavedRecipe,
+    ];
+    const [planned] = dinner_candidates(saved_candidates(saved), ["vegetarian"]);
+    expect(planned.recipe.title).toBe(veggie.recipe.title);
+    expect(planned.saved_id).toBeUndefined();
+    expect(planned.bundled_id).toBe(id);
+    let opened: CurrentRecipe | null = null;
+    await open_candidate(planned, saved, (value) => (opened = value));
+    expect(opened).toMatchObject({ status: "ready", savedId: null });
+    const recipe = (opened as unknown as { recipe: typeof regular }).recipe;
+    expect(recipe.title).toBe(veggie.recipe.title);
+    expect(diet_profile(recipe, "meal").fits).toContain("vegetarian");
+  });
+  it("keeps the saved copy when no diet is chosen", () => {
+    const id = "chicken-paprikash";
+    const saved = [{ id: "s1", kind: "meal", recipe: bundled_version(id, null)!.recipe, bundled_id: id } as unknown as SavedRecipe];
+    expect(dinner_candidates(saved_candidates(saved), [])[0].saved_id).toBe("s1");
+  });
+});
