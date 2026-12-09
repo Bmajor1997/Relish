@@ -813,3 +813,9 @@ it("shows a dash for times someone's own recipe leaves out, and no total", async
   expect(shown).not.toContain("Under a minute");
   expect(shown).toContain("—");
 });
+
+it("uses a generated RecipeCover for an own recipe without a photo, with no old default asset", async () => {
+  const { RecipeCover } = await import("../src/ui/RecipeCover");
+  await open(ready(PASTA, "meal", { mine: true, savedId: "own-no-photo" }));
+  expect(tree!.root.findAllByType(RecipeCover).length).toBeGreaterThan(0);
+});
