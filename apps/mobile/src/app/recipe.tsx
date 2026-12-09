@@ -479,7 +479,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   // Another dish (a typed correction or another match) starts with its own versions: nothing chosen or remembered
   // for the last dish carries over to it. The name comes from the match, or (a recipe opened from Saved has none) from
   // the standard recipe, never from the version on screen, whose title changes ("Gimlet (non-alcoholic)").
-  const stable_name = guesses[selected]?.name ?? (standard?.recipe ?? base).title;
+  const stable_name = guesses[selected]?.name ?? (standard?.recipe ?? lighter_from ?? base).title;
   const dish_identity = `${kind}|${stable_name}|${current.bundledId ?? ""}`;
   const [shown_dish, set_shown_dish] = useState(dish_identity);
   if (dish_identity !== shown_dish) {

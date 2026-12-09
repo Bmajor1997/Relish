@@ -854,6 +854,23 @@ describe("the Lighter version", () => {
     expect(mocks.latest).toMatchObject({ recipe: regular });
     expect(mocks.recipe).not.toHaveBeenCalled();
   });
+  it("keeps Lighter selected and returns to the original when opened from Saved without guesses", async () => {
+    const regular = await stroganoff();
+    mocks.bundled_version.mockImplementation((_id: string, diet: string | null) =>
+      diet === null ? { recipe: regular, already: false } : null,
+    );
+    mocks.allowance.mockResolvedValue({ premium: true, free_photos_left: null, free_photos_total: 3 });
+    mocks.camera.photosLeft = null;
+    await open(ready(regular, "meal", { guesses: [], savedId: "saved-stroganoff", bundledId: "beef-stroganoff" }));
+    await press("Lighter");
+    expect(mocks.latest).toMatchObject({ recipe: { title: "Lighter Beef Stroganoff" } });
+    expect(tree!.root.findByProps({ label: "Lighter" }).props.selected).toBe(true);
+    expect(tree!.root.findAllByProps({ accessibilityLabel: "Back to original recipe" }).length).toBeGreaterThan(0);
+    await press("Back to original recipe");
+    expect(mocks.latest).toMatchObject({ recipe: regular });
+    expect(tree!.root.findByProps({ label: "Lighter" }).props.selected).toBe(false);
+    expect(mocks.recipe).not.toHaveBeenCalled();
+  });
   it("sends a free account to Premium, like the other versions", async () => {
     const regular = await stroganoff();
     mocks.bundled_version.mockImplementation((_id: string, diet: string | null) =>
