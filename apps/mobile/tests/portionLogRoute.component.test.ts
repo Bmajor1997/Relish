@@ -575,3 +575,44 @@ it("editing only an estimated entry's time keeps About in the entry and daily to
   const { calorie_total } = await import("../src/log/CalorieLogControls");
   expect(calorie_total(await log.list())).toContain("About 200");
 });
+
+it("selecting an exact recent suggestion invalidates an outstanding AI reply and queued debounce", async () => {
+  const { ManualLogForm } = await import("../src/log/ManualLogForm");
+  for (const started of [true, false]) {
+    const log = create_portion_log(memory_storage(), `suggestion-${started}`);
+    await log.add_manual({ name: "Soup", kind: "meal", at: "2026-12-09T12:00", calories: 199 });
+    let finish!: (value: unknown) => void;
+    const estimate = vi.fn(
+      () =>
+        new Promise((resolve) => {
+          finish = resolve;
+        }),
+    );
+    mocks.app = { log, user: { uid: `suggestion-${started}` }, api: { calorie_estimate: estimate } };
+    const saved = vi.fn();
+    const form = await render(createElement(ManualLogForm, { log, on_saved: saved, on_cancel: () => undefined }));
+    await type_into(form, "What did you have?", "Soup");
+    if (started)
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 650));
+      });
+    await press(form, "Soup");
+    if (started)
+      await act(async () => {
+        finish({
+          items: [{ name: "Soup", quantity: 1, unit: "bowl", grams_or_ml: 300, calories: 400, confidence: "low" }],
+          total_calories: 400,
+          understood_as: "1 bowl Soup",
+        });
+      });
+    else
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 650));
+      });
+    expect(estimate).toHaveBeenCalledTimes(started ? 1 : 0);
+    expect(JSON.stringify(form.toJSON())).toContain("199 calories");
+    await press(form, "Save entry");
+    expect(saved.mock.calls[0][0]).toMatchObject({ calories: 199, estimated: false });
+    await act(async () => form.unmount());
+  }
+});

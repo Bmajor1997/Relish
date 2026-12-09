@@ -48,6 +48,12 @@ export function ManualLogForm({
   const [busy, set_busy] = useState(false);
   const [problem, set_problem] = useState("");
   const saving = useRef(false);
+  const request_revision = useRef(0);
+  const [query_revision, set_query_revision] = useState(0);
+  function invalidate_requests() {
+    request_revision.current += 1;
+    set_query_revision((value) => value + 1);
+  }
   const mounted = useRef(true);
   const [chosen, set_chosen] = useState<LogEntry | { dish_id: string } | null>(null);
   const query_key = `${kind}|${name.trim()}`;
@@ -55,7 +61,7 @@ export function ManualLogForm({
   useEffect(() => {
     latest_key.current = query_key;
   }, [query_key]);
-  const in_flight = useRef<{ key: string; promise: Promise<CalorieEstimate> } | null>(null);
+  const in_flight = useRef<{ key: string; revision: number; promise: Promise<CalorieEstimate> } | null>(null);
   const answer = estimate?.key === query_key ? estimate.answer : null;
   useEffect(() => {
     mounted.current = true;
@@ -68,31 +74,35 @@ export function ManualLogForm({
     };
   }, [log]);
   function request_estimate() {
-    if (in_flight.current?.key === query_key) return in_flight.current.promise;
+    const revision = request_revision.current;
+    if (in_flight.current?.key === query_key && in_flight.current.revision === revision) return in_flight.current.promise;
     const key = query_key;
     const promise = request_calorie_estimate(api, user?.uid ?? "", name, kind === "cocktail" ? "drink" : "food");
-    in_flight.current = { key, promise };
+    in_flight.current = { key, revision, promise };
     void promise.then(
       (value) => {
-        if (mounted.current && latest_key.current === key) {
+        if (mounted.current && latest_key.current === key && request_revision.current === revision) {
           set_estimate({ key, answer: value });
           set_problem("");
         }
       },
       () => {
-        if (mounted.current && latest_key.current === key) set_problem("Couldn't estimate. You can type the calories.");
+        if (mounted.current && latest_key.current === key && request_revision.current === revision)
+          set_problem("Couldn't estimate. You can type the calories.");
       },
     );
     return promise;
   }
   useEffect(() => {
     if (!name.trim() || chosen || override.trim()) return;
+    const revision = request_revision.current;
     const timer = setTimeout(() => {
+      if (request_revision.current !== revision) return;
       void request_estimate().catch(() => undefined);
     }, 600);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- text and kind own the debounce; replies are key-guarded
-  }, [query_key, override]);
+  }, [query_key, override, chosen, query_revision]);
   const suggestions = useMemo(() => {
     const needle = name.trim().toLowerCase();
     if (!needle || chosen) return [];
@@ -108,6 +118,7 @@ export function ManualLogForm({
       .slice(0, 6);
   }, [name, recent, chosen]);
   function change_name(text: string) {
+    invalidate_requests();
     set_chosen(null);
     set_name(text);
     set_kind(guess_log_kind(text));
@@ -177,6 +188,7 @@ export function ManualLogForm({
     }
   }
   function choose(item: (typeof suggestions)[number]) {
+    invalidate_requests();
     set_chosen(item.entry ?? (item.dish ? { dish_id: item.dish.id } : null));
     set_name(item.label);
     const next_kind = item.entry?.kind ?? item.dish?.kind ?? guess_log_kind(item.label);
@@ -219,6 +231,7 @@ export function ManualLogForm({
         ]}
         selected_key={kind}
         onSelect={(key) => {
+          invalidate_requests();
           set_kind(key as Kind);
           set_chosen(null);
         }}
