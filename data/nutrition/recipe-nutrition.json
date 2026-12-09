@@ -4531,19 +4531,8 @@
    },
    {
     "line": "1  small lemon twist, for garnish",
-    "food": "lemon",
-    "group": "seasoning",
-    "state": "raw",
-    "sr": {
-     "ndb": "09150",
-     "description": "Lemons, raw, without peel"
-    },
-    "grams": [
-     58.0,
-     58.0
-    ],
-    "how": "1 small = 58 g (USDA: 1 fruit (2-1/8\" dia))",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": {
@@ -14615,7 +14604,7 @@
    {
     "line": "1  grapefruit twist, for garnish",
     "food": null,
-    "problem": "no food mapping"
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": {
@@ -16982,55 +16971,47 @@
    },
    {
     "line": "1  orange peel twist",
-    "food": "orange",
-    "group": "fruit",
-    "state": "raw",
-    "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
-    },
-    "grams": [
-     131.0,
-     131.0
-    ],
-    "how": "1 medium = 131 g (USDA: 1 fruit (2-5/8\" dia))"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": {
    "batch": {
-    "calories": 209.9,
-    "protein_g": 1.3,
-    "carbs_g": 20.3,
-    "fat_g": 0.2,
+    "calories": 148.3,
+    "protein_g": 0.0,
+    "carbs_g": 4.9,
+    "fat_g": 0.1,
     "saturated_fat_g": 0.0,
-    "fiber_g": 3.1,
-    "sugar_g": 16.7,
+    "fiber_g": 0.0,
+    "sugar_g": 4.4,
     "sodium_mg": 4.7
    },
    "per_serving": {
-    "calories": 209.9,
-    "protein_g": 1.3,
-    "carbs_g": 20.3,
-    "fat_g": 0.2,
+    "calories": 148.3,
+    "protein_g": 0.0,
+    "carbs_g": 4.9,
+    "fat_g": 0.1,
     "saturated_fat_g": 0.0,
-    "fiber_g": 3.1,
-    "sugar_g": 16.7,
+    "fiber_g": 0.0,
+    "sugar_g": 4.4,
     "sodium_mg": 4.7
    },
    "servings": 1,
    "at_least": [],
-   "left_out": [],
+   "left_out": [
+    "orange peel twist"
+   ],
    "notes": []
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 131,
-   "dish_g": 141,
-   "share": 0.931,
-   "per_serving_g": 131,
-   "plants": 1,
+   "qualifying_g": 0,
+   "dish_g": 10,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
    "veg_per_serving_g": 0,
-   "fruit_per_serving_g": 131
+   "fruit_per_serving_g": 0
   },
   "plant_packed": false
  },
@@ -21102,33 +21083,13 @@
   "ingredients": [
    {
     "line": "1  orange, peel cut in one long strip",
-    "food": "orange",
-    "group": "fruit",
-    "state": "raw",
-    "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
-    },
-    "grams": [
-     131.0,
-     131.0
-    ],
-    "how": "1 medium = 131 g (USDA: 1 fruit (2-5/8\" dia))"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    },
    {
     "line": "1  lemon, peel cut in strips",
-    "food": "lemon",
-    "group": "seasoning",
-    "state": "raw",
-    "sr": {
-     "ndb": "09150",
-     "description": "Lemons, raw, without peel"
-    },
-    "grams": [
-     58.0,
-     58.0
-    ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    },
    {
     "line": "1  cinnamon stick",
@@ -21227,41 +21188,44 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 340.9,
-    "protein_g": 2.8,
-    "carbs_g": 37.9,
-    "fat_g": 0.6,
-    "saturated_fat_g": 0.1,
-    "fiber_g": 6.9,
-    "sugar_g": 27.8,
-    "sodium_mg": 13.5
+    "calories": 262.5,
+    "protein_g": 0.9,
+    "carbs_g": 17.1,
+    "fat_g": 0.2,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 2.1,
+    "sugar_g": 14.2,
+    "sodium_mg": 12.4
    },
    "per_serving": {
-    "calories": 85.2,
-    "protein_g": 0.7,
-    "carbs_g": 9.5,
+    "calories": 65.6,
+    "protein_g": 0.2,
+    "carbs_g": 4.3,
     "fat_g": 0.1,
     "saturated_fat_g": 0.0,
-    "fiber_g": 1.7,
-    "sugar_g": 7.0,
-    "sodium_mg": 3.4
+    "fiber_g": 0.5,
+    "sugar_g": 3.5,
+    "sodium_mg": 3.1
    },
    "servings": 4,
    "at_least": [],
-   "left_out": [],
+   "left_out": [
+    "orange, peel cut in one long strip",
+    "lemon, peel cut in strips"
+   ],
    "notes": [
     "'orange curaçao or triple sec': worked out with the first option, orange"
    ]
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 131,
-   "dish_g": 227,
-   "share": 0.578,
-   "per_serving_g": 33,
-   "plants": 1,
+   "qualifying_g": 0,
+   "dish_g": 38,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
    "veg_per_serving_g": 0,
-   "fruit_per_serving_g": 33
+   "fruit_per_serving_g": 0
   },
   "plant_packed": false
  },
@@ -22261,50 +22225,42 @@
    },
    {
     "line": "1  lemon twist",
-    "food": "lemon",
-    "group": "seasoning",
-    "state": "raw",
-    "sr": {
-     "ndb": "09150",
-     "description": "Lemons, raw, without peel"
-    },
-    "grams": [
-     58.0,
-     58.0
-    ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": {
    "batch": {
-    "calories": 184.8,
-    "protein_g": 0.7,
-    "carbs_g": 15.9,
-    "fat_g": 0.2,
+    "calories": 168.0,
+    "protein_g": 0.1,
+    "carbs_g": 10.5,
+    "fat_g": 0.1,
     "saturated_fat_g": 0.0,
-    "fiber_g": 1.7,
-    "sugar_g": 10.9,
-    "sodium_mg": 2.0
+    "fiber_g": 0.1,
+    "sugar_g": 9.5,
+    "sodium_mg": 0.9
    },
    "per_serving": {
-    "calories": 184.8,
-    "protein_g": 0.7,
-    "carbs_g": 15.9,
-    "fat_g": 0.2,
+    "calories": 168.0,
+    "protein_g": 0.1,
+    "carbs_g": 10.5,
+    "fat_g": 0.1,
     "saturated_fat_g": 0.0,
-    "fiber_g": 1.7,
-    "sugar_g": 10.9,
-    "sodium_mg": 2.0
+    "fiber_g": 0.1,
+    "sugar_g": 9.5,
+    "sodium_mg": 0.9
    },
    "servings": 1,
    "at_least": [],
-   "left_out": [],
+   "left_out": [
+    "lemon twist"
+   ],
    "notes": []
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 100,
+   "dish_g": 42,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0,
@@ -24035,19 +23991,8 @@
    },
    {
     "line": "1  lemon twist, to garnish",
-    "food": "lemon",
-    "group": "seasoning",
-    "state": "raw",
-    "sr": {
-     "ndb": "09150",
-     "description": "Lemons, raw, without peel"
-    },
-    "grams": [
-     58.0,
-     58.0
-    ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    },
    {
     "line": "ice, for stirring",
@@ -27614,19 +27559,8 @@
    },
    {
     "line": "1  short orange peel, for garnish",
-    "food": "orange",
-    "group": "fruit",
-    "state": "raw",
-    "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
-    },
-    "grams": [
-     131.0,
-     131.0
-    ],
-    "how": "1 medium = 131 g (USDA: 1 fruit (2-5/8\" dia))",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": null,
@@ -42338,19 +42272,8 @@
    },
    {
     "line": "1  orange peel strip, for garnish",
-    "food": "orange",
-    "group": "fruit",
-    "state": "raw",
-    "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
-    },
-    "grams": [
-     131.0,
-     131.0
-    ],
-    "how": "1 medium = 131 g (USDA: 1 fruit (2-5/8\" dia))",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": {
@@ -44582,20 +44505,39 @@
    },
    {
     "line": "orange peel",
-    "food": "orange",
-    "group": "fruit",
-    "state": "raw",
-    "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
-    },
-    "problem": "no amount"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "orange peel"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 155.7,
+    "protein_g": 0.3,
+    "carbs_g": 15.4,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.1,
+    "sugar_g": 14.4,
+    "sodium_mg": 1.4
+   },
+   "per_serving": {
+    "calories": 155.7,
+    "protein_g": 0.3,
+    "carbs_g": 15.4,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.1,
+    "sugar_g": 14.4,
+    "sodium_mg": 1.4
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [
+    "orange peel"
+   ],
+   "notes": []
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 0,
    "dish_g": 82,
@@ -49153,19 +49095,8 @@
    },
    {
     "line": "1  small orange twist, for garnish",
-    "food": "orange",
-    "group": "fruit",
-    "state": "raw",
-    "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
-    },
-    "grams": [
-     131.0,
-     131.0
-    ],
-    "how": "1 small = 131 g (USDA: 1 fruit (2-5/8\" dia))",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": null,
@@ -51364,57 +51295,48 @@
    },
    {
     "line": "1  orange twist",
-    "food": "orange",
-    "group": "fruit",
-    "state": "raw",
-    "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
-    },
-    "grams": [
-     131.0,
-     131.0
-    ],
-    "how": "1 medium = 131 g (USDA: 1 fruit (2-5/8\" dia))"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": {
    "batch": {
-    "calories": 207.7,
-    "protein_g": 1.4,
-    "carbs_g": 19.7,
-    "fat_g": 0.2,
+    "calories": 146.1,
+    "protein_g": 0.2,
+    "carbs_g": 4.3,
+    "fat_g": 0.0,
     "saturated_fat_g": 0.0,
-    "fiber_g": 3.5,
-    "sugar_g": 15.6,
+    "fiber_g": 0.3,
+    "sugar_g": 3.4,
     "sodium_mg": 1.0
    },
    "per_serving": {
-    "calories": 207.7,
-    "protein_g": 1.4,
-    "carbs_g": 19.7,
-    "fat_g": 0.2,
+    "calories": 146.1,
+    "protein_g": 0.2,
+    "carbs_g": 4.3,
+    "fat_g": 0.0,
     "saturated_fat_g": 0.0,
-    "fiber_g": 3.5,
-    "sugar_g": 15.6,
+    "fiber_g": 0.3,
+    "sugar_g": 3.4,
     "sodium_mg": 1.0
    },
    "servings": 1,
    "at_least": [],
    "left_out": [
-    "aromatic bitters (no USDA data)"
+    "aromatic bitters (no USDA data)",
+    "orange twist"
    ],
    "notes": []
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 142,
-   "dish_g": 166,
-   "share": 0.855,
-   "per_serving_g": 142,
+   "qualifying_g": 11,
+   "dish_g": 35,
+   "share": 0.319,
+   "per_serving_g": 11,
    "plants": 1,
    "veg_per_serving_g": 0,
-   "fruit_per_serving_g": 142
+   "fruit_per_serving_g": 11
   },
   "plant_packed": false
  },
@@ -55826,19 +55748,8 @@
    },
    {
     "line": "1  short orange peel, for garnish",
-    "food": "orange",
-    "group": "fruit",
-    "state": "raw",
-    "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
-    },
-    "grams": [
-     131.0,
-     131.0
-    ],
-    "how": "1 medium = 131 g (USDA: 1 fruit (2-5/8\" dia))",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": null,
@@ -62069,52 +61980,43 @@
    },
    {
     "line": "1  lemon twist",
-    "food": "lemon",
-    "group": "seasoning",
-    "state": "raw",
-    "sr": {
-     "ndb": "09150",
-     "description": "Lemons, raw, without peel"
-    },
-    "grams": [
-     58.0,
-     58.0
-    ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": {
    "batch": {
-    "calories": 145.3,
-    "protein_g": 0.6,
-    "carbs_g": 5.4,
-    "fat_g": 0.2,
+    "calories": 128.4,
+    "protein_g": 0.0,
+    "carbs_g": 0.0,
+    "fat_g": 0.0,
     "saturated_fat_g": 0.0,
-    "fiber_g": 1.6,
-    "sugar_g": 1.4,
-    "sodium_mg": 1.7
+    "fiber_g": 0.0,
+    "sugar_g": 0.0,
+    "sodium_mg": 0.6
    },
    "per_serving": {
-    "calories": 145.3,
-    "protein_g": 0.6,
-    "carbs_g": 5.4,
-    "fat_g": 0.2,
+    "calories": 128.4,
+    "protein_g": 0.0,
+    "carbs_g": 0.0,
+    "fat_g": 0.0,
     "saturated_fat_g": 0.0,
-    "fiber_g": 1.6,
-    "sugar_g": 1.4,
-    "sodium_mg": 1.7
+    "fiber_g": 0.0,
+    "sugar_g": 0.0,
+    "sodium_mg": 0.6
    },
    "servings": 1,
    "at_least": [],
    "left_out": [
-    "aromatic bitters (no USDA data)"
+    "aromatic bitters (no USDA data)",
+    "lemon twist"
    ],
    "notes": []
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 60,
+   "dish_g": 2,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0,
@@ -64627,7 +64529,7 @@
    {
     "line": "1  small grapefruit twist, for garnish",
     "food": null,
-    "problem": "no food mapping"
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": {
@@ -69651,7 +69553,7 @@
    {
     "line": "1  small grapefruit twist, for garnish",
     "food": null,
-    "problem": "no food mapping"
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": {
@@ -75755,51 +75657,43 @@
    },
    {
     "line": "1  lemon twist",
-    "food": "lemon",
-    "group": "seasoning",
-    "state": "raw",
-    "sr": {
-     "ndb": "09150",
-     "description": "Lemons, raw, without peel"
-    },
-    "grams": [
-     58.0,
-     58.0
-    ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": {
    "batch": {
-    "calories": 111.3,
-    "protein_g": 1.0,
-    "carbs_g": 18.9,
-    "fat_g": 0.3,
+    "calories": 94.5,
+    "protein_g": 0.3,
+    "carbs_g": 13.5,
+    "fat_g": 0.1,
     "saturated_fat_g": 0.0,
-    "fiber_g": 2.3,
-    "sugar_g": 13.1,
-    "sodium_mg": 1.7
+    "fiber_g": 0.6,
+    "sugar_g": 11.6,
+    "sodium_mg": 0.6
    },
    "per_serving": {
-    "calories": 111.3,
-    "protein_g": 1.0,
-    "carbs_g": 18.9,
-    "fat_g": 0.3,
+    "calories": 94.5,
+    "protein_g": 0.3,
+    "carbs_g": 13.5,
+    "fat_g": 0.1,
     "saturated_fat_g": 0.0,
-    "fiber_g": 2.3,
-    "sugar_g": 13.1,
-    "sodium_mg": 1.7
+    "fiber_g": 0.6,
+    "sugar_g": 11.6,
+    "sodium_mg": 0.6
    },
    "servings": 1,
    "at_least": [],
-   "left_out": [],
+   "left_out": [
+    "lemon twist"
+   ],
    "notes": []
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 22,
-   "dish_g": 142,
-   "share": 0.158,
+   "dish_g": 84,
+   "share": 0.267,
    "per_serving_g": 22,
    "plants": 1,
    "veg_per_serving_g": 0,
@@ -102140,18 +102034,8 @@
    },
    {
     "line": "1  wide orange peel",
-    "food": "orange",
-    "group": "fruit",
-    "state": "raw",
-    "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
-    },
-    "grams": [
-     131.0,
-     131.0
-    ],
-    "how": "1 medium = 131 g (USDA: 1 fruit (2-5/8\" dia))"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    },
    {
     "line": "ice, plus 1 large cube for serving",
@@ -102163,39 +102047,41 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 250.2,
-    "protein_g": 1.3,
-    "carbs_g": 28.2,
-    "fat_g": 0.2,
+    "calories": 188.6,
+    "protein_g": 0.1,
+    "carbs_g": 12.8,
+    "fat_g": 0.0,
     "saturated_fat_g": 0.0,
-    "fiber_g": 3.1,
-    "sugar_g": 23.3,
+    "fiber_g": 0.0,
+    "sugar_g": 11.0,
     "sodium_mg": 3.2
    },
    "per_serving": {
-    "calories": 250.2,
-    "protein_g": 1.3,
-    "carbs_g": 28.2,
-    "fat_g": 0.2,
+    "calories": 188.6,
+    "protein_g": 0.1,
+    "carbs_g": 12.8,
+    "fat_g": 0.0,
     "saturated_fat_g": 0.0,
-    "fiber_g": 3.1,
-    "sugar_g": 23.3,
+    "fiber_g": 0.0,
+    "sugar_g": 11.0,
     "sodium_mg": 3.2
    },
    "servings": 1,
    "at_least": [],
-   "left_out": [],
+   "left_out": [
+    "wide orange peel"
+   ],
    "notes": []
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 131,
-   "dish_g": 162,
-   "share": 0.807,
-   "per_serving_g": 131,
-   "plants": 1,
+   "qualifying_g": 0,
+   "dish_g": 31,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
    "veg_per_serving_g": 0,
-   "fruit_per_serving_g": 131
+   "fruit_per_serving_g": 0
   },
   "plant_packed": false
  },
@@ -103801,18 +103687,8 @@
    },
    {
     "line": "1  wide orange peel",
-    "food": "orange",
-    "group": "fruit",
-    "state": "raw",
-    "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
-    },
-    "grams": [
-     131.0,
-     131.0
-    ],
-    "how": "1 medium = 131 g (USDA: 1 fruit (2-5/8\" dia))"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    },
    {
     "line": "1  cocktail cherry (optional, such as Luxardo)",
@@ -103829,29 +103705,30 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 215.4,
-    "protein_g": 1.2,
-    "carbs_g": 21.9,
-    "fat_g": 0.2,
+    "calories": 153.8,
+    "protein_g": 0.0,
+    "carbs_g": 6.6,
+    "fat_g": 0.0,
     "saturated_fat_g": 0.0,
-    "fiber_g": 3.2,
-    "sugar_g": 18.8,
+    "fiber_g": 0.0,
+    "sugar_g": 6.5,
     "sodium_mg": 0.6
    },
    "per_serving": {
-    "calories": 215.4,
-    "protein_g": 1.2,
-    "carbs_g": 21.9,
-    "fat_g": 0.2,
+    "calories": 153.8,
+    "protein_g": 0.0,
+    "carbs_g": 6.6,
+    "fat_g": 0.0,
     "saturated_fat_g": 0.0,
-    "fiber_g": 3.2,
-    "sugar_g": 18.8,
+    "fiber_g": 0.0,
+    "sugar_g": 6.5,
     "sodium_mg": 0.6
    },
    "servings": 1,
    "at_least": [],
    "left_out": [
     "Angostura bitters (no USDA data)",
+    "wide orange peel",
     "cocktail cherry (optional, such as Luxardo)"
    ],
    "notes": [
@@ -103860,13 +103737,13 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 131,
-   "dish_g": 143,
-   "share": 0.919,
-   "per_serving_g": 131,
+   "qualifying_g": 0,
+   "dish_g": 12,
+   "share": 0.039,
+   "per_serving_g": 0,
    "plants": 1,
    "veg_per_serving_g": 0,
-   "fruit_per_serving_g": 131
+   "fruit_per_serving_g": 0
   },
   "plant_packed": false
  },
@@ -104160,19 +104037,8 @@
    },
    {
     "line": "1  small orange twist, for garnish",
-    "food": "orange",
-    "group": "fruit",
-    "state": "raw",
-    "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
-    },
-    "grams": [
-     131.0,
-     131.0
-    ],
-    "how": "1 small = 131 g (USDA: 1 fruit (2-5/8\" dia))",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": {
@@ -105955,55 +105821,47 @@
    },
    {
     "line": "1  orange twist",
-    "food": "orange",
-    "group": "fruit",
-    "state": "raw",
-    "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
-    },
-    "grams": [
-     131.0,
-     131.0
-    ],
-    "how": "1 medium = 131 g (USDA: 1 fruit (2-5/8\" dia))"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": {
    "batch": {
-    "calories": 229.1,
-    "protein_g": 1.3,
-    "carbs_g": 21.6,
-    "fat_g": 0.2,
+    "calories": 167.6,
+    "protein_g": 0.1,
+    "carbs_g": 6.2,
+    "fat_g": 0.0,
     "saturated_fat_g": 0.0,
-    "fiber_g": 3.2,
-    "sugar_g": 15.8,
+    "fiber_g": 0.0,
+    "sugar_g": 3.5,
     "sodium_mg": 4.4
    },
    "per_serving": {
-    "calories": 229.1,
-    "protein_g": 1.3,
-    "carbs_g": 21.6,
-    "fat_g": 0.2,
+    "calories": 167.6,
+    "protein_g": 0.1,
+    "carbs_g": 6.2,
+    "fat_g": 0.0,
     "saturated_fat_g": 0.0,
-    "fiber_g": 3.2,
-    "sugar_g": 15.8,
+    "fiber_g": 0.0,
+    "sugar_g": 3.5,
     "sodium_mg": 4.4
    },
    "servings": 1,
    "at_least": [],
-   "left_out": [],
+   "left_out": [
+    "orange twist"
+   ],
    "notes": []
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 132,
-   "dish_g": 132,
+   "qualifying_g": 1,
+   "dish_g": 1,
    "share": 1.0,
-   "per_serving_g": 132,
+   "per_serving_g": 1,
    "plants": 1,
    "veg_per_serving_g": 0,
-   "fruit_per_serving_g": 132
+   "fruit_per_serving_g": 1
   },
   "plant_packed": false
  },
@@ -114361,19 +114219,8 @@
    },
    {
     "line": "1  small lemon twist, for garnish",
-    "food": "lemon",
-    "group": "seasoning",
-    "state": "raw",
-    "sr": {
-     "ndb": "09150",
-     "description": "Lemons, raw, without peel"
-    },
-    "grams": [
-     58.0,
-     58.0
-    ],
-    "how": "1 small = 58 g (USDA: 1 fruit (2-1/8\" dia))",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": {
@@ -116706,51 +116553,43 @@
    },
    {
     "line": "1  lemon twist",
-    "food": "lemon",
-    "group": "seasoning",
-    "state": "raw",
-    "sr": {
-     "ndb": "09150",
-     "description": "Lemons, raw, without peel"
-    },
-    "grams": [
-     58.0,
-     58.0
-    ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": {
    "batch": {
-    "calories": 166.0,
-    "protein_g": 0.6,
-    "carbs_g": 10.7,
-    "fat_g": 0.2,
+    "calories": 149.2,
+    "protein_g": 0.0,
+    "carbs_g": 5.3,
+    "fat_g": 0.0,
     "saturated_fat_g": 0.0,
-    "fiber_g": 1.6,
-    "sugar_g": 6.9,
-    "sodium_mg": 18.4
+    "fiber_g": 0.0,
+    "sugar_g": 5.4,
+    "sodium_mg": 17.3
    },
    "per_serving": {
-    "calories": 166.0,
-    "protein_g": 0.6,
-    "carbs_g": 10.7,
-    "fat_g": 0.2,
+    "calories": 149.2,
+    "protein_g": 0.0,
+    "carbs_g": 5.3,
+    "fat_g": 0.0,
     "saturated_fat_g": 0.0,
-    "fiber_g": 1.6,
-    "sugar_g": 6.9,
-    "sodium_mg": 18.4
+    "fiber_g": 0.0,
+    "sugar_g": 5.4,
+    "sodium_mg": 17.3
    },
    "servings": 1,
    "at_least": [],
-   "left_out": [],
+   "left_out": [
+    "lemon twist"
+   ],
    "notes": []
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 58,
-   "share": 0.0,
+   "dish_g": 0,
+   "share": 0,
    "per_serving_g": 0,
    "plants": 0,
    "veg_per_serving_g": 0,
@@ -117627,19 +117466,8 @@
    },
    {
     "line": "1  orange twist, to garnish",
-    "food": "orange",
-    "group": "fruit",
-    "state": "raw",
-    "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
-    },
-    "grams": [
-     131.0,
-     131.0
-    ],
-    "how": "1 medium = 131 g (USDA: 1 fruit (2-5/8\" dia))",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    },
    {
     "line": "ice",
@@ -119117,55 +118945,47 @@
    },
    {
     "line": "1  orange twist",
-    "food": "orange",
-    "group": "fruit",
-    "state": "raw",
-    "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
-    },
-    "grams": [
-     131.0,
-     131.0
-    ],
-    "how": "1 medium = 131 g (USDA: 1 fruit (2-5/8\" dia))"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": {
    "batch": {
-    "calories": 146.7,
-    "protein_g": 1.6,
-    "carbs_g": 20.7,
-    "fat_g": 0.3,
+    "calories": 85.1,
+    "protein_g": 0.4,
+    "carbs_g": 5.3,
+    "fat_g": 0.1,
     "saturated_fat_g": 0.0,
-    "fiber_g": 3.8,
-    "sugar_g": 16.0,
+    "fiber_g": 0.6,
+    "sugar_g": 3.8,
     "sodium_mg": 0.6
    },
    "per_serving": {
-    "calories": 146.7,
-    "protein_g": 1.6,
-    "carbs_g": 20.7,
-    "fat_g": 0.3,
+    "calories": 85.1,
+    "protein_g": 0.4,
+    "carbs_g": 5.3,
+    "fat_g": 0.1,
     "saturated_fat_g": 0.0,
-    "fiber_g": 3.8,
-    "sugar_g": 16.0,
+    "fiber_g": 0.6,
+    "sugar_g": 3.8,
     "sodium_mg": 0.6
    },
    "servings": 1,
    "at_least": [],
-   "left_out": [],
+   "left_out": [
+    "orange twist"
+   ],
    "notes": []
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 154,
-   "dish_g": 184,
-   "share": 0.833,
-   "per_serving_g": 154,
+   "qualifying_g": 22,
+   "dish_g": 53,
+   "share": 0.423,
+   "per_serving_g": 22,
    "plants": 1,
    "veg_per_serving_g": 0,
-   "fruit_per_serving_g": 154
+   "fruit_per_serving_g": 22
   },
   "plant_packed": false
  },
@@ -119416,19 +119236,8 @@
    },
    {
     "line": "1  small lemon twist, for garnish",
-    "food": "lemon",
-    "group": "seasoning",
-    "state": "raw",
-    "sr": {
-     "ndb": "09150",
-     "description": "Lemons, raw, without peel"
-    },
-    "grams": [
-     58.0,
-     58.0
-    ],
-    "how": "1 small = 58 g (USDA: 1 fruit (2-1/8\" dia))",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": null,
@@ -127715,19 +127524,8 @@
    },
    {
     "line": "1  orange twist, to garnish",
-    "food": "orange",
-    "group": "fruit",
-    "state": "raw",
-    "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
-    },
-    "grams": [
-     131.0,
-     131.0
-    ],
-    "how": "1 medium = 131 g (USDA: 1 fruit (2-5/8\" dia))",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    },
    {
     "line": "1  cherry, to garnish",
@@ -130812,50 +130610,42 @@
    },
    {
     "line": "1  lemon twist",
-    "food": "lemon",
-    "group": "seasoning",
-    "state": "raw",
-    "sr": {
-     "ndb": "09150",
-     "description": "Lemons, raw, without peel"
-    },
-    "grams": [
-     58.0,
-     58.0
-    ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": {
    "batch": {
-    "calories": 151.6,
-    "protein_g": 2.7,
-    "carbs_g": 12.0,
-    "fat_g": 1.7,
+    "calories": 134.8,
+    "protein_g": 2.1,
+    "carbs_g": 6.6,
+    "fat_g": 1.5,
     "saturated_fat_g": 0.1,
-    "fiber_g": 5.5,
-    "sugar_g": 2.1,
-    "sodium_mg": 3.5
+    "fiber_g": 3.9,
+    "sugar_g": 0.6,
+    "sodium_mg": 2.4
    },
    "per_serving": {
-    "calories": 151.6,
-    "protein_g": 2.7,
-    "carbs_g": 12.0,
-    "fat_g": 1.7,
+    "calories": 134.8,
+    "protein_g": 2.1,
+    "carbs_g": 6.6,
+    "fat_g": 1.5,
     "saturated_fat_g": 0.1,
-    "fiber_g": 5.5,
-    "sugar_g": 2.1,
-    "sodium_mg": 3.5
+    "fiber_g": 3.9,
+    "sugar_g": 0.6,
+    "sodium_mg": 2.4
    },
    "servings": 1,
    "at_least": [],
-   "left_out": [],
+   "left_out": [
+    "lemon twist"
+   ],
    "notes": []
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 91,
+   "dish_g": 33,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0,
@@ -146815,19 +146605,8 @@
    },
    {
     "line": "1  lemon twist, for garnish",
-    "food": "lemon",
-    "group": "seasoning",
-    "state": "raw",
-    "sr": {
-     "ndb": "09150",
-     "description": "Lemons, raw, without peel"
-    },
-    "grams": [
-     58.0,
-     58.0
-    ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": {
@@ -151647,19 +151426,8 @@
    },
    {
     "line": "1  narrow lemon twist, for garnish",
-    "food": "lemon",
-    "group": "seasoning",
-    "state": "raw",
-    "sr": {
-     "ndb": "09150",
-     "description": "Lemons, raw, without peel"
-    },
-    "grams": [
-     58.0,
-     58.0
-    ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": null,
@@ -151712,19 +151480,8 @@
    },
    {
     "line": "1  narrow lemon twist, for garnish",
-    "food": "lemon",
-    "group": "seasoning",
-    "state": "raw",
-    "sr": {
-     "ndb": "09150",
-     "description": "Lemons, raw, without peel"
-    },
-    "grams": [
-     58.0,
-     58.0
-    ],
-    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
    }
   ],
   "nutrition": null,

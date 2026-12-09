@@ -363,7 +363,7 @@ it("uses Drinks display wording in controls, headings and shared card metadata",
   // Explore adapts display titles too, while opening and saving retain the bundled identity.
   expect(labels.filter((label) => /\bcocktails?\b/i.test(label))).toEqual([]);
   await search("Old Fashioned");
-  expect(card("old-fashioned").props.accessibilityLabel).toBe("Old Fashioned, Drink, 3 min, 215 calories, 1.5 standard drinks");
+  expect(card("old-fashioned").props.accessibilityLabel).toBe("Old Fashioned, Drink, 3 min, 154 calories, 1.5 standard drinks, low sugar");
 });
 it("ignores repeated bookmark taps while a save is pending", async () => {
   const save = vi.spyOn(mocks.saved, "save");

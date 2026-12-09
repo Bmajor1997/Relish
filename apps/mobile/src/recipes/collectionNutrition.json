@@ -2572,8 +2572,8 @@
     "servings": 1,
     "plant": {
       "qualifying_g": 22,
-      "dish_g": 142,
-      "share": 0.158,
+      "dish_g": 84,
+      "share": 0.267,
       "per_serving_g": 22,
       "plants": 1,
       "veg_per_serving_g": 0,
@@ -2581,17 +2581,17 @@
     },
     "nutrition": {
       "per_serving": {
-        "calories": 111.3,
-        "protein_g": 1.0,
-        "carbs_g": 18.9,
-        "fat_g": 0.3,
+        "calories": 94.5,
+        "protein_g": 0.3,
+        "carbs_g": 13.5,
+        "fat_g": 0.1,
         "saturated_fat_g": 0.0,
-        "fiber_g": 2.3,
-        "sugar_g": 13.1,
-        "sodium_mg": 1.7
+        "fiber_g": 0.6,
+        "sugar_g": 11.6,
+        "sodium_mg": 0.6
       },
       "at_least": [],
-      "left_out": [],
+      "left_out": ["lemon twist"],
       "notes": []
     }
   },
@@ -3502,27 +3502,27 @@
   "2441300107": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 131,
-      "dish_g": 143,
-      "share": 0.919,
-      "per_serving_g": 131,
+      "qualifying_g": 0,
+      "dish_g": 12,
+      "share": 0.039,
+      "per_serving_g": 0,
       "plants": 1,
       "veg_per_serving_g": 0,
-      "fruit_per_serving_g": 131
+      "fruit_per_serving_g": 0
     },
     "nutrition": {
       "per_serving": {
-        "calories": 215.4,
-        "protein_g": 1.2,
-        "carbs_g": 21.9,
-        "fat_g": 0.2,
+        "calories": 153.8,
+        "protein_g": 0.0,
+        "carbs_g": 6.6,
+        "fat_g": 0.0,
         "saturated_fat_g": 0.0,
-        "fiber_g": 3.2,
-        "sugar_g": 18.8,
+        "fiber_g": 0.0,
+        "sugar_g": 6.5,
         "sodium_mg": 0.6
       },
       "at_least": [],
-      "left_out": ["Angostura bitters (no USDA data)", "cocktail cherry (optional, such as Luxardo)"],
+      "left_out": ["Angostura bitters (no USDA data)", "wide orange peel", "cocktail cherry (optional, such as Luxardo)"],
       "notes": ["'bourbon or rye (90 to 100 proof works best)': worked out with the first option, spirit"]
     }
   },
@@ -6289,6 +6289,21 @@
       "plants": 0,
       "veg_per_serving_g": 0,
       "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 155.7,
+        "protein_g": 0.3,
+        "carbs_g": 15.4,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 14.4,
+        "sodium_mg": 1.4
+      },
+      "at_least": [],
+      "left_out": ["orange peel"],
+      "notes": []
     }
   },
   "4305bf9b0f": {
@@ -6759,7 +6774,7 @@
     "servings": 1,
     "plant": {
       "qualifying_g": 0,
-      "dish_g": 91,
+      "dish_g": 33,
       "share": 0.0,
       "per_serving_g": 0,
       "plants": 0,
@@ -6768,17 +6783,17 @@
     },
     "nutrition": {
       "per_serving": {
-        "calories": 151.6,
-        "protein_g": 2.7,
-        "carbs_g": 12.0,
-        "fat_g": 1.7,
+        "calories": 134.8,
+        "protein_g": 2.1,
+        "carbs_g": 6.6,
+        "fat_g": 1.5,
         "saturated_fat_g": 0.1,
-        "fiber_g": 5.5,
-        "sugar_g": 2.1,
-        "sodium_mg": 3.5
+        "fiber_g": 3.9,
+        "sugar_g": 0.6,
+        "sodium_mg": 2.4
       },
       "at_least": [],
-      "left_out": [],
+      "left_out": ["lemon twist"],
       "notes": []
     }
   },
@@ -7057,27 +7072,27 @@
   "4ecdfe7805": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 131,
-      "dish_g": 162,
-      "share": 0.807,
-      "per_serving_g": 131,
-      "plants": 1,
+      "qualifying_g": 0,
+      "dish_g": 31,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
       "veg_per_serving_g": 0,
-      "fruit_per_serving_g": 131
+      "fruit_per_serving_g": 0
     },
     "nutrition": {
       "per_serving": {
-        "calories": 250.2,
-        "protein_g": 1.3,
-        "carbs_g": 28.2,
-        "fat_g": 0.2,
+        "calories": 188.6,
+        "protein_g": 0.1,
+        "carbs_g": 12.8,
+        "fat_g": 0.0,
         "saturated_fat_g": 0.0,
-        "fiber_g": 3.1,
-        "sugar_g": 23.3,
+        "fiber_g": 0.0,
+        "sugar_g": 11.0,
         "sodium_mg": 3.2
       },
       "at_least": [],
-      "left_out": [],
+      "left_out": ["wide orange peel"],
       "notes": []
     }
   },
@@ -7143,7 +7158,7 @@
     "servings": 1,
     "plant": {
       "qualifying_g": 0,
-      "dish_g": 60,
+      "dish_g": 2,
       "share": 0.0,
       "per_serving_g": 0,
       "plants": 0,
@@ -7152,17 +7167,17 @@
     },
     "nutrition": {
       "per_serving": {
-        "calories": 145.3,
-        "protein_g": 0.6,
-        "carbs_g": 5.4,
-        "fat_g": 0.2,
+        "calories": 128.4,
+        "protein_g": 0.0,
+        "carbs_g": 0.0,
+        "fat_g": 0.0,
         "saturated_fat_g": 0.0,
-        "fiber_g": 1.6,
-        "sugar_g": 1.4,
-        "sodium_mg": 1.7
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "sodium_mg": 0.6
       },
       "at_least": [],
-      "left_out": ["aromatic bitters (no USDA data)"],
+      "left_out": ["aromatic bitters (no USDA data)", "lemon twist"],
       "notes": []
     }
   },
@@ -9972,7 +9987,7 @@
     "servings": 1,
     "plant": {
       "qualifying_g": 0,
-      "dish_g": 100,
+      "dish_g": 42,
       "share": 0.0,
       "per_serving_g": 0,
       "plants": 0,
@@ -9981,17 +9996,17 @@
     },
     "nutrition": {
       "per_serving": {
-        "calories": 184.8,
-        "protein_g": 0.7,
-        "carbs_g": 15.9,
-        "fat_g": 0.2,
+        "calories": 168.0,
+        "protein_g": 0.1,
+        "carbs_g": 10.5,
+        "fat_g": 0.1,
         "saturated_fat_g": 0.0,
-        "fiber_g": 1.7,
-        "sugar_g": 10.9,
-        "sodium_mg": 2.0
+        "fiber_g": 0.1,
+        "sugar_g": 9.5,
+        "sodium_mg": 0.9
       },
       "at_least": [],
-      "left_out": [],
+      "left_out": ["lemon twist"],
       "notes": []
     }
   },
@@ -10698,8 +10713,8 @@
     "servings": 1,
     "plant": {
       "qualifying_g": 0,
-      "dish_g": 58,
-      "share": 0.0,
+      "dish_g": 0,
+      "share": 0,
       "per_serving_g": 0,
       "plants": 0,
       "veg_per_serving_g": 0,
@@ -10707,17 +10722,17 @@
     },
     "nutrition": {
       "per_serving": {
-        "calories": 166.0,
-        "protein_g": 0.6,
-        "carbs_g": 10.7,
-        "fat_g": 0.2,
+        "calories": 149.2,
+        "protein_g": 0.0,
+        "carbs_g": 5.3,
+        "fat_g": 0.0,
         "saturated_fat_g": 0.0,
-        "fiber_g": 1.6,
-        "sugar_g": 6.9,
-        "sodium_mg": 18.4
+        "fiber_g": 0.0,
+        "sugar_g": 5.4,
+        "sodium_mg": 17.3
       },
       "at_least": [],
-      "left_out": [],
+      "left_out": ["lemon twist"],
       "notes": []
     }
   },
@@ -11653,27 +11668,27 @@
   "7be983a308": {
     "servings": 4,
     "plant": {
-      "qualifying_g": 131,
-      "dish_g": 227,
-      "share": 0.578,
-      "per_serving_g": 33,
-      "plants": 1,
+      "qualifying_g": 0,
+      "dish_g": 38,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
       "veg_per_serving_g": 0,
-      "fruit_per_serving_g": 33
+      "fruit_per_serving_g": 0
     },
     "nutrition": {
       "per_serving": {
-        "calories": 85.2,
-        "protein_g": 0.7,
-        "carbs_g": 9.5,
+        "calories": 65.6,
+        "protein_g": 0.2,
+        "carbs_g": 4.3,
         "fat_g": 0.1,
         "saturated_fat_g": 0.0,
-        "fiber_g": 1.7,
-        "sugar_g": 7.0,
-        "sodium_mg": 3.4
+        "fiber_g": 0.5,
+        "sugar_g": 3.5,
+        "sodium_mg": 3.1
       },
       "at_least": [],
-      "left_out": [],
+      "left_out": ["orange, peel cut in one long strip", "lemon, peel cut in strips"],
       "notes": ["'orange curaçao or triple sec': worked out with the first option, orange"]
     }
   },
@@ -12002,27 +12017,27 @@
   "818468b205": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 131,
-      "dish_g": 141,
-      "share": 0.931,
-      "per_serving_g": 131,
-      "plants": 1,
+      "qualifying_g": 0,
+      "dish_g": 10,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
       "veg_per_serving_g": 0,
-      "fruit_per_serving_g": 131
+      "fruit_per_serving_g": 0
     },
     "nutrition": {
       "per_serving": {
-        "calories": 209.9,
-        "protein_g": 1.3,
-        "carbs_g": 20.3,
-        "fat_g": 0.2,
+        "calories": 148.3,
+        "protein_g": 0.0,
+        "carbs_g": 4.9,
+        "fat_g": 0.1,
         "saturated_fat_g": 0.0,
-        "fiber_g": 3.1,
-        "sugar_g": 16.7,
+        "fiber_g": 0.0,
+        "sugar_g": 4.4,
         "sodium_mg": 4.7
       },
       "at_least": [],
-      "left_out": [],
+      "left_out": ["orange peel twist"],
       "notes": []
     }
   },
@@ -17279,27 +17294,27 @@
   "bc389a4406": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 142,
-      "dish_g": 166,
-      "share": 0.855,
-      "per_serving_g": 142,
+      "qualifying_g": 11,
+      "dish_g": 35,
+      "share": 0.319,
+      "per_serving_g": 11,
       "plants": 1,
       "veg_per_serving_g": 0,
-      "fruit_per_serving_g": 142
+      "fruit_per_serving_g": 11
     },
     "nutrition": {
       "per_serving": {
-        "calories": 207.7,
-        "protein_g": 1.4,
-        "carbs_g": 19.7,
-        "fat_g": 0.2,
+        "calories": 146.1,
+        "protein_g": 0.2,
+        "carbs_g": 4.3,
+        "fat_g": 0.0,
         "saturated_fat_g": 0.0,
-        "fiber_g": 3.5,
-        "sugar_g": 15.6,
+        "fiber_g": 0.3,
+        "sugar_g": 3.4,
         "sodium_mg": 1.0
       },
       "at_least": [],
-      "left_out": ["aromatic bitters (no USDA data)"],
+      "left_out": ["aromatic bitters (no USDA data)", "orange twist"],
       "notes": []
     }
   },
@@ -17555,27 +17570,27 @@
   "c165119806": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 154,
-      "dish_g": 184,
-      "share": 0.833,
-      "per_serving_g": 154,
+      "qualifying_g": 22,
+      "dish_g": 53,
+      "share": 0.423,
+      "per_serving_g": 22,
       "plants": 1,
       "veg_per_serving_g": 0,
-      "fruit_per_serving_g": 154
+      "fruit_per_serving_g": 22
     },
     "nutrition": {
       "per_serving": {
-        "calories": 146.7,
-        "protein_g": 1.6,
-        "carbs_g": 20.7,
-        "fat_g": 0.3,
+        "calories": 85.1,
+        "protein_g": 0.4,
+        "carbs_g": 5.3,
+        "fat_g": 0.1,
         "saturated_fat_g": 0.0,
-        "fiber_g": 3.8,
-        "sugar_g": 16.0,
+        "fiber_g": 0.6,
+        "sugar_g": 3.8,
         "sodium_mg": 0.6
       },
       "at_least": [],
-      "left_out": [],
+      "left_out": ["orange twist"],
       "notes": []
     }
   },
@@ -20988,27 +21003,27 @@
   "e9cbdce805": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 132,
-      "dish_g": 132,
+      "qualifying_g": 1,
+      "dish_g": 1,
       "share": 1.0,
-      "per_serving_g": 132,
+      "per_serving_g": 1,
       "plants": 1,
       "veg_per_serving_g": 0,
-      "fruit_per_serving_g": 132
+      "fruit_per_serving_g": 1
     },
     "nutrition": {
       "per_serving": {
-        "calories": 229.1,
-        "protein_g": 1.3,
-        "carbs_g": 21.6,
-        "fat_g": 0.2,
+        "calories": 167.6,
+        "protein_g": 0.1,
+        "carbs_g": 6.2,
+        "fat_g": 0.0,
         "saturated_fat_g": 0.0,
-        "fiber_g": 3.2,
-        "sugar_g": 15.8,
+        "fiber_g": 0.0,
+        "sugar_g": 3.5,
         "sodium_mg": 4.4
       },
       "at_least": [],
-      "left_out": [],
+      "left_out": ["orange twist"],
       "notes": []
     }
   },

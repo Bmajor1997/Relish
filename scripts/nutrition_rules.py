@@ -328,6 +328,11 @@ def expand_lines(ingredients, foods):
             yield {"amount": m["amount"], "unit": (m["unit"] or "").strip(), "item": name}, ingredient
 
 
+DRINK_CITRUS_PEEL = re.compile(
+    r"\b(?:orange|lemon|lime|grapefruit|citrus)\b.*\b(?:peels?|twists?)\b|"
+    r"\b(?:peels?|twists?)\b.*\b(?:orange|lemon|lime|grapefruit|citrus)\b", re.I)
+
+
 def measure_recipe(recipe, foods, subset):
     """Everything the build stores for one meal recipe or version.
 
@@ -348,11 +353,18 @@ def measure_recipe(recipe, foods, subset):
     plant_problem = None
     for ingredient, whole in expand_lines(recipe["ingredients"], foods):
         item = ingredient["item"]
-        food, mentioned = match_food(foods, item)
         row = {"line": f'{ingredient["amount"]} {ingredient["unit"]} {item}'.strip(), "food": None}
         if whole is not ingredient:
             row["part_of"] = f'{whole["amount"]} {whole["unit"]} {whole["item"]}'.strip()
         rows.append(row)
+        # Expressed citrus peels and twists flavour drinks but are not whole fruit servings. Exclude these garnish
+        # lines before the meal mappings can give "1 orange peel" the USDA weight of a whole orange. Measured juice
+        # and actual whole fruit still follow the ordinary mappings; meal zest/peels used in cooking are unchanged.
+        if drink and DRINK_CITRUS_PEEL.search(item) and not re.search(r"\bjuice\b", item, re.I):
+            row["nutrition"] = "left out (citrus peel or twist garnish)"
+            excluded.append(item)
+            continue
+        food, mentioned = match_food(foods, item)
         # "olive oil, plus more to serve": the measured part is in the dish; only the extra is for the table. A part of a
         # combined line keeps the whole line's "to serve" or "optional".
         flags = re.sub(r"\bplus (?:more|extra)\b[^,;()]*", "", whole["item"] if whole is not ingredient else item)

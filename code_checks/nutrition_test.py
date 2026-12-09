@@ -308,6 +308,25 @@ class PlantPacked(unittest.TestCase):
         self.assertFalse(plant_packed({"unknown": "no amount"}, self.T))
 
 
+class DrinkGarnishes(unittest.TestCase):
+    def test_peels_and_twists_are_not_whole_fruit(self):
+        for garnish in ["wide orange peel", "lemon twist", "twist of lime", "grapefruit peel"]:
+            base = {**recipe(["2|oz|gin"], 1), "cocktail": {"alcoholic": True}}
+            decorated = {**base, "ingredients": base["ingredients"] + [line(f"1||{garnish}")]}
+            plain = measure_recipe(base, RESOLVED, SUBSET)
+            measured = measure_recipe(decorated, RESOLVED, SUBSET)
+            self.assertEqual(measured["nutrition"]["per_serving"], plain["nutrition"]["per_serving"])
+            self.assertIn(garnish, measured["nutrition"]["left_out"])
+            self.assertEqual(measured["plant"], plain["plant"])
+
+    def test_whole_fruit_and_juice_still_count(self):
+        for item in ["orange", "fresh orange juice"]:
+            drink = {**recipe([f"1|oz|{item}"], 1), "cocktail": {"alcoholic": True}}
+            measured = measure_recipe(drink, RESOLVED, SUBSET)
+            self.assertGreater(measured["nutrition"]["per_serving"]["calories"], 0)
+            self.assertNotIn(item, measured["nutrition"]["left_out"])
+
+
 class Fingerprint(unittest.TestCase):
     def test_any_change_to_amounts_items_or_yield_changes_it(self):
         a = recipe(STEW)

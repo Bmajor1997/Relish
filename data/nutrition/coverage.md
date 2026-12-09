@@ -5,7 +5,7 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 798; recipes including vegetarian and vegan versions: 917
-- With nutrition: 812 (89%)
+- With nutrition: 813 (89%)
 - With Plant-packed quantities: 872 (95%)
 - Meeting the quantity thresholds: 137
 
@@ -22,7 +22,6 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 2 × no weight for a slices of cucumber: 3 slices cucumber
 - 2 × no food mapping: 1/2  fresh fig, for garnish
 - 2 × no exact USDA food yet: flatbreads (naan and others): 4  wheat flatbreads
-- 2 × no food mapping: 1  small grapefruit twist, for garnish
 - 2 × no exact USDA food yet: harissa, sambal and other chili pastes: 1 1/2 tbsp harissa paste
 - 2 × no exact USDA food yet: red pepper paste: 1 tbsp red pepper paste
 - 2 × no exact USDA food yet: dashi: 3/4 cup dashi
@@ -39,7 +38,6 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no food mapping: 1  blackberry, for garnish
 - 1 × no food mapping: blackberries for garnish
 - 1 × no food mapping: 4  fresh blackberries
-- 1 × no food mapping: 1  grapefruit twist, for garnish
 - 1 × no weight for one strawberries: 3  strawberries
 - 1 × no amount: celery salt, lime wedge and pepper
 - 1 × no food mapping: 1/2 tsp prepared horseradish
@@ -62,7 +60,6 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: oat cream and oat milk: 1 cup unsweetened oat milk
 - 1 × no exact USDA food yet: flying fish: 8  flying fish fillets, or 1 1/2 lb thin white fish fillets, such as tilapia
 - 1 × no exact USDA food yet: raw conch (USDA lists only cooked conch): 1 1/2 lb cleaned conch meat (4 to 6 conchs)
-- 1 × no amount: orange peel
 - 1 × no food mapping: 2 oz honeydew purée
 - 1 × no food mapping: 1  soft pitted Medjool date, chopped
 - 1 × no food mapping: 1  oz aquafaba
