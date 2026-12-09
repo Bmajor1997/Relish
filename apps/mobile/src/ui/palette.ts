@@ -20,7 +20,7 @@ export type Palette = {
   control: string;
   danger: string;
   border: string;
-  /** A fresh green, with white text on top (5:1 contrast). */
+  /** The green behind the "Plant-packed" label, with white text on top (5:1 contrast). */
   fresh: string;
   freshText: string;
   /** High-contrast photo overlays, shared by light and dark themes. */
