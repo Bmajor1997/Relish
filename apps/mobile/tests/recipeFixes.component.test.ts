@@ -8,6 +8,8 @@ import { Alert, Share } from "react-native";
 import RecipeScreen from "../src/app/recipe";
 import { AppProvider, type CurrentRecipe } from "../src/AppContext";
 import type { Recipe } from "../src/recipes/types";
+import { OnboardingContext } from "../src/onboarding/onboardingContext";
+import { DEFAULT_ONBOARDING } from "../src/onboarding/onboarding";
 
 type Instance = {
   type: unknown;
@@ -179,6 +181,8 @@ const fake_saved = {
 
 let tree: Rendered | undefined;
 let start: CurrentRecipe;
+// The person's "Show calories" setting for the next screen opened (Settings, on by default).
+let show_calories = true;
 function Harness() {
   const [current, set_current] = useState<CurrentRecipe | null>(start);
   const [recipe_requests] = useState(create_recipe_requests);
@@ -204,7 +208,12 @@ function Harness() {
   useEffect(() => {
     mocks.latest = current;
   }, [current]);
-  return createElement(TestProvider, { value }, createElement(RecipeScreen));
+  const settings = { loaded: true, values: { ...DEFAULT_ONBOARDING, done: true, show_calories }, update: () => {} };
+  return createElement(
+    OnboardingContext.Provider,
+    { value: settings },
+    createElement(TestProvider, { value }, createElement(RecipeScreen)),
+  );
 }
 const text = () => JSON.stringify(tree!.toJSON());
 // A Related card: Home's photo card, which screen readers hear as "Grand Margarita. Drink. 5 min."
@@ -224,6 +233,7 @@ async function press(label: string) {
 
 beforeEach(() => {
   vi.resetAllMocks();
+  show_calories = true;
   mocks.collection.length = 0;
   mocks.photo.mockResolvedValue(null);
   mocks.width = 400;
@@ -858,5 +868,37 @@ describe("the Lighter version", () => {
   it("isn't offered for a dish without one", async () => {
     await open(ready(PASTA, "meal", { picked: true, bundledId: "chicken-pasta-bake" }));
     expect(tree!.root.findAllByProps({ label: "Lighter" })).toHaveLength(0);
+  });
+});
+
+describe("Show calories off", () => {
+  const bundled = async (id: string) => {
+    const { parse_recipe } = await import("../src/recipes/parse");
+    const raw = (await import("../src/recipes/collection.json")).default as Record<string, unknown>;
+    return parse_recipe(raw[id]);
+  };
+  it("leaves calories off a meal's page (tiles, badges, comparison line) and keeps the other nutrition", async () => {
+    const regular = await bundled("beef-stroganoff");
+    mocks.bundled_version.mockImplementation((_id: string, diet: string | null) =>
+      diet === null ? { recipe: regular, already: false } : null,
+    );
+    await open(ready(regular, "meal", { picked: true, bundledId: "beef-stroganoff" }));
+    expect(text()).toMatch(/calorie/i);
+    await act(async () => tree!.unmount());
+    show_calories = false;
+    await open(ready(regular, "meal", { picked: true, bundledId: "beef-stroganoff" }));
+    expect(text()).not.toMatch(/calorie/i);
+    expect(text()).toContain("Protein");
+    expect(tree!.root.findAll((i) => /calorie/i.test(String(i.props.accessibilityLabel ?? "")))).toHaveLength(0);
+  });
+  it("leaves calories off a drink's line and keeps its standard drinks", async () => {
+    const drink = await bundled("moscow-mule");
+    await open(ready(drink, "cocktail", { picked: true, bundledId: "moscow-mule" }));
+    expect(String(tree!.root.findByProps({ testID: "drink-line" }).props.children)).toMatch(/calories/);
+    await act(async () => tree!.unmount());
+    show_calories = false;
+    await open(ready(drink, "cocktail", { picked: true, bundledId: "moscow-mule" }));
+    expect(text()).not.toMatch(/calorie/i);
+    expect(String(tree!.root.findByProps({ testID: "drink-line" }).props.children)).toMatch(/standard drinks?/);
   });
 });
