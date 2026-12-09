@@ -214,3 +214,11 @@ it("fills a dinner with only a drink while preserving existing meals and that dr
   await act(async () => (nodes((node) => node.type === "UndoBar")[0].props.on_undo as () => void)());
   expect(await plan.list()).toEqual(before);
 });
+
+it("never offers a side salad for a drink-only dinner", async () => {
+  await plan.add({ day: day_key(today), meal: "dinner" }, library("moscow-mule"));
+  await render();
+  expect(nodes((node) => node.props.testID === "side-salad")).toHaveLength(0);
+  await tap(by("title", "Plan a balanced week"));
+  expect(nodes((node) => node.type === "View" && node.props.testID === "balanced-pick")).toHaveLength(7);
+});

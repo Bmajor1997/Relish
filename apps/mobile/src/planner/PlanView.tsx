@@ -175,6 +175,7 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
         (e) =>
           e.day === day &&
           e.meal === "dinner" &&
+          e.kind === "meal" &&
           needs_side_salad(health_facts(e.recipe, "meal")) &&
           !(entries ?? []).some((o) => o.day === day && o.meal === "dinner" && o.id !== e.id && /\b(?:salad|slaw)\b/i.test(o.recipe.title)),
       ) ?? null);
