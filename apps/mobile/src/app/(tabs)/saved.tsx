@@ -7,7 +7,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PremiumGate } from "../../paywall/PremiumGate";
 import { usePremium } from "../../paywall/usePremium";
-import { KITCHEN_SECTIONS, type KitchenSection } from "../../planner/kitchen";
+import { KITCHEN_SECTIONS, remember_kitchen_section, type KitchenSection } from "../../planner/kitchen";
 import { PantryView } from "../../planner/PantryView";
 import { PlanView } from "../../planner/PlanView";
 import { ShoppingView } from "../../planner/ShoppingView";
@@ -45,6 +45,7 @@ export default function KitchenScreen() {
 
   const choose = (next: KitchenSection) => {
     set_list_note(null);
+    remember_kitchen_section(next);
     set_section(next);
   };
   const back = () => choose("saved");
@@ -71,6 +72,7 @@ export default function KitchenScreen() {
           <PremiumGate reason="planner" kept="Your meal plan stays on this phone and comes back when Premium is on." on_back={back}>
             <PlanView
               on_list_ready={(note) => {
+                remember_kitchen_section("list");
                 set_section("list");
                 set_list_note(note);
               }}

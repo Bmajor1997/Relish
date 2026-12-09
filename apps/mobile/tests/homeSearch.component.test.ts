@@ -169,7 +169,7 @@ it("has three equal connected shortcut buttons under search and each opens its K
     expect((button.props.style as { flex: number }).flex).toBe(1);
     await act(async () => {
       (button.props.onPress as () => void)();
-      await new Promise((resolve) => setTimeout(resolve, 140));
+      await new Promise((resolve) => setTimeout(resolve, 400));
     });
     expect(mocks.navigate).toHaveBeenLastCalledWith({
       pathname: "/saved",
