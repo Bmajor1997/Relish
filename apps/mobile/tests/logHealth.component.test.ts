@@ -291,3 +291,27 @@ it("with Show calories off, Add to log and an entry's own page leave calories ou
     page.unmount();
   }
 });
+
+it("visibly marks unknown and partial daily nutrients instead of showing complete zero totals", async () => {
+  const log = create_portion_log(memory_storage(), "unknown-details");
+  mocks.app = { log, set_current: vi.fn() };
+  const at = local_at(new Date());
+  await log.add_manual({ kind: "meal", name: "Older entry", calories: 100, at });
+  const screen = await render(with_settings(true));
+  await settle();
+  expect(screen.root.findAllByProps({ testID: "log-extras" })[0]).toBeDefined();
+  expect(text(screen)).toContain("Unknown");
+  await act(async () => {
+    await log.add_manual({
+      kind: "meal",
+      name: "Known entry",
+      calories: 200,
+      at,
+      extras: { protein_g: 20, fiber_g: 5, fruit_veg_servings: 1 },
+    });
+  });
+  await settle();
+  expect(text(screen)).toContain("At least 20 g (partial)");
+  expect(text(screen)).toContain("At least 5 g (partial)");
+  await act(async () => screen.unmount());
+});

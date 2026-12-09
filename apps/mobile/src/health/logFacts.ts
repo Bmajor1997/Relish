@@ -5,6 +5,7 @@ import { CALORIE_GOAL_MAX, CALORIE_GOAL_MIN, FRUIT_VEG_SERVING_G } from "./rules
 /** The per-item extras an entry can carry, all per the whole portion logged. null means not known. */
 export type DayExtras = { protein_g: number | null; fiber_g: number | null; fruit_veg_servings: number | null };
 export type ExtraTotals = {
+  entries: number;
   protein_g: number;
   fiber_g: number;
   fruit_veg_servings: number;
@@ -21,6 +22,7 @@ export function fruit_veg_servings(veg_g: number | null, fruit_g: number | null)
 /** Adds up the extras; an entry without a value counts as missing, never as zero. */
 export function extra_totals(items: readonly DayExtras[]): ExtraTotals {
   const out: ExtraTotals = {
+    entries: items.length,
     protein_g: 0,
     fiber_g: 0,
     fruit_veg_servings: 0,
@@ -39,11 +41,15 @@ export function extra_totals(items: readonly DayExtras[]): ExtraTotals {
 
 /** "Protein 42 g · Fiber 18 g · Fruit and veg 3½ servings · Water 4 glasses", as separate parts. */
 export function extras_parts(totals: ExtraTotals, water_glasses: number): { key: string; label: string; value: string }[] {
+  const value_for = (key: keyof DayExtras, value: string) => {
+    if (totals.entries > 0 && totals.known[key] === 0) return "Unknown";
+    return totals.known[key] < totals.entries ? `At least ${value} (partial)` : value;
+  };
   const servings = Math.round(totals.fruit_veg_servings * 2) / 2;
   return [
-    { key: "protein", label: "Protein", value: `${Math.round(totals.protein_g)} g` },
-    { key: "fiber", label: "Fiber", value: `${Math.round(totals.fiber_g)} g` },
-    { key: "fruit-veg", label: "Fruit and veg", value: `${servings} serving${servings === 1 ? "" : "s"}` },
+    { key: "protein", label: "Protein", value: value_for("protein_g", `${Math.round(totals.protein_g)} g`) },
+    { key: "fiber", label: "Fiber", value: value_for("fiber_g", `${Math.round(totals.fiber_g)} g`) },
+    { key: "fruit-veg", label: "Fruit and veg", value: value_for("fruit_veg_servings", `${servings} serving${servings === 1 ? "" : "s"}`) },
     { key: "water", label: "Water", value: `${water_glasses} glass${water_glasses === 1 ? "" : "es"}` },
   ];
 }

@@ -360,6 +360,7 @@ describe("the log", () => {
       { protein_g: 12.4, fiber_g: 3, fruit_veg_servings: 1.5 },
     ]);
     expect(totals).toEqual({
+      entries: 3,
       protein_g: 42.4,
       fiber_g: 8,
       fruit_veg_servings: 3.5,
@@ -367,9 +368,9 @@ describe("the log", () => {
       known: { protein_g: 2, fiber_g: 2, fruit_veg_servings: 2 },
     });
     expect(extras_parts(totals, 1).map((p) => `${p.label} ${p.value}`)).toEqual([
-      "Protein 42 g",
-      "Fiber 8 g",
-      "Fruit and veg 3.5 servings",
+      "Protein At least 42 g (partial)",
+      "Fiber At least 8 g (partial)",
+      "Fruit and veg At least 3.5 servings (partial)",
       "Water 1 glass",
     ]);
     expect(fruit_veg_servings(160, 0)).toBe(2);
@@ -390,6 +391,7 @@ describe("the log", () => {
       entries,
       calories,
       extras: {
+        entries,
         protein_g: protein,
         fiber_g: entries ? 10 : 0,
         fruit_veg_servings: entries ? 2 : 0,
@@ -427,5 +429,22 @@ it("omits unknown weekly nutrients and qualifies averages based only on complete
   expect(mixed).toContain("Fruit and veg: about 0 servings a day (1 of 2 logged days with complete details).");
   expect(week_look_back([summary("a", [{ protein_g: 20, fiber_g: 5, fruit_veg_servings: 1 }, unknown])], false)).toEqual([
     "You logged something on 1 of 1 day.",
+  ]);
+});
+
+it("daily nutrient displays distinguish missing, partial and measured zero values", () => {
+  const unknown = { protein_g: null, fiber_g: null, fruit_veg_servings: null };
+  expect(
+    extras_parts(extra_totals([unknown]), 0)
+      .slice(0, 3)
+      .map((p) => p.value),
+  ).toEqual(["Unknown", "Unknown", "Unknown"]);
+  const partial = extras_parts(extra_totals([{ protein_g: 20, fiber_g: null, fruit_veg_servings: 0 }, unknown]), 0);
+  expect(partial.map((p) => p.value)).toEqual(["At least 20 g (partial)", "Unknown", "At least 0 servings (partial)", "0 glasses"]);
+  expect(extras_parts(extra_totals([{ protein_g: 0, fiber_g: 0, fruit_veg_servings: 0 }]), 0).map((p) => p.value)).toEqual([
+    "0 g",
+    "0 g",
+    "0 servings",
+    "0 glasses",
   ]);
 });
