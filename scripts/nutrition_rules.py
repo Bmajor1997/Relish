@@ -69,7 +69,7 @@ WEIGHT_UNITS = {"lb": 453.592, "lbs": 453.592, "pound": 453.592, "pounds": 453.5
                 "ounces": 28.3495, "g": 1.0, "kg": 1000.0}
 VOLUME_CUPS = {"cup": 1, "cups": 1, "tbsp": 1 / 16, "tablespoon": 1 / 16, "tablespoons": 1 / 16, "tsp": 1 / 48, "teaspoon": 1 / 48,
                "teaspoons": 1 / 48, "quart": 4, "quarts": 4, "pint": 2, "pints": 2, "fl oz": 1 / 8, "pinch": 1 / 768,
-               "big pinch": 1 / 384, "dash": 1 / 384, "ml": 1 / 236.588, "l": 1000 / 236.588}
+               "big pinch": 1 / 384, "dash": 1 / 384, "bar spoon": 1 / 48, "barspoon": 1 / 48, "ml": 1 / 236.588, "l": 1000 / 236.588}
 CONTAINERS = ("can", "cans", "jar", "jars", "bottle", "bottles", "tube", "packet", "bag", "box", "carton", "package")
 # Words that only say "about this much": they can't be weighed, so the amount counts as unknown.
 VAGUE = ("handful", "large handful", "servings", "portions", "small handful", "splash")
@@ -196,7 +196,7 @@ def ingredient_grams(food, ingredient):
     return (r[0] * per, r[1] * per), how
 
 
-GARNISH = re.compile(r"\b(?:garnish|to garnish|for garnish)\b", re.I)
+GARNISH = re.compile(r"\b(?:garnish|to garnish|for garnish|for the rim|to rim|for rimming)\b", re.I)
 OPTIONAL = re.compile(r"\boptional\b|\bnot eaten\b|\bfor the steamer\b|\bfor lining\b", re.I)
 FRYING = re.compile(r"\bfor (?:deep[- ]|shallow[- ]|pan[- ])?frying\b|\bfor the fryer\b|\bdeep-frying\b", re.I)
 # Salt for water that is drained away: how much the food keeps isn't known.
@@ -341,6 +341,9 @@ def measure_recipe(recipe, foods, subset):
     small_gaps = collections.defaultdict(set)  # nutrients USDA has no value for, in a few grams of an ingredient
     excluded = []
     plant_q_lo = plant_total_hi = 0.0
+    veg_lo = fruit_lo = 0.0  # vegetables and whole fruit on their own, for Veggie-packed and fruit and veg servings
+    # A drink's "oz" is a fluid ounce (a meal's is a weight), and its bitters come in dashes.
+    drink = bool(recipe.get("cocktail"))
     plant_names = set()
     plant_problem = None
     for ingredient, whole in expand_lines(recipe["ingredients"], foods):
@@ -399,6 +402,12 @@ def measure_recipe(recipe, foods, subset):
         if alternatives:
             row["alternatives"] = [f.key for f in mentioned]
             notes.add(f"'{item}': worked out with the first option, {food.key}")
+        if drink:
+            unit = re.sub(r"\s*\(.*\)$", "", ingredient["unit"].lower().strip())
+            if unit in ("oz", "ounce", "ounces") and food.cup:
+                ingredient = {**ingredient, "unit": "fl oz"}
+            elif unit in ("dashes", "drops", "drop"):
+                ingredient = {**ingredient, "unit": "dash"}
         try:
             (lo, hi), how = ingredient_grams(food, ingredient)
             row["grams"] = [round(lo, 1), round(hi, 1)]
@@ -498,6 +507,10 @@ def measure_recipe(recipe, foods, subset):
             hi = max(hi, hi * max((f.cooked_yield or 1.0) for f in mentioned) / grow)
         if qualifies:
             plant_q_lo += lo * grow
+            if food.group == "vegetable":
+                veg_lo += lo * grow
+            elif food.group == "fruit":
+                fruit_lo += lo * grow
             plant_total_hi += hi * grow
             plant_names.add(food.plant_name or food.key)
         else:
@@ -527,6 +540,8 @@ def measure_recipe(recipe, foods, subset):
         "share": round(plant_q_lo / plant_total_hi, 3) if plant_total_hi else 0,
         "per_serving_g": round(plant_q_lo / servings),
         "plants": len(plant_names),
+        "veg_per_serving_g": round(veg_lo / servings),
+        "fruit_per_serving_g": round(fruit_lo / servings),
     }
     return {"ingredients": rows, "nutrition": nutrition, "unknown": unknown_main, "plant": plant}
 

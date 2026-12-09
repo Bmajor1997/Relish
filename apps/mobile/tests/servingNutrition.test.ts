@@ -52,9 +52,14 @@ describe("the nutrition basis", () => {
     expect(built_facts(more)).toBeNull();
   });
 
-  it("only meals have build numbers", () => {
+  it("works drinks out the same way: most have build numbers, and a mule's fluid ounces are measured as liquid", () => {
     const drinks = Object.values(R).filter((r) => (r as Recipe).cocktail);
-    expect(drinks.filter((r) => built_facts(r as Recipe))).toEqual([]);
+    const built = drinks.filter((r) => built_facts(r as Recipe)?.nutrition);
+    expect(built.length / drinks.length).toBeGreaterThan(0.75);
+    const mule = built_facts(meal("moscow-mule"))!.nutrition!.per_serving;
+    // 2 oz vodka (about 128 calories) and 4 oz ginger beer (about 45).
+    expect(mule.calories).toBeGreaterThan(150);
+    expect(mule.calories).toBeLessThan(200);
   });
 });
 

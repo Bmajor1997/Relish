@@ -347,6 +347,46 @@
     }
    ]
   },
+  "Cheese, mozzarella, low moisture, part-skim": {
+   "ndb": "01029",
+   "per_100g": {
+    "208": 295.0,
+    "203": 23.75,
+    "205": 5.58,
+    "204": 19.78,
+    "606": 11.295,
+    "291": 0.0,
+    "269": 1.9,
+    "307": 666.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup, diced",
+     "g": 132.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup, shredded",
+     "g": 113.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "oz",
+     "g": 28.35
+    },
+    {
+     "amount": 1.0,
+     "desc": "cubic inch",
+     "g": 18.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "slice (1 oz)",
+     "g": 28.0
+    }
+   ]
+  },
   "Cheese, parmesan, grated": {
    "ndb": "01032",
    "per_100g": {
@@ -674,6 +714,36 @@
      "amount": 1.0,
      "desc": "tbsp",
      "g": 15.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "quart",
+     "g": 976.0
+    }
+   ]
+  },
+  "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D": {
+   "ndb": "01082",
+   "per_100g": {
+    "208": 42.0,
+    "203": 3.37,
+    "205": 4.99,
+    "204": 0.97,
+    "606": 0.633,
+    "291": 0.0,
+    "269": 5.2,
+    "307": 44.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 244.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 30.5
     },
     {
      "amount": 1.0,
@@ -1049,6 +1119,26 @@
      "amount": 1.0,
      "desc": "cup, crumbled",
      "g": 122.0
+    }
+   ]
+  },
+  "Yogurt, Greek, plain, nonfat": {
+   "ndb": "01256",
+   "per_100g": {
+    "208": 59.0,
+    "203": 10.19,
+    "205": 3.6,
+    "204": 0.39,
+    "606": 0.117,
+    "291": 0.0,
+    "269": 3.24,
+    "307": 36.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "container",
+     "g": 170.0
     }
    ]
   },
@@ -3506,6 +3596,36 @@
     }
    ]
   },
+  "Apple juice, canned or bottled, unsweetened, without added ascorbic acid": {
+   "ndb": "09016",
+   "per_100g": {
+    "208": 46.0,
+    "203": 0.1,
+    "205": 11.3,
+    "204": 0.13,
+    "606": 0.022,
+    "291": 0.2,
+    "269": 9.62,
+    "307": 4.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 248.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 31.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "drink box (8.45 fl oz)",
+     "g": 262.0
+    }
+   ]
+  },
   "Apricots, dried, sulfured, uncooked": {
    "ndb": "09032",
    "per_100g": {
@@ -3528,6 +3648,31 @@
      "amount": 1.0,
      "desc": "half",
      "g": 3.5
+    }
+   ]
+  },
+  "Apricot nectar, canned, without added ascorbic acid": {
+   "ndb": "09036",
+   "per_100g": {
+    "208": 56.0,
+    "203": 0.37,
+    "205": 14.39,
+    "204": 0.09,
+    "606": 0.006,
+    "291": 0.6,
+    "269": 13.79,
+    "307": 3.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 251.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 31.4
     }
    ]
   },
@@ -3663,6 +3808,36 @@
      "amount": 0.25,
      "desc": "cup",
      "g": 40.0
+    }
+   ]
+  },
+  "Grapefruit juice, white, raw": {
+   "ndb": "09128",
+   "per_100g": {
+    "208": 39.0,
+    "203": 0.5,
+    "205": 9.2,
+    "204": 0.1,
+    "606": 0.014,
+    "291": 0.1,
+    "269": 9.1,
+    "307": 1.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 247.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 30.9
+    },
+    {
+     "amount": 1.0,
+     "desc": "fruit yields",
+     "g": 196.0
     }
    ]
   },
@@ -4065,6 +4240,56 @@
     }
    ]
   },
+  "Passion-fruit juice, yellow, raw": {
+   "ndb": "09233",
+   "per_100g": {
+    "208": 60.0,
+    "203": 0.67,
+    "205": 14.45,
+    "204": 0.18,
+    "606": 0.015,
+    "291": 0.2,
+    "269": 14.25,
+    "307": 6.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 247.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 30.9
+    }
+   ]
+  },
+  "Peach nectar, canned, without added ascorbic acid": {
+   "ndb": "09251",
+   "per_100g": {
+    "208": 54.0,
+    "203": 0.27,
+    "205": 13.92,
+    "204": 0.02,
+    "606": 0.002,
+    "291": 0.6,
+    "269": 13.32,
+    "307": 7.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 249.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 31.1
+    }
+   ]
+  },
   "Pears, raw": {
    "ndb": "09252",
    "per_100g": {
@@ -4110,6 +4335,31 @@
     }
    ]
   },
+  "Pear nectar, canned, without added ascorbic acid": {
+   "ndb": "09262",
+   "per_100g": {
+    "208": 60.0,
+    "203": 0.11,
+    "205": 15.76,
+    "204": 0.01,
+    "606": 0.001,
+    "291": 0.6,
+    "269": 15.16,
+    "307": 4.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 250.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 31.2
+    }
+   ]
+  },
   "Pineapple, raw, all varieties": {
    "ndb": "09266",
    "per_100g": {
@@ -4147,6 +4397,31 @@
      "amount": 1.0,
      "desc": "slice, thin (3-1/2\" dia x 1/2\" thick)",
      "g": 56.0
+    }
+   ]
+  },
+  "Pineapple juice, canned or bottled, unsweetened, without added ascorbic acid": {
+   "ndb": "09273",
+   "per_100g": {
+    "208": 53.0,
+    "203": 0.36,
+    "205": 12.87,
+    "204": 0.12,
+    "606": 0.008,
+    "291": 0.2,
+    "269": 9.98,
+    "307": 2.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 250.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 31.3
     }
    ]
   },
@@ -4432,6 +4707,71 @@
      "amount": 1.0,
      "desc": "date, pitted",
      "g": 24.0
+    }
+   ]
+  },
+  "Guava nectar, canned, with added ascorbic acid": {
+   "ndb": "09435",
+   "per_100g": {
+    "208": 63.0,
+    "203": 0.09,
+    "205": 16.25,
+    "204": 0.06,
+    "606": 0.02,
+    "291": 1.0,
+    "269": 12.95,
+    "307": 6.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 251.0
+    }
+   ]
+  },
+  "Mango nectar, canned": {
+   "ndb": "09436",
+   "per_100g": {
+    "208": 51.0,
+    "203": 0.11,
+    "205": 13.12,
+    "204": 0.06,
+    "606": 0.014,
+    "291": 0.3,
+    "269": 12.45,
+    "307": 5.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 251.0
+    }
+   ]
+  },
+  "Pomegranate juice, bottled": {
+   "ndb": "09442",
+   "per_100g": {
+    "208": 54.0,
+    "203": 0.15,
+    "205": 13.13,
+    "204": 0.29,
+    "606": 0.077,
+    "291": 0.1,
+    "269": 12.65,
+    "307": 9.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 249.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 31.4
     }
    ]
   },
@@ -6810,6 +7150,31 @@
     }
    ]
   },
+  "Tomato juice, canned, with salt added": {
+   "ndb": "11540",
+   "per_100g": {
+    "208": 17.0,
+    "203": 0.85,
+    "205": 3.53,
+    "204": 0.29,
+    "606": 0.019,
+    "291": 0.4,
+    "269": 2.58,
+    "307": 253.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 243.0
+    },
+    {
+     "amount": 6.0,
+     "desc": "fl oz",
+     "g": 182.0
+    }
+   ]
+  },
   "Tomato products, canned, paste, without salt added": {
    "ndb": "11546",
    "per_100g": {
@@ -7835,6 +8200,31 @@
     }
    ]
   },
+  "Nuts, coconut cream, canned, sweetened": {
+   "ndb": "12116",
+   "per_100g": {
+    "208": 357.0,
+    "203": 1.17,
+    "205": 53.21,
+    "204": 16.31,
+    "606": 15.472,
+    "291": 0.2,
+    "269": 51.5,
+    "307": 36.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "tbsp",
+     "g": 19.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 296.0
+    }
+   ]
+  },
   "Nuts, coconut milk, canned (liquid expressed from grated meat and water)": {
    "ndb": "12118",
    "per_100g": {
@@ -7857,6 +8247,36 @@
      "amount": 1.0,
      "desc": "tbsp",
      "g": 15.0
+    }
+   ]
+  },
+  "Nuts, coconut water (liquid from coconuts)": {
+   "ndb": "12119",
+   "per_100g": {
+    "208": 19.0,
+    "203": 0.72,
+    "205": 3.71,
+    "204": 0.2,
+    "606": 0.176,
+    "291": 1.1,
+    "269": 2.61,
+    "307": 105.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 240.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "tbsp",
+     "g": 15.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "coconut yields",
+     "g": 206.0
     }
    ]
   },
@@ -8290,6 +8710,81 @@
     }
    ]
   },
+  "Alcoholic beverage, creme de menthe, 72 proof": {
+   "ndb": "14034",
+   "per_100g": {
+    "208": 371.0,
+    "203": 0.0,
+    "205": 41.6,
+    "204": 0.3,
+    "606": 0.014,
+    "291": 0.0,
+    "269": 41.6,
+    "307": 5.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 33.6
+    },
+    {
+     "amount": 1.0,
+     "desc": "jigger 1.5 fl oz",
+     "g": 50.0
+    }
+   ]
+  },
+  "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof": {
+   "ndb": "14037",
+   "per_100g": {
+    "208": 231.0,
+    "203": 0.0,
+    "205": 0.0,
+    "204": 0.0,
+    "606": 0.0,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 1.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 27.8
+    },
+    {
+     "amount": 1.0,
+     "desc": "jigger (1.5 fl oz)",
+     "g": 42.0
+    }
+   ]
+  },
+  "Alcoholic beverage, wine, dessert, sweet": {
+   "ndb": "14057",
+   "per_100g": {
+    "208": 160.0,
+    "203": 0.2,
+    "205": 13.69,
+    "204": 0.0,
+    "606": 0.0,
+    "291": 0.0,
+    "269": 7.78,
+    "307": 9.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 29.5
+    },
+    {
+     "amount": 1.0,
+     "desc": "glass (3.5 fl oz)",
+     "g": 103.0
+    }
+   ]
+  },
   "Alcoholic beverage, wine, table, red": {
    "ndb": "14096",
    "per_100g": {
@@ -8340,6 +8835,196 @@
     }
    ]
   },
+  "Beverages, carbonated, club soda": {
+   "ndb": "14121",
+   "per_100g": {
+    "208": 0.0,
+    "203": 0.0,
+    "205": 0.0,
+    "204": 0.0,
+    "606": 0.0,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 21.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 29.6
+    },
+    {
+     "amount": 1.0,
+     "desc": "can or bottle (16 fl oz)",
+     "g": 474.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "can or bottle (12 fl oz)",
+     "g": 355.0
+    }
+   ]
+  },
+  "Beverages, carbonated, ginger ale": {
+   "ndb": "14136",
+   "per_100g": {
+    "208": 34.0,
+    "203": 0.0,
+    "205": 8.76,
+    "204": 0.0,
+    "606": 0.0,
+    "291": 0.0,
+    "269": 8.9,
+    "307": 7.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 30.5
+    },
+    {
+     "amount": 1.0,
+     "desc": "can or bottle (16 fl oz)",
+     "g": 488.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "can or bottle (12 fl oz)",
+     "g": 366.0
+    }
+   ]
+  },
+  "Beverages, carbonated, lemon-lime soda, no caffeine": {
+   "ndb": "14144",
+   "per_100g": {
+    "208": 41.0,
+    "203": 0.09,
+    "205": 10.42,
+    "204": 0.0,
+    "606": 0.0,
+    "291": 0.0,
+    "269": 10.38,
+    "307": 10.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 30.8
+    },
+    {
+     "amount": 1.0,
+     "desc": "drink (12 fl oz)",
+     "g": 368.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "drink, small (16 fl oz)",
+     "g": 491.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "drink, medium (22 fl oz)",
+     "g": 675.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "drink, large (32 fl oz)",
+     "g": 982.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "drink, extra large (44 fl oz)",
+     "g": 1351.0
+    }
+   ]
+  },
+  "Beverages, carbonated, cola, regular": {
+   "ndb": "14148",
+   "per_100g": {
+    "208": 42.0,
+    "203": 0.0,
+    "205": 10.36,
+    "204": 0.25,
+    "606": 0.0,
+    "291": 0.0,
+    "269": 9.94,
+    "307": 3.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 30.7
+    },
+    {
+     "amount": 1.0,
+     "desc": "can or bottle (12 fl oz)",
+     "g": 370.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "can or bottle (16 fl oz)",
+     "g": 492.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "drink, small (16 fl oz)",
+     "g": 492.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "drink, medium (22 fl oz)",
+     "g": 676.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "drink, large (32 fl oz)",
+     "g": 984.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "drink, extra large (44 fl oz)",
+     "g": 1353.0
+    }
+   ]
+  },
+  "Beverages, carbonated, tonic water": {
+   "ndb": "14155",
+   "per_100g": {
+    "208": 34.0,
+    "203": 0.0,
+    "205": 8.8,
+    "204": 0.0,
+    "606": 0.0,
+    "291": 0.0,
+    "269": 8.8,
+    "307": 12.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 30.5
+    },
+    {
+     "amount": 1.0,
+     "desc": "bottle (11 fl oz)",
+     "g": 336.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "can or bottle (16 fl oz)",
+     "g": 488.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "can or bottle (12 fl oz)",
+     "g": 366.0
+    }
+   ]
+  },
   "Beverages, coffee, brewed, prepared with tap water": {
    "ndb": "14209",
    "per_100g": {
@@ -8387,6 +9072,161 @@
      "amount": 1.0,
      "desc": "fl oz",
      "g": 29.6
+    }
+   ]
+  },
+  "Cranberry juice cocktail, bottled": {
+   "ndb": "14242",
+   "per_100g": {
+    "208": 54.0,
+    "203": 0.0,
+    "205": 13.52,
+    "204": 0.1,
+    "606": 0.009,
+    "291": 0.0,
+    "269": 11.87,
+    "307": 2.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 31.6
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup (8 fl oz)",
+     "g": 253.0
+    }
+   ]
+  },
+  "Lemonade, frozen concentrate, white, prepared with water": {
+   "ndb": "14293",
+   "per_100g": {
+    "208": 40.0,
+    "203": 0.07,
+    "205": 10.42,
+    "204": 0.04,
+    "606": 0.006,
+    "291": 0.0,
+    "269": 9.98,
+    "307": 4.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 30.9
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup 8 fl oz",
+     "g": 247.0
+    }
+   ]
+  },
+  "Beverages, tea, black, brewed, prepared with tap water": {
+   "ndb": "14355",
+   "per_100g": {
+    "208": 1.0,
+    "203": 0.0,
+    "205": 0.3,
+    "204": 0.0,
+    "606": 0.002,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 3.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 29.6
+    },
+    {
+     "amount": 6.0,
+     "desc": "fl oz",
+     "g": 178.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup (8 fl oz)",
+     "g": 237.0
+    }
+   ]
+  },
+  "Alcoholic beverage, liqueur, coffee, 53 proof": {
+   "ndb": "14414",
+   "per_100g": {
+    "208": 336.0,
+    "203": 0.1,
+    "205": 46.8,
+    "204": 0.3,
+    "606": 0.106,
+    "291": 0.0,
+    "269": 38.3,
+    "307": 8.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 34.8
+    },
+    {
+     "amount": 1.0,
+     "desc": "serving 1.5 fl oz",
+     "g": 52.0
+    }
+   ]
+  },
+  "Alcoholic beverage, liqueur, coffee with cream, 34 proof": {
+   "ndb": "14415",
+   "per_100g": {
+    "208": 327.0,
+    "203": 2.8,
+    "205": 20.9,
+    "204": 15.7,
+    "606": 9.664,
+    "291": 0.0,
+    "269": 19.76,
+    "307": 92.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 31.1
+    },
+    {
+     "amount": 1.5,
+     "desc": "fl oz",
+     "g": 47.0
+    }
+   ]
+  },
+  "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 100 proof": {
+   "ndb": "14533",
+   "per_100g": {
+    "208": 295.0,
+    "203": 0.0,
+    "205": 0.0,
+    "204": 0.0,
+    "606": 0.0,
+    "291": 0.0,
+    "269": null,
+    "307": 1.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 27.8
+    },
+    {
+     "amount": 1.5,
+     "desc": "fl oz",
+     "g": 42.0
     }
    ]
   },
@@ -11800,6 +12640,26 @@
     }
    ]
   },
+  "Beef, ground, 93% lean meat / 7% fat, raw": {
+   "ndb": "23472",
+   "per_100g": {
+    "208": 152.0,
+    "203": 20.85,
+    "205": 0.0,
+    "204": 7.0,
+    "606": 2.878,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 66.0
+   },
+   "weights": [
+    {
+     "amount": 4.0,
+     "desc": "oz",
+     "g": 113.0
+    }
+   ]
+  },
   "Beef, ground, 85% lean meat / 15% fat, raw": {
    "ndb": "23567",
    "per_100g": {
@@ -11932,6 +12792,56 @@
      "amount": 1.0,
      "desc": "piece",
      "g": 68.0
+    }
+   ]
+  },
+  "Syrups, grenadine": {
+   "ndb": "42040",
+   "per_100g": {
+    "208": 268.0,
+    "203": 0.0,
+    "205": 66.91,
+    "204": 0.0,
+    "606": 0.0,
+    "291": 0.0,
+    "269": 46.55,
+    "307": 27.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "tbsp",
+     "g": 20.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "tsp",
+     "g": 6.7
+    }
+   ]
+  },
+  "Cranberry juice, unsweetened": {
+   "ndb": "43382",
+   "per_100g": {
+    "208": 46.0,
+    "203": 0.39,
+    "205": 12.2,
+    "204": 0.13,
+    "606": 0.01,
+    "291": 0.1,
+    "269": 12.1,
+    "307": 2.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 253.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "fl oz",
+     "g": 31.6
     }
    ]
   },

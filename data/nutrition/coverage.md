@@ -4,60 +4,151 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
-- Meals: 393; recipes including vegetarian and vegan versions: 485
-- With nutrition: 444 (92%)
-- With Plant-packed quantities: 485 (100%)
-- Meeting the quantity thresholds: 136
+- Meals: 798; recipes including vegetarian and vegan versions: 917
+- With nutrition: 812 (89%)
+- With Plant-packed quantities: 872 (95%)
+- Meeting the quantity thresholds: 137
 
 ## Lines that need a food mapping or an amount
 
 Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count is how many recipes use it.
 
+- 4 × no food mapping: 1  cocktail cherry, for garnish
+- 3 × no food mapping: 1/2  ripe red plum, pitted and chopped
+- 2 × no food mapping: 1  thin apricot slice, for garnish
+- 2 × no food mapping: 4  blackberries
+- 2 × no weight for one blueberries: 8  blueberries
+- 2 × no food mapping: 2 oz fresh clementine juice
+- 2 × no weight for a slices of cucumber: 3 slices cucumber
+- 2 × no food mapping: 1/2  fresh fig, for garnish
 - 2 × no exact USDA food yet: flatbreads (naan and others): 4  wheat flatbreads
+- 2 × no food mapping: 1  small grapefruit twist, for garnish
 - 2 × no exact USDA food yet: harissa, sambal and other chili pastes: 1 1/2 tbsp harissa paste
 - 2 × no exact USDA food yet: red pepper paste: 1 tbsp red pepper paste
 - 2 × no exact USDA food yet: dashi: 3/4 cup dashi
+- 2 × no food mapping: 1/2  ripe kiwi, peeled and chopped
+- 2 × no food mapping: 1  thin plum slice, for garnish
+- 2 × no food mapping: 1/2  strawberry, for garnish
+- 2 × no food mapping: 3 oz strained fresh watermelon juice
+- 2 × no food mapping: 3/4 oz unsweetened yuzu juice
+- 1 × no amount: apple slice
+- 1 × no food mapping: 1  thin fresh apricot wedge, for garnish
 - 1 × no exact USDA food yet: empanada dough: 12  empanada dough rounds
+- 1 × no food mapping: 2 oz white peach puree
+- 1 × no food mapping: 5  blackberries
+- 1 × no food mapping: 1  blackberry, for garnish
+- 1 × no food mapping: blackberries for garnish
+- 1 × no food mapping: 4  fresh blackberries
+- 1 × no food mapping: 1  grapefruit twist, for garnish
+- 1 × no weight for one strawberries: 3  strawberries
+- 1 × no amount: celery salt, lime wedge and pepper
+- 1 × no food mapping: 1/2 tsp prepared horseradish
+- 1 × no amount: pinch of celery salt and black pepper
 - 1 × no food mapping: 1 cup farofa (toasted manioc meal), to serve
 - 1 × no exact USDA food yet: pickled turnips, carrots and onions: 1/2 cup pickled carrot
+- 1 × no food mapping: 1/2 cup ripe cantaloupe cubes
+- 1 × no food mapping: 1  small cantaloupe wedge, for garnish
+- 1 × no food mapping: Tajín, to rim (optional)
+- 1 × no food mapping: 1 tsp smooth cherry preserves
+- 1 × no food mapping: 1  pitted fresh cherry, for garnish
+- 1 × no food mapping: 1 oz unsweetened cherry juice
+- 1 × no food mapping: cherry garnish
 - 1 × no exact USDA food yet: cashew cream: 3/4 cup cashew cream
 - 1 × no food mapping: 1 tsp red fermented bean curd or a few drops red food coloring (optional)
 - 1 × no exact USDA food yet: mandarin pancakes: 20  mandarin pancakes, warmed
 - 1 × no exact USDA food yet: canned clams (USDA has no figure for how much of a can is clam and how much is juice): 3 cans (6.5 oz) chopped clams, with juice
+- 1 × no food mapping: 1  small clementine twist, for garnish
+- 1 × no food mapping: 1  clementine wheel, for garnish
+- 1 × no exact USDA food yet: oat cream and oat milk: 1 cup unsweetened oat milk
 - 1 × no exact USDA food yet: flying fish: 8  flying fish fillets, or 1 1/2 lb thin white fish fillets, such as tilapia
 - 1 × no exact USDA food yet: raw conch (USDA lists only cooked conch): 1 1/2 lb cleaned conch meat (4 to 6 conchs)
+- 1 × no amount: orange peel
+- 1 × no food mapping: 2 oz honeydew purée
+- 1 × no food mapping: 1  soft pitted Medjool date, chopped
+- 1 × no food mapping: 1  oz aquafaba
+- 1 × no food mapping: 1/2  fresh passion fruit, to garnish
 - 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1/2 cup finely crumbled vegan feta-style cheese
+- 1 × no weight for one grapes: 5  green grapes
+- 1 × no food mapping: 1  ripe fig, stem removed and chopped
+- 1 × no food mapping: 1 tsp smooth fig preserves
 - 1 × no exact USDA food yet: oxtail: 3 lb oxtail, in pieces
 - 1 × no exact USDA food yet: annatto oil: 2 tbsp annatto oil or 1 tsp annatto powder
 - 1 × no exact USDA food yet: soup and seasoning mixes: 1 packet (1.4 oz) sinigang tamarind soup mix
 - 1 × no exact USDA food yet: oat cream and oat milk: 1 cup oat cream, for cooking
+- 1 × no food mapping: 2 oz unsweetened red grape juice
+- 1 × no food mapping: 1  grapefruit half-wheel, for garnish
+- 1 × no food mapping: 1  grapefruit wedge, to garnish
 - 1 × no exact USDA food yet: harissa, sambal and other chili pastes: 1 tbsp harissa paste
+- 1 × no food mapping: 1/2 cup ripe honeydew melon cubes
+- 1 × no food mapping: 1 oz passion fruit purée
 - 1 × no exact USDA food yet: fermented rice and lentil batter: 3 cups idli batter (fermented rice and urad dal)
 - 1 × no exact USDA food yet: drumstick (moringa) pods: 1/3 cup drumstick (moringa pod) pieces
+- 1 × no weight for a slices of cucumber: 2 slices cucumber
 - 1 × no exact USDA food yet: Anaheim, sivri and other long peppers: 4  long green peppers, grilled
 - 1 × no exact USDA food yet: cooked risotto: 3 cups cold leftover risotto
 - 1 × no exact USDA food yet: dashi: 1/2 cup dashi
+- 1 × no food mapping: 1  maraschino cherry, to garnish
 - 1 × no exact USDA food yet: kimchi juice: 1/3 cup kimchi juice from the jar
+- 1 × no food mapping: 1  kiwi half-slice, for garnish
 - 1 × no exact USDA food yet: anchovy broth: 1 1/2 cups anchovy broth
 - 1 × no exact USDA food yet: fish cakes: 4 oz fish cakes, sliced
 - 1 × no exact USDA food yet: flatbreads (naan and others): 4  vegan wheat flatbreads
 - 1 × no exact USDA food yet: laksa and other curry pastes: 3 tbsp laksa paste
+- 1 × no food mapping: 2 oz lychee juice
+- 1 × no food mapping: 1  drained canned lychee, for garnish
 - 1 × no exact USDA food yet: fermented rice and lentil batter: 3 cups dosa batter (fermented rice and urad dal)
+- 1 × no food mapping: 1 tsp matcha powder
+- 1 × no exact USDA food yet: oat cream and oat milk: 4 oz unsweetened oat milk
 - 1 × no exact USDA food yet: bone-in short ribs: 4 lb beef chuck and short ribs
+- 1 × no food mapping: 1  grapefruit wedge
+- 1 × no amount: gluten-free chocolate syrup (such as Hershey's), for the glass
 - 1 × no exact USDA food yet: dashi: 2/3 cup dashi
 - 1 × no exact USDA food yet: takoyaki sauce and Japanese mayonnaise: 1 tbsp Japanese mayonnaise
+- 1 × no food mapping: 1  cocktail cherry (optional, such as Luxardo)
 - 1 × no exact USDA food yet: paneer: 8 oz paneer, cubed
+- 1 × no food mapping: 1 oz unsweetened passion-fruit purée
+- 1 × no food mapping: 1 oz unsweetened passion fruit puree
+- 1 × no food mapping: 1/2  passion fruit, for garnish
+- 1 × no food mapping: 1/2  ripe peach, pitted and chopped
+- 1 × no food mapping: 1  thin peach wedge, for garnish
+- 1 × no food mapping: 1  fresh peach slice
+- 1 × no food mapping: 2 oz pear juice
+- 1 × no food mapping: 1/4 oz Islay single malt, to float
 - 1 × no exact USDA food yet: bones simmered for stock (what they give the broth isn't known): 4 lb beef bones (knuckle and marrow)
 - 1 × no exact USDA food yet: oxtail: 1 lb oxtail if you can find it
+- 1 × no weight for one strawberries: 2  strawberries, sliced
+- 1 × no food mapping: 1  thin red-plum fan, for garnish
+- 1 × no food mapping: 1 oz passion fruit puree
+- 1 × no food mapping: 1 tsp fresh passionfruit pulp
 - 1 × no food mapping: coleslaw, to serve
+- 1 × no weight for one raspberries: 5  raspberries
+- 1 × no food mapping: raspberry garnish
+- 1 × no weight for one raspberries: 6  raspberries
+- 1 × no food mapping: 1 drop food-grade rosewater
+- 1 × no food mapping: 2  blackberries, to garnish
+- 1 × no food mapping: 2 oz unsweetened plum juice
+- 1 × no food mapping: 1  thin plum slice
+- 1 × no food mapping: 1  cherry, to garnish
+- 1 × no food mapping: 1/2 oz elderflower cordial
 - 1 × no exact USDA food yet: spring roll and rice paper wrappers: 20  spring roll wrappers
 - 1 × no exact USDA food yet: cooked chicken curry: 8 oz cooked chicken curry, shredded
 - 1 × no exact USDA food yet: cooked chicken curry: 1/2 cup cooked chicken curry, shredded
+- 1 × no weight for one strawberries: 3  ripe strawberries, hulled and chopped
+- 1 × no weight for one strawberries: 2  strawberries
+- 1 × no weight for one strawberries: 3  strawberries, hulled and chopped
+- 1 × no weight for one strawberries: 2  strawberries, hulled
 - 1 × no exact USDA food yet: dashi: 1 1/2 cups dashi
 - 1 × no exact USDA food yet: takoyaki sauce and Japanese mayonnaise: 1/4 cup takoyaki sauce
 - 1 × no exact USDA food yet: takoyaki sauce and Japanese mayonnaise: 2 tbsp Japanese mayonnaise
 - 1 × no exact USDA food yet: red or green chile sauce (a cooked sauce, not raw peppers): 1 1/2 cups red chile sauce
+- 1 × no food mapping: 2 oz fresh tangerine juice
+- 1 × no food mapping: 1  tangerine wheel, for garnish
+- 1 × no food mapping: 1 1/2 oz fresh tangerine juice
+- 1 × no food mapping: 1  tangerine half-wheel, for garnish
 - 1 × no exact USDA food yet: dashi: 1 cup dashi
+- 1 × no food mapping: 1  small watermelon wedge
+- 1 × no weight for a scoop of pineapple: 1 scoop dairy-free pineapple sorbet
 - 1 × no exact USDA food yet: harissa, sambal and other chili pastes: 1 tbsp Thai chili paste (nam prik pao)
 - 1 × no exact USDA food yet: harissa, sambal and other chili pastes: 1 tbsp harissa
 - 1 × no exact USDA food yet: nuoc cham: 1/2 cup nuoc cham dipping sauce
+- 1 × no food mapping: 1  brandied cherry, for garnish

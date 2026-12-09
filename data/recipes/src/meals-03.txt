@@ -69,6 +69,25 @@ W 30 | soaking the noodles
 # Off the heat, stir in the sour cream and the beef.
 # Serve over the cooked noodles with parsley.
 
+@@ lighter | Lighter Beef Stroganoff | 15 | 25 | milk, wheat, eggs | Beef and plenty of mushrooms in a tangy, creamy sauce made with Greek yogurt, over a smaller portion of egg noodles.
+- 1 1/4 | lb | sirloin, thinly sliced
+- 1 | tbsp | vegetable oil
+- 1 | tbsp | butter
+- 1 | | onion, sliced
+- 16 | oz | mushrooms, sliced
+- 2 | tbsp | all-purpose flour
+- 1 1/2 | cups | beef broth
+- 1 | tbsp | Dijon mustard
+- 3/4 | cup | plain nonfat Greek yogurt, at room temperature
+- 8 | oz | egg noodles
+- | | parsley
+# Sear the beef in the oil in batches over high heat until browned. Remove.
+# Melt the butter and cook the onion and mushrooms until browned and their liquid has cooked off.
+# Stir in the flour, then the broth and mustard, and simmer until thick.
+# Take the pan off the heat and let it stand 2 minutes. Stir a spoonful of the sauce into the yogurt, then stir the yogurt and the beef into the pan. Warm gently without boiling, so the yogurt stays smooth.
+# Serve over the cooked noodles with parsley.
+T Greek yogurt can split if it boils. Warming it with a little sauce first and keeping the pan off a boil keeps it silky.
+
 @ shakshuka | Shakshuka | 4 | 10 | 25 | eggs, milk, wheat | Eggs poached in a spiced tomato and pepper sauce, from North Africa and the Middle East.
 - 2 | tbsp | olive oil
 - 1 | | onion, chopped

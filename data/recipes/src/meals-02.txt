@@ -31,6 +31,22 @@
 # Season with pepper and nutmeg and top with parsley.
 ! Fresh egg fettuccine contains eggs; most dried fettuccine does not.
 
+@@ lighter | Lighter Fettuccine Alfredo with Broccoli | 5 | 15 | wheat, milk, eggs | Fettuccine and broccoli in a lighter Parmesan sauce made with milk instead of butter and cream.
+- 12 | oz | fettuccine
+- 3 | cups | broccoli florets
+- 1 | tbsp | butter
+- 1 | tbsp | all-purpose flour
+- 1 1/2 | cups | low-fat milk
+- 1 | cup | finely grated Parmesan
+- 1/4 | tsp | black pepper
+- 1 | pinch | nutmeg
+- 1 | tbsp | chopped parsley
+# Cook the fettuccine in salted water, adding the broccoli for the last 3 minutes. Save 1 cup of pasta water.
+# Melt the butter, stir in the flour and cook 1 minute. Whisk in the milk and simmer 3 to 4 minutes, whisking, until it thickens.
+# Off the heat, toss in the drained pasta and broccoli and the Parmesan, adding pasta water until silky.
+# Season with pepper and nutmeg and top with parsley.
+! Fresh egg fettuccine contains eggs; most dried fettuccine does not.
+
 @ macaroni-and-cheese | Baked Macaroni and Cheese | 8 | 15 | 30 | wheat, milk | Creamy cheddar macaroni baked under a crunchy buttered breadcrumb top.
 - 1 | lb | elbow macaroni
 - 4 | tbsp | butter
@@ -122,6 +138,22 @@ T The eggs are cooked only by the heat of the pasta. Use pasteurized eggs if you
 # Place in a baking dish, top with marinara, mozzarella and the remaining Parmesan.
 # Bake 10 to 15 minutes, until bubbling and the chicken reaches 165°F. Top with basil and serve with spaghetti.
 
+@@ lighter | Lighter Chicken Parmesan | 20 | 30 | wheat, eggs, milk | Crisp oven-baked chicken cutlets with marinara and a lighter layer of part-skim mozzarella.
+- 2 | | large chicken breasts, halved horizontally
+- 1/2 | cup | all-purpose flour
+- 2 | | large eggs, beaten
+- 1 1/2 | cups | Italian breadcrumbs
+- 1/4 | cup | grated Parmesan
+- 2 | tbsp | olive oil
+- 2 | cups | marinara sauce
+- 3/4 | cup | shredded part-skim mozzarella
+- | | basil and cooked spaghetti, to serve
+# Heat the oven to 425°F and line a sheet pan with parchment. Pound the chicken to an even 1/2 inch and season.
+# Stir the oil into the breadcrumbs with half the Parmesan. Dredge the chicken in flour, dip in egg, then press into the crumbs.
+# Bake the cutlets on the sheet pan 15 minutes, turning once, until golden.
+# Move them to a baking dish, top with marinara, mozzarella and the remaining Parmesan.
+# Bake 10 to 15 minutes more, until bubbling and the chicken reaches 165°F. Top with basil and serve with spaghetti.
+
 @ club-sandwich | Turkey Club Sandwich | 2 | 15 | 5 | wheat, eggs | Triple-decker toast stacked with turkey, bacon, lettuce, tomato and mayo.
 - 6 | slices | sandwich bread, toasted
 - 8 | oz | sliced turkey
@@ -174,6 +206,26 @@ T The eggs are cooked only by the heat of the pasta. Use pasteurized eggs if you
 # Heat a skillet or grill until very hot and season the patties.
 # Cook 3 to 4 minutes, flip, add the cheese and cook 2 to 3 minutes more, until 160°F in the center.
 # Serve on the toasted buns with your toppings.
+
+@@ lighter | Lighter Cheeseburger | 10 | 10 | wheat, milk, eggs, sesame | Leaner griddled beef burgers with melted cheese, extra crunch from the toppings, and a yogurt-mustard sauce.
+- 1 1/4 | lb | 93% lean ground beef
+- 4 | slices | American cheese
+- 4 | | sesame seed buns, toasted
+- 1 | tsp | salt
+- 1/2 | tsp | black pepper
+- 8 | leaves | lettuce
+- 2 | | tomatoes, sliced
+- 1/2 | | onion, thinly sliced
+- 8 | slices | dill pickle
+- 1/4 | cup | ketchup
+- 2 | tbsp | yellow mustard
+- 2 | tbsp | plain nonfat Greek yogurt
+# Stir the yogurt into the mustard for a creamy sauce.
+# Shape the beef into 4 patties slightly wider than the buns, with a dimple in the middle. Handle it gently: lean beef gets tough if it's packed tight.
+# Heat a skillet or grill until very hot and season the patties.
+# Cook 3 to 4 minutes, flip, add the cheese and cook 2 to 3 minutes more, until 160°F in the center.
+# Serve on the toasted buns with the sauce, lettuce, tomato, onion, pickles and ketchup.
+T Lean beef has less fat to keep it juicy, so take it off the heat as soon as it reaches 160°F.
 
 @ blt-sandwich | BLT Sandwich | 2 | 10 | 10 | wheat, eggs | Crispy bacon, crunchy lettuce and ripe tomato on toast with mayo.
 - 8 | slices | thick-cut bacon

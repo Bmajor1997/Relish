@@ -85,6 +85,38 @@ V Paneer tikka masala: use 14 oz paneer cubes instead of chicken. Broil them 5 m
 V Lighter: use half-and-half or coconut milk in place of the heavy cream.
 V On the grill: thread the marinated chicken on skewers and grill over high heat for extra smoke.
 
+@@ lighter | Lighter Chicken Tikka Masala | 25 | 40 | milk, wheat | Smoky, yogurt-marinated chicken breast charred under the broiler, then simmered in a gently spiced tomato masala finished with yogurt instead of cream.
+W 60 | marinating
+- 2 | lb | boneless, skinless chicken breasts, cut into 1 1/2 inch pieces
+- 3/4 | cup | whole-milk plain yogurt
+- 1 | tbsp | lemon juice
+- 1 1/2 | tsp | salt, divided
+- 1 | tbsp | garam masala, divided
+- 2 | tsp | ground cumin, divided
+- 2 | tsp | Kashmiri chili powder or sweet paprika, divided
+- 1 | tsp | ground turmeric
+- 1 | tbsp | butter or ghee
+- 1 | tbsp | vegetable oil
+- 1 | | large onion, finely chopped
+- 5 | cloves | garlic, finely grated
+- 1 | tbsp | finely grated ginger
+- 1 | | green chili, slit (optional)
+- 1 | tbsp | tomato paste
+- 1 | can (28 oz) | crushed tomatoes
+- 1 | tsp | sugar
+- 1/2 | cup | plain nonfat Greek yogurt, at room temperature
+- 1 | tsp | dried fenugreek leaves (kasuri methi), crushed (optional)
+- | | chopped cilantro, basmati rice and naan, to serve
+# Mix the whole-milk yogurt, lemon juice, 1 tsp salt, half the garam masala, half the cumin, half the chili powder and the turmeric. Toss the chicken in it and marinate at least 1 hour, or overnight in the fridge.
+# Heat the broiler with a rack 4 inches from the heat. Thread the chicken on skewers or spread it on a foil-lined sheet with a little space between pieces. Broil 8 to 10 minutes, turning once, until charred in spots. It doesn't need to be cooked through yet.
+# Heat the butter and oil in a wide pot over medium heat. Cook the onion with a pinch of salt for 10 to 12 minutes, stirring often, until deep golden.
+# Add the garlic, ginger and chili and stir 1 minute until fragrant. Add the tomato paste and the rest of the garam masala, cumin and chili powder and stir 1 minute more, until the paste darkens and the spices smell toasty.
+# Add the tomatoes, sugar and 1/2 tsp salt. Simmer 15 minutes, stirring now and then, until thick. For a smooth restaurant-style sauce, blend it now.
+# Add the chicken and any juices and simmer 8 to 10 minutes until the chicken is cooked through (165°F) and tender.
+# Take the pot off the heat. Stir a spoonful of the sauce into the Greek yogurt, then stir the yogurt and fenugreek into the pot. Warm gently without boiling. Taste and adjust the salt. Top with cilantro and serve with rice and naan.
+T Breast meat dries out faster than thighs: pull it as soon as it reaches 165°F.
+T Greek yogurt can split if it boils. Warming it with a little sauce first keeps it smooth.
+
 @ cosmopolitan | Cosmopolitan | 1 | 5 | 0 | - | Crisp and tart: citrus vodka, Cointreau, fresh lime and just enough cranberry for a pale pink color, shaken ice-cold and served up.
 - 1 1/2 | oz | citrus vodka
 - 3/4 | oz | Cointreau
@@ -150,6 +182,16 @@ V Strawberry or watermelon mojito: muddle 3 strawberries or a few watermelon cub
 V Use aged rum for a richer, caramel flavor.
 V Less sweet: cut the syrup to 1/2 oz.
 G highball glass | mint sprig and lime wheel | y | Leave out the rum, add 1/2 oz more lime and top with extra soda or ginger ale.
+
+@@ lighter | Lighter Mojito | 5 | 0 | - | Fresh mint, lime and white rum with less syrup and more soda water. Just as bright, less sweet.
+- 2 | oz | white rum
+- 3/4 | oz | fresh lime juice
+- 1/4 | oz | simple syrup (equal parts sugar and water)
+- 10 | | fresh mint leaves, plus a big sprig to garnish
+- 3 | oz | chilled soda water
+- | | crushed ice
+T Muddle lightly. Shredded mint releases bitter, grassy flavors and leaves bits stuck in your teeth.
+T With less syrup the lime stands out more. Taste and add a few drops more syrup if your limes are very sour.
 
 @ pho | Beef Pho | 6 | 30 | 240 | fish, soy, wheat | Northern-style Vietnamese beef noodle soup: a clear, deeply savory broth scented with charred onion, ginger and toasted spices, poured over rice noodles and paper-thin beef.
 - 4 | lb | beef bones (knuckle and marrow), plus 1 lb oxtail if you can find it

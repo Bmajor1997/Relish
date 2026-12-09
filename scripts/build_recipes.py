@@ -26,6 +26,16 @@ without asking the server:
     @@ vegetarian = same        the regular recipe already is vegetarian (or vegan)
     @@ vegan = vegetarian       the vegetarian version is already vegan (its title says "Vegan" instead)
 
+A recipe can also have a lighter version, written the same way, which the recipe screen offers as "Lighter" under
+"Recipe versions" when its nutrition (worked out by build_nutrition.py, like any other version) is meaningfully lighter:
+
+    @@ lighter | Title | prep minutes | cook minutes | allergens | Description
+
+Use swaps that keep the dish recognizable: bake or air-fry instead of deep-frying, Greek yogurt for sour cream or
+mayonnaise, less cheese, butter or sugar, leaner cuts, more vegetables, smaller portions of the rich parts. A drink gets
+one only for a real swap (less syrup, lengthened with soda water, a lower-sugar mixer), never a spirit-only drink. It is
+written to recipes.json as "lighter", apart from the diet versions, and never needs a vegetarian or vegan partner.
+
 A version keeps no variations unless it gives its own V lines. A recipe that has one version must have both. After the swaps the builder rejects a version that still names
 meat, fish or (for vegan) dairy, eggs or honey.
 
@@ -53,6 +63,7 @@ manifest = json.loads((ROOT / "data" / "curated-photos" / "manifest.json").read_
 kinds = {p["file"][:-4]: p["kind"] for p in manifest["photos"]}
 problems, recipes = [], {}
 DIET_NAMES = ("vegetarian", "vegan")
+VERSION_NAMES = DIET_NAMES + ("lighter",)
 # Words that must not appear in a version once swapped (checked on whole words, ingredient items and steps).
 NOT_VEGETARIAN = ["chicken", "beef", "pork", "lamb", "mutton", "goat", "bacon", "ham", "sausage", "chorizo", "kielbasa", "salami",
                   "fish", "salmon", "tuna", "anchov", "shrimp", "prawn", "crab", "conch", "squid", "tripe", "oxtail", "gelatin",
@@ -97,7 +108,7 @@ for path in sorted(SRC.glob("*.txt")) + sorted(PENDING.glob("*.txt")):
                 base.setdefault("variants", {})[diet] = word
                 continue
             parts = [p.strip() for p in body.split("|")]
-            if len(parts) != 6 or parts[0] not in DIET_NAMES:
+            if len(parts) != 6 or parts[0] not in VERSION_NAMES:
                 fail(base["stem"], f"bad version header {line[:60]}")
                 continue
             diet, title, prep, cook, allergens, desc = parts
@@ -270,7 +281,13 @@ for stem, r in recipes.items():
         fail(stem, "no photo with this file name (put recipes still waiting for a photo in data/recipes/pending/)")
         continue
     entry = {"kind": kind, "recipe": check(stem, r, kind)}
-    variants = r.get("variants")
+    variants = dict(r.get("variants") or {})
+    lighter = variants.pop("lighter", None)
+    if lighter is not None:
+        if not isinstance(lighter, dict):
+            fail(f"{stem}~lighter", "a lighter version must be written out")
+        else:
+            entry["lighter"] = check(f"{stem}~lighter", make_version(r, lighter), kind)
     if variants:
         if set(variants) != set(DIET_NAMES):
             fail(stem, "needs both a vegetarian and a vegan version")
@@ -303,6 +320,7 @@ if problems:
     sys.exit(1)
 OUT.write_text(json.dumps(dict(sorted(out.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 waiting = sorted(s for s in pending if s not in kinds)
-print(f"{len(out)} recipes written ({sum(1 for e in out.values() if e.get('variants'))} with vegetarian and vegan versions); {len(missing)} photos still without a recipe; {len(waiting)} recipes waiting for a photo")
+print(f"{len(out)} recipes written ({sum(1 for e in out.values() if e.get('variants'))} with vegetarian and vegan versions, "
+      f"{sum(1 for e in out.values() if e.get('lighter'))} with a lighter version); {len(missing)} photos still without a recipe; {len(waiting)} recipes waiting for a photo")
 if "--list-missing" in sys.argv:
     print(" ".join(missing))

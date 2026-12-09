@@ -7,6 +7,7 @@ Run from the repo root after adding photos or editing recipes:
 It writes:
   apps/mobile/assets/collection/<file>.jpg     one phone-sized photo per dish (480 px square)
   apps/mobile/src/recipes/collection.json      every hand-written recipe, keyed by file name
+  apps/mobile/src/recipes/collectionLighter.json  each recipe's lighter version, when it has one
   apps/mobile/src/recipes/collectionPhotos.ts  the dishes, their names and photos (bundled with require)
   apps/mobile/src/ui/wallPhotos.ts             the two rows of the Home photo wall
   data/curated-photos/fingerprints.json        hashes of the app photos, for scripts/check_photo_duplicates.py
@@ -58,6 +59,11 @@ for p, stem in zip(photos, stems):
 # Vegetarian and vegan versions, for the "Make it" chips: a recipe, or "same" when the regular one already fits.
 (APP / "src" / "recipes" / "collectionVariants.json").write_text(
     json.dumps({s: recipes[s]["variants"] for s in stems if recipes[s].get("variants")}, ensure_ascii=False, separators=(",", ":")) + "\n",
+    encoding="utf-8",
+)
+# Lighter versions, for the "Lighter" chip under Recipe versions (shown only when their nutrition is meaningfully lighter).
+(APP / "src" / "recipes" / "collectionLighter.json").write_text(
+    json.dumps({s: recipes[s]["lighter"] for s in stems if recipes[s].get("lighter")}, ensure_ascii=False, separators=(",", ":")) + "\n",
     encoding="utf-8",
 )
 (APP / "src" / "recipes" / "collection.json").write_text(

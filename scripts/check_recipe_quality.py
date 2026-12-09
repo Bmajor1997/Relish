@@ -36,12 +36,14 @@ WORDS = {"one": 1, "two": 2, "three": 3, "four": 4}
 
 
 def versions(recipes):
-    """Every bundled recipe and every written diet version, as (name, kind, recipe)."""
+    """Every bundled recipe and every written version (diet and lighter), as (name, kind, recipe)."""
     for stem, entry in sorted(recipes.items()):
         yield stem, entry["kind"], entry["recipe"]
         for diet, recipe in (entry.get("variants") or {}).items():
             if isinstance(recipe, dict):
                 yield f"{stem}~{diet}", entry["kind"], recipe
+        if entry.get("lighter"):
+            yield f"{stem}~lighter", entry["kind"], entry["lighter"]
 
 
 def timed(text):
