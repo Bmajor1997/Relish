@@ -95,3 +95,17 @@ export function pantry_groups(matches: RecipeMatch[]): { ready: RecipeMatch[]; a
   const needed = (m: RecipeMatch) => m.missing.length + m.maybe.length;
   return { ready: measured.filter((m) => needed(m) <= 1), almost: measured.filter((m) => needed(m) >= 2 && needed(m) <= 3) };
 }
+
+/** The pantry items marked "Use soon" (as the person wrote them) that a recipe uses, certainly or possibly. */
+export const uses_soon = (m: RecipeMatch, soon: ReadonlySet<string>): string[] => [
+  ...new Set([...m.have, ...m.maybe].map((i) => i.with).filter((w): w is string => !!w && soon.has(w))),
+];
+
+/** Recipes that use "Use soon" items come first (more of them first); otherwise the order is kept. */
+export function use_soon_first(matches: readonly RecipeMatch[], soon: ReadonlySet<string>): RecipeMatch[] {
+  if (!soon.size) return [...matches];
+  return matches
+    .map((m, i) => ({ m, i, n: uses_soon(m, soon).length }))
+    .sort((a, b) => b.n - a.n || a.i - b.i)
+    .map((x) => x.m);
+}
