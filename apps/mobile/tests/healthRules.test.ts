@@ -359,7 +359,13 @@ describe("the log", () => {
       { protein_g: null, fiber_g: null, fruit_veg_servings: null },
       { protein_g: 12.4, fiber_g: 3, fruit_veg_servings: 1.5 },
     ]);
-    expect(totals).toEqual({ protein_g: 42.4, fiber_g: 8, fruit_veg_servings: 3.5, missing: 1 });
+    expect(totals).toEqual({
+      protein_g: 42.4,
+      fiber_g: 8,
+      fruit_veg_servings: 3.5,
+      missing: 1,
+      known: { protein_g: 2, fiber_g: 2, fruit_veg_servings: 2 },
+    });
     expect(extras_parts(totals, 1).map((p) => `${p.label} ${p.value}`)).toEqual([
       "Protein 42 g",
       "Fiber 8 g",
@@ -383,7 +389,13 @@ describe("the log", () => {
       day: d,
       entries,
       calories,
-      extras: { protein_g: protein, fiber_g: entries ? 10 : 0, fruit_veg_servings: entries ? 2 : 0, missing: 0 },
+      extras: {
+        protein_g: protein,
+        fiber_g: entries ? 10 : 0,
+        fruit_veg_servings: entries ? 2 : 0,
+        missing: 0,
+        known: { protein_g: entries, fiber_g: entries, fruit_veg_servings: entries },
+      },
       water,
     });
     const days = [day("a", 2, 1800, 80, 4), day("b", 3, 2200, 100, 2), day("c", 0, null, 0, 0)];
@@ -400,4 +412,20 @@ describe("the log", () => {
     for (const f of facts) expect(f).not.toMatch(/streak|score|grade|great|well done|over|under/i);
     expect(week_look_back([day("a", 0, null, 0, 0)])).toEqual([]);
   });
+});
+
+it("omits unknown weekly nutrients and qualifies averages based only on complete days", () => {
+  const summary = (
+    day: string,
+    items: { protein_g: number | null; fiber_g: number | null; fruit_veg_servings: number | null }[],
+  ): DaySummary => ({ day, entries: items.length, calories: null, extras: extra_totals(items), water: 0 });
+  const unknown = { protein_g: null, fiber_g: null, fruit_veg_servings: null };
+  expect(week_look_back([summary("a", [unknown])], false)).toEqual(["You logged something on 1 of 1 day."]);
+  const mixed = week_look_back([summary("a", [{ protein_g: 20, fiber_g: null, fruit_veg_servings: 0 }]), summary("b", [unknown])], false);
+  expect(mixed).toContain("Protein: about 20 g a day (1 of 2 logged days with complete details).");
+  expect(mixed.some((line) => line.startsWith("Fiber:"))).toBe(false);
+  expect(mixed).toContain("Fruit and veg: about 0 servings a day (1 of 2 logged days with complete details).");
+  expect(week_look_back([summary("a", [{ protein_g: 20, fiber_g: 5, fruit_veg_servings: 1 }, unknown])], false)).toEqual([
+    "You logged something on 1 of 1 day.",
+  ]);
 });

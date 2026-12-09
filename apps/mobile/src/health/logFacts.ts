@@ -4,7 +4,13 @@ import { CALORIE_GOAL_MAX, CALORIE_GOAL_MIN, FRUIT_VEG_SERVING_G } from "./rules
 
 /** The per-item extras an entry can carry, all per the whole portion logged. null means not known. */
 export type DayExtras = { protein_g: number | null; fiber_g: number | null; fruit_veg_servings: number | null };
-export type ExtraTotals = { protein_g: number; fiber_g: number; fruit_veg_servings: number; missing: number };
+export type ExtraTotals = {
+  protein_g: number;
+  fiber_g: number;
+  fruit_veg_servings: number;
+  missing: number;
+  known: Record<keyof DayExtras, number>;
+};
 
 /** Fruit and veg servings in a serving of a recipe, from its grams of vegetables and whole fruit (80 g a serving). */
 export function fruit_veg_servings(veg_g: number | null, fruit_g: number | null): number | null {
@@ -14,9 +20,16 @@ export function fruit_veg_servings(veg_g: number | null, fruit_g: number | null)
 
 /** Adds up the extras; an entry without a value counts as missing, never as zero. */
 export function extra_totals(items: readonly DayExtras[]): ExtraTotals {
-  const out: ExtraTotals = { protein_g: 0, fiber_g: 0, fruit_veg_servings: 0, missing: 0 };
+  const out: ExtraTotals = {
+    protein_g: 0,
+    fiber_g: 0,
+    fruit_veg_servings: 0,
+    missing: 0,
+    known: { protein_g: 0, fiber_g: 0, fruit_veg_servings: 0 },
+  };
   for (const item of items) {
     if (item.protein_g === null && item.fiber_g === null && item.fruit_veg_servings === null) out.missing += 1;
+    for (const key of ["protein_g", "fiber_g", "fruit_veg_servings"] as const) if (item[key] !== null) out.known[key] += 1;
     out.protein_g += item.protein_g ?? 0;
     out.fiber_g += item.fiber_g ?? 0;
     out.fruit_veg_servings += item.fruit_veg_servings ?? 0;
@@ -56,18 +69,26 @@ export function week_look_back(days: readonly DaySummary[], show_calories = true
   if (!logged.length) return [];
   const with_food = days.filter((d) => d.entries > 0);
   const sum = (pick: (d: DaySummary) => number) => days.reduce((n, d) => n + pick(d), 0);
-  const per_day = (total: number) => Math.round(total / Math.max(1, with_food.length));
+  const qualification = (count: number) =>
+    count < with_food.length ? ` (${count} of ${with_food.length} logged days with complete details)` : "";
   const facts = [`You logged something on ${logged.length} of ${days.length} day${days.length === 1 ? "" : "s"}.`];
   if (with_food.length) {
     const calories = with_food.filter((d) => d.calories !== null);
     if (show_calories && calories.length)
       facts.push(
-        `Calories: about ${Math.round(calories.reduce((n, d) => n + (d.calories ?? 0), 0) / calories.length).toLocaleString("en-US")} a day.`,
+        `Calories: about ${Math.round(calories.reduce((n, d) => n + (d.calories ?? 0), 0) / calories.length).toLocaleString("en-US")} a day${qualification(calories.length)}.`,
       );
-    facts.push(`Protein: about ${per_day(sum((d) => d.extras.protein_g))} g a day.`);
-    facts.push(`Fiber: about ${per_day(sum((d) => d.extras.fiber_g))} g a day.`);
-    const servings = Math.round((sum((d) => d.extras.fruit_veg_servings) / with_food.length) * 2) / 2;
-    facts.push(`Fruit and veg: about ${servings} serving${servings === 1 ? "" : "s"} a day.`);
+    for (const [key, label, unit] of [
+      ["protein_g", "Protein", "g"],
+      ["fiber_g", "Fiber", "g"],
+      ["fruit_veg_servings", "Fruit and veg", "serving"],
+    ] as const) {
+      const measured = with_food.filter((day) => day.extras.known[key] === day.entries);
+      if (!measured.length) continue;
+      const average = measured.reduce((total, day) => total + day.extras[key], 0) / measured.length;
+      const value = key === "fruit_veg_servings" ? Math.round(average * 2) / 2 : Math.round(average);
+      facts.push(`${label}: about ${value} ${unit}${unit === "serving" && value !== 1 ? "s" : ""} a day${qualification(measured.length)}.`);
+    }
   }
   const water = sum((d) => d.water);
   if (water) facts.push(`Water: ${water} glass${water === 1 ? "" : "es"} in all.`);
