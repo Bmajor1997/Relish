@@ -55,7 +55,7 @@ it("has no selection at rest in button mode", async () => {
   expect(
     tree.root
       .findAllByProps({ accessibilityRole: "button" })
-      .every((button) => !(button.props.accessibilityState as { selected: boolean }).selected),
+      .every((button) => !(button.props.accessibilityState as { selected?: boolean } | undefined)?.selected),
   ).toBe(true);
 });
 it("moves two edges with the trailing delay, but skips stretch when the reduced-motion hook is on", async () => {

@@ -97,7 +97,8 @@ const press = async (label: string) => {
   const target =
     tree.root.findAllByProps({ label })[0] ??
     tree.root.findAllByProps({ title: label })[0] ??
-    tree.root.findAllByProps({ accessibilityLabel: label })[0];
+    tree.root.findAllByProps({ accessibilityLabel: label })[0] ??
+    tree.root.findAllByProps({ accessibilityLabel: `${label}, tab, ${["Meal", "Has alcohol"].includes(label) ? 1 : 2} of 2` })[0];
   if (!target) throw new Error(`No ${label} in ${shown()}`);
   await act(async () => {
     await (target.props.onPress as () => Promise<void> | void)();
@@ -184,7 +185,9 @@ it("reads a recipe card into the form for Premium, and sends a free account to t
   expect(input("Name").props.value).toBe("Grandpa's Old Fashioned");
   expect(input("Ingredients").props.value).toBe("2 oz bourbon");
   expect(shown()).toContain("Check it against your recipe");
-  expect(tree.root.findAllByProps({ label: "Drink" })[0].props.selected).toBe(true);
+  expect(
+    (tree.root.findAllByProps({ accessibilityLabel: "Drink, tab, 2 of 2" })[0].props.accessibilityState as { selected: boolean }).selected,
+  ).toBe(true);
 
   // A photo with no recipe closes the camera and says why under the button, where it can be read.
   mocks.recipe_card.mockResolvedValue({ kind: "not_recipe", reason: "not_recipe" });

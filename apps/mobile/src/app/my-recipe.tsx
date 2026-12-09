@@ -1,3 +1,4 @@
+import { SegmentedTabs } from "../ui/SegmentedTabs";
 // "Your recipe": the person adds one of their own recipes to Saved, or changes one they added. The free plan can add
 // up to 3 (FREE_OWN_RECIPES) and Premium any number; ones already added can always be changed. Reading a recipe from a
 // photo of a recipe card or cookbook page uses AI: on the free plan it uses one of the free photo scans (counted by the
@@ -316,26 +317,32 @@ export default function MyRecipeScreen() {
         {note && <Notice>{note}</Notice>}
 
         <Text style={[type.label, { marginTop: 16 }]}>THIS IS A</Text>
-        <View style={styles.chips} accessibilityRole="radiogroup">
-          <Chip
-            label="Meal"
-            selected={form.kind === "meal"}
-            onPress={() =>
-              update({ kind: "meal", ...(form.kind === "cocktail" && form.servings === "1" ? { servings: EMPTY_FORM.servings } : {}) })
-            }
-          />
-          <Chip
-            label="Drink"
-            selected={form.kind === "cocktail"}
-            // A drink is usually made one at a time: a serving count left at the meal default becomes 1.
-            onPress={() => update({ kind: "cocktail", ...(form.servings === EMPTY_FORM.servings ? { servings: "1" } : {}) })}
-          />
-        </View>
+        <SegmentedTabs
+          selected_key={form.kind}
+          items={[
+            { key: "meal", label: "Meal", accessibility_label: "Meal" },
+            { key: "cocktail", label: "Drink", accessibility_label: "Drink" },
+          ]}
+          onSelect={(key) =>
+            update({
+              kind: key as "meal" | "cocktail",
+              ...(key === "cocktail" && form.servings === EMPTY_FORM.servings
+                ? { servings: "1" }
+                : key === "meal" && form.kind === "cocktail" && form.servings === "1"
+                  ? { servings: EMPTY_FORM.servings }
+                  : {}),
+            })
+          }
+        />
         {form.kind === "cocktail" && (
-          <View style={styles.chips} accessibilityLabel="Does it have alcohol?">
-            <Chip label="Has alcohol" selected={form.alcoholic} onPress={() => update({ alcoholic: true })} />
-            <Chip label="Alcohol-free" selected={!form.alcoholic} onPress={() => update({ alcoholic: false })} />
-          </View>
+          <SegmentedTabs
+            selected_key={form.alcoholic ? "yes" : "no"}
+            items={[
+              { key: "yes", label: "Has alcohol", accessibility_label: "Has alcohol" },
+              { key: "no", label: "Alcohol-free", accessibility_label: "Alcohol-free" },
+            ]}
+            onSelect={(key) => update({ alcoholic: key === "yes" })}
+          />
         )}
 
         {field("Name", "title", { placeholder: drink ? "e.g. Grandpa's Old Fashioned" : "e.g. Nana's chicken soup" })}

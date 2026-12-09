@@ -1,3 +1,4 @@
+import { SegmentedTabs } from "../../ui/SegmentedTabs";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useLocalSearchParams } from "expo-router";
@@ -202,39 +203,26 @@ export default function ExploreScreen() {
   const header = (
     <View style={{ gap: 8 }}>
       <View style={{ flexDirection: "row", alignItems: "center", marginTop: 8 }}>
-        <View accessibilityLabel="Recipe type" style={{ flex: 1, flexDirection: "row", backgroundColor: colors.surface, borderRadius: 24 }}>
-          {(
-            [
-              ["all", "All"],
-              ["meal", "Meals"],
-              ["cocktail", "Drinks"],
-            ] as const
-          ).map(([kind, label]) => (
-            <Pressable
-              key={kind}
-              accessibilityRole="button"
-              accessibilityLabel={label}
-              accessibilityState={{ selected: filters.kind === kind }}
-              style={{
-                flex: 1,
-                minHeight: 48,
-                minWidth: 44,
-                paddingVertical: 12,
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: 24,
-                backgroundColor: filters.kind === kind ? colors.accent : colors.surface,
-              }}
-              onPress={() => {
-                if (kind === filters.kind && kind !== "all") return;
-                set_filters(filters_for_kind(filters, kind));
-                set_grid(kind !== "all");
-                forget_route();
-              }}
-            >
-              <Text style={{ color: filters.kind === kind ? colors.accentText : colors.text }}>{label}</Text>
-            </Pressable>
-          ))}
+        <View style={{ flex: 1 }}>
+          <SegmentedTabs
+            accessibility_label="Recipe type"
+            selected_key={filters.kind}
+            items={[
+              { key: "all", label: "All", accessibility_label: "All" },
+              { key: "meal", label: "Meals", accessibility_label: "Meals" },
+              { key: "cocktail", label: "Drinks", accessibility_label: "Drinks" },
+            ]}
+            onSelect={(key) => {
+              if (key === filters.kind && key !== "all") return;
+              if (key === "all") {
+                reset(true);
+                return;
+              }
+              set_filters(filters_for_kind(filters, key as "meal" | "cocktail"));
+              set_grid(true);
+              forget_route();
+            }}
+          />
         </View>
         <Pressable
           accessibilityRole="button"
@@ -252,7 +240,6 @@ export default function ExploreScreen() {
           {bookmarks.error}
         </Text>
       )}
-      {!curated && <Chip label="Back to Explore" onPress={() => reset(true)} />}
       {!!filters.collection &&
         heading(collections.find((collection) => collection.id === filters.collection)?.title ?? SHELVES[filters.collection].title)}
       {focused && !query.trim() && (
