@@ -227,7 +227,7 @@ it("carries the estimate's extras into a typed entry, scaled to the portion", as
     understood_as: "a, b",
   });
   const extras = estimate_extras(answer, 0.5);
-  expect(extras).toEqual({ protein_g: 11.5, fiber_g: 3, fruit_veg_servings: 1 });
+  expect(extras).toEqual({ protein_g: 11.5, fiber_g: null, fruit_veg_servings: null });
   expect(() => parse_estimate({ ...answer, items: [{ ...answer.items[0], protein_g: -1 }], total_calories: 300 })).toThrow();
   expect(() => parse_estimate({ ...answer, items: [{ ...answer.items[0], fiber_g: 1e6 }], total_calories: 300 })).toThrow();
 });

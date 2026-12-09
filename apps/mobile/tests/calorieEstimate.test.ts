@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest";
 import { create_portion_log } from "../src/log/portionLog";
-import { parse_estimate, scale_estimate, guess_log_kind, portion_choices } from "../src/log/estimate";
+import { parse_estimate, scale_estimate, guess_log_kind, portion_choices, estimate_extras } from "../src/log/estimate";
 import { fill_pending } from "../src/log/pendingEstimates";
 import { calorie_summary } from "../src/log/calories";
 import type { Api } from "../src/api/client";
@@ -86,4 +86,31 @@ it("uses explicit recipe servings and drinks before inferring household units fr
     understood_as: "2 drinks Red wine",
   };
   expect(portion_choices(prior)[1]).toEqual({ label: "1 drink", multiplier: 0.5 });
+});
+
+it("keeps each nutrient unknown when any estimated item lacks it, including after pending completion and storage", async () => {
+  const mixed = parse_estimate({
+    ...answer,
+    total_calories: 260,
+    items: [
+      { ...answer.items[0], protein_g: 20, fiber_g: 0, fruit_veg_servings: 2 },
+      { ...answer.items[0], protein_g: null, fiber_g: 0 },
+    ],
+  });
+  expect(estimate_extras(mixed, 2)).toEqual({ protein_g: null, fiber_g: 0, fruit_veg_servings: null });
+  expect(estimate_extras(answer, 1)).toEqual({ protein_g: null, fiber_g: null, fruit_veg_servings: null });
+  const complete = { ...mixed, items: mixed.items.map((i) => ({ ...i, protein_g: 20, fruit_veg_servings: 2 })) };
+  expect(estimate_extras(complete, 0.5)).toEqual({ protein_g: 20, fiber_g: 0, fruit_veg_servings: 2 });
+  const log = store();
+  const entry = await log.add_manual({
+    name: "Mixed meal",
+    kind: "meal",
+    at: "2026-12-09T12:00",
+    pending: { text: "Mixed meal", kind: "food", token: "mixed", multiplier: 2 },
+  });
+  await fill_pending(log, { calorie_estimate: async () => mixed } as unknown as Api, "alice", entry);
+  expect((await log.list())[0]).toMatchObject({
+    calories: 520,
+    extras: { protein_g: null, fiber_g: 0, fruit_veg_servings: null },
+  });
 });

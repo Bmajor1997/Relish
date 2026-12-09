@@ -28,11 +28,13 @@ const bad_extra = (item: CalorieEstimate["items"][number], key: ExtraKey) => {
   const n = item[key];
   return n !== undefined && n !== null && (typeof n !== "number" || !Number.isFinite(n) || n < 0 || n > EXTRA_CAPS[key]);
 };
-/** An estimate's protein, fiber and fruit and veg for the portion chosen; null where no item knows it. */
+/** An estimate's protein, fiber and fruit and veg for the portion chosen; null unless every item knows that nutrient. */
 export function estimate_extras(estimate: CalorieEstimate, multiplier: number): DayExtras {
   const total = (key: ExtraKey) => {
     const known = estimate.items.filter((i) => typeof i[key] === "number");
-    return known.length ? Math.round(known.reduce((n, i) => n + (i[key] as number), 0) * multiplier * 10) / 10 : null;
+    return known.length && known.length === estimate.items.length
+      ? Math.round(known.reduce((n, i) => n + (i[key] as number), 0) * multiplier * 10) / 10
+      : null;
   };
   return { protein_g: total("protein_g"), fiber_g: total("fiber_g"), fruit_veg_servings: total("fruit_veg_servings") };
 }
