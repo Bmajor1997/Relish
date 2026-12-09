@@ -184,7 +184,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
         return {
           day,
           entries: on_day.length,
-          calories: on_day.length && calories.missing === 0 ? calories.total : null,
+          calories: on_day.length && calories.missing === 0 && !calories.at_least ? calories.total : null,
           extras: day_extras(on_day),
           water: water[day] ?? 0,
         };

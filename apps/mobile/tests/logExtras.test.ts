@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 // eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset's own class name
 vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
 const { create_portion_log, parse_extras } = await import("../src/log/portionLog");
-const { entry_extras } = await import("../src/log/extras");
+const { entry_extras, serving_extras, day_extras } = await import("../src/log/extras");
 const { parse_recipe } = await import("../src/recipes/parse");
 const recipes = (await import("../src/recipes/collection.json")).default as unknown as Record<string, unknown>;
 
@@ -44,4 +44,27 @@ describe("log extras and water", () => {
     expect(two.protein_g).toBeCloseTo(one.protein_g! * 2, 0);
     expect(one.fruit_veg_servings).toBeGreaterThan(0);
   });
+});
+
+it("keeps bundled nutrient minimums incomplete across servings and stored snapshots", async () => {
+  const recipe = parse_recipe(recipes["beef-wellington"]);
+  const { log_entry_for } = await import("../src/log/logEntry");
+  const { week_look_back } = await import("../src/health/logFacts");
+  expect(serving_extras(recipe, "meal")).toMatchObject({ protein_g: null, fiber_g: null });
+  const storage = memory();
+  const log = create_portion_log(storage, "u");
+  await log.add(log_entry_for("meal", recipe, { diet: null, amount: 2, at: "2026-12-07T12:00" }));
+  const entries = await create_portion_log(storage, "u").list();
+  expect(entry_extras(entries[0])).toMatchObject({ protein_g: null, fiber_g: null });
+  const totals = day_extras(entries);
+  expect(totals.known).toMatchObject({ protein_g: 0, fiber_g: 0 });
+  expect(week_look_back([{ day: "2026-12-07", entries: 1, calories: null, extras: totals, water: 0 }]).join(" ")).not.toMatch(
+    /Protein:|Fiber:/,
+  );
+  const portion = entries[0];
+  if (portion.manual) throw new Error("Expected a recipe portion");
+  const nutrition = portion.nutrition!;
+  const changed = { ...portion, nutrition: { ...nutrition, at_least: ["fiber_g" as const] } };
+  expect(entry_extras(changed).protein_g).toBeCloseTo(nutrition.per_serving.protein_g! * 2, 0);
+  expect(entry_extras(changed).fiber_g).toBeNull();
 });

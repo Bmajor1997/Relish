@@ -315,3 +315,22 @@ it("visibly marks unknown and partial daily nutrients instead of showing complet
   expect(text(screen)).toContain("At least 5 g (partial)");
   await act(async () => screen.unmount());
 });
+
+it("omits nutrient and calorie minimums from unqualified weekly averages", async () => {
+  const log = create_portion_log(memory_storage(), "minimums");
+  mocks.app = { log, set_current: vi.fn() };
+  const { log_entry_for } = await import("../src/log/logEntry");
+  await log.add(
+    log_entry_for("meal", parse_recipe(recipes["beef-wellington"]), {
+      diet: null,
+      amount: 1,
+      at: local_at(new Date()),
+    }),
+  );
+  const screen = await render(with_settings(true));
+  await settle();
+  expect(text(screen)).toContain("This week, Monday to Sunday");
+  expect(text(screen)).not.toMatch(/Calories: about|Protein: about|Fiber: about/);
+  expect(text(screen)).toContain("Unknown");
+  await act(async () => screen.unmount());
+});
