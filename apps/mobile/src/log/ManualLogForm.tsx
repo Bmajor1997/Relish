@@ -7,12 +7,13 @@ import { COLLECTION } from "../recipes/collectionPhotos";
 import { opening_recipe } from "../recipes/cardLabel";
 import { built_facts } from "../recipes/nutrition";
 import { log_entry_for } from "./logEntry";
+import { entry_extras, serving_extras } from "./extras";
 import { calorie_input, entry_calories } from "./calories";
 import { entry_title } from "./logDisplay";
 import { CompactLogTime, LogInput, LogTextAction } from "./LogControls";
 import { LogSheet } from "./LogSheet";
 import { amount_label, local_at, type LogEntry, type PortionLogStore } from "./portionLog";
-import { guess_log_kind, portion_choices, scale_estimate, type CalorieEstimate } from "./estimate";
+import { estimate_extras, guess_log_kind, portion_choices, scale_estimate, type CalorieEstimate } from "./estimate";
 import { fill_pending, request_calorie_estimate } from "./pendingEstimates";
 import type { Kind } from "../recipes/types";
 const COMMON = [
@@ -172,6 +173,7 @@ export function ManualLogForm({
           kind,
           name,
           at: at ?? local_at(new Date()),
+          ...(answer ? { extras: estimate_extras(answer, multiplier) } : {}),
           ...(exact !== null
             ? { calories: exact }
             : answer
@@ -200,11 +202,25 @@ export function ManualLogForm({
     const calories = item.entry ? entry_calories(item.entry) : recipe ? built_facts(recipe)?.nutrition?.per_serving.calories : null;
     const quantity = item.entry && !item.entry.manual ? item.entry.amount : 1;
     const unit = item.entry?.manual ? "portion" : next_kind === "cocktail" ? "drink" : "serving";
+    // Protein, fiber and fruit and veg come along, like the calories: for the whole past entry, or a recipe serving.
+    const extras = item.entry ? entry_extras(item.entry) : recipe ? serving_extras(recipe, next_kind) : null;
     if (calories != null)
       set_estimate({
         key: `${next_kind}|${item.label}`,
         answer: {
-          items: [{ name: item.label, quantity, unit, grams_or_ml: 0, calories: Math.round(calories), confidence: "high" }],
+          items: [
+            {
+              name: item.label,
+              quantity,
+              unit,
+              grams_or_ml: 0,
+              calories: Math.round(calories),
+              protein_g: extras?.protein_g,
+              fiber_g: extras?.fiber_g,
+              fruit_veg_servings: extras?.fruit_veg_servings,
+              confidence: "high",
+            },
+          ],
           total_calories: Math.round(calories),
           understood_as: `${item.entry?.manual ? "1 portion" : amount_label(next_kind, quantity)} ${item.label}`,
         },

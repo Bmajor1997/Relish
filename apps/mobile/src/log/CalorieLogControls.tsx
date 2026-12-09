@@ -4,6 +4,7 @@ import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/t
 import { calorie_input, calorie_summary } from "./calories";
 import { LogInput, LogTextAction } from "./LogControls";
 import { type LogEntry } from "./portionLog";
+import { check_calorie_goal } from "../health/logFacts";
 
 export function calorie_total(entries: LogEntry[]) {
   const { total, missing, at_least, estimated } = calorie_summary(entries);
@@ -37,6 +38,11 @@ export function DailyCalories({
     if (busy || draft === null) return;
     const value = calorie_input(draft);
     if (value === undefined || value === 0) return set_problem("Enter a whole number greater than zero, or leave it blank.");
+    // Under 1,200 or over 6,000: a calm note, and the last goal stays.
+    if (value !== null) {
+      const checked = check_calorie_goal(value);
+      if (!checked.ok) return set_problem(checked.message);
+    }
     set_busy(true);
     set_problem("");
     try {
@@ -83,7 +89,7 @@ export function DailyCalories({
         <>
           <LogInput label="Daily calorie goal" value={draft} on_change={set_draft} numeric />
           <Text style={type.muted}>Leave blank to remove your goal.</Text>
-          {problem !== "" && <Notice tone="error">{problem}</Notice>}
+          {problem !== "" && <Notice>{problem}</Notice>}
           <Button label="Save goal" busy={busy} onPress={() => void save_goal()} />
           <Button label="Cancel" variant="secondary" disabled={busy} onPress={() => set_draft(null)} />
         </>

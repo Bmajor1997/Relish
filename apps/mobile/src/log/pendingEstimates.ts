@@ -1,6 +1,6 @@
 import type { Api } from "../api/client";
 import type { PortionLogStore, ManualEntry } from "./portionLog";
-import { scale_estimate, type CalorieEstimate } from "./estimate";
+import { estimate_extras, scale_estimate, type CalorieEstimate } from "./estimate";
 const requests = new WeakMap<Api, Map<string, Promise<CalorieEstimate>>>();
 export function request_calorie_estimate(api: Api, uid: string, text: string, kind: "food" | "drink") {
   let cache = requests.get(api);
@@ -30,7 +30,8 @@ export async function fill_pending(log: PortionLogStore, api: Api, uid: string, 
   active.add(entry.id);
   try {
     const answer = await request_calorie_estimate(api, uid, entry.pending.text, entry.pending.kind);
-    await log.fill_estimate(entry.id, entry.pending.token, scale_estimate(answer, entry.pending.multiplier));
+    const { multiplier } = entry.pending;
+    await log.fill_estimate(entry.id, entry.pending.token, scale_estimate(answer, multiplier), estimate_extras(answer, multiplier));
   } catch {
     if (attempts < 2) {
       const timer = setTimeout(

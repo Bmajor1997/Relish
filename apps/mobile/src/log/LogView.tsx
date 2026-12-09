@@ -4,19 +4,24 @@ import { KitchenHeader } from "../ui/KitchenHeader";
 import { UndoBar } from "../ui/UndoBar";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect } from "expo-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { day_key, day_label } from "../planner/mealPlan";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { useLocalClock } from "../ui/useLocalClock";
-import { entry_calories } from "./calories";
+import { calorie_summary, entry_calories } from "./calories";
 import { calorie_total, DailyCalories, ManualLogForm, MissingCalorieAction } from "./CalorieLogControls";
 import { added_message, entry_title } from "./logDisplay";
 import { resume_pending } from "./pendingEstimates";
 import { take_removal } from "./removalUndo";
 import { LogSheet } from "./LogSheet";
 import { amount_label, at_date, sort_log, type LogEntry, type PortionLogStore } from "./portionLog";
+import { day_extras } from "./extras";
+import { LogExtrasRow, WeekLookBack } from "./LogExtras";
+import { NUTRITION_DISCLAIMER } from "../health/copy";
+import { monday_to_sunday, week_look_back } from "../health/logFacts";
+import { useHealthSettings } from "../health/useHealth";
 
 /** Entries grouped under their day, in the order given (newest first). */
 export function group_by_day(entries: LogEntry[]): { day: string; entries: LogEntry[] }[] {
@@ -59,21 +64,29 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
   const [entries, set_entries] = useState<LogEntry[] | null>(null);
   const [goal, set_goal] = useState<number | null>();
   const [sheet, set_sheet] = useState<"manual" | { day: string } | null>(null);
-  const [history, set_history] = useState<{ action: "add" | "remove"; entry: LogEntry } | null>(null);
+  const [history, set_history] = useState<
+    { action: "add" | "remove"; entry: LogEntry } | { action: "water"; day: string; token: number } | null
+  >(null);
+  const { show_calories } = useHealthSettings();
+  const [water, set_water] = useState<Record<string, number>>({});
   const undoing = useRef(false);
   const expire_undo = useCallback(() => set_history(null), []);
   const [failed, set_failed] = useState(false);
   // "Today" moves on at midnight and when the app comes back to the front, even if this screen stays open.
   const { now, refresh: refresh_clock } = useLocalClock();
+  const week_key = useMemo(() => monday_to_sunday(now).join(","), [now]);
+  const week_days = week_key.split(",");
   const reload = useCallback(async () => {
     if (!log) return;
     try {
-      set_entries(await log.list());
+      const [list, glasses] = await Promise.all([log.list(), log.water(week_key.split(","))]);
+      set_entries(list);
+      set_water(glasses);
       set_failed(false);
     } catch {
       set_failed(true);
     }
-  }, [log]);
+  }, [log, week_key]);
   useEffect(
     () =>
       log?.subscribe(() => {
@@ -128,6 +141,12 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
     if (!log || !history || undoing.current) return;
     undoing.current = true;
     try {
+      if (history.action === "water") {
+        const left = await log.change_water(history.day, -1);
+        set_water((current) => ({ ...current, [history.day]: left }));
+        set_history((current) => (current === history ? null : current));
+        return;
+      }
       const next = history.action === "add" ? await log.remove(history.entry.id) : await log.restore(history.entry);
       set_entries(next);
       set_history((current) => (current === history ? null : current));
@@ -145,15 +164,44 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
   }
   const today = day_key(now);
   const today_entries = (entries ?? []).filter((entry) => entry.at.slice(0, 10) === today);
+  async function add_glass() {
+    if (!log) return;
+    try {
+      const glasses = await log.change_water(today, 1);
+      set_water((current) => ({ ...current, [today]: glasses }));
+      set_history({ action: "water", day: today, token: Date.now() });
+    } catch {
+      set_failed(true);
+    }
+  }
+  // Monday to today: the days after today haven't happened yet.
+  const look_back = week_look_back(
+    week_days
+      .filter((day) => day <= today)
+      .map((day) => {
+        const on_day = (entries ?? []).filter((entry) => entry.at.startsWith(day));
+        const calories = calorie_summary(on_day);
+        return {
+          day,
+          entries: on_day.length,
+          calories: on_day.length && calories.missing < on_day.length ? calories.total : null,
+          extras: day_extras(on_day),
+          water: water[day] ?? 0,
+        };
+      }),
+    show_calories,
+  );
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={styles.pad} keyboardShouldPersistTaps="handled">
         <KitchenHeader
           count={`${today_entries.length} ${today_entries.length === 1 ? "entry" : "entries"} today`}
           help={`An optional record of what you had. Log a portion from a recipe or enter food and drinks here. ${LOG_STORAGE_NOTE}`}
-        />
+        >
+          <Text style={[type.body, { marginTop: 8 }]}>{NUTRITION_DISCLAIMER}</Text>
+        </KitchenHeader>
         {failed && <Notice tone="error">{"Couldn't open your log. Please try again."}</Notice>}
-        {entries !== null && (
+        {entries !== null && show_calories && (
           <DailyCalories
             entries={today_entries}
             goal={goal}
@@ -164,7 +212,11 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
             }}
           />
         )}
+        {entries !== null && (
+          <LogExtrasRow totals={day_extras(today_entries)} water={water[today] ?? 0} on_water={() => void add_glass()} />
+        )}
         <Button label="Add food or drink" variant="secondary" onPress={() => set_sheet("manual")} />
+        <WeekLookBack facts={look_back} />
         {entries?.length === 0 && (
           <Text style={[type.body, { marginTop: 16 }]} testID="log-empty">
             Nothing logged yet.
@@ -175,7 +227,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
             <Text style={type.heading} accessibilityRole="header">
               {day_label(group.day, now)}
             </Text>
-            {group.day !== today && (
+            {group.day !== today && show_calories && (
               <>
                 <Text style={type.muted}>{calorie_total(group.entries)}</Text>
                 {group.entries.some((entry) => entry_calories(entry) === null) && (
@@ -207,7 +259,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
                 <Pressable
                   key={e.id}
                   accessibilityRole="button"
-                  accessibilityLabel={`${entry_title(e)}. ${entry_summary(e)}. ${calorie_label}. Open to change or delete.`}
+                  accessibilityLabel={`${entry_title(e)}. ${entry_summary(e)}. ${show_calories ? `${calorie_label}. ` : ""}Open to change or delete.`}
                   accessibilityActions={[{ name: "delete", label: "Delete" }]}
                   onAccessibilityAction={(event) => {
                     if (event.nativeEvent.actionName === "delete") void remove(e);
@@ -227,7 +279,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
                       <Text style={styles.title}>{entry_title(e)}</Text>
                       <Text style={type.muted}>{entry_summary(e)}</Text>
                     </View>
-                    <Text style={[type.muted, styles.rowCalories]}>{calorie_label}</Text>
+                    {show_calories && <Text style={[type.muted, styles.rowCalories]}>{calorie_label}</Text>}
                   </View>
                 </Pressable>
               );
@@ -235,7 +287,17 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
           </View>
         ))}
       </ScrollView>
-      {history && (
+      {history?.action === "water" && (
+        <UndoBar
+          key={`water:${history.token}`}
+          name="a glass of water"
+          message="Added a glass of water"
+          undo_label="Undo adding a glass of water"
+          on_undo={() => void undo()}
+          on_expire={expire_undo}
+        />
+      )}
+      {history && history.action !== "water" && (
         <UndoBar
           key={`${history.action}:${history.entry.id}`}
           name={entry_title(history.entry)}

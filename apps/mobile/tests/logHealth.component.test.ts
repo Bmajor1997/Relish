@@ -1,0 +1,231 @@
+// The log's healthier parts: protein, fiber, fruit and veg and water under the daily tracker, "+ 1 glass" with Undo,
+// the Monday-to-Sunday look-back in plain facts, calorie goals kept between 1,200 and 6,000, the disclaimer in the ⓘ
+// sheet, and "Show calories" off leaving no calories anywhere in the log.
+import { createRequire } from "node:module";
+import { createElement, type ReactElement } from "react";
+import { beforeEach, expect, it, vi } from "vitest";
+
+type Instance = {
+  type: unknown;
+  props: Record<string, unknown>;
+  findAllByProps: (p: Record<string, unknown>) => Instance[];
+};
+type Rendered = { root: Instance; toJSON: () => unknown; unmount: () => void };
+const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
+  act: (fn: () => void | Promise<void>) => Promise<void>;
+  create: (node: ReactElement) => Rendered;
+};
+Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+
+const mocks = vi.hoisted(() => ({
+  push: vi.fn(),
+  back: vi.fn(),
+  navigate: vi.fn(),
+  params: {} as Record<string, string>,
+  app: {} as Record<string, unknown>,
+  premium: true,
+}));
+vi.mock("expo-router", () => ({
+  router: { push: mocks.push, back: mocks.back, navigate: mocks.navigate },
+  useLocalSearchParams: () => mocks.params,
+  useFocusEffect: (fn: () => void) => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { useEffect } = require("react") as typeof import("react");
+    useEffect(() => fn(), [fn]);
+  },
+}));
+// eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset's own method names
+vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({ downloadAsync: async () => undefined, localUri: "file:///cover.jpg" }) } }));
+vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
+vi.mock("react-native", () => ({
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method name
+  AppState: { addEventListener: () => ({ remove: () => undefined }) },
+  Keyboard: { addListener: () => ({ remove: () => undefined }) },
+  Platform: { OS: "android" },
+  View: "View",
+  Text: "Text",
+  TextInput: "TextInput",
+  Pressable: "Pressable",
+  ScrollView: "ScrollView",
+  Modal: "Modal",
+  ActivityIndicator: "Spinner",
+  StyleSheet: { create: (v: unknown) => v },
+}));
+vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
+vi.mock("../src/ui/theme", async () => {
+  const { createElement: h } = await import("react");
+  return {
+    useTheme: () => ({ colors: {}, type: {} }),
+    useThemedStyles: (f: (c: object) => unknown) => f({}),
+    Button: ({ label, onPress, disabled }: { label: string; onPress: () => void; disabled?: boolean }) =>
+      h("Pressable", { accessibilityLabel: label, onPress, disabled, testID: `button:${label}` }, h("Text", null, label)),
+    Chip: ({ label, onPress }: { label: string; onPress: () => void }) => h("Pressable", { accessibilityLabel: label, onPress }),
+    Notice: ({ children }: { children: string }) => h("Text", null, children),
+  };
+});
+vi.mock("../src/AppContext", () => ({ useApp: () => mocks.app }));
+vi.mock("../src/paywall/usePremium", () => ({ usePremium: () => ({ premium: mocks.premium, require_premium: async () => true }) }));
+
+const recipes = (await import("../src/recipes/collection.json")).default as unknown as Record<string, unknown>;
+const { parse_recipe } = await import("../src/recipes/parse");
+const { create_portion_log, local_at } = await import("../src/log/portionLog");
+const { LogView } = await import("../src/log/LogView");
+const { OnboardingContext } = await import("../src/onboarding/onboardingContext");
+const { DEFAULT_ONBOARDING } = await import("../src/onboarding/onboarding");
+const { NUTRITION_DISCLAIMER } = await import("../src/health/copy");
+const { LOW_GOAL_MESSAGE } = await import("../src/health/logFacts");
+const CHANA = parse_recipe(recipes["chana-masala"]);
+function memory_storage() {
+  const data = new Map<string, string>();
+  return {
+    getItem: async (k: string) => data.get(k) ?? null,
+    setItem: async (k: string, v: string) => void data.set(k, v),
+    removeItem: async (k: string) => void data.delete(k),
+  };
+}
+const press = async (tree: Rendered, label: string) => {
+  const found = tree.root
+    .findAllByProps({ accessibilityLabel: ["Drink", "Food"].includes(label) ? `${label}, tab, ${label === "Food" ? 1 : 2} of 2` : label })
+    .filter((i) => typeof i.props.onPress === "function");
+  expect(found.length, label).toBeGreaterThan(0);
+  await act(async () => (found[0].props.onPress as () => void)());
+};
+const type_into = async (tree: Rendered, label: string, value: string) => {
+  const input = tree.root.findAllByProps({ accessibilityLabel: label }).find((node) => typeof node.props.onChangeText === "function")!;
+  await act(async () => (input.props.onChangeText as (text: string) => void)(value));
+};
+const render = async (node: ReactElement) => {
+  let tree!: Rendered;
+  await act(async () => {
+    tree = create(node);
+  });
+  return tree;
+};
+
+const with_settings = (show_calories: boolean) =>
+  createElement(
+    OnboardingContext.Provider,
+    { value: { loaded: true, values: { ...DEFAULT_ONBOARDING, done: true, show_calories }, update: () => {} } },
+    createElement(LogView),
+  );
+const text = (tree: Rendered) => JSON.stringify(tree.toJSON());
+const settle = () => act(async () => new Promise((r) => setTimeout(r, 0)));
+
+beforeEach(() => {
+  mocks.push.mockReset();
+  mocks.params = {};
+});
+
+async function a_logged_day() {
+  const log = create_portion_log(memory_storage(), "u1");
+  mocks.app = { log, set_current: vi.fn() };
+  const now = local_at(new Date());
+  await log.add({ kind: "meal", recipe: CHANA, version: "Regular", amount: 1, at: now, bundled_id: "chana-masala" });
+  await log.add_manual({
+    kind: "meal",
+    name: "Chicken salad",
+    at: now,
+    calories: 400,
+    estimated: true,
+    extras: { protein_g: 30, fiber_g: 4, fruit_veg_servings: 2 },
+  });
+  return log;
+}
+
+it("shows today's protein, fiber, fruit and veg and water in a compact row, and + 1 glass with Undo", async () => {
+  const log = await a_logged_day();
+  const tree = await render(with_settings(true));
+  await settle();
+  const row = tree.root.findAllByProps({ testID: "log-extras" })[0];
+  const label = String(row.findAllByProps({ accessible: true })[0].props.accessibilityLabel);
+  expect(label).toMatch(/^Today: Protein \d+ g, Fiber \d+ g, Fruit and veg [\d.]+ servings?, Water 0 glasses$/);
+  expect(Number(/Protein (\d+) g/.exec(label)![1])).toBeGreaterThan(30);
+  const glass = tree.root.findAllByProps({ accessibilityLabel: "Add a glass of water" })[0];
+  expect(glass.props.accessibilityRole).toBe("button");
+  expect(glass.props.accessibilityHint).toBe("Adds 8 fl oz to today. You can undo it.");
+  await press(tree, "Add a glass of water");
+  await press(tree, "Add a glass of water");
+  const today = local_at(new Date()).slice(0, 10);
+  expect(await log.water([today])).toEqual({ [today]: 2 });
+  expect(text(tree)).toContain("Water 2 glasses");
+  expect(text(tree)).toContain("Added a glass of water");
+  await press(tree, "Undo adding a glass of water");
+  expect(await log.water([today])).toEqual({ [today]: 1 });
+  expect(text(tree)).toContain("Water 1 glass");
+  // The look-back: plain facts for Monday to today, no scores, grades or streaks.
+  const facts = JSON.stringify((tree.toJSON() as object) ?? {});
+  expect(facts).toContain("This week, Monday to Sunday");
+  expect(facts).toMatch(/You logged something on 1 of \d days\./);
+  expect(facts).toMatch(/Protein: about \d+ g a day\./);
+  expect(facts).not.toMatch(/streak|score|grade|great job|well done|bad|cheat/i);
+});
+
+it("keeps calorie goals between 1,200 and 6,000 without changing the last goal", async () => {
+  const log = await a_logged_day();
+  await log.set_goal(2000);
+  const tree = await render(with_settings(true));
+  await settle();
+  await press(tree, "Edit goal");
+  await type_into(tree, "Daily calorie goal", "1000");
+  await press(tree, "Save goal");
+  expect(text(tree)).toContain(LOW_GOAL_MESSAGE);
+  expect(await log.get_goal()).toBe(2000);
+  await type_into(tree, "Daily calorie goal", "7000");
+  await press(tree, "Save goal");
+  expect(text(tree)).toContain("Choose a goal of 6,000 calories or less.");
+  expect(await log.get_goal()).toBe(2000);
+  await type_into(tree, "Daily calorie goal", "1800");
+  await press(tree, "Save goal");
+  expect(await log.get_goal()).toBe(1800);
+  expect(() => log.set_goal(900)).toThrow("Choose a goal from 1,200 to 6,000 calories.");
+  expect(await log.get_goal()).toBe(1800);
+});
+
+it("puts the disclaimer in the ⓘ sheet", async () => {
+  await a_logged_day();
+  const tree = await render(with_settings(true));
+  await settle();
+  expect(text(tree)).not.toContain(NUTRITION_DISCLAIMER);
+  await press(tree, "About this section");
+  expect(text(tree)).toContain(NUTRITION_DISCLAIMER);
+});
+
+it("with Show calories off, the log says nothing about calories and still shows protein, fiber, fruit and veg and water", async () => {
+  const log = await a_logged_day();
+  await log.set_goal(2000);
+  const tree = await render(with_settings(false));
+  await settle();
+  const all = text(tree);
+  expect(all).not.toMatch(/calorie/i);
+  expect(all).toContain("Protein");
+  expect(all).toContain("Fiber");
+  expect(all).toContain("Fruit and veg");
+  expect(all).toContain("Water");
+  expect(tree.root.findAllByProps({ accessibilityRole: "progressbar" })).toHaveLength(0);
+});
+
+it("carries the estimate's extras into a typed entry, scaled to the portion", async () => {
+  const { estimate_extras, parse_estimate } = await import("../src/log/estimate");
+  const answer = parse_estimate({
+    items: [
+      {
+        name: "a",
+        quantity: 1,
+        unit: "bowl",
+        grams_or_ml: 300,
+        calories: 300,
+        protein_g: 20,
+        fiber_g: 6,
+        fruit_veg_servings: 2,
+        confidence: "medium",
+      },
+      { name: "b", quantity: 1, unit: "slice", grams_or_ml: 30, calories: 80, protein_g: 3, fiber_g: null, confidence: "medium" },
+    ],
+    total_calories: 380,
+    understood_as: "a, b",
+  });
+  const extras = estimate_extras(answer, 0.5);
+  expect(extras).toEqual({ protein_g: 11.5, fiber_g: 3, fruit_veg_servings: 1 });
+  expect(() => parse_estimate({ ...answer, items: [{ ...answer.items[0], protein_g: -1 }], total_calories: 300 })).toThrow();
+  expect(() => parse_estimate({ ...answer, items: [{ ...answer.items[0], fiber_g: 1e6 }], total_calories: 300 })).toThrow();
+});
