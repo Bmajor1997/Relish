@@ -1,12 +1,13 @@
 // The first-launch tour (design "Relish onboarding mockup", approved 2026-11-17): welcome, try a sample dish,
-// cocktails or meals, diet, camera, and what's free. Every step after the welcome can be skipped. The root layout
+// cocktails or meals, diet, health goals, camera, and what's free. Every step after the welcome can be skipped. The root layout
 // shows it in place of the app until it is finished, so nothing else (and no navigation) can open before it.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useCameraPermissions } from "expo-camera";
 import { type ReactNode, useState } from "react";
 import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { DietPicker, InterestPicker } from "./Choices";
+import { DietPicker, GoalPicker, InterestPicker } from "./Choices";
+import { GOALS_NOTE, GOALS_QUESTION, toggle_goal } from "../health/goals";
 import { toggle_diet, type Entry } from "./onboarding";
 import { useOnboarding } from "./OnboardingProvider";
 import { Paywall } from "../paywall/Paywall";
@@ -19,7 +20,7 @@ import { PillButton } from "../ui/PillButton";
 import { StartScreen } from "../ui/StartScreen";
 import { Button, fonts, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
-const STEPS = 5;
+const STEPS = 6;
 const SAMPLES: { id: string; label: string }[] = [
   { id: "margarita", label: "Cocktail" },
   { id: "pho", label: "Meal" },
@@ -55,8 +56,13 @@ export function OnboardingTour() {
           <DietPicker value={values.diets} onToggle={(choice) => update({ diets: toggle_diet(values.diets, choice) })} />
         </Question>
       )}
-      {step === 4 && <CameraStep onDone={next} />}
-      {step === 5 && <FreePlan onStart={() => finish("create")} />}
+      {step === 4 && (
+        <Question title={GOALS_QUESTION} subtitle={GOALS_NOTE} onNext={next}>
+          <GoalPicker value={values.goals ?? []} onToggle={(choice) => update({ goals: toggle_goal(values.goals ?? [], choice) })} />
+        </Question>
+      )}
+      {step === 5 && <CameraStep onDone={next} />}
+      {step === 6 && <FreePlan onStart={() => finish("create")} />}
     </Frame>
   );
 }

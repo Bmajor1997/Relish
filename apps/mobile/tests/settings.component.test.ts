@@ -64,6 +64,7 @@ vi.mock("react-native", () => ({
   Pressable: "Pressable",
   ScrollView: "ScrollView",
   Switch: "Switch",
+  Image: "Image",
   TextInput: "TextInput",
   ActivityIndicator: "ActivityIndicator",
   Modal: ({ visible, children, ...props }: { visible: boolean; children: ReactElement }) =>
@@ -126,6 +127,32 @@ describe("Settings interactions", () => {
       await press(tree, label);
       expect(mocks.push).toHaveBeenLastCalledWith({ pathname: "/settings/[category]", params: { category } });
     }
+  });
+  it("asks what the person would like more of, and saves Show calories, under Cocktails, meals & diet", async () => {
+    const tree = await render(createElement(SettingsDetails, { category: "taste" }));
+    const choice = (label: string) => tree.root.findByProps({ accessibilityLabel: label, accessibilityRole: "checkbox" });
+    expect(text(tree)).toContain("WHAT WOULD YOU LIKE MORE OF?");
+    expect(choice("None of these").props.accessibilityState).toEqual({ checked: true });
+    await press(tree, "More protein");
+    await press(tree, "Fewer drinks");
+    const saved = () => JSON.parse(String(mocks.set.mock.calls.at(-1)![1])) as Record<string, unknown>;
+    expect(mocks.set.mock.calls.at(-1)![0]).toBe("recipeak.onboarding.v1");
+    expect(saved().goals).toEqual(["more-protein", "fewer-drinks"]);
+    expect(choice("More protein").props.accessibilityState).toEqual({ checked: true });
+    expect(choice("None of these").props.accessibilityState).toEqual({ checked: false });
+    expect(choice("More protein").props.accessibilityHint).toBeTruthy();
+    await press(tree, "None of these");
+    expect(saved().goals).toEqual([]);
+    const show = tree.root.findByProps({ accessibilityLabel: "Show calories" });
+    expect(show.props.value).toBe(true);
+    await act(async () => (show.props.onValueChange as (v: boolean) => void)(false));
+    expect(saved().show_calories).toBe(false);
+    expect(tree.root.findByProps({ accessibilityLabel: "Show calories" }).props.value).toBe(false);
+  });
+  it("Help explains nutrition and calories, with the estimate note", async () => {
+    const tree = await render(createElement(SettingsDetails, { category: "help" }));
+    expect(text(tree)).toContain("Nutrition and calories");
+    expect(text(tree)).toContain("Calories and nutrition are estimates to guide you, not medical advice.");
   });
   it("handles unknown routes and returns to the hub without a history entry", async () => {
     mocks.category = "not-a-category";

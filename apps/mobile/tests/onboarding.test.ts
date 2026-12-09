@@ -25,12 +25,19 @@ describe("first-launch tour answers", () => {
   it("starts with the tour not done, an even mix and no diet", async () => {
     const store = create_onboarding_store(memory());
     expect(await store.load()).toEqual(DEFAULT_ONBOARDING);
-    expect(DEFAULT_ONBOARDING).toEqual({ done: false, interest: "both", diets: [], entry: "create" });
+    expect(DEFAULT_ONBOARDING).toEqual({ done: false, interest: "both", diets: [], entry: "create", goals: [], show_calories: true });
   });
 
   it("saves and reads back the answers", async () => {
     const store = create_onboarding_store(memory());
-    const answers = { done: true, interest: "cocktails" as const, diets: ["vegan" as const], entry: "sign-in" as const };
+    const answers = {
+      done: true,
+      interest: "cocktails" as const,
+      diets: ["vegan" as const],
+      entry: "sign-in" as const,
+      goals: ["more-protein" as const, "fewer-drinks" as const],
+      show_calories: false,
+    };
     await store.save(answers);
     expect(await store.load()).toEqual(answers);
   });
@@ -40,8 +47,9 @@ describe("first-launch tour answers", () => {
     const answers = { done: true, interest: "meals" as const, diets: [], entry: "create" as const };
     storage.data.set("recipeek.onboarding.v1", JSON.stringify(answers));
     const store = create_onboarding_store(storage);
-    expect(await store.load()).toEqual(answers);
-    await store.save({ ...answers, interest: "both" });
+    // Answers saved before health goals existed read as no goals, with calories shown.
+    expect(await store.load()).toEqual({ ...answers, goals: [], show_calories: true });
+    await store.save({ ...answers, interest: "both", goals: [], show_calories: true });
     expect(storage.data.get("recipeak.onboarding.v1")).toContain('"both"');
     expect((await store.load()).interest).toBe("both");
   });
@@ -49,11 +57,23 @@ describe("first-launch tour answers", () => {
   it("keeps valid parts of damaged data and drops the rest", () => {
     expect(parse_onboarding("not json")).toEqual(DEFAULT_ONBOARDING);
     expect(parse_onboarding("[1,2]")).toEqual(DEFAULT_ONBOARDING);
-    expect(parse_onboarding(JSON.stringify({ done: true, interest: "pizza", diets: ["vegan", "keto", "vegan"], entry: 5 }))).toEqual({
+    expect(
+      parse_onboarding(
+        JSON.stringify({
+          done: true,
+          interest: "pizza",
+          diets: ["vegan", "keto", "vegan"],
+          entry: 5,
+          goals: ["less-sugar", "abs", "less-sugar"],
+        }),
+      ),
+    ).toEqual({
       done: true,
       interest: "both",
       diets: ["vegan"],
       entry: "create",
+      goals: ["less-sugar"],
+      show_calories: true,
     });
   });
 

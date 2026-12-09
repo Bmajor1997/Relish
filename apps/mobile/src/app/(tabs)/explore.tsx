@@ -30,6 +30,9 @@ import {
 import { KitchenSheet } from "../../ui/KitchenHeader";
 import { RecipeCover } from "../../ui/RecipeCover";
 import { Chip, useTheme } from "../../ui/theme";
+import { health_facts } from "../../health/facts";
+import { goal_score, tilt_by_goals } from "../../health/goals";
+import { useHealthSettings } from "../../health/useHealth";
 
 const recent_store = create_recent_searches(AsyncStorage);
 const DIETS = ["vegetarian", "vegan", "gluten-free", "dairy-free", "nut-free"] as const;
@@ -84,17 +87,29 @@ export default function ExploreScreen() {
   useEffect(() => {
     list.current?.scrollToOffset({ offset: 0, animated: false });
   }, [filters, query, meal_diet]);
-  const visible = useMemo(() => explore_results(entries, filters, query), [entries, filters, query]);
+  const { goals } = useHealthSettings();
+  // Recommended order leans gently toward the person's health goals (none: unchanged). Search keeps its own order.
+  const tilt = useMemo(
+    () => (list: ExploreResult[], sort: ExploreFilters["sort"], searching: boolean) =>
+      goals.length && sort === "recommended" && !searching
+        ? tilt_by_goals(list, (entry) => goal_score(health_facts(entry.recipe, entry.dish.kind), goals))
+        : list,
+    [goals],
+  );
+  const visible = useMemo(
+    () => tilt(explore_results(entries, filters, query), filters.sort, !!query.trim()),
+    [entries, filters, query, tilt],
+  );
   const collections = useMemo(
     () =>
       (Object.keys(SHELVES) as ShelfId[])
         .map((id) => ({
           id,
           title: id === "more-drinks" ? "Drinks hour" : SHELVES[id].title,
-          entries: explore_results(entries, filters_for_collection(DEFAULT_EXPLORE_FILTERS, id), ""),
+          entries: tilt(explore_results(entries, filters_for_collection(DEFAULT_EXPLORE_FILTERS, id), ""), "recommended", false),
         }))
         .filter((collection) => collection.entries.length >= 6),
-    [entries],
+    [entries, tilt],
   );
   const count = active_filter_count(filters);
   const curated = !grid && !query.trim() && filters.kind === "all" && !count;

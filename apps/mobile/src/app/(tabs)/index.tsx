@@ -8,7 +8,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../../AppContext";
 import { photos_left_text, useCamera } from "../../camera/CameraProvider";
 import { vegetable_forward_dishes } from "../../recipes/cardLabel";
-import { dish_minutes, home_shelves, local_day, tonights_pick } from "../../recipes/shelves";
+import { dish_minutes, home_shelves, local_day } from "../../recipes/shelves";
+import { tonights_pick_for } from "../../health/tonight";
+import { useHealthSettings } from "../../health/useHealth";
 import { type SavedRecipe } from "../../recipes/types";
 import { first_working, generated_as_current, saved_photo_of, type ViewedItem, viewed_items } from "../../recipes/recentItems";
 import { useCardLabel, useOpenWallDish, useOpeningDiet } from "../../recipes/useOpenWallDish";
@@ -53,7 +55,9 @@ export default function HomeScreen() {
   const clock = useLocalClock();
   const clock_refresh = clock.refresh;
   const day = local_day(clock.now);
-  const pick = useMemo(() => tonights_pick(day), [day]);
+  // The day's pairing, or a nearby one that matches more of the person's health goals (none: the day's own).
+  const { goals } = useHealthSettings();
+  const pick = useMemo(() => tonights_pick_for(day, goals), [day, goals]);
   // More of what the person chose in the first-launch tour: cocktails, meals, or an even mix.
   const mix = useOnboarding().values.interest;
   // Each card's label is for the recipe it opens (a Premium vegetarian or vegan opens that version).

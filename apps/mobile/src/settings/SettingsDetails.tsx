@@ -13,7 +13,9 @@ import { FREE_OWN_RECIPES, FREE_SAVED_RECIPES } from "../paywall/plans";
 import type { Allowance } from "../recipes/types";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { FEEDBACK_KINDS, FEEDBACK_TEXT, type FeedbackKind } from "../feedback/feedback";
-import { DietPicker, InterestPicker } from "../onboarding/Choices";
+import { DietPicker, GoalPicker, InterestPicker } from "../onboarding/Choices";
+import { GOALS_NOTE, toggle_goal } from "../health/goals";
+import { NUTRITION_DISCLAIMER } from "../health/copy";
 import { toggle_diet } from "../onboarding/onboarding";
 import { useOnboarding } from "../onboarding/OnboardingProvider";
 import { manage_subscription_url } from "./legalLinks";
@@ -57,9 +59,13 @@ export function SettingsDetails({ category }: { category: Category }) {
   );
 }
 
-/** The answers from the first-launch tour: what Home shows more of, and which diet recipes open in. */
+/**
+ * The answers from the first-launch tour: what Home shows more of, which diet recipes open in, and what the person
+ * would like more of. Also the "Show calories" switch, which hides calories everywhere when off.
+ */
 function Taste() {
   const { type } = useTheme();
+  const styles = useThemedStyles(create_styles);
   const { values, update } = useOnboarding();
   return (
     <>
@@ -79,6 +85,21 @@ function Taste() {
         Vegetarian and vegan versions of the dishes on Home and Explore open on their own. For other diets, tap the diet under &quot;Make
         it…&quot; on a recipe.
       </Text>
+      <Group title="WHAT WOULD YOU LIKE MORE OF?">
+        <View style={{ padding: 12 }}>
+          <GoalPicker value={values.goals ?? []} onToggle={(choice) => update({ goals: toggle_goal(values.goals ?? [], choice) })} />
+        </View>
+      </Group>
+      <Text style={type.muted}>{GOALS_NOTE}</Text>
+      <View style={styles.card}>
+        <Toggle
+          label="Show calories"
+          detail="When off, calories are hidden on cards, recipes and the log. Protein, fiber, fruit and veg, and water still show."
+          value={values.show_calories !== false}
+          disabled={false}
+          onChange={(show_calories) => update({ show_calories })}
+        />
+      </View>
     </>
   );
 }
@@ -657,6 +678,15 @@ function Help() {
         saved recipes and offline cover photos are kept separately on this device. Signing out keeps them for when you sign in again.
         Feedback you send is stored privately on our server for up to a year.
       </Text>
+      <Text accessibilityRole="header" style={type.heading}>
+        Nutrition and calories
+      </Text>
+      <Text style={type.body}>
+        Relish works out nutrition from USDA values for the ingredients as written, and drinks&apos; standard drinks from typical strengths.
+        Badges like High protein state a recipe&apos;s own numbers. Your goals only change the order of suggestions. You can hide calories
+        in Settings, under Cocktails, meals &amp; diet.
+      </Text>
+      <Text style={type.body}>{NUTRITION_DISCLAIMER}</Text>
       <Text accessibilityRole="header" style={type.heading}>
         Recipe guidance
       </Text>

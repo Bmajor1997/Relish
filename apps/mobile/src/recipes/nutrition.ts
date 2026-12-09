@@ -13,7 +13,18 @@ export type NutrientKey = (typeof NUTRIENT_KEYS)[number];
 export type NutrientValues = Record<NutrientKey, number | null>;
 
 export type PlantMeasure =
-  { qualifying_g: number; dish_g: number; share: number; per_serving_g: number; plants: number } | { unknown: string };
+  | {
+      qualifying_g: number;
+      dish_g: number;
+      share: number;
+      per_serving_g: number;
+      plants: number;
+      /** Vegetables on their own (not beans, fruit or grains), per serving, for Veggie-packed. */
+      veg_per_serving_g?: number;
+      /** Whole fruit on its own, per serving, for the log's fruit and veg servings. */
+      fruit_per_serving_g?: number;
+    }
+  | { unknown: string };
 
 export type BuiltFacts = {
   servings: number;
