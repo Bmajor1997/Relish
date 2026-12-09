@@ -11,8 +11,9 @@ import { day_key, day_label } from "../planner/mealPlan";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { useLocalClock } from "../ui/useLocalClock";
 import { entry_calories } from "./calories";
-import { calorie_total, DailyCalories, ManualLogForm, MissingCalorieAction } from "./CalorieLogControls";
+import { calorie_total, DailyCalories, MissingCalorieAction } from "./CalorieLogControls";
 import { added_message, entry_title } from "./logDisplay";
+import { FoodLogForm } from "./FoodLogForm";
 import { LogSheet } from "./LogSheet";
 import { amount_label, at_date, sort_log, type LogEntry, type PortionLogStore } from "./portionLog";
 
@@ -31,7 +32,7 @@ export function group_by_day(entries: LogEntry[]): { day: string; entries: LogEn
 /** "Chana Masala, 1½ servings, 7:30 PM" and, for a version, "Vegan" / "Alcohol-free". */
 export function entry_summary(e: LogEntry): string {
   const time = at_date(e.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-  if (e.manual) return `Manual entry · ${time}`;
+  if (e.manual) return e.food_portion ? `${amount_label(e.kind, e.food_portion.amount)} · ${time}` : `Manual entry · ${time}`;
   const version = e.version === "Regular" ? "" : ` · ${e.version}`;
   return `${amount_label(e.kind, e.amount)}${version} · ${time}`;
 }
@@ -174,7 +175,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
             {group.entries.map((e) => {
               const calories = entry_calories(e);
               const prefix =
-                e.manual || e.calories !== undefined ? "" : e.nutrition?.at_least.includes("calories") ? "At least " : "About ";
+                e.calories !== undefined ? "" : !e.manual && e.nutrition?.at_least.includes("calories") ? "At least " : "About ";
               const calorie_label = calories === null ? "Calories unknown" : `${prefix}${calories.toLocaleString()} calories`;
               return (
                 <Pressable
@@ -219,7 +220,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
         />
       )}
       {sheet === "manual" && (
-        <ManualLogForm
+        <FoodLogForm
           log={log}
           on_saved={(entry) => {
             set_sheet(null);

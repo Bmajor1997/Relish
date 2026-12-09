@@ -175,6 +175,8 @@ it("adds a manual drink and updates today's total and optional goal", async () =
   await type_into(kitchen, "Daily calorie goal", "2000");
   await press(kitchen, "Save goal");
   await press(kitchen, "Add food or drink");
+  await press(kitchen, "Add without a match");
+  await press(kitchen, "Enter calories (optional)");
   await press(kitchen, "Drink");
   await type_into(kitchen, "Food or drink name", "Smoothie");
   await type_into(kitchen, "Calories for what you had", "220");
@@ -184,6 +186,8 @@ it("adds a manual drink and updates today's total and optional goal", async () =
   expect(shown).toContain("220 calories");
   expect(shown).toContain("1,780 calories left");
   await press(kitchen, "Add food or drink");
+  await press(kitchen, "Add without a match");
+  await press(kitchen, "Enter calories (optional)");
   await type_into(kitchen, "Food or drink name", "Sandwich");
   await type_into(kitchen, "Calories for what you had", "300");
   await press(kitchen, "When: Now");
@@ -199,6 +203,8 @@ it("adds a manual drink and updates today's total and optional goal", async () =
   expect(await log.list()).toMatchObject([{ name: "Smoothie" }]);
   expect(JSON.stringify(kitchen.toJSON())).not.toContain("300 calories");
   await press(kitchen, "Add food or drink");
+  await press(kitchen, "Add without a match");
+  await press(kitchen, "Enter calories (optional)");
   await type_into(kitchen, "Food or drink name", "Yogurt");
   await type_into(kitchen, "Calories for what you had", "120");
   await press(kitchen, "Save entry");
@@ -241,7 +247,7 @@ it("recalculates the affected day after an entry is edited and moved", async () 
   mocks.app = { log };
   mocks.params = { id: entry.id };
   const editor = await render(createElement(LogEntryScreen));
-  await type_into(editor, "Calories eaten or drunk", "350");
+  await type_into(editor, "Calories for this portion", "350");
   await press(editor, "A day earlier");
   await press(editor, "Save changes");
   expect(mocks.back).toHaveBeenCalledOnce();
@@ -279,6 +285,51 @@ it("scales a cocktail estimate, holds a manual override, and can reset or undo t
   await press(sheet, "Undo adding Mocktail");
   expect(await log.list()).toMatchObject([{ amount: 2, calories: 0 }]);
   await act(async () => sheet.unmount());
+});
+
+it("logs a searched USDA food and an unmatched item without entering calories", async () => {
+  const log = create_portion_log(memory_storage(), "alice");
+  mocks.app = { log };
+  const kitchen = await render(createElement(LogView));
+  await press(kitchen, "Add food or drink");
+  await type_into(kitchen, "Search food or drinks", "BANAN");
+  await press(kitchen, "Banana, USDA estimate · 1 medium banana · 118 g");
+  await press(kitchen, "½ serving");
+  expect(JSON.stringify(kitchen.toJSON())).toContain("About 53 calories");
+  await press(kitchen, "Save entry");
+  const [banana] = await log.list();
+  expect(banana).toMatchObject({ manual: true, name: "Banana", food_portion: { amount: 0.5 } });
+  expect(banana.calories).toBeUndefined();
+  await press(kitchen, "Add food or drink");
+  await type_into(kitchen, "Search food or drinks", "Special café sandwich");
+  await press(kitchen, "Add without a match");
+  await press(kitchen, "Save entry");
+  expect(JSON.stringify(kitchen.toJSON())).toContain("1 entry missing calories");
+  expect(await log.list()).toEqual(expect.arrayContaining([expect.objectContaining({ manual: true, name: "Special café sandwich" })]));
+  await act(async () => kitchen.unmount());
+});
+
+it("searches both generic drinks and exact Revel recipes and keeps their entries distinct", async () => {
+  const log = create_portion_log(memory_storage(), "alice");
+  mocks.app = { log };
+  const kitchen = await render(createElement(LogView));
+  await press(kitchen, "Add food or drink");
+  await type_into(kitchen, "Search food or drinks", "margarita");
+  await press(kitchen, "Margarita, typical, USDA estimate · 1 drink · 225 g");
+  expect(JSON.stringify(kitchen.toJSON())).toContain("About 275 calories");
+  await press(kitchen, "Save entry");
+  await press(kitchen, "Add food or drink");
+  await type_into(kitchen, "Search food or drinks", "margarita");
+  await press(kitchen, "Margarita, Revel recipe");
+  expect(JSON.stringify(kitchen.toJSON())).toContain("Calories unknown");
+  await press(kitchen, "Save entry");
+  expect(await log.list()).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ manual: true, food_portion: expect.objectContaining({ calories_per_portion: 274.5 }) }),
+      expect.objectContaining({ bundled_id: "margarita" }),
+    ]),
+  );
+  await act(async () => kitchen.unmount());
 });
 
 it("asks a signed-out person to sign in instead of logging", async () => {

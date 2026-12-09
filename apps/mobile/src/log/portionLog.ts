@@ -15,10 +15,13 @@ type EntryBase = {
   at: string;
 };
 
+export type FoodPortion = { label: string; amount: number; calories_per_portion: number };
+
 export type ManualEntry = EntryBase & {
   manual: true;
   name: string;
-  calories: number;
+  calories?: number;
+  food_portion?: FoodPortion;
 };
 
 export type PortionEntry = EntryBase & {
@@ -121,6 +124,22 @@ function parse_nutrition(v: unknown): LoggedNutrition | undefined {
   return { per_serving, at_least };
 }
 
+function parse_food_portion(value: unknown): FoodPortion | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const { label, amount, calories_per_portion } = value as Partial<FoodPortion>;
+  if (
+    typeof label !== "string" ||
+    !label.trim() ||
+    typeof amount !== "number" ||
+    typeof calories_per_portion !== "number" ||
+    !Number.isFinite(calories_per_portion) ||
+    calories_per_portion < 0 ||
+    calories_per_portion > 99999
+  )
+    return undefined;
+  return { label: label.trim().slice(0, 80), amount: clean_amount(amount), calories_per_portion };
+}
+
 export function parse_entries(v: unknown): LogEntry[] {
   if (!Array.isArray(v)) return [];
   return v.flatMap((e): LogEntry[] => {
@@ -129,8 +148,19 @@ export function parse_entries(v: unknown): LogEntry[] {
     if (typeof x.id !== "string" || (x.kind !== "meal" && x.kind !== "cocktail")) return [];
     if (typeof x.at !== "string" || !AT.test(x.at)) return [];
     if (x.manual === true) {
-      if (typeof x.name !== "string" || !x.name.trim() || !valid_calories(x.calories)) return [];
-      return [{ id: x.id, kind: x.kind, at: x.at, manual: true, name: x.name.trim().slice(0, 120), calories: x.calories }];
+      if (typeof x.name !== "string" || !x.name.trim()) return [];
+      const food_portion = parse_food_portion(x.food_portion);
+      return [
+        {
+          id: x.id,
+          kind: x.kind,
+          at: x.at,
+          manual: true,
+          name: x.name.trim().slice(0, 120),
+          ...(valid_calories(x.calories) ? { calories: x.calories } : {}),
+          ...(food_portion ? { food_portion } : {}),
+        },
+      ];
     }
     if (typeof x.amount !== "number") return [];
     if (typeof x.version !== "string" || !x.version || x.version.length > 40) return [];
@@ -220,10 +250,12 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
     },
     add_manual(entry: NewManualEntry) {
       if (!AT.test(entry.at)) throw new Error("Choose a date and time.");
-      check_calories(entry.calories);
+      if (entry.calories !== undefined) check_calories(entry.calories);
+      const food_portion = parse_food_portion(entry.food_portion);
+      if (entry.food_portion && !food_portion) throw new Error("Choose a valid portion.");
       const name = entry.name.trim().slice(0, 120);
       if (!name) throw new Error("Enter a food or drink name.");
-      return append({ ...entry, id: new_id(), manual: true, name } satisfies ManualEntry);
+      return append({ ...entry, id: new_id(), manual: true, name, food_portion } satisfies ManualEntry);
     },
     update(id: string, edit: EntryEdit) {
       if (edit.at !== undefined && !AT.test(edit.at)) throw new Error("Choose a date and time.");
@@ -235,8 +267,11 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
           if (e.id !== id) return e;
           const at = edit.at ?? e.at;
           if (e.manual) {
-            if (edit.calories === null) throw new Error("Enter calories for this item.");
-            return { ...e, at, name: name ?? e.name, calories: edit.calories ?? e.calories };
+            const next = { ...e, at, name: name ?? e.name };
+            if (edit.amount !== undefined && e.food_portion) next.food_portion = { ...e.food_portion, amount: clean_amount(edit.amount) };
+            if (edit.calories === null) delete next.calories;
+            else if (edit.calories !== undefined) next.calories = edit.calories;
+            return next;
           }
           const next = { ...e, at, amount: edit.amount !== undefined ? clean_amount(edit.amount) : e.amount };
           if (edit.calories === null) delete next.calories;
