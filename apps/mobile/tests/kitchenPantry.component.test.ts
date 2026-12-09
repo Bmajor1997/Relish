@@ -17,14 +17,34 @@ const { act, create } = createRequire(import.meta.url)("react-test-renderer") as
 };
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
-const mocks = vi.hoisted(() => ({ navigate: vi.fn(), scroll_to: vi.fn(), focus: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  resume: null as null | ((state: string) => void),
+  focus_epoch: 0,
+  navigate: vi.fn(),
+  scroll_to: vi.fn(),
+  focus: vi.fn(),
+}));
 const app = vi.hoisted(() => ({ value: null as unknown }));
 vi.mock("expo-router", async () => {
   const { useEffect } = await import("react");
-  return { useFocusEffect: (fn: () => void) => useEffect(fn, [fn]), router: { push: vi.fn(), navigate: mocks.navigate } };
+  return {
+    useFocusEffect: (fn: () => void) => useEffect(fn, [fn, mocks.focus_epoch]),
+    router: { push: vi.fn(), navigate: mocks.navigate },
+  };
 });
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("react-native", () => ({
+  AppState: {
+    // eslint-disable-next-line @typescript-eslint/naming-convention -- native AppState interface
+    addEventListener: (_event: string, listener: (state: string) => void) => {
+      mocks.resume = listener;
+      return {
+        remove: () => {
+          mocks.resume = null;
+        },
+      };
+    },
+  },
   Image: "Image",
   View: "View",
   Text: "Text",
@@ -297,4 +317,27 @@ it("marks produce kept its typical days as Use soon, puts recipes that use it fi
   expect(mark_fresh).toHaveBeenCalledWith(spinach.id);
   expect(tree.root.findAllByProps({ testID: `use-soon-${spinach.id}` })).toHaveLength(0);
   expect(order().some((l) => l.includes("to use soon"))).toBe(false);
+});
+
+it("refreshes Use soon on app resume and tab focus without remounting Pantry", async () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  try {
+    vi.setSystemTime(new Date(2026, 11, 5, 12));
+    const spinach = { ...pantry_item("spinach"), added_at: "2026-12-02T12:00:00" };
+    pantry_items = [spinach];
+    await render();
+    expect(tree.root.findAllByProps({ testID: `use-soon-${spinach.id}` })).toHaveLength(0);
+    vi.setSystemTime(new Date(2026, 11, 6, 13));
+    await act(async () => mocks.resume!("active"));
+    expect(tree.root.findAllByProps({ testID: `use-soon-${spinach.id}` })).toHaveLength(1);
+    vi.setSystemTime(new Date(2026, 11, 5, 12));
+    mocks.focus_epoch += 1;
+    await act(async () => {
+      (tree as Rendered & { update: (element: ReactElement) => void }).update(createElement(PantryView));
+    });
+    expect(tree.root.findAllByProps({ testID: `use-soon-${spinach.id}` })).toHaveLength(0);
+    await act(async () => tree.unmount());
+  } finally {
+    vi.useRealTimers();
+  }
 });

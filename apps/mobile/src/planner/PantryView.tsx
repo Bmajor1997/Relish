@@ -1,3 +1,4 @@
+import { useLocalClock } from "../ui/useLocalClock";
 // The pantry (Premium): ingredients the person has, with optional amounts, and the recipes they can make from them.
 // Each recipe shows what the pantry certainly has, what to check (only a similar name), and what's missing, which can
 // go straight onto the shopping list. Ingredients can also be added from a photo.
@@ -51,6 +52,7 @@ export function PantryView() {
   const name_input = useRef<ComponentRef<typeof TextInput>>(null);
   const matches_at = useRef(0);
 
+  const { now, refresh: refresh_clock } = useLocalClock();
   const reload = useCallback(async () => {
     try {
       const [list, kept] = await Promise.all([pantry?.list() ?? [], saved.list()]);
@@ -64,8 +66,9 @@ export function PantryView() {
   }, [pantry, saved]);
   useFocusEffect(
     useCallback(() => {
+      refresh_clock();
       void reload();
-    }, [reload]),
+    }, [reload, refresh_clock]),
   );
 
   const keys = useMemo(() => pantry_keys(items ?? []), [items]);
@@ -73,7 +76,6 @@ export function PantryView() {
   const all_matches = useMemo(() => best_matches(all_candidates(recipes), keys, { limit: Infinity }), [recipes, keys]);
   const kind_matches = useMemo(() => all_matches.filter((m) => !kind || m.kind === kind), [all_matches, kind]);
   // "Use soon": produce that has been in the pantry its typical days. Ready and Almost recipes using it come first.
-  const [now] = useState(() => new Date());
   const soon = useMemo(() => new Set((items ?? []).filter((i) => use_soon(i, now)).map((i) => i.name)), [items, now]);
   const groups = pantry_groups(kind_matches);
   const ready = use_soon_first(groups.ready, soon);
