@@ -13,9 +13,35 @@ import type { PlannedRecipe } from "./mealPlan";
 import type { Candidate } from "./pantryMatch";
 
 const BRUNCH = new Set(SHELVES.brunch.dishes.map((d) => d.id));
+// Reviewed catalog roles stay stable even when a saved copy's title changes. These are standalone sides,
+// dips and desserts, not full dinner dishes such as fish and chips or bangers and mash.
+const NON_DINNER_IDS = new Set([
+  "carrot-cake",
+  "chocolate-cake",
+  "chocolate-chip-cookies",
+  "mashed-potatoes",
+  "french-fries",
+  "macaroni-salad",
+  "potato-salad",
+  "coleslaw",
+  "guacamole",
+  "hummus",
+  "apple-pie",
+  "churros",
+  "tiramisu",
+  "crepes",
+  "brownies",
+  "baklava",
+  "creme-brulee",
+  "flan",
+  "cheesecake",
+  "elote",
+]);
+const STANDALONE_SIDE =
+  /^(?:(?:classic|creamy|buttery|garlic|crispy|golden|homemade)\s+)*(?:mashed potatoes|french fries|coleslaw|macaroni salad|potato salad|elote)(?:\s*\([^)]*\))?$/i;
 // Not a dinner: sweets, breakfasts, drinks and snacks, by name.
 const NOT_DINNER =
-  /\b(?:cake|cookies?|pie|tart|pudding|brownies?|ice cream|sorbet|pancakes?|waffles?|muffins?|smoothie|french toast|oatmeal|porridge|granola|scones?|cupcakes?|cheesecake|tiramisu|flan|custard|mousse|crumble|cobbler|donuts?|doughnuts?|churros|fudge|truffles?|macarons?|crepes?|dip|salsa|guacamole|hummus|dressing|sauce|bread|biscuits?|lemonade|tea|coffee)\b/i;
+  /\b(?:cake|cookies?|pie|tart|pudding|brownies?|ice cream|sorbet|pancakes?|waffles?|muffins?|smoothie|french toast|oatmeal|porridge|granola|scones?|cupcakes?|cheesecake|tiramisu|baklava|creme brulee|flan|custard|mousse|crumble|cobbler|donuts?|doughnuts?|churros|fudge|truffles?|macarons?|crepes?|dip|salsa|guacamole|hummus|dressing|sauce|bread|biscuits?|lemonade|tea|coffee)\b/i;
 
 /** What the planner calls the same recipe, so a week never repeats one. */
 export const recipe_key = (c: Pick<Candidate, "bundled_id" | "saved_id" | "recipe">): string =>
@@ -48,6 +74,9 @@ export function dinner_candidates(candidates: readonly Candidate[], diets: reado
   const seen = new Set<string>();
   return candidates.flatMap((c) => {
     if (c.kind !== "meal" || (c.bundled_id && BRUNCH.has(c.bundled_id)) || NOT_DINNER.test(c.recipe.title)) return [];
+    if (c.bundled_id && NON_DINNER_IDS.has(c.bundled_id)) return [];
+    const title = c.recipe.title.normalize("NFD").replace(/\p{Diacritic}/gu, "");
+    if (NOT_DINNER.test(title) || STANDALONE_SIDE.test(title)) return [];
     const key = recipe_key(c);
     if (seen.has(key) || !fits_diets(c, diets)) return [];
     seen.add(key);

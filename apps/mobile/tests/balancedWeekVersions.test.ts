@@ -45,3 +45,23 @@ describe("diet versions in the balanced week", () => {
     expect(dinner_candidates(saved_candidates(saved), [])[0].saved_id).toBe("s1");
   });
 });
+
+it("excludes standalone catalog desserts and sides, including retitled saved copies, while keeping complete dinners", () => {
+  const ids = ["creme-brulee", "french-fries", "mashed-potatoes", "baklava", "coleslaw", "potato-salad", "elote"];
+  const candidates = ids.map((id) => ({ kind: "meal" as const, bundled_id: id, recipe: bundled_version(id, null)!.recipe }));
+  expect(dinner_candidates(candidates, [])).toEqual([]);
+  expect(
+    dinner_candidates(
+      candidates.map((c) => ({ ...c, saved_id: "saved-" + c.bundled_id, recipe: { ...c.recipe, title: "Family favourite" } })),
+      [],
+    ),
+  ).toEqual([]);
+  expect(
+    dinner_candidates(
+      candidates.map((c) => ({ kind: c.kind, recipe: c.recipe })),
+      [],
+    ),
+  ).toEqual([]);
+  for (const id of ["fish-and-chips", "bangers-and-mash", "chana-masala"])
+    expect(dinner_candidates([{ kind: "meal", bundled_id: id, recipe: bundled_version(id, null)!.recipe }], [])).toHaveLength(1);
+});
