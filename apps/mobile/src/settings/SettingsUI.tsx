@@ -4,12 +4,14 @@ import type { ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme, useThemedStyles, type Palette, create_type } from "../ui/theme";
+import { HEALTH_AND_NUTRITION, TASTE_AND_DIET } from "../health/copy";
 
 export const CATEGORIES = {
   account: "Account",
   usage: "Premium",
   preferences: "Appearance & photos",
-  taste: "Cocktails, meals & diet",
+  taste: TASTE_AND_DIET,
+  health: HEALTH_AND_NUTRITION,
   help: "Help",
   feedback: "Send feedback",
 } as const;

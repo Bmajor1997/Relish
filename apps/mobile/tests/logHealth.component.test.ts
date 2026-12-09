@@ -9,6 +9,8 @@ type Instance = {
   type: unknown;
   props: Record<string, unknown>;
   findAllByProps: (p: Record<string, unknown>) => Instance[];
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- react-test-renderer's own method name
+  findAll: (f: (i: Instance) => boolean) => Instance[];
 };
 type Rendered = { root: Instance; toJSON: () => unknown; unmount: () => void };
 const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {

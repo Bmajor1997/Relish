@@ -29,6 +29,12 @@ export default function Settings() {
       : DIET_CHOICES.filter((c) => c.diet && taste.diets.includes(c.diet))
           .map((c) => c.label)
           .join(", ");
+  const goal_count = taste.goals?.length ?? 0;
+  const health = [
+    goal_count ? `${goal_count} ${goal_count === 1 ? "goal" : "goals"}` : "No goals",
+    taste.show_calories === false ? "Calories hidden" : "Calories shown",
+    `${taste.water_glass_fl_oz ?? 8} fl oz glass`,
+  ].join(" · ");
   const pages = legal_page_urls(process.env.EXPO_PUBLIC_API_BASE_URL);
   const open = (category: Category) => router.push({ pathname: "/settings/[category]", params: { category } });
   const open_link = (url: string) => {
@@ -56,6 +62,7 @@ export default function Settings() {
           onPress={() => open("preferences")}
         />
         <Row label={CATEGORIES.taste} detail={`${mix} · ${eats}`} icon="restaurant-outline" onPress={() => open("taste")} />
+        <Row label={CATEGORIES.health} detail={health} icon="nutrition-outline" onPress={() => open("health")} />
       </Group>
       <Group title="SUPPORT">
         <Row label={CATEGORIES.help} detail="How Relish works, and tips" icon="help-circle-outline" onPress={() => open("help")} />
