@@ -31,6 +31,17 @@ const ABV: [RegExp, number][] = [
   [/\b(?:hard cider|cider)\b(?! vinegar)/, 0.05],
   [/\b(?:beer|lager|stout|guinness|pilsner|ale)\b(?!.*\bginger\b)/, 0.05],
   [/\bsake\b/, 0.15],
+  // Named spirits and aperitifs the generic words don't catch (2026-12-09 review: Pimm's, schnapps and Cynar drinks
+  // read as alcohol-free). Usual US bottlings.
+  [/\bpimm'?s\b/, 0.25],
+  [/\bschnapps\b|\bpucker\b/, 0.2],
+  [/\bcynar\b/, 0.165],
+  [/\bchambord\b/, 0.165],
+  [/\bdubonnet\b/, 0.15],
+  [/\bj[äa]germeister\b/, 0.35],
+  [/\bsouthern comfort\b/, 0.35],
+  [/\bshochu\b/, 0.25],
+  [/\bsingle malt\b/, 0.4],
   [
     /\b(?:gin|genever|vodka|rum|rhum|cacha[cç]a|tequila|mezcal|whiske?y|bourbon|scotch|rye|brandy|cognac|armagnac|calvados|pisco|applejack|grappa|aquavit|akvavit|soju|baijiu|arak|ouzo|pastis|singani)\b(?! bread| flour| vinegar| cake)/,
     0.4,
@@ -41,7 +52,9 @@ const ABV: [RegExp, number][] = [
 export function typical_abv(item: string): number {
   const text = item.toLowerCase();
   if (/\bginger (?:beer|ale)\b|\broot beer\b|\bbeer[- ]battered\b/.test(text)) return 0;
-  for (const [pattern, abv] of ABV) if (pattern.test(text)) return abv;
+  // "Elderflower liqueur or syrup" counts as the liqueur, so a drink's alcohol is never understated.
+  const rules = /\bliqueur\b/.test(text) && !/\bnon[- ]?alcoholic\b|\balcohol[- ]free\b/.test(text) ? ABV.slice(1) : ABV;
+  for (const [pattern, abv] of rules) if (pattern.test(text)) return abv;
   return 0;
 }
 
@@ -83,7 +96,8 @@ export function ingredient_ml(ing: Pick<Ingredient, "amount" | "unit">): number 
   return per === undefined ? null : count * per;
 }
 
-export type StandardDrinks = { alcohol_free: true } | { alcohol_free: false; value: number; at_least: boolean };
+/** `value` null: the recipe says it has alcohol, but no ingredient's strength is known, so no number is shown. */
+export type StandardDrinks = { alcohol_free: true } | { alcohol_free: false; value: number | null; at_least: boolean };
 
 /**
  * The standard drinks in one serving of a drink, rounded to the nearest half. `at_least` when an ingredient with
@@ -102,7 +116,8 @@ export function standard_drinks(recipe: Pick<Recipe, "servings" | "ingredients" 
     if (ml === null) at_least = true;
     else grams += ml * abv * ETHANOL_G_PER_ML;
   }
-  if (!any) return { alcohol_free: true };
+  // Alcohol-free only when nothing in it is alcoholic and the recipe doesn't say it has alcohol.
+  if (!any) return recipe.cocktail?.alcoholic === true ? { alcohol_free: false, value: null, at_least: false } : { alcohol_free: true };
   const per = grams / Math.max(1, recipe.servings || 1) / STANDARD_DRINK_ALCOHOL_G;
   return { alcohol_free: false, value: round_to_step(per), at_least };
 }
@@ -114,6 +129,7 @@ export const round_to_step = (n: number, step = STANDARD_DRINK_STEP): number => 
 export function standard_drinks_text(drinks: StandardDrinks): string {
   if (drinks.alcohol_free) return "Alcohol-free";
   const { value, at_least } = drinks;
+  if (value === null) return "Contains alcohol";
   const more = at_least ? " or more" : "";
   if (value < STANDARD_DRINK_STEP) return `Less than half a standard drink${more}`;
   return `${value} standard drink${value === 1 ? "" : "s"}${more}`;
