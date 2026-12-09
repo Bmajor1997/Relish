@@ -189,6 +189,8 @@ export function ManualLogForm({
   }
   function choose(item: (typeof suggestions)[number]) {
     invalidate_requests();
+    set_estimate(null);
+    set_problem("");
     set_chosen(item.entry ?? (item.dish ? { dish_id: item.dish.id } : null));
     set_name(item.label);
     const next_kind = item.entry?.kind ?? item.dish?.kind ?? guess_log_kind(item.label);
