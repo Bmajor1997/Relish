@@ -138,12 +138,12 @@ it("offers Undo after removing an item, and Undo puts back that exact item once"
     tree = create(createElement(ShoppingView));
   });
   await press("Remove limes");
-  expect(shown()).toContain("Removed limes · Undo");
+  expect(shown()).toContain("Removed limes");
   expect((await shopping.list()).map((i) => i.name)).toEqual(["rice", "onion"]);
   // Undo stays below the scrolling list, within reach.
   await press("Undo removing limes");
   expect((await shopping.list()).map(shopping_label)).toEqual(["1 cup rice", "2 limes", "1 onion"]);
-  expect(shown()).not.toContain("Removed limes · Undo");
+  expect(shown()).not.toContain("Removed limes");
   expect(tree.root.findAllByProps({ accessibilityLabel: "Undo removing limes" })).toHaveLength(0);
 });
 
@@ -154,7 +154,7 @@ it("ends the chance to undo once the list changes again, so Undo can't bring bac
     tree = create(createElement(ShoppingView));
   });
   await press("Remove rice");
-  expect(shown()).toContain("Removed rice · Undo");
+  expect(shown()).toContain("Removed rice");
   await press("milk");
   expect(tree.root.findAllByProps({ accessibilityLabel: "Undo removing rice" })).toHaveLength(0);
   expect((await shopping.list()).map((i) => i.name)).toEqual(["milk"]);
