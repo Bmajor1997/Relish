@@ -65,3 +65,15 @@ it("excludes standalone catalog desserts and sides, including retitled saved cop
   for (const id of ["fish-and-chips", "bangers-and-mash", "chana-masala"])
     expect(dinner_candidates([{ kind: "meal", bundled_id: id, recipe: bundled_version(id, null)!.recipe }], [])).toHaveLength(1);
 });
+
+it("keeps savory pies and mains served with bread in balanced dinner candidates, including saved and personal copies", () => {
+  for (const id of ["chicken-pot-pie", "shepherd-s-pie", "fish-pie", "rustic-ratatouille-bread"]) {
+    const recipe = bundled_version(id, null)!.recipe;
+    for (const candidate of [
+      { kind: "meal" as const, recipe, bundled_id: id },
+      { kind: "meal" as const, recipe, bundled_id: id, saved_id: "saved-" + id },
+      { kind: "meal" as const, recipe, saved_id: "personal-" + id },
+    ])
+      expect(dinner_candidates([candidate], []), recipe.title).toHaveLength(1);
+  }
+});

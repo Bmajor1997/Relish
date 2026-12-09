@@ -39,9 +39,14 @@ const NON_DINNER_IDS = new Set([
 ]);
 const STANDALONE_SIDE =
   /^(?:(?:classic|creamy|buttery|garlic|crispy|golden|homemade)\s+)*(?:mashed potatoes|french fries|coleslaw|macaroni salad|potato salad|elote)(?:\s*\([^)]*\))?$/i;
-// Not a dinner: sweets, breakfasts, drinks and snacks, by name.
-const NOT_DINNER =
-  /\b(?:cake|cookies?|pie|tart|pudding|brownies?|ice cream|sorbet|pancakes?|waffles?|muffins?|smoothie|french toast|oatmeal|porridge|granola|scones?|cupcakes?|cheesecake|tiramisu|baklava|creme brulee|flan|custard|mousse|crumble|cobbler|donuts?|doughnuts?|churros|fudge|truffles?|macarons?|crepes?|dip|salsa|guacamole|hummus|dressing|sauce|bread|biscuits?|lemonade|tea|coffee)\b/i;
+// Personal recipes have no catalog role. Recognise dessert names, not words such as pie, bread, sauce or salsa
+// anywhere in a title: those also occur in full savory dinners.
+const DESSERT_OR_BREAKFAST =
+  /\b(?:cake|cookies?|pudding|brownies?|ice cream|sorbet|pancakes?|waffles?|muffins?|smoothie|french toast|oatmeal|porridge|granola|scones?|cupcakes?|cheesecake|tiramisu|baklava|creme brulee|flan|custard|mousse|crumble|cobbler|donuts?|doughnuts?|churros|fudge|truffles?|macarons?|crepes?)\b(?:\s+with\s+.*|\s*\([^)]*\))?$/i;
+const SWEET_PIE_OR_BREAD =
+  /\b(?:(?:apple|pumpkin|pecan|cherry|peach|berry|blueberry|strawberry|raspberry|key lime|lemon meringue|chocolate|banoffee) (?:pie|tart)|(?:banana|pumpkin|zucchini) bread)\b/i;
+const STANDALONE_EXTRA =
+  /^(?:(?:classic|creamy|homemade|fresh|plain|garlic|tomato|red|green|herb|buttermilk)\s+)*(?:dip|salsa|guacamole|hummus|dressing|sauce|bread|biscuits?|lemonade|tea|coffee)(?:\s*\([^)]*\))?$/i;
 
 /** What the planner calls the same recipe, so a week never repeats one. */
 export const recipe_key = (c: Pick<Candidate, "bundled_id" | "saved_id" | "recipe">): string =>
@@ -73,10 +78,14 @@ export function fits_diets(c: Candidate, diets: readonly Diet[]): boolean {
 export function dinner_candidates(candidates: readonly Candidate[], diets: readonly Diet[]): Candidate[] {
   const seen = new Set<string>();
   return candidates.flatMap((c) => {
-    if (c.kind !== "meal" || (c.bundled_id && BRUNCH.has(c.bundled_id)) || NOT_DINNER.test(c.recipe.title)) return [];
-    if (c.bundled_id && NON_DINNER_IDS.has(c.bundled_id)) return [];
-    const title = c.recipe.title.normalize("NFD").replace(/\p{Diacritic}/gu, "");
-    if (NOT_DINNER.test(title) || STANDALONE_SIDE.test(title)) return [];
+    if (c.kind !== "meal") return [];
+    if (c.bundled_id) {
+      if (BRUNCH.has(c.bundled_id) || NON_DINNER_IDS.has(c.bundled_id)) return [];
+    } else {
+      const title = c.recipe.title.normalize("NFD").replace(/\p{Diacritic}/gu, "");
+      if (DESSERT_OR_BREAKFAST.test(title) || SWEET_PIE_OR_BREAD.test(title) || STANDALONE_SIDE.test(title) || STANDALONE_EXTRA.test(title))
+        return [];
+    }
     const key = recipe_key(c);
     if (seen.has(key) || !fits_diets(c, diets)) return [];
     seen.add(key);
