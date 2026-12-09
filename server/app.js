@@ -1,3 +1,4 @@
+import { create_calorie_estimator } from "./calorie_estimate.js";
 // HTTP handler for the Recipeak backend. Plain Node http, like Votic: no framework to keep patched.
 import { AiLimitError, HttpError } from "./errors.js";
 import { ai_failure_reason, call_openai } from "./openai_gateway.js";
@@ -59,6 +60,7 @@ const BODY_TIMEOUT_MS = 20_000;
  */
 export function create_app({ env = {}, store, authorize, premium, images = null, featured = new Set(), fetch_impl = fetch, log = console }) {
   const model = env.OPENAI_MODEL || DEFAULT_MODEL;
+  const calorie_estimate = create_calorie_estimator({store,env,model,premium,fetch_impl});
   // Shared cover photos. Without a library (tests, or images turned off) every photo is "unavailable" and the app shows its own art.
   const existing_photo = (kind, name) => (images ? images.peek({ kind, name }) : { status: "unavailable", url: null });
   const photo = (kind, name, user, recipe) =>
@@ -306,6 +308,7 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
     "POST /api/recipe": { handler: recipe, max_body: 2048 },
     "POST /api/featured-recipe": { handler: featured_recipe, max_body: 2048 },
     "POST /api/recipe-addition": { handler: addition, max_body: 65_536 },
+    "POST /api/calorie-estimate": { handler: calorie_estimate, max_body: 4096 },
     "POST /api/nutrition": { handler: nutrition, max_body: 32_768 },
     "POST /api/pantry": { handler: pantry, max_body: MAX_IDENTIFY_BODY },
     "POST /api/recipe-card": { handler: recipe_card, max_body: MAX_IDENTIFY_BODY },
