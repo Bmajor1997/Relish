@@ -9,7 +9,7 @@ import { with_ingredient_allergens } from "../recipes/allergenRisk";
 import { NO_IMAGE, type SavedRecipe } from "../recipes/types";
 
 /** The bundled dish a saved recipe came from, or null for one made with AI or the person's own. */
-export function saved_bundled_dish(item: SavedRecipe): CollectionDish | null {
+export function saved_bundled_dish(item: Pick<SavedRecipe, "mine" | "ai" | "bundled_id" | "kind" | "recipe">): CollectionDish | null {
   if (item.mine) return null;
   if (item.bundled_id) return dish_by_id(item.bundled_id);
   // Saved before the dish id was kept: recipes made with AI never take a bundled dish's photo.

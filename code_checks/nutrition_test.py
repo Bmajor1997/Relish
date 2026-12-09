@@ -319,6 +319,23 @@ class DrinkGarnishes(unittest.TestCase):
             self.assertIn(garnish, measured["nutrition"]["left_out"])
             self.assertEqual(measured["plant"], plain["plant"])
 
+    def test_counted_fruit_and_cucumber_cuts_use_piece_portions(self):
+        for text, expected in [("1||orange half-wheel", 131 / 16),
+                               ("2||thin slices of cucumber", 2 * 301 / 66),
+                               ("2|slices|orange", 2 * 131 / 8),
+                               ("1|wedge|lemon", 7), ("1|half-wheel|lime", 67 / 16)]:
+            measured = measure_recipe({**recipe([text], 1), "cocktail": {"alcoholic": False}}, RESOLVED, SUBSET)
+            self.assertAlmostEqual(measured["ingredients"][0]["grams"][0], expected, places=1, msg=text)
+            self.assertLess(measured["nutrition"]["per_serving"]["calories"], 20, text)
+        measured = measure_recipe({**recipe(["1-2||orange wheels"], 1), "cocktail": {"alcoholic": False}}, RESOLVED, SUBSET)
+        self.assertEqual(measured["ingredients"][0]["grams"], [16.4, 32.8])
+        self.assertTrue(any("Relish portion estimate" in n for n in measured["nutrition"]["notes"]))
+
+    def test_cutting_a_whole_fruit_does_not_change_its_count(self):
+        for text, expected in [("1||orange, cut into slices", 131), ("2||oranges, sliced", 262)]:
+            measured = measure_recipe({**recipe([text], 1), "cocktail": {"alcoholic": False}}, RESOLVED, SUBSET)
+            self.assertEqual(measured["ingredients"][0]["grams"][0], expected)
+
     def test_whole_fruit_and_juice_still_count(self):
         for item in ["orange", "fresh orange juice"]:
             drink = {**recipe([f"1|oz|{item}"], 1), "cocktail": {"alcoholic": True}}

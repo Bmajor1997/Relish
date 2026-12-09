@@ -12,7 +12,11 @@ import { curated_non_alcoholic } from "./curatedVersions";
 
 const index = new Map<string, CollectionDish>();
 for (const dish of COLLECTION) {
-  for (const name of [dish.name, ...dish.aliases]) {
+  // Older Saved/planned entries kept the authored title rather than the collection name or dish id.
+  const regular = (recipes as Record<string, { title: string }>)[dish.id];
+  const versions = (variants as Record<string, Record<string, { title: string } | string>>)[dish.id];
+  const titles = Object.values(versions ?? {}).flatMap((value) => (typeof value === "object" ? [value.title] : []));
+  for (const name of [dish.name, ...dish.aliases, ...(regular ? [regular.title] : []), ...titles]) {
     const key = `${dish.kind}|${normalize_dish_name(name)}`;
     if (!index.has(key)) index.set(key, dish);
   }

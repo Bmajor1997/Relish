@@ -8,6 +8,7 @@ import type { Diet } from "../recipes/types";
 import { health_facts } from "../health/facts";
 import { goal_score, type HealthGoal } from "../health/goals";
 import { is_veggie_forward, main_protein, type WeekCandidate, type WeekSoFar } from "../health/week";
+import { saved_bundled_dish } from "../saved/savedCover";
 import { library_candidates } from "./candidates";
 import type { PlannedRecipe } from "./mealPlan";
 import type { Candidate } from "./pantryMatch";
@@ -49,8 +50,8 @@ const STANDALONE_EXTRA =
   /^(?:(?:classic|creamy|homemade|fresh|plain|garlic|tomato|red|green|herb|buttermilk)\s+)*(?:dip|salsa|guacamole|hummus|dressing|sauce|bread|biscuits?|lemonade|tea|coffee)(?:\s*\([^)]*\))?$/i;
 
 /** What the planner calls the same recipe, so a week never repeats one. */
-export const recipe_key = (c: Pick<Candidate, "bundled_id" | "saved_id" | "recipe">): string =>
-  c.bundled_id ?? c.saved_id ?? c.recipe.title.toLowerCase();
+export const recipe_key = (c: Pick<Candidate, "bundled_id" | "saved_id" | "recipe" | "kind" | "mine" | "ai">): string =>
+  saved_bundled_dish(c)?.id ?? c.saved_id ?? c.recipe.title.toLowerCase();
 
 /** The candidate as the person would cook it: a library dish in their vegetarian or vegan version when it has one. */
 function in_their_version(c: Candidate, diets: readonly Diet[]): Candidate {

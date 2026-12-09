@@ -8,7 +8,7 @@ import type { SavedRecipe } from "../src/recipes/types";
 vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({ downloadAsync: async () => undefined, localUri: "file:///cover.jpg" }) } }));
 vi.mock("expo-router", () => ({ router: { push: vi.fn() } }));
 const { bundled_version } = await import("../src/recipes/bundled");
-const { dinner_candidates } = await import("../src/planner/balancedWeek");
+const { dinner_candidates, recipe_key, week_so_far } = await import("../src/planner/balancedWeek");
 const { open_candidate, saved_candidates } = await import("../src/planner/candidates");
 const { diet_profile } = await import("../src/recipes/diets");
 
@@ -75,5 +75,34 @@ it("keeps savory pies and mains served with bread in balanced dinner candidates,
       { kind: "meal" as const, recipe, saved_id: "personal-" + id },
     ])
       expect(dinner_candidates([candidate], []), recipe.title).toHaveLength(1);
+  }
+});
+
+it("deduplicates legacy Saved and planned dinners against their library identities", () => {
+  const id = "chicken-paprikash";
+  const recipe = bundled_version(id, null)!.recipe;
+  const legacy = { id: "legacy", kind: "meal", recipe } as SavedRecipe;
+  const [saved] = saved_candidates([legacy]);
+  const library = { kind: "meal" as const, recipe, bundled_id: id };
+  expect(saved.bundled_id).toBe(id);
+  const veggie = { ...legacy, recipe: bundled_version(id, "vegetarian")!.recipe };
+  expect(saved_candidates([veggie])[0].bundled_id).toBe(id);
+  expect(dinner_candidates([saved, library], [])).toHaveLength(1);
+  const planned = { kind: "meal" as const, recipe, saved_id: "legacy" };
+  expect(recipe_key(planned)).toBe(recipe_key(library));
+  expect(week_so_far([{ ...planned, id: "p1", day: "2026-12-09", meal: "dinner" }]).keys).toContain(recipe_key(library));
+  expect(dinner_candidates(saved_candidates([legacy]), ["vegetarian"])[0].recipe.title).toBe(
+    bundled_version(id, "vegetarian")!.recipe.title,
+  );
+});
+
+it("keeps personal and AI recipes distinct from identically named library dishes", () => {
+  const id = "chicken-paprikash";
+  const recipe = bundled_version(id, null)!.recipe;
+  for (const flag of [{ mine: true }, { ai: true }]) {
+    const [saved] = saved_candidates([{ id: "custom", kind: "meal", recipe, ...flag } as SavedRecipe]);
+    expect(saved.bundled_id).toBeUndefined();
+    expect(recipe_key(saved)).toBe("custom");
+    expect(dinner_candidates([saved, { kind: "meal", recipe, bundled_id: id }], [])).toHaveLength(2);
   }
 });

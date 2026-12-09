@@ -540,28 +540,31 @@
   "072f287807": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 131,
-      "dish_g": 131,
-      "share": 0.999,
-      "per_serving_g": 131,
+      "qualifying_g": 16,
+      "dish_g": 17,
+      "share": 0.991,
+      "per_serving_g": 16,
       "plants": 1,
       "veg_per_serving_g": 0,
-      "fruit_per_serving_g": 131
+      "fruit_per_serving_g": 16
     },
     "nutrition": {
       "per_serving": {
-        "calories": 231.9,
-        "protein_g": 1.2,
-        "carbs_g": 26.2,
-        "fat_g": 0.2,
+        "calories": 178.1,
+        "protein_g": 0.2,
+        "carbs_g": 12.8,
+        "fat_g": 0.0,
         "saturated_fat_g": 0.0,
-        "fiber_g": 3.2,
-        "sugar_g": 23.0,
+        "fiber_g": 0.4,
+        "sugar_g": 12.3,
         "sodium_mg": 15.3
       },
       "at_least": [],
       "left_out": [],
-      "notes": ["sugar: USDA has no value for cardamom, saffron (a few grams), so it isn't counted"]
+      "notes": [
+        "Relish portion estimate: 1 slice of orange = 16.375 g",
+        "sugar: USDA has no value for cardamom, saffron (a few grams), so it isn't counted"
+      ]
     }
   },
   "073670a804": {
@@ -977,28 +980,28 @@
   "0c9925d303": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 262,
-      "dish_g": 281,
-      "share": 0.931,
-      "per_serving_g": 262,
+      "qualifying_g": 33,
+      "dish_g": 52,
+      "share": 0.628,
+      "per_serving_g": 33,
       "plants": 1,
       "veg_per_serving_g": 0,
-      "fruit_per_serving_g": 262
+      "fruit_per_serving_g": 33
     },
     "nutrition": {
       "per_serving": {
-        "calories": 314.6,
-        "protein_g": 2.7,
-        "carbs_g": 51.7,
-        "fat_g": 0.3,
+        "calories": 206.8,
+        "protein_g": 0.5,
+        "carbs_g": 24.8,
+        "fat_g": 0.0,
         "saturated_fat_g": 0.0,
-        "fiber_g": 6.3,
-        "sugar_g": 34.5,
+        "fiber_g": 0.8,
+        "sugar_g": 13.1,
         "sodium_mg": 9.4
       },
       "at_least": [],
       "left_out": [],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 slice of orange = 16.375 g"]
     }
   },
   "0d0718d104": {
@@ -2732,7 +2735,7 @@
       },
       "at_least": [],
       "left_out": ["lime wedge, to garnish"],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 wedge of lime = 8.375 g"]
     }
   },
   "1e431af00e": {
@@ -3529,28 +3532,28 @@
   "24607e0205": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 131,
-      "dish_g": 194,
-      "share": 0.677,
-      "per_serving_g": 131,
+      "qualifying_g": 8,
+      "dish_g": 71,
+      "share": 0.116,
+      "per_serving_g": 8,
       "plants": 1,
       "veg_per_serving_g": 0,
-      "fruit_per_serving_g": 131
+      "fruit_per_serving_g": 8
     },
     "nutrition": {
       "per_serving": {
-        "calories": 288.2,
-        "protein_g": 1.3,
-        "carbs_g": 35.2,
-        "fat_g": 0.2,
+        "calories": 230.5,
+        "protein_g": 0.1,
+        "carbs_g": 20.8,
+        "fat_g": 0.0,
         "saturated_fat_g": 0.0,
-        "fiber_g": 3.1,
-        "sugar_g": 30.6,
+        "fiber_g": 0.2,
+        "sugar_g": 19.1,
         "sodium_mg": 11.2
       },
       "at_least": [],
       "left_out": [],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 half-wheel of orange = 8.1875 g"]
     }
   },
   "254f3b1c05": {
@@ -3610,28 +3613,28 @@
   "25c6cd7207": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 603,
-      "dish_g": 625,
-      "share": 0.965,
-      "per_serving_g": 603,
+      "qualifying_g": 14,
+      "dish_g": 36,
+      "share": 0.383,
+      "per_serving_g": 14,
       "plants": 1,
-      "veg_per_serving_g": 603,
+      "veg_per_serving_g": 14,
       "fruit_per_serving_g": 0
     },
     "nutrition": {
       "per_serving": {
-        "calories": 212.5,
-        "protein_g": 4.0,
-        "carbs_g": 28.6,
-        "fat_g": 0.7,
-        "saturated_fat_g": 0.2,
-        "fiber_g": 3.1,
-        "sugar_g": 15.0,
-        "sodium_mg": 27.3
+        "calories": 124.1,
+        "protein_g": 0.2,
+        "carbs_g": 7.2,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 5.2,
+        "sodium_mg": 15.5
       },
       "at_least": [],
       "left_out": ["cucumber ribbon, for garnish"],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 slice of cucumber = 4.56061 g"]
     }
   },
   "2605672702": {
@@ -4366,28 +4369,28 @@
   "2ebb385105": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 213,
-      "dish_g": 256,
-      "share": 0.834,
-      "per_serving_g": 213,
+      "qualifying_g": 54,
+      "dish_g": 97,
+      "share": 0.559,
+      "per_serving_g": 54,
       "plants": 1,
       "veg_per_serving_g": 0,
-      "fruit_per_serving_g": 213
+      "fruit_per_serving_g": 54
     },
     "nutrition": {
       "per_serving": {
-        "calories": 167.1,
-        "protein_g": 0.6,
-        "carbs_g": 44.2,
-        "fat_g": 0.4,
-        "saturated_fat_g": 0.1,
-        "fiber_g": 5.2,
-        "sugar_g": 34.6,
-        "sodium_mg": 4.7
+        "calories": 84.3,
+        "protein_g": 0.2,
+        "carbs_g": 22.2,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 1.4,
+        "sugar_g": 18.1,
+        "sodium_mg": 3.1
       },
       "at_least": [],
       "left_out": [],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 slice of apple = 22.75 g"]
     }
   },
   "2ef2c8c00c": {
@@ -5604,7 +5607,7 @@
       },
       "at_least": [],
       "left_out": ["lime wedge, for the rim", "flaky sea salt, for the rim", "lime slice, to garnish"],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 slice of lime = 8.375 g", "Relish portion estimate: 1 wedge of lime = 8.375 g"]
     }
   },
   "3a27b99209": {
@@ -5784,13 +5787,28 @@
   "3cd41e6c05": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 0,
-      "dish_g": 58,
-      "share": 0.0,
-      "per_serving_g": 0,
-      "plants": 0,
-      "veg_per_serving_g": 0,
+      "qualifying_g": 18,
+      "dish_g": 76,
+      "share": 0.24,
+      "per_serving_g": 18,
+      "plants": 1,
+      "veg_per_serving_g": 18,
       "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 209.3,
+        "protein_g": 0.2,
+        "carbs_g": 15.5,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 14.1,
+        "sodium_mg": 1.4
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": ["Relish portion estimate: 1 slice of cucumber = 9.12121 g"]
     }
   },
   "3cffcd5407": { "servings": 1, "plant": { "unknown": "no food mapping: strained fresh watermelon juice" } },
@@ -6625,7 +6643,7 @@
       },
       "at_least": [],
       "left_out": ["orange slice, to garnish"],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 slice of orange = 16.375 g"]
     }
   },
   "48c8a15a06": {
@@ -6710,7 +6728,7 @@
       },
       "at_least": [],
       "left_out": ["thin slices fresh ginger, plus one for garnish", "lime wheel, for garnish"],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 wheel of lime = 8.375 g"]
     }
   },
   "498b15f005": {
@@ -7242,13 +7260,28 @@
   "527f7e6406": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 0,
-      "dish_g": 68,
-      "share": 0.0,
-      "per_serving_g": 0,
-      "plants": 0,
-      "veg_per_serving_g": 0,
+      "qualifying_g": 27,
+      "dish_g": 44,
+      "share": 0.617,
+      "per_serving_g": 27,
+      "plants": 1,
+      "veg_per_serving_g": 27,
       "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 184.0,
+        "protein_g": 0.3,
+        "carbs_g": 14.5,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.3,
+        "sugar_g": 13.0,
+        "sodium_mg": 6.2
+      },
+      "at_least": ["calories", "carbs_g", "fiber_g", "sodium_mg"],
+      "left_out": [],
+      "notes": ["Relish portion estimate: 1 slice of cucumber = 9.12121 g"]
     }
   },
   "52a14f1e09": {
@@ -7334,28 +7367,28 @@
   "5334215905": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 131,
-      "dish_g": 162,
-      "share": 0.807,
-      "per_serving_g": 131,
+      "qualifying_g": 16,
+      "dish_g": 48,
+      "share": 0.344,
+      "per_serving_g": 16,
       "plants": 1,
       "veg_per_serving_g": 0,
-      "fruit_per_serving_g": 131
+      "fruit_per_serving_g": 16
     },
     "nutrition": {
       "per_serving": {
-        "calories": 187.0,
-        "protein_g": 1.3,
-        "carbs_g": 25.7,
-        "fat_g": 0.2,
+        "calories": 133.1,
+        "protein_g": 0.2,
+        "carbs_g": 12.2,
+        "fat_g": 0.0,
         "saturated_fat_g": 0.0,
-        "fiber_g": 3.1,
-        "sugar_g": 21.5,
+        "fiber_g": 0.4,
+        "sugar_g": 10.8,
         "sodium_mg": 15.6
       },
       "at_least": [],
       "left_out": [],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 wheel of orange = 16.375 g"]
     }
   },
   "537603260c": {
@@ -7631,7 +7664,10 @@
       },
       "at_least": [],
       "left_out": ["cucumber, plus a ribbon for garnish"],
-      "notes": ["sugar: USDA has no value for dill (a few grams), so it isn't counted"]
+      "notes": [
+        "Relish portion estimate: 1 slice of cucumber = 9.12121 g",
+        "sugar: USDA has no value for dill (a few grams), so it isn't counted"
+      ]
     }
   },
   "55d43b6d06": {
@@ -7797,7 +7833,7 @@
       },
       "at_least": [],
       "left_out": ["lime wheel, for garnish"],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 wheel of lime = 8.375 g"]
     }
   },
   "580d33b807": {
@@ -9760,7 +9796,7 @@
     "servings": 1,
     "plant": {
       "qualifying_g": 0,
-      "dish_g": 116,
+      "dish_g": 65,
       "share": 0.0,
       "per_serving_g": 0,
       "plants": 0,
@@ -9769,14 +9805,14 @@
     },
     "nutrition": {
       "per_serving": {
-        "calories": 223.4,
-        "protein_g": 0.7,
-        "carbs_g": 20.3,
-        "fat_g": 0.2,
+        "calories": 208.6,
+        "protein_g": 0.2,
+        "carbs_g": 15.5,
+        "fat_g": 0.1,
         "saturated_fat_g": 0.0,
-        "fiber_g": 1.7,
-        "sugar_g": 15.3,
-        "sodium_mg": 2.2
+        "fiber_g": 0.3,
+        "sugar_g": 14.0,
+        "sodium_mg": 1.2
       },
       "at_least": [],
       "left_out": [],
@@ -10014,8 +10050,8 @@
     "servings": 1,
     "plant": {
       "qualifying_g": 31,
-      "dish_g": 89,
-      "share": 0.35,
+      "dish_g": 38,
+      "share": 0.817,
       "per_serving_g": 31,
       "plants": 1,
       "veg_per_serving_g": 0,
@@ -10023,14 +10059,14 @@
     },
     "nutrition": {
       "per_serving": {
-        "calories": 34.3,
-        "protein_g": 0.7,
-        "carbs_g": 10.1,
-        "fat_g": 0.2,
+        "calories": 19.5,
+        "protein_g": 0.2,
+        "carbs_g": 5.3,
+        "fat_g": 0.1,
         "saturated_fat_g": 0.0,
-        "fiber_g": 2.4,
-        "sugar_g": 4.7,
-        "sodium_mg": 5.0
+        "fiber_g": 0.9,
+        "sugar_g": 3.4,
+        "sodium_mg": 4.0
       },
       "at_least": [],
       "left_out": ["simple syrup, optional"],
@@ -10366,7 +10402,7 @@
       },
       "at_least": [],
       "left_out": ["blood orange half-wheel, for garnish"],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 half-wheel of orange = 8.1875 g"]
     }
   },
   "7038b96609": {
@@ -11524,7 +11560,7 @@
       },
       "at_least": [],
       "left_out": [],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 wedge of lime = 8.375 g"]
     }
   },
   "7ad4625c0f": {
@@ -11635,7 +11671,7 @@
       },
       "at_least": ["sodium_mg"],
       "left_out": [],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 wedge of lime = 8.375 g"]
     }
   },
   "7be43a2a0e": {
@@ -12506,7 +12542,7 @@
       },
       "at_least": [],
       "left_out": ["apple slice, for garnish"],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 slice of apple = 22.75 g"]
     }
   },
   "863cdd5d0c": {
@@ -12665,28 +12701,28 @@
   "87b26eb906": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 148,
-      "dish_g": 225,
-      "share": 0.657,
-      "per_serving_g": 148,
+      "qualifying_g": 33,
+      "dish_g": 111,
+      "share": 0.302,
+      "per_serving_g": 33,
       "plants": 2,
       "veg_per_serving_g": 17,
-      "fruit_per_serving_g": 131
+      "fruit_per_serving_g": 16
     },
     "nutrition": {
       "per_serving": {
-        "calories": 228.6,
-        "protein_g": 2.0,
-        "carbs_g": 24.5,
-        "fat_g": 0.3,
+        "calories": 174.7,
+        "protein_g": 0.9,
+        "carbs_g": 11.0,
+        "fat_g": 0.2,
         "saturated_fat_g": 0.0,
-        "fiber_g": 3.8,
-        "sugar_g": 19.0,
+        "fiber_g": 1.0,
+        "sugar_g": 8.3,
         "sodium_mg": 14.6
       },
       "at_least": [],
       "left_out": [],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 slice of orange = 16.375 g"]
     }
   },
   "87dc8a2b09": {
@@ -13386,7 +13422,7 @@
       },
       "at_least": [],
       "left_out": ["lime wedge, to garnish"],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 wedge of lime = 8.375 g"]
     }
   },
   "8f3a83e106": {
@@ -13861,55 +13897,55 @@
   "94c0fcca06": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 804,
-      "dish_g": 846,
-      "share": 0.95,
-      "per_serving_g": 804,
+      "qualifying_g": 36,
+      "dish_g": 79,
+      "share": 0.464,
+      "per_serving_g": 36,
       "plants": 1,
-      "veg_per_serving_g": 804,
+      "veg_per_serving_g": 36,
       "fruit_per_serving_g": 0
     },
     "nutrition": {
       "per_serving": {
-        "calories": 257.1,
-        "protein_g": 5.3,
-        "carbs_g": 40.0,
-        "fat_g": 0.9,
-        "saturated_fat_g": 0.3,
-        "fiber_g": 4.1,
-        "sugar_g": 22.7,
-        "sodium_mg": 29.5
+        "calories": 142.0,
+        "protein_g": 0.3,
+        "carbs_g": 12.1,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.3,
+        "sugar_g": 9.9,
+        "sodium_mg": 14.1
       },
       "at_least": [],
       "left_out": [],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 slice of cucumber = 9.12121 g"]
     }
   },
   "94d1b99805": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 131,
-      "dish_g": 194,
-      "share": 0.674,
-      "per_serving_g": 131,
+      "qualifying_g": 16,
+      "dish_g": 80,
+      "share": 0.206,
+      "per_serving_g": 16,
       "plants": 1,
       "veg_per_serving_g": 0,
-      "fruit_per_serving_g": 131
+      "fruit_per_serving_g": 16
     },
     "nutrition": {
       "per_serving": {
-        "calories": 250.2,
-        "protein_g": 1.5,
-        "carbs_g": 31.1,
-        "fat_g": 0.2,
+        "calories": 196.3,
+        "protein_g": 0.4,
+        "carbs_g": 17.7,
+        "fat_g": 0.1,
         "saturated_fat_g": 0.0,
-        "fiber_g": 3.2,
-        "sugar_g": 28.0,
+        "fiber_g": 0.5,
+        "sugar_g": 17.3,
         "sodium_mg": 8.2
       },
       "at_least": [],
       "left_out": [],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 slice of orange = 16.375 g"]
     }
   },
   "950e48c109": {
@@ -14017,7 +14053,10 @@
       },
       "at_least": [],
       "left_out": ["lime wedge, to garnish"],
-      "notes": ["'chilled Topo Chico or other sparkling mineral water': worked out with the first option, soda water"]
+      "notes": [
+        "'chilled Topo Chico or other sparkling mineral water': worked out with the first option, soda water",
+        "Relish portion estimate: 1 wedge of lime = 8.375 g"
+      ]
     }
   },
   "96459cb306": {
@@ -14691,28 +14730,28 @@
   "9d620f1104": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 131,
-      "dish_g": 210,
-      "share": 0.622,
-      "per_serving_g": 131,
+      "qualifying_g": 16,
+      "dish_g": 96,
+      "share": 0.171,
+      "per_serving_g": 16,
       "plants": 1,
       "veg_per_serving_g": 0,
-      "fruit_per_serving_g": 131
+      "fruit_per_serving_g": 16
     },
     "nutrition": {
       "per_serving": {
-        "calories": 159.6,
-        "protein_g": 2.2,
-        "carbs_g": 25.1,
-        "fat_g": 0.4,
-        "saturated_fat_g": 0.1,
-        "fiber_g": 5.4,
-        "sugar_g": 14.8,
+        "calories": 105.7,
+        "protein_g": 1.1,
+        "carbs_g": 11.6,
+        "fat_g": 0.3,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 2.6,
+        "sugar_g": 4.1,
         "sodium_mg": 5.1
       },
       "at_least": [],
       "left_out": [],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 slice of orange = 16.375 g"]
     }
   },
   "9d6cf6b70e": {
@@ -15435,13 +15474,13 @@
   "a6cb0a7a07": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 533,
-      "dish_g": 596,
-      "share": 0.894,
-      "per_serving_g": 533,
+      "qualifying_g": 25,
+      "dish_g": 89,
+      "share": 0.286,
+      "per_serving_g": 25,
       "plants": 2,
-      "veg_per_serving_g": 402,
-      "fruit_per_serving_g": 131
+      "veg_per_serving_g": 9,
+      "fruit_per_serving_g": 16
     }
   },
   "a72f22950f": {
@@ -15678,7 +15717,7 @@
       },
       "at_least": [],
       "left_out": ["lime wedge, to garnish"],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 wedge of lime = 8.375 g"]
     }
   },
   "a98295b50a": {
@@ -16008,7 +16047,7 @@
       },
       "at_least": [],
       "left_out": ["thin apple slice, for garnish"],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 slice of apple = 22.75 g"]
     }
   },
   "ad289faa04": {
@@ -16068,28 +16107,28 @@
   "adb6f54605": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 131,
-      "dish_g": 194,
-      "share": 0.677,
-      "per_serving_g": 131,
+      "qualifying_g": 16,
+      "dish_g": 79,
+      "share": 0.208,
+      "per_serving_g": 16,
       "plants": 1,
       "veg_per_serving_g": 0,
-      "fruit_per_serving_g": 131
+      "fruit_per_serving_g": 16
     },
     "nutrition": {
       "per_serving": {
-        "calories": 288.2,
-        "protein_g": 1.3,
-        "carbs_g": 35.2,
-        "fat_g": 0.2,
+        "calories": 234.4,
+        "protein_g": 0.2,
+        "carbs_g": 21.7,
+        "fat_g": 0.0,
         "saturated_fat_g": 0.0,
-        "fiber_g": 3.1,
-        "sugar_g": 30.6,
+        "fiber_g": 0.4,
+        "sugar_g": 19.8,
         "sodium_mg": 11.2
       },
       "at_least": [],
       "left_out": [],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 slice of orange = 16.375 g"]
     }
   },
   "ae72323004": {
@@ -16780,7 +16819,7 @@
     "servings": 1,
     "plant": {
       "qualifying_g": 0,
-      "dish_g": 59,
+      "dish_g": 8,
       "share": 0.0,
       "per_serving_g": 0,
       "plants": 0,
@@ -16789,14 +16828,14 @@
     },
     "nutrition": {
       "per_serving": {
-        "calories": 190.0,
-        "protein_g": 0.8,
-        "carbs_g": 25.7,
-        "fat_g": 0.2,
+        "calories": 175.2,
+        "protein_g": 0.3,
+        "carbs_g": 20.9,
+        "fat_g": 0.0,
         "saturated_fat_g": 0.0,
-        "fiber_g": 1.7,
-        "sugar_g": 16.4,
-        "sodium_mg": 20.4
+        "fiber_g": 0.3,
+        "sugar_g": 15.1,
+        "sodium_mg": 19.4
       },
       "at_least": [],
       "left_out": [],
@@ -17234,7 +17273,7 @@
       },
       "at_least": [],
       "left_out": ["thin green apple slice, to garnish"],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 slice of apple = 22.75 g"]
     }
   },
   "bb56cf4707": {
@@ -17261,7 +17300,10 @@
       },
       "at_least": ["sodium_mg"],
       "left_out": [],
-      "notes": ["'flaky or coarse kosher salt': worked out with the first option, kosher salt"]
+      "notes": [
+        "'flaky or coarse kosher salt': worked out with the first option, kosher salt",
+        "Relish portion estimate: 1 wedge of lime = 8.375 g"
+      ]
     }
   },
   "bc09c39305": {
@@ -17796,7 +17838,7 @@
       },
       "at_least": [],
       "left_out": ["pineapple wedge and cocktail cherry, for garnish"],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 wedge of pineapple = 56 g"]
     }
   },
   "c30bcf7b02": {
@@ -17881,7 +17923,7 @@
       },
       "at_least": [],
       "left_out": ["lime wheel, for garnish"],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 wheel of lime = 8.375 g"]
     }
   },
   "c3a858c303": {
@@ -18171,7 +18213,7 @@
       },
       "at_least": [],
       "left_out": ["lime wedge, to garnish"],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 wedge of lime = 8.375 g"]
     }
   },
   "c76a759c04": {
@@ -18252,7 +18294,7 @@
       },
       "at_least": [],
       "left_out": ["pineapple wedge, plus a small wedge for garnish", "small rosemary sprig, plus a small sprig for garnish"],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 wedge of pineapple = 56 g"]
     }
   },
   "c81a5c6303": {
@@ -18545,8 +18587,8 @@
     "servings": 1,
     "plant": {
       "qualifying_g": 48,
-      "dish_g": 122,
-      "share": 0.394,
+      "dish_g": 71,
+      "share": 0.678,
       "per_serving_g": 48,
       "plants": 1,
       "veg_per_serving_g": 48,
@@ -18554,14 +18596,14 @@
     },
     "nutrition": {
       "per_serving": {
-        "calories": 168.7,
-        "protein_g": 1.1,
-        "carbs_g": 11.1,
-        "fat_g": 0.3,
+        "calories": 153.9,
+        "protein_g": 0.6,
+        "carbs_g": 6.4,
+        "fat_g": 0.2,
         "saturated_fat_g": 0.0,
-        "fiber_g": 3.0,
-        "sugar_g": 4.1,
-        "sodium_mg": 47.5
+        "fiber_g": 1.6,
+        "sugar_g": 2.8,
+        "sodium_mg": 46.5
       },
       "at_least": [],
       "left_out": [],
@@ -19938,7 +19980,7 @@
       },
       "at_least": ["calories", "carbs_g", "fiber_g", "sodium_mg"],
       "left_out": [],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 wedge of lime = 8.375 g"]
     }
   },
   "dcd8149709": {
@@ -20187,28 +20229,28 @@
   "e1522c9b05": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 131,
-      "dish_g": 131,
+      "qualifying_g": 16,
+      "dish_g": 16,
       "share": 1.0,
-      "per_serving_g": 131,
+      "per_serving_g": 16,
       "plants": 1,
       "veg_per_serving_g": 0,
-      "fruit_per_serving_g": 131
+      "fruit_per_serving_g": 16
     },
     "nutrition": {
       "per_serving": {
-        "calories": 159.6,
-        "protein_g": 1.3,
-        "carbs_g": 23.9,
-        "fat_g": 0.2,
+        "calories": 105.7,
+        "protein_g": 0.2,
+        "carbs_g": 10.5,
+        "fat_g": 0.1,
         "saturated_fat_g": 0.0,
-        "fiber_g": 3.1,
-        "sugar_g": 20.3,
+        "fiber_g": 0.4,
+        "sugar_g": 9.6,
         "sodium_mg": 15.4
       },
       "at_least": [],
       "left_out": [],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 wheel of orange = 16.375 g"]
     }
   },
   "e199b60b03": {
@@ -21407,7 +21449,7 @@
     "servings": 1,
     "plant": {
       "qualifying_g": 0,
-      "dish_g": 97,
+      "dish_g": 46,
       "share": 0.0,
       "per_serving_g": 0,
       "plants": 0,
@@ -21416,14 +21458,14 @@
     },
     "nutrition": {
       "per_serving": {
-        "calories": 188.2,
-        "protein_g": 0.9,
-        "carbs_g": 26.2,
-        "fat_g": 0.3,
+        "calories": 173.4,
+        "protein_g": 0.3,
+        "carbs_g": 21.5,
+        "fat_g": 0.1,
         "saturated_fat_g": 0.0,
-        "fiber_g": 3.2,
-        "sugar_g": 19.3,
-        "sodium_mg": 3.7
+        "fiber_g": 1.8,
+        "sugar_g": 18.0,
+        "sodium_mg": 2.6
       },
       "at_least": [],
       "left_out": [],
@@ -21760,28 +21802,28 @@
   "f379f04c05": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 131,
-      "dish_g": 150,
-      "share": 0.871,
-      "per_serving_g": 131,
+      "qualifying_g": 16,
+      "dish_g": 36,
+      "share": 0.458,
+      "per_serving_g": 16,
       "plants": 1,
       "veg_per_serving_g": 0,
-      "fruit_per_serving_g": 131
+      "fruit_per_serving_g": 16
     },
     "nutrition": {
       "per_serving": {
-        "calories": 225.7,
-        "protein_g": 1.2,
-        "carbs_g": 24.7,
-        "fat_g": 0.2,
+        "calories": 171.8,
+        "protein_g": 0.2,
+        "carbs_g": 11.2,
+        "fat_g": 0.0,
         "saturated_fat_g": 0.0,
-        "fiber_g": 3.1,
-        "sugar_g": 21.1,
+        "fiber_g": 0.4,
+        "sugar_g": 10.4,
         "sodium_mg": 4.2
       },
       "at_least": [],
       "left_out": [],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 slice of orange = 16.375 g"]
     }
   },
   "f37a1c980b": {
@@ -22130,13 +22172,28 @@
   "f56f3f0b05": {
     "servings": 1,
     "plant": {
-      "qualifying_g": 0,
-      "dish_g": 62,
-      "share": 0.0,
-      "per_serving_g": 0,
-      "plants": 0,
-      "veg_per_serving_g": 0,
+      "qualifying_g": 27,
+      "dish_g": 89,
+      "share": 0.307,
+      "per_serving_g": 27,
+      "plants": 1,
+      "veg_per_serving_g": 27,
       "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 189.9,
+        "protein_g": 0.3,
+        "carbs_g": 16.3,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 14.2,
+        "sodium_mg": 1.7
+      },
+      "at_least": ["calories", "carbs_g", "fiber_g", "sodium_mg"],
+      "left_out": [],
+      "notes": ["Relish portion estimate: 1 slice of cucumber = 9.12121 g"]
     }
   },
   "f5f652390f": {
@@ -22552,7 +22609,7 @@
       },
       "at_least": [],
       "left_out": [],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 wedge of pineapple = 56 g"]
     }
   },
   "f9305f4607": {
@@ -23152,7 +23209,7 @@
       },
       "at_least": [],
       "left_out": ["small pineapple wedge, for garnish"],
-      "notes": []
+      "notes": ["Relish portion estimate: 1 wedge of pineapple = 56 g"]
     }
   },
   "fddac70d0f": {

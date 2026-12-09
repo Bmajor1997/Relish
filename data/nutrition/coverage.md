@@ -5,9 +5,9 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 798; recipes including vegetarian and vegan versions: 917
-- With nutrition: 813 (89%)
+- With nutrition: 816 (89%)
 - With Plant-packed quantities: 872 (95%)
-- Meeting the quantity thresholds: 137
+- Meeting the quantity thresholds: 136
 
 ## Lines that need a food mapping or an amount
 
@@ -19,7 +19,6 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 2 × no food mapping: 4  blackberries
 - 2 × no weight for one blueberries: 8  blueberries
 - 2 × no food mapping: 2 oz fresh clementine juice
-- 2 × no weight for a slices of cucumber: 3 slices cucumber
 - 2 × no food mapping: 1/2  fresh fig, for garnish
 - 2 × no exact USDA food yet: flatbreads (naan and others): 4  wheat flatbreads
 - 2 × no exact USDA food yet: harissa, sambal and other chili pastes: 1 1/2 tbsp harissa paste
@@ -80,7 +79,6 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no food mapping: 1 oz passion fruit purée
 - 1 × no exact USDA food yet: fermented rice and lentil batter: 3 cups idli batter (fermented rice and urad dal)
 - 1 × no exact USDA food yet: drumstick (moringa) pods: 1/3 cup drumstick (moringa pod) pieces
-- 1 × no weight for a slices of cucumber: 2 slices cucumber
 - 1 × no exact USDA food yet: Anaheim, sivri and other long peppers: 4  long green peppers, grilled
 - 1 × no exact USDA food yet: cooked risotto: 3 cups cold leftover risotto
 - 1 × no exact USDA food yet: dashi: 1/2 cup dashi
@@ -110,6 +108,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no food mapping: 1  thin peach wedge, for garnish
 - 1 × no food mapping: 1  fresh peach slice
 - 1 × no food mapping: 2 oz pear juice
+- 1 × no weight for a slice of pear: 1  thin pear slice
 - 1 × no food mapping: 1/4 oz Islay single malt, to float
 - 1 × no exact USDA food yet: bones simmered for stock (what they give the broth isn't known): 4 lb beef bones (knuckle and marrow)
 - 1 × no exact USDA food yet: oxtail: 1 lb oxtail if you can find it
