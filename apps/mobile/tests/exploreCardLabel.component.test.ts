@@ -204,11 +204,23 @@ it("shows Plant-packed once in spoken labels, quiet fixed-ratio covers, titles w
   await tap("Meals");
   expect(has_label("chana-masala")).toBe(true);
   expect(has_label("ropa-vieja")).toBe(false);
-  expect(card("chana-masala").props.accessibilityLabel).toBe("Chana masala, Meal, 45 min, plant-packed");
+  expect(card("chana-masala").props.accessibilityLabel).toBe(
+    "Chana masala, Meal, 45 min, 303 calories, plant-packed, fiber-rich, under 500 calories",
+  );
   expect(row("chana-masala").findAll((node) => node.props.testID === "card-label")[0].props.accessibilityElementsHidden).toBe(true);
   expect(row("chana-masala").findAll((node) => node.type === "Text" && node.props.numberOfLines === 2)).toHaveLength(1);
   expect(text_of(row("chana-masala"))).toContain("Meal · 45 min");
   expect(text_of(row("chana-masala"))).not.toContain("Total");
+});
+it("shows at most two factual badges on a card, as words hidden from screen readers (the card says them)", async () => {
+  await render();
+  await tap("Meals");
+  const badges = row("chana-masala").findAll((node) => node.props.testID === "card-badges")[0];
+  expect(badges.props.accessibilityElementsHidden).toBe(true);
+  expect(text_of(badges).replace(/​/g, "")).toContain("Fiber-rich");
+  expect(text_of(badges)).toContain("Under 500 calories");
+  for (const group of tree!.root.findAll((node) => node.props.testID === "card-badges"))
+    expect(group.findAll((node) => node.type === "Text").length).toBeLessThanOrEqual(2);
 });
 it("labels and saves the Premium vegan version that opens; free accounts keep the regular version", async () => {
   mocks.photos_left = null;
@@ -348,7 +360,7 @@ it("uses Drinks display wording in controls, headings and shared card metadata",
   // Explore adapts display titles too, while opening and saving retain the bundled identity.
   expect(labels.filter((label) => /\bcocktails?\b/i.test(label))).toEqual([]);
   await search("Old Fashioned");
-  expect(card("old-fashioned").props.accessibilityLabel).toBe("Old Fashioned, Drink, 3 min");
+  expect(card("old-fashioned").props.accessibilityLabel).toBe("Old Fashioned, Drink, 3 min, 215 calories, 1.5 standard drinks");
 });
 it("ignores repeated bookmark taps while a save is pending", async () => {
   const save = vi.spyOn(mocks.saved, "save");

@@ -819,3 +819,44 @@ it("uses a generated RecipeCover for an own recipe without a photo, with no old 
   await open(ready(PASTA, "meal", { mine: true, savedId: "own-no-photo" }));
   expect(tree!.root.findAllByType(RecipeCover).length).toBeGreaterThan(0);
 });
+
+describe("the Lighter version", () => {
+  const stroganoff = async () => {
+    const { parse_recipe } = await import("../src/recipes/parse");
+    const raw = (await import("../src/recipes/collection.json")).default as Record<string, unknown>;
+    return parse_recipe(raw["beef-stroganoff"]);
+  };
+  it("is offered with its comparison line, opens for Premium and goes back", async () => {
+    const regular = await stroganoff();
+    mocks.bundled_version.mockImplementation((_id: string, diet: string | null) =>
+      diet === null ? { recipe: regular, already: false } : null,
+    );
+    mocks.allowance.mockResolvedValue({ premium: true, free_photos_left: null, free_photos_total: 3 });
+    mocks.camera.photosLeft = null;
+    await open(ready(regular, "meal", { picked: true, bundledId: "beef-stroganoff" }));
+    const line = () => String(tree!.root.findByProps({ testID: "lighter-comparison" }).props.children);
+    expect(line()).toMatch(/^Lighter: \d+ calories \(was \d+\)/);
+    await press("Lighter");
+    expect(mocks.latest).toMatchObject({ recipe: { title: "Lighter Beef Stroganoff" } });
+    expect(mocks.push).not.toHaveBeenCalledWith(expect.objectContaining({ pathname: "/upgrade" }));
+    expect(tree!.root.findByProps({ label: "Lighter" }).props.selected).toBe(true);
+    await press("Back to original recipe");
+    expect(mocks.latest).toMatchObject({ recipe: regular });
+    expect(mocks.recipe).not.toHaveBeenCalled();
+  });
+  it("sends a free account to Premium, like the other versions", async () => {
+    const regular = await stroganoff();
+    mocks.bundled_version.mockImplementation((_id: string, diet: string | null) =>
+      diet === null ? { recipe: regular, already: false } : null,
+    );
+    await open(ready(regular, "meal", { picked: true, bundledId: "beef-stroganoff" }));
+    await press("Lighter");
+    expect(mocks.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "versions" } });
+    expect(mocks.latest).toMatchObject({ recipe: regular });
+    expect(text()).toContain("part of Premium");
+  });
+  it("isn't offered for a dish without one", async () => {
+    await open(ready(PASTA, "meal", { picked: true, bundledId: "chicken-pasta-bake" }));
+    expect(tree!.root.findAllByProps({ label: "Lighter" })).toHaveLength(0);
+  });
+});

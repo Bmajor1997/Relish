@@ -1,4 +1,4 @@
-// Nutrition for one serving of the recipe on screen. A bundled meal shows the catalog build's numbers (USDA data for
+// Nutrition for one serving of the recipe on screen. A bundled meal or drink shows the catalog build's numbers (USDA data for
 // its ingredients as written; see nutrition.ts) straight away, for everyone. Any other recipe can ask for the Premium
 // AI estimate, which is labelled as one and never used for the Plant-packed label. Never medical or allergy advice.
 import { router } from "expo-router";
@@ -10,6 +10,7 @@ import { usePremium } from "../paywall/usePremium";
 import { built_facts, nutrient_rows, NUTRITION_SOURCE, type BuiltFacts } from "./nutrition";
 import type { Kind, Nutrition, Recipe } from "./types";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { useHealthSettings } from "../health/useHealth";
 
 /** Shown first, for every recipe: what most people look for. The rest opens with "See all nutrition facts". */
 export const MAIN_NUTRIENTS: readonly string[] = ["calories", "protein_g", "carbs_g", "fat_g"];
@@ -20,10 +21,13 @@ type Row = { key: string; label: string; value: string };
  * The nutrition numbers as tiles: calories, protein, carbs and fat, then a button that shows the rest (saturated fat,
  * fiber, sugar, sodium). Used on the recipe page and in the Portion log so every recipe shows them the same way.
  */
-export function NutrientGrid({ rows }: { rows: readonly Row[] }) {
+export function NutrientGrid({ rows: every }: { rows: readonly Row[] }) {
   const { type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const [all, set_all] = useState(false);
+  // "Show calories" off (Settings) hides the calories tile everywhere this grid is used.
+  const { show_calories } = useHealthSettings();
+  const rows = show_calories ? every : every.filter((row) => row.key !== "calories");
   const main = rows.filter((row) => MAIN_NUTRIENTS.includes(row.key));
   const more = rows.filter((row) => !MAIN_NUTRIENTS.includes(row.key));
   const tile = (row: Row) => (
@@ -89,15 +93,14 @@ export function per_serving_basis(servings: number): string {
 /** Give it a key that changes with the recipe, so another recipe or version never shows this one's numbers. */
 export function NutritionPanel({
   recipe,
-  kind = "meal",
   on_estimate,
 }: {
   recipe: Recipe;
+  /** Meal or drink. Both use the build's numbers when the recipe has them (a drink's ounces are fluid ounces). */
   kind?: Kind;
   on_estimate?: (calories: number) => void;
 }) {
-  // Only meals have build numbers; a drink keeps the Premium estimate it always had.
-  const facts = kind === "meal" && !recipe.cocktail ? built_facts(recipe) : null;
+  const facts = built_facts(recipe);
   if (facts?.nutrition) return <BuiltNutrition facts={facts} />;
   return <EstimatedNutrition recipe={recipe} on_estimate={on_estimate} />;
 }
@@ -147,6 +150,7 @@ function BuiltNutrition({ facts }: { facts: BuiltFacts }) {
 
 function EstimatedNutrition({ recipe, on_estimate }: { recipe: Recipe; on_estimate?: (calories: number) => void }) {
   const { type } = useTheme();
+  const { show_calories } = useHealthSettings();
   const { api } = useApp();
   const { premium, require_premium } = usePremium();
   const [nutrition, set_nutrition] = useState<Nutrition | null>(null);
@@ -201,7 +205,7 @@ function EstimatedNutrition({ recipe, on_estimate }: { recipe: Recipe; on_estima
       ) : (
         <>
           <Text style={type.muted}>
-            {"An AI estimate of calories, protein, carbs, fat, fiber, sugar and sodium for one serving, from the ingredients."}
+            {`An AI estimate of ${show_calories ? "calories, " : ""}protein, carbs, fat, fiber, sugar and sodium for one serving, from the ingredients.`}
           </Text>
           <Button
             label={premium === false ? "Estimate nutrition (Premium)" : "Estimate nutrition"}
