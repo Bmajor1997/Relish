@@ -20,8 +20,11 @@ export function DailyCalories({
   goal,
   on_goal,
   on_missing,
+  bare = false,
 }: {
   entries: LogEntry[];
+  /** Inside the Log's Today card, which draws the card and the "Today" heading. */
+  bare?: boolean;
   goal: number | null | undefined;
   on_goal: (goal: number | null) => Promise<void>;
   on_missing: () => void;
@@ -56,9 +59,9 @@ export function DailyCalories({
   }
 
   return (
-    <View style={styles.panel}>
+    <View style={bare ? styles.bare : styles.panel}>
       <Text style={type.label} accessibilityRole="header">
-        Today&apos;s calories
+        {bare ? "Calories" : "Today's calories"}
       </Text>
       <Text style={type.title} accessibilityLiveRegion="polite">
         {calorie_total(entries)}
@@ -117,5 +120,6 @@ export { ManualLogForm } from "./ManualLogForm";
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     panel: { backgroundColor: colors.surface, padding: 16, borderRadius: 16, gap: 8, marginVertical: 8 },
+    bare: { gap: 8 },
     choices: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   });

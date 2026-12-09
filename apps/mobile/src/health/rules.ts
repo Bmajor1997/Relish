@@ -69,8 +69,12 @@ export const FEW_VEGETABLES_MAX_G = 75;
 // --- Log (logFacts.ts).
 /** One serving of fruit or vegetables: 80 g (WHO and the NHS "5 A Day" portion). */
 export const FRUIT_VEG_SERVING_G = 80;
-/** "+ 1 glass" of water: 8 fl oz, a common cup. */
+/** "+ 1 glass" of water: 8 fl oz, a common cup, unless the person picks another size in Settings. */
 export const WATER_GLASS_FL_OZ = 8;
+/** The glass sizes Settings offers (Health & nutrition → Water glass size). */
+export const WATER_GLASS_SIZES = [8, 12, 16] as const;
+export type WaterGlass = (typeof WATER_GLASS_SIZES)[number];
+export const is_water_glass = (v: unknown): v is WaterGlass => (WATER_GLASS_SIZES as readonly unknown[]).includes(v);
 /** Below this, Relish keeps the last goal and suggests a doctor or dietitian (NIH: under 1,200 a day needs supervision). */
 export const CALORIE_GOAL_MIN = 1200;
 /** Above this, the goal is almost certainly a typo. */
