@@ -58,7 +58,12 @@ vi.mock("../src/ui/theme", () => ({
 }));
 vi.mock("../src/planner/RecipePicker", () => ({ RecipePicker: (props: { title: string }) => createElement("Picker", props) }));
 vi.mock("../src/planner/PlanSheet", () => ({ PlanSheet: () => null }));
-vi.mock("../src/planner/candidates", () => ({ open_candidate: vi.fn() }));
+vi.mock("../src/planner/candidates", () => ({ open_candidate: vi.fn(), all_candidates: () => [], library_candidates: () => [] }));
+// eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset's own class name
+vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
+vi.mock("@react-native-async-storage/async-storage", () => ({
+  default: { getItem: async () => null, setItem: async () => undefined, removeItem: async () => undefined },
+}));
 vi.mock("../src/AppContext", () => ({
   useApp: () => ({ shopping: mocks.shopping, plan: mocks.plan, saved: mocks.saved, pantry: mocks.pantry, set_current: vi.fn() }),
 }));

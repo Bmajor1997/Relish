@@ -205,6 +205,16 @@ export function create_meal_plan(
         return after;
       }).then((entries) => ({ entries, added }));
     },
+    /** One write for several days ("Plan a balanced week"): every pick is added, or nothing is changed. */
+    add_to_days(picks: { target: PlanTarget; item: PlanInput }[]) {
+      let added: PlannedRecipe[] = [];
+      return change((entries) => {
+        const after = picks.reduce((next, pick) => append_entry(next, pick.target, pick.item), entries);
+        const existing = new Set(entries.map((entry) => entry.id));
+        added = after.filter((entry) => !existing.has(entry.id));
+        return after;
+      }).then((entries) => ({ entries, added }));
+    },
     /** Undo only entries this action added, and leave any later move or edit untouched. */
     remove_unchanged: (snapshots: PlannedRecipe[]) =>
       change((entries) =>

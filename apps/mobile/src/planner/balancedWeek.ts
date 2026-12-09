@@ -1,0 +1,84 @@
+// "Plan a balanced week" and "Add a side salad?": the planner's glue between its recipes (Saved and Relish's library)
+// and the pure rules in health/week.ts. Diet settings are applied here, before the picker sees anything.
+import { BUNDLED_DIETS, bundled_version } from "../recipes/bundled";
+import { bundled_diet_profile } from "../recipes/dietProfile";
+import { diet_profile } from "../recipes/diets";
+import { SHELVES } from "../recipes/shelves";
+import type { Diet } from "../recipes/types";
+import { health_facts } from "../health/facts";
+import { goal_score, type HealthGoal } from "../health/goals";
+import { is_veggie_forward, main_protein, type WeekCandidate, type WeekSoFar } from "../health/week";
+import { library_candidates } from "./candidates";
+import type { PlannedRecipe } from "./mealPlan";
+import type { Candidate } from "./pantryMatch";
+
+const BRUNCH = new Set(SHELVES.brunch.dishes.map((d) => d.id));
+// Not a dinner: sweets, breakfasts, drinks and snacks, by name.
+const NOT_DINNER =
+  /\b(?:cake|cookies?|pie|tart|pudding|brownies?|ice cream|sorbet|pancakes?|waffles?|muffins?|smoothie|french toast|oatmeal|porridge|granola|scones?|cupcakes?|cheesecake|tiramisu|flan|custard|mousse|crumble|cobbler|donuts?|doughnuts?|churros|fudge|truffles?|macarons?|crepes?|dip|salsa|guacamole|hummus|dressing|sauce|bread|biscuits?|lemonade|tea|coffee)\b/i;
+
+/** What the planner calls the same recipe, so a week never repeats one. */
+export const recipe_key = (c: Pick<Candidate, "bundled_id" | "saved_id" | "recipe">): string =>
+  c.bundled_id ?? c.saved_id ?? c.recipe.title.toLowerCase();
+
+/** The candidate as the person would cook it: a library dish in their vegetarian or vegan version when it has one. */
+function in_their_version(c: Candidate, diets: readonly Diet[]): Candidate {
+  const diet = diets.includes("vegan") ? "vegan" : diets.includes("vegetarian") ? "vegetarian" : null;
+  if (!diet || !c.bundled_id || !(BUNDLED_DIETS as readonly string[]).includes(diet)) return c;
+  const version = bundled_version(c.bundled_id, diet);
+  return version ? { ...c, recipe: version.recipe } : c;
+}
+
+/** Whether a candidate meets every diet chosen in Settings (as its own version, when it has one). */
+export function fits_diets(c: Candidate, diets: readonly Diet[]): boolean {
+  const wanted = diets.filter((d) => d !== "non-alcoholic");
+  if (!wanted.length) return true;
+  const own = in_their_version(c, wanted);
+  const profile =
+    own === c && c.bundled_id && !c.saved_id ? bundled_diet_profile(c.bundled_id, c.recipe, "meal") : diet_profile(own.recipe, "meal");
+  return wanted.every((d) => profile.fits.includes(d));
+}
+
+/** Dinners the balanced week may choose from: meals that suit dinner and the person's diets, in their own version. */
+export function dinner_candidates(candidates: readonly Candidate[], diets: readonly Diet[]): Candidate[] {
+  const seen = new Set<string>();
+  return candidates.flatMap((c) => {
+    if (c.kind !== "meal" || (c.bundled_id && BRUNCH.has(c.bundled_id)) || NOT_DINNER.test(c.recipe.title)) return [];
+    const key = recipe_key(c);
+    if (seen.has(key) || !fits_diets(c, diets)) return [];
+    seen.add(key);
+    return [in_their_version(c, diets)];
+  });
+}
+
+export const week_candidate = (c: Candidate, goals: readonly HealthGoal[]): WeekCandidate<Candidate> => {
+  const facts = health_facts(c.recipe, "meal");
+  return {
+    item: c,
+    key: recipe_key(c),
+    protein: main_protein(c.recipe),
+    veggie_forward: is_veggie_forward(facts),
+    score: goal_score(facts, goals),
+  };
+};
+
+/** The dinners already planned in the days shown. */
+export function week_so_far(dinners: readonly PlannedRecipe[]): WeekSoFar {
+  return {
+    keys: dinners.map(recipe_key),
+    proteins: dinners.map((d) => main_protein(d.recipe)),
+    veggie_forward: dinners.filter((d) => is_veggie_forward(health_facts(d.recipe, "meal"))).length,
+  };
+}
+
+let sides: Candidate[] | null = null;
+/** Side salads from the library: salads and slaws with plenty of vegetables and no meat or fish of their own. */
+export function salad_sides(): Candidate[] {
+  sides ??= library_candidates().filter((c) => {
+    if (c.kind !== "meal" || !/\b(?:salad|slaw)\b/i.test(c.recipe.title)) return false;
+    const facts = health_facts(c.recipe, "meal");
+    const protein = main_protein(c.recipe);
+    return (facts.veg_g ?? 0) >= 100 && (protein === null || protein === "beans" || protein === "eggs" || protein === "tofu");
+  });
+  return sides;
+}
