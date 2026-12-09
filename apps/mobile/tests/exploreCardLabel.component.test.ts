@@ -1,3 +1,4 @@
+import { motion_mock } from "./motionControl";
 // Explore's cards show "Plant-packed" under the photo for qualifying meals, before anything is opened: never on
 // a drink or a meal that doesn't qualify, once for screen readers, and from the version a Premium vegan will open.
 // The "Plant-packed meals" filter, search and Meals/Cocktails chips keep working.
@@ -136,7 +137,9 @@ const tap = async (label: string) =>
   act(async () => {
     const node = nodes(
       (node) =>
-        (node.type === "Chip" && node.props.label === label) || (node.type === "Pressable" && node.props.accessibilityLabel === label),
+        (node.type === "Chip" && node.props.label === label) ||
+        (node.type === "Pressable" &&
+          (node.props.accessibilityLabel === label || String(node.props.accessibilityLabel).startsWith(`${label}, tab,`))),
     )[0];
     expect(node, label).toBeDefined();
     await (node.props.onPress as () => void | Promise<void>)();
@@ -193,7 +196,7 @@ it("opens with curated rows and photo collections, with accessible See all and b
   expect(row_ids()).toHaveLength(20);
   expect(row_ids()).toContain("martini");
   expect(row_ids()).not.toContain("chana-masala");
-  await tap("Back to Explore");
+  await tap("All");
   expect(texts()).toContain("Collections");
 });
 it("shows Plant-packed once in spoken labels, quiet fixed-ratio covers, titles with two lines and total time", async () => {
@@ -385,4 +388,19 @@ it("Home's search doorway focuses the native search input and shows Recent and P
   await render();
   expect(texts()).toContain("Recent");
   expect(texts()).toContain("Popular");
+});
+
+it("uses the shared moving pill in both Explore directions", async () => {
+  await render();
+  const layout = nodes((node) => node.type === "View" && typeof node.props.onLayout === "function")[0];
+  await act(async () => {
+    (layout.props.onLayout as (event: unknown) => void)({ nativeEvent: { layout: { width: 300, height: 48 } } });
+  });
+  motion_mock.spring.mockClear();
+  await tap("Meals");
+  expect(motion_mock.spring).toHaveBeenCalledTimes(2);
+  motion_mock.spring.mockClear();
+  await tap("All");
+  expect(motion_mock.spring).toHaveBeenCalledTimes(2);
+  expect(nodes((node) => node.props.label === "Back to Explore")).toHaveLength(0);
 });

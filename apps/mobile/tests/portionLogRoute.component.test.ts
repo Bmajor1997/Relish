@@ -86,7 +86,9 @@ function memory_storage() {
   };
 }
 const press = async (tree: Rendered, label: string) => {
-  const found = tree.root.findAllByProps({ accessibilityLabel: label }).filter((i) => typeof i.props.onPress === "function");
+  const found = tree.root
+    .findAllByProps({ accessibilityLabel: ["Drink", "Food"].includes(label) ? `${label}, tab, ${label === "Food" ? 1 : 2} of 2` : label })
+    .filter((i) => typeof i.props.onPress === "function");
   expect(found.length, label).toBeGreaterThan(0);
   await act(async () => (found[0].props.onPress as () => void)());
 };
@@ -131,7 +133,7 @@ it("goes from a recipe into the log and from Kitchen back to the entry and its r
   const kitchen = await render(createElement(LogView));
   expect(JSON.stringify(kitchen.toJSON())).toContain("Chana Masala");
   await press(kitchen, "About this section");
-  expect(JSON.stringify(kitchen.toJSON())).toContain("never sent to Relish's servers");
+  expect(JSON.stringify(kitchen.toJSON())).toContain("Automatic calorie estimates send");
   await press(kitchen, "Close sheet");
   const row = kitchen.root.findAllByProps({ testID: `log-entry-${entry.id}` })[0];
   await act(async () => (row.props.onPress as () => void)());
@@ -159,12 +161,16 @@ it("goes from a recipe into the log and from Kitchen back to the entry and its r
     }),
   );
   expect(mocks.push).toHaveBeenLastCalledWith("/recipe");
+  mocks.back.mockClear();
   await press(screen, "Delete entry");
   expect(await log.list()).toHaveLength(0);
-  await press(screen, `Undo removing ${CHANA.title}`);
-  expect(await log.list()).toHaveLength(1);
-  await press(screen, "Delete entry");
-  expect(await log.list()).toEqual([]);
+  expect(mocks.back).toHaveBeenCalledTimes(1);
+  await act(async () => screen.unmount());
+  const returned = await render(createElement(LogView));
+  expect(JSON.stringify(returned.toJSON())).toContain(`Removed ${CHANA.title}`);
+  await press(returned, `Undo removing ${CHANA.title}`);
+  expect(await log.list()).toMatchObject([{ id: entry.id, at: entry.at }]);
+  await act(async () => returned.unmount());
 });
 
 it("adds a manual drink and updates today's total and optional goal", async () => {
@@ -176,15 +182,17 @@ it("adds a manual drink and updates today's total and optional goal", async () =
   await press(kitchen, "Save goal");
   await press(kitchen, "Add food or drink");
   await press(kitchen, "Drink");
-  await type_into(kitchen, "Food or drink name", "Smoothie");
+  await type_into(kitchen, "What did you have?", "Smoothie");
+  await press(kitchen, "Edit calories");
   await type_into(kitchen, "Calories for what you had", "220");
   await press(kitchen, "Save entry");
   expect(await log.list()).toMatchObject([{ manual: true, kind: "cocktail", name: "Smoothie", calories: 220 }]);
   const shown = JSON.stringify(kitchen.toJSON());
   expect(shown).toContain("220 calories");
-  expect(shown).toContain("1,780 calories left");
+  expect(shown).toContain("1,780 left");
   await press(kitchen, "Add food or drink");
-  await type_into(kitchen, "Food or drink name", "Sandwich");
+  await type_into(kitchen, "What did you have?", "Sandwich");
+  await press(kitchen, "Edit calories");
   await type_into(kitchen, "Calories for what you had", "300");
   await press(kitchen, "When: Now");
   await press(kitchen, "A day earlier");
@@ -199,7 +207,8 @@ it("adds a manual drink and updates today's total and optional goal", async () =
   expect(await log.list()).toMatchObject([{ name: "Smoothie" }]);
   expect(JSON.stringify(kitchen.toJSON())).not.toContain("300 calories");
   await press(kitchen, "Add food or drink");
-  await type_into(kitchen, "Food or drink name", "Yogurt");
+  await type_into(kitchen, "What did you have?", "Yogurt");
+  await press(kitchen, "Edit calories");
   await type_into(kitchen, "Calories for what you had", "120");
   await press(kitchen, "Save entry");
   expect(JSON.stringify(kitchen.toJSON())).toContain("340 calories");
@@ -342,13 +351,13 @@ it("Undo expiry cannot close a recipe opened above the deleted log entry", async
   vi.useFakeTimers();
   try {
     await press(screen, "Delete entry");
-    await press(screen, "Open recipe");
-    expect(mocks.push).toHaveBeenLastCalledWith("/recipe");
+    expect(mocks.back).toHaveBeenCalledTimes(1);
+    mocks.back.mockClear();
     await act(async () => {
       vi.advanceTimersByTime(5000);
     });
     expect(mocks.back).not.toHaveBeenCalled();
-    expect(JSON.stringify(screen.toJSON())).toContain("isn't in your log any more");
+    expect(JSON.stringify(screen.toJSON())).not.toContain("isn't in your log any more");
     expect(await log.list()).toEqual([]);
   } finally {
     await act(async () => screen.unmount());
@@ -395,13 +404,13 @@ it("moves today's calories to the new day at midnight while the log stays open",
     await log.add_manual({ kind: "meal", name: "Late soup", at: "2026-12-07T23:50", calories: 500 });
     mocks.app = { log };
     const view = await render(createElement(LogView));
-    expect(JSON.stringify(view.toJSON())).toContain("1,500 calories left");
+    expect(JSON.stringify(view.toJSON())).toContain("1,500 left");
     await act(async () => {
       vi.advanceTimersByTime(7 * 60000);
     });
     const after = JSON.stringify(view.toJSON());
     expect(after).toContain("0 entries today");
-    expect(after).toContain("2,000 calories left");
+    expect(after).toContain("2,000 left");
     expect(after).toContain("Yesterday");
     await act(async () => view.unmount());
   } finally {
@@ -428,5 +437,182 @@ it("steps the day and time by the wall clock across daylight-saving changes", ()
   } finally {
     if (tz === undefined) delete process.env.TZ;
     else process.env.TZ = tz;
+  }
+});
+
+it("fills automatic calories and breakdown, preserves an override, and completes a pending entry after the sheet closes", async () => {
+  const { ManualLogForm } = await import("../src/log/ManualLogForm");
+  const log = create_portion_log(memory_storage(), "estimate-user");
+  const answer = {
+    items: [
+      { name: "Eggs", quantity: 2, unit: "eggs", grams_or_ml: 100, calories: 143, confidence: "high" as const },
+      { name: "Toast", quantity: 1, unit: "slice", grams_or_ml: 25, calories: 67, confidence: "medium" as const },
+    ],
+    total_calories: 210,
+    understood_as: "2 eggs and toast",
+  };
+  let finish!: (value: typeof answer) => void;
+  const api = {
+    calorie_estimate: vi.fn(
+      () =>
+        new Promise<typeof answer>((resolve) => {
+          finish = resolve;
+        }),
+    ),
+  };
+  mocks.app = { log, api, user: { uid: "estimate-user" } };
+  const saved = vi.fn();
+  const form = await render(createElement(ManualLogForm, { log, on_saved: saved, on_cancel: () => undefined }));
+  await type_into(form, "What did you have?", "2 eggs and toast");
+  await new Promise((resolve) => setTimeout(resolve, 650));
+  await act(async () => finish(answer));
+  expect(JSON.stringify(form.toJSON())).toContain("About 210 calories");
+  expect(JSON.stringify(form.toJSON())).toContain("Eggs · 143 calories");
+  await press(form, "Edit calories");
+  await type_into(form, "Calories for what you had", "199");
+  await press(form, "Save entry");
+  expect((await log.list())[0]).toMatchObject({ calories: 199 });
+  await act(async () => form.unmount());
+  const pending_form = await render(createElement(ManualLogForm, { log, on_saved: saved, on_cancel: () => undefined }));
+  await type_into(pending_form, "What did you have?", "Restaurant soup");
+  await press(pending_form, "Save entry");
+  const entry = saved.mock.calls.at(-1)![0];
+  expect(entry.pending).toBeDefined();
+  await act(async () => pending_form.unmount());
+  await act(async () => finish(answer));
+  await vi.waitFor(async () => expect(await log.get(entry.id)).toMatchObject({ calories: 210, estimated: true }));
+});
+it("an estimate failure remains savable as pending and explains manual calories", async () => {
+  const { ManualLogForm } = await import("../src/log/ManualLogForm");
+  const log = create_portion_log(memory_storage(), "offline");
+  mocks.app = {
+    log,
+    api: {
+      calorie_estimate: vi.fn(async () => {
+        throw new Error("offline");
+      }),
+    },
+    user: { uid: "offline" },
+  };
+  const saved = vi.fn();
+  const form = await render(createElement(ManualLogForm, { log, on_saved: saved, on_cancel: () => undefined }));
+  await type_into(form, "What did you have?", "Offline soup");
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 650));
+  });
+  expect(JSON.stringify(form.toJSON())).toContain("Couldn't estimate. You can type the calories.");
+  await press(form, "Save entry");
+  expect(saved.mock.calls[0][0].pending).toBeDefined();
+  await act(async () => form.unmount());
+});
+it("hosts a wrapping undo notice above the measured bottom bar", async () => {
+  const { UndoHost, UndoBar } = await import("../src/ui/UndoBar");
+  const screen = await render(
+    createElement(
+      UndoHost,
+      { bottom: 148 },
+      createElement(UndoBar, { name: "cilantro", on_undo: () => undefined, on_expire: () => undefined }),
+    ),
+  );
+  expect(JSON.stringify(screen.toJSON())).toContain('"bottom":148');
+  expect(JSON.stringify(screen.toJSON())).toContain("Removed cilantro");
+  expect(JSON.stringify(screen.toJSON())).not.toContain("cilantro · Undo");
+  await act(async () => screen.unmount());
+});
+
+it("shows goal progress, gentle overage, estimated totals and pending status", async () => {
+  const { DailyCalories } = await import("../src/log/CalorieLogControls");
+  const log = create_portion_log(memory_storage(), "progress");
+  await log.add_manual({ name: "Food", kind: "meal", at: "2026-12-09T12:00", calories: 1250, estimated: true });
+  let screen = await render(
+    createElement(DailyCalories, { entries: await log.list(), goal: 2000, on_goal: async () => undefined, on_missing: () => undefined }),
+  );
+  expect(JSON.stringify(screen.toJSON())).toContain("About 1,250 of 2,000 · 750 left");
+  await act(async () => screen.unmount());
+  await log.add_manual({ name: "Snack", kind: "meal", at: "2026-12-09T13:00", calories: 900 });
+  await log.add_manual({
+    name: "Pending",
+    kind: "meal",
+    at: "2026-12-09T14:00",
+    pending: { text: "pending", kind: "food", multiplier: 1, token: "p" },
+  });
+  screen = await render(
+    createElement(DailyCalories, { entries: await log.list(), goal: 2000, on_goal: async () => undefined, on_missing: () => undefined }),
+  );
+  expect(JSON.stringify(screen.toJSON())).toContain("150 over");
+  expect(JSON.stringify(screen.toJSON())).toContain("+ pending");
+  await act(async () => screen.unmount());
+});
+
+it("recent multi-serving suggestions save the portion displayed instead of the old serving count", async () => {
+  const { ManualLogForm } = await import("../src/log/ManualLogForm");
+  for (const kind of ["meal", "cocktail"] as const) {
+    const log = create_portion_log(memory_storage(), `recent-${kind}`);
+    await log.add({ kind, recipe: CHANA, amount: 2, at: "2026-12-09T12:00", version: "Regular", calories_per_serving: 150 });
+    mocks.app = { log, user: { uid: `recent-${kind}` }, api: { calorie_estimate: vi.fn() } };
+    const saved = vi.fn();
+    const form = await render(createElement(ManualLogForm, { log, on_saved: saved, on_cancel: () => undefined }));
+    await type_into(form, "What did you have?", CHANA.title);
+    await press(form, CHANA.title);
+    expect(JSON.stringify(form.toJSON())).toContain(`2 ${kind === "meal" ? "servings" : "drinks"} ${CHANA.title}`);
+    await press(form, `1 ${kind === "meal" ? "serving" : "drink"}`);
+    expect(JSON.stringify(form.toJSON())).toContain("About 150 calories");
+    await press(form, "Save entry");
+    expect(saved.mock.calls[0][0]).toMatchObject({ amount: 1 });
+    await act(async () => form.unmount());
+  }
+});
+it("editing only an estimated entry's time keeps About in the entry and daily total", async () => {
+  const log = create_portion_log(memory_storage(), "time-estimate");
+  const entry = await log.add_manual({ name: "Estimated soup", kind: "meal", at: "2026-12-09T12:00", calories: 200, estimated: true });
+  mocks.app = { log };
+  mocks.params = { id: entry.id };
+  const screen = await render(createElement(LogEntryScreen));
+  await press(screen, "15 minutes earlier");
+  await press(screen, "Save changes");
+  expect(await log.get(entry.id)).toMatchObject({ at: "2026-12-09T11:45", estimated: true });
+  await act(async () => screen.unmount());
+  const { calorie_total } = await import("../src/log/CalorieLogControls");
+  expect(calorie_total(await log.list())).toContain("About 200");
+});
+
+it("selecting an exact recent suggestion invalidates an outstanding AI reply and queued debounce", async () => {
+  const { ManualLogForm } = await import("../src/log/ManualLogForm");
+  for (const started of [true, false]) {
+    const log = create_portion_log(memory_storage(), `suggestion-${started}`);
+    await log.add_manual({ name: "Soup", kind: "meal", at: "2026-12-09T12:00", calories: 199 });
+    let finish!: (value: unknown) => void;
+    const estimate = vi.fn(
+      () =>
+        new Promise((resolve) => {
+          finish = resolve;
+        }),
+    );
+    mocks.app = { log, user: { uid: `suggestion-${started}` }, api: { calorie_estimate: estimate } };
+    const saved = vi.fn();
+    const form = await render(createElement(ManualLogForm, { log, on_saved: saved, on_cancel: () => undefined }));
+    await type_into(form, "What did you have?", "Soup");
+    if (started)
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 650));
+      });
+    await press(form, "Soup");
+    if (started)
+      await act(async () => {
+        finish({
+          items: [{ name: "Soup", quantity: 1, unit: "bowl", grams_or_ml: 300, calories: 400, confidence: "low" }],
+          total_calories: 400,
+          understood_as: "1 bowl Soup",
+        });
+      });
+    else
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 650));
+      });
+    expect(estimate).toHaveBeenCalledTimes(started ? 1 : 0);
+    expect(JSON.stringify(form.toJSON())).toContain("199 calories");
+    await press(form, "Save entry");
+    expect(saved.mock.calls[0][0]).toMatchObject({ calories: 199, estimated: false });
+    await act(async () => form.unmount());
   }
 });

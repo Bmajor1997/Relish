@@ -1,3 +1,5 @@
+import { useRecipeOpenGuard } from "../../recipes/useRecipeOpenGuard";
+import { RecipeCover } from "../../ui/RecipeCover";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
@@ -13,7 +15,7 @@ import { useCardLabel, useOpenWallDish, useOpeningDiet } from "../../recipes/use
 import { useOnboarding } from "../../onboarding/OnboardingProvider";
 import { open_kitchen } from "../../planner/kitchen";
 import { first_name, home_question } from "../../home/homeCopy";
-import { KitchenCard } from "../../home/KitchenCard";
+import { HomeShortcuts } from "../../home/HomeShortcuts";
 import { TonightCard } from "../../home/TonightCard";
 import { greeting } from "../../ui/greeting";
 import { PhotoCard } from "../../ui/PhotoCard";
@@ -34,10 +36,8 @@ function RecentPhoto({ item, saved_photo, style }: { item: ViewedItem; saved_pho
   const uri = first_working([saved_photo, library], failed);
   if (item.dish) return <Image source={item.dish.source} style={style} accessible={false} />;
   if (uri) return <Image source={{ uri }} style={style} accessible={false} onError={() => set_failed((f) => [...f, uri])} />;
-  return <Image source={HERO_ART} style={[style, { opacity: 0.85 }]} resizeMode="contain" accessible={false} />;
+  return <RecipeCover id={item.name} title={item.name} kind={item.kind} height={60} width={60} />;
 }
-
-const HERO_ART = require("../../../assets/hero.png");
 
 // Tells Explore a "See all" was tapped again: the same row twice still opens it afresh (see explore.tsx).
 let see_all_taps = 0;
@@ -48,6 +48,7 @@ export default function HomeScreen() {
   const styles = useThemedStyles(create_styles);
   const { user, saved, set_current, recent: recently_viewed } = useApp();
   const open = useOpenWallDish();
+  const { claim } = useRecipeOpenGuard(useApp().recipe_requests);
   // Home can stay open overnight, so the greeting and the day's picks follow the clock, not the first render.
   const clock = useLocalClock();
   const clock_refresh = clock.refresh;
@@ -66,7 +67,6 @@ export default function HomeScreen() {
   const [saved_snapshot, set_saved_snapshot] = useState<{ store: typeof saved; items: SavedRecipe[] } | null>(null);
   const all_saved = saved_snapshot && saved_snapshot.store === saved ? saved_snapshot.items : [];
   const [scrolling, set_scrolling] = useState(false);
-  const [plan_revision, set_plan_revision] = useState(0);
   const recent = all_saved.slice(0, 8);
 
   useFocusEffect(
@@ -136,16 +136,12 @@ export default function HomeScreen() {
           <Ionicons name="search" size={20} color={colors.muted} accessible={false} />
           <Text style={[type.muted, { fontSize: 16 }]}>Search by recipe or ingredient</Text>
         </Pressable>
+        <HomeShortcuts />
       </View>
 
       <PhotoWall scrolling={scrolling} />
 
-      <TonightCard pairing={pick} now={clock.now} saved_items={all_saved} on_plan_change={() => set_plan_revision((value) => value + 1)} />
-
-      <SectionHeader title="Your kitchen" />
-      <View style={styles.pad}>
-        <KitchenCard key={`${user?.uid ?? "signed-out"}|${plan_revision}`} today={clock.now} />
-      </View>
+      <TonightCard pairing={pick} now={clock.now} saved_items={all_saved} />
 
       {shelves.map((shelf) => (
         <View key={shelf.id}>
@@ -190,7 +186,7 @@ export default function HomeScreen() {
                 accessibilityLabel={`Open ${item.name} recipe, ${item.kind === "meal" ? "meal" : "drink"}`}
                 onPress={() => {
                   if (item.dish) return void open(item.dish);
-                  if (!item.entry) return;
+                  if (!item.entry || !claim()) return;
                   // A recipe made with AI reopens as it was kept: no AI request and no allowance used.
                   set_current(generated_as_current(item.entry));
                   router.push("/recipe");

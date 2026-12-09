@@ -4,7 +4,7 @@ import { KitchenHeader } from "../ui/KitchenHeader";
 import { UndoBar } from "../ui/UndoBar";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect } from "expo-router";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { day_key, day_label } from "../planner/mealPlan";
@@ -13,6 +13,8 @@ import { useLocalClock } from "../ui/useLocalClock";
 import { entry_calories } from "./calories";
 import { calorie_total, DailyCalories, ManualLogForm, MissingCalorieAction } from "./CalorieLogControls";
 import { added_message, entry_title } from "./logDisplay";
+import { resume_pending } from "./pendingEstimates";
+import { take_removal } from "./removalUndo";
 import { LogSheet } from "./LogSheet";
 import { amount_label, at_date, sort_log, type LogEntry, type PortionLogStore } from "./portionLog";
 
@@ -39,7 +41,7 @@ export function entry_summary(e: LogEntry): string {
 // Relish never sends the log anywhere, but Android's own backup (and iCloud on iPhone), when it's on, copies app data,
 // so the note doesn't promise that nothing ever backs it up (2026-12-07 audit F5).
 export const LOG_STORAGE_NOTE =
-  "Only you can see your log in Relish. It's kept on this phone for your account and never sent to Relish's servers. Your phone's own backup may include it if you've turned that on.";
+  "Only you can see your log in Relish. It's kept on this phone for your account. Automatic calorie estimates send your food or drink description to the server and its AI provider. Your phone's own backup may include it if you've turned that on.";
 
 function open_entry(entry: LogEntry, calories = false) {
   router.push({ pathname: "/log-entry", params: { id: entry.id, ...(calories ? { focus: "calories" } : {}) } });
@@ -51,6 +53,7 @@ export function LogView() {
 }
 
 function AccountLog({ log }: { log: PortionLogStore | null }) {
+  const { api, user } = useApp();
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const [entries, set_entries] = useState<LogEntry[] | null>(null);
@@ -71,10 +74,22 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
       set_failed(true);
     }
   }, [log]);
+  useEffect(
+    () =>
+      log?.subscribe(() => {
+        void reload();
+      }),
+    [log, reload],
+  );
   useFocusEffect(
     useCallback(() => {
       refresh_clock();
+      if (log) {
+        const removed = take_removal(log);
+        if (removed) set_history({ action: "remove", entry: removed });
+      }
       void reload();
+      if (log && api && user) void resume_pending(log, api, user.uid).catch(() => undefined);
       let focused = true;
       void log?.get_goal().then(
         (next) => {
@@ -87,7 +102,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
       return () => {
         focused = false;
       };
-    }, [log, reload, refresh_clock]),
+    }, [log, reload, refresh_clock, api, user]),
   );
 
   if (!log) {
@@ -149,7 +164,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
             }}
           />
         )}
-        <Button label="Add food or drink" onPress={() => set_sheet("manual")} />
+        <Button label="Add food or drink" variant="secondary" onPress={() => set_sheet("manual")} />
         {entries?.length === 0 && (
           <Text style={[type.body, { marginTop: 16 }]} testID="log-empty">
             Nothing logged yet.
@@ -173,9 +188,21 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
             )}
             {group.entries.map((e) => {
               const calories = entry_calories(e);
-              const prefix =
-                e.manual || e.calories !== undefined ? "" : e.nutrition?.at_least.includes("calories") ? "At least " : "About ";
-              const calorie_label = calories === null ? "Calories unknown" : `${prefix}${calories.toLocaleString()} calories`;
+              const prefix = e.manual
+                ? e.estimated
+                  ? "About "
+                  : ""
+                : e.calories !== undefined
+                  ? ""
+                  : e.nutrition?.at_least.includes("calories")
+                    ? "At least "
+                    : "About ";
+              const calorie_label =
+                calories === null
+                  ? e.manual && e.pending
+                    ? "Calories pending"
+                    : "Calories unknown"
+                  : `${prefix}${calories.toLocaleString()} calories`;
               return (
                 <Pressable
                   key={e.id}

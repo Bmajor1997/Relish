@@ -1,18 +1,17 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import type { Kind } from "../recipes/types";
-import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { calorie_input, calorie_summary } from "./calories";
-import { CompactLogTime, LogInput, LogTextAction } from "./LogControls";
-import { LogSheet } from "./LogSheet";
-import { local_at, type LogEntry, type PortionLogStore } from "./portionLog";
+import { LogInput, LogTextAction } from "./LogControls";
+import { type LogEntry } from "./portionLog";
 
 export function calorie_total(entries: LogEntry[]) {
   const { total, missing, at_least, estimated } = calorie_summary(entries);
+  const pending = entries.filter((entry) => entry.manual && entry.pending).length;
   const amount = `${total.toLocaleString()} calories`;
-  if (entries.length > 0 && missing === entries.length) return "Calories unknown";
+  if (entries.length > 0 && missing === entries.length) return pending ? "Calories pending" : "Calories unknown";
   const label = at_least ? `At least ${amount}` : estimated ? `About ${amount}` : amount;
-  return missing > 0 ? `${label} logged · incomplete` : label;
+  return missing > 0 ? `${label} logged · partial${pending ? " + pending" : ""}` : label;
 }
 
 export function DailyCalories({
@@ -26,7 +25,7 @@ export function DailyCalories({
   on_goal: (goal: number | null) => Promise<void>;
   on_missing: () => void;
 }) {
-  const { type } = useTheme();
+  const { type, colors } = useTheme();
   const styles = useThemedStyles(create_styles);
   const [draft, set_draft] = useState<string | null>(null);
   const [busy, set_busy] = useState(false);
@@ -62,16 +61,22 @@ export function DailyCalories({
       {at_least && <Text style={type.muted}>Some recipe estimates are lower bounds.</Text>}
       {goal != null && (
         <>
-          <Text style={type.muted}>{`Daily goal: ${goal.toLocaleString()} calories`}</Text>
-          {missing === 0 && !at_least && (
-            <Text style={type.muted}>
-              {remainder === 0
-                ? estimated
-                  ? "Approximately at your goal"
-                  : "At your goal"
-                : `${estimated ? "About " : ""}${Math.abs(remainder).toLocaleString()} calories ${remainder > 0 ? "left" : "above your goal"}`}
-            </Text>
-          )}
+          <View
+            accessibilityRole="progressbar"
+            accessibilityLabel="Daily calorie goal"
+            accessibilityValue={{
+              min: 0,
+              max: goal,
+              now: Math.min(goal, total),
+              text: `${total.toLocaleString()} of ${goal.toLocaleString()}`,
+            }}
+            style={{ height: 12, borderRadius: 6, overflow: "hidden", backgroundColor: colors.raised }}
+          >
+            <View style={{ height: 12, width: `${Math.min(100, (total / goal) * 100)}%`, backgroundColor: colors.accent }} />
+          </View>
+          <Text
+            style={type.muted}
+          >{`${estimated ? "About " : ""}${total.toLocaleString()} of ${goal.toLocaleString()} · ${Math.abs(remainder).toLocaleString()} ${remainder >= 0 ? "left" : "over"}${missing ? " · partial" : ""}`}</Text>
         </>
       )}
       {draft !== null ? (
@@ -101,68 +106,7 @@ export function MissingCalorieAction({ count, on_press }: { count: number; on_pr
   return <LogTextAction label={`${count} ${count === 1 ? "entry" : "entries"} missing calories`} on_press={on_press} />;
 }
 
-export function ManualLogForm({
-  log,
-  on_saved,
-  on_cancel,
-}: {
-  log: PortionLogStore;
-  on_saved: (entry: LogEntry) => void;
-  on_cancel: () => void;
-}) {
-  const styles = useThemedStyles(create_styles);
-  const [kind, set_kind] = useState<Kind>("meal");
-  const [name, set_name] = useState("");
-  const [calories, set_calories] = useState("");
-  const [at, set_at] = useState<string | null>(null);
-  const saving = useRef(false);
-  const [busy, set_busy] = useState(false);
-  const [problem, set_problem] = useState("");
-
-  async function add() {
-    if (saving.current) return;
-    const value = calorie_input(calories);
-    if (!name.trim()) return set_problem("Enter a food or drink name.");
-    if (value == null) return set_problem("Enter a whole number of calories.");
-    saving.current = true;
-    set_busy(true);
-    set_problem("");
-    let entry;
-    try {
-      entry = await log.add_manual({ kind, name, calories: value, at: at ?? local_at(new Date()) });
-    } catch (error) {
-      set_problem(error instanceof Error ? error.message : "Couldn't add the entry. Please try again.");
-      saving.current = false;
-      set_busy(false);
-      return;
-    }
-    on_saved(entry);
-  }
-
-  return (
-    <LogSheet
-      title="Add food or drink"
-      close={() => {
-        if (!saving.current) on_cancel();
-      }}
-      busy={busy}
-      footer={
-        <>
-          {problem !== "" && <Notice tone="error">{problem}</Notice>}
-          <Button label="Save entry" busy={busy} onPress={() => void add()} />
-        </>
-      }
-    >
-      <View style={styles.choices}>
-        <Chip label="Food" selected={kind === "meal"} onPress={() => set_kind("meal")} />
-        <Chip label="Drink" selected={kind === "cocktail"} onPress={() => set_kind("cocktail")} />
-      </View>
-      <LogInput label="Food or drink name" value={name} on_change={set_name} />
-      <LogInput label="Calories for what you had" value={calories} on_change={set_calories} numeric />
-      <CompactLogTime at={at} on_change={set_at} />
-    </LogSheet>
-  );
-}
+export { ManualLogForm } from "./ManualLogForm";
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({

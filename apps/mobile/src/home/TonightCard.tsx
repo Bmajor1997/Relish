@@ -1,3 +1,4 @@
+import { useRecipeOpenGuard } from "../recipes/useRecipeOpenGuard";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, Text, useWindowDimensions, View } from "react-native";
 import { useFocusEffect } from "expo-router";
@@ -44,7 +45,7 @@ export function TonightCard({
   const { width } = useWindowDimensions();
   const tile = Math.max(1, width - 40);
   const [cover_height, set_cover_height] = useState(tile * 0.75);
-  const { plan, api, set_current } = useApp();
+  const { plan, api, set_current, recipe_requests } = useApp();
   const { premium, require_premium } = usePremium();
   const opening_diet = useOpeningDiet();
   const today = day_key(now);
@@ -55,6 +56,7 @@ export function TonightCard({
   const pending = useRef(false);
   const focused = useRef(false);
   const opening = useRef(0);
+  const { claim, release } = useRecipeOpenGuard(recipe_requests);
   const current = useRef(plan);
   useEffect(() => {
     current.current = plan;
@@ -102,11 +104,13 @@ export function TonightCard({
   const minutes = recipe_minutes(candidate.recipe);
   const metadata = `${candidate.kind === "meal" ? "Meal" : "Drink"} · ${time_text(minutes)}${!planned && suggestions[1] ? ` · Drink · ${time_text(recipe_minutes(suggestions[1].recipe))}` : ""}`;
   const open = async (entry: Candidate, cooking = false) => {
+    if (!claim()) return;
     const request = ++opening.current;
     const is_current = () => focused.current && current.current === plan && opening.current === request;
     try {
       await open_candidate(entry, saved_items, set_current, cooking ? "/cook" : "/recipe", is_current);
     } catch {
+      release();
       if (is_current()) set_problem("Couldn't open that recipe. Try again.");
     }
   };
@@ -259,7 +263,7 @@ export function TonightCard({
       {undo && undo.day === today && undo.store === plan && !!undo.entries.length && (
         <UndoBar
           name="tonight's dinner"
-          message="Added to tonight's dinner · Undo"
+          message="Added to tonight's dinner"
           undo_label="Undo adding tonight's dinner"
           on_undo={() => void undo_add()}
           on_expire={expire_undo}

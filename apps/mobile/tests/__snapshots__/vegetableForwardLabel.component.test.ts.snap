@@ -16,7 +16,7 @@ exports[`draws 'Plant-packed' in a strip under a photo card's photo, and screen 
           "overflow": "hidden",
         },
         {
-          "backgroundColor": "#6E3B22",
+          "backgroundColor": undefined,
         },
       ]
     }

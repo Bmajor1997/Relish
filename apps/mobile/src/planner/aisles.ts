@@ -13,6 +13,25 @@ export const AISLES = [
 export type Aisle = (typeof AISLES)[number];
 const RULES: [Aisle, RegExp][] = [
   ["Frozen", /\b(frozen|ice cream)\b/],
+  [
+    "Spices & seasonings",
+    /\b(peppercorns?|guascas|bay leaves|bay leaf|garam masala|chile powder|cayenne|anise|caraway|mustard seeds?|sesame seeds?|curry leaves|sage|chives|allspice|saffron|cardamom|fenugreek|sumac|zaatar|vanilla|extract)\b/i,
+  ],
+  [
+    "Pantry staples",
+    /\b(capers?|cornstarch|corn starch|masa harina|baking powder|baking soda|mustard|mayonnaise|ketchup|mirin|dashi|salsa|gochujang|tofu|peanuts?|raisins?|dried fruit|pickles?|spaghetti|fettuccine|macaroni|semolina|polenta|cornmeal|farro|barley|bulgur|starch|gelatin|cocoa|pistachios?|cashews?|pecans?|hazelnuts?|coconut|dough|yeast|pumpkin seeds|sunflower seeds)\b/i,
+  ],
+  [
+    "Drinks & bar",
+    /\b(water|ice|grenadine|rye|cointreau|campari|absinthe|scotch|mezcal|chartreuse|benedictine|bénédictine|falernum|cynar|aperol|amaretto|crème|creme|sake|lillet|sherry|fernet|pisco|orgeat|nectar|triple sec|cola|schnapps|galliano|port|grand marnier|curaçao|curacao|cachaça|cachaca|aquavit|drambuie|sambuca|calvados|armagnac|amaro|suze|pernod|pastis|cocchi|aperitif)\b/i,
+  ],
+  [
+    "Meat & seafood",
+    /\b(anchov(?:y|ies)|ribeye|sirloin|prosciutto|pancetta|chorizo|haddock|halibut|tilapia|trout|sardines?|clams?|squid|octopus|lobster)\b/i,
+  ],
+  ["Dairy & eggs", /\b(buttermilk|monterey jack|queso|ricotta|mascarpone|gruyère|gruyere|gouda|paneer|halloumi)\b/i],
+
+  ["Frozen", /\b(frozen|ice cream)\b/],
   ["Spices & seasonings", /\b(?:garlic|onion|ginger|chili|curry) powder\b/i],
   [
     "Pantry staples",
@@ -35,6 +54,10 @@ const RULES: [Aisle, RegExp][] = [
   [
     "Produce",
     /\b(limes?|lemons?|oranges?|apples?|bananas?|berries|strawberries|blueberries|tomato(?:es)?|potato(?:es)?|onions?|garlic|ginger|carrots?|celery|lettuce|spinach|kale|broccoli|cauliflower|cabbage|cucumbers?|peppers?|zucchini|courgette|squash|avocados?|mushrooms?|aubergine|eggplant|asparagus|leeks?|parsley|cilantro|coriander|basil|mint|dill|scallions?|spring onions?|fruit|vegetables?)\b/i,
+  ],
+  [
+    "Produce",
+    /\b(corn|bean sprouts?|pomegranate|blackberries|arugula|plums?|shallots?|jalapeño|jalapeno|chiles?|chilli|chillies|serrano|habanero|poblano|radishes?|turnips?|parsnips?|beets?|beetroot|peas?|fennel|artichokes?|okra|chard|watercress|endive|radicchio|bok choy|lemongrass|galangal|tamarind|mango(?:es)?|pineapple|peaches?|pears?|grapes?|cherries|grapefruit|tangerines?|clementines?|apricots?|dates?|figs?|cantaloupe|melon|kiwi|passion fruit|raspberries)\b/i,
   ],
 ];
 export function aisle_for(name: string): Aisle {

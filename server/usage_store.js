@@ -109,7 +109,19 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
   // A Premium account's Saved list, kept with the account (premium_tools.js).
   const saved_sync = create_saved_sync_store(db, { now });
 
+  db.exec(`CREATE TABLE IF NOT EXISTS calorie_cache (key TEXT PRIMARY KEY, answer TEXT NOT NULL, created_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS calorie_usage (user_id TEXT NOT NULL, day TEXT NOT NULL, count INTEGER NOT NULL, PRIMARY KEY(user_id,day));`);
   return {
+    get_calorie_cache(key) { const row = db.prepare("SELECT answer FROM calorie_cache WHERE key=? AND created_at>=?").get(key, new Date(now().getTime()-30*86400000).toISOString()); return row ? JSON.parse(row.answer) : null; },
+    set_calorie_cache(key, answer) { db.prepare("DELETE FROM calorie_cache WHERE created_at<?").run(new Date(now().getTime()-30*86400000).toISOString()); db.prepare("INSERT OR REPLACE INTO calorie_cache VALUES (?,?,?)").run(key,JSON.stringify(answer),now().toISOString()); db.prepare("DELETE FROM calorie_cache WHERE key IN (SELECT key FROM calorie_cache ORDER BY created_at DESC LIMIT -1 OFFSET 10000)").run(); },
+    use_calorie_estimate(user_id, premium) {
+      const day = now().toISOString().slice(0,10);
+      const limit = number_setting(env, premium ? "MM_CALORIE_PREMIUM_DAILY" : "MM_CALORIE_FREE_DAILY", premium ? 180 : 60);
+      db.prepare("DELETE FROM calorie_usage WHERE day<?").run(day);
+      if (limit === 0) throw new AiLimitError("Calorie estimates are currently unavailable.");
+      const changed = db.prepare("INSERT INTO calorie_usage VALUES (?,?,1) ON CONFLICT(user_id,day) DO UPDATE SET count=count+1 WHERE count<? RETURNING count").get(user_id,day,limit);
+      if (!changed || limit === 0) throw new AiLimitError("Today's calorie estimate limit has been reached. You can still enter calories yourself.");
+    },
     limits,
     feedback,
     ratings,
@@ -126,6 +138,7 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
       if (typeof user_id !== "string" || !user_id) throw new Error("An account id is required.");
       db.exec("BEGIN IMMEDIATE");
       try {
+        db.prepare("DELETE FROM calorie_usage WHERE user_id=?").run(user_id);
         feedback.remove_user(user_id);
         ratings.remove_user(user_id);
         saved_sync.remove_user(user_id);
@@ -161,10 +174,10 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
         }
         const sums = db.prepare("SELECT COALESCE(SUM(estimated_cost_usd),0) AS cost FROM ai_usage WHERE user_id=? AND started_at>=?").get(user_id, month);
         const global = db.prepare("SELECT COALESCE(SUM(estimated_cost_usd),0) AS cost FROM ai_usage WHERE started_at>=?").get(month);
-        const counts = db.prepare("SELECT COALESCE(SUM(started_at>=?),0) AS daily, COALESCE(SUM(started_at>=?),0) AS minute, COALESCE(SUM(status='pending'),0) AS active FROM ai_usage WHERE user_id=? AND feature<>'image'").get(day, minute, user_id);
+        const counts = db.prepare("SELECT COALESCE(SUM(started_at>=? AND feature<>'calorie_estimate'),0) AS daily, COALESCE(SUM(started_at>=?),0) AS minute, COALESCE(SUM(status='pending'),0) AS active FROM ai_usage WHERE user_id=? AND feature<>'image'").get(day, minute, user_id);
         const global_daily = db.prepare("SELECT COUNT(*) AS n FROM ai_usage WHERE started_at>=? AND feature<>'image'").get(day).n;
         if (global.cost + reserved_cost > limits.global_cost) throw new AiLimitError("Recipe finding is paused for the rest of the month. Please try again later.");
-        if (counts.daily >= limits.user_daily || global_daily >= limits.global_daily) throw new AiLimitError("Today's limit has been reached. Try again tomorrow.");
+        if ((feature !== "calorie_estimate" && counts.daily >= limits.user_daily) || global_daily >= limits.global_daily) throw new AiLimitError("Today's limit has been reached. Try again tomorrow.");
         if (counts.minute >= limits.user_rate || counts.active >= limits.concurrency) throw new AiLimitError("Too many requests. Please wait a moment and try again.");
         if (sums.cost + reserved_cost > limits.user_cost) throw new AiLimitError("You've reached this month's limit. Try again next month.");
         const request_id = randomUUID();

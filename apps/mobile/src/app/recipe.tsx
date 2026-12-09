@@ -1,3 +1,4 @@
+import { UndoHost } from "../ui/UndoBar";
 // The recipe sheet. It slides up as soon as a photo is sent, shows "Finding your recipe…", then the closest match
 // with a CREME-style cover photo from the shared library, the other matches to switch between, diet versions and Save.
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -61,7 +62,6 @@ import { Button, Chip, fonts, Notice, useTheme, useThemedStyles, type Palette } 
 import { useStoreReviewPrompt } from "../review/useStoreReviewPrompt";
 import { dish_by_id } from "../recipes/dishById";
 
-const heroArt = require("../../assets/hero.png");
 type Ready = Extract<CurrentRecipe, { status: "ready" }>;
 
 export default function RecipeScreen() {
@@ -296,6 +296,7 @@ function Sheet({
   const insets = useSafeAreaInsets();
   // On Android the recipe fills the screen, so a solid band keeps scrolled text out from under the clock and icons.
   // On iOS it's a sheet below the status bar and needs no band.
+  const [footer_height, set_footer_height] = useState(0);
   const status_space = Platform.OS === "android" ? insets.top : 0;
   return (
     <View style={styles.screen}>
@@ -304,8 +305,18 @@ function Sheet({
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       />
-      {children}
-      {footer}
+      <UndoHost bottom={Math.max(insets.bottom, footer_height)}>
+        {children}
+        {footer && (
+          <View
+            pointerEvents="box-none"
+            style={{ position: "absolute", bottom: 0, left: 0, right: 0 }}
+            onLayout={(event) => set_footer_height(event.nativeEvent.layout.height)}
+          >
+            {footer}
+          </View>
+        )}
+      </UndoHost>
       {status_space > 0 && <View style={[styles.statusBand, { height: status_space }]} pointerEvents="none" />}
       <View style={[styles.topBar, { top: 18 + status_space }]} pointerEvents="box-none">
         <RoundButton
@@ -339,7 +350,7 @@ function Finding({ photo }: { photo?: number }) {
         {photo ? (
           <Image source={photo} style={StyleSheet.absoluteFill} resizeMode="cover" accessible={false} />
         ) : (
-          <Image source={heroArt} style={styles.placeholderArt} resizeMode="contain" accessible={false} />
+          <RecipeCover id="loading" title="Your recipe" kind="meal" height={Math.min(Math.round(height * 0.42), 400)} />
         )}
       </View>
       <View style={styles.body} accessibilityLiveRegion="polite">
@@ -796,7 +807,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   // Use a compact stepper on very narrow screens so the actions stay in reach.
   const tight = width < 360 && plan_actions.buttons !== null;
   const footer = (
-    <View style={[styles.bottomBar, { paddingBottom: insets.bottom + 12 }]}>
+    <View style={[styles.bottomBar, { position: "relative", paddingBottom: insets.bottom + 12 }]}>
       {plan_actions.panel}
       {save_problem && <Notice tone="error">{save_problem}</Notice>}
       <View style={styles.bottomRow}>
@@ -901,7 +912,13 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             <FocusedCover uri={coverUri} width={width} height={coverHeight} label={cover_label} />
           ) : (
             <View style={[StyleSheet.absoluteFill, styles.placeholder]}>
-              <Image source={heroArt} style={styles.placeholderArt} resizeMode="contain" accessible={false} />
+              <RecipeCover
+                id={current.bundledId ?? current.savedId ?? recipe.title}
+                title={recipe.title}
+                kind={kind}
+                width={width}
+                height={coverHeight}
+              />
               {cover.pending && (
                 <View style={styles.creating}>
                   <ActivityIndicator color={colors.muted} size="small" />
@@ -1342,7 +1359,7 @@ function MatchCard({ kind, guess, selected, onPress }: { kind: Kind; guess: Gues
         {uri ? (
           <Image source={{ uri }} style={StyleSheet.absoluteFill} resizeMode="cover" />
         ) : (
-          <Image source={heroArt} style={{ width: "80%", height: "80%" }} resizeMode="contain" />
+          <RecipeCover id={guess.name} title={guess.name} kind={kind} height={64} width={64} />
         )}
       </View>
       <Text style={[styles.matchName, selected && { color: colors.accentInk }]} numberOfLines={2}>

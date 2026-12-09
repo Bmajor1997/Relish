@@ -162,7 +162,7 @@ describe("F4 and F7: recipe covers and text", () => {
 describe("F5 and F6: wording matches what the app does", () => {
   it("the Portion log doesn't promise that nothing backs it up", () => {
     expect(LOG_STORAGE_NOTE).not.toMatch(/isn't (synced or )?backed up/i);
-    expect(LOG_STORAGE_NOTE).toMatch(/never sent to Relish's servers/);
+    expect(LOG_STORAGE_NOTE).toMatch(/Automatic calorie estimates send/);
     expect(LOG_STORAGE_NOTE).toMatch(/phone's own backup/);
   });
   it("Premium doesn't advertise nutrition for any recipe (My Recipes don't get estimates)", () => {

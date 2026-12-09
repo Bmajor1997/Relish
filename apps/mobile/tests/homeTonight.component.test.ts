@@ -101,7 +101,13 @@ it("shows the full pairing title without ellipsis and opens the meal or the drin
   });
   expect(mocks.open.mock.calls[0][0].bundled_id).toBe(pairing.meal.id);
   await tap(`Open ${pairing.drink.name} recipe, Drink`);
+  expect(mocks.open).toHaveBeenCalledTimes(1);
+  await act(async () => tree.unmount());
+  await render();
+  await tap(`Open ${pairing.drink.name} recipe, Drink`);
   expect(mocks.open.mock.calls.at(-1)?.[0].bundled_id).toBe(pairing.drink.id);
+  await act(async () => tree.unmount());
+  await render();
   await tap(`Cook ${pairing.meal.name} tonight`);
   expect(mocks.open.mock.calls.at(-1)?.[3]).toBe("/cook");
 });
@@ -113,7 +119,7 @@ it("adds both recipes to today's dinner, shows the planned meal and Undo, then u
   expect(entries).toHaveLength(2);
   expect(mocks.changed).toHaveBeenCalledTimes(1);
   expect(entries.every((entry) => entry.day === "2026-12-07" && entry.meal === "dinner")).toBe(true);
-  expect(text_of(tree.root)).toContain("Added to tonight's dinner · Undo");
+  expect(text_of(tree.root)).toContain("Added to tonight's dinner");
   expect(text_of(tree.root)).toContain(`Tonight: ${entries[0].recipe.title}`);
   expect(text_of(tree.root)).toContain(`Or try: ${pairing_title(pairing)}`);
   await tap("Undo adding tonight's dinner");

@@ -101,7 +101,7 @@ export function SegmentedTabs({ items, selected_key, onSelect, role = "tabs", ac
           <Pressable
             key={item.key}
             accessibilityRole={role === "tabs" ? "tab" : "button"}
-            accessibilityState={{ selected: selected_key === item.key }}
+            accessibilityState={role === "tabs" ? { selected: selected_key === item.key } : undefined}
             accessibilityLabel={
               role === "tabs" ? `${item.accessibility_label}, tab, ${index + 1} of ${items.length}` : item.accessibility_label
             }

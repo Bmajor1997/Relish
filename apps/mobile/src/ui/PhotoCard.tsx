@@ -8,11 +8,9 @@ import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { compact_recipe_title } from "../recipes/compactRecipeTitle";
 import { format_minutes } from "../recipes/format";
 import type { Kind } from "../recipes/types";
+import { RecipeCover } from "./RecipeCover";
 import { CardLabel } from "./CardLabel";
 import { fonts, useTheme } from "./theme";
-
-const heroArt = require("../../assets/hero.png");
-const FALLBACK = { meal: "#6E3B22", cocktail: "#6B2531" } as const;
 
 export function PhotoCard({
   title,
@@ -66,11 +64,11 @@ export function PhotoCard({
       onLongPress={onLongPress}
       style={({ pressed }) => [
         styles.card,
-        { width, height, backgroundColor: label ? colors.surface : FALLBACK[kind] },
-        pressed && { transform: [{ scale: 0.97 }] },
+        { width, height, backgroundColor: label ? colors.surface : colors.surface },
+        pressed && { opacity: 0.85 },
       ]}
     >
-      <View style={[styles.photo, { backgroundColor: FALLBACK[kind] }]} onLayout={(e) => set_photo_height(e.nativeEvent.layout.height)}>
+      <View style={[styles.photo, { backgroundColor: colors.surface }]} onLayout={(e) => set_photo_height(e.nativeEvent.layout.height)}>
         {photoSource ? (
           <Image
             source={photoSource}
@@ -81,7 +79,7 @@ export function PhotoCard({
           <Image source={{ uri }} style={StyleSheet.absoluteFill} resizeMode="cover" onError={() => set_failed((list) => [...list, uri])} />
         ) : (
           <View style={styles.fallback}>
-            <Image source={heroArt} style={{ width: width * 0.8, height: width * 0.64 }} resizeMode="contain" />
+            <RecipeCover id={title} title={title} kind={kind} width={width} height={height} />
           </View>
         )}
         <LinearGradient colors={["rgba(0,0,0,0)", "rgba(0,0,0,0.82)"]} locations={[0.35, 1]} style={StyleSheet.absoluteFill} />
