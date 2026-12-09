@@ -333,7 +333,7 @@ describe("paywall and account data", () => {
       "Nutrition estimates",
       "Unlimited Saved",
     ]);
-    expect(ALWAYS_FREE).toMatch(/allergens.*nutrition on Relish recipes.*Plant-packed.*Portion log/);
+    expect(ALWAYS_FREE).toMatch(/allergens.*nutrition on Relish recipes.*health badges.*Portion log/);
   });
 
   it("deleting the account clears its plan, pantry, shopping list and removed-recipe record on this phone", async () => {

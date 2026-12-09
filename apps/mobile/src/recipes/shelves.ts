@@ -2,9 +2,10 @@
 // bundled collection, so Home works offline. Picks change once a day and are the same all day.
 import recipes from "./collection.json";
 import { COLLECTION, type CollectionDish } from "./collectionPhotos";
-import { is_vegetable_forward, type RuleRecipe, VEGETABLE_FORWARD_NOTE } from "./vegetableForward";
 import { dish_by_id } from "./dishById";
 import { recipe_badges, type Badge } from "../health/badges";
+import { ROW_TITLES } from "../health/copy";
+import { is_healthy_choice } from "../health/healthyChoice";
 import { health_facts } from "../health/facts";
 import type { Recipe } from "./types";
 
@@ -90,7 +91,7 @@ export function tonights_pick(day = local_day()): Pairing {
 export type ShelfId =
   | "quick"
   | "classics"
-  | "vegetable-forward"
+  | "healthy-choices"
   | "weekend"
   | "alcohol-free"
   | "brunch"
@@ -114,6 +115,8 @@ const badges_of = (dish: CollectionDish): Badge[] =>
   RECIPES[dish.id] ? recipe_badges(health_facts(RECIPES[dish.id] as unknown as Recipe, dish.kind)) : [];
 const with_badge = (kind: CollectionDish["kind"], badge: Badge) =>
   COLLECTION.filter((d) => d.kind === kind && badges_of(d).includes(badge));
+const healthy = (dish: CollectionDish): boolean =>
+  !!RECIPES[dish.id] && is_healthy_choice(health_facts(RECIPES[dish.id] as unknown as Recipe, dish.kind));
 const ALCOHOL_FREE_VERSIONS = COLLECTION.filter((d) => d.kind === "cocktail" && Boolean(RECIPES[d.id]?.cocktail?.non_alcoholic_version));
 
 /** Dry January: shown in January only (local time). */
@@ -127,36 +130,33 @@ const BRUNCH = pick(
 
 /** Every dish on a shelf, for Explore's "See all". */
 export const SHELVES: Record<ShelfId, { title: string; note?: string; dishes: CollectionDish[] }> = {
-  quick: { title: "30 minutes or less", dishes: COLLECTION.filter((d) => d.kind === "meal" && dish_minutes(d) <= 30) },
-  classics: { title: "Classic drinks", dishes: CLASSICS },
-  // Meals built mostly around vegetables, beans, fruit or whole grains (see vegetableForward.ts). Never drinks.
-  "vegetable-forward": {
-    title: "Plant-packed meals",
-    note: `Selected by how much of each dish is plants, by weight. ${VEGETABLE_FORWARD_NOTE}`,
-    dishes: COLLECTION.filter((d) => d.kind === "meal" && RECIPES[d.id] && is_vegetable_forward(RECIPES[d.id] as unknown as RuleRecipe)),
-  },
-  weekend: { title: "Weekend projects", dishes: COLLECTION.filter((d) => d.kind === "meal" && dish_minutes(d) >= 120) },
-  // Home calls this row "Mocktail hour"; Explore calls it "Alcohol-free and mocktails" (explore.tsx).
-  "alcohol-free": {
-    title: "Mocktail hour",
-    note: "Open one and choose its alcohol-free version.",
-    dishes: ALCOHOL_FREE_VERSIONS,
-  },
-  brunch: { title: "Brunch", dishes: BRUNCH },
-  // Extra rows for people who chose "Mostly cocktails" or "Mostly meals" in the first-launch tour.
-  "more-drinks": { title: "More drinks for you", dishes: COLLECTION.filter((d) => d.kind === "cocktail") },
-  "more-meals": { title: "More meals for you", dishes: COLLECTION.filter((d) => d.kind === "meal") },
+  quick: { title: ROW_TITLES.quick, dishes: COLLECTION.filter((d) => d.kind === "meal" && dish_minutes(d) <= 30) },
+  classics: { title: ROW_TITLES.classics, dishes: CLASSICS },
+  // Meals that earn "Healthy choice" (health/healthyChoice.ts). Never drinks. Home and Explore check each card's own
+  // version (a Premium vegetarian or vegan opens that one); these are the regular recipes.
+  "healthy-choices": { title: ROW_TITLES["healthy-choices"], dishes: COLLECTION.filter((d) => d.kind === "meal" && healthy(d)) },
+  weekend: { title: ROW_TITLES.weekend, dishes: COLLECTION.filter((d) => d.kind === "meal" && dish_minutes(d) >= 120) },
+  // Drinks that have an alcohol-free version: each card opens that version (useOpenWallDish).
+  "alcohol-free": { title: ROW_TITLES["alcohol-free"], dishes: ALCOHOL_FREE_VERSIONS },
+  brunch: { title: ROW_TITLES.brunch, dishes: BRUNCH },
+  // General rows for people who chose "Mostly cocktails" or "Mostly meals" in the first-launch tour.
+  "more-drinks": { title: ROW_TITLES["more-drinks"], dishes: COLLECTION.filter((d) => d.kind === "cocktail") },
+  "more-meals": { title: ROW_TITLES["more-meals"], dishes: COLLECTION.filter((d) => d.kind === "meal") },
   // The healthier rows (health/badges.ts). Explore checks each card's own version; these are the regular recipes.
-  "high-protein": { title: "High-protein dinners", dishes: with_badge("meal", "high-protein") },
-  "under-500": { title: "Under 500 calories", dishes: with_badge("meal", "under-500") },
-  "fiber-rich": { title: "Fiber-rich meals", dishes: with_badge("meal", "fiber-rich") },
-  "low-sugar-drinks": { title: "Low-sugar drinks", dishes: with_badge("cocktail", "low-sugar") },
+  "high-protein": { title: ROW_TITLES["high-protein"], dishes: with_badge("meal", "high-protein") },
+  "under-500": { title: ROW_TITLES["under-500"], dishes: with_badge("meal", "under-500") },
+  "fiber-rich": { title: ROW_TITLES["fiber-rich"], dishes: with_badge("meal", "fiber-rich") },
+  "low-sugar-drinks": { title: ROW_TITLES["low-sugar-drinks"], dishes: with_badge("cocktail", "low-sugar") },
+  // Its drinks open their alcohol-free versions, like the "Alcohol-free drinks" row.
   "dry-january": {
-    title: "Dry January",
-    note: "Drinks with alcohol-free versions, and meals under 500 calories.",
+    title: ROW_TITLES["dry-january"],
+    note: "Alcohol-free drinks, and meals under 500 calories.",
     dishes: [...ALCOHOL_FREE_VERSIONS, ...with_badge("meal", "under-500")],
   },
 };
+
+/** Rows whose drinks open in their alcohol-free version (item: "Alcohol-free cards open alcohol-free"). */
+export const ALCOHOL_FREE_ROWS: readonly ShelfId[] = ["alcohol-free", "dry-january"];
 
 /** The rows Explore builds from the factual badges, and the badge each one needs. */
 export const BADGE_SHELVES: Partial<Record<ShelfId, { kind: CollectionDish["kind"]; badge: Badge }>> = {
@@ -169,22 +169,12 @@ export const BADGE_SHELVES: Partial<Record<ShelfId, { kind: CollectionDish["kind
 /** What the person wants more of (from the first-launch tour). Both kinds always show; this changes the mix. */
 export type HomeMix = "cocktails" | "meals" | "both";
 
-/**
- * Home's rows for each choice. "Mostly cocktails" puts the drink rows first and adds one more, so roughly two
- * rows in three are drinks; "Mostly meals" does the same for meals; "A bit of both" keeps the original even mix.
- */
-const HOME_ROWS: Record<HomeMix, ShelfId[]> = {
-  both: ["quick", "classics", "vegetable-forward", "weekend", "alcohol-free", "brunch"],
-  cocktails: ["classics", "alcohol-free", "more-drinks", "quick", "vegetable-forward", "brunch"],
-  meals: ["quick", "vegetable-forward", "weekend", "more-meals", "brunch", "classics"],
-};
-
 export const is_shelf_id = (v: unknown): v is ShelfId => typeof v === "string" && v in SHELVES;
 
 const SHELF_SEED: Record<ShelfId, number> = {
   quick: 0,
   classics: 1,
-  "vegetable-forward": 7,
+  "healthy-choices": 7,
   weekend: 2,
   "alcohol-free": 3,
   brunch: 4,
@@ -197,27 +187,9 @@ const SHELF_SEED: Record<ShelfId, number> = {
   "dry-january": 12,
 };
 
-/**
- * The rows on Home: up to 10 dishes from each shelf, in a new order every day, mixed to the person's taste.
- * `vegetable_forward` replaces that row's dishes with the ones labelled for the recipes this person opens (a Premium
- * vegetarian or vegan opens those versions; see cardLabel.ts), so the row and its cards always agree.
- */
-export function home_shelves(
-  day = local_day(),
-  size = 10,
-  mix: HomeMix = "both",
-  vegetable_forward?: CollectionDish[],
-  january = false,
-): Shelf[] {
-  return [...(january ? (["dry-january"] as ShelfId[]) : []), ...HOME_ROWS[mix]].map((id) => ({
-    id,
-    title: SHELVES[id].title,
-    note: SHELVES[id].note,
-    dishes: daily_shuffle(
-      id === "vegetable-forward" && vegetable_forward ? vegetable_forward : SHELVES[id].dishes,
-      day + SHELF_SEED[id] * 7919,
-    ).slice(0, size),
-  }));
+/** Up to `size` dishes from a list, in a new order every day (the same all day), seeded by the row. */
+export function daily_pick(dishes: readonly CollectionDish[], id: ShelfId, day: number, size: number): CollectionDish[] {
+  return daily_shuffle([...dishes], day + SHELF_SEED[id] * 7919).slice(0, size);
 }
 
 export const find_collection_dish = (id: string): CollectionDish | null => dish_by_id(id);

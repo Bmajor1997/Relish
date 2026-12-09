@@ -25,7 +25,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { type CurrentRecipe, useApp } from "../AppContext";
 import { ApiError } from "../api/client";
 import { useCamera } from "../camera/CameraProvider";
-import { diets_for_kind, or_list } from "../onboarding/onboarding";
+import { diets_for_kind } from "../onboarding/onboarding";
 import { useOnboarding } from "../onboarding/OnboardingProvider";
 import { FREE_OWN_RECIPES, FREE_SAVED_RECIPES } from "../paywall/plans";
 import { bundled_photo_uri, bundled_recipe, bundled_version, find_bundled_dish } from "../recipes/bundled";
@@ -47,7 +47,7 @@ import { useRecipePlanActions } from "../planner/RecipePlanActions";
 import { NutritionPanel } from "../recipes/NutritionPanel";
 import { AddToLog } from "../log/AddToLog";
 import { logged_diet } from "../log/portionLog";
-import { VegetableForwardLabel } from "../recipes/VegetableForwardLabel";
+import { recipe_notice } from "../recipes/recipeNotice";
 import { RateRecipe } from "../recipes/RateRecipe";
 import { DIETS, type Diet, type Guess, type Kind, NO_IMAGE, type Recipe } from "../recipes/types";
 import { useDishImage } from "../recipes/useDishImage";
@@ -65,7 +65,10 @@ import { recipe_badges } from "../health/badges";
 import { drink_line, standard_drinks } from "../health/drinks";
 import { health_facts, known } from "../health/facts";
 import { RecipeBadges } from "../health/HealthBadges";
-import { lighter_comparison } from "../health/lighter";
+import { lighter_detail } from "../health/lighter";
+import { glance_line } from "../health/glance";
+import { ALCOHOL_FREE_VERSION, GLANCE_HINT, LIGHTER_BACK_ROW, LIGHTER_ROW } from "../health/copy";
+import { ActionRow } from "../ui/ActionRow";
 import { bundled_lighter } from "../health/lighterVersion";
 import { useHealthSettings } from "../health/useHealth";
 
@@ -419,6 +422,8 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const body_at = useRef(0);
   const related_at = useRef(0);
+  const nutrition_at = useRef<number | null>(null);
+  const nutrition_heading = useRef<ComponentRef<typeof Text>>(null);
   const allergens_at = useRef<number | null>(null);
   const allergens_heading = useRef<ComponentRef<typeof Text>>(null);
   const maybeAllergens = possible_allergen_line(recipe);
@@ -452,7 +457,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     ]);
   };
   const [notice, set_notice] = useState<string | null>(
-    current.diet ? `Showing the ${current.diet} version, from your diet in Settings.` : null,
+    current.diet && current.diet !== "non-alcoholic" ? `Showing the ${current.diet} version, from your diet in Settings.` : null,
   );
   // A recipe opened from the meal plan starts at the servings it was planned for.
   const [servings, set_servings] = useState(current.servings ?? (recipe.servings || 1));
@@ -538,17 +543,19 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   const factor = servings / (recipe.servings || 1);
   const coverHeight = Math.min(Math.round(height * 0.42), 400);
 
-  async function jump_to_allergens() {
+  /** Scrolls to a section and, with a screen reader on, moves its focus to the section's heading. */
+  async function jump_to(at: { current: number | null }, heading: { current: ComponentRef<typeof Text> | null }) {
     const screen_reader = await AccessibilityInfo.isScreenReaderEnabled().catch(() => false);
-    const offset = allergens_at.current;
+    const offset = at.current;
     if (offset === null || !scroll.current) return;
     scroll.current.scrollTo({ y: Math.max(0, body_at.current + offset - 90 - insets.top), animated: !screen_reader });
     if (screen_reader) {
       requestAnimationFrame(() => {
-        if (allergens_heading.current) AccessibilityInfo.sendAccessibilityEvent(allergens_heading.current, "focus");
+        if (heading.current) AccessibilityInfo.sendAccessibilityEvent(heading.current, "focus");
       });
     }
   }
+  const jump_to_allergens = () => jump_to(allergens_at, allergens_heading);
 
   // The diets chosen in the first-launch tour (or later in Settings). Bundled dishes open in their vegetarian or vegan
   // version on their own (see useOpenWallDish); other diets come from the server and wait for a tap.
@@ -573,8 +580,26 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
       : null;
   const health = health_facts(recipe, kind);
   const badges = mine ? [] : recipe_badges(health, show_calories);
+  const shown_calories = known(health, "calories") ?? (calorie_estimate?.key === nutrition_key ? calorie_estimate.calories : null);
+  const glance = mine
+    ? null
+    : glance_line({
+        kind,
+        badges,
+        calories: shown_calories,
+        drinks: kind === "cocktail" ? standard_drinks(recipe) : null,
+        show_calories,
+      });
   const tapHint = mine ? [] : myDiets.filter((d) => d !== diet && (profile.options.includes(d) || profile.status[d]?.status === "review"));
   const dietUnverified = diet !== null && !profile.fits.includes(diet);
+  const top_notice = recipe_notice({
+    problem,
+    busy,
+    unverified_diet: dietUnverified ? diet : null,
+    notice,
+    tap_hint: tapHint,
+    preferences_error: !!preferences.error,
+  });
 
   async function load_version(index: number, nextDiet: Diet | null) {
     if (busy || version_pending.current) return;
@@ -625,7 +650,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         set_addition(null);
         set_original(null);
         set_diet(nextDiet);
-        set_notice(`Relish's own ${nextDiet} version of this recipe.`);
+        if (nextDiet !== "non-alcoholic") set_notice(`Relish's own ${nextDiet} version of this recipe.`);
         set_current({ ...current, recipe: written, savedId: null, ai: standard_now?.ai });
         return;
       }
@@ -997,6 +1022,23 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           <Text style={styles.title} accessibilityRole="header">
             {recipe.title}
           </Text>
+          {/* A drink opened (or switched) to its alcohol-free version says so first, with the regular recipe one tap away. */}
+          {diet === "non-alcoholic" && (
+            <View style={styles.versionRow} testID="alcohol-free-version">
+              <Text style={[type.body, { fontWeight: "700" }]}>{ALCOHOL_FREE_VERSION}</Text>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Show the regular recipe"
+                accessibilityHint="Shows this drink with its alcohol"
+                accessibilityState={{ disabled: busy }}
+                disabled={busy}
+                onPress={() => load_version(selected, null)}
+                style={{ minHeight: 44, justifyContent: "center" }}
+              >
+                <Text style={[type.body, { color: colors.accentInk }]}>Show the regular recipe</Text>
+              </Pressable>
+            </View>
+          )}
           {!!related.length && (
             <Pressable
               accessibilityRole="link"
@@ -1043,6 +1085,18 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           {!(mine && recipe.prep_minutes + recipe.cook_minutes + (recipe.wait_minutes ?? 0) <= 0) && (
             <Text style={styles.totalTime}>{total_time_line(recipe)}</Text>
           )}
+          {glance && (
+            <Pressable
+              testID="recipe-glance"
+              accessibilityRole="button"
+              accessibilityLabel={glance.spoken}
+              accessibilityHint={GLANCE_HINT}
+              onPress={() => void jump_to(nutrition_at, nutrition_heading)}
+              style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}
+            >
+              <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>{glance.text}</Text>
+            </Pressable>
+          )}
           <Pressable
             accessibilityRole="link"
             accessibilityLabel="Allergens"
@@ -1053,18 +1107,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             <Text style={[type.body, { color: colors.accentInk }]}>Allergens</Text>
           </Pressable>
 
-          {busy && <Notice>Getting that version…</Notice>}
-          {problem && <Notice tone="error">{problem}</Notice>}
-          {notice && <Notice>{notice}</Notice>}
-          {dietUnverified && <Notice>Check the ingredients and labels: this version could not be confirmed as {diet}.</Notice>}
-          {tapHint.length > 0 && <Notice>For your diet, tap {or_list(tapHint)} below.</Notice>}
-          {preferences.error && (
-            <Notice>
-              Offline cover preferences could not load. You can still save recipe text. Retry loading preferences in Settings.
-            </Notice>
-          )}
-
-          <VegetableForwardLabel recipe={recipe} kind={kind} />
+          {top_notice && <Notice tone={top_notice.tone}>{top_notice.text}</Notice>}
 
           {/* The labels describe the standard recipe, so they're hidden while a meat or dairy version is showing. */}
           {profile.fits.length > 0 && !addition && (
@@ -1080,9 +1123,10 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           )}
           {(choices.length > 0 || additions.length > 0 || !!lighter) && (
             <>
-              <Text style={type.heading}>Recipe versions</Text>
+              <Text style={type.heading} accessibilityRole="header">
+                Recipe versions
+              </Text>
               <View style={styles.wrap}>
-                {!!lighter && <Chip label="Lighter" selected={!!lighter_from} onPress={() => void load_lighter()} />}
                 {choices.map((d) => (
                   <Chip key={d} label={d} selected={d === diet} onPress={() => load_version(selected, d === diet ? null : d)} />
                 ))}
@@ -1097,16 +1141,30 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               </View>
               {addition && <Notice>{`${ADDITION_HINTS[addition]}.`}</Notice>}
               {!!lighter && (
-                <Text style={[type.muted, { marginTop: 4 }]} testID="lighter-comparison" accessibilityLiveRegion="polite">
-                  {lighter_comparison(lighter.regular, lighter.lighter, show_calories)}
-                </Text>
+                <View testID="lighter-row">
+                  <ActionRow
+                    icon={lighter_from ? "arrow-undo-outline" : "leaf-outline"}
+                    title={lighter_from ? LIGHTER_BACK_ROW : LIGHTER_ROW}
+                    detail={lighter_from ? undefined : lighter_detail(lighter.regular, lighter.lighter, show_calories) || undefined}
+                    label={
+                      lighter_from
+                        ? LIGHTER_BACK_ROW
+                        : [LIGHTER_ROW, lighter_detail(lighter.regular, lighter.lighter, show_calories, "calories")]
+                            .filter(Boolean)
+                            .join(" ")
+                    }
+                    hint={lighter_from ? undefined : "Shows a lighter version of this recipe"}
+                    busy={busy}
+                    onPress={() => void load_lighter()}
+                  />
+                </View>
               )}
-              {(diet || addition || lighter_from) && (
+              {(diet || addition) && (
                 <Button
                   label="Back to original recipe"
                   variant="secondary"
                   disabled={busy}
-                  onPress={() => void (lighter_from ? load_lighter() : addition ? load_addition(addition) : load_version(selected, null))}
+                  onPress={() => void (addition ? load_addition(addition) : load_version(selected, null))}
                 />
               )}
               {photosLeft !== null && (choices.some(is_premium_diet) || additions.length > 0 || !!lighter) && (
@@ -1238,23 +1296,33 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             </Text>
           </View>
 
-          <RecipeBadges badges={badges} />
-          {kind === "cocktail" && !mine && (
-            <Text style={[type.body, { marginTop: 12 }]} testID="drink-line">
-              {drink_line(known(health, "calories"), standard_drinks(recipe), show_calories)}
-            </Text>
-          )}
-          {kind === "cocktail" && !mine && (
-            <Text style={type.muted}>{"US standard drinks: 14 g of alcohol each, from typical strengths. Labels vary."}</Text>
-          )}
-
           {!mine && (
-            <NutritionPanel
-              key={nutrition_key}
-              on_estimate={(calories) => set_calorie_estimate({ key: nutrition_key, calories })}
-              recipe={recipe}
-              kind={kind}
-            />
+            <View
+              onLayout={(event) => {
+                nutrition_at.current = event.nativeEvent.layout.y;
+              }}
+            >
+              <NutritionPanel
+                key={nutrition_key}
+                on_estimate={(calories) => set_calorie_estimate({ key: nutrition_key, calories })}
+                recipe={recipe}
+                kind={kind}
+                heading_ref={nutrition_heading}
+                summary={
+                  <>
+                    <RecipeBadges badges={badges} />
+                    {kind === "cocktail" && (
+                      <>
+                        <Text style={[type.body, { marginTop: 12 }]} testID="drink-line">
+                          {drink_line(known(health, "calories"), standard_drinks(recipe), show_calories)}
+                        </Text>
+                        <Text style={type.muted}>{"US standard drinks: 14 g of alcohol each, from typical strengths. Labels vary."}</Text>
+                      </>
+                    )}
+                  </>
+                }
+              />
+            </View>
           )}
 
           {/* Ratings are kept by dish name and feed Relish's recipe feedback, so someone's own recipe isn't rated. */}
@@ -1522,6 +1590,7 @@ const create_styles = (colors: Palette) =>
     stat: { flex: 1, alignItems: "center" },
     statValue: { color: colors.text, fontSize: 16, fontWeight: "600", marginTop: 4 },
     totalTime: { color: colors.muted, fontSize: 14, marginTop: 8, textAlign: "center" },
+    versionRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, marginTop: 4 },
     wrap: { flexDirection: "row", flexWrap: "wrap" },
     serve: {
       flexDirection: "row",

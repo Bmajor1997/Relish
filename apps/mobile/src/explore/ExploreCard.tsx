@@ -2,13 +2,14 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, Text, View, useWindowDimensions } from "react-native";
 import { format_minutes } from "../recipes/format";
 import { explore_title, type ExploreResult } from "../recipes/exploreCatalog";
-import { CardLabel } from "../ui/CardLabel";
+import { opening_recipe } from "../recipes/cardLabel";
 import { RecipeCover } from "../ui/RecipeCover";
 import { useTheme } from "../ui/theme";
 import { card_badges, recipe_badges } from "../health/badges";
 import { standard_drinks, standard_drinks_text } from "../health/drinks";
 import { health_facts, known } from "../health/facts";
 import { CardBadges, spoken_badges } from "../health/HealthBadges";
+import { GRID_CARD_BADGE_LIMIT } from "../health/rules";
 import { useHealthSettings } from "../health/useHealth";
 
 /**
@@ -30,8 +31,14 @@ export function ExploreCard({
   busy,
   on_open,
   on_bookmark,
+  badge_limit = GRID_CARD_BADGE_LIMIT,
+  alcohol_free = false,
 }: {
   entry: ExploreResult;
+  /** One badge in a row, two in a grid (health/rules.ts). */
+  badge_limit?: number;
+  /** A drink in an alcohol-free row: the card shows, and opens, its alcohol-free version. */
+  alcohol_free?: boolean;
   width: number;
   saved: boolean;
   busy: boolean;
@@ -40,18 +47,20 @@ export function ExploreCard({
 }) {
   const { colors, type } = useTheme();
   const { fontScale } = useWindowDimensions();
-  const { dish, minutes, label, version, ingredient_match } = entry;
-  const title = explore_title(dish.name);
+  const { dish, minutes, version, ingredient_match } = entry;
+  const free = alcohol_free && dish.kind === "cocktail" ? opening_recipe(dish, null, true) : null;
+  const shown = free ? { ...entry, recipe: free.recipe } : entry;
+  const title = explore_title(free ? free.recipe.title : dish.name);
   const kind = dish.kind === "meal" ? "Meal" : "Drink";
   const time = minutes === null ? "Time unavailable" : minutes === 0 ? "Under 1 min" : format_minutes(minutes);
   const { goals, show_calories } = useHealthSettings();
-  const badges = card_badges(recipe_badges(health_facts(entry.recipe, dish.kind), show_calories), goals);
-  const facts = card_facts(entry, show_calories);
+  const badges = card_badges(recipe_badges(health_facts(shown.recipe, dish.kind), show_calories), goals, badge_limit);
+  const facts = card_facts(shown, show_calories);
   return (
     <View testID={`explore-card-${dish.id}`} style={{ width, backgroundColor: colors.surface, borderRadius: 16, overflow: "hidden" }}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${title}, ${kind}, ${time}${facts.map((f) => `, ${f}`).join("")}${label ? `, ${label.toLowerCase()}` : ""}${spoken_badges(badges)}${version ? `, ${version} version` : ""}${ingredient_match ? ", matched by ingredient" : ""}`}
+        accessibilityLabel={`${title}, ${kind}, ${time}${facts.map((f) => `, ${f}`).join("")}${spoken_badges(badges)}${free ? ", alcohol-free version" : version ? `, ${version} version` : ""}${ingredient_match ? ", matched by ingredient" : ""}`}
         accessibilityHint="Opens the recipe"
         onPress={on_open}
         style={{ flex: 1 }}
@@ -65,7 +74,6 @@ export function ExploreCard({
           </Text>
           <Text style={type.muted}>{[`${kind} · ${time}`, ...facts].join(" · ")}</Text>
           <View style={{ minHeight: 28 * fontScale, gap: 6 }}>
-            {!!label && <CardLabel label={label} />}
             <CardBadges badges={badges} />
           </View>
         </View>

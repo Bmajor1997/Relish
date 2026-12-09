@@ -18,7 +18,7 @@ export type HealthFacts = {
   alcoholic: boolean;
   /** Total time, including waiting; null when unknown. */
   minutes: number | null;
-  /** Relish's Plant-packed label (vegetableForward.ts). */
+  /** Meets the vegetable-forward rule (vegetableForward.ts); counts toward Veggie-packed. */
   plant_forward: boolean;
 };
 

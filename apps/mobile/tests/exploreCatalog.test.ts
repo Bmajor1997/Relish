@@ -38,7 +38,8 @@ const fixture = (id: string, name: string, ingredients: string, minutes: number 
   recipe: recipe(),
   version: null,
   minutes,
-  label: null,
+  healthy: false,
+  veggie: false,
   vegetarian: false,
   vegan: false,
   spirits: [],
@@ -84,7 +85,8 @@ it("indexes the opening cocktail version and retains regular ingredients when al
   const sour = vegan.find((entry) => entry.dish.id === "amaretto-sour")!;
   expect(sour.version).toBe("vegan");
   expect(sour.names).toContain("vegan amaretto sour");
-  expect(sour.label).toBeNull();
+  expect(sour.healthy).toBe(false);
+  expect(sour.veggie).toBe(false);
   expect(ids(filter({ kind: "cocktail" }, "aquafaba", vegan))).toContain("amaretto-sour");
   expect(ids(filter({ kind: "cocktail" }, "egg white", vegan))).not.toContain("amaretto-sour");
   expect(ids(filter({ kind: "cocktail" }, "egg white"))).toContain("amaretto-sour");
@@ -121,7 +123,7 @@ it("distinguishes alcohol-free recipes from alcoholic drinks with an adaptation"
 });
 
 it("exposes collections and resets incompatible filters on kind/collection changes", () => {
-  for (const collection of ["quick", "brunch", "vegetable-forward", "classics"] as const) {
+  for (const collection of ["quick", "brunch", "healthy-choices", "classics"] as const) {
     const results = filter({ collection });
     expect(results.length, collection).toBeGreaterThan(0);
     if (collection === "brunch" || collection === "classics")

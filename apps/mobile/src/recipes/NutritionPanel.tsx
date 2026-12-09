@@ -1,8 +1,8 @@
 // Nutrition for one serving of the recipe on screen. A bundled meal or drink shows the catalog build's numbers (USDA data for
 // its ingredients as written; see nutrition.ts) straight away, for everyone. Any other recipe can ask for the Premium
-// AI estimate, which is labelled as one and never used for the Plant-packed label. Never medical or allergy advice.
+// AI estimate, which is labelled as one and never used for the Healthy choice or Veggie-packed badges. Never medical or allergy advice.
 import { router } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { type ComponentRef, type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { ApiError } from "../api/client";
@@ -91,21 +91,29 @@ export function per_serving_basis(servings: number): string {
 }
 
 /** Give it a key that changes with the recipe, so another recipe or version never shows this one's numbers. */
+type HeadingRef = RefObject<ComponentRef<typeof Text> | null>;
+
 export function NutritionPanel({
   recipe,
   on_estimate,
+  summary,
+  heading_ref,
 }: {
   recipe: Recipe;
   /** Meal or drink. Both use the build's numbers when the recipe has them (a drink's ounces are fluid ounces). */
   kind?: Kind;
   on_estimate?: (calories: number) => void;
+  /** Shown right under the Nutrition heading: the recipe's badges and a drink's standard drinks. */
+  summary?: ReactNode;
+  /** The heading, so the recipe page's glance line can move a screen reader's focus to it. */
+  heading_ref?: HeadingRef;
 }) {
   const facts = built_facts(recipe);
-  if (facts?.nutrition) return <BuiltNutrition facts={facts} />;
-  return <EstimatedNutrition recipe={recipe} on_estimate={on_estimate} />;
+  if (facts?.nutrition) return <BuiltNutrition facts={facts} summary={summary} heading_ref={heading_ref} />;
+  return <EstimatedNutrition recipe={recipe} on_estimate={on_estimate} summary={summary} heading_ref={heading_ref} />;
 }
 
-function BuiltNutrition({ facts }: { facts: BuiltFacts }) {
+function BuiltNutrition({ facts, summary, heading_ref }: { facts: BuiltFacts; summary?: ReactNode; heading_ref?: HeadingRef }) {
   const { type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const [open, set_open] = useState(false);
@@ -113,9 +121,10 @@ function BuiltNutrition({ facts }: { facts: BuiltFacts }) {
   const rows = nutrient_rows(n.per_serving, n.at_least);
   return (
     <View testID="built-nutrition">
-      <Text style={type.heading} accessibilityRole="header">
+      <Text ref={heading_ref} style={type.heading} accessibilityRole="header" accessible>
         Nutrition
       </Text>
+      {summary}
       <Text style={type.muted}>{per_serving_basis(facts.servings)}</Text>
       <NutrientGrid rows={rows} />
       {n.at_least.length > 0 && (
@@ -148,7 +157,17 @@ function BuiltNutrition({ facts }: { facts: BuiltFacts }) {
   );
 }
 
-function EstimatedNutrition({ recipe, on_estimate }: { recipe: Recipe; on_estimate?: (calories: number) => void }) {
+function EstimatedNutrition({
+  recipe,
+  on_estimate,
+  summary,
+  heading_ref,
+}: {
+  recipe: Recipe;
+  on_estimate?: (calories: number) => void;
+  summary?: ReactNode;
+  heading_ref?: HeadingRef;
+}) {
   const { type } = useTheme();
   const { show_calories } = useHealthSettings();
   const { api } = useApp();
@@ -184,10 +203,13 @@ function EstimatedNutrition({ recipe, on_estimate }: { recipe: Recipe; on_estima
     }
   }
 
-  if (!recipe.ingredients.length) return null;
+  if (!recipe.ingredients.length) return summary ? <View>{summary}</View> : null;
   return (
     <View>
-      <Text style={type.heading}>Nutrition</Text>
+      <Text ref={heading_ref} style={type.heading} accessibilityRole="header" accessible>
+        Nutrition
+      </Text>
+      {summary}
       {nutrition ? (
         <>
           <Text style={type.muted}>{`AI estimate for one serving (of ${recipe.servings || 1}), not checked against a food database.`}</Text>

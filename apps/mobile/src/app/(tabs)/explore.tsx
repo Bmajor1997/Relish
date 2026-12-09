@@ -5,8 +5,9 @@ import { router, useLocalSearchParams } from "expo-router";
 import { type ComponentRef, useEffect, useMemo, useRef, useState } from "react";
 import { FlatList, Pressable, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { is_dry_january, is_shelf_id, SHELVES, type ShelfId } from "../../recipes/shelves";
-import { explore_collection_order } from "../../health/rows";
+import { ALCOHOL_FREE_ROWS, is_dry_january, is_shelf_id, SHELVES, type ShelfId } from "../../recipes/shelves";
+import { explore_collection_order, explore_sections, MIN_ROW_RECIPES } from "../../health/rows";
+import { ROW_CARD_BADGE_LIMIT } from "../../health/rules";
 import {
   DEFAULT_EXPLORE_FILTERS,
   explore_entries,
@@ -34,6 +35,7 @@ import { Chip, useTheme } from "../../ui/theme";
 import { health_facts } from "../../health/facts";
 import { goal_score, tilt_by_goals } from "../../health/goals";
 import { useHealthSettings } from "../../health/useHealth";
+import { VEGGIE_PACKED } from "../../health/copy";
 
 const recent_store = create_recent_searches(AsyncStorage);
 const DIETS = ["vegetarian", "vegan", "gluten-free", "dairy-free", "nut-free"] as const;
@@ -43,7 +45,15 @@ const ALCOHOL = [
   ["adaptable", "Has an alcohol-free version"],
 ] as const;
 type Collection = { id: ShelfId; title: string; entries: ExploreResult[] };
-type Block = { id: string; title?: string; entries?: ExploreResult[]; collection?: Collection; collections?: Collection[] };
+type Block = {
+  id: string;
+  title?: string;
+  /** A section heading: "For your goals", "Meals" or "Drinks". */
+  section?: string;
+  entries?: ExploreResult[];
+  collection?: Collection;
+  collections?: Collection[];
+};
 
 export default function ExploreScreen() {
   const { colors, type } = useTheme();
@@ -102,17 +112,32 @@ export default function ExploreScreen() {
     [entries, filters, query, tilt],
   );
   const january = is_dry_january(new Date());
+  // Every collection with enough recipes, goal-matched ones first (health/rows.ts, shared with Home).
   const collections = useMemo(
     () =>
       explore_collection_order(Object.keys(SHELVES) as ShelfId[], goals, { show_calories, january })
         .map((id) => ({
           id,
-          title: id === "more-drinks" ? "Drinks hour" : id === "alcohol-free" ? "Alcohol-free and mocktails" : SHELVES[id].title,
+          title: SHELVES[id].title,
           entries: tilt(explore_results(entries, filters_for_collection(DEFAULT_EXPLORE_FILTERS, id), ""), "recommended", false),
         }))
-        .filter((collection) => collection.entries.length >= 6),
+        .filter((collection) => collection.entries.length >= MIN_ROW_RECIPES),
     [entries, tilt, goals, show_calories, january],
   );
+  // "For your goals", "Meals" and "Drinks", each collection once; any collection not shown as a row keeps a card at
+  // the top (none today, so that block doesn't show).
+  const sections = useMemo(() => {
+    const by_id = new Map(collections.map((collection) => [collection.id, collection]));
+    const grouped = explore_sections(goals, { show_calories, january }, (id) => by_id.has(id));
+    const placed = new Set(grouped.flatMap((section) => section.rows));
+    return {
+      leftover: collections.filter((collection) => !placed.has(collection.id)),
+      blocks: grouped.flatMap((section): Block[] => [
+        { id: `section-${section.key}`, section: section.title },
+        ...section.rows.map((id) => ({ id, collection: by_id.get(id)! })),
+      ]),
+    };
+  }, [collections, goals, show_calories, january]);
   const count = active_filter_count(filters);
   const curated = !grid && !query.trim() && filters.kind === "all" && !count;
   const suggestions = useMemo(() => (focused ? search_suggestions(entries, query) : []), [entries, query, focused]);
@@ -122,7 +147,7 @@ export default function ExploreScreen() {
     [entries],
   );
   const blocks: Block[] = curated
-    ? [{ id: "collections", collections }, ...collections.map((collection) => ({ id: collection.id, collection }))]
+    ? [...(sections.leftover.length ? [{ id: "collections", collections: sections.leftover }] : []), ...sections.blocks]
     : (query.trim() ? search_sections(visible, query) : [{ title: "", entries: visible }]).flatMap((section, section_index) => [
         ...(section.title ? [{ id: `heading-${section_index}`, title: section.title }] : []),
         ...Array.from({ length: Math.ceil(section.entries.length / columns) }, (_, index) => ({
@@ -163,20 +188,26 @@ export default function ExploreScreen() {
       {title}
     </Text>
   );
-  const render_card = (entry: ExploreResult, card_width: number) => (
-    <ExploreCard
-      key={entry.dish.id}
-      entry={entry}
-      width={card_width}
-      saved={!!bookmarks.find(entry)}
-      busy={bookmarks.busy.has(entry.dish.id)}
-      on_open={() => {
-        remember(query);
-        void open(entry.dish);
-      }}
-      on_bookmark={() => void bookmarks.toggle(entry)}
-    />
-  );
+  // A drink in an alcohol-free row (or its "See all") opens, and shows, its alcohol-free version.
+  const render_card = (entry: ExploreResult, card_width: number, in_row: boolean, row?: ShelfId | null) => {
+    const alcohol_free = !!row && ALCOHOL_FREE_ROWS.includes(row) && entry.dish.kind === "cocktail";
+    return (
+      <ExploreCard
+        key={entry.dish.id}
+        entry={entry}
+        width={card_width}
+        badge_limit={in_row ? ROW_CARD_BADGE_LIMIT : undefined}
+        alcohol_free={alcohol_free}
+        saved={!!bookmarks.find(entry)}
+        busy={bookmarks.busy.has(entry.dish.id)}
+        on_open={() => {
+          remember(query);
+          void open(entry.dish, { alcohol_free });
+        }}
+        on_bookmark={() => void bookmarks.toggle(entry)}
+      />
+    );
+  };
   const collection_cards = (items: Collection[]) => (
     <FlatList
       horizontal
@@ -382,7 +413,11 @@ export default function ExploreScreen() {
           </View>
         }
         renderItem={({ item }) =>
-          item.collections ? (
+          item.section ? (
+            <Text style={[type.title, { marginTop: 16 }]} accessibilityRole="header">
+              {item.section}
+            </Text>
+          ) : item.collections ? (
             <View>
               {heading("Collections")}
               {collection_cards(item.collections)}
@@ -408,7 +443,7 @@ export default function ExploreScreen() {
                 windowSize={3}
                 showsHorizontalScrollIndicator={false}
                 contentContainerStyle={{ gap: 12, alignItems: "stretch" }}
-                renderItem={({ item: entry }) => render_card(entry, row_tile)}
+                renderItem={({ item: entry }) => render_card(entry, row_tile, true, item.collection!.id)}
               />
             </View>
           ) : item.title ? (
@@ -419,7 +454,7 @@ export default function ExploreScreen() {
               accessibilityLabel={`${columns} column recipe grid`}
               style={{ flexDirection: "row", gap: 12, alignItems: "stretch" }}
             >
-              {item.entries?.map((entry) => render_card(entry, tile))}
+              {item.entries?.map((entry) => render_card(entry, tile, false, filters.collection))}
             </View>
           )
         }
@@ -452,7 +487,7 @@ export default function ExploreScreen() {
               )),
             )}
           {filters.kind !== "cocktail" && (
-            <Chip label="Plant-packed" selected={filters.plant} removable onPress={() => patch({ plant: !filters.plant })} />
+            <Chip label={VEGGIE_PACKED} selected={filters.plant} removable onPress={() => patch({ plant: !filters.plant })} />
           )}
           {filters.kind !== "meal" &&
             filter_group(

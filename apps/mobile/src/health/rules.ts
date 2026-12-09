@@ -12,8 +12,19 @@ export const UNDER_CALORIES_MAX = 500;
 export const VEGGIE_PACKED_MIN_G = 150;
 /** Two teaspoons of sugar: about a third of the American Heart Association's 25 g daily added-sugar limit for women. */
 export const LOW_SUGAR_DRINK_MAX_G = 8;
-/** At most this many badges on a card; the recipe page shows all of them. */
-export const CARD_BADGE_LIMIT = 2;
+/** At most this many badges on a card in a horizontal row (Home, Explore's rows); the recipe page shows all of them. */
+export const ROW_CARD_BADGE_LIMIT = 1;
+/** At most this many on a card in a grid ("See all", search results, Saved). */
+export const GRID_CARD_BADGE_LIMIT = 2;
+
+// --- Healthy choice (healthyChoice.ts). A meal earns it with at least HEALTHY_CHOICE_MIN_BADGES of the meal badges
+// above (High protein, Fiber-rich, Under 500 calories, Veggie-packed) and isn't heavy, per serving:
+/** How many meal badges a Healthy choice needs (product rule from the brief). */
+export const HEALTHY_CHOICE_MIN_BADGES = 2;
+/** About half the FDA Daily Value for saturated fat (20 g). */
+export const HEALTHY_CHOICE_MAX_SAT_FAT_G = 10;
+/** About half the FDA Daily Value for sodium (2,300 mg), rounded down. */
+export const HEALTHY_CHOICE_MAX_SODIUM_MG = 800;
 
 // --- Health goals (goals.ts).
 /** "Less sugar" for a meal: a fifth of the FDA's 50 g added-sugar Daily Value. */
@@ -50,7 +61,7 @@ export const PAIRING_WEEK = 7;
 // --- Planner (week.ts).
 /** A balanced week has at most this many dinners on the same main protein. */
 export const MAX_SAME_PROTEIN = 2;
-/** ...and at least this many veggie-forward dinners, when there are enough empty days. */
+/** ...and at least this many vegetable-rich dinners (Veggie-packed), when there are enough empty days. */
 export const MIN_VEGGIE_FORWARD_DINNERS = 2;
 /** "Add a side salad?" shows under a dinner with less than half a vegetable serving (half of VEGGIE_PACKED_MIN_G). */
 export const FEW_VEGETABLES_MAX_G = 75;

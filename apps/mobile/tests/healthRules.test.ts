@@ -25,6 +25,7 @@ import {
 import { alcohol_free_count, alcohol_free_nights, seeded_random, suggest_alcohol_free } from "../src/health/pairing";
 import { produce_kind, use_soon } from "../src/health/produce";
 import * as R from "../src/health/rules";
+import { is_healthy_choice, is_veggie_packed, meal_badge_count } from "../src/health/healthyChoice";
 import {
   main_protein,
   needs_side_salad,
@@ -104,15 +105,67 @@ describe("badges", () => {
   it("leaves out calorie badges when calories are hidden", () => {
     expect(recipe_badges(meal({ calories: 400, protein_g: 30 }), false)).toEqual(["high-protein"]);
   });
-  it("puts the person's goals first on a card, then list order, two at most", () => {
-    const all = recipe_badges(meal({ protein_g: 30, fiber_g: 8, calories: 420 }, { veg_g: 200 }));
-    expect(all).toEqual(["high-protein", "fiber-rich", "under-500", "veggie-packed"]);
-    expect(card_badges(all, [])).toEqual(["high-protein", "fiber-rich"]);
-    expect(card_badges(all, ["more-vegetables"])).toEqual(["fiber-rich", "veggie-packed"]);
-    expect(card_badges(all, ["more-vegetables"]).length).toBeLessThanOrEqual(R.CARD_BADGE_LIMIT);
+  it("on a card: Healthy choice or Alcohol-free first, then the person's goals; one in a row, two in a grid", () => {
+    const all = recipe_badges(meal({ protein_g: 30, fiber_g: 8, calories: 420, saturated_fat_g: 4, sodium_mg: 500 }, { veg_g: 200 }));
+    expect(all).toEqual(["healthy-choice", "high-protein", "fiber-rich", "under-500", "veggie-packed"]);
+    expect(card_badges(all, [])).toEqual(["healthy-choice"]);
+    expect(card_badges(all, [], R.ROW_CARD_BADGE_LIMIT)).toEqual(["healthy-choice"]);
+    expect(card_badges(all, ["more-vegetables"])).toEqual(["healthy-choice", "veggie-packed"]);
+    expect(card_badges(all, ["more-vegetables"], R.ROW_CARD_BADGE_LIMIT)).toEqual(["healthy-choice"]);
+    const protein_only = recipe_badges(meal({ protein_g: 30, calories: 700, fiber_g: 1 }));
+    expect(card_badges(protein_only, [])).toEqual([]);
+    expect(card_badges(protein_only, ["more-protein"], R.ROW_CARD_BADGE_LIMIT)).toEqual(["high-protein"]);
+    expect(card_badges(recipe_badges(drink({}, { alcoholic: false })), ["less-sugar"], R.GRID_CARD_BADGE_LIMIT)[0]).toBe("alcohol-free");
+    expect(R.ROW_CARD_BADGE_LIMIT).toBe(1);
+    expect(R.GRID_CARD_BADGE_LIMIT).toBe(2);
   });
   it("says what it means in words, with no judging words", () => {
-    for (const label of Object.values(BADGE_LABELS)) expect(label).not.toMatch(/good|bad|clean|junk|guilt|healthy/i);
+    for (const label of Object.values(BADGE_LABELS)) expect(label).not.toMatch(/good|bad|clean|junk|guilt|unhealthy|healthier/i);
+    // "Healthy" only ever as the one named idea, never as a judgment of other food.
+    expect(Object.values(BADGE_LABELS).filter((label) => /healthy/i.test(label))).toEqual(["Healthy choice"]);
+  });
+});
+
+describe("Healthy choice", () => {
+  const light = { saturated_fat_g: 4, sodium_mg: 500 };
+  it("needs two of High protein, Fiber-rich, Under 500 and Veggie-packed", () => {
+    expect(is_healthy_choice(meal({ ...light, protein_g: 30, fiber_g: 8 }))).toBe(true);
+    expect(is_healthy_choice(meal({ ...light, protein_g: 30, calories: 450 }))).toBe(true);
+    expect(is_healthy_choice(meal({ ...light, fiber_g: 8 }, { veg_g: 200 }))).toBe(true);
+    expect(is_healthy_choice(meal({ ...light, protein_g: 30, calories: 700, fiber_g: 1 }))).toBe(false);
+    expect(R.HEALTHY_CHOICE_MIN_BADGES).toBe(2);
+  });
+  it("leaves out meals over the saturated fat or sodium limits, or when either is unknown", () => {
+    const base = { protein_g: 30, fiber_g: 8 };
+    expect(
+      is_healthy_choice(meal({ ...base, saturated_fat_g: R.HEALTHY_CHOICE_MAX_SAT_FAT_G, sodium_mg: R.HEALTHY_CHOICE_MAX_SODIUM_MG })),
+    ).toBe(true);
+    expect(is_healthy_choice(meal({ ...base, saturated_fat_g: 10.5, sodium_mg: 500 }))).toBe(false);
+    expect(is_healthy_choice(meal({ ...base, saturated_fat_g: 4, sodium_mg: 801 }))).toBe(false);
+    expect(is_healthy_choice(meal({ ...base, sodium_mg: 500 }))).toBe(false);
+    expect(
+      is_healthy_choice(
+        meal(
+          { ...base, saturated_fat_g: 4 },
+          { at_least: ["sodium_mg"], per_serving: values({ ...base, saturated_fat_g: 4, sodium_mg: 300 }) },
+        ),
+      ),
+    ).toBe(false);
+  });
+  it("counts Under 500 even while calories are hidden, but the badge itself stays off", () => {
+    const facts = meal({ ...light, protein_g: 30, calories: 450 });
+    expect(is_healthy_choice(facts)).toBe(true);
+    expect(recipe_badges(facts, false)).toEqual(["healthy-choice", "high-protein"]);
+    expect(meal_badge_count(facts)).toBe(2);
+  });
+  it("is for meals only", () => {
+    expect(is_healthy_choice(drink({ ...light, protein_g: 30, fiber_g: 8, calories: 100 }))).toBe(false);
+    expect(recipe_badges(drink({ ...light, protein_g: 30, fiber_g: 8, calories: 100 }))).not.toContain("healthy-choice");
+  });
+  it("counts a vegetable-forward meal as Veggie-packed", () => {
+    expect(is_veggie_packed(meal({}, { plant_forward: true }))).toBe(true);
+    expect(is_veggie_packed(meal({}, { veg_g: R.VEGGIE_PACKED_MIN_G }))).toBe(true);
+    expect(is_veggie_packed(meal({}, { veg_g: R.VEGGIE_PACKED_MIN_G - 1 }))).toBe(false);
   });
 });
 
@@ -256,8 +309,8 @@ describe("the planner", () => {
         { facts: facts({}, { protein_g: 30 }), protein: "chicken" },
         { facts: facts({ veg_g: 155 }), protein: "tofu" },
       ]),
-    ).toBe("This week: 3 veggie-forward dinners, 1 fish, 2 high-protein");
-    expect(week_summary([{ facts: facts({ veg_g: 200 }), protein: null }])).toBe("This week: 1 veggie-forward dinner");
+    ).toBe("This week: 3 vegetable-rich dinners, 1 fish, 2 high-protein");
+    expect(week_summary([{ facts: facts({ veg_g: 200 }), protein: null }])).toBe("This week: 1 vegetable-rich dinner");
     expect(week_summary([{ facts: facts(), protein: "beef" }])).toBeNull();
     expect(week_summary([])).toBeNull();
   });
@@ -269,7 +322,7 @@ describe("the planner", () => {
   ];
   const none = { keys: [], proteins: [], veggie_forward: 0 };
   const days = ["d1", "d2", "d3", "d4", "d5", "d6", "d7"];
-  it("fills empty days with no repeats, at most 2 of a protein and at least 2 veggie-forward dinners", () => {
+  it("fills empty days with no repeats, at most 2 of a protein and at least 2 vegetable-rich dinners", () => {
     for (let seed = 1; seed < 30; seed++) {
       const picks = plan_balanced_week(days, candidates, none, seeded_random(seed));
       expect(picks.length).toBe(7);

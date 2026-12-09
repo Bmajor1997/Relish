@@ -1,5 +1,5 @@
 // Filter chips (theme.tsx Chip) as screen readers meet them. The 2026-12-02 audit found Explore wrote "×" into a
-// selected chip's label, so TalkBack read "Plant-packed times" or similar. The chip now says its name, reports
+// selected chip's label, so TalkBack read "Veggie-packed times" or similar. The chip now says its name, reports
 // selected or not, and offers removal as a hint; the × is drawn but hidden from screen readers.
 import { createRequire } from "node:module";
 import { createElement, type ReactElement } from "react";
@@ -34,9 +34,9 @@ const spoken = (n: Node) => n.props.importantForAccessibility !== "no-hide-desce
 const text_of = (n: Node): string => n.children.map((c) => (typeof c === "string" ? c : text_of(c))).join("");
 
 it("a selected filter chip says its name, that it's selected, and how to remove it, never the × it draws", async () => {
-  const { button, texts, tree } = await render({ label: "Plant-packed", selected: true, removable: true });
+  const { button, texts, tree } = await render({ label: "Veggie-packed", selected: true, removable: true });
   expect(button.props.accessibilityRole).toBe("button");
-  expect(button.props.accessibilityLabel).toBe("Plant-packed");
+  expect(button.props.accessibilityLabel).toBe("Veggie-packed");
   expect(button.props.accessibilityState).toEqual({ selected: true });
   expect(button.props.accessibilityHint).toMatch(/remove/i);
   const cross = texts.find((t) => t.children.some((c) => typeof c === "string" && c.includes("×")));
@@ -46,8 +46,8 @@ it("a selected filter chip says its name, that it's selected, and how to remove 
 });
 
 it("an unselected chip has no × and no removal hint; a chip that isn't a filter never shows a ×", async () => {
-  const off = await render({ label: "Plant-packed", selected: false, removable: true });
-  expect(off.button.props.accessibilityLabel).toBe("Plant-packed");
+  const off = await render({ label: "Veggie-packed", selected: false, removable: true });
+  expect(off.button.props.accessibilityLabel).toBe("Veggie-packed");
   expect(off.button.props.accessibilityState).toEqual({ selected: false });
   expect(off.button.props.accessibilityHint).toBeUndefined();
   expect(off.texts.map(text_of).join("")).not.toContain("×");

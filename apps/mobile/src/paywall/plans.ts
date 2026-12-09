@@ -72,7 +72,7 @@ export const PREMIUM_FEATURES: readonly PremiumFeature[] = [
 ];
 
 /** The line under the list, so nobody thinks the app stops working without Premium. */
-export const ALWAYS_FREE = "Always free: allergens, nutrition on Relish recipes, Plant-packed and your Portion log.";
+export const ALWAYS_FREE = "Always free: allergens, nutrition on Relish recipes, health badges and your Portion log.";
 
 const TOOL_EYEBROWS: Partial<Record<PaywallReason, string>> = {
   folders: "SAVED FOLDERS WITH PREMIUM",

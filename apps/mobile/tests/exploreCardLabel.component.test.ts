@@ -1,7 +1,8 @@
 import { motion_mock } from "./motionControl";
-// Explore's cards show "Plant-packed" under the photo for qualifying meals, before anything is opened: never on
-// a drink or a meal that doesn't qualify, once for screen readers, and from the version a Premium vegan will open.
-// The "Plant-packed meals" filter, search and Meals/Cocktails chips keep working.
+// Explore with no search or filters: "For your goals" (with goals), "Meals" and "Drinks", each collection once. Cards
+// show "Healthy choice" or "Alcohol-free" first and the person's goal badges (one in a row, two in a grid), read once
+// as part of the card, from the version a Premium vegan will open. The "Veggie-packed" filter, search and the
+// Meals/Drinks chips keep working.
 import { createRequire } from "node:module";
 import { createElement, useEffect, type ReactElement, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -127,7 +128,21 @@ const text_of = (node: Instance | string): string => (typeof node === "string" ?
 const texts = () => nodes((node) => node.type === "Text").map(text_of);
 const row = (id: string) => nodes((node) => node.type === "View" && node.props.testID === `explore-card-${id}`)[0];
 const card = (id: string) => row(id).findAll((node) => node.type === "Pressable")[0];
-const has_label = (id: string) => row(id).findAll((node) => node.props.testID === "card-label").length === 1;
+const badge_text = (id: string) => {
+  const group = row(id).findAll((node) => node.props.testID === "card-badges")[0];
+  return group ? text_of(group).replace(/\u200b/g, "") : "";
+};
+const headers = () => nodes((node) => node.type === "Text" && node.props.accessibilityRole === "header").map(text_of);
+const see_alls = () =>
+  nodes((node) => node.type === "Pressable" && String(node.props.accessibilityLabel).startsWith("See all ")).map((node) =>
+    String(node.props.accessibilityLabel).replace("See all ", ""),
+  );
+const with_answers = async (answers: { goals?: HealthGoal[]; show_calories?: boolean }) => {
+  const value = { loaded: true, values: { ...DEFAULT_ONBOARDING, done: true, ...answers }, update: () => {} };
+  await act(async () => {
+    tree = create(createElement(OnboardingContext.Provider, { value }, createElement(ExploreScreen)));
+  });
+};
 const row_ids = () =>
   nodes((node) => node.type === "View" && String(node.props.testID).startsWith("explore-card-")).map((node) =>
     String(node.props.testID).replace("explore-card-", ""),
@@ -187,9 +202,29 @@ afterEach(async () => {
   tree = undefined;
 });
 
-it("opens with curated rows and photo collections, with accessible See all and bounded horizontal lists", async () => {
+it("opens with Meals and Drinks rows, each collection once, with accessible See all and bounded horizontal lists", async () => {
   await render();
-  expect(texts()).toContain("Collections");
+  expect(headers()).toContain("Meals");
+  expect(headers()).toContain("Drinks");
+  expect(headers()).not.toContain("For your goals");
+  expect(headers().indexOf("Meals")).toBeLessThan(headers().indexOf("Drinks"));
+  // Every collection is a row, so the top Collections cards aren't needed.
+  expect(texts()).not.toContain("Collections");
+  expect(new Set(see_alls()).size).toBe(see_alls().length);
+  expect(see_alls()).toEqual([
+    "Healthy choices",
+    "High-protein dinners",
+    "Under 500 calories",
+    "Fiber-rich meals",
+    "30 minutes or less",
+    "Weekend projects",
+    "Brunch",
+    "More meals",
+    "Alcohol-free drinks",
+    "Low-sugar drinks",
+    "Classic drinks",
+    "More drinks",
+  ]);
   expect(row_ids().length).toBeLessThan(150);
   expect(nodes((node) => node.props.testID === "explore-grid-row")).toHaveLength(0);
   expect(nodes((node) => node.type === "List" && Boolean(node.props.horizontal)).every((node) => Number(node.props.initial) <= 3)).toBe(
@@ -200,28 +235,31 @@ it("opens with curated rows and photo collections, with accessible See all and b
   expect(row_ids()).toContain("martini");
   expect(row_ids()).not.toContain("chana-masala");
   await tap("All");
-  expect(texts()).toContain("Collections");
+  expect(headers()).toContain("Meals");
 });
-it("shows Plant-packed once in spoken labels, quiet fixed-ratio covers, titles with two lines and total time", async () => {
+it("shows Healthy choice once in spoken labels, quiet fixed-ratio covers, titles with two lines and total time", async () => {
   await render();
   await tap("Meals");
-  expect(has_label("chana-masala")).toBe(true);
-  expect(has_label("ropa-vieja")).toBe(false);
-  expect(card("chana-masala").props.accessibilityLabel).toBe(
-    "Chana masala, Meal, 45 min, 303 calories, plant-packed, fiber-rich, under 500 calories",
-  );
-  expect(row("chana-masala").findAll((node) => node.props.testID === "card-label")[0].props.accessibilityElementsHidden).toBe(true);
+  expect(badge_text("greek-salad")).toBe("Healthy choice");
+  expect(String(card("greek-salad").props.accessibilityLabel).match(/healthy choice/g)).toHaveLength(1);
+  // Without goals a card shows only Healthy choice or Alcohol-free.
+  expect(badge_text("chana-masala")).toBe("");
+  expect(card("chana-masala").props.accessibilityLabel).toBe("Chana masala, Meal, 45 min, 303 calories");
+  expect(row("greek-salad").findAll((node) => node.props.testID === "card-badges")[0].props.accessibilityElementsHidden).toBe(true);
   expect(row("chana-masala").findAll((node) => node.type === "Text" && node.props.numberOfLines === 2)).toHaveLength(1);
   expect(text_of(row("chana-masala"))).toContain("Meal · 45 min");
   expect(text_of(row("chana-masala"))).not.toContain("Total");
 });
-it("shows at most two factual badges on a card, as words hidden from screen readers (the card says them)", async () => {
-  await render();
+it("shows at most two badges on a grid card and one on a row card, from the person's goals", async () => {
+  await with_answers({ goals: ["more-vegetables"] });
+  // Rows: one badge each.
+  for (const group of tree!.root.findAll((node) => node.props.testID === "card-badges"))
+    expect(group.findAll((node) => node.type === "Text").length).toBeLessThanOrEqual(1);
   await tap("Meals");
   const badges = row("chana-masala").findAll((node) => node.props.testID === "card-badges")[0];
   expect(badges.props.accessibilityElementsHidden).toBe(true);
-  expect(text_of(badges).replace(/​/g, "")).toContain("Fiber-rich");
-  expect(text_of(badges)).toContain("Under 500 calories");
+  expect(badge_text("chana-masala")).toBe("Veggie-packedFiber-rich");
+  expect(card("chana-masala").props.accessibilityLabel).toBe("Chana masala, Meal, 45 min, 303 calories, veggie-packed, fiber-rich");
   for (const group of tree!.root.findAll((node) => node.props.testID === "card-badges"))
     expect(group.findAll((node) => node.type === "Text").length).toBeLessThanOrEqual(2);
 });
@@ -229,8 +267,9 @@ it("labels and saves the Premium vegan version that opens; free accounts keep th
   mocks.photos_left = null;
   mocks.diets = ["vegan"];
   await render();
+  await search("momos");
+  expect(badge_text("momos")).toBe("Healthy choice");
   await search("ropa vieja");
-  expect(has_label("ropa-vieja")).toBe(true);
   await tap("Save Ropa Vieja");
   expect((await mocks.saved.list())[0].recipe.title).toMatch(/vegan/i);
   await act(async () => {
@@ -239,7 +278,8 @@ it("labels and saves the Premium vegan version that opens; free accounts keep th
   expect(mocks.current.mock.calls.at(-1)?.[0]).toMatchObject({ status: "ready", diet: "vegan" });
   mocks.photos_left = 3;
   await show();
-  expect(has_label("ropa-vieja")).toBe(false);
+  await search("momos");
+  expect(badge_text("momos")).toBe("");
 });
 it("keeps meal/drink counts, recipe opening and combined filters, resetting incompatible filters on kind changes", async () => {
   await render();
@@ -247,7 +287,7 @@ it("keeps meal/drink counts, recipe opening and combined filters, resetting inco
   expect(row_ids()).toHaveLength(393);
   await filters();
   await tap("30 min or less");
-  await tap("Plant-packed");
+  await tap("Veggie-packed");
   expect(row_ids().length).toBeGreaterThan(0);
   expect(row_ids()).not.toContain("chana-masala");
   expect(nodes((node) => node.type === "Pressable" && node.props.accessibilityLabel === "Filters · 2")).toHaveLength(1);
@@ -263,7 +303,7 @@ it("keeps meal/drink counts, recipe opening and combined filters, resetting inco
   expect(row_ids()).toContain("negroni");
   expect(row_ids()).not.toContain("margarita");
   await tap("Clear all");
-  expect(texts()).toContain("Collections");
+  expect(headers()).toContain("Meals");
   await tap("Show 798 recipes");
   expect(row_ids()).toHaveLength(798);
 });
@@ -344,7 +384,7 @@ it("uses one column at large font sizes and retains Home route reset behavior", 
   await render();
   expect(nodes((node) => node.props.testID === "explore-grid-row")[0].props.accessibilityLabel).toBe("2 column recipe grid");
   await filters();
-  await tap("Plant-packed");
+  await tap("Veggie-packed");
   await search("lentil");
   await show();
   expect(nodes((node) => node.type === "TextInput")[0].props.value).toBe("lentil");
@@ -363,7 +403,7 @@ it("uses Drinks display wording in controls, headings and shared card metadata",
   // Explore adapts display titles too, while opening and saving retain the bundled identity.
   expect(labels.filter((label) => /\bcocktails?\b/i.test(label))).toEqual([]);
   await search("Old Fashioned");
-  expect(card("old-fashioned").props.accessibilityLabel).toBe("Old Fashioned, Drink, 3 min, 154 calories, 1.5 standard drinks, low sugar");
+  expect(card("old-fashioned").props.accessibilityLabel).toBe("Old Fashioned, Drink, 3 min, 154 calories, 1.5 standard drinks");
 });
 it("ignores repeated bookmark taps while a save is pending", async () => {
   const save = vi.spyOn(mocks.saved, "save");
@@ -421,42 +461,54 @@ it("uses the shared moving pill in both Explore directions", async () => {
 });
 
 describe("the healthier rows", () => {
-  const with_answers = async (answers: { goals?: HealthGoal[]; show_calories?: boolean }) => {
-    const value = { loaded: true, values: { ...DEFAULT_ONBOARDING, done: true, ...answers }, update: () => {} };
-    await act(async () => {
-      tree = create(createElement(OnboardingContext.Provider, { value }, createElement(ExploreScreen)));
-    });
-  };
   const collection_labels = () =>
     nodes((node) => node.type === "Pressable" && node.props.accessibilityHint === "Opens this collection").map(
       (node) => node.props.accessibilityLabel as string,
     );
   it("shows each row only with 6 or more recipes, with See all", async () => {
     await render();
-    const labels = collection_labels();
     for (const title of [
+      "Healthy choices",
       "High-protein dinners",
       "Under 500 calories",
       "Fiber-rich meals",
       "Low-sugar drinks",
-      "Alcohol-free and mocktails",
-    ]) {
-      const label = labels.find((l) => l.startsWith(`${title}, `));
-      expect(label, title).toBeDefined();
-      expect(Number(/, (\d+) recipes$/.exec(label!)![1])).toBeGreaterThanOrEqual(6);
-      expect(nodes((node) => node.props.accessibilityLabel === `See all ${title}`)).toHaveLength(1);
-    }
-    for (const label of labels) expect(Number(/, (\d+) recipes$/.exec(label)![1])).toBeGreaterThanOrEqual(6);
+      "Alcohol-free drinks",
+    ])
+      expect(
+        nodes((node) => node.props.accessibilityLabel === `See all ${title}`),
+        title,
+      ).toHaveLength(1);
+    for (const list of nodes((node) => node.type === "List" && Boolean(node.props.horizontal)))
+      expect(list.findAll((node) => node.type === "Row").length).toBeGreaterThanOrEqual(6);
     await tap("See all High-protein dinners");
     expect(row_ids().length).toBeGreaterThanOrEqual(6);
     expect(row_ids()).not.toContain("margarita");
   });
-  it("puts rows that match the person's goals first", async () => {
+  it("puts the rows that match the person's goals first, under For your goals, and doesn't repeat them", async () => {
     await with_answers({ goals: ["more-protein"] });
-    expect(collection_labels()[0]).toMatch(/^High-protein dinners, /);
+    expect(headers()[headers().indexOf("For your goals") + 1]).toBe("High-protein dinners");
+    expect(see_alls()[0]).toBe("High-protein dinners");
+    expect(see_alls().filter((t) => t === "High-protein dinners")).toHaveLength(1);
     await act(async () => tree!.unmount());
     await with_answers({ goals: ["less-sugar"] });
-    expect(collection_labels()[0]).toMatch(/^Low-sugar drinks, /);
+    expect(see_alls()[0]).toBe("Low-sugar drinks");
+  });
+  it("opens a drink in Alcohol-free drinks as its alcohol-free version, named as one", async () => {
+    await render();
+    const list = nodes((node) => node.type === "List" && Boolean(node.props.horizontal)).find((l) =>
+      l
+        .findAll((node) => String(node.props.testID).startsWith("explore-card-"))
+        .some((n) => /alcohol-free version/.test(String(n.findAll((x) => x.type === "Pressable")[0]?.props.accessibilityLabel))),
+    );
+    expect(list).toBeDefined();
+    const first = list!.findAll(
+      (node) => node.type === "Pressable" && /alcohol-free version/.test(String(node.props.accessibilityLabel)),
+    )[0];
+    await act(async () => {
+      (first.props.onPress as () => void)();
+    });
+    expect(mocks.current.mock.calls.at(-1)?.[0]).toMatchObject({ status: "ready", diet: "non-alcoholic" });
   });
   it("with Show calories off, no card or row mentions calories", async () => {
     await with_answers({ show_calories: false });

@@ -1,7 +1,7 @@
 // A rounded photo card with the title written over the picture, in the style of CREME's cocktail cards.
-// Without a photo, it shows the app's drink-and-plate art on a warm colour instead. A card with a label
-// ("Plant-packed") keeps its size and gives the label its own strip under the photo, so nothing covers the food,
-// the title or the time.
+// Without a photo, it shows the app's drink-and-plate art on a warm colour instead. A card with a badge
+// ("Healthy choice", "Alcohol-free") keeps its size and gives the badge its own strip under the photo, so nothing
+// covers the food, the title or the time. Badges are the same outlined words used everywhere (health/HealthBadges).
 import { LinearGradient } from "expo-linear-gradient";
 import { useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
@@ -9,7 +9,8 @@ import { compact_recipe_title } from "../recipes/compactRecipeTitle";
 import { format_minutes } from "../recipes/format";
 import type { Kind } from "../recipes/types";
 import { RecipeCover } from "./RecipeCover";
-import { CardLabel } from "./CardLabel";
+import type { Badge } from "../health/badges";
+import { CardBadges, spoken_badges } from "../health/HealthBadges";
 import { fonts, useTheme } from "./theme";
 
 export function PhotoCard({
@@ -24,7 +25,7 @@ export function PhotoCard({
   onPress,
   onLongPress,
   longPressHint,
-  label,
+  badges = [],
 }: {
   title: string;
   kind: Kind;
@@ -40,13 +41,14 @@ export function PhotoCard({
   /** A second action (Saved: move to a folder), also offered to screen readers as a named action. */
   onLongPress?: () => void;
   longPressHint?: string;
-  /** A label shown in a strip under the photo and said once by screen readers after "Meal" ("Plant-packed"). */
-  label?: string | null;
+  /** Badges shown in a strip under the photo and said once by screen readers after "Meal" (already limited). */
+  badges?: readonly Badge[];
 }) {
   const { colors } = useTheme();
   const display = compact_recipe_title(title);
   // Said by screen readers only: the photo already shows whether it is a meal or a drink (Ben, 2026-11-20).
   const kind_word = kind === "cocktail" ? "Drink" : "Meal";
+  const label = badges.length > 0;
   // Addresses that failed to load, so a missing photo falls back instead of leaving an empty card.
   const [failed, set_failed] = useState<string[]>([]);
   // The photo's own height: the whole card, or less when a label strip sits under it. Bundled photos need an exact
@@ -56,17 +58,13 @@ export function PhotoCard({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${title}. ${kind_word}.${label ? ` ${label}.` : ""} ${format_minutes(minutes)}.`}
+      accessibilityLabel={`${title}. ${kind_word}${spoken_badges(badges)}. ${format_minutes(minutes)}.`}
       accessibilityHint={longPressHint}
       accessibilityActions={onLongPress ? [{ name: "longpress", label: longPressHint ?? "More" }] : undefined}
       onAccessibilityAction={onLongPress ? (e) => e.nativeEvent.actionName === "longpress" && onLongPress() : undefined}
       onPress={onPress}
       onLongPress={onLongPress}
-      style={({ pressed }) => [
-        styles.card,
-        { width, height, backgroundColor: label ? colors.surface : colors.surface },
-        pressed && { opacity: 0.85 },
-      ]}
+      style={({ pressed }) => [styles.card, { width, height, backgroundColor: colors.surface }, pressed && { opacity: 0.85 }]}
     >
       <View style={[styles.photo, { backgroundColor: colors.surface }]} onLayout={(e) => set_photo_height(e.nativeEvent.layout.height)}>
         {photoSource ? (
@@ -95,9 +93,9 @@ export function PhotoCard({
           <Text style={styles.meta}>{format_minutes(minutes)}</Text>
         </View>
       </View>
-      {!!label && (
-        <View style={[styles.strip, { backgroundColor: colors.fresh }]}>
-          <CardLabel label={label} bare />
+      {label && (
+        <View style={styles.strip}>
+          <CardBadges badges={badges} />
         </View>
       )}
     </Pressable>

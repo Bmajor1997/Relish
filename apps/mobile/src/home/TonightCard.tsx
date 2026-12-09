@@ -8,7 +8,7 @@ import { usePremium } from "../paywall/usePremium";
 import { day_key, type PlannedRecipe } from "../planner/mealPlan";
 import { open_candidate } from "../planner/candidates";
 import type { Candidate } from "../planner/pantryMatch";
-import { opening_recipe, card_label } from "../recipes/cardLabel";
+import { dish_card_badges, opening_recipe } from "../recipes/cardLabel";
 import { dish_by_id } from "../recipes/dishById";
 import { recipe_minutes } from "../recipes/exploreCatalog";
 import { format_minutes } from "../recipes/format";
@@ -19,7 +19,8 @@ import { useHealthSettings } from "../health/useHealth";
 import type { SavedRecipe } from "../recipes/types";
 import { useOpeningDiet } from "../recipes/useOpenWallDish";
 import { saved_cover } from "../saved/savedCover";
-import { CardLabel } from "../ui/CardLabel";
+import { CardBadges, spoken_badges } from "../health/HealthBadges";
+import { ROW_CARD_BADGE_LIMIT } from "../health/rules";
 import { RecipeCover } from "../ui/RecipeCover";
 import { UndoBar } from "../ui/UndoBar";
 import { useTheme } from "../ui/theme";
@@ -53,7 +54,7 @@ export function TonightCard({
   const { plan, api, set_current, recipe_requests } = useApp();
   const { premium, require_premium } = usePremium();
   const opening_diet = useOpeningDiet();
-  const { goals } = useHealthSettings();
+  const { goals, show_calories } = useHealthSettings();
   const today = day_key(now);
   // Some nights (more with "Fewer drinks") suggest the drink's alcohol-free version; "Make it alcohol-free" does too.
   const [chose_alcohol_free, set_chose_alcohol_free] = useState<string | null>(null);
@@ -119,7 +120,7 @@ export function TonightCard({
   const kept = candidate.saved_id ? saved_items.find((item) => item.id === candidate.saved_id) : undefined;
   const cover = candidate.mine ? undefined : dish_by_id(candidate.bundled_id);
   const artwork = kept ? saved_cover(kept, (path) => api.image_uri(path)) : { source: cover?.source, uri: null };
-  const plant_label = planned ? null : card_label(pairing.meal, opening_diet("meal"));
+  const badges = planned ? [] : dish_card_badges(pairing.meal, opening_diet("meal"), goals, ROW_CARD_BADGE_LIMIT, { show_calories });
   const title = planned ? `Tonight: ${candidate.recipe.title}` : pairing_title(pairing, drink_version);
   const minutes = recipe_minutes(candidate.recipe);
   const metadata = `${candidate.kind === "meal" ? "Meal" : "Drink"} · ${time_text(minutes)}${!planned && suggestions[1] ? ` · Drink · ${time_text(recipe_minutes(suggestions[1].recipe))}` : ""}`;
@@ -181,7 +182,7 @@ export function TonightCard({
         <View style={{ overflow: "hidden" }} onLayout={(event) => set_cover_height(event.nativeEvent.layout.height)}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`${planned ? title : `Tonight's pick: ${title}`}. ${candidate.kind === "meal" ? "Meal" : "Drink"}, ${minutes === null ? "time unavailable" : `${minutes} minutes`}.${plant_label ? ` ${plant_label}.` : ""}`}
+            accessibilityLabel={`${planned ? title : `Tonight's pick: ${title}`}. ${candidate.kind === "meal" ? "Meal" : "Drink"}, ${minutes === null ? "time unavailable" : `${minutes} minutes`}${spoken_badges(badges)}.`}
             accessibilityHint="Opens the recipe"
             onPress={() => void open(candidate)}
             style={{ minHeight: tile * 0.75, paddingTop: tile * 0.38, justifyContent: "flex-end" }}
@@ -239,7 +240,7 @@ export function TonightCard({
           )}
         </View>
         <View style={{ paddingHorizontal: 16, paddingBottom: 8 }}>
-          {!!plant_label && <CardLabel label={plant_label!} />}
+          <CardBadges badges={badges} />
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 16 }}>
             <Pressable
               accessibilityRole="button"

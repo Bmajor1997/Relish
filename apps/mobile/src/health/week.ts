@@ -2,8 +2,10 @@
 // empty dinners, and "Add a side salad?" under a dinner with few vegetables. Plain facts and suggestions only.
 import type { Recipe } from "../recipes/types";
 import { known, type HealthFacts } from "./facts";
+import { vegetable_rich_dinners } from "./copy";
 import { tilt_by_goals } from "./goals";
-import { FEW_VEGETABLES_MAX_G, HIGH_PROTEIN_MIN_G, MAX_SAME_PROTEIN, MIN_VEGGIE_FORWARD_DINNERS, VEGGIE_PACKED_MIN_G } from "./rules";
+import { is_veggie_packed } from "./healthyChoice";
+import { FEW_VEGETABLES_MAX_G, HIGH_PROTEIN_MIN_G, MAX_SAME_PROTEIN, MIN_VEGGIE_FORWARD_DINNERS } from "./rules";
 
 export const PROTEINS = ["seafood", "fish", "chicken", "turkey", "beef", "pork", "lamb", "tofu", "beans", "eggs"] as const;
 export type Protein = (typeof PROTEINS)[number];
@@ -35,16 +37,15 @@ export function main_protein(recipe: Pick<Recipe, "ingredients">): Protein | nul
   return null;
 }
 
-/** A veggie-forward dinner: Plant-packed, or about a cup of vegetables a serving. */
-export const is_veggie_forward = (facts: HealthFacts): boolean =>
-  facts.plant_forward || (facts.veg_g !== null && facts.veg_g >= VEGGIE_PACKED_MIN_G);
+/** A vegetable-rich dinner: the Veggie-packed badge (mostly plants, or about a cup of vegetables a serving). */
+export const is_veggie_forward = is_veggie_packed;
 
 export type Dinner = { facts: HealthFacts; protein: Protein | null };
 
 const count_of = (n: number, one: string, many = one) => `${n} ${n === 1 ? one : many}`;
 
 /**
- * "This week: 3 veggie-forward dinners, 1 fish, 2 high-protein". Only what is there is mentioned; with nothing to
+ * "This week: 3 vegetable-rich dinners, 1 fish, 2 high-protein". Only what is there is mentioned; with nothing to
  * say, null (no line at all).
  */
 export function week_summary(dinners: readonly Dinner[]): string | null {
@@ -53,7 +54,7 @@ export function week_summary(dinners: readonly Dinner[]): string | null {
   const seafood = dinners.filter((d) => d.protein === "seafood").length;
   const protein = dinners.filter((d) => (known(d.facts, "protein_g", true) ?? 0) >= HIGH_PROTEIN_MIN_G).length;
   const parts = [
-    veggie ? count_of(veggie, "veggie-forward dinner", "veggie-forward dinners") : "",
+    veggie ? vegetable_rich_dinners(veggie) : "",
     fish ? count_of(fish, "fish") : "",
     seafood ? count_of(seafood, "seafood") : "",
     protein ? count_of(protein, "high-protein") : "",
@@ -63,10 +64,10 @@ export function week_summary(dinners: readonly Dinner[]): string | null {
 
 /** A recipe the balanced-week picker may choose. `key` identifies it, so a recipe is never planned twice. */
 export type WeekCandidate<T> = { item: T; key: string; protein: Protein | null; veggie_forward: boolean; score: number };
-/** The dinners already in the week shown, which count toward the protein mix and the veggie-forward dinners. */
+/** The dinners already in the week shown, which count toward the protein mix and the vegetable-rich dinners. */
 export type WeekSoFar = { keys: readonly string[]; proteins: readonly (Protein | null)[]; veggie_forward: number };
 
-/** Veggie-forward dinners a balanced week aims for, counting those already planned: 2 when there are enough empty days. */
+/** Vegetable-rich dinners a balanced week aims for, counting those already planned: 2 when there are enough empty days. */
 export function veggie_target(empty_days: number, so_far: WeekSoFar): number {
   const reachable = Math.min(MIN_VEGGIE_FORWARD_DINNERS, so_far.veggie_forward + Math.floor(empty_days / 2));
   return Math.max(0, reachable - so_far.veggie_forward);
@@ -113,7 +114,7 @@ export function plan_balanced_week<T>(
   const target = veggie_target(empty_days.length, so_far);
   for (let i = 0; i < target && picks.length < empty_days.length; i++) take((c) => c.veggie_forward);
   while (picks.length < empty_days.length && take(() => true));
-  // Spread the veggie-forward dinners through the week rather than bunching them at the start.
+  // Spread the vegetable-rich dinners through the week rather than bunching them at the start.
   const spread = ordered(
     picks.map((pick) => ({ item: pick, key: pick.key, protein: pick.protein, veggie_forward: pick.veggie_forward, score: 0 })),
     random,
@@ -123,7 +124,7 @@ export function plan_balanced_week<T>(
 
 /**
  * Another dinner for one day of a balanced-week preview, keeping the same rules: not already in the week or the
- * preview, the protein mix, and a veggie-forward dinner swapped for another one while the week still needs it.
+ * preview, the protein mix, and a vegetable-rich dinner swapped for another one while the week still needs it.
  */
 export function swap_pick<T>(
   picks: readonly WeekCandidate<T>[],
@@ -141,7 +142,7 @@ export function swap_pick<T>(
   return ordered(candidates, random).find((c) => (!must_be_veggie || c.veggie_forward) && fits(c, keys, proteins)) ?? null;
 }
 
-/** "Add a side salad?" under a dinner: a meal with a known, small amount of vegetables that isn't veggie-forward. */
+/** "Add a side salad?" under a dinner: a meal with a known, small amount of vegetables that isn't vegetable-rich. */
 export const needs_side_salad = (facts: HealthFacts): boolean =>
   facts.kind === "meal" && !is_veggie_forward(facts) && facts.veg_g !== null && facts.veg_g < FEW_VEGETABLES_MAX_G;
 

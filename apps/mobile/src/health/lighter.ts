@@ -29,6 +29,21 @@ export function is_meaningfully_lighter(regular: NutrientValues, lighter: Nutrie
  * instead: "Lighter: 6 g less saturated fat · 3 g more fiber".
  */
 export function lighter_comparison(regular: NutrientValues, lighter: NutrientValues, show_calories = true): string {
+  const parts = lighter_parts(regular, lighter, show_calories, "calories");
+  return parts.length ? `Lighter: ${parts.join(" · ")}` : "Lighter";
+}
+
+/** The "Want it lighter?" row's detail: "420 cal (was 610) · 3 g more fiber" (or "calories" to be read aloud). */
+export function lighter_detail(
+  regular: NutrientValues,
+  lighter: NutrientValues,
+  show_calories = true,
+  unit: "cal" | "calories" = "cal",
+): string {
+  return lighter_parts(regular, lighter, show_calories, unit).join(" · ");
+}
+
+function lighter_parts(regular: NutrientValues, lighter: NutrientValues, show_calories: boolean, unit: "cal" | "calories"): string[] {
   const parts: string[] = [];
   const less = (key: "saturated_fat_g" | "sugar_g", name: string) => {
     const a = regular[key];
@@ -36,7 +51,7 @@ export function lighter_comparison(regular: NutrientValues, lighter: NutrientVal
     if (a !== null && b !== null && Math.round(a - b) >= 1) parts.push(`${Math.round(a - b)} g less ${name}`);
   };
   if (show_calories && regular.calories !== null && lighter.calories !== null)
-    parts.push(`${Math.round(lighter.calories)} calories (was ${Math.round(regular.calories)})`);
+    parts.push(`${Math.round(lighter.calories)} ${unit} (was ${Math.round(regular.calories)})`);
   else {
     less("saturated_fat_g", "saturated fat");
     less("sugar_g", "sugar");
@@ -45,5 +60,5 @@ export function lighter_comparison(regular: NutrientValues, lighter: NutrientVal
   if (fiber >= 1) parts.push(`${fiber} g more fiber`);
   const protein = regular.protein_g !== null && lighter.protein_g !== null ? Math.round(lighter.protein_g - regular.protein_g) : 0;
   if (protein >= 1) parts.push(`${protein} g more protein`);
-  return parts.length ? `Lighter: ${parts.join(" · ")}` : "Lighter";
+  return parts;
 }
