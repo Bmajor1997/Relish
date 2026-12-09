@@ -40,3 +40,11 @@ describe("alcohol in library drinks", () => {
     );
   });
 });
+
+it("matches yellow Chartreuse before the generic strength and rounds Naked and Famous correctly", () => {
+  expect(typical_abv("yellow Chartreuse")).toBe(0.4);
+  expect(typical_abv("green Chartreuse")).toBe(0.55);
+  expect(typical_abv("Chartreuse")).toBe(0.55);
+  const drink = (raw as unknown as Record<string, Recipe>)["naked-and-famous"];
+  expect(standard_drinks_text(standard_drinks(drink))).toBe("1 standard drink");
+});
