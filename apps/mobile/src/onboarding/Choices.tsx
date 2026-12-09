@@ -1,7 +1,9 @@
-// The "What are you here for?" and "How do you eat?" pickers, shared by the first-launch tour and Settings.
+// The "What are you here for?", "How do you eat?" and "What would you like more of?" pickers, shared by the
+// first-launch tour and Settings.
 import { Image, type ImageSourcePropType, Pressable, StyleSheet, Text, View } from "react-native";
 import { find_collection_dish } from "../recipes/shelves";
 import type { Diet } from "../recipes/types";
+import { GOAL_CHOICES, type HealthGoal } from "../health/goals";
 import { fonts, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { DIET_CHOICES, type Interest } from "./onboarding";
 
@@ -71,6 +73,36 @@ export function DietPicker({ value, onToggle }: { value: Diet[]; onToggle: (choi
             ]}
           >
             <Text style={[styles.dietLabel, selected && { color: colors.accentText }]}>{label}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+/** "What would you like more of?": any number of goals, or "None of these" (the default). */
+export function GoalPicker({ value, onToggle }: { value: HealthGoal[]; onToggle: (choice: HealthGoal | null) => void }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  return (
+    <View style={styles.grid} accessibilityLabel="What would you like more of?">
+      {GOAL_CHOICES.map(({ goal, label }) => {
+        const selected = goal === null ? value.length === 0 : value.includes(goal);
+        return (
+          <Pressable
+            key={label}
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: selected }}
+            accessibilityLabel={label}
+            accessibilityHint={goal === null ? "Clears your other choices" : "Puts matching recipes a little higher"}
+            onPress={() => onToggle(goal)}
+            style={({ pressed }) => [
+              styles.diet,
+              selected && { backgroundColor: colors.accent, borderColor: colors.accent },
+              pressed && { opacity: 0.8 },
+            ]}
+          >
+            <Text style={[styles.dietLabel, selected && { color: colors.accentText }, { textAlign: "center" }]}>{label}</Text>
           </Pressable>
         );
       })}

@@ -40,6 +40,9 @@ def main():
             "apps/mobile/src/recipes/collectionVariants.json": {
                 s: generated[s]["variants"] for s in visible if generated[s].get("variants")
             },
+            "apps/mobile/src/recipes/collectionLighter.json": {
+                s: generated[s]["lighter"] for s in visible if generated[s].get("lighter")
+            },
         }
         errors = []
         for path, want in expected.items():

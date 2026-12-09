@@ -51,6 +51,7 @@ def find_findings(recipes):
     for stem, entry in sorted(recipes.items()):
         versions = [("standard", entry["recipe"])]
         versions += [(name, recipe) for name, recipe in entry.get("variants", {}).items() if isinstance(recipe, dict)]
+        versions += [("lighter", entry["lighter"])] if entry.get("lighter") else []
         for name, recipe in versions:
             lines = [i["item"] + " " + i["unit"] for i in recipe["ingredients"]]
             if isinstance(recipe.get("cocktail"), dict) and recipe["cocktail"].get("garnish"):

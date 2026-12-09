@@ -7,12 +7,14 @@ import { COLLECTION } from "../recipes/collectionPhotos";
 import { opening_recipe } from "../recipes/cardLabel";
 import { built_facts } from "../recipes/nutrition";
 import { log_entry_for } from "./logEntry";
+import { entry_extras, extras_summary, serving_extras } from "./extras";
+import { useHealthSettings } from "../health/useHealth";
 import { calorie_input, entry_calories } from "./calories";
 import { entry_title } from "./logDisplay";
 import { CompactLogTime, LogInput, LogTextAction } from "./LogControls";
 import { LogSheet } from "./LogSheet";
 import { amount_label, local_at, type LogEntry, type PortionLogStore } from "./portionLog";
-import { guess_log_kind, portion_choices, scale_estimate, type CalorieEstimate } from "./estimate";
+import { estimate_extras, guess_log_kind, portion_choices, scale_estimate, type CalorieEstimate } from "./estimate";
 import { fill_pending, request_calorie_estimate } from "./pendingEstimates";
 import type { Kind } from "../recipes/types";
 const COMMON = [
@@ -42,6 +44,9 @@ export function ManualLogForm({
   const [override, set_override] = useState("");
   const [editing, set_editing] = useState(false);
   const [at, set_at] = useState<string | null>(null);
+  // "Show calories" off: the estimate still fills the log (totals stay right if it's turned back on), but no calories
+  // are shown or asked for here; protein, fiber and fruit and veg show instead.
+  const { show_calories } = useHealthSettings();
   const [estimate, set_estimate] = useState<{ key: string; answer: CalorieEstimate } | null>(null);
   const [multiplier, set_multiplier] = useState(1);
   const [recent, set_recent] = useState<LogEntry[]>([]);
@@ -88,7 +93,9 @@ export function ManualLogForm({
       },
       () => {
         if (mounted.current && latest_key.current === key && request_revision.current === revision)
-          set_problem("Couldn't estimate. You can type the calories.");
+          set_problem(
+            show_calories ? "Couldn't estimate. You can type the calories." : "Couldn't estimate it right now. You can still add it.",
+          );
       },
     );
     return promise;
@@ -172,6 +179,7 @@ export function ManualLogForm({
           kind,
           name,
           at: at ?? local_at(new Date()),
+          ...(answer ? { extras: estimate_extras(answer, multiplier) } : {}),
           ...(exact !== null
             ? { calories: exact }
             : answer
@@ -200,11 +208,25 @@ export function ManualLogForm({
     const calories = item.entry ? entry_calories(item.entry) : recipe ? built_facts(recipe)?.nutrition?.per_serving.calories : null;
     const quantity = item.entry && !item.entry.manual ? item.entry.amount : 1;
     const unit = item.entry?.manual ? "portion" : next_kind === "cocktail" ? "drink" : "serving";
+    // Protein, fiber and fruit and veg come along, like the calories: for the whole past entry, or a recipe serving.
+    const extras = item.entry ? entry_extras(item.entry) : recipe ? serving_extras(recipe, next_kind) : null;
     if (calories != null)
       set_estimate({
         key: `${next_kind}|${item.label}`,
         answer: {
-          items: [{ name: item.label, quantity, unit, grams_or_ml: 0, calories: Math.round(calories), confidence: "high" }],
+          items: [
+            {
+              name: item.label,
+              quantity,
+              unit,
+              grams_or_ml: 0,
+              calories: Math.round(calories),
+              protein_g: extras?.protein_g,
+              fiber_g: extras?.fiber_g,
+              fruit_veg_servings: extras?.fruit_veg_servings,
+              confidence: "high",
+            },
+          ],
           total_calories: Math.round(calories),
           understood_as: `${item.entry?.manual ? "1 portion" : amount_label(next_kind, quantity)} ${item.label}`,
         },
@@ -244,13 +266,18 @@ export function ManualLogForm({
       <View accessibilityLiveRegion="polite" style={{ gap: 8, marginTop: 12 }}>
         {answer ? (
           <>
-            <Text style={type.heading}>
-              {override.trim()
-                ? `${override} calories · Your total`
-                : `About ${scale_estimate(answer, multiplier).toLocaleString()} calories`}
-            </Text>
+            {show_calories ? (
+              <Text style={type.heading}>
+                {override.trim()
+                  ? `${override} calories · Your total`
+                  : `About ${scale_estimate(answer, multiplier).toLocaleString()} calories`}
+              </Text>
+            ) : (
+              <Text style={type.heading}>{extras_summary(estimate_extras(answer, multiplier)) ?? answer.understood_as}</Text>
+            )}
             <Text style={type.muted}>{answer.understood_as}</Text>
-            {answer.items.length > 1 &&
+            {show_calories &&
+              answer.items.length > 1 &&
               answer.items.map((item, index) => (
                 <Text key={index} style={type.body}>{`${item.name} · ${Math.round(item.calories * multiplier)} calories`}</Text>
               ))}
@@ -262,12 +289,12 @@ export function ManualLogForm({
             </View>
           </>
         ) : name.trim() ? (
-          <Text style={type.muted}>Calories pending</Text>
+          <Text style={type.muted}>{show_calories ? "Calories pending" : "Details pending"}</Text>
         ) : null}
         {!!problem && <Notice tone="error">{problem}</Notice>}
       </View>
-      <LogTextAction label="Edit calories" on_press={() => set_editing(true)} />
-      {editing && <LogInput label="Calories for what you had" value={override} on_change={set_override} numeric />}
+      {show_calories && <LogTextAction label="Edit calories" on_press={() => set_editing(true)} />}
+      {show_calories && editing && <LogInput label="Calories for what you had" value={override} on_change={set_override} numeric />}
       <CompactLogTime at={at} on_change={set_at} />
     </LogSheet>
   );

@@ -1,0 +1,43 @@
+// Protein, fiber and fruit and veg for one log entry: a recipe portion from the numbers kept when it was logged (or
+// the recipe's build numbers), a typed entry from its estimate. null where unknown, never zero.
+import { health_facts } from "../health/facts";
+import { extra_totals, fruit_veg_servings, type DayExtras, type ExtraTotals } from "../health/logFacts";
+import type { Kind, Recipe } from "../recipes/types";
+import type { LogEntry, LoggedNutrition } from "./portionLog";
+
+const NONE: DayExtras = { protein_g: null, fiber_g: null, fruit_veg_servings: null };
+const times = (n: number | null | undefined, amount: number) => (n == null ? null : Math.round(n * amount * 10) / 10);
+
+function portion_extras(recipe: Recipe, kind: Kind, amount: number, kept?: LoggedNutrition) {
+  const facts = health_facts(recipe, kind);
+  const per = kept?.per_serving ?? facts.per_serving;
+  // Minimums are incomplete, so they cannot become unqualified daily totals or weekly averages.
+  const minimums = kept?.at_least ?? facts.at_least;
+  return {
+    protein_g: minimums.includes("protein_g") ? null : times(per?.protein_g, amount),
+    fiber_g: minimums.includes("fiber_g") ? null : times(per?.fiber_g, amount),
+    fruit_veg_servings: times(fruit_veg_servings(facts.veg_g, facts.fruit_g), amount),
+  };
+}
+
+export function entry_extras(entry: LogEntry): DayExtras {
+  if (entry.manual) return entry.extras ?? NONE;
+  return portion_extras(entry.recipe, entry.kind, entry.amount, entry.nutrition);
+}
+
+/** "About 20 g protein · 4 g fiber · 2 servings of fruit and veg", for where calories are hidden; null when unknown. */
+export function extras_summary(e: DayExtras): string | null {
+  const parts = [
+    e.protein_g === null ? null : `${Math.round(e.protein_g)} g protein`,
+    e.fiber_g === null ? null : `${Math.round(e.fiber_g)} g fiber`,
+    e.fruit_veg_servings === null
+      ? null
+      : `${Math.round(e.fruit_veg_servings * 2) / 2} serving${Math.round(e.fruit_veg_servings * 2) / 2 === 1 ? "" : "s"} of fruit and veg`,
+  ].filter((p): p is string => p !== null);
+  return parts.length ? `About ${parts.join(" · ")}` : null;
+}
+
+/** One serving of a recipe. */
+export const serving_extras = (recipe: Recipe, kind: Kind): DayExtras => portion_extras(recipe, kind, 1);
+
+export const day_extras = (entries: readonly LogEntry[]): ExtraTotals => extra_totals(entries.map(entry_extras));

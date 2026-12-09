@@ -1,3 +1,4 @@
+import { useLocalClock } from "../ui/useLocalClock";
 // The pantry (Premium): ingredients the person has, with optional amounts, and the recipes they can make from them.
 // Each recipe shows what the pantry certainly has, what to check (only a similar name), and what's missing, which can
 // go straight onto the shopping list. Ingredients can also be added from a photo.
@@ -14,7 +15,8 @@ import { useApp } from "../AppContext";
 import { all_candidates, open_candidate } from "../planner/candidates";
 import { open_kitchen } from "../planner/kitchen";
 import { pantry_keys, type PantryItem } from "../planner/pantryInventory";
-import { best_matches, coverage_text, pantry_groups, type RecipeMatch } from "../planner/pantryMatch";
+import { best_matches, coverage_text, pantry_groups, use_soon_first, uses_soon, type RecipeMatch } from "../planner/pantryMatch";
+import { use_soon } from "../health/produce";
 import { ShoppingListFullError } from "../planner/shoppingList";
 import { PantryPhoto } from "../planner/PantryPhoto";
 import { ActionRow } from "../ui/ActionRow";
@@ -50,6 +52,7 @@ export function PantryView() {
   const name_input = useRef<ComponentRef<typeof TextInput>>(null);
   const matches_at = useRef(0);
 
+  const { now, refresh: refresh_clock } = useLocalClock();
   const reload = useCallback(async () => {
     try {
       const [list, kept] = await Promise.all([pantry?.list() ?? [], saved.list()]);
@@ -63,15 +66,20 @@ export function PantryView() {
   }, [pantry, saved]);
   useFocusEffect(
     useCallback(() => {
+      refresh_clock();
       void reload();
-    }, [reload]),
+    }, [reload, refresh_clock]),
   );
 
   const keys = useMemo(() => pantry_keys(items ?? []), [items]);
   // Every match, for the summary; the list below shows the best of them for the chosen kind.
   const all_matches = useMemo(() => best_matches(all_candidates(recipes), keys, { limit: Infinity }), [recipes, keys]);
   const kind_matches = useMemo(() => all_matches.filter((m) => !kind || m.kind === kind), [all_matches, kind]);
-  const { ready, almost } = pantry_groups(kind_matches);
+  // "Use soon": produce that has been in the pantry its typical days. Ready and Almost recipes using it come first.
+  const soon = useMemo(() => new Set((items ?? []).filter((i) => use_soon(i, now)).map((i) => i.name)), [items, now]);
+  const groups = pantry_groups(kind_matches);
+  const ready = use_soon_first(groups.ready, soon);
+  const almost = use_soon_first(groups.almost, soon);
 
   const guard = async (work: () => Promise<void>) => {
     set_problem(null);
@@ -127,6 +135,14 @@ export function PantryView() {
       }
     });
   }
+  async function mark_fresh(item: PantryItem) {
+    await guard(async () => {
+      if (pantry) {
+        set_items(await pantry.mark_fresh(item.id));
+        set_note(`${item.name} marked as fresh.`);
+      }
+    });
+  }
   async function undo() {
     await guard(async () => {
       if (pantry && removed) {
@@ -137,7 +153,8 @@ export function PantryView() {
   }
   function match_card(m: RecipeMatch) {
     const open = open_details.includes(m.key);
-    const summary = `${coverage_text(m)}${m.missing.length ? `, ${m.missing.length} missing` : ""}`;
+    const using = uses_soon(m, soon);
+    const summary = `${coverage_text(m)}${m.missing.length ? `, ${m.missing.length} missing` : ""}${using.length ? `. Uses ${using.join(" and ")}, to use soon` : ""}`;
     return (
       <View key={m.key} style={[styles.match, { width: 240 }]}>
         <Pressable
@@ -150,6 +167,7 @@ export function PantryView() {
           <Text style={styles.matchTitle}>{m.recipe.title}</Text>
           <Text style={type.muted}>{m.missing.length ? `Missing: ${m.missing.map(ingredient_line).join(", ")}` : "Missing: nothing"}</Text>
           {!!m.maybe.length && <Text style={type.muted}>{`${m.maybe.length} to check`}</Text>}
+          {!!using.length && <Text style={[type.muted, { color: colors.accentInk }]}>{`Uses ${using.join(" and ")}`}</Text>}
         </Pressable>
         <Pressable
           accessibilityRole="button"
@@ -310,6 +328,18 @@ export function PantryView() {
                   <Text style={type.body}>{item.name}</Text>
                   {!!(item.quantity || item.unit) && <Text style={type.muted}>{[item.quantity, item.unit].filter(Boolean).join(" ")}</Text>}
                 </Pressable>
+                {soon.has(item.name) && (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={`${item.name}: use soon. Mark as fresh`}
+                    accessibilityHint="Starts its use soon date again from today"
+                    onPress={() => void mark_fresh(item)}
+                    style={styles.soon}
+                    testID={`use-soon-${item.id}`}
+                  >
+                    <Text style={[type.muted, { color: colors.accentInk, fontWeight: "600" }]}>Use soon</Text>
+                  </Pressable>
+                )}
                 {!item.quantity && !item.unit && (
                   <Pressable
                     accessibilityRole="button"
@@ -462,6 +492,7 @@ const create_styles = (colors: Palette) =>
     details: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44 },
     summary: { marginTop: 12, padding: 14, borderRadius: 16, backgroundColor: colors.surface },
     iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
+    soon: { minHeight: 44, minWidth: 44, justifyContent: "center", paddingHorizontal: 8 },
     backdrop: { flex: 1, backgroundColor: colors.scrim },
     sheet: { backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 6 },
   });

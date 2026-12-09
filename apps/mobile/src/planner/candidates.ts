@@ -4,7 +4,7 @@ import type { CurrentRecipe } from "../AppContext";
 import { bundled_photo_uri, bundled_recipe, current_bundled_copy } from "../recipes/bundled";
 import { COLLECTION } from "../recipes/collectionPhotos";
 import { NO_IMAGE, type SavedRecipe } from "../recipes/types";
-import { saved_as_current } from "../saved/savedCover";
+import { saved_as_current, saved_bundled_dish } from "../saved/savedCover";
 import type { Candidate } from "./pantryMatch";
 import { dish_by_id } from "../recipes/dishById";
 
@@ -23,7 +23,7 @@ export const saved_candidates = (items: SavedRecipe[]): Candidate[] =>
     kind: s.kind,
     recipe: s.recipe,
     saved_id: s.id,
-    ...(s.bundled_id ? { bundled_id: s.bundled_id } : {}),
+    bundled_id: saved_bundled_dish(s)?.id,
     ...(s.ai ? { ai: true } : {}),
     ...(s.mine ? { mine: true } : {}),
   }));

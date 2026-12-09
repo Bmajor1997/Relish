@@ -2,6 +2,7 @@
 // device, not per account, because the tour runs before sign-in.
 import type { KeyValueStorage } from "../saved/savedRecipes";
 import { DIETS, type Diet, type Kind } from "../recipes/types";
+import { is_health_goal, type HealthGoal } from "../health/goals";
 
 /** What the person wants more of on Home. Both kinds always show; this only changes the mix. */
 export type Interest = "cocktails" | "meals" | "both";
@@ -10,8 +11,12 @@ export const INTERESTS: Interest[] = ["cocktails", "meals", "both"];
 /** How the tour ended: "create" goes on to make an account, "sign-in" was "I already have an account". */
 export type Entry = "create" | "sign-in";
 
-export type Onboarding = { done: boolean; interest: Interest; diets: Diet[]; entry: Entry };
-export const DEFAULT_ONBOARDING: Onboarding = { done: false, interest: "both", diets: [], entry: "create" };
+/**
+ * `goals`: "What would you like more of?" (empty is "None of these"). `show_calories`: Settings' "Show calories"
+ * switch; when off, calories are hidden everywhere. Both are kept with the other answers, on this device.
+ */
+export type Onboarding = { done: boolean; interest: Interest; diets: Diet[]; entry: Entry; goals: HealthGoal[]; show_calories: boolean };
+export const DEFAULT_ONBOARDING: Onboarding = { done: false, interest: "both", diets: [], entry: "create", goals: [], show_calories: true };
 
 const KEY = "recipeak.onboarding.v1";
 // Answers saved before the app was respelled Recipeak, read once so nobody sees the tour again.
@@ -37,6 +42,8 @@ export function parse_onboarding(raw: string | null): Onboarding {
     interest: is_interest(v.interest) ? v.interest : "both",
     diets,
     entry: v.entry === "sign-in" ? "sign-in" : "create",
+    goals: Array.isArray(v.goals) ? [...new Set(v.goals.filter(is_health_goal))] : [],
+    show_calories: v.show_calories !== false,
   };
 }
 

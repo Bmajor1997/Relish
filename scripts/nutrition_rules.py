@@ -69,7 +69,7 @@ WEIGHT_UNITS = {"lb": 453.592, "lbs": 453.592, "pound": 453.592, "pounds": 453.5
                 "ounces": 28.3495, "g": 1.0, "kg": 1000.0}
 VOLUME_CUPS = {"cup": 1, "cups": 1, "tbsp": 1 / 16, "tablespoon": 1 / 16, "tablespoons": 1 / 16, "tsp": 1 / 48, "teaspoon": 1 / 48,
                "teaspoons": 1 / 48, "quart": 4, "quarts": 4, "pint": 2, "pints": 2, "fl oz": 1 / 8, "pinch": 1 / 768,
-               "big pinch": 1 / 384, "dash": 1 / 384, "ml": 1 / 236.588, "l": 1000 / 236.588}
+               "big pinch": 1 / 384, "dash": 1 / 384, "bar spoon": 1 / 48, "barspoon": 1 / 48, "ml": 1 / 236.588, "l": 1000 / 236.588}
 CONTAINERS = ("can", "cans", "jar", "jars", "bottle", "bottles", "tube", "packet", "bag", "box", "carton", "package")
 # Words that only say "about this much": they can't be weighed, so the amount counts as unknown.
 VAGUE = ("handful", "large handful", "servings", "portions", "small handful", "splash")
@@ -196,7 +196,38 @@ def ingredient_grams(food, ingredient):
     return (r[0] * per, r[1] * per), how
 
 
-GARNISH = re.compile(r"\b(?:garnish|to garnish|for garnish)\b", re.I)
+def drink_ingredient_grams(food, ingredient):
+    """Count drink fruit/vegetable pieces as pieces, never as whole produce.
+
+    Bar cuts vary. These disclosed portion estimates use the same USDA food's whole-fruit weights;
+    lemon's 7 g wedge/slice and pineapple's 56 g thin slice are USDA household portions.
+    Explicit weight/volume measurements and whole fruit cut up afterwards keep their written amounts.
+    """
+    unit = ingredient["unit"].lower().strip()
+    name = re.split(r",|\(|\b(?:cut|into|in|halved|sliced|diced|chopped|torn)\b",
+                    ingredient["item"].lower(), maxsplit=1)[0]
+    shape = re.search(r"\b(half[- ]wheels?|slices?|wheels?|wedges?)\b", unit or name)
+    if not shape or (unit and not re.fullmatch(r"(?:thin |thick )?(?:half[- ]wheels?|slices?|wheels?|wedges?)", unit)):
+        return ingredient_grams(food, ingredient)
+    if food.group not in ("fruit", "vegetable") and food.key not in ("lemon", "lime"):
+        return ingredient_grams(food, ingredient)
+    piece = shape[1].rstrip("s").replace(" ", "-")
+    # A citrus wheel/wedge is estimated as 1/8 fruit; a half-wheel is half that portion.
+    portions = {"orange": 131 / 8, "lemon": 7, "lime": 67 / 8, "apple": 182 / 8,
+                "pineapple": 56, "cucumber": 301 / (66 if "thin" in (unit + " " + name) else 33)}
+    if food.key not in portions:
+        raise Unknown(f"no weight for a {piece} of {food.key}")
+    amount = amount_range(ingredient["amount"])
+    if amount is None:
+        raise Unknown("no amount")
+    per = portions[food.key] / (2 if piece == "half-wheel" else 1)
+    how = f"Relish portion estimate: 1 {piece} of {food.key} = {per:g} g"
+    if food.key == "lemon" and piece != "half-wheel":
+        how = f"USDA household portion: 1 {piece} of lemon = 7 g"
+    return (amount[0] * per, amount[1] * per), how
+
+
+GARNISH = re.compile(r"\b(?:garnish|to garnish|for garnish|for the rim|to rim|for rimming)\b", re.I)
 OPTIONAL = re.compile(r"\boptional\b|\bnot eaten\b|\bfor the steamer\b|\bfor lining\b", re.I)
 FRYING = re.compile(r"\bfor (?:deep[- ]|shallow[- ]|pan[- ])?frying\b|\bfor the fryer\b|\bdeep-frying\b", re.I)
 # Salt for water that is drained away: how much the food keeps isn't known.
@@ -328,6 +359,11 @@ def expand_lines(ingredients, foods):
             yield {"amount": m["amount"], "unit": (m["unit"] or "").strip(), "item": name}, ingredient
 
 
+DRINK_CITRUS_PEEL = re.compile(
+    r"\b(?:orange|lemon|lime|grapefruit|citrus)\b.*\b(?:peels?|twists?)\b|"
+    r"\b(?:peels?|twists?)\b.*\b(?:orange|lemon|lime|grapefruit|citrus)\b", re.I)
+
+
 def measure_recipe(recipe, foods, subset):
     """Everything the build stores for one meal recipe or version.
 
@@ -341,15 +377,25 @@ def measure_recipe(recipe, foods, subset):
     small_gaps = collections.defaultdict(set)  # nutrients USDA has no value for, in a few grams of an ingredient
     excluded = []
     plant_q_lo = plant_total_hi = 0.0
+    veg_lo = fruit_lo = 0.0  # vegetables and whole fruit on their own, for Veggie-packed and fruit and veg servings
+    # A drink's "oz" is a fluid ounce (a meal's is a weight), and its bitters come in dashes.
+    drink = bool(recipe.get("cocktail"))
     plant_names = set()
     plant_problem = None
     for ingredient, whole in expand_lines(recipe["ingredients"], foods):
         item = ingredient["item"]
-        food, mentioned = match_food(foods, item)
         row = {"line": f'{ingredient["amount"]} {ingredient["unit"]} {item}'.strip(), "food": None}
         if whole is not ingredient:
             row["part_of"] = f'{whole["amount"]} {whole["unit"]} {whole["item"]}'.strip()
         rows.append(row)
+        # Expressed citrus peels and twists flavour drinks but are not whole fruit servings. Exclude these garnish
+        # lines before the meal mappings can give "1 orange peel" the USDA weight of a whole orange. Measured juice
+        # and actual whole fruit still follow the ordinary mappings; meal zest/peels used in cooking are unchanged.
+        if drink and DRINK_CITRUS_PEEL.search(item) and not re.search(r"\bjuice\b", item, re.I):
+            row["nutrition"] = "left out (citrus peel or twist garnish)"
+            excluded.append(item)
+            continue
+        food, mentioned = match_food(foods, item)
         # "olive oil, plus more to serve": the measured part is in the dish; only the extra is for the table. A part of a
         # combined line keeps the whole line's "to serve" or "optional".
         flags = re.sub(r"\bplus (?:more|extra)\b[^,;()]*", "", whole["item"] if whole is not ingredient else item)
@@ -399,8 +445,16 @@ def measure_recipe(recipe, foods, subset):
         if alternatives:
             row["alternatives"] = [f.key for f in mentioned]
             notes.add(f"'{item}': worked out with the first option, {food.key}")
+        if drink:
+            unit = re.sub(r"\s*\(.*\)$", "", ingredient["unit"].lower().strip())
+            if unit in ("oz", "ounce", "ounces") and food.cup:
+                ingredient = {**ingredient, "unit": "fl oz"}
+            elif unit in ("dashes", "drops", "drop"):
+                ingredient = {**ingredient, "unit": "dash"}
         try:
-            (lo, hi), how = ingredient_grams(food, ingredient)
+            (lo, hi), how = (drink_ingredient_grams if drink else ingredient_grams)(food, ingredient)
+            if how.startswith("Relish portion estimate"):
+                notes.add(how)
             row["grams"] = [round(lo, 1), round(hi, 1)]
             row["how"] = how
             if lo != hi:
@@ -498,6 +552,10 @@ def measure_recipe(recipe, foods, subset):
             hi = max(hi, hi * max((f.cooked_yield or 1.0) for f in mentioned) / grow)
         if qualifies:
             plant_q_lo += lo * grow
+            if food.group == "vegetable":
+                veg_lo += lo * grow
+            elif food.group == "fruit":
+                fruit_lo += lo * grow
             plant_total_hi += hi * grow
             plant_names.add(food.plant_name or food.key)
         else:
@@ -527,6 +585,8 @@ def measure_recipe(recipe, foods, subset):
         "share": round(plant_q_lo / plant_total_hi, 3) if plant_total_hi else 0,
         "per_serving_g": round(plant_q_lo / servings),
         "plants": len(plant_names),
+        "veg_per_serving_g": round(veg_lo / servings),
+        "fruit_per_serving_g": round(fruit_lo / servings),
     }
     return {"ingredients": rows, "nutrition": nutrition, "unknown": unknown_main, "plant": plant}
 

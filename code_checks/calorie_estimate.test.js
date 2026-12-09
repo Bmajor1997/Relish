@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { create_app } from "../server/app.js";
 import { create_usage_store } from "../server/usage_store.js";
 import { local_calorie_estimate, normalize_calorie_text, validate_calorie_estimate } from "../server/calorie_estimate.js";
-const answer = {items:[{name:"Gatorade Thirst Quencher",quantity:20,unit:"fl oz",grams_or_ml:591,calories:130,confidence:"medium"}]};
+const answer = {items:[{name:"Gatorade Thirst Quencher",quantity:20,unit:"fl oz",grams_or_ml:591,calories:130,protein_g:0,fiber_g:0,fruit_veg_servings:0,confidence:"medium"}]};
 test("normalization keeps portions; estimates validate and clamp without trusting model totals", () => {
  assert.equal(normalize_calorie_text("  20 OZ  Gatorade  "),"20 oz gatorade");
  assert.notEqual(normalize_calorie_text("20 oz Gatorade"),normalize_calorie_text("12 oz Gatorade"));
@@ -50,4 +50,31 @@ test("default daily allowances distinguish free and Premium accounts",()=>{
  assert.throws(()=>store.use_calorie_estimate("free",false));
  for(let i=0;i<180;i++) store.use_calorie_estimate("paid",true);
  assert.throws(()=>store.use_calorie_estimate("paid",true));
+});
+
+test("estimates carry protein, fiber and fruit and veg servings per item, validated and capped", () => {
+ const meal = {items:[
+  {name:"grilled chicken breast",quantity:1,unit:"breast",grams_or_ml:170,calories:280,protein_g:52.44,fiber_g:0,fruit_veg_servings:0,confidence:"medium"},
+  {name:"side salad",quantity:1,unit:"bowl",grams_or_ml:160,calories:40,protein_g:2,fiber_g:3.2,fruit_veg_servings:2,confidence:"medium"},
+ ]};
+ const out = validate_calorie_estimate(meal);
+ assert.deepEqual(out.items.map((i)=>[i.protein_g,i.fiber_g,i.fruit_veg_servings]),[[52.4,0,0],[2,3.2,2]]);
+ assert.equal(out.total_protein_g,54.4);assert.equal(out.total_fiber_g,3.2);assert.equal(out.total_fruit_veg_servings,2);
+ const huge = validate_calorie_estimate({items:[{...meal.items[0],protein_g:9999,fiber_g:999,fruit_veg_servings:99}]}).items[0];
+ assert.deepEqual([huge.protein_g,huge.fiber_g,huge.fruit_veg_servings],[300,100,20]);
+ for (const bad of [NaN,-1,"12",Infinity]) for (const key of ["protein_g","fiber_g","fruit_veg_servings"]) assert.throws(()=>validate_calorie_estimate({items:[{...meal.items[0],[key]:bad}]}));
+ // An answer without them (older cache or a partial reply) reads as unknown, never as zero.
+ const older = validate_calorie_estimate({items:[{name:"toast",quantity:1,unit:"slice",grams_or_ml:25,calories:70,confidence:"high"}]});
+ assert.equal(older.items[0].protein_g,null);assert.equal(older.total_protein_g,null);
+ const local = local_calorie_estimate("2 bananas");
+ assert.equal(local.items[0].fruit_veg_servings,3);assert.ok(local.total_protein_g>2);assert.ok(local.total_fiber_g>5);
+ assert.equal(local_calorie_estimate("2 eggs").total_fruit_veg_servings,0);
+});
+test("the AI is asked for the new fields, and the route returns them from the mocked AI",async(t)=>{
+ const {calorie_payload} = await import("../server/calorie_estimate.js");
+ const schema = calorie_payload("a sandwich","food","m").text.format.schema.properties.items.items;
+ for (const key of ["protein_g","fiber_g","fruit_veg_servings"]) { assert.ok(schema.required.includes(key)); assert.equal(schema.properties[key].type,"number"); }
+ const s=await start(t);
+ const reply=await s.post({text:"20 oz gatorade"});
+ assert.equal(reply.status,200);assert.equal(reply.body.items[0].protein_g,0);assert.equal(reply.body.total_fruit_veg_servings,0);assert.equal(s.calls(),1);
 });

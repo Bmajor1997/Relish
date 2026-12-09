@@ -61,6 +61,13 @@ import { TipBubble } from "../ui/TipBubble";
 import { Button, Chip, fonts, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { useStoreReviewPrompt } from "../review/useStoreReviewPrompt";
 import { dish_by_id } from "../recipes/dishById";
+import { recipe_badges } from "../health/badges";
+import { drink_line, standard_drinks } from "../health/drinks";
+import { health_facts, known } from "../health/facts";
+import { RecipeBadges } from "../health/HealthBadges";
+import { lighter_comparison } from "../health/lighter";
+import { bundled_lighter } from "../health/lighterVersion";
+import { useHealthSettings } from "../health/useHealth";
 
 type Ready = Extract<CurrentRecipe, { status: "ready" }>;
 
@@ -461,6 +468,8 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   const base = addition && original ? original : recipe;
   // The standard recipe that was on screen before a diet version, so switching back never asks the server again.
   const [standard, set_standard] = useState<{ recipe: Recipe; ai?: boolean } | null>(null);
+  // The recipe the Lighter version replaced, while it shows; tapping Lighter again goes straight back to it.
+  const [lighter_from, set_lighter_from] = useState<Recipe | null>(null);
 
   // A new version (another match or a diet) starts at its own serving size.
   if (recipe !== shownRecipe) {
@@ -470,7 +479,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   // Another dish (a typed correction or another match) starts with its own versions: nothing chosen or remembered
   // for the last dish carries over to it. The name comes from the match, or (a recipe opened from Saved has none) from
   // the standard recipe, never from the version on screen, whose title changes ("Gimlet (non-alcoholic)").
-  const stable_name = guesses[selected]?.name ?? (standard?.recipe ?? base).title;
+  const stable_name = guesses[selected]?.name ?? (standard?.recipe ?? lighter_from ?? base).title;
   const dish_identity = `${kind}|${stable_name}|${current.bundledId ?? ""}`;
   const [shown_dish, set_shown_dish] = useState(dish_identity);
   if (dish_identity !== shown_dish) {
@@ -478,6 +487,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     set_standard(null);
     set_addition(null);
     set_original(null);
+    set_lighter_from(null);
     set_diet(current.diet ?? null);
   }
 
@@ -550,7 +560,19 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     return diet === null && dish && regular ? bundled_diet_profile(dish.id, regular, kind) : diet_profile(base, kind);
   }, [current.bundledId, kind, diet, base]);
   // Only from the standard recipe: a vegetarian version of a meat dish doesn't get "Make it non-vegetarian".
-  const additions = diet === null && !mine ? additions_for(profile, kind) : [];
+  const additions = diet === null && !mine && !lighter_from ? additions_for(profile, kind) : [];
+  // A library dish's written lighter version, offered from its regular recipe (or while it shows) when it really is
+  // lighter by the build's numbers (health/lighter.ts).
+  const { show_calories } = useHealthSettings();
+  const lighter_offer = !mine && diet === null && !addition ? bundled_lighter(current.bundledId) : null;
+  const regular_now = current.bundledId ? bundled_version(current.bundledId, null)?.recipe : undefined;
+  const lighter =
+    lighter_offer &&
+    (lighter_from || (regular_now && recipe.title === regular_now.title && recipe.ingredients.length === regular_now.ingredients.length))
+      ? lighter_offer
+      : null;
+  const health = health_facts(recipe, kind);
+  const badges = mine ? [] : recipe_badges(health, show_calories);
   const tapHint = mine ? [] : myDiets.filter((d) => d !== diet && (profile.options.includes(d) || profile.status[d]?.status === "review"));
   const dietUnverified = diet !== null && !profile.fits.includes(diet);
 
@@ -716,6 +738,29 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     }
   }
 
+  /** "Lighter": the written lighter version, Premium like the other versions; tapping it again goes back. */
+  async function load_lighter() {
+    if (busy || version_pending.current || !lighter) return;
+    version_pending.current = true;
+    set_busy(true);
+    try {
+      set_problem(null);
+      set_notice(null);
+      if (lighter_from) {
+        set_current({ ...current, recipe: lighter_from, savedId: null });
+        set_lighter_from(null);
+        return;
+      }
+      const active = recipe_requests.begin();
+      if (!(await premium_or_problem(active)) || !active()) return;
+      set_lighter_from(recipe);
+      set_current({ ...current, recipe: lighter.recipe, savedId: null });
+    } finally {
+      version_pending.current = false;
+      set_busy(false);
+    }
+  }
+
   const after_save = useStoreReviewPrompt();
   async function toggle_save() {
     // One save or removal at a time: a double tap must not save twice or leave an extra photo behind.
@@ -786,11 +831,12 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   // way back to the original rather than versions of a drink that may already fit them.
   const sentence_only = diet !== null && recipe.ingredients.length === 0;
   // Someone's own recipe has no AI versions: it shows its "Already …" labels only.
-  const choices = mine
-    ? []
-    : sentence_only
-      ? [diet]
-      : DIETS.filter((d) => profile.options.includes(d) || profile.status[d]?.status === "review" || d === diet);
+  const choices =
+    mine || lighter_from
+      ? []
+      : sentence_only
+        ? [diet]
+        : DIETS.filter((d) => profile.options.includes(d) || profile.status[d]?.status === "review" || d === diet);
 
   const fixed_yield = recipe.ingredients.length === 0;
   // Keep the meal plan button beside Save. The shopping action sits with the ingredients it uses.
@@ -1032,10 +1078,11 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               </Text>
             </View>
           )}
-          {(choices.length > 0 || additions.length > 0) && (
+          {(choices.length > 0 || additions.length > 0 || !!lighter) && (
             <>
               <Text style={type.heading}>Recipe versions</Text>
               <View style={styles.wrap}>
+                {!!lighter && <Chip label="Lighter" selected={!!lighter_from} onPress={() => void load_lighter()} />}
                 {choices.map((d) => (
                   <Chip key={d} label={d} selected={d === diet} onPress={() => load_version(selected, d === diet ? null : d)} />
                 ))}
@@ -1049,17 +1096,24 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
                 ))}
               </View>
               {addition && <Notice>{`${ADDITION_HINTS[addition]}.`}</Notice>}
-              {(diet || addition) && (
+              {!!lighter && (
+                <Text style={[type.muted, { marginTop: 4 }]} testID="lighter-comparison" accessibilityLiveRegion="polite">
+                  {lighter_comparison(lighter.regular, lighter.lighter, show_calories)}
+                </Text>
+              )}
+              {(diet || addition || lighter_from) && (
                 <Button
                   label="Back to original recipe"
                   variant="secondary"
                   disabled={busy}
-                  onPress={() => void (addition ? load_addition(addition) : load_version(selected, null))}
+                  onPress={() => void (lighter_from ? load_lighter() : addition ? load_addition(addition) : load_version(selected, null))}
                 />
               )}
-              {photosLeft !== null && (choices.some(is_premium_diet) || additions.length > 0) && (
+              {photosLeft !== null && (choices.some(is_premium_diet) || additions.length > 0 || !!lighter) && (
                 <Text style={[type.muted, { marginTop: 4 }]}>
-                  {"Vegetarian and vegan versions, and versions with added meat, seafood, dairy or eggs, are part of Premium."}
+                  {lighter && !choices.some(is_premium_diet) && !additions.length
+                    ? "The Lighter version is part of Premium."
+                    : "Vegetarian, vegan and lighter versions, and versions with added meat, seafood, dairy or eggs, are part of Premium."}
                 </Text>
               )}
             </>
@@ -1183,6 +1237,16 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
                 : "A photo can't show every ingredient. Check labels if allergies matter. Leaving an ingredient out doesn't remove traces of it from shared kitchens or packaged foods."}
             </Text>
           </View>
+
+          <RecipeBadges badges={badges} />
+          {kind === "cocktail" && !mine && (
+            <Text style={[type.body, { marginTop: 12 }]} testID="drink-line">
+              {drink_line(known(health, "calories"), standard_drinks(recipe), show_calories)}
+            </Text>
+          )}
+          {kind === "cocktail" && !mine && (
+            <Text style={type.muted}>{"US standard drinks: 14 g of alcohol each, from typical strengths. Labels vary."}</Text>
+          )}
 
           {!mine && (
             <NutritionPanel

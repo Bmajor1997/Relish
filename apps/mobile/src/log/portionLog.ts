@@ -5,6 +5,14 @@ import type { Diet, Kind, Recipe } from "../recipes/types";
 import type { KeyValueStorage } from "../saved/savedRecipes";
 import { valid_calories } from "./calories";
 import { one_at_a_time_for } from "../saved/keyQueue";
+import type { DayExtras } from "../health/logFacts";
+import {
+  CALORIE_GOAL_MAX,
+  CALORIE_GOAL_MIN,
+  ESTIMATE_MAX_FIBER_G,
+  ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
+  ESTIMATE_MAX_PROTEIN_G,
+} from "../health/rules";
 
 export type LoggedNutrition = { per_serving: NutrientValues; at_least: NutrientKey[] };
 
@@ -20,6 +28,8 @@ export type ManualEntry = EntryBase & {
   name: string;
   calories?: number;
   estimated?: boolean;
+  /** Protein, fiber and fruit and veg for what was had, from the estimate (null where unknown). */
+  extras?: DayExtras;
   pending?: { text: string; kind: "food" | "drink"; multiplier: number; token: string };
 };
 
@@ -31,7 +41,7 @@ export type PortionEntry = EntryBase & {
   version: string;
   /** Servings for a meal, drinks for a cocktail; quarters allowed. */
   amount: number;
-  /** The per-serving nutrition shown on the recipe page when it was logged (meals with build numbers only). */
+  /** The per-serving nutrition shown on the recipe page when it was logged (meals and drinks with build numbers). */
   nutrition?: LoggedNutrition;
   /** An estimate already displayed by the recipe's nutrition panel. */
   calories_per_serving?: number;
@@ -52,6 +62,23 @@ const AT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 
 export const log_storage_name = (uid: string) => `mealsandmixers.log.v1.${encodeURIComponent(uid)}`;
 export const calorie_goal_storage_name = (uid: string) => `mealsandmixers.calorie-goal.v1.${encodeURIComponent(uid)}`;
+/** Glasses of water by local day ("YYYY-MM-DD"), kept for the last few weeks. */
+export const water_storage_name = (uid: string) => `mealsandmixers.water.v1.${encodeURIComponent(uid)}`;
+const MAX_GLASSES = 40;
+const WATER_DAYS_KEPT = 35;
+
+/** Protein, fiber and fruit and veg as stored: each a number in range or null. Anything else is dropped. */
+export function parse_extras(v: unknown): DayExtras | undefined {
+  if (!v || typeof v !== "object") return undefined;
+  const x = v as Record<string, unknown>;
+  const one = (n: unknown, max: number) => (typeof n === "number" && Number.isFinite(n) && n >= 0 && n <= max ? n : null);
+  const out = {
+    protein_g: one(x.protein_g, ESTIMATE_MAX_PROTEIN_G * MAX_AMOUNT),
+    fiber_g: one(x.fiber_g, ESTIMATE_MAX_FIBER_G * MAX_AMOUNT),
+    fruit_veg_servings: one(x.fruit_veg_servings, ESTIMATE_MAX_FRUIT_VEG_SERVINGS * MAX_AMOUNT),
+  };
+  return out.protein_g === null && out.fiber_g === null && out.fruit_veg_servings === null ? undefined : out;
+}
 
 /** Rounds to the nearest quarter and keeps it in range. */
 export function clean_amount(n: number): number {
@@ -141,6 +168,7 @@ export function parse_entries(v: unknown): LogEntry[] {
           name: x.name.trim().slice(0, 120),
           ...(valid_calories(x.calories) ? { calories: x.calories } : {}),
           ...(x.estimated === true ? { estimated: true } : {}),
+          ...(parse_extras(x.extras) ? { extras: parse_extras(x.extras) } : {}),
           ...(valid_pending(x.pending) ? { pending: x.pending } : {}),
         },
       ];
@@ -148,7 +176,7 @@ export function parse_entries(v: unknown): LogEntry[] {
     if (typeof x.amount !== "number") return [];
     if (typeof x.version !== "string" || !x.version || x.version.length > 40) return [];
     try {
-      const nutrition = x.kind === "meal" ? parse_nutrition(x.nutrition) : undefined;
+      const nutrition = parse_nutrition(x.nutrition);
       return [
         {
           id: x.id,
@@ -225,6 +253,19 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
     }).then(() => entry);
   }
   const goal_key = calorie_goal_storage_name(uid);
+  const water_key = water_storage_name(uid);
+  async function read_water(): Promise<Record<string, number>> {
+    const raw = await storage.getItem(water_key);
+    try {
+      const x = JSON.parse(raw ?? "{}") as Record<string, unknown>;
+      const out: Record<string, number> = {};
+      for (const [day, n] of Object.entries(x ?? {}))
+        if (/^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isInteger(n) && (n as number) > 0) out[day] = Math.min(MAX_GLASSES, n as number);
+      return out;
+    } catch {
+      return {};
+    }
+  }
   return {
     subscribe(listener: () => void) {
       listeners.add(listener);
@@ -242,30 +283,57 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
       }),
     set_goal(goal: number | null) {
       if (goal !== null && (!valid_calories(goal) || goal === 0)) throw new Error("Enter a calorie goal greater than zero.");
+      // The same bounds as the goal field (health/logFacts.ts check_calorie_goal): the last valid goal stays.
+      if (goal !== null && (goal < CALORIE_GOAL_MIN || goal > CALORIE_GOAL_MAX))
+        throw new Error(
+          `Choose a goal from ${CALORIE_GOAL_MIN.toLocaleString("en-US")} to ${CALORIE_GOAL_MAX.toLocaleString("en-US")} calories.`,
+        );
       return one_at_a_time(() => (goal === null ? storage.removeItem(goal_key) : storage.setItem(goal_key, String(goal))));
+    },
+    /** Glasses of water on each day asked for (0 when none). */
+    water: (days: readonly string[]) =>
+      one_at_a_time(async () => {
+        const all = await read_water();
+        return Object.fromEntries(days.map((d) => [d, all[d] ?? 0])) as Record<string, number>;
+      }),
+    /** "+ 1 glass" (change 1) and its undo (change -1). Returns the day's new count. */
+    change_water(day: string, change: 1 | -1) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error("Choose a day.");
+      return one_at_a_time(async () => {
+        const all = await read_water();
+        const next = Math.max(0, Math.min(MAX_GLASSES, (all[day] ?? 0) + change));
+        if (next) all[day] = next;
+        else delete all[day];
+        const kept = Object.keys(all).sort().slice(-WATER_DAYS_KEPT);
+        await storage.setItem(water_key, JSON.stringify(Object.fromEntries(kept.map((d) => [d, all[d]]))));
+        for (const listener of listeners) listener();
+        return next;
+      });
     },
     add(entry: NewEntry) {
       if (!AT.test(entry.at)) throw new Error("Choose a date and time.");
       if (entry.calories !== undefined) check_calories(entry.calories);
       if (entry.calories_per_serving !== undefined) check_calories(entry.calories_per_serving);
       const snapshot: PortionEntry = JSON.parse(JSON.stringify({ ...entry, id: new_id(), amount: clean_amount(entry.amount) }));
-      if (snapshot.kind === "cocktail") delete snapshot.nutrition;
       return append(snapshot);
     },
     add_manual(entry: NewManualEntry) {
       if (!AT.test(entry.at)) throw new Error("Choose a date and time.");
       if (entry.calories !== undefined) check_calories(entry.calories);
       if (entry.pending && !valid_pending(entry.pending)) throw new Error("Invalid pending estimate.");
+      const extras = parse_extras(entry.extras);
       const name = entry.name.trim().slice(0, 120);
       if (!name) throw new Error("Enter a food or drink name.");
-      return append({ ...entry, id: new_id(), manual: true, name } satisfies ManualEntry);
+      const { extras: _given, ...rest } = entry;
+      return append({ ...rest, ...(extras ? { extras } : {}), id: new_id(), manual: true, name } satisfies ManualEntry);
     },
-    fill_estimate(id: string, token: string, calories: number) {
+    fill_estimate(id: string, token: string, calories: number, extras?: DayExtras) {
       check_calories(calories);
+      const kept = parse_extras(extras);
       return change((entries) =>
         entries.map((e) => {
           if (!e.manual || e.id !== id || e.pending?.token !== token || e.calories !== undefined) return e;
-          const next = { ...e, calories, estimated: true };
+          const next = { ...e, calories, estimated: true, ...(kept ? { extras: kept } : {}) };
           delete next.pending;
           return next;
         }),

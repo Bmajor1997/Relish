@@ -91,6 +91,68 @@ FOODS = [
     # --- not food ------------------------------------------------------------------------------------------------------
     F("equipment", r"\bskewers?\b|\bcorn husks\b|\bbanana leaves\b|\bparchment\b|\bbutcher paper\b|\bfoil\b|\bwood, for smoking\b|\bhickory wood\b|\bstring\b(?! beans)|\b(?:napa )?cabbage leaves or parchment\b",
       None, "equipment"),
+    # --- drinks and mixers (cocktails; checked before the cooking liquids below) ---------------------------------------
+    # Spirits use USDA's 80-proof value (overproof and cask-strength lines use 100 proof). Liqueurs USDA doesn't list are
+    # worked out as a Relish estimate from USDA's 80-proof spirit and sugar (about 26% alcohol and 28% sugar by weight),
+    # and syrups as sugar (or honey) dissolved in water. Bitters, a few dashes, aren't in USDA data and aren't counted.
+    F("bitters", r"\bbitters\b|\bolive brine\b|\bbrine from the jar\b", None, "seasoning", cup=240, unmeasured=2),
+    F("coffee liqueur", r"\bcoffee liqueur\b|\bkahl[uú]a\b|\btia maria\b", "Alcoholic beverage, liqueur, coffee, 53 proof", "liquid", state="as sold", cup="fl oz"),
+    F("cream liqueur", r"\birish cream\b|\bcream liqueur\b|\bbaileys\b", "Alcoholic beverage, liqueur, coffee with cream, 34 proof", "liquid", state="as sold",
+      cup="fl oz"),
+    F("creme de menthe", r"\bcr[eè]me de menthe\b|\bcr[eè]me de cacao\b", "Alcoholic beverage, creme de menthe, 72 proof", "liquid", state="as sold", cup="fl oz"),
+    F("liqueur", r"\bliqueurs?\b|\bcointreau\b|\btriple sec\b|\bcura[cç]ao\b|\bgrand marnier\b|\bcampari\b|\baperol\b|\bcynar\b|\bamaro\b|"
+      r"\bfernet(?:-branca)?\b|\bchartreuse\b|\bb[ée]n[ée]dictine\b|\bgalliano\b|\bst[- ]germain\b|\bchambord\b|\bcr[eè]me de (?:cassis|violette|m[uû]re|"
+      r"peche|pêche|banane|noyaux)\b|\bamaretto\b|\bschnapps\b|\bvelvet falernum\b|\bfalernum\b(?! syrup)|\bdrambuie\b|\ballspice dram\b|\bj[äa]germeister\b|\bsloe gin\b|"
+      r"\bapricot brandy\b|\bmaraschino\b(?! cherr)|\bsouthern comfort\b|\bfrangelico\b|\bdisaronno\b|\blicor 43\b|\bheering\b|\bpimm'?s\b|"
+      r"\bpastis\b|\bsambuca\b|\blimoncello\b|\bamer picon\b|\bpunt e mes\b|\baperitivo\b|\bsuze\b|\bstrega\b|\baverna\b|\bmontenegro\b|\bramazzotti\b",
+      None, "other", state="as sold", cup=250, tbsp=15.6, parts=[("Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof", 0.6),
+                                                ("Sugars, granulated", 0.28)]),
+    F("sweet wine", r"\bsweet vermouth\b|\b(?:vegan )?(?:sweet |red |rosso |ruby |tawny )?(?:vermouth rosso|port)\b(?! wine vinegar)|\bcream sherry\b|"
+      r"\boloroso\b|\blillet\b|\bcocchi\b|\bdubonnet\b|\b(?:vegan )?sweet vermouth\b|\bblanc vermouth\b|\bbianco vermouth\b|\bvermouth\b(?=.*\b(?:sweet|rosso|red)\b)",
+      "Alcoholic beverage, wine, dessert, sweet", "liquid", state="as sold", cup="fl oz"),
+    F("dry wine", r"\bdry vermouth\b|\bvermouth\b|\b(?:fino|manzanilla|amontillado|dry) sherry\b|\bsherry\b(?! vinegar)",
+      "Alcoholic beverage, wine, dessert, dry", "liquid", state="as sold", cup="fl oz"),
+    F("sparkling wine", r"\bchampagne\b|\bprosecco\b|\bcava\b|\bsparkling wine\b|\bros[ée] (?:wine|champagne|prosecco)\b|\bcr[ée]mant\b",
+      "Alcoholic beverage, wine, table, white", "liquid", state="as sold", cup="fl oz"),
+    F("overproof spirit", r"\boverproof\b|\bcask[- ]strength\b|\bbottled[- ]in[- ]bond\b|\b100[- ]proof\b",
+      "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 100 proof", "liquid", state="as sold", cup="fl oz"),
+    F("spirit", r"\b(?:gin|genever|jenever|vodka|rum|rhum|cacha[cç]a|tequila|mezcal|whiske?y|bourbon|rye|scotch|brandy|cognac|armagnac|calvados|"
+      r"applejack|pisco|aquavit|akvavit|absinthe|shochu|soju|grappa|aguardiente|sotol|baijiu|eau de vie|kirsch(?:wasser)?|slivovitz)\b(?! bread| flour| vinegar| extract| flavou?ring)",
+      "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof", "liquid", state="as sold", cup="fl oz"),
+    F("ginger beer", r"\bginger (?:beer|ale)\b", "Beverages, carbonated, ginger ale", "liquid", state="as sold", cup="fl oz"),
+    F("cola", r"\bcola\b|\bcoca-cola\b|\bcoke\b", "Beverages, carbonated, cola, regular", "liquid", state="as sold", cup="fl oz"),
+    F("lemon-lime soda", r"\blemon-lime soda\b|\bsparkling lemonade\b|\bgrapefruit soda\b|\bsquirt\b|\bsprite\b|\b7 ?up\b",
+      "Beverages, carbonated, lemon-lime soda, no caffeine", "liquid", state="as sold", cup="fl oz"),
+    F("tonic", r"\btonic(?: water)?\b", "Beverages, carbonated, tonic water", "liquid", state="as sold", cup="fl oz"),
+    F("soda water", r"\bsoda water\b|\bclub soda\b|\bsparkling water\b|\bseltzer\b|\bsparkling mineral water\b",
+      "Beverages, carbonated, club soda", "liquid", state="as sold", cup="fl oz"),
+    F("lemonade", r"\blemonade\b", "Lemonade, frozen concentrate, white, prepared with water", "liquid", state="as sold", cup="cup"),
+    F("grenadine", r"\bgrenadine\b", "Syrups, grenadine", "sweetener", tbsp="tbsp", tsp="tsp"),
+    F("honey syrup", r"\bhoney syrup\b", None, "sweetener", cup=288, parts=[("Honey", 0.59)]),
+    F("rich syrup", r"\brich (?:simple |demerara )?syrup\b|\b2:1 (?:simple )?syrup\b", None, "sweetener", cup=330, parts=[("Sugars, granulated", 0.63)]),
+    F("simple syrup", r"\b(?:simple|demerara|ginger|raspberry|vanilla|passion fruit|lavender|rosemary|cardamom|cinnamon|lemongrass|"
+      r"fennel-seed|cane|passionfruit|rhubarb|cacao nib|basil|mint|thyme|hibiscus|strawberry|blackberry|blueberry|pineapple|chili|jalape[nñ]o|sage|honeydew|"
+      r"orgeat|almond orgeat)\s*syrup\b|\borgeat\b|\bgomme\b|\bsugar syrup\b|\bfalernum syrup\b",
+      None, "sweetener", cup=310, parts=[("Sugars, granulated", 0.46)]),
+    F("grapefruit juice", r"\bgrapefruit juice\b", "Grapefruit juice, white, raw", "fruit_juice", cup="cup"),
+    F("pineapple juice", r"\bpineapple juice\b", "Pineapple juice, canned or bottled, unsweetened, without added ascorbic acid", "fruit_juice", cup="cup"),
+    F("cranberry juice cocktail", r"\bcranberry juice cocktail\b|\bcranberry juice\b(?!.*unsweetened)(?<!unsweetened cranberry juice)",
+      "Cranberry juice cocktail, bottled", "fruit_juice", cup="cup"),
+    F("cranberry juice", r"\bunsweetened cranberry juice\b|\bcranberry juice, unsweetened\b", "Cranberry juice, unsweetened", "fruit_juice", cup="cup"),
+    F("tomato juice", r"\btomato juice\b(?!, ?(?:packed|in))|\bclamato\b", "Tomato juice, canned, with salt added", "fruit_juice", cup="cup"),
+    F("apple juice", r"\bapple juice\b|\bapple cider\b(?! vinegar)", "Apple juice, canned or bottled, unsweetened, without added ascorbic acid",
+      "fruit_juice", cup="cup"),
+    F("pomegranate juice", r"\bpomegranate juice\b", "Pomegranate juice, bottled", "fruit_juice", cup="cup"),
+    F("passion fruit juice", r"\bpassion fruit juice\b", "Passion-fruit juice, yellow, raw", "fruit_juice", cup="cup"),
+    F("peach nectar", r"\bpeach nectar\b", "Peach nectar, canned, without added ascorbic acid", "fruit_juice", cup="cup"),
+    F("apricot nectar", r"\bapricot nectar\b", "Apricot nectar, canned, without added ascorbic acid", "fruit_juice", cup="cup"),
+    F("pear nectar", r"\bpear nectar\b", "Pear nectar, canned, without added ascorbic acid", "fruit_juice", cup="cup"),
+    F("mango nectar", r"\bmango nectar\b", "Mango nectar, canned", "fruit_juice", cup="cup"),
+    F("guava nectar", r"\bguava nectar\b", "Guava nectar, canned, with added ascorbic acid", "fruit_juice", cup="cup"),
+    F("coconut water", r"\bcoconut water\b", "Nuts, coconut water (liquid from coconuts)", "liquid", state="as sold", cup="cup"),
+    F("cream of coconut", r"\bcream of coconut\b", "Nuts, coconut cream, canned, sweetened", "sweetener", cup="cup"),
+    F("black tea", r"\b(?:black|green|hibiscus|brewed)(?: \w+)? tea\b|\bstrong brewed tea\b", "Beverages, tea, black, brewed, prepared with tap water",
+      "liquid", state="as sold", cup="fl oz"),
     # --- liquids left out of the dish weight -------------------------------------------------------------------------
     F("anchovy broth", r"\banchovy(?:-kelp)? (?:broth|stock)\b", None, "liquid", cup=240, pending="anchovy broth"),
     F("water", r"\b(?:water|ice)\b(?! chestnut)(?!melon)", None, "liquid"),
@@ -624,6 +686,7 @@ FOODS = [
       "Pork, fresh, shoulder, whole, separable lean and fat, cooked, roasted", "protein", cup=140),
     F("cooked beef", r"\b(?:cooked|shredded) beef\b|\bbeef(?: or goat)?, cooked\b", "Beef, chuck, arm pot roast, separable lean and fat, trimmed to 1/8\" fat, all grades, cooked, braised",
       "protein", cup=140),
+    F("lean ground beef", r"\bground beef \(93% lean\)|\b93% lean ground beef\b|\blean ground beef\b", "Beef, ground, 93% lean meat / 7% fat, raw", "protein"),
     F("ground beef 80/20", r"\bground chuck\b|\bground beef \(80/20\)", "Beef, ground, 80% lean meat / 20% fat, raw", "protein"),
     F("ground beef", r"\bground beef\b|\bbeef mince\b", "Beef, ground, 85% lean meat / 15% fat, raw", "protein"),
     F("flank steak", r"\b(?:flank|skirt)(?: steak)?\b", "Beef, flank, steak, separable lean and fat, trimmed to 0\" fat, choice, raw", "protein"),
@@ -723,6 +786,7 @@ FOODS = [
     F("grated cheese", r"\bgrated cheese\b", "Cheese, NFS", "dairy", cup="cup"),
     F("oaxaca cheese", r"\boaxaca cheese\b|\bquesillo\b", "Cheese, oaxaca, solid", "dairy", cup=113),
     F("cheddar", r"\bcheddar\b", "Cheese, cheddar", "dairy", cup="cup, shredded", units={"slice": 28}, brand=True),
+    F("nonfat greek yogurt", r"\b(?:nonfat|non-fat|fat-free|0%)(?: plain)? greek yogh?urt\b", "Yogurt, Greek, plain, nonfat", "dairy", cup=245, brand=True),
     F("greek yogurt", r"\b(?:plain )?greek yogh?urt\b", "Yogurt, Greek, plain, whole milk", "dairy", cup=245, brand=True),
     F("yogurt", r"\b(?:plain )?(?:whole-milk )?(?:plain )?yogh?urt\b", "Yogurt, plain, whole milk, 8 grams protein per 8 ounce", "dairy", cup="cup"),
     F("crema", r"\b(?:mexican )?crema\b", "Crema Mexicana (Lakeview Farms), branded", "dairy", cup=224, tbsp=14),
@@ -735,10 +799,12 @@ FOODS = [
       cup="cup", can_oz=13.5),
     F("evaporated milk", r"\bevaporated milk\b", "Milk, canned, evaporated, with added vitamin D and without added vitamin A", "dairy", cup="cup", can_oz=12),
     F("condensed milk", r"\b(?:sweetened )?condensed milk\b", "Milk, canned, condensed, sweetened", "sweetener", cup="cup", can_oz=14),
+    F("low-fat milk", r"\b(?:1%|low-?fat|lowfat) milk\b", "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D", "dairy", cup="cup"),
     F("milk", r"\bmilk\b", "Milk, whole, 3.25% milkfat, with added vitamin D", "dairy", cup="cup"),
     F("unsalted butter", r"\b(?:cold |softened |melted )?unsalted butter\b", "Butter, without salt", "fat", tbsp="tbsp", units={"stick": 113}),
     F("ghee", r"\bghee\b|\bclarified butter\b", "Butter oil, anhydrous", "fat", tbsp="tbsp"),
     F("butter", r"\bbutter\b(?! (?:beans|lettuce))", "Butter, salted", "fat", tbsp="tbsp", units={"stick": 113}),
+    F("part-skim mozzarella", r"\bpart[- ]skim mozzarella\b", "Cheese, mozzarella, low moisture, part-skim", "dairy", cup=113, units={"slice": 28}),  # a cup shredded: 4 oz
     F("mozzarella", r"\b(?:low-moisture )?(?:whole-milk )?mozzarella\b", "Cheese, mozzarella, whole milk", "dairy", cup="cup, shredded",
       brand=True),
     F("ricotta", r"\b(?:whole-milk )?ricotta\b", "Cheese, ricotta, whole milk", "dairy", cup="cup"),
@@ -793,7 +859,7 @@ FOODS = [
     F("yeast", r"\byeast\b(?! extract)", "Leavening agents, yeast, baker's, active dry", "seasoning", tsp="tsp"),
     F("espresso", r"\bespresso\b", "Beverages, coffee, brewed, espresso, restaurant-prepared", "liquid", cup="fl oz"),
     F("coffee", r"\bcoffee\b", "Beverages, coffee, brewed, prepared with tap water", "liquid", cup="cup"),
-    F("beer", r"\bbeer\b", "Alcoholic beverage, beer, regular, all", "liquid", cup="fl oz", can_oz=12),
+    F("beer", r"\bbeer\b|\bguinness\b|\blager\b|\bstout\b|\bpilsner\b", "Alcoholic beverage, beer, regular, all", "liquid", cup="fl oz", can_oz=12),
     F("dashi", r"\b(?:kombu )?dashi\b", None, "liquid", cup=240, pending="dashi"),
     F("pomegranate molasses", r"\bpomegranate molasses\b|\bmolasses\b", "Molasses", "sweetener", cup="cup", tbsp="serving 1 tbsp"),
     F("small herbs", r"\bginseng\b|\bvanilla bean\b|\bcurry leaves\b|\bpandan\b|\bgalangal\b|\bguascas\b|\bkaffir lime|\bmakrut\b|\bdried limes?\b|\bloomi\b|\bkaffir\b|\blime leaf|\blime leaves\b|\bherbes de provence\b|\bsichuan pepper|\bsansho\b|\bajwain\b|\bstar anise\b|\bjuniper\b|\bsumac\b|\bza'atar\b|\baleppo\b|\bshichimi\b|\bwasabi\b|\buziza\b|\bepazote\b",
@@ -869,5 +935,5 @@ FOODS = [
       cup="cup packed", tsp="tsp"),
     F("powdered sugar", r"\bpowdered sugar\b|\bicing sugar\b|\bconfectioners'? sugar\b", "Sugars, powdered", "sweetener", cup="cup unsifted", tbsp="tbsp unsifted"),
     F("rock sugar", r"\brock sugar\b", "Yellow Rock Sugar (N.A. Trading Company), branded", "sweetener", units={"piece": 12}, unmeasured=12),
-    F("sugar", r"\bsugar\b", "Sugars, granulated", "sweetener", cup="cup", tsp="tsp", units={"piece": 12}),
+    F("sugar", r"\bsugar\b", "Sugars, granulated", "sweetener", cup="cup", tsp="tsp", units={"piece": 12}, each=4),  # a sugar cube: about 4 g
 ]

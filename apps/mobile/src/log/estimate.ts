@@ -1,8 +1,43 @@
+import { ESTIMATE_MAX_FIBER_G, ESTIMATE_MAX_FRUIT_VEG_SERVINGS, ESTIMATE_MAX_PROTEIN_G } from "../health/rules";
+import type { DayExtras } from "../health/logFacts";
+
 export type CalorieEstimate = {
-  items: { name: string; quantity: number; unit: string; grams_or_ml: number; calories: number; confidence: "high" | "medium" | "low" }[];
+  items: {
+    name: string;
+    quantity: number;
+    unit: string;
+    grams_or_ml: number;
+    calories: number;
+    /** Per item, from the server (older answers have none): null or missing means unknown. */
+    protein_g?: number | null;
+    fiber_g?: number | null;
+    fruit_veg_servings?: number | null;
+    confidence: "high" | "medium" | "low";
+  }[];
   total_calories: number;
   understood_as: string;
 };
+const EXTRA_CAPS = {
+  protein_g: ESTIMATE_MAX_PROTEIN_G,
+  fiber_g: ESTIMATE_MAX_FIBER_G,
+  fruit_veg_servings: ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
+};
+type ExtraKey = keyof typeof EXTRA_CAPS;
+const EXTRA_KEYS = Object.keys(EXTRA_CAPS) as ExtraKey[];
+const bad_extra = (item: CalorieEstimate["items"][number], key: ExtraKey) => {
+  const n = item[key];
+  return n !== undefined && n !== null && (typeof n !== "number" || !Number.isFinite(n) || n < 0 || n > EXTRA_CAPS[key]);
+};
+/** An estimate's protein, fiber and fruit and veg for the portion chosen; null unless every item knows that nutrient. */
+export function estimate_extras(estimate: CalorieEstimate, multiplier: number): DayExtras {
+  const total = (key: ExtraKey) => {
+    const known = estimate.items.filter((i) => typeof i[key] === "number");
+    return known.length && known.length === estimate.items.length
+      ? Math.round(known.reduce((n, i) => n + (i[key] as number), 0) * multiplier * 10) / 10
+      : null;
+  };
+  return { protein_g: total("protein_g"), fiber_g: total("fiber_g"), fruit_veg_servings: total("fruit_veg_servings") };
+}
 export function parse_estimate(value: unknown): CalorieEstimate {
   const x = value as CalorieEstimate;
   if (
@@ -28,7 +63,8 @@ export function parse_estimate(value: unknown): CalorieEstimate {
         !Number.isInteger(i.calories) ||
         i.calories < 0 ||
         i.calories > 3000 ||
-        !["high", "medium", "low"].includes(i.confidence),
+        !["high", "medium", "low"].includes(i.confidence) ||
+        EXTRA_KEYS.some((key) => bad_extra(i, key)),
     ) ||
     x.items.reduce((sum, i) => sum + i.calories, 0) !== x.total_calories
   )

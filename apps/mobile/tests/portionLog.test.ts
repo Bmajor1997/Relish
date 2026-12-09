@@ -1,6 +1,6 @@
 import { calorie_summary } from "../src/log/calories";
 // The optional Portion log: entries only from "Add to log", quarters of a serving or drink, a copy of the recipe and
-// version that later edits never change, drinks kept as drinks (alcohol-free stays alcohol-free) with no nutrition,
+// version that later edits never change, drinks kept as drinks (alcohol-free stays alcohol-free) with their nutrition,
 // and private per account on this phone.
 import { describe, expect, it } from "vitest";
 import recipes from "../src/recipes/collection.json";
@@ -37,6 +37,7 @@ const R = recipes as unknown as Record<string, unknown>;
 const CHANA = parse_recipe(R["chana-masala"]);
 const MOJITO = parse_recipe(R["mojito"]);
 const VIRGIN: Recipe = { ...MOJITO, title: "Mojito (non-alcoholic)", cocktail: { ...MOJITO.cocktail!, alcoholic: false } };
+const CUSTOM_COCKTAIL: Recipe = { ...MOJITO, ingredients: [{ amount: "1", unit: "oz", item: "custom mixer" }] };
 const AT = "2026-12-05T19:30";
 let n = 0;
 const ids = () => `e${++n}`;
@@ -67,15 +68,15 @@ describe("the log", () => {
     expect(scale_nutrients(entry.nutrition!.per_serving, 1.5).calories).toBeCloseTo(per.calories! * 1.5, 0);
   });
 
-  it("logs a cocktail as drinks with its version and no nutrition; alcohol-free stays distinct", async () => {
+  it("logs a cocktail with built nutrition and its version; alcohol-free stays distinct", async () => {
     const log = create_portion_log(memory_storage(), "u1", { new_id: ids });
     const regular = await log.add(log_entry_for("cocktail", MOJITO, { diet: null, amount: 1, at: AT }));
     const free = await log.add(log_entry_for("cocktail", VIRGIN, { diet: "non-alcoholic", amount: 2, at: AT }));
     expect(regular.version).toBe("Regular");
     expect(free.version).toBe("Alcohol-free");
     expect(free.recipe.title).toBe("Mojito (non-alcoholic)");
-    expect(regular.nutrition).toBeUndefined();
-    expect(free.nutrition).toBeUndefined();
+    expect(regular.nutrition?.per_serving).toEqual(built_facts(MOJITO)!.nutrition!.per_serving);
+    expect(free.nutrition?.per_serving).toEqual(built_facts(VIRGIN)!.nutrition!.per_serving);
     expect(amount_label(free.kind, free.amount)).toBe("2 drinks");
     expect(JSON.stringify(await log.list())).not.toMatch(/alcohol_g|abv|score|target/i);
   });
@@ -155,7 +156,7 @@ describe("the log", () => {
     const meal = await log.add(log_entry_for("meal", CHANA, { diet: null, amount: 1.5, at: AT }));
     const estimate = Math.round(built_facts(CHANA)!.nutrition!.per_serving.calories! * 1.5);
     const drink = await log.add_manual({ kind: "cocktail", name: " Soda ", calories: 90, at: AT });
-    const cocktail = await log.add(log_entry_for("cocktail", MOJITO, { diet: null, amount: 2, at: AT }));
+    const cocktail = await log.add(log_entry_for("cocktail", CUSTOM_COCKTAIL, { diet: null, amount: 2, at: AT }));
     expect(await log.get(drink.id)).toMatchObject({ name: "Soda", manual: true });
     expect(calorie_summary(await log.list())).toMatchObject({ total: estimate + 90, missing: 1 });
     await log.update(cocktail.id, { calories: 0 });
@@ -170,7 +171,7 @@ describe("the log", () => {
 
   it("scales an available cocktail estimate without requiring one", async () => {
     const log = create_portion_log(memory_storage(), "u1", { new_id: ids });
-    await log.add(log_entry_for("cocktail", MOJITO, { diet: null, amount: 1.5, at: AT, estimated_calories: 120 }));
+    await log.add(log_entry_for("cocktail", CUSTOM_COCKTAIL, { diet: null, amount: 1.5, at: AT, estimated_calories: 120 }));
     expect(calorie_summary(await log.list())).toMatchObject({ total: 180, missing: 0, estimated: true });
   });
 
@@ -194,4 +195,26 @@ describe("the log", () => {
     expect(version_label("meal", CHANA, "vegetarian")).toBe("Vegetarian");
     expect(version_label("cocktail", VIRGIN, null)).toBe("Alcohol-free");
   });
+});
+
+it("keeps built drink nutrition across storage reloads, scales portions, and honors overrides", async () => {
+  const storage = memory_storage();
+  const log = create_portion_log(storage, "drinks");
+  const mule = parse_recipe(R["moscow-mule"]);
+  const per = built_facts(mule)!.nutrition!;
+  const entry = await log.add(log_entry_for("cocktail", mule, { diet: null, amount: 1.5, at: AT, bundled_id: "moscow-mule" }));
+  const reloaded = create_portion_log(storage, "drinks");
+  const restored = await reloaded.get(entry.id);
+  expect(restored).toMatchObject({ nutrition: { per_serving: per.per_serving, at_least: per.at_least } });
+  expect(calorie_summary(await reloaded.list())).toMatchObject({
+    total: Math.round(per.per_serving.calories! * 1.5),
+    missing: 0,
+    estimated: true,
+  });
+  await reloaded.update(entry.id, { amount: 2 });
+  expect(calorie_summary(await reloaded.list()).total).toBe(Math.round(per.per_serving.calories! * 2));
+  await reloaded.update(entry.id, { calories: 99 });
+  expect(calorie_summary(await reloaded.list()).total).toBe(99);
+  const unknown = { ...mule, ingredients: [{ amount: "1", unit: "cup", item: "unknown mixer" }] };
+  expect(log_entry_for("cocktail", unknown, { diet: null, amount: 1, at: AT }).nutrition).toBeUndefined();
 });

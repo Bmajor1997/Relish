@@ -10,6 +10,8 @@ import { AmountControl, LogInput, PortionCaloriesInput, WhenControl } from "../l
 import { calorie_input, estimate_for_portion } from "../log/calories";
 import { amount_label, type LogEntry } from "../log/portionLog";
 import { NutrientGrid } from "../recipes/NutritionPanel";
+import { useHealthSettings } from "../health/useHealth";
+import { entry_extras, extras_summary } from "../log/extras";
 import { nutrient_rows, scale_nutrients } from "../recipes/nutrition";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
@@ -17,6 +19,7 @@ export default function LogEntryScreen() {
   const { type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const { log, set_current } = useApp();
+  const { show_calories } = useHealthSettings();
   const { id, focus } = useLocalSearchParams<{ id?: string; focus?: string }>();
   const [entry, set_entry] = useState<LogEntry | null | undefined>(undefined);
   const [name, set_name] = useState("");
@@ -111,7 +114,7 @@ export default function LogEntryScreen() {
   const nutrition = entry.manual ? undefined : entry.nutrition;
   const rows = nutrition
     ? nutrient_rows(scale_nutrients(nutrition.per_serving, amount), nutrition.at_least).filter(
-        (row) => row.key !== "calories" || !calories.trim(),
+        (row) => row.key !== "calories" || (show_calories && !calories.trim()),
       )
     : [];
   return (
@@ -126,19 +129,25 @@ export default function LogEntryScreen() {
         {entry.manual ? (
           <>
             <LogInput label="Food or drink name" value={name} on_change={set_name} />
-            <LogInput label="Calories eaten or drunk" value={calories} on_change={set_calories} numeric />
+            {show_calories ? (
+              <LogInput label="Calories eaten or drunk" value={calories} on_change={set_calories} numeric />
+            ) : (
+              !!extras_summary(entry_extras(entry)) && <Text style={type.body}>{extras_summary(entry_extras(entry))}</Text>
+            )}
           </>
         ) : (
           <>
             <View style={{ height: 16 }} />
             <AmountControl kind={entry.kind} amount={amount} on_change={set_amount} />
-            <PortionCaloriesInput
-              value={calories}
-              estimate={estimate_for_portion(entry, amount)}
-              on_change={set_calories}
-              auto_focus={focus === "calories"}
-              at_least={nutrition?.at_least.includes("calories")}
-            />
+            {show_calories && (
+              <PortionCaloriesInput
+                value={calories}
+                estimate={estimate_for_portion(entry, amount)}
+                on_change={set_calories}
+                auto_focus={focus === "calories"}
+                at_least={nutrition?.at_least.includes("calories")}
+              />
+            )}
           </>
         )}
         <View style={{ height: 16 }} />
@@ -146,7 +155,7 @@ export default function LogEntryScreen() {
         {nutrition && rows.length > 0 && (
           <View testID="log-nutrition">
             <Text style={type.heading}>Nutrition</Text>
-            <Text style={type.muted}>{`For ${amount_label("meal", amount)}, from the recipe as you logged it.`}</Text>
+            <Text style={type.muted}>{`For ${amount_label(entry.kind, amount)}, from the recipe as you logged it.`}</Text>
             <NutrientGrid rows={rows} />
           </View>
         )}

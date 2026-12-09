@@ -192,6 +192,14 @@ G tiki mug or hurricane glass | grated nutmeg and pineapple | y | Leave out the 
 # Top with cola and stir.
 G highball glass | lime wedge | y | Cola with lime.
 
+@@ lighter | Lighter Cuba Libre | 2 | 0 | - | Rum and lime with half the cola, lengthened with soda water.
+- 2 | oz | white rum
+- 2 | oz | cola
+- 2 | oz | chilled soda water
+- 1/2 | oz | fresh lime juice
+# Fill a highball with ice and add the rum and lime.
+# Top with the cola and soda water and stir.
+
 @ rum-runner | Rum Runner | 1 | 4 | 0 | - | Florida Keys tiki drink of rum, banana and blackberry liqueurs and juices.
 - 1 | oz | light rum
 - 1 | oz | dark rum

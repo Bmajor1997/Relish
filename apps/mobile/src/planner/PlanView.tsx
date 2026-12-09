@@ -1,7 +1,7 @@
 // The meal planner (Premium): recipes on a day and a meal, moved or removed as plans change, and one shopping list
 // for the week ahead that leaves out what the pantry already has.
 import { PlanDays } from "./PlanDays";
-import { KitchenHeader } from "../ui/KitchenHeader";
+import { KitchenHeader, KitchenSheet } from "../ui/KitchenHeader";
 import { UndoBar } from "../ui/UndoBar";
 import { RecipePreview } from "./RecipePreview";
 import { ActionRow } from "../ui/ActionRow";
@@ -10,7 +10,7 @@ import { router, useFocusEffect } from "expo-router";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
-import { open_candidate } from "../planner/candidates";
+import { all_candidates, open_candidate } from "../planner/candidates";
 import {
   day_in_sentence,
   day_label,
@@ -29,6 +29,15 @@ import { RecipePicker } from "../planner/RecipePicker";
 import { ShoppingListFullError } from "../planner/shoppingList";
 import type { SavedRecipe } from "../recipes/types";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { dinner_candidates, recipe_key, salad_sides, week_candidate, week_so_far } from "./balancedWeek";
+import { health_facts } from "../health/facts";
+import { seeded_random } from "../health/pairing";
+import { useHealthSettings } from "../health/useHealth";
+import { main_protein, needs_side_salad, plan_balanced_week, side_for, swap_pick, week_summary, type WeekCandidate } from "../health/week";
+
+/** Set once someone taps "Don't suggest sides": the side-salad suggestion stays off on this phone. */
+export const SIDE_SALAD_OFF_KEY = "relish.side-salad-off.v1";
 
 /** `on_list_ready`: in the Kitchen tab, show the List section (with this note) instead of opening its own screen. */
 export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => void } = {}) {
@@ -50,8 +59,21 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
   const [note, set_note] = useState<string | null>(null);
   const [busy, set_busy] = useState(false);
   const [load_failed, set_load_failed] = useState(false);
+  const { goals, diets } = useHealthSettings();
+  // "Plan a balanced week": the preview of dinners for the empty days, before anything is added.
+  const [preview, set_preview] = useState<{ day: string; pick: WeekCandidate<Candidate> }[] | null>(null);
+  // Dinners just added by "Add to plan" or a side salad, for the undo bar.
+  const [added, set_added] = useState<{ name: string; message: string; entries: PlannedRecipe[] } | null>(null);
+  const expire_added = useCallback(() => set_added(null), [set_added]);
+  const [sides_off, set_sides_off] = useState(true);
+  // Each preview and swap draws differently (seeded at the tap, never during render).
+  const runs = useRef(0);
 
   const reload = useCallback(async () => {
+    void AsyncStorage.getItem(SIDE_SALAD_OFF_KEY).then(
+      (value) => set_sides_off(value === "1"),
+      () => set_sides_off(false),
+    );
     try {
       const [p, list] = await Promise.all([plan?.list() ?? [], saved.list()]);
       set_entries(p);
@@ -95,8 +117,84 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
     for (const e of entries ?? []) n.set(e.day, (n.get(e.day) ?? 0) + 1);
     return n;
   }, [entries]);
-  const week = new Set(week_ahead(today));
+  const week_days = week_ahead(today);
+  const week = new Set(week_days);
   const this_week = (entries ?? []).filter((e) => week.has(e.day));
+  const dinners = this_week.filter((e) => e.meal === "dinner" && e.kind === "meal");
+  const summary = week_summary(dinners.map((d) => ({ facts: health_facts(d.recipe, "meal"), protein: main_protein(d.recipe) })));
+  const empty_days = week_days.filter((d) => !dinners.some((e) => e.day === d));
+  const so_far = week_so_far(dinners);
+  const pool = () => dinner_candidates(all_candidates(items), diets).map((c) => week_candidate(c, goals));
+  const random = () => seeded_random(today.getTime() + (runs.current += 1));
+  const open_preview = () => {
+    set_problem(null);
+    const picks = plan_balanced_week(empty_days, pool(), so_far, random());
+    if (picks.length) set_preview(picks);
+    else set_problem("Couldn't find dinners that fit your diet settings. Try adding some to Saved.");
+  };
+  const swap = (index: number) => {
+    if (!preview) return;
+    const next = swap_pick(
+      preview.map((p) => p.pick),
+      index,
+      pool(),
+      so_far,
+      empty_days.length,
+      random(),
+    );
+    if (next) set_preview(preview.map((p, i) => (i === index ? { ...p, pick: next } : p)));
+    else set_note("No other dinner fits there right now.");
+  };
+  const add_preview = async () => {
+    if (!preview || !plan) return;
+    const picks = preview;
+    set_preview(null);
+    set_removed(null);
+    try {
+      const { entries: after, added: made } = await plan.add_to_days(
+        picks.map((p) => ({ target: { day: p.day, meal: "dinner" }, item: p.pick.item })),
+      );
+      set_entries(after);
+      if (made.length)
+        set_added({
+          name: "these dinners",
+          message: `Added ${made.length} ${made.length === 1 ? "dinner" : "dinners"} to your plan`,
+          entries: made,
+        });
+    } catch (error) {
+      set_problem((error as Error).message || "Couldn't add those dinners. Please try again.");
+    }
+  };
+  const undo_added = async () => {
+    if (added && plan && (await run(plan.remove_unchanged(added.entries)))) set_added(null);
+  };
+  // "Add a side salad?": one suggestion at a time, under the first dinner on the day shown with few vegetables.
+  const side_dinner = sides_off
+    ? null
+    : ((entries ?? []).find(
+        (e) =>
+          e.day === day &&
+          e.meal === "dinner" &&
+          e.kind === "meal" &&
+          needs_side_salad(health_facts(e.recipe, "meal")) &&
+          !(entries ?? []).some((o) => o.day === day && o.meal === "dinner" && o.id !== e.id && /\b(?:salad|slaw)\b/i.test(o.recipe.title)),
+      ) ?? null);
+  const side = side_dinner ? side_for(recipe_key(side_dinner), dinner_candidates(salad_sides(), diets)) : null;
+  const add_side = async () => {
+    if (!side || !side_dinner || !plan) return;
+    set_removed(null);
+    try {
+      const { entries: after, added: made } = await plan.add_many({ day: side_dinner.day, meal: "dinner" }, [side]);
+      set_entries(after);
+      if (made.length) set_added({ name: side.recipe.title, message: `Added ${side.recipe.title}`, entries: made });
+    } catch (error) {
+      set_problem((error as Error).message || "Couldn't add the side. Please try again.");
+    }
+  };
+  const sides_never = () => {
+    set_sides_off(true);
+    void AsyncStorage.setItem(SIDE_SALAD_OFF_KEY, "1").catch(() => {});
+  };
 
   // Set at once (state waits for the next render), so a quick second tap can't start a second add.
   const making_list = useRef(false);
@@ -146,6 +244,22 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
             help="Pick a day and add a recipe beside any meal. Move a recipe to change its day or slot. Add ingredients to your list once the week is planned."
           />
           <PlanDays days={days} day={day} onSelect={set_day} counts={counts} today={today} />
+          {!!summary && (
+            <Text style={[type.muted, { marginTop: 8 }]} testID="week-summary">
+              {summary}
+            </Text>
+          )}
+          {!!entries.length && empty_days.length > 0 && (
+            <View style={{ marginTop: 8 }}>
+              <ActionRow
+                icon="sparkles-outline"
+                title="Plan a balanced week"
+                detail={`Suggests dinners for the ${empty_days.length} empty ${empty_days.length === 1 ? "day" : "days"} in the next 7. You choose what to add.`}
+                hint="Opens a preview. Nothing is added until you tap Add to plan"
+                onPress={open_preview}
+              />
+            </View>
+          )}
         </View>
         <View style={styles.pad}>
           {load_failed && (
@@ -164,6 +278,13 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
                 list for it.
               </Text>
               <ActionRow icon="add" title={`Add a dinner for ${day_in_sentence(day, today)}`} onPress={() => set_adding("dinner")} />
+              <ActionRow
+                icon="sparkles-outline"
+                title="Plan a balanced week"
+                detail="Suggests dinners for the next 7 days. You choose what to add."
+                hint="Opens a preview. Nothing is added until you tap Add to plan"
+                onPress={open_preview}
+              />
             </View>
           )}
           {problem && <Notice tone="error">{problem}</Notice>}
@@ -232,6 +353,30 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
                     </View>
                   </View>
                 ))}
+                {meal === "dinner" && side && side_dinner && (
+                  <View style={styles.side} testID="side-salad">
+                    <Text style={type.body}>{`Add a side salad? ${side.recipe.title} goes well with ${side_dinner.recipe.title}.`}</Text>
+                    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+                      <Pressable
+                        accessibilityRole="button"
+                        accessibilityLabel={`Add ${side.recipe.title} to dinner`}
+                        onPress={() => void add_side()}
+                        style={styles.sideButton}
+                      >
+                        <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>Add the salad</Text>
+                      </Pressable>
+                      <Pressable
+                        accessibilityRole="button"
+                        accessibilityLabel="Don't suggest sides"
+                        accessibilityHint="Stops side salad suggestions on this phone"
+                        onPress={sides_never}
+                        style={styles.sideButton}
+                      >
+                        <Text style={type.muted}>{"Don't suggest sides"}</Text>
+                      </Pressable>
+                    </View>
+                  </View>
+                )}
               </View>
             );
           })}
@@ -278,7 +423,54 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
           />
         )}
       </ScrollView>
+      {preview && (
+        <KitchenSheet
+          title="A balanced week"
+          on_close={() => set_preview(null)}
+          footer={
+            <Button
+              label={`Add ${preview.length} ${preview.length === 1 ? "dinner" : "dinners"} to plan`}
+              onPress={() => void add_preview()}
+            />
+          }
+        >
+          <Text style={type.muted}>
+            {
+              "Different dinners each night, no more than two on the same main protein, and a couple built around vegetables. Swap any you don't fancy."
+            }
+          </Text>
+          {preview.length < empty_days.length && (
+            <Text style={type.muted}>{"Not every empty day has a dinner that fits your diet settings, so some stay empty."}</Text>
+          )}
+          {preview.map((p, i) => (
+            <View key={p.day} style={styles.previewRow} testID="balanced-pick">
+              <View style={{ flex: 1, minWidth: 140 }}>
+                <Text style={type.muted}>{day_label(p.day, today)}</Text>
+                <Text style={type.body}>{p.pick.item.recipe.title}</Text>
+              </View>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`Swap ${p.pick.item.recipe.title}, ${day_label(p.day, today)}`}
+                accessibilityHint="Suggests a different dinner for this day"
+                onPress={() => swap(i)}
+                style={styles.sideButton}
+              >
+                <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>Swap</Text>
+              </Pressable>
+            </View>
+          ))}
+        </KitchenSheet>
+      )}
       {removed && <UndoBar name={removed.recipe.title} on_undo={() => void undo()} on_expire={expire_undo} />}
+      {added && !removed && (
+        <UndoBar
+          name={added.name}
+          message={added.message}
+          undo_label={`Undo adding ${added.name}`}
+          on_undo={() => void undo_added()}
+          on_expire={expire_added}
+        />
+      )}
     </View>
   );
 }
@@ -302,5 +494,16 @@ const create_styles = (colors: Palette) =>
       backgroundColor: colors.surface,
     },
     iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
-    intro: { marginTop: 12, padding: 16, borderRadius: 16, backgroundColor: colors.surface },
+    intro: { marginTop: 12, padding: 16, borderRadius: 16, backgroundColor: colors.surface, gap: 8 },
+    side: { marginTop: 8, padding: 12, borderRadius: 16, borderWidth: 1, borderColor: colors.border, gap: 4 },
+    sideButton: { minHeight: 44, minWidth: 44, justifyContent: "center", paddingHorizontal: 4 },
+    previewRow: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      alignItems: "center",
+      gap: 8,
+      paddingVertical: 10,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.border,
+    },
   });

@@ -267,7 +267,12 @@ it("recalculates the affected day after an entry is edited and moved", async () 
 it("scales a cocktail estimate, holds a manual override, and can reset or undo the logged entry", async () => {
   const log = create_portion_log(memory_storage(), "alice");
   mocks.app = { log, api: { nutrition: vi.fn() } };
-  const drink = { ...CHANA, title: "Mocktail" };
+  const drink = {
+    ...CHANA,
+    title: "Mocktail",
+    ingredients: [{ amount: "1", unit: "oz", item: "custom mixer" }],
+    cocktail: { glass: "cup", garnish: "", alcoholic: false, non_alcoholic_version: "" },
+  };
   const sheet = await render(createElement(AddToLog, { kind: "cocktail", recipe: drink, diet: null, estimated_calories: 120 }));
   await press(sheet, "Add to log");
   await press(sheet, "½ drink");
@@ -615,4 +620,20 @@ it("selecting an exact recent suggestion invalidates an outstanding AI reply and
     expect(saved.mock.calls[0][0]).toMatchObject({ calories: 199, estimated: false });
     await act(async () => form.unmount());
   }
+});
+
+it("logs a bundled drink's displayed build calories without AI and shows them in daily totals", async () => {
+  const log = create_portion_log(memory_storage(), "mule");
+  mocks.app = { log, set_current: vi.fn() };
+  const mule = parse_recipe(recipes["moscow-mule"]);
+  const calories = built_facts(mule)!.nutrition!.per_serving.calories!;
+  const page = await render(createElement(AddToLog, { kind: "cocktail", recipe: mule, diet: null, bundled_id: "moscow-mule" }));
+  await press(page, "Add to log");
+  expect(JSON.stringify(page.toJSON())).toContain(`About ${Math.round(calories)} calories`);
+  await press(page, "Log 1 drink");
+  expect((await log.list())[0]).toMatchObject({ nutrition: { per_serving: { calories } } });
+  await act(async () => page.unmount());
+  const kitchen = await render(createElement(LogView));
+  expect(JSON.stringify(kitchen.toJSON())).toContain(`About ${Math.round(calories)} calories`);
+  await act(async () => kitchen.unmount());
 });

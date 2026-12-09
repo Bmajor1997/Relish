@@ -17,14 +17,34 @@ const { act, create } = createRequire(import.meta.url)("react-test-renderer") as
 };
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
-const mocks = vi.hoisted(() => ({ navigate: vi.fn(), scroll_to: vi.fn(), focus: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  resume: null as null | ((state: string) => void),
+  focus_epoch: 0,
+  navigate: vi.fn(),
+  scroll_to: vi.fn(),
+  focus: vi.fn(),
+}));
 const app = vi.hoisted(() => ({ value: null as unknown }));
 vi.mock("expo-router", async () => {
   const { useEffect } = await import("react");
-  return { useFocusEffect: (fn: () => void) => useEffect(fn, [fn]), router: { push: vi.fn(), navigate: mocks.navigate } };
+  return {
+    useFocusEffect: (fn: () => void) => useEffect(fn, [fn, mocks.focus_epoch]),
+    router: { push: vi.fn(), navigate: mocks.navigate },
+  };
 });
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("react-native", () => ({
+  AppState: {
+    // eslint-disable-next-line @typescript-eslint/naming-convention -- native AppState interface
+    addEventListener: (_event: string, listener: (state: string) => void) => {
+      mocks.resume = listener;
+      return {
+        remove: () => {
+          mocks.resume = null;
+        },
+      };
+    },
+  },
   Image: "Image",
   View: "View",
   Text: "Text",
@@ -81,7 +101,14 @@ const saved = (title: string, items: [string, string, string][]): SavedRecipe =>
       note: "",
     },
   }) as unknown as SavedRecipe;
-const pantry_item = (name: string): PantryItem => ({ id: name, name, quantity: "", unit: "", updated_at: "2026-11-30" });
+const pantry_item = (name: string): PantryItem => ({
+  id: name,
+  name,
+  quantity: "",
+  unit: "",
+  updated_at: "2026-11-30",
+  added_at: "2026-11-30",
+});
 
 let tree: Rendered;
 let shopping: ShoppingList;
@@ -247,4 +274,70 @@ it("offers See all and excludes recipes needing four or more ingredients", async
   expect(shown()).not.toContain("Far rice");
   await press({ accessibilityLabel: "See all ready to cook recipes" });
   expect(shown()).toContain("Close sheet");
+});
+
+it("marks produce kept its typical days as Use soon, puts recipes that use it first, and a tap marks it fresh", async () => {
+  const { create_pantry } = await import("../src/planner/pantryInventory");
+  const store = create_pantry(memory(), "a");
+  await store.add({ name: "rice" });
+  await store.add({ name: "chicken" });
+  await store.add({ name: "spinach" });
+  const old = new Date(Date.now() - 6 * 86400000).toISOString();
+  pantry_items = (await store.list()).map((i) => (i.name === "spinach" ? { ...i, added_at: old } : i));
+  const mark_fresh = vi.fn(
+    async (id: string) => (pantry_items = pantry_items.map((i) => (i.id === id ? { ...i, added_at: new Date().toISOString() } : i))),
+  );
+  const recipes = [
+    saved("Chicken rice", [
+      ["1", "cup", "rice"],
+      ["1", "lb", "chicken thighs"],
+      ["1", "", "onion"],
+    ]),
+    saved("Spinach rice", [
+      ["1", "cup", "rice"],
+      ["4", "cups", "spinach"],
+      ["1", "", "onion"],
+    ]),
+  ];
+  app.value = { ...(app.value as object), pantry: { list: async () => pantry_items, mark_fresh }, saved: { list: async () => recipes } };
+  await render();
+  const order = () =>
+    tree.root
+      .findAllByProps({ accessibilityRole: "button" })
+      .map((n) => String(n.props.accessibilityLabel))
+      .filter((l) => /^Open (Chicken|Spinach) rice\./.test(l));
+  expect(order()[0]).toMatch(/^Open Spinach rice\. Meal\. .*Uses spinach, to use soon$/);
+  expect(order()[1]).toMatch(/^Open Chicken rice\./);
+  const spinach = pantry_items.find((i) => i.name === "spinach")!;
+  const tag = tree.root.findAllByProps({ testID: `use-soon-${spinach.id}` })[0];
+  expect(tag.props.accessibilityLabel).toBe("spinach: use soon. Mark as fresh");
+  expect(tag.props.accessibilityHint).toBe("Starts its use soon date again from today");
+  expect(tree.root.findAllByProps({ testID: `use-soon-${pantry_items.find((i) => i.name === "rice")!.id}` })).toHaveLength(0);
+  await press({ testID: `use-soon-${spinach.id}` });
+  expect(mark_fresh).toHaveBeenCalledWith(spinach.id);
+  expect(tree.root.findAllByProps({ testID: `use-soon-${spinach.id}` })).toHaveLength(0);
+  expect(order().some((l) => l.includes("to use soon"))).toBe(false);
+});
+
+it("refreshes Use soon on app resume and tab focus without remounting Pantry", async () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  try {
+    vi.setSystemTime(new Date(2026, 11, 5, 12));
+    const spinach = { ...pantry_item("spinach"), added_at: "2026-12-02T12:00:00" };
+    pantry_items = [spinach];
+    await render();
+    expect(tree.root.findAllByProps({ testID: `use-soon-${spinach.id}` })).toHaveLength(0);
+    vi.setSystemTime(new Date(2026, 11, 6, 13));
+    await act(async () => mocks.resume!("active"));
+    expect(tree.root.findAllByProps({ testID: `use-soon-${spinach.id}` })).toHaveLength(1);
+    vi.setSystemTime(new Date(2026, 11, 5, 12));
+    mocks.focus_epoch += 1;
+    await act(async () => {
+      (tree as Rendered & { update: (element: ReactElement) => void }).update(createElement(PantryView));
+    });
+    expect(tree.root.findAllByProps({ testID: `use-soon-${spinach.id}` })).toHaveLength(0);
+    await act(async () => tree.unmount());
+  } finally {
+    vi.useRealTimers();
+  }
 });

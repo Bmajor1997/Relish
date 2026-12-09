@@ -1,16 +1,8 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { OnboardingContext as Context, type OnboardingState as State } from "./onboardingContext";
 import { create_onboarding_store, DEFAULT_ONBOARDING, type Onboarding } from "./onboarding";
 
-type State = {
-  /** False until the saved answers are read; the app waits for this so the tour never flashes on. */
-  loaded: boolean;
-  values: Onboarding;
-  /** Changes the answers. Kept on the device; if saving fails, the change still applies until the app closes. */
-  update: (change: Partial<Onboarding>) => void;
-};
-
-const Context = createContext<State | null>(null);
 const store = create_onboarding_store(AsyncStorage);
 
 export function OnboardingProvider({ children }: { children: ReactNode }) {

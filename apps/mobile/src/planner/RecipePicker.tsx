@@ -10,6 +10,9 @@ import { SegmentedTabs } from "../ui/SegmentedTabs";
 import { Button, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { library_candidates, saved_candidates } from "./candidates";
 import type { Candidate } from "./pantryMatch";
+import { health_facts } from "../health/facts";
+import { goal_score, tilt_by_goals } from "../health/goals";
+import { useHealthSettings } from "../health/useHealth";
 
 const MAX_SHOWN = 60;
 
@@ -30,11 +33,14 @@ export function RecipePicker({
   const insets = useSafeAreaInsets();
   const [query, set_query] = useState("");
   const [source, set_source] = useState<"saved" | "library">(items.length ? "saved" : "library");
+  const { goals } = useHealthSettings();
   const shown = useMemo(() => {
-    const list = source === "saved" ? saved_candidates(items) : library_candidates();
+    const all = source === "saved" ? saved_candidates(items) : library_candidates();
+    // Suggestions lean gently toward the person's health goals; with none, or while searching, the order is unchanged.
+    const list = goals.length && !query.trim() ? tilt_by_goals(all, (c) => goal_score(health_facts(c.recipe, c.kind), goals)) : all;
     // Word-aware, as in Explore and Saved (textSearch.ts): "gin" finds gin, not ginger.
     return filter_by_words(list, query, (c) => [c.recipe.title, ...c.recipe.ingredients.map((i) => i.item)].join(" ")).slice(0, MAX_SHOWN);
-  }, [items, query, source]);
+  }, [items, query, source, goals]);
   return (
     <Modal transparent visible animationType="slide" onRequestClose={on_close} statusBarTranslucent>
       <KeyboardAvoidingView style={styles.fill} behavior="padding">

@@ -3,7 +3,7 @@
     python3 scripts/build_nutrition.py           (make_collection.py runs it too)
     python3 scripts/build_nutrition.py --check   fails if the committed files are out of date
 
-For every meal in the app and each of its written vegetarian and vegan versions it maps every ingredient line to a
+For every meal and drink in the app and each of its written versions (vegetarian, vegan and lighter) it maps every ingredient line to a
 USDA SR Legacy food (scripts/nutrition_foods.py), converts the amount to edible grams, and adds up the nutrients from
 data/nutrition/sr28-subset.json and data/nutrition/fdc-foods.json. Nothing is fetched from the internet and no AI is used.
 
@@ -16,7 +16,8 @@ It writes:
   data/nutrition/coverage.md                        how many meals are covered, and the lines that still need a mapping
                                                     or an amount
 
-Cocktails get no nutrition: the app shows a drink's recipe and version, never a health or alcohol figure.
+Drinks are worked out the same way (a drink's "oz" is a fluid ounce), so each can show its calories per serving. A
+drink's standard drinks are worked out in the app from its spirits, wines and beers (apps/mobile/src/health/drinks.ts).
 See docs/NUTRITION-AND-PLANT-PACKED.md.
 """
 import collections
@@ -39,6 +40,8 @@ def versions(entry):
     for diet, v in (entry.get("variants") or {}).items():
         if isinstance(v, dict):
             yield diet, v
+    if entry.get("lighter"):
+        yield "lighter", entry["lighter"]
 
 
 def build():
@@ -55,7 +58,7 @@ def build():
     app, full, lines = {}, {}, collections.Counter()
     for stem in sorted(shown):
         entry = recipes.get(stem)
-        if not entry or entry["kind"] != "meal":
+        if not entry:
             continue
         for version, r in versions(entry):
             m = measure_recipe(r, foods, subset)
@@ -119,7 +122,7 @@ def main():
         return
     for p, text in files.items():
         p.write_text(text, encoding="utf-8")
-    print(f"Nutrition for {sum(1 for v in full.values() if v['nutrition'])} of {len(full)} meal recipes; "
+    print(f"Nutrition for {sum(1 for v in full.values() if v['nutrition'])} of {len(full)} meal and drink recipes; "
           f"Plant-packed quantities for {sum(1 for v in full.values() if 'unknown' not in v['plant'])}")
 
 

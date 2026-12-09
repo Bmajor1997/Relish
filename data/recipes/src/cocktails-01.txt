@@ -7,6 +7,15 @@
 # Stir gently.
 G copper mug | lime wedge and mint sprig | y | Use extra lime and ginger beer and skip the vodka.
 
+@@ lighter | Lighter Moscow Mule | 3 | 0 | - | Vodka and lime with half the ginger beer, lengthened with soda water.
+- 2 | oz | vodka
+- 1/2 | oz | fresh lime juice
+- 2 | oz | ginger beer
+- 2 | oz | chilled soda water
+# Fill a copper mug with ice.
+# Add the vodka and lime juice, then the ginger beer and soda water.
+# Stir gently.
+
 @ manhattan | Manhattan | 1 | 3 | 0 | - | Rye whiskey and sweet vermouth with bitters, stirred and served up.
 - 2 | oz | rye or bourbon
 - 1 | oz | vegan sweet vermouth (such as Dolin Rouge)
@@ -33,6 +42,16 @@ G highball or balloon glass | lime wedge | y | Use a non-alcoholic gin alternati
 # Add the tequila and lime and top with grapefruit soda.
 # Stir gently.
 G highball glass | grapefruit wedge | y | Grapefruit soda with lime and a pinch of salt.
+
+@@ lighter | Lighter Paloma | 5 | 0 | - | Tequila with fresh grapefruit juice and soda water instead of grapefruit soda.
+- 2 | oz | blanco tequila
+- 1/2 | oz | fresh lime juice
+- 2 | oz | fresh grapefruit juice
+- 2 | oz | chilled soda water
+- | | pinch of salt
+# Rim a highball glass with salt if you like and fill with ice.
+# Add the tequila, lime and grapefruit juice, then top with soda water.
+# Stir gently.
 
 @ french-75 | French 75 | 1 | 4 | 0 | - | Gin, lemon and sugar shaken and topped with Champagne.
 - 1 | oz | gin
@@ -87,6 +106,13 @@ G pint or highball glass | celery stalk and lime wedge | y | Leave out the vodka
 G Collins glass | lemon wheel and cherry | y | Lemon, syrup and soda water make fresh lemonade soda.
 T Old Tom gin is sweeter and softer than London dry. With London dry gin, built in the glass, it becomes a John Collins.
 
+@@ lighter | Lighter Tom Collins | 3 | 0 | - | Old Tom gin and lemon with half the syrup and a longer pour of soda water.
+- 2 | oz | Old Tom gin
+- 1 | oz | fresh lemon juice
+- 1/4 | oz | simple syrup
+- 4 | oz | soda water
+T Old Tom gin is sweeter and softer than London dry, so it needs less syrup.
+
 @ dark-n-stormy | Dark 'n' Stormy | 1 | 2 | 0 | - | Dark rum floated over spicy ginger beer and lime.
 - 2 | oz | dark rum
 - 4 | oz | ginger beer
@@ -94,6 +120,14 @@ T Old Tom gin is sweeter and softer than London dry. With London dry gin, built 
 # Fill a highball with ice and add the ginger beer and lime.
 # Float the rum on top.
 G highball glass | lime wedge | y | Ginger beer with lime.
+
+@@ lighter | Lighter Dark 'n' Stormy | 2 | 0 | - | Dark rum over half the ginger beer, lengthened with soda water and lime.
+- 2 | oz | dark rum
+- 2 | oz | ginger beer
+- 2 | oz | chilled soda water
+- 1/2 | oz | fresh lime juice (optional)
+# Fill a highball with ice and add the ginger beer, soda water and lime.
+# Float the rum on top.
 
 @ mimosa | Mimosa | 1 | 2 | 0 | - | Chilled sparkling wine with orange juice.
 - 3 | oz | vegan sparkling wine (such as Moët & Chandon Impérial or Mionetto Organic Prosecco)

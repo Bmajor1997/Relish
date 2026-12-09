@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({ push: vi.fn() }));
 vi.mock("expo-router", () => ({ router: { push: mocks.push } }));
 vi.mock("../src/recipes/bundled", () => ({ bundled_recipe: () => null, bundled_photo_uri: async () => null }));
 vi.mock("../src/recipes/collectionPhotos", () => ({ COLLECTION: [] }));
-vi.mock("../src/saved/savedCover", () => ({ saved_as_current: async () => ({ status: "ready" }) }));
+vi.mock("../src/saved/savedCover", () => ({ saved_as_current: async () => ({ status: "ready" }), saved_bundled_dish: () => null }));
 
 const { create_meal_plan, plan_days, day_key, PLAN_AHEAD_DAYS } = await import("../src/planner/mealPlan");
 const { create_shopping_list, shopping_label } = await import("../src/planner/shoppingList");
