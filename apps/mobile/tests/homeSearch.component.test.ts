@@ -92,7 +92,9 @@ it("puts the search bar at the top, under the title and above the photo wall, an
   expect(at("What are you having")).toBeGreaterThan(-1);
   expect(at("What are you having")).toBeLessThan(at(label));
   expect(at(label)).toBeLessThan(at('"PhotoWall"'));
-  expect(at("Your kitchen")).toBeGreaterThan(at("Tonight's pick"));
+  expect(at("Your kitchen")).toBe(-1);
+  expect(at("Kitchen shortcuts")).toBeGreaterThan(at(label));
+  expect(at("Kitchen shortcuts")).toBeLessThan(at('"PhotoWall"'));
   expect(at("Tonight's pick")).toBeGreaterThan(at(label));
 
   await act(async () => (search[0].props.onPress as () => void)());
@@ -152,4 +154,28 @@ it("reads the greeting and question as one heading with a first name, with no em
   expect(tree.root.findAll((node) => node.props.accessibilityLabel === "Good afternoon. What are you having?")).toHaveLength(1);
   await act(async () => tree.unmount());
   ctx.app.user = null;
+});
+
+it("has three equal connected shortcut buttons under search and each opens its Kitchen section", async () => {
+  let tree!: Rendered;
+  await act(async () => {
+    tree = create(createElement(HomeScreen));
+  });
+  const labels = ["Meal plan", "Shopping list", "Pantry"];
+  for (const [index, label] of labels.entries()) {
+    const button = tree.root.findAll((node) => node.type === "Pressable" && node.props.accessibilityLabel === label)[0];
+    expect(button.props.accessibilityRole).toBe("button");
+    expect(button.props.accessibilityState).toBeUndefined();
+    expect((button.props.style as { flex: number }).flex).toBe(1);
+    await act(async () => {
+      (button.props.onPress as () => void)();
+      await new Promise((resolve) => setTimeout(resolve, 140));
+    });
+    expect(mocks.navigate).toHaveBeenLastCalledWith({
+      pathname: "/saved",
+      params: expect.objectContaining({ section: ["plan", "list", "pantry"][index] }),
+    });
+  }
+  expect(JSON.stringify(tree.toJSON())).not.toContain("Your kitchen");
+  await act(async () => tree.unmount());
 });
