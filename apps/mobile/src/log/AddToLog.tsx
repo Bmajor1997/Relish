@@ -11,6 +11,8 @@ import { LogSheet } from "./LogSheet";
 import { calorie_input, estimate_for_portion } from "./calories";
 import { added_message } from "./logDisplay";
 import { log_entry_for } from "./logEntry";
+import { entry_extras, extras_summary } from "./extras";
+import { useHealthSettings } from "../health/useHealth";
 import { amount_label, local_at, version_label, type PortionEntry } from "./portionLog";
 
 export function AddToLog({
@@ -31,6 +33,7 @@ export function AddToLog({
   estimated_calories?: number;
 }) {
   const { log } = useApp();
+  const { show_calories } = useHealthSettings();
   const { type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const [open, set_open] = useState(false);
@@ -141,11 +144,20 @@ export function AddToLog({
           <Text style={type.muted}>{`${recipe.title} · ${version_label(kind, recipe, diet)}`}</Text>
           <View style={styles.portion}>
             <AmountControl kind={kind} amount={amount} on_change={set_amount} />
-            <View style={styles.calorieSummary} accessibilityLiveRegion="polite">
-              <Text style={type.body}>{calories.trim() ? "Using your entered total" : estimate_label}</Text>
-              {!editing && <LogTextAction label="Edit calories" on_press={() => set_editing(true)} />}
-            </View>
-            {editing && (
+            {show_calories ? (
+              <View style={styles.calorieSummary} accessibilityLiveRegion="polite">
+                <Text style={type.body}>{calories.trim() ? "Using your entered total" : estimate_label}</Text>
+                {!editing && <LogTextAction label="Edit calories" on_press={() => set_editing(true)} />}
+              </View>
+            ) : (
+              !!entry &&
+              !!extras_summary(entry_extras({ ...entry, id: "" })) && (
+                <Text style={type.body} accessibilityLiveRegion="polite">
+                  {extras_summary(entry_extras({ ...entry, id: "" }))}
+                </Text>
+              )
+            )}
+            {show_calories && editing && (
               <>
                 <LogInput
                   label="Calories for this portion"

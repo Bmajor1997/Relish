@@ -23,6 +23,18 @@ export function entry_extras(entry: LogEntry): DayExtras {
   return portion_extras(entry.recipe, entry.kind, entry.amount, entry.nutrition?.per_serving);
 }
 
+/** "About 20 g protein · 4 g fiber · 2 servings of fruit and veg", for where calories are hidden; null when unknown. */
+export function extras_summary(e: DayExtras): string | null {
+  const parts = [
+    e.protein_g === null ? null : `${Math.round(e.protein_g)} g protein`,
+    e.fiber_g === null ? null : `${Math.round(e.fiber_g)} g fiber`,
+    e.fruit_veg_servings === null
+      ? null
+      : `${Math.round(e.fruit_veg_servings * 2) / 2} serving${Math.round(e.fruit_veg_servings * 2) / 2 === 1 ? "" : "s"} of fruit and veg`,
+  ].filter((p): p is string => p !== null);
+  return parts.length ? `About ${parts.join(" · ")}` : null;
+}
+
 /** One serving of a recipe. */
 export const serving_extras = (recipe: Recipe, kind: Kind): DayExtras => portion_extras(recipe, kind, 1);
 

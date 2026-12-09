@@ -74,6 +74,8 @@ const { OnboardingContext } = await import("../src/onboarding/onboardingContext"
 const { DEFAULT_ONBOARDING } = await import("../src/onboarding/onboarding");
 const { NUTRITION_DISCLAIMER } = await import("../src/health/copy");
 const { LOW_GOAL_MESSAGE } = await import("../src/health/logFacts");
+const { AddToLog } = await import("../src/log/AddToLog");
+const { default: LogEntryScreen } = await import("../src/app/log-entry");
 const CHANA = parse_recipe(recipes["chana-masala"]);
 function memory_storage() {
   const data = new Map<string, string>();
@@ -228,4 +230,64 @@ it("carries the estimate's extras into a typed entry, scaled to the portion", as
   expect(extras).toEqual({ protein_g: 11.5, fiber_g: 3, fruit_veg_servings: 1 });
   expect(() => parse_estimate({ ...answer, items: [{ ...answer.items[0], protein_g: -1 }], total_calories: 300 })).toThrow();
   expect(() => parse_estimate({ ...answer, items: [{ ...answer.items[0], fiber_g: 1e6 }], total_calories: 300 })).toThrow();
+});
+
+const calories_off = (node: ReactElement) =>
+  createElement(
+    OnboardingContext.Provider,
+    { value: { loaded: true, values: { ...DEFAULT_ONBOARDING, done: true, show_calories: false }, update: () => {} } },
+    node,
+  );
+
+it("with Show calories off, the Add food or drink form shows protein, fiber and fruit and veg instead of calories", async () => {
+  const log = create_portion_log(memory_storage(), "u1");
+  const calorie_estimate = vi.fn(async () => ({
+    items: [
+      {
+        name: "turkey sandwich",
+        quantity: 1,
+        unit: "sandwich",
+        grams_or_ml: 250,
+        calories: 420,
+        protein_g: 28,
+        fiber_g: 5,
+        fruit_veg_servings: 1,
+        confidence: "medium",
+      },
+    ],
+    total_calories: 420,
+    understood_as: "1 sandwich turkey sandwich",
+  }));
+  mocks.app = { log, set_current: vi.fn(), api: { calorie_estimate }, user: { uid: "u1" } };
+  const tree = await render(with_settings(false));
+  await settle();
+  await press(tree, "Add food or drink");
+  await type_into(tree, "What did you have?", "turkey sandwich");
+  await act(async () => new Promise((r) => setTimeout(r, 700)));
+  await settle();
+  expect(calorie_estimate).toHaveBeenCalled();
+  const shown = text(tree);
+  expect(shown).toContain("About 28 g protein · 5 g fiber · 1 serving of fruit and veg");
+  expect(shown).not.toMatch(/calorie/i);
+  expect(tree.root.findAllByProps({ accessibilityLabel: "Edit calories" })).toHaveLength(0);
+});
+
+it("with Show calories off, Add to log and an entry's own page leave calories out", async () => {
+  const log = create_portion_log(memory_storage(), "u1");
+  mocks.app = { log, set_current: vi.fn() };
+  const add = await render(calories_off(createElement(AddToLog, { kind: "meal", recipe: CHANA, diet: null, bundled_id: "chana-masala" })));
+  await press(add, "Add to log");
+  expect(text(add)).not.toMatch(/calorie/i);
+  expect(text(add)).toMatch(/About \d+ g protein/);
+  add.unmount();
+  await a_logged_day();
+  const entries = await (mocks.app.log as typeof log).list();
+  for (const entry of entries) {
+    mocks.params = { id: entry.id };
+    const page = await render(calories_off(createElement(LogEntryScreen)));
+    await settle();
+    expect(text(page)).toContain(entry.manual ? entry.name : entry.recipe.title);
+    expect(text(page)).not.toMatch(/calorie/i);
+    page.unmount();
+  }
 });
