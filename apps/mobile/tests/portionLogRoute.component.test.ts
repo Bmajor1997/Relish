@@ -530,7 +530,12 @@ it("shows goal progress, gentle overage, estimated totals and pending status", a
   const log = create_portion_log(memory_storage(), "progress");
   await log.add_manual({ name: "Food", kind: "meal", at: "2026-12-09T12:00", calories: 1250, estimated: true });
   let screen = await render(
-    createElement(DailyCalories, { entries: await log.list(), goal: 2000, on_goal: async () => undefined, on_missing: () => undefined }),
+    createElement(DailyCalories, {
+      entries: await log.list(),
+      goals: { daily: 2000, weekly: null, track: "daily" },
+      on_goals: async () => undefined,
+      on_missing: () => undefined,
+    }),
   );
   expect(JSON.stringify(screen.toJSON())).toContain("About 1,250 of 2,000 · 750 left");
   await act(async () => screen.unmount());
@@ -542,7 +547,12 @@ it("shows goal progress, gentle overage, estimated totals and pending status", a
     pending: { text: "pending", kind: "food", multiplier: 1, token: "p" },
   });
   screen = await render(
-    createElement(DailyCalories, { entries: await log.list(), goal: 2000, on_goal: async () => undefined, on_missing: () => undefined }),
+    createElement(DailyCalories, {
+      entries: await log.list(),
+      goals: { daily: 2000, weekly: null, track: "daily" },
+      on_goals: async () => undefined,
+      on_missing: () => undefined,
+    }),
   );
   expect(JSON.stringify(screen.toJSON())).toContain("150 over");
   expect(JSON.stringify(screen.toJSON())).toContain("+ pending");

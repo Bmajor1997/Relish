@@ -1,10 +1,11 @@
 import { type ReactNode, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
-import { calorie_input, calorie_summary } from "./calories";
-import { LogInput, LogTextAction } from "./LogControls";
+import { useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { calorie_summary } from "./calories";
+import { LogTextAction } from "./LogControls";
 import { type LogEntry } from "./portionLog";
-import { check_calorie_goal } from "../health/logFacts";
+import { tracked_goal, weekly_progress_summary, weekly_progress_text, type CalorieGoals } from "../health/logFacts";
+import { GoalEditor } from "./GoalEditor";
 import type { BarSection } from "../health/macros";
 
 export function calorie_total(entries: LogEntry[]) {
@@ -16,57 +17,75 @@ export function calorie_total(entries: LogEntry[]) {
   return missing > 0 ? `${label} logged · partial${pending ? " + pending" : ""}` : label;
 }
 
+/** A thin bar toward this week's goal, with its text, for when the weekly goal is tracked. */
+export function WeeklyProgress({
+  total,
+  goal,
+  estimated,
+  partial,
+}: {
+  total: number;
+  goal: number;
+  estimated?: boolean;
+  partial?: boolean;
+}) {
+  const { type, colors } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  return (
+    <View style={{ gap: 6 }} testID="weekly-progress">
+      <View
+        accessible
+        accessibilityRole="progressbar"
+        accessibilityLabel={weekly_progress_summary(total, goal)}
+        accessibilityValue={{ min: 0, max: goal, now: Math.min(goal, total), text: weekly_progress_summary(total, goal) }}
+        style={styles.thinTrack}
+      >
+        <View style={[styles.thinFill, { width: `${Math.min(100, (total / goal) * 100)}%`, backgroundColor: colors.accentInk }]} />
+      </View>
+      <Text style={type.muted} importantForAccessibility="no" accessibilityElementsHidden>
+        {weekly_progress_text(total, goal, { estimated, partial })}
+      </Text>
+    </View>
+  );
+}
+
 export function DailyCalories({
   entries,
-  goal,
-  on_goal,
+  goals,
+  on_goals,
   on_missing,
   bare = false,
   sections,
   summary,
+  week,
+  actions,
   children,
 }: {
   entries: LogEntry[];
   /** Inside the Log's Today card, which draws the card and the "Today" heading. */
   bare?: boolean;
-  goal: number | null | undefined;
-  on_goal: (goal: number | null) => Promise<void>;
+  /** Both goals and which one is tracked; undefined while loading. */
+  goals: CalorieGoals | undefined;
+  on_goals: (goals: CalorieGoals) => Promise<void>;
   on_missing: () => void;
-  /** The bar's colored sections (protein, carbs, fat, other); without them the bar is one accent fill. */
+  /** The bar's colored sections (protein, carbs, fat, other); without them the bar is one fill. */
   sections?: readonly BarSection[];
   /** What a screen reader hears for the bar, in place of the plain "477 of 2,000". */
   summary?: string;
+  /** This week's calories so far, for the weekly goal. */
+  week?: { total: number; estimated: boolean; partial: boolean };
+  /** More text buttons beside "Edit goal" (the Log's "This week"). */
+  actions?: ReactNode;
   /** Shown right under the bar (the Log's macro legend). */
   children?: ReactNode;
 }) {
   const { type, colors } = useTheme();
   const styles = useThemedStyles(create_styles);
-  const [draft, set_draft] = useState<string | null>(null);
-  const [busy, set_busy] = useState(false);
-  const [problem, set_problem] = useState("");
+  const [editing, set_editing] = useState(false);
   const { total, missing, at_least, estimated } = calorie_summary(entries);
+  const tracked = tracked_goal(goals);
+  const goal = tracked?.track === "daily" ? tracked.goal : null;
   const remainder = goal == null ? 0 : goal - total;
-
-  async function save_goal() {
-    if (busy || draft === null) return;
-    const value = calorie_input(draft);
-    if (value === undefined || value === 0) return set_problem("Enter a whole number greater than zero, or leave it blank.");
-    // Under 1,200 or over 6,000: a calm note, and the last goal stays.
-    if (value !== null) {
-      const checked = check_calorie_goal(value);
-      if (!checked.ok) return set_problem(checked.message);
-    }
-    set_busy(true);
-    set_problem("");
-    try {
-      await on_goal(value);
-      set_draft(null);
-    } catch {
-      set_problem("Couldn't save your goal. Please try again.");
-    } finally {
-      set_busy(false);
-    }
-  }
 
   return (
     <View style={bare ? styles.bare : styles.panel}>
@@ -111,24 +130,16 @@ export function DailyCalories({
         </>
       )}
       {children}
-      {draft !== null ? (
-        <>
-          <LogInput label="Daily calorie goal" value={draft} on_change={set_draft} numeric />
-          <Text style={type.muted}>Leave blank to remove your goal.</Text>
-          {problem !== "" && <Notice>{problem}</Notice>}
-          <Button label="Save goal" busy={busy} onPress={() => void save_goal()} />
-          <Button label="Cancel" variant="secondary" disabled={busy} onPress={() => set_draft(null)} />
-        </>
+      {tracked?.track === "weekly" && week && (
+        <WeeklyProgress total={week.total} goal={tracked.goal} estimated={week.estimated} partial={week.partial} />
+      )}
+      {editing && goals ? (
+        <GoalEditor goals={goals} on_save={on_goals} on_saved={() => set_editing(false)} on_cancel={() => set_editing(false)} />
       ) : (
-        goal !== undefined && (
-          <LogTextAction
-            label={goal === null ? "Set a goal" : "Edit goal"}
-            on_press={() => {
-              set_problem("");
-              set_draft(goal === null ? "" : String(goal));
-            }}
-          />
-        )
+        <View style={styles.actions}>
+          {goals !== undefined && <LogTextAction label={tracked ? "Edit goal" : "Set a goal"} on_press={() => set_editing(true)} />}
+          {actions}
+        </View>
       )}
     </View>
   );
@@ -147,5 +158,7 @@ const create_styles = (colors: Palette) =>
     // A thin line of the card's own color between sections, so neighbors stay apart even where colors look alike.
     track: { height: 14, borderRadius: 7, overflow: "hidden", backgroundColor: colors.raised, flexDirection: "row" },
     section: { height: 14, borderRightWidth: 2, borderRightColor: colors.surface },
-    choices: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+    actions: { flexDirection: "row", flexWrap: "wrap", columnGap: 20 },
+    thinTrack: { height: 8, borderRadius: 4, overflow: "hidden", backgroundColor: colors.raised },
+    thinFill: { height: 8 },
   });

@@ -5,10 +5,12 @@ import type { Diet, Kind, Recipe } from "../recipes/types";
 import type { KeyValueStorage } from "../saved/savedRecipes";
 import { valid_calories } from "./calories";
 import { one_at_a_time_for } from "../saved/keyQueue";
-import { EXTRA_KEYS, type DayExtras, type ExtraKey } from "../health/logFacts";
+import { EXTRA_KEYS, type CalorieGoals, type DayExtras, type ExtraKey } from "../health/logFacts";
 import {
   CALORIE_GOAL_MAX,
   CALORIE_GOAL_MIN,
+  WEEKLY_CALORIE_GOAL_MAX,
+  WEEKLY_CALORIE_GOAL_MIN,
   ESTIMATE_MAX_CARBS_G,
   ESTIMATE_MAX_FAT_G,
   ESTIMATE_MAX_FIBER_G,
@@ -70,6 +72,8 @@ const AT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 
 export const log_storage_name = (uid: string) => `mealsandmixers.log.v1.${encodeURIComponent(uid)}`;
 export const calorie_goal_storage_name = (uid: string) => `mealsandmixers.calorie-goal.v1.${encodeURIComponent(uid)}`;
+/** The weekly goal and which goal the Log tracks, next to the daily goal (which keeps its own key, as before). */
+export const weekly_goal_storage_name = (uid: string) => `mealsandmixers.calorie-goal-week.v1.${encodeURIComponent(uid)}`;
 /**
  * Water by local day ("YYYY-MM-DD"), kept for the last few weeks: each glass's size in fl oz, in the order added, so a
  * later change to the glass size in Settings never rewrites what was already logged. A bare number is an older count
@@ -282,6 +286,25 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
     }).then(() => entry);
   }
   const goal_key = calorie_goal_storage_name(uid);
+  const week_goal_key = weekly_goal_storage_name(uid);
+  const daily_in_range = (goal: number | null) =>
+    goal === null || (valid_calories(goal) && goal >= CALORIE_GOAL_MIN && goal <= CALORIE_GOAL_MAX);
+  const weekly_in_range = (goal: number | null) =>
+    goal === null || (Number.isInteger(goal) && goal >= WEEKLY_CALORIE_GOAL_MIN && goal <= WEEKLY_CALORIE_GOAL_MAX);
+  async function read_goals(): Promise<CalorieGoals> {
+    const raw = await storage.getItem(goal_key);
+    const daily = raw === null ? null : Number(raw);
+    let weekly: number | null = null;
+    let track: CalorieGoals["track"] = "daily";
+    try {
+      const x = JSON.parse((await storage.getItem(week_goal_key)) ?? "{}") as Record<string, unknown>;
+      if (typeof x.weekly === "number" && weekly_in_range(x.weekly)) weekly = x.weekly;
+      if (x.track === "weekly") track = "weekly";
+    } catch {
+      // An unreadable weekly setting reads as none; the daily goal stays.
+    }
+    return { daily: valid_calories(daily) && daily > 0 ? daily : null, weekly, track };
+  }
   const water_key = water_storage_name(uid);
   async function read_water(): Promise<Record<string, number[]>> {
     const raw = await storage.getItem(water_key);
@@ -326,6 +349,24 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
           `Choose a goal from ${CALORIE_GOAL_MIN.toLocaleString("en-US")} to ${CALORIE_GOAL_MAX.toLocaleString("en-US")} calories.`,
         );
       return one_at_a_time(() => (goal === null ? storage.removeItem(goal_key) : storage.setItem(goal_key, String(goal))));
+    },
+    /** The daily and weekly goals and which one the Log tracks. */
+    get_goals: () => one_at_a_time(read_goals),
+    /** Saves both goals and the choice of which to track. Out-of-range goals are refused, and nothing changes. */
+    set_goals(goals: CalorieGoals) {
+      if (!daily_in_range(goals.daily))
+        throw new Error(
+          `Choose a goal from ${CALORIE_GOAL_MIN.toLocaleString("en-US")} to ${CALORIE_GOAL_MAX.toLocaleString("en-US")} calories.`,
+        );
+      if (!weekly_in_range(goals.weekly))
+        throw new Error(
+          `Choose a weekly goal from ${WEEKLY_CALORIE_GOAL_MIN.toLocaleString("en-US")} to ${WEEKLY_CALORIE_GOAL_MAX.toLocaleString("en-US")} calories.`,
+        );
+      return one_at_a_time(async () => {
+        if (goals.daily === null) await storage.removeItem(goal_key);
+        else await storage.setItem(goal_key, String(goals.daily));
+        await storage.setItem(week_goal_key, JSON.stringify({ weekly: goals.weekly, track: goals.track }));
+      });
     },
     /** Glasses of water on each day asked for (0 when none). */
     water: (days: readonly string[]) =>

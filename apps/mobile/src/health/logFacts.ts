@@ -1,7 +1,7 @@
 // The log's extra totals (protein, carbs, fat, sugar, fiber, saturated fat, sodium, fruit and veg, water) and its
 // Monday-to-Sunday look-back. Plain facts: no
 // scores, grades or streaks.
-import { CALORIE_GOAL_MAX, CALORIE_GOAL_MIN, FRUIT_VEG_SERVING_G } from "./rules";
+import { CALORIE_GOAL_MAX, CALORIE_GOAL_MIN, FRUIT_VEG_SERVING_G, WEEKLY_CALORIE_GOAL_MAX, WEEKLY_CALORIE_GOAL_MIN } from "./rules";
 
 /** Every nutrient a log entry can carry beyond calories, all per the whole portion logged. */
 export const EXTRA_KEYS = [
@@ -180,4 +180,49 @@ export function check_calorie_goal(value: number): { ok: true; goal: number } | 
   if (goal < CALORIE_GOAL_MIN) return { ok: false, message: LOW_GOAL_MESSAGE };
   if (goal > CALORIE_GOAL_MAX) return { ok: false, message: HIGH_GOAL_MESSAGE };
   return { ok: true, goal };
+}
+
+const n = (value: number) => value.toLocaleString("en-US");
+
+export const LOW_WEEKLY_GOAL_MESSAGE = `For a weekly goal under ${n(WEEKLY_CALORIE_GOAL_MIN)} calories (${n(CALORIE_GOAL_MIN)} a day), it's best to talk with a doctor or dietitian.`;
+export const HIGH_WEEKLY_GOAL_MESSAGE = `Choose a weekly goal of ${n(WEEKLY_CALORIE_GOAL_MAX)} calories or less.`;
+
+/** A new weekly goal, Monday to Sunday: accepted between 8,400 and 42,000 (the daily bounds × 7); otherwise a note. */
+export function check_weekly_goal(value: number): { ok: true; goal: number } | { ok: false; message: string } {
+  if (!Number.isFinite(value)) return { ok: false, message: "Type a number of calories." };
+  const goal = Math.round(value);
+  if (goal < WEEKLY_CALORIE_GOAL_MIN) return { ok: false, message: LOW_WEEKLY_GOAL_MESSAGE };
+  if (goal > WEEKLY_CALORIE_GOAL_MAX) return { ok: false, message: HIGH_WEEKLY_GOAL_MESSAGE };
+  return { ok: true, goal };
+}
+
+/** Which goal the Log tracks. Daily unless the person chooses Weekly. */
+export type GoalTrack = "daily" | "weekly";
+/** Both goals, kept with the log for each account; null means none set. */
+export type CalorieGoals = { daily: number | null; weekly: number | null; track: GoalTrack };
+export const NO_GOALS: CalorieGoals = { daily: null, weekly: null, track: "daily" };
+
+/** Setting a daily goal suggests daily × 7 for the week. */
+export const suggest_weekly = (daily: number) => daily * 7;
+/** Setting a weekly goal suggests weekly ÷ 7 a day, rounded to the nearest 10. */
+export const suggest_daily = (weekly: number) => Math.round(weekly / 70) * 10;
+
+/** The goal the Log tracks, or null when that one isn't set. */
+export function tracked_goal(goals: CalorieGoals | null | undefined): { track: GoalTrack; goal: number } | null {
+  if (!goals) return null;
+  const goal = goals.track === "weekly" ? goals.weekly : goals.daily;
+  return goal ? { track: goals.track, goal } : null;
+}
+
+/** "This week: 6,200 of 14,000 · 7,800 left" (or "· 300 over"), "About" when estimated, and "· partial" when some
+ * entries this week have no calories. */
+export function weekly_progress_text(total: number, goal: number, flags: { estimated?: boolean; partial?: boolean } = {}): string {
+  const left = goal - total;
+  return `This week: ${flags.estimated ? "about " : ""}${n(total)} of ${n(goal)} · ${n(Math.abs(left))} ${left >= 0 ? "left" : "over"}${flags.partial ? " · partial" : ""}`;
+}
+
+/** What a screen reader hears for the weekly bar. */
+export function weekly_progress_summary(total: number, goal: number): string {
+  const left = goal - total;
+  return `This week, Monday to Sunday: ${n(total)} of ${n(goal)} calories, ${n(Math.abs(left))} ${left >= 0 ? "left" : "over"}.`;
 }

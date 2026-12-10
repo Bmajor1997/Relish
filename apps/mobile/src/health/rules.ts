@@ -79,6 +79,9 @@ export const is_water_glass = (v: unknown): v is WaterGlass => (WATER_GLASS_SIZE
 export const CALORIE_GOAL_MIN = 1200;
 /** Above this, the goal is almost certainly a typo. */
 export const CALORIE_GOAL_MAX = 6000;
+/** A weekly goal (Monday to Sunday) has the daily bounds times seven: 8,400 to 42,000. */
+export const WEEKLY_CALORIE_GOAL_MIN = CALORIE_GOAL_MIN * 7;
+export const WEEKLY_CALORIE_GOAL_MAX = CALORIE_GOAL_MAX * 7;
 /** Estimated protein and fiber per item are capped like calories are, to catch a misread reply. */
 export const ESTIMATE_MAX_PROTEIN_G = 300;
 export const ESTIMATE_MAX_FIBER_G = 100;

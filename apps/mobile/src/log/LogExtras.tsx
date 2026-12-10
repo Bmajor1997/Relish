@@ -3,7 +3,7 @@
 // Sodium, Fruit and veg and Water (with a small "+ 1 glass" button) in place. And "This week" at the bottom: the
 // Monday-to-Sunday look-back in plain facts (no scores, grades or streaks), collapsed until opened.
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { type ReactNode, useState } from "react";
+import { type ComponentRef, forwardRef, type ReactNode, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { main_parts, more_parts, NOT_KNOWN_MARK, type ExtraPart, type ExtraTotals } from "../health/logFacts";
 import type { LegendItem, MacroKey } from "../health/macros";
@@ -143,33 +143,65 @@ export function AllNutrition({
   );
 }
 
-export function WeekLookBack({ facts }: { facts: string[] }) {
+/**
+ * "This week" at the bottom of the Log: the look-back facts, and with the weekly goal tracked, its bar and the day-by-day
+ * totals. Collapsed until opened; the Today card's "This week" button scrolls here and opens it.
+ */
+export const WeekLookBack = forwardRef<
+  ComponentRef<typeof View>,
+  {
+    facts: string[];
+    open: boolean;
+    on_toggle: () => void;
+    /** The weekly goal's bar, when that goal is tracked. */
+    weekly?: ReactNode;
+    /** Monday to today: "Monday", "About 1,800 calories". */
+    days?: { day: string; label: string; value: string }[];
+  }
+>(function WeekLookBack({ facts, open, on_toggle, weekly, days }, ref) {
   const { type, colors } = useTheme();
   const styles = useThemedStyles(create_styles);
-  const [open, set_open] = useState(false);
-  if (!facts.length) return null;
   return (
     <View style={styles.panel} testID="week-look-back">
       <Pressable
+        ref={ref}
         accessibilityRole="button"
         accessibilityLabel="This week, Monday to Sunday"
         accessibilityHint={open ? "Hides the week's summary" : "Shows the week's summary"}
         accessibilityState={{ expanded: open }}
-        onPress={() => set_open(!open)}
+        onPress={on_toggle}
         style={styles.toggle}
       >
         <Text style={[type.heading, { flex: 1, marginTop: 0 }]}>This week</Text>
         <Ionicons name={open ? "chevron-up" : "chevron-down"} size={20} color={colors.muted} accessible={false} />
       </Pressable>
-      {open &&
-        facts.map((fact) => (
-          <Text key={fact} style={type.body}>
-            {fact}
-          </Text>
-        ))}
+      {open && (
+        <>
+          {weekly}
+          {!!days?.length && (
+            <View style={styles.rows} testID="week-days">
+              {days.map((day) => (
+                <View key={day.day} style={styles.row} accessible accessibilityLabel={`${day.label}: ${day.value}`}>
+                  <Text style={[type.body, styles.rowLabel]}>{day.label}</Text>
+                  <Text style={[type.body, styles.number]}>{day.value}</Text>
+                </View>
+              ))}
+            </View>
+          )}
+          {facts.length ? (
+            facts.map((fact) => (
+              <Text key={fact} style={type.body}>
+                {fact}
+              </Text>
+            ))
+          ) : (
+            <Text style={type.body}>Nothing logged this week yet.</Text>
+          )}
+        </>
+      )}
     </View>
   );
-}
+});
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
