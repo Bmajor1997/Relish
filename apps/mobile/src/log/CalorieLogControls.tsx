@@ -102,7 +102,7 @@ export function DailyCalories({
                 />
               ))
             ) : (
-              <View style={{ height: 12, width: `${Math.min(100, (total / goal) * 100)}%`, backgroundColor: colors.accent }} />
+              <View style={{ height: 14, width: `${Math.min(100, (total / goal) * 100)}%`, backgroundColor: colors.accentInk }} />
             )}
           </View>
           <Text

@@ -31,7 +31,7 @@ export function InterestPicker({ value, onChange }: { value: Interest; onChange:
             onPress={() => onChange(option.value)}
             style={({ pressed }) => [
               styles.option,
-              selected && { borderColor: colors.accent, backgroundColor: colors.accentTint },
+              selected && { borderColor: colors.accentInk, backgroundColor: colors.accentTint },
               pressed && { opacity: 0.8 },
             ]}
           >
@@ -44,7 +44,9 @@ export function InterestPicker({ value, onChange }: { value: Interest; onChange:
               <Text style={styles.optionTitle}>{option.label}</Text>
               <Text style={styles.optionDetail}>{option.detail}</Text>
             </View>
-            <View style={[styles.radio, selected && { borderColor: colors.accent }]}>{selected && <View style={styles.radioDot} />}</View>
+            <View style={[styles.radio, selected && { borderColor: colors.accentInk }]}>
+              {selected && <View style={styles.radioDot} />}
+            </View>
           </Pressable>
         );
       })}
@@ -135,7 +137,7 @@ const create_styles = (colors: Palette) =>
       alignItems: "center",
       justifyContent: "center",
     },
-    radioDot: { width: 12, height: 12, borderRadius: 6, backgroundColor: colors.accent },
+    radioDot: { width: 12, height: 12, borderRadius: 6, backgroundColor: colors.accentInk },
     grid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
     diet: {
       flexBasis: "47%",

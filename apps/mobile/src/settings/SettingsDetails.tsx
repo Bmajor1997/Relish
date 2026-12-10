@@ -377,16 +377,19 @@ function Preferences() {
       <Text accessibilityRole="header" style={type.label}>
         BUTTON COLOR
       </Text>
-      <View accessibilityRole="radiogroup" accessibilityLabel="Button color" style={styles.card}>
-        {ACCENT_COLORS.map((choice) => (
-          <AccentOption
-            key={choice}
-            choice={choice}
-            selected={state.values.accent === choice}
-            disabled={!state.ready || state.busy}
-            onPress={() => void state.update("accent", choice)}
-          />
-        ))}
+      <View style={[styles.card, styles.accentCard]}>
+        <View accessibilityRole="radiogroup" accessibilityLabel="Button color" style={styles.swatches} testID="accent-swatches">
+          {ACCENT_COLORS.map((choice) => (
+            <AccentOption
+              key={choice}
+              choice={choice}
+              selected={state.values.accent === choice}
+              disabled={!state.ready || state.busy}
+              onPress={() => void state.update("accent", choice)}
+            />
+          ))}
+        </View>
+        <AccentPreview />
       </View>
       <Text accessibilityRole="header" style={type.label}>
         PHOTOS
@@ -421,9 +424,41 @@ export const APPEARANCE_LABELS: Record<Appearance, { label: string; detail: stri
 export const ACCENT_LABELS: Record<AccentColor, { label: string; detail: string }> = {
   coral: { label: "Coral", detail: "Relish’s own color" },
   blue: { label: "Blue", detail: "Blue buttons and highlights" },
+  lime: { label: "Lime green", detail: "Lime green buttons and highlights" },
+  yellow: { label: "Bright yellow", detail: "Bright yellow buttons and highlights" },
+  tangerine: { label: "Tangerine", detail: "Tangerine orange buttons and highlights" },
+  pink: { label: "Hot pink", detail: "Hot pink buttons and highlights" },
+  violet: { label: "Electric violet", detail: "Electric violet buttons and highlights" },
+  aqua: { label: "Aqua", detail: "Aqua buttons and highlights" },
 };
 
-/** One button-color choice, with a swatch of that color so it can be seen before choosing. */
+/**
+ * What the chosen color looks like right now: a button and a link, drawn with the current theme. Decorative (screen
+ * readers hear the choice's name and "checked"), so it isn't focusable and does nothing when tapped.
+ */
+function AccentPreview() {
+  const { colors, type } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  return (
+    <View
+      style={styles.preview}
+      accessible={false}
+      importantForAccessibility="no-hide-descendants"
+      accessibilityElementsHidden
+      testID="accent-preview"
+    >
+      <Text style={type.muted}>Preview</Text>
+      <View style={styles.previewRow}>
+        <View style={[styles.previewButton, { backgroundColor: colors.accent }]}>
+          <Text style={{ color: colors.accentText, fontSize: 16, fontWeight: "700" }}>Save recipe</Text>
+        </View>
+        <Text style={{ color: colors.accentInk, fontSize: 16, fontWeight: "600", textDecorationLine: "underline" }}>See all</Text>
+      </View>
+    </View>
+  );
+}
+
+/** One button-color choice: a round swatch of that color with its name under it, checked when it's the current one. */
 function AccentOption({
   choice,
   selected,
@@ -438,7 +473,7 @@ function AccentOption({
   const { colors, scheme, type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const { label, detail } = ACCENT_LABELS[choice];
-  const swatch = palette_for(scheme, choice).accent;
+  const own = palette_for(scheme, choice);
   return (
     <Pressable
       accessibilityRole="radio"
@@ -447,16 +482,16 @@ function AccentOption({
       accessibilityState={{ checked: selected, disabled }}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => [styles.toggle, pressed && { backgroundColor: colors.raised }, disabled && { opacity: 0.6 }]}
+      testID={`accent-${choice}`}
+      style={({ pressed }) => [styles.swatchChoice, pressed && { opacity: 0.8 }, disabled && { opacity: 0.6 }]}
     >
-      <View style={[styles.swatch, { backgroundColor: swatch }]} accessible={false} />
-      <View style={styles.copy}>
-        <Text style={type.body}>{label}</Text>
-        <Text style={type.muted}>{detail}</Text>
+      {/* The ring is the current choice's text color, so it shows on any swatch and in either theme. */}
+      <View style={[styles.swatchRing, { borderColor: selected ? colors.text : "transparent" }]}>
+        <View style={[styles.swatch, { backgroundColor: own.accent, borderColor: own.accentInk }]} accessible={false}>
+          {selected && <Ionicons name="checkmark" size={22} color={own.accentText} accessible={false} />}
+        </View>
       </View>
-      <View style={[styles.radio, selected && { backgroundColor: colors.accent, borderColor: colors.accent }]}>
-        {selected && <Ionicons name="checkmark" size={14} color={colors.accentText} />}
-      </View>
+      <Text style={[type.muted, styles.swatchLabel, selected && { color: colors.text, fontWeight: "700" }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -524,7 +559,7 @@ function Toggle({
         value={value}
         disabled={disabled}
         onValueChange={onChange}
-        trackColor={{ true: colors.accent, false: colors.raised }}
+        trackColor={{ true: colors.accentInk, false: colors.raised }}
         thumbColor="#FFFFFF"
       />
     </View>
@@ -714,7 +749,15 @@ const create_styles = (colors: Palette) =>
       alignItems: "center",
       justifyContent: "center",
     },
-    swatch: { width: 28, height: 28, borderRadius: 14 },
+    accentCard: { padding: 12, gap: 12 },
+    swatches: { flexDirection: "row", flexWrap: "wrap", justifyContent: "flex-start", rowGap: 8 },
+    swatchChoice: { width: 84, minHeight: 88, alignItems: "center", gap: 4, paddingVertical: 4 },
+    swatchRing: { width: 54, height: 54, borderRadius: 27, borderWidth: 3, alignItems: "center", justifyContent: "center" },
+    swatch: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: "center", justifyContent: "center" },
+    swatchLabel: { textAlign: "center" },
+    preview: { gap: 8, paddingTop: 12, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
+    previewRow: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 16 },
+    previewButton: { minHeight: 44, borderRadius: 22, paddingHorizontal: 18, alignItems: "center", justifyContent: "center" },
     overlay: { flex: 1, backgroundColor: colors.scrim, justifyContent: "center", paddingHorizontal: 20 },
     accountCard: {
       flexDirection: "row",

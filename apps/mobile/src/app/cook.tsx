@@ -59,7 +59,7 @@ export default function CookScreen() {
           accessibilityLabel="Keep screen awake"
           value={awake}
           onValueChange={set_awake}
-          trackColor={{ true: colors.accent, false: colors.raised }}
+          trackColor={{ true: colors.accentInk, false: colors.raised }}
           thumbColor="#FFFFFF"
         />
       </View>

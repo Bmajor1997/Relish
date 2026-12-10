@@ -308,6 +308,53 @@ describe("Settings interactions", () => {
     expect(text(account)).toContain("Signed in with Google");
     expect(text(account)).not.toContain("Change password");
   });
+  it("shows every button color as a named round swatch, checks the current one, and recolors the app live", async () => {
+    const { ThemeProvider } = await import("../src/ui/theme");
+    const { palette_for } = await import("../src/ui/palette");
+    // As the root layout does: the theme follows the saved accent.
+    function Themed() {
+      const { values } = usePreferences();
+      const props = { scheme: "light", accent: values.accent } as Parameters<typeof ThemeProvider>[0];
+      return createElement(ThemeProvider, props, createElement(SettingsDetails, { category: "preferences" }));
+    }
+    const tree = await render(createElement(Themed));
+    const group = tree.root.findByProps({ testID: "accent-swatches" });
+    expect(group.props.accessibilityRole).toBe("radiogroup");
+    const radios = group.findAll((i) => i.props.accessibilityRole === "radio" && typeof i.props.onPress === "function");
+    expect(radios.map((i) => i.props.accessibilityLabel)).toEqual([
+      "Coral",
+      "Blue",
+      "Lime green",
+      "Bright yellow",
+      "Tangerine",
+      "Hot pink",
+      "Electric violet",
+      "Aqua",
+    ]);
+    const checked = () =>
+      radios.filter((i) => (i.props.accessibilityState as { checked: boolean }).checked).map((i) => i.props.accessibilityLabel);
+    expect(checked()).toEqual(["Coral"]);
+    for (const radio of radios) expect(String(radio.props.accessibilityHint)).toMatch(/buttons and highlights|own color/);
+    await press(tree, "Bright yellow");
+    const yellow = palette_for("light", "yellow");
+    const now = tree.root.findAllByProps({ testID: "accent-swatches" })[0];
+    expect(
+      now
+        .findAll((i) => i.props.accessibilityRole === "radio" && typeof i.props.onPress === "function")
+        .filter((i) => (i.props.accessibilityState as { checked: boolean }).checked)
+        .map((i) => i.props.accessibilityLabel),
+    ).toEqual(["Bright yellow"]);
+    // The preview button and link use the new color at once: yellow fill with dark text, and the deeper olive-yellow link.
+    const preview = JSON.stringify(
+      tree.root
+        .findByProps({ testID: "accent-preview" })
+        .findAll(() => true)
+        .map((i) => i.props.style),
+    );
+    expect(preview).toContain(yellow.accent);
+    expect(preview).toContain(yellow.accentText);
+    expect(preview).toContain(yellow.accentInk);
+  });
   it("lets people choose blue or coral buttons", async () => {
     const tree = await render(createElement(SettingsDetails, { category: "preferences" }));
     await press(tree, "Blue");

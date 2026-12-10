@@ -43,7 +43,7 @@ export function HealthSettings() {
             accessibilityState={{ checked: show_calories }}
             value={show_calories}
             onValueChange={(next) => update({ show_calories: next })}
-            trackColor={{ true: colors.accent, false: colors.raised }}
+            trackColor={{ true: colors.accentInk, false: colors.raised }}
             thumbColor="#FFFFFF"
           />
         </View>
