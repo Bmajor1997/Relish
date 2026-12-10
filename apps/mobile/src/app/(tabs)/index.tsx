@@ -19,7 +19,6 @@ import { useCardBadges, useOpenWallDish, useOpeningDiet } from "../../recipes/us
 import { useOnboarding } from "../../onboarding/OnboardingProvider";
 import { open_kitchen } from "../../planner/kitchen";
 import { first_name, home_question } from "../../home/homeCopy";
-import { HomeShortcuts } from "../../home/HomeShortcuts";
 import { TonightCard } from "../../home/TonightCard";
 import { greeting } from "../../ui/greeting";
 import { PhotoCard } from "../../ui/PhotoCard";
@@ -154,7 +153,6 @@ export default function HomeScreen() {
           <Ionicons name="search" size={20} color={colors.muted} accessible={false} />
           <Text style={[type.muted, { fontSize: 16 }]}>Search by recipe or ingredient</Text>
         </Pressable>
-        <HomeShortcuts />
       </View>
 
       <PhotoWall scrolling={scrolling} />
