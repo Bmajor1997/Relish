@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { calorie_input, calorie_summary } from "./calories";
 import { LogInput, LogTextAction } from "./LogControls";
 import { type LogEntry } from "./portionLog";
 import { check_calorie_goal } from "../health/logFacts";
+import type { BarSection } from "../health/macros";
 
 export function calorie_total(entries: LogEntry[]) {
   const { total, missing, at_least, estimated } = calorie_summary(entries);
@@ -21,6 +22,9 @@ export function DailyCalories({
   on_goal,
   on_missing,
   bare = false,
+  sections,
+  summary,
+  children,
 }: {
   entries: LogEntry[];
   /** Inside the Log's Today card, which draws the card and the "Today" heading. */
@@ -28,6 +32,12 @@ export function DailyCalories({
   goal: number | null | undefined;
   on_goal: (goal: number | null) => Promise<void>;
   on_missing: () => void;
+  /** The bar's colored sections (protein, carbs, fat, other); without them the bar is one accent fill. */
+  sections?: readonly BarSection[];
+  /** What a screen reader hears for the bar, in place of the plain "477 of 2,000". */
+  summary?: string;
+  /** Shown right under the bar (the Log's macro legend). */
+  children?: ReactNode;
 }) {
   const { type, colors } = useTheme();
   const styles = useThemedStyles(create_styles);
@@ -71,23 +81,36 @@ export function DailyCalories({
       {goal != null && (
         <>
           <View
+            accessible
             accessibilityRole="progressbar"
-            accessibilityLabel="Daily calorie goal"
+            accessibilityLabel={summary ?? "Daily calorie goal"}
             accessibilityValue={{
               min: 0,
               max: goal,
               now: Math.min(goal, total),
-              text: `${total.toLocaleString()} of ${goal.toLocaleString()}`,
+              text: summary ?? `${total.toLocaleString()} of ${goal.toLocaleString()}`,
             }}
-            style={{ height: 12, borderRadius: 6, overflow: "hidden", backgroundColor: colors.raised }}
+            style={styles.track}
+            testID="calorie-bar"
           >
-            <View style={{ height: 12, width: `${Math.min(100, (total / goal) * 100)}%`, backgroundColor: colors.accent }} />
+            {sections ? (
+              sections.map((section) => (
+                <View
+                  key={section.key}
+                  testID={`bar-${section.key}`}
+                  style={[styles.section, { width: `${section.width * 100}%`, backgroundColor: colors[`macro_${section.key}`] }]}
+                />
+              ))
+            ) : (
+              <View style={{ height: 12, width: `${Math.min(100, (total / goal) * 100)}%`, backgroundColor: colors.accent }} />
+            )}
           </View>
           <Text
             style={type.muted}
           >{`${estimated ? "About " : ""}${total.toLocaleString()} of ${goal.toLocaleString()} · ${Math.abs(remainder).toLocaleString()} ${remainder >= 0 ? "left" : "over"}${missing ? " · partial" : ""}`}</Text>
         </>
       )}
+      {children}
       {draft !== null ? (
         <>
           <LogInput label="Daily calorie goal" value={draft} on_change={set_draft} numeric />
@@ -121,5 +144,8 @@ const create_styles = (colors: Palette) =>
   StyleSheet.create({
     panel: { backgroundColor: colors.surface, padding: 16, borderRadius: 16, gap: 8, marginVertical: 8 },
     bare: { gap: 8 },
+    // A thin line of the card's own color between sections, so neighbors stay apart even where colors look alike.
+    track: { height: 14, borderRadius: 7, overflow: "hidden", backgroundColor: colors.raised, flexDirection: "row" },
+    section: { height: 14, borderRightWidth: 2, borderRightColor: colors.surface },
     choices: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   });

@@ -5,13 +5,18 @@ import type { Diet, Kind, Recipe } from "../recipes/types";
 import type { KeyValueStorage } from "../saved/savedRecipes";
 import { valid_calories } from "./calories";
 import { one_at_a_time_for } from "../saved/keyQueue";
-import type { DayExtras } from "../health/logFacts";
+import { EXTRA_KEYS, type DayExtras, type ExtraKey } from "../health/logFacts";
 import {
   CALORIE_GOAL_MAX,
   CALORIE_GOAL_MIN,
+  ESTIMATE_MAX_CARBS_G,
+  ESTIMATE_MAX_FAT_G,
   ESTIMATE_MAX_FIBER_G,
   ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
   ESTIMATE_MAX_PROTEIN_G,
+  ESTIMATE_MAX_SATURATED_FAT_G,
+  ESTIMATE_MAX_SODIUM_MG,
+  ESTIMATE_MAX_SUGAR_G,
   is_water_glass,
   WATER_GLASS_FL_OZ,
   type WaterGlass,
@@ -31,7 +36,7 @@ export type ManualEntry = EntryBase & {
   name: string;
   calories?: number;
   estimated?: boolean;
-  /** Protein, fiber and fruit and veg for what was had, from the estimate (null where unknown). */
+  /** Protein, carbs, fat and the rest for what was had, from the estimate (null where unknown). */
   extras?: DayExtras;
   pending?: { text: string; kind: "food" | "drink"; multiplier: number; token: string };
 };
@@ -77,17 +82,31 @@ export type WaterDay = { glasses: number; fl_oz: number };
 const water_day = (sizes: readonly number[]): WaterDay => ({ glasses: sizes.length, fl_oz: sizes.reduce((a, b) => a + b, 0) });
 const WATER_DAYS_KEPT = 35;
 
-/** Protein, fiber and fruit and veg as stored: each a number in range or null. Anything else is dropped. */
+const STORED_CAPS: Record<ExtraKey, number> = {
+  protein_g: ESTIMATE_MAX_PROTEIN_G,
+  carbs_g: ESTIMATE_MAX_CARBS_G,
+  fat_g: ESTIMATE_MAX_FAT_G,
+  sugar_g: ESTIMATE_MAX_SUGAR_G,
+  fiber_g: ESTIMATE_MAX_FIBER_G,
+  saturated_fat_g: ESTIMATE_MAX_SATURATED_FAT_G,
+  sodium_mg: ESTIMATE_MAX_SODIUM_MG,
+  fruit_veg_servings: ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
+};
+
+/**
+ * The extras as stored: each a number in range or null. Anything else is dropped. The nutrients added after protein,
+ * fiber and fruit and veg are kept only when present, so older entries stay exactly as they were.
+ */
 export function parse_extras(v: unknown): DayExtras | undefined {
   if (!v || typeof v !== "object") return undefined;
   const x = v as Record<string, unknown>;
   const one = (n: unknown, max: number) => (typeof n === "number" && Number.isFinite(n) && n >= 0 && n <= max ? n : null);
-  const out = {
-    protein_g: one(x.protein_g, ESTIMATE_MAX_PROTEIN_G * MAX_AMOUNT),
-    fiber_g: one(x.fiber_g, ESTIMATE_MAX_FIBER_G * MAX_AMOUNT),
-    fruit_veg_servings: one(x.fruit_veg_servings, ESTIMATE_MAX_FRUIT_VEG_SERVINGS * MAX_AMOUNT),
-  };
-  return out.protein_g === null && out.fiber_g === null && out.fruit_veg_servings === null ? undefined : out;
+  const out: DayExtras = { protein_g: null, fiber_g: null, fruit_veg_servings: null };
+  for (const key of EXTRA_KEYS) {
+    const value = one(x[key], STORED_CAPS[key] * MAX_AMOUNT);
+    if (value !== null || key === "protein_g" || key === "fiber_g" || key === "fruit_veg_servings") out[key] = value;
+  }
+  return EXTRA_KEYS.every((key) => out[key] == null) ? undefined : out;
 }
 
 /** Rounds to the nearest quarter and keeps it in range. */

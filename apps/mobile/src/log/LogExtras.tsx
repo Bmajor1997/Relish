@@ -1,15 +1,17 @@
-// The Log's "Today" card: calories and the goal bar (when calories are shown), then protein, fiber, fruit and veg and
-// water in one compact row that wraps at large text, with a small "+ 1 glass" button. And "This week" at the bottom:
-// the Monday-to-Sunday look-back in plain facts (no scores, grades or streaks), collapsed until opened.
+// The Log's "Today" card: calories and the colored goal bar (when calories are shown), then the three main macros
+// (Protein, Carbs, Fat) with their colored dots, and "Show all nutrition", which opens Sugar, Fiber, Saturated fat,
+// Sodium, Fruit and veg and Water (with a small "+ 1 glass" button) in place. And "This week" at the bottom: the
+// Monday-to-Sunday look-back in plain facts (no scores, grades or streaks), collapsed until opened.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { type ReactNode, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { extras_parts, type ExtraTotals } from "../health/logFacts";
+import { main_parts, more_parts, NOT_KNOWN_MARK, type ExtraPart, type ExtraTotals } from "../health/logFacts";
+import type { LegendItem, MacroKey } from "../health/macros";
 import { WATER_GLASS_FL_OZ } from "../health/rules";
 import type { WaterDay } from "./portionLog";
 import { useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
-/** One card for today: the calories (as `calories`, when shown) first, then the extras row. */
+/** One card for today: the calories (as `calories`, when shown) first, then the macros and the rest. */
 export function TodayCard({ calories, children }: { calories?: ReactNode; children: ReactNode }) {
   const { type } = useTheme();
   const styles = useThemedStyles(create_styles);
@@ -24,7 +26,63 @@ export function TodayCard({ calories, children }: { calories?: ReactNode; childr
   );
 }
 
-export function LogExtrasRow({
+/** The fixed color of a macro's bar section and dot (never the accent). */
+export function macro_color(colors: Palette, key: MacroKey | "sugar"): string {
+  return colors[`macro_${key}`];
+}
+
+/** A small colored dot. Decorative: its name and number are always written next to it. */
+export function MacroDot({ color }: { color: string }) {
+  const styles = useThemedStyles(create_styles);
+  return <View style={[styles.dot, { backgroundColor: color }]} accessible={false} importantForAccessibility="no" />;
+}
+
+/**
+ * The macros under the bar: a dot, then "Protein 34 g". When the bar is shown, its own summary already says these,
+ * so screen readers skip the legend (`covered`); otherwise they hear it as one line.
+ */
+export function MacroLegend({ items, covered = false }: { items: readonly LegendItem[]; covered?: boolean }) {
+  const { colors, type } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  return (
+    <View
+      testID="log-macros"
+      style={styles.legend}
+      accessible={!covered}
+      accessibilityLabel={covered ? undefined : `Today: ${items.map((item) => `${item.label} ${item.spoken}`).join(", ")}`}
+      importantForAccessibility={covered ? "no-hide-descendants" : "yes"}
+      accessibilityElementsHidden={covered}
+    >
+      {items.map((item) => (
+        <View key={item.key} style={styles.legendItem} testID={`macro-${item.key}`}>
+          <MacroDot color={macro_color(colors, item.key)} />
+          <Text style={type.muted}>{item.label}</Text>
+          <Text style={[type.body, styles.number, item.value === NOT_KNOWN_MARK && { color: colors.muted }]}>{item.value}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** With calories hidden: the three main macros on their own, as the card's lead. */
+export function MacroRow({ totals }: { totals: ExtraTotals }) {
+  return (
+    <MacroLegend
+      items={main_parts(totals).map((part) => ({
+        key: part.key.replace("_g", "") as MacroKey,
+        label: part.label,
+        value: part.value,
+        spoken: part.spoken,
+      }))}
+    />
+  );
+}
+
+/**
+ * "Show all nutrition" (then "Hide nutrition"): Sugar (with its dot), Fiber, Saturated fat, Sodium, Fruit and veg and
+ * Water, with "+ 1 glass", in place under the macros. The same pattern as "See all nutrition facts" on recipes.
+ */
+export function AllNutrition({
   totals,
   water,
   on_water,
@@ -38,29 +96,48 @@ export function LogExtrasRow({
 }) {
   const { type, colors } = useTheme();
   const styles = useThemedStyles(create_styles);
-  const parts = extras_parts(totals, water.glasses, water.fl_oz);
+  const [open, set_open] = useState(false);
+  const parts = more_parts(totals, water.glasses, water.fl_oz);
+  const spoken = (p: ExtraPart) => `${p.label} ${p.spoken}`;
   return (
-    <View style={styles.extras} testID="log-extras">
-      <View
-        accessible
-        accessibilityLabel={`Today: ${parts.map((p) => `${p.label} ${p.value}`).join(", ")}${totals.missing ? `. ${totals.missing} ${totals.missing === 1 ? "entry has" : "entries have"} no details` : ""}`}
-        style={styles.parts}
-      >
-        {parts.map((p) => (
-          <View key={p.key} style={styles.part}>
-            <Text style={type.muted}>{p.label}</Text>
-            <Text style={[type.body, { fontWeight: "600" }]}>{p.value}</Text>
+    <View style={styles.extras}>
+      {open && (
+        <View testID="log-extras" style={styles.list}>
+          <View
+            accessible
+            accessibilityLabel={`Today: ${parts.map(spoken).join(", ")}${totals.missing ? `. ${totals.missing} ${totals.missing === 1 ? "entry has" : "entries have"} no details` : ""}`}
+            style={styles.rows}
+          >
+            {parts.map((p) => (
+              <View key={p.key} style={styles.row} testID={`nutrient-${p.key}`}>
+                {p.key === "sugar_g" ? <MacroDot color={macro_color(colors, "sugar")} /> : <View style={styles.dotSpace} />}
+                <Text style={[type.body, styles.rowLabel]}>{p.label}</Text>
+                <Text style={[type.body, styles.number, p.value === NOT_KNOWN_MARK && { color: colors.muted }]}>{p.value}</Text>
+              </View>
+            ))}
           </View>
-        ))}
-      </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Add a glass of water"
+            accessibilityHint={`Adds ${glass_fl_oz} fl oz to today. You can undo it.`}
+            onPress={on_water}
+            style={({ pressed }) => [styles.glass, { borderColor: colors.border }, pressed && { opacity: 0.8 }]}
+          >
+            <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>+ 1 glass</Text>
+          </Pressable>
+        </View>
+      )}
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Add a glass of water"
-        accessibilityHint={`Adds ${glass_fl_oz} fl oz to today. You can undo it.`}
-        onPress={on_water}
-        style={({ pressed }) => [styles.glass, { borderColor: colors.border }, pressed && { opacity: 0.8 }]}
+        accessibilityLabel={open ? "Hide nutrition" : "Show all nutrition"}
+        accessibilityHint={
+          open ? "Hides the other nutrients and water" : "Shows sugar, fiber, saturated fat, sodium, fruit and veg, and water for today"
+        }
+        accessibilityState={{ expanded: open }}
+        onPress={() => set_open(!open)}
+        style={styles.toggleText}
       >
-        <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>+ 1 glass</Text>
+        <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>{open ? "Hide nutrition" : "Show all nutrition"}</Text>
       </Pressable>
     </View>
   );
@@ -97,9 +174,17 @@ export function WeekLookBack({ facts }: { facts: string[] }) {
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     panel: { backgroundColor: colors.surface, padding: 16, borderRadius: 16, gap: 8, marginVertical: 8 },
-    extras: { gap: 8 },
-    parts: { flexDirection: "row", flexWrap: "wrap", columnGap: 20, rowGap: 8 },
-    part: { minWidth: 72 },
+    extras: { gap: 4 },
+    legend: { flexDirection: "row", flexWrap: "wrap", columnGap: 18, rowGap: 8, marginTop: 4 },
+    legendItem: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 6, minHeight: 28 },
+    dot: { width: 12, height: 12, borderRadius: 6 },
+    dotSpace: { width: 12 },
+    number: { fontWeight: "600", fontVariant: ["tabular-nums"] },
+    list: { gap: 8, paddingTop: 4 },
+    rows: { gap: 6 },
+    row: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8, minHeight: 28 },
+    rowLabel: { flexGrow: 1, flexShrink: 1 },
+    toggleText: { minHeight: 44, minWidth: 44, justifyContent: "center", alignSelf: "flex-start" },
     glass: {
       minHeight: 44,
       minWidth: 44,

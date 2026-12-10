@@ -23,6 +23,17 @@ export type Palette = {
   /** The green behind the "Plant-packed" label, with white text on top (5:1 contrast). */
   fresh: string;
   freshText: string;
+  /**
+   * The Log's calorie bar and legend: where calories came from. Fixed (never the accent), at least 3:1 against the
+   * card and the empty track in their theme, and told apart under protanopia and deuteranopia (tests/accentContrast).
+   * Sugar is only a dot in "Show all nutrition": it is part of carbs, so it never gets its own bar section.
+   */
+  macro_protein: string;
+  macro_carbs: string;
+  macro_fat: string;
+  macro_sugar: string;
+  /** Calories whose source isn't known (alcohol, estimates without macros). */
+  macro_other: string;
   /** High-contrast photo overlays, shared by light and dark themes. */
   photoText: string;
   photoShade: string;
@@ -48,6 +59,11 @@ export const DARK_COLORS: Palette = {
   border: "#2E2E33",
   fresh: "#15803D",
   freshText: "#FFFFFF",
+  macro_protein: "#29A8F0",
+  macro_carbs: "#FFB547",
+  macro_fat: "#A66BFF",
+  macro_sugar: "#FF5C9A",
+  macro_other: "#8E8E93",
   photoText: "#FFFFFF",
   photoShade: "rgba(0, 0, 0, 0.82)",
   transparent: "transparent",
@@ -71,6 +87,11 @@ export const LIGHT_COLORS: Palette = {
   border: "#E4DDD8",
   fresh: "#15803D",
   freshText: "#FFFFFF",
+  macro_protein: "#0080BD",
+  macro_carbs: "#A86A00",
+  macro_fat: "#5B21B6",
+  macro_sugar: "#D3236F",
+  macro_other: "#7F7F7F",
   photoText: "#FFFFFF",
   photoShade: "rgba(0, 0, 0, 0.82)",
   transparent: "transparent",

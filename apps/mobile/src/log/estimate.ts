@@ -1,4 +1,13 @@
-import { ESTIMATE_MAX_FIBER_G, ESTIMATE_MAX_FRUIT_VEG_SERVINGS, ESTIMATE_MAX_PROTEIN_G } from "../health/rules";
+import {
+  ESTIMATE_MAX_CARBS_G,
+  ESTIMATE_MAX_FAT_G,
+  ESTIMATE_MAX_FIBER_G,
+  ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
+  ESTIMATE_MAX_PROTEIN_G,
+  ESTIMATE_MAX_SATURATED_FAT_G,
+  ESTIMATE_MAX_SODIUM_MG,
+  ESTIMATE_MAX_SUGAR_G,
+} from "../health/rules";
 import type { DayExtras } from "../health/logFacts";
 
 export type CalorieEstimate = {
@@ -10,6 +19,11 @@ export type CalorieEstimate = {
     calories: number;
     /** Per item, from the server (older answers have none): null or missing means unknown. */
     protein_g?: number | null;
+    carbs_g?: number | null;
+    fat_g?: number | null;
+    sugar_g?: number | null;
+    saturated_fat_g?: number | null;
+    sodium_mg?: number | null;
     fiber_g?: number | null;
     fruit_veg_servings?: number | null;
     confidence: "high" | "medium" | "low";
@@ -19,6 +33,11 @@ export type CalorieEstimate = {
 };
 const EXTRA_CAPS = {
   protein_g: ESTIMATE_MAX_PROTEIN_G,
+  carbs_g: ESTIMATE_MAX_CARBS_G,
+  fat_g: ESTIMATE_MAX_FAT_G,
+  sugar_g: ESTIMATE_MAX_SUGAR_G,
+  saturated_fat_g: ESTIMATE_MAX_SATURATED_FAT_G,
+  sodium_mg: ESTIMATE_MAX_SODIUM_MG,
   fiber_g: ESTIMATE_MAX_FIBER_G,
   fruit_veg_servings: ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
 };
@@ -28,7 +47,7 @@ const bad_extra = (item: CalorieEstimate["items"][number], key: ExtraKey) => {
   const n = item[key];
   return n !== undefined && n !== null && (typeof n !== "number" || !Number.isFinite(n) || n < 0 || n > EXTRA_CAPS[key]);
 };
-/** An estimate's protein, fiber and fruit and veg for the portion chosen; null unless every item knows that nutrient. */
+/** An estimate's nutrients for the portion chosen; null unless every item knows that nutrient. */
 export function estimate_extras(estimate: CalorieEstimate, multiplier: number): DayExtras {
   const total = (key: ExtraKey) => {
     const known = estimate.items.filter((i) => typeof i[key] === "number");
@@ -36,7 +55,7 @@ export function estimate_extras(estimate: CalorieEstimate, multiplier: number): 
       ? Math.round(known.reduce((n, i) => n + (i[key] as number), 0) * multiplier * 10) / 10
       : null;
   };
-  return { protein_g: total("protein_g"), fiber_g: total("fiber_g"), fruit_veg_servings: total("fruit_veg_servings") };
+  return Object.fromEntries(EXTRA_KEYS.map((key) => [key, total(key)])) as DayExtras;
 }
 export function parse_estimate(value: unknown): CalorieEstimate {
   const x = value as CalorieEstimate;

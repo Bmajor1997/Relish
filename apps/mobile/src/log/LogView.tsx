@@ -17,8 +17,9 @@ import { resume_pending } from "./pendingEstimates";
 import { take_removal } from "./removalUndo";
 import { LogSheet } from "./LogSheet";
 import { amount_label, at_date, sort_log, type LogEntry, type PortionLogStore, type WaterDay } from "./portionLog";
-import { day_extras } from "./extras";
-import { LogExtrasRow, TodayCard, WeekLookBack } from "./LogExtras";
+import { day_extras, entry_extras } from "./extras";
+import { AllNutrition, MacroLegend, MacroRow, TodayCard, WeekLookBack } from "./LogExtras";
+import { bar_summary, macro_legend, macro_sections } from "../health/macros";
 import { NUTRITION_DISCLAIMER } from "../health/copy";
 import { monday_to_sunday, week_look_back } from "../health/logFacts";
 import { useHealthSettings } from "../health/useHealth";
@@ -166,6 +167,13 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
   }
   const today = day_key(now);
   const today_entries = (entries ?? []).filter((entry) => entry.at.slice(0, 10) === today);
+  const today_totals = day_extras(today_entries);
+  // The bar's colored sections: where today's calories came from, toward the goal.
+  const bar = macro_sections(
+    today_entries.map((entry) => ({ calories: entry_calories(entry), extras: entry_extras(entry) })),
+    goal,
+  );
+  const legend = macro_legend(today_totals, bar.sections.find((section) => section.key === "other")?.calories ?? 0);
   async function add_glass() {
     if (!log) return;
     try {
@@ -205,7 +213,8 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
         </KitchenHeader>
         <IntroCard screen="log" />
         {failed && <Notice tone="error">{"Couldn't open your log. Please try again."}</Notice>}
-        {/* One card for today: calories and the goal bar first (when shown), then protein, fiber, fruit and veg and water. */}
+        {/* One card for today: calories and the colored goal bar (when shown), the three main macros, then "Show all
+            nutrition" for the rest and water. With calories hidden, Protein, Carbs and Fat lead. */}
         {entries !== null && (
           <TodayCard
             calories={
@@ -214,17 +223,22 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
                   bare
                   entries={today_entries}
                   goal={goal}
+                  sections={bar.sections}
+                  summary={bar_summary(bar.total, goal, legend)}
                   on_missing={() => show_missing(today)}
                   on_goal={async (next) => {
                     await log.set_goal(next);
                     set_goal(next);
                   }}
-                />
+                >
+                  <MacroLegend items={legend} covered={goal != null} />
+                </DailyCalories>
               )
             }
           >
-            <LogExtrasRow
-              totals={day_extras(today_entries)}
+            {!show_calories && <MacroRow totals={today_totals} />}
+            <AllNutrition
+              totals={today_totals}
               water={water[today] ?? { glasses: 0, fl_oz: 0 }}
               glass_fl_oz={water_glass_fl_oz}
               on_water={() => void add_glass()}

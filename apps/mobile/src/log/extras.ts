@@ -1,4 +1,4 @@
-// Protein, fiber and fruit and veg for one log entry: a recipe portion from the numbers kept when it was logged (or
+// Protein, carbs, fat, sugar, fiber, saturated fat, sodium and fruit and veg for one log entry: a recipe portion from the numbers kept when it was logged (or
 // the recipe's build numbers), a typed entry from its estimate. null where unknown, never zero.
 import { health_facts } from "../health/facts";
 import { extra_totals, fruit_veg_servings, type DayExtras, type ExtraTotals } from "../health/logFacts";
@@ -6,6 +6,8 @@ import type { Kind, Recipe } from "../recipes/types";
 import type { LogEntry, LoggedNutrition } from "./portionLog";
 
 const NONE: DayExtras = { protein_g: null, fiber_g: null, fruit_veg_servings: null };
+/** The nutrients a recipe's build numbers carry, as the log names them. */
+const FROM_NUTRITION = ["protein_g", "carbs_g", "fat_g", "sugar_g", "fiber_g", "saturated_fat_g", "sodium_mg"] as const;
 const times = (n: number | null | undefined, amount: number) => (n == null ? null : Math.round(n * amount * 10) / 10);
 
 function portion_extras(recipe: Recipe, kind: Kind, amount: number, kept?: LoggedNutrition) {
@@ -13,11 +15,9 @@ function portion_extras(recipe: Recipe, kind: Kind, amount: number, kept?: Logge
   const per = kept?.per_serving ?? facts.per_serving;
   // Minimums are incomplete, so they cannot become unqualified daily totals or weekly averages.
   const minimums = kept?.at_least ?? facts.at_least;
-  return {
-    protein_g: minimums.includes("protein_g") ? null : times(per?.protein_g, amount),
-    fiber_g: minimums.includes("fiber_g") ? null : times(per?.fiber_g, amount),
-    fruit_veg_servings: times(fruit_veg_servings(facts.veg_g, facts.fruit_g), amount),
-  };
+  const out: DayExtras = { ...NONE, fruit_veg_servings: times(fruit_veg_servings(facts.veg_g, facts.fruit_g), amount) };
+  for (const key of FROM_NUTRITION) out[key] = minimums.includes(key) ? null : times(per?.[key], amount);
+  return out;
 }
 
 export function entry_extras(entry: LogEntry): DayExtras {
