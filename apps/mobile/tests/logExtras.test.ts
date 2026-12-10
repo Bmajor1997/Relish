@@ -36,6 +36,33 @@ describe("log extras and water", () => {
     expect(await log.water(["2026-12-07", "2026-12-08"])).toEqual({ "2026-12-07": 0, "2026-12-08": 40 });
     expect(() => log.change_water("today", 1)).toThrow();
   });
+  it("keeps each glass at the size it was logged at, so a new glass size never rewrites earlier water", async () => {
+    const storage = memory();
+    const log = create_portion_log(storage, "u");
+    await log.change_water("2026-12-07", 1, 8);
+    await log.change_water("2026-12-07", 1, 8);
+    expect(await log.water_days(["2026-12-07"])).toEqual({ "2026-12-07": { glasses: 2, fl_oz: 16 } });
+    // Settings now says 16 fl oz: the two 8 fl oz glasses stay 16 fl oz, and the next glass adds 16.
+    await log.change_water("2026-12-07", 1, 16);
+    expect(await log.water_days(["2026-12-07"])).toEqual({ "2026-12-07": { glasses: 3, fl_oz: 32 } });
+    // Undo takes off the glass it added, at its own size.
+    await log.change_water("2026-12-07", -1);
+    expect(await log.water_days(["2026-12-07", "2026-12-08"])).toEqual({
+      "2026-12-07": { glasses: 2, fl_oz: 16 },
+      "2026-12-08": { glasses: 0, fl_oz: 0 },
+    });
+    expect(() => log.change_water("2026-12-07", 1, 10 as 8)).toThrow();
+  });
+  it("reads an older stored count as that many 8 fl oz glasses", async () => {
+    const storage = memory();
+    await storage.setItem("mealsandmixers.water.v1.u", JSON.stringify({ "2026-12-07": 3, "2026-12-08": [12, 99, 16], bad: 2 }));
+    const log = create_portion_log(storage, "u");
+    expect(await log.water_days(["2026-12-07", "2026-12-08"])).toEqual({
+      "2026-12-07": { glasses: 3, fl_oz: 24 },
+      "2026-12-08": { glasses: 2, fl_oz: 28 },
+    });
+    expect(await log.water(["2026-12-07"])).toEqual({ "2026-12-07": 3 });
+  });
   it("scales a recipe portion's extras with the amount", () => {
     const recipe = parse_recipe(recipes["chana-masala"]);
     const one = entry_extras({ id: "a", kind: "meal", at: "2026-12-07T12:00", recipe, version: "Regular", amount: 1 });

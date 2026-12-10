@@ -1,19 +1,19 @@
-// "Plant-packed" (vegetable-forward in the code): a label for meals where plants make up most of the dish by weight.
+// The vegetable-forward rule: meals where plants make up most of the dish by weight. It counts toward the Veggie-packed
+// badge (health/healthyChoice.ts).
 // The weights come from the catalog build (scripts/build_nutrition.py; its own checks are in
 // code_checks/nutrition_test.py: raw and cooked weights, drained cans, ranges and missing amounts). Here: the checks
-// the app adds, that a recipe the build didn't measure gets no label, and that Home, Explore and the recipe page agree.
+// the app adds, that a recipe the build didn't measure never meets it, and that every card agrees with the recipe it opens.
 import { describe, expect, it, vi } from "vitest";
 import recipes from "../src/recipes/collection.json";
 import variants from "../src/recipes/collectionVariants.json";
 import rule from "../src/recipes/plantPackedRule.json";
 import { built_facts, type BuiltFacts, recipe_fingerprint } from "../src/recipes/nutrition";
-import { home_shelves, SHELVES } from "../src/recipes/shelves";
 import type { Ingredient } from "../src/recipes/types";
 import { is_vegetable_forward, type RuleRecipe, vegetable_forward_reason } from "../src/recipes/vegetableForward";
 
 // eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset's own method name
 vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
-const { card_label, opening_recipe, vegetable_forward_dishes } = await import("../src/recipes/cardLabel");
+const { dish_badges, opening_recipe } = await import("../src/recipes/cardLabel");
 const { COLLECTION } = await import("../src/recipes/collectionPhotos");
 
 const line = (text: string): Ingredient => {
@@ -41,7 +41,7 @@ const measured = (plant: BuiltFacts["plant"]) => (): BuiltFacts => ({ servings: 
 const PLANTY = measured({ qualifying_g: 900, dish_g: 1200, share: 0.75, per_serving_g: 225, plants: 3 });
 const BUNDLED = recipes as unknown as Record<string, RuleRecipe>;
 
-describe("the Plant-packed rule", () => {
+describe("the vegetable-forward rule", () => {
   it("goes by how much of the dish is plants, a serving's amount and how many kinds", () => {
     expect(vegetable_forward_reason(meal(LENTIL_STEW), "meal", PLANTY)).toEqual({
       ok: true,
@@ -149,30 +149,13 @@ describe("in the bundled collection", () => {
     expect(versions).toBeGreaterThan(50);
   });
 
-  it("Home rows, Explore's See all and every card agree with the recipe each card opens", () => {
+  it("is Veggie-packed on every card whose opened recipe meets it", () => {
     for (const diet of [null, "vegetarian", "vegan"] as const) {
-      const row = vegetable_forward_dishes(diet).map((d) => d.id);
       for (const dish of COLLECTION) {
         const opened = opening_recipe(dish, diet);
-        const on_page = !!opened && is_vegetable_forward(opened.recipe, dish.kind);
-        expect(card_label(dish, diet) !== null, `${dish.id} ${diet}`).toBe(on_page);
-        expect(row.includes(dish.id), `${dish.id} ${diet}`).toBe(on_page);
+        if (opened && is_vegetable_forward(opened.recipe, dish.kind))
+          expect(dish_badges(dish, diet), `${dish.id} ${diet}`).toContain("veggie-packed");
       }
     }
-    expect(SHELVES["vegetable-forward"].dishes.map((d) => d.id)).toEqual(vegetable_forward_dishes(null).map((d) => d.id));
-  });
-
-  it("fills a Home row of only labelled meals, with a note saying it isn't a nutrition rating", () => {
-    const shelf = SHELVES["vegetable-forward"];
-    expect(shelf.title).toBe("Plant-packed meals");
-    expect(shelf.note).toMatch(/Not a nutrition rating/);
-    expect(shelf.dishes.every((d) => d.kind === "meal" && is_vegetable_forward(BUNDLED[d.id]))).toBe(true);
-    expect(shelf.dishes.length).toBeGreaterThan(30);
-    for (const mix of ["both", "meals", "cocktails"] as const) {
-      const row = home_shelves(20000, 10, mix).find((s) => s.id === "vegetable-forward");
-      expect(row?.note, mix).toBe(shelf.note);
-      expect(row?.dishes.length, mix).toBe(10);
-    }
-    expect(`${shelf.title} ${shelf.note}`).not.toMatch(/\bhealthy\b|\bhealthier\b|calorie|low-fat|diet\b/i);
   });
 });

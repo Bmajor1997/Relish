@@ -1,4 +1,4 @@
-// Nutrition and Plant-packed quantities worked out during the catalog build (scripts/build_nutrition.py) from USDA
+// Nutrition and plant quantities worked out during the catalog build (scripts/build_nutrition.py) from USDA
 // SR Legacy and FoodData Central data and checked-in ingredient mappings. No AI and no internet: the numbers ship inside the app.
 //
 // Each entry is found by the recipe's fingerprint: its servings and every ingredient line exactly as written. A

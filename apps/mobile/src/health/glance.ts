@@ -1,0 +1,41 @@
+// The recipe page's one-line summary under Prep, Cook and Serves: "Healthy choice · High protein · 480 cal" for a meal,
+// "1.5 standard drinks · 210 cal" or "Alcohol-free · 90 cal" for a drink. Tapping it goes to the Nutrition section.
+// Calories show only when the person shows them (Settings) and they're known; with nothing known there is no line.
+import { BADGE_LABELS, type Badge } from "./badges";
+import { type StandardDrinks, standard_drinks_text } from "./drinks";
+
+/** How many badge words the line names before the calories; the Nutrition section lists them all. */
+export const GLANCE_BADGES = 2;
+
+export type Glance = { text: string; spoken: string };
+
+export function glance_line({
+  kind,
+  badges,
+  calories,
+  drinks,
+  show_calories,
+}: {
+  kind: "meal" | "cocktail";
+  /** The recipe's badges in their usual order (Healthy choice first). */
+  badges: readonly Badge[];
+  calories: number | null;
+  /** A drink's standard drinks; ignored for meals. */
+  drinks?: StandardDrinks | null;
+  show_calories: boolean;
+}): Glance | null {
+  const words =
+    kind === "cocktail"
+      ? drinks
+        ? [standard_drinks_text(drinks)]
+        : []
+      : badges
+          .filter((b) => b !== "alcohol-free")
+          .slice(0, GLANCE_BADGES)
+          .map((b) => BADGE_LABELS[b]);
+  const cal = show_calories && calories !== null && Number.isFinite(calories) ? Math.round(calories) : null;
+  if (!words.length && cal === null) return null;
+  const text = [...words, ...(cal === null ? [] : [`${cal} cal`])].join(" · ");
+  const spoken = [...words, ...(cal === null ? [] : [`${cal} calories`])].join(", ");
+  return { text, spoken };
+}

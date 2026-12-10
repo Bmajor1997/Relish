@@ -1,4 +1,5 @@
 // The recipes the planner, pantry matches and picker choose from: the account's Saved recipes and Relish's library.
+import { curated_version } from "../recipes/curatedVersions";
 import { router } from "expo-router";
 import type { CurrentRecipe } from "../AppContext";
 import { bundled_photo_uri, bundled_recipe, current_bundled_copy } from "../recipes/bundled";
@@ -56,6 +57,10 @@ export async function open_candidate(
     // the original's ("Already vegan" on a version with chicken). It still shows the dish's photo.
     const library = dish ? bundled_recipe(dish) : null;
     const standard = dish && library && library.title === candidate.recipe.title ? dish : null;
+    // A drink's written alcohol-free version (Tonight's alcohol-free suggestion) opens as that version of the library
+    // drink, so the page says "Alcohol-free version" and the regular recipe is one tap away.
+    const alcohol_free =
+      !standard && dish?.kind === "cocktail" && library && curated_version(library, "non-alcoholic")?.title === candidate.recipe.title;
     const authored = dish && library && (!candidate.ai || standard) ? current_bundled_copy(dish, library, candidate.recipe.title) : null;
     const guesses = [{ name: standard?.name ?? candidate.recipe.title, confidence: "high" as const, image: NO_IMAGE }];
     next_current = {
@@ -69,7 +74,8 @@ export async function open_candidate(
       localPhoto: dish ? await bundled_photo_uri(dish) : null,
       savedId: null,
       picked: true,
-      ...(dish ? (standard ? { bundledId: dish.id } : { coverDishId: dish.id }) : {}),
+      ...(dish ? (standard || alcohol_free ? { bundledId: dish.id } : { coverDishId: dish.id }) : {}),
+      ...(alcohol_free ? { diet: "non-alcoholic" as const } : {}),
       // A copy of a recipe made with AI keeps its reminder to check ingredients and allergens, and Report.
       ...(candidate.ai ? { ai: true } : {}),
       // Someone's own recipe that has left Saved still opens as theirs.

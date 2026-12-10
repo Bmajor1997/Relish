@@ -1,106 +1,129 @@
-// The "Plant-packed" label on Home and Explore cards: worked out from the recipe the card actually opens (a
-// Premium vegetarian or vegan opens that version), never on a drink, never when the rule can't check the recipe, and
-// the same answer as the recipe page and the "Plant-packed meals" row.
+// What a Home or Explore card stands for: the recipe it actually opens (a Premium vegetarian or vegan opens that
+// version; a drink in an alcohol-free row opens its alcohol-free version), and that recipe's badges, at most one in a
+// row and two in a grid.
 import { describe, expect, it, vi } from "vitest";
-import { card_label, opening_recipe, vegetable_forward_dishes } from "../src/recipes/cardLabel";
-import { COLLECTION } from "../src/recipes/collectionPhotos";
-import { home_shelves, SHELVES } from "../src/recipes/shelves";
+import { is_healthy_choice } from "../src/health/healthyChoice";
+import { health_facts } from "../src/health/facts";
+import { GRID_CARD_BADGE_LIMIT, ROW_CARD_BADGE_LIMIT } from "../src/health/rules";
 import type { Diet } from "../src/recipes/types";
-import { is_vegetable_forward, VEGETABLE_FORWARD, vegetable_forward_reason } from "../src/recipes/vegetableForward";
 
 // eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset's own method name
 vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
+const { card_title, dish_badges, dish_card_badges, healthy_choice_dishes, opening_recipe, row_dishes } =
+  await import("../src/recipes/cardLabel");
+const { SHELVES } = await import("../src/recipes/shelves");
+const { recipe_badges } = await import("../src/health/badges");
+const { COLLECTION } = await import("../src/recipes/collectionPhotos");
+const { curated_version } = await import("../src/recipes/curatedVersions");
+const { bundled_recipe } = await import("../src/recipes/bundled");
 
 const DIETS: (Diet | null)[] = [null, "vegetarian", "vegan"];
 const dish = (id: string) => COLLECTION.find((d) => d.id === id)!;
 const meals = COLLECTION.filter((d) => d.kind === "meal");
+const drinks = COLLECTION.filter((d) => d.kind === "cocktail");
+const with_af = drinks.filter((d) => {
+  const regular = bundled_recipe(d);
+  return !!regular && regular.cocktail?.alcoholic !== false && !!curated_version(regular, "non-alcoholic");
+});
 
-describe("the card label", () => {
-  it("never labels a drink, for any diet", () => {
-    const drinks = COLLECTION.filter((d) => d.kind === "cocktail");
-    expect(drinks.length).toBeGreaterThan(300);
-    for (const diet of DIETS) for (const d of drinks) expect(card_label(d, diet), d.id).toBeNull();
+describe("card badges", () => {
+  it("never gives a drink a meal badge, and never more than the limit", () => {
+    for (const d of drinks) {
+      expect(
+        dish_badges(d, null).filter((b) => b !== "alcohol-free" && b !== "low-sugar"),
+        d.id,
+      ).toEqual([]);
+      expect(dish_card_badges(d, null, [], ROW_CARD_BADGE_LIMIT).length).toBeLessThanOrEqual(1);
+    }
+    for (const d of meals.slice(0, 200)) {
+      expect(dish_card_badges(d, null, ["more-protein", "more-vegetables"], ROW_CARD_BADGE_LIMIT).length).toBeLessThanOrEqual(1);
+      expect(dish_card_badges(d, null, ["more-protein", "more-vegetables"], GRID_CARD_BADGE_LIMIT).length).toBeLessThanOrEqual(2);
+    }
   });
 
-  it("labels exactly the meals whose opened recipe meets the rule, with the same wording everywhere", () => {
+  it("leads with Healthy choice on a meal that is one", () => {
+    const healthy = healthy_choice_dishes(null);
+    expect(healthy.length).toBeGreaterThan(20);
+    for (const d of healthy) expect(dish_card_badges(d, null, [], ROW_CARD_BADGE_LIMIT), d.id).toEqual(["healthy-choice"]);
+  });
+
+  it("shows nothing but Healthy choice or Alcohol-free without goals", () => {
+    for (const d of COLLECTION.slice(0, 300))
+      for (const b of dish_card_badges(d, null, [], GRID_CARD_BADGE_LIMIT)) expect(["healthy-choice", "alcohol-free"]).toContain(b);
+  });
+
+  it("adds the badge for a goal when there's room", () => {
+    const protein = meals.find((d) => !healthy_choice_dishes(null).includes(d) && dish_badges(d, null).includes("high-protein"))!;
+    expect(protein).toBeDefined();
+    expect(dish_card_badges(protein, null, ["more-protein"], ROW_CARD_BADGE_LIMIT)).toEqual(["high-protein"]);
+    expect(dish_card_badges(protein, null, [], ROW_CARD_BADGE_LIMIT)).toEqual([]);
+  });
+
+  it("drops Under 500 calories when calories are hidden, but a meal stays a Healthy choice", () => {
+    for (const d of meals.slice(0, 200)) expect(dish_badges(d, null, false, false), d.id).not.toContain("under-calories");
+    for (const d of healthy_choice_dishes(null).slice(0, 30)) expect(dish_badges(d, null, false, false), d.id).toContain("healthy-choice");
+  });
+});
+
+describe("Healthy choices", () => {
+  it("are exactly the meals whose opened version is a healthy choice, for each diet", () => {
     for (const diet of DIETS) {
+      const ids = new Set(healthy_choice_dishes(diet).map((d) => d.id));
       for (const d of meals) {
         const opened = opening_recipe(d, diet)!;
-        expect(card_label(d, diet), `${d.id} ${diet}`).toBe(is_vegetable_forward(opened.recipe, "meal") ? VEGETABLE_FORWARD : null);
+        expect(ids.has(d.id), `${d.id} ${diet}`).toBe(is_healthy_choice(health_facts(opened.recipe, "meal")));
       }
     }
-    // A real share of meals, not all of them.
-    const labelled = vegetable_forward_dishes(null).length;
-    expect(labelled).toBeGreaterThan(30);
-    expect(labelled).toBeLessThan(meals.length / 2);
-    expect(VEGETABLE_FORWARD).toBe("Plant-packed");
   });
-
-  it("shows nothing when the rule can't check the recipe (amounts it can't measure, too little to go on)", () => {
-    const unsure = meals.filter((d) => {
-      const why = vegetable_forward_reason(opening_recipe(d, null)!.recipe, "meal").why;
-      return why === "unknown sweetener or rich-ingredient quantity" || why === "too little to go on";
-    });
-    expect(unsure.length).toBeGreaterThan(10);
-    for (const d of unsure) expect(card_label(d, null), d.id).toBeNull();
-  });
-
-  it("shows nothing for meals the rule turns down (deep-fried, processed meat, rich, sweet)", () => {
-    const refused = meals.filter((d) =>
-      ["deep-fried", "processed meat", "rich", "sweet"].includes(vegetable_forward_reason(opening_recipe(d, null)!.recipe, "meal").why),
-    );
-    expect(refused.length).toBeGreaterThan(50);
-    for (const d of refused) expect(card_label(d, null), d.id).toBeNull();
+  it("are a real share of meals, not all of them", () => {
+    const n = healthy_choice_dishes(null).length;
+    expect(n).toBeGreaterThan(20);
+    expect(n).toBeLessThan(meals.length / 3);
   });
 });
 
-describe("dietary versions", () => {
-  it("labels a card from the version that opens, not the regular recipe", () => {
-    // Ropa vieja is beef; the vegan version that opens for a Premium vegan is built on plants.
-    const ropa = dish("ropa-vieja");
-    expect(card_label(ropa, null)).toBeNull();
-    const vegan = opening_recipe(ropa, "vegan")!;
-    expect(vegan.diet).toBe("vegan");
-    expect(vegan.recipe.title).not.toBe(opening_recipe(ropa, null)!.recipe.title);
-    expect(card_label(ropa, "vegan")).toBe(VEGETABLE_FORWARD);
-  });
-
-  it("opens and labels the regular recipe when it already fits the diet", () => {
-    const already = meals.find((d) => opening_recipe(d, "vegan")?.diet === null && opening_recipe(d, null) !== null)!;
-    expect(already).toBeDefined();
-    expect(opening_recipe(already, "vegan")!.recipe).toEqual(opening_recipe(already, null)!.recipe);
-    expect(card_label(already, "vegan")).toBe(card_label(already, null));
-  });
-
-  it("never loses a label in a version for these meals, and gains some", () => {
-    const regular = new Set(vegetable_forward_dishes(null).map((d) => d.id));
-    for (const diet of ["vegetarian", "vegan"] as const) {
-      const ids = vegetable_forward_dishes(diet).map((d) => d.id);
-      for (const id of regular) expect(ids, `${id} ${diet}`).toContain(id);
-      expect(ids.length).toBeGreaterThan(regular.size);
+describe("alcohol-free cards", () => {
+  it("open the written alcohol-free version and use its name", () => {
+    expect(with_af.length).toBeGreaterThan(20);
+    for (const d of with_af) {
+      const opened = opening_recipe(d, null, true)!;
+      expect(opened.diet, d.id).toBe("non-alcoholic");
+      expect(card_title(d, true), d.id).toBe(opened.recipe.title);
+      expect(card_title(d, false), d.id).toBe(d.name);
     }
   });
+  it("leave the regular recipe alone for a meal or a drink without a written version", () => {
+    const meal = meals[0];
+    expect(opening_recipe(meal, null, true)!.diet).toBeNull();
+    const plain = drinks.find((d) => !with_af.includes(d) && bundled_recipe(d)?.cocktail?.alcoholic !== false);
+    if (plain) expect(opening_recipe(plain, null, true)!.diet).toBeNull();
+  });
+  it("say Alcohol-free first on the card", () => {
+    for (const d of with_af.slice(0, 20))
+      expect(dish_card_badges(d, null, [], ROW_CARD_BADGE_LIMIT, { alcohol_free: true }), d.id).toEqual(["alcohol-free"]);
+  });
+  it("keep the diet versions for meals: a Premium vegan opens the vegan version", () => {
+    const ropa = dish("ropa-vieja");
+    expect(opening_recipe(ropa, "vegan")!.diet).toBe("vegan");
+  });
 });
 
-describe("the Plant-packed meals row agrees with the cards", () => {
-  it("has the same meals as the labelled cards", () => {
-    expect(vegetable_forward_dishes(null).map((d) => d.id)).toEqual(SHELVES["vegetable-forward"].dishes.map((d) => d.id));
+describe("rows checked against the version each card opens", () => {
+  it("Alcohol-free drinks holds only drinks whose alcohol-free version works out, so none opens with alcohol", () => {
+    const ids = SHELVES["alcohol-free"].dishes.map((d) => d.id);
+    expect(ids.length).toBeGreaterThan(0);
+    for (const d of SHELVES["alcohol-free"].dishes) expect(opening_recipe(d, null, true)?.diet).toBe("non-alcoholic");
+    expect(ids).not.toContain("old-fashioned");
+    for (const d of SHELVES["dry-january"].dishes.filter((x) => x.kind === "cocktail"))
+      expect(opening_recipe(d, null, true)?.diet).toBe("non-alcoholic");
   });
-
-  it("uses the labelled meals for this person's diet on Home", () => {
-    const vegan = vegetable_forward_dishes("vegan");
-    const row = home_shelves(20000, 10, "both", vegan).find((s) => s.id === "vegetable-forward")!;
-    expect(row.dishes).toHaveLength(10);
-    for (const d of row.dishes) expect(card_label(d, "vegan")).toBe(VEGETABLE_FORWARD);
-    // Without a list, it is the regular row as before.
-    expect(home_shelves(20000)).toEqual(home_shelves(20000, 10, "both", vegetable_forward_dishes(null)));
-  });
-});
-
-describe("the drawn label", () => {
-  it("can only break after a hyphen, never inside a word", async () => {
-    const { breakable } = await import("../src/ui/breakable");
-    expect(breakable("Plant-packed")).toBe("Plant-​packed");
-    expect(breakable("Plant-packed").replace(/​/g, "")).toBe("Plant-packed");
+  it("a vegan's High-protein row holds only dishes whose vegan version is high in protein", () => {
+    const vegan = row_dishes("high-protein", (kind) => (kind === "meal" ? "vegan" : null));
+    expect(vegan.length).toBeGreaterThan(0);
+    for (const d of vegan) expect(recipe_badges(health_facts(opening_recipe(d, "vegan")!.recipe, "meal"))).toContain("high-protein");
+    expect(vegan.map((d) => d.id)).not.toContain("ajiaco");
+    expect(vegan.map((d) => d.id)).not.toContain("encebollado");
+    // Without a diet, the row is the regular recipes' row.
+    expect(row_dishes("high-protein", () => null).map((d) => d.id)).toEqual(SHELVES["high-protein"].dishes.map((d) => d.id));
   });
 });

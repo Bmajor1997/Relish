@@ -1,16 +1,17 @@
 // "Related": a row of other bundled meals and cocktails that go with the recipe on screen (see related.ts), below
 // "Rate this recipe". Swipe left and right through it. Each card is the same photo card as Home's rows (photo, name
-// and time, and the green "Plant-packed" label when it applies), and opens that recipe.
+// and time, and one badge such as "Healthy choice" when it applies), and opens that recipe.
 import { ScrollView, Text, View } from "react-native";
 import { PhotoCard } from "../ui/PhotoCard";
 import { useTheme } from "../ui/theme";
 import type { CollectionDish } from "./collectionPhotos";
 import { dish_minutes } from "./shelves";
-import { useCardLabel } from "./useOpenWallDish";
+import { ROW_CARD_BADGE_LIMIT } from "../health/rules";
+import { useCardBadges } from "./useOpenWallDish";
 
 export function RelatedRecipes({ dishes, on_open }: { dishes: CollectionDish[]; on_open: (dish: CollectionDish) => void }) {
   const { type } = useTheme();
-  const card_label = useCardLabel();
+  const badges_for = useCardBadges();
   if (!dishes.length) return null;
   return (
     <View>
@@ -35,7 +36,7 @@ export function RelatedRecipes({ dishes, on_open }: { dishes: CollectionDish[]; 
             width={150}
             height={180}
             onPress={() => on_open(dish)}
-            label={card_label(dish)}
+            badges={badges_for(dish, ROW_CARD_BADGE_LIMIT)}
           />
         ))}
       </ScrollView>

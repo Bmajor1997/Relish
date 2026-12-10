@@ -12,6 +12,9 @@ import {
   ESTIMATE_MAX_FIBER_G,
   ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
   ESTIMATE_MAX_PROTEIN_G,
+  is_water_glass,
+  WATER_GLASS_FL_OZ,
+  type WaterGlass,
 } from "../health/rules";
 
 export type LoggedNutrition = { per_serving: NutrientValues; at_least: NutrientKey[] };
@@ -62,9 +65,16 @@ const AT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 
 export const log_storage_name = (uid: string) => `mealsandmixers.log.v1.${encodeURIComponent(uid)}`;
 export const calorie_goal_storage_name = (uid: string) => `mealsandmixers.calorie-goal.v1.${encodeURIComponent(uid)}`;
-/** Glasses of water by local day ("YYYY-MM-DD"), kept for the last few weeks. */
+/**
+ * Water by local day ("YYYY-MM-DD"), kept for the last few weeks: each glass's size in fl oz, in the order added, so a
+ * later change to the glass size in Settings never rewrites what was already logged. A bare number is an older count
+ * of 8 fl oz glasses.
+ */
 export const water_storage_name = (uid: string) => `mealsandmixers.water.v1.${encodeURIComponent(uid)}`;
 const MAX_GLASSES = 40;
+/** A day's water: how many glasses, and their fl oz at the sizes they were logged at. */
+export type WaterDay = { glasses: number; fl_oz: number };
+const water_day = (sizes: readonly number[]): WaterDay => ({ glasses: sizes.length, fl_oz: sizes.reduce((a, b) => a + b, 0) });
 const WATER_DAYS_KEPT = 35;
 
 /** Protein, fiber and fruit and veg as stored: each a number in range or null. Anything else is dropped. */
@@ -254,13 +264,21 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
   }
   const goal_key = calorie_goal_storage_name(uid);
   const water_key = water_storage_name(uid);
-  async function read_water(): Promise<Record<string, number>> {
+  async function read_water(): Promise<Record<string, number[]>> {
     const raw = await storage.getItem(water_key);
     try {
       const x = JSON.parse(raw ?? "{}") as Record<string, unknown>;
-      const out: Record<string, number> = {};
-      for (const [day, n] of Object.entries(x ?? {}))
-        if (/^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isInteger(n) && (n as number) > 0) out[day] = Math.min(MAX_GLASSES, n as number);
+      const out: Record<string, number[]> = {};
+      for (const [day, value] of Object.entries(x ?? {})) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+        const glasses =
+          Number.isInteger(value) && (value as number) > 0
+            ? Array<number>(Math.min(MAX_GLASSES, value as number)).fill(WATER_GLASS_FL_OZ)
+            : Array.isArray(value)
+              ? value.filter(is_water_glass).slice(0, MAX_GLASSES)
+              : [];
+        if (glasses.length) out[day] = glasses;
+      }
       return out;
     } catch {
       return {};
@@ -294,20 +312,31 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
     water: (days: readonly string[]) =>
       one_at_a_time(async () => {
         const all = await read_water();
-        return Object.fromEntries(days.map((d) => [d, all[d] ?? 0])) as Record<string, number>;
+        return Object.fromEntries(days.map((d) => [d, all[d]?.length ?? 0])) as Record<string, number>;
       }),
-    /** "+ 1 glass" (change 1) and its undo (change -1). Returns the day's new count. */
-    change_water(day: string, change: 1 | -1) {
+    /** Glasses and fl oz of water on each day asked for, each glass at the size it was logged at. */
+    water_days: (days: readonly string[]) =>
+      one_at_a_time(async () => {
+        const all = await read_water();
+        return Object.fromEntries(days.map((d) => [d, water_day(all[d] ?? [])])) as Record<string, WaterDay>;
+      }),
+    /**
+     * "+ 1 glass" (change 1, a glass of `fl_oz`) and its undo (change -1, which takes off the last glass added, at its
+     * own size). Returns the day's new count.
+     */
+    change_water(day: string, change: 1 | -1, fl_oz: WaterGlass = WATER_GLASS_FL_OZ) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error("Choose a day.");
+      if (!is_water_glass(fl_oz)) throw new Error("Choose a glass size.");
       return one_at_a_time(async () => {
         const all = await read_water();
-        const next = Math.max(0, Math.min(MAX_GLASSES, (all[day] ?? 0) + change));
-        if (next) all[day] = next;
+        const glasses = all[day] ?? [];
+        const next = change === 1 ? (glasses.length < MAX_GLASSES ? [...glasses, fl_oz] : glasses) : glasses.slice(0, -1);
+        if (next.length) all[day] = next;
         else delete all[day];
         const kept = Object.keys(all).sort().slice(-WATER_DAYS_KEPT);
         await storage.setItem(water_key, JSON.stringify(Object.fromEntries(kept.map((d) => [d, all[d]]))));
         for (const listener of listeners) listener();
-        return next;
+        return next.length;
       });
     },
     add(entry: NewEntry) {

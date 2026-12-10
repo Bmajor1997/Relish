@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { create_recently_viewed } from "../src/recipes/recentlyViewed";
-import { ALL_PAIRINGS, dish_minutes, home_shelves, local_day, SHELVES, tonights_pick } from "../src/recipes/shelves";
+import { home_rows } from "../src/health/rows";
+import { ALL_PAIRINGS, daily_pick, dish_minutes, local_day, SHELVES, tonights_pick } from "../src/recipes/shelves";
 
 describe("Home shelves", () => {
   it("pairs a real meal with a real drink every day", () => {
@@ -11,10 +12,11 @@ describe("Home shelves", () => {
   });
 
   it("fills every row and keeps each row the same all day", () => {
-    const today = home_shelves(20000);
-    for (const shelf of today) expect(shelf.dishes.length, shelf.id).toBe(10);
-    expect(home_shelves(20000)).toEqual(today);
-    expect(home_shelves(20001)[0].dishes).not.toEqual(today[0].dishes);
+    const today = home_rows(20000, [], "both");
+    for (const row of today) expect(row.cards.length, row.id).toBe(10);
+    expect(home_rows(20000, [], "both")).toEqual(today);
+    expect(home_rows(20001, [], "both")[1].cards).not.toEqual(today[1].cards);
+    expect(daily_pick(SHELVES.quick.dishes, "quick", 20000, 10)).toEqual(daily_pick(SHELVES.quick.dishes, "quick", 20000, 10));
   });
 
   it("puts the right dishes on each shelf", () => {

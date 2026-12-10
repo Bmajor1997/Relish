@@ -39,8 +39,15 @@ export function extra_totals(items: readonly DayExtras[]): ExtraTotals {
   return out;
 }
 
-/** "Protein 42 g · Fiber 18 g · Fruit and veg 3½ servings · Water 4 glasses", as separate parts. */
-export function extras_parts(totals: ExtraTotals, water_glasses: number): { key: string; label: string; value: string }[] {
+/**
+ * "Protein 42 g · Fiber 18 g · Fruit and veg 3½ servings · Water 4 glasses (32 fl oz)", as separate parts. `water_fl_oz`
+ * is the day's recorded volume (each glass at the size it was logged at), never glasses times today's glass size.
+ */
+export function extras_parts(
+  totals: ExtraTotals,
+  water_glasses: number,
+  water_fl_oz?: number,
+): { key: string; label: string; value: string }[] {
   const value_for = (key: keyof DayExtras, value: string) => {
     if (totals.entries > 0 && totals.known[key] === 0) return "Unknown";
     return totals.known[key] < totals.entries ? `At least ${value} (partial)` : value;
@@ -50,7 +57,11 @@ export function extras_parts(totals: ExtraTotals, water_glasses: number): { key:
     { key: "protein", label: "Protein", value: value_for("protein_g", `${Math.round(totals.protein_g)} g`) },
     { key: "fiber", label: "Fiber", value: value_for("fiber_g", `${Math.round(totals.fiber_g)} g`) },
     { key: "fruit-veg", label: "Fruit and veg", value: value_for("fruit_veg_servings", `${servings} serving${servings === 1 ? "" : "s"}`) },
-    { key: "water", label: "Water", value: `${water_glasses} glass${water_glasses === 1 ? "" : "es"}` },
+    {
+      key: "water",
+      label: "Water",
+      value: `${water_glasses} glass${water_glasses === 1 ? "" : "es"}${water_fl_oz && water_glasses ? ` (${water_fl_oz} fl oz)` : ""}`,
+    },
   ];
 }
 

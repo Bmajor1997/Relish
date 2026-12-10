@@ -16,12 +16,13 @@ import { added_message, entry_title } from "./logDisplay";
 import { resume_pending } from "./pendingEstimates";
 import { take_removal } from "./removalUndo";
 import { LogSheet } from "./LogSheet";
-import { amount_label, at_date, sort_log, type LogEntry, type PortionLogStore } from "./portionLog";
+import { amount_label, at_date, sort_log, type LogEntry, type PortionLogStore, type WaterDay } from "./portionLog";
 import { day_extras } from "./extras";
-import { LogExtrasRow, WeekLookBack } from "./LogExtras";
+import { LogExtrasRow, TodayCard, WeekLookBack } from "./LogExtras";
 import { NUTRITION_DISCLAIMER } from "../health/copy";
 import { monday_to_sunday, week_look_back } from "../health/logFacts";
 import { useHealthSettings } from "../health/useHealth";
+import { IntroCard } from "../health/IntroCard";
 
 /** Entries grouped under their day, in the order given (newest first). */
 export function group_by_day(entries: LogEntry[]): { day: string; entries: LogEntry[] }[] {
@@ -67,8 +68,8 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
   const [history, set_history] = useState<
     { action: "add" | "remove"; entry: LogEntry } | { action: "water"; day: string; token: number } | null
   >(null);
-  const { show_calories } = useHealthSettings();
-  const [water, set_water] = useState<Record<string, number>>({});
+  const { show_calories, water_glass_fl_oz } = useHealthSettings();
+  const [water, set_water] = useState<Record<string, WaterDay>>({});
   const undoing = useRef(false);
   const expire_undo = useCallback(() => set_history(null), []);
   const [failed, set_failed] = useState(false);
@@ -79,7 +80,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
   const reload = useCallback(async () => {
     if (!log) return;
     try {
-      const [list, glasses] = await Promise.all([log.list(), log.water(week_key.split(","))]);
+      const [list, glasses] = await Promise.all([log.list(), log.water_days(week_key.split(","))]);
       set_entries(list);
       set_water(glasses);
       set_failed(false);
@@ -142,8 +143,9 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
     undoing.current = true;
     try {
       if (history.action === "water") {
-        const left = await log.change_water(history.day, -1);
-        set_water((current) => ({ ...current, [history.day]: left }));
+        await log.change_water(history.day, -1);
+        const left = await log.water_days([history.day]);
+        set_water((current) => ({ ...current, ...left }));
         set_history((current) => (current === history ? null : current));
         return;
       }
@@ -167,8 +169,9 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
   async function add_glass() {
     if (!log) return;
     try {
-      const glasses = await log.change_water(today, 1);
-      set_water((current) => ({ ...current, [today]: glasses }));
+      await log.change_water(today, 1, water_glass_fl_oz);
+      const added = await log.water_days([today]);
+      set_water((current) => ({ ...current, ...added }));
       set_history({ action: "water", day: today, token: Date.now() });
     } catch {
       set_failed(true);
@@ -186,7 +189,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
           entries: on_day.length,
           calories: on_day.length && calories.missing === 0 && !calories.at_least ? calories.total : null,
           extras: day_extras(on_day),
-          water: water[day] ?? 0,
+          water: water[day]?.glasses ?? 0,
         };
       }),
     show_calories,
@@ -200,23 +203,35 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
         >
           <Text style={[type.body, { marginTop: 8 }]}>{NUTRITION_DISCLAIMER}</Text>
         </KitchenHeader>
+        <IntroCard screen="log" />
         {failed && <Notice tone="error">{"Couldn't open your log. Please try again."}</Notice>}
-        {entries !== null && show_calories && (
-          <DailyCalories
-            entries={today_entries}
-            goal={goal}
-            on_missing={() => show_missing(today)}
-            on_goal={async (next) => {
-              await log.set_goal(next);
-              set_goal(next);
-            }}
-          />
-        )}
+        {/* One card for today: calories and the goal bar first (when shown), then protein, fiber, fruit and veg and water. */}
         {entries !== null && (
-          <LogExtrasRow totals={day_extras(today_entries)} water={water[today] ?? 0} on_water={() => void add_glass()} />
+          <TodayCard
+            calories={
+              show_calories && (
+                <DailyCalories
+                  bare
+                  entries={today_entries}
+                  goal={goal}
+                  on_missing={() => show_missing(today)}
+                  on_goal={async (next) => {
+                    await log.set_goal(next);
+                    set_goal(next);
+                  }}
+                />
+              )
+            }
+          >
+            <LogExtrasRow
+              totals={day_extras(today_entries)}
+              water={water[today] ?? { glasses: 0, fl_oz: 0 }}
+              glass_fl_oz={water_glass_fl_oz}
+              on_water={() => void add_glass()}
+            />
+          </TodayCard>
         )}
-        <Button label="Add food or drink" variant="secondary" onPress={() => set_sheet("manual")} />
-        <WeekLookBack facts={look_back} />
+        <Button label="Add food or drink" onPress={() => set_sheet("manual")} />
         {entries?.length === 0 && (
           <Text style={[type.body, { marginTop: 16 }]} testID="log-empty">
             Nothing logged yet.
@@ -286,6 +301,8 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
             })}
           </View>
         ))}
+        {/* The week's look-back last, collapsed until opened. */}
+        <WeekLookBack facts={look_back} />
       </ScrollView>
       {history?.action === "water" && (
         <UndoBar

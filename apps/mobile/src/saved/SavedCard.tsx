@@ -12,6 +12,10 @@ import type { SavedRecipe } from "../recipes/types";
 import { RecipeCover } from "../ui/RecipeCover";
 import { PhotoCard } from "../ui/PhotoCard";
 import { saved_as_current, saved_cover } from "./savedCover";
+import { card_badges, recipe_badges } from "../health/badges";
+import { health_facts } from "../health/facts";
+import { GRID_CARD_BADGE_LIMIT } from "../health/rules";
+import { useHealthSettings } from "../health/useHealth";
 
 export function SavedCard({
   item,
@@ -20,7 +24,10 @@ export function SavedCard({
   on_long_press,
   folders_locked = false,
   kitchen = false,
+  badge_limit = GRID_CARD_BADGE_LIMIT,
 }: {
+  /** At most this many badges: two in Saved's grid, one in Home's row (health/rules.ts). */
+  badge_limit?: number;
   kitchen?: boolean;
   item: SavedRecipe;
   width: number;
@@ -33,6 +40,8 @@ export function SavedCard({
   const { api, set_current, recipe_requests } = useApp();
   const { claim, release } = useRecipeOpenGuard(recipe_requests);
   const cover = saved_cover(item, (path) => api.image_uri(path));
+  const { goals, show_calories } = useHealthSettings();
+  const badges = card_badges(recipe_badges(health_facts(item.recipe, item.kind), show_calories), goals, badge_limit);
   const open = () => {
     if (!claim()) return;
     const active = recipe_requests?.begin();
@@ -74,6 +83,7 @@ export function SavedCard({
           on_long_press ? (item.folder ? `In ${item.folder}. Hold to move it to another folder` : "Hold to move it to a folder") : undefined
         }
         onPress={open}
+        badges={badges}
       />
     );
   if (!on_long_press) return card;

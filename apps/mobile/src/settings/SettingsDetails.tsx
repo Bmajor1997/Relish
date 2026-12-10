@@ -13,9 +13,9 @@ import { FREE_OWN_RECIPES, FREE_SAVED_RECIPES } from "../paywall/plans";
 import type { Allowance } from "../recipes/types";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { FEEDBACK_KINDS, FEEDBACK_TEXT, type FeedbackKind } from "../feedback/feedback";
-import { DietPicker, GoalPicker, InterestPicker } from "../onboarding/Choices";
-import { GOALS_NOTE, toggle_goal } from "../health/goals";
-import { NUTRITION_DISCLAIMER } from "../health/copy";
+import { DietPicker, InterestPicker } from "../onboarding/Choices";
+import { HealthSettings } from "./HealthSettings";
+import { NUTRITION_DISCLAIMER, WHATS_NEW } from "../health/copy";
 import { toggle_diet } from "../onboarding/onboarding";
 import { useOnboarding } from "../onboarding/OnboardingProvider";
 import { manage_subscription_url } from "./legalLinks";
@@ -25,6 +25,7 @@ import { useTips } from "../tips/TipsProvider";
 import { APPEARANCES, type Appearance } from "./preferences";
 import { ACCENT_COLORS, type AccentColor, palette_for } from "../ui/palette";
 import { CATEGORIES, type Category, Group, Row, SettingsScreen } from "./SettingsUI";
+import { INTRO_SCREENS } from "../health/introductions";
 
 /** How this account signs in, for the account card. */
 export function signed_in_with(providers: string[] | undefined): string {
@@ -48,6 +49,8 @@ export function SettingsDetails({ category }: { category: Category }) {
         <Preferences />
       ) : category === "taste" ? (
         <Taste />
+      ) : category === "health" ? (
+        <HealthSettings />
       ) : category === "usage" ? (
         <Usage />
       ) : category === "feedback" ? (
@@ -65,7 +68,6 @@ export function SettingsDetails({ category }: { category: Category }) {
  */
 function Taste() {
   const { type } = useTheme();
-  const styles = useThemedStyles(create_styles);
   const { values, update } = useOnboarding();
   return (
     <>
@@ -85,21 +87,6 @@ function Taste() {
         Vegetarian and vegan versions of the dishes on Home and Explore open on their own. For other diets, tap the diet under &quot;Make
         it…&quot; on a recipe.
       </Text>
-      <Group title="WHAT WOULD YOU LIKE MORE OF?">
-        <View style={{ padding: 12 }}>
-          <GoalPicker value={values.goals ?? []} onToggle={(choice) => update({ goals: toggle_goal(values.goals ?? [], choice) })} />
-        </View>
-      </Group>
-      <Text style={type.muted}>{GOALS_NOTE}</Text>
-      <View style={styles.card}>
-        <Toggle
-          label="Show calories"
-          detail="When off, calories are hidden on cards, recipes and the log. Protein, fiber, fruit and veg, and water still show."
-          value={values.show_calories !== false}
-          disabled={false}
-          onChange={(show_calories) => update({ show_calories })}
-        />
-      </View>
     </>
   );
 }
@@ -683,10 +670,18 @@ function Help() {
       </Text>
       <Text style={type.body}>
         Relish works out nutrition from USDA values for the ingredients as written, and drinks&apos; standard drinks from typical strengths.
-        Badges like High protein state a recipe&apos;s own numbers. Your goals only change the order of suggestions. You can hide calories
-        in Settings, under Cocktails, meals &amp; diet.
+        Badges like High protein state a recipe&apos;s own numbers. Your goals only change the order of suggestions. You can hide calories,
+        set a daily calorie goal and choose your water glass size in Settings, under Health &amp; nutrition.
       </Text>
       <Text style={type.body}>{NUTRITION_DISCLAIMER}</Text>
+      <Text accessibilityRole="header" style={type.heading}>
+        What&apos;s new
+      </Text>
+      <View testID="whats-new">
+        {INTRO_SCREENS.map((screen) => (
+          <Text key={screen} style={type.body}>{`• ${WHATS_NEW[screen].replace(/^New: /, "")}`}</Text>
+        ))}
+      </View>
       <Text accessibilityRole="header" style={type.heading}>
         Recipe guidance
       </Text>

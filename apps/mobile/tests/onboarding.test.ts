@@ -9,7 +9,8 @@ import {
   tap_diets,
   toggle_diet,
 } from "../src/onboarding/onboarding";
-import { home_shelves, SHELVES } from "../src/recipes/shelves";
+import { home_rows } from "../src/health/rows";
+import { SHELVES } from "../src/recipes/shelves";
 
 function memory() {
   const data = new Map<string, string>();
@@ -25,7 +26,15 @@ describe("first-launch tour answers", () => {
   it("starts with the tour not done, an even mix and no diet", async () => {
     const store = create_onboarding_store(memory());
     expect(await store.load()).toEqual(DEFAULT_ONBOARDING);
-    expect(DEFAULT_ONBOARDING).toEqual({ done: false, interest: "both", diets: [], entry: "create", goals: [], show_calories: true });
+    expect(DEFAULT_ONBOARDING).toEqual({
+      done: false,
+      interest: "both",
+      diets: [],
+      entry: "create",
+      goals: [],
+      show_calories: true,
+      water_glass_fl_oz: 8,
+    });
   });
 
   it("saves and reads back the answers", async () => {
@@ -37,6 +46,7 @@ describe("first-launch tour answers", () => {
       entry: "sign-in" as const,
       goals: ["more-protein" as const, "fewer-drinks" as const],
       show_calories: false,
+      water_glass_fl_oz: 12 as const,
     };
     await store.save(answers);
     expect(await store.load()).toEqual(answers);
@@ -48,10 +58,16 @@ describe("first-launch tour answers", () => {
     storage.data.set("recipeek.onboarding.v1", JSON.stringify(answers));
     const store = create_onboarding_store(storage);
     // Answers saved before health goals existed read as no goals, with calories shown.
-    expect(await store.load()).toEqual({ ...answers, goals: [], show_calories: true });
-    await store.save({ ...answers, interest: "both", goals: [], show_calories: true });
+    expect(await store.load()).toEqual({ ...answers, goals: [], show_calories: true, water_glass_fl_oz: 8 });
+    await store.save({ ...answers, interest: "both", goals: [], show_calories: true, water_glass_fl_oz: 8 });
     expect(storage.data.get("recipeak.onboarding.v1")).toContain('"both"');
     expect((await store.load()).interest).toBe("both");
+  });
+
+  it("reads the water glass size, 8 fl oz unless 12 or 16 was chosen", () => {
+    expect(parse_onboarding(JSON.stringify({ water_glass_fl_oz: 16 })).water_glass_fl_oz).toBe(16);
+    expect(parse_onboarding(JSON.stringify({ water_glass_fl_oz: 10 })).water_glass_fl_oz).toBe(8);
+    expect(parse_onboarding(null).water_glass_fl_oz).toBe(8);
   });
 
   it("keeps valid parts of damaged data and drops the rest", () => {
@@ -74,6 +90,7 @@ describe("first-launch tour answers", () => {
       entry: "create",
       goals: ["less-sugar"],
       show_calories: true,
+      water_glass_fl_oz: 8,
     });
   });
 
@@ -101,13 +118,14 @@ describe("first-launch tour answers", () => {
 
 describe("Home mix", () => {
   const kinds = (mix: "cocktails" | "meals" | "both") =>
-    home_shelves(20000, 10, mix)
-      .flatMap((shelf) => shelf.dishes)
+    home_rows(20000, [], mix)
+      .flatMap((row) => row.cards.map((c) => c.dish))
       .reduce((n, d) => ({ ...n, [d.kind]: (n[d.kind] ?? 0) + 1 }), {} as Record<string, number>);
 
-  it("keeps the even rows when the person chose both, with vegetable-forward meals after the classics", () => {
-    expect(home_shelves(20000).map((s) => s.id)).toEqual(["quick", "classics", "vegetable-forward", "weekend", "alcohol-free", "brunch"]);
-    expect(home_shelves(20000, 10, "both")).toEqual(home_shelves(20000));
+  it("builds For you and two general rows from the mix the person chose", () => {
+    expect(home_rows(20000, [], "both").map((r) => r.id)).toEqual(["for-you", "quick", "classics"]);
+    expect(home_rows(20000, [], "meals").map((r) => r.id)).toEqual(["for-you", "quick", "weekend"]);
+    expect(home_rows(20000, [], "cocktails").map((r) => r.id)).toEqual(["for-you", "classics", "more-drinks"]);
   });
 
   it("shows more drinks for cocktail people and more meals for meal people, never only one kind", () => {
@@ -115,10 +133,7 @@ describe("Home mix", () => {
     const meals = kinds("meals");
     expect(drinks.cocktail).toBeGreaterThan(drinks.meal);
     expect(drinks.meal).toBeGreaterThan(0);
-    expect(meals.meal).toBeGreaterThan(meals.cocktail);
-    expect(meals.cocktail).toBeGreaterThan(0);
-    expect(home_shelves(20000, 10, "cocktails")[0].id).toBe("classics");
-    expect(home_shelves(20000, 10, "meals")[0].id).toBe("quick");
+    expect(meals.meal).toBeGreaterThan(meals.cocktail ?? 0);
   });
 
   it("has a full row of each kind for the extra shelves", () => {

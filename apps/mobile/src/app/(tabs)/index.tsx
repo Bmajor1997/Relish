@@ -7,13 +7,15 @@ import { FlatList, Image, Pressable, ScrollView, StyleSheet, Text, View } from "
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../../AppContext";
 import { photos_left_text, useCamera } from "../../camera/CameraProvider";
-import { vegetable_forward_dishes } from "../../recipes/cardLabel";
-import { dish_minutes, home_shelves, is_dry_january, local_day } from "../../recipes/shelves";
+import { card_title, row_dishes } from "../../recipes/cardLabel";
+import { dish_minutes, is_dry_january, local_day } from "../../recipes/shelves";
+import { home_rows, home_sections, type HomeRow } from "../../health/rows";
+import { ROW_CARD_BADGE_LIMIT } from "../../health/rules";
 import { tonights_pick_for } from "../../health/tonight";
 import { useHealthSettings } from "../../health/useHealth";
 import { type SavedRecipe } from "../../recipes/types";
 import { first_working, generated_as_current, saved_photo_of, type ViewedItem, viewed_items } from "../../recipes/recentItems";
-import { useCardLabel, useOpenWallDish, useOpeningDiet } from "../../recipes/useOpenWallDish";
+import { useCardBadges, useOpenWallDish, useOpeningDiet } from "../../recipes/useOpenWallDish";
 import { useOnboarding } from "../../onboarding/OnboardingProvider";
 import { open_kitchen } from "../../planner/kitchen";
 import { first_name, home_question } from "../../home/homeCopy";
@@ -56,16 +58,24 @@ export default function HomeScreen() {
   const clock_refresh = clock.refresh;
   const day = local_day(clock.now);
   // The day's pairing, or a nearby one that matches more of the person's health goals (none: the day's own).
-  const { goals } = useHealthSettings();
+  const { goals, show_calories } = useHealthSettings();
   const pick = useMemo(() => tonights_pick_for(day, goals), [day, goals]);
   // More of what the person chose in the first-launch tour: cocktails, meals, or an even mix.
   const mix = useOnboarding().values.interest;
-  // Each card's label is for the recipe it opens (a Premium vegetarian or vegan opens that version).
-  const card_label = useCardLabel();
-  const meal_diet = useOpeningDiet()("meal");
-  // In January, a "Dry January" row comes first.
+  // Each card's badge is for the recipe it opens (a Premium vegetarian or vegan opens that version, and a drink in
+  // an alcohol-free row opens its alcohol-free version): see HomeCards.
+  const opening_diet = useOpeningDiet();
+  // In January, "Dry January" may take the place of one general row.
   const january = is_dry_january(clock.now);
-  const shelves = useMemo(() => home_shelves(day, 10, mix, vegetable_forward_dishes(meal_diet), january), [day, mix, meal_diet, january]);
+  // "For you" (from the person's goals, the same rows Explore puts first) and two general rows for their mix.
+  const rows = useMemo(
+    () =>
+      // A goal row keeps a dish only when the version it opens earns the row's badge, as in Explore.
+      home_rows(day, goals, mix, { show_calories, january }, (id) => row_dishes(id, opening_diet)),
+    [day, goals, mix, show_calories, january, opening_diet],
+  );
+  const for_you = rows.find((row) => row.id === "for-you");
+  const general = rows.filter((row) => row.id !== "for-you");
   const [viewed_snapshot, set_viewed_snapshot] = useState<{ store: typeof recently_viewed; items: ViewedItem[] } | null>(null);
   const viewed = viewed_snapshot && viewed_snapshot.store === recently_viewed ? viewed_snapshot.items : [];
   const { photosLeft, refresh_allowance } = useCamera();
@@ -103,6 +113,8 @@ export default function HomeScreen() {
   );
 
   const allowance = photos_left_text(photosLeft);
+  // Greeting, search, shortcuts, photo wall and Tonight's pick are always there; the rest only when it has something.
+  const sections = home_sections({ for_you: !!for_you, recent: viewed.length > 0, saved: recent.length > 0, rows: general.length > 0 });
   const hour = clock.now.getHours();
   const name = first_name(user);
   const hello = `${greeting(hour)}${name ? `, ${name}` : ""}`;
@@ -149,93 +161,93 @@ export default function HomeScreen() {
 
       <TonightCard pairing={pick} now={clock.now} saved_items={all_saved} />
 
-      {shelves.map((shelf) => (
-        <View key={shelf.id}>
-          <SectionHeader
-            title={shelf.title}
-            note={shelf.note}
-            see_all={`See all ${shelf.title.toLowerCase()}`}
-            // A fresh "open" each time, so Explore shows the row afresh even if it last showed the same one.
-            on_see_all={() => router.navigate({ pathname: "/explore", params: { shelf: shelf.id, open: fresh_open() } })}
-          />
-          <FlatList
-            horizontal
-            data={shelf.dishes}
-            keyExtractor={(item) => item.id}
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}
-            renderItem={({ item }) => (
-              <PhotoCard
-                title={item.name}
-                kind={item.kind}
-                minutes={dish_minutes(item)}
-                photoUri={null}
-                photoSource={item.source}
-                width={150}
-                height={180}
-                onPress={() => void open(item)}
-                label={card_label(item)}
+      {sections.map((section) => {
+        if (section === "for-you" && for_you) return <HomeCards key="for-you" row={for_you} />;
+        if (section === "rows") return general.map((row) => <HomeCards key={row.id} row={row} />);
+        if (section === "recent")
+          return (
+            <View key="recent">
+              <SectionHeader title="Recently viewed" />
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 10 }}>
+                {viewed.map((item) => (
+                  <Pressable
+                    key={item.key}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Open ${item.name} recipe, ${item.kind === "meal" ? "meal" : "drink"}`}
+                    onPress={() => {
+                      if (item.dish) return void open(item.dish);
+                      if (!item.entry || !claim()) return;
+                      // A recipe made with AI reopens as it was kept: no AI request and no allowance used.
+                      set_current(generated_as_current(item.entry));
+                      router.push("/recipe");
+                    }}
+                    style={({ pressed }) => [styles.recentChip, pressed && { opacity: 0.7 }]}
+                  >
+                    <RecentPhoto item={item} saved_photo={saved_photo_of(item, all_saved)} style={styles.recentPhoto} />
+                    <Text style={[type.body, { maxWidth: 140 }]} numberOfLines={1}>
+                      {item.name}
+                    </Text>
+                  </Pressable>
+                ))}
+              </ScrollView>
+            </View>
+          );
+        if (section === "saved")
+          return (
+            <View key="saved">
+              <SectionHeader title="Saved" see_all="See all saved recipes" on_see_all={() => open_kitchen("saved")} />
+              <FlatList
+                horizontal
+                data={recent}
+                keyExtractor={(item) => item.id}
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}
+                renderItem={({ item }) => <SavedCard item={item} width={160} height={200} badge_limit={ROW_CARD_BADGE_LIMIT} />}
               />
-            )}
-          />
-        </View>
-      ))}
-
-      {viewed.length > 0 && (
-        <>
-          <SectionHeader title="Recently viewed" />
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 10 }}>
-            {viewed.map((item) => (
-              <Pressable
-                key={item.key}
-                accessibilityRole="button"
-                accessibilityLabel={`Open ${item.name} recipe, ${item.kind === "meal" ? "meal" : "drink"}`}
-                onPress={() => {
-                  if (item.dish) return void open(item.dish);
-                  if (!item.entry || !claim()) return;
-                  // A recipe made with AI reopens as it was kept: no AI request and no allowance used.
-                  set_current(generated_as_current(item.entry));
-                  router.push("/recipe");
-                }}
-                style={({ pressed }) => [styles.recentChip, pressed && { opacity: 0.7 }]}
-              >
-                <RecentPhoto item={item} saved_photo={saved_photo_of(item, all_saved)} style={styles.recentPhoto} />
-                <Text style={[type.body, { maxWidth: 140 }]} numberOfLines={1}>
-                  {item.name}
-                </Text>
-              </Pressable>
-            ))}
-          </ScrollView>
-        </>
-      )}
-
-      {recent.length > 0 && (
-        <>
-          <View style={[styles.pad, styles.sectionHeader]}>
-            <Text style={[type.heading, { marginTop: 0, marginBottom: 0 }]} accessibilityRole="header">
-              Recently saved
-            </Text>
-            <Pressable
-              accessibilityRole="link"
-              accessibilityLabel="See all saved recipes"
-              hitSlop={10}
-              style={{ minHeight: 44, minWidth: 44, justifyContent: "center" }}
-              onPress={() => open_kitchen("saved")}
-            >
-              <Text style={styles.seeAll}>See all</Text>
-            </Pressable>
-          </View>
-          <FlatList
-            horizontal
-            data={recent}
-            keyExtractor={(item) => item.id}
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}
-            renderItem={({ item }) => <SavedCard item={item} width={160} height={200} />}
-          />
-        </>
-      )}
+            </View>
+          );
+        return null;
+      })}
     </ScrollView>
+  );
+}
+
+/** One of Home's rows of photo cards: "For you" or a general row, with one badge per card at most. */
+function HomeCards({ row }: { row: HomeRow }) {
+  const open = useOpenWallDish();
+  const badges_for = useCardBadges();
+  return (
+    <View testID={`home-row-${row.id}`}>
+      <SectionHeader
+        title={row.title}
+        note={row.note}
+        see_all={row.see_all ? `See all ${row.title.toLowerCase()}` : undefined}
+        // A fresh "open" each time, so Explore shows the row afresh even if it last showed the same one.
+        on_see_all={
+          row.see_all ? () => router.navigate({ pathname: "/explore", params: { shelf: row.see_all, open: fresh_open() } }) : undefined
+        }
+      />
+      <FlatList
+        horizontal
+        data={row.cards}
+        keyExtractor={(item) => item.dish.id}
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}
+        renderItem={({ item }) => (
+          <PhotoCard
+            title={card_title(item.dish, item.alcohol_free)}
+            kind={item.dish.kind}
+            minutes={dish_minutes(item.dish)}
+            photoUri={null}
+            photoSource={item.dish.source}
+            width={150}
+            height={180}
+            onPress={() => void open(item.dish, { alcohol_free: item.alcohol_free })}
+            badges={badges_for(item.dish, ROW_CARD_BADGE_LIMIT, item.alcohol_free)}
+          />
+        )}
+      />
+    </View>
   );
 }
 

@@ -1,10 +1,11 @@
-import { opening_recipe, card_label } from "./cardLabel";
+import { opening_recipe } from "./cardLabel";
 import { COLLECTION, type CollectionDish } from "./collectionPhotos";
 import { bundled_diet_profile } from "./dietProfile";
 import { diet_profile } from "./diets";
 import { BADGE_SHELVES, SHELVES, type ShelfId } from "./shelves";
 import { recipe_badges } from "../health/badges";
 import { health_facts } from "../health/facts";
+import { is_healthy_choice, is_veggie_packed } from "../health/healthyChoice";
 import { filter_spirits, type Spirit } from "./spirits";
 import { search_words, type SearchIndex, type Term, query_terms, term_matches, terms_match, word_root } from "./textSearch";
 import type { Diet, Kind, Recipe } from "./types";
@@ -14,6 +15,7 @@ export type AlcoholFilter = "alcoholic" | "alcohol-free" | "adaptable";
 export type ExploreFilters = {
   kind: "all" | Kind;
   quick: boolean;
+  /** The "Veggie-packed" filter (the badge: mostly plants, or about a cup of vegetables a serving). */
   plant: boolean;
   diet: "vegetarian" | "vegan" | "gluten-free" | "dairy-free" | "nut-free" | null;
   max_minutes?: number | null;
@@ -38,7 +40,10 @@ export type ExploreEntry = {
   recipe: Recipe;
   version: Diet | null;
   minutes: number | null;
-  label: string | null;
+  /** The recipe that opens is a Healthy choice (health/healthyChoice.ts). */
+  healthy: boolean;
+  /** ...and earns the Veggie-packed badge. */
+  veggie: boolean;
   vegetarian: boolean;
   vegan: boolean;
   fits?: readonly Diet[];
@@ -92,7 +97,8 @@ export function explore_entries(diet: Diet | null): ExploreEntry[] {
           recipe: opened.recipe,
           version: opened.diet,
           minutes: recipe_minutes(opened.recipe),
-          label: card_label(dish, diet),
+          healthy: is_healthy_choice(health_facts(opened.recipe, dish.kind)),
+          veggie: is_veggie_packed(health_facts(opened.recipe, dish.kind)),
           vegetarian: profile.fits.includes("vegetarian"),
           vegan: profile.fits.includes("vegan"),
           fits: profile.fits,
@@ -190,7 +196,7 @@ function filtered(entries: ExploreEntry[], filters: ExploreFilters, terms: Term[
   for (const entry of entries) {
     const { dish, recipe } = entry;
     if (filters.kind !== "all" && dish.kind !== filters.kind) continue;
-    if (filters.collection === "vegetable-forward" && !entry.label) continue;
+    if (filters.collection === "healthy-choices" && !entry.healthy) continue;
     if (filters.collection === "quick" && (dish.kind !== "meal" || entry.minutes === null || entry.minutes > 30)) continue;
     // A healthier row checks the version that opens, so the card's badge and the row always agree.
     const badge_row = filters.collection ? BADGE_SHELVES[filters.collection] : undefined;
@@ -198,12 +204,12 @@ function filtered(entries: ExploreEntry[], filters: ExploreFilters, terms: Term[
     if (
       filters.collection &&
       !badge_row &&
-      !["vegetable-forward", "quick"].includes(filters.collection) &&
+      !["healthy-choices", "quick"].includes(filters.collection) &&
       !shelf_ids.get(filters.collection)?.has(dish.id)
     )
       continue;
     if (filters.quick && (dish.kind !== "meal" || entry.minutes === null || entry.minutes > 30)) continue;
-    if (filters.plant && (dish.kind !== "meal" || !entry.label)) continue;
+    if (filters.plant && (dish.kind !== "meal" || !entry.veggie)) continue;
     if (filters.max_minutes && (entry.minutes === null || entry.minutes > filters.max_minutes)) continue;
     if (
       filters.diet &&

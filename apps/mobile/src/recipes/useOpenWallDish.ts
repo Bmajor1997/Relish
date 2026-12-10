@@ -7,7 +7,9 @@ import { ApiError } from "../api/client";
 import { automatic_diet, diets_for_kind } from "../onboarding/onboarding";
 import { useOnboarding } from "../onboarding/OnboardingProvider";
 import { bundled_photo_uri, find_bundled_dish } from "./bundled";
-import { card_label, opening_recipe } from "./cardLabel";
+import { dish_card_badges, opening_recipe } from "./cardLabel";
+import type { Badge } from "../health/badges";
+import { useHealthSettings } from "../health/useHealth";
 import type { CollectionDish } from "./collectionPhotos";
 import { type Diet, NO_IMAGE, type Kind } from "./types";
 
@@ -36,7 +38,9 @@ export function useOpenWallDish() {
   const opening_diet = useOpeningDiet();
   const { claim } = useRecipeOpenGuard(recipe_requests);
   return useCallback(
-    async (dish: { name: string; kind: Kind }) => {
+    // `alcohol_free`: a drink tapped in an alcohol-free row opens its written alcohol-free version (no AI, not Premium),
+    // with the regular recipe one tap away on the recipe page.
+    async (dish: { name: string; kind: Kind }, { alcohol_free = false }: { alcohol_free?: boolean } = {}) => {
       if (!claim()) return;
       const bundled = find_bundled_dish(dish.kind, dish.name);
       // set_current ends any earlier request; this open owns the recipe flow from here.
@@ -45,7 +49,7 @@ export function useOpenWallDish() {
       router.push("/recipe");
       // A subscriber who eats vegetarian or vegan sees that version straight away: it is built in, so it costs nothing.
       // When the dish already fits, the regular recipe opens as it is.
-      const opened = bundled ? opening_recipe(bundled, opening_diet(dish.kind)) : null;
+      const opened = bundled ? opening_recipe(bundled, opening_diet(dish.kind), alcohol_free) : null;
       if (bundled && opened) {
         const { recipe, diet } = opened;
         const photo = await bundled_photo_uri(bundled);
@@ -94,8 +98,16 @@ export function useOpenWallDish() {
   );
 }
 
-/** A card's label in Home and Explore ("Plant-packed" or null), for the recipe that card opens for this person. */
-export function useCardLabel(): (dish: CollectionDish) => string | null {
+/**
+ * A card's badges in Home and Explore, for the recipe that card opens for this person: one on a card in a row, two in
+ * a grid (health/rules.ts). "Healthy choice" or "Alcohol-free" first, then the person's goals.
+ */
+export function useCardBadges(): (dish: CollectionDish, limit: number, alcohol_free?: boolean) => Badge[] {
   const opening_diet = useOpeningDiet();
-  return useCallback((dish: CollectionDish) => card_label(dish, opening_diet(dish.kind)), [opening_diet]);
+  const { goals, show_calories } = useHealthSettings();
+  return useCallback(
+    (dish: CollectionDish, limit: number, alcohol_free = false) =>
+      dish_card_badges(dish, opening_diet(dish.kind), goals, limit, { alcohol_free, show_calories }),
+    [opening_diet, goals, show_calories],
+  );
 }

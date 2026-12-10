@@ -5,6 +5,7 @@ import { KitchenHeader, KitchenSheet } from "../ui/KitchenHeader";
 import { UndoBar } from "../ui/UndoBar";
 import { RecipePreview } from "./RecipePreview";
 import { ActionRow } from "../ui/ActionRow";
+import { BALANCED_WEEK, BALANCED_WEEK_DONE } from "../health/copy";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useMemo, useRef, useState } from "react";
@@ -35,6 +36,7 @@ import { health_facts } from "../health/facts";
 import { seeded_random } from "../health/pairing";
 import { useHealthSettings } from "../health/useHealth";
 import { main_protein, needs_side_salad, plan_balanced_week, side_for, swap_pick, week_summary, type WeekCandidate } from "../health/week";
+import { IntroCard } from "../health/IntroCard";
 
 /** Set once someone taps "Don't suggest sides": the side-salad suggestion stays off on this phone. */
 export const SIDE_SALAD_OFF_KEY = "relish.side-salad-off.v1";
@@ -243,21 +245,32 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
             count={`${this_week.length} ${this_week.length === 1 ? "meal" : "meals"} this week`}
             help="Pick a day and add a recipe beside any meal. Move a recipe to change its day or slot. Add ingredients to your list once the week is planned."
           />
+          <IntroCard screen="plan" />
           <PlanDays days={days} day={day} onSelect={set_day} counts={counts} today={today} />
           {!!summary && (
             <Text style={[type.muted, { marginTop: 8 }]} testID="week-summary">
               {summary}
             </Text>
           )}
-          {!!entries.length && empty_days.length > 0 && (
-            <View style={{ marginTop: 8 }}>
-              <ActionRow
-                icon="sparkles-outline"
-                title="Plan a balanced week"
-                detail={`Suggests dinners for the ${empty_days.length} empty ${empty_days.length === 1 ? "day" : "days"} in the next 7. You choose what to add.`}
-                hint="Opens a preview. Nothing is added until you tap Add to plan"
-                onPress={open_preview}
-              />
+          {/* "Plan a balanced week" lives here only. With every dinner of the next 7 days planned it stays, read as done
+              and not tappable, so the place it was doesn't just go quiet. */}
+          {!load_failed && (
+            <View style={{ marginTop: 8 }} testID="balanced-week">
+              {empty_days.length > 0 ? (
+                <ActionRow
+                  icon="sparkles-outline"
+                  title={BALANCED_WEEK}
+                  detail={
+                    entries.length
+                      ? `Suggests dinners for the ${empty_days.length} empty ${empty_days.length === 1 ? "day" : "days"} in the next 7. You choose what to add.`
+                      : "Suggests dinners for the next 7 days. You choose what to add."
+                  }
+                  hint="Opens a preview. Nothing is added until you tap Add to plan"
+                  onPress={open_preview}
+                />
+              ) : (
+                <ActionRow icon="checkmark-circle-outline" title={BALANCED_WEEK_DONE} disabled onPress={() => undefined} />
+              )}
             </View>
           )}
         </View>
@@ -278,13 +291,6 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
                 list for it.
               </Text>
               <ActionRow icon="add" title={`Add a dinner for ${day_in_sentence(day, today)}`} onPress={() => set_adding("dinner")} />
-              <ActionRow
-                icon="sparkles-outline"
-                title="Plan a balanced week"
-                detail="Suggests dinners for the next 7 days. You choose what to add."
-                hint="Opens a preview. Nothing is added until you tap Add to plan"
-                onPress={open_preview}
-              />
             </View>
           )}
           {problem && <Notice tone="error">{problem}</Notice>}

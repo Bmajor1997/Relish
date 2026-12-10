@@ -3,6 +3,7 @@
 import type { KeyValueStorage } from "../saved/savedRecipes";
 import { DIETS, type Diet, type Kind } from "../recipes/types";
 import { is_health_goal, type HealthGoal } from "../health/goals";
+import { is_water_glass, WATER_GLASS_FL_OZ, type WaterGlass } from "../health/rules";
 
 /** What the person wants more of on Home. Both kinds always show; this only changes the mix. */
 export type Interest = "cocktails" | "meals" | "both";
@@ -13,10 +14,27 @@ export type Entry = "create" | "sign-in";
 
 /**
  * `goals`: "What would you like more of?" (empty is "None of these"). `show_calories`: Settings' "Show calories"
- * switch; when off, calories are hidden everywhere. Both are kept with the other answers, on this device.
+ * switch; when off, calories are hidden everywhere. `water_glass_fl_oz`: Settings' "Water glass size", what the
+ * Log's "+ 1 glass" adds. All are kept with the other answers, on this device.
  */
-export type Onboarding = { done: boolean; interest: Interest; diets: Diet[]; entry: Entry; goals: HealthGoal[]; show_calories: boolean };
-export const DEFAULT_ONBOARDING: Onboarding = { done: false, interest: "both", diets: [], entry: "create", goals: [], show_calories: true };
+export type Onboarding = {
+  done: boolean;
+  interest: Interest;
+  diets: Diet[];
+  entry: Entry;
+  goals: HealthGoal[];
+  show_calories: boolean;
+  water_glass_fl_oz: WaterGlass;
+};
+export const DEFAULT_ONBOARDING: Onboarding = {
+  done: false,
+  interest: "both",
+  diets: [],
+  entry: "create",
+  goals: [],
+  show_calories: true,
+  water_glass_fl_oz: WATER_GLASS_FL_OZ,
+};
 
 const KEY = "recipeak.onboarding.v1";
 // Answers saved before the app was respelled Recipeak, read once so nobody sees the tour again.
@@ -44,6 +62,7 @@ export function parse_onboarding(raw: string | null): Onboarding {
     entry: v.entry === "sign-in" ? "sign-in" : "create",
     goals: Array.isArray(v.goals) ? [...new Set(v.goals.filter(is_health_goal))] : [],
     show_calories: v.show_calories !== false,
+    water_glass_fl_oz: is_water_glass(v.water_glass_fl_oz) ? v.water_glass_fl_oz : WATER_GLASS_FL_OZ,
   };
 }
 

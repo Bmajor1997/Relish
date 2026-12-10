@@ -8,8 +8,12 @@ import Settings from "../src/app/(tabs)/settings";
 import CategoryScreen from "../src/app/settings/[category]";
 
 type Instance = {
+  type: unknown;
   props: Record<string, unknown>;
   findAllByType: (type: string) => Instance[];
+  findAllByProps: (props: Record<string, unknown>) => Instance[];
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- react-test-renderer's own method name
+  findAll: (f: (i: Instance) => boolean) => Instance[];
   findByProps: (props: Record<string, unknown>) => Instance;
 };
 type Rendered = { root: Instance; toJSON: () => unknown; unmount: () => void; update: (node: ReactElement) => void };
@@ -38,6 +42,8 @@ const mocks = vi.hoisted(() => ({
   replace: vi.fn(),
   canGoBack: vi.fn(),
   category: "preferences",
+  goal: null as number | null,
+  set_goal: vi.fn(),
 }));
 vi.mock("@react-native-async-storage/async-storage", () => ({
   default: { getItem: mocks.get, setItem: mocks.set, removeItem: mocks.remove_item },
@@ -45,7 +51,14 @@ vi.mock("@react-native-async-storage/async-storage", () => ({
 vi.mock("../src/AppContext", () => {
   const api = { allowance: mocks.allowance, delete_account: mocks.delete_account };
   const saved = { list: mocks.list };
-  return { useApp: () => ({ user: mocks.user, api, saved, set_current: mocks.set_current }) };
+  const log = {
+    get_goal: async () => mocks.goal,
+    set_goal: async (goal: number | null) => {
+      mocks.set_goal(goal);
+      mocks.goal = goal;
+    },
+  };
+  return { useApp: () => ({ user: mocks.user, api, saved, log, set_current: mocks.set_current }) };
 });
 vi.mock("../src/auth/firebase", () => ({
   firebase: {
@@ -120,7 +133,8 @@ describe("Settings interactions", () => {
       ["Account", "account"],
       ["Premium", "usage"],
       ["Appearance & photos", "preferences"],
-      ["Cocktails, meals & diet", "taste"],
+      ["Taste & diet", "taste"],
+      ["Health & nutrition", "health"],
       ["Help", "help"],
       ["Send feedback", "feedback"],
     ]) {
@@ -128,8 +142,36 @@ describe("Settings interactions", () => {
       expect(mocks.push).toHaveBeenLastCalledWith({ pathname: "/settings/[category]", params: { category } });
     }
   });
-  it("asks what the person would like more of, and saves Show calories, under Cocktails, meals & diet", async () => {
+  it("keeps interest and diets under Taste & diet, and nothing about health there", async () => {
     const tree = await render(createElement(SettingsDetails, { category: "taste" }));
+    expect(text(tree)).toContain("WHAT ARE YOU HERE FOR?");
+    expect(text(tree)).toContain("HOW DO YOU EAT?");
+    expect(text(tree)).not.toContain("WHAT WOULD YOU LIKE MORE OF?");
+    expect(tree.root.findAllByProps({ accessibilityLabel: "Show calories" })).toHaveLength(0);
+  });
+  it("sets the daily calorie goal the Log uses, within 1,200 to 6,000, and the water glass size", async () => {
+    mocks.goal = 2000;
+    const tree = await render(createElement(SettingsDetails, { category: "health" }));
+    await act(async () => new Promise((r) => setTimeout(r, 0)));
+    const input = () => tree.root.findAll((i) => i.type === "TextInput" && i.props.accessibilityLabel === "Daily calorie goal")[0];
+    expect(input().props.value).toBe("2000");
+    await act(async () => (input().props.onChangeText as (t: string) => void)("900"));
+    await press(tree, "Save goal");
+    expect(text(tree)).toMatch(/1,200/);
+    expect(mocks.set_goal).not.toHaveBeenCalled();
+    await act(async () => (input().props.onChangeText as (t: string) => void)("1800"));
+    await press(tree, "Save goal");
+    expect(mocks.set_goal).toHaveBeenLastCalledWith(1800);
+    const size = (label: string) =>
+      tree.root.findAll((i) => i.props.accessibilityRole === "radio" && i.props.accessibilityLabel === label)[0];
+    expect(size("8 fl oz").props.accessibilityState).toEqual({ checked: true });
+    await press(tree, "16 fl oz");
+    const saved = JSON.parse(String(mocks.set.mock.calls.at(-1)![1])) as Record<string, unknown>;
+    expect(saved.water_glass_fl_oz).toBe(16);
+    expect(size("16 fl oz").props.accessibilityState).toEqual({ checked: true });
+  });
+  it("asks what the person would like more of, and saves Show calories, under Health & nutrition", async () => {
+    const tree = await render(createElement(SettingsDetails, { category: "health" }));
     const choice = (label: string) => tree.root.findByProps({ accessibilityLabel: label, accessibilityRole: "checkbox" });
     expect(text(tree)).toContain("WHAT WOULD YOU LIKE MORE OF?");
     expect(choice("None of these").props.accessibilityState).toEqual({ checked: true });
@@ -153,6 +195,11 @@ describe("Settings interactions", () => {
     const tree = await render(createElement(SettingsDetails, { category: "help" }));
     expect(text(tree)).toContain("Nutrition and calories");
     expect(text(tree)).toContain("Calories and nutrition are estimates to guide you, not medical advice.");
+    // "What's new": the same lines as the one-time introductions.
+    expect(text(tree)).toContain("What's new");
+    const { WHATS_NEW } = await import("../src/health/copy");
+    for (const line of Object.values(WHATS_NEW)) expect(text(tree)).toContain(line.replace(/^New: /, ""));
+    expect(text(tree)).toContain("Health & nutrition");
   });
   it("handles unknown routes and returns to the hub without a history entry", async () => {
     mocks.category = "not-a-category";

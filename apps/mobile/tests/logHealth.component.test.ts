@@ -9,6 +9,8 @@ type Instance = {
   type: unknown;
   props: Record<string, unknown>;
   findAllByProps: (p: Record<string, unknown>) => Instance[];
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- react-test-renderer's own method name
+  findAll: (f: (i: Instance) => boolean) => Instance[];
 };
 type Rendered = { root: Instance; toJSON: () => unknown; unmount: () => void };
 const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
@@ -104,10 +106,10 @@ const render = async (node: ReactElement) => {
   return tree;
 };
 
-const with_settings = (show_calories: boolean) =>
+const with_settings = (show_calories: boolean, water_glass_fl_oz: 8 | 12 | 16 = 8) =>
   createElement(
     OnboardingContext.Provider,
-    { value: { loaded: true, values: { ...DEFAULT_ONBOARDING, done: true, show_calories }, update: () => {} } },
+    { value: { loaded: true, values: { ...DEFAULT_ONBOARDING, done: true, show_calories, water_glass_fl_oz }, update: () => {} } },
     createElement(LogView),
   );
 const text = (tree: Rendered) => JSON.stringify(tree.toJSON());
@@ -154,12 +156,80 @@ it("shows today's protein, fiber, fruit and veg and water in a compact row, and 
   await press(tree, "Undo adding a glass of water");
   expect(await log.water([today])).toEqual({ [today]: 1 });
   expect(text(tree)).toContain("Water 1 glass");
-  // The look-back: plain facts for Monday to today, no scores, grades or streaks.
+  // The look-back: plain facts for Monday to today, no scores, grades or streaks, collapsed until opened.
+  const toggle = tree.root.findAllByProps({ accessibilityLabel: "This week, Monday to Sunday" }).filter((i) => i.props.onPress)[0];
+  expect(toggle.props.accessibilityRole).toBe("button");
+  expect(toggle.props.accessibilityState).toEqual({ expanded: false });
+  expect(text(tree)).not.toMatch(/You logged something on/);
+  await press(tree, "This week, Monday to Sunday");
+  expect(
+    tree.root.findAllByProps({ accessibilityLabel: "This week, Monday to Sunday" }).filter((i) => i.props.onPress)[0].props
+      .accessibilityState,
+  ).toEqual({
+    expanded: true,
+  });
   const facts = JSON.stringify((tree.toJSON() as object) ?? {});
-  expect(facts).toContain("This week, Monday to Sunday");
   expect(facts).toMatch(/You logged something on 1 of \d days\./);
   expect(facts).toMatch(/Protein: about \d+ g a day\./);
   expect(facts).not.toMatch(/streak|score|grade|great job|well done|bad|cheat/i);
+});
+
+it("keeps water logged before a glass-size change at its own size", async () => {
+  await a_logged_day();
+  const small = await render(with_settings(true, 8));
+  await settle();
+  await press(small, "Add a glass of water");
+  await press(small, "Add a glass of water");
+  expect(text(small)).toContain("2 glasses (16 fl oz)");
+  await act(async () => small.unmount());
+  const large = await render(with_settings(true, 16));
+  await settle();
+  expect(text(large)).toContain("2 glasses (16 fl oz)");
+  await press(large, "Add a glass of water");
+  expect(text(large)).toContain("3 glasses (32 fl oz)");
+  await press(large, "Undo adding a glass of water");
+  expect(text(large)).toContain("2 glasses (16 fl oz)");
+});
+
+it("puts today in one card, calories first, then Add food or drink, the entries and This week last", async () => {
+  await a_logged_day();
+  const tree = await render(with_settings(true, 12));
+  await settle();
+  const card = tree.root.findAllByProps({ testID: "log-today" })[0];
+  const card_text = JSON.stringify(
+    card
+      .findAll(() => true)
+      .map((i) => i.props.children)
+      .filter((c) => typeof c === "string"),
+  );
+  expect(card_text.indexOf("Today")).toBeLessThan(card_text.indexOf("Calories"));
+  expect(card.findAllByProps({ testID: "log-extras" })).toHaveLength(1);
+  expect(
+    card.findAll((i) => i.props.accessibilityRole === "progressbar" || i.props.accessibilityLabel === "Add a glass of water").length,
+  ).toBeGreaterThan(0);
+  expect(tree.root.findAllByProps({ accessibilityLabel: "Add a glass of water" })[0].props.accessibilityHint).toBe(
+    "Adds 12 fl oz to today. You can undo it.",
+  );
+  const all = text(tree);
+  const order = ['"Today"', "Add food or drink", "Chicken salad", "This week"].map((t) => all.indexOf(t));
+  expect(order.every((i) => i >= 0)).toBe(true);
+  expect([...order].sort((a, b) => a - b)).toEqual(order);
+});
+
+it("with calories off, the Today card leads with the extras row", async () => {
+  await a_logged_day();
+  const tree = await render(with_settings(false));
+  await settle();
+  const card = tree.root.findAllByProps({ testID: "log-today" })[0];
+  expect(card.findAllByProps({ testID: "log-extras" })).toHaveLength(1);
+  expect(
+    JSON.stringify(
+      card
+        .findAll(() => true)
+        .map((i) => i.props.children)
+        .filter((c) => typeof c === "string"),
+    ),
+  ).not.toMatch(/calorie/i);
 });
 
 it("keeps calorie goals between 1,200 and 6,000 without changing the last goal", async () => {
@@ -329,7 +399,7 @@ it("omits nutrient and calorie minimums from unqualified weekly averages", async
   );
   const screen = await render(with_settings(true));
   await settle();
-  expect(text(screen)).toContain("This week, Monday to Sunday");
+  await press(screen, "This week, Monday to Sunday");
   expect(text(screen)).not.toMatch(/Calories: about|Protein: about|Fiber: about/);
   expect(text(screen)).toContain("Unknown");
   await act(async () => screen.unmount());
