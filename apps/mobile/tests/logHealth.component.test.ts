@@ -174,6 +174,23 @@ it("shows today's protein, fiber, fruit and veg and water in a compact row, and 
   expect(facts).not.toMatch(/streak|score|grade|great job|well done|bad|cheat/i);
 });
 
+it("keeps water logged before a glass-size change at its own size", async () => {
+  await a_logged_day();
+  const small = await render(with_settings(true, 8));
+  await settle();
+  await press(small, "Add a glass of water");
+  await press(small, "Add a glass of water");
+  expect(text(small)).toContain("2 glasses (16 fl oz)");
+  await act(async () => small.unmount());
+  const large = await render(with_settings(true, 16));
+  await settle();
+  expect(text(large)).toContain("2 glasses (16 fl oz)");
+  await press(large, "Add a glass of water");
+  expect(text(large)).toContain("3 glasses (32 fl oz)");
+  await press(large, "Undo adding a glass of water");
+  expect(text(large)).toContain("2 glasses (16 fl oz)");
+});
+
 it("puts today in one card, calories first, then Add food or drink, the entries and This week last", async () => {
   await a_logged_day();
   const tree = await render(with_settings(true, 12));

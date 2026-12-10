@@ -21,6 +21,7 @@ import {
 } from "../../recipes/exploreCatalog";
 import { useOpenWallDish, useOpeningDiet } from "../../recipes/useOpenWallDish";
 import { ExploreCard } from "../../explore/ExploreCard";
+import { alcohol_free_entry } from "../../recipes/cardLabel";
 import { useBookmarks } from "../../explore/useBookmarks";
 import {
   active_filter_count,
@@ -192,6 +193,8 @@ export default function ExploreScreen() {
   // A drink in an alcohol-free row (or its "See all") opens, and shows, its alcohol-free version.
   const render_card = (entry: ExploreResult, card_width: number, in_row: boolean, row?: ShelfId | null) => {
     const alcohol_free = !!row && ALCOHOL_FREE_ROWS.includes(row) && entry.dish.kind === "cocktail";
+    // Save keeps the version the card shows, not the regular drink.
+    const shown = alcohol_free ? alcohol_free_entry(entry) : entry;
     return (
       <ExploreCard
         key={entry.dish.id}
@@ -199,13 +202,13 @@ export default function ExploreScreen() {
         width={card_width}
         badge_limit={in_row ? ROW_CARD_BADGE_LIMIT : undefined}
         alcohol_free={alcohol_free}
-        saved={!!bookmarks.find(entry)}
+        saved={!!bookmarks.find(shown)}
         busy={bookmarks.busy.has(entry.dish.id)}
         on_open={() => {
           remember(query);
           void open(entry.dish, { alcohol_free });
         }}
-        on_bookmark={() => void bookmarks.toggle(entry)}
+        on_bookmark={() => void bookmarks.toggle(shown)}
       />
     );
   };

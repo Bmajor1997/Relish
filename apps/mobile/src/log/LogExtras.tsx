@@ -6,6 +6,7 @@ import { type ReactNode, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { extras_parts, type ExtraTotals } from "../health/logFacts";
 import { WATER_GLASS_FL_OZ } from "../health/rules";
+import type { WaterDay } from "./portionLog";
 import { useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
 /** One card for today: the calories (as `calories`, when shown) first, then the extras row. */
@@ -30,13 +31,14 @@ export function LogExtrasRow({
   glass_fl_oz = WATER_GLASS_FL_OZ,
 }: {
   totals: ExtraTotals;
-  water: number;
+  /** Today's water as logged; `glass_fl_oz` is only the size the next "+ 1 glass" adds. */
+  water: WaterDay;
   on_water: () => void;
   glass_fl_oz?: number;
 }) {
   const { type, colors } = useTheme();
   const styles = useThemedStyles(create_styles);
-  const parts = extras_parts(totals, water, glass_fl_oz);
+  const parts = extras_parts(totals, water.glasses, water.fl_oz);
   return (
     <View style={styles.extras} testID="log-extras">
       <View

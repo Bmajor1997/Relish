@@ -31,6 +31,15 @@ export function opening_recipe(
   return version && !version.already ? { recipe: version.recipe, diet } : { recipe: regular, diet: null };
 }
 
+/**
+ * The entry a card in an alcohol-free row stands for: its written alcohol-free version, so Save and the saved mark
+ * match the recipe the card shows and opens. The entry itself when the drink has no such version.
+ */
+export function alcohol_free_entry<T extends { dish: CollectionDish; recipe: Recipe; version: Diet | null }>(entry: T): T {
+  const free = entry.dish.kind === "cocktail" ? opening_recipe(entry.dish, null, true) : null;
+  return free && free.diet === "non-alcoholic" ? { ...entry, recipe: free.recipe, version: free.diet } : entry;
+}
+
 // Parsing a recipe for every card is wasteful, and the answer never changes while the app runs.
 const opened = new Map<string, Recipe | null>();
 function opened_recipe(dish: CollectionDish, diet: Diet | null, alcohol_free: boolean): Recipe | null {

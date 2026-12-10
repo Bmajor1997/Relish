@@ -510,6 +510,25 @@ describe("the healthier rows", () => {
     });
     expect(mocks.current.mock.calls.at(-1)?.[0]).toMatchObject({ status: "ready", diet: "non-alcoholic" });
   });
+  it("saves the alcohol-free version a card in Alcohol-free drinks shows, and marks that version as saved", async () => {
+    await render();
+    const af_card = () =>
+      nodes((node) => String(node.props.testID).startsWith("explore-card-")).find((card) =>
+        /alcohol-free version/.test(String(card.findAll((x) => x.type === "Pressable")[0]?.props.accessibilityLabel)),
+      )!;
+    const save = af_card().findAll((node) => node.type === "Pressable" && /^Save /.test(String(node.props.accessibilityLabel)))[0];
+    expect(save).toBeDefined();
+    const title = String(save.props.accessibilityLabel).replace(/^Save /, "");
+    await act(async () => {
+      (save.props.onPress as () => void)();
+    });
+    const [item] = await mocks.saved.list();
+    expect(item.recipe.title).toBe(title);
+    expect(item.recipe.cocktail?.alcoholic).toBe(false);
+    expect(
+      af_card().findAll((node) => node.type === "Pressable" && /from Saved$/.test(String(node.props.accessibilityLabel))),
+    ).toHaveLength(1);
+  });
   it("with Show calories off, no card or row mentions calories", async () => {
     await with_answers({ show_calories: false });
     expect(collection_labels().some((l) => /calorie/i.test(l))).toBe(false);

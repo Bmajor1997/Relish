@@ -39,11 +39,14 @@ export function extra_totals(items: readonly DayExtras[]): ExtraTotals {
   return out;
 }
 
-/** "Protein 42 g · Fiber 18 g · Fruit and veg 3½ servings · Water 4 glasses", as separate parts. */
+/**
+ * "Protein 42 g · Fiber 18 g · Fruit and veg 3½ servings · Water 4 glasses (32 fl oz)", as separate parts. `water_fl_oz`
+ * is the day's recorded volume (each glass at the size it was logged at), never glasses times today's glass size.
+ */
 export function extras_parts(
   totals: ExtraTotals,
   water_glasses: number,
-  glass_fl_oz?: number,
+  water_fl_oz?: number,
 ): { key: string; label: string; value: string }[] {
   const value_for = (key: keyof DayExtras, value: string) => {
     if (totals.entries > 0 && totals.known[key] === 0) return "Unknown";
@@ -57,7 +60,7 @@ export function extras_parts(
     {
       key: "water",
       label: "Water",
-      value: `${water_glasses} glass${water_glasses === 1 ? "" : "es"}${glass_fl_oz && water_glasses ? ` (${water_glasses * glass_fl_oz} fl oz)` : ""}`,
+      value: `${water_glasses} glass${water_glasses === 1 ? "" : "es"}${water_fl_oz && water_glasses ? ` (${water_fl_oz} fl oz)` : ""}`,
     },
   ];
 }
