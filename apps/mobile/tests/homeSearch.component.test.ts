@@ -1,4 +1,4 @@
-// Home's search bar sits at the top, right under "What are you having?" and above Plan / List / Pantry, and opens
+// Home's search bar sits at the top, right under "What are you having?" and above the photo wall, and opens
 // Explore with the search box ready. The old "Explore the collection" card (a photo collage and the same search bar)
 // at the bottom of Home is gone: the photo wall already shows the collection, and the Explore tab opens it.
 import { createRequire } from "node:module";
@@ -93,8 +93,8 @@ it("puts the search bar at the top, under the title and above the photo wall, an
   expect(at("What are you having")).toBeLessThan(at(label));
   expect(at(label)).toBeLessThan(at('"PhotoWall"'));
   expect(at("Your kitchen")).toBe(-1);
-  expect(at("Kitchen shortcuts")).toBeGreaterThan(at(label));
-  expect(at("Kitchen shortcuts")).toBeLessThan(at('"PhotoWall"'));
+  // The Kitchen shortcuts (Meal plan, Shopping list, Pantry) were removed from Home: the Kitchen tab is one tap away.
+  expect(at("Kitchen shortcuts")).toBe(-1);
   expect(at("Tonight's pick")).toBeGreaterThan(at(label));
 
   await act(async () => (search[0].props.onPress as () => void)());
@@ -154,28 +154,4 @@ it("reads the greeting and question as one heading with a first name, with no em
   expect(tree.root.findAll((node) => node.props.accessibilityLabel === "Good afternoon. What are you having?")).toHaveLength(1);
   await act(async () => tree.unmount());
   ctx.app.user = null;
-});
-
-it("has three equal connected shortcut buttons under search and each opens its Kitchen section", async () => {
-  let tree!: Rendered;
-  await act(async () => {
-    tree = create(createElement(HomeScreen));
-  });
-  const labels = ["Meal plan", "Shopping list", "Pantry"];
-  for (const [index, label] of labels.entries()) {
-    const button = tree.root.findAll((node) => node.type === "Pressable" && node.props.accessibilityLabel === label)[0];
-    expect(button.props.accessibilityRole).toBe("button");
-    expect(button.props.accessibilityState).toBeUndefined();
-    expect((button.props.style as { flex: number }).flex).toBe(1);
-    await act(async () => {
-      (button.props.onPress as () => void)();
-      await new Promise((resolve) => setTimeout(resolve, 140));
-    });
-    expect(mocks.navigate).toHaveBeenLastCalledWith({
-      pathname: "/saved",
-      params: expect.objectContaining({ section: ["plan", "list", "pantry"][index] }),
-    });
-  }
-  expect(JSON.stringify(tree.toJSON())).not.toContain("Your kitchen");
-  await act(async () => tree.unmount());
 });
