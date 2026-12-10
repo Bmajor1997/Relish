@@ -48,7 +48,9 @@ export function ExploreCard({
   const { colors, type } = useTheme();
   const { fontScale } = useWindowDimensions();
   const { dish, minutes, version, ingredient_match } = entry;
-  const free = alcohol_free && dish.kind === "cocktail" ? opening_recipe(dish, null, true) : null;
+  // Only a version that worked out counts: otherwise the card shows the regular drink, named as itself.
+  const opened = alcohol_free && dish.kind === "cocktail" ? opening_recipe(dish, null, true) : null;
+  const free = opened?.diet === "non-alcoholic" ? opened : null;
   const shown = free ? { ...entry, recipe: free.recipe } : entry;
   const title = explore_title(free ? free.recipe.title : dish.name);
   const kind = dish.kind === "meal" ? "Meal" : "Drink";

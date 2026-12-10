@@ -9,7 +9,10 @@ import type { Diet } from "../src/recipes/types";
 
 // eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset's own method name
 vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
-const { card_title, dish_badges, dish_card_badges, healthy_choice_dishes, opening_recipe } = await import("../src/recipes/cardLabel");
+const { card_title, dish_badges, dish_card_badges, healthy_choice_dishes, opening_recipe, row_dishes } =
+  await import("../src/recipes/cardLabel");
+const { SHELVES } = await import("../src/recipes/shelves");
+const { recipe_badges } = await import("../src/health/badges");
 const { COLLECTION } = await import("../src/recipes/collectionPhotos");
 const { curated_version } = await import("../src/recipes/curatedVersions");
 const { bundled_recipe } = await import("../src/recipes/bundled");
@@ -102,5 +105,25 @@ describe("alcohol-free cards", () => {
   it("keep the diet versions for meals: a Premium vegan opens the vegan version", () => {
     const ropa = dish("ropa-vieja");
     expect(opening_recipe(ropa, "vegan")!.diet).toBe("vegan");
+  });
+});
+
+describe("rows checked against the version each card opens", () => {
+  it("Alcohol-free drinks holds only drinks whose alcohol-free version works out, so none opens with alcohol", () => {
+    const ids = SHELVES["alcohol-free"].dishes.map((d) => d.id);
+    expect(ids.length).toBeGreaterThan(0);
+    for (const d of SHELVES["alcohol-free"].dishes) expect(opening_recipe(d, null, true)?.diet).toBe("non-alcoholic");
+    expect(ids).not.toContain("old-fashioned");
+    for (const d of SHELVES["dry-january"].dishes.filter((x) => x.kind === "cocktail"))
+      expect(opening_recipe(d, null, true)?.diet).toBe("non-alcoholic");
+  });
+  it("a vegan's High-protein row holds only dishes whose vegan version is high in protein", () => {
+    const vegan = row_dishes("high-protein", (kind) => (kind === "meal" ? "vegan" : null));
+    expect(vegan.length).toBeGreaterThan(0);
+    for (const d of vegan) expect(recipe_badges(health_facts(opening_recipe(d, "vegan")!.recipe, "meal"))).toContain("high-protein");
+    expect(vegan.map((d) => d.id)).not.toContain("ajiaco");
+    expect(vegan.map((d) => d.id)).not.toContain("encebollado");
+    // Without a diet, the row is the regular recipes' row.
+    expect(row_dishes("high-protein", () => null).map((d) => d.id)).toEqual(SHELVES["high-protein"].dishes.map((d) => d.id));
   });
 });

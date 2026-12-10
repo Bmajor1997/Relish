@@ -7,8 +7,8 @@ import { FlatList, Image, Pressable, ScrollView, StyleSheet, Text, View } from "
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../../AppContext";
 import { photos_left_text, useCamera } from "../../camera/CameraProvider";
-import { card_title, healthy_choice_dishes } from "../../recipes/cardLabel";
-import { dish_minutes, is_dry_january, local_day, SHELVES } from "../../recipes/shelves";
+import { card_title, row_dishes } from "../../recipes/cardLabel";
+import { dish_minutes, is_dry_january, local_day } from "../../recipes/shelves";
 import { home_rows, home_sections, type HomeRow } from "../../health/rows";
 import { ROW_CARD_BADGE_LIMIT } from "../../health/rules";
 import { tonights_pick_for } from "../../health/tonight";
@@ -64,16 +64,15 @@ export default function HomeScreen() {
   const mix = useOnboarding().values.interest;
   // Each card's badge is for the recipe it opens (a Premium vegetarian or vegan opens that version, and a drink in
   // an alcohol-free row opens its alcohol-free version): see HomeCards.
-  const meal_diet = useOpeningDiet()("meal");
+  const opening_diet = useOpeningDiet();
   // In January, "Dry January" may take the place of one general row.
   const january = is_dry_january(clock.now);
   // "For you" (from the person's goals, the same rows Explore puts first) and two general rows for their mix.
   const rows = useMemo(
     () =>
-      home_rows(day, goals, mix, { show_calories, january }, (id) =>
-        id === "healthy-choices" ? healthy_choice_dishes(meal_diet) : SHELVES[id].dishes,
-      ),
-    [day, goals, mix, show_calories, january, meal_diet],
+      // A goal row keeps a dish only when the version it opens earns the row's badge, as in Explore.
+      home_rows(day, goals, mix, { show_calories, january }, (id) => row_dishes(id, opening_diet)),
+    [day, goals, mix, show_calories, january, opening_diet],
   );
   const for_you = rows.find((row) => row.id === "for-you");
   const general = rows.filter((row) => row.id !== "for-you");

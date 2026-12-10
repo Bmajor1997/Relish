@@ -9,7 +9,8 @@ import { is_healthy_choice } from "../health/healthyChoice";
 import { bundled_recipe, bundled_version } from "./bundled";
 import { COLLECTION, type CollectionDish } from "./collectionPhotos";
 import { curated_version } from "./curatedVersions";
-import type { Diet, Recipe } from "./types";
+import { BADGE_SHELVES, SHELVES, type ShelfId } from "./shelves";
+import type { Diet, Kind, Recipe } from "./types";
 
 /**
  * The recipe a bundled dish opens in: its vegetarian or vegan version when `diet` asks for one and the dish has its
@@ -82,6 +83,32 @@ export function healthy_choice_dishes(diet: Diet | null): CollectionDish[] {
       return !!recipe && is_healthy_choice(health_facts(recipe, "meal"));
     });
     healthy.set(key, list);
+  }
+  return list;
+}
+
+const rows = new Map<string, CollectionDish[]>();
+
+/**
+ * A row's dishes for this person, checked against the version each card opens (`diet_of` a kind: a Premium vegetarian
+ * or vegan opens that version), the same way Explore checks its rows: Healthy choices, the badge rows (High-protein,
+ * Under 500 calories, Fiber-rich, Low-sugar drinks) and Dry January's meals under 500 calories. Other rows as they are.
+ */
+export function row_dishes(id: ShelfId, diet_of: (kind: Kind) => Diet | null): CollectionDish[] {
+  const meal = diet_of("meal");
+  const drink = diet_of("cocktail");
+  if (id === "healthy-choices") return healthy_choice_dishes(meal);
+  const badge_row = BADGE_SHELVES[id] ?? (id === "dry-january" ? BADGE_SHELVES["under-500"] : undefined);
+  if (!badge_row) return SHELVES[id].dishes;
+  const key = `${id}|${meal ?? ""}|${drink ?? ""}`;
+  let list = rows.get(key);
+  if (!list) {
+    const earns = (d: CollectionDish) => {
+      const recipe = d.kind === badge_row.kind ? opened_recipe(d, d.kind === "meal" ? meal : drink, false) : null;
+      return !!recipe && recipe_badges(health_facts(recipe, d.kind)).includes(badge_row.badge);
+    };
+    list = id === "dry-january" ? [...SHELVES["alcohol-free"].dishes, ...COLLECTION.filter(earns)] : COLLECTION.filter(earns);
+    rows.set(key, list);
   }
   return list;
 }

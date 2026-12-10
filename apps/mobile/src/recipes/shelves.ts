@@ -7,6 +7,8 @@ import { recipe_badges, type Badge } from "../health/badges";
 import { ROW_TITLES } from "../health/copy";
 import { is_healthy_choice } from "../health/healthyChoice";
 import { health_facts } from "../health/facts";
+import { curated_non_alcoholic } from "./curatedVersions";
+import { parse_recipe } from "./parse";
 import type { Recipe } from "./types";
 
 type BundledRecipe = {
@@ -117,7 +119,19 @@ const with_badge = (kind: CollectionDish["kind"], badge: Badge) =>
   COLLECTION.filter((d) => d.kind === kind && badges_of(d).includes(badge));
 const healthy = (dish: CollectionDish): boolean =>
   !!RECIPES[dish.id] && is_healthy_choice(health_facts(RECIPES[dish.id] as unknown as Recipe, dish.kind));
-const ALCOHOL_FREE_VERSIONS = COLLECTION.filter((d) => d.kind === "cocktail" && Boolean(RECIPES[d.id]?.cocktail?.non_alcoholic_version));
+/**
+ * Drinks whose written alcohol-free version can be shown (curatedVersions.ts). A drink whose written version doesn't
+ * work out is left out, so an alcohol-free row never opens a drink with alcohol in it.
+ */
+const has_alcohol_free_version = (dish: CollectionDish): boolean => {
+  if (dish.kind !== "cocktail" || !RECIPES[dish.id]?.cocktail?.non_alcoholic_version) return false;
+  try {
+    return curated_non_alcoholic(parse_recipe(RECIPES[dish.id])) !== null;
+  } catch {
+    return false;
+  }
+};
+const ALCOHOL_FREE_VERSIONS = COLLECTION.filter(has_alcohol_free_version);
 
 /** Dry January: shown in January only (local time). */
 export const is_dry_january = (now: Date): boolean => now.getMonth() === 0;
