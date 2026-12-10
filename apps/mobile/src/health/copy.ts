@@ -38,9 +38,6 @@ export const MEALS_SECTION = "Meals";
 export const DRINKS_SECTION = "Drinks";
 
 // --- The recipe page.
-export const ALCOHOL_FREE_VERSION = "Alcohol-free version";
-export const LIGHTER_ROW = "Want it lighter?";
-export const LIGHTER_BACK_ROW = "Back to the regular recipe";
 export const GLANCE_HINT = "Goes to this recipe's nutrition";
 
 // --- The planner: plain words in sentences.

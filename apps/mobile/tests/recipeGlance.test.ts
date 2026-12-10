@@ -15,6 +15,7 @@ describe("glance_line", () => {
     ).toEqual({
       text: "Healthy choice · High protein · 480 cal",
       spoken: "Healthy choice, High protein, 480 calories",
+      parts: ["Healthy choice", "High protein", "480 cal"],
     });
   });
   it("gives a drink's standard drinks, or Alcohol-free", () => {

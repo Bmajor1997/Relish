@@ -7,7 +7,8 @@ import { type StandardDrinks, standard_drinks_text } from "./drinks";
 /** How many badge words the line names before the calories; the Nutrition section lists them all. */
 export const GLANCE_BADGES = 2;
 
-export type Glance = { text: string; spoken: string };
+/** `parts` are the line's pieces, shown as small badge-style pills (plain text, not link-colored). */
+export type Glance = { text: string; spoken: string; parts: string[] };
 
 export function glance_line({
   kind,
@@ -35,7 +36,7 @@ export function glance_line({
           .map((b) => BADGE_LABELS[b]);
   const cal = show_calories && calories !== null && Number.isFinite(calories) ? Math.round(calories) : null;
   if (!words.length && cal === null) return null;
-  const text = [...words, ...(cal === null ? [] : [`${cal} cal`])].join(" · ");
+  const parts = [...words, ...(cal === null ? [] : [`${cal} cal`])];
   const spoken = [...words, ...(cal === null ? [] : [`${cal} calories`])].join(", ");
-  return { text, spoken };
+  return { text: parts.join(" · "), spoken, parts };
 }
