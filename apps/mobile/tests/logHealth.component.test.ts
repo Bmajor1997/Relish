@@ -501,13 +501,55 @@ it("edits the goal as Daily or Weekly from the Today card, and tracks the weekly
     ),
   ).toMatch(/This week: about [\d,]+ of 14,000 · [\d,]+ left/);
   const bar = week.findAll((i) => i.props.accessibilityRole === "progressbar")[0];
-  expect(String(bar.props.accessibilityLabel)).toMatch(/^This week, Monday to Sunday: [\d,]+ of 14,000 calories, [\d,]+ left\.$/);
+  expect(String(bar.props.accessibilityLabel)).toMatch(/^This week, Monday to Sunday: about [\d,]+ of 14,000 calories, [\d,]+ left\./);
   // And back to Daily: the daily goal works as before.
   await press(tree, "Edit goal");
   await act(async () => (tab("Daily goal").props.onPress as () => void)());
   await press(tree, "Save goal");
   expect(await log.get_goals()).toEqual({ daily: 2000, weekly: 14000, track: "daily" });
   expect(tree.root.findAllByProps({ testID: "calorie-bar" })).toHaveLength(1);
+});
+
+it("suggests the other goal only while it's blank or a suggestion, never replacing one the person chose", async () => {
+  const log = await a_logged_day();
+  await log.set_goals({ daily: 2000, weekly: 15000, track: "daily" });
+  let tree = await render(with_settings(true));
+  await settle();
+  // Only the chosen tab's field is shown, so read the other one by switching tabs.
+  const tab = (name: string) =>
+    act(async () =>
+      (
+        tree.root.findAll((i) => i.props.accessibilityRole === "tab" && String(i.props.accessibilityLabel).startsWith(name))[0].props
+          .onPress as () => void
+      )(),
+    );
+  const value = (label: string) =>
+    tree.root.findAll((i) => i.props.accessibilityLabel === label && typeof i.props.onChangeText === "function")[0].props.value;
+  await press(tree, "Edit goal");
+  // Both are saved goals: changing the daily one leaves the weekly one alone.
+  await type_into(tree, "Daily calorie goal", "1800");
+  await tab("Weekly goal");
+  expect(value("Weekly calorie goal")).toBe("15000");
+  await tab("Daily goal");
+  await press(tree, "Save goal");
+  expect(await log.get_goals()).toEqual({ daily: 1800, weekly: 15000, track: "daily" });
+  // A blank weekly goal takes the suggestion, and keeps following while it's still a suggestion…
+  await log.set_goals({ daily: 2000, weekly: null, track: "daily" });
+  await act(async () => tree.unmount());
+  tree = await render(with_settings(true));
+  await settle();
+  await press(tree, "Edit goal");
+  await type_into(tree, "Daily calorie goal", "2100");
+  await type_into(tree, "Daily calorie goal", "2200");
+  await tab("Weekly goal");
+  expect(value("Weekly calorie goal")).toBe("15400");
+  // …until the person types their own; then the daily one they typed stays too, and so does this one.
+  await type_into(tree, "Weekly calorie goal", "15000");
+  await tab("Daily goal");
+  expect(value("Daily calorie goal")).toBe("2200");
+  await type_into(tree, "Daily calorie goal", "2000");
+  await tab("Weekly goal");
+  expect(value("Weekly calorie goal")).toBe("15000");
 });
 
 it("has a This week button beside Edit goal that opens This week, with the weekly bar and each day's total", async () => {

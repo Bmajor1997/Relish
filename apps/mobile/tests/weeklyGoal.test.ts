@@ -67,6 +67,10 @@ describe("weekly progress", () => {
       "This week: about 6,200 of 14,000 · 7,800 left · partial",
     );
     expect(weekly_progress_summary(6200, 14000)).toBe("This week, Monday to Sunday: 6,200 of 14,000 calories, 7,800 left.");
+    // Screen readers hear the same uncertainty as the text on screen.
+    expect(weekly_progress_summary(6200, 14000, { estimated: true, partial: true })).toBe(
+      "This week, Monday to Sunday: about 6,200 of 14,000 calories, 7,800 left. Partial: some entries have no calories.",
+    );
   });
 });
 

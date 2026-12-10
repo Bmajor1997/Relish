@@ -221,8 +221,8 @@ export function weekly_progress_text(total: number, goal: number, flags: { estim
   return `This week: ${flags.estimated ? "about " : ""}${n(total)} of ${n(goal)} · ${n(Math.abs(left))} ${left >= 0 ? "left" : "over"}${flags.partial ? " · partial" : ""}`;
 }
 
-/** What a screen reader hears for the weekly bar. */
-export function weekly_progress_summary(total: number, goal: number): string {
+/** What a screen reader hears for the weekly bar, with the same "about" and "partial" as the text on screen. */
+export function weekly_progress_summary(total: number, goal: number, flags: { estimated?: boolean; partial?: boolean } = {}): string {
   const left = goal - total;
-  return `This week, Monday to Sunday: ${n(total)} of ${n(goal)} calories, ${n(Math.abs(left))} ${left >= 0 ? "left" : "over"}.`;
+  return `This week, Monday to Sunday: ${flags.estimated ? "about " : ""}${n(total)} of ${n(goal)} calories, ${n(Math.abs(left))} ${left >= 0 ? "left" : "over"}.${flags.partial ? " Partial: some entries have no calories." : ""}`;
 }

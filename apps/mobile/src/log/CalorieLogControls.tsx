@@ -36,8 +36,13 @@ export function WeeklyProgress({
       <View
         accessible
         accessibilityRole="progressbar"
-        accessibilityLabel={weekly_progress_summary(total, goal)}
-        accessibilityValue={{ min: 0, max: goal, now: Math.min(goal, total), text: weekly_progress_summary(total, goal) }}
+        accessibilityLabel={weekly_progress_summary(total, goal, { estimated, partial })}
+        accessibilityValue={{
+          min: 0,
+          max: goal,
+          now: Math.min(goal, total),
+          text: weekly_progress_summary(total, goal, { estimated, partial }),
+        }}
         style={styles.thinTrack}
       >
         <View style={[styles.thinFill, { width: `${Math.min(100, (total / goal) * 100)}%`, backgroundColor: colors.accentInk }]} />

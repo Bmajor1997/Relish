@@ -1,6 +1,7 @@
 // The calorie goal editor, used by "Edit goal" on the Log's Today card and in Settings → Health & nutrition. A Daily |
 // Weekly choice (SegmentedTabs) picks the goal the Log tracks. Typing one fills in the other as a suggestion (daily × 7,
-// or weekly ÷ 7), which the person can change before saving. Daily goals run 1,200 to 6,000, weekly 8,400 to 42,000,
+// or weekly ÷ 7) while that one is blank or still a suggestion; a goal the person chose (or saved) is never replaced.
+// Either can be changed before saving. Daily goals run 1,200 to 6,000, weekly 8,400 to 42,000,
 // with the same gentle note below the minimum. A blank tracked goal removes it.
 import { useState } from "react";
 import { Text, View } from "react-native";
@@ -48,17 +49,22 @@ export function GoalEditor({
   const { type } = useTheme();
   const [track, set_track] = useState<GoalTrack>(goals.track);
   const [drafts, set_drafts] = useState({ daily: as_text(goals.daily), weekly: as_text(goals.weekly) });
+  // Which fields hold only a suggestion (or nothing), so they may be filled in from the other one.
+  const [suggested, set_suggested] = useState({ daily: goals.daily === null, weekly: goals.weekly === null });
   const [problem, set_problem] = useState("");
   const [busy, set_busy] = useState(false);
 
   function change(which: GoalTrack, text: string) {
     set_problem("");
     const value = which === "daily" ? calorie_input(text) : goal_input(text);
-    // The other goal follows as a suggestion; it can still be changed on its own tab.
+    // The other goal follows as a suggestion only while it is blank or still a suggestion: one the person chose stays.
     const other = which === "daily" ? "weekly" : "daily";
+    const may_fill = suggested[other] || !drafts[other].trim();
     const suggestion =
-      typeof value === "number" && value > 0 ? String(which === "daily" ? suggest_weekly(value) : suggest_daily(value)) : null;
+      may_fill && typeof value === "number" && value > 0 ? String(which === "daily" ? suggest_weekly(value) : suggest_daily(value)) : null;
     set_drafts((current) => ({ ...current, [which]: text, ...(suggestion !== null ? { [other]: suggestion } : {}) }));
+    // A cleared field can take a suggestion again; a typed one is the person's own.
+    set_suggested((current) => ({ ...current, [which]: !text.trim(), ...(suggestion !== null ? { [other]: true } : {}) }));
   }
 
   function read(which: GoalTrack): { ok: true; value: number | null } | { ok: false; message: string } {
