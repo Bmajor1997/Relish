@@ -582,7 +582,10 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
       : null;
   const health = health_facts(recipe, kind);
   const badges = mine ? [] : recipe_badges(health, show_calories);
-  const shown_calories = known(health, "calories") ?? (calorie_estimate?.key === nutrition_key ? calorie_estimate.calories : null);
+  // A minimum (an alcohol-free version written as a sentence) shows as "at least 70 cal" rather than nothing.
+  const minimum_calories = known(health, "calories") === null ? known(health, "calories", true) : null;
+  const shown_calories =
+    known(health, "calories") ?? minimum_calories ?? (calorie_estimate?.key === nutrition_key ? calorie_estimate.calories : null);
   const glance = mine
     ? null
     : glance_line({
@@ -591,6 +594,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         calories: shown_calories,
         drinks: kind === "cocktail" ? standard_drinks(recipe) : null,
         show_calories,
+        calories_at_least: minimum_calories !== null,
       });
   const tapHint = mine ? [] : myDiets.filter((d) => d !== diet && (profile.options.includes(d) || profile.status[d]?.status === "review"));
   const dietUnverified = diet !== null && !profile.fits.includes(diet);
@@ -1308,7 +1312,12 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
                         <Text style={[type.body, { marginTop: 12 }]} testID="drink-line">
                           {drink_line(known(health, "calories"), standard_drinks(recipe), show_calories)}
                         </Text>
-                        <Text style={type.muted}>{"US standard drinks: 14 g of alcohol each, from typical strengths. Labels vary."}</Text>
+                        {/* An alcohol-free drink (or version) has no standard drinks to explain. */}
+                        {diet !== "non-alcoholic" && !standard_drinks(recipe).alcohol_free && (
+                          <Text style={type.muted} testID="standard-drinks-note">
+                            {"US standard drinks: 14 g of alcohol each, from typical strengths. Labels vary."}
+                          </Text>
+                        )}
                       </>
                     )}
                   </>

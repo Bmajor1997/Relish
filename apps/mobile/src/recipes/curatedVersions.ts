@@ -273,6 +273,68 @@ function version_allergens(original: Recipe, kept: string[], removed: string[], 
   return [...new Set([...stays, ...added])];
 }
 
+/**
+ * A description of the alcohol-free drink itself, from what goes in it ("Fresh lime juice and ginger beer, served in
+ * a copper mug."), never the regular drink's ("Vodka, lime and…").
+ */
+function alcohol_free_description(ingredients: Ingredient[], glass: string): string {
+  const items = [
+    ...new Set(
+      ingredients
+        .map((i) =>
+          i.item
+            .replace(/\s*\([^)]*\)/g, "")
+            .trim()
+            .toLowerCase(),
+        )
+        .filter(Boolean),
+    ),
+  ];
+  const named = items.length > 3 ? [...items.slice(0, 3), "more"] : items;
+  const list = named.length > 1 ? `${named.slice(0, -1).join(", ")} and ${named[named.length - 1]}` : (named[0] ?? "");
+  const text = `${list}${glass.trim() ? `, served in a ${glass.trim()}` : ""}. No alcohol.`;
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+// "2 oz apple juice", "4 oz chilled black tea over ice": an amount the written version gives, and what it's of.
+const MEASURED_LINE = /([\d½¼¾⅓⅔][\d½¼¾⅓⅔/.]*(?: [\d½¼¾⅓⅔/.]+)? ?(?:oz|ml|cups?|tbsp|tsp))\s+([a-z' -]+)/gi;
+const AFTER_ITEM = /\s+(?:and|or|over|with|into|then|to|for|in|on|until|plus|top|topped|shake|stir|strain|serve)\b.*$/i;
+
+/**
+ * What an alcohol-free version holds, for the build's nutrition (scripts/alcohol_free_versions.mjs). A built version
+ * is its ingredient list. One written as a sentence is the amounts it gives plus what comes from the original; anything
+ * it adds without an amount ("topped with club soda") can't be counted, so its numbers are minimums (`partial`).
+ */
+export function alcohol_free_measure(recipe: Recipe): { version: Recipe; ingredients: Ingredient[]; partial: boolean } | null {
+  const version = curated_non_alcoholic(recipe);
+  if (!version) return null;
+  if (version.ingredients.length) return { version, ingredients: version.ingredients, partial: false };
+  const written = recipe.cocktail?.non_alcoholic_version?.trim() ?? "";
+  const measured = [...written.matchAll(MEASURED_LINE)]
+    .map((m) => ({
+      amount: m[1].replace(/\s*(oz|ml|cups?|tbsp|tsp)$/i, "").trim(),
+      unit: /(oz|ml|cups?|tbsp|tsp)$/i.exec(m[1])![1],
+      item: m[2].replace(AFTER_ITEM, "").trim(),
+    }))
+    .filter((i) => i.item && !has_alcohol(i.item));
+  const carried = recipe.ingredients.filter((i) => !has_alcohol(i.item) && !replaced_by(written, i) && !given_in(written, i));
+  return { version, ingredients: [...carried, ...measured], partial: true };
+}
+
+/** True when the written version gives its own amount for this ingredient ("1 oz lemon juice"), or its own topper. */
+function given_in(written: string, i: Ingredient): boolean {
+  const measured = new Set(
+    [...written.toLowerCase().matchAll(/[\d½¼¾⅓⅔][\d½¼¾⅓⅔/.]*(?: [\d½¼¾⅓⅔/.]+)? ?(?:oz|ml|cups?|tbsp|tsp)\s+([a-z' -]+)/g)].flatMap((m) =>
+      m[1].split(/[^a-z]+/),
+    ),
+  );
+  // A measured topper ("top with 4 oz ginger ale") takes the place of the original's (the lemonade).
+  if ([...measured].some((w) => TOPPER_WORDS.has(w)) && TOPPER.test(i.item)) return true;
+  const words = naming_words(i.item);
+  const specific = words.filter((w) => !GENERIC.has(w));
+  return (specific.length ? specific : words).some((w) => measured.has(w));
+}
+
 /** The recipe's own alcohol-free version, or null when it has none written (the AI is asked instead). */
 export function curated_non_alcoholic(recipe: Recipe): Recipe | null {
   const cocktail = recipe.cocktail;
@@ -303,7 +365,7 @@ export function curated_non_alcoholic(recipe: Recipe): Recipe | null {
         original_items.filter((i) => !kept_items.includes(i)),
         written,
       ),
-      description: `${recipe.description} Without alcohol: ${sentence}`,
+      description: alcohol_free_description(changed.ingredients, cocktail.glass),
       steps: [`To make it without alcohol: ${sentence}`, ...changed.steps],
     };
   }
@@ -322,20 +384,7 @@ export function curated_non_alcoholic(recipe: Recipe): Recipe | null {
   // uses a stand-in for it (aquafaba for the egg white). So "1 oz coconut water" in place of the rum keeps the mango
   // and lime, "the sliced fruit" keeps the fruit, and a fully measured version (Gin Fizz) gets nothing that could
   // contradict it.
-  const measured = new Set(
-    [...written.toLowerCase().matchAll(/[\d½¼¾⅓⅔][\d½¼¾⅓⅔/.]*(?: [\d½¼¾⅓⅔/.]+)? ?(?:oz|ml|cups?|tbsp|tsp)\s+([a-z' -]+)/g)].flatMap((m) =>
-      m[1].split(/[^a-z]+/),
-    ),
-  );
-  // A measured topper ("top with 4 oz ginger ale") takes the place of the original's (the lemonade).
-  const measured_topper = [...measured].some((w) => TOPPER_WORDS.has(w));
-  const given = (i: Ingredient) => {
-    if (measured_topper && TOPPER.test(i.item)) return true;
-    const words = naming_words(i.item);
-    const specific = words.filter((w) => !GENERIC.has(w));
-    return (specific.length ? specific : words).some((w) => measured.has(w));
-  };
-  const carried = recipe.ingredients.filter((i) => !has_alcohol(i.item) && !replaced_by(written, i) && !given(i));
+  const carried = recipe.ingredients.filter((i) => !has_alcohol(i.item) && !replaced_by(written, i) && !given_in(written, i));
   const kept = carried.map((i) => [i.amount, i.unit, i.item].filter(Boolean).join(" "));
   const from_original = kept.length ? [`From the original, without the alcohol: ${kept.join("; ")}.`] : [];
   const kept_items = [...carried.map((i) => i.item), ...(garnish ? [garnish] : [])];

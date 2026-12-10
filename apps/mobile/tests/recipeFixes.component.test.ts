@@ -28,6 +28,7 @@ const { act, create } = createRequire(import.meta.url)("react-test-renderer") as
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
 const mocks = vi.hoisted(() => ({
+  log: null as unknown,
   change_current: null as null | ((next: CurrentRecipe | null) => void),
   blur: () => {},
   focus: () => {},
@@ -78,6 +79,10 @@ vi.mock("react-native", () => ({
   Image: "Image",
   TextInput: "TextInput",
   ActivityIndicator: "Spinner",
+  Modal: "Modal",
+  Keyboard: { addListener: () => ({ remove: () => undefined }) },
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method names
+  AppState: { addEventListener: () => ({ remove: () => undefined }) },
   // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method names
   AccessibilityInfo: { isScreenReaderEnabled: async () => false, sendAccessibilityEvent: vi.fn() },
   Alert: { alert: vi.fn() },
@@ -206,6 +211,7 @@ function Harness() {
     saved: fake_saved,
     ratings: { get: async () => null },
     recent: { add: mocks.add_recent },
+    ...(mocks.log ? { log: mocks.log, user: { uid: "u1" } } : {}),
   };
   useEffect(() => {
     mocks.latest = current;
@@ -1121,5 +1127,70 @@ describe("the Make it row", () => {
     // Someone's own recipe has no versions: no row at all.
     await open(ready(PASTA, "meal", { mine: true } as Partial<CurrentRecipe>));
     expect(tree!.root.findAll((i) => i.props.testID === "make-it")).toHaveLength(0);
+  });
+});
+
+describe("an alcohol-free version's nutrition", () => {
+  const bundled = async (id: string) => {
+    const { parse_recipe } = await import("../src/recipes/parse");
+    const raw = (await import("../src/recipes/collection.json")).default as Record<string, unknown>;
+    return parse_recipe(raw[id]);
+  };
+  it.each(["moscow-mule", "apple-brandy-black-tea-highball"])(
+    "%s (non-alcoholic) shows its built numbers and calories, no standard-drinks note, and describes itself",
+    async (id) => {
+      const regular = await bundled(id);
+      const { curated_version } = await import("../src/recipes/curatedVersions");
+      const af = curated_version(regular, "non-alcoholic")!;
+      mocks.bundled_version.mockImplementation((_id: string, diet: string | null) =>
+        diet === null ? { recipe: regular, already: false } : null,
+      );
+      await open(ready(af, "cocktail", { picked: true, bundledId: id, diet: "non-alcoholic" }));
+      const shown = text();
+      expect(shown).not.toContain("Estimate nutrition");
+      expect(shown).not.toContain("US standard drinks");
+      expect(tree!.root.findAll((i) => i.props.testID === "standard-drinks-note")).toHaveLength(0);
+      const glance = tree!.root.findAll((i) => i.props.testID === "recipe-glance")[0];
+      expect(String(glance.props.accessibilityLabel)).toMatch(/^Alcohol-free, (?:at least )?\d+ calories$/);
+      expect(af.description).not.toMatch(/^(?:vodka|gin|rum|tequila|whiske?y|bourbon|brandy|apple brandy)\b/i);
+      // The regular drink still explains standard drinks.
+      await act(async () => tree!.unmount());
+      await open(ready(regular, "cocktail", { picked: true, bundledId: id }));
+      expect(text()).toContain("US standard drinks");
+    },
+  );
+});
+
+describe("Add to log from the recipe page", () => {
+  afterEach(() => {
+    mocks.log = null;
+  });
+  it("Undo on the bar takes the entry back out of the log", async () => {
+    const { create_portion_log } = await import("../src/log/portionLog");
+    const data = new Map<string, string>();
+    const log = create_portion_log(
+      {
+        getItem: async (key) => data.get(key) ?? null,
+        setItem: async (key, value) => void data.set(key, value),
+        removeItem: async (key) => void data.delete(key),
+      },
+      "u1",
+    );
+    mocks.log = log;
+    await open(ready(PASTA, "meal", { picked: true }));
+    const press_button = async (label: string) =>
+      act(async () => {
+        const found = tree!.root.findAll((i) => i.props.accessibilityLabel === label && typeof i.props.onPress === "function");
+        expect(found.length, label).toBeGreaterThan(0);
+        await (found[0].props.onPress as () => Promise<void>)();
+      });
+    await press_button("Add to log");
+    await press_button("Log 1 serving");
+    await act(async () => new Promise((r) => setTimeout(r, 0)));
+    expect(await log.list()).toHaveLength(1);
+    await press_button("Undo adding Chicken pasta bake");
+    await act(async () => new Promise((r) => setTimeout(r, 0)));
+    expect(await log.list()).toHaveLength(0);
+    expect(tree!.root.findAll((i) => i.props.accessibilityLabel === "Undo adding Chicken pasta bake")).toHaveLength(0);
   });
 });

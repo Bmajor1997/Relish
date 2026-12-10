@@ -3,7 +3,7 @@
     python3 scripts/build_nutrition.py           (make_collection.py runs it too)
     python3 scripts/build_nutrition.py --check   fails if the committed files are out of date
 
-For every meal and drink in the app and each of its written versions (vegetarian, vegan and lighter) it maps every ingredient line to a
+For every meal and drink in the app and each of its written versions (vegetarian, vegan, lighter and alcohol-free) it maps every ingredient line to a
 USDA SR Legacy food (scripts/nutrition_foods.py), converts the amount to edible grams, and adds up the nutrients from
 data/nutrition/sr28-subset.json and data/nutrition/fdc-foods.json. Nothing is fetched from the internet and no AI is used.
 
@@ -16,12 +16,17 @@ It writes:
   data/nutrition/coverage.md                        how many meals are covered, and the lines that still need a mapping
                                                     or an amount
 
+A drink's alcohol-free version is made by the app's own code (scripts/alcohol_free_versions.mjs, run with Node), so
+the numbers are for exactly what the app shows. One written as a sentence counts the amounts it gives and what comes
+from the original; anything it adds without an amount isn't counted, so its numbers are minimums.
+
 Drinks are worked out the same way (a drink's "oz" is a fluid ounce), so each can show its calories per serving. A
 drink's standard drinks are worked out in the app from its spirits, wines and beers (apps/mobile/src/health/drinks.ts).
 See docs/NUTRITION-AND-PLANT-PACKED.md.
 """
 import collections
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -44,6 +49,17 @@ def versions(entry):
         yield "lighter", entry["lighter"]
 
 
+# A sentence-only alcohol-free version may add something without an amount ("topped with club soda").
+PARTIAL_NOTE = "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+
+
+def alcohol_free_versions():
+    """Every bundled drink's alcohol-free version, made by the app's own code."""
+    out = subprocess.run(["node", str(ROOT / "scripts" / "alcohol_free_versions.mjs")], capture_output=True, text=True,
+                         encoding="utf-8", check=True).stdout
+    return {v["id"]: v for v in json.loads(out)}
+
+
 def build():
     subset = load_subset()
     foods = [f.resolve(subset["foods"][f.sr]["weights"] if f.sr else []) for f in FOODS]
@@ -56,6 +72,7 @@ def build():
     shown = {p["file"][:-4] for p in manifest["photos"] if not p.get("hidden")}
     recipes = json.loads((ROOT / "data" / "recipes" / "recipes.json").read_text())
     app, full, lines = {}, {}, collections.Counter()
+    alcohol_free = alcohol_free_versions()
     for stem in sorted(shown):
         entry = recipes.get(stem)
         if not entry:
@@ -70,13 +87,29 @@ def build():
                                            any(row["line"].endswith(u) for u in m["unknown"])):
                     lines[f'{row["problem"]}: {row["line"]}'] += 1
             n = m["nutrition"]
-            app[key] = {
-                "servings": r["servings"],
-                "plant": m["plant"],
-                **({"nutrition": {"per_serving": n["per_serving"], "at_least": n["at_least"], "left_out": n["left_out"],
-                                  "notes": n["notes"]}} if n else {}),
-            }
+            add(app, key, r["servings"], m, n)
+        af = alcohol_free.get(stem)
+        if af:
+            r = {"title": af["title"], "servings": af["servings"], "ingredients": af["ingredients"]}
+            m = measure_recipe(r, foods, subset)
+            n = m["nutrition"]
+            if n and af["partial"]:
+                known = [k for k, v in n["per_serving"].items() if v is not None]
+                n = {**n, "at_least": sorted({*n["at_least"], *known}), "notes": [*n["notes"], PARTIAL_NOTE]}
+            full[f"{stem}|non-alcoholic"] = {"title": af["title"], "fingerprint": af["key"], **m, "nutrition": n,
+                                            "plant_packed": plant_packed(m["plant"], thresholds)}
+            add(app, af["key"], af["servings"], m, n)
     return app, full, lines, thresholds
+
+
+def add(app, key, servings, m, n):
+    """One recipe's entry in the app's file."""
+    app[key] = {
+        "servings": servings,
+        "plant": m["plant"],
+        **({"nutrition": {"per_serving": n["per_serving"], "at_least": n["at_least"], "left_out": n["left_out"],
+                          "notes": n["notes"]}} if n else {}),
+    }
 
 
 def report(full, lines, thresholds):
@@ -121,7 +154,7 @@ def main():
         print("Nutrition files are up to date")
         return
     for p, text in files.items():
-        p.write_text(text, encoding="utf-8")
+        p.write_text(text, encoding="utf-8", newline="\n")
     print(f"Nutrition for {sum(1 for v in full.values() if v['nutrition'])} of {len(full)} meal and drink recipes; "
           f"Plant-packed quantities for {sum(1 for v in full.values() if 'unknown' not in v['plant'])}")
 

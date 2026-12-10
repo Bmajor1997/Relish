@@ -2599,6 +2599,33 @@
     }
   },
   "1b1fe0ae07": { "servings": 1, "plant": { "unknown": "no food mapping: unsweetened red grape juice" } },
+  "1ba4204b07": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 93,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 63.3,
+        "protein_g": 0.3,
+        "carbs_g": 16.5,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.8,
+        "sugar_g": 14.6,
+        "sodium_mg": 19.7
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
   "1bb8abe905": { "servings": 1, "plant": { "unknown": "no food mapping: lychee juice" } },
   "1c319d5904": {
     "servings": 1,
@@ -3210,6 +3237,33 @@
       "notes": []
     }
   },
+  "212675f804": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 136,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 189.1,
+        "protein_g": 3.5,
+        "carbs_g": 14.8,
+        "fat_g": 13.0,
+        "saturated_fat_g": 8.1,
+        "fiber_g": 0.0,
+        "sugar_g": 15.0,
+        "sodium_mg": 44.4
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
   "21457d4805": {
     "servings": 1,
     "plant": {
@@ -3425,6 +3479,33 @@
         "fiber_g": 0.1,
         "sugar_g": 20.2,
         "sodium_mg": 3.3
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "2355f54e04": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 131,
+      "dish_g": 131,
+      "share": 1.0,
+      "per_serving_g": 131,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 131
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 102.7,
+        "protein_g": 1.3,
+        "carbs_g": 25.8,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 3.1,
+        "sugar_g": 22.2,
+        "sodium_mg": 17.6
       },
       "at_least": [],
       "left_out": [],
@@ -4123,6 +4204,33 @@
       "notes": ["wheat bread: sodium varies by brand; USDA's typical value is used"]
     }
   },
+  "2c6678e902": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 14,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 42.1,
+        "protein_g": 0.1,
+        "carbs_g": 11.1,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 10.3,
+        "sodium_mg": 8.2
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
   "2ccbccd00c": {
     "servings": 4,
     "plant": {
@@ -4689,6 +4797,19 @@
       "at_least": [],
       "left_out": [],
       "notes": []
+    }
+  },
+  "3198702807": { "servings": 1, "plant": { "unknown": "no food mapping: blackberries" } },
+  "326096e707": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 71,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
     }
   },
   "327350120e": {
@@ -6580,6 +6701,33 @@
       ]
     }
   },
+  "46bf27c907": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 82,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 148.0,
+        "protein_g": 0.1,
+        "carbs_g": 13.2,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.4,
+        "sugar_g": 12.2,
+        "sodium_mg": 14.8
+      },
+      "at_least": ["calories", "carbs_g", "fiber_g", "sodium_mg"],
+      "left_out": [],
+      "notes": []
+    }
+  },
   "47d8423d0a": {
     "servings": 4,
     "plant": {
@@ -7085,6 +7233,33 @@
       "plants": 0,
       "veg_per_serving_g": 0,
       "fruit_per_serving_g": 0
+    }
+  },
+  "4e82eccc06": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 899,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 288.5,
+        "protein_g": 5.5,
+        "carbs_g": 22.2,
+        "fat_g": 20.0,
+        "saturated_fat_g": 11.8,
+        "fiber_g": 0.0,
+        "sugar_g": 22.1,
+        "sodium_mg": 51.4
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
     }
   },
   "4ecdfe7805": {
@@ -8487,6 +8662,33 @@
       "fruit_per_serving_g": 0
     }
   },
+  "5f01913406": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 804,
+      "dish_g": 839,
+      "share": 0.958,
+      "per_serving_g": 804,
+      "plants": 1,
+      "veg_per_serving_g": 804,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 151.1,
+        "protein_g": 5.3,
+        "carbs_g": 37.5,
+        "fat_g": 0.9,
+        "saturated_fat_g": 0.3,
+        "fiber_g": 4.1,
+        "sugar_g": 20.3,
+        "sodium_mg": 28.5
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
   "5ff3b8480c": {
     "servings": 8,
     "plant": {
@@ -8605,6 +8807,33 @@
         "'vegetable or canola oil, for frying': worked out with the first option, vegetable oil",
         "oil soaked up in frying isn't counted"
       ]
+    }
+  },
+  "610ccd8b03": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 170,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 174.1,
+        "protein_g": 0.9,
+        "carbs_g": 32.6,
+        "fat_g": 4.8,
+        "saturated_fat_g": 4.4,
+        "fiber_g": 0.3,
+        "sugar_g": 28.3,
+        "sodium_mg": 12.8
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
     }
   },
   "6129628b12": {
@@ -10110,6 +10339,33 @@
       ]
     }
   },
+  "6bfbf34004": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 142,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 207.8,
+        "protein_g": 0.3,
+        "carbs_g": 26.8,
+        "fat_g": 11.7,
+        "saturated_fat_g": 7.3,
+        "fiber_g": 0.6,
+        "sugar_g": 24.3,
+        "sodium_mg": 99.8
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
   "6c2974d70f": {
     "servings": 4,
     "plant": {
@@ -10488,6 +10744,33 @@
       },
       "at_least": [],
       "left_out": ["Angostura bitters (no USDA data)"],
+      "notes": []
+    }
+  },
+  "716ab3eb06": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 71,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 47.1,
+        "protein_g": 0.8,
+        "carbs_g": 11.1,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.1,
+        "fiber_g": 0.9,
+        "sugar_g": 7.7,
+        "sodium_mg": 81.8
+      },
+      "at_least": [],
+      "left_out": [],
       "notes": []
     }
   },
@@ -10966,6 +11249,7 @@
       "fruit_per_serving_g": 0
     }
   },
+  "7607b81906": { "servings": 1, "plant": { "unknown": "no food mapping: strained fresh watermelon juice" } },
   "762c0ca506": {
     "servings": 1,
     "plant": {
@@ -11765,6 +12049,34 @@
       "at_least": ["sodium_mg"],
       "left_out": [],
       "notes": ["wheat bread: sodium varies by brand; USDA's typical value is used"]
+    }
+  },
+  "7d763a0b06": { "servings": 1, "plant": { "unknown": "no amount: gluten-free Worcestershire sauce (such as Lea & Perrins, US)" } },
+  "7d8256c706": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 57,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 46.7,
+        "protein_g": 0.1,
+        "carbs_g": 12.8,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 10.4,
+        "sodium_mg": 12.7
+      },
+      "at_least": [],
+      "left_out": ["fresh mint leaves, plus a big sprig to garnish"],
+      "notes": []
     }
   },
   "7ee004b311": {
@@ -12573,6 +12885,33 @@
         "chicken broth: sodium varies by brand; USDA's typical value is used",
         "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
       ]
+    }
+  },
+  "86559e2406": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 57,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 42.5,
+        "protein_g": 0.3,
+        "carbs_g": 11.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 9.1,
+        "sodium_mg": 3.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
     }
   },
   "8657800a0c": {
@@ -14343,6 +14682,33 @@
       "notes": []
     }
   },
+  "99ae9f7503": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 8,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 172.0,
+        "protein_g": 0.1,
+        "carbs_g": 10.9,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 10.1,
+        "sodium_mg": 14.3
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
   "9a1130890e": {
     "servings": 4,
     "plant": {
@@ -14368,6 +14734,33 @@
       "at_least": [],
       "left_out": [],
       "notes": ["black beans: drained, counted per gram with USDA's canned (solids and liquid) values"]
+    }
+  },
+  "9a40091505": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 105,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 60.8,
+        "protein_g": 0.8,
+        "carbs_g": 15.0,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.3,
+        "sugar_g": 12.9,
+        "sodium_mg": 152.5
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": [],
+      "notes": ["'sangrita or tomato juice with orange and chile': worked out with the first option, tomato juice"]
     }
   },
   "9a62f7a907": {
@@ -15888,6 +16281,33 @@
       ]
     }
   },
+  "aaf5435a06": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 78,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 149.3,
+        "protein_g": 0.5,
+        "carbs_g": 12.5,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 9.8,
+        "sodium_mg": 13.5
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
   "ab03171e07": {
     "servings": 1,
     "plant": {
@@ -16364,6 +16784,18 @@
       "at_least": ["fiber_g"],
       "left_out": [],
       "notes": []
+    }
+  },
+  "b0d0438f07": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 75,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
     }
   },
   "b0dbe00907": {
@@ -17494,6 +17926,18 @@
       "at_least": ["sodium_mg"],
       "left_out": ["Dijon mustard (no USDA data)"],
       "notes": []
+    }
+  },
+  "bf35293006": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 35,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
     }
   },
   "bf3b48ea06": {
@@ -18691,6 +19135,33 @@
       "notes": []
     }
   },
+  "cbd3712306": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 75,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 145.6,
+        "protein_g": 0.3,
+        "carbs_g": 11.7,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 11.7,
+        "sodium_mg": 13.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "sodium_mg"],
+      "left_out": [],
+      "notes": []
+    }
+  },
   "cca87d9804": {
     "servings": 1,
     "plant": {
@@ -18801,6 +19272,33 @@
         "parmesan: sodium varies by brand; USDA's typical value is used",
         "vegetable broth: sodium varies by brand; USDA's typical value is used"
       ]
+    }
+  },
+  "cd0c8f4006": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 101,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 151.1,
+        "protein_g": 0.3,
+        "carbs_g": 13.5,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 10.9,
+        "sodium_mg": 5.8
+      },
+      "at_least": ["calories", "carbs_g", "fiber_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": []
     }
   },
   "cd126a0d12": {
@@ -18990,6 +19488,7 @@
       ]
     }
   },
+  "cee7d46b04": { "servings": 1, "plant": { "unknown": "no amount: gluten-free Worcestershire sauce (such as Lea & Perrins, US)" } },
   "cf15f0aa06": {
     "servings": 6,
     "plant": {
@@ -19929,6 +20428,7 @@
       ]
     }
   },
+  "dbca918e04": { "servings": 1, "plant": { "unknown": "no amount: drop of vanilla" } },
   "dbebee7507": {
     "servings": 6,
     "plant": {
@@ -21295,6 +21795,18 @@
       ]
     }
   },
+  "ec3bc47a06": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 36,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    }
+  },
   "ed72920807": {
     "servings": 1,
     "plant": {
@@ -21753,6 +22265,33 @@
       },
       "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "sodium_mg"],
       "left_out": [],
+      "notes": []
+    }
+  },
+  "f285398608": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 63.2,
+        "protein_g": 0.5,
+        "carbs_g": 16.7,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.8,
+        "sugar_g": 12.2,
+        "sodium_mg": 23.9
+      },
+      "at_least": [],
+      "left_out": ["thin slices fresh ginger, plus one for garnish", "lime wheel, for garnish"],
       "notes": []
     }
   },
@@ -23274,5 +23813,4827 @@
         "sugar: USDA has no value for orange zest (a few grams), so it isn't counted"
       ]
     }
-  }
+  },
+  "m009a03cf01": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 28,
+      "dish_g": 99,
+      "share": 0.286,
+      "per_serving_g": 28,
+      "plants": 1,
+      "veg_per_serving_g": 28,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 40.8,
+        "protein_g": 0.9,
+        "carbs_g": 9.6,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.9,
+        "sugar_g": 7.0,
+        "sodium_mg": 22.8
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m041b572401": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 28,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 7.1,
+        "protein_g": 0.1,
+        "carbs_g": 2.4,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 0.5,
+        "sodium_mg": 36.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m043bd37401": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 170,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 81.6,
+        "protein_g": 0.9,
+        "carbs_g": 19.7,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.6,
+        "sugar_g": 17.1,
+        "sodium_mg": 5.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m0493ed5702": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 36.3,
+        "protein_g": 0.1,
+        "carbs_g": 9.1,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 9.1,
+        "sodium_mg": 0.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["grapefruit twist, for garnish"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m07d6da8102": { "servings": 1, "plant": { "unknown": "no food mapping: syrup" } },
+  "m09f7b2e002": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 57,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 64.5,
+        "protein_g": 0.3,
+        "carbs_g": 16.1,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 13.9,
+        "sodium_mg": 14.5
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m0b25323f02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 60,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 65.4,
+        "protein_g": 0.1,
+        "carbs_g": 17.3,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 15.9,
+        "sodium_mg": 2.5
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m0b7535ba02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 28,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    }
+  },
+  "m0c82da5f02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 50,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 44.1,
+        "protein_g": 0.1,
+        "carbs_g": 11.7,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 10.5,
+        "sodium_mg": 24.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["maraschino cherry, to garnish"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m0d05319602": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 0,
+      "share": 0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 0.0,
+        "protein_g": 0.0,
+        "carbs_g": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "sodium_mg": 0.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m0dccccdb01": { "servings": 1, "plant": { "unknown": "no food mapping: soda" } },
+  "m0e179bfb02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 137,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 89.0,
+        "protein_g": 0.5,
+        "carbs_g": 22.1,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.3,
+        "sugar_g": 16.0,
+        "sodium_mg": 5.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m0ff5296a02": { "servings": 1, "plant": { "unknown": "no food mapping: red grape juice" } },
+  "m0ffa3e9002": { "servings": 1, "plant": { "unknown": "no food mapping: elderflower cordial" } },
+  "m147df93d02": { "servings": 1, "plant": { "unknown": "no food mapping: honeydew purée" } },
+  "m1520c7e702": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 31.5,
+        "protein_g": 0.1,
+        "carbs_g": 8.5,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 7.2,
+        "sodium_mg": 18.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m15b85ad002": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 35,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 29.9,
+        "protein_g": 0.1,
+        "carbs_g": 8.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 7.0,
+        "sodium_mg": 0.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m16579c0401": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 71,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 45.5,
+        "protein_g": 0.3,
+        "carbs_g": 11.6,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 10.7,
+        "sodium_mg": 2.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m168cb16302": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 14,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 196.5,
+        "protein_g": 0.0,
+        "carbs_g": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "sodium_mg": 0.9
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["green olives on a pick, to garnish", "olive brine (no USDA data)"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m1778ab1802": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 37,
+      "dish_g": 73,
+      "share": 0.507,
+      "per_serving_g": 37,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 37
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 72.3,
+        "protein_g": 0.4,
+        "carbs_g": 18.5,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 1.2,
+        "sugar_g": 13.7,
+        "sodium_mg": 3.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["blueberries, for garnish"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m183d18d802": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 142,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 200.4,
+        "protein_g": 0.9,
+        "carbs_g": 34.8,
+        "fat_g": 7.0,
+        "saturated_fat_g": 6.6,
+        "fiber_g": 0.3,
+        "sugar_g": 30.6,
+        "sodium_mg": 17.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m1c63f79301": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 106,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 69.3,
+        "protein_g": 0.1,
+        "carbs_g": 18.1,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.9,
+        "sugar_g": 14.6,
+        "sodium_mg": 23.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m1d69631201": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 99,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 59.4,
+        "protein_g": 0.8,
+        "carbs_g": 14.2,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.1,
+        "fiber_g": 0.9,
+        "sugar_g": 10.2,
+        "sodium_mg": 61.5
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m1f84e6bb01": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 85,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 54.3,
+        "protein_g": 0.5,
+        "carbs_g": 13.6,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 11.5,
+        "sodium_mg": 0.9
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m2015ddf202": { "servings": 1, "plant": { "unknown": "no food mapping: tangerine juice" } },
+  "m212b18bd02": { "servings": 1, "plant": { "unknown": "no food mapping: clementine juice" } },
+  "m2376800202": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 131,
+      "dish_g": 159,
+      "share": 0.822,
+      "per_serving_g": 131,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 131
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 71.1,
+        "protein_g": 1.4,
+        "carbs_g": 17.8,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 3.2,
+        "sugar_g": 13.8,
+        "sodium_mg": 0.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m23ff9b6f02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 113,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 44.2,
+        "protein_g": 0.6,
+        "carbs_g": 10.4,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 10.3,
+        "sodium_mg": 1.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m2410594501": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 32.3,
+        "protein_g": 0.1,
+        "carbs_g": 8.9,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 7.0,
+        "sodium_mg": 30.4
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m2428091c02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 86,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 23.1,
+        "protein_g": 0.7,
+        "carbs_g": 7.4,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 1.7,
+        "sugar_g": 2.2,
+        "sodium_mg": 1.4
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m246d960602": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 35,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 42.7,
+        "protein_g": 0.1,
+        "carbs_g": 11.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 7.1,
+        "sodium_mg": 4.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["cocktail cherry, for garnish"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m2559e2f001": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 50,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 44.1,
+        "protein_g": 0.1,
+        "carbs_g": 11.7,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 10.5,
+        "sodium_mg": 18.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m26f847a102": { "servings": 1, "plant": { "unknown": "no food mapping: fresh blackberries" } },
+  "m2756df7902": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 14,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 32.5,
+        "protein_g": 0.1,
+        "carbs_g": 8.6,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 7.8,
+        "sodium_mg": 6.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m2913b27002": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 105,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 70.9,
+        "protein_g": 0.4,
+        "carbs_g": 18.5,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.3,
+        "sugar_g": 13.0,
+        "sodium_mg": 2.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": [
+        "'flaky or coarse kosher salt': worked out with the first option, kosher salt",
+        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+      ]
+    }
+  },
+  "m2927e36e02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 14,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 3.1,
+        "protein_g": 0.0,
+        "carbs_g": 1.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.4,
+        "sodium_mg": 0.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m2c59239702": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 28,
+      "dish_g": 67,
+      "share": 0.425,
+      "per_serving_g": 28,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 28
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 43.1,
+        "protein_g": 0.2,
+        "carbs_g": 11.8,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.5,
+        "sugar_g": 9.9,
+        "sodium_mg": 0.9
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m2d0f330402": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 39,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    }
+  },
+  "m2e3d7b8602": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 42.5,
+        "protein_g": 0.1,
+        "carbs_g": 11.2,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 10.3,
+        "sodium_mg": 0.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m2edcddc302": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 4,
+      "dish_g": 18,
+      "share": 0.209,
+      "per_serving_g": 4,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 4
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 4.9,
+        "protein_g": 0.1,
+        "carbs_g": 1.4,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 0.7,
+        "sodium_mg": 0.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m2f37881a01": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 41,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 53.6,
+        "protein_g": 0.2,
+        "carbs_g": 14.5,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 9.2,
+        "sodium_mg": 15.9
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m2f42ecac02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 0,
+      "share": 0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 0.0,
+        "protein_g": 0.0,
+        "carbs_g": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "sodium_mg": 11.9
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m30baf87102": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 71,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 51.3,
+        "protein_g": 0.2,
+        "carbs_g": 13.2,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 11.0,
+        "sodium_mg": 1.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m30fc5a9002": { "servings": 1, "plant": { "unknown": "no food mapping: soda" } },
+  "m31e3aa0b02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 57,
+      "dish_g": 57,
+      "share": 1.0,
+      "per_serving_g": 57,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 57
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 26.6,
+        "protein_g": 0.5,
+        "carbs_g": 6.7,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 1.4,
+        "sugar_g": 5.3,
+        "sodium_mg": 6.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m33fb261902": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 28,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 29.0,
+        "protein_g": 0.1,
+        "carbs_g": 8.1,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 7.1,
+        "sodium_mg": 0.6
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m35913bf302": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 35,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 43.3,
+        "protein_g": 0.1,
+        "carbs_g": 11.3,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 7.0,
+        "sodium_mg": 4.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m35b2c89902": { "servings": 1, "plant": { "unknown": "no food mapping: unsweetened passion-fruit purée" } },
+  "m36ffbc7c02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 57,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 192.8,
+        "protein_g": 1.6,
+        "carbs_g": 1.6,
+        "fat_g": 20.5,
+        "saturated_fat_g": 13.1,
+        "fiber_g": 0.0,
+        "sugar_g": 1.7,
+        "sodium_mg": 15.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": [
+        "'heavy cream or milk': worked out with the first option, heavy cream",
+        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+      ]
+    }
+  },
+  "m37a7294902": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 14,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 50.0,
+        "protein_g": 0.2,
+        "carbs_g": 13.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 12.0,
+        "sodium_mg": 11.6
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["cocktail cherry, for garnish"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m383e73b401": { "servings": 1, "plant": { "unknown": "no food mapping: chilled white grape juice" } },
+  "m38c9534701": { "servings": 1, "plant": { "unknown": "no food mapping: syrup" } },
+  "m398e4e5202": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 131,
+      "dish_g": 188,
+      "share": 0.698,
+      "per_serving_g": 131,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 131
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 121.1,
+        "protein_g": 1.2,
+        "carbs_g": 30.5,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 3.1,
+        "sugar_g": 26.5,
+        "sodium_mg": 19.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m3eecd14801": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 0,
+      "share": 0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 0.0,
+        "protein_g": 0.0,
+        "carbs_g": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "sodium_mg": 0.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m3f2166a402": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 68,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    }
+  },
+  "m41bbd76b02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 0,
+      "share": 0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 0.0,
+        "protein_g": 0.0,
+        "carbs_g": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "sodium_mg": 17.9
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m424301f202": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 14,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 51.2,
+        "protein_g": 0.1,
+        "carbs_g": 12.9,
+        "fat_g": 0.3,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 11.5,
+        "sodium_mg": 3.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m429bf1a702": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 28,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 57.7,
+        "protein_g": 0.1,
+        "carbs_g": 15.2,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 14.3,
+        "sodium_mg": 6.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m42be482702": { "servings": 1, "plant": { "unknown": "no food mapping: blue raspberry" } },
+  "m438da96802": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 69.3,
+        "protein_g": 0.1,
+        "carbs_g": 19.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 18.0,
+        "sodium_mg": 1.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m4432c4cf02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 79,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 53.1,
+        "protein_g": 0.2,
+        "carbs_g": 13.8,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.1,
+        "fiber_g": 0.8,
+        "sugar_g": 12.2,
+        "sodium_mg": 14.8
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": [
+        "sugar: USDA has no value for rosemary (a few grams), so it isn't counted",
+        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+      ]
+    }
+  },
+  "m446c495c02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 131,
+      "dish_g": 131,
+      "share": 1.0,
+      "per_serving_g": 131,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 131
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 64.7,
+        "protein_g": 1.3,
+        "carbs_g": 16.0,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 3.1,
+        "sugar_g": 12.2,
+        "sodium_mg": 5.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m448bb59001": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 35,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 160.9,
+        "protein_g": 0.1,
+        "carbs_g": 8.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 7.0,
+        "sodium_mg": 0.8
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m448bd5f201": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 28,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 46.6,
+        "protein_g": 0.1,
+        "carbs_g": 12.9,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 11.9,
+        "sodium_mg": 0.9
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m450cc13e02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 36.5,
+        "protein_g": 0.2,
+        "carbs_g": 9.5,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 9.4,
+        "sodium_mg": 0.6
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m465c96e001": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 120,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 111.3,
+        "protein_g": 0.3,
+        "carbs_g": 29.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 25.9,
+        "sodium_mg": 2.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m4727c84902": { "servings": 1, "plant": { "unknown": "no food mapping: cooled chamomile tea" } },
+  "m47d9012f01": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 71,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 45.1,
+        "protein_g": 0.3,
+        "carbs_g": 11.9,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 9.4,
+        "sodium_mg": 0.9
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m48b2185c01": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 92,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 67.6,
+        "protein_g": 0.1,
+        "carbs_g": 17.4,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 14.6,
+        "sodium_mg": 4.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m498d67d701": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 0,
+      "share": 0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 0.0,
+        "protein_g": 0.0,
+        "carbs_g": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "sodium_mg": 0.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m49b0145902": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 37,
+      "dish_g": 65,
+      "share": 0.566,
+      "per_serving_g": 37,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 37
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 44.8,
+        "protein_g": 0.4,
+        "carbs_g": 11.7,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 1.0,
+        "sugar_g": 8.5,
+        "sodium_mg": 3.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["blueberries, for garnish"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m4a7d702002": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 14,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 166.0,
+        "protein_g": 0.0,
+        "carbs_g": 4.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 4.0,
+        "sodium_mg": 0.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["lemon twist, to garnish"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m4b227cb802": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 42,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 42.6,
+        "protein_g": 0.2,
+        "carbs_g": 11.9,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.9,
+        "sugar_g": 8.9,
+        "sodium_mg": 0.8
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m4fb4194102": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1125,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 416.5,
+        "protein_g": 10.4,
+        "carbs_g": 43.7,
+        "fat_g": 23.7,
+        "saturated_fat_g": 18.3,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 152.5
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "protein_g", "saturated_fat_g", "sodium_mg"],
+      "left_out": ["cinnamon sticks, optional garnish"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m506db30d02": { "servings": 1, "plant": { "unknown": "no food mapping: ripe red plum, pitted and chopped" } },
+  "m5142c0a202": { "servings": 1, "plant": { "unknown": "no food mapping: ripe red plum, pitted and chopped" } },
+  "m51ee632701": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 71,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 63.8,
+        "protein_g": 0.3,
+        "carbs_g": 16.2,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 12.5,
+        "sodium_mg": 1.4
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m524ba8cd02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 113,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 52.2,
+        "protein_g": 0.1,
+        "carbs_g": 12.8,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 10.9,
+        "sodium_mg": 4.5
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["apple slice, for garnish"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m52ce5ad502": { "servings": 1, "plant": { "unknown": "no food mapping: blackcurrant syrup" } },
+  "m5478412901": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 106,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 58.9,
+        "protein_g": 0.2,
+        "carbs_g": 15.6,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.9,
+        "sugar_g": 11.4,
+        "sodium_mg": 23.4
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m5505a4d102": { "servings": 1, "plant": { "unknown": "no food mapping: ripe honeydew melon cubes" } },
+  "m55a556fe02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 35,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 41.8,
+        "protein_g": 0.1,
+        "carbs_g": 10.9,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 9.9,
+        "sodium_mg": 1.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m564683ec01": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 0,
+      "share": 0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 0.0,
+        "protein_g": 0.0,
+        "carbs_g": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "sodium_mg": 0.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m56b1244b02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 28,
+      "dish_g": 87,
+      "share": 0.327,
+      "per_serving_g": 28,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 28
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 40.3,
+        "protein_g": 0.5,
+        "carbs_g": 10.3,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.1,
+        "fiber_g": 0.9,
+        "sugar_g": 8.2,
+        "sodium_mg": 30.5
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m59157cb702": { "servings": 1, "plant": { "unknown": "no food mapping: sparkling white grape juice" } },
+  "m59fcadc901": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 57,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 140.0,
+        "protein_g": 0.0,
+        "carbs_g": 15.9,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 15.8,
+        "sodium_mg": 0.5
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m5ad80b1002": { "servings": 1, "plant": { "unknown": "no amount: gluten-free chocolate syrup (such as Hershey's), for the glass" } },
+  "m5b1d60fa02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 99,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 80.8,
+        "protein_g": 0.4,
+        "carbs_g": 19.7,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 14.6,
+        "sodium_mg": 5.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m5bba768802": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 128,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 89.0,
+        "protein_g": 0.8,
+        "carbs_g": 21.3,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 16.1,
+        "sodium_mg": 5.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m5d19921402": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 42,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 28.8,
+        "protein_g": 0.2,
+        "carbs_g": 7.6,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 4.8,
+        "sodium_mg": 2.4
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m5d6dabe002": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 53,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    }
+  },
+  "m5e1dab0602": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 62.3,
+        "protein_g": 0.1,
+        "carbs_g": 16.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 10.3,
+        "sodium_mg": 18.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m5e860ed702": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 14,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 27.8,
+        "protein_g": 0.0,
+        "carbs_g": 7.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 6.5,
+        "sodium_mg": 4.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m617a62cb02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 43.5,
+        "protein_g": 0.1,
+        "carbs_g": 12.1,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 10.7,
+        "sodium_mg": 0.9
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m62fac77f02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 35,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 42.7,
+        "protein_g": 0.1,
+        "carbs_g": 11.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 7.1,
+        "sodium_mg": 4.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m6509cf7702": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 144.6,
+        "protein_g": 1.2,
+        "carbs_g": 1.2,
+        "fat_g": 15.3,
+        "saturated_fat_g": 9.8,
+        "fiber_g": 0.0,
+        "sugar_g": 1.2,
+        "sodium_mg": 11.5
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m6844930602": { "servings": 1, "plant": { "unknown": "no food mapping: ripe kiwi, peeled and chopped" } },
+  "m68a92c6801": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 0,
+      "share": 0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 0.0,
+        "protein_g": 0.0,
+        "carbs_g": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "sodium_mg": 0.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m696a240702": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 49,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 40.5,
+        "protein_g": 0.2,
+        "carbs_g": 10.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 7.4,
+        "sodium_mg": 2.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m6a1402bb02": { "servings": 1, "plant": { "unknown": "no food mapping: soda" } },
+  "m6a41941302": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 71,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 62.2,
+        "protein_g": 0.5,
+        "carbs_g": 15.6,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 14.0,
+        "sodium_mg": 154.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["Tajín, to rim (optional)"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m6afaf3a002": { "servings": 1, "plant": { "unknown": "no food mapping: cacao syrup" } },
+  "m6b180d6301": { "servings": 1, "plant": { "unknown": "no food mapping: clementine juice" } },
+  "m6bc8bb4b02": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 131,
+      "dish_g": 204,
+      "share": 0.642,
+      "per_serving_g": 33,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 33
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 34.4,
+        "protein_g": 0.6,
+        "carbs_g": 8.8,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 1.6,
+        "sugar_g": 6.4,
+        "sodium_mg": 3.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m6bd329a502": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 14,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 3.1,
+        "protein_g": 0.0,
+        "carbs_g": 1.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.4,
+        "sodium_mg": 0.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m6bfbd41101": { "servings": 1, "plant": { "unknown": "no food mapping: soda" } },
+  "m6c4102ae02": { "servings": 1, "plant": { "unknown": "no food mapping: soda" } },
+  "m6e81056f02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 35,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 30.5,
+        "protein_g": 0.1,
+        "carbs_g": 8.3,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 6.9,
+        "sodium_mg": 0.5
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m6f3ed1c602": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 169.7,
+        "protein_g": 0.1,
+        "carbs_g": 16.9,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 12.3,
+        "sodium_mg": 4.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m6f759f8d01": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 92,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 42.3,
+        "protein_g": 0.2,
+        "carbs_g": 10.9,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 8.3,
+        "sodium_mg": 1.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m6ff6c30c01": { "servings": 1, "plant": { "unknown": "no food mapping: syrup" } },
+  "m7054a7d901": { "servings": 1, "plant": { "unknown": "no food mapping: red grape juice" } },
+  "m7299cfc002": { "servings": 1, "plant": { "unknown": "no food mapping: watermelon juice" } },
+  "m7335d8f901": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 0,
+      "share": 0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 0.0,
+        "protein_g": 0.0,
+        "carbs_g": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "sodium_mg": 0.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m73e8edb502": { "servings": 1, "plant": { "unknown": "no food mapping: white grape juice" } },
+  "m749fb46202": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 35,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 29.9,
+        "protein_g": 0.1,
+        "carbs_g": 8.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 7.0,
+        "sodium_mg": 12.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m77db005502": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 57,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 30.2,
+        "protein_g": 0.2,
+        "carbs_g": 7.4,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 5.7,
+        "sodium_mg": 1.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m77e6e5f202": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 79,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 41.5,
+        "protein_g": 0.5,
+        "carbs_g": 10.2,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 8.4,
+        "sodium_mg": 12.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m7820731102": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 43.2,
+        "protein_g": 0.1,
+        "carbs_g": 11.6,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 10.1,
+        "sodium_mg": 0.5
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m79905f9402": { "servings": 1, "plant": { "unknown": "no food mapping: pear juice" } },
+  "m79adbcb602": { "servings": 1, "plant": { "unknown": "no food mapping: ripe red plum, pitted and chopped" } },
+  "m7b1fbf0f02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 60,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 46.3,
+        "protein_g": 0.3,
+        "carbs_g": 12.5,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.8,
+        "sugar_g": 10.5,
+        "sodium_mg": 0.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m7ca8278a02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 28,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 50.5,
+        "protein_g": 0.0,
+        "carbs_g": 13.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 13.0,
+        "sodium_mg": 18.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m7f9bab8601": { "servings": 1, "plant": { "unknown": "no food mapping: chilled oolong tea" } },
+  "m80af8b6e02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 28,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 6.7,
+        "protein_g": 0.1,
+        "carbs_g": 2.2,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 0.6,
+        "sodium_mg": 12.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m818fc85f02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 92,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 61.8,
+        "protein_g": 0.4,
+        "carbs_g": 15.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 11.3,
+        "sodium_mg": 3.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m81fae7f702": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 89,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 59.0,
+        "protein_g": 0.1,
+        "carbs_g": 14.9,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 14.0,
+        "sodium_mg": 17.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m82e3e43201": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 0,
+      "share": 0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 0.0,
+        "protein_g": 0.0,
+        "carbs_g": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "sodium_mg": 0.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m835b9d9502": { "servings": 1, "plant": { "unknown": "no food mapping: ripe cantaloupe cubes" } },
+  "m847abb1c02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 0,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 39.0,
+        "protein_g": 0.0,
+        "carbs_g": 10.1,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 10.0,
+        "sodium_mg": 13.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": [
+        "sugar: USDA has no value for cardamom, saffron (a few grams), so it isn't counted",
+        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+      ]
+    }
+  },
+  "m86d9392e01": { "servings": 1, "plant": { "unknown": "no food mapping: lychee juice" } },
+  "m8771dd5d02": { "servings": 1, "plant": { "unknown": "no food mapping: white grape juice" } },
+  "m8a8e67ed02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 51.0,
+        "protein_g": 0.1,
+        "carbs_g": 13.2,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 10.1,
+        "sodium_mg": 1.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m8a9c19a602": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 31.5,
+        "protein_g": 0.1,
+        "carbs_g": 8.5,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 7.2,
+        "sodium_mg": 0.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["sugar, for the rim"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m8bd5198002": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 28,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 28.4,
+        "protein_g": 0.0,
+        "carbs_g": 7.5,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 6.9,
+        "sodium_mg": 0.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m8cf264d102": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 71,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 47.3,
+        "protein_g": 0.2,
+        "carbs_g": 12.6,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 9.8,
+        "sodium_mg": 1.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["egg white (optional)"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m8ebe4c2201": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 113,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 63.5,
+        "protein_g": 0.6,
+        "carbs_g": 15.4,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 15.3,
+        "sodium_mg": 7.9
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m8f403ceb02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 20,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 50.0,
+        "protein_g": 0.2,
+        "carbs_g": 13.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 12.0,
+        "sodium_mg": 11.6
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m909237b301": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 170,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 91.3,
+        "protein_g": 0.2,
+        "carbs_g": 22.6,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 19.1,
+        "sodium_mg": 3.4
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m92aa05ed02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 11,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 16.8,
+        "protein_g": 0.0,
+        "carbs_g": 4.3,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 4.3,
+        "sodium_mg": 0.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m92ef8e0302": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 58,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 36.1,
+        "protein_g": 0.6,
+        "carbs_g": 10.4,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 1.6,
+        "sugar_g": 6.5,
+        "sodium_mg": 17.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m9370140f02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 99,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 39.7,
+        "protein_g": 0.5,
+        "carbs_g": 9.9,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.8,
+        "sugar_g": 6.8,
+        "sodium_mg": 14.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": [
+        "'thin jalapeño slices': a range; nutrition uses the middle",
+        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+      ]
+    }
+  },
+  "m93fa46eb02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 109,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 74.9,
+        "protein_g": 0.2,
+        "carbs_g": 19.3,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.5,
+        "sugar_g": 16.6,
+        "sodium_mg": 5.5
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m94f0d67902": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 4,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 15.5,
+        "protein_g": 0.0,
+        "carbs_g": 4.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 4.0,
+        "sodium_mg": 0.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m960bb76c01": { "servings": 1, "plant": { "unknown": "no food mapping: passion fruit pur" } },
+  "m96d180b802": { "servings": 1, "plant": { "unknown": "no food mapping: white peach puree" } },
+  "m96ee37ce02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 39,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    }
+  },
+  "m9885a1b202": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 56,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 62.9,
+        "protein_g": 0.1,
+        "carbs_g": 16.6,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 13.4,
+        "sodium_mg": 14.4
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": [
+        "'soda water or pineapple juice': worked out with the first option, soda water",
+        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+      ]
+    }
+  },
+  "m992529bb02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 42.7,
+        "protein_g": 0.1,
+        "carbs_g": 11.6,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 10.7,
+        "sodium_mg": 0.6
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m99737ba802": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 131,
+      "dish_g": 131,
+      "share": 1.0,
+      "per_serving_g": 131,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 131
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 62.7,
+        "protein_g": 1.2,
+        "carbs_g": 15.7,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 3.1,
+        "sugar_g": 12.2,
+        "sodium_mg": 3.4
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m99f0662c02": { "servings": 1, "plant": { "unknown": "no food mapping: food-grade rosewater" } },
+  "m9b2a3c8302": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 113,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 58.7,
+        "protein_g": 0.2,
+        "carbs_g": 14.4,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 12.5,
+        "sodium_mg": 2.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m9b79090e02": { "servings": 1, "plant": { "unknown": "no food mapping: soda" } },
+  "m9cea682b02": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 312,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 49.0,
+        "protein_g": 0.4,
+        "carbs_g": 12.4,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 10.6,
+        "sodium_mg": 0.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "m9cf3f0ee02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 35.3,
+        "protein_g": 0.2,
+        "carbs_g": 9.6,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 8.3,
+        "sodium_mg": 0.8
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "ma02669ed02": { "servings": 1, "plant": { "unknown": "no food mapping: ripe fig, stem removed and chopped" } },
+  "ma28199b502": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 7,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 37.8,
+        "protein_g": 0.1,
+        "carbs_g": 9.5,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 8.6,
+        "sodium_mg": 2.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "ma3a2d64f02": { "servings": 1, "plant": { "unknown": "no food mapping: fresh passionfruit pulp" } },
+  "ma5cb0f0202": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 58,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 16.8,
+        "protein_g": 0.6,
+        "carbs_g": 5.4,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 1.6,
+        "sugar_g": 1.4,
+        "sodium_mg": 1.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "ma6d2ea1f02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 60,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 44.9,
+        "protein_g": 0.1,
+        "carbs_g": 12.2,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 10.2,
+        "sodium_mg": 0.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "ma80e558802": { "servings": 1, "plant": { "unknown": "no food mapping: unsweetened cherry juice" } },
+  "ma81bfd6502": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 78.0,
+        "protein_g": 0.2,
+        "carbs_g": 20.3,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 19.0,
+        "sodium_mg": 11.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mab7eafc202": { "servings": 1, "plant": { "unknown": "no food mapping: chilled unsweetened anise tea" } },
+  "mabe5ec6602": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 100,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 45.9,
+        "protein_g": 0.0,
+        "carbs_g": 11.5,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 10.1,
+        "sodium_mg": 1.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mac4c2e9202": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 55,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 83.3,
+        "protein_g": 5.5,
+        "carbs_g": 1.2,
+        "fat_g": 4.2,
+        "saturated_fat_g": 1.4,
+        "fiber_g": 0.0,
+        "sugar_g": 1.1,
+        "sodium_mg": 63.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": [
+        "'vanilla or simple syrup': worked out with the first option, vanilla",
+        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+      ]
+    }
+  },
+  "mad9eb57c02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 113,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 51.0,
+        "protein_g": 0.8,
+        "carbs_g": 11.8,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 9.5,
+        "sodium_mg": 1.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mb05dcb2602": { "servings": 1, "plant": { "unknown": "no food mapping: yuzu juice" } },
+  "mb2be7c7402": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 21,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 16.2,
+        "protein_g": 0.1,
+        "carbs_g": 4.5,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 3.5,
+        "sodium_mg": 24.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mb59be8fa02": { "servings": 1, "plant": { "unknown": "no food mapping: chilled white grape juice" } },
+  "mb61c577d01": { "servings": 1, "plant": { "unknown": "no food mapping: soda" } },
+  "mb672dc0501": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 14,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 51.2,
+        "protein_g": 0.1,
+        "carbs_g": 12.9,
+        "fat_g": 0.3,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 11.5,
+        "sodium_mg": 15.6
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mb69b85ed02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 139,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 138.4,
+        "protein_g": 0.6,
+        "carbs_g": 34.6,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 28.9,
+        "sodium_mg": 9.5
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mb6c8198d02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 14,
+      "dish_g": 35,
+      "share": 0.4,
+      "per_serving_g": 14,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 14
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 18.5,
+        "protein_g": 0.2,
+        "carbs_g": 4.6,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.4,
+        "sugar_g": 3.4,
+        "sodium_mg": 2.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mb6d2eaf602": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 93,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 47.3,
+        "protein_g": 0.7,
+        "carbs_g": 13.6,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 1.7,
+        "sugar_g": 8.5,
+        "sodium_mg": 3.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mb73abe4c02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 88,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 48.9,
+        "protein_g": 0.3,
+        "carbs_g": 12.2,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 11.8,
+        "sodium_mg": 0.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": [
+        "'grapefruit juice or grapefruit soda': worked out with the first option, grapefruit juice",
+        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+      ]
+    }
+  },
+  "mb75a42e402": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 24,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 25.2,
+        "protein_g": 0.0,
+        "carbs_g": 6.5,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 6.5,
+        "sodium_mg": 0.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mb7b6c5e801": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 128,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 64.8,
+        "protein_g": 0.1,
+        "carbs_g": 16.5,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 13.7,
+        "sodium_mg": 14.5
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mbcdd578c01": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 106,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 68.2,
+        "protein_g": 0.2,
+        "carbs_g": 17.3,
+        "fat_g": 0.3,
+        "saturated_fat_g": 0.1,
+        "fiber_g": 0.1,
+        "sugar_g": 16.0,
+        "sodium_mg": 6.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mbce7041b02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 35,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 10.8,
+        "protein_g": 0.2,
+        "carbs_g": 3.1,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 1.6,
+        "sodium_mg": 0.6
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mbd58941a02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 115,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 44.0,
+        "protein_g": 0.7,
+        "carbs_g": 12.2,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 1.7,
+        "sugar_g": 6.9,
+        "sodium_mg": 6.8
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["simple syrup, optional"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mbd630fe301": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 113,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 67.5,
+        "protein_g": 0.1,
+        "carbs_g": 17.1,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 15.0,
+        "sodium_mg": 3.6
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mbf1bcd9202": { "servings": 1, "plant": { "unknown": "no amount: gluten-free Worcestershire sauce (such as Lea & Perrins, US)" } },
+  "mc05312b502": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 113,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 51.0,
+        "protein_g": 0.8,
+        "carbs_g": 11.8,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 9.5,
+        "sodium_mg": 1.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mc072aaf802": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 42,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 42.6,
+        "protein_g": 0.2,
+        "carbs_g": 11.9,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.9,
+        "sugar_g": 8.9,
+        "sodium_mg": 0.8
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mc0fa23ad02": { "servings": 1, "plant": { "unknown": "no food mapping: blackberries" } },
+  "mc15a896f02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 85,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 38.3,
+        "protein_g": 0.6,
+        "carbs_g": 8.8,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 7.1,
+        "sodium_mg": 0.9
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mc161629502": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 99,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 192.8,
+        "protein_g": 1.7,
+        "carbs_g": 8.9,
+        "fat_g": 18.1,
+        "saturated_fat_g": 16.1,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 11.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "protein_g", "saturated_fat_g", "sodium_mg"],
+      "left_out": ["pandan leaf, plus a small knotted leaf for garnish"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mc186f30002": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 28,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 39.6,
+        "protein_g": 0.5,
+        "carbs_g": 9.8,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.1,
+        "fiber_g": 0.7,
+        "sugar_g": 8.2,
+        "sodium_mg": 71.8
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["lemongrass stalk for garnish"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mc4fc82b602": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 28,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 96.4,
+        "protein_g": 0.8,
+        "carbs_g": 0.8,
+        "fat_g": 10.2,
+        "saturated_fat_g": 6.5,
+        "fiber_g": 0.0,
+        "sugar_g": 0.8,
+        "sodium_mg": 7.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mc528b45f02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 86,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 52.3,
+        "protein_g": 0.4,
+        "carbs_g": 13.2,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.3,
+        "sugar_g": 11.9,
+        "sodium_mg": 13.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mc6f201a702": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 35,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 29.9,
+        "protein_g": 0.1,
+        "carbs_g": 8.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 7.0,
+        "sodium_mg": 0.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["fresh raspberries", "fresh raspberries"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mc7c51ac902": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 131,
+      "dish_g": 131,
+      "share": 1.0,
+      "per_serving_g": 131,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 131
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 61.6,
+        "protein_g": 1.2,
+        "carbs_g": 15.4,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 3.1,
+        "sugar_g": 12.2,
+        "sodium_mg": 11.9
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mc8b5f69c02": { "servings": 1, "plant": { "unknown": "no food mapping: cold brew concentrate very hard" } },
+  "mc969e6d902": { "servings": 1, "plant": { "unknown": "no food mapping: unsweetened passion fruit puree" } },
+  "mcbaaa59902": { "servings": 1, "plant": { "unknown": "no food mapping: soft pitted Medjool date, chopped" } },
+  "mcc252b5202": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 170,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 83.3,
+        "protein_g": 0.3,
+        "carbs_g": 20.5,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 18.6,
+        "sodium_mg": 2.8
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["orange twist, to garnish", "cherry, to garnish"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mce0dc73b01": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 71,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 25.7,
+        "protein_g": 0.3,
+        "carbs_g": 6.4,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 5.4,
+        "sodium_mg": 18.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mcf173fcf02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 533,
+      "dish_g": 562,
+      "share": 0.948,
+      "per_serving_g": 533,
+      "plants": 2,
+      "veg_per_serving_g": 402,
+      "fruit_per_serving_g": 131
+    }
+  },
+  "mcf433ca302": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 152,
+      "dish_g": 265,
+      "share": 0.573,
+      "per_serving_g": 152,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 152
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 208.7,
+        "protein_g": 1.6,
+        "carbs_g": 41.8,
+        "fat_g": 5.2,
+        "saturated_fat_g": 4.4,
+        "fiber_g": 3.3,
+        "sugar_g": 34.4,
+        "sodium_mg": 13.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mcf8c729a02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 18,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 2.5,
+        "protein_g": 0.1,
+        "carbs_g": 0.9,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 0.1,
+        "sodium_mg": 6.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mcfcea54902": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 131,
+      "dish_g": 131,
+      "share": 1.0,
+      "per_serving_g": 131,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 131
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 61.6,
+        "protein_g": 1.2,
+        "carbs_g": 15.4,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 3.1,
+        "sugar_g": 12.2,
+        "sodium_mg": 0.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "md12469d702": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 42.8,
+        "protein_g": 0.1,
+        "carbs_g": 11.8,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 10.8,
+        "sodium_mg": 0.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "md1ef9cff02": { "servings": 1, "plant": { "unknown": "no food mapping: ripe kiwi, peeled and chopped" } },
+  "md22946be01": { "servings": 1, "plant": { "unknown": "no food mapping: tangerine juice" } },
+  "md22b41b402": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 40,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 31.1,
+        "protein_g": 0.2,
+        "carbs_g": 8.1,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 7.1,
+        "sodium_mg": 0.5
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "md4cb7cf302": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 201,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 188.7,
+        "protein_g": 3.3,
+        "carbs_g": 45.0,
+        "fat_g": 1.3,
+        "saturated_fat_g": 0.4,
+        "fiber_g": 4.9,
+        "sugar_g": 14.9,
+        "sodium_mg": 23.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "md516057901": { "servings": 1, "plant": { "unknown": "no food mapping: syrup" } },
+  "md543003f02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 0,
+      "share": 0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 45.4,
+        "protein_g": 0.1,
+        "carbs_g": 11.8,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 11.3,
+        "sodium_mg": 4.5
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "md56eac9702": { "servings": 1, "plant": { "unknown": "no food mapping: matcha powder" } },
+  "md705338c02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 86,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 62.3,
+        "protein_g": 0.4,
+        "carbs_g": 16.0,
+        "fat_g": 0.3,
+        "saturated_fat_g": 0.1,
+        "fiber_g": 0.9,
+        "sugar_g": 13.0,
+        "sodium_mg": 8.9
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["thin apricot slice, for garnish"],
+      "notes": [
+        "sugar: USDA has no value for rosemary (a few grams), so it isn't counted",
+        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+      ]
+    }
+  },
+  "md81d222f02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 22.5,
+        "protein_g": 0.2,
+        "carbs_g": 5.5,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 4.2,
+        "sodium_mg": 0.9
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "md8d0881802": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 45,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    }
+  },
+  "md8fd87fb02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 28,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 57.0,
+        "protein_g": 0.7,
+        "carbs_g": 0.8,
+        "fat_g": 6.1,
+        "saturated_fat_g": 5.4,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 6.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "protein_g", "saturated_fat_g", "sodium_mg"],
+      "left_out": ["simple syrup, optional"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "md9c996e602": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 142,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 63.8,
+        "protein_g": 1.0,
+        "carbs_g": 14.7,
+        "fat_g": 0.3,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.3,
+        "sugar_g": 11.9,
+        "sodium_mg": 1.4
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mdb692e6e02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 115,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 78.1,
+        "protein_g": 0.2,
+        "carbs_g": 19.5,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 17.1,
+        "sodium_mg": 17.9
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mdb6cb2e101": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 0,
+      "share": 0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 0.0,
+        "protein_g": 0.0,
+        "carbs_g": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "sodium_mg": 0.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mdb98fdb102": { "servings": 6, "plant": { "unknown": "no food mapping: red grape juice" } },
+  "mdba0025801": { "servings": 1, "plant": { "unknown": "no food mapping: unsweetened plum juice" } },
+  "mdbf4dd1202": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 35,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    }
+  },
+  "mdd38198a02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 28,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 28.4,
+        "protein_g": 0.0,
+        "carbs_g": 7.5,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 6.9,
+        "sodium_mg": 0.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "me031e25402": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 35,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 30.5,
+        "protein_g": 0.1,
+        "carbs_g": 8.3,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 6.9,
+        "sodium_mg": 0.5
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["pineapple wedge, plus a small wedge for garnish", "small rosemary sprig, plus a small sprig for garnish"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "me482592b02": { "servings": 1, "plant": { "unknown": "no food mapping: blackberries" } },
+  "me5e1ca3301": { "servings": 1, "plant": { "unknown": "no food mapping: white grape juice" } },
+  "me77476a802": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 57,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 86.5,
+        "protein_g": 0.1,
+        "carbs_g": 22.9,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 21.1,
+        "sodium_mg": 6.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["fresh mint leaves, plus a sprig to garnish"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "me79fe78202": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 35,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 41.0,
+        "protein_g": 0.0,
+        "carbs_g": 10.8,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 10.1,
+        "sodium_mg": 0.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "me812883502": { "servings": 1, "plant": { "unknown": "no food mapping: passion fruit puree" } },
+  "me980642c02": { "servings": 1, "plant": { "unknown": "no food mapping: fig preserves" } },
+  "me998d53201": { "servings": 1, "plant": { "unknown": "no food mapping: white grape juice" } },
+  "mea033ff902": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 99,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 49.8,
+        "protein_g": 0.6,
+        "carbs_g": 12.4,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 9.6,
+        "sodium_mg": 1.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "meb6d19c101": { "servings": 1, "plant": { "unknown": "no food mapping: cooled unsweetened herbal tea" } },
+  "meba66c6001": { "servings": 1, "plant": { "unknown": "no food mapping: syrup" } },
+  "mefcc204902": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 43,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 42.8,
+        "protein_g": 0.1,
+        "carbs_g": 11.8,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 10.8,
+        "sodium_mg": 0.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mf045e49301": { "servings": 1, "plant": { "unknown": "no food mapping: soda" } },
+  "mf0c3cc0102": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 113,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 56.1,
+        "protein_g": 0.4,
+        "carbs_g": 13.6,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 11.5,
+        "sodium_mg": 1.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mf0eabf9102": { "servings": 1, "plant": { "unknown": "no food mapping: plum" } },
+  "mf198ebf602": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 14,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 42.1,
+        "protein_g": 0.1,
+        "carbs_g": 11.1,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 10.3,
+        "sodium_mg": 8.2
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mf271256201": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 113,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 68.3,
+        "protein_g": 0.2,
+        "carbs_g": 18.1,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.6,
+        "sugar_g": 16.7,
+        "sodium_mg": 3.6
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mf3dcc30002": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 122,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 62.6,
+        "protein_g": 0.8,
+        "carbs_g": 17.5,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 1.9,
+        "sugar_g": 12.3,
+        "sodium_mg": 5.1
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mf45f679602": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 85,
+      "dish_g": 158,
+      "share": 0.539,
+      "per_serving_g": 85,
+      "plants": 1,
+      "veg_per_serving_g": 85,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 55.2,
+        "protein_g": 1.5,
+        "carbs_g": 14.6,
+        "fat_g": 0.4,
+        "saturated_fat_g": 0.1,
+        "fiber_g": 4.1,
+        "sugar_g": 5.8,
+        "sodium_mg": 72.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mf507bc3f02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 0,
+      "share": 0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 38.6,
+        "protein_g": 0.0,
+        "carbs_g": 9.9,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 10.1,
+        "sodium_mg": 7.9
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["fresh lime juice (optional)"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mf6f95b1d02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 28,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 96.4,
+        "protein_g": 0.8,
+        "carbs_g": 0.8,
+        "fat_g": 10.2,
+        "saturated_fat_g": 6.5,
+        "fiber_g": 0.0,
+        "sugar_g": 0.8,
+        "sodium_mg": 7.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mf70a73cd02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 142,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 75.1,
+        "protein_g": 0.5,
+        "carbs_g": 18.2,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.3,
+        "sugar_g": 14.1,
+        "sodium_mg": 2.8
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mf73a373102": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 35,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 23.0,
+        "protein_g": 0.1,
+        "carbs_g": 6.3,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 5.0,
+        "sodium_mg": 0.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mf807898602": { "servings": 1, "plant": { "unknown": "no food mapping: ripe peach, pitted and chopped" } },
+  "mf83a305002": { "servings": 6, "plant": { "unknown": "no food mapping: red grape juice" } },
+  "mfa2dbb0801": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 0,
+      "share": 0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 0.0,
+        "protein_g": 0.0,
+        "carbs_g": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "sodium_mg": 0.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mfbc048bf02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 50,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 44.9,
+        "protein_g": 0.1,
+        "carbs_g": 12.2,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 10.2,
+        "sodium_mg": 0.7
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mfc5d610102": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 113,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 84.3,
+        "protein_g": 0.5,
+        "carbs_g": 20.9,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.2,
+        "sugar_g": 14.9,
+        "sodium_mg": 5.5
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
+  "mfc8b091502": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 34,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    }
+  },
+  "mfc91496101": { "servings": 1, "plant": { "unknown": "no food mapping: white grape juice" } }
 }

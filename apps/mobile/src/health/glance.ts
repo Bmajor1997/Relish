@@ -16,6 +16,7 @@ export function glance_line({
   calories,
   drinks,
   show_calories,
+  calories_at_least = false,
 }: {
   kind: "meal" | "cocktail";
   /** The recipe's badges in their usual order (Healthy choice first). */
@@ -24,6 +25,8 @@ export function glance_line({
   /** A drink's standard drinks; ignored for meals. */
   drinks?: StandardDrinks | null;
   show_calories: boolean;
+  /** The calories are a minimum (something unmeasured would add to them): "at least 70 cal". */
+  calories_at_least?: boolean;
 }): Glance | null {
   const words =
     kind === "cocktail"
@@ -36,7 +39,8 @@ export function glance_line({
           .map((b) => BADGE_LABELS[b]);
   const cal = show_calories && calories !== null && Number.isFinite(calories) ? Math.round(calories) : null;
   if (!words.length && cal === null) return null;
-  const parts = [...words, ...(cal === null ? [] : [`${cal} cal`])];
-  const spoken = [...words, ...(cal === null ? [] : [`${cal} calories`])].join(", ");
+  const least = calories_at_least ? "at least " : "";
+  const parts = [...words, ...(cal === null ? [] : [`${least}${cal} cal`])];
+  const spoken = [...words, ...(cal === null ? [] : [`${least}${cal} calories`])].join(", ");
   return { text: parts.join(" · "), spoken, parts };
 }

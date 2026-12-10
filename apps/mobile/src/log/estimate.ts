@@ -126,8 +126,16 @@ export function portion_choices(estimate: CalorieEstimate) {
     base = 1;
     unit = "portion";
   }
-  return [0.5, 1, 2].map((quantity) => ({
-    multiplier: quantity / base,
-    label: `${quantity === 0.5 ? "½" : quantity} ${unit}${quantity === 2 ? "s" : ""}`,
+  // The amount the estimate describes is always one of the choices, so it can show as selected when the estimate arrives.
+  const own = Math.round(base * 100) / 100;
+  const quantities = [0.5, 1, 2].includes(own) ? [0.5, 1, 2] : [0.5, 1, 2, own].sort((x, y) => x - y);
+  return quantities.map((quantity) => ({
+    multiplier: quantity === own ? 1 : quantity / base,
+    label: `${quantity === 0.5 ? "½" : quantity} ${unit}${quantity > 1 ? "s" : ""}`,
   }));
+}
+
+/** Which portion choice matches the amount chosen (1 is the estimate's own amount), or -1. */
+export function selected_portion(choices: readonly { multiplier: number }[], multiplier: number): number {
+  return choices.findIndex((choice) => Math.abs(choice.multiplier - multiplier) < 1e-6);
 }

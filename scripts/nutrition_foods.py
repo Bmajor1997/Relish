@@ -151,7 +151,7 @@ FOODS = [
     F("guava nectar", r"\bguava nectar\b", "Guava nectar, canned, with added ascorbic acid", "fruit_juice", cup="cup"),
     F("coconut water", r"\bcoconut water\b", "Nuts, coconut water (liquid from coconuts)", "liquid", state="as sold", cup="cup"),
     F("cream of coconut", r"\bcream of coconut\b", "Nuts, coconut cream, canned, sweetened", "sweetener", cup="cup"),
-    F("black tea", r"\b(?:black|green|hibiscus|brewed)(?: \w+)? tea\b|\bstrong brewed tea\b", "Beverages, tea, black, brewed, prepared with tap water",
+    F("black tea", r"\b(?:black|green|white|hibiscus|brewed)(?: \w+)? tea\b|\bstrong brewed tea\b", "Beverages, tea, black, brewed, prepared with tap water",
       "liquid", state="as sold", cup="fl oz"),
     # --- liquids left out of the dish weight -------------------------------------------------------------------------
     F("anchovy broth", r"\banchovy(?:-kelp)? (?:broth|stock)\b", None, "liquid", cup=240, pending="anchovy broth"),

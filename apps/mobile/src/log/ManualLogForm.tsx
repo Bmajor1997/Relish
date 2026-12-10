@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Text, View } from "react-native";
 import { useApp } from "../AppContext";
-import { Button, Notice, useTheme } from "../ui/theme";
+import { Button, Chip, Notice, useTheme } from "../ui/theme";
 import { SegmentedTabs } from "../ui/SegmentedTabs";
 import { COLLECTION } from "../recipes/collectionPhotos";
 import { opening_recipe } from "../recipes/cardLabel";
@@ -14,7 +14,7 @@ import { entry_title } from "./logDisplay";
 import { CompactLogTime, LogInput, LogTextAction } from "./LogControls";
 import { LogSheet } from "./LogSheet";
 import { amount_label, local_at, type LogEntry, type PortionLogStore } from "./portionLog";
-import { estimate_extras, guess_log_kind, portion_choices, scale_estimate, type CalorieEstimate } from "./estimate";
+import { estimate_extras, guess_log_kind, portion_choices, scale_estimate, selected_portion, type CalorieEstimate } from "./estimate";
 import { fill_pending, request_calorie_estimate } from "./pendingEstimates";
 import type { Kind } from "../recipes/types";
 const COMMON = [
@@ -283,8 +283,14 @@ export function ManualLogForm({
               ))}
             <Text style={type.label}>How much</Text>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-              {portion_choices(answer).map((portion) => (
-                <Button key={portion.label} label={portion.label} variant="secondary" onPress={() => set_multiplier(portion.multiplier)} />
+              {/* The chosen portion shows as selected; the estimate's own amount is selected when it arrives. */}
+              {portion_choices(answer).map((portion, index, choices) => (
+                <Chip
+                  key={portion.label}
+                  label={portion.label}
+                  selected={index === selected_portion(choices, multiplier)}
+                  onPress={() => set_multiplier(portion.multiplier)}
+                />
               ))}
             </View>
           </>

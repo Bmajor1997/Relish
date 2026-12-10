@@ -61,7 +61,8 @@ vi.mock("../src/ui/theme", async () => {
     useThemedStyles: (f: (c: object) => unknown) => f({}),
     Button: ({ label, onPress, disabled }: { label: string; onPress: () => void; disabled?: boolean }) =>
       h("Pressable", { accessibilityLabel: label, onPress, disabled, testID: `button:${label}` }, h("Text", null, label)),
-    Chip: ({ label, onPress }: { label: string; onPress: () => void }) => h("Pressable", { accessibilityLabel: label, onPress }),
+    Chip: ({ label, onPress, selected }: { label: string; onPress: () => void; selected?: boolean }) =>
+      h("Pressable", { accessibilityLabel: label, onPress, accessibilityState: { selected: Boolean(selected) }, testID: `chip:${label}` }),
     Notice: ({ children }: { children: string }) => h("Text", null, children),
   };
 });
@@ -534,4 +535,36 @@ it("has a This week button beside Edit goal that opens This week, with the weekl
   await press(off, "This week");
   expect(text(off)).not.toMatch(/calorie/i);
   expect(off.root.findAllByProps({ testID: "weekly-progress" })).toHaveLength(0);
+});
+
+it("Add food or drink shows the chosen portion as selected, starting with the estimate's own amount", async () => {
+  const log = create_portion_log(memory_storage(), "u1");
+  const calorie_estimate = vi.fn(async () => ({
+    items: [
+      { name: "Gatorade", quantity: 1, unit: "bottle", grams_or_ml: 591, calories: 140, protein_g: 0, fiber_g: 0, confidence: "high" },
+    ],
+    total_calories: 140,
+    understood_as: "1 bottle Gatorade",
+  }));
+  mocks.app = { log, set_current: vi.fn(), api: { calorie_estimate }, user: { uid: "u1" } };
+  const tree = await render(with_settings(true));
+  await settle();
+  await press(tree, "Add food or drink");
+  await type_into(tree, "What did you have?", "Gatorade");
+  await act(async () => new Promise((r) => setTimeout(r, 700)));
+  await settle();
+  const selected = () =>
+    tree.root
+      .findAll(
+        (i) =>
+          String(i.props.testID ?? "").startsWith("chip:") &&
+          (i.props.accessibilityState as { selected?: boolean } | undefined)?.selected === true,
+      )
+      .map((i) => i.props.accessibilityLabel);
+  expect(selected()).toEqual(["1 bottle"]);
+  await press(tree, "2 bottles");
+  expect(selected()).toEqual(["2 bottles"]);
+  expect(text(tree)).toContain("About 280 calories");
+  await press(tree, "½ bottle");
+  expect(selected()).toEqual(["½ bottle"]);
 });
