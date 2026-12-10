@@ -101,7 +101,7 @@ function Frame({ step, onSkip, children }: { step: number; onSkip: () => void; c
           accessibilityValue={{ min: 0, max: STEPS, now: step }}
         >
           {Array.from({ length: STEPS }, (_, i) => (
-            <View key={i} style={[styles.bar, { backgroundColor: i < step ? colors.accent : colors.border }]} />
+            <View key={i} style={[styles.bar, { backgroundColor: i < step ? colors.accentInk : colors.border }]} />
           ))}
         </View>
         <Pressable accessibilityRole="button" accessibilityLabel="Skip the intro" onPress={onSkip} style={styles.skip}>
@@ -166,7 +166,7 @@ function TryIt({ onNext }: { onNext: () => void }) {
                   set_last(id);
                   set_open(d);
                 }}
-                style={({ pressed }) => [styles.sample, id === last && { borderColor: colors.accent }, pressed && { opacity: 0.8 }]}
+                style={({ pressed }) => [styles.sample, id === last && { borderColor: colors.accentInk }, pressed && { opacity: 0.8 }]}
               >
                 <Image source={d.source} style={styles.sampleImage} accessible={false} />
                 <View style={{ flex: 1, gap: 4 }}>
@@ -279,7 +279,7 @@ function Point({ bold, rest }: { bold: string; rest: string }) {
   const { colors, type } = useTheme();
   return (
     <View style={{ flexDirection: "row", gap: 12, alignItems: "flex-start" }}>
-      <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accent, marginTop: 9 }} />
+      <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accentInk, marginTop: 9 }} />
       <Text style={[type.body, { flex: 1, fontSize: 17, lineHeight: 25 }]}>
         <Text style={{ fontWeight: "700" }}>{bold}</Text> <Text style={{ color: colors.muted }}>{rest}</Text>
       </Text>

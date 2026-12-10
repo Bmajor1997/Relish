@@ -55,6 +55,12 @@ type Block = {
   entries?: ExploreResult[];
   collection?: Collection;
   collections?: Collection[];
+  /** The tabs and search bar, pinned at the top while the title scrolls away. */
+  pinned?: true;
+  /** Notes, suggestions and counts under the search bar. */
+  intro?: true;
+  /** Nothing matches: recovery options. */
+  empty?: true;
 };
 
 export default function ExploreScreen() {
@@ -254,39 +260,6 @@ export default function ExploreScreen() {
   );
   const header = (
     <View style={{ gap: 8 }}>
-      <View style={{ flexDirection: "row", alignItems: "center", marginTop: 8 }}>
-        <View style={{ flex: 1 }}>
-          <SegmentedTabs
-            accessibility_label="Recipe type"
-            selected_key={filters.kind}
-            items={[
-              { key: "all", label: "All", accessibility_label: "All" },
-              { key: "meal", label: "Meals", accessibility_label: "Meals" },
-              { key: "cocktail", label: "Drinks", accessibility_label: "Drinks" },
-            ]}
-            onSelect={(key) => {
-              if (key === filters.kind && key !== "all") return;
-              if (key === "all") {
-                reset(true);
-                return;
-              }
-              set_filters(filters_for_kind(filters, key as "meal" | "cocktail"));
-              set_grid(true);
-              forget_route();
-            }}
-          />
-        </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`Filters · ${count}`}
-          accessibilityHint="Opens filters and sort options"
-          accessibilityState={{ expanded: sheet }}
-          onPress={() => set_sheet(true)}
-          style={{ minHeight: 48, minWidth: 64, justifyContent: "center", paddingHorizontal: 8 }}
-        >
-          <Text style={{ color: colors.accentInk }} accessibilityLiveRegion="polite">{`Filters${count ? ` · ${count}` : ""}`}</Text>
-        </Pressable>
-      </View>
       {curated && <IntroCard screen="explore" />}
       {!!bookmarks.error && (
         <Text accessibilityLiveRegion="polite" style={{ color: colors.danger }}>
@@ -339,11 +312,28 @@ export default function ExploreScreen() {
       {filters.alcohol === "adaptable" && <Text style={type.muted}>Open a drink and choose its alcohol-free version.</Text>}
     </View>
   );
-  return (
-    <View style={{ flex: 1, backgroundColor: colors.background, paddingHorizontal: 20, paddingTop: insets.top + 16 }}>
-      <Text style={type.display} accessibilityRole="header">
-        Explore
-      </Text>
+  // Pinned while scrolling: All / Meals / Drinks as full-width tabs, then search with the filter icon at its end.
+  const pinned = (
+    <View testID="explore-pinned" style={{ backgroundColor: colors.background, paddingTop: 12, paddingBottom: 8, gap: 12 }}>
+      <SegmentedTabs
+        accessibility_label="Recipe type"
+        selected_key={filters.kind}
+        items={[
+          { key: "all", label: "All", accessibility_label: "All" },
+          { key: "meal", label: "Meals", accessibility_label: "Meals" },
+          { key: "cocktail", label: "Drinks", accessibility_label: "Drinks" },
+        ]}
+        onSelect={(key) => {
+          if (key === filters.kind && key !== "all") return;
+          if (key === "all") {
+            reset(true);
+            return;
+          }
+          set_filters(filters_for_kind(filters, key as "meal" | "cocktail"));
+          set_grid(true);
+          forget_route();
+        }}
+      />
       <View
         style={{
           flexDirection: "row",
@@ -353,8 +343,8 @@ export default function ExploreScreen() {
           borderWidth: 1,
           borderColor: colors.border,
           borderRadius: 14,
-          paddingHorizontal: 14,
-          marginTop: 12,
+          paddingLeft: 14,
+          paddingRight: 4,
         }}
       >
         <Ionicons name="search" size={20} color={colors.muted} accessible={false} />
@@ -386,40 +376,98 @@ export default function ExploreScreen() {
             <Ionicons name="close" size={20} color={colors.text} accessible={false} />
           </Pressable>
         )}
+        {/* The filter icon at the search bar's right end, with a count badge when filters are on. */}
+        <Pressable
+          testID="explore-filters"
+          accessibilityRole="button"
+          accessibilityLabel={count ? `Filters, ${count} on` : "Filters"}
+          accessibilityHint="Opens filters and sort options"
+          accessibilityState={{ expanded: sheet }}
+          onPress={() => set_sheet(true)}
+          style={{
+            minHeight: 48,
+            minWidth: 48,
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <Ionicons name="options-outline" size={22} color={count ? colors.accentInk : colors.text} accessible={false} />
+          {!!count && (
+            <View
+              testID="explore-filter-count"
+              accessible={false}
+              importantForAccessibility="no-hide-descendants"
+              style={{
+                position: "absolute",
+                top: 0,
+                right: -2,
+                minWidth: 22,
+                height: 22,
+                borderRadius: 11,
+                paddingHorizontal: 5,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: colors.accent,
+                borderWidth: 2,
+                borderColor: colors.surface,
+              }}
+            >
+              <Text style={{ color: colors.accentText, fontSize: 12, fontWeight: "700" }}>{count}</Text>
+            </View>
+          )}
+        </Pressable>
       </View>
+    </View>
+  );
+  const rows: Block[] = [
+    { id: "pinned", pinned: true },
+    { id: "intro", intro: true },
+    ...(blocks.length ? blocks : [{ id: "empty", empty: true as const }]),
+  ];
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.background, paddingHorizontal: 20, paddingTop: insets.top + 16 }}>
       <FlatList
         ref={list}
-        data={blocks}
+        data={rows}
         keyExtractor={(item) => item.id}
-        ListHeaderComponent={header}
+        ListHeaderComponent={
+          <Text style={type.display} accessibilityRole="header">
+            Explore
+          </Text>
+        }
+        // The header (the title) is index 0, so the tabs and search are index 1.
+        stickyHeaderIndices={[1]}
         contentContainerStyle={{ gap: 12, paddingBottom: 24 }}
         initialNumToRender={4}
         windowSize={5}
         keyboardShouldPersistTaps="handled"
-        ListEmptyComponent={
-          <View style={{ paddingVertical: 20, gap: 8 }}>
-            {heading("No recipes match")}
-            <Text style={type.body}>{query.trim() ? `No recipes found for “${query.trim()}”.` : "Try changing your filters."}</Text>
-            {!!spellings.length && (
-              <View>
-                {heading("Did you mean")}
-                {spellings.map((term) => (
-                  <Chip key={term} label={explore_title(term)} onPress={() => run_search(term)} />
-                ))}
-              </View>
-            )}
-            {(!!count || filters.kind !== "all") && <Chip label="Clear filters" onPress={() => reset()} />}
-            {(!!count || filters.kind !== "all") && <Chip label="Search all recipes" onPress={() => reset()} />}
-            {filters.alcohol === "alcohol-free" && (
-              <Chip label="Show drinks with alcohol-free versions" onPress={() => patch({ alcohol: "adaptable" })} />
-            )}
-            {heading("Browse collections")}
-            {collection_cards(collections.slice(0, 3))}
-          </View>
-        }
         renderItem={({ item }) =>
-          item.section ? (
-            <Text style={[type.title, { marginTop: 16 }]} accessibilityRole="header">
+          item.pinned ? (
+            pinned
+          ) : item.intro ? (
+            header
+          ) : item.empty ? (
+            <View style={{ paddingVertical: 20, gap: 8 }}>
+              {heading("No recipes match")}
+              <Text style={type.body}>{query.trim() ? `No recipes found for “${query.trim()}”.` : "Try changing your filters."}</Text>
+              {!!spellings.length && (
+                <View>
+                  {heading("Did you mean")}
+                  {spellings.map((term) => (
+                    <Chip key={term} label={explore_title(term)} onPress={() => run_search(term)} />
+                  ))}
+                </View>
+              )}
+              {(!!count || filters.kind !== "all") && <Chip label="Clear filters" onPress={() => reset()} />}
+              {(!!count || filters.kind !== "all") && <Chip label="Search all recipes" onPress={() => reset()} />}
+              {filters.alcohol === "alcohol-free" && (
+                <Chip label="Show drinks with alcohol-free versions" onPress={() => patch({ alcohol: "adaptable" })} />
+              )}
+              {heading("Browse collections")}
+              {collection_cards(collections.slice(0, 3))}
+            </View>
+          ) : item.section ? (
+            <Text style={[type.display, { marginTop: 20 }]} accessibilityRole="header">
               {item.section}
             </Text>
           ) : item.collections ? (

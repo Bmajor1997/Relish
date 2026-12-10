@@ -5,6 +5,7 @@
 // vegetarian or vegan version, a personal copy someone edited, or a recipe from the server has a different fingerprint,
 // so it never shows numbers worked out for other ingredients (it gets none, or the Premium AI estimate on request).
 import built from "./collectionNutrition.json";
+import { facts_key } from "./fingerprint";
 import type { Ingredient } from "./types";
 
 export const NUTRIENT_KEYS = ["calories", "protein_g", "carbs_g", "fat_g", "saturated_fat_g", "fiber_g", "sugar_g", "sodium_mg"] as const;
@@ -43,25 +44,20 @@ export type BuiltFacts = {
 /** Where the numbers come from, shown with them. */
 export const NUTRITION_SOURCE = "Worked out from USDA FoodData Central values for the ingredients as written.";
 
-/**
- * FNV-1a over the servings and the ingredient lines, as scripts/nutrition_rules.py `fingerprint` writes it. Any change
- * to an amount, unit, item or the yield gives a different key.
- */
-export function recipe_fingerprint(recipe: { servings: number; ingredients: Pick<Ingredient, "amount" | "unit" | "item">[] }): string {
-  const text = `${recipe.servings}\n${recipe.ingredients.map((i) => `${i.amount}|${i.unit}|${i.item}`).join("\n")}`;
-  let hash = 0x811c9dc5;
-  for (const ch of text) {
-    hash ^= ch.codePointAt(0) ?? 0;
-    hash = Math.imul(hash, 0x01000193) >>> 0;
-  }
-  return `${hash.toString(16).padStart(8, "0")}${recipe.ingredients.length.toString(16).padStart(2, "0")}`;
-}
+export { recipe_fingerprint } from "./fingerprint";
 
 const facts = built as unknown as Record<string, BuiltFacts>;
 
-/** The build's numbers for exactly this recipe (same servings and ingredient lines), or null. */
-export function built_facts(recipe: { servings: number; ingredients: Pick<Ingredient, "amount" | "unit" | "item">[] }): BuiltFacts | null {
-  const found = facts[recipe_fingerprint(recipe)];
+/**
+ * The build's numbers for exactly this recipe (same servings and ingredient lines), or null. An alcohol-free version
+ * written as a sentence is found by its method instead (facts_key).
+ */
+export function built_facts(recipe: {
+  servings: number;
+  ingredients: Pick<Ingredient, "amount" | "unit" | "item">[];
+  steps?: string[];
+}): BuiltFacts | null {
+  const found = facts[facts_key(recipe)];
   return found && found.servings === recipe.servings ? found : null;
 }
 

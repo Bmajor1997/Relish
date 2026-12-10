@@ -135,10 +135,10 @@ export function WhenControl({
   );
 }
 
-export function LogTextAction({ label, on_press }: { label: string; on_press: () => void }) {
+export function LogTextAction({ label, on_press, hint }: { label: string; on_press: () => void; hint?: string }) {
   const styles = useThemedStyles(create_styles);
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={on_press} style={styles.action}>
+    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityHint={hint} onPress={on_press} style={styles.action}>
       <Text style={styles.link}>{label}</Text>
     </Pressable>
   );

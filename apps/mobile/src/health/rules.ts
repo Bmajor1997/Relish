@@ -79,10 +79,21 @@ export const is_water_glass = (v: unknown): v is WaterGlass => (WATER_GLASS_SIZE
 export const CALORIE_GOAL_MIN = 1200;
 /** Above this, the goal is almost certainly a typo. */
 export const CALORIE_GOAL_MAX = 6000;
+/** A weekly goal (Monday to Sunday) has the daily bounds times seven: 8,400 to 42,000. */
+export const WEEKLY_CALORIE_GOAL_MIN = CALORIE_GOAL_MIN * 7;
+export const WEEKLY_CALORIE_GOAL_MAX = CALORIE_GOAL_MAX * 7;
 /** Estimated protein and fiber per item are capped like calories are, to catch a misread reply. */
 export const ESTIMATE_MAX_PROTEIN_G = 300;
 export const ESTIMATE_MAX_FIBER_G = 100;
 export const ESTIMATE_MAX_FRUIT_VEG_SERVINGS = 20;
+/** A 3,000-calorie item (the per-item calorie cap) can't hold more than 750 g of carbs or 340 g of fat. */
+export const ESTIMATE_MAX_CARBS_G = 750;
+export const ESTIMATE_MAX_FAT_G = 340;
+export const ESTIMATE_MAX_SUGAR_G = 750;
+export const ESTIMATE_MAX_SATURATED_FAT_G = 340;
+export const ESTIMATE_MAX_SODIUM_MG = 20000;
+/** Per gram, the Atwater factors the bar's colored sections use: protein and carbs 4 calories, fat 9. */
+export const CALORIES_PER_G = { protein_g: 4, carbs_g: 4, fat_g: 9 } as const;
 
 // --- Pantry (produce.ts). Typical fridge times, from the USDA FoodKeeper app, rounded down to be careful.
 export const USE_SOON_DAYS = {

@@ -7,7 +7,12 @@ import { AppProvider, type CurrentRecipe } from "../src/AppContext";
 import { create_shopping_list, shopping_label } from "../src/planner/shoppingList";
 import type { Recipe } from "../src/recipes/types";
 
-type Instance = { props: Record<string, unknown>; findByProps: (props: Record<string, unknown>) => Instance };
+type Instance = {
+  props: Record<string, unknown>;
+  findByProps: (props: Record<string, unknown>) => Instance;
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- react-test-renderer's own method name
+  findAll: (f: (i: Instance) => boolean) => Instance[];
+};
 type Rendered = { root: Instance; toJSON: () => unknown; unmount: () => void };
 const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
   act: (fn: () => void | Promise<void>) => Promise<void>;
@@ -108,9 +113,28 @@ function Harness() {
   };
   return createElement(TestProvider, { value }, createElement(RecipeScreen));
 }
+// The version chips live in the "Make it" row (testID make-it-<version>), and "Show the regular recipe" in the banner
+// under the title, in place of the old "Recipe versions" chips and "Back to original recipe" button.
+const MAKE_IT: Record<string, string> = {
+  vegetarian: "make-it-vegetarian",
+  vegan: "make-it-vegan",
+  "non-alcoholic": "make-it-non-alcoholic",
+  "low-carb": "make-it-low-carb",
+  "dairy-free": "make-it-dairy-free",
+  "gluten-free": "make-it-gluten-free",
+  "nut-free": "make-it-nut-free",
+  "Add meat or seafood": "make-it-non-vegetarian",
+  "Add dairy or eggs": "make-it-non-vegan",
+};
+function control(label: string) {
+  if (MAKE_IT[label]) return tree!.root.findByProps({ testID: MAKE_IT[label] });
+  if (label === "Back to original recipe")
+    return tree!.root.findAll((i) => i.props.accessibilityLabel === "Show the regular recipe" && typeof i.props.onPress === "function")[0];
+  return tree!.root.findByProps({ label });
+}
 async function press(label: string) {
   await act(async () => {
-    await (tree!.root.findByProps({ label }).props.onPress as () => Promise<void>)();
+    await (control(label).props.onPress as () => Promise<void>)();
   });
 }
 beforeEach(() => {

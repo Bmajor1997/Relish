@@ -1,18 +1,19 @@
 // Settings → Health & nutrition: the goals ("What would you like more of?", the same answer the first-launch tour
-// saves), "Show calories", the daily calorie goal (the same goal as the Log's Today card, kept with the log for this
-// account, 1,200 to 6,000) and the water glass size the Log's "+ 1 glass" adds.
+// saves), "Show calories", the calorie goals (the same goals as the Log's Today card, kept with the log for this
+// account: daily 1,200 to 6,000, weekly 8,400 to 42,000, and which one is tracked) and the water glass size the Log's
+// "+ 1 glass" adds.
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Pressable, StyleSheet, Switch, Text, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, Switch, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { WATER_GLASS_SIZE } from "../health/copy";
 import { GOALS_NOTE, toggle_goal } from "../health/goals";
-import { check_calorie_goal } from "../health/logFacts";
+import { NO_GOALS, tracked_goal, type CalorieGoals } from "../health/logFacts";
 import { WATER_GLASS_SIZES } from "../health/rules";
-import { calorie_input } from "../log/calories";
+import { GoalEditor } from "../log/GoalEditor";
 import { GoalPicker } from "../onboarding/Choices";
 import { useOnboarding } from "../onboarding/OnboardingProvider";
-import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { Group } from "./SettingsUI";
 
 export function HealthSettings() {
@@ -43,7 +44,7 @@ export function HealthSettings() {
             accessibilityState={{ checked: show_calories }}
             value={show_calories}
             onValueChange={(next) => update({ show_calories: next })}
-            trackColor={{ true: colors.accent, false: colors.raised }}
+            trackColor={{ true: colors.accentInk, false: colors.raised }}
             thumbColor="#FFFFFF"
           />
         </View>
@@ -78,82 +79,68 @@ export function HealthSettings() {
   );
 }
 
-/** The Log's daily calorie goal, for the signed-in account. Blank removes it. */
+/**
+ * The Log's calorie goals for the signed-in account: daily and weekly, both shown, and the same Daily | Weekly editor as
+ * the Log's "Edit goal" (the chosen tab is the goal the Log tracks).
+ */
 function CalorieGoal() {
-  const { type, colors } = useTheme();
-  const styles = useThemedStyles(create_styles);
+  const { type } = useTheme();
   const { log } = useApp();
-  const [goal, set_goal] = useState<number | null | undefined>(undefined);
-  const [draft, set_draft] = useState("");
-  const [problem, set_problem] = useState("");
+  const [goals, set_goals] = useState<CalorieGoals | undefined>(undefined);
   const [saved, set_saved] = useState(false);
-  const [busy, set_busy] = useState(false);
+  // A new editor (fresh drafts) each time the stored goals are read again.
+  const [round, set_round] = useState(0);
   useFocusEffect(
     useCallback(() => {
       let live = true;
-      void log?.get_goal().then(
+      void log?.get_goals().then(
         (value) => {
           if (!live) return;
-          set_goal(value);
-          set_draft(value === null ? "" : String(value));
+          set_goals(value);
+          set_round((n) => n + 1);
         },
-        () => live && set_goal(null),
+        () => live && set_goals(NO_GOALS),
       );
       return () => {
         live = false;
       };
     }, [log]),
   );
-  if (!log) return <Text style={[type.muted, { marginTop: 12 }]}>Sign in to set a daily calorie goal.</Text>;
-  async function save() {
-    if (busy || !log) return;
-    const value = calorie_input(draft);
-    set_saved(false);
-    if (value === undefined || value === 0) return set_problem("Enter a whole number greater than zero, or leave it blank.");
-    if (value !== null) {
-      const checked = check_calorie_goal(value);
-      if (!checked.ok) return set_problem(checked.message);
-    }
-    set_busy(true);
-    set_problem("");
-    try {
-      await log.set_goal(value);
-      set_goal(value);
-      set_saved(true);
-    } catch {
-      set_problem("Couldn't save your goal. Please try again.");
-    } finally {
-      set_busy(false);
-    }
-  }
+  if (!log) return <Text style={[type.muted, { marginTop: 12 }]}>Sign in to set a calorie goal.</Text>;
+  const shown = (n: number | null) => (n === null ? "Not set" : `${n.toLocaleString("en-US")} calories`);
   return (
     <View style={{ marginTop: 16, gap: 8 }} testID="calorie-goal-setting">
       <Text style={type.heading} accessibilityRole="header">
-        Daily calorie goal
+        Calorie goal
       </Text>
-      <TextInput
-        accessibilityLabel="Daily calorie goal"
-        accessibilityHint="The same goal the Log shows. Leave blank to remove it."
-        value={draft}
-        editable={goal !== undefined}
-        onChangeText={(text) => {
-          set_draft(text);
-          set_saved(false);
-        }}
-        keyboardType="number-pad"
-        maxLength={5}
-        placeholder="No goal"
-        placeholderTextColor={colors.muted}
-        style={styles.input}
-      />
-      <Text style={type.muted}>The same goal as the Log. Leave blank to remove it.</Text>
-      {problem !== "" && <Notice>{problem}</Notice>}
+      {goals && (
+        <View accessible testID="calorie-goals-summary" style={{ gap: 2 }}>
+          <Text style={type.body}>{`Daily: ${shown(goals.daily)}${goals.track === "daily" && goals.daily ? " · tracked" : ""}`}</Text>
+          <Text
+            style={type.body}
+          >{`Weekly (Monday to Sunday): ${shown(goals.weekly)}${goals.track === "weekly" && goals.weekly ? " · tracked" : ""}`}</Text>
+        </View>
+      )}
+      <Text style={type.muted}>The same goal as the Log. Choose Daily or Weekly for the one the Log tracks.</Text>
+      {goals && (
+        <GoalEditor
+          key={round}
+          goals={goals}
+          on_save={async (next) => {
+            set_saved(false);
+            await log.set_goals(next);
+          }}
+          on_saved={(next) => {
+            set_goals(next);
+            set_saved(true);
+          }}
+        />
+      )}
       {saved && (
         <Text style={type.muted} accessibilityLiveRegion="polite">
-          {goal === null ? "Goal removed." : "Goal saved."}
+          {tracked_goal(goals) ? "Goal saved." : "Goal removed."}
         </Text>
       )}
-      <Button label="Save goal" variant="secondary" busy={busy} disabled={goal === undefined} onPress={() => void save()} />
     </View>
   );
 }

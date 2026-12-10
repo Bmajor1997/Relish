@@ -78,3 +78,41 @@ test("the AI is asked for the new fields, and the route returns them from the mo
  const reply=await s.post({text:"20 oz gatorade"});
  assert.equal(reply.status,200);assert.equal(reply.body.items[0].protein_g,0);assert.equal(reply.body.total_fruit_veg_servings,0);assert.equal(s.calls(),1);
 });
+
+test("estimates carry carbs, fat, sugar, saturated fat and sodium, validated, capped and null when unknown", () => {
+ const meal = {items:[
+  {name:"bagel",quantity:1,unit:"bagel",grams_or_ml:105,calories:280,protein_g:11,carbs_g:55.04,fat_g:1.7,sugar_g:5.55,saturated_fat_g:0.3,sodium_mg:480.4,fiber_g:2.4,fruit_veg_servings:0,confidence:"medium"},
+  {name:"cream cheese",quantity:2,unit:"tbsp",grams_or_ml:29,calories:100,protein_g:1.8,carbs_g:1.6,fat_g:10,sugar_g:1.1,saturated_fat_g:5.7,sodium_mg:91,fiber_g:0,fruit_veg_servings:0,confidence:"medium"},
+ ]};
+ const out = validate_calorie_estimate(meal);
+ assert.deepEqual(out.items.map((i)=>[i.carbs_g,i.fat_g,i.sugar_g,i.saturated_fat_g,i.sodium_mg]),[[55,1.7,5.6,0.3,480.4],[1.6,10,1.1,5.7,91]]);
+ assert.equal(out.total_carbs_g,56.6);assert.equal(out.total_fat_g,11.7);assert.equal(out.total_sugar_g,6.7);
+ assert.equal(out.total_saturated_fat_g,6);assert.equal(out.total_sodium_mg,571.4);
+ const huge = validate_calorie_estimate({items:[{...meal.items[0],carbs_g:9999,fat_g:9999,sugar_g:9999,saturated_fat_g:9999,sodium_mg:99999}]}).items[0];
+ assert.deepEqual([huge.carbs_g,huge.fat_g,huge.sugar_g,huge.saturated_fat_g,huge.sodium_mg],[750,340,750,340,20000]);
+ for (const bad of [NaN,-1,"12",Infinity]) for (const key of ["carbs_g","fat_g","sugar_g","saturated_fat_g","sodium_mg"]) assert.throws(()=>validate_calorie_estimate({items:[{...meal.items[0],[key]:bad}]}));
+ // Unknown (missing or null) stays null; the total is null only when no item knows it.
+ const partial = validate_calorie_estimate({items:[{...meal.items[0],fat_g:null},{...meal.items[1],fat_g:undefined,sugar_g:undefined}]});
+ assert.deepEqual([partial.items[0].fat_g,partial.items[1].fat_g,partial.items[1].sugar_g],[null,null,null]);
+ assert.equal(partial.total_fat_g,null);assert.equal(partial.total_sugar_g,5.6);
+ const older = validate_calorie_estimate({items:[{name:"toast",quantity:1,unit:"slice",grams_or_ml:25,calories:70,confidence:"high"}]});
+ assert.equal(older.items[0].carbs_g,null);assert.equal(older.total_sodium_mg,null);
+ // Local USDA answers fill them in, and zero-calorie drinks are zero.
+ const eggs = local_calorie_estimate("2 eggs");
+ assert.equal(eggs.items[0].fat_g,9.5);assert.equal(eggs.items[0].sodium_mg,142);assert.equal(eggs.items[0].carbs_g,0.7);
+ assert.equal(local_calorie_estimate("water").total_fat_g,0);
+});
+test("the AI is asked for the five new fields, the cache key moved to v3, and the route returns them",async(t)=>{
+ const {calorie_payload} = await import("../server/calorie_estimate.js");
+ const payload = calorie_payload("a sandwich","food","m");
+ const schema = payload.text.format.schema.properties.items.items;
+ for (const key of ["carbs_g","fat_g","sugar_g","saturated_fat_g","sodium_mg"]) { assert.ok(schema.required.includes(key)); assert.equal(schema.properties[key].type,"number"); }
+ assert.match(payload.input[0].content,/sodium \(mg\)/);
+ const s=await start(t);
+ // An older v2 answer in the cache isn't reused: it has no carbs or fat.
+ s.store.set_calorie_cache("v2:auto:20 oz gatorade",{items:[{...answer.items[0],calories:999}]});
+ const reply=await s.post({text:"20 oz gatorade"});
+ assert.equal(reply.status,200);assert.equal(reply.body.total_calories,130);assert.equal(s.calls(),1);
+ assert.equal(reply.body.items[0].carbs_g,null);assert.equal(reply.body.total_fat_g,null);
+ assert.ok(s.store.get_calorie_cache("v3:auto:20 oz gatorade"));
+});

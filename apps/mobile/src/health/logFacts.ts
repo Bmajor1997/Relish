@@ -1,16 +1,39 @@
-// The log's extra totals (protein, fiber, fruit and veg, water) and its Monday-to-Sunday look-back. Plain facts: no
+// The log's extra totals (protein, carbs, fat, sugar, fiber, saturated fat, sodium, fruit and veg, water) and its
+// Monday-to-Sunday look-back. Plain facts: no
 // scores, grades or streaks.
-import { CALORIE_GOAL_MAX, CALORIE_GOAL_MIN, FRUIT_VEG_SERVING_G } from "./rules";
+import { CALORIE_GOAL_MAX, CALORIE_GOAL_MIN, FRUIT_VEG_SERVING_G, WEEKLY_CALORIE_GOAL_MAX, WEEKLY_CALORIE_GOAL_MIN } from "./rules";
 
-/** The per-item extras an entry can carry, all per the whole portion logged. null means not known. */
-export type DayExtras = { protein_g: number | null; fiber_g: number | null; fruit_veg_servings: number | null };
-export type ExtraTotals = {
+/** Every nutrient a log entry can carry beyond calories, all per the whole portion logged. */
+export const EXTRA_KEYS = [
+  "protein_g",
+  "carbs_g",
+  "fat_g",
+  "sugar_g",
+  "fiber_g",
+  "saturated_fat_g",
+  "sodium_mg",
+  "fruit_veg_servings",
+] as const;
+export type ExtraKey = (typeof EXTRA_KEYS)[number];
+/**
+ * The per-item extras. null (or, for the nutrients added later, missing) means not known, never zero. Entries saved
+ * before carbs, fat, sugar, saturated fat and sodium were tracked simply don't have them.
+ */
+export type DayExtras = { protein_g: number | null; fiber_g: number | null; fruit_veg_servings: number | null } & Partial<
+  Record<Exclude<ExtraKey, "protein_g" | "fiber_g" | "fruit_veg_servings">, number | null>
+>;
+export type ExtraTotals = Record<ExtraKey, number> & {
   entries: number;
-  protein_g: number;
-  fiber_g: number;
-  fruit_veg_servings: number;
+  /** Entries that know none of the extras. */
   missing: number;
-  known: Record<keyof DayExtras, number>;
+  /** How many entries know each one. */
+  known: Record<ExtraKey, number>;
+};
+
+/** One extra of an entry: its number, or null when not known. */
+export const extra_of = (item: DayExtras, key: ExtraKey): number | null => {
+  const value = item[key];
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
 };
 
 /** Fruit and veg servings in a serving of a recipe, from its grams of vegetables and whole fruit (80 g a serving). */
@@ -19,51 +42,84 @@ export function fruit_veg_servings(veg_g: number | null, fruit_g: number | null)
   return Math.round((((veg_g ?? 0) + (fruit_g ?? 0)) / FRUIT_VEG_SERVING_G) * 10) / 10;
 }
 
+const zeros = () => Object.fromEntries(EXTRA_KEYS.map((key) => [key, 0])) as Record<ExtraKey, number>;
+
 /** Adds up the extras; an entry without a value counts as missing, never as zero. */
 export function extra_totals(items: readonly DayExtras[]): ExtraTotals {
-  const out: ExtraTotals = {
-    entries: items.length,
-    protein_g: 0,
-    fiber_g: 0,
-    fruit_veg_servings: 0,
-    missing: 0,
-    known: { protein_g: 0, fiber_g: 0, fruit_veg_servings: 0 },
-  };
+  const out: ExtraTotals = { ...zeros(), entries: items.length, missing: 0, known: zeros() };
   for (const item of items) {
-    if (item.protein_g === null && item.fiber_g === null && item.fruit_veg_servings === null) out.missing += 1;
-    for (const key of ["protein_g", "fiber_g", "fruit_veg_servings"] as const) if (item[key] !== null) out.known[key] += 1;
-    out.protein_g += item.protein_g ?? 0;
-    out.fiber_g += item.fiber_g ?? 0;
-    out.fruit_veg_servings += item.fruit_veg_servings ?? 0;
+    if (EXTRA_KEYS.every((key) => extra_of(item, key) === null)) out.missing += 1;
+    for (const key of EXTRA_KEYS) {
+      const value = extra_of(item, key);
+      if (value === null) continue;
+      out.known[key] += 1;
+      out[key] += value;
+    }
   }
   return out;
 }
 
+/** A nutrient's name and unit as the Log shows it, and how a screen reader says the unit. */
+export const EXTRA_LABELS: Record<ExtraKey, { label: string; unit: string; spoken: string }> = {
+  protein_g: { label: "Protein", unit: "g", spoken: "grams" },
+  carbs_g: { label: "Carbs", unit: "g", spoken: "grams" },
+  fat_g: { label: "Fat", unit: "g", spoken: "grams" },
+  sugar_g: { label: "Sugar", unit: "g", spoken: "grams" },
+  fiber_g: { label: "Fiber", unit: "g", spoken: "grams" },
+  saturated_fat_g: { label: "Saturated fat", unit: "g", spoken: "grams" },
+  sodium_mg: { label: "Sodium", unit: "mg", spoken: "milligrams" },
+  fruit_veg_servings: { label: "Fruit and veg", unit: "serving", spoken: "serving" },
+};
+
+/** One shown nutrient: `value` on screen, `spoken` for screen readers ("—" is read as "not known"). */
+export type ExtraPart = { key: string; label: string; value: string; spoken: string };
+
+/** Shown when nothing logged today has a number for a nutrient, in place of a misleading "0 g". */
+export const NOT_KNOWN_MARK = "—";
+
 /**
- * "Protein 42 g · Fiber 18 g · Fruit and veg 3½ servings · Water 4 glasses (32 fl oz)", as separate parts. `water_fl_oz`
- * is the day's recorded volume (each glass at the size it was logged at), never glasses times today's glass size.
+ * A day's total for one nutrient. Nothing logged that knows it (including nothing logged yet) shows "—", read as
+ * "not known"; some entries without it make it a minimum.
  */
-export function extras_parts(
-  totals: ExtraTotals,
-  water_glasses: number,
-  water_fl_oz?: number,
-): { key: string; label: string; value: string }[] {
-  const value_for = (key: keyof DayExtras, value: string) => {
-    if (totals.entries > 0 && totals.known[key] === 0) return "Unknown";
-    return totals.known[key] < totals.entries ? `At least ${value} (partial)` : value;
-  };
-  const servings = Math.round(totals.fruit_veg_servings * 2) / 2;
-  return [
-    { key: "protein", label: "Protein", value: value_for("protein_g", `${Math.round(totals.protein_g)} g`) },
-    { key: "fiber", label: "Fiber", value: value_for("fiber_g", `${Math.round(totals.fiber_g)} g`) },
-    { key: "fruit-veg", label: "Fruit and veg", value: value_for("fruit_veg_servings", `${servings} serving${servings === 1 ? "" : "s"}`) },
-    {
-      key: "water",
-      label: "Water",
-      value: `${water_glasses} glass${water_glasses === 1 ? "" : "es"}${water_fl_oz && water_glasses ? ` (${water_fl_oz} fl oz)` : ""}`,
-    },
-  ];
+export function extra_part(totals: ExtraTotals, key: ExtraKey): ExtraPart {
+  const { label, unit, spoken } = EXTRA_LABELS[key];
+  if (totals.known[key] === 0) return { key, label, value: NOT_KNOWN_MARK, spoken: "not known" };
+  const amount = key === "fruit_veg_servings" ? Math.round(totals[key] * 2) / 2 : Math.round(totals[key]);
+  const plural = unit === "serving" && amount !== 1 ? "s" : "";
+  const shown = `${amount.toLocaleString("en-US")} ${unit}${plural}`;
+  // "1 gram", "2 grams", "1 serving", "2 servings".
+  const spoken_unit = amount === 1 ? spoken.replace(/s$/, "") : spoken.endsWith("s") ? spoken : `${spoken}s`;
+  const said = `${amount.toLocaleString("en-US")} ${spoken_unit}`;
+  return totals.known[key] < totals.entries
+    ? { key, label, value: `At least ${shown} (partial)`, spoken: `at least ${said}, partial` }
+    : { key, label, value: shown, spoken: said };
 }
+
+/** "Water 4 glasses (32 fl oz)": the day's recorded volume, each glass at the size it was logged at. */
+export function water_part(water_glasses: number, water_fl_oz?: number): ExtraPart {
+  const value = `${water_glasses} glass${water_glasses === 1 ? "" : "es"}${water_fl_oz && water_glasses ? ` (${water_fl_oz} fl oz)` : ""}`;
+  return { key: "water", label: "Water", value, spoken: value.replace("fl oz", "fluid ounces") };
+}
+
+/** The Today card's main numbers: Protein, Carbs and Fat. */
+export const MAIN_EXTRAS = ["protein_g", "carbs_g", "fat_g"] as const satisfies readonly ExtraKey[];
+/** "Show all nutrition": the rest, in this order, then water. */
+export const MORE_EXTRAS = [
+  "sugar_g",
+  "fiber_g",
+  "saturated_fat_g",
+  "sodium_mg",
+  "fruit_veg_servings",
+] as const satisfies readonly ExtraKey[];
+
+/** "Protein 34 g", "Carbs 81 g", "Fat 31 g". */
+export const main_parts = (totals: ExtraTotals): ExtraPart[] => MAIN_EXTRAS.map((key) => extra_part(totals, key));
+
+/** Sugar, Fiber, Saturated fat, Sodium, Fruit and veg and Water, for "Show all nutrition". */
+export const more_parts = (totals: ExtraTotals, water_glasses: number, water_fl_oz?: number): ExtraPart[] => [
+  ...MORE_EXTRAS.map((key) => extra_part(totals, key)),
+  water_part(water_glasses, water_fl_oz),
+];
 
 /** The local day keys, Monday to Sunday, of the week that holds `today`. */
 export function monday_to_sunday(today: Date): string[] {
@@ -97,6 +153,8 @@ export function week_look_back(days: readonly DaySummary[], show_calories = true
       );
     for (const [key, label, unit] of [
       ["protein_g", "Protein", "g"],
+      ["carbs_g", "Carbs", "g"],
+      ["fat_g", "Fat", "g"],
       ["fiber_g", "Fiber", "g"],
       ["fruit_veg_servings", "Fruit and veg", "serving"],
     ] as const) {
@@ -122,4 +180,49 @@ export function check_calorie_goal(value: number): { ok: true; goal: number } | 
   if (goal < CALORIE_GOAL_MIN) return { ok: false, message: LOW_GOAL_MESSAGE };
   if (goal > CALORIE_GOAL_MAX) return { ok: false, message: HIGH_GOAL_MESSAGE };
   return { ok: true, goal };
+}
+
+const n = (value: number) => value.toLocaleString("en-US");
+
+export const LOW_WEEKLY_GOAL_MESSAGE = `For a weekly goal under ${n(WEEKLY_CALORIE_GOAL_MIN)} calories (${n(CALORIE_GOAL_MIN)} a day), it's best to talk with a doctor or dietitian.`;
+export const HIGH_WEEKLY_GOAL_MESSAGE = `Choose a weekly goal of ${n(WEEKLY_CALORIE_GOAL_MAX)} calories or less.`;
+
+/** A new weekly goal, Monday to Sunday: accepted between 8,400 and 42,000 (the daily bounds × 7); otherwise a note. */
+export function check_weekly_goal(value: number): { ok: true; goal: number } | { ok: false; message: string } {
+  if (!Number.isFinite(value)) return { ok: false, message: "Type a number of calories." };
+  const goal = Math.round(value);
+  if (goal < WEEKLY_CALORIE_GOAL_MIN) return { ok: false, message: LOW_WEEKLY_GOAL_MESSAGE };
+  if (goal > WEEKLY_CALORIE_GOAL_MAX) return { ok: false, message: HIGH_WEEKLY_GOAL_MESSAGE };
+  return { ok: true, goal };
+}
+
+/** Which goal the Log tracks. Daily unless the person chooses Weekly. */
+export type GoalTrack = "daily" | "weekly";
+/** Both goals, kept with the log for each account; null means none set. */
+export type CalorieGoals = { daily: number | null; weekly: number | null; track: GoalTrack };
+export const NO_GOALS: CalorieGoals = { daily: null, weekly: null, track: "daily" };
+
+/** Setting a daily goal suggests daily × 7 for the week. */
+export const suggest_weekly = (daily: number) => daily * 7;
+/** Setting a weekly goal suggests weekly ÷ 7 a day, rounded to the nearest 10. */
+export const suggest_daily = (weekly: number) => Math.round(weekly / 70) * 10;
+
+/** The goal the Log tracks, or null when that one isn't set. */
+export function tracked_goal(goals: CalorieGoals | null | undefined): { track: GoalTrack; goal: number } | null {
+  if (!goals) return null;
+  const goal = goals.track === "weekly" ? goals.weekly : goals.daily;
+  return goal ? { track: goals.track, goal } : null;
+}
+
+/** "This week: 6,200 of 14,000 · 7,800 left" (or "· 300 over"), "About" when estimated, and "· partial" when some
+ * entries this week have no calories. */
+export function weekly_progress_text(total: number, goal: number, flags: { estimated?: boolean; partial?: boolean } = {}): string {
+  const left = goal - total;
+  return `This week: ${flags.estimated ? "about " : ""}${n(total)} of ${n(goal)} · ${n(Math.abs(left))} ${left >= 0 ? "left" : "over"}${flags.partial ? " · partial" : ""}`;
+}
+
+/** What a screen reader hears for the weekly bar, with the same "about" and "partial" as the text on screen. */
+export function weekly_progress_summary(total: number, goal: number, flags: { estimated?: boolean; partial?: boolean } = {}): string {
+  const left = goal - total;
+  return `This week, Monday to Sunday: ${flags.estimated ? "about " : ""}${n(total)} of ${n(goal)} calories, ${n(Math.abs(left))} ${left >= 0 ? "left" : "over"}.${flags.partial ? " Partial: some entries have no calories." : ""}`;
 }

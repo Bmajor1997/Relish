@@ -15,6 +15,7 @@ describe("glance_line", () => {
     ).toEqual({
       text: "Healthy choice · High protein · 480 cal",
       spoken: "Healthy choice, High protein, 480 calories",
+      parts: ["Healthy choice", "High protein", "480 cal"],
     });
   });
   it("gives a drink's standard drinks, or Alcohol-free", () => {
@@ -25,6 +26,18 @@ describe("glance_line", () => {
     expect(
       glance_line({ kind: "cocktail", badges: ["alcohol-free"], calories: 90, drinks: { alcohol_free: true }, show_calories: true })?.text,
     ).toBe("Alcohol-free · 90 cal");
+  });
+  it("says a minimum as 'at least'", () => {
+    expect(
+      glance_line({
+        kind: "cocktail",
+        badges: [],
+        calories: 70,
+        drinks: { alcohol_free: true },
+        show_calories: true,
+        calories_at_least: true,
+      }),
+    ).toMatchObject({ text: "Alcohol-free · at least 70 cal", spoken: "Alcohol-free, at least 70 calories" });
   });
   it("leaves calories off when they're hidden, and has no line when nothing is known", () => {
     expect(glance_line({ kind: "meal", badges: ["high-protein"], calories: 480, show_calories: false })?.text).toBe("High protein");

@@ -67,8 +67,9 @@ import { health_facts, known } from "../health/facts";
 import { RecipeBadges } from "../health/HealthBadges";
 import { lighter_detail } from "../health/lighter";
 import { glance_line } from "../health/glance";
-import { ALCOHOL_FREE_VERSION, GLANCE_HINT, LIGHTER_BACK_ROW, LIGHTER_ROW } from "../health/copy";
-import { ActionRow } from "../ui/ActionRow";
+import { GLANCE_HINT } from "../health/copy";
+import { make_it_chips, type MakeItChip } from "../recipes/makeIt";
+import { MakeItRow } from "../recipes/MakeItRow";
 import { bundled_lighter } from "../health/lighterVersion";
 import { useHealthSettings } from "../health/useHealth";
 import { IntroCard } from "../health/IntroCard";
@@ -581,7 +582,10 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
       : null;
   const health = health_facts(recipe, kind);
   const badges = mine ? [] : recipe_badges(health, show_calories);
-  const shown_calories = known(health, "calories") ?? (calorie_estimate?.key === nutrition_key ? calorie_estimate.calories : null);
+  // A minimum (an alcohol-free version written as a sentence) shows as "at least 70 cal" rather than nothing.
+  const minimum_calories = known(health, "calories") === null ? known(health, "calories", true) : null;
+  const shown_calories =
+    known(health, "calories") ?? minimum_calories ?? (calorie_estimate?.key === nutrition_key ? calorie_estimate.calories : null);
   const glance = mine
     ? null
     : glance_line({
@@ -590,6 +594,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         calories: shown_calories,
         drinks: kind === "cocktail" ? standard_drinks(recipe) : null,
         show_calories,
+        calories_at_least: minimum_calories !== null,
       });
   const tapHint = mine ? [] : myDiets.filter((d) => d !== diet && (profile.options.includes(d) || profile.status[d]?.status === "review"));
   const dietUnverified = diet !== null && !profile.fits.includes(diet);
@@ -864,6 +869,29 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         ? [diet]
         : DIETS.filter((d) => profile.options.includes(d) || profile.status[d]?.status === "review" || d === diet);
 
+  // Every version this recipe has, in one "Make it" row under Prep, Cook and Serves.
+  const make_it = make_it_chips({
+    kind,
+    diets: choices.filter((d): d is Diet => d !== null),
+    additions,
+    lighter: lighter ? { detail: lighter_detail(lighter.regular, lighter.lighter, show_calories) } : null,
+    diet,
+    addition,
+    lighter_showing: Boolean(lighter_from),
+  });
+  const showing = make_it.find((chip) => chip.selected) ?? null;
+  function choose_version(chip: MakeItChip) {
+    if (chip.key === "lighter") return void load_lighter();
+    if (chip.key === "non-vegetarian" || chip.key === "non-vegan") return void load_addition(chip.key);
+    void load_version(selected, chip.key === diet ? null : chip.key);
+  }
+  /** "Show the regular recipe": back from whichever version is on screen. */
+  function show_regular() {
+    if (lighter_from) return void load_lighter();
+    if (addition) return void load_addition(addition);
+    void load_version(selected, null);
+  }
+
   const fixed_yield = recipe.ingredients.length === 0;
   // Keep the meal plan button beside Save. The shopping action sits with the ingredients it uses.
   const plan_actions = useRecipePlanActions({
@@ -1023,20 +1051,26 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           <Text style={styles.title} accessibilityRole="header">
             {recipe.title}
           </Text>
-          {/* A drink opened (or switched) to its alcohol-free version says so first, with the regular recipe one tap away. */}
-          {diet === "non-alcoholic" && (
-            <View style={styles.versionRow} testID="alcohol-free-version">
-              <Text style={[type.body, { fontWeight: "700" }]}>{ALCOHOL_FREE_VERSION}</Text>
+          {/* A version on screen (Lighter, Alcohol-free, Vegan…) says so first, with the regular recipe one tap away. */}
+          {(showing || diet !== null) && (
+            <View style={styles.versionRow} testID="version-banner" accessibilityLiveRegion="polite">
+              <Text style={[type.body, { fontWeight: "700" }]}>
+                {showing?.banner ??
+                  `${diet === "non-alcoholic" ? "Alcohol-free" : (diet ?? "").replace(/^./, (c) => c.toUpperCase())} version`}
+              </Text>
+              <Text style={type.body} accessible={false} importantForAccessibility="no">
+                ·
+              </Text>
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Show the regular recipe"
-                accessibilityHint="Shows this drink with its alcohol"
+                accessibilityHint={diet === "non-alcoholic" ? "Shows this drink with its alcohol" : "Shows the recipe without this change"}
                 accessibilityState={{ disabled: busy }}
                 disabled={busy}
-                onPress={() => load_version(selected, null)}
+                onPress={show_regular}
                 style={{ minHeight: 44, justifyContent: "center" }}
               >
-                <Text style={[type.body, { color: colors.accentInk }]}>Show the regular recipe</Text>
+                <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>Show the regular recipe</Text>
               </Pressable>
             </View>
           )}
@@ -1086,6 +1120,17 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           {!(mine && recipe.prep_minutes + recipe.cook_minutes + (recipe.wait_minutes ?? 0) <= 0) && (
             <Text style={styles.totalTime}>{total_time_line(recipe)}</Text>
           )}
+          {/* Every version, high on the page: Lighter, Alcohol-free, Vegetarian, Vegan and the rest. */}
+          <MakeItRow chips={make_it} locked={photosLeft !== null} busy={busy} on_choose={choose_version} />
+          {addition && <Notice>{`${ADDITION_HINTS[addition]}.`}</Notice>}
+          {photosLeft !== null && make_it.some((chip) => chip.premium) && (
+            <Text style={[type.muted, { marginTop: 4 }]}>
+              {make_it.filter((chip) => chip.premium).every((chip) => chip.key === "lighter")
+                ? "The Lighter version is part of Premium."
+                : "Vegetarian, vegan and lighter versions, and versions with added meat, seafood, dairy or eggs, are part of Premium."}
+            </Text>
+          )}
+          {/* The health line is plain text in small pills, so it never looks like the "Allergens" link under it. */}
           {glance && (
             <Pressable
               testID="recipe-glance"
@@ -1093,9 +1138,13 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               accessibilityLabel={glance.spoken}
               accessibilityHint={GLANCE_HINT}
               onPress={() => void jump_to(nutrition_at, nutrition_heading)}
-              style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}
+              style={styles.glance}
             >
-              <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>{glance.text}</Text>
+              {glance.parts.map((part) => (
+                <View key={part} style={styles.glancePill}>
+                  <Text style={styles.glanceText}>{part}</Text>
+                </View>
+              ))}
             </Pressable>
           )}
           <Pressable
@@ -1124,62 +1173,6 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               </Text>
             </View>
           )}
-          {(choices.length > 0 || additions.length > 0 || !!lighter) && (
-            <>
-              <Text style={type.heading} accessibilityRole="header">
-                Recipe versions
-              </Text>
-              <View style={styles.wrap}>
-                {choices.map((d) => (
-                  <Chip key={d} label={d} selected={d === diet} onPress={() => load_version(selected, d === diet ? null : d)} />
-                ))}
-                {additions.map((a) => (
-                  <Chip
-                    key={a}
-                    label={a === "non-vegetarian" ? "Add meat or seafood" : "Add dairy or eggs"}
-                    selected={a === addition}
-                    onPress={() => void load_addition(a)}
-                  />
-                ))}
-              </View>
-              {addition && <Notice>{`${ADDITION_HINTS[addition]}.`}</Notice>}
-              {!!lighter && (
-                <View testID="lighter-row">
-                  <ActionRow
-                    icon={lighter_from ? "arrow-undo-outline" : "leaf-outline"}
-                    title={lighter_from ? LIGHTER_BACK_ROW : LIGHTER_ROW}
-                    detail={lighter_from ? undefined : lighter_detail(lighter.regular, lighter.lighter, show_calories) || undefined}
-                    label={
-                      lighter_from
-                        ? LIGHTER_BACK_ROW
-                        : [LIGHTER_ROW, lighter_detail(lighter.regular, lighter.lighter, show_calories, "calories")]
-                            .filter(Boolean)
-                            .join(" ")
-                    }
-                    hint={lighter_from ? undefined : "Shows a lighter version of this recipe"}
-                    busy={busy}
-                    onPress={() => void load_lighter()}
-                  />
-                </View>
-              )}
-              {(diet || addition) && (
-                <Button
-                  label="Back to original recipe"
-                  variant="secondary"
-                  disabled={busy}
-                  onPress={() => void (addition ? load_addition(addition) : load_version(selected, null))}
-                />
-              )}
-              {photosLeft !== null && (choices.some(is_premium_diet) || additions.length > 0 || !!lighter) && (
-                <Text style={[type.muted, { marginTop: 4 }]}>
-                  {lighter && !choices.some(is_premium_diet) && !additions.length
-                    ? "The Lighter version is part of Premium."
-                    : "Vegetarian, vegan and lighter versions, and versions with added meat, seafood, dairy or eggs, are part of Premium."}
-                </Text>
-              )}
-            </>
-          )}
-
           {!!(recipe.cocktail?.glass.trim() || recipe.cocktail?.garnish.trim()) && (
             <View style={styles.serve}>
               <Ionicons name="wine-outline" size={22} color={colors.accentInk} />
@@ -1319,7 +1312,12 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
                         <Text style={[type.body, { marginTop: 12 }]} testID="drink-line">
                           {drink_line(known(health, "calories"), standard_drinks(recipe), show_calories)}
                         </Text>
-                        <Text style={type.muted}>{"US standard drinks: 14 g of alcohol each, from typical strengths. Labels vary."}</Text>
+                        {/* An alcohol-free drink (or version) has no standard drinks to explain. */}
+                        {diet !== "non-alcoholic" && !standard_drinks(recipe).alcohol_free && (
+                          <Text style={type.muted} testID="standard-drinks-note">
+                            {"US standard drinks: 14 g of alcohol each, from typical strengths. Labels vary."}
+                          </Text>
+                        )}
                       </>
                     )}
                   </>
@@ -1593,7 +1591,10 @@ const create_styles = (colors: Palette) =>
     stat: { flex: 1, alignItems: "center" },
     statValue: { color: colors.text, fontSize: 16, fontWeight: "600", marginTop: 4 },
     totalTime: { color: colors.muted, fontSize: 14, marginTop: 8, textAlign: "center" },
-    versionRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, marginTop: 4 },
+    versionRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 8, marginTop: 4 },
+    glance: { flexDirection: "row", flexWrap: "wrap", gap: 6, minHeight: 44, alignItems: "center", alignSelf: "flex-start", marginTop: 8 },
+    glancePill: { backgroundColor: colors.raised, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4 },
+    glanceText: { color: colors.text, fontSize: 14, lineHeight: 20, fontWeight: "600" },
     wrap: { flexDirection: "row", flexWrap: "wrap" },
     serve: {
       flexDirection: "row",

@@ -1,4 +1,4 @@
-// Home's order: greeting and question, search, the Kitchen shortcuts, the photo wall, Tonight's pick, "For you",
+// Home's order: greeting and question, search, the photo wall, Tonight's pick, "For you",
 // Recently viewed and Saved (only when they have something), then two general rows. Row cards show at most one badge,
 // and the drinks in "For you" that come from Alcohol-free drinks open as their alcohol-free version.
 import { createRequire } from "node:module";
@@ -88,8 +88,7 @@ it("shows its sections in order, For you before the two general rows, with no em
   const at = (s: string) => shown.indexOf(s);
   for (const [a, b] of [
     ["What are you having", "Search recipes"],
-    ["Search recipes", "Kitchen shortcuts"],
-    ["Kitchen shortcuts", '"PhotoWall"'],
+    ["Search recipes", '"PhotoWall"'],
     ['"PhotoWall"', "Tonight's pick"],
     ["Tonight's pick", '"For you"'],
     ['"For you"', '"30 minutes or less"'],

@@ -9,10 +9,13 @@ export type Palette = {
   scrim: string;
   text: string;
   muted: string;
-  /** Grapefruit (or blue, if chosen in Settings) for filled buttons, badges and selected chips (with accentText on top). */
+  /** The chosen accent (coral unless changed in Settings) for filled buttons, badges and selected chips, with accentText on top. */
   accent: string;
   accentText: string;
-  /** Grapefruit for text and icons drawn straight on the page; darker in light mode so it stays readable. */
+  /**
+   * The accent for text, icons and state lines drawn straight on the page (links, switch tracks, radio dots, progress
+   * bars); darker in light mode so it stays readable (4.5:1 or more on every background).
+   */
   accentInk: string;
   /** A faint grapefruit wash behind a selected card. */
   accentTint: string;
@@ -23,6 +26,17 @@ export type Palette = {
   /** The green behind the "Plant-packed" label, with white text on top (5:1 contrast). */
   fresh: string;
   freshText: string;
+  /**
+   * The Log's calorie bar and legend: where calories came from. Fixed (never the accent), at least 3:1 against the
+   * card and the empty track in their theme, and told apart under protanopia and deuteranopia (tests/accentContrast).
+   * Sugar is only a dot in "Show all nutrition": it is part of carbs, so it never gets its own bar section.
+   */
+  macro_protein: string;
+  macro_carbs: string;
+  macro_fat: string;
+  macro_sugar: string;
+  /** Calories whose source isn't known (alcohol, estimates without macros). */
+  macro_other: string;
   /** High-contrast photo overlays, shared by light and dark themes. */
   photoText: string;
   photoShade: string;
@@ -48,6 +62,11 @@ export const DARK_COLORS: Palette = {
   border: "#2E2E33",
   fresh: "#15803D",
   freshText: "#FFFFFF",
+  macro_protein: "#29A8F0",
+  macro_carbs: "#FFB547",
+  macro_fat: "#A66BFF",
+  macro_sugar: "#FF5C9A",
+  macro_other: "#8E8E93",
   photoText: "#FFFFFF",
   photoShade: "rgba(0, 0, 0, 0.82)",
   transparent: "transparent",
@@ -71,26 +90,70 @@ export const LIGHT_COLORS: Palette = {
   border: "#E4DDD8",
   fresh: "#15803D",
   freshText: "#FFFFFF",
+  macro_protein: "#0080BD",
+  macro_carbs: "#A86A00",
+  macro_fat: "#5B21B6",
+  macro_sugar: "#D3236F",
+  macro_other: "#7F7F7F",
   photoText: "#FFFFFF",
   photoShade: "rgba(0, 0, 0, 0.82)",
   transparent: "transparent",
 };
 
-/** The colour of buttons, links and highlights, chosen in Settings: Recipeak's coral (the default) or blue. */
-export type AccentColor = "coral" | "blue";
-export const ACCENT_COLORS: AccentColor[] = ["coral", "blue"];
+/**
+ * The colour of buttons, links and highlights, chosen in Settings → Appearance & photos: Relish's coral (the default),
+ * blue, lime green, bright yellow, tangerine, hot pink, electric violet or aqua.
+ */
+export type AccentColor = "coral" | "blue" | "lime" | "yellow" | "tangerine" | "pink" | "violet" | "aqua";
+export const ACCENT_COLORS: AccentColor[] = ["coral", "blue", "lime", "yellow", "tangerine", "pink", "violet", "aqua"];
 
 type AccentKeys = Pick<Palette, "accent" | "accentText" | "accentInk" | "accentTint">;
 
-// Blue keeps the same readable contrast as coral: dark text on the bright fill in dark mode, white text on the
-// deeper fill in light mode, and a darker blue for text and icons drawn straight on the light page.
-const BLUE: Record<Scheme, AccentKeys> = {
-  dark: { accent: "#6EA8FE", accentText: "#04132B", accentInk: "#6EA8FE", accentTint: "#111A2B" },
-  light: { accent: "#2563EB", accentText: "#FFFFFF", accentInk: "#1D4ED8", accentTint: "#EEF4FF" },
+/**
+ * Every accent, light and dark: the bright fill for buttons, pills, chips and badges (`accent`); the text on that fill
+ * (`accentText`: dark on yellow, lime, aqua and tangerine, white only where it passes); a link and text colour for the
+ * page itself (`accentInk`, at least 4.5:1 on the background, cards, raised cards and the tint, e.g. a deeper
+ * olive-yellow for yellow links on white); and a faint wash behind a selected card (`accentTint`).
+ * tests/accentContrast.test.ts checks every pair in both themes.
+ */
+export const ACCENTS: Record<AccentColor, Record<Scheme, AccentKeys>> = {
+  coral: {
+    dark: { accent: "#FF6F61", accentText: "#2B0A06", accentInk: "#FF6F61", accentTint: "#1F1513" },
+    light: { accent: "#FF6F61", accentText: "#2B0A06", accentInk: "#B93A2E", accentTint: "#FFF0EE" },
+  },
+  blue: {
+    dark: { accent: "#6EA8FE", accentText: "#04132B", accentInk: "#6EA8FE", accentTint: "#111A2B" },
+    light: { accent: "#2563EB", accentText: "#FFFFFF", accentInk: "#1D4ED8", accentTint: "#EEF4FF" },
+  },
+  lime: {
+    dark: { accent: "#A3E635", accentText: "#1A2E05", accentInk: "#A3E635", accentTint: "#162008" },
+    light: { accent: "#A3E635", accentText: "#1A2E05", accentInk: "#3F6212", accentTint: "#F2FBE0" },
+  },
+  yellow: {
+    dark: { accent: "#FFD60A", accentText: "#2B2300", accentInk: "#FFD60A", accentTint: "#211C05" },
+    light: { accent: "#FFD60A", accentText: "#2B2300", accentInk: "#7A5C00", accentTint: "#FFF8D6" },
+  },
+  tangerine: {
+    dark: { accent: "#FF9433", accentText: "#2B1300", accentInk: "#FF9F45", accentTint: "#24170B" },
+    light: { accent: "#FF8C1A", accentText: "#2B1300", accentInk: "#A84300", accentTint: "#FFF0E0" },
+  },
+  pink: {
+    dark: { accent: "#FF5FAE", accentText: "#2B0618", accentInk: "#FF7AB9", accentTint: "#241019" },
+    light: { accent: "#D4157E", accentText: "#FFFFFF", accentInk: "#C0136F", accentTint: "#FFEEF6" },
+  },
+  violet: {
+    dark: { accent: "#A98BFF", accentText: "#170A3A", accentInk: "#B9A2FF", accentTint: "#191427" },
+    light: { accent: "#7C3AED", accentText: "#FFFFFF", accentInk: "#6D28D9", accentTint: "#F3EEFF" },
+  },
+  aqua: {
+    dark: { accent: "#22D3EE", accentText: "#04252B", accentInk: "#22D3EE", accentTint: "#0E2226" },
+    light: { accent: "#22D3EE", accentText: "#04252B", accentInk: "#0E7490", accentTint: "#E3F9FC" },
+  },
 };
 
 /** The full palette for a light or dark look with the chosen accent colour. */
 export function palette_for(scheme: Scheme, accent: AccentColor = "coral"): Palette {
   const base = scheme === "light" ? LIGHT_COLORS : DARK_COLORS;
-  return accent === "blue" ? { ...base, ...BLUE[scheme] } : base;
+  // Coral is the base palette itself, so the default look keeps one shared object.
+  return accent === "coral" || !ACCENTS[accent] ? base : { ...base, ...ACCENTS[accent][scheme] };
 }

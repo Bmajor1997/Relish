@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest";
 import { create_portion_log } from "../src/log/portionLog";
-import { parse_estimate, scale_estimate, guess_log_kind, portion_choices, estimate_extras } from "../src/log/estimate";
+import { parse_estimate, scale_estimate, guess_log_kind, portion_choices, estimate_extras, selected_portion } from "../src/log/estimate";
 import { fill_pending } from "../src/log/pendingEstimates";
 import { calorie_summary } from "../src/log/calories";
 import type { Api } from "../src/api/client";
@@ -97,10 +97,10 @@ it("keeps each nutrient unknown when any estimated item lacks it, including afte
       { ...answer.items[0], protein_g: null, fiber_g: 0 },
     ],
   });
-  expect(estimate_extras(mixed, 2)).toEqual({ protein_g: null, fiber_g: 0, fruit_veg_servings: null });
-  expect(estimate_extras(answer, 1)).toEqual({ protein_g: null, fiber_g: null, fruit_veg_servings: null });
+  expect(estimate_extras(mixed, 2)).toMatchObject({ protein_g: null, fiber_g: 0, fruit_veg_servings: null });
+  expect(estimate_extras(answer, 1)).toMatchObject({ protein_g: null, fiber_g: null, fruit_veg_servings: null });
   const complete = { ...mixed, items: mixed.items.map((i) => ({ ...i, protein_g: 20, fruit_veg_servings: 2 })) };
-  expect(estimate_extras(complete, 0.5)).toEqual({ protein_g: 20, fiber_g: 0, fruit_veg_servings: 2 });
+  expect(estimate_extras(complete, 0.5)).toMatchObject({ protein_g: 20, fiber_g: 0, fruit_veg_servings: 2 });
   const log = store();
   const entry = await log.add_manual({
     name: "Mixed meal",
@@ -113,4 +113,15 @@ it("keeps each nutrient unknown when any estimated item lacks it, including afte
     calories: 520,
     extras: { protein_g: null, fiber_g: 0, fruit_veg_servings: null },
   });
+});
+
+it("always offers the estimate's own amount, so a portion is selected when the estimate arrives", () => {
+  const one = portion_choices(answer);
+  expect(selected_portion(one, 1)).toBe(1);
+  expect(selected_portion(one, 2)).toBe(2);
+  expect(selected_portion(one, 0.7)).toBe(-1);
+  const odd = { ...answer, items: [{ ...answer.items[0], unit: "bottles", quantity: 1.5 }] };
+  const choices = portion_choices(odd);
+  expect(choices.map((c) => c.label)).toEqual(["½ bottle", "1 bottle", "1.5 bottles", "2 bottles"]);
+  expect(choices[selected_portion(choices, 1)].label).toBe("1.5 bottles");
 });

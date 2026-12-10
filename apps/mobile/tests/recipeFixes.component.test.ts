@@ -28,6 +28,7 @@ const { act, create } = createRequire(import.meta.url)("react-test-renderer") as
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
 const mocks = vi.hoisted(() => ({
+  log: null as unknown,
   change_current: null as null | ((next: CurrentRecipe | null) => void),
   blur: () => {},
   focus: () => {},
@@ -78,6 +79,10 @@ vi.mock("react-native", () => ({
   Image: "Image",
   TextInput: "TextInput",
   ActivityIndicator: "Spinner",
+  Modal: "Modal",
+  Keyboard: { addListener: () => ({ remove: () => undefined }) },
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method names
+  AppState: { addEventListener: () => ({ remove: () => undefined }) },
   // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method names
   AccessibilityInfo: { isScreenReaderEnabled: async () => false, sendAccessibilityEvent: vi.fn() },
   Alert: { alert: vi.fn() },
@@ -206,6 +211,7 @@ function Harness() {
     saved: fake_saved,
     ratings: { get: async () => null },
     recent: { add: mocks.add_recent },
+    ...(mocks.log ? { log: mocks.log, user: { uid: "u1" } } : {}),
   };
   useEffect(() => {
     mocks.latest = current;
@@ -227,9 +233,28 @@ async function open(current: CurrentRecipe) {
     tree = create(createElement(Harness));
   });
 }
+// The version chips live in the "Make it" row (testID make-it-<version>), and "Show the regular recipe" in the banner
+// under the title, in place of the old "Recipe versions" chips and "Back to original recipe" button.
+const MAKE_IT: Record<string, string> = {
+  vegetarian: "make-it-vegetarian",
+  vegan: "make-it-vegan",
+  "non-alcoholic": "make-it-non-alcoholic",
+  "low-carb": "make-it-low-carb",
+  "dairy-free": "make-it-dairy-free",
+  "gluten-free": "make-it-gluten-free",
+  "nut-free": "make-it-nut-free",
+  "Add meat or seafood": "make-it-non-vegetarian",
+  "Add dairy or eggs": "make-it-non-vegan",
+};
+function control(label: string) {
+  if (MAKE_IT[label]) return tree!.root.findByProps({ testID: MAKE_IT[label] });
+  if (label === "Back to original recipe")
+    return tree!.root.findAll((i) => i.props.accessibilityLabel === "Show the regular recipe" && typeof i.props.onPress === "function")[0];
+  return tree!.root.findByProps({ label });
+}
 async function press(label: string) {
   await act(async () => {
-    await (tree!.root.findByProps({ label }).props.onPress as () => Promise<void>)();
+    await (control(label).props.onPress as () => Promise<void>)();
   });
 }
 
@@ -299,7 +324,11 @@ describe("Related recipes", () => {
     expect(shown.indexOf('"Rate this recipe"')).toBeGreaterThan(-1);
     expect(shown.indexOf('"Rate this recipe"')).toBeLessThan(shown.indexOf('"Related"'));
     // A row to swipe through, left and right.
-    const row = tree!.root.findAll((i) => i.type === "ScrollView" && i.props.horizontal === true);
+    // (The "Make it" row near the top is the page's other horizontal row.)
+    const make_it = tree!.root.findAll((i) => i.props.testID === "make-it")[0];
+    const row = tree!.root
+      .findAll((i) => i.type === "ScrollView" && i.props.horizontal === true)
+      .filter((r) => !make_it?.findAll((i) => i === r).length);
     expect(row).toHaveLength(1);
     expect(row[0].findAll((i) => i === related_card("Grand Margarita"))).toHaveLength(1);
     expect(related_card("Grand Margarita").props.accessibilityLabel).toMatch(/^Grand Margarita\. Drink\. /);
@@ -702,7 +731,7 @@ describe("saving while a version is loading", () => {
     let loading: Promise<void> | undefined;
     await act(async () => {
       const label = kind === "diet" ? "dairy-free" : "Add meat or seafood";
-      loading = (tree!.root.findByProps({ label }).props.onPress as () => Promise<void>)();
+      loading = (control(label).props.onPress as () => Promise<void>)();
     });
     const save = tree!.root.findByProps({ accessibilityLabel: "Save recipe" });
     expect(save.props.disabled).toBe(true);
@@ -838,13 +867,13 @@ describe("the Lighter version", () => {
     const raw = (await import("../src/recipes/collection.json")).default as Record<string, unknown>;
     return parse_recipe(raw["beef-stroganoff"]);
   };
-  const lighter_row = () =>
-    tree!.root.findAll((i) => i.props.testID === "lighter-row")[0]?.findAll((i) => typeof i.props.title === "string")[0];
-  const press_row = async () =>
+  const lighter_chip = () => tree!.root.findAll((i) => i.props.testID === "make-it-lighter")[0];
+  const press_chip = async () =>
     act(async () => {
-      await (lighter_row()!.props.onPress as () => Promise<void>)();
+      await (lighter_chip()!.props.onPress as () => Promise<void>)();
     });
-  it("is a 'Want it lighter?' row with what changes, opens for Premium and reads 'Back to the regular recipe'", async () => {
+  const banner = () => tree!.root.findAll((i) => i.props.testID === "version-banner")[0];
+  it("is a Lighter chip in the Make it row with what changes, opens for Premium with a banner, and goes back", async () => {
     const regular = await stroganoff();
     mocks.bundled_version.mockImplementation((_id: string, diet: string | null) =>
       diet === null ? { recipe: regular, already: false } : null,
@@ -852,18 +881,31 @@ describe("the Lighter version", () => {
     mocks.allowance.mockResolvedValue({ premium: true, free_photos_left: null, free_photos_total: 3 });
     mocks.camera.photosLeft = null;
     await open(ready(regular, "meal", { picked: true, bundledId: "beef-stroganoff" }));
-    expect(lighter_row()!.props.title).toBe("Want it lighter?");
-    expect(String(lighter_row()!.props.detail)).toMatch(/^\d+ cal \(was \d+\)/);
-    expect(String(lighter_row()!.props.label)).toMatch(/^Want it lighter\? \d+ calories \(was \d+\)/);
-    // Not a diet chip any more.
-    expect(tree!.root.findAllByProps({ label: "Lighter" })).toHaveLength(0);
-    await press_row();
+    // The comparison is the chip's small second line, and part of what screen readers hear.
+    expect(String(lighter_chip()!.props.accessibilityLabel)).toMatch(/^Lighter, \d+ cal \(was \d+\)$/);
+    expect(lighter_chip()!.props.accessibilityHint).toBe("Shows a lighter version of this recipe");
+    expect(lighter_chip()!.props.accessibilityState).toMatchObject({ selected: false });
+    // No old "Want it lighter?" row any more.
+    expect(tree!.root.findAll((i) => i.props.testID === "lighter-row")).toHaveLength(0);
+    expect(text()).not.toContain("Want it lighter?");
+    await press_chip();
     expect(mocks.latest).toMatchObject({ recipe: { title: "Lighter Beef Stroganoff" } });
     expect(mocks.push).not.toHaveBeenCalledWith(expect.objectContaining({ pathname: "/upgrade" }));
-    expect(lighter_row()!.props.title).toBe("Back to the regular recipe");
-    await press_row();
+    expect(lighter_chip()!.props.accessibilityState).toMatchObject({ selected: true });
+    expect(
+      JSON.stringify(
+        banner()!
+          .findAll(() => true)
+          .map((i) => i.props.children)
+          .filter((c) => typeof c === "string"),
+      ),
+    ).toContain("Lighter version");
+    await act(async () => {
+      await (banner()!.findByProps({ accessibilityLabel: "Show the regular recipe" }).props.onPress as () => Promise<void>)();
+    });
     expect(mocks.latest).toMatchObject({ recipe: regular });
-    expect(lighter_row()!.props.title).toBe("Want it lighter?");
+    expect(lighter_chip()!.props.accessibilityState).toMatchObject({ selected: false });
+    expect(banner()).toBeUndefined();
     expect(mocks.recipe).not.toHaveBeenCalled();
   });
   it("returns to the original when opened from Saved without guesses", async () => {
@@ -874,27 +916,29 @@ describe("the Lighter version", () => {
     mocks.allowance.mockResolvedValue({ premium: true, free_photos_left: null, free_photos_total: 3 });
     mocks.camera.photosLeft = null;
     await open(ready(regular, "meal", { guesses: [], savedId: "saved-stroganoff", bundledId: "beef-stroganoff" }));
-    await press_row();
+    await press_chip();
     expect(mocks.latest).toMatchObject({ recipe: { title: "Lighter Beef Stroganoff" } });
-    expect(lighter_row()!.props.title).toBe("Back to the regular recipe");
-    await press_row();
+    expect(lighter_chip()!.props.accessibilityState).toMatchObject({ selected: true });
+    await press_chip();
     expect(mocks.latest).toMatchObject({ recipe: regular });
     expect(mocks.recipe).not.toHaveBeenCalled();
   });
-  it("sends a free account to Premium, like the other versions", async () => {
+  it("sends a free account to Premium, like the other versions, and shows a lock", async () => {
     const regular = await stroganoff();
     mocks.bundled_version.mockImplementation((_id: string, diet: string | null) =>
       diet === null ? { recipe: regular, already: false } : null,
     );
     await open(ready(regular, "meal", { picked: true, bundledId: "beef-stroganoff" }));
-    await press_row();
+    expect(String(lighter_chip()!.props.accessibilityLabel)).toMatch(/, Premium$/);
+    expect(lighter_chip()!.findAll((i) => i.props.name === "lock-closed")).toHaveLength(1);
+    await press_chip();
     expect(mocks.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "versions" } });
     expect(mocks.latest).toMatchObject({ recipe: regular });
     expect(text()).toContain("part of Premium");
   });
   it("isn't offered for a dish without one", async () => {
     await open(ready(PASTA, "meal", { picked: true, bundledId: "chicken-pasta-bake" }));
-    expect(tree!.root.findAll((i) => i.props.testID === "lighter-row")).toHaveLength(0);
+    expect(tree!.root.findAll((i) => i.props.testID === "make-it-lighter")).toHaveLength(0);
   });
 });
 
@@ -909,13 +953,20 @@ describe("the glance line", () => {
     glance()!
       .findAll((i) => typeof i.props.children === "string")
       .map((i) => i.props.children as string)
-      .join("");
+      .join(" · ");
   it("sums up a meal under its times and goes to Nutrition", async () => {
     const salad = await bundled("greek-salad");
     await open(ready(salad, "meal", { picked: true, bundledId: "greek-salad" }));
     const line = glance()!;
     expect(line.props.accessibilityRole).toBe("button");
     expect(line.props.accessibilityHint).toBe("Goes to this recipe's nutrition");
+    // Plain text in small pills, not link-colored like "Allergens" right under it.
+    const { palette_for } = await import("../src/ui/palette");
+    const pill_styles = JSON.stringify(line.findAll((i) => typeof i.props.children === "string").map((i) => i.props.style));
+    for (const scheme of ["light", "dark"] as const) expect(pill_styles).not.toContain(palette_for(scheme).accentInk);
+    const allergens = tree!.root.findAll((i) => i.props.accessibilityLabel === "Allergens" && typeof i.props.onPress === "function")[0];
+    expect(allergens.props.accessibilityRole).toBe("link");
+    expect(line.props.accessibilityRole).toBe("button");
     expect(glance_text()).toMatch(/Healthy choice · .* · \d+ cal/);
     expect(String(line.props.accessibilityLabel)).toMatch(/^Healthy choice, .*, \d+ calories$/);
     // The badges now sit with the Nutrition heading.
@@ -948,7 +999,8 @@ describe("an alcohol-free card's drink", () => {
       diet === null ? { recipe: GIMLET, already: false } : null,
     );
     await open(ready(af, "cocktail", { picked: true, bundledId: "gimlet", diet: "non-alcoholic" }));
-    expect(tree!.root.findAll((i) => i.props.testID === "alcohol-free-version")).toHaveLength(1);
+    expect(tree!.root.findAll((i) => i.props.testID === "version-banner")).toHaveLength(1);
+    expect(tree!.root.findByProps({ testID: "make-it-non-alcoholic" }).props.accessibilityState).toMatchObject({ selected: true });
     expect(text()).toContain("Alcohol-free version");
     // Its label says it, so there's no second notice saying the same.
     expect(text()).not.toContain("from your diet in Settings");
@@ -956,7 +1008,7 @@ describe("an alcohol-free card's drink", () => {
       await (tree!.root.findByProps({ accessibilityLabel: "Show the regular recipe" }).props.onPress as () => Promise<void>)();
     });
     expect(text()).toContain('"gin"');
-    expect(tree!.root.findAll((i) => i.props.testID === "alcohol-free-version")).toHaveLength(0);
+    expect(tree!.root.findAll((i) => i.props.testID === "version-banner")).toHaveLength(0);
     expect(mocks.recipe).not.toHaveBeenCalled();
   });
 });
@@ -990,5 +1042,155 @@ describe("Show calories off", () => {
     await open(ready(drink, "cocktail", { picked: true, bundledId: "moscow-mule" }));
     expect(text()).not.toMatch(/calorie/i);
     expect(String(tree!.root.findByProps({ testID: "drink-line" }).props.children)).toMatch(/standard drinks?/);
+  });
+});
+
+describe("the Make it row", () => {
+  const row = () => tree!.root.findAll((i) => i.props.testID === "make-it")[0];
+  const chips = () => row()!.findAll((i) => typeof i.props.testID === "string" && (i.props.testID as string).startsWith("make-it-"));
+  const banner_text = () =>
+    JSON.stringify(
+      tree!.root
+        .findAll((i) => i.props.testID === "version-banner")[0]
+        ?.findAll(() => true)
+        .map((i) => i.props.children)
+        .filter((c) => typeof c === "string") ?? [],
+    );
+  it("sits right under Prep, Cook and Serves, above the health line and Allergens", async () => {
+    mocks.camera.photosLeft = null;
+    await open(ready(PASTA, "meal"));
+    const shown = text();
+    const at = (needle: string) => shown.indexOf(needle);
+    expect(at('"SERVES"')).toBeGreaterThan(-1);
+    expect(at('"MAKE IT"')).toBeGreaterThan(at('"SERVES"'));
+    expect(at('"MAKE IT"')).toBeLessThan(at('"Allergens"'));
+    expect(shown).not.toContain("Recipe versions");
+  });
+  it("opens each version a meal has, with its banner under the title, and comes back each time", async () => {
+    mocks.camera.photosLeft = null;
+    mocks.allowance.mockResolvedValue({ premium: true, free_photos_left: null, free_photos_total: 3 });
+    mocks.recipe.mockImplementation(async (_name: string, _kind: string, diet?: string) => ({
+      recipe: { ...PASTA, title: `${diet} pasta bake`, ingredients: [{ amount: "12", unit: "oz", item: "penne pasta" }] },
+      image: { status: "unavailable", url: null },
+    }));
+    await open(ready(PASTA, "meal"));
+    const keys = chips().map((c) => String(c.props.testID).replace("make-it-", ""));
+    expect(keys.length).toBeGreaterThan(1);
+    expect(keys).toContain("vegetarian");
+    expect(keys).toContain("vegan");
+    expect(keys).not.toContain("non-alcoholic");
+    for (const key of keys) {
+      const chip = () => tree!.root.findByProps({ testID: `make-it-${key}` });
+      expect(chip().props.accessibilityRole).toBe("button");
+      expect(String(chip().props.accessibilityHint)).toMatch(/^Shows /);
+      await act(async () => {
+        await (chip().props.onPress as () => Promise<void>)();
+      });
+      expect(chip().props.accessibilityState).toMatchObject({ selected: true });
+      const { make_it_chips } = await import("../src/recipes/makeIt");
+      const expected = make_it_chips({
+        kind: "meal",
+        diets: [key as never],
+        additions: [],
+        lighter: null,
+        diet: null,
+        addition: null,
+        lighter_showing: false,
+      })[0];
+      expect(banner_text()).toContain(expected.banner);
+      expect(banner_text()).toContain("Show the regular recipe");
+      await act(async () => {
+        await (
+          tree!.root.findAll((i) => i.props.accessibilityLabel === "Show the regular recipe" && typeof i.props.onPress === "function")[0]
+            .props.onPress as () => Promise<void>
+        )();
+      });
+      expect(text()).toContain("Chicken pasta bake");
+      expect(tree!.root.findAll((i) => i.props.testID === "version-banner")).toHaveLength(0);
+    }
+  });
+  it("has an Alcohol-free chip for a drink with an alcohol-free version, and no row when there are no versions", async () => {
+    mocks.camera.photosLeft = null;
+    mocks.bundled_version.mockImplementation((_id: string, diet: string | null) =>
+      diet === null ? { recipe: GIMLET, already: false } : null,
+    );
+    await open(ready(GIMLET, "cocktail", { picked: true, bundledId: "gimlet" }));
+    const af = tree!.root.findByProps({ testID: "make-it-non-alcoholic" });
+    expect(af.props.accessibilityLabel).toBe("Alcohol-free");
+    expect(af.props.accessibilityHint).toBe("Shows an alcohol-free version of this drink");
+    await act(async () => {
+      await (af.props.onPress as () => Promise<void>)();
+    });
+    expect(banner_text()).toContain("Alcohol-free version");
+    expect(mocks.recipe).not.toHaveBeenCalled();
+    await act(async () => tree!.unmount());
+    // Someone's own recipe has no versions: no row at all.
+    await open(ready(PASTA, "meal", { mine: true } as Partial<CurrentRecipe>));
+    expect(tree!.root.findAll((i) => i.props.testID === "make-it")).toHaveLength(0);
+  });
+});
+
+describe("an alcohol-free version's nutrition", () => {
+  const bundled = async (id: string) => {
+    const { parse_recipe } = await import("../src/recipes/parse");
+    const raw = (await import("../src/recipes/collection.json")).default as Record<string, unknown>;
+    return parse_recipe(raw[id]);
+  };
+  it.each(["moscow-mule", "apple-brandy-black-tea-highball"])(
+    "%s (non-alcoholic) shows its built numbers and calories, no standard-drinks note, and describes itself",
+    async (id) => {
+      const regular = await bundled(id);
+      const { curated_version } = await import("../src/recipes/curatedVersions");
+      const af = curated_version(regular, "non-alcoholic")!;
+      mocks.bundled_version.mockImplementation((_id: string, diet: string | null) =>
+        diet === null ? { recipe: regular, already: false } : null,
+      );
+      await open(ready(af, "cocktail", { picked: true, bundledId: id, diet: "non-alcoholic" }));
+      const shown = text();
+      expect(shown).not.toContain("Estimate nutrition");
+      expect(shown).not.toContain("US standard drinks");
+      expect(tree!.root.findAll((i) => i.props.testID === "standard-drinks-note")).toHaveLength(0);
+      const glance = tree!.root.findAll((i) => i.props.testID === "recipe-glance")[0];
+      expect(String(glance.props.accessibilityLabel)).toMatch(/^Alcohol-free, (?:at least )?\d+ calories$/);
+      expect(af.description).not.toMatch(/^(?:vodka|gin|rum|tequila|whiske?y|bourbon|brandy|apple brandy)\b/i);
+      // The regular drink still explains standard drinks.
+      await act(async () => tree!.unmount());
+      await open(ready(regular, "cocktail", { picked: true, bundledId: id }));
+      expect(text()).toContain("US standard drinks");
+    },
+  );
+});
+
+describe("Add to log from the recipe page", () => {
+  afterEach(() => {
+    mocks.log = null;
+  });
+  it("Undo on the bar takes the entry back out of the log", async () => {
+    const { create_portion_log } = await import("../src/log/portionLog");
+    const data = new Map<string, string>();
+    const log = create_portion_log(
+      {
+        getItem: async (key) => data.get(key) ?? null,
+        setItem: async (key, value) => void data.set(key, value),
+        removeItem: async (key) => void data.delete(key),
+      },
+      "u1",
+    );
+    mocks.log = log;
+    await open(ready(PASTA, "meal", { picked: true }));
+    const press_button = async (label: string) =>
+      act(async () => {
+        const found = tree!.root.findAll((i) => i.props.accessibilityLabel === label && typeof i.props.onPress === "function");
+        expect(found.length, label).toBeGreaterThan(0);
+        await (found[0].props.onPress as () => Promise<void>)();
+      });
+    await press_button("Add to log");
+    await press_button("Log 1 serving");
+    await act(async () => new Promise((r) => setTimeout(r, 0)));
+    expect(await log.list()).toHaveLength(1);
+    await press_button("Undo adding Chicken pasta bake");
+    await act(async () => new Promise((r) => setTimeout(r, 0)));
+    expect(await log.list()).toHaveLength(0);
+    expect(tree!.root.findAll((i) => i.props.accessibilityLabel === "Undo adding Chicken pasta bake")).toHaveLength(0);
   });
 });

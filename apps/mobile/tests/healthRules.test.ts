@@ -14,9 +14,11 @@ import { goal_score, meets_goal, tilt_by_goals, toggle_goal } from "../src/healt
 import { is_meaningfully_lighter, lighter_comparison } from "../src/health/lighter";
 import {
   check_calorie_goal,
+  extra_part,
   extra_totals,
-  extras_parts,
   fruit_veg_servings,
+  main_parts,
+  more_parts,
   LOW_GOAL_MESSAGE,
   monday_to_sunday,
   week_look_back,
@@ -412,17 +414,22 @@ describe("the log", () => {
       { protein_g: null, fiber_g: null, fruit_veg_servings: null },
       { protein_g: 12.4, fiber_g: 3, fruit_veg_servings: 1.5 },
     ]);
-    expect(totals).toEqual({
+    expect(totals).toMatchObject({
       entries: 3,
       protein_g: 42.4,
       fiber_g: 8,
       fruit_veg_servings: 3.5,
       missing: 1,
-      known: { protein_g: 2, fiber_g: 2, fruit_veg_servings: 2 },
+      known: { protein_g: 2, fiber_g: 2, fruit_veg_servings: 2, carbs_g: 0, fat_g: 0 },
     });
-    expect(extras_parts(totals, 1).map((p) => `${p.label} ${p.value}`)).toEqual([
+    expect([...main_parts(totals), ...more_parts(totals, 1)].map((p) => `${p.label} ${p.value}`)).toEqual([
       "Protein At least 42 g (partial)",
+      "Carbs —",
+      "Fat —",
+      "Sugar —",
       "Fiber At least 8 g (partial)",
+      "Saturated fat —",
+      "Sodium —",
       "Fruit and veg At least 3.5 servings (partial)",
       "Water 1 glass",
     ]);
@@ -443,14 +450,9 @@ describe("the log", () => {
       day: d,
       entries,
       calories,
-      extras: {
-        entries,
-        protein_g: protein,
-        fiber_g: entries ? 10 : 0,
-        fruit_veg_servings: entries ? 2 : 0,
-        missing: 0,
-        known: { protein_g: entries, fiber_g: entries, fruit_veg_servings: entries },
-      },
+      extras: extra_totals(
+        Array.from({ length: entries }, () => ({ protein_g: protein / entries, fiber_g: 10 / entries, fruit_veg_servings: 2 / entries })),
+      ),
       water,
     });
     const days = [day("a", 2, 1800, 80, 4), day("b", 3, 2200, 100, 2), day("c", 0, null, 0, 0)];
@@ -485,19 +487,18 @@ it("omits unknown weekly nutrients and qualifies averages based only on complete
   ]);
 });
 
-it("daily nutrient displays distinguish missing, partial and measured zero values", () => {
+it("daily nutrient displays hide unknown numbers, and keep partial and measured zero values apart", () => {
   const unknown = { protein_g: null, fiber_g: null, fruit_veg_servings: null };
-  expect(
-    extras_parts(extra_totals([unknown]), 0)
-      .slice(0, 3)
-      .map((p) => p.value),
-  ).toEqual(["Unknown", "Unknown", "Unknown"]);
-  const partial = extras_parts(extra_totals([{ protein_g: 20, fiber_g: null, fruit_veg_servings: 0 }, unknown]), 0);
-  expect(partial.map((p) => p.value)).toEqual(["At least 20 g (partial)", "Unknown", "At least 0 servings (partial)", "0 glasses"]);
-  expect(extras_parts(extra_totals([{ protein_g: 0, fiber_g: 0, fruit_veg_servings: 0 }]), 0).map((p) => p.value)).toEqual([
-    "0 g",
-    "0 g",
-    "0 servings",
-    "0 glasses",
-  ]);
+  // Nothing logged today knows it: "—" on screen and "not known" for screen readers, never "0 g".
+  const nothing = main_parts(extra_totals([unknown]));
+  expect(nothing.map((p) => p.value)).toEqual(["—", "—", "—"]);
+  expect(nothing.map((p) => p.spoken)).toEqual(["not known", "not known", "not known"]);
+  expect(main_parts(extra_totals([])).map((p) => p.value)).toEqual(["—", "—", "—"]);
+  const partial = extra_totals([{ protein_g: 20, fiber_g: null, fruit_veg_servings: 0 }, unknown]);
+  expect(extra_part(partial, "protein_g")).toMatchObject({ value: "At least 20 g (partial)", spoken: "at least 20 grams, partial" });
+  expect(more_parts(partial, 0).map((p) => p.value)).toEqual(["—", "—", "—", "—", "At least 0 servings (partial)", "0 glasses"]);
+  const zero = extra_totals([{ protein_g: 0, fiber_g: 0, fruit_veg_servings: 0, carbs_g: 0, fat_g: 0, sodium_mg: 0 }]);
+  expect(main_parts(zero).map((p) => p.value)).toEqual(["0 g", "0 g", "0 g"]);
+  expect(extra_part(zero, "sodium_mg")).toMatchObject({ value: "0 mg", spoken: "0 milligrams" });
+  expect(extra_part(extra_totals([{ ...unknown, sodium_mg: 1234.4 }]), "sodium_mg").value).toBe("1,234 mg");
 });
