@@ -163,10 +163,7 @@ const tap = async (label: string) =>
     await (node.props.onPress as () => void | Promise<void>)();
   });
 const filters = () =>
-  tap(
-    nodes((node) => node.type === "Pressable" && String(node.props.accessibilityLabel).startsWith("Filters ·"))[0].props
-      .accessibilityLabel as string,
-  );
+  tap(nodes((node) => node.type === "Pressable" && node.props.testID === "explore-filters")[0].props.accessibilityLabel as string);
 const focus = () =>
   act(async () => {
     (nodes((node) => node.type === "TextInput")[0].props.onFocus as () => void)();
@@ -290,7 +287,7 @@ it("keeps meal/drink counts, recipe opening and combined filters, resetting inco
   await tap("Veggie-packed");
   expect(row_ids().length).toBeGreaterThan(0);
   expect(row_ids()).not.toContain("chana-masala");
-  expect(nodes((node) => node.type === "Pressable" && node.props.accessibilityLabel === "Filters · 2")).toHaveLength(1);
+  expect(nodes((node) => node.type === "Pressable" && node.props.accessibilityLabel === "Filters, 2 on")).toHaveLength(1);
   const count = row_ids().length;
   expect(texts()).toContain(`Show ${count} recipes`);
   await tap(`Show ${count} recipes`);
@@ -393,7 +390,7 @@ it("uses one column at large font sizes and retains Home route reset behavior", 
   await show();
   expect(nodes((node) => node.type === "TextInput")[0].props.value).toBe("");
   expect(nodes((node) => node.props.testID === "explore-grid-row")[0].props.accessibilityLabel).toBe("1 column recipe grid");
-  expect(nodes((node) => node.type === "Pressable" && node.props.accessibilityLabel === "Filters · 1")).toHaveLength(1);
+  expect(nodes((node) => node.type === "Pressable" && node.props.accessibilityLabel === "Filters, 1 on")).toHaveLength(1);
 });
 it("uses Drinks display wording in controls, headings and shared card metadata", async () => {
   await render();
@@ -536,4 +533,40 @@ describe("the healthier rows", () => {
     expect(texts().join(" ")).not.toMatch(/calorie/i);
     expect(nodes((node) => /calorie/i.test(String(node.props.accessibilityLabel ?? "")))).toHaveLength(0);
   });
+});
+
+it("puts full-width tabs above search, a filter icon with a count badge in the search bar, and pins them while the title scrolls", async () => {
+  await render();
+  const list = nodes((node) => node.props.ListHeaderComponent !== undefined && node.props.data !== undefined)[0];
+  // The title is the list's header (scrolls away); the tabs and search are the sticky row right after it.
+  expect(list.props.stickyHeaderIndices).toEqual([1]);
+  expect((list.props.data as { id: string }[])[0].id).toBe("pinned");
+  const pinned = nodes((node) => node.props.testID === "explore-pinned" && node.type === "View")[0];
+  expect(pinned.findAll((n) => n.props.accessibilityRole === "header")).toHaveLength(0);
+  const tabs = pinned.findAll((node) => node.props.accessibility_label === "Recipe type")[0];
+  const search = pinned.findAll((node) => node.props.accessibilityLabel === "Search meals, drinks and ingredients")[0];
+  expect(tabs).toBeDefined();
+  expect(search).toBeDefined();
+  const order = nodes(() => true);
+  expect(order.indexOf(tabs)).toBeLessThan(order.indexOf(search));
+  // The filter button sits inside the search bar, next to the text field.
+  const bar = pinned.findAll(
+    (node) =>
+      node !== pinned &&
+      node.findAll((n) => n === search).length > 0 &&
+      node.findAll((n) => n.props.testID === "explore-filters").length > 0 &&
+      node.findAll((n) => n === tabs).length === 0,
+  )[0];
+  const filter = () => bar.findAll((node) => node.props.testID === "explore-filters" && node.type === "Pressable")[0];
+  expect(filter()).toBeDefined();
+  expect(texts()).not.toContain("Filters");
+  expect(filter().props.accessibilityLabel).toBe("Filters");
+  expect(nodes((node) => node.props.testID === "explore-filter-count")).toHaveLength(0);
+  await filters();
+  await tap("30 min or less");
+  const badge = nodes((node) => node.props.testID === "explore-filter-count" && node.type === "View")[0];
+  expect(badge.findAll((n) => n.props.children === 1)).not.toHaveLength(0);
+  expect(nodes((node) => node.props.testID === "explore-filters" && node.type === "Pressable")[0].props.accessibilityLabel).toBe(
+    "Filters, 1 on",
+  );
 });
