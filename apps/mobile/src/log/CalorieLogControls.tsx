@@ -36,7 +36,7 @@ export function WeeklyProgress({
       <View
         accessible
         accessibilityRole="progressbar"
-        accessibilityLabel={weekly_progress_summary(total, goal, { estimated, partial })}
+        accessibilityLabel="Weekly calorie goal"
         accessibilityValue={{
           min: 0,
           max: goal,
@@ -107,7 +107,7 @@ export function DailyCalories({
           <View
             accessible
             accessibilityRole="progressbar"
-            accessibilityLabel={summary ?? "Daily calorie goal"}
+            accessibilityLabel="Daily calorie goal"
             accessibilityValue={{
               min: 0,
               max: goal,
