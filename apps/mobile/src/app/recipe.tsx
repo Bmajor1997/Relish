@@ -70,6 +70,7 @@ import { glance_line } from "../health/glance";
 import { GLANCE_HINT } from "../health/copy";
 import { make_it_chips, type MakeItChip } from "../recipes/makeIt";
 import { MakeItRow } from "../recipes/MakeItRow";
+import { FadeOnChange } from "../ui/FadeOnChange";
 import { bundled_lighter } from "../health/lighterVersion";
 import { useHealthSettings } from "../health/useHealth";
 import { IntroCard } from "../health/IntroCard";
@@ -223,7 +224,7 @@ function AiOffer({ current }: { current: Extract<CurrentRecipe, { status: "ai-of
   return (
     <Sheet>
       {/* "handled": with the keyboard up for the name box, a tap on a button works first time (see RecipeView). */}
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.body, { paddingTop: 90, paddingBottom: 40, gap: 14 }]}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.body, { paddingTop: 88, paddingBottom: 40, gap: 16 }]}>
         <Text style={type.title} accessibilityRole="header">
           {`We don't have this ${what} yet`}
         </Text>
@@ -385,7 +386,7 @@ function Problem({ message, source }: { message: string; source: "photo" | "wall
   const { open_camera } = useCamera();
   return (
     <Sheet>
-      <View style={[styles.body, { paddingTop: 90 }]}>
+      <View style={[styles.body, { paddingTop: 88 }]}>
         <Text style={type.title} accessibilityRole="header">
           {source === "wall" ? "Couldn't open that recipe" : "Let's try that again"}
         </Text>
@@ -432,6 +433,10 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   const dishName = guesses[selected]?.name ?? recipe.title;
   const [diet, set_diet] = useState<Diet | null>(current.diet ?? null);
   const [busy, set_busy] = useState(false);
+  // Whether "Show the regular recipe" wrapped onto its own line under the version's name; the "·" between them is
+  // only seen while they share a line, so it never dangles at the end of one. (It keeps its space, so hiding it
+  // can't move the link back up a line.)
+  const [banner_wrapped, set_banner_wrapped] = useState(false);
   const [problem, set_problem] = useState<string | null>(null);
   // Save problems show beside the Save button, not at the top of the page, so they're seen and announced.
   const [save_problem, set_save_problem] = useState<string | null>(null);
@@ -997,7 +1002,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     >
       {/* "handled": with the keyboard up (the name box, or the report sheet, whose touches pass through this screen), a
           tap on a button works first time instead of only closing the keyboard. */}
-      <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 110 + insets.bottom }}>
+      <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 112 + insets.bottom }}>
         {/* Cover photo from the shared library; the app's art shows while it's being created. */}
         <View style={[styles.cover, { width, height: coverHeight }]}>
           {mine && !coverUri ? (
@@ -1028,15 +1033,21 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             </View>
           )}
           <LinearGradient colors={["rgba(0,0,0,0.4)", "rgba(0,0,0,0)"]} locations={[0, 0.3]} style={StyleSheet.absoluteFill} />
-          {coverUri && !mine && (
-            <View style={styles.aiLabel}>
-              <Text style={styles.aiLabelText}>AI-generated image</Text>
-            </View>
-          )}
-          {/* Diet versions have no photo of their own, so the cover may show meat or fish the version leaves out. */}
-          {coverUri && regular_cover && (
-            <View style={[styles.aiLabel, styles.versionLabel]}>
-              <Text style={styles.aiLabelText}>Photo shows the regular recipe</Text>
+          {/* One quiet badge for what the photo is: "AI image", and "· regular recipe" for a version, which has no photo
+              of its own (so the cover may show meat or fish the version leaves out). */}
+          {coverUri && (!mine || regular_cover) && (
+            <View
+              style={styles.aiLabel}
+              accessible
+              accessibilityLabel={[!mine && "AI-generated image.", regular_cover && "Photo shows the regular recipe."]
+                .filter(Boolean)
+                .join(" ")}
+            >
+              <Text style={styles.aiLabelText}>
+                {[!mine && "AI image", regular_cover && (mine ? "Photo shows the regular recipe" : "regular recipe")]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </Text>
             </View>
           )}
         </View>
@@ -1058,10 +1069,11 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
                 {showing?.banner ??
                   `${diet === "non-alcoholic" ? "Alcohol-free" : (diet ?? "").replace(/^./, (c) => c.toUpperCase())} version`}
               </Text>
-              <Text style={type.body} accessible={false} importantForAccessibility="no">
+              <Text style={[type.body, banner_wrapped && { opacity: 0 }]} accessible={false} importantForAccessibility="no">
                 ·
               </Text>
               <Pressable
+                onLayout={(event) => set_banner_wrapped(event.nativeEvent.layout.y > 8)}
                 accessibilityRole="button"
                 accessibilityLabel="Show the regular recipe"
                 accessibilityHint={diet === "non-alcoholic" ? "Shows this drink with its alcohol" : "Shows the recipe without this change"}
@@ -1203,26 +1215,35 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           </Text>
           {plan_actions.shopping_action}
           {recipe.ingredients.length === 0 && <Text style={type.body}>{METHOD_HAS_AMOUNTS}</Text>}
-          {recipe.ingredients.map((ingredient, i) => {
-            const scaled = scale_amount(ingredient.amount, factor);
-            const amount = [scaled, ingredient.unit].filter((p) => p.trim()).join(" ");
-            return (
-              <View key={i} style={styles.ingredient} accessible accessibilityLabel={format_ingredient({ ...ingredient, amount: scaled })}>
-                <Text style={styles.amount}>{amount || "•"}</Text>
-                <Text style={[type.body, { flex: 1 }]}>{ingredient.item}</Text>
-              </View>
-            );
-          })}
+          <FadeOnChange change_key={recipe.title}>
+            {recipe.ingredients.map((ingredient, i) => {
+              const scaled = scale_amount(ingredient.amount, factor);
+              const amount = [scaled, ingredient.unit].filter((p) => p.trim()).join(" ");
+              return (
+                <View
+                  key={i}
+                  style={styles.ingredient}
+                  accessible
+                  accessibilityLabel={format_ingredient({ ...ingredient, amount: scaled })}
+                >
+                  <Text style={styles.amount}>{amount || "•"}</Text>
+                  <Text style={[type.body, { flex: 1 }]}>{ingredient.item}</Text>
+                </View>
+              );
+            })}
+          </FadeOnChange>
 
           <Text style={type.heading} accessibilityRole="header">
             Steps
           </Text>
-          {recipe.steps.map((step, i) => (
-            <View key={i} style={styles.step} accessible accessibilityLabel={`Step ${i + 1}. ${step}`}>
-              <Text style={styles.stepNumber}>{String(i + 1).padStart(2, "0")}</Text>
-              <Text style={[type.body, { flex: 1 }]}>{step}</Text>
-            </View>
-          ))}
+          <FadeOnChange change_key={recipe.title}>
+            {recipe.steps.map((step, i) => (
+              <View key={i} style={styles.step} accessible accessibilityLabel={`Step ${i + 1}. ${step}`}>
+                <Text style={styles.stepNumber}>{String(i + 1).padStart(2, "0")}</Text>
+                <Text style={[type.body, { flex: 1 }]}>{step}</Text>
+              </View>
+            ))}
+          </FadeOnChange>
 
           {!!recipe.tips?.length && (
             <>
@@ -1436,7 +1457,7 @@ function ManualCorrection({ initialKind, correction = false }: { initialKind: Ki
     }
   }
   return (
-    <View style={{ marginTop: 18 }}>
+    <View style={{ marginTop: 16 }}>
       {!expanded ? (
         <Button label="Not the right dish? Enter its name" variant="secondary" onPress={() => set_expanded(true)} />
       ) : (
@@ -1457,7 +1478,7 @@ function ManualCorrection({ initialKind, correction = false }: { initialKind: Ki
               borderWidth: 1,
               borderColor: colors.border,
               borderRadius: 12,
-              padding: 14,
+              padding: 16,
               marginVertical: 8,
             }}
           />
@@ -1566,17 +1587,16 @@ const create_styles = (colors: Palette) =>
       backgroundColor: "rgba(0,0,0,0.55)",
       borderRadius: 10,
       paddingHorizontal: 8,
-      paddingVertical: 3,
+      paddingVertical: 4,
     },
-    aiLabelText: { color: "#E4E4E7", fontSize: 11 },
-    versionLabel: { right: undefined, left: 10 },
+    aiLabelText: { color: "#E4E4E7", fontSize: 12 },
     body: { paddingHorizontal: 20 },
-    findingRow: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 20, marginBottom: 18 },
+    findingRow: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 20, marginBottom: 16 },
     skeleton: { height: 16, borderRadius: 8, backgroundColor: colors.surface, marginBottom: 12 },
-    kicker: { color: colors.accentInk, fontSize: 12, fontWeight: "700", letterSpacing: 1.2, textTransform: "uppercase", marginTop: 18 },
+    kicker: { color: colors.accentInk, fontSize: 12, fontWeight: "700", letterSpacing: 1.2, textTransform: "uppercase", marginTop: 16 },
     title: { color: colors.text, fontSize: 28, lineHeight: 34, fontFamily: fonts.display, marginTop: 4 },
-    matches: { flexDirection: "row", gap: 10, marginTop: 10 },
-    match: { flex: 1, borderRadius: 14, padding: 6, backgroundColor: colors.surface, borderWidth: 1.5, borderColor: "transparent" },
+    matches: { flexDirection: "row", gap: 12, marginTop: 12 },
+    match: { flex: 1, borderRadius: 14, padding: 8, backgroundColor: colors.surface, borderWidth: 1.5, borderColor: "transparent" },
     matchSelected: { borderColor: colors.accentInk },
     matchImage: {
       aspectRatio: 1,
@@ -1586,14 +1606,14 @@ const create_styles = (colors: Palette) =>
       alignItems: "center",
       justifyContent: "center",
     },
-    matchName: { color: colors.text, fontSize: 13, fontWeight: "600", marginTop: 6, minHeight: 34 },
-    stats: { flexDirection: "row", marginTop: 20, backgroundColor: colors.surface, borderRadius: 18, paddingVertical: 14 },
+    matchName: { color: colors.text, fontSize: 14, fontWeight: "600", marginTop: 8, minHeight: 34 },
+    stats: { flexDirection: "row", marginTop: 20, backgroundColor: colors.surface, borderRadius: 18, paddingVertical: 16 },
     stat: { flex: 1, alignItems: "center" },
     statValue: { color: colors.text, fontSize: 16, fontWeight: "600", marginTop: 4 },
     totalTime: { color: colors.muted, fontSize: 14, marginTop: 8, textAlign: "center" },
     versionRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 8, marginTop: 4 },
-    glance: { flexDirection: "row", flexWrap: "wrap", gap: 6, minHeight: 44, alignItems: "center", alignSelf: "flex-start", marginTop: 8 },
-    glancePill: { backgroundColor: colors.raised, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4 },
+    glance: { flexDirection: "row", flexWrap: "wrap", gap: 8, minHeight: 44, alignItems: "center", alignSelf: "flex-start", marginTop: 8 },
+    glancePill: { backgroundColor: colors.raised, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 4 },
     glanceText: { color: colors.text, fontSize: 14, lineHeight: 20, fontWeight: "600" },
     wrap: { flexDirection: "row", flexWrap: "wrap" },
     serve: {
@@ -1603,11 +1623,11 @@ const create_styles = (colors: Palette) =>
       marginTop: 20,
       backgroundColor: colors.surface,
       borderRadius: 16,
-      padding: 14,
+      padding: 16,
     },
     ingredient: {
       flexDirection: "row",
-      gap: 14,
+      gap: 16,
       paddingVertical: 12,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
@@ -1634,8 +1654,8 @@ const create_styles = (colors: Palette) =>
     },
     bottomRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
     statusBand: { position: "absolute", top: 0, left: 0, right: 0, backgroundColor: colors.background },
-    stepper: { flexDirection: "row", alignItems: "center", gap: 10 },
-    servings: { color: colors.text, fontSize: 15, fontWeight: "600", minWidth: 74, textAlign: "center" },
+    stepper: { flexDirection: "row", alignItems: "center", gap: 12 },
+    servings: { color: colors.text, fontSize: 16, fontWeight: "600", minWidth: 74, textAlign: "center" },
     servingsTight: { minWidth: 40 },
     save: {
       flexDirection: "row",
@@ -1646,7 +1666,7 @@ const create_styles = (colors: Palette) =>
       minHeight: 48,
       paddingHorizontal: 20,
     },
-    saveCompact: { paddingHorizontal: 14 },
+    saveCompact: { paddingHorizontal: 16 },
     actionsRow: { flexDirection: "row", alignItems: "center", gap: 8 },
     saved: { backgroundColor: colors.raised },
     saveText: { color: colors.accentText, fontSize: 16, fontWeight: "700" },

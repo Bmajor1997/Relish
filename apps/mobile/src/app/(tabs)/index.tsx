@@ -166,7 +166,7 @@ export default function HomeScreen() {
           return (
             <View key="recent">
               <SectionHeader title="Recently viewed" />
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 10 }}>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}>
                 {viewed.map((item) => (
                   <Pressable
                     key={item.key}
@@ -293,21 +293,21 @@ const create_styles = (colors: Palette) =>
     pad: { paddingHorizontal: 20 },
     badge: {
       alignSelf: "flex-start",
-      marginTop: 10,
-      paddingHorizontal: 11,
-      paddingVertical: 5,
+      marginTop: 12,
+      paddingHorizontal: 12,
+      paddingVertical: 4,
       borderRadius: 14,
       backgroundColor: colors.surface,
     },
-    badgeText: { color: colors.accentInk, fontSize: 13, fontWeight: "600" },
+    badgeText: { color: colors.accentInk, fontSize: 14, fontWeight: "600" },
     sectionHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 20, marginBottom: 12 },
     searchBar: {
-      marginTop: 14,
+      marginTop: 16,
       flexDirection: "row",
       alignItems: "center",
       gap: 8,
       minHeight: 48,
-      paddingHorizontal: 14,
+      paddingHorizontal: 16,
       borderRadius: 14,
       borderWidth: 1,
       borderColor: colors.border,
@@ -316,9 +316,9 @@ const create_styles = (colors: Palette) =>
     recentChip: {
       flexDirection: "row",
       alignItems: "center",
-      gap: 10,
-      padding: 6,
-      paddingRight: 14,
+      gap: 12,
+      padding: 8,
+      paddingRight: 16,
       borderRadius: 14,
       backgroundColor: colors.surface,
     },

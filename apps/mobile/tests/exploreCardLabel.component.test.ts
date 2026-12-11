@@ -307,15 +307,15 @@ it("keeps meal/drink counts, recipe opening and combined filters, resetting inco
 it("groups search by names and ingredients, hides empty headings and preserves the query when clearing filters", async () => {
   await render();
   await search("chicken");
-  expect(texts()).toContain("Recipes named chicken");
-  expect(texts()).toContain("Recipes that use chicken");
+  expect(texts()).toContain("Results for “chicken”");
+  expect(texts()).toContain("Also made with chicken");
   await tap("Meals");
   await search("Cointreau");
   expect(row_ids()).toHaveLength(0);
   await tap("Search all recipes");
   expect(row_ids()).toHaveLength(17);
-  expect(texts()).not.toContain("Recipes named Cointreau");
-  expect(texts()).toContain("Recipes that use Cointreau");
+  expect(texts()).not.toContain("Results for “Cointreau”");
+  expect(texts()).toContain("Made with Cointreau");
   expect(card("margarita").props.accessibilityLabel).toContain("matched by ingredient");
   expect(nodes((node) => node.type === "TextInput")[0].props.value).toBe("Cointreau");
   expect(

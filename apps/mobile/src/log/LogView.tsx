@@ -13,6 +13,7 @@ import { useLocalClock } from "../ui/useLocalClock";
 import { calorie_summary, entry_calories } from "./calories";
 import { calorie_total, DailyCalories, ManualLogForm, MissingCalorieAction, WeeklyProgress } from "./CalorieLogControls";
 import { LogTextAction } from "./LogControls";
+import { EmptyState } from "../ui/EmptyState";
 import { focus_on } from "../ui/a11yFocus";
 import { useReducedMotion } from "react-native-reanimated";
 import { added_message, entry_title } from "./logDisplay";
@@ -20,11 +21,11 @@ import { resume_pending } from "./pendingEstimates";
 import { take_removal } from "./removalUndo";
 import { LogSheet } from "./LogSheet";
 import { amount_label, at_date, sort_log, type LogEntry, type PortionLogStore, type WaterDay } from "./portionLog";
-import { day_extras, entry_extras } from "./extras";
+import { day_extras, entry_alcohol_calories, entry_extras } from "./extras";
 import { AllNutrition, MacroLegend, MacroRow, TodayCard, WeekLookBack } from "./LogExtras";
 import { bar_summary, macro_legend, macro_sections } from "../health/macros";
 import { NUTRITION_DISCLAIMER } from "../health/copy";
-import { monday_to_sunday, tracked_goal, week_look_back, type CalorieGoals } from "../health/logFacts";
+import { monday_to_sunday, tracked_goal, week_stats, type CalorieGoals } from "../health/logFacts";
 import { useHealthSettings } from "../health/useHealth";
 import { IntroCard } from "../health/IntroCard";
 
@@ -181,10 +182,15 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
   const today_totals = day_extras(today_entries);
   // The bar's colored sections: where today's calories came from, toward the goal.
   const bar = macro_sections(
-    today_entries.map((entry) => ({ calories: entry_calories(entry), extras: entry_extras(entry) })),
+    today_entries.map((entry) => ({
+      calories: entry_calories(entry),
+      extras: entry_extras(entry),
+      alcohol_calories: entry_alcohol_calories(entry),
+    })),
     goal,
   );
-  const legend = macro_legend(today_totals, bar.sections.find((section) => section.key === "other")?.calories ?? 0);
+  const section_calories = (key: "alcohol" | "other") => bar.sections.find((section) => section.key === key)?.calories ?? 0;
+  const legend = macro_legend(today_totals, section_calories("other"), true, section_calories("alcohol"));
   // Monday to today, for the weekly goal.
   const week_so_far = week_days.filter((day) => day <= today);
   const week_calories = calorie_summary((entries ?? []).filter((entry) => week_so_far.includes(entry.at.slice(0, 10))));
@@ -196,7 +202,12 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
     setTimeout(() => focus_on(week_toggle.current), 400);
   }
   const week_button = (
-    <LogTextAction label="This week" hint="Scrolls to This week at the bottom of the Log and opens it" on_press={show_week} />
+    <LogTextAction
+      label="This week"
+      icon="calendar-outline"
+      hint="Scrolls to This week at the bottom of the Log and opens it"
+      on_press={show_week}
+    />
   );
   async function add_glass() {
     if (!log) return;
@@ -210,7 +221,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
     }
   }
   // Monday to today: the days after today haven't happened yet.
-  const look_back = week_look_back(
+  const look_back = week_stats(
     week_days
       .filter((day) => day <= today)
       .map((day) => {
@@ -263,25 +274,30 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
             }
           >
             {!show_calories && <MacroRow totals={today_totals} />}
+            {/* With calories hidden "This week" sits right under the macros, where the calorie actions would be. */}
+            {!show_calories && week_button}
             <AllNutrition
               totals={today_totals}
               water={water[today] ?? { glasses: 0, fl_oz: 0 }}
               glass_fl_oz={water_glass_fl_oz}
               on_water={() => void add_glass()}
             />
-            {!show_calories && week_button}
           </TodayCard>
         )}
         <Button label="Add food or drink" onPress={() => set_sheet("manual")} />
         {entries?.length === 0 && (
-          <Text style={[type.body, { marginTop: 16 }]} testID="log-empty">
-            Nothing logged yet.
-          </Text>
+          <EmptyState
+            testID="log-empty"
+            icon="restaurant-outline"
+            title="Nothing logged yet"
+            body="Add a meal or drink, or tap Add to log on any recipe. Your day fills in here."
+          />
         )}
         {group_by_day(entries ?? []).map((group) => (
           <View key={group.day}>
+            {/* Today's list is "Logged today", so it doesn't repeat the Today card's heading right above it. */}
             <Text style={type.heading} accessibilityRole="header">
-              {day_label(group.day, now)}
+              {group.day === today ? "Logged today" : day_label(group.day, now)}
             </Text>
             {group.day !== today && show_calories && (
               <>
@@ -347,7 +363,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
         <View onLayout={(event) => (week_at.current = event.nativeEvent.layout.y)}>
           <WeekLookBack
             ref={week_toggle}
-            facts={look_back}
+            week={look_back}
             open={week_open}
             on_toggle={() => set_week_open(!week_open)}
             weekly={

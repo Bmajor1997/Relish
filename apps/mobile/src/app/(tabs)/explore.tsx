@@ -231,7 +231,7 @@ export default function ExploreScreen() {
       renderItem={({ item }) => (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${item.title}, ${item.entries.length} recipes`}
+          accessibilityLabel={`${item.title}, ${item.entries.length} ${item.entries.length === 1 ? "recipe" : "recipes"}`}
           accessibilityHint="Opens this collection"
           onPress={() => choose_collection(item.id)}
           style={{ width: row_tile, backgroundColor: colors.surface, borderRadius: 16, overflow: "hidden" }}
@@ -246,7 +246,7 @@ export default function ExploreScreen() {
           />
           <View style={{ padding: 12, gap: 4 }}>
             <Text style={[type.body, { minHeight: 44 * fontScale }]}>{item.title}</Text>
-            <Text style={type.muted}>{`${item.entries.length} recipes`}</Text>
+            <Text style={type.muted}>{`${item.entries.length} ${item.entries.length === 1 ? "recipe" : "recipes"}`}</Text>
           </View>
         </Pressable>
       )}
@@ -303,7 +303,12 @@ export default function ExploreScreen() {
           ))}
         </View>
       )}
-      {!curated && <Text style={type.muted} accessibilityLiveRegion="polite">{`${visible.length} recipes`}</Text>}
+      {!curated && (
+        <Text
+          style={type.muted}
+          accessibilityLiveRegion="polite"
+        >{`${visible.length} ${visible.length === 1 ? "recipe" : "recipes"}`}</Text>
+      )}
       {!!filters.diet && (
         <Text style={type.muted}>
           Matches the ingredients in the version that opens. Check packaged labels and allergens before cooking.
@@ -343,7 +348,7 @@ export default function ExploreScreen() {
           borderWidth: 1,
           borderColor: colors.border,
           borderRadius: 14,
-          paddingLeft: 14,
+          paddingLeft: 16,
           paddingRight: 4,
         }}
       >
@@ -404,7 +409,7 @@ export default function ExploreScreen() {
                 minWidth: 22,
                 height: 22,
                 borderRadius: 11,
-                paddingHorizontal: 5,
+                paddingHorizontal: 4,
                 alignItems: "center",
                 justifyContent: "center",
                 backgroundColor: colors.accent,
@@ -441,7 +446,7 @@ export default function ExploreScreen() {
         initialNumToRender={4}
         windowSize={5}
         keyboardShouldPersistTaps="handled"
-        renderItem={({ item }) =>
+        renderItem={({ item, index }) =>
           item.pinned ? (
             pinned
           ) : item.intro ? (
@@ -467,7 +472,8 @@ export default function ExploreScreen() {
               {collection_cards(collections.slice(0, 3))}
             </View>
           ) : item.section ? (
-            <Text style={[type.display, { marginTop: 20 }]} accessibilityRole="header">
+            // The first heading sits right under search; later ones get room above them.
+            <Text style={[type.display, { marginTop: index === 2 ? 0 : 20 }]} accessibilityRole="header">
               {item.section}
             </Text>
           ) : item.collections ? (
@@ -584,14 +590,17 @@ export default function ExploreScreen() {
           <Chip label="Clear all" onPress={() => reset(true)} />
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`Show ${visible.length} recipes`}
+            accessibilityLabel={`Show ${visible.length} ${visible.length === 1 ? "recipe" : "recipes"}`}
             onPress={() => {
               set_sheet(false);
               set_grid(true);
             }}
             style={{ minHeight: 48, backgroundColor: colors.accent, padding: 12, borderRadius: 14, alignItems: "center" }}
           >
-            <Text accessibilityLiveRegion="polite" style={{ color: colors.accentText }}>{`Show ${visible.length} recipes`}</Text>
+            <Text
+              accessibilityLiveRegion="polite"
+              style={{ color: colors.accentText }}
+            >{`Show ${visible.length} ${visible.length === 1 ? "recipe" : "recipes"}`}</Text>
           </Pressable>
         </KitchenSheet>
       )}

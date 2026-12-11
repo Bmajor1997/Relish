@@ -70,12 +70,12 @@ export function ExploreCard({
         <View style={{ height: width * 0.75, overflow: "hidden" }}>
           <RecipeCover id={dish.id} title={title} kind={dish.kind} source={dish.source} width={width} height={width * 0.75} />
         </View>
-        <View style={{ padding: 12, gap: 6 }}>
+        <View style={{ padding: 12, gap: 8 }}>
           <Text numberOfLines={2} style={[type.body, { fontWeight: "600", lineHeight: 22, minHeight: 44 * fontScale }]}>
             {title}
           </Text>
           <Text style={type.muted}>{[`${kind} · ${time}`, ...facts].join(" · ")}</Text>
-          <View style={{ minHeight: 28 * fontScale, gap: 6 }}>
+          <View style={{ minHeight: 28 * fontScale, gap: 8 }}>
             <CardBadges badges={badges} />
           </View>
         </View>

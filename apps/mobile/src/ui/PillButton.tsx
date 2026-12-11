@@ -45,7 +45,7 @@ const create_styles = (colors: Palette) =>
       flexDirection: "row",
       alignItems: "center",
       justifyContent: "center",
-      gap: 10,
+      gap: 12,
       paddingHorizontal: 20,
     },
     pillFilled: { backgroundColor: colors.text },

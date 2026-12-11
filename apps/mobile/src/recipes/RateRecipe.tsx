@@ -114,7 +114,7 @@ export function RateRecipe({ kind, dish }: { kind: Kind; dish: string }) {
               borderWidth: 1,
               borderColor: colors.border,
               borderRadius: 14,
-              padding: 14,
+              padding: 16,
               marginTop: 12,
               textAlignVertical: "top",
             }}

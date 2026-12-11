@@ -97,5 +97,5 @@ const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     pad: { paddingHorizontal: 20 },
-    tabsRow: { marginHorizontal: 16, marginTop: 16, marginBottom: 6 },
+    tabsRow: { marginHorizontal: 16, marginTop: 16, marginBottom: 8 },
   });

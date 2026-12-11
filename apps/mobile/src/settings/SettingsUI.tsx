@@ -109,19 +109,19 @@ export function Row({
 const create_styles = (colors: Palette, type = create_type(colors)) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
-    content: { paddingHorizontal: 20, gap: 18, width: "100%", maxWidth: 720, alignSelf: "center" },
-    back: { flexDirection: "row", alignItems: "center", minHeight: 48, gap: 6, alignSelf: "flex-start" },
-    group: { gap: 10 },
+    content: { paddingHorizontal: 20, gap: 16, width: "100%", maxWidth: 720, alignSelf: "center" },
+    back: { flexDirection: "row", alignItems: "center", minHeight: 48, gap: 8, alignSelf: "flex-start" },
+    group: { gap: 12 },
     card: { borderWidth: 1, borderColor: colors.border, borderRadius: 18, overflow: "hidden", backgroundColor: colors.surface },
     row: {
       minHeight: 84,
       padding: 16,
       flexDirection: "row",
       alignItems: "center",
-      gap: 14,
+      gap: 16,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
-    copy: { flex: 1, gap: 6 },
+    copy: { flex: 1, gap: 8 },
     label: { ...type.body, fontWeight: "600" },
   });

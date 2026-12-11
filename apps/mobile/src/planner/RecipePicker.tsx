@@ -101,9 +101,9 @@ const create_styles = (colors: Palette) =>
   StyleSheet.create({
     fill: { flex: 1 },
     backdrop: { flex: 1, minHeight: 24, backgroundColor: "rgba(0,0,0,0.45)" },
-    sheet: { flexShrink: 1, backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 6 },
+    sheet: { flexShrink: 1, backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 8 },
     tabs: { flexDirection: "row", gap: 8 },
-    input: { minHeight: 48, borderRadius: 14, backgroundColor: colors.surface, paddingHorizontal: 14, color: colors.text, fontSize: 16 },
+    input: { minHeight: 48, borderRadius: 14, backgroundColor: colors.surface, paddingHorizontal: 16, color: colors.text, fontSize: 16 },
     row: {
       paddingVertical: 12,
       borderBottomWidth: StyleSheet.hairlineWidth,

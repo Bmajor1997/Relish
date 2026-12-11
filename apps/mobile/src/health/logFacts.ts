@@ -74,6 +74,14 @@ export const EXTRA_LABELS: Record<ExtraKey, { label: string; unit: string; spoke
 /** One shown nutrient: `value` on screen, `spoken` for screen readers ("—" is read as "not known"). */
 export type ExtraPart = { key: string; label: string; value: string; spoken: string };
 
+/**
+ * Grams the way nutrition labels show them, everywhere in the app: whole grams, and "<1" for more than nothing but
+ * under a gram (so 0.1 g of protein is neither "0" nor a precise-looking "0.1").
+ */
+export function grams_text(grams: number): string {
+  return grams > 0 && grams < 1 ? "<1" : Math.round(grams).toLocaleString("en-US");
+}
+
 /** Shown when nothing logged today has a number for a nutrient, in place of a misleading "0 g". */
 export const NOT_KNOWN_MARK = "—";
 
@@ -85,11 +93,12 @@ export function extra_part(totals: ExtraTotals, key: ExtraKey): ExtraPart {
   const { label, unit, spoken } = EXTRA_LABELS[key];
   if (totals.known[key] === 0) return { key, label, value: NOT_KNOWN_MARK, spoken: "not known" };
   const amount = key === "fruit_veg_servings" ? Math.round(totals[key] * 2) / 2 : Math.round(totals[key]);
+  const under_a_gram = unit === "g" && grams_text(totals[key]) === "<1";
   const plural = unit === "serving" && amount !== 1 ? "s" : "";
-  const shown = `${amount.toLocaleString("en-US")} ${unit}${plural}`;
-  // "1 gram", "2 grams", "1 serving", "2 servings".
-  const spoken_unit = amount === 1 ? spoken.replace(/s$/, "") : spoken.endsWith("s") ? spoken : `${spoken}s`;
-  const said = `${amount.toLocaleString("en-US")} ${spoken_unit}`;
+  const shown = `${under_a_gram ? "<1" : amount.toLocaleString("en-US")} ${unit}${plural}`;
+  // "1 gram", "2 grams", "1 serving", "2 servings", "less than 1 gram".
+  const spoken_unit = amount === 1 || under_a_gram ? spoken.replace(/s$/, "") : spoken.endsWith("s") ? spoken : `${spoken}s`;
+  const said = under_a_gram ? `less than 1 ${spoken_unit}` : `${amount.toLocaleString("en-US")} ${spoken_unit}`;
   return totals.known[key] < totals.entries
     ? { key, label, value: `At least ${shown} (partial)`, spoken: `at least ${said}, partial` }
     : { key, label, value: shown, spoken: said };
@@ -138,19 +147,48 @@ export type DaySummary = { day: string; entries: number; calories: number | null
  * averages. Calories only when they are shown. Empty when nothing was logged this week.
  */
 export function week_look_back(days: readonly DaySummary[], show_calories = true): string[] {
+  const week = week_stats(days, show_calories);
+  return week.headline ? [week.headline, ...week.stats.map((stat) => stat.spoken)] : [];
+}
+
+/** One tile of the week's summary: a big number, what it counts, and the sentence a screen reader hears for it. */
+export type WeekStat = {
+  key: "calories" | "protein_g" | "carbs_g" | "fat_g" | "fiber_g" | "fruit_veg_servings" | "water";
+  /** "522", "1.5". */
+  value: string;
+  /** "calories a day", "g protein a day", "glasses of water in all". */
+  label: string;
+  /** "3 of 4 logged days with complete details", when not every logged day counts. */
+  note: string | null;
+  /** "Calories: about 522 a day." */
+  spoken: string;
+};
+
+/**
+ * The week's summary as data: "You logged something on 2 of 4 days." and one stat a tile, averaged over the logged
+ * days that know it. Plain facts, no scores. Calories only while they're shown. Nothing logged: no headline.
+ */
+export function week_stats(days: readonly DaySummary[], show_calories = true): { headline: string | null; stats: WeekStat[] } {
   const logged = days.filter((d) => d.entries > 0 || d.water > 0);
-  if (!logged.length) return [];
+  if (!logged.length) return { headline: null, stats: [] };
   const with_food = days.filter((d) => d.entries > 0);
   const sum = (pick: (d: DaySummary) => number) => days.reduce((n, d) => n + pick(d), 0);
-  const qualification = (count: number) =>
-    count < with_food.length ? ` (${count} of ${with_food.length} logged days with complete details)` : "";
-  const facts = [`You logged something on ${logged.length} of ${days.length} day${days.length === 1 ? "" : "s"}.`];
+  const note = (count: number) => (count < with_food.length ? `${count} of ${with_food.length} logged days with complete details` : null);
+  const qualification = (count: number) => (count < with_food.length ? ` (${note(count)})` : "");
+  const headline = `You logged something on ${logged.length} of ${days.length} day${days.length === 1 ? "" : "s"}.`;
+  const stats: WeekStat[] = [];
   if (with_food.length) {
     const calories = with_food.filter((d) => d.calories !== null);
-    if (show_calories && calories.length)
-      facts.push(
-        `Calories: about ${Math.round(calories.reduce((n, d) => n + (d.calories ?? 0), 0) / calories.length).toLocaleString("en-US")} a day${qualification(calories.length)}.`,
-      );
+    if (show_calories && calories.length) {
+      const average = Math.round(calories.reduce((n, d) => n + (d.calories ?? 0), 0) / calories.length).toLocaleString("en-US");
+      stats.push({
+        key: "calories",
+        value: average,
+        label: "calories a day",
+        note: note(calories.length),
+        spoken: `Calories: about ${average} a day${qualification(calories.length)}.`,
+      });
+    }
     for (const [key, label, unit] of [
       ["protein_g", "Protein", "g"],
       ["carbs_g", "Carbs", "g"],
@@ -162,12 +200,28 @@ export function week_look_back(days: readonly DaySummary[], show_calories = true
       if (!measured.length) continue;
       const average = measured.reduce((total, day) => total + day.extras[key], 0) / measured.length;
       const value = key === "fruit_veg_servings" ? Math.round(average * 2) / 2 : Math.round(average);
-      facts.push(`${label}: about ${value} ${unit}${unit === "serving" && value !== 1 ? "s" : ""} a day${qualification(measured.length)}.`);
+      const units = `${unit}${unit === "serving" && value !== 1 ? "s" : ""}`;
+      stats.push({
+        key,
+        value: String(value),
+        label: unit === "g" ? `g ${label.toLowerCase()} a day` : `${units} of fruit and veg a day`,
+        note: note(measured.length),
+        spoken: `${label}: about ${value} ${units} a day${qualification(measured.length)}.`,
+      });
     }
   }
   const water = sum((d) => d.water);
-  if (water) facts.push(`Water: ${water} glass${water === 1 ? "" : "es"} in all.`);
-  return facts;
+  if (water) {
+    const glasses = `glass${water === 1 ? "" : "es"}`;
+    stats.push({
+      key: "water",
+      value: String(water),
+      label: `${glasses} of water in all`,
+      note: null,
+      spoken: `Water: ${water} ${glasses} in all.`,
+    });
+  }
+  return { headline, stats };
 }
 
 export const LOW_GOAL_MESSAGE = "For a goal under 1,200 calories, it's best to talk with a doctor or dietitian.";

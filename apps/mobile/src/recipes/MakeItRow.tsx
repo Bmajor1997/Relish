@@ -2,9 +2,11 @@
 // Prep, Cook and Serves. Choosing one switches the page to that version; the chip then shows as selected. Premium
 // versions show a small lock for free accounts and keep the existing Premium path.
 import Ionicons from "@expo/vector-icons/Ionicons";
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import type { MakeItChip } from "./makeIt";
+import { tick_haptic } from "../ui/haptics";
 
 /** A wine glass with a line through it: "no drinks". Ionicons has no such icon. */
 function NoDrinksIcon({ color, slash }: { color: string; slash: string }) {
@@ -60,7 +62,10 @@ export function MakeItRow({
               accessibilityHint={chip.selected ? "Shows the regular recipe" : chip.hint}
               accessibilityState={{ selected: chip.selected, disabled: busy, busy }}
               disabled={busy}
-              onPress={() => on_choose(chip)}
+              onPress={() => {
+                tick_haptic();
+                on_choose(chip);
+              }}
               style={({ pressed }) => [
                 styles.chip,
                 chip.selected && { backgroundColor: colors.accent, borderColor: colors.accent },
@@ -69,6 +74,9 @@ export function MakeItRow({
             >
               {chip.icon === "no-drinks" ? (
                 <NoDrinksIcon color={ink} slash={chip.selected ? colors.accent : colors.surface} />
+              ) : chip.icon === "no-gluten" ? (
+                // Ionicons has no grain; this is the one icon from the bundled MaterialCommunityIcons set.
+                <MaterialCommunityIcons name="barley-off" size={22} color={ink} accessible={false} />
               ) : (
                 <Ionicons name={chip.icon as keyof typeof Ionicons.glyphMap} size={20} color={ink} accessible={false} />
               )}
@@ -90,7 +98,7 @@ export function MakeItRow({
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     wrap: { marginTop: 16, gap: 8 },
-    row: { gap: 10, paddingRight: 20 },
+    row: { gap: 12, paddingRight: 20 },
     chip: {
       minHeight: 56,
       minWidth: 44,
@@ -104,7 +112,7 @@ const create_styles = (colors: Palette) =>
       borderColor: colors.control,
       backgroundColor: colors.surface,
     },
-    copy: { gap: 1 },
+    copy: { gap: 2 },
     label: { fontSize: 16, fontWeight: "700" },
-    detail: { fontSize: 13, lineHeight: 17 },
+    detail: { fontSize: 14, lineHeight: 18 },
   });

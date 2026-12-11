@@ -1,8 +1,10 @@
 import Constants from "expo-constants";
-import { router } from "expo-router";
-import { useState } from "react";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import { Linking, Text } from "react-native";
 import { useApp } from "../../AppContext";
+import type { CalorieGoals } from "../../health/logFacts";
+import { health_row_detail } from "../../settings/healthRowDetail";
 import { CATEGORIES, type Category, Group, Row, SettingsScreen } from "../../settings/SettingsUI";
 import { usePreferences } from "../../settings/PreferencesProvider";
 import { DIET_CHOICES } from "../../onboarding/onboarding";
@@ -18,7 +20,21 @@ export function version_line(version: string | null | undefined): string {
 
 export default function Settings() {
   const { type } = useTheme();
-  const { user } = useApp();
+  const { user, log } = useApp();
+  // The Log's calorie goal, read again each time Settings comes to the front (it may have changed on the Log).
+  const [calorie_goals, set_calorie_goals] = useState<CalorieGoals | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      let live = true;
+      void log?.get_goals().then(
+        (value) => live && set_calorie_goals(value),
+        () => {},
+      );
+      return () => {
+        live = false;
+      };
+    }, [log]),
+  );
   const { values, ready } = usePreferences();
   const { values: taste } = useOnboarding();
   const [link_problem, set_link_problem] = useState<string | null>(null);
@@ -29,12 +45,12 @@ export default function Settings() {
       : DIET_CHOICES.filter((c) => c.diet && taste.diets.includes(c.diet))
           .map((c) => c.label)
           .join(", ");
-  const goal_count = taste.goals?.length ?? 0;
-  const health = [
-    goal_count ? `${goal_count} ${goal_count === 1 ? "goal" : "goals"}` : "No goals",
-    taste.show_calories === false ? "Calories hidden" : "Calories shown",
-    `${taste.water_glass_fl_oz ?? 8} fl oz glass`,
-  ].join(" · ");
+  const health = health_row_detail({
+    calorie_goals,
+    goal_count: taste.goals?.length ?? 0,
+    show_calories: taste.show_calories !== false,
+    glass_fl_oz: taste.water_glass_fl_oz ?? 8,
+  });
   const pages = legal_page_urls(process.env.EXPO_PUBLIC_API_BASE_URL);
   const open = (category: Category) => router.push({ pathname: "/settings/[category]", params: { category } });
   const open_link = (url: string) => {

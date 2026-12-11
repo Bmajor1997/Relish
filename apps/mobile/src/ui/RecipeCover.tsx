@@ -71,7 +71,7 @@ export function RecipeCover({
           photo
         )
       ) : (
-        <View style={{ padding: 12, gap: 6, alignItems: "center" }}>
+        <View style={{ padding: 12, gap: 8, alignItems: "center" }}>
           <Ionicons
             name={kind === "cocktail" ? "wine-outline" : "restaurant-outline"}
             size={28}

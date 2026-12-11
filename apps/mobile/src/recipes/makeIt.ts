@@ -13,7 +13,10 @@ export type MakeItChip = {
   label: string;
   /** What the chip does, for screen readers ("Shows a lighter version of this recipe"). */
   hint: string;
-  /** A decorative icon (Ionicons name); "no-drinks" is drawn as a wine glass with a line through it. */
+  /**
+   * A decorative icon (Ionicons name). Two aren't Ionicons: "no-drinks" is a wine glass with a line through it and
+   * "no-gluten" a stalk of grain with a line through it.
+   */
   icon: string;
   /** Part of Premium: a free account sees a small lock and the existing Premium path. */
   premium: boolean;
@@ -44,7 +47,7 @@ const ICONS: Record<MakeItKey, string> = {
   vegetarian: "nutrition-outline",
   vegan: "flower-outline",
   "dairy-free": "water-outline",
-  "gluten-free": "ban-outline",
+  "gluten-free": "no-gluten",
   "nut-free": "shield-checkmark-outline",
   "low-carb": "trending-down-outline",
   "non-vegetarian": "fish-outline",

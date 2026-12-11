@@ -8,6 +8,7 @@ import { day_label } from "../planner/mealPlan";
 import type { Kind } from "../recipes/types";
 import { useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { amount_label, at_date, clean_amount, local_at, MAX_AMOUNT, MIN_AMOUNT } from "./portionLog";
+import { tick_haptic } from "../ui/haptics";
 
 const QUICK = [0.5, 1, 1.5, 2];
 
@@ -83,7 +84,10 @@ export function AmountControl({ kind, amount, on_change }: { kind: Kind; amount:
             accessibilityRole="button"
             accessibilityState={{ selected: amount === n }}
             accessibilityLabel={amount_label(kind, n)}
-            onPress={() => on_change(n)}
+            onPress={() => {
+              if (amount !== n) tick_haptic();
+              on_change(n);
+            }}
             style={[styles.chip, amount === n && { backgroundColor: colors.accent }]}
           >
             <Text style={[styles.chipText, amount === n && { color: colors.accentText }]}>{amount_label(kind, n)}</Text>
@@ -127,7 +131,7 @@ export function WhenControl({
         accessibilityRole="button"
         accessibilityLabel="Set to now"
         onPress={on_now ?? (() => on_change(local_at(now)))}
-        style={{ paddingVertical: 6 }}
+        style={{ paddingVertical: 8 }}
       >
         <Text style={styles.link}>Now</Text>
       </Pressable>
@@ -135,10 +139,32 @@ export function WhenControl({
   );
 }
 
-export function LogTextAction({ label, on_press, hint }: { label: string; on_press: () => void; hint?: string }) {
+/**
+ * A text button in the accent color. With an `icon` it's a small outlined pill instead (the Today card's "Edit goal"
+ * and "This week"), so the card's actions read as buttons rather than loose words.
+ */
+export function LogTextAction({
+  label,
+  on_press,
+  hint,
+  icon,
+}: {
+  label: string;
+  on_press: () => void;
+  hint?: string;
+  icon?: keyof typeof Ionicons.glyphMap;
+}) {
+  const { colors } = useTheme();
   const styles = useThemedStyles(create_styles);
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityHint={hint} onPress={on_press} style={styles.action}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityHint={hint}
+      onPress={on_press}
+      style={({ pressed }) => [styles.action, icon && styles.pill, pressed && { opacity: 0.7 }]}
+    >
+      {icon && <Ionicons name={icon} size={18} color={colors.accentInk} accessible={false} importantForAccessibility="no" />}
       <Text style={styles.link}>{label}</Text>
     </Pressable>
   );
@@ -240,9 +266,18 @@ export function PortionCaloriesInput({
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     action: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start" },
+    pill: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      paddingHorizontal: 16,
+      borderRadius: 22,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
     time: { marginTop: 12, borderTopWidth: 1, borderTopColor: colors.border },
     timeRow: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 8 },
-    field: { gap: 6, marginTop: 12 },
+    field: { gap: 8, marginTop: 12 },
     input: {
       minHeight: 48,
       paddingHorizontal: 12,
@@ -263,8 +298,8 @@ const create_styles = (colors: Palette) =>
       justifyContent: "center",
     },
     value: { color: colors.text, fontSize: 18, fontWeight: "700", minWidth: 120, textAlign: "center" },
-    chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 },
-    chip: { minHeight: 40, paddingHorizontal: 14, borderRadius: 20, backgroundColor: colors.surface, justifyContent: "center" },
+    chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
+    chip: { minHeight: 40, paddingHorizontal: 16, borderRadius: 20, backgroundColor: colors.surface, justifyContent: "center" },
     chipText: { color: colors.text, fontWeight: "600" },
     link: { color: colors.accentInk, fontWeight: "600", fontSize: 16 },
   });

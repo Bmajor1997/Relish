@@ -458,7 +458,8 @@ it("splits the calorie bar into colored sections by source, with a legend and on
   );
   const sections = bar.findAll((i) => typeof i.props.testID === "string" && (i.props.testID as string).startsWith("bar-"));
   expect(sections.map((i) => i.props.testID)).toEqual(["bar-protein", "bar-carbs", "bar-fat", "bar-other"]);
-  const width = (i: Instance) => parseFloat(String((i.props.style as { width: string }[])[1].width));
+  const width = (i: Instance) =>
+    parseFloat(String(Object.assign({}, ...(i.props.style as ({ width?: string } | null)[]).filter(Boolean)).width));
   expect(sections.reduce((n, i) => n + width(i), 0)).toBeCloseTo((597 / 2000) * 100, 3);
   // The legend shows each color's name and number; the bar's sentence already says them, so screen readers skip it.
   const legend = tree.root.findAllByProps({ testID: "log-macros" })[0];

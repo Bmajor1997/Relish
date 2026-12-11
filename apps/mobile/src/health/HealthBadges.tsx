@@ -32,7 +32,7 @@ export function RecipeBadges({ badges }: { badges: readonly Badge[] }) {
   const { colors, type } = useTheme();
   if (!badges.length) return null;
   return (
-    <View testID="recipe-badges" style={{ gap: 6, marginTop: 12 }}>
+    <View testID="recipe-badges" style={{ gap: 8, marginTop: 12 }}>
       <View style={styles.row}>
         {badges.map((badge) => (
           <View
@@ -54,7 +54,7 @@ export function RecipeBadges({ badges }: { badges: readonly Badge[] }) {
 export const spoken_badges = (badges: readonly Badge[]): string => badges.map((b) => `, ${BADGE_LABELS[b].toLowerCase()}`).join("");
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
-  pill: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 9, paddingVertical: 3, maxWidth: "100%" },
+  row: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  pill: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 8, paddingVertical: 4, maxWidth: "100%" },
   text: { fontSize: 12, lineHeight: 16, fontWeight: "700", flexShrink: 1 },
 });

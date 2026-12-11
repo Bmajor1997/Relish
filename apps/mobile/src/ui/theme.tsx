@@ -13,11 +13,11 @@ export function create_type(colors: Palette) {
   return StyleSheet.create({
     display: { color: colors.text, fontSize: 28, lineHeight: 34, fontFamily: fonts.display },
     title: { color: colors.text, fontSize: 24, lineHeight: 30, fontFamily: fonts.display },
-    heading: { color: colors.text, fontSize: 20, lineHeight: 26, fontFamily: fonts.display, marginTop: 22, marginBottom: 8 },
+    heading: { color: colors.text, fontSize: 20, lineHeight: 26, fontFamily: fonts.display, marginTop: 24, marginBottom: 8 },
     label: { color: colors.muted, fontSize: 12, fontWeight: "600", letterSpacing: 0.6 },
     body: { color: colors.text, fontSize: 16, lineHeight: 24 },
     muted: { color: colors.muted, fontSize: 14, lineHeight: 20 },
-    error: { color: colors.danger, fontSize: 15, lineHeight: 22 },
+    error: { color: colors.danger, fontSize: 16, lineHeight: 24 },
   });
 }
 

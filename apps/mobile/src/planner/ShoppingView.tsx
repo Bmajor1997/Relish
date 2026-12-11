@@ -3,7 +3,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
 import { type ComponentRef, useCallback, useRef, useState } from "react";
-import { ActivityIndicator, BackHandler, Modal, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from "react-native";
+import { BackHandler, Modal, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../AppContext";
 import { open_kitchen } from "../planner/kitchen";
@@ -23,6 +23,8 @@ import { group_by_aisle } from "./aisles";
 import { format_quantity } from "../recipes/scale";
 import type { SavedRecipe } from "../recipes/types";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { EmptyState } from "../ui/EmptyState";
+import { ListPlaceholder } from "../ui/ListPlaceholder";
 
 /** `initial_note`: a message from where the person came from (the planner's "Added this week's ingredients..."). */
 export function ShoppingView({ initial_note }: { initial_note?: string | null } = {}) {
@@ -175,8 +177,8 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
 
   if (!items)
     return (
-      <View style={[styles.screen, { justifyContent: "center" }]}>
-        <ActivityIndicator size="large" color={colors.accentInk} accessibilityLabel="Loading your shopping list" />
+      <View style={styles.screen}>
+        <ListPlaceholder label="Loading your shopping list" thumbnail={false} />
       </View>
     );
   const left = items.filter((i) => !i.checked);
@@ -265,10 +267,11 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
         </View>
         {!items.length && !load_failed && (
           <View style={{ marginTop: 16 }}>
-            <Text style={type.heading} accessibilityRole="header">
-              Your list is empty
-            </Text>
-            <Text style={type.muted}>Type an item above, or add the ingredients of a saved recipe or of your planned meals.</Text>
+            <EmptyState
+              icon="cart-outline"
+              title="Your list is empty"
+              body="Type an item above, or add the ingredients of a saved recipe or of your planned meals."
+            />
 
             {pending.length > 0 ? (
               <Button
@@ -496,13 +499,13 @@ const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     row: { flexDirection: "row", alignItems: "center", gap: 4, paddingVertical: 4 },
-    addRow: { flexDirection: "row", gap: 8, marginTop: 14, alignItems: "center" },
+    addRow: { flexDirection: "row", gap: 8, marginTop: 16, alignItems: "center" },
     input: {
       flex: 1,
       minHeight: 48,
       borderRadius: 14,
       backgroundColor: colors.surface,
-      paddingHorizontal: 14,
+      paddingHorizontal: 16,
       color: colors.text,
       fontSize: 16,
     },
@@ -511,6 +514,6 @@ const create_styles = (colors: Palette) =>
     recipeLink: { flexDirection: "row", alignItems: "center", gap: 4, alignSelf: "flex-start", minHeight: 44, marginTop: 8 },
     backdrop: { flex: 1, backgroundColor: colors.scrim },
     iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
-    confirm: { marginTop: 12, padding: 14, borderRadius: 16, backgroundColor: colors.surface, gap: 4 },
-    sheet: { backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 6 },
+    confirm: { marginTop: 12, padding: 16, borderRadius: 16, backgroundColor: colors.surface, gap: 4 },
+    sheet: { backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 8 },
   });

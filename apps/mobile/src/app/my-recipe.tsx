@@ -249,7 +249,7 @@ export default function MyRecipeScreen() {
     );
 
   const field = (label: string, key: keyof OwnRecipeForm, options: { placeholder?: string; lines?: number; hint?: string } = {}) => (
-    <View style={{ marginTop: 14 }}>
+    <View style={{ marginTop: 16 }}>
       <Text style={type.label}>{label.toUpperCase()}</Text>
       {options.hint && <Text style={[type.muted, { marginTop: 2 }]}>{options.hint}</Text>}
       <TextInput
@@ -355,7 +355,7 @@ export default function MyRecipeScreen() {
               field("Alcohol-free version (optional)", "non_alcoholic_version", { placeholder: "How to make it without alcohol" })}
           </>
         )}
-        <View style={[styles.row, { marginTop: 14 }]}>
+        <View style={[styles.row, { marginTop: 16 }]}>
           {number_field("Serves", "servings")}
           {number_field("Prep minutes", "prep_minutes")}
           {number_field("Cook minutes", "cook_minutes")}
@@ -376,7 +376,7 @@ export default function MyRecipeScreen() {
         })}
         {field("Notes (optional)", "note", { lines: 2, placeholder: "Tips, swaps, where it's from" })}
 
-        <Text style={[type.label, { marginTop: 18 }]}>ALLERGENS</Text>
+        <Text style={[type.label, { marginTop: 16 }]}>ALLERGENS</Text>
         <Text style={[type.muted, { marginTop: 2 }]}>
           {drink
             ? "Ones your ingredients name are ticked for you. Tick any others, or add one under Other."
@@ -417,7 +417,7 @@ export default function MyRecipeScreen() {
           />
         )}
 
-        <Text style={[type.label, { marginTop: 18 }]}>PHOTO (OPTIONAL)</Text>
+        <Text style={[type.label, { marginTop: 16 }]}>PHOTO (OPTIONAL)</Text>
         <View style={styles.photoRow}>
           {photo.uri ? (
             <Image source={{ uri: photo.uri }} style={styles.photo} accessibilityLabel={`Photo of ${form.title || "your recipe"}`} />
@@ -490,20 +490,20 @@ const create_styles = (colors: Palette) =>
     textLink: { minHeight: 44, justifyContent: "center" },
     linkText: { color: colors.accentInk, fontSize: 16, fontWeight: "600" },
     chips: { flexDirection: "row", flexWrap: "wrap", marginTop: 8 },
-    row: { flexDirection: "row", gap: 10 },
+    row: { flexDirection: "row", gap: 12 },
     input: {
-      marginTop: 6,
+      marginTop: 8,
       minHeight: 48,
       borderRadius: 14,
       backgroundColor: colors.surface,
-      paddingHorizontal: 14,
-      paddingVertical: 10,
+      paddingHorizontal: 16,
+      paddingVertical: 12,
       color: colors.text,
       fontSize: 16,
     },
     photoRow: { flexDirection: "row", gap: 12, marginTop: 8, alignItems: "center" },
     photo: { width: 96, height: 96, borderRadius: 14 },
     noPhoto: { backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" },
-    confirm: { marginTop: 12, padding: 14, borderRadius: 16, backgroundColor: colors.surface, gap: 4 },
+    confirm: { marginTop: 12, padding: 16, borderRadius: 16, backgroundColor: colors.surface, gap: 4 },
     deleteLink: { minHeight: 44, justifyContent: "center", alignSelf: "center", marginTop: 12 },
   });

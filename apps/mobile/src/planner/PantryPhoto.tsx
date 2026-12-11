@@ -166,14 +166,14 @@ export function PantryPhoto({
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
-    box: { marginTop: 12, padding: 14, borderRadius: 16, backgroundColor: colors.surface, gap: 6 },
-    wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginVertical: 6 },
+    box: { marginTop: 12, padding: 16, borderRadius: 16, backgroundColor: colors.surface, gap: 8 },
+    wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginVertical: 8 },
     tick: {
       flexDirection: "row",
       alignItems: "center",
-      gap: 6,
-      paddingHorizontal: 10,
-      paddingVertical: 6,
+      gap: 8,
+      paddingHorizontal: 12,
+      paddingVertical: 8,
       borderRadius: 14,
       borderWidth: 1,
       borderColor: colors.border,

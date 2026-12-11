@@ -128,9 +128,9 @@ function BuiltNutrition({ facts, summary, heading_ref }: { facts: BuiltFacts; su
       <Text style={type.muted}>{per_serving_basis(facts.servings)}</Text>
       <NutrientGrid rows={rows} />
       {n.at_least.length > 0 && (
-        <Text style={[type.muted, { marginTop: 6 }]}>{"+ means at least: salt to taste or oil soaked up in frying isn't counted."}</Text>
+        <Text style={[type.muted, { marginTop: 8 }]}>{"+ means at least: salt to taste or oil soaked up in frying isn't counted."}</Text>
       )}
-      {n.left_out.length > 0 && <Text style={[type.muted, { marginTop: 6 }]}>{`Not counted: ${n.left_out.join("; ")}.`}</Text>}
+      {n.left_out.length > 0 && <Text style={[type.muted, { marginTop: 8 }]}>{`Not counted: ${n.left_out.join("; ")}.`}</Text>}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={open ? "Hide how it's worked out" : "How it's worked out"}
@@ -214,7 +214,7 @@ function EstimatedNutrition({
         <>
           <Text style={type.muted}>{`AI estimate for one serving (of ${recipe.servings || 1}), not checked against a food database.`}</Text>
           <NutrientGrid rows={nutrition_rows(nutrition)} />
-          <Text style={[type.muted, { marginTop: 6 }]}>
+          <Text style={[type.muted, { marginTop: 8 }]}>
             {[
               nutrition.confidence === "low" ? "A rough estimate: some amounts in the recipe are vague." : "",
               nutrition.note,
@@ -246,7 +246,7 @@ const create_styles = (colors: Palette) =>
   StyleSheet.create({
     grid: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 8 },
     // Two tiles to a row (2 by 2 for the main four and for the rest), so none is left alone at full width.
-    cell: { flexBasis: "40%", flexGrow: 1, padding: 10, borderRadius: 12, backgroundColor: colors.surface },
+    cell: { flexBasis: "40%", flexGrow: 1, padding: 12, borderRadius: 12, backgroundColor: colors.surface },
     value: { color: colors.text, fontSize: 18, fontWeight: "700" },
     link: { color: colors.accentInk, fontWeight: "600" },
   });

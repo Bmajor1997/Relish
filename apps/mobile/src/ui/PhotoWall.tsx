@@ -151,5 +151,5 @@ const create_styles = (colors: Palette) =>
     row: { flexDirection: "row", gap: WALL_GAP, marginBottom: WALL_GAP },
     tile: { width: WALL_TILE, height: WALL_TILE, borderRadius: 16, backgroundColor: colors.surface },
     caption: { paddingHorizontal: 20, marginTop: 12 },
-    tip: { marginHorizontal: 16, marginTop: 10 },
+    tip: { marginHorizontal: 16, marginTop: 12 },
   });

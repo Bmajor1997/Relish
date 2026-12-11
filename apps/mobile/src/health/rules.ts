@@ -94,6 +94,8 @@ export const ESTIMATE_MAX_SATURATED_FAT_G = 340;
 export const ESTIMATE_MAX_SODIUM_MG = 20000;
 /** Per gram, the Atwater factors the bar's colored sections use: protein and carbs 4 calories, fat 9. */
 export const CALORIES_PER_G = { protein_g: 4, carbs_g: 4, fat_g: 9 } as const;
+/** Pure alcohol (ethanol), calories a gram (USDA). */
+export const ALCOHOL_CALORIES_PER_G = 7;
 
 // --- Pantry (produce.ts). Typical fridge times, from the USDA FoodKeeper app, rounded down to be careful.
 export const USE_SOON_DAYS = {

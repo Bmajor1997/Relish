@@ -13,11 +13,11 @@ const meal = (protein_g: number | null, carbs_g: number | null, fat_g: number | 
 describe("macro calories", () => {
   it("counts protein and carbs at 4 calories a gram and fat at 9, with the rest as Other", () => {
     // 34 g protein (136), 81 g carbs (324), 1 g fat (9): 469 of 477 calories; 8 are Other.
-    expect(entry_macro_calories(477, meal(34, 81, 1))).toEqual({ protein: 136, carbs: 324, fat: 9, other: 8 });
+    expect(entry_macro_calories(477, meal(34, 81, 1))).toEqual({ protein: 136, carbs: 324, fat: 9, alcohol: 0, other: 8 });
   });
-  it("puts calories with unknown macros in Other (alcohol, estimates without macros)", () => {
-    expect(entry_macro_calories(150, none)).toEqual({ protein: 0, carbs: 0, fat: 0, other: 150 });
-    expect(entry_macro_calories(300, meal(10, null, null))).toEqual({ protein: 40, carbs: 0, fat: 0, other: 260 });
+  it("puts calories with unknown macros in Other (estimates without macros)", () => {
+    expect(entry_macro_calories(150, none)).toEqual({ protein: 0, carbs: 0, fat: 0, alcohol: 0, other: 150 });
+    expect(entry_macro_calories(300, meal(10, null, null))).toEqual({ protein: 40, carbs: 0, fat: 0, alcohol: 0, other: 260 });
   });
   it("scales macros down when they add up to more than the calories logged, so sections always sum to the total", () => {
     const parts = entry_macro_calories(400, meal(30, 50, 10)); // 120 + 200 + 90 = 410
@@ -26,7 +26,7 @@ describe("macro calories", () => {
     expect(parts.fat / parts.protein).toBeCloseTo(90 / 120, 6);
   });
   it("gives zero-calorie entries no sections", () => {
-    expect(entry_macro_calories(0, meal(5, 5, 5))).toEqual({ protein: 0, carbs: 0, fat: 0, other: 0 });
+    expect(entry_macro_calories(0, meal(5, 5, 5))).toEqual({ protein: 0, carbs: 0, fat: 0, alcohol: 0, other: 0 });
   });
 });
 
@@ -77,10 +77,40 @@ describe("the legend and what screen readers hear", () => {
   });
 });
 
+describe("alcohol in the bar", () => {
+  const none = { protein_g: null, fiber_g: null, fruit_veg_servings: null };
+  it("takes what's left after the macros, never more, and the rest stays Other", () => {
+    expect(entry_macro_calories(174, { ...none, carbs_g: 12 }, 131)).toEqual({ protein: 0, carbs: 48, fat: 0, alcohol: 126, other: 0 });
+    expect(entry_macro_calories(200, { ...none, carbs_g: 10 }, 100)).toEqual({ protein: 0, carbs: 40, fat: 0, alcohol: 100, other: 60 });
+  });
+  it("gets its own section, legend item and spoken words", () => {
+    const bar = macro_sections([{ calories: 200, extras: { ...none, carbs_g: 10 }, alcohol_calories: 100 }], 2000);
+    expect(bar.sections.map((s) => [s.key, s.calories])).toEqual([
+      ["carbs", 40],
+      ["alcohol", 100],
+      ["other", 60],
+    ]);
+    const legend = macro_legend(extra_totals([{ ...none, carbs_g: 10 }]), 60, true, 100);
+    expect(legend.map((item) => `${item.label} ${item.value}`)).toEqual([
+      "Protein —",
+      "Carbs 10 g",
+      "Fat —",
+      "Alcohol 100 cal",
+      "Other 60 cal",
+    ]);
+    expect(bar_summary(200, 2000, legend)).toBe(
+      "200 of 2,000 calories. Protein not known, carbs 10 grams, fat not known, alcohol 100 calories from alcohol, other 60 calories from other or unknown sources.",
+    );
+  });
+  it("is left out with calories hidden", () => {
+    expect(macro_legend(extra_totals([none]), 60, false, 100).map((item) => item.key)).toEqual(["protein", "carbs", "fat"]);
+  });
+});
+
 describe("the macro colors", () => {
   const themes = { light: LIGHT_COLORS, dark: DARK_COLORS };
   for (const [name, colors] of Object.entries(themes)) {
-    const bar = [colors.macro_protein, colors.macro_carbs, colors.macro_fat, colors.macro_other];
+    const bar = [colors.macro_protein, colors.macro_carbs, colors.macro_fat, colors.macro_alcohol, colors.macro_other];
     const dots = [...bar, colors.macro_sugar];
     it(`in ${name}, every bar section and dot has at least 3:1 contrast with the card and the empty track`, () => {
       for (const color of dots) {
@@ -102,7 +132,7 @@ describe("the macro colors", () => {
   }
   it("never uses the accent for a macro", () => {
     for (const colors of [LIGHT_COLORS, DARK_COLORS])
-      for (const key of ["macro_protein", "macro_carbs", "macro_fat", "macro_sugar", "macro_other"] as const)
+      for (const key of ["macro_protein", "macro_carbs", "macro_fat", "macro_sugar", "macro_alcohol", "macro_other"] as const)
         expect(colors[key]).not.toBe(colors.accent);
   });
 });

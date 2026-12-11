@@ -70,6 +70,7 @@ vi.mock("expo-router", () => ({
 }));
 vi.mock("expo-sharing", () => ({ shareAsync: vi.fn() }));
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
+vi.mock("@expo/vector-icons/MaterialCommunityIcons", () => ({ default: "Icon" }));
 vi.mock("expo-linear-gradient", () => ({ LinearGradient: "Gradient" }));
 vi.mock("react-native", () => ({
   View: "View",

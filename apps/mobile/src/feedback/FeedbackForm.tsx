@@ -133,7 +133,7 @@ const create_styles = (colors: Palette) =>
       minHeight: 52,
       borderWidth: 1,
       borderRadius: 14,
-      padding: 14,
+      padding: 16,
       fontSize: 16,
       color: colors.text,
       borderColor: colors.border,

@@ -48,7 +48,7 @@ export default function TabsLayout() {
       <Tabs
         screenOptions={{
           headerShown: false,
-          tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border, height: 78, paddingTop: 6 },
+          tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border, height: 78, paddingTop: 8 },
           tabBarActiveTintColor: colors.accentInk,
           tabBarInactiveTintColor: colors.muted,
           tabBarLabelStyle: { fontSize: 12, fontWeight: "600" },
@@ -102,7 +102,7 @@ const create_styles = (colors: Palette) =>
       minHeight: 44,
       flexDirection: "row",
       alignItems: "center",
-      gap: 6,
+      gap: 8,
       paddingHorizontal: 16,
       borderRadius: 22,
       backgroundColor: colors.accent,

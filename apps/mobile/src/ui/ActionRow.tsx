@@ -75,14 +75,14 @@ const create_styles = (colors: Palette) =>
       alignItems: "center",
       gap: 12,
       minHeight: 56,
-      marginTop: 10,
-      paddingHorizontal: 14,
-      paddingVertical: 10,
+      marginTop: 12,
+      paddingHorizontal: 16,
+      paddingVertical: 12,
       borderRadius: 14,
       backgroundColor: colors.surface,
     },
     grouped: { marginTop: 0, borderRadius: 0, backgroundColor: "transparent" },
     title: { color: colors.text, fontSize: 16, fontWeight: "700" },
     // About the height of one muted line, so the row doesn't jump when the status arrives.
-    placeholder: { width: 110, height: 10, marginVertical: 5, borderRadius: 5, backgroundColor: colors.raised },
+    placeholder: { width: 110, height: 10, marginVertical: 4, borderRadius: 5, backgroundColor: colors.raised },
   });

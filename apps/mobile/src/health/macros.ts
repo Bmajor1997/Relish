@@ -1,21 +1,29 @@
 // The Log's colored calorie bar: today's calories split by where they came from (protein and carbs at 4 calories a
-// gram, fat at 9, and "Other" for calories whose source isn't known, such as alcohol or an estimate without macros),
+// gram, fat at 9, alcohol at 7 for drinks from Relish's recipes, and "Other" for calories whose source isn't known,
+// such as an estimate without macros),
 // its legend, and the one sentence a screen reader hears for it. Pure functions, so the numbers are tested on their own.
 import { CALORIES_PER_G } from "./rules";
 import { extra_of, extra_part, type DayExtras, type ExtraTotals } from "./logFacts";
 
-export type MacroKey = "protein" | "carbs" | "fat" | "other";
-export const MACRO_KEYS: readonly MacroKey[] = ["protein", "carbs", "fat", "other"];
-export const MACRO_LABELS: Record<MacroKey, string> = { protein: "Protein", carbs: "Carbs", fat: "Fat", other: "Other" };
+export type MacroKey = "protein" | "carbs" | "fat" | "alcohol" | "other";
+export const MACRO_KEYS: readonly MacroKey[] = ["protein", "carbs", "fat", "alcohol", "other"];
+export const MACRO_LABELS: Record<MacroKey, string> = {
+  protein: "Protein",
+  carbs: "Carbs",
+  fat: "Fat",
+  alcohol: "Alcohol",
+  other: "Other",
+};
 
 export type MacroCalories = Record<MacroKey, number>;
 
 /**
  * One entry's calories by source. Unknown macros count as nothing, so their share lands in Other. When the macros add
  * up to more than the entry's calories (rounding, or a label that disagrees with itself), they're scaled down to fit,
- * so the sections always add up to exactly the calories logged.
+ * so the sections always add up to exactly the calories logged. `alcohol_calories` (a drink's pure alcohol × 7) takes
+ * what's left after the macros, never more, and the rest is Other.
  */
-export function entry_macro_calories(calories: number, extras: DayExtras): MacroCalories {
+export function entry_macro_calories(calories: number, extras: DayExtras, alcohol_calories = 0): MacroCalories {
   const raw = {
     protein: (extra_of(extras, "protein_g") ?? 0) * CALORIES_PER_G.protein_g,
     carbs: (extra_of(extras, "carbs_g") ?? 0) * CALORIES_PER_G.carbs_g,
@@ -26,9 +34,11 @@ export function entry_macro_calories(calories: number, extras: DayExtras): Macro
   const protein = raw.protein * scale;
   const carbs = raw.carbs * scale;
   const fat = raw.fat * scale;
-  const other = calories - protein - carbs - fat;
+  const left = Math.max(0, calories - protein - carbs - fat);
+  const alcohol = Math.min(left, Math.max(0, alcohol_calories));
+  const other = left - alcohol;
   // Floating-point leftovers from the scaling aren't calories.
-  return { protein, carbs, fat, other: other > 1e-6 ? other : 0 };
+  return { protein, carbs, fat, alcohol, other: other > 1e-6 ? other : 0 };
 }
 
 export type BarSection = { key: MacroKey; label: string; calories: number; /** Of the whole bar, 0 to 1. */ width: number };
@@ -38,13 +48,13 @@ export type BarSection = { key: MacroKey; label: string; calories: number; /** O
  * calories ÷ goal, capped at the full bar when over the goal: then every section shrinks in step, keeping its share.
  */
 export function macro_sections(
-  items: readonly { calories: number | null; extras: DayExtras }[],
+  items: readonly { calories: number | null; extras: DayExtras; alcohol_calories?: number }[],
   goal: number | null | undefined,
 ): { total: number; sections: BarSection[] } {
-  const sum: MacroCalories = { protein: 0, carbs: 0, fat: 0, other: 0 };
+  const sum: MacroCalories = { protein: 0, carbs: 0, fat: 0, alcohol: 0, other: 0 };
   for (const item of items) {
     if (item.calories === null || item.calories <= 0) continue;
-    const parts = entry_macro_calories(item.calories, item.extras);
+    const parts = entry_macro_calories(item.calories, item.extras, item.alcohol_calories);
     for (const key of MACRO_KEYS) sum[key] += parts[key];
   }
   const total = MACRO_KEYS.reduce((n, key) => n + sum[key], 0);
@@ -61,14 +71,22 @@ export function macro_sections(
 export type LegendItem = { key: MacroKey; label: string; value: string; spoken: string };
 
 /**
- * "Protein 34 g", "Carbs 81 g", "Fat 31 g", and "Other 120 cal" when some calories' source isn't known (so the gray
- * section has a name too). A macro nothing logged today knows shows "—" (read as "not known").
+ * "Protein 34 g", "Carbs 81 g", "Fat 31 g", then "Alcohol 147 cal" for drinks with alcohol and "Other 120 cal" when
+ * some calories' source isn't known (so every colored section has a name). A macro nothing logged today knows shows
+ * "—" (read as "not known").
  */
-export function macro_legend(totals: ExtraTotals, other_calories = 0, show_calories = true): LegendItem[] {
+export function macro_legend(totals: ExtraTotals, other_calories = 0, show_calories = true, alcohol_calories = 0): LegendItem[] {
   const items: LegendItem[] = (["protein", "carbs", "fat"] as const).map((key) => {
     const part = extra_part(totals, `${key}_g`);
     return { key, label: part.label, value: part.value, spoken: part.spoken };
   });
+  if (show_calories && alcohol_calories > 0)
+    items.push({
+      key: "alcohol",
+      label: "Alcohol",
+      value: `${alcohol_calories.toLocaleString("en-US")} cal`,
+      spoken: `${alcohol_calories.toLocaleString("en-US")} calories from alcohol`,
+    });
   if (show_calories && other_calories > 0)
     items.push({
       key: "other",

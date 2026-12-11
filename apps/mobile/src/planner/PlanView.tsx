@@ -9,7 +9,7 @@ import { BALANCED_WEEK, BALANCED_WEEK_DONE } from "../health/copy";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { all_candidates, open_candidate } from "../planner/candidates";
 import {
@@ -37,6 +37,7 @@ import { seeded_random } from "../health/pairing";
 import { useHealthSettings } from "../health/useHealth";
 import { main_protein, needs_side_salad, plan_balanced_week, side_for, swap_pick, week_summary, type WeekCandidate } from "../health/week";
 import { IntroCard } from "../health/IntroCard";
+import { ListPlaceholder } from "../ui/ListPlaceholder";
 
 /** Set once someone taps "Don't suggest sides": the side-salad suggestion stays off on this phone. */
 export const SIDE_SALAD_OFF_KEY = "relish.side-salad-off.v1";
@@ -220,8 +221,8 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
 
   if (!entries)
     return (
-      <View style={[styles.screen, { justifyContent: "center" }]}>
-        <ActivityIndicator size="large" color={colors.accentInk} accessibilityLabel="Loading your plan" />
+      <View style={styles.screen}>
+        <ListPlaceholder label="Loading your plan" />
       </View>
     );
   async function remove(entry: PlannedRecipe) {
@@ -399,7 +400,7 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
             onPress={() => void make_list()}
           />
           {!!this_week.length && (
-            <Text style={[type.muted, { marginTop: 6 }]}>
+            <Text style={[type.muted, { marginTop: 8 }]}>
               {`${this_week.length} planned ${this_week.length === 1 ? "recipe" : "recipes"} in the next 7 days. Ingredients already in your Pantry are skipped.`}
             </Text>
           )}
@@ -485,7 +486,7 @@ const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     pad: { paddingHorizontal: 20 },
-    days: { flexDirection: "row", flexWrap: "wrap", gap: 2, paddingBottom: 6 },
+    days: { flexDirection: "row", flexWrap: "wrap", gap: 2, paddingBottom: 8 },
     meal: { marginTop: 16, paddingBottom: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
     mealHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 4 },
     round: { minWidth: 56, minHeight: 44, alignItems: "center", justifyContent: "center" },
@@ -494,8 +495,8 @@ const create_styles = (colors: Palette) =>
       alignItems: "center",
       flexWrap: "wrap",
       gap: 8,
-      padding: 10,
-      marginTop: 6,
+      padding: 12,
+      marginTop: 8,
       borderRadius: 16,
       backgroundColor: colors.surface,
     },
@@ -508,7 +509,7 @@ const create_styles = (colors: Palette) =>
       flexWrap: "wrap",
       alignItems: "center",
       gap: 8,
-      paddingVertical: 10,
+      paddingVertical: 12,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
