@@ -451,7 +451,9 @@ it("splits the calorie bar into colored sections by source, with a legend and on
   await settle();
   const bar = tree.root.findAllByProps({ testID: "calorie-bar" })[0];
   expect(bar.props.accessibilityRole).toBe("progressbar");
-  expect(bar.props.accessibilityLabel).toBe(
+  // A short name as the label and the sentence as the value, so a screen reader says the sentence once, not twice.
+  expect(bar.props.accessibilityLabel).toBe("Daily calorie goal");
+  expect((bar.props.accessibilityValue as { text: string }).text).toBe(
     "597 of 2,000 calories. Protein 34 grams, carbs 85 grams, fat 1 gram, other 112 calories from other or unknown sources.",
   );
   const sections = bar.findAll((i) => typeof i.props.testID === "string" && (i.props.testID as string).startsWith("bar-"));
@@ -501,7 +503,11 @@ it("edits the goal as Daily or Weekly from the Today card, and tracks the weekly
     ),
   ).toMatch(/This week: about [\d,]+ of 14,000 · [\d,]+ left/);
   const bar = week.findAll((i) => i.props.accessibilityRole === "progressbar")[0];
-  expect(String(bar.props.accessibilityLabel)).toMatch(/^This week, Monday to Sunday: about [\d,]+ of 14,000 calories, [\d,]+ left\./);
+  // Named once, with the sentence as its value, so a screen reader doesn't read the sentence twice.
+  expect(bar.props.accessibilityLabel).toBe("Weekly calorie goal");
+  expect(String((bar.props.accessibilityValue as { text: string }).text)).toMatch(
+    /^This week, Monday to Sunday: about [\d,]+ of 14,000 calories, [\d,]+ left\./,
+  );
   // And back to Daily: the daily goal works as before.
   await press(tree, "Edit goal");
   await act(async () => (tab("Daily goal").props.onPress as () => void)());
