@@ -3348,7 +3348,7 @@
  },
  "amok-trey|vegan": {
   "title": "Vegan Amok",
-  "fingerprint": "986b7f4f12",
+  "fingerprint": "e7ed5d7b12",
   "ingredients": [
    {
     "line": "12 oz extra-firm tofu, cut into bite-size pieces",
@@ -3528,7 +3528,7 @@
     "how": "1 cup = 240 g (USDA: 1 cup)"
    },
    {
-    "line": "1  tbsp cornstarch",
+    "line": "1 tbsp cornstarch",
     "food": "cornstarch",
     "group": "grain",
     "state": "dry",
@@ -4411,7 +4411,7 @@
  },
  "apple-cinnamon-whiskey-highball|regular": {
   "title": "Apple Cinnamon Whiskey Highball",
-  "fingerprint": "7597552307",
+  "fingerprint": "0d10365307",
   "ingredients": [
    {
     "line": "1 1/2 oz rye whiskey",
@@ -4429,7 +4429,7 @@
     "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
    },
    {
-    "line": "2 oz apple cider",
+    "line": "2 oz non-alcoholic apple cider",
     "food": "apple juice",
     "group": "fruit_juice",
     "state": "raw",
@@ -4521,16 +4521,16 @@
  },
  "apple-cinnamon-whiskey-highball|non-alcoholic": {
   "title": "Apple Cinnamon Whiskey Highball (non-alcoholic)",
-  "fingerprint": "b0d0438f07",
+  "fingerprint": "0bca2c3f07",
   "ingredients": [
    {
-    "line": "1 1/2 oz alcohol-free whiskey alternative or more cider (extra)",
-    "food": "spirit",
-    "group": "liquid",
-    "state": "as sold",
+    "line": "1 1/2 oz additional non-alcoholic apple cider",
+    "food": "apple juice",
+    "group": "fruit_juice",
+    "state": "raw",
     "sr": {
-     "ndb": "14037",
-     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+     "ndb": "09016",
+     "description": "Apple juice, canned or bottled, unsweetened, without added ascorbic acid"
     },
     "grams": [
      42.5,
@@ -4539,7 +4539,7 @@
     "how": "1 oz = 28.3495 g"
    },
    {
-    "line": "2 oz apple cider",
+    "line": "2 oz non-alcoholic apple cider",
     "food": "apple juice",
     "group": "fruit_juice",
     "state": "raw",
@@ -4620,7 +4620,7 @@
   ],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 75,
+   "dish_g": 117,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0,
@@ -21620,7 +21620,7 @@
  },
  "brandy-milk-punch|regular": {
   "title": "Brandy Milk Punch",
-  "fingerprint": "a589831905",
+  "fingerprint": "ffc384e505",
   "ingredients": [
    {
     "line": "2 oz brandy",
@@ -21683,7 +21683,7 @@
     "how": "1 cup = 310 g (Relish estimate)"
    },
    {
-    "line": "1/4 tsp vanilla extract",
+    "line": "1/4 tsp alcohol-free vanilla flavoring",
     "food": "vanilla",
     "group": "seasoning",
     "state": "raw",
@@ -21738,7 +21738,7 @@
  },
  "brandy-milk-punch|non-alcoholic": {
   "title": "Brandy Milk Punch (non-alcoholic)",
-  "fingerprint": "212675f804",
+  "fingerprint": "1ac4a3ae04",
   "ingredients": [
    {
     "line": "3 oz whole milk",
@@ -21786,7 +21786,7 @@
     "how": "1 oz = 28.3495 g"
    },
    {
-    "line": "1/4 tsp vanilla extract",
+    "line": "1/4 tsp alcohol-free vanilla flavoring",
     "food": "vanilla",
     "group": "seasoning",
     "state": "raw",
@@ -33860,7 +33860,7 @@
  },
  "chicken-and-corn-enchilada-skillet|regular": {
   "title": "Chicken and Corn Enchilada Skillet",
-  "fingerprint": "c8aeddfd09",
+  "fingerprint": "44d816af09",
   "ingredients": [
    {
     "line": "2 cups cooked shredded chicken",
@@ -33938,7 +33938,7 @@
     "how": "15 oz container, drained solids 60% of the can"
    },
    {
-    "line": "1 1/2 cups red enchilada sauce",
+    "line": "1 1/2 cups gluten-free red enchilada sauce",
     "food": "enchilada sauce",
     "group": "sauce",
     "state": "raw",
@@ -34782,7 +34782,7 @@
  },
  "chicken-enchiladas|regular": {
   "title": "Chicken Enchiladas",
-  "fingerprint": "e344981708",
+  "fingerprint": "f0e69c1108",
   "ingredients": [
    {
     "line": "3 cups shredded cooked chicken",
@@ -34830,7 +34830,7 @@
     "how": "1 cup = 230 g (USDA: 1 cup)"
    },
    {
-    "line": "2 cups red enchilada sauce",
+    "line": "2 cups gluten-free red enchilada sauce",
     "food": "enchilada sauce",
     "group": "sauce",
     "state": "raw",
@@ -34946,7 +34946,7 @@
  },
  "chicken-enchiladas|lighter": {
   "title": "Lighter Chicken Enchiladas",
-  "fingerprint": "87dc8a2b09",
+  "fingerprint": "a8d3a0d509",
   "ingredients": [
    {
     "line": "3 cups shredded cooked chicken",
@@ -35009,7 +35009,7 @@
     "how": "1 cup = 245 g (Relish estimate)"
    },
    {
-    "line": "2 cups red enchilada sauce",
+    "line": "2 cups gluten-free red enchilada sauce",
     "food": "enchilada sauce",
     "group": "sauce",
     "state": "raw",
@@ -36280,7 +36280,7 @@
  },
  "chicken-paprikash|vegan": {
   "title": "Vegan Mushroom Paprikash",
-  "fingerprint": "5ef6a9a30f",
+  "fingerprint": "d3e3c5c90f",
   "ingredients": [
    {
     "line": "2 1/2 lb mixed mushrooms (cremini, oyster, king oyster), thickly sliced",
@@ -36481,7 +36481,7 @@
     "how": "1 cup = 125 g (USDA: 1 cup)"
    },
    {
-    "line": "3  tbsp olive oil, for the nokedli",
+    "line": "3 tbsp olive oil, for the nokedli",
     "food": "olive oil",
     "group": "fat",
     "state": "raw",
@@ -36496,17 +36496,8 @@
     "how": "1 tbsp = 13.5 g (USDA: 1 tablespoon)"
    },
    {
-    "line": "1/2 cup water",
+    "line": "5/8 cup water, for the nokedli",
     "food": "water",
-    "part_of": "1/2 cup water, plus 2 tbsp more, for the nokedli",
-    "group": "liquid",
-    "state": "raw",
-    "nutrition": "water: none, and left out of the dish weight"
-   },
-   {
-    "line": "2 tbsp water",
-    "food": "water",
-    "part_of": "1/2 cup water, plus 2 tbsp more, for the nokedli",
     "group": "liquid",
     "state": "raw",
     "nutrition": "water: none, and left out of the dish weight"
@@ -50476,7 +50467,7 @@
  },
  "cracked-conch|vegan": {
   "title": "Vegan Cracked King Oyster Mushrooms",
-  "fingerprint": "a9f3561f0d",
+  "fingerprint": "9feabd670d",
   "ingredients": [
    {
     "line": "1 1/2 lb king oyster mushrooms, sliced lengthwise into 1/3-inch planks",
@@ -50510,7 +50501,7 @@
     "nutrition": "left out (garnish, optional or for serving)"
    },
    {
-    "line": "2  tbsp cornstarch",
+    "line": "2 tbsp cornstarch",
     "food": "cornstarch",
     "group": "grain",
     "state": "dry",
@@ -55916,7 +55907,7 @@
  },
  "dan-dan-noodles|vegetarian": {
   "title": "Vegetarian Dan Dan Noodles",
-  "fingerprint": "9f144e6612",
+  "fingerprint": "0e228e8a12",
   "ingredients": [
    {
     "line": "6 oz firm tofu, finely chopped",
@@ -55949,7 +55940,7 @@
     "how": "1 oz = 28.3495 g"
    },
    {
-    "line": "1 tbsp neutral oil",
+    "line": "2 tbsp neutral oil",
     "food": "vegetable oil",
     "group": "fat",
     "state": "raw",
@@ -55958,8 +55949,8 @@
      "description": "Oil, soybean, salad or cooking"
     },
     "grams": [
-     13.6,
-     13.6
+     27.2,
+     27.2
     ],
     "how": "1 tbsp = 13.6 g (USDA: 1 tbsp)"
    },
@@ -55979,7 +55970,7 @@
     "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
-    "line": "2 tsp sweet bean sauce or hoisin",
+    "line": "2 tsp vegan sweet bean sauce or vegan hoisin",
     "food": "hoisin",
     "group": "sauce",
     "state": "raw",
@@ -56134,7 +56125,7 @@
     "nutrition": "water: none, and left out of the dish weight"
    },
    {
-    "line": "1 lb fresh thin wheat noodles",
+    "line": "1 lb vegan fresh thin wheat noodles",
     "food": "fresh wheat noodles",
     "group": "grain",
     "state": "as sold",
@@ -56182,21 +56173,21 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2588.2,
+    "calories": 2708.4,
     "protein_g": 71.7,
     "carbs_g": 341.8,
-    "fat_g": 107.2,
-    "saturated_fat_g": 15.1,
+    "fat_g": 120.8,
+    "saturated_fat_g": 17.2,
     "fiber_g": 11.7,
     "sugar_g": null,
     "sodium_mg": 5048.8
    },
    "per_serving": {
-    "calories": 647.0,
+    "calories": 677.1,
     "protein_g": 17.9,
     "carbs_g": 85.4,
-    "fat_g": 26.8,
-    "saturated_fat_g": 3.8,
+    "fat_g": 30.2,
+    "saturated_fat_g": 4.3,
     "fiber_g": 2.9,
     "sugar_g": null,
     "sodium_mg": 1262.2
@@ -56217,8 +56208,8 @@
     "roasted peanuts, crushed, and sliced green onions, to serve"
    ],
    "notes": [
-    "'sweet bean sauce or hoisin': worked out with hoisin, which the recipe names",
-    "'sweet bean sauce or hoisin': worked out with the first option, hoisin",
+    "'vegan sweet bean sauce or vegan hoisin': worked out with hoisin, which the recipe names",
+    "'vegan sweet bean sauce or vegan hoisin': worked out with the first option, hoisin",
     "black vinegar: one product's label in USDA's branded foods (Emperor)",
     "chili oil: one product's label in USDA's branded foods (Lee Kum Kee)",
     "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
@@ -56231,8 +56222,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 780,
-   "dish_g": 1672,
-   "share": 0.467,
+   "dish_g": 1686,
+   "share": 0.463,
    "per_serving_g": 195,
    "plants": 3,
    "veg_per_serving_g": 153,
@@ -56242,7 +56233,7 @@
  },
  "dan-dan-noodles|vegan": {
   "title": "Vegan Dan Dan Noodles",
-  "fingerprint": "9f144e6612",
+  "fingerprint": "0e228e8a12",
   "ingredients": [
    {
     "line": "6 oz firm tofu, finely chopped",
@@ -56275,7 +56266,7 @@
     "how": "1 oz = 28.3495 g"
    },
    {
-    "line": "1 tbsp neutral oil",
+    "line": "2 tbsp neutral oil",
     "food": "vegetable oil",
     "group": "fat",
     "state": "raw",
@@ -56284,8 +56275,8 @@
      "description": "Oil, soybean, salad or cooking"
     },
     "grams": [
-     13.6,
-     13.6
+     27.2,
+     27.2
     ],
     "how": "1 tbsp = 13.6 g (USDA: 1 tbsp)"
    },
@@ -56305,7 +56296,7 @@
     "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
-    "line": "2 tsp sweet bean sauce or hoisin",
+    "line": "2 tsp vegan sweet bean sauce or vegan hoisin",
     "food": "hoisin",
     "group": "sauce",
     "state": "raw",
@@ -56460,7 +56451,7 @@
     "nutrition": "water: none, and left out of the dish weight"
    },
    {
-    "line": "1 lb fresh thin wheat noodles",
+    "line": "1 lb vegan fresh thin wheat noodles",
     "food": "fresh wheat noodles",
     "group": "grain",
     "state": "as sold",
@@ -56508,21 +56499,21 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2588.2,
+    "calories": 2708.4,
     "protein_g": 71.7,
     "carbs_g": 341.8,
-    "fat_g": 107.2,
-    "saturated_fat_g": 15.1,
+    "fat_g": 120.8,
+    "saturated_fat_g": 17.2,
     "fiber_g": 11.7,
     "sugar_g": null,
     "sodium_mg": 5048.8
    },
    "per_serving": {
-    "calories": 647.0,
+    "calories": 677.1,
     "protein_g": 17.9,
     "carbs_g": 85.4,
-    "fat_g": 26.8,
-    "saturated_fat_g": 3.8,
+    "fat_g": 30.2,
+    "saturated_fat_g": 4.3,
     "fiber_g": 2.9,
     "sugar_g": null,
     "sodium_mg": 1262.2
@@ -56543,8 +56534,8 @@
     "roasted peanuts, crushed, and sliced green onions, to serve"
    ],
    "notes": [
-    "'sweet bean sauce or hoisin': worked out with hoisin, which the recipe names",
-    "'sweet bean sauce or hoisin': worked out with the first option, hoisin",
+    "'vegan sweet bean sauce or vegan hoisin': worked out with hoisin, which the recipe names",
+    "'vegan sweet bean sauce or vegan hoisin': worked out with the first option, hoisin",
     "black vinegar: one product's label in USDA's branded foods (Emperor)",
     "chili oil: one product's label in USDA's branded foods (Lee Kum Kee)",
     "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
@@ -56557,8 +56548,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 780,
-   "dish_g": 1672,
-   "share": 0.467,
+   "dish_g": 1686,
+   "share": 0.463,
    "per_serving_g": 195,
    "plants": 3,
    "veg_per_serving_g": 153,
@@ -56984,7 +56975,7 @@
  },
  "death-flip|regular": {
   "title": "Death Flip",
-  "fingerprint": "b855f37206",
+  "fingerprint": "18beb79806",
   "ingredients": [
    {
     "line": "1 oz blanco tequila",
@@ -57051,7 +57042,7 @@
     "how": "1 cup = 208 g (USDA: 1 cup)"
    },
    {
-    "line": "1  whole egg",
+    "line": "1  pasteurized whole egg",
     "food": "eggs",
     "group": "protein",
     "state": "raw",
@@ -57126,7 +57117,7 @@
  },
  "death-flip|vegan": {
   "title": "Vegan Death Flip",
-  "fingerprint": "5cec67b506",
+  "fingerprint": "5bb86b3d07",
   "ingredients": [
    {
     "line": "1 oz blanco tequila",
@@ -57193,15 +57184,13 @@
     "how": "1 cup = 208 g (USDA: 1 cup)"
    },
    {
-    "line": "1  oz aquafaba",
+    "line": "1 oz aquafaba",
     "food": null,
-    "part_of": "1  oz aquafaba plus 1/2 oz oat milk",
     "problem": "no food mapping"
    },
    {
     "line": "1/2 oz oat milk",
     "food": "oat cream",
-    "part_of": "1  oz aquafaba plus 1/2 oz oat milk",
     "group": "dairy",
     "state": "raw",
     "grams": [
@@ -57226,38 +57215,19 @@
   ],
   "nutrition": null,
   "unknown": [
-   "oz aquafaba"
+   "aquafaba"
   ],
   "plant": {
-   "unknown": "no food mapping: oz aquafaba"
+   "unknown": "no food mapping: aquafaba"
   },
   "plant_packed": false
  },
  "death-flip|non-alcoholic": {
   "title": "Death Flip (non-alcoholic)",
-  "fingerprint": "mac4c2e9202",
+  "fingerprint": "m90f5f67b02",
   "ingredients": [
    {
-    "line": "1/4 oz vanilla or simple syrup",
-    "food": "vanilla",
-    "group": "seasoning",
-    "state": "raw",
-    "sr": {
-     "ndb": "02050",
-     "description": "Vanilla extract"
-    },
-    "alternatives": [
-     "vanilla",
-     "simple syrup"
-    ],
-    "grams": [
-     7.1,
-     7.1
-    ],
-    "how": "1 oz = 28.3495 g"
-   },
-   {
-    "line": "1  whole egg",
+    "line": "1  pasteurized whole egg",
     "food": "eggs",
     "group": "protein",
     "state": "raw",
@@ -57282,55 +57252,34 @@
     },
     "problem": "no amount",
     "nutrition": "not measured; left out"
+   },
+   {
+    "line": "2 oz cold alcohol-free chai concentrate",
+    "food": null,
+    "problem": "no food mapping"
+   },
+   {
+    "line": "1/4 oz alcohol-free vanilla syrup",
+    "food": "simple syrup",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": null
+    },
+    "grams": [
+     7.1,
+     7.1
+    ],
+    "how": "1 oz = 28.3495 g"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 83.3,
-    "protein_g": 5.5,
-    "carbs_g": 1.2,
-    "fat_g": 4.2,
-    "saturated_fat_g": 1.4,
-    "fiber_g": 0.0,
-    "sugar_g": 1.1,
-    "sodium_mg": 63.1
-   },
-   "per_serving": {
-    "calories": 83.3,
-    "protein_g": 5.5,
-    "carbs_g": 1.2,
-    "fat_g": 4.2,
-    "saturated_fat_g": 1.4,
-    "fiber_g": 0.0,
-    "sugar_g": 1.1,
-    "sodium_mg": 63.1
-   },
-   "servings": 1,
-   "at_least": [
-    "calories",
-    "carbs_g",
-    "fat_g",
-    "fiber_g",
-    "protein_g",
-    "saturated_fat_g",
-    "sodium_mg",
-    "sugar_g"
-   ],
-   "left_out": [],
-   "notes": [
-    "'vanilla or simple syrup': worked out with the first option, vanilla",
-    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "cold alcohol-free chai concentrate"
+  ],
   "plant": {
-   "qualifying_g": 0,
-   "dish_g": 55,
-   "share": 0.0,
-   "per_serving_g": 0,
-   "plants": 0,
-   "veg_per_serving_g": 0,
-   "fruit_per_serving_g": 0
+   "unknown": "no food mapping: cold alcohol-free chai concentrate"
   },
   "plant_packed": false
  },
@@ -60228,7 +60177,7 @@
  },
  "eggnog|regular": {
   "title": "Eggnog",
-  "fingerprint": "375961f807",
+  "fingerprint": "74c3545207",
   "ingredients": [
    {
     "line": "4  large egg yolks",
@@ -60291,7 +60240,7 @@
     "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    },
    {
-    "line": "1 tsp vanilla extract",
+    "line": "1 tsp alcohol-free vanilla flavoring",
     "food": "vanilla",
     "group": "seasoning",
     "state": "raw",
@@ -60376,7 +60325,7 @@
  },
  "eggnog|non-alcoholic": {
   "title": "Eggnog (non-alcoholic)",
-  "fingerprint": "4e82eccc06",
+  "fingerprint": "095ba4ca06",
   "ingredients": [
    {
     "line": "4  large egg yolks",
@@ -60439,7 +60388,7 @@
     "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    },
    {
-    "line": "1 tsp vanilla extract",
+    "line": "1 tsp alcohol-free vanilla flavoring",
     "food": "vanilla",
     "group": "seasoning",
     "state": "raw",
@@ -61720,7 +61669,7 @@
  },
  "elote|vegan": {
   "title": "Vegan Elote",
-  "fingerprint": "481fbbb608",
+  "fingerprint": "af88adae08",
   "ingredients": [
    {
     "line": "4  ears of corn, husked",
@@ -61753,7 +61702,7 @@
     "how": "1 tbsp = 13.6 g (USDA: 1 tbsp)"
    },
    {
-    "line": "1/4 cup vegan mayonnaise",
+    "line": "1/4 cup nut-free vegan mayonnaise",
     "food": "vegan mayonnaise",
     "group": "fat",
     "state": "raw",
@@ -61768,7 +61717,7 @@
     "how": "1 cup = 225 g (USDA: 1 cup)"
    },
    {
-    "line": "1/4 cup dairy-free sour cream",
+    "line": "1/4 cup nut-free dairy-free sour cream",
     "food": "dairy-free sour cream",
     "group": "dairy",
     "state": "raw",
@@ -61783,7 +61732,7 @@
     "how": "1 cup = 224 g (Relish estimate)"
    },
    {
-    "line": "1/2 cup finely crumbled vegan feta-style cheese",
+    "line": "1/2 cup finely crumbled nut-free vegan feta-style cheese",
     "food": "dairy-free substitute",
     "group": "dairy",
     "state": "raw",
@@ -61844,7 +61793,7 @@
   ],
   "nutrition": null,
   "unknown": [
-   "finely crumbled vegan feta-style cheese"
+   "finely crumbled nut-free vegan feta-style cheese"
   ],
   "plant": {
    "qualifying_g": 408,
@@ -82236,7 +82185,7 @@
  },
  "hot-buttered-rum|non-alcoholic": {
   "title": "Hot Buttered Rum (non-alcoholic)",
-  "fingerprint": "6bfbf34004",
+  "fingerprint": "b68a5fc004",
   "ingredients": [
    {
     "line": "1 tbsp butter, softened",
@@ -82284,7 +82233,7 @@
     "how": "1 tsp = 2.6 g (USDA: 1 tsp)"
    },
    {
-    "line": "4 oz hot apple cider",
+    "line": "4 oz hot non-alcoholic apple cider",
     "food": "apple juice",
     "group": "fruit_juice",
     "state": "raw",
@@ -153475,10 +153424,10 @@
  },
  "snowball-cocktail|vegan": {
   "title": "Vegan Snowball",
-  "fingerprint": "bcad952b05",
+  "fingerprint": "4a9b916c05",
   "ingredients": [
    {
-    "line": "2 oz vegan plant-based advocaat-style liqueur",
+    "line": "2 oz nut-free vegan advocaat-style liqueur",
     "food": "liqueur",
     "group": "other",
     "state": "as sold",

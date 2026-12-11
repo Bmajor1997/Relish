@@ -237,7 +237,7 @@
       { "amount": "4", "unit": "cups", "item": "baby spinach, chopped" },
       { "amount": "1", "unit": "cup", "item": "shredded Monterey Jack, divided" },
       { "amount": "1/2", "unit": "cup", "item": "plain nonfat Greek yogurt" },
-      { "amount": "2", "unit": "cups", "item": "red enchilada sauce" },
+      { "amount": "2", "unit": "cups", "item": "gluten-free red enchilada sauce" },
       { "amount": "12", "unit": "", "item": "corn tortillas" },
       { "amount": "1", "unit": "tsp", "item": "ground cumin" },
       { "amount": "1/4", "unit": "cup", "item": "chopped cilantro" },
@@ -253,7 +253,7 @@
     "allergens": ["milk"],
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-    "tips": ["Check the enchilada sauce label if you avoid wheat: some brands thicken it with flour."],
+    "tips": ["Use sauce labeled gluten-free. Some red enchilada sauces are thickened with wheat flour."],
     "make_ahead": "",
     "variations": []
   },

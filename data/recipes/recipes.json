@@ -1341,8 +1341,8 @@
      },
      {
       "amount": "1",
-      "unit": "",
-      "item": "tbsp cornstarch"
+      "unit": "tbsp",
+      "item": "cornstarch"
      },
      {
       "amount": "1 1/2",
@@ -1623,7 +1623,7 @@
     {
      "amount": "2",
      "unit": "oz",
-     "item": "apple cider"
+     "item": "non-alcoholic apple cider"
     },
     {
      "amount": "1/2",
@@ -1660,7 +1660,7 @@
     "glass": "highball glass",
     "garnish": "apple slice",
     "alcoholic": true,
-    "non_alcoholic_version": "replace whiskey with alcohol-free whiskey alternative or more cider."
+    "non_alcoholic_version": "replace whiskey with 1 1/2 oz additional non-alcoholic apple cider."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -7799,11 +7799,11 @@
     {
      "amount": "1/4",
      "unit": "tsp",
-     "item": "vanilla extract"
+     "item": "alcohol-free vanilla flavoring"
     }
    ],
    "steps": [
-    "Shake everything hard with ice.",
+    "Shake the brandy, milk, cream, simple syrup and vanilla flavoring hard with ice.",
     "Strain into a rocks glass over ice and grate nutmeg on top."
    ],
    "allergens": [
@@ -12301,7 +12301,7 @@
     {
      "amount": "1 1/2",
      "unit": "cups",
-     "item": "red enchilada sauce"
+     "item": "gluten-free red enchilada sauce"
     },
     {
      "amount": "6",
@@ -12330,7 +12330,7 @@
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
    "tips": [
-    "Check the enchilada sauce label if you avoid wheat: some brands thicken it with flour."
+    "Use sauce labeled gluten-free. Some red enchilada sauces are thickened with wheat flour."
    ],
    "make_ahead": "",
    "variations": []
@@ -12650,7 +12650,7 @@
     {
      "amount": "2",
      "unit": "cups",
-     "item": "red enchilada sauce"
+     "item": "gluten-free red enchilada sauce"
     },
     {
      "amount": "12",
@@ -12686,7 +12686,7 @@
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
    "tips": [
-    "Check the enchilada sauce label if you avoid wheat: some brands thicken it with flour."
+    "Use sauce labeled gluten-free. Some red enchilada sauces are thickened with wheat flour."
    ],
    "make_ahead": "",
    "variations": []
@@ -12721,7 +12721,7 @@
     {
      "amount": "2",
      "unit": "cups",
-     "item": "red enchilada sauce"
+     "item": "gluten-free red enchilada sauce"
     },
     {
      "amount": "12",
@@ -12757,7 +12757,7 @@
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
    "tips": [
-    "Check the enchilada sauce label if you avoid wheat: some brands thicken it with flour."
+    "Use sauce labeled gluten-free. Some red enchilada sauces are thickened with wheat flour."
    ],
    "make_ahead": "",
    "variations": []
@@ -13293,13 +13293,13 @@
      },
      {
       "amount": "3",
-      "unit": "",
-      "item": "tbsp olive oil, for the nokedli"
+      "unit": "tbsp",
+      "item": "olive oil, for the nokedli"
      },
      {
-      "amount": "1/2",
+      "amount": "5/8",
       "unit": "cup",
-      "item": "water, plus 2 tbsp more, for the nokedli"
+      "item": "water, for the nokedli"
      },
      {
       "amount": "1",
@@ -18765,8 +18765,8 @@
      },
      {
       "amount": "2",
-      "unit": "",
-      "item": "tbsp cornstarch"
+      "unit": "tbsp",
+      "item": "cornstarch"
      },
      {
       "amount": "1/2",
@@ -20633,7 +20633,7 @@
       "item": "mixed mushrooms, finely chopped"
      },
      {
-      "amount": "1",
+      "amount": "2",
       "unit": "tbsp",
       "item": "neutral oil"
      },
@@ -20645,7 +20645,7 @@
      {
       "amount": "2",
       "unit": "tsp",
-      "item": "sweet bean sauce or hoisin"
+      "item": "vegan sweet bean sauce or vegan hoisin"
      },
      {
       "amount": "1",
@@ -20700,7 +20700,7 @@
      {
       "amount": "1",
       "unit": "lb",
-      "item": "fresh thin wheat noodles"
+      "item": "vegan fresh thin wheat noodles"
      },
      {
       "amount": "4",
@@ -20754,7 +20754,7 @@
       "item": "mixed mushrooms, finely chopped"
      },
      {
-      "amount": "1",
+      "amount": "2",
       "unit": "tbsp",
       "item": "neutral oil"
      },
@@ -20766,7 +20766,7 @@
      {
       "amount": "2",
       "unit": "tsp",
-      "item": "sweet bean sauce or hoisin"
+      "item": "vegan sweet bean sauce or vegan hoisin"
      },
      {
       "amount": "1",
@@ -20821,7 +20821,7 @@
      {
       "amount": "1",
       "unit": "lb",
-      "item": "fresh thin wheat noodles"
+      "item": "vegan fresh thin wheat noodles"
      },
      {
       "amount": "4",
@@ -21041,7 +21041,7 @@
     {
      "amount": "1",
      "unit": "",
-     "item": "whole egg"
+     "item": "pasteurized whole egg"
     },
     {
      "amount": "",
@@ -21050,7 +21050,7 @@
     }
    ],
    "steps": [
-    "Shake the tequila, Chartreuse, Jägermeister, syrup and egg without ice for 15 seconds.",
+    "Shake the tequila, Chartreuse, Jägermeister, syrup and pasteurized egg without ice for 15 seconds.",
     "Add ice and shake hard for 10 seconds more.",
     "Fine strain into a small chilled coupe or wine glass and grate nutmeg over the top."
    ],
@@ -21061,9 +21061,9 @@
     "glass": "coupe",
     "garnish": "grated nutmeg",
     "alcoholic": true,
-    "non_alcoholic_version": "Shake cold chai concentrate, a whole egg and a little vanilla syrup, and top with nutmeg."
+    "non_alcoholic_version": "Dry-shake the pasteurized whole egg with 2 oz cold alcohol-free chai concentrate and 1/4 oz alcohol-free vanilla syrup for 15 seconds. Add ice and shake again, then fine-strain into a chilled coupe and top with grated nutmeg."
    },
-   "note": "Uses a raw egg; use a pasteurized egg if you prefer.",
+   "note": "Use a pasteurized whole egg because this drink is served uncooked.",
    "tips": [
     "The dry shake emulsifies the whole egg into a light, airy texture rather than a heavy one.",
     "Grate the nutmeg fresh; its aroma is a big part of the drink."
@@ -21102,8 +21102,13 @@
      },
      {
       "amount": "1",
-      "unit": "",
-      "item": "oz aquafaba plus 1/2 oz oat milk"
+      "unit": "oz",
+      "item": "aquafaba"
+     },
+     {
+      "amount": "1/2",
+      "unit": "oz",
+      "item": "oat milk"
      },
      {
       "amount": "",
@@ -21121,7 +21126,7 @@
      "glass": "coupe",
      "garnish": "grated nutmeg",
      "alcoholic": true,
-     "non_alcoholic_version": "Shake cold chai concentrate, aquafaba, oat milk and a little vanilla syrup, and top with nutmeg."
+     "non_alcoholic_version": "Dry-shake 2 oz cold alcohol-free chai concentrate, 1 oz aquafaba, 1/2 oz oat milk and 1/4 oz alcohol-free vanilla syrup. Add ice and shake again, then fine-strain into a chilled coupe and top with grated nutmeg."
     },
     "note": "Check that your spirits are vegan-friendly; most are.",
     "tips": [
@@ -22238,7 +22243,7 @@
     {
      "amount": "1",
      "unit": "tsp",
-     "item": "vanilla extract"
+     "item": "alcohol-free vanilla flavoring"
     },
     {
      "amount": "1/2",
@@ -22750,17 +22755,17 @@
      {
       "amount": "1/4",
       "unit": "cup",
-      "item": "vegan mayonnaise"
+      "item": "nut-free vegan mayonnaise"
      },
      {
       "amount": "1/4",
       "unit": "cup",
-      "item": "dairy-free sour cream"
+      "item": "nut-free dairy-free sour cream"
      },
      {
       "amount": "1/2",
       "unit": "cup",
-      "item": "finely crumbled vegan feta-style cheese"
+      "item": "finely crumbled nut-free vegan feta-style cheese"
      },
      {
       "amount": "1",
@@ -22788,7 +22793,7 @@
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "tips": [
-     "Check labels: some vegan mayonnaise contains soy, and some vegan cheeses are made from cashews or almonds."
+     "Use products labeled nut-free. Some vegan cheeses and sour creams use cashews or almonds. Check the mayonnaise label for soy."
     ],
     "make_ahead": "",
     "variations": []
@@ -30350,7 +30355,7 @@
     "glass": "mug",
     "garnish": "cinnamon stick",
     "alcoholic": true,
-    "non_alcoholic_version": "Leave out the rum and use hot apple cider instead of water."
+    "non_alcoholic_version": "Leave out the rum and use hot non-alcoholic apple cider instead of water."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -56834,7 +56839,7 @@
      {
       "amount": "2",
       "unit": "oz",
-      "item": "vegan plant-based advocaat-style liqueur"
+      "item": "nut-free vegan advocaat-style liqueur"
      },
      {
       "amount": "1/2",
@@ -56866,11 +56871,11 @@
      "glass": "highball glass",
      "garnish": "cocktail cherry",
      "alcoholic": true,
-     "non_alcoholic_version": "Stir a vegan non-alcoholic custard-style drink with lime and sparkling lemonade over ice; check its label for allergens."
+     "non_alcoholic_version": "Stir a vegan, nut-free, non-alcoholic custard-style drink with lime and sparkling lemonade over ice; check its label for allergens."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [
-     "Vegan advocaat-style liqueurs are made with plant milk. Check the label for nuts, soy and other allergens."
+     "Use a vegan advocaat-style liqueur labeled nut-free. Check the label for soy and other allergens."
     ],
     "make_ahead": "",
     "variations": []

@@ -374,7 +374,7 @@ W 30 | chilling
 - 3 | cups | shredded cooked chicken
 - 3 | cups | shredded Monterey Jack, divided
 - 1/2 | cup | sour cream
-- 2 | cups | red enchilada sauce
+- 2 | cups | gluten-free red enchilada sauce
 - 12 | | corn tortillas
 - 1 | tsp | ground cumin
 - 1/4 | cup | chopped cilantro
@@ -384,14 +384,14 @@ W 30 | chilling
 # Warm the tortillas so they bend, fill each with chicken and roll up.
 # Spread a little sauce in a baking dish, add the enchiladas seam side down and pour over the rest of the sauce. Top with the remaining cheese.
 # Bake 20 to 25 minutes until bubbling. Top with cilantro, green onions and avocado.
-T Check the enchilada sauce label if you avoid wheat: some brands thicken it with flour.
+T Use sauce labeled gluten-free. Some red enchilada sauces are thickened with wheat flour.
 
 @@ lighter | Lighter Chicken Enchiladas | 20 | 25 | milk | Corn tortillas rolled around chicken, spinach and a little cheese, baked in red enchilada sauce.
 - 3 | cups | shredded cooked chicken
 - 4 | cups | baby spinach, chopped
 - 1 | cup | shredded Monterey Jack, divided
 - 1/2 | cup | plain nonfat Greek yogurt
-- 2 | cups | red enchilada sauce
+- 2 | cups | gluten-free red enchilada sauce
 - 12 | | corn tortillas
 - 1 | tsp | ground cumin
 - 1/4 | cup | chopped cilantro
@@ -401,7 +401,7 @@ T Check the enchilada sauce label if you avoid wheat: some brands thicken it wit
 # Warm the tortillas so they bend, fill each with chicken and roll up.
 # Spread a little sauce in a baking dish, add the enchiladas seam side down and pour over the rest of the sauce. Top with the remaining cheese.
 # Bake 20 to 25 minutes until bubbling. Top with cilantro, green onions and avocado.
-T Check the enchilada sauce label if you avoid wheat: some brands thicken it with flour.
+T Use sauce labeled gluten-free. Some red enchilada sauces are thickened with wheat flour.
 
 @ chocolate-chip-cookies | Chocolate Chip Cookies | 24 | 15 | 12 | wheat, eggs, milk, soy | Chewy, golden cookies with crisp edges and plenty of chocolate chips.
 - 2 1/4 | cups | all-purpose flour

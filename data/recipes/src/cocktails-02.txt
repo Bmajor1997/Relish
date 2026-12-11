@@ -227,7 +227,7 @@ G sugar-rimmed martini glass | lemon twist | y | Shake lemon and syrup and top w
 - 1/2 | cup | sugar
 - 2 | cups | whole milk
 - 1 | cup | heavy cream
-- 1 | tsp | vanilla extract
+- 1 | tsp | alcohol-free vanilla flavoring
 - 1/2 | tsp | grated nutmeg
 - 1/2 | cup | bourbon or dark rum
 # Whisk the yolks and sugar until pale.
@@ -504,7 +504,7 @@ G Champagne flute | peach slice | y | Peach puree with alcohol-free sparkling wi
 - 4 | oz | boiling water
 # Mash the butter, sugar and spices together.
 # Put the spiced butter in a mug, add the rum and pour in the boiling water. Stir until melted.
-G mug | cinnamon stick | y | Leave out the rum and use hot apple cider instead of water.
+G mug | cinnamon stick | y | Leave out the rum and use hot non-alcoholic apple cider instead of water.
 
 @ black-velvet | Black Velvet | 1 | 2 | 0 | - | Stout layered with Champagne.
 - 4 | oz | Guinness
@@ -614,8 +614,8 @@ G coupe | mint leaf | y | -
 - 3 | oz | whole milk
 - 1 | oz | heavy cream
 - 3/4 | oz | simple syrup
-- 1/4 | tsp | vanilla extract
-# Shake everything hard with ice.
+- 1/4 | tsp | alcohol-free vanilla flavoring
+# Shake the brandy, milk, cream, simple syrup and vanilla flavoring hard with ice.
 # Strain into a rocks glass over ice and grate nutmeg on top.
 G rocks glass | grated nutmeg | y | Leave out the brandy for a vanilla milk punch.
 

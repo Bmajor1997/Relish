@@ -79,9 +79,9 @@ T Traditional cotija is made with animal rennet. Look for one labeled vegetarian
 @@ vegan | Vegan Elote | 10 | 12 | - | Mexican street corn, charred and slathered in a creamy lime-chile sauce, rolled in crumbled vegan feta.
 - 4 | | ears of corn, husked
 - 1 | tbsp | vegetable oil
-- 1/4 | cup | vegan mayonnaise
-- 1/4 | cup | dairy-free sour cream
-- 1/2 | cup | finely crumbled vegan feta-style cheese
+- 1/4 | cup | nut-free vegan mayonnaise
+- 1/4 | cup | nut-free dairy-free sour cream
+- 1/2 | cup | finely crumbled nut-free vegan feta-style cheese
 - 1 | tsp | ancho or guajillo chile powder, plus more to serve
 - 2 | tbsp | chopped cilantro
 - 1 | | lime, cut into wedges
@@ -89,7 +89,7 @@ T Traditional cotija is made with animal rennet. Look for one labeled vegetarian
 # Stir the vegan mayo and dairy-free sour cream together in a small bowl. Spread the crumbled vegan feta on a plate.
 # Brush each hot ear all over with the sauce, then roll it in the crumbles, pressing so they stick.
 # Sprinkle with chile powder and cilantro and serve with lime wedges for squeezing.
-T Check labels: some vegan mayonnaise contains soy, and some vegan cheeses are made from cashews or almonds.
+T Use products labeled nut-free. Some vegan cheeses and sour creams use cashews or almonds. Check the mayonnaise label for soy.
 
 @ cheesecake | New York Cheesecake | 12 | 30 | 90 | milk, eggs, wheat | The classic New York cheesecake: dense, rich and tangy with cream cheese and sour cream, baked slowly in a water bath on a buttery graham cracker crust.
 W 420 | cooling and chilling

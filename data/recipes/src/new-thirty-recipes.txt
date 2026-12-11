@@ -188,14 +188,14 @@
 - 1 |  | bell pepper, diced
 - 1 | cup | corn
 - 1 | can | (15 oz) black beans, drained
-- 1 1/2 | cups | red enchilada sauce
+- 1 1/2 | cups | gluten-free red enchilada sauce
 - 6 |  | small corn tortillas, cut into strips
 - 1 | cup | shredded Monterey Jack
 - 2 | tbsp | cilantro
 # Cook pepper in oil in an oven-safe skillet for 4 minutes. Add corn, beans, chicken and sauce; simmer 5 minutes until hot.
 # Fold in tortilla strips. Top with cheese, cover and cook on low 3–5 minutes until melted and the filling is heated through to 165°F.
 # Scatter cilantro over the top.
-T Check the enchilada sauce label if you avoid wheat: some brands thicken it with flour.
+T Use sauce labeled gluten-free. Some red enchilada sauces are thickened with wheat flour.
 
 @ creamy-sun-dried-tomato-gnocchi | Creamy Sun-Dried Tomato Gnocchi | 4 | 10 | 20 | wheat, milk, eggs | Pillowy gnocchi in a garlicky sun-dried tomato cream sauce with spinach and Parmesan. Ready in 20 minutes.
 - 1 | lb | shelf-stable potato gnocchi
@@ -330,7 +330,7 @@ G highball glass | - | y | use an alcohol-free gin alternative.
 
 @ apple-cinnamon-whiskey-highball | Apple Cinnamon Whiskey Highball | 1 | 5 | 0 | - | Rye whiskey with apple cider, lemon and a pinch of cinnamon, topped with soda.
 - 1 1/2 | oz | rye whiskey
-- 2 | oz | apple cider
+- 2 | oz | non-alcoholic apple cider
 - 1/2 | oz | lemon juice
 - 2 | oz | soda water
 - | | a pinch of cinnamon
@@ -338,7 +338,7 @@ G highball glass | - | y | use an alcohol-free gin alternative.
 - | | apple slice
 # Build whiskey, cider, lemon and cinnamon in a tall ice-filled glass.
 # Top with soda, stir gently and garnish with apple.
-G highball glass | apple slice | y | replace whiskey with alcohol-free whiskey alternative or more cider.
+G highball glass | apple slice | y | replace whiskey with 1 1/2 oz additional non-alcoholic apple cider.
 
 @ blood-orange-tequila-sparkler | Blood Orange Tequila Sparkler | 1 | 5 | 0 | - | Blanco tequila with blood orange, lime and a touch of agave, topped with soda.
 - 1 1/2 | oz | blanco tequila
