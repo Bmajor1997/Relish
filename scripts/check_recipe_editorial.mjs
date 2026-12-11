@@ -245,10 +245,12 @@ function main() {
   for (const [section, findings] of sections) {
     console.log(`\n## ${section}\n`);
     if (!findings.length) console.log("No findings.");
-    for (const finding of findings) console.log(`- ${finding.replaceAll("<", "&lt;").replaceAll(">", "&gt;").replace(/\s+/g, " ")}`);
+    // Indented Markdown code treats recipe text as literal data, including HTML and link syntax.
+    for (const finding of findings) console.log(`    ${finding.replace(/\s+/g, " ")}`);
   }
   if (exemptions.size) {
-    console.log(`\nRemove these resolved entries from data/recipes/editorial-baseline.json:\n${[...exemptions].map((line) => `- ${line}`).join("\n")}`);
+    console.log("\nRemove these resolved entries from data/recipes/editorial-baseline.json:\n");
+    for (const line of exemptions) console.log(`    ${line.replace(/\s+/g, " ")}`);
   }
   process.exitCode = failures || exemptions.size ? 1 : 0;
 }
