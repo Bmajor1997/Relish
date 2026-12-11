@@ -48,7 +48,7 @@ export default function CookScreen() {
   const seconds = ends === null ? 0 : Math.max(0, Math.ceil((ends - now) / 1000));
   const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: colors.background }} contentContainerStyle={{ padding: 20, gap: 14, paddingBottom: 40 }}>
+    <ScrollView style={{ flex: 1, backgroundColor: colors.background }} contentContainerStyle={{ padding: 20, gap: 16, paddingBottom: 40 }}>
       {awake && <KeepScreenAwake />}
       <Text style={type.title} accessibilityRole="header">
         {recipe.title}
@@ -120,7 +120,7 @@ export default function CookScreen() {
             accessibilityState={{ checked: checked.includes(index) }}
             accessibilityLabel={label}
             onPress={() => set_checked(checked.includes(index) ? checked.filter((i) => i !== index) : [...checked, index])}
-            style={{ paddingVertical: 10 }}
+            style={{ paddingVertical: 12 }}
           >
             <Text style={[type.body, checked.includes(index) && { textDecorationLine: "line-through", color: colors.muted }]}>
               {checked.includes(index) ? "☑" : "☐"} {label}

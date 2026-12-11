@@ -17,6 +17,7 @@ import { SegmentedTabs } from "../ui/SegmentedTabs";
 import { Button, Notice, useTheme } from "../ui/theme";
 import { calorie_input } from "./calories";
 import { LogInput } from "./LogControls";
+import { done_haptic } from "../ui/haptics";
 
 const TRACKS = [
   { key: "daily", label: "Daily", accessibility_label: "Daily goal" },
@@ -88,6 +89,7 @@ export function GoalEditor({
     set_problem("");
     try {
       await on_save(next);
+      done_haptic();
       on_saved?.(next);
     } catch {
       set_problem("Couldn't save your goal. Please try again.");

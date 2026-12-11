@@ -105,9 +105,9 @@ export function PhotoCard({
 const styles = StyleSheet.create({
   card: { borderRadius: 20, overflow: "hidden" },
   photo: { flex: 1, overflow: "hidden" },
-  strip: { paddingHorizontal: 10, paddingVertical: 7 },
-  fallback: { flex: 1, alignItems: "center", justifyContent: "center", paddingBottom: 30 },
+  strip: { paddingHorizontal: 12, paddingVertical: 8 },
+  fallback: { flex: 1, alignItems: "center", justifyContent: "center", paddingBottom: 32 },
   footer: { position: "absolute", left: 12, right: 12, bottom: 12 },
-  title: { color: "#FFFFFF", fontSize: 15, lineHeight: 19, fontFamily: fonts.display },
+  title: { color: "#FFFFFF", fontSize: 16, lineHeight: 20, fontFamily: fonts.display },
   meta: { color: "#D4D4D8", fontSize: 12, marginTop: 2 },
 });

@@ -1,10 +1,14 @@
 import { explore_title, search_text, type ExploreEntry, type ExploreFilters, type ExploreResult } from "../recipes/exploreCatalog";
 import type { KeyValueStorage } from "../saved/savedRecipes";
 
+/** "Results for “gin”" (names), then "Also made with gin" (ingredients), or just "Made with gin" when no name matches. */
 export function search_sections(results: ExploreResult[], query: string) {
+  const term = query.trim();
+  const named = results.filter((entry) => !entry.ingredient_match);
+  const used = results.filter((entry) => entry.ingredient_match);
   return [
-    { title: `Recipes named ${query.trim()}`, entries: results.filter((entry) => !entry.ingredient_match) },
-    { title: `Recipes that use ${query.trim()}`, entries: results.filter((entry) => entry.ingredient_match) },
+    { title: `Results for “${term}”`, entries: named },
+    { title: named.length ? `Also made with ${term}` : `Made with ${term}`, entries: used },
   ].filter((section) => section.entries.length);
 }
 export function active_filter_count(filters: ExploreFilters): number {

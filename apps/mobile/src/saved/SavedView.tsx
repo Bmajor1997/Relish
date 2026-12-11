@@ -5,7 +5,7 @@ import { ActionRow } from "../ui/ActionRow";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, FlatList, Share, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { FlatList, Share, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useApp } from "../AppContext";
 import { useCamera } from "../camera/CameraProvider";
 import { with_ingredient_allergens } from "../recipes/allergenRisk";
@@ -18,6 +18,8 @@ import { SavedCard } from "./SavedCard";
 import { SyncLimitError } from "./savedSync";
 import { SegmentedTabs } from "../ui/SegmentedTabs";
 import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { EmptyState } from "../ui/EmptyState";
+import { ListPlaceholder } from "../ui/ListPlaceholder";
 
 const FILTERS: { value: SavedFilter; label: string }[] = [
   { value: "all", label: "All" },
@@ -166,7 +168,7 @@ export function SavedView() {
               autoCorrect={false}
             />
           </View>
-          <View style={{ marginTop: 14, marginBottom: 4 }}>
+          <View style={{ marginTop: 16, marginBottom: 4 }}>
             <SegmentedTabs
               accessibility_label="Saved recipe type"
               selected_key={filter}
@@ -201,8 +203,8 @@ export function SavedView() {
         </View>
       );
     return (
-      <View style={[styles.screen, { justifyContent: "center" }]}>
-        <ActivityIndicator size="large" color={colors.accentInk} accessibilityLabel="Loading your saved recipes" />
+      <View style={styles.screen}>
+        <ListPlaceholder label="Loading your saved recipes" />
       </View>
     );
   }
@@ -211,10 +213,7 @@ export function SavedView() {
     return (
       <View style={[styles.screen, { paddingHorizontal: 20 }]}>
         {header}
-        <Text style={type.heading} accessibilityRole="header">
-          No saved recipes yet
-        </Text>
-        <Text style={type.muted}>Tap Save on a recipe to find it here again.</Text>
+        <EmptyState icon="bookmark-outline" title="No saved recipes yet" body="Tap Save on a recipe to find it here again." />
         <Button label="Browse recipes" onPress={() => router.navigate({ pathname: "/explore", params: { open: String(Date.now()) } })} />
         <ActionRow icon="camera-outline" title="Open camera" onPress={open_camera} />
         <ActionRow icon="add" title="Add your own recipe" onPress={add_own} />
@@ -289,9 +288,9 @@ const create_styles = (colors: Palette) =>
       backgroundColor: colors.surface,
       flexDirection: "row",
       alignItems: "center",
-      paddingHorizontal: 14,
-      gap: 10,
+      paddingHorizontal: 16,
+      gap: 12,
     },
-    searchInput: { flex: 1, color: colors.text, fontSize: 16, paddingVertical: 10 },
-    filters: { flexDirection: "row", flexWrap: "wrap", marginTop: 14, marginBottom: 4 },
+    searchInput: { flex: 1, color: colors.text, fontSize: 16, paddingVertical: 12 },
+    filters: { flexDirection: "row", flexWrap: "wrap", marginTop: 16, marginBottom: 4 },
   });

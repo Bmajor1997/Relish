@@ -116,7 +116,7 @@ export default function ReportScreen() {
               minHeight: 100,
               borderWidth: 1,
               borderRadius: 14,
-              padding: 14,
+              padding: 16,
               fontSize: 16,
               color: colors.text,
               borderColor: colors.border,

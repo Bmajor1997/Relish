@@ -27,7 +27,7 @@ it("orders recommendations by curated photo, collection count, aggregate rating,
 it("keeps existing relevance inside two nonempty search groups", () => {
   const results = explore_results(entries, DEFAULT_EXPLORE_FILTERS, "chicken");
   const sections = search_sections(results, "chicken");
-  expect(sections.map((section) => section.title)).toEqual(["Recipes named chicken", "Recipes that use chicken"]);
+  expect(sections.map((section) => section.title)).toEqual(["Results for “chicken”", "Also made with chicken"]);
   expect(sections.flatMap((section) => section.entries)).toEqual(results);
   expect(search_sections(explore_results(entries, DEFAULT_EXPLORE_FILTERS, "Cointreau"), "Cointreau")).toHaveLength(1);
   expect(search_sections([], "nothing")).toEqual([]);

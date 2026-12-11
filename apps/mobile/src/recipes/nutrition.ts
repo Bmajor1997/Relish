@@ -5,6 +5,7 @@
 // vegetarian or vegan version, a personal copy someone edited, or a recipe from the server has a different fingerprint,
 // so it never shows numbers worked out for other ingredients (it gets none, or the Premium AI estimate on request).
 import built from "./collectionNutrition.json";
+import { grams_text } from "../health/logFacts";
 import { facts_key } from "./fingerprint";
 import type { Ingredient } from "./types";
 
@@ -91,8 +92,8 @@ export function nutrient_rows(
     const { label, unit } = LABELS[key];
     const v = values[key];
     if (v === null || v === undefined) return { key, label, value: "Not known" };
-    const rounded =
-      key === "calories" || key === "sodium_mg" ? Math.round(v) : Math.round(v * 10) / 10 >= 10 ? Math.round(v) : Math.round(v * 10) / 10;
+    // Whole numbers, and grams as labels show them ("<1 g"): health/logFacts grams_text.
+    const rounded = unit === "g" ? grams_text(v) : Math.round(v).toLocaleString("en-US");
     const text = `${rounded}${unit ? ` ${unit}` : ""}`;
     return { key, label, value: at_least.includes(key) ? `${text}+` : text };
   });

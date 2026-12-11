@@ -32,6 +32,15 @@ vi.mock("react-native-reanimated", async () => {
       motion_mock.timing(value, config);
       return value;
     },
+    withRepeat: (value: number) => value,
+    withSequence: (...values: number[]) => values[values.length - 1],
     ReduceMotion: { Never: "never" },
   };
 });
+
+// Haptics are native-only and never change what's on screen.
+vi.mock("expo-haptics", () => ({
+  selectionAsync: () => Promise.resolve(),
+  notificationAsync: () => Promise.resolve(),
+  NotificationFeedbackType: { Success: "success" },
+}));

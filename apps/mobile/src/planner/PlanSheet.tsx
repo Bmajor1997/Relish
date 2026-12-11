@@ -44,9 +44,9 @@ export function PlanSheet({
       <Text style={type.muted} numberOfLines={2}>
         {title}
       </Text>
-      <Text style={[type.body, { marginTop: 10 }]}>Day</Text>
+      <Text style={[type.body, { marginTop: 12 }]}>Day</Text>
       <PlanDays days={days} day={day} onSelect={set_day} today={today} />
-      <Text style={[type.body, { marginTop: 6 }]}>Meal</Text>
+      <Text style={[type.body, { marginTop: 8 }]}>Meal</Text>
       <SegmentedTabs
         accessibility_label="Meal"
         selected_key={meal}
@@ -71,6 +71,6 @@ const create_styles = (colors: Palette) =>
   StyleSheet.create({
     backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)" },
     sheet: { backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 4 },
-    row: { flexDirection: "row", gap: 8, paddingVertical: 6 },
-    inline: { marginTop: 12, padding: 14, borderRadius: 16, backgroundColor: colors.surface, gap: 4 },
+    row: { flexDirection: "row", gap: 8, paddingVertical: 8 },
+    inline: { marginTop: 12, padding: 16, borderRadius: 16, backgroundColor: colors.surface, gap: 4 },
   });

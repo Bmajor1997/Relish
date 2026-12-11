@@ -14,6 +14,7 @@ import { log_entry_for } from "./logEntry";
 import { entry_extras, extras_summary } from "./extras";
 import { useHealthSettings } from "../health/useHealth";
 import { amount_label, local_at, version_label, type PortionEntry } from "./portionLog";
+import { done_haptic } from "../ui/haptics";
 
 export function AddToLog({
   kind,
@@ -81,6 +82,7 @@ export function AddToLog({
         at: at ?? local_at(new Date()),
         ...(override !== null ? { calories: override } : {}),
       });
+      done_haptic();
       set_added(logged);
       set_open(false);
     } catch (error) {
@@ -193,8 +195,8 @@ export function AddToLog({
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
-    section: { marginTop: 10 },
-    portion: { marginTop: 12, padding: 14, borderRadius: 16, backgroundColor: colors.raised },
+    section: { marginTop: 12 },
+    portion: { marginTop: 12, padding: 16, borderRadius: 16, backgroundColor: colors.raised },
     calorieSummary: {
       marginTop: 8,
       flexDirection: "row",

@@ -1,5 +1,6 @@
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
+import Animated, { useReducedMotion } from "react-native-reanimated";
 import { useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { calorie_summary } from "./calories";
 import { LogTextAction } from "./LogControls";
@@ -32,7 +33,7 @@ export function WeeklyProgress({
   const { type, colors } = useTheme();
   const styles = useThemedStyles(create_styles);
   return (
-    <View style={{ gap: 6 }} testID="weekly-progress">
+    <View style={{ gap: 8 }} testID="weekly-progress">
       <View
         accessible
         accessibilityRole="progressbar"
@@ -85,6 +86,14 @@ export function DailyCalories({
   children?: ReactNode;
 }) {
   const { type, colors } = useTheme();
+  // The bar grows to today's total when the Log opens and slides when an entry changes it; still with Reduce motion on.
+  const reduced = useReducedMotion();
+  const [filled, set_filled] = useState(reduced);
+  useEffect(() => {
+    const timer = setTimeout(() => set_filled(true), 0);
+    return () => clearTimeout(timer);
+  }, []);
+  const grow = reduced ? null : ({ transitionProperty: "width", transitionDuration: 450, transitionTimingFunction: "ease-out" } as const);
   const styles = useThemedStyles(create_styles);
   const [editing, set_editing] = useState(false);
   const { total, missing, at_least, estimated } = calorie_summary(entries);
@@ -119,14 +128,23 @@ export function DailyCalories({
           >
             {sections ? (
               sections.map((section) => (
-                <View
+                <Animated.View
                   key={section.key}
                   testID={`bar-${section.key}`}
-                  style={[styles.section, { width: `${section.width * 100}%`, backgroundColor: colors[`macro_${section.key}`] }]}
+                  style={[
+                    styles.section,
+                    grow,
+                    { width: `${filled ? section.width * 100 : 0}%`, backgroundColor: colors[`macro_${section.key}`] },
+                  ]}
                 />
               ))
             ) : (
-              <View style={{ height: 14, width: `${Math.min(100, (total / goal) * 100)}%`, backgroundColor: colors.accentInk }} />
+              <Animated.View
+                style={[
+                  grow,
+                  { height: 14, width: `${filled ? Math.min(100, (total / goal) * 100) : 0}%`, backgroundColor: colors.accentInk },
+                ]}
+              />
             )}
           </View>
           <Text
@@ -142,7 +160,9 @@ export function DailyCalories({
         <GoalEditor goals={goals} on_save={on_goals} on_saved={() => set_editing(false)} on_cancel={() => set_editing(false)} />
       ) : (
         <View style={styles.actions}>
-          {goals !== undefined && <LogTextAction label={tracked ? "Edit goal" : "Set a goal"} on_press={() => set_editing(true)} />}
+          {goals !== undefined && (
+            <LogTextAction label={tracked ? "Edit goal" : "Set a goal"} icon="create-outline" on_press={() => set_editing(true)} />
+          )}
           {actions}
         </View>
       )}
@@ -163,7 +183,7 @@ const create_styles = (colors: Palette) =>
     // A thin line of the card's own color between sections, so neighbors stay apart even where colors look alike.
     track: { height: 14, borderRadius: 7, overflow: "hidden", backgroundColor: colors.raised, flexDirection: "row" },
     section: { height: 14, borderRightWidth: 2, borderRightColor: colors.surface },
-    actions: { flexDirection: "row", flexWrap: "wrap", columnGap: 20 },
+    actions: { flexDirection: "row", flexWrap: "wrap", gap: 12, marginTop: 4 },
     thinTrack: { height: 8, borderRadius: 4, overflow: "hidden", backgroundColor: colors.raised },
     thinFill: { height: 8 },
   });

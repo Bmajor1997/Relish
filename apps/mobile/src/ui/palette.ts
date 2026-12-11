@@ -35,7 +35,9 @@ export type Palette = {
   macro_carbs: string;
   macro_fat: string;
   macro_sugar: string;
-  /** Calories whose source isn't known (alcohol, estimates without macros). */
+  /** Calories from a drink's alcohol (Relish's own drink recipes). */
+  macro_alcohol: string;
+  /** Calories whose source isn't known (estimates without macros). */
   macro_other: string;
   /** High-contrast photo overlays, shared by light and dark themes. */
   photoText: string;
@@ -66,6 +68,7 @@ export const DARK_COLORS: Palette = {
   macro_carbs: "#FFB547",
   macro_fat: "#A66BFF",
   macro_sugar: "#FF5C9A",
+  macro_alcohol: "#5EEAD4",
   macro_other: "#8E8E93",
   photoText: "#FFFFFF",
   photoShade: "rgba(0, 0, 0, 0.82)",
@@ -94,6 +97,7 @@ export const LIGHT_COLORS: Palette = {
   macro_carbs: "#A86A00",
   macro_fat: "#5B21B6",
   macro_sugar: "#D3236F",
+  macro_alcohol: "#065F46",
   macro_other: "#7F7F7F",
   photoText: "#FFFFFF",
   photoShade: "rgba(0, 0, 0, 0.82)",

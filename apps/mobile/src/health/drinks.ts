@@ -104,7 +104,20 @@ export type StandardDrinks = { alcohol_free: true } | { alcohol_free: false; val
  * alcohol has no amount that can be measured ("top with champagne"). Alcohol-free when nothing in it has alcohol.
  */
 export function standard_drinks(recipe: Pick<Recipe, "servings" | "ingredients" | "cocktail">): StandardDrinks {
-  if (recipe.cocktail?.alcoholic === false) return { alcohol_free: true };
+  const alcohol = alcohol_grams(recipe);
+  if (alcohol === "none") return { alcohol_free: true };
+  if (alcohol.grams === null) return { alcohol_free: false, value: null, at_least: false };
+  return { alcohol_free: false, value: round_to_step(alcohol.grams / STANDARD_DRINK_ALCOHOL_G), at_least: alcohol.at_least };
+}
+
+/**
+ * Grams of pure alcohol in one serving, unrounded: "none" for an alcohol-free drink, null grams when it has alcohol
+ * but no ingredient's strength is known. `at_least` when an alcoholic ingredient has no measurable amount.
+ */
+export function alcohol_grams(
+  recipe: Pick<Recipe, "servings" | "ingredients" | "cocktail">,
+): "none" | { grams: number | null; at_least: boolean } {
+  if (recipe.cocktail?.alcoholic === false) return "none";
   let grams = 0;
   let at_least = false;
   let any = false;
@@ -117,9 +130,8 @@ export function standard_drinks(recipe: Pick<Recipe, "servings" | "ingredients" 
     else grams += ml * abv * ETHANOL_G_PER_ML;
   }
   // Alcohol-free only when nothing in it is alcoholic and the recipe doesn't say it has alcohol.
-  if (!any) return recipe.cocktail?.alcoholic === true ? { alcohol_free: false, value: null, at_least: false } : { alcohol_free: true };
-  const per = grams / Math.max(1, recipe.servings || 1) / STANDARD_DRINK_ALCOHOL_G;
-  return { alcohol_free: false, value: round_to_step(per), at_least };
+  if (!any) return recipe.cocktail?.alcoholic === true ? { grams: null, at_least: false } : "none";
+  return { grams: grams / Math.max(1, recipe.servings || 1), at_least };
 }
 
 /** Rounded to the nearest STANDARD_DRINK_STEP (0.5). */

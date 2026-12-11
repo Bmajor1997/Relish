@@ -207,7 +207,7 @@ export function TonightCard({
                 style={{ position: "absolute", top: -40, height: 40, left: 0, right: 0 }}
               />
               <Text style={[type.title, { color: colors.photoText }]}>{title}</Text>
-              <Text style={[type.muted, { color: colors.photoText, opacity: 0.86, marginTop: 6 }]}>{metadata}</Text>
+              <Text style={[type.muted, { color: colors.photoText, opacity: 0.86, marginTop: 8 }]}>{metadata}</Text>
             </View>
           </Pressable>
           {!planned && suggestions[1] && (

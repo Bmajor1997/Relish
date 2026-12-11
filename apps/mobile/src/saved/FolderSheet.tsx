@@ -59,15 +59,15 @@ export function FolderSheet({
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)" },
-    sheet: { backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 6 },
-    chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, paddingVertical: 10 },
+    sheet: { backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 8 },
+    chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, paddingVertical: 12 },
     input: {
       minHeight: 50,
       borderRadius: 14,
       backgroundColor: colors.surface,
-      paddingHorizontal: 14,
+      paddingHorizontal: 16,
       color: colors.text,
       fontSize: 16,
-      marginTop: 6,
+      marginTop: 8,
     },
   });

@@ -1,6 +1,8 @@
 // Protein, carbs, fat, sugar, fiber, saturated fat, sodium and fruit and veg for one log entry: a recipe portion from the numbers kept when it was logged (or
 // the recipe's build numbers), a typed entry from its estimate. null where unknown, never zero.
+import { alcohol_grams } from "../health/drinks";
 import { health_facts } from "../health/facts";
+import { ALCOHOL_CALORIES_PER_G } from "../health/rules";
 import { extra_totals, fruit_veg_servings, type DayExtras, type ExtraTotals } from "../health/logFacts";
 import type { Kind, Recipe } from "../recipes/types";
 import type { LogEntry, LoggedNutrition } from "./portionLog";
@@ -35,6 +37,16 @@ export function extras_summary(e: DayExtras): string | null {
       : `${Math.round(e.fruit_veg_servings * 2) / 2} serving${Math.round(e.fruit_veg_servings * 2) / 2 === 1 ? "" : "s"} of fruit and veg`,
   ].filter((p): p is string => p !== null);
   return parts.length ? `About ${parts.join(" · ")}` : null;
+}
+
+/**
+ * Calories from the alcohol in a logged drink from Relish's recipes (grams of pure alcohol × 7 × drinks logged), or 0
+ * for meals, alcohol-free drinks, typed entries and drinks whose strength isn't known (their calories stay "Other").
+ */
+export function entry_alcohol_calories(entry: LogEntry): number {
+  if (entry.manual || entry.kind !== "cocktail") return 0;
+  const alcohol = alcohol_grams(entry.recipe);
+  return alcohol === "none" || alcohol.grams === null ? 0 : alcohol.grams * ALCOHOL_CALORIES_PER_G * entry.amount;
 }
 
 /** One serving of a recipe. */

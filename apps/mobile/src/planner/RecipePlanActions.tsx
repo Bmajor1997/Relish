@@ -106,7 +106,7 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
   if (!recipe.ingredients.length) return { buttons: null, panel: null, shopping_action: null };
   const result = shopping_result?.recipe === recipe ? shopping_result : null;
   const shopping_action = (
-    <View style={{ gap: 6, marginVertical: 12 }}>
+    <View style={{ gap: 8, marginVertical: 12 }}>
       <Button label="Add missing to shopping list" variant="secondary" busy={shopping_busy} onPress={() => void add_to_list()} />
       <Text style={styles.noteText}>{locked ? "Premium. " : ""}Skips ingredients that match your Pantry by name.</Text>
       {result && (
@@ -169,7 +169,7 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
-    row: { flexDirection: "row", gap: 6 },
+    row: { flexDirection: "row", gap: 8 },
     icon: {
       width: 40,
       height: 40,

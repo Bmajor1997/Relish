@@ -9,7 +9,7 @@ import { RecipePreview } from "./RecipePreview";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useFocusEffect } from "expo-router";
 import { type ComponentRef, useCallback, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../AppContext";
 import { all_candidates, open_candidate } from "../planner/candidates";
@@ -24,6 +24,7 @@ import type { Kind, SavedRecipe } from "../recipes/types";
 import { SegmentedTabs } from "../ui/SegmentedTabs";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { IntroCard } from "../health/IntroCard";
+import { ListPlaceholder } from "../ui/ListPlaceholder";
 
 const ingredient_line = (m: RecipeMatch["have"][number]) => m.ingredient.item;
 // The best matches shown at once; the summary counts every match, so its number is never just the ones shown.
@@ -124,8 +125,8 @@ export function PantryView() {
 
   if (!items)
     return (
-      <View style={[styles.screen, { justifyContent: "center" }]}>
-        <ActivityIndicator size="large" color={colors.accentInk} accessibilityLabel="Loading your pantry" />
+      <View style={styles.screen}>
+        <ListPlaceholder label="Loading your pantry" thumbnail={false} />
       </View>
     );
   async function remove(item: PantryItem) {
@@ -476,7 +477,7 @@ const create_styles = (colors: Palette) =>
       minHeight: 48,
       borderRadius: 14,
       backgroundColor: colors.surface,
-      paddingHorizontal: 14,
+      paddingHorizontal: 16,
       color: colors.text,
       fontSize: 16,
     },
@@ -484,17 +485,17 @@ const create_styles = (colors: Palette) =>
       flexDirection: "row",
       alignItems: "center",
       gap: 12,
-      paddingVertical: 10,
+      paddingVertical: 12,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
-    match: { marginTop: 12, padding: 14, borderRadius: 16, backgroundColor: colors.surface, gap: 4 },
+    match: { marginTop: 12, padding: 16, borderRadius: 16, backgroundColor: colors.surface, gap: 4 },
     matchTitle: { color: colors.text, fontSize: 18, lineHeight: 24, fontWeight: "700" },
-    bar: { flexDirection: "row", height: 6, borderRadius: 3, overflow: "hidden", marginTop: 6, gap: 2 },
-    details: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44 },
-    summary: { marginTop: 12, padding: 14, borderRadius: 16, backgroundColor: colors.surface },
+    bar: { flexDirection: "row", height: 6, borderRadius: 3, overflow: "hidden", marginTop: 8, gap: 2 },
+    details: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44 },
+    summary: { marginTop: 12, padding: 16, borderRadius: 16, backgroundColor: colors.surface },
     iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
     soon: { minHeight: 44, minWidth: 44, justifyContent: "center", paddingHorizontal: 8 },
     backdrop: { flex: 1, backgroundColor: colors.scrim },
-    sheet: { backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 6 },
+    sheet: { backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 8 },
   });

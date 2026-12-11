@@ -5,7 +5,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { type ComponentRef, forwardRef, type ReactNode, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { main_parts, more_parts, NOT_KNOWN_MARK, type ExtraPart, type ExtraTotals } from "../health/logFacts";
+import { main_parts, more_parts, NOT_KNOWN_MARK, type ExtraPart, type ExtraTotals, type WeekStat } from "../health/logFacts";
 import type { LegendItem, MacroKey } from "../health/macros";
 import { WATER_GLASS_FL_OZ } from "../health/rules";
 import type { WaterDay } from "./portionLog";
@@ -150,7 +150,8 @@ export function AllNutrition({
 export const WeekLookBack = forwardRef<
   ComponentRef<typeof View>,
   {
-    facts: string[];
+    /** "You logged something on 2 of 4 days." and the week's stats (health/logFacts week_stats). */
+    week: { headline: string | null; stats: WeekStat[] };
     open: boolean;
     on_toggle: () => void;
     /** The weekly goal's bar, when that goal is tracked. */
@@ -158,7 +159,7 @@ export const WeekLookBack = forwardRef<
     /** Monday to today: "Monday", "About 1,800 calories". */
     days?: { day: string; label: string; value: string }[];
   }
->(function WeekLookBack({ facts, open, on_toggle, weekly, days }, ref) {
+>(function WeekLookBack({ week, open, on_toggle, weekly, days }, ref) {
   const { type, colors } = useTheme();
   const styles = useThemedStyles(create_styles);
   return (
@@ -188,12 +189,20 @@ export const WeekLookBack = forwardRef<
               ))}
             </View>
           )}
-          {facts.length ? (
-            facts.map((fact) => (
-              <Text key={fact} style={type.body}>
-                {fact}
-              </Text>
-            ))
+          {week.headline ? (
+            <>
+              <Text style={type.body}>{week.headline}</Text>
+              {/* A tile a stat: the number large, what it counts under it; each read as its one sentence. */}
+              <View style={styles.grid} testID="week-stats">
+                {week.stats.map((stat) => (
+                  <View key={stat.key} style={styles.tile} accessible accessibilityLabel={stat.spoken} testID={`week-stat-${stat.key}`}>
+                    <Text style={[type.heading, styles.number, styles.tileValue]}>{stat.value}</Text>
+                    <Text style={type.muted}>{stat.label}</Text>
+                    {!!stat.note && <Text style={[type.muted, styles.tileNote]}>{stat.note}</Text>}
+                  </View>
+                ))}
+              </View>
+            </>
           ) : (
             <Text style={type.body}>Nothing logged this week yet.</Text>
           )}
@@ -207,13 +216,17 @@ const create_styles = (colors: Palette) =>
   StyleSheet.create({
     panel: { backgroundColor: colors.surface, padding: 16, borderRadius: 16, gap: 8, marginVertical: 8 },
     extras: { gap: 4 },
-    legend: { flexDirection: "row", flexWrap: "wrap", columnGap: 18, rowGap: 8, marginTop: 4 },
-    legendItem: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 6, minHeight: 28 },
+    legend: { flexDirection: "row", flexWrap: "wrap", columnGap: 16, rowGap: 8, marginTop: 4 },
+    legendItem: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8, minHeight: 28 },
     dot: { width: 12, height: 12, borderRadius: 6 },
     dotSpace: { width: 12 },
     number: { fontWeight: "600", fontVariant: ["tabular-nums"] },
     list: { gap: 8, paddingTop: 4 },
-    rows: { gap: 6 },
+    rows: { gap: 8 },
+    grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+    tile: { flexGrow: 1, flexBasis: "45%", backgroundColor: colors.raised, borderRadius: 12, padding: 12, gap: 2 },
+    tileValue: { marginTop: 0, marginBottom: 0 },
+    tileNote: { fontSize: 14 },
     row: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8, minHeight: 28 },
     rowLabel: { flexGrow: 1, flexShrink: 1 },
     toggleText: { minHeight: 44, minWidth: 44, justifyContent: "center", alignSelf: "flex-start" },
@@ -222,7 +235,7 @@ const create_styles = (colors: Palette) =>
       minWidth: 44,
       alignSelf: "flex-start",
       justifyContent: "center",
-      paddingHorizontal: 14,
+      paddingHorizontal: 16,
       borderWidth: 1,
       borderRadius: 22,
     },
