@@ -192,15 +192,15 @@ G highball glass | cocktail cherry | y | Stir a non-alcoholic egg-free custard-s
 T Use commercially prepared advocaat made with pasteurized eggs, and check the bottle label for milk and other allergens.
 @@ vegetarian = same
 @@ vegan | Vegan Snowball | 5 | 0 | - | Creamy vegan advocaat-style liqueur and lime topped with sparkling lemonade and garnished with a cherry.
-- 2 | oz | vegan plant-based advocaat-style liqueur
+- 2 | oz | nut-free vegan advocaat-style liqueur
 - 1/2 | oz | fresh lime juice
 - 4 | oz | chilled sparkling lemonade
 - | | ice
 - 1 | | cocktail cherry, for garnish
 # Fill a highball glass with ice. Add the vegan advocaat-style liqueur and lime juice and stir gently.
 # Top slowly with chilled sparkling lemonade and stir once. Garnish with the cherry.
-G highball glass | cocktail cherry | y | Stir a vegan non-alcoholic custard-style drink with lime and sparkling lemonade over ice; check its label for allergens.
-T Vegan advocaat-style liqueurs are made with plant milk. Check the label for nuts, soy and other allergens.
+G highball glass | cocktail cherry | y | Stir a vegan, nut-free, non-alcoholic custard-style drink with lime and sparkling lemonade over ice; check its label for allergens.
+T Use a vegan advocaat-style liqueur labeled nut-free. Check the label for soy and other allergens.
 
 @ whisky-mac | Whisky Mac | 1 | 3 | 0 | - | A simple Scottish-style combination of whisky and ginger wine, served over ice.
 - 1 1/2 | oz | blended Scotch whisky

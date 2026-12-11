@@ -191,7 +191,7 @@
         { "amount": "2", "unit": "", "item": "dried red chilies, soaked in hot water" },
         { "amount": "1", "unit": "tsp", "item": "white miso" },
         { "amount": "1 1/2", "unit": "cups", "item": "coconut milk, plus 1/4 cup thick coconut cream for topping" },
-        { "amount": "1", "unit": "", "item": "tbsp cornstarch" },
+        { "amount": "1", "unit": "tbsp", "item": "cornstarch" },
         { "amount": "1 1/2", "unit": "tbsp", "item": "light soy sauce" },
         { "amount": "2", "unit": "tsp", "item": "palm or brown sugar" },
         { "amount": "2", "unit": "cups", "item": "spinach or noni leaves, shredded" },
@@ -1002,7 +1002,7 @@
       "ingredients": [
         { "amount": "1 1/2", "unit": "lb", "item": "king oyster mushrooms, sliced lengthwise into 1/3-inch planks" },
         { "amount": "2", "unit": "", "item": "limes, juiced, plus wedges to serve" },
-        { "amount": "2", "unit": "", "item": "tbsp cornstarch" },
+        { "amount": "2", "unit": "tbsp", "item": "cornstarch" },
         { "amount": "1/2", "unit": "cup", "item": "unsweetened soy milk" },
         { "amount": "1 1/2", "unit": "cups", "item": "all-purpose flour" },
         { "amount": "1", "unit": "tsp", "item": "garlic powder" },
@@ -1044,9 +1044,9 @@
       "ingredients": [
         { "amount": "6", "unit": "oz", "item": "firm tofu, finely chopped" },
         { "amount": "6", "unit": "oz", "item": "mixed mushrooms, finely chopped" },
-        { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+        { "amount": "2", "unit": "tbsp", "item": "neutral oil" },
         { "amount": "1", "unit": "tbsp", "item": "Shaoxing wine" },
-        { "amount": "2", "unit": "tsp", "item": "sweet bean sauce or hoisin" },
+        { "amount": "2", "unit": "tsp", "item": "vegan sweet bean sauce or vegan hoisin" },
         { "amount": "1", "unit": "tsp", "item": "dark soy sauce" },
         { "amount": "1/3", "unit": "cup", "item": "sui mi ya cai (Sichuan preserved mustard greens)" },
         { "amount": "3", "unit": "tbsp", "item": "Chinese sesame paste or tahini" },
@@ -1057,7 +1057,7 @@
         { "amount": "1", "unit": "tsp", "item": "ground toasted Sichuan peppercorns" },
         { "amount": "2", "unit": "cloves", "item": "garlic, grated" },
         { "amount": "1/2", "unit": "cup", "item": "hot noodle water or vegetable broth" },
-        { "amount": "1", "unit": "lb", "item": "fresh thin wheat noodles" },
+        { "amount": "1", "unit": "lb", "item": "vegan fresh thin wheat noodles" },
         { "amount": "4", "unit": "heads", "item": "baby bok choy, halved" },
         { "amount": "1/4", "unit": "cup", "item": "roasted peanuts, crushed, and sliced green onions, to serve" }
       ],
@@ -1088,9 +1088,9 @@
       "ingredients": [
         { "amount": "6", "unit": "oz", "item": "firm tofu, finely chopped" },
         { "amount": "6", "unit": "oz", "item": "mixed mushrooms, finely chopped" },
-        { "amount": "1", "unit": "tbsp", "item": "neutral oil" },
+        { "amount": "2", "unit": "tbsp", "item": "neutral oil" },
         { "amount": "1", "unit": "tbsp", "item": "Shaoxing wine" },
-        { "amount": "2", "unit": "tsp", "item": "sweet bean sauce or hoisin" },
+        { "amount": "2", "unit": "tsp", "item": "vegan sweet bean sauce or vegan hoisin" },
         { "amount": "1", "unit": "tsp", "item": "dark soy sauce" },
         { "amount": "1/3", "unit": "cup", "item": "sui mi ya cai (Sichuan preserved mustard greens)" },
         { "amount": "3", "unit": "tbsp", "item": "Chinese sesame paste or tahini" },
@@ -1101,7 +1101,7 @@
         { "amount": "1", "unit": "tsp", "item": "ground toasted Sichuan peppercorns" },
         { "amount": "2", "unit": "cloves", "item": "garlic, grated" },
         { "amount": "1/2", "unit": "cup", "item": "hot noodle water or vegetable broth" },
-        { "amount": "1", "unit": "lb", "item": "fresh thin wheat noodles" },
+        { "amount": "1", "unit": "lb", "item": "vegan fresh thin wheat noodles" },
         { "amount": "4", "unit": "heads", "item": "baby bok choy, halved" },
         { "amount": "1/4", "unit": "cup", "item": "roasted peanuts, crushed, and sliced green onions, to serve" }
       ],
@@ -1731,8 +1731,8 @@
         { "amount": "3/4", "unit": "cup", "item": "cashew cream with 1 tsp lemon juice" },
         { "amount": "1", "unit": "tbsp", "item": "flour" },
         { "amount": "2", "unit": "cups", "item": "flour, for the nokedli" },
-        { "amount": "3", "unit": "", "item": "tbsp olive oil, for the nokedli" },
-        { "amount": "1/2", "unit": "cup", "item": "water, plus 2 tbsp more, for the nokedli" },
+        { "amount": "3", "unit": "tbsp", "item": "olive oil, for the nokedli" },
+        { "amount": "5/8", "unit": "cup", "item": "water, for the nokedli" },
         { "amount": "1", "unit": "tbsp", "item": "olive oil, to toss the nokedli" }
       ],
       "steps": [
@@ -2377,7 +2377,8 @@
         { "amount": "1/2", "unit": "oz", "item": "yellow Chartreuse" },
         { "amount": "1/2", "unit": "oz", "item": "Jägermeister" },
         { "amount": "1/4", "unit": "oz", "item": "vanilla or simple syrup" },
-        { "amount": "1", "unit": "", "item": "oz aquafaba plus 1/2 oz oat milk" },
+        { "amount": "1", "unit": "oz", "item": "aquafaba" },
+        { "amount": "1/2", "unit": "oz", "item": "oat milk" },
         { "amount": "", "unit": "", "item": "nutmeg, freshly grated" }
       ],
       "steps": [
@@ -2390,7 +2391,7 @@
         "glass": "coupe",
         "garnish": "grated nutmeg",
         "alcoholic": true,
-        "non_alcoholic_version": "Shake cold chai concentrate, aquafaba, oat milk and a little vanilla syrup, and top with nutmeg."
+        "non_alcoholic_version": "Dry-shake 2 oz cold alcohol-free chai concentrate, 1 oz aquafaba, 1/2 oz oat milk and 1/4 oz alcohol-free vanilla syrup. Add ice and shake again, then fine-strain into a chilled coupe and top with grated nutmeg."
       },
       "note": "Check that your spirits are vegan-friendly; most are.",
       "tips": [
@@ -3077,9 +3078,9 @@
       "ingredients": [
         { "amount": "4", "unit": "", "item": "ears of corn, husked" },
         { "amount": "1", "unit": "tbsp", "item": "vegetable oil" },
-        { "amount": "1/4", "unit": "cup", "item": "vegan mayonnaise" },
-        { "amount": "1/4", "unit": "cup", "item": "dairy-free sour cream" },
-        { "amount": "1/2", "unit": "cup", "item": "finely crumbled vegan feta-style cheese" },
+        { "amount": "1/4", "unit": "cup", "item": "nut-free vegan mayonnaise" },
+        { "amount": "1/4", "unit": "cup", "item": "nut-free dairy-free sour cream" },
+        { "amount": "1/2", "unit": "cup", "item": "finely crumbled nut-free vegan feta-style cheese" },
         { "amount": "1", "unit": "tsp", "item": "ancho or guajillo chile powder, plus more to serve" },
         { "amount": "2", "unit": "tbsp", "item": "chopped cilantro" },
         { "amount": "1", "unit": "", "item": "lime, cut into wedges" }
@@ -3093,7 +3094,9 @@
       "allergens": [],
       "cocktail": null,
       "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-      "tips": ["Check labels: some vegan mayonnaise contains soy, and some vegan cheeses are made from cashews or almonds."],
+      "tips": [
+        "Use products labeled nut-free. Some vegan cheeses and sour creams use cashews or almonds. Check the mayonnaise label for soy."
+      ],
       "make_ahead": "",
       "variations": []
     }
@@ -3547,7 +3550,7 @@
       "prep_minutes": 5,
       "cook_minutes": 0,
       "ingredients": [
-        { "amount": "2", "unit": "oz", "item": "vegan plant-based advocaat-style liqueur" },
+        { "amount": "2", "unit": "oz", "item": "nut-free vegan advocaat-style liqueur" },
         { "amount": "1/2", "unit": "oz", "item": "fresh lime juice" },
         { "amount": "4", "unit": "oz", "item": "chilled sparkling lemonade" },
         { "amount": "", "unit": "", "item": "ice" },
@@ -3562,10 +3565,10 @@
         "glass": "highball glass",
         "garnish": "cocktail cherry",
         "alcoholic": true,
-        "non_alcoholic_version": "Stir a vegan non-alcoholic custard-style drink with lime and sparkling lemonade over ice; check its label for allergens."
+        "non_alcoholic_version": "Stir a vegan, nut-free, non-alcoholic custard-style drink with lime and sparkling lemonade over ice; check its label for allergens."
       },
       "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
-      "tips": ["Vegan advocaat-style liqueurs are made with plant milk. Check the label for nuts, soy and other allergens."],
+      "tips": ["Use a vegan advocaat-style liqueur labeled nut-free. Check the label for soy and other allergens."],
       "make_ahead": "",
       "variations": []
     }

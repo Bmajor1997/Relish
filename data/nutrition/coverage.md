@@ -5,8 +5,8 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 798; recipes including vegetarian and vegan versions: 1194
-- With nutrition: 1005 (84%)
-- With Plant-packed quantities: 1074 (90%)
+- With nutrition: 1004 (84%)
+- With Plant-packed quantities: 1073 (90%)
 - Meeting the quantity thresholds: 137
 
 ## Lines that need a food mapping or an amount
@@ -61,9 +61,9 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: raw conch (USDA lists only cooked conch): 1 1/2 lb cleaned conch meat (4 to 6 conchs)
 - 1 × no food mapping: 2 oz honeydew purée
 - 1 × no food mapping: 1  soft pitted Medjool date, chopped
-- 1 × no food mapping: 1  oz aquafaba
+- 1 × no food mapping: 1 oz aquafaba
 - 1 × no food mapping: 1/2  fresh passion fruit, to garnish
-- 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1/2 cup finely crumbled vegan feta-style cheese
+- 1 × no exact USDA food yet: vegan and dairy-free substitutes (yogurt, cheese, mayonnaise, butter): 1/2 cup finely crumbled nut-free vegan feta-style cheese
 - 1 × no weight for one grapes: 5  green grapes
 - 1 × no food mapping: 1  ripe fig, stem removed and chopped
 - 1 × no food mapping: 1 tsp smooth fig preserves

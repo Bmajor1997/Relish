@@ -46,6 +46,20 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - name: Set up Node.js for recipe checks
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Get the previous recipe catalog
+        if: ${{ github.event.pull_request.base.sha || (github.event.before && github.event.before != '0000000000000000000000000000000000000000') }}
+        continue-on-error: true
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.event.before }}
+          path: .recipe-editorial-base
+          sparse-checkout: data/recipes/recipes.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
       - name: Check generated recipe data
         run: python3 scripts/check_recipe_consistency.py
       - name: Test recipe data checks
@@ -81,6 +95,23 @@ jobs:
         run: python3 scripts/review_recipe_instructions.py > "$RUNNER_TEMP/recipe-instruction-review.txt"
       - name: Publish ingredient and instruction review
         run: cat "$RUNNER_TEMP/recipe-instruction-review.txt" >> "$GITHUB_STEP_SUMMARY"
+      - name: Test recipe editorial checks
+        run: node --test code_checks/recipe_editorial.test.mjs
+      - name: Check ingredient consistency, recipe variants and unusual proportions
+        run: |
+          previous=.recipe-editorial-base/data/recipes/recipes.json
+          args=()
+          if [[ -f "$previous" ]]; then
+            args+=("$previous")
+          fi
+          node scripts/check_recipe_editorial.mjs "${args[@]}" > "$RUNNER_TEMP/recipe-editorial.md"
+      - name: Publish recipe editorial findings
+        if: always()
+        run: |
+          report="$RUNNER_TEMP/recipe-editorial.md"
+          if [[ -s "$report" ]]; then
+            cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Check for the same photo on two dishes
         run: python3 scripts/check_photo_duplicates.py
       - name: Require reviewed allergen findings

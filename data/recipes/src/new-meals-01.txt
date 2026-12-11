@@ -173,7 +173,7 @@ V Chicken amok: use thinly sliced chicken thigh and steam 25 minutes.
 - 2 |  | dried red chilies, soaked in hot water
 - 1 | tsp | white miso
 - 1 1/2 | cups | coconut milk, plus 1/4 cup thick coconut cream for topping
-- 1 |  | tbsp cornstarch
+- 1 | tbsp | cornstarch
 - 1 1/2 | tbsp | light soy sauce
 - 2 | tsp | palm or brown sugar
 - 2 | cups | spinach or noni leaves, shredded
@@ -183,7 +183,6 @@ V Chicken amok: use thinly sliced chicken thigh and steam 25 minutes.
 ~ firm white fish (catfish, tilapia or cod), cut into bite-size pieces => extra-firm tofu and oyster mushrooms, cut into bite-size pieces
 ~ shrimp paste => white miso
 ~ fish sauce => light soy sauce
-~ large egg => tbsp cornstarch
 ~ Whisk the paste with the coconut milk, egg, => Whisk the paste with the coconut milk, cornstarch,
 ~ Fold in the fish and let it sit 10 minutes. => Fold in the tofu and mushrooms and let them sit 10 minutes.
 ~ Spoon the fish and curry into the cups. => Spoon the tofu and curry into the cups.

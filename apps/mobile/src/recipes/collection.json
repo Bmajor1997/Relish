@@ -1546,7 +1546,7 @@
       { "amount": "3", "unit": "cups", "item": "shredded cooked chicken" },
       { "amount": "3", "unit": "cups", "item": "shredded Monterey Jack, divided" },
       { "amount": "1/2", "unit": "cup", "item": "sour cream" },
-      { "amount": "2", "unit": "cups", "item": "red enchilada sauce" },
+      { "amount": "2", "unit": "cups", "item": "gluten-free red enchilada sauce" },
       { "amount": "12", "unit": "", "item": "corn tortillas" },
       { "amount": "1", "unit": "tsp", "item": "ground cumin" },
       { "amount": "1/4", "unit": "cup", "item": "chopped cilantro" },
@@ -1562,7 +1562,7 @@
     "allergens": ["milk"],
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-    "tips": ["Check the enchilada sauce label if you avoid wheat: some brands thicken it with flour."],
+    "tips": ["Use sauce labeled gluten-free. Some red enchilada sauces are thickened with wheat flour."],
     "make_ahead": "",
     "variations": []
   },
@@ -4104,7 +4104,7 @@
       { "amount": "1/2", "unit": "cup", "item": "sugar" },
       { "amount": "2", "unit": "cups", "item": "whole milk" },
       { "amount": "1", "unit": "cup", "item": "heavy cream" },
-      { "amount": "1", "unit": "tsp", "item": "vanilla extract" },
+      { "amount": "1", "unit": "tsp", "item": "alcohol-free vanilla flavoring" },
       { "amount": "1/2", "unit": "tsp", "item": "grated nutmeg" },
       { "amount": "1/2", "unit": "cup", "item": "bourbon or dark rum" }
     ],
@@ -5780,7 +5780,7 @@
       "glass": "mug",
       "garnish": "cinnamon stick",
       "alcoholic": true,
-      "non_alcoholic_version": "Leave out the rum and use hot apple cider instead of water."
+      "non_alcoholic_version": "Leave out the rum and use hot non-alcoholic apple cider instead of water."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [],
@@ -6129,9 +6129,12 @@
       { "amount": "3", "unit": "oz", "item": "whole milk" },
       { "amount": "1", "unit": "oz", "item": "heavy cream" },
       { "amount": "3/4", "unit": "oz", "item": "simple syrup" },
-      { "amount": "1/4", "unit": "tsp", "item": "vanilla extract" }
+      { "amount": "1/4", "unit": "tsp", "item": "alcohol-free vanilla flavoring" }
     ],
-    "steps": ["Shake everything hard with ice.", "Strain into a rocks glass over ice and grate nutmeg on top."],
+    "steps": [
+      "Shake the brandy, milk, cream, simple syrup and vanilla flavoring hard with ice.",
+      "Strain into a rocks glass over ice and grate nutmeg on top."
+    ],
     "allergens": ["milk"],
     "cocktail": {
       "glass": "rocks glass",
@@ -12740,11 +12743,11 @@
       { "amount": "1/2", "unit": "oz", "item": "yellow Chartreuse" },
       { "amount": "1/2", "unit": "oz", "item": "Jägermeister" },
       { "amount": "1/4", "unit": "oz", "item": "vanilla or simple syrup" },
-      { "amount": "1", "unit": "", "item": "whole egg" },
+      { "amount": "1", "unit": "", "item": "pasteurized whole egg" },
       { "amount": "", "unit": "", "item": "nutmeg, freshly grated" }
     ],
     "steps": [
-      "Shake the tequila, Chartreuse, Jägermeister, syrup and egg without ice for 15 seconds.",
+      "Shake the tequila, Chartreuse, Jägermeister, syrup and pasteurized egg without ice for 15 seconds.",
       "Add ice and shake hard for 10 seconds more.",
       "Fine strain into a small chilled coupe or wine glass and grate nutmeg over the top."
     ],
@@ -12753,9 +12756,9 @@
       "glass": "coupe",
       "garnish": "grated nutmeg",
       "alcoholic": true,
-      "non_alcoholic_version": "Shake cold chai concentrate, a whole egg and a little vanilla syrup, and top with nutmeg."
+      "non_alcoholic_version": "Dry-shake the pasteurized whole egg with 2 oz cold alcohol-free chai concentrate and 1/4 oz alcohol-free vanilla syrup for 15 seconds. Add ice and shake again, then fine-strain into a chilled coupe and top with grated nutmeg."
     },
-    "note": "Uses a raw egg; use a pasteurized egg if you prefer.",
+    "note": "Use a pasteurized whole egg because this drink is served uncooked.",
     "tips": [
       "The dry shake emulsifies the whole egg into a light, airy texture rather than a heavy one.",
       "Grate the nutmeg fresh; its aroma is a big part of the drink."
@@ -16761,7 +16764,7 @@
       { "amount": "1", "unit": "", "item": "bell pepper, diced" },
       { "amount": "1", "unit": "cup", "item": "corn" },
       { "amount": "1", "unit": "can", "item": "(15 oz) black beans, drained" },
-      { "amount": "1 1/2", "unit": "cups", "item": "red enchilada sauce" },
+      { "amount": "1 1/2", "unit": "cups", "item": "gluten-free red enchilada sauce" },
       { "amount": "6", "unit": "", "item": "small corn tortillas, cut into strips" },
       { "amount": "1", "unit": "cup", "item": "shredded Monterey Jack" },
       { "amount": "2", "unit": "tbsp", "item": "cilantro" }
@@ -16774,7 +16777,7 @@
     "allergens": ["milk"],
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-    "tips": ["Check the enchilada sauce label if you avoid wheat: some brands thicken it with flour."],
+    "tips": ["Use sauce labeled gluten-free. Some red enchilada sauces are thickened with wheat flour."],
     "make_ahead": "",
     "variations": []
   },
@@ -17107,7 +17110,7 @@
     "cook_minutes": 0,
     "ingredients": [
       { "amount": "1 1/2", "unit": "oz", "item": "rye whiskey" },
-      { "amount": "2", "unit": "oz", "item": "apple cider" },
+      { "amount": "2", "unit": "oz", "item": "non-alcoholic apple cider" },
       { "amount": "1/2", "unit": "oz", "item": "lemon juice" },
       { "amount": "2", "unit": "oz", "item": "soda water" },
       { "amount": "", "unit": "", "item": "a pinch of cinnamon" },
@@ -17120,7 +17123,7 @@
       "glass": "highball glass",
       "garnish": "apple slice",
       "alcoholic": true,
-      "non_alcoholic_version": "replace whiskey with alcohol-free whiskey alternative or more cider."
+      "non_alcoholic_version": "replace whiskey with 1 1/2 oz additional non-alcoholic apple cider."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [],

@@ -154,22 +154,28 @@ V Add a splash of gin for a stronger version, as in the original Buenos Aires re
 - 1/2 | oz | yellow Chartreuse
 - 1/2 | oz | Jägermeister
 - 1/4 | oz | vanilla or simple syrup
-- 1 | | whole egg
+- 1 | | pasteurized whole egg
 - | | nutmeg, freshly grated
-# Shake the tequila, Chartreuse, Jägermeister, syrup and egg without ice for 15 seconds.
+# Shake the tequila, Chartreuse, Jägermeister, syrup and pasteurized egg without ice for 15 seconds.
 # Add ice and shake hard for 10 seconds more.
 # Fine strain into a small chilled coupe or wine glass and grate nutmeg over the top.
-G coupe | grated nutmeg | y | Shake cold chai concentrate, a whole egg and a little vanilla syrup, and top with nutmeg.
+G coupe | grated nutmeg | y | Dry-shake the pasteurized whole egg with 2 oz cold alcohol-free chai concentrate and 1/4 oz alcohol-free vanilla syrup for 15 seconds. Add ice and shake again, then fine-strain into a chilled coupe and top with grated nutmeg.
 T The dry shake emulsifies the whole egg into a light, airy texture rather than a heavy one.
 T Grate the nutmeg fresh; its aroma is a big part of the drink.
-! Uses a raw egg; use a pasteurized egg if you prefer.
+! Use a pasteurized whole egg because this drink is served uncooked.
 @@ vegetarian = same
 @@ vegan | Vegan Death Flip | 5 | 0 | - | The same tequila, Chartreuse and Jägermeister flip, made creamy with aquafaba and oat milk instead of a whole egg.
-~ whole egg => oz aquafaba plus 1/2 oz oat milk
-~ syrup and egg without ice => syrup, aquafaba and oat milk without ice
+- 1 | oz | blanco tequila
+- 1/2 | oz | yellow Chartreuse
+- 1/2 | oz | Jägermeister
+- 1/4 | oz | vanilla or simple syrup
+- 1 | oz | aquafaba
+- 1/2 | oz | oat milk
+-  |  | nutmeg, freshly grated
+~ syrup and pasteurized egg without ice => syrup, aquafaba and oat milk without ice
 ~ The dry shake emulsifies the whole egg into a light, airy texture rather than a heavy one. => The dry shake whips the aquafaba into a light foam, while the oat milk adds body.
-~ Uses a raw egg; use a pasteurized egg if you prefer. => Check that your spirits are vegan-friendly; most are.
-G coupe | grated nutmeg | y | Shake cold chai concentrate, aquafaba, oat milk and a little vanilla syrup, and top with nutmeg.
+~ Use a pasteurized whole egg because this drink is served uncooked. => Check that your spirits are vegan-friendly; most are.
+G coupe | grated nutmeg | y | Dry-shake 2 oz cold alcohol-free chai concentrate, 1 oz aquafaba, 1/2 oz oat milk and 1/4 oz alcohol-free vanilla syrup. Add ice and shake again, then fine-strain into a chilled coupe and top with grated nutmeg.
 
 @ french-connection | French Connection | 1 | 2 | 0 | - | A smooth 1970s after-dinner sipper: cognac and nut-free amaretto stirred over ice. Warm, almond-scented and simple.
 - 1 1/2 | oz | cognac

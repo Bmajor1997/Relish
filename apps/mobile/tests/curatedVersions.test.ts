@@ -263,9 +263,9 @@ describe("written versions that lean on the original", () => {
 
   it("applies the parts of a change that aren't about alcohol to the ingredients and steps", () => {
     const toddy = curated_non_alcoholic(recipe_of("hot-buttered-rum"))!;
-    expect(toddy.ingredients.map((i) => i.item)).toContain("hot apple cider");
+    expect(toddy.ingredients.map((i) => i.item)).toContain("hot non-alcoholic apple cider");
     expect(toddy.ingredients.map((i) => i.item).join(" ")).not.toMatch(/water/);
-    expect(toddy.steps.slice(1).join(" ")).toContain("pour in the hot apple cider");
+    expect(toddy.steps.slice(1).join(" ")).toContain("pour in the hot non-alcoholic apple cider");
     const mojito = curated_non_alcoholic(recipe_of("mojito"))!;
     // An added amount is its own line, so it scales with the servings.
     expect(mojito.ingredients).toEqual(
