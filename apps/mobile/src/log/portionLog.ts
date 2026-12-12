@@ -86,7 +86,8 @@ export type WaterDay = { glasses: number; fl_oz: number };
 const water_day = (sizes: readonly number[]): WaterDay => ({ glasses: sizes.length, fl_oz: sizes.reduce((a, b) => a + b, 0) });
 const WATER_DAYS_KEPT = 35;
 
-const STORED_CAPS: Record<ExtraKey, number> = {
+const STORED_CAPS: Record<ExtraKey | "alcohol_g", number> = {
+  alcohol_g: 430,
   protein_g: ESTIMATE_MAX_PROTEIN_G,
   carbs_g: ESTIMATE_MAX_CARBS_G,
   fat_g: ESTIMATE_MAX_FAT_G,
@@ -106,11 +107,11 @@ export function parse_extras(v: unknown): DayExtras | undefined {
   const x = v as Record<string, unknown>;
   const one = (n: unknown, max: number) => (typeof n === "number" && Number.isFinite(n) && n >= 0 && n <= max ? n : null);
   const out: DayExtras = { protein_g: null, fiber_g: null, fruit_veg_servings: null };
-  for (const key of EXTRA_KEYS) {
+  for (const key of [...EXTRA_KEYS, "alcohol_g"] as const) {
     const value = one(x[key], STORED_CAPS[key] * MAX_AMOUNT);
     if (value !== null || key === "protein_g" || key === "fiber_g" || key === "fruit_veg_servings") out[key] = value;
   }
-  return EXTRA_KEYS.every((key) => out[key] == null) ? undefined : out;
+  return ([...EXTRA_KEYS, "alcohol_g"] as const).every((key) => out[key] == null) ? undefined : out;
 }
 
 /** Rounds to the nearest quarter and keeps it in range. */
@@ -416,13 +417,13 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
       const { extras: _given, ...rest } = entry;
       return append({ ...rest, ...(extras ? { extras } : {}), id: new_id(), manual: true, name } satisfies ManualEntry);
     },
-    fill_estimate(id: string, token: string, calories: number, extras?: DayExtras) {
+    fill_estimate(id: string, token: string, calories: number, extras?: DayExtras, kind?: Kind) {
       check_calories(calories);
       const kept = parse_extras(extras);
       return change((entries) =>
         entries.map((e) => {
           if (!e.manual || e.id !== id || e.pending?.token !== token || e.calories !== undefined) return e;
-          const next = { ...e, calories, estimated: true, ...(kept ? { extras: kept } : {}) };
+          const next = { ...e, ...(kind ? { kind } : {}), calories, estimated: true, ...(kept ? { extras: kept } : {}) };
           delete next.pending;
           return next;
         }),

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Text, View } from "react-native";
+import { AccessibilityInfo, Pressable, Text, View } from "react-native";
+import { useOnboarding } from "../onboarding/OnboardingProvider";
 import { useApp } from "../AppContext";
 import { Button, Chip, Notice, useTheme } from "../ui/theme";
 import { SegmentedTabs } from "../ui/SegmentedTabs";
@@ -7,14 +8,22 @@ import { COLLECTION } from "../recipes/collectionPhotos";
 import { opening_recipe } from "../recipes/cardLabel";
 import { built_facts } from "../recipes/nutrition";
 import { log_entry_for } from "./logEntry";
-import { entry_extras, extras_summary, serving_extras } from "./extras";
+import { entry_extras, extras_summary, serving_extras, stored_extras } from "./extras";
 import { useHealthSettings } from "../health/useHealth";
 import { calorie_input, entry_calories } from "./calories";
 import { entry_title } from "./logDisplay";
 import { CompactLogTime, LogInput, LogTextAction } from "./LogControls";
 import { LogSheet } from "./LogSheet";
 import { amount_label, local_at, type LogEntry, type PortionLogStore } from "./portionLog";
-import { estimate_extras, guess_log_kind, portion_choices, scale_estimate, selected_portion, type CalorieEstimate } from "./estimate";
+import {
+  estimate_extras,
+  estimate_log_kind,
+  guess_log_kind,
+  portion_choices,
+  scale_estimate,
+  selected_portion,
+  type CalorieEstimate,
+} from "./estimate";
 import { fill_pending, request_calorie_estimate } from "./pendingEstimates";
 import type { Kind } from "../recipes/types";
 const COMMON = [
@@ -39,6 +48,11 @@ export function ManualLogForm({
 }) {
   const { api, user } = useApp();
   const { type } = useTheme();
+  const { values: onboarding_values, update: update_onboarding } = useOnboarding();
+  const [privacy_open, set_privacy_open] = useState(!onboarding_values.estimate_privacy_seen);
+  useEffect(() => {
+    if (!onboarding_values.estimate_privacy_seen) update_onboarding({ estimate_privacy_seen: true });
+  }, [onboarding_values.estimate_privacy_seen, update_onboarding]);
   const [kind, set_kind] = useState<Kind>("meal");
   const [name, set_name] = useState("");
   const [override, set_override] = useState("");
@@ -68,6 +82,10 @@ export function ManualLogForm({
   }, [query_key]);
   const in_flight = useRef<{ key: string; revision: number; promise: Promise<CalorieEstimate> } | null>(null);
   const answer = estimate?.key === query_key ? estimate.answer : null;
+  const single = answer?.items.length === 1 ? answer.items[0] : null;
+  const single_line = single
+    ? `${single.quantity * multiplier} ${single.unit}${single.quantity * multiplier !== 1 && /^(?:serving|drink|portion)$/.test(single.unit) ? "s" : ""} ${single.name}`
+    : null;
   useEffect(() => {
     mounted.current = true;
     void log
@@ -176,7 +194,7 @@ export function ManualLogForm({
               }
             : undefined;
         entry = await log.add_manual({
-          kind,
+          kind: answer ? estimate_log_kind(answer) : kind,
           name,
           at: at ?? local_at(new Date()),
           ...(answer ? { extras: estimate_extras(answer, multiplier) } : {}),
@@ -208,7 +226,8 @@ export function ManualLogForm({
     const calories = item.entry ? entry_calories(item.entry) : recipe ? built_facts(recipe)?.nutrition?.per_serving.calories : null;
     const quantity = item.entry && !item.entry.manual ? item.entry.amount : 1;
     const unit = item.entry?.manual ? "portion" : next_kind === "cocktail" ? "drink" : "serving";
-    // Protein, fiber and fruit and veg come along, like the calories: for the whole past entry, or a recipe serving.
+    // Every stored extra comes along, like the calories: macros, fruit and veg, and a drink's alcohol grams, for the
+    // whole past entry or a recipe serving. Leaving alcohol_g out sent a repeated beer's alcohol to "Other".
     const extras = item.entry ? entry_extras(item.entry) : recipe ? serving_extras(recipe, next_kind) : null;
     if (calories != null)
       set_estimate({
@@ -217,13 +236,12 @@ export function ManualLogForm({
           items: [
             {
               name: item.label,
+              kind: next_kind === "cocktail" ? "drink" : "food",
               quantity,
               unit,
               grams_or_ml: 0,
               calories: Math.round(calories),
-              protein_g: extras?.protein_g,
-              fiber_g: extras?.fiber_g,
-              fruit_veg_servings: extras?.fruit_veg_servings,
+              ...stored_extras(extras),
               confidence: "high",
             },
           ],
@@ -243,17 +261,36 @@ export function ManualLogForm({
     >
       <LogInput
         label="What did you have?"
+        label_action={
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="About automatic estimates"
+            accessibilityHint="Shows where your description is sent"
+            onPress={() => {
+              set_privacy_open(true);
+              AccessibilityInfo.announceForAccessibility("About automatic estimates");
+            }}
+            style={{ minHeight: 44, minWidth: 44, alignItems: "center", justifyContent: "center" }}
+          >
+            <Text style={type.body}>ⓘ</Text>
+          </Pressable>
+        }
         value={name}
         on_change={change_name}
         placeholder="e.g. 20 oz Gatorade, 2 eggs and toast, a glass of orange juice"
       />
-      <Text style={type.muted}>Automatic estimates send this description to the server and its AI provider.</Text>
+      {privacy_open && (
+        <View accessibilityLiveRegion="polite" style={{ marginVertical: 8 }}>
+          <Text style={type.muted}>Automatic estimates send this description to the server and its AI provider.</Text>
+          <LogTextAction label="Dismiss estimate privacy note" on_press={() => set_privacy_open(false)} />
+        </View>
+      )}
       <SegmentedTabs
         items={[
           { key: "meal", label: "Food", accessibility_label: "Food" },
           { key: "cocktail", label: "Drink", accessibility_label: "Drink" },
         ]}
-        selected_key={kind}
+        selected_key={answer ? estimate_log_kind(answer) : kind}
         onSelect={(key) => {
           invalidate_requests();
           set_kind(key as Kind);
@@ -268,18 +305,22 @@ export function ManualLogForm({
           <>
             {show_calories ? (
               <Text style={type.heading}>
+                {single_line ? `${single_line} · ` : ""}
                 {override.trim()
                   ? `${override} calories · Your total`
                   : `About ${scale_estimate(answer, multiplier).toLocaleString()} calories`}
               </Text>
             ) : (
-              <Text style={type.heading}>{extras_summary(estimate_extras(answer, multiplier)) ?? answer.understood_as}</Text>
+              <Text style={type.heading}>
+                {[single_line, extras_summary(estimate_extras(answer, multiplier))].filter(Boolean).join(" · ") || "Estimate ready"}
+              </Text>
             )}
-            <Text style={type.muted}>{answer.understood_as}</Text>
-            {show_calories &&
-              answer.items.length > 1 &&
+            {answer.items.length > 1 &&
               answer.items.map((item, index) => (
-                <Text key={index} style={type.body}>{`${item.name} · ${Math.round(item.calories * multiplier)} calories`}</Text>
+                <Text
+                  key={index}
+                  style={type.body}
+                >{`${item.name}${show_calories ? ` · ${Math.round(item.calories * multiplier)} calories` : ""}`}</Text>
               ))}
             <Text style={type.label}>How much</Text>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>

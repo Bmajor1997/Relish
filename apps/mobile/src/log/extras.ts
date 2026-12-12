@@ -3,7 +3,7 @@
 import { alcohol_grams } from "../health/drinks";
 import { health_facts } from "../health/facts";
 import { ALCOHOL_CALORIES_PER_G } from "../health/rules";
-import { extra_totals, fruit_veg_servings, type DayExtras, type ExtraTotals } from "../health/logFacts";
+import { EXTRA_KEYS, extra_totals, fruit_veg_servings, type DayExtras, type ExtraKey, type ExtraTotals } from "../health/logFacts";
 import type { Kind, Recipe } from "../recipes/types";
 import type { LogEntry, LoggedNutrition } from "./portionLog";
 
@@ -44,7 +44,8 @@ export function extras_summary(e: DayExtras): string | null {
  * for meals, alcohol-free drinks, typed entries and drinks whose strength isn't known (their calories stay "Other").
  */
 export function entry_alcohol_calories(entry: LogEntry): number {
-  if (entry.manual || entry.kind !== "cocktail") return 0;
+  if (entry.manual) return Math.max(0, entry.extras?.alcohol_g ?? 0) * ALCOHOL_CALORIES_PER_G;
+  if (entry.kind !== "cocktail") return 0;
   const alcohol = alcohol_grams(entry.recipe);
   return alcohol === "none" || alcohol.grams === null ? 0 : alcohol.grams * ALCOHOL_CALORIES_PER_G * entry.amount;
 }
@@ -53,3 +54,11 @@ export function entry_alcohol_calories(entry: LogEntry): number {
 export const serving_extras = (recipe: Recipe, kind: Kind): DayExtras => portion_extras(recipe, kind, 1);
 
 export const day_extras = (entries: readonly LogEntry[]): ExtraTotals => extra_totals(entries.map(entry_extras));
+
+/** The extras an estimate item can carry, copied from a stored entry or a recipe serving; unknown ones are left out. */
+export function stored_extras(extras: DayExtras | null): Partial<Record<ExtraKey | "alcohol_g", number | null>> {
+  if (!extras) return {};
+  const out: Partial<Record<ExtraKey | "alcohol_g", number | null>> = {};
+  for (const key of [...EXTRA_KEYS, "alcohol_g"] as const) if (extras[key] !== undefined) out[key] = extras[key];
+  return out;
+}

@@ -72,13 +72,13 @@ function Taste() {
   return (
     <>
       <Text style={type.muted}>Changes are saved on this phone right away.</Text>
-      <Group title="WHAT ARE YOU HERE FOR?">
+      <Group title="What are you here for?">
         <View style={{ padding: 12 }}>
           <InterestPicker value={values.interest} onChange={(interest) => update({ interest })} />
         </View>
       </Group>
       <Text style={type.muted}>{"You'll still see both. This only changes the mix on Home."}</Text>
-      <Group title="HOW DO YOU EAT?">
+      <Group title="How do you eat?">
         <View style={{ padding: 12 }}>
           <DietPicker value={values.diets} onToggle={(choice) => update({ diets: toggle_diet(values.diets, choice) })} />
         </View>
@@ -99,7 +99,7 @@ function Feedback() {
   return (
     <>
       <Text style={type.muted}>Tell us what would make Relish better, or what went wrong. Only the Relish team sees it.</Text>
-      <Group title="SEND US FEEDBACK">
+      <Group title="Send us feedback">
         {FEEDBACK_KINDS.map((kind) => (
           <Row
             key={kind}
@@ -360,8 +360,8 @@ function Preferences() {
       {!state.ready && !state.error && <Notice>Loading preferences…</Notice>}
       {state.error && <Notice tone="error">{state.error}</Notice>}
       {!state.ready && state.error && <Button label="Retry loading preferences" onPress={state.reload} />}
-      <Text accessibilityRole="header" style={type.label}>
-        APPEARANCE
+      <Text accessibilityRole="header" style={type.heading}>
+        Appearance
       </Text>
       <View accessibilityRole="radiogroup" accessibilityLabel="Appearance" style={styles.card}>
         {APPEARANCES.map((choice) => (
@@ -374,8 +374,8 @@ function Preferences() {
           />
         ))}
       </View>
-      <Text accessibilityRole="header" style={type.label}>
-        BUTTON COLOR
+      <Text accessibilityRole="header" style={type.heading}>
+        Button color
       </Text>
       <View style={[styles.card, styles.accentCard]}>
         <View accessibilityRole="radiogroup" accessibilityLabel="Button color" style={styles.swatches} testID="accent-swatches">
@@ -391,8 +391,8 @@ function Preferences() {
         </View>
         <AccentPreview />
       </View>
-      <Text accessibilityRole="header" style={type.label}>
-        PHOTOS
+      <Text accessibilityRole="header" style={type.heading}>
+        Photos
       </Text>
       <View style={styles.card}>
         <Toggle

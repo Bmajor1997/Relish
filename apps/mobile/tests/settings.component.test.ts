@@ -144,9 +144,9 @@ describe("Settings interactions", () => {
   });
   it("keeps interest and diets under Taste & diet, and nothing about health there", async () => {
     const tree = await render(createElement(SettingsDetails, { category: "taste" }));
-    expect(text(tree)).toContain("WHAT ARE YOU HERE FOR?");
-    expect(text(tree)).toContain("HOW DO YOU EAT?");
-    expect(text(tree)).not.toContain("WHAT WOULD YOU LIKE MORE OF?");
+    expect(text(tree)).toContain("What are you here for?");
+    expect(text(tree)).toContain("How do you eat?");
+    expect(text(tree)).not.toContain("What would you like more of?");
     expect(tree.root.findAllByProps({ accessibilityLabel: "Show calories" })).toHaveLength(0);
   });
   it("sets the daily calorie goal the Log uses, within 1,200 to 6,000, and the water glass size", async () => {
@@ -200,7 +200,7 @@ describe("Settings interactions", () => {
   it("asks what the person would like more of, and saves Show calories, under Health & nutrition", async () => {
     const tree = await render(createElement(SettingsDetails, { category: "health" }));
     const choice = (label: string) => tree.root.findByProps({ accessibilityLabel: label, accessibilityRole: "checkbox" });
-    expect(text(tree)).toContain("WHAT WOULD YOU LIKE MORE OF?");
+    expect(text(tree)).toContain("What would you like more of?");
     expect(choice("None of these").props.accessibilityState).toEqual({ checked: true });
     await press(tree, "More protein");
     await press(tree, "Fewer drinks");

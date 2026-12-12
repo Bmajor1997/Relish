@@ -34,7 +34,7 @@ export function glance_line({
         ? [standard_drinks_text(drinks)]
         : []
       : badges
-          .filter((b) => b !== "alcohol-free")
+          .filter((b) => b !== "alcohol-free" && !(b === "under-500" && show_calories && calories !== null && Number.isFinite(calories)))
           .slice(0, GLANCE_BADGES)
           .map((b) => BADGE_LABELS[b]);
   const cal = show_calories && calories !== null && Number.isFinite(calories) ? Math.round(calories) : null;

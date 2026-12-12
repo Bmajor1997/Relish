@@ -2,12 +2,14 @@
 // Used for secondary actions that would otherwise be another full-width button: "Read a recipe card", "Add from a
 // photo" in the Pantry, and the Pantry's "recipes you can make" summary. Primary actions stay Buttons. `grouped` rows
 // stack inside one card (Home's "Your kitchen"), which draws the background and the dividers between them.
+import type { ComponentRef, Ref } from "react";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import { useTheme, useThemedStyles, type Palette } from "./theme";
 
 export function ActionRow({
   icon,
+  button_ref,
   title,
   detail,
   onPress,
@@ -18,6 +20,7 @@ export function ActionRow({
   pending = false,
   disabled = false,
 }: {
+  button_ref?: Ref<ComponentRef<typeof Pressable>>;
   /** An Ionicons name. */
   icon: string;
   title: string;
@@ -38,6 +41,7 @@ export function ActionRow({
   const styles = useThemedStyles(create_styles);
   return (
     <Pressable
+      ref={button_ref}
       accessibilityRole="button"
       accessibilityLabel={label ?? (detail ? `${title}. ${detail}` : title)}
       accessibilityHint={hint}

@@ -18,6 +18,7 @@ export type Entry = "create" | "sign-in";
  * Log's "+ 1 glass" adds. All are kept with the other answers, on this device.
  */
 export type Onboarding = {
+  estimate_privacy_seen?: boolean;
   done: boolean;
   interest: Interest;
   diets: Diet[];
@@ -56,6 +57,7 @@ export function parse_onboarding(raw: string | null): Onboarding {
   const v = data as Record<string, unknown>;
   const diets = Array.isArray(v.diets) ? [...new Set(v.diets.filter(is_diet))] : [];
   return {
+    ...(v.estimate_privacy_seen === true ? { estimate_privacy_seen: true } : {}),
     done: v.done === true,
     interest: is_interest(v.interest) ? v.interest : "both",
     diets,

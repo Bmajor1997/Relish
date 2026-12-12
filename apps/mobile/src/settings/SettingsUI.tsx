@@ -65,7 +65,7 @@ export function Group({ title, children }: { title?: string; children: ReactNode
   return (
     <View style={styles.group}>
       {title && (
-        <Text accessibilityRole="header" style={type.label}>
+        <Text accessibilityRole="header" style={type.heading}>
           {title}
         </Text>
       )}

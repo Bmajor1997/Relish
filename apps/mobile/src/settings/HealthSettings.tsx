@@ -24,7 +24,7 @@ export function HealthSettings() {
   return (
     <>
       <Text style={type.muted}>Changes are saved on this phone right away.</Text>
-      <Group title="WHAT WOULD YOU LIKE MORE OF?">
+      <Group title="What would you like more of?">
         <View style={{ padding: 12 }}>
           <GoalPicker value={values.goals ?? []} onToggle={(choice) => update({ goals: toggle_goal(values.goals ?? [], choice) })} />
         </View>

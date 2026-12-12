@@ -3,7 +3,7 @@
 // versions show a small lock for free accounts and keep the existing Premium path.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import type { MakeItChip } from "./makeIt";
 import { tick_haptic } from "../ui/haptics";
@@ -43,14 +43,15 @@ export function MakeItRow({
 }) {
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
-  if (!chips.length) return null;
+  const changes = chips.filter((chip) => chip.key === "lighter" || chip.key === "non-alcoholic");
+  if (!changes.length) return null;
   return (
     <View style={styles.wrap} testID="make-it">
-      <Text style={type.label} accessibilityRole="header">
-        MAKE IT
+      <Text style={type.heading} accessibilityRole="header">
+        Make it
       </Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row} keyboardShouldPersistTaps="handled">
-        {chips.map((chip) => {
+      <View style={styles.row}>
+        {changes.map((chip) => {
           const ink = chip.selected ? colors.accentText : colors.text;
           const lock = locked && chip.premium;
           return (
@@ -90,7 +91,7 @@ export function MakeItRow({
             </Pressable>
           );
         })}
-      </ScrollView>
+      </View>
     </View>
   );
 }
@@ -98,21 +99,22 @@ export function MakeItRow({
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     wrap: { marginTop: 16, gap: 8 },
-    row: { gap: 12, paddingRight: 20 },
+    row: { flexDirection: "row", gap: 12 },
     chip: {
-      minHeight: 56,
+      flex: 1,
+      minHeight: 88,
       minWidth: 44,
       flexDirection: "row",
       alignItems: "center",
       gap: 8,
       paddingHorizontal: 16,
       paddingVertical: 8,
-      borderRadius: 28,
+      borderRadius: 16,
       borderWidth: 1.5,
       borderColor: colors.control,
       backgroundColor: colors.surface,
     },
-    copy: { gap: 2 },
+    copy: { flex: 1, gap: 4 },
     label: { fontSize: 16, fontWeight: "700" },
     detail: { fontSize: 14, lineHeight: 18 },
   });

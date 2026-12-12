@@ -3,7 +3,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FlatList, Pressable, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { FlatList, Pressable, Switch, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ALCOHOL_FREE_ROWS, is_dry_january, is_shelf_id, SHELVES, type ShelfId } from "../../recipes/shelves";
 import { explore_collection_order, explore_sections, MIN_ROW_RECIPES } from "../../health/rows";
@@ -30,6 +30,7 @@ import {
   search_suggestions,
   spelling_suggestions,
 } from "../../explore/searchHelp";
+import { focus_on } from "../../ui/a11yFocus";
 import { KitchenSheet } from "../../ui/KitchenHeader";
 import { RecipeCover } from "../../ui/RecipeCover";
 import { Chip, useTheme } from "../../ui/theme";
@@ -105,6 +106,11 @@ export default function ExploreScreen() {
     }, [pantry, pantry_mode]),
   );
   const params = useLocalSearchParams<{ shelf?: string; search?: string; open?: string; pantry?: string }>();
+  const filter_button = useRef<ComponentRef<typeof Pressable>>(null);
+  function close_filters() {
+    set_sheet(false);
+    setTimeout(() => focus_on(filter_button.current), 0);
+  }
   const [query, set_query] = useState("");
   const [filters, set_filters] = useState<ExploreFilters>(DEFAULT_EXPLORE_FILTERS);
   const [sheet, set_sheet] = useState(false);
@@ -206,7 +212,7 @@ export default function ExploreScreen() {
       ]),
     };
   }, [collections, goals, show_calories, january]);
-  const count = active_filter_count(filters);
+  const count = active_filter_count(filters) + (pantry_mode ? 1 : 0);
   const curated = !pantry_mode && !grid && !query.trim() && filters.kind === "all" && !count;
   const suggestions = useMemo(() => (focused ? search_suggestions(entries, query) : []), [entries, query, focused]);
   const spellings = useMemo(() => (visible.length ? [] : spelling_suggestions(entries, query)), [entries, query, visible.length]);
@@ -240,8 +246,10 @@ export default function ExploreScreen() {
     search_box.current?.blur();
     remember(value);
   };
+  // "Clear all" and "Clear filters" clear everything the filter badge counts, "Use my pantry" included.
   const reset = (clear_query = false) => {
     set_filters(DEFAULT_EXPLORE_FILTERS);
+    set_pantry_mode(false);
     set_grid(false);
     forget_route();
     if (clear_query) set_query("");
@@ -272,6 +280,7 @@ export default function ExploreScreen() {
         badge_limit={in_row ? ROW_CARD_BADGE_LIMIT : undefined}
         alcohol_free={alcohol_free}
         pantry_coverage={pantry_mode ? match_labels.get(entry.dish.id) : undefined}
+        reserve_pantry_tag={pantry_mode}
         saved={!!bookmarks.find(shown)}
         busy={bookmarks.busy.has(entry.dish.id)}
         on_open={() => {
@@ -334,6 +343,14 @@ export default function ExploreScreen() {
         heading(collections.find((collection) => collection.id === filters.collection)?.title ?? SHELVES[filters.collection].title)}
       {focused && !query.trim() && (
         <View>
+          <Chip
+            label="Use my pantry"
+            selected={pantry_mode}
+            onPress={() => {
+              set_pantry_mode(!pantry_mode);
+              forget_route();
+            }}
+          />
           {heading("Recent")}
           {!!recent.length && (
             <Chip
@@ -348,13 +365,13 @@ export default function ExploreScreen() {
           )}
           <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
             {recent.map((term) => (
-              <Chip key={term} label={explore_title(term)} onPress={() => run_search(term)} />
+              <Chip key={term} label={explore_title(term).replace(/^./, (c) => c.toUpperCase())} onPress={() => run_search(term)} />
             ))}
           </View>
           {heading("Popular")}
           <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
             {popular.map((term) => (
-              <Chip key={term} label={explore_title(term)} onPress={() => run_search(term)} />
+              <Chip key={term} label={explore_title(term).replace(/^./, (c) => c.toUpperCase())} onPress={() => run_search(term)} />
             ))}
           </View>
         </View>
@@ -363,21 +380,11 @@ export default function ExploreScreen() {
         <View>
           {heading("Suggestions")}
           {suggestions.map((term) => (
-            <Chip key={term} label={explore_title(term)} onPress={() => run_search(term)} />
+            <Chip key={term} label={explore_title(term).replace(/^./, (c) => c.toUpperCase())} onPress={() => run_search(term)} />
           ))}
         </View>
       )}
-      <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-        <Chip
-          label="Use my pantry"
-          selected={pantry_mode}
-          onPress={() => {
-            set_pantry_mode(!pantry_mode);
-            forget_route();
-          }}
-        />
-        {pantry_mode && <Chip label="Open Pantry" onPress={() => open_kitchen("pantry")} />}
-      </View>
+      {pantry_mode && <Chip label="Open Pantry" onPress={() => open_kitchen("pantry")} />}
       {pantry_mode && !!pantry_items?.length && (
         <Text style={type.muted}>
           {filters.sort === "recommended" ? "Best pantry matches first. " : ""}Check ingredient amounts before cooking.
@@ -445,10 +452,7 @@ export default function ExploreScreen() {
           value={query}
           onChangeText={set_query}
           onFocus={() => set_focused(true)}
-          onBlur={() => {
-            set_focused(false);
-            remember(query);
-          }}
+          onBlur={() => set_focused(false)}
           onSubmitEditing={() => run_search(query)}
           maxLength={120}
           returnKeyType="search"
@@ -467,6 +471,7 @@ export default function ExploreScreen() {
         )}
         {/* The filter icon at the search bar's right end, with a count badge when filters are on. */}
         <Pressable
+          ref={filter_button}
           testID="explore-filters"
           accessibilityRole="button"
           accessibilityLabel={count ? `Filters, ${count} on` : "Filters"}
@@ -563,7 +568,7 @@ export default function ExploreScreen() {
                 <View>
                   {heading("Did you mean")}
                   {spellings.map((term) => (
-                    <Chip key={term} label={explore_title(term)} onPress={() => run_search(term)} />
+                    <Chip key={term} label={explore_title(term).replace(/^./, (c) => c.toUpperCase())} onPress={() => run_search(term)} />
                   ))}
                 </View>
               )}
@@ -631,7 +636,20 @@ export default function ExploreScreen() {
         }
       />
       {sheet && (
-        <KitchenSheet title="Filters" on_close={() => set_sheet(false)}>
+        <KitchenSheet title="Filters" on_close={close_filters}>
+          <View style={{ minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12 }}>
+            <Text style={[type.body, { flex: 1 }]}>Use my pantry</Text>
+            <Switch
+              accessibilityLabel="Use my pantry"
+              accessibilityRole="switch"
+              value={pantry_mode}
+              onValueChange={(value) => {
+                set_pantry_mode(value);
+                forget_route();
+              }}
+              style={{ minHeight: 44, minWidth: 44 }}
+            />
+          </View>
           {filter_group(
             "Total time",
             ([null, 15, 30, 60] as const).map((minutes) => (
@@ -704,7 +722,7 @@ export default function ExploreScreen() {
             accessibilityRole="button"
             accessibilityLabel={`Show ${visible.length} ${visible.length === 1 ? "recipe" : "recipes"}`}
             onPress={() => {
-              set_sheet(false);
+              close_filters();
               set_grid(true);
             }}
             style={{ minHeight: 48, backgroundColor: colors.accent, padding: 12, borderRadius: 14, alignItems: "center" }}
