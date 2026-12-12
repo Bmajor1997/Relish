@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Text, View } from "react-native";
+import { AccessibilityInfo, Pressable, Text, View } from "react-native";
+import { useOnboarding } from "../onboarding/OnboardingProvider";
 import { useApp } from "../AppContext";
 import { Button, Chip, Notice, useTheme } from "../ui/theme";
 import { SegmentedTabs } from "../ui/SegmentedTabs";
@@ -39,6 +40,11 @@ export function ManualLogForm({
 }) {
   const { api, user } = useApp();
   const { type } = useTheme();
+  const onboarding = useOnboarding();
+  const [privacy_open, set_privacy_open] = useState(!onboarding.values.estimate_privacy_seen);
+  useEffect(() => {
+    if (!onboarding.values.estimate_privacy_seen) onboarding.update({ estimate_privacy_seen: true });
+  }, [onboarding.values.estimate_privacy_seen, onboarding.update]);
   const [kind, set_kind] = useState<Kind>("meal");
   const [name, set_name] = useState("");
   const [override, set_override] = useState("");
@@ -243,11 +249,30 @@ export function ManualLogForm({
     >
       <LogInput
         label="What did you have?"
+        label_action={
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="About automatic estimates"
+            accessibilityHint="Shows where your description is sent"
+            onPress={() => {
+              set_privacy_open(true);
+              AccessibilityInfo.announceForAccessibility("About automatic estimates");
+            }}
+            style={{ minHeight: 44, minWidth: 44, alignItems: "center", justifyContent: "center" }}
+          >
+            <Text style={type.body}>ⓘ</Text>
+          </Pressable>
+        }
         value={name}
         on_change={change_name}
         placeholder="e.g. 20 oz Gatorade, 2 eggs and toast, a glass of orange juice"
       />
-      <Text style={type.muted}>Automatic estimates send this description to the server and its AI provider.</Text>
+      {privacy_open && (
+        <View accessibilityLiveRegion="polite" style={{ marginVertical: 8 }}>
+          <Text style={type.muted}>Automatic estimates send this description to the server and its AI provider.</Text>
+          <LogTextAction label="Dismiss estimate privacy note" on_press={() => set_privacy_open(false)} />
+        </View>
+      )}
       <SegmentedTabs
         items={[
           { key: "meal", label: "Food", accessibility_label: "Food" },

@@ -44,7 +44,7 @@ export function group_by_day(entries: LogEntry[]): { day: string; entries: LogEn
 /** "Chana Masala, 1½ servings, 7:30 PM" and, for a version, "Vegan" / "Alcohol-free". */
 export function entry_summary(e: LogEntry): string {
   const time = at_date(e.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-  if (e.manual) return `Manual entry · ${time}`;
+  if (e.manual) return `${e.estimated ? "Estimated" : "Entered"} · ${time}`;
   const version = e.version === "Regular" ? "" : ` · ${e.version}`;
   return `${amount_label(e.kind, e.amount)}${version} · ${time}`;
 }
@@ -241,7 +241,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
     <View style={{ flex: 1 }}>
       <ScrollView ref={scroll} contentContainerStyle={styles.pad} keyboardShouldPersistTaps="handled">
         <KitchenHeader
-          count={`${today_entries.length} ${today_entries.length === 1 ? "entry" : "entries"} today`}
+          count=""
           help={`An optional record of what you had. Log a portion from a recipe or enter food and drinks here. ${LOG_STORAGE_NOTE}`}
         >
           <Text style={[type.body, { marginTop: 8 }]}>{NUTRITION_DISCLAIMER}</Text>
@@ -268,7 +268,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
                     set_goals(next);
                   }}
                 >
-                  <MacroLegend items={legend} covered={goal != null} />
+                  {today_entries.length > 0 && <MacroLegend items={legend} covered={goal != null} />}
                 </DailyCalories>
               )
             }
@@ -297,7 +297,9 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
           <View key={group.day}>
             {/* Today's list is "Logged today", so it doesn't repeat the Today card's heading right above it. */}
             <Text style={type.heading} accessibilityRole="header">
-              {group.day === today ? "Logged today" : day_label(group.day, now)}
+              {group.day === today
+                ? `Today · ${group.entries.length} ${group.entries.length === 1 ? "entry" : "entries"}`
+                : day_label(group.day, now)}
             </Text>
             {group.day !== today && show_calories && (
               <>

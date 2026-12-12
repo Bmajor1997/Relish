@@ -103,12 +103,16 @@ export function DailyCalories({
 
   return (
     <View style={bare ? styles.bare : styles.panel}>
-      <Text style={type.label} accessibilityRole="header">
-        {bare ? "Calories" : "Today's calories"}
-      </Text>
-      <Text style={type.title} accessibilityLiveRegion="polite">
-        {calorie_total(entries)}
-      </Text>
+      {!bare && (
+        <Text style={type.heading} accessibilityRole="header">
+          Today's calories
+        </Text>
+      )}
+      {(entries.length > 0 || goal === null) && (
+        <Text style={type.title} accessibilityLiveRegion="polite">
+          {calorie_total(entries)}
+        </Text>
+      )}
       {missing > 0 && <MissingCalorieAction count={missing} on_press={on_missing} />}
       {at_least && <Text style={type.muted}>Some recipe estimates are lower bounds.</Text>}
       {goal != null && (
