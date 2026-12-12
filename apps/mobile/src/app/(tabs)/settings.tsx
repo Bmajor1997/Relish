@@ -59,7 +59,7 @@ export default function Settings() {
   };
   return (
     <SettingsScreen title="Settings">
-      <Group title="YOUR ACCOUNT">
+      <Group title="Your account">
         <Row
           label={CATEGORIES.account}
           detail={user?.email ?? "Your signed-in account"}
@@ -68,7 +68,7 @@ export default function Settings() {
         />
         <Row label={CATEGORIES.usage} detail="Your plan, photos left and purchases" icon="sparkles-outline" onPress={() => open("usage")} />
       </Group>
-      <Group title="PREFERENCES">
+      <Group title="Preferences">
         <Row
           label={CATEGORIES.preferences}
           detail={
@@ -80,7 +80,7 @@ export default function Settings() {
         <Row label={CATEGORIES.taste} detail={`${mix} · ${eats}`} icon="restaurant-outline" onPress={() => open("taste")} />
         <Row label={CATEGORIES.health} detail={health} icon="nutrition-outline" onPress={() => open("health")} />
       </Group>
-      <Group title="SUPPORT">
+      <Group title="Support">
         <Row label={CATEGORIES.help} detail="How Relish works, and tips" icon="help-circle-outline" onPress={() => open("help")} />
         <Row
           label={CATEGORIES.feedback}
@@ -106,7 +106,7 @@ export default function Settings() {
         )}
       </Group>
       {pages && (
-        <Group title="ABOUT">
+        <Group title="About">
           <Row
             label="Privacy policy"
             detail="What Relish keeps and why"

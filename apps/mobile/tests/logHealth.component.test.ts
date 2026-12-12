@@ -45,6 +45,7 @@ vi.mock("react-native", () => ({
   Keyboard: { addListener: () => ({ remove: () => undefined }) },
   Platform: { OS: "android" },
   View: "View",
+  AccessibilityInfo: { announceForAccessibility: vi.fn() },
   Text: "Text",
   TextInput: "TextInput",
   Pressable: "Pressable",
@@ -77,6 +78,7 @@ const { OnboardingContext } = await import("../src/onboarding/onboardingContext"
 const { DEFAULT_ONBOARDING } = await import("../src/onboarding/onboarding");
 const { NUTRITION_DISCLAIMER } = await import("../src/health/copy");
 const { LOW_GOAL_MESSAGE } = await import("../src/health/logFacts");
+const { ManualLogForm } = await import("../src/log/ManualLogForm");
 const { AddToLog } = await import("../src/log/AddToLog");
 const { default: LogEntryScreen } = await import("../src/app/log-entry");
 const CHANA = parse_recipe(recipes["chana-masala"]);
@@ -210,7 +212,7 @@ it("puts today in one card, calories first, then Add food or drink, the entries 
       .map((i) => i.props.children)
       .filter((c) => typeof c === "string"),
   );
-  expect(card_text.indexOf("Today")).toBeLessThan(card_text.indexOf("Calories"));
+  expect(card_text).not.toContain("Calories");
   expect(card.findAllByProps({ testID: "log-extras" })).toHaveLength(1);
   expect(card.findAllByProps({ testID: "log-macros" })).toHaveLength(1);
   expect(
@@ -487,7 +489,8 @@ it("edits the goal as Daily or Weekly from the Today card, and tracks the weekly
   const weekly = tree.root.findAll(
     (i) => i.props.accessibilityLabel === "Weekly calorie goal" && typeof i.props.onChangeText === "function",
   )[0];
-  expect(weekly.props.value).toBe("");
+  expect(weekly.props.value).toBe("14000");
+  expect(weekly.props.selectTextOnFocus).toBe(true);
   await type_into(tree, "Weekly calorie goal", "14000");
   await press(tree, "Save goal");
   expect(await log.get_goals()).toEqual({ daily: 2000, weekly: 14000, track: "weekly" });
@@ -616,4 +619,92 @@ it("Add food or drink shows the chosen portion as selected, starting with the es
   expect(text(tree)).toContain("About 280 calories");
   await press(tree, "½ bottle");
   expect(selected()).toEqual(["½ bottle"]);
+});
+
+it("keeps an empty Today card quiet and puts the entry count only beside the Today list heading", async () => {
+  const log = create_portion_log(memory_storage(), "quiet-today");
+  mocks.app = { log, set_current: vi.fn() };
+  await log.set_goal(2000);
+  const screen = await render(with_settings(true));
+  await settle();
+  expect(screen.root.findAllByProps({ testID: "log-macros" })).toHaveLength(0);
+  expect(text(screen)).toContain("0 of 2,000 · 2,000 left");
+  const card = screen.root.findAllByProps({ testID: "log-today" })[0];
+  expect(card.findAllByProps({ children: "Calories" })).toHaveLength(0);
+  await act(async () => {
+    await log.add_manual({ kind: "meal", name: "Soup", at: local_at(new Date()), calories: 200, estimated: true });
+  });
+  await settle();
+  expect(text(screen)).toContain("Today · 1 entry");
+  expect(text(screen)).not.toContain("1 entry today");
+  expect(text(screen)).toMatch(/Estimated · /);
+  expect(text(screen)).not.toContain("Manual entry");
+  expect(screen.root.findAllByProps({ testID: "log-macros" }).length).toBeGreaterThan(0);
+  await act(async () => screen.unmount());
+});
+
+it("shows estimate privacy once, then keeps the same notice behind the field's info button", async () => {
+  const log = create_portion_log(memory_storage(), "privacy");
+  mocks.app = { log, api: {}, user: { uid: "privacy" } };
+  const values = { ...DEFAULT_ONBOARDING, estimate_privacy_seen: false };
+  const update = (patch: Partial<typeof values>) => Object.assign(values, patch);
+  const form = () =>
+    createElement(
+      OnboardingContext.Provider,
+      { value: { loaded: true, values, update } },
+      createElement(ManualLogForm, { log, on_saved: () => {}, on_cancel: () => {} }),
+    );
+  let screen = await render(form());
+  expect(text(screen)).toContain("Automatic estimates send this description");
+  await press(screen, "Dismiss estimate privacy note");
+  expect(text(screen)).not.toContain("Automatic estimates send this description");
+  await act(async () => screen.unmount());
+  screen = await render(form());
+  expect(text(screen)).not.toContain("Automatic estimates send this description");
+  await press(screen, "About automatic estimates");
+  expect(text(screen)).toContain("Automatic estimates send this description");
+  await act(async () => screen.unmount());
+});
+
+it("shows a multi-item estimate breakdown and total once, without its repetitive understood-as paragraph", async () => {
+  const log = create_portion_log(memory_storage(), "breakdown");
+  const item = { quantity: 1, unit: "portion", grams_or_ml: 100, confidence: "medium" as const };
+  const calorie_estimate = vi.fn(async () => ({
+    items: [
+      { ...item, name: "Turkey sandwich", kind: "food", calories: 300 },
+      { ...item, name: "Beer", kind: "drink", calories: 97 },
+    ],
+    total_calories: 397,
+    understood_as: "REPEATED PARAGRAPH THAT SHOULD NOT APPEAR",
+  }));
+  mocks.app = { log, api: { calorie_estimate }, user: { uid: "breakdown" } };
+  const screen = await render(calories_off(createElement(ManualLogForm, { log, on_saved: () => {}, on_cancel: () => {} })));
+  await type_into(screen, "What did you have?", "turkey sandwich and a beer");
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 650));
+  });
+  expect(text(screen)).not.toContain("REPEATED PARAGRAPH");
+  expect(text(screen)).toContain("Turkey sandwich");
+  expect(text(screen)).toContain("Beer");
+  expect(text(screen)).not.toMatch(/397|300 calories|97 calories/);
+  await act(async () => screen.unmount());
+});
+
+it("prefills Daily from a saved weekly-only goal and selects the converted field", async () => {
+  const log = create_portion_log(memory_storage(), "weekly-only");
+  mocks.app = { log, set_current: vi.fn() };
+  await log.set_goals({ daily: null, weekly: 14000, track: "weekly" });
+  const screen = await render(with_settings(true));
+  await settle();
+  await press(screen, "Edit goal");
+  const tab = screen.root.findAll(
+    (i) => i.props.accessibilityRole === "tab" && String(i.props.accessibilityLabel).startsWith("Daily goal"),
+  )[0];
+  await act(async () => (tab.props.onPress as () => void)());
+  const input = screen.root.findAll(
+    (i) => i.props.accessibilityLabel === "Daily calorie goal" && typeof i.props.onChangeText === "function",
+  )[0];
+  expect(input.props.value).toBe("2000");
+  expect(input.props.selectTextOnFocus).toBe(true);
+  await act(async () => screen.unmount());
 });

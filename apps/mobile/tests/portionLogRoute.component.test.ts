@@ -63,6 +63,9 @@ vi.mock("../src/ui/theme", async () => {
     Notice: ({ children }: { children: string }) => h("Text", null, children),
   };
 });
+vi.mock("../src/onboarding/OnboardingProvider", () => ({
+  useOnboarding: () => ({ values: { estimate_privacy_seen: true }, update: () => {} }),
+}));
 vi.mock("../src/AppContext", () => ({ useApp: () => mocks.app }));
 vi.mock("../src/paywall/usePremium", () => ({ usePremium: () => ({ premium: mocks.premium, require_premium: async () => true }) }));
 
@@ -257,7 +260,7 @@ it("recalculates the affected day after an entry is edited and moved", async () 
   await act(async () => editor.unmount());
   const kitchen = await render(createElement(LogView));
   const shown = JSON.stringify(kitchen.toJSON());
-  expect(shown).toContain("0 entries today");
+  expect(shown).not.toContain("0 entries today");
   expect(shown).toContain("0 calories");
   expect(shown).toContain("Yesterday");
   expect(shown).toContain("350 calories");
@@ -414,7 +417,7 @@ it("moves today's calories to the new day at midnight while the log stays open",
       vi.advanceTimersByTime(7 * 60000);
     });
     const after = JSON.stringify(view.toJSON());
-    expect(after).toContain("0 entries today");
+    expect(after).not.toContain("0 entries today");
     expect(after).toContain("2,000 left");
     expect(after).toContain("Yesterday");
     await act(async () => view.unmount());
@@ -576,6 +579,31 @@ it("recent multi-serving suggestions save the portion displayed instead of the o
     expect(saved.mock.calls[0][0]).toMatchObject({ amount: 1 });
     await act(async () => form.unmount());
   }
+});
+// Codex, #190: picking a past estimated drink from the suggestions kept its calories but dropped alcohol_g (and the
+// macros), so the repeat's alcohol fell into "Other".
+it("a recent estimated drink keeps its alcohol and macros when logged again", async () => {
+  const { ManualLogForm } = await import("../src/log/ManualLogForm");
+  const { entry_alcohol_calories } = await import("../src/log/extras");
+  const log = create_portion_log(memory_storage(), "recent-beer");
+  await log.add_manual({
+    name: "Lager beer",
+    kind: "cocktail",
+    at: "2026-12-09T19:00",
+    calories: 150,
+    estimated: true,
+    extras: { protein_g: 2, carbs_g: 13, fat_g: 0, fiber_g: null, fruit_veg_servings: null, alcohol_g: 14 },
+  });
+  mocks.app = { log, user: { uid: "recent-beer" }, api: { calorie_estimate: vi.fn() } };
+  const saved = vi.fn();
+  const form = await render(createElement(ManualLogForm, { log, on_saved: saved, on_cancel: () => undefined }));
+  await type_into(form, "What did you have?", "Lager beer");
+  await press(form, "Lager beer");
+  await press(form, "Save entry");
+  const entry = saved.mock.calls[0][0];
+  expect(entry.extras).toMatchObject({ protein_g: 2, carbs_g: 13, alcohol_g: 14 });
+  expect(entry_alcohol_calories(entry)).toBe(98);
+  await act(async () => form.unmount());
 });
 it("editing only an estimated entry's time keeps About in the entry and daily total", async () => {
   const log = create_portion_log(memory_storage(), "time-estimate");

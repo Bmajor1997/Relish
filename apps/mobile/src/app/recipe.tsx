@@ -29,7 +29,6 @@ import { diets_for_kind } from "../onboarding/onboarding";
 import { useOnboarding } from "../onboarding/OnboardingProvider";
 import { FREE_OWN_RECIPES, FREE_SAVED_RECIPES } from "../paywall/plans";
 import { bundled_photo_uri, bundled_recipe, bundled_version, find_bundled_dish } from "../recipes/bundled";
-import { possible_allergen_line } from "../recipes/allergenRisk";
 import type { CollectionDish } from "../recipes/collectionPhotos";
 import { related_dishes } from "../recipes/related";
 import { RelatedRecipes } from "../recipes/RelatedRecipes";
@@ -42,7 +41,7 @@ import { ingredients_heading, METHOD_HAS_AMOUNTS } from "../recipes/servingInfo"
 import { ReportRecipe } from "../recipes/ReportRecipe";
 import { curated_version } from "../recipes/curatedVersions";
 import { record_viewed } from "../recipes/recentItems";
-import { ADDITION_HINTS, type Addition, additions_for, is_free_bundled_version, is_premium_diet } from "../recipes/premiumVersions";
+import { type Addition, additions_for, is_free_bundled_version, is_premium_diet } from "../recipes/premiumVersions";
 import { useRecipePlanActions } from "../planner/RecipePlanActions";
 import { NutritionPanel } from "../recipes/NutritionPanel";
 import { AddToLog } from "../log/AddToLog";
@@ -69,6 +68,7 @@ import { lighter_detail } from "../health/lighter";
 import { glance_line } from "../health/glance";
 import { GLANCE_HINT } from "../health/copy";
 import { make_it_chips, type MakeItChip } from "../recipes/makeIt";
+import { DietAllergens } from "../recipes/DietAllergens";
 import { MakeItRow } from "../recipes/MakeItRow";
 import { FadeOnChange } from "../ui/FadeOnChange";
 import { bundled_lighter } from "../health/lighterVersion";
@@ -427,16 +427,15 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   const related_at = useRef(0);
   const nutrition_at = useRef<number | null>(null);
   const nutrition_heading = useRef<ComponentRef<typeof Text>>(null);
-  const allergens_at = useRef<number | null>(null);
-  const allergens_heading = useRef<ComponentRef<typeof Text>>(null);
-  const maybeAllergens = possible_allergen_line(recipe);
+
   const dishName = guesses[selected]?.name ?? recipe.title;
   const [diet, set_diet] = useState<Diet | null>(current.diet ?? null);
   const [busy, set_busy] = useState(false);
   // Whether "Show the regular recipe" wrapped onto its own line under the version's name; the "·" between them is
   // only seen while they share a line, so it never dangles at the end of one. (It keeps its space, so hiding it
   // can't move the link back up a line.)
-  const [banner_wrapped, set_banner_wrapped] = useState(false);
+  const [cover_offset, set_cover_offset] = useState(0);
+  const [caption_height, set_caption_height] = useState(40);
   const [problem, set_problem] = useState<string | null>(null);
   // Save problems show beside the Save button, not at the top of the page, so they're seen and announced.
   const [save_problem, set_save_problem] = useState<string | null>(null);
@@ -549,6 +548,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   }, [recent, current, dishName, record, cover.path, mine]);
   const factor = servings / (recipe.servings || 1);
   const coverHeight = Math.min(Math.round(height * 0.42), 400);
+  const cover_scrolled = cover_offset >= coverHeight - caption_height - 108 - insets.top;
 
   /** Scrolls to a section and, with a screen reader on, moves its focus to the section's heading. */
   async function jump_to(at: { current: number | null }, heading: { current: ComponentRef<typeof Text> | null }) {
@@ -562,7 +562,6 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
       });
     }
   }
-  const jump_to_allergens = () => jump_to(allergens_at, allergens_heading);
 
   // The diets chosen in the first-launch tour (or later in Settings). Bundled dishes open in their vegetarian or vegan
   // version on their own (see useOpenWallDish); other diets come from the server and wait for a tap.
@@ -887,6 +886,15 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     lighter_showing: Boolean(lighter_from),
     bundled_id: current.bundledId,
   });
+  const alcohol_free = curated_version(base, "non-alcoholic");
+  const free_calories = alcohol_free ? known(health_facts(alcohol_free, kind), "calories") : null;
+  const changes = make_it.map((chip) =>
+    chip.key === "non-alcoholic"
+      ? { ...chip, detail: `${show_calories && free_calories !== null ? `${Math.round(free_calories)} cal · ` : ""}no alcohol` }
+      : chip.key === "lighter"
+        ? { ...chip, detail: chip.detail?.split(" · ")[0] }
+        : chip,
+  );
   const showing = make_it.find((chip) => chip.selected) ?? null;
   function choose_version(chip: MakeItChip) {
     if (chip.key === "lighter") return void load_lighter();
@@ -1005,7 +1013,13 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     >
       {/* "handled": with the keyboard up (the name box, or the report sheet, whose touches pass through this screen), a
           tap on a button works first time instead of only closing the keyboard. */}
-      <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 112 + insets.bottom }}>
+      <ScrollView
+        ref={scroll}
+        keyboardShouldPersistTaps="handled"
+        scrollEventThrottle={16}
+        onScroll={(event) => set_cover_offset(event.nativeEvent.contentOffset.y)}
+        contentContainerStyle={{ paddingBottom: 112 + insets.bottom }}
+      >
         {/* Cover photo from the shared library; the app's art shows while it's being created. */}
         <View style={[styles.cover, { width, height: coverHeight }]}>
           {mine && !coverUri ? (
@@ -1038,9 +1052,10 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           <LinearGradient colors={["rgba(0,0,0,0.4)", "rgba(0,0,0,0)"]} locations={[0, 0.3]} style={StyleSheet.absoluteFill} />
           {/* One quiet badge for what the photo is: "AI image", and "· regular recipe" for a version, which has no photo
               of its own (so the cover may show meat or fish the version leaves out). */}
-          {coverUri && (!mine || regular_cover) && (
+          {coverUri && !cover_scrolled && (!mine || regular_cover) && (
             <View
               style={styles.aiLabel}
+              onLayout={(event) => set_caption_height(event.nativeEvent.layout.height)}
               accessible
               accessibilityLabel={[!mine && "AI-generated image.", regular_cover && "Photo shows the regular recipe."]
                 .filter(Boolean)
@@ -1068,15 +1083,12 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           {/* A version on screen (Lighter, Alcohol-free, Vegan…) says so first, with the regular recipe one tap away. */}
           {(showing || diet !== null) && (
             <View style={styles.versionRow} testID="version-banner" accessibilityLiveRegion="polite">
-              <Text style={[type.body, { fontWeight: "700" }]}>
+              <Ionicons name="swap-horizontal" size={18} color={colors.muted} accessible={false} />
+              <Text style={[type.muted, { flexShrink: 1 }]}>
                 {showing?.banner ??
                   `${diet === "non-alcoholic" ? "Alcohol-free" : (diet ?? "").replace(/^./, (c) => c.toUpperCase())} version`}
               </Text>
-              <Text style={[type.body, banner_wrapped && { opacity: 0 }]} accessible={false} importantForAccessibility="no">
-                ·
-              </Text>
               <Pressable
-                onLayout={(event) => set_banner_wrapped(event.nativeEvent.layout.y > 8)}
                 accessibilityRole="button"
                 accessibilityLabel="Show the regular recipe"
                 accessibilityHint={diet === "non-alcoholic" ? "Shows this drink with its alcohol" : "Shows the recipe without this change"}
@@ -1085,29 +1097,17 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
                 onPress={show_regular}
                 style={{ minHeight: 44, justifyContent: "center" }}
               >
-                <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>Show the regular recipe</Text>
+                <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>Show regular</Text>
               </Pressable>
             </View>
-          )}
-          {!!related.length && (
-            <Pressable
-              accessibilityRole="link"
-              accessibilityLabel={`Related, ${related.length} ${related.length === 1 ? "recipe" : "recipes"}`}
-              onPress={() =>
-                scroll.current?.scrollTo({ y: Math.max(0, body_at.current + related_at.current - 90 - insets.top), animated: true })
-              }
-              style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}
-            >
-              <Text
-                style={[type.body, { color: colors.accentInk }]}
-              >{`Related · ${related.length} ${related.length === 1 ? "recipe" : "recipes"}`}</Text>
-            </Pressable>
           )}
           <Text style={[type.body, { marginTop: 8 }]}>{recipe.description}</Text>
 
           {guesses.length > 1 && (
             <>
-              <Text style={[type.label, { marginTop: 20 }]}>CLOSEST MATCHES</Text>
+              <Text style={type.heading} accessibilityRole="header">
+                Closest matches
+              </Text>
               <View style={styles.matches}>
                 {guesses.map((g, i) => (
                   <MatchCard
@@ -1136,15 +1136,16 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             <Text style={styles.totalTime}>{total_time_line(recipe)}</Text>
           )}
           {/* Every version, high on the page: Lighter, Alcohol-free, Vegetarian, Vegan and the rest. */}
-          <MakeItRow chips={make_it} locked={photosLeft !== null} busy={busy} on_choose={choose_version} />
-          {addition && <Notice>{`${ADDITION_HINTS[addition]}.`}</Notice>}
-          {photosLeft !== null && make_it.some((chip) => chip.premium) && (
-            <Text style={[type.muted, { marginTop: 4 }]}>
-              {make_it.filter((chip) => chip.premium).every((chip) => chip.key === "lighter")
-                ? "The Lighter version is part of Premium."
-                : "Premium unlocks more recipe versions."}
-            </Text>
-          )}
+          <MakeItRow chips={changes} locked={photosLeft !== null} busy={busy} on_choose={choose_version} />
+          <DietAllergens
+            recipe={recipe}
+            fits={diet === null && !addition && !lighter_from ? profile.fits : diet_profile(recipe, kind).fits}
+            versions={make_it.filter((chip) => chip.key !== "lighter")}
+            locked={photosLeft !== null}
+            busy={busy}
+            mine={mine}
+            on_choose={choose_version}
+          />
           {/* The health line is plain text in small pills, so it never looks like the "Allergens" link under it. */}
           {glance && (
             <Pressable
@@ -1162,32 +1163,10 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               ))}
             </Pressable>
           )}
-          <Pressable
-            accessibilityRole="link"
-            accessibilityLabel="Allergens"
-            accessibilityHint="Jumps to the allergens section"
-            onPress={() => void jump_to_allergens()}
-            style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}
-          >
-            <Text style={[type.body, { color: colors.accentInk }]}>Allergens</Text>
-          </Pressable>
-
           {top_notice && <Notice tone={top_notice.tone}>{top_notice.text}</Notice>}
           {/* The recipe page's one-time introduction, only for Relish's own recipes (the glance line it describes). */}
           {glance && !mine && <IntroCard screen="recipe" />}
 
-          {/* The labels describe the standard recipe, so they're hidden while a meat or dairy version is showing. */}
-          {profile.fits.length > 0 && !addition && (
-            <View style={{ marginTop: 16 }}>
-              <Text style={type.body}>
-                <Text style={{ fontWeight: "700" }}>Already </Text>
-                {profile.fits.join(" · ")}
-              </Text>
-              <Text style={[type.muted, { marginTop: 4 }]}>
-                {"From the ingredients. Check packaged ingredients' labels; this can't rule out cross-contact."}
-              </Text>
-            </View>
-          )}
           {!!(recipe.cocktail?.glass.trim() || recipe.cocktail?.garnish.trim()) && (
             <View style={styles.serve}>
               <Ionicons name="wine-outline" size={22} color={colors.accentInk} />
@@ -1295,26 +1274,6 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               <Text style={type.body}>{recipe.note}</Text>
             </>
           )}
-
-          <View
-            onLayout={(event) => {
-              allergens_at.current = event.nativeEvent.layout.y;
-            }}
-            nativeID="recipe-allergens"
-          >
-            <Text ref={allergens_heading} style={type.heading} accessibilityRole="header" accessible>
-              Allergens
-            </Text>
-            <Text style={type.body}>
-              {recipe.allergens.length ? `Contains ${recipe.allergens.join(", ")}.` : "None of the major allergens are listed."}
-            </Text>
-            {!!maybeAllergens && <Text style={[type.body, { marginTop: 4 }]}>{maybeAllergens}</Text>}
-            <Text style={[type.muted, { marginTop: 4 }]}>
-              {mine
-                ? "Worked out from the ingredients you wrote. Check labels if allergies matter. Leaving an ingredient out doesn't remove traces of it from shared kitchens or packaged foods."
-                : "A photo can't show every ingredient. Check labels if allergies matter. Leaving an ingredient out doesn't remove traces of it from shared kitchens or packaged foods."}
-            </Text>
-          </View>
 
           {!mine && (
             <View
@@ -1531,7 +1490,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   const styles = useThemedStyles(create_styles);
   return (
     <View style={styles.stat} accessible accessibilityLabel={`${label}: ${value}`}>
-      <Text style={type.label}>{label.toUpperCase()}</Text>
+      <Text style={type.label}>{label}</Text>
       <Text style={styles.statValue}>{value}</Text>
     </View>
   );
@@ -1585,8 +1544,9 @@ const create_styles = (colors: Palette) =>
     creating: { position: "absolute", bottom: 14, flexDirection: "row", alignItems: "center", gap: 8 },
     aiLabel: {
       position: "absolute",
-      right: 10,
-      bottom: 10,
+      left: 12,
+      bottom: 12,
+      maxWidth: "75%",
       backgroundColor: "rgba(0,0,0,0.55)",
       borderRadius: 10,
       paddingHorizontal: 8,
@@ -1596,7 +1556,7 @@ const create_styles = (colors: Palette) =>
     body: { paddingHorizontal: 20 },
     findingRow: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 20, marginBottom: 16 },
     skeleton: { height: 16, borderRadius: 8, backgroundColor: colors.surface, marginBottom: 12 },
-    kicker: { color: colors.accentInk, fontSize: 12, fontWeight: "700", letterSpacing: 1.2, textTransform: "uppercase", marginTop: 16 },
+    kicker: { color: colors.accentInk, fontSize: 12, fontWeight: "700", letterSpacing: 1.2, marginTop: 16 },
     title: { color: colors.text, fontSize: 28, lineHeight: 34, fontFamily: fonts.display, marginTop: 4 },
     matches: { flexDirection: "row", gap: 12, marginTop: 12 },
     match: { flex: 1, borderRadius: 14, padding: 8, backgroundColor: colors.surface, borderWidth: 1.5, borderColor: "transparent" },
@@ -1614,7 +1574,15 @@ const create_styles = (colors: Palette) =>
     stat: { flex: 1, alignItems: "center" },
     statValue: { color: colors.text, fontSize: 16, fontWeight: "600", marginTop: 4 },
     totalTime: { color: colors.muted, fontSize: 14, marginTop: 8, textAlign: "center" },
-    versionRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 8, marginTop: 4 },
+    versionRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      marginTop: 4,
+      paddingHorizontal: 12,
+      borderRadius: 12,
+      backgroundColor: colors.surface,
+    },
     glance: { flexDirection: "row", flexWrap: "wrap", gap: 8, minHeight: 44, alignItems: "center", alignSelf: "flex-start", marginTop: 8 },
     glancePill: { backgroundColor: colors.raised, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 4 },
     glanceText: { color: colors.text, fontSize: 14, lineHeight: 20, fontWeight: "600" },

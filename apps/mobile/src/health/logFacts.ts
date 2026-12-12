@@ -19,9 +19,12 @@ export type ExtraKey = (typeof EXTRA_KEYS)[number];
  * The per-item extras. null (or, for the nutrients added later, missing) means not known, never zero. Entries saved
  * before carbs, fat, sugar, saturated fat and sodium were tracked simply don't have them.
  */
-export type DayExtras = { protein_g: number | null; fiber_g: number | null; fruit_veg_servings: number | null } & Partial<
-  Record<Exclude<ExtraKey, "protein_g" | "fiber_g" | "fruit_veg_servings">, number | null>
->;
+export type DayExtras = {
+  alcohol_g?: number | null;
+  protein_g: number | null;
+  fiber_g: number | null;
+  fruit_veg_servings: number | null;
+} & Partial<Record<Exclude<ExtraKey, "protein_g" | "fiber_g" | "fruit_veg_servings">, number | null>>;
 export type ExtraTotals = Record<ExtraKey, number> & {
   entries: number;
   /** Entries that know none of the extras. */

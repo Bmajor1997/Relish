@@ -202,6 +202,8 @@ export function LogInput({
   numeric = false,
   placeholder,
   auto_focus = false,
+  label_action,
+  select_all = false,
 }: {
   label: string;
   value: string;
@@ -209,15 +211,21 @@ export function LogInput({
   numeric?: boolean;
   placeholder?: string;
   auto_focus?: boolean;
+  label_action?: React.ReactNode;
+  select_all?: boolean;
 }) {
   const { type, colors } = useTheme();
   const styles = useThemedStyles(create_styles);
   return (
     <View style={styles.field}>
-      <Text style={type.label}>{label}</Text>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+        <Text style={type.label}>{label}</Text>
+        {label_action}
+      </View>
       <TextInput
         accessibilityLabel={label}
         autoFocus={auto_focus}
+        selectTextOnFocus={select_all}
         value={value}
         onChangeText={on_change}
         keyboardType={numeric ? "number-pad" : "default"}

@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState, type ReactNode } from "react";
-import { Modal, Pressable, ScrollView, Text, View } from "react-native";
+import { AccessibilityInfo, Modal, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ActionRow } from "./ActionRow";
 import { useTheme } from "./theme";
@@ -29,9 +29,11 @@ export function KitchenHeader({
     <>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 12 }}>
         <View style={{ flex: 1 }} accessibilityLiveRegion="polite">
-          <Text style={[type.body, { fontWeight: "600" }]} accessibilityRole="header">
-            {count}
-          </Text>
+          {!!count && (
+            <Text style={[type.body, { fontWeight: "600" }]} accessibilityRole="header">
+              {count}
+            </Text>
+          )}
           {!!note && <Text style={type.muted}>{note}</Text>}
         </View>
         <Pressable
@@ -99,7 +101,13 @@ export function KitchenSheet({
   const { colors, type } = useTheme();
   const insets = useSafeAreaInsets();
   return (
-    <Modal transparent visible animationType={animation} onRequestClose={on_close}>
+    <Modal
+      transparent
+      visible
+      animationType={animation}
+      onRequestClose={on_close}
+      onShow={() => AccessibilityInfo.announceForAccessibility(title)}
+    >
       <View style={{ flex: 1, paddingBottom: keyboard_height, backgroundColor: colors.scrim }}>
         <Pressable accessible={false} disabled={close_disabled} onPress={on_close} style={{ flex: 1 }} />
         <View

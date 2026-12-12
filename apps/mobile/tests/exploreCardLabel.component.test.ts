@@ -57,6 +57,7 @@ vi.mock("react-native", async () => {
     Image: "Image",
     ScrollView: "ScrollView",
     Modal: "Modal",
+    Switch: "Switch",
     StyleSheet: { create: (v: unknown) => v, absoluteFill: {} },
     useWindowDimensions: () => ({ width: mocks.width, height: 568, fontScale: mocks.font_scale }),
     FlatList: (p: ListProps) => {
@@ -247,7 +248,7 @@ it("shows Healthy choice once in spoken labels, quiet fixed-ratio covers, titles
   expect(card("chana-masala").props.accessibilityLabel).toBe("Chana masala, Meal, 45 min, 303 calories");
   expect(row("greek-salad").findAll((node) => node.props.testID === "card-badges")[0].props.accessibilityElementsHidden).toBe(true);
   expect(row("chana-masala").findAll((node) => node.type === "Text" && node.props.numberOfLines === 2)).toHaveLength(1);
-  expect(text_of(row("chana-masala"))).toContain("Meal · 45 min");
+  expect(text_of(row("chana-masala"))).toContain("45 min · 303 cal");
   expect(text_of(row("chana-masala"))).not.toContain("Total");
 });
 it("shows at most two badges on a grid card and one on a row card, from the person's goals", async () => {
@@ -343,7 +344,7 @@ it("offers spelling recovery and collection cards on no results", async () => {
   expect(texts()).toContain("No recipes found for “chiken”.");
   expect(texts()).toContain("Did you mean");
   expect(texts()).toContain("Browse collections");
-  await tap("chicken");
+  await tap("Chicken");
   expect(row_ids().length).toBeGreaterThan(0);
 });
 it("offers suggestions while typing and recent/popular searches without writing on every key", async () => {
@@ -354,6 +355,11 @@ it("offers suggestions while typing and recent/popular searches without writing 
   await search("chana");
   expect(texts()).toContain("Suggestions");
   expect(mocks.storage.size).toBe(0);
+  await act(async () => {
+    (nodes((node) => node.type === "TextInput")[0].props.onBlur as () => void)();
+  });
+  expect(mocks.storage.size).toBe(0);
+  await focus();
   await tap("Chana masala");
   expect(nodes((node) => node.type === "TextInput")[0].props.value).toBe("Chana masala");
   await tap("Clear search");
@@ -369,10 +375,46 @@ it("uses Kitchen pantry ingredients to filter Explore and shows coverage for the
   await search("chana");
   expect(mocks.pantry.list).toHaveBeenCalled();
   expect(card("chana-masala").props.accessibilityLabel).toMatch(/Have 1 of \d+/i);
+  expect(text_of(row("chana-masala"))).toMatch(/1 of \d+.*✓/);
+  expect(text_of(row("chana-masala"))).not.toContain("Have 1");
   await search("margarita");
   expect(row_ids()).toHaveLength(0);
-  await tap("Use my pantry");
+  await filters();
+  await act(async () => {
+    (
+      nodes((node) => node.type === "Switch" && node.props.accessibilityLabel === "Use my pantry")[0].props.onValueChange as (
+        value: boolean,
+      ) => void
+    )(false);
+  });
+  await tap("Close sheet");
   expect(row_ids()).toContain("margarita");
+});
+// Codex, #190: "Clear all" and "Clear filters" left "Use my pantry" on, still counted and still filtering.
+it("clearing filters also turns off Use my pantry", async () => {
+  mocks.params = { pantry: "1" };
+  mocks.pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
+  await render();
+  await search("margarita");
+  expect(row_ids()).toHaveLength(0);
+  await filters();
+  await tap("Clear all");
+  await tap("Close sheet");
+  await search("margarita");
+  expect(row_ids()).toContain("margarita");
+  expect(text_of(row("margarita"))).not.toMatch(/✓/);
+});
+// Codex, #190: a drink card with a two-line title, the drink tag and the pantry tag overflowed the fixed height.
+it("pantry results make every card tall enough for the pantry tag", async () => {
+  mocks.params = { pantry: "1" };
+  mocks.pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
+  await render();
+  await search("chana");
+  const pantry_height = (row("chana-masala").props.style as { height: number }).height;
+  mocks.params = {};
+  await render();
+  await search("chana");
+  expect(pantry_height - (row("chana-masala").props.style as { height: number }).height).toBeGreaterThanOrEqual(36);
 });
 it("bookmarks save and unsave, guard double taps, and route to the existing paywall at the free Saved limit", async () => {
   await render();
@@ -588,4 +630,21 @@ it("puts full-width tabs above search, a filter icon with a count badge in the s
   expect(nodes((node) => node.props.testID === "explore-filters" && node.type === "Pressable")[0].props.accessibilityLabel).toBe(
     "Filters, 1 on",
   );
+});
+
+it("keeps card details together, rows equal in height, and pantry progress small with a counted filter switch", async () => {
+  await render();
+  await search("gin");
+  const cards = nodes((node) => node.type === "View" && String(node.props.testID).startsWith("explore-card-"));
+  expect(new Set(cards.map((node) => (node.props.style as { height: number }).height)).size).toBe(1);
+  const details = cards[0].findAll((node) => node.type === "Text" && /min · \d+ cal/.test(text_of(node)));
+  expect(details.length).toBeGreaterThan(0);
+  expect(text_of(details[0])).not.toMatch(/Meal|Drink|standard/);
+  expect(details[0].props.numberOfLines).toBe(1);
+  await filters();
+  const toggle = nodes((node) => node.type === "Switch" && node.props.accessibilityLabel === "Use my pantry")[0];
+  await act(async () => (toggle.props.onValueChange as (value: boolean) => void)(true));
+  expect(nodes((node) => node.props.testID === "explore-filter-count").length).toBeGreaterThan(0);
+  await tap("Close sheet");
+  expect(nodes((node) => node.type === "Chip" && node.props.label === "Open Pantry")).toHaveLength(1);
 });

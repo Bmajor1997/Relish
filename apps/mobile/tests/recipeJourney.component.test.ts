@@ -26,6 +26,7 @@ const mocks = vi.hoisted(() => ({
   push: vi.fn(),
   screen_reader: vi.fn(),
   focus: vi.fn(),
+  announce: vi.fn(),
   photos_left: null as number | null | undefined,
 }));
 vi.mock("../src/AppContext", async () => {
@@ -43,7 +44,6 @@ vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("@expo/vector-icons/MaterialCommunityIcons", () => ({ default: "Icon" }));
 vi.mock("expo-linear-gradient", () => ({ LinearGradient: "Gradient" }));
 vi.mock("react-native", () => ({
-  AccessibilityInfo: { isScreenReaderEnabled: mocks.screen_reader, sendAccessibilityEvent: mocks.focus },
   View: "View",
   Text: "Text",
   Pressable: "Pressable",
@@ -51,6 +51,12 @@ vi.mock("react-native", () => ({
   Image: "Image",
   TextInput: "TextInput",
   ActivityIndicator: "Spinner",
+  Modal: "Modal",
+  AccessibilityInfo: {
+    isScreenReaderEnabled: mocks.screen_reader,
+    announceForAccessibility: mocks.announce,
+    sendAccessibilityEvent: mocks.focus,
+  },
   Alert: { alert: vi.fn() },
   Share: { share: vi.fn() },
   Platform: { OS: "android" },
@@ -118,15 +124,15 @@ function Harness() {
 // The version chips live in the "Make it" row (testID make-it-<version>), and "Show the regular recipe" in the banner
 // under the title, in place of the old "Recipe versions" chips and "Back to original recipe" button.
 const MAKE_IT: Record<string, string> = {
-  vegetarian: "make-it-vegetarian",
-  vegan: "make-it-vegan",
+  vegetarian: "diet-version-vegetarian",
+  vegan: "diet-version-vegan",
   "non-alcoholic": "make-it-non-alcoholic",
-  "low-carb": "make-it-low-carb",
-  "dairy-free": "make-it-dairy-free",
-  "gluten-free": "make-it-gluten-free",
-  "nut-free": "make-it-nut-free",
-  "Add meat or seafood": "make-it-non-vegetarian",
-  "Add dairy or eggs": "make-it-non-vegan",
+  "low-carb": "diet-version-low-carb",
+  "dairy-free": "diet-version-dairy-free",
+  "gluten-free": "diet-version-gluten-free",
+  "nut-free": "diet-version-nut-free",
+  "Add meat or seafood": "diet-version-non-vegetarian",
+  "Add dairy or eggs": "diet-version-non-vegan",
 };
 function control(label: string) {
   if (MAKE_IT[label]) return tree!.root.findByProps({ testID: MAKE_IT[label] });
@@ -135,6 +141,12 @@ function control(label: string) {
   return tree!.root.findByProps({ label });
 }
 async function press(label: string) {
+  if (MAKE_IT[label]?.startsWith("diet-version-"))
+    await act(async () => {
+      (
+        tree!.root.findAll((i) => i.props.title === "Diet versions" && typeof i.props.onPress === "function")[0].props.onPress as () => void
+      )();
+    });
   await act(async () => {
     await (control(label).props.onPress as () => Promise<void>)();
   });
@@ -203,19 +215,14 @@ it("labels a reused cover with the regular recipe after switching versions", asy
   expect(JSON.stringify(tree!.toJSON())).toContain("Photo shows the regular recipe");
 });
 
-it("jumps from the summary to the recipe's existing allergens section", async () => {
-  const scroll_to = vi.fn();
+it("opens the allergen notice from Diet & allergens instead of scrolling to a second section", async () => {
   await act(async () => {
-    tree = create(createElement(Harness), {
-      createNodeMock: (node) => (node.type === ("ScrollView" as unknown) ? { scrollTo: scroll_to } : null),
-    });
+    tree = create(createElement(Harness));
   });
-  const section = tree!.root.findByProps({ nativeID: "recipe-allergens" });
-  (section.props.onLayout as (event: unknown) => void)({ nativeEvent: { layout: { y: 640 } } });
-  const link = tree!.root.findByProps({ accessibilityLabel: "Allergens", accessibilityRole: "link" });
-  await act(async () => (link.props.onPress as () => void)());
-  expect(scroll_to).toHaveBeenCalledWith({ y: 550, animated: true });
-  expect(JSON.stringify(tree!.toJSON())).toContain("Contains milk.");
+  const info = tree!.root.findByProps({ accessibilityLabel: "About allergens", accessibilityRole: "button" });
+  await act(async () => (info.props.onPress as () => void)());
+  expect(JSON.stringify(tree!.toJSON())).toContain("A photo can't show every ingredient");
+  expect(JSON.stringify(tree!.toJSON())).toContain("Contains milk");
 });
 
 it("adds only ingredients missing from Pantry at the selected servings and never doubles them", async () => {
@@ -258,28 +265,26 @@ it("leaves the shopping list alone when Pantry covers the recipe", async () => {
   expect(JSON.stringify(tree!.toJSON())).toContain("All shopping ingredients match your Pantry. Check that you have enough.");
 });
 
-it("scrolls directly and moves screen-reader focus to the allergens heading", async () => {
-  const scroll_to = vi.fn();
-  const heading = {};
-  mocks.screen_reader.mockResolvedValue(true);
-  vi.stubGlobal("requestAnimationFrame", (callback: () => void) => {
-    callback();
-    return 1;
-  });
+it("announces the allergen sheet title and returns focus to its opener", async () => {
+  const opener = {};
   await act(async () => {
     tree = create(createElement(Harness), {
-      createNodeMock: (node) => {
-        if (node.type === ("ScrollView" as unknown)) return { scrollTo: scroll_to };
-        return (node.props as { children?: unknown }).children === "Allergens" ? heading : null;
-      },
+      createNodeMock: (node) => ((node.props as { accessibilityLabel?: string }).accessibilityLabel === "About allergens" ? opener : null),
     });
   });
-  const section = tree!.root.findByProps({ nativeID: "recipe-allergens" });
-  (section.props.onLayout as (event: unknown) => void)({ nativeEvent: { layout: { y: 640 } } });
-  const link = tree!.root.findByProps({ accessibilityLabel: "Allergens", accessibilityRole: "link" });
-  await act(async () => (link.props.onPress as () => void)());
-  expect(scroll_to).toHaveBeenCalledWith({ y: 550, animated: false });
-  expect(mocks.focus).toHaveBeenCalledWith(heading, "focus");
+  const info = tree!.root.findByProps({ accessibilityLabel: "About allergens", accessibilityRole: "button" });
+  await act(async () => (info.props.onPress as () => void)());
+  const modal = tree!.root.findAll((i) => typeof i.props.onShow === "function")[0];
+  await act(async () => (modal.props.onShow as () => void)());
+  expect(mocks.announce).toHaveBeenCalledWith("About allergens");
+  await act(async () => {
+    (
+      tree!.root.findAll((i) => i.props.accessibilityLabel === "Close sheet" && typeof i.props.onPress === "function")[0].props
+        .onPress as () => void
+    )();
+    await new Promise((r) => setTimeout(r, 5));
+  });
+  expect(mocks.focus).toHaveBeenCalledWith(opener, "focus");
 });
 
 it("preserves the list if Pantry storage can't be read and lets the shopper retry", async () => {

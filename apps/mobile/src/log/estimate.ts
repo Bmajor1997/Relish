@@ -12,6 +12,8 @@ import type { DayExtras } from "../health/logFacts";
 
 export type CalorieEstimate = {
   items: {
+    kind?: "food" | "drink";
+    alcohol_g?: number | null;
     name: string;
     quantity: number;
     unit: string;
@@ -32,6 +34,7 @@ export type CalorieEstimate = {
   understood_as: string;
 };
 const EXTRA_CAPS = {
+  alcohol_g: 430,
   protein_g: ESTIMATE_MAX_PROTEIN_G,
   carbs_g: ESTIMATE_MAX_CARBS_G,
   fat_g: ESTIMATE_MAX_FAT_G,
@@ -55,7 +58,12 @@ export function estimate_extras(estimate: CalorieEstimate, multiplier: number): 
       ? Math.round(known.reduce((n, i) => n + (i[key] as number), 0) * multiplier * 10) / 10
       : null;
   };
-  return Object.fromEntries(EXTRA_KEYS.map((key) => [key, total(key)])) as DayExtras;
+  return Object.fromEntries(
+    EXTRA_KEYS.filter((key) => key !== "alcohol_g" || estimate.items.some((item) => item.alcohol_g !== undefined)).map((key) => [
+      key,
+      total(key),
+    ]),
+  ) as DayExtras;
 }
 export function parse_estimate(value: unknown): CalorieEstimate {
   const x = value as CalorieEstimate;
@@ -71,6 +79,7 @@ export function parse_estimate(value: unknown): CalorieEstimate {
     x.total_calories > 6000 ||
     x.items.some(
       (i) =>
+        (i.kind !== undefined && i.kind !== "food" && i.kind !== "drink") ||
         typeof i.name !== "string" ||
         i.name.length > 160 ||
         typeof i.unit !== "string" ||
@@ -92,10 +101,30 @@ export function parse_estimate(value: unknown): CalorieEstimate {
 }
 export const scale_estimate = (estimate: CalorieEstimate, multiplier: number) =>
   Math.min(6000, Math.round(estimate.total_calories * multiplier));
-export const guess_log_kind = (text: string) =>
-  /\b(gatorade|juice|soda|coffee|tea|beer|wine|cocktail|water|coke|pepsi|latte|smoothie|lemonade|drink)\b/i.test(text)
-    ? ("cocktail" as const)
-    : ("meal" as const);
+/** Every named part must be a drink; food in a mixed description keeps the entry Food. */
+export const guess_log_kind = (text: string): "cocktail" | "meal" => {
+  const parts = text
+    .toLowerCase()
+    .split(/\s+and\s+|\s*\+\s*|,\s*/)
+    .filter((part) => part.trim());
+  return parts.length > 0 &&
+    parts.every(
+      (part) =>
+        !/\b(sandwich|burger|toast|eggs?|salad|rice|chicken|turkey|beef|pasta|soup|chips|fries|cake|bread|steak|pizza|tacos?)\b/.test(
+          part,
+        ) &&
+        /\b(gatorade|juice|soda|coffee|tea|beer|wine|cocktail|water|coke|pepsi|latte|smoothie|lemonade|drink|margarita|martini|mojito)\b/.test(
+          part,
+        ),
+    )
+    ? "cocktail"
+    : "meal";
+};
+export const estimate_log_kind = (estimate: CalorieEstimate): "cocktail" | "meal" =>
+  estimate.items.length > 0 &&
+  estimate.items.every((item) => item.kind === "drink" || (item.kind === undefined && guess_log_kind(item.name) === "cocktail"))
+    ? "cocktail"
+    : "meal";
 export function portion_choices(estimate: CalorieEstimate) {
   const item = estimate.items.length === 1 ? estimate.items[0] : null;
   let unit = "portion",
