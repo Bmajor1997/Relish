@@ -3,7 +3,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FlatList, Pressable, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { FlatList, Pressable, Switch, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ALCOHOL_FREE_ROWS, is_dry_january, is_shelf_id, SHELVES, type ShelfId } from "../../recipes/shelves";
 import { explore_collection_order, explore_sections, MIN_ROW_RECIPES } from "../../health/rows";
@@ -206,7 +206,7 @@ export default function ExploreScreen() {
       ]),
     };
   }, [collections, goals, show_calories, january]);
-  const count = active_filter_count(filters);
+  const count = active_filter_count(filters) + (pantry_mode ? 1 : 0);
   const curated = !pantry_mode && !grid && !query.trim() && filters.kind === "all" && !count;
   const suggestions = useMemo(() => (focused ? search_suggestions(entries, query) : []), [entries, query, focused]);
   const spellings = useMemo(() => (visible.length ? [] : spelling_suggestions(entries, query)), [entries, query, visible.length]);
@@ -334,6 +334,14 @@ export default function ExploreScreen() {
         heading(collections.find((collection) => collection.id === filters.collection)?.title ?? SHELVES[filters.collection].title)}
       {focused && !query.trim() && (
         <View>
+          <Chip
+            label="Use my pantry"
+            selected={pantry_mode}
+            onPress={() => {
+              set_pantry_mode(!pantry_mode);
+              forget_route();
+            }}
+          />
           {heading("Recent")}
           {!!recent.length && (
             <Chip
@@ -348,13 +356,13 @@ export default function ExploreScreen() {
           )}
           <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
             {recent.map((term) => (
-              <Chip key={term} label={explore_title(term)} onPress={() => run_search(term)} />
+              <Chip key={term} label={explore_title(term).replace(/^./, (c) => c.toUpperCase())} onPress={() => run_search(term)} />
             ))}
           </View>
           {heading("Popular")}
           <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
             {popular.map((term) => (
-              <Chip key={term} label={explore_title(term)} onPress={() => run_search(term)} />
+              <Chip key={term} label={explore_title(term).replace(/^./, (c) => c.toUpperCase())} onPress={() => run_search(term)} />
             ))}
           </View>
         </View>
@@ -363,21 +371,11 @@ export default function ExploreScreen() {
         <View>
           {heading("Suggestions")}
           {suggestions.map((term) => (
-            <Chip key={term} label={explore_title(term)} onPress={() => run_search(term)} />
+            <Chip key={term} label={explore_title(term).replace(/^./, (c) => c.toUpperCase())} onPress={() => run_search(term)} />
           ))}
         </View>
       )}
-      <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-        <Chip
-          label="Use my pantry"
-          selected={pantry_mode}
-          onPress={() => {
-            set_pantry_mode(!pantry_mode);
-            forget_route();
-          }}
-        />
-        {pantry_mode && <Chip label="Open Pantry" onPress={() => open_kitchen("pantry")} />}
-      </View>
+      {pantry_mode && <Chip label="Open Pantry" onPress={() => open_kitchen("pantry")} />}
       {pantry_mode && !!pantry_items?.length && (
         <Text style={type.muted}>
           {filters.sort === "recommended" ? "Best pantry matches first. " : ""}Check ingredient amounts before cooking.
@@ -445,10 +443,7 @@ export default function ExploreScreen() {
           value={query}
           onChangeText={set_query}
           onFocus={() => set_focused(true)}
-          onBlur={() => {
-            set_focused(false);
-            remember(query);
-          }}
+          onBlur={() => set_focused(false)}
           onSubmitEditing={() => run_search(query)}
           maxLength={120}
           returnKeyType="search"
@@ -563,7 +558,7 @@ export default function ExploreScreen() {
                 <View>
                   {heading("Did you mean")}
                   {spellings.map((term) => (
-                    <Chip key={term} label={explore_title(term)} onPress={() => run_search(term)} />
+                    <Chip key={term} label={explore_title(term).replace(/^./, (c) => c.toUpperCase())} onPress={() => run_search(term)} />
                   ))}
                 </View>
               )}
@@ -632,6 +627,19 @@ export default function ExploreScreen() {
       />
       {sheet && (
         <KitchenSheet title="Filters" on_close={() => set_sheet(false)}>
+          <View style={{ minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12 }}>
+            <Text style={[type.body, { flex: 1 }]}>Use my pantry</Text>
+            <Switch
+              accessibilityLabel="Use my pantry"
+              accessibilityRole="switch"
+              value={pantry_mode}
+              onValueChange={(value) => {
+                set_pantry_mode(value);
+                forget_route();
+              }}
+              style={{ minHeight: 44, minWidth: 44 }}
+            />
+          </View>
           {filter_group(
             "Total time",
             ([null, 15, 30, 60] as const).map((minutes) => (
