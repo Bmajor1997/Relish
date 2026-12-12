@@ -35,6 +35,7 @@ import {
   shutter_flash,
   usable_capture,
 } from "./cameraOptions";
+import { pressed_style } from "../ui/pressed";
 
 // The camera keeps its dark look in light mode too, like every phone camera.
 const { colors, type } = CAMERA_THEME;
@@ -320,7 +321,7 @@ export function CameraSheet({ visible, onClose, onPhoto, message, footnote, conf
               accessibilityRole="button"
               accessibilityLabel="Retake"
               onPress={retake}
-              style={({ pressed }) => [styles.reviewButton, styles.retake, pressed && { opacity: 0.7 }]}
+              style={({ pressed }) => [styles.reviewButton, styles.retake, pressed_style(pressed)]}
             >
               <Ionicons name="refresh" size={22} color="#FFFFFF" />
               <Text style={styles.reviewText}>Retake</Text>
@@ -329,7 +330,7 @@ export function CameraSheet({ visible, onClose, onPhoto, message, footnote, conf
               accessibilityRole="button"
               accessibilityLabel={confirm_label}
               onPress={send}
-              style={({ pressed }) => [styles.reviewButton, styles.send, pressed && { opacity: 0.85 }]}
+              style={({ pressed }) => [styles.reviewButton, styles.send, pressed_style(pressed)]}
             >
               <Text style={[styles.reviewText, { color: colors.accentText }]}>{confirm_label}</Text>
               <Ionicons name="arrow-forward" size={22} color={colors.accentText} />
@@ -385,7 +386,7 @@ function RoundButton({
       accessibilityState={expanded === undefined ? undefined : { expanded }}
       onPress={onPress}
       hitSlop={8}
-      style={({ pressed }) => [styles.round, pressed && { opacity: 0.6 }]}
+      style={({ pressed }) => [styles.round, pressed_style(pressed)]}
     >
       <Ionicons name={icon} size={30} color="#FFFFFF" />
     </Pressable>
@@ -398,7 +399,7 @@ function MenuItem({ icon, label, onPress }: { icon: keyof typeof Ionicons.glyphM
       accessibilityRole="menuitem"
       accessibilityLabel={label}
       onPress={onPress}
-      style={({ pressed }) => [styles.menuItem, pressed && { opacity: 0.6 }]}
+      style={({ pressed }) => [styles.menuItem, pressed_style(pressed)]}
     >
       <Ionicons name={icon} size={24} color="#FFFFFF" />
       <Text style={styles.menuText}>{label}</Text>

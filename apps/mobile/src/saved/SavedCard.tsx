@@ -5,7 +5,9 @@ import { useRecipeOpenGuard } from "../recipes/useRecipeOpenGuard";
 // reach it as its own button.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useTheme } from "../ui/theme";
+import { pressed_style } from "../ui/pressed";
 import { useApp } from "../AppContext";
 import { total_minutes } from "../recipes/search";
 import type { SavedRecipe } from "../recipes/types";
@@ -38,6 +40,7 @@ export function SavedCard({
   folders_locked?: boolean;
 }) {
   const { api, set_current, recipe_requests } = useApp();
+  const { colors, type } = useTheme();
   const { claim, release } = useRecipeOpenGuard(recipe_requests);
   const cover = saved_cover(item, (path) => api.image_uri(path));
   const { goals, show_calories } = useHealthSettings();
@@ -65,8 +68,16 @@ export function SavedCard({
         }}
         onPress={open}
         onLongPress={on_long_press}
+        style={({ pressed }) => [
+          { width, minHeight: height, borderRadius: 16, overflow: "hidden", backgroundColor: colors.surface },
+          pressed_style(pressed),
+        ]}
       >
-        <RecipeCover id={item.id} title={item.recipe.title} kind={item.kind} width={width} height={height} />
+        {/* The icon on the cover and the title once, under it, as on the other cards (G2). */}
+        <RecipeCover id={item.id} title={item.recipe.title} kind={item.kind} width={width} height={Math.round(height * 0.6)} />
+        <Text testID="own-cover-title" style={[type.body, { fontWeight: "600", padding: 12 }]}>
+          {item.recipe.title}
+        </Text>
       </Pressable>
     ) : (
       <PhotoCard
@@ -97,7 +108,7 @@ export function SavedCard({
         accessibilityHint={folders_locked ? "Folders are part of Premium" : undefined}
         onPress={on_long_press}
         hitSlop={6}
-        style={({ pressed }) => [styles.folder, pressed && { opacity: 0.7 }]}
+        style={({ pressed }) => [styles.folder, pressed_style(pressed)]}
       >
         <Ionicons name={item.folder ? "folder" : "folder-outline"} size={18} color="#FFFFFF" accessible={false} />
       </Pressable>

@@ -1492,7 +1492,7 @@ function MatchCard({ kind, guess, selected, onPress }: { kind: Kind; guess: Gues
       accessibilityLabel={guess.name}
       accessibilityState={{ selected }}
       onPress={onPress}
-      style={({ pressed }) => [styles.match, selected && styles.matchSelected, pressed && { opacity: 0.8 }]}
+      style={({ pressed }) => [styles.match, selected && styles.matchSelected, pressed_style(pressed)]}
     >
       <View style={styles.matchImage}>
         {uri ? (
@@ -1541,7 +1541,7 @@ function RoundButton({
       accessibilityLabel={label}
       onPress={onPress}
       hitSlop={6}
-      style={({ pressed }) => [styles.round, { width: size, height: size, borderRadius: size / 2 }, pressed && { opacity: 0.7 }]}
+      style={({ pressed }) => [styles.round, { width: size, height: size, borderRadius: size / 2 }, pressed_style(pressed)]}
     >
       <Ionicons name={icon} size={small ? 22 : 26} color="#FFFFFF" />
     </Pressable>

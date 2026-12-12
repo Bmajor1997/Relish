@@ -26,6 +26,7 @@ vi.mock("react-native", () => ({
 }));
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 vi.mock("../src/ui/theme", () => ({ useTheme: () => ({ colors: {}, type: {} }), useThemedStyles: (f: (c: object) => unknown) => f({}) }));
+vi.mock("../src/planner/useUntickedCount", () => ({ useUntickedCount: () => null }));
 vi.mock("../src/paywall/usePremium", () => ({ usePremium: () => ({ premium: mocks.premium }) }));
 vi.mock("../src/paywall/PremiumGate", () => ({
   PremiumGate: ({ reason, children }: { reason: string; children: ReactNode }) => createElement("Gate", { reason }, children),

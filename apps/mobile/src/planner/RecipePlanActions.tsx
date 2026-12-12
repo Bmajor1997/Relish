@@ -12,6 +12,7 @@ import { always_on_hand, match_ingredient } from "./ingredientNames";
 import { day_key, default_meal, type PlanTarget } from "./mealPlan";
 import { pantry_keys } from "./pantryInventory";
 import { PlanSheet } from "./PlanSheet";
+import { pressed_style } from "../ui/pressed";
 
 type Props = {
   kind: Kind;
@@ -216,7 +217,7 @@ function BarIcon({
       disabled={busy}
       hitSlop={4}
       onPress={on_press}
-      style={({ pressed }) => [styles.icon, active && { borderColor: colors.accentInk }, pressed && { opacity: 0.7 }]}
+      style={({ pressed }) => [styles.icon, active && { borderColor: colors.accentInk }, pressed_style(pressed)]}
     >
       <Ionicons name={name} size={20} color={colors.text} />
       {locked && <Ionicons name="lock-closed" size={10} color={colors.muted} style={styles.lock} accessible={false} />}

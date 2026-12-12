@@ -19,6 +19,7 @@ import { find_collection_dish } from "../recipes/shelves";
 import { PillButton } from "../ui/PillButton";
 import { StartScreen } from "../ui/StartScreen";
 import { Button, fonts, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { pressed_style } from "../ui/pressed";
 
 const STEPS = 6;
 const SAMPLES: { id: string; label: string }[] = [
@@ -166,7 +167,7 @@ function TryIt({ onNext }: { onNext: () => void }) {
                   set_last(id);
                   set_open(d);
                 }}
-                style={({ pressed }) => [styles.sample, id === last && { borderColor: colors.accentInk }, pressed && { opacity: 0.8 }]}
+                style={({ pressed }) => [styles.sample, id === last && { borderColor: colors.accentInk }, pressed_style(pressed)]}
               >
                 <Image source={d.source} style={styles.sampleImage} accessible={false} />
                 <View style={{ flex: 1, gap: 4 }}>

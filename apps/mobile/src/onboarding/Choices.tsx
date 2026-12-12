@@ -6,6 +6,7 @@ import type { Diet } from "../recipes/types";
 import { GOAL_CHOICES, type HealthGoal } from "../health/goals";
 import { fonts, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { DIET_CHOICES, type Interest } from "./onboarding";
+import { pressed_style } from "../ui/pressed";
 
 const photo = (id: string): ImageSourcePropType | undefined => find_collection_dish(id)?.source;
 
@@ -32,7 +33,7 @@ export function InterestPicker({ value, onChange }: { value: Interest; onChange:
             style={({ pressed }) => [
               styles.option,
               selected && { borderColor: colors.accentInk, backgroundColor: colors.accentTint },
-              pressed && { opacity: 0.8 },
+              pressed_style(pressed),
             ]}
           >
             <View style={styles.thumb}>
@@ -71,7 +72,7 @@ export function DietPicker({ value, onToggle }: { value: Diet[]; onToggle: (choi
             style={({ pressed }) => [
               styles.diet,
               selected && { backgroundColor: colors.accent, borderColor: colors.accent },
-              pressed && { opacity: 0.8 },
+              pressed_style(pressed),
             ]}
           >
             <Text style={[styles.dietLabel, selected && { color: colors.accentText }]}>{label}</Text>
@@ -101,7 +102,7 @@ export function GoalPicker({ value, onToggle }: { value: HealthGoal[]; onToggle:
             style={({ pressed }) => [
               styles.diet,
               selected && { backgroundColor: colors.accent, borderColor: colors.accent },
-              pressed && { opacity: 0.8 },
+              pressed_style(pressed),
             ]}
           >
             <Text style={[styles.dietLabel, selected && { color: colors.accentText }, { textAlign: "center" }]}>{label}</Text>

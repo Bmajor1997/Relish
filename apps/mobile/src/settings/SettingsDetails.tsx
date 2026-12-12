@@ -26,6 +26,7 @@ import { APPEARANCES, type Appearance } from "./preferences";
 import { ACCENT_COLORS, type AccentColor, palette_for } from "../ui/palette";
 import { CATEGORIES, type Category, Group, Row, SettingsScreen } from "./SettingsUI";
 import { INTRO_SCREENS } from "../health/introductions";
+import { pressed_style } from "../ui/pressed";
 
 /** How this account signs in, for the account card. */
 export function signed_in_with(providers: string[] | undefined): string {
@@ -286,7 +287,7 @@ function Account() {
           set_password("");
           set_deleting(true);
         }}
-        style={({ pressed }) => [styles.deleteLink, pressed && { opacity: 0.6 }]}
+        style={({ pressed }) => [styles.deleteLink, pressed_style(pressed)]}
       >
         <Text style={styles.deleteText}>Delete account</Text>
         <Text style={[type.muted, { textAlign: "center" }]}>Permanently removes your account and saved recipes</Text>
@@ -483,7 +484,7 @@ function AccentOption({
       disabled={disabled}
       onPress={onPress}
       testID={`accent-${choice}`}
-      style={({ pressed }) => [styles.swatchChoice, pressed && { opacity: 0.8 }, disabled && { opacity: 0.6 }]}
+      style={({ pressed }) => [styles.swatchChoice, pressed_style(pressed), disabled && { opacity: 0.6 }]}
     >
       {/* The ring is the current choice's text color, so it shows on any swatch and in either theme. */}
       <View style={[styles.swatchRing, { borderColor: selected ? colors.text : "transparent" }]}>
@@ -518,7 +519,7 @@ function AppearanceOption({
       accessibilityState={{ checked: selected, disabled }}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => [styles.toggle, pressed && { backgroundColor: colors.raised }, disabled && { opacity: 0.6 }]}
+      style={({ pressed }) => [styles.toggle, pressed_style(pressed), disabled && { opacity: 0.6 }]}
     >
       <View style={styles.copy}>
         <Text style={type.body}>{label}</Text>

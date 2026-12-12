@@ -314,7 +314,10 @@ export default function ExploreScreen() {
           accessibilityLabel={`${item.title}, ${item.entries.length} ${item.entries.length === 1 ? "recipe" : "recipes"}`}
           accessibilityHint="Opens this collection"
           onPress={() => choose_collection(item.id)}
-          style={{ width: row_tile, backgroundColor: colors.surface, borderRadius: 16, overflow: "hidden" }}
+          style={({ pressed }) => [
+            { width: row_tile, backgroundColor: colors.surface, borderRadius: 16, overflow: "hidden" },
+            pressed_style(pressed),
+          ]}
         >
           <RecipeCover
             id={item.id}

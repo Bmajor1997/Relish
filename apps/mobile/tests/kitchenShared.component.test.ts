@@ -30,7 +30,8 @@ afterEach(async () => {
   tree = undefined;
   vi.useRealTimers();
 });
-it("uses the same id color in each theme and accent, with a readable fallback title", async () => {
+// The title is no longer printed on the cover: the card shows it once, under it (G2, smallerTouches.component.test.ts).
+it("uses the same id color in each theme and accent, with the icon and no repeated title on the cover", async () => {
   for (const scheme of ["light", "dark"] as const)
     for (const accent of ["coral", "blue"] as const) {
       const colors = palette_for(scheme, accent);
@@ -40,8 +41,8 @@ it("uses the same id color in each theme and accent, with a readable fallback ti
   await act(async () => {
     tree = create(createElement(RecipeCover, { id: "my-stew", title: "My stew", kind: "meal" }));
   });
-  expect(JSON.stringify(tree!.toJSON())).toContain("My stew");
-  expect(JSON.stringify(tree!.toJSON())).not.toContain("numberOfLines");
+  expect(JSON.stringify(tree!.toJSON())).not.toContain("My stew");
+  expect(tree!.root.findAllByProps({ testID: "recipe-cover-icon" }).length).toBeGreaterThan(0);
 });
 it("shows an announced Undo for five seconds, cancels its timer on unmount", async () => {
   vi.useFakeTimers();

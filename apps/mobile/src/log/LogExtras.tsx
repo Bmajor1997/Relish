@@ -150,7 +150,7 @@ export function AllNutrition({
             accessibilityLabel="Add a glass of water"
             accessibilityHint={`Adds ${glass_fl_oz} fl oz to today. You can undo it.`}
             onPress={on_water}
-            style={({ pressed }) => [styles.glass, { borderColor: colors.border }, pressed && { opacity: 0.8 }]}
+            style={({ pressed }) => [styles.glass, { borderColor: colors.border }, pressed_style(pressed)]}
           >
             <Text style={[type.body, { fontWeight: "600" }]}>+ 1 glass</Text>
           </Pressable>

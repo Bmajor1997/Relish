@@ -10,6 +10,7 @@ import { useOpenWallDish } from "../recipes/useOpenWallDish";
 import { useTheme, useThemedStyles, type Palette } from "./theme";
 import { row_motion, WALL_GAP, WALL_TILE } from "./wallMotion";
 import { WALL_ROWS, type WallPhoto } from "./wallPhotos";
+import { pressed_style } from "./pressed";
 
 /** Turns on the wall's motion unless the phone's "reduce motion" setting is on. */
 export function useReduceMotion() {
@@ -72,7 +73,7 @@ function Row({
             importantForAccessibility={copy ? "no-hide-descendants" : "auto"}
             accessibilityRole="button"
             accessibilityLabel={`${dish.name}. Open the recipe.`}
-            style={({ pressed }) => pressed && { opacity: 0.85 }}
+            style={({ pressed }) => pressed_style(pressed)}
           >
             <RecipeCover
               id={dish.name}

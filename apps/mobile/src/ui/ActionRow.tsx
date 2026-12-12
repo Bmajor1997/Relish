@@ -6,6 +6,7 @@ import type { ComponentRef, Ref } from "react";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import { useTheme, useThemedStyles, type Palette } from "./theme";
+import { pressed_style } from "./pressed";
 
 export function ActionRow({
   icon,
@@ -48,7 +49,7 @@ export function ActionRow({
       accessibilityState={{ busy, disabled: busy || disabled }}
       disabled={busy || disabled}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, grouped && styles.grouped, pressed && { opacity: 0.8 }, disabled && { opacity: 0.5 }]}
+      style={({ pressed }) => [styles.row, grouped && styles.grouped, pressed_style(pressed), disabled && { opacity: 0.5 }]}
     >
       <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={20} color={colors.text} accessible={false} />
       <View style={{ flex: 1 }}>

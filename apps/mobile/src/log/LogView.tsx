@@ -29,6 +29,7 @@ import { NUTRITION_DISCLAIMER } from "../health/copy";
 import { monday_to_sunday, tracked_goal, week_stats, type CalorieGoals } from "../health/logFacts";
 import { useHealthSettings } from "../health/useHealth";
 import { IntroCard } from "../health/IntroCard";
+import { pressed_style } from "../ui/pressed";
 
 /** Entries grouped under their day, in the order given (newest first). */
 export function group_by_day(entries: LogEntry[]): { day: string; entries: LogEntry[] }[] {
@@ -396,7 +397,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
                     if (event.nativeEvent.actionName === "delete") void remove(e);
                   }}
                   onPress={() => open_entry(e)}
-                  style={({ pressed }) => [styles.row, pressed && { opacity: 0.8 }]}
+                  style={({ pressed }) => [styles.row, pressed_style(pressed)]}
                   testID={`log-entry-${e.id}`}
                 >
                   <Ionicons

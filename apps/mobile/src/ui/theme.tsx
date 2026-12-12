@@ -2,7 +2,7 @@
 // Screens read the current colours with useTheme(), and build their styles with useThemedStyles(create_styles).
 import { createContext, type ReactNode, useContext, useMemo } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, type TextStyle, View } from "react-native";
-import { PRESSED_OPACITY } from "./pressed";
+import { pressed_style } from "./pressed";
 import { type AccentColor, DARK_COLORS, LIGHT_COLORS, palette_for, type Palette, type Scheme } from "./palette";
 
 /** Serif display font for titles (Fraunces, loaded in the root layout). Body text stays in the phone's own font. */
@@ -134,7 +134,7 @@ export function Chip({
       style={({ pressed }) => [
         styles.chip,
         selected && { backgroundColor: colors.accent, borderColor: colors.accent },
-        pressed && { opacity: PRESSED_OPACITY },
+        pressed_style(pressed),
       ]}
     >
       <Text style={[styles.chipLabel, selected && { color: colors.accentText }]}>

@@ -41,10 +41,16 @@ export function pantry_status(items: number, ready: number): string {
 /** A status as a screen reader says it: the "·" separator becomes a pause, not "middle dot". */
 export const spoken_status = (status: string): string => status.replace(/ · /g, ", ");
 
-/** The Kitchen tab's badge: the unticked count, "9+" above 9, and none at 0. */
-export function kitchen_badge_text(unticked: number): string | undefined {
-  if (unticked <= 0) return undefined;
-  return unticked > 9 ? "9+" : String(unticked);
+/**
+ * The Kitchen tab shows a small dot (no number) while the shopping list has unticked items; the count itself shows
+ * inside the Kitchen, on the List tab and in the list's header, and screen readers hear it in the tab's label.
+ */
+export const kitchen_dot = (unticked: number): boolean => unticked > 0;
+
+/** The Kitchen's List tab: "List · 12" with its spoken label "Shopping list, 12 items to buy". */
+export function kitchen_list_tab(unticked: number): { label: string; spoken: string } {
+  if (unticked <= 0) return { label: "List", spoken: "Shopping list" };
+  return { label: `List · ${unticked}`, spoken: `Shopping list, ${count(unticked, "item", "items")} to buy` };
 }
 
 /** The Kitchen tab's accessibility label, with the full count (never "9+"): "Kitchen, 6 items to buy". */

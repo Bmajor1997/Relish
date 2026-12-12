@@ -26,6 +26,7 @@ import { SavedCard } from "../../saved/SavedCard";
 import { useTheme, useThemedStyles, type Palette } from "../../ui/theme";
 import { PhotoWall } from "../../ui/PhotoWall";
 import { useLocalClock } from "../../ui/useLocalClock";
+import { pressed_style } from "../../ui/pressed";
 
 /**
  * A recently viewed recipe's small photo: the bundled one, or for a recipe made with AI its copy in Saved (the same
@@ -148,7 +149,7 @@ export default function HomeScreen() {
           accessibilityLabel="Search recipes"
           accessibilityHint="Opens search in Explore"
           onPress={() => router.push({ pathname: "/explore", params: { search: fresh_open() } })}
-          style={({ pressed }) => [styles.searchBar, pressed && { opacity: 0.7 }]}
+          style={({ pressed }) => [styles.searchBar, pressed_style(pressed)]}
         >
           <Ionicons name="search" size={20} color={colors.muted} accessible={false} />
           <Text style={[type.muted, { fontSize: 16 }]}>Search by recipe or ingredient</Text>
@@ -179,7 +180,7 @@ export default function HomeScreen() {
                       set_current(generated_as_current(item.entry));
                       router.push("/recipe");
                     }}
-                    style={({ pressed }) => [styles.recentChip, pressed && { opacity: 0.7 }]}
+                    style={({ pressed }) => [styles.recentChip, pressed_style(pressed)]}
                   >
                     <RecentPhoto item={item} saved_photo={saved_photo_of(item, all_saved)} style={styles.recentPhoto} />
                     <Text style={[type.body, { maxWidth: 140 }]} numberOfLines={1}>

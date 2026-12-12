@@ -2,11 +2,12 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { Tabs } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useCamera } from "../../camera/CameraProvider";
-import { kitchen_badge_text, kitchen_tab_label } from "../../home/kitchenStatus";
+import { kitchen_dot, kitchen_tab_label } from "../../home/kitchenStatus";
 import { useUntickedCount } from "../../planner/useUntickedCount";
 import { useTips } from "../../tips/TipsProvider";
 import { TipBubble } from "../../ui/TipBubble";
 import { useTheme, useThemedStyles, type Palette } from "../../ui/theme";
+import { pressed_style } from "../../ui/pressed";
 
 /**
  * The camera button: a wide "Snap" pill built into the middle of the tab bar (two tabs on each side).
@@ -28,13 +29,40 @@ function SnapTabButton() {
           open_camera();
         }}
         hitSlop={6}
-        style={({ pressed }) => [styles.pill, pressed && { opacity: 0.85, transform: [{ scale: 0.96 }] }]}
+        style={({ pressed }) => [styles.pill, pressed_style(pressed)]}
       >
         <Ionicons name="camera" size={22} color={colors.accentText} />
         <Text style={styles.label} maxFontSizeMultiplier={1.4}>
           Snap
         </Text>
       </Pressable>
+    </View>
+  );
+}
+
+/** The Kitchen tab's icon, with a small accent dot while the shopping list has unticked items. Decorative: the tab's
+ * label says the count ("Kitchen, 12 items to buy"). */
+export function KitchenIcon({ color, dot }: { color: string; dot: boolean }) {
+  const { colors } = useTheme();
+  return (
+    <View accessible={false} importantForAccessibility="no-hide-descendants">
+      <Ionicons name="restaurant-outline" size={26} color={color} />
+      {dot && (
+        <View
+          testID="kitchen-dot"
+          style={{
+            position: "absolute",
+            top: -1,
+            right: -3,
+            width: 10,
+            height: 10,
+            borderRadius: 5,
+            backgroundColor: colors.accent,
+            borderWidth: 2,
+            borderColor: colors.surface,
+          }}
+        />
+      )}
     </View>
   );
 }
@@ -68,9 +96,7 @@ export default function TabsLayout() {
           name="saved"
           options={{
             title: "Kitchen",
-            tabBarIcon: ({ color }) => <Ionicons name="restaurant-outline" size={26} color={color as string} />,
-            tabBarBadge: kitchen_badge_text(unticked),
-            tabBarBadgeStyle: { backgroundColor: colors.accent, color: colors.accentText, fontWeight: "700" },
+            tabBarIcon: ({ color }) => <KitchenIcon color={color as string} dot={kitchen_dot(unticked)} />,
             tabBarAccessibilityLabel: kitchen_tab_label(unticked),
           }}
         />
