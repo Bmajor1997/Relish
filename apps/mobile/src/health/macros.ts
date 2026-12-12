@@ -68,7 +68,43 @@ export function macro_sections(
   return { total: Math.round(total), sections };
 }
 
-export type LegendItem = { key: MacroKey; label: string; value: string; spoken: string };
+export type LegendItem = {
+  key: MacroKey;
+  label: string;
+  value: string;
+  spoken: string;
+  /** This color's share of the calories eaten, as a whole percent ("22%"); only where calories are shown. */
+  share?: string;
+};
+
+/**
+ * Where each colored arc of the Log's ring starts and ends, as fractions of the ring (0 at the top, clockwise). The
+ * arcs follow each other with no gap: each starts where the last one ended, so their lengths are the sections' widths.
+ */
+export function ring_arcs(sections: readonly BarSection[]): { key: MacroKey; start: number; end: number }[] {
+  let at = 0;
+  return sections.map((section) => {
+    const start = at;
+    at = Math.min(1, at + section.width);
+    return { key: section.key, start, end: at };
+  });
+}
+
+/**
+ * Each legend item's share of the calories eaten ("22%"), from the ring's sections, so the numbers match the colors.
+ * Shares are rounded to whole percents; an item with no calories (a macro not known today) gets none.
+ */
+export function with_shares(legend: readonly LegendItem[], sections: readonly BarSection[], total: number): LegendItem[] {
+  return legend.map((item) => {
+    const calories = sections.find((section) => section.key === item.key)?.calories ?? 0;
+    return total > 0 && calories > 0 ? { ...item, share: `${Math.round((calories / total) * 100)}%` } : item;
+  });
+}
+
+/** "74%" of the daily goal for the ring's center; over the goal it keeps counting ("112%"). */
+export function goal_percent(total: number, goal: number): string {
+  return `${goal > 0 ? Math.round((total / goal) * 100) : 0}%`;
+}
 
 /**
  * "Protein 34 g", "Carbs 81 g", "Fat 31 g", then "Alcohol 147 cal" for drinks with alcohol and "Other 120 cal" when

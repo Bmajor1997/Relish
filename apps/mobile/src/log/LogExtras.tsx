@@ -61,10 +61,18 @@ export function MacroLegend({ items, covered = false }: { items: readonly Legend
       accessibilityElementsHidden={covered}
     >
       {items.map((item) => (
+        // One column per color: its dot and name, the amount, then its share of today's calories.
         <View key={item.key} style={styles.legendItem} testID={`macro-${item.key}`}>
-          <MacroDot color={macro_color(colors, item.key)} />
-          <Text style={type.muted}>{item.label}</Text>
+          <View style={styles.legendName}>
+            <MacroDot color={macro_color(colors, item.key)} />
+            <Text style={type.muted}>{item.label}</Text>
+          </View>
           <Text style={[type.body, styles.number, item.value === NOT_KNOWN_MARK && { color: colors.muted }]}>{item.value}</Text>
+          {item.share && (
+            <Text style={[type.muted, styles.number]} testID={`share-${item.key}`}>
+              {item.share}
+            </Text>
+          )}
         </View>
       ))}
     </View>
@@ -233,10 +241,12 @@ const create_styles = (colors: Palette) =>
   StyleSheet.create({
     panel: { backgroundColor: colors.surface, padding: 16, borderRadius: 16, gap: 8, marginVertical: 8 },
     extras: { gap: 4 },
-    legend: { flexDirection: "row", flexWrap: "wrap", columnGap: 16, rowGap: 8, marginTop: 4 },
-    legendItem: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8, minHeight: 28 },
-    dot: { width: 12, height: 12, borderRadius: 6 },
-    dotSpace: { width: 12 },
+    // Equal columns (three to a row), wrapping onto a new row at large text sizes rather than squeezing.
+    legend: { flexDirection: "row", flexWrap: "wrap", columnGap: 16, rowGap: 12, marginTop: 8 },
+    legendItem: { flexGrow: 1, flexBasis: "28%", minWidth: 88, gap: 2 },
+    legendName: { flexDirection: "row", alignItems: "center", gap: 8 },
+    dot: { width: 10, height: 10, borderRadius: 5 },
+    dotSpace: { width: 10 },
     number: { fontWeight: "600", fontVariant: ["tabular-nums"] },
     list: { gap: 8, paddingTop: 4 },
     rows: { gap: 8 },

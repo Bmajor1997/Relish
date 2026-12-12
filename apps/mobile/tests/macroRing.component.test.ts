@@ -1,0 +1,112 @@
+// The Log's calorie ring: arcs that meet with no divider, drawn longest first, sweeping in (or not, with Reduce
+// motion), the center's percent, and the legend's shares that match the colors.
+import { createRequire } from "node:module";
+import { createElement, type ReactElement } from "react";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
+import { motion_mock } from "./motionControl";
+import { goal_percent, ring_arcs, with_shares, type BarSection, type LegendItem } from "../src/health/macros";
+import { DARK_COLORS, LIGHT_COLORS } from "../src/ui/palette";
+
+type Instance = { props: Record<string, unknown>; findAllByType: (t: string) => Instance[] };
+type Rendered = { root: Instance };
+const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
+  act: (fn: () => void | Promise<void>) => Promise<void>;
+  create: (node: ReactElement) => Rendered;
+};
+Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+
+vi.mock("react-native", () => ({ View: "View", Text: "Text", StyleSheet: { create: (v: unknown) => v } }));
+vi.mock("../src/ui/theme", async () => {
+  const { DARK_COLORS: colors } = await import("../src/ui/palette");
+  return { useTheme: () => ({ colors, type: {} }) };
+});
+const { MacroRing, arc_dash, RING_SIZE, RING_STROKE } = await import("../src/log/MacroRing");
+
+const sections: BarSection[] = [
+  { key: "protein", label: "Protein", calories: 330, width: 0.165 },
+  { key: "carbs", label: "Carbs", calories: 720, width: 0.36 },
+  { key: "fat", label: "Fat", calories: 430, width: 0.215 },
+];
+const render = async () => {
+  let tree!: Rendered;
+  await act(async () => {
+    tree = create(createElement(MacroRing, { sections }));
+  });
+  return tree;
+};
+
+describe("the ring's arcs", () => {
+  it("follow each other with no gap, from the top, each as long as its section", () => {
+    const arcs = ring_arcs(sections);
+    expect(arcs.map((a) => a.key)).toEqual(["protein", "carbs", "fat"]);
+    expect(arcs[0].start).toBe(0);
+    for (let i = 1; i < arcs.length; i++) expect(arcs[i].start).toBe(arcs[i - 1].end);
+    expect(arcs[2].end).toBeCloseTo(0.74, 6);
+  });
+  it("never runs past a full ring", () => {
+    expect(ring_arcs([{ key: "carbs", label: "Carbs", calories: 1, width: 1.2 }])[0].end).toBe(1);
+  });
+  it("keeps each arc's true length with its round caps inside it", () => {
+    const circumference = 2 * Math.PI * ((RING_SIZE - RING_STROKE) / 2);
+    expect(arc_dash(0.5).length).toBeCloseTo(circumference / 2 - RING_STROKE, 6);
+    expect(arc_dash(0).length).toBe(0);
+  });
+});
+
+describe("drawing the ring", () => {
+  it("draws the longest arc first, each in its macro color with round ends and no divider, over a quiet track", async () => {
+    motion_mock.reduced = true;
+    onTestFinished(() => {
+      motion_mock.reduced = false;
+    });
+    const tree = await render();
+    const circles = tree.root.findAllByType("Circle");
+    expect(circles[0].props.stroke).toBe(DARK_COLORS.raised);
+    const arcs = circles.slice(1);
+    expect(arcs.map((c) => c.props.testID)).toEqual(["ring-fat", "ring-carbs", "ring-protein"]);
+    expect(arcs.map((c) => c.props.stroke)).toEqual([DARK_COLORS.macro_fat, DARK_COLORS.macro_carbs, DARK_COLORS.macro_protein]);
+    for (const arc of arcs) expect(arc.props.strokeLinecap).toBe("round");
+    // With Reduce motion on, the ring is simply there: in full, with no sweep.
+    const lengths = arcs.map((c) => (c.props.animatedProps as { strokeDasharray: number[] }).strokeDasharray[0]);
+    expect(lengths[0]).toBeCloseTo(arc_dash(0.74).length, 6);
+    expect(lengths[2]).toBeCloseTo(arc_dash(0.165).length, 6);
+  });
+  it("sweeps in when the Log opens, with motion on", async () => {
+    motion_mock.timing.mockClear();
+    const tree = await render();
+    const first = tree.root.findAllByType("Circle")[1];
+    // It starts from nothing and animates to the full amount.
+    expect((first.props.animatedProps as { strokeDasharray: number[] }).strokeDasharray[0]).toBe(0);
+    expect(motion_mock.timing).toHaveBeenCalledWith(1, { duration: 700 });
+  });
+  it("is hidden from screen readers itself: its container says the sentence", async () => {
+    const tree = await render();
+    expect(tree.root.findAllByType("Svg")[0].props.accessible).toBe(false);
+  });
+});
+
+describe("the center and the legend", () => {
+  it("shows the share of the goal, still counting past it", () => {
+    expect(goal_percent(1480, 2000)).toBe("74%");
+    expect(goal_percent(2240, 2000)).toBe("112%");
+    expect(goal_percent(0, 2000)).toBe("0%");
+  });
+  it("gives each color its share of the calories eaten, matching the ring", () => {
+    const legend: LegendItem[] = [
+      { key: "protein", label: "Protein", value: "82 g", spoken: "82 grams" },
+      { key: "carbs", label: "Carbs", value: "180 g", spoken: "180 grams" },
+      { key: "fat", label: "Fat", value: "48 g", spoken: "48 grams" },
+    ];
+    const shared = with_shares(legend, sections, 1480);
+    expect(shared.map((item) => item.share)).toEqual(["22%", "49%", "29%"]);
+    // A macro with no calories today has no share to show.
+    expect(with_shares(legend, sections.slice(0, 1), 330)[1].share).toBeUndefined();
+  });
+});
+
+describe("the macro colors", () => {
+  it("are bright and clear in dark mode: sky protein, honey carbs, violet fat", () => {
+    expect([DARK_COLORS.macro_protein, DARK_COLORS.macro_carbs, DARK_COLORS.macro_fat]).toEqual(["#4FB3FF", "#EBB042", "#8B5CF6"]);
+    expect([LIGHT_COLORS.macro_protein, LIGHT_COLORS.macro_carbs, LIGHT_COLORS.macro_fat]).toEqual(["#1F7FD1", "#B07200", "#6D3FD6"]);
+  });
+});

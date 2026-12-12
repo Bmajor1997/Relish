@@ -540,7 +540,8 @@ it("shows goal progress, gentle overage, estimated totals and pending status", a
       on_missing: () => undefined,
     }),
   );
-  expect(JSON.stringify(screen.toJSON())).toContain("About 1,250 of 2,000 · 750 left");
+  expect(JSON.stringify(screen.toJSON())).toContain("About 750 left of 2,000");
+  expect(JSON.stringify(screen.toJSON())).toContain("63%");
   await act(async () => screen.unmount());
   await log.add_manual({ name: "Snack", kind: "meal", at: "2026-12-09T13:00", calories: 900 });
   await log.add_manual({
@@ -557,7 +558,9 @@ it("shows goal progress, gentle overage, estimated totals and pending status", a
       on_missing: () => undefined,
     }),
   );
-  expect(JSON.stringify(screen.toJSON())).toContain("150 over");
+  expect(JSON.stringify(screen.toJSON())).toContain("150 over 2,000");
+  // Past the goal the ring is full and its center keeps counting.
+  expect(JSON.stringify(screen.toJSON())).toContain("108%");
   expect(JSON.stringify(screen.toJSON())).toContain("+ pending");
   await act(async () => screen.unmount());
 });

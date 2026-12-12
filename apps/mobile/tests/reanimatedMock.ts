@@ -4,7 +4,7 @@ vi.mock("react-native-reanimated", async () => {
   const { motion_mock } = await import("./motionControl");
   const { useRef } = await import("react");
   return {
-    default: { View: "AnimatedView", Text: "Text", Image: "Image" },
+    default: { View: "AnimatedView", Text: "Text", Image: "Image", createAnimatedComponent: (component: unknown) => component },
     useFrameCallback: (_callback: unknown) => ({ setActive: (active: boolean) => motion_mock.active(active) }),
     useReducedMotion: () => motion_mock.reduced,
     useSharedValue: (value: number) =>
@@ -18,6 +18,8 @@ vi.mock("react-native-reanimated", async () => {
         },
       }).current,
     useAnimatedStyle: (style: () => object) => style(),
+    useAnimatedProps: (props: () => object) => props(),
+    createAnimatedComponent: (component: unknown) => component,
     interpolateColor: (amount: number, _range: number[], colors: string[]) => colors[amount >= 0.5 ? 1 : 0],
     cancelAnimation: vi.fn(),
     withSpring: (value: number, config: unknown) => {
@@ -44,3 +46,6 @@ vi.mock("expo-haptics", () => ({
   notificationAsync: () => Promise.resolve(),
   NotificationFeedbackType: { Success: "success" },
 }));
+
+// SVG is native-only: tests see its elements as plain host components with their props.
+vi.mock("react-native-svg", () => ({ default: "Svg", Svg: "Svg", Circle: "Circle", G: "G" }));

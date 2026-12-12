@@ -3,7 +3,8 @@
 // sheet, and "Show calories" off leaving no calories anywhere in the log.
 import { createRequire } from "node:module";
 import { createElement, type ReactElement } from "react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
+import { motion_mock } from "./motionControl";
 
 type Instance = {
   type: unknown;
@@ -450,7 +451,7 @@ it("omits nutrient and calorie minimums from unqualified weekly averages", async
   await act(async () => screen.unmount());
 });
 
-it("splits the calorie bar into colored sections by source, with a legend and one sentence for screen readers", async () => {
+it("splits the calorie ring into colored arcs by source, with a legend of amounts and shares and one sentence for screen readers", async () => {
   const log = create_portion_log(memory_storage(), "bar");
   mocks.app = { log, set_current: vi.fn() };
   const at = local_at(new Date());
@@ -471,6 +472,10 @@ it("splits the calorie bar into colored sections by source, with a legend and on
     calories: 120,
     extras: { protein_g: 0, carbs_g: 4, fat_g: 0, fiber_g: 0, fruit_veg_servings: 0 },
   });
+  motion_mock.reduced = true;
+  onTestFinished(() => {
+    motion_mock.reduced = false;
+  });
   const tree = await render(with_settings(true));
   await settle();
   const bar = tree.root.findAllByProps({ testID: "calorie-bar" })[0];
@@ -480,21 +485,30 @@ it("splits the calorie bar into colored sections by source, with a legend and on
   expect((bar.props.accessibilityValue as { text: string }).text).toBe(
     "597 of 2,000 calories. Protein 34 grams, carbs 85 grams, fat 1 gram, other 112 calories from other or unknown sources.",
   );
-  const sections = bar.findAll((i) => typeof i.props.testID === "string" && (i.props.testID as string).startsWith("bar-"));
-  expect(sections.map((i) => i.props.testID)).toEqual(["bar-protein", "bar-carbs", "bar-fat", "bar-other"]);
-  const width = (i: Instance) =>
-    parseFloat(String(Object.assign({}, ...(i.props.style as ({ width?: string } | null)[]).filter(Boolean)).width));
-  expect(sections.reduce((n, i) => n + width(i), 0)).toBeCloseTo((597 / 2000) * 100, 3);
+  // (Reduce motion is on here, so the ring is drawn in full at once; macroRing.component.test.ts checks the sweep.)
+  // A ring of colored arcs, one per source, drawn longest first so each boundary is the next arc's rounded end.
+  const arcs = bar.findAll((i) => typeof i.props.testID === "string" && (i.props.testID as string).startsWith("ring-"));
+  expect(arcs.map((i) => i.props.testID)).toEqual(["ring-other", "ring-fat", "ring-carbs", "ring-protein"]);
+  // The longest arc ends at today's share of the goal (with its round caps inside that length), and no divider lines.
+  const { arc_dash } = await import("../src/log/MacroRing");
+  const dash = (i: Instance) => (i.props.animatedProps as { strokeDasharray: number[] }).strokeDasharray;
+  expect(dash(arcs[0])[0]).toBeCloseTo(arc_dash(597 / 2000).length, 3);
+  expect(arcs.every((i) => i.props.strokeLinecap === "round" && i.props.borderRightWidth === undefined)).toBe(true);
+  // The center says how much of the goal today is.
+  expect(text(tree)).toContain("30%");
   // The legend shows each color's name and number; the bar's sentence already says them, so screen readers skip it.
   const legend = tree.root.findAllByProps({ testID: "log-macros" })[0];
   expect(legend.props.importantForAccessibility).toBe("no-hide-descendants");
   expect(text(tree)).toContain("34 g");
   expect(text(tree)).toContain("112 cal");
-  // Sugar is a dot in Show all nutrition, never its own bar section.
-  expect(sections.some((i) => i.props.testID === "bar-sugar")).toBe(false);
+  // Each color's share of the calories eaten sits under its amount: 136 of 597 calories is protein.
+  expect(tree.root.findAllByProps({ testID: "share-protein" })[0].props.children).toBe("23%");
+  // Sugar is a dot in Show all nutrition, never its own arc.
+  expect(arcs.some((i) => i.props.testID === "ring-sugar")).toBe(false);
   await press(tree, "Show all nutrition");
   expect(tree.root.findAllByProps({ testID: "nutrient-sugar_g" })).toHaveLength(1);
-  expect(text(tree)).toContain("597 of 2,000 · 1,403 left");
+  // Under the total: what's left of the goal (the total itself is the line above).
+  expect(text(tree)).toContain("About 1,403 left of 2,000");
 });
 
 it("edits the goal as Daily or Weekly from the Today card, and tracks the weekly goal with its own bar", async () => {
@@ -650,7 +664,7 @@ it("keeps an empty Today card quiet and puts the entry count only beside the Tod
   const screen = await render(with_settings(true));
   await settle();
   expect(screen.root.findAllByProps({ testID: "log-macros" })).toHaveLength(0);
-  expect(text(screen)).toContain("0 of 2,000 · 2,000 left");
+  expect(text(screen)).toContain("2,000 left of 2,000");
   const card = screen.root.findAllByProps({ testID: "log-today" })[0];
   expect(card.findAllByProps({ children: "Calories" })).toHaveLength(0);
   await act(async () => {
