@@ -33,6 +33,7 @@ import {
 } from "../../explore/searchHelp";
 import { focus_on } from "../../ui/a11yFocus";
 import { KitchenSheet } from "../../ui/KitchenHeader";
+import { plural_name } from "../../planner/shoppingList";
 import { RecipeCover } from "../../ui/RecipeCover";
 import { Chip, useTheme } from "../../ui/theme";
 import { health_facts } from "../../health/facts";
@@ -68,6 +69,11 @@ type Block = {
   /** Nothing matches: recovery options. */
   empty?: true;
 };
+
+/** "No active filters", "1 active filter", "2 active filters". */
+export function active_filters_text(count: number): string {
+  return count ? `${count} active ${count === 1 ? "filter" : plural_name("filter")}` : "No active filters";
+}
 
 export default function ExploreScreen() {
   const { colors, type } = useTheme();
@@ -281,7 +287,7 @@ export default function ExploreScreen() {
         badge_limit={in_row ? ROW_CARD_BADGE_LIMIT : undefined}
         alcohol_free={alcohol_free}
         pantry_coverage={pantry_mode ? match_labels.get(entry.dish.id) : undefined}
-        reserve_pantry_tag={pantry_mode}
+        fill_height={in_row}
         saved={!!bookmarks.find(shown)}
         busy={bookmarks.busy.has(entry.dish.id)}
         on_open={() => {
@@ -641,7 +647,77 @@ export default function ExploreScreen() {
         }
       />
       {sheet && (
-        <KitchenSheet title="Filters" on_close={close_filters}>
+        <KitchenSheet
+          title="Filters"
+          on_close={close_filters}
+          // Pinned under the list, so it stays in view while the filters scroll.
+          footer={
+            <View testID="filters-footer" style={{ gap: 8 }}>
+              <Text style={type.muted} accessibilityLiveRegion="polite">
+                {active_filters_text(count)}
+              </Text>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Clear all"
+                  accessibilityHint="Turns every filter off"
+                  onPress={() => reset(true)}
+                  style={({ pressed }) => [
+                    {
+                      minHeight: 48,
+                      paddingHorizontal: 16,
+                      borderRadius: 14,
+                      borderWidth: 1,
+                      borderColor: colors.border,
+                      justifyContent: "center",
+                    },
+                    pressed_style(pressed),
+                  ]}
+                >
+                  <Text style={{ color: colors.text, fontSize: 16, fontWeight: "600" }}>Clear all</Text>
+                </Pressable>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`Show ${visible.length} ${visible.length === 1 ? "recipe" : "recipes"}`}
+                  onPress={() => {
+                    close_filters();
+                    set_grid(true);
+                  }}
+                  style={({ pressed }) => [
+                    {
+                      flex: 1,
+                      minHeight: 48,
+                      backgroundColor: colors.accent,
+                      padding: 12,
+                      borderRadius: 14,
+                      alignItems: "center",
+                      justifyContent: "center",
+                    },
+                    pressed_style(pressed),
+                  ]}
+                >
+                  <Text
+                    accessibilityLiveRegion="polite"
+                    style={{ color: colors.accentText, fontSize: 16, fontWeight: "700", textAlign: "center" }}
+                  >{`Show ${visible.length} ${visible.length === 1 ? "recipe" : "recipes"}`}</Text>
+                </Pressable>
+              </View>
+            </View>
+          }
+        >
+          {/* Sort first: it's the one people change most. */}
+          {filter_group(
+            "Sort",
+            (
+              [
+                ["recommended", pantry_mode ? "Best pantry matches" : "Recommended"],
+                ["quickest", "Quickest"],
+                ["name", "A–Z"],
+              ] as const
+            ).map(([value, label]) => (
+              <Chip key={value} label={label} selected={filters.sort === value} onPress={() => patch({ sort: value })} />
+            )),
+          )}
           <View style={{ minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12 }}>
             <Text style={[type.body, { flex: 1 }]}>Use my pantry</Text>
             <Switch
@@ -662,7 +738,8 @@ export default function ExploreScreen() {
                 key={minutes ?? "any"}
                 label={minutes === null ? "Any time" : minutes === 60 ? "1 hour or less" : `${minutes} min or less`}
                 selected={(filters.max_minutes ?? (filters.quick ? 30 : null)) === minutes}
-                removable
+                // "Any time" is the default: it never shows the ×.
+                removable={minutes !== null}
                 onPress={() => patch({ max_minutes: minutes, quick: false })}
               />
             )),
@@ -681,7 +758,10 @@ export default function ExploreScreen() {
               )),
             )}
           {filters.kind !== "cocktail" && (
-            <Chip label={VEGGIE_PACKED} selected={filters.plant} removable onPress={() => patch({ plant: !filters.plant })} />
+            // In a wrapping row like the other chips, so a single chip keeps its own width.
+            <View testID="filters-veggie" style={{ flexDirection: "row", flexWrap: "wrap", marginBottom: 12 }}>
+              <Chip label={VEGGIE_PACKED} selected={filters.plant} removable onPress={() => patch({ plant: !filters.plant })} />
+            </View>
           )}
           {filters.kind !== "meal" &&
             filter_group(
@@ -709,34 +789,6 @@ export default function ExploreScreen() {
                 />
               )),
             )}
-          {filter_group(
-            "Sort",
-            (
-              [
-                ["recommended", pantry_mode ? "Best pantry matches" : "Recommended"],
-                ["quickest", "Quickest"],
-                ["name", "A–Z"],
-              ] as const
-            ).map(([value, label]) => (
-              <Chip key={value} label={label} selected={filters.sort === value} onPress={() => patch({ sort: value })} />
-            )),
-          )}
-          <Text style={type.muted} accessibilityLiveRegion="polite">{`${count} active filters`}</Text>
-          <Chip label="Clear all" onPress={() => reset(true)} />
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`Show ${visible.length} ${visible.length === 1 ? "recipe" : "recipes"}`}
-            onPress={() => {
-              close_filters();
-              set_grid(true);
-            }}
-            style={{ minHeight: 48, backgroundColor: colors.accent, padding: 12, borderRadius: 14, alignItems: "center" }}
-          >
-            <Text
-              accessibilityLiveRegion="polite"
-              style={{ color: colors.accentText }}
-            >{`Show ${visible.length} ${visible.length === 1 ? "recipe" : "recipes"}`}</Text>
-          </Pressable>
         </KitchenSheet>
       )}
     </View>

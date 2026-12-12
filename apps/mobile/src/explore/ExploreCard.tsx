@@ -5,6 +5,7 @@ import { explore_title, type ExploreResult } from "../recipes/exploreCatalog";
 import { opening_recipe } from "../recipes/cardLabel";
 import { RecipeCover } from "../ui/RecipeCover";
 import { useTheme } from "../ui/theme";
+import { pressed_style } from "../ui/pressed";
 import { card_badges, recipe_badges } from "../health/badges";
 import { standard_drinks, standard_drinks_text } from "../health/drinks";
 import { health_facts, known } from "../health/facts";
@@ -23,8 +24,8 @@ export function card_facts(entry: Pick<ExploreResult, "recipe" | "dish">, show_c
   return out;
 }
 
-/** Extra card height for the pantry tag: its line, padding and the gap above it. */
-const PANTRY_TAG_ROOM = 36;
+/** The bookmark's visible circle; its touch area stays 44 points. */
+export const BOOKMARK_SIZE = 32;
 
 export function ExploreCard({
   entry,
@@ -36,7 +37,7 @@ export function ExploreCard({
   badge_limit = GRID_CARD_BADGE_LIMIT,
   alcohol_free = false,
   pantry_coverage,
-  reserve_pantry_tag = false,
+  fill_height = false,
 }: {
   entry: ExploreResult;
   /** One badge in a row, two in a grid (health/rules.ts). */
@@ -44,8 +45,11 @@ export function ExploreCard({
   /** A drink in an alcohol-free row: the card shows, and opens, its alcohol-free version. */
   alcohol_free?: boolean;
   pantry_coverage?: string;
-  /** In "Use my pantry" results every card makes room for the pantry tag, so a row stays one height. */
-  reserve_pantry_tag?: boolean;
+  /**
+   * In a horizontal row: grow to the row's height. Cards size to their own content, and a row is as tall as its
+   * tallest card, so the pantry tag's room is only taken in a row where a card has the tag (Codex, #190).
+   */
+  fill_height?: boolean;
   width: number;
   saved: boolean;
   busy: boolean;
@@ -83,8 +87,8 @@ export function ExploreCard({
       testID={`explore-card-${dish.id}`}
       style={{
         width,
-        // Title (2 lines), details, the drink tag and the badges fit in 184; the pantry tag needs 36 more (Codex, #190).
-        height: width * 0.75 + ((fontScale > 1.4 ? 240 : 184) + (reserve_pantry_tag ? PANTRY_TAG_ROOM : 0)) * fontScale,
+        // No fixed height: the card is as tall as its content, and its row stretches every card to the tallest one.
+        ...(fill_height ? { flexGrow: 1 } : {}),
         backgroundColor: colors.surface,
         borderRadius: 16,
         overflow: "hidden",
@@ -95,12 +99,12 @@ export function ExploreCard({
         accessibilityLabel={`${title}, ${kind}, ${time}${facts.map((f) => `, ${f.replace(/ cal$/, " calories")}`).join("")}${drinks ? `, ${standard_drinks_text(drinks)}` : ""}${spoken_badges(badges)}${free ? ", alcohol-free version" : version ? `, ${version} version` : ""}${ingredient_match ? ", matched by ingredient" : ""}${pantry_coverage ? `, ${pantry_coverage}` : ""}`}
         accessibilityHint="Opens the recipe"
         onPress={on_open}
-        style={{ flex: 1 }}
+        style={({ pressed }) => [{ flexGrow: 1 }, pressed_style(pressed)]}
       >
         <View style={{ height: width * 0.75, overflow: "hidden" }}>
           <RecipeCover id={dish.id} title={title} kind={dish.kind} source={dish.source} width={width} height={width * 0.75} />
         </View>
-        <View style={{ padding: 12, gap: 8, flex: 1 }}>
+        <View style={{ padding: 12, gap: 8, flexGrow: 1 }}>
           <Text numberOfLines={fontScale > 1.4 ? undefined : 2} style={[type.body, { fontWeight: "600", lineHeight: 22 }]}>
             {title}
           </Text>
@@ -119,9 +123,7 @@ export function ExploreCard({
               </Text>
             </View>
           )}
-          <View style={{ minHeight: 28 * fontScale, gap: 8 }}>
-            <CardBadges badges={badges} />
-          </View>
+          {badges.length > 0 && <CardBadges badges={badges} />}
         </View>
       </Pressable>
       <Pressable
@@ -130,19 +132,26 @@ export function ExploreCard({
         accessibilityState={{ disabled: busy, busy }}
         disabled={busy}
         onPress={on_bookmark}
-        style={{
-          position: "absolute",
-          top: 8,
-          right: 8,
-          minWidth: 44,
-          minHeight: 44,
-          borderRadius: 22,
-          backgroundColor: colors.surface,
-          alignItems: "center",
-          justifyContent: "center",
-        }}
+        testID="explore-bookmark"
+        style={({ pressed }) => [
+          // A 44-point touch area around a 32-point circle, 8 points in from the photo's corner.
+          { position: "absolute", top: 2, right: 2, width: 44, height: 44, alignItems: "center", justifyContent: "center" },
+          pressed_style(pressed),
+        ]}
       >
-        <Ionicons name={saved ? "bookmark" : "bookmark-outline"} size={22} color={colors.text} accessible={false} />
+        <View
+          testID="explore-bookmark-circle"
+          style={{
+            width: BOOKMARK_SIZE,
+            height: BOOKMARK_SIZE,
+            borderRadius: BOOKMARK_SIZE / 2,
+            backgroundColor: colors.scrim,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Ionicons name={saved ? "bookmark" : "bookmark-outline"} size={18} color={colors.text} accessible={false} />
+        </View>
       </Pressable>
     </View>
   );
