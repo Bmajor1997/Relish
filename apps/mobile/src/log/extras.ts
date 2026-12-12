@@ -44,7 +44,8 @@ export function extras_summary(e: DayExtras): string | null {
  * for meals, alcohol-free drinks, typed entries and drinks whose strength isn't known (their calories stay "Other").
  */
 export function entry_alcohol_calories(entry: LogEntry): number {
-  if (entry.manual || entry.kind !== "cocktail") return 0;
+  if (entry.manual) return Math.max(0, entry.extras?.alcohol_g ?? 0) * ALCOHOL_CALORIES_PER_G;
+  if (entry.kind !== "cocktail") return 0;
   const alcohol = alcohol_grams(entry.recipe);
   return alcohol === "none" || alcohol.grams === null ? 0 : alcohol.grams * ALCOHOL_CALORIES_PER_G * entry.amount;
 }

@@ -30,6 +30,7 @@ import {
   search_suggestions,
   spelling_suggestions,
 } from "../../explore/searchHelp";
+import { focus_on } from "../../ui/a11yFocus";
 import { KitchenSheet } from "../../ui/KitchenHeader";
 import { RecipeCover } from "../../ui/RecipeCover";
 import { Chip, useTheme } from "../../ui/theme";
@@ -105,6 +106,11 @@ export default function ExploreScreen() {
     }, [pantry, pantry_mode]),
   );
   const params = useLocalSearchParams<{ shelf?: string; search?: string; open?: string; pantry?: string }>();
+  const filter_button = useRef<ComponentRef<typeof Pressable>>(null);
+  function close_filters() {
+    set_sheet(false);
+    setTimeout(() => focus_on(filter_button.current), 0);
+  }
   const [query, set_query] = useState("");
   const [filters, set_filters] = useState<ExploreFilters>(DEFAULT_EXPLORE_FILTERS);
   const [sheet, set_sheet] = useState(false);
@@ -462,6 +468,7 @@ export default function ExploreScreen() {
         )}
         {/* The filter icon at the search bar's right end, with a count badge when filters are on. */}
         <Pressable
+          ref={filter_button}
           testID="explore-filters"
           accessibilityRole="button"
           accessibilityLabel={count ? `Filters, ${count} on` : "Filters"}
@@ -626,7 +633,7 @@ export default function ExploreScreen() {
         }
       />
       {sheet && (
-        <KitchenSheet title="Filters" on_close={() => set_sheet(false)}>
+        <KitchenSheet title="Filters" on_close={close_filters}>
           <View style={{ minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12 }}>
             <Text style={[type.body, { flex: 1 }]}>Use my pantry</Text>
             <Switch
@@ -712,7 +719,7 @@ export default function ExploreScreen() {
             accessibilityRole="button"
             accessibilityLabel={`Show ${visible.length} ${visible.length === 1 ? "recipe" : "recipes"}`}
             onPress={() => {
-              set_sheet(false);
+              close_filters();
               set_grid(true);
             }}
             style={{ minHeight: 48, backgroundColor: colors.accent, padding: 12, borderRadius: 14, alignItems: "center" }}

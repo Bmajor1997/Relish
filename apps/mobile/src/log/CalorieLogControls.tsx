@@ -105,7 +105,7 @@ export function DailyCalories({
     <View style={bare ? styles.bare : styles.panel}>
       {!bare && (
         <Text style={type.heading} accessibilityRole="header">
-          Today's calories
+          {"Today's calories"}
         </Text>
       )}
       {(entries.length > 0 || goal === null) && (

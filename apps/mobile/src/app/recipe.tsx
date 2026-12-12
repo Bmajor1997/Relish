@@ -434,7 +434,8 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   // Whether "Show the regular recipe" wrapped onto its own line under the version's name; the "·" between them is
   // only seen while they share a line, so it never dangles at the end of one. (It keeps its space, so hiding it
   // can't move the link back up a line.)
-  const [cover_scrolled, set_cover_scrolled] = useState(false);
+  const [cover_offset, set_cover_offset] = useState(0);
+  const [caption_height, set_caption_height] = useState(40);
   const [problem, set_problem] = useState<string | null>(null);
   // Save problems show beside the Save button, not at the top of the page, so they're seen and announced.
   const [save_problem, set_save_problem] = useState<string | null>(null);
@@ -547,6 +548,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   }, [recent, current, dishName, record, cover.path, mine]);
   const factor = servings / (recipe.servings || 1);
   const coverHeight = Math.min(Math.round(height * 0.42), 400);
+  const cover_scrolled = cover_offset >= coverHeight - caption_height - 108 - insets.top;
 
   /** Scrolls to a section and, with a screen reader on, moves its focus to the section's heading. */
   async function jump_to(at: { current: number | null }, heading: { current: ComponentRef<typeof Text> | null }) {
@@ -1015,7 +1017,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         ref={scroll}
         keyboardShouldPersistTaps="handled"
         scrollEventThrottle={16}
-        onScroll={(event) => set_cover_scrolled(event.nativeEvent.contentOffset.y >= coverHeight - 112 - insets.top)}
+        onScroll={(event) => set_cover_offset(event.nativeEvent.contentOffset.y)}
         contentContainerStyle={{ paddingBottom: 112 + insets.bottom }}
       >
         {/* Cover photo from the shared library; the app's art shows while it's being created. */}
@@ -1053,6 +1055,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           {coverUri && !cover_scrolled && (!mine || regular_cover) && (
             <View
               style={styles.aiLabel}
+              onLayout={(event) => set_caption_height(event.nativeEvent.layout.height)}
               accessible
               accessibilityLabel={[!mine && "AI-generated image.", regular_cover && "Photo shows the regular recipe."]
                 .filter(Boolean)

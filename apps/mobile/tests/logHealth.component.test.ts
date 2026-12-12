@@ -45,6 +45,7 @@ vi.mock("react-native", () => ({
   Keyboard: { addListener: () => ({ remove: () => undefined }) },
   Platform: { OS: "android" },
   View: "View",
+  AccessibilityInfo: { announceForAccessibility: vi.fn() },
   Text: "Text",
   TextInput: "TextInput",
   Pressable: "Pressable",
@@ -488,7 +489,8 @@ it("edits the goal as Daily or Weekly from the Today card, and tracks the weekly
   const weekly = tree.root.findAll(
     (i) => i.props.accessibilityLabel === "Weekly calorie goal" && typeof i.props.onChangeText === "function",
   )[0];
-  expect(weekly.props.value).toBe("");
+  expect(weekly.props.value).toBe("14000");
+  expect(weekly.props.selectTextOnFocus).toBe(true);
   await type_into(tree, "Weekly calorie goal", "14000");
   await press(tree, "Save goal");
   expect(await log.get_goals()).toEqual({ daily: 2000, weekly: 14000, track: "weekly" });
@@ -661,5 +663,48 @@ it("shows estimate privacy once, then keeps the same notice behind the field's i
   expect(text(screen)).not.toContain("Automatic estimates send this description");
   await press(screen, "About automatic estimates");
   expect(text(screen)).toContain("Automatic estimates send this description");
+  await act(async () => screen.unmount());
+});
+
+it("shows a multi-item estimate breakdown and total once, without its repetitive understood-as paragraph", async () => {
+  const log = create_portion_log(memory_storage(), "breakdown");
+  const item = { quantity: 1, unit: "portion", grams_or_ml: 100, confidence: "medium" as const };
+  const calorie_estimate = vi.fn(async () => ({
+    items: [
+      { ...item, name: "Turkey sandwich", kind: "food", calories: 300 },
+      { ...item, name: "Beer", kind: "drink", calories: 97 },
+    ],
+    total_calories: 397,
+    understood_as: "REPEATED PARAGRAPH THAT SHOULD NOT APPEAR",
+  }));
+  mocks.app = { log, api: { calorie_estimate }, user: { uid: "breakdown" } };
+  const screen = await render(calories_off(createElement(ManualLogForm, { log, on_saved: () => {}, on_cancel: () => {} })));
+  await type_into(screen, "What did you have?", "turkey sandwich and a beer");
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 650));
+  });
+  expect(text(screen)).not.toContain("REPEATED PARAGRAPH");
+  expect(text(screen)).toContain("Turkey sandwich");
+  expect(text(screen)).toContain("Beer");
+  expect(text(screen)).not.toMatch(/397|300 calories|97 calories/);
+  await act(async () => screen.unmount());
+});
+
+it("prefills Daily from a saved weekly-only goal and selects the converted field", async () => {
+  const log = create_portion_log(memory_storage(), "weekly-only");
+  mocks.app = { log, set_current: vi.fn() };
+  await log.set_goals({ daily: null, weekly: 14000, track: "weekly" });
+  const screen = await render(with_settings(true));
+  await settle();
+  await press(screen, "Edit goal");
+  const tab = screen.root.findAll(
+    (i) => i.props.accessibilityRole === "tab" && String(i.props.accessibilityLabel).startsWith("Daily goal"),
+  )[0];
+  await act(async () => (tab.props.onPress as () => void)());
+  const input = screen.root.findAll(
+    (i) => i.props.accessibilityLabel === "Daily calorie goal" && typeof i.props.onChangeText === "function",
+  )[0];
+  expect(input.props.value).toBe("2000");
+  expect(input.props.selectTextOnFocus).toBe(true);
   await act(async () => screen.unmount());
 });

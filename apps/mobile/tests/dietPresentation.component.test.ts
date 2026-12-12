@@ -8,10 +8,6 @@ import type { Recipe } from "../src/recipes/types";
 const { act, create } = createRequire(import.meta.url)("react-test-renderer");
 Object.assign(globalThis, {
   IS_REACT_ACT_ENVIRONMENT: true,
-  requestAnimationFrame: (f: () => void) => {
-    f();
-    return 0;
-  },
 });
 vi.mock("react-native", () => ({
   View: "View",

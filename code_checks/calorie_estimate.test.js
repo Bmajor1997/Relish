@@ -19,10 +19,10 @@ test("zero-calorie shortcuts and basic USDA portions need no AI", () => {
  assert.equal(local_calorie_estimate("2 eggs and toast").items.length,2);
  assert.equal(local_calorie_estimate("2 eggs").total_calories,143);
 });
-async function start(t,{limit=60,fail=false,paid=false}={}) {
+async function start(t,{limit=60,fail=false,paid=false,reply_answer=answer}={}) {
  const store = create_usage_store({MM_CALORIE_FREE_DAILY:String(limit)});
  let calls=0;
- const app = create_app({store,env:{OPENAI_API_KEY:"test"},premium:async()=>paid,authorize:async(req)=>req.headers.authorization ? {uid:req.headers.authorization} : false,log:{warn:()=>undefined},fetch_impl:async()=>{calls++;return {ok:!fail,status:fail?503:200,headers:{get:()=>null},json:async()=>({status:"completed",usage:{input_tokens:10,output_tokens:10,total_tokens:20},output:[{type:"message",role:"assistant",content:[{type:"output_text",text:JSON.stringify(answer)}]}]})};}});
+ const app = create_app({store,env:{OPENAI_API_KEY:"test"},premium:async()=>paid,authorize:async(req)=>req.headers.authorization ? {uid:req.headers.authorization} : false,log:{warn:()=>undefined},fetch_impl:async()=>{calls++;return {ok:!fail,status:fail?503:200,headers:{get:()=>null},json:async()=>({status:"completed",usage:{input_tokens:10,output_tokens:10,total_tokens:20},output:[{type:"message",role:"assistant",content:[{type:"output_text",text:JSON.stringify(reply_answer)}]}]})};}});
  const server=createServer(app);await new Promise((resolve)=>server.listen(0,"127.0.0.1",resolve));
  t.after(()=>new Promise((resolve)=>server.close(resolve)));
  return {store,calls:()=>calls,post:async(body,auth=true)=>{const response=await fetch(`http://127.0.0.1:${server.address().port}/api/calorie-estimate`,{method:"POST",headers:{"Content-Type":"application/json",...(auth?{Authorization:"alice"}:{})},body:JSON.stringify(body)});return {status:response.status,body:await response.json()};}};
@@ -114,5 +114,22 @@ test("the AI is asked for the five new fields, the cache key moved to v3, and th
  const reply=await s.post({text:"20 oz gatorade"});
  assert.equal(reply.status,200);assert.equal(reply.body.total_calories,130);assert.equal(s.calls(),1);
  assert.equal(reply.body.items[0].carbs_g,null);assert.equal(reply.body.total_fat_g,null);
- assert.ok(s.store.get_calorie_cache("v3:auto:20 oz gatorade"));
+ assert.ok(s.store.get_calorie_cache("v4:auto:20 oz gatorade"));
+});
+
+
+test("mixed food and drinks carry capped alcohol grams through the mocked AI route and v4 cache", async (t) => {
+ const item={quantity:1,unit:"portion",grams_or_ml:100,calories:300,protein_g:20,fiber_g:1,fruit_veg_servings:0,confidence:"medium"};
+ const mixed={items:[{...item,name:"Turkey sandwich",kind:"food",alcohol_g:40},{...item,name:"Beer",kind:"drink",calories:97,protein_g:0,alcohol_g:10}]};
+ const s=await start(t,{reply_answer:mixed});
+ const response=await s.post({text:"turkey sandwich and a beer"});
+ assert.equal(response.status,200);
+ assert.deepEqual(response.body.items.map((i)=>[i.kind,i.alcohol_g]),[["food",0],["drink",10]]);
+ assert.equal(response.body.total_alcohol_g,10);
+ assert.equal(s.calls(),1);
+ assert.ok(s.store.get_calorie_cache("v4:auto:turkey sandwich and a beer"));
+ const capped=validate_calorie_estimate({items:[{...item,name:"Beer",kind:"drink",calories:97,alcohol_g:9999}]}).items[0];
+ assert.ok(capped.alcohol_g*7<=capped.calories);
+ assert.equal(validate_calorie_estimate({items:[{...item,name:"Alcohol-free beer",kind:"drink",alcohol_g:20}]}).items[0].alcohol_g,0);
+ for(const value of [-1,"10",NaN,Infinity]) assert.throws(()=>validate_calorie_estimate({items:[{...item,name:"Beer",alcohol_g:value}]}));
 });

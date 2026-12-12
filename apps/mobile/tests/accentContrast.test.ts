@@ -2,6 +2,7 @@
 // 4.5:1, and the ink used for state lines (switch tracks, radio dots, progress) at 3:1 or more against the page.
 import { describe, expect, it } from "vitest";
 import { ACCENT_COLORS, palette_for, type Scheme } from "../src/ui/palette";
+import { color_difference } from "./colorVision";
 import { contrast_ratio } from "../src/ui/contrast";
 
 const SCHEMES: Scheme[] = ["light", "dark"];
@@ -41,4 +42,14 @@ describe("the themes themselves", () => {
     expect(ACCENT_COLORS).toEqual(["coral", "blue", "lime", "yellow", "tangerine", "pink", "violet", "aqua"]);
     for (const scheme of SCHEMES) expect(new Set(ACCENT_COLORS.map((a) => palette_for(scheme, a).accent)).size).toBe(ACCENT_COLORS.length);
   });
+});
+
+it("keeps every macro distinct from every accent, including yellow and tangerine", () => {
+  for (const scheme of SCHEMES)
+    for (const accent of ACCENT_COLORS) {
+      const c = palette_for(scheme, accent);
+      for (const key of ["macro_protein", "macro_carbs", "macro_fat", "macro_sugar", "macro_alcohol", "macro_other"] as const)
+        expect(color_difference(c[key], c.accent), `${scheme} ${key} vs ${accent}`).toBeGreaterThanOrEqual(10);
+      expect(color_difference(c.macro_carbs, c.accent), `${scheme} carbs vs ${accent}`).toBeGreaterThanOrEqual(20);
+    }
 });

@@ -29,7 +29,11 @@ export function KitchenHeader({
     <>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 12 }}>
         <View style={{ flex: 1 }} accessibilityLiveRegion="polite">
-          {!!count && <Text style={[type.body, { fontWeight: "600" }]} accessibilityRole="header">{count}</Text>}
+          {!!count && (
+            <Text style={[type.body, { fontWeight: "600" }]} accessibilityRole="header">
+              {count}
+            </Text>
+          )}
           {!!note && <Text style={type.muted}>{note}</Text>}
         </View>
         <Pressable

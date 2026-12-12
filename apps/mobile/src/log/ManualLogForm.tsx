@@ -15,7 +15,15 @@ import { entry_title } from "./logDisplay";
 import { CompactLogTime, LogInput, LogTextAction } from "./LogControls";
 import { LogSheet } from "./LogSheet";
 import { amount_label, local_at, type LogEntry, type PortionLogStore } from "./portionLog";
-import { estimate_extras, guess_log_kind, portion_choices, scale_estimate, selected_portion, type CalorieEstimate } from "./estimate";
+import {
+  estimate_extras,
+  estimate_log_kind,
+  guess_log_kind,
+  portion_choices,
+  scale_estimate,
+  selected_portion,
+  type CalorieEstimate,
+} from "./estimate";
 import { fill_pending, request_calorie_estimate } from "./pendingEstimates";
 import type { Kind } from "../recipes/types";
 const COMMON = [
@@ -40,11 +48,11 @@ export function ManualLogForm({
 }) {
   const { api, user } = useApp();
   const { type } = useTheme();
-  const onboarding = useOnboarding();
-  const [privacy_open, set_privacy_open] = useState(!onboarding.values.estimate_privacy_seen);
+  const { values: onboarding_values, update: update_onboarding } = useOnboarding();
+  const [privacy_open, set_privacy_open] = useState(!onboarding_values.estimate_privacy_seen);
   useEffect(() => {
-    if (!onboarding.values.estimate_privacy_seen) onboarding.update({ estimate_privacy_seen: true });
-  }, [onboarding.values.estimate_privacy_seen, onboarding.update]);
+    if (!onboarding_values.estimate_privacy_seen) update_onboarding({ estimate_privacy_seen: true });
+  }, [onboarding_values.estimate_privacy_seen, update_onboarding]);
   const [kind, set_kind] = useState<Kind>("meal");
   const [name, set_name] = useState("");
   const [override, set_override] = useState("");
@@ -74,6 +82,10 @@ export function ManualLogForm({
   }, [query_key]);
   const in_flight = useRef<{ key: string; revision: number; promise: Promise<CalorieEstimate> } | null>(null);
   const answer = estimate?.key === query_key ? estimate.answer : null;
+  const single = answer?.items.length === 1 ? answer.items[0] : null;
+  const single_line = single
+    ? `${single.quantity * multiplier} ${single.unit}${single.quantity * multiplier !== 1 && /^(?:serving|drink|portion)$/.test(single.unit) ? "s" : ""} ${single.name}`
+    : null;
   useEffect(() => {
     mounted.current = true;
     void log
@@ -182,7 +194,7 @@ export function ManualLogForm({
               }
             : undefined;
         entry = await log.add_manual({
-          kind,
+          kind: answer ? estimate_log_kind(answer) : kind,
           name,
           at: at ?? local_at(new Date()),
           ...(answer ? { extras: estimate_extras(answer, multiplier) } : {}),
@@ -223,6 +235,7 @@ export function ManualLogForm({
           items: [
             {
               name: item.label,
+              kind: next_kind === "cocktail" ? "drink" : "food",
               quantity,
               unit,
               grams_or_ml: 0,
@@ -278,7 +291,7 @@ export function ManualLogForm({
           { key: "meal", label: "Food", accessibility_label: "Food" },
           { key: "cocktail", label: "Drink", accessibility_label: "Drink" },
         ]}
-        selected_key={kind}
+        selected_key={answer ? estimate_log_kind(answer) : kind}
         onSelect={(key) => {
           invalidate_requests();
           set_kind(key as Kind);
@@ -293,18 +306,22 @@ export function ManualLogForm({
           <>
             {show_calories ? (
               <Text style={type.heading}>
+                {single_line ? `${single_line} · ` : ""}
                 {override.trim()
                   ? `${override} calories · Your total`
                   : `About ${scale_estimate(answer, multiplier).toLocaleString()} calories`}
               </Text>
             ) : (
-              <Text style={type.heading}>{extras_summary(estimate_extras(answer, multiplier)) ?? answer.understood_as}</Text>
+              <Text style={type.heading}>
+                {[single_line, extras_summary(estimate_extras(answer, multiplier))].filter(Boolean).join(" · ") || "Estimate ready"}
+              </Text>
             )}
-            <Text style={type.muted}>{answer.understood_as}</Text>
-            {show_calories &&
-              answer.items.length > 1 &&
+            {answer.items.length > 1 &&
               answer.items.map((item, index) => (
-                <Text key={index} style={type.body}>{`${item.name} · ${Math.round(item.calories * multiplier)} calories`}</Text>
+                <Text
+                  key={index}
+                  style={type.body}
+                >{`${item.name}${show_calories ? ` · ${Math.round(item.calories * multiplier)} calories` : ""}`}</Text>
               ))}
             <Text style={type.label}>How much</Text>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>

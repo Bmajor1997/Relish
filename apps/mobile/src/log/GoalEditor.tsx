@@ -107,13 +107,26 @@ export function GoalEditor({
         selected_key={track}
         onSelect={(key) => {
           set_problem("");
-          set_track(key as GoalTrack);
+          const next = key as GoalTrack;
+          const other = next === "daily" ? "weekly" : "daily";
+          const value = Number(drafts[other]);
+          if (!drafts[next].trim() && Number.isFinite(value) && value > 0)
+            set_drafts((old) => ({ ...old, [next]: String(next === "weekly" ? suggest_weekly(value) : suggest_daily(value)) }));
+          set_track(next);
         }}
         accessibility_label="Which calorie goal to track"
       />
       {track === "daily" ? (
         <>
-          <LogInput label="Daily calorie goal" value={drafts.daily} on_change={(text) => change("daily", text)} numeric />
+          <LogInput
+            key="daily"
+            auto_focus
+            select_all
+            label="Daily calorie goal"
+            value={drafts.daily}
+            on_change={(text) => change("daily", text)}
+            numeric
+          />
           <Text style={type.muted}>
             {typeof daily === "number" && daily > 0
               ? `That's ${suggest_weekly(daily).toLocaleString("en-US")} a week. Leave blank to remove your goal.`
@@ -122,7 +135,15 @@ export function GoalEditor({
         </>
       ) : (
         <>
-          <LogInput label="Weekly calorie goal" value={drafts.weekly} on_change={(text) => change("weekly", text)} numeric />
+          <LogInput
+            key="weekly"
+            auto_focus
+            select_all
+            label="Weekly calorie goal"
+            value={drafts.weekly}
+            on_change={(text) => change("weekly", text)}
+            numeric
+          />
           <Text style={type.muted}>
             {typeof weekly === "number" && weekly > 0
               ? `Monday to Sunday. That's about ${suggest_daily(weekly).toLocaleString("en-US")} a day. Leave blank to remove it.`

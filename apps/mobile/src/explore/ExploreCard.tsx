@@ -75,7 +75,13 @@ export function ExploreCard({
   return (
     <View
       testID={`explore-card-${dish.id}`}
-      style={{ width, height: width * 0.75 + 184 * fontScale, backgroundColor: colors.surface, borderRadius: 16, overflow: "hidden" }}
+      style={{
+        width,
+        height: width * 0.75 + (fontScale > 1.4 ? 240 : 184) * fontScale,
+        backgroundColor: colors.surface,
+        borderRadius: 16,
+        overflow: "hidden",
+      }}
     >
       <Pressable
         accessibilityRole="button"
@@ -88,7 +94,7 @@ export function ExploreCard({
           <RecipeCover id={dish.id} title={title} kind={dish.kind} source={dish.source} width={width} height={width * 0.75} />
         </View>
         <View style={{ padding: 12, gap: 8, flex: 1 }}>
-          <Text numberOfLines={2} style={[type.body, { fontWeight: "600", lineHeight: 22 }]}>
+          <Text numberOfLines={fontScale > 1.4 ? undefined : 2} style={[type.body, { fontWeight: "600", lineHeight: 22 }]}>
             {title}
           </Text>
           <Text numberOfLines={fontScale <= 1.4 ? 1 : undefined} style={type.muted}>

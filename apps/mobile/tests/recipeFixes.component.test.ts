@@ -1079,8 +1079,8 @@ describe("the Make it row", () => {
     await open(ready(PASTA, "meal"));
     const shown = text();
     const at = (needle: string) => shown.indexOf(needle);
-    expect(at('"SERVES"')).toBeGreaterThan(-1);
-    expect(at('"Diet & allergens"')).toBeGreaterThan(at('"SERVES"'));
+    expect(at('"Serves"')).toBeGreaterThan(-1);
+    expect(at('"Diet & allergens"')).toBeGreaterThan(at('"Serves"'));
     expect(at('"Diet & allergens"')).toBeLessThan(at('"About allergens"'));
     expect(shown).not.toContain("Recipe versions");
   });
@@ -1224,4 +1224,19 @@ describe("Add to log from the recipe page", () => {
     expect(await log.list()).toHaveLength(0);
     expect(tree!.root.findAll((i) => i.props.accessibilityLabel === "Undo adding Chicken pasta bake")).toHaveLength(0);
   });
+});
+
+it("hides the photo caption before it reaches the top controls, and keeps a single link in the version banner", async () => {
+  mocks.cover_uri = "https://example.com/cover.jpg";
+  await open(ready(GIMLET, "cocktail", { picked: true }));
+  expect(text()).toContain("AI-generated image.");
+  const scroller = tree!.root.findAll((i) => typeof i.props.onScroll === "function")[0];
+  await act(async () => {
+    (scroller.props.onScroll as (event: unknown) => void)({ nativeEvent: { contentOffset: { y: 1000 } } });
+  });
+  expect(text()).not.toContain("AI-generated image.");
+  await press("non-alcoholic");
+  const banner = tree!.root.findByProps({ testID: "version-banner" });
+  expect(banner.findAll((i) => typeof i.props.onPress === "function")).toHaveLength(1);
+  expect(tree!.root.findAll((i) => String(i.props.accessibilityLabel).startsWith("Related,"))).toHaveLength(0);
 });

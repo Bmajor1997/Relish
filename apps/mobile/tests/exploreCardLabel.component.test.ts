@@ -355,7 +355,9 @@ it("offers suggestions while typing and recent/popular searches without writing 
   await search("chana");
   expect(texts()).toContain("Suggestions");
   expect(mocks.storage.size).toBe(0);
-  await act(async () => { (nodes((node) => node.type === "TextInput")[0].props.onBlur as () => void)(); });
+  await act(async () => {
+    (nodes((node) => node.type === "TextInput")[0].props.onBlur as () => void)();
+  });
   expect(mocks.storage.size).toBe(0);
   await focus();
   await tap("Chana masala");
@@ -373,6 +375,8 @@ it("uses Kitchen pantry ingredients to filter Explore and shows coverage for the
   await search("chana");
   expect(mocks.pantry.list).toHaveBeenCalled();
   expect(card("chana-masala").props.accessibilityLabel).toMatch(/Have 1 of \d+/i);
+  expect(text_of(row("chana-masala"))).toMatch(/1 of \d+.*✓/);
+  expect(text_of(row("chana-masala"))).not.toContain("Have 1");
   await search("margarita");
   expect(row_ids()).toHaveLength(0);
   await filters();

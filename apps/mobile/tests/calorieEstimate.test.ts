@@ -125,3 +125,35 @@ it("always offers the estimate's own amount, so a portion is selected when the e
   expect(choices.map((c) => c.label)).toEqual(["½ bottle", "1 bottle", "1.5 bottles", "2 bottles"]);
   expect(choices[selected_portion(choices, 1)].label).toBe("1.5 bottles");
 });
+
+it("classifies mixed estimates as Food and stores alcohol for its own capped bar section", async () => {
+  const { estimate_log_kind } = await import("../src/log/estimate");
+  const { entry_alcohol_calories, entry_extras } = await import("../src/log/extras");
+  const { entry_macro_calories } = await import("../src/health/macros");
+  const mixed = parse_estimate({
+    items: [
+      { ...answer.items[0], name: "Turkey sandwich", kind: "food", calories: 300, protein_g: 20, carbs_g: 30, fat_g: 5, alcohol_g: 0 },
+      { ...answer.items[0], name: "Beer", kind: "drink", calories: 97, protein_g: 0, carbs_g: 0, fat_g: 0, alcohol_g: 10 },
+    ],
+    total_calories: 397,
+    understood_as: "Sandwich and beer",
+  });
+  expect(guess_log_kind("turkey sandwich and a beer")).toBe("meal");
+  expect(guess_log_kind("a beer and a glass of wine")).toBe("cocktail");
+  expect(estimate_log_kind(mixed)).toBe("meal");
+  expect(estimate_log_kind({ ...mixed, items: [mixed.items[1]] })).toBe("cocktail");
+  const log = store();
+  const pending = await log.add_manual({
+    kind: "cocktail",
+    name: "Sandwich and beer",
+    at: "2026-12-12T10:26",
+    pending: { text: "Sandwich and beer", kind: "drink", multiplier: 1, token: "mixed" },
+  });
+  await fill_pending(log, { calorie_estimate: async () => mixed } as unknown as Api, "alice", pending);
+  const entry = (await log.list())[0];
+  expect(entry.kind).toBe("meal");
+  const parts = entry_macro_calories(397, entry_extras(entry), entry_alcohol_calories(entry));
+  expect(parts.alcohol).toBe(70);
+  expect(Object.values(parts).reduce((a, b) => a + b, 0)).toBeCloseTo(397);
+  expect(entry_macro_calories(50, entry_extras(entry), 1000).alcohol).toBe(0);
+});

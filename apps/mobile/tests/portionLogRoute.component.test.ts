@@ -63,6 +63,9 @@ vi.mock("../src/ui/theme", async () => {
     Notice: ({ children }: { children: string }) => h("Text", null, children),
   };
 });
+vi.mock("../src/onboarding/OnboardingProvider", () => ({
+  useOnboarding: () => ({ values: { estimate_privacy_seen: true }, update: () => {} }),
+}));
 vi.mock("../src/AppContext", () => ({ useApp: () => mocks.app }));
 vi.mock("../src/paywall/usePremium", () => ({ usePremium: () => ({ premium: mocks.premium, require_premium: async () => true }) }));
 
@@ -257,7 +260,7 @@ it("recalculates the affected day after an entry is edited and moved", async () 
   await act(async () => editor.unmount());
   const kitchen = await render(createElement(LogView));
   const shown = JSON.stringify(kitchen.toJSON());
-  expect(shown).toContain("0 entries today");
+  expect(shown).not.toContain("0 entries today");
   expect(shown).toContain("0 calories");
   expect(shown).toContain("Yesterday");
   expect(shown).toContain("350 calories");
@@ -414,7 +417,7 @@ it("moves today's calories to the new day at midnight while the log stays open",
       vi.advanceTimersByTime(7 * 60000);
     });
     const after = JSON.stringify(view.toJSON());
-    expect(after).toContain("0 entries today");
+    expect(after).not.toContain("0 entries today");
     expect(after).toContain("2,000 left");
     expect(after).toContain("Yesterday");
     await act(async () => view.unmount());
