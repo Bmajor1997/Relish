@@ -418,7 +418,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   const version_pending = useRef(false);
   const { photosLeft } = useCamera();
   const insets = useSafeAreaInsets();
-  const { width, height } = useWindowDimensions();
+  const { width, height, fontScale = 1 } = useWindowDimensions();
   const { recipe, kind, guesses, selected } = current;
   const bundled_cover_id = current.bundledId ?? current.coverDishId;
   const related = related_dishes(bundled_cover_id);
@@ -1082,12 +1082,26 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           </Text>
           {/* A version on screen (Lighter, Alcohol-free, Vegan…) says so first, with the regular recipe one tap away. */}
           {(showing || diet !== null) && (
-            <View style={styles.versionRow} testID="version-banner" accessibilityLiveRegion="polite">
-              <Ionicons name="swap-horizontal" size={18} color={colors.muted} accessible={false} />
-              <Text style={[type.muted, { flexShrink: 1 }]}>
-                {showing?.banner ??
-                  `${diet === "non-alcoholic" ? "Alcohol-free" : (diet ?? "").replace(/^./, (c) => c.toUpperCase())} version`}
-              </Text>
+            <View
+              style={[styles.versionRow, fontScale > 1.3 && styles.versionStack]}
+              testID="version-banner"
+              accessibilityLiveRegion="polite"
+            >
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 8,
+                  flexShrink: 1,
+                  ...(fontScale > 1.3 ? { width: "100%" as const } : { flex: 1 }),
+                }}
+              >
+                <Ionicons name="swap-horizontal" size={18} color={colors.muted} accessible={false} />
+                <Text style={[type.muted, { flex: 1, flexShrink: 1 }]}>
+                  {showing?.banner ??
+                    `${diet === "non-alcoholic" ? "Alcohol-free" : (diet ?? "").replace(/^./, (c) => c.toUpperCase())} version`}
+                </Text>
+              </View>
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Show the regular recipe"
@@ -1095,9 +1109,9 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
                 accessibilityState={{ disabled: busy }}
                 disabled={busy}
                 onPress={show_regular}
-                style={{ minHeight: 44, justifyContent: "center" }}
+                style={{ minHeight: 44, maxWidth: "100%", flexShrink: 1, justifyContent: "center" }}
               >
-                <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>Show regular</Text>
+                <Text style={[type.muted, { color: colors.accentInk, fontWeight: "600" }]}>Show regular</Text>
               </Pressable>
             </View>
           )}
@@ -1574,6 +1588,7 @@ const create_styles = (colors: Palette) =>
     stat: { flex: 1, alignItems: "center" },
     statValue: { color: colors.text, fontSize: 16, fontWeight: "600", marginTop: 4 },
     totalTime: { color: colors.muted, fontSize: 14, marginTop: 8, textAlign: "center" },
+    versionStack: { flexDirection: "column", alignItems: "flex-start", paddingVertical: 4 },
     versionRow: {
       flexDirection: "row",
       alignItems: "center",

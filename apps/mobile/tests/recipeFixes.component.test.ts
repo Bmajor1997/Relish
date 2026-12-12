@@ -51,6 +51,7 @@ const mocks = vi.hoisted(() => ({
   saved_list: [] as { id: string; kind: string; recipe: Recipe; photo_uri: string | null }[],
   camera: { photosLeft: 3 as number | null | undefined },
   width: 400,
+  font_scale: 1,
 }));
 vi.mock("../src/AppContext", async () => {
   const { createContext: create_context, useContext } = await import("react");
@@ -90,7 +91,7 @@ vi.mock("react-native", () => ({
   Share: { share: vi.fn() },
   Platform: { OS: "android" },
   StyleSheet: { create: (value: unknown) => value, absoluteFill: {}, hairlineWidth: 1 },
-  useWindowDimensions: () => ({ width: mocks.width, height: 800 }),
+  useWindowDimensions: () => ({ width: mocks.width, height: 800, fontScale: mocks.font_scale }),
 }));
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 vi.mock("../src/camera/CameraProvider", () => ({
@@ -274,6 +275,7 @@ beforeEach(() => {
   mocks.collection.length = 0;
   mocks.photo.mockResolvedValue(null);
   mocks.width = 400;
+  mocks.font_scale = 1;
   mocks.camera.photosLeft = 3;
   mocks.saved_list = [];
   mocks.cover_path = null;
@@ -1239,4 +1241,20 @@ it("hides the photo caption before it reaches the top controls, and keeps a sing
   const banner = tree!.root.findByProps({ testID: "version-banner" });
   expect(banner.findAll((i) => typeof i.props.onPress === "function")).toHaveLength(1);
   expect(tree!.root.findAll((i) => String(i.props.accessibilityLabel).startsWith("Related,"))).toHaveLength(0);
+});
+
+it("stacks the version strip at large text sizes and keeps Show regular within its width", async () => {
+  mocks.width = 320;
+  mocks.font_scale = 3;
+  await open(ready(GIMLET, "cocktail", { picked: true }));
+  await press("non-alcoholic");
+  const banner = tree!.root.findByProps({ testID: "version-banner" });
+  expect(banner.props.style).toEqual(
+    expect.arrayContaining([expect.objectContaining({ flexDirection: "column", alignItems: "flex-start" })]),
+  );
+  const regular = banner.findByProps({ accessibilityLabel: "Show the regular recipe" });
+  expect(regular.props.style).toMatchObject({ minHeight: 44, maxWidth: "100%", flexShrink: 1 });
+  expect(text()).toContain("Alcohol-free version");
+  await press("Back to original recipe");
+  expect(tree!.root.findAll((i) => i.props.testID === "version-banner")).toHaveLength(0);
 });
