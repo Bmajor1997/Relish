@@ -38,6 +38,15 @@ describe("the themes themselves", () => {
     }
     expect(contrast_ratio(c.freshText, c.fresh)).toBeGreaterThanOrEqual(4.5);
   });
+  it.each(SCHEMES)("in %s, the soft green Fits tags are readable with every accent", (scheme) => {
+    for (const accent of ACCENT_COLORS) {
+      const c = palette_for(scheme, accent);
+      expect(contrast_ratio(c.fits_text, c.fits_bg), `${accent} ${scheme} fits`).toBeGreaterThanOrEqual(4.5);
+      // The tag's edge stands apart from the page it sits on only by its fill, so its text carries the meaning
+      // ("Fits vegan" and a check icon), never the green alone.
+      expect(contrast_ratio(c.fits_text, c.background)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
   it("offers coral, blue, lime green, bright yellow, tangerine, hot pink, electric violet and aqua, all different", () => {
     expect(ACCENT_COLORS).toEqual(["coral", "blue", "lime", "yellow", "tangerine", "pink", "violet", "aqua"]);
     for (const scheme of SCHEMES) expect(new Set(ACCENT_COLORS.map((a) => palette_for(scheme, a).accent)).size).toBe(ACCENT_COLORS.length);
