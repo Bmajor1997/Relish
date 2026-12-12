@@ -708,3 +708,21 @@ it("prefills Daily from a saved weekly-only goal and selects the converted field
   expect(input.props.selectTextOnFocus).toBe(true);
   await act(async () => screen.unmount());
 });
+
+it("lets long Log field labels wrap while keeping the privacy action in reserved space", async () => {
+  const { LogInput } = await import("../src/log/LogControls");
+  for (const label of ["What did you have?", "Calories for what you had"]) {
+    const action = createElement("Pressable", {
+      accessibilityLabel: "Privacy",
+      accessibilityRole: "button",
+      style: { minWidth: 44, minHeight: 44 },
+    });
+    const screen = await render(createElement(LogInput, { label, value: "", on_change: () => {}, label_action: action }));
+    const text_label = screen.root.findAll((i) => i.type === "Text" && i.props.children === label)[0];
+    expect(text_label.props.style).toEqual(expect.arrayContaining([expect.objectContaining({ flex: 1, flexShrink: 1 })]));
+    const action_wrap = screen.root.findAll((i) => (i.props.style as { flexShrink?: number })?.flexShrink === 0)[0];
+    expect(action_wrap.findAllByProps({ accessibilityLabel: "Privacy" })).toHaveLength(1);
+    expect(text_label.props.numberOfLines).toBeUndefined();
+    await act(async () => screen.unmount());
+  }
+});

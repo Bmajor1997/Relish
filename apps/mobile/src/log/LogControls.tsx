@@ -219,8 +219,8 @@ export function LogInput({
   return (
     <View style={styles.field}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <Text style={type.label}>{label}</Text>
-        {label_action}
+        <Text style={[type.label, { flex: 1, flexShrink: 1 }]}>{label}</Text>
+        {label_action && <View style={{ flexShrink: 0 }}>{label_action}</View>}
       </View>
       <TextInput
         accessibilityLabel={label}
