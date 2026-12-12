@@ -237,15 +237,15 @@ async function open(current: CurrentRecipe) {
 // The version chips live in the "Make it" row (testID make-it-<version>), and "Show the regular recipe" in the banner
 // under the title, in place of the old "Recipe versions" chips and "Back to original recipe" button.
 const MAKE_IT: Record<string, string> = {
-  vegetarian: "make-it-vegetarian",
-  vegan: "make-it-vegan",
+  vegetarian: "diet-version-vegetarian",
+  vegan: "diet-version-vegan",
   "non-alcoholic": "make-it-non-alcoholic",
-  "low-carb": "make-it-low-carb",
-  "dairy-free": "make-it-dairy-free",
-  "gluten-free": "make-it-gluten-free",
-  "nut-free": "make-it-nut-free",
-  "Add meat or seafood": "make-it-non-vegetarian",
-  "Add dairy or eggs": "make-it-non-vegan",
+  "low-carb": "diet-version-low-carb",
+  "dairy-free": "diet-version-dairy-free",
+  "gluten-free": "diet-version-gluten-free",
+  "nut-free": "diet-version-nut-free",
+  "Add meat or seafood": "diet-version-non-vegetarian",
+  "Add dairy or eggs": "diet-version-non-vegan",
 };
 function control(label: string) {
   if (MAKE_IT[label]) return tree!.root.findByProps({ testID: MAKE_IT[label] });
@@ -253,7 +253,16 @@ function control(label: string) {
     return tree!.root.findAll((i) => i.props.accessibilityLabel === "Show the regular recipe" && typeof i.props.onPress === "function")[0];
   return tree!.root.findByProps({ label });
 }
+async function open_versions() {
+  if (!tree!.root.findAll((i) => i.props.accessibilityLabel === "Close sheet").length)
+    await act(async () => {
+      (
+        tree!.root.findAll((i) => i.props.title === "Diet versions" && typeof i.props.onPress === "function")[0].props.onPress as () => void
+      )();
+    });
+}
 async function press(label: string) {
+  if (MAKE_IT[label]?.startsWith("diet-version-")) await open_versions();
   await act(async () => {
     await (control(label).props.onPress as () => Promise<void>)();
   });
@@ -730,6 +739,7 @@ describe("saving while a version is loading", () => {
     );
     await open(ready(kind === "diet" ? PASTA : green, "meal"));
     let loading: Promise<void> | undefined;
+    await open_versions();
     await act(async () => {
       const label = kind === "diet" ? "dairy-free" : "Add meat or seafood";
       loading = (control(label).props.onPress as () => Promise<void>)();
@@ -813,8 +823,15 @@ it("shows someone's own recipe with Edit instead of Save, its own labels and all
   expect(shown).not.toContain("AI-generated image");
   expect(shown).not.toContain("Recipe versions");
   expect(shown).not.toContain("representative recipe");
-  expect(shown).toContain("Contains milk, wheat.");
-  expect(shown).toContain("Worked out from the ingredients you wrote.");
+  expect(shown).toContain("Contains milk");
+  expect(shown).toContain("Contains wheat");
+  await act(async () => {
+    (
+      tree!.root.findAll((i) => i.props.accessibilityLabel === "About allergens" && typeof i.props.onPress === "function")[0].props
+        .onPress as () => void
+    )();
+  });
+  expect(text()).toContain("Worked out from the ingredients you wrote.");
   expect(shown).toContain("Your own recipe, in My Recipes.");
   expect(mocks.add_recent).not.toHaveBeenCalled();
   expect(shown).not.toContain("Rate this recipe");
@@ -965,8 +982,10 @@ describe("the glance line", () => {
     const { palette_for } = await import("../src/ui/palette");
     const pill_styles = JSON.stringify(line.findAll((i) => typeof i.props.children === "string").map((i) => i.props.style));
     for (const scheme of ["light", "dark"] as const) expect(pill_styles).not.toContain(palette_for(scheme).accentInk);
-    const allergens = tree!.root.findAll((i) => i.props.accessibilityLabel === "Allergens" && typeof i.props.onPress === "function")[0];
-    expect(allergens.props.accessibilityRole).toBe("link");
+    const allergens = tree!.root.findAll(
+      (i) => i.props.accessibilityLabel === "About allergens" && typeof i.props.onPress === "function",
+    )[0];
+    expect(allergens.props.accessibilityRole).toBe("button");
     expect(line.props.accessibilityRole).toBe("button");
     expect(glance_text()).toMatch(/Healthy choice · .* · \d+ cal/);
     expect(String(line.props.accessibilityLabel)).toMatch(/^Healthy choice, .*, \d+ calories$/);
@@ -1047,8 +1066,6 @@ describe("Show calories off", () => {
 });
 
 describe("the Make it row", () => {
-  const row = () => tree!.root.findAll((i) => i.props.testID === "make-it")[0];
-  const chips = () => row()!.findAll((i) => typeof i.props.testID === "string" && (i.props.testID as string).startsWith("make-it-"));
   const banner_text = () =>
     JSON.stringify(
       tree!.root
@@ -1063,8 +1080,8 @@ describe("the Make it row", () => {
     const shown = text();
     const at = (needle: string) => shown.indexOf(needle);
     expect(at('"SERVES"')).toBeGreaterThan(-1);
-    expect(at('"MAKE IT"')).toBeGreaterThan(at('"SERVES"'));
-    expect(at('"MAKE IT"')).toBeLessThan(at('"Allergens"'));
+    expect(at('"Diet & allergens"')).toBeGreaterThan(at('"SERVES"'));
+    expect(at('"Diet & allergens"')).toBeLessThan(at('"About allergens"'));
     expect(shown).not.toContain("Recipe versions");
   });
   it("opens each version a meal has, with its banner under the title, and comes back each time", async () => {
@@ -1075,19 +1092,32 @@ describe("the Make it row", () => {
       image: { status: "unavailable", url: null },
     }));
     await open(ready(PASTA, "meal"));
-    const keys = chips().map((c) => String(c.props.testID).replace("make-it-", ""));
+    await open_versions();
+    const keys = tree!.root
+      .findAll(
+        (i) => typeof i.props.testID === "string" && String(i.props.testID).startsWith("diet-version-") && i.props.disabled === false,
+      )
+      .map((c) => String(c.props.testID).replace("diet-version-", ""));
     expect(keys.length).toBeGreaterThan(1);
     expect(keys).toContain("vegetarian");
     expect(keys).toContain("vegan");
     expect(keys).not.toContain("non-alcoholic");
     for (const key of keys) {
-      const chip = () => tree!.root.findByProps({ testID: `make-it-${key}` });
+      await open_versions();
+      const chip = () => tree!.root.findByProps({ testID: `diet-version-${key}` });
       expect(chip().props.accessibilityRole).toBe("button");
       expect(String(chip().props.accessibilityHint)).toMatch(/^Shows /);
       await act(async () => {
         await (chip().props.onPress as () => Promise<void>)();
       });
+      await open_versions();
       expect(chip().props.accessibilityState).toMatchObject({ selected: true });
+      await act(async () => {
+        (
+          tree!.root.findAll((i) => i.props.accessibilityLabel === "Close sheet" && typeof i.props.onPress === "function")[0].props
+            .onPress as () => void
+        )();
+      });
       const { make_it_chips } = await import("../src/recipes/makeIt");
       const expected = make_it_chips({
         kind: "meal",
@@ -1099,7 +1129,7 @@ describe("the Make it row", () => {
         lighter_showing: false,
       })[0];
       expect(banner_text()).toContain(expected.banner);
-      expect(banner_text()).toContain("Show the regular recipe");
+      expect(banner_text()).toContain("Show regular");
       await act(async () => {
         await (
           tree!.root.findAll((i) => i.props.accessibilityLabel === "Show the regular recipe" && typeof i.props.onPress === "function")[0]
@@ -1117,7 +1147,7 @@ describe("the Make it row", () => {
     );
     await open(ready(GIMLET, "cocktail", { picked: true, bundledId: "gimlet" }));
     const af = tree!.root.findByProps({ testID: "make-it-non-alcoholic" });
-    expect(af.props.accessibilityLabel).toBe("Alcohol-free");
+    expect(af.props.accessibilityLabel).toMatch(/^Alcohol-free/);
     expect(af.props.accessibilityHint).toBe("Shows an alcohol-free version of this drink");
     await act(async () => {
       await (af.props.onPress as () => Promise<void>)();
