@@ -3,7 +3,7 @@
 // sheet, and "Show calories" off leaving no calories anywhere in the log.
 import { createRequire } from "node:module";
 import { createElement, type ReactElement } from "react";
-import { beforeEach, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 type Instance = {
   type: unknown;
@@ -62,8 +62,30 @@ vi.mock("../src/ui/theme", async () => {
     useThemedStyles: (f: (c: object) => unknown) => f({}),
     Button: ({ label, onPress, disabled }: { label: string; onPress: () => void; disabled?: boolean }) =>
       h("Pressable", { accessibilityLabel: label, onPress, disabled, testID: `button:${label}` }, h("Text", null, label)),
-    Chip: ({ label, onPress, selected }: { label: string; onPress: () => void; selected?: boolean }) =>
-      h("Pressable", { accessibilityLabel: label, onPress, accessibilityState: { selected: Boolean(selected) }, testID: `chip:${label}` }),
+    Chip: ({
+      label,
+      onPress,
+      onLongPress,
+      selected,
+      accessibility_label,
+    }: {
+      label: string;
+      onPress: () => void;
+      onLongPress?: () => void;
+      selected?: boolean;
+      accessibility_label?: string;
+    }) =>
+      h(
+        "Pressable",
+        {
+          accessibilityLabel: accessibility_label ?? label,
+          onPress,
+          onLongPress,
+          accessibilityState: { selected: Boolean(selected) },
+          testID: `chip:${label}`,
+        },
+        h("Text", null, label),
+      ),
     Notice: ({ children }: { children: string }) => h("Text", null, children),
   };
 });
@@ -725,4 +747,155 @@ it("lets long Log field labels wrap while keeping the privacy action in reserved
     expect(text_label.props.numberOfLines).toBeUndefined();
     await act(async () => screen.unmount());
   }
+});
+
+// Expert polish, Part D.
+const { quick_picks, relog } = await import("../src/log/quickRelog");
+const days_ago = (n: number, hour = 8) => {
+  const d = new Date();
+  d.setDate(d.getDate() - n);
+  d.setHours(hour, 0, 0, 0);
+  return local_at(d);
+};
+async function a_usual_month() {
+  const log = create_portion_log(memory_storage(), "u1");
+  mocks.app = { log, set_current: vi.fn() };
+  const coffee = {
+    kind: "cocktail" as const,
+    name: "Coffee",
+    calories: 5,
+    estimated: true,
+    extras: { protein_g: 0, fiber_g: 0, fruit_veg_servings: 0, carbs_g: 1 },
+  };
+  for (const n of [1, 2, 3, 4]) await log.add_manual({ ...coffee, at: days_ago(n) });
+  for (const n of [1, 2, 3]) await log.add_manual({ kind: "cocktail", name: "Water", at: days_ago(n, 9), calories: 0 });
+  for (const n of [2, 5])
+    await log.add({ kind: "meal", recipe: CHANA, version: "Vegan", amount: 1, at: days_ago(n, 19), bundled_id: "chana-masala" });
+  for (const n of [3, 6]) await log.add_manual({ kind: "meal", name: "oatmeal ", at: days_ago(n, 7), calories: 300 });
+  await log.add_manual({ kind: "meal", name: "Pizza", at: days_ago(1, 20), calories: 800 });
+  // Too long ago to count.
+  for (const n of [40, 41, 42]) await log.add_manual({ kind: "meal", name: "Toast", at: days_ago(n), calories: 200 });
+  return log;
+}
+
+describe("quick re-log (D3)", () => {
+  it("picks the 3 most frequent entries of the last 30 days, by name and by recipe, used at least twice", async () => {
+    const log = await a_usual_month();
+    const picks = quick_picks(await log.list(), new Date());
+    expect(picks.map((p) => p.label)).toEqual(["Coffee", "Water", CHANA.title]);
+    expect(picks).toHaveLength(3);
+    expect(picks.map((p) => p.uses)).toEqual([4, 3, 2]);
+    // A tie (Chana Masala's Vegan version and oatmeal, twice each) goes to the one logged most recently.
+    expect(picks[2].label).toBe(CHANA.title);
+    expect(picks.map((p) => p.label)).not.toContain("Pizza");
+    expect(picks.map((p) => p.label)).not.toContain("Toast");
+    expect(quick_picks(await log.list(), new Date(), 10).map((p) => p.label)).toContain("oatmeal");
+  });
+  it("logs a copy now with its stored calories and extras", async () => {
+    const log = await a_usual_month();
+    const [coffee] = quick_picks(await log.list(), new Date());
+    const added = await relog(log, coffee.entry);
+    expect(added).toMatchObject({ manual: true, name: "Coffee", calories: 5, estimated: true, extras: { carbs_g: 1 } });
+    expect(added.at.slice(0, 10)).toBe(local_at(new Date()).slice(0, 10));
+    const recipe = quick_picks(await log.list(), new Date()).find((p) => !p.entry.manual)!;
+    expect(await relog(log, recipe.entry)).toMatchObject({ version: "Vegan", amount: 1, bundled_id: "chana-masala" });
+  });
+  it("shows the chips under Nothing logged yet, logs one tap at once with Undo, and hides when there's nothing to suggest", async () => {
+    const log = await a_usual_month();
+    const tree = await render(with_settings(true));
+    await settle();
+    const empty = tree.root.findAllByProps({ testID: "log-empty" })[0];
+    expect(empty.findAllByProps({ testID: "log-again" })).toHaveLength(1);
+    await press(tree, "Log Coffee again");
+    await settle();
+    expect(text(tree)).toContain("Logged Coffee");
+    const today = local_at(new Date()).slice(0, 10);
+    expect((await log.list()).filter((e) => e.at.startsWith(today)).map((e) => (e.manual ? e.name : ""))).toEqual(["Coffee"]);
+    // Today has an entry now: the row moves under the Today card, and the empty state goes.
+    expect(tree.root.findAllByProps({ testID: "log-empty" })).toHaveLength(0);
+    expect(tree.root.findAllByProps({ testID: "log-again" })).toHaveLength(1);
+    await press(tree, "Undo adding Coffee");
+    await settle();
+    expect((await log.list()).filter((e) => e.at.startsWith(today))).toHaveLength(0);
+    await act(async () => tree.unmount());
+    mocks.app = { log: create_portion_log(memory_storage(), "u1"), set_current: vi.fn() };
+    const fresh = await render(with_settings(true));
+    await settle();
+    expect(fresh.root.findAllByProps({ testID: "log-again" })).toHaveLength(0);
+  });
+  it("opens a held chip in Add food or drink, filled in, to change it first", async () => {
+    await a_usual_month();
+    const tree = await render(with_settings(true));
+    await settle();
+    const chip = tree.root.findAllByProps({ accessibilityLabel: "Log Coffee again" }).filter((i) => i.props.onLongPress)[0];
+    await act(async () => (chip.props.onLongPress as () => void)());
+    await settle();
+    expect(text(tree)).toContain("Add food or drink");
+    const input = tree.root
+      .findAllByProps({ accessibilityLabel: "What did you have?" })
+      .find((i) => typeof i.props.onChangeText === "function")!;
+    expect(input.props.value).toBe("Coffee");
+    expect(text(tree)).toContain("About 5 calories");
+  });
+});
+
+describe("the Today card (D1, D2)", () => {
+  it("holds Today and the ⓘ button on one header row, with no separate row for the ⓘ", async () => {
+    await a_logged_day();
+    const tree = await render(with_settings(true));
+    await settle();
+    const header = tree.root.findAllByProps({ testID: "log-today-header" })[0];
+    const buttons = (root: Instance) =>
+      root.findAll((i) => i.props.accessibilityLabel === "About this section" && typeof i.props.onPress === "function");
+    expect(buttons(header)).toHaveLength(1);
+    expect(buttons(tree.root)).toHaveLength(1);
+    expect(JSON.stringify(header.findAll((i) => i.props.accessibilityRole === "header").map((i) => i.props.children))).toContain("Today");
+  });
+  it("shows Edit goal and This week as quiet text buttons, and Show all nutrition as a disclosure row at the bottom", async () => {
+    const log = await a_logged_day();
+    await log.set_goals({ daily: 2000, weekly: null, track: "daily" });
+    const tree = await render(with_settings(true));
+    await settle();
+    for (const label of ["Edit goal", "This week"]) {
+      const button = tree.root.findAllByProps({ accessibilityLabel: label }).filter((i) => i.props.onPress)[0];
+      const style = Object.assign(
+        {},
+        ...[(button.props.style as (s: { pressed: boolean }) => unknown)({ pressed: false })].flat(3).filter(Boolean),
+      );
+      expect(style.borderWidth ?? 0, label).toBe(0);
+      expect(style.minHeight).toBeGreaterThanOrEqual(44);
+    }
+    const card = tree.root.findAllByProps({ testID: "log-today" })[0];
+    const toggle = () => tree.root.findAllByProps({ testID: "log-nutrition-toggle" }).filter((i) => i.props.onPress)[0];
+    expect(card.findAll((i) => i === toggle())).toHaveLength(1);
+    expect(toggle().props.accessibilityState).toEqual({ expanded: false });
+    const chevron = () => tree.root.findAllByProps({ testID: "log-nutrition-chevron" })[0];
+    expect(chevron().props.style).toEqual({ transform: [{ rotate: "0deg" }] });
+    await press(tree, "Show all nutrition");
+    expect(toggle().props.accessibilityLabel).toBe("Hide nutrition");
+    expect(toggle().props.accessibilityState).toEqual({ expanded: true });
+    expect(chevron().props.style).toEqual({ transform: [{ rotate: "180deg" }] });
+  });
+});
+
+describe("the Log entry page (D4)", () => {
+  it("says Estimated, Entered or the recipe version under the title, as the list does, never Manual entry", async () => {
+    const log = await a_logged_day();
+    const entered = await log.add_manual({ kind: "meal", name: "Apple", at: local_at(new Date()), calories: 95 });
+    const entries = await log.list();
+    const estimated = entries.find((e) => e.manual && e.estimated)!;
+    const portion = entries.find((e) => !e.manual)!;
+    for (const [entry, line] of [
+      [estimated, "Estimated"],
+      [entered, "Entered"],
+      [portion, "Meal · Regular version"],
+    ] as const) {
+      mocks.params = { id: entry.id };
+      const page = await render(createElement(LogEntryScreen));
+      await settle();
+      expect(text(page)).toContain(`"${line}"`);
+      expect(text(page)).not.toContain("Manual entry");
+      await act(async () => page.unmount());
+    }
+  });
 });

@@ -41,8 +41,11 @@ export function ManualLogForm({
   log,
   on_saved,
   on_cancel,
+  initial,
 }: {
   log: PortionLogStore;
+  /** A past entry to start from (a "Log again" chip held down): filled in with its calories and extras, to change. */
+  initial?: LogEntry;
   on_saved: (entry: LogEntry) => void;
   on_cancel: () => void;
 }) {
@@ -250,6 +253,14 @@ export function ManualLogForm({
         },
       });
   }
+  // Once, on opening: a held "Log again" chip fills the form in, the same way choosing a suggestion does.
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current || !initial) return;
+    started.current = true;
+    choose({ label: entry_title(initial), entry: initial, dish: null });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once for the entry the form opened with
+  }, [initial]);
   return (
     <LogSheet
       title="Add food or drink"

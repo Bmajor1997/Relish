@@ -6,6 +6,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { day_label } from "../planner/mealPlan";
 import type { Kind } from "../recipes/types";
+import { pressed_style } from "../ui/pressed";
 import { useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { amount_label, at_date, clean_amount, local_at, MAX_AMOUNT, MIN_AMOUNT } from "./portionLog";
 import { tick_haptic } from "../ui/haptics";
@@ -140,8 +141,8 @@ export function WhenControl({
 }
 
 /**
- * A text button in the accent color. With an `icon` it's a small outlined pill instead (the Today card's "Edit goal"
- * and "This week"), so the card's actions read as buttons rather than loose words.
+ * A quiet text button in the normal text colour (palette.ts: the accent is kept for the primary button). With an
+ * `icon` it leads with a small muted icon (the Today card's "Edit goal" and "This week").
  */
 export function LogTextAction({
   label,
@@ -162,9 +163,9 @@ export function LogTextAction({
       accessibilityLabel={label}
       accessibilityHint={hint}
       onPress={on_press}
-      style={({ pressed }) => [styles.action, icon && styles.pill, pressed && { opacity: 0.7 }]}
+      style={({ pressed }) => [styles.action, icon && styles.pill, pressed_style(pressed)]}
     >
-      {icon && <Ionicons name={icon} size={18} color={colors.accentInk} accessible={false} importantForAccessibility="no" />}
+      {icon && <Ionicons name={icon} size={18} color={colors.muted} accessible={false} importantForAccessibility="no" />}
       <Text style={styles.link}>{label}</Text>
     </Pressable>
   );
@@ -274,15 +275,8 @@ export function PortionCaloriesInput({
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     action: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start" },
-    pill: {
-      flexDirection: "row",
-      alignItems: "center",
-      gap: 8,
-      paddingHorizontal: 16,
-      borderRadius: 22,
-      borderWidth: 1,
-      borderColor: colors.border,
-    },
+    // With an icon: a quiet text button (icon and label, no outline), so a row of them reads as one set of actions.
+    pill: { flexDirection: "row", alignItems: "center", gap: 8, paddingRight: 4 },
     time: { marginTop: 12, borderTopWidth: 1, borderTopColor: colors.border },
     timeRow: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 8 },
     field: { gap: 8, marginTop: 12 },
@@ -309,5 +303,5 @@ const create_styles = (colors: Palette) =>
     chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
     chip: { minHeight: 40, paddingHorizontal: 16, borderRadius: 20, backgroundColor: colors.surface, justifyContent: "center" },
     chipText: { color: colors.text, fontWeight: "600" },
-    link: { color: colors.accentInk, fontWeight: "600", fontSize: 16 },
+    link: { color: colors.text, fontWeight: "600", fontSize: 16 },
   });

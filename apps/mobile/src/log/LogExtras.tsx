@@ -10,16 +10,23 @@ import type { LegendItem, MacroKey } from "../health/macros";
 import { WATER_GLASS_FL_OZ } from "../health/rules";
 import type { WaterDay } from "./portionLog";
 import { useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { pressed_style } from "../ui/pressed";
 
-/** One card for today: the calories (as `calories`, when shown) first, then the macros and the rest. */
-export function TodayCard({ calories, children }: { calories?: ReactNode; children: ReactNode }) {
+/**
+ * One card for today: a header row with "Today" and the ⓘ button (`info`), the calories (as `calories`, when shown),
+ * then the macros and the rest.
+ */
+export function TodayCard({ calories, info, children }: { calories?: ReactNode; info?: ReactNode; children: ReactNode }) {
   const { type } = useTheme();
   const styles = useThemedStyles(create_styles);
   return (
     <View style={styles.panel} testID="log-today">
-      <Text style={type.heading} accessibilityRole="header">
-        Today
-      </Text>
+      <View style={styles.header} testID="log-today-header">
+        <Text style={[type.heading, { flex: 1, marginTop: 0, marginBottom: 0 }]} accessibilityRole="header">
+          Today
+        </Text>
+        {info}
+      </View>
       {calories}
       {children}
     </View>
@@ -101,6 +108,28 @@ export function AllNutrition({
   const spoken = (p: ExtraPart) => `${p.label} ${p.spoken}`;
   return (
     <View style={styles.extras}>
+      <Pressable
+        testID="log-nutrition-toggle"
+        accessibilityRole="button"
+        accessibilityLabel={open ? "Hide nutrition" : "Show all nutrition"}
+        accessibilityHint={
+          open ? "Hides the other nutrients and water" : "Shows sugar, fiber, saturated fat, sodium, fruit and veg, and water for today"
+        }
+        accessibilityState={{ expanded: open }}
+        onPress={() => set_open(!open)}
+        style={({ pressed }) => [styles.disclosure, pressed_style(pressed)]}
+      >
+        <Text style={[type.body, { flex: 1, fontWeight: "600" }]}>{open ? "Hide nutrition" : "Show all nutrition"}</Text>
+        {/* Turned, not animated, so it's the same with Reduce motion on. */}
+        <Ionicons
+          testID="log-nutrition-chevron"
+          name="chevron-down"
+          size={20}
+          color={colors.muted}
+          accessible={false}
+          style={{ transform: [{ rotate: open ? "180deg" : "0deg" }] }}
+        />
+      </Pressable>
       {open && (
         <View testID="log-extras" style={styles.list}>
           <View
@@ -123,22 +152,10 @@ export function AllNutrition({
             onPress={on_water}
             style={({ pressed }) => [styles.glass, { borderColor: colors.border }, pressed && { opacity: 0.8 }]}
           >
-            <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>+ 1 glass</Text>
+            <Text style={[type.body, { fontWeight: "600" }]}>+ 1 glass</Text>
           </Pressable>
         </View>
       )}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={open ? "Hide nutrition" : "Show all nutrition"}
-        accessibilityHint={
-          open ? "Hides the other nutrients and water" : "Shows sugar, fiber, saturated fat, sodium, fruit and veg, and water for today"
-        }
-        accessibilityState={{ expanded: open }}
-        onPress={() => set_open(!open)}
-        style={styles.toggleText}
-      >
-        <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>{open ? "Hide nutrition" : "Show all nutrition"}</Text>
-      </Pressable>
     </View>
   );
 }
@@ -229,7 +246,17 @@ const create_styles = (colors: Palette) =>
     tileNote: { fontSize: 14 },
     row: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8, minHeight: 28 },
     rowLabel: { flexGrow: 1, flexShrink: 1 },
-    toggleText: { minHeight: 44, minWidth: 44, justifyContent: "center", alignSelf: "flex-start" },
+    header: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44 },
+    // The card's last row: a hairline above it, the label on the left and a chevron on the right.
+    disclosure: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      minHeight: 48,
+      marginTop: 4,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.border,
+    },
     glass: {
       minHeight: 44,
       minWidth: 44,
