@@ -20,9 +20,9 @@ describe("paywall plans", () => {
   });
 
   it("explains why the paywall opened", () => {
-    expect(FREE_SAVED_RECIPES).toBe(3);
+    expect(FREE_SAVED_RECIPES).toBe(10);
     expect(paywall_eyebrow("photos")).toBe("YOU'VE USED YOUR 3 FREE PHOTOS");
-    expect(paywall_eyebrow("saved")).toBe("YOU'VE SAVED YOUR 3 FREE RECIPES");
+    expect(paywall_eyebrow("saved")).toBe("YOU'VE SAVED YOUR 10 FREE RECIPES");
     expect(paywall_eyebrow("own_recipes")).toBe("YOU'VE ADDED YOUR 3 FREE RECIPES");
     expect(paywall_eyebrow("versions")).toBe("MORE DIET VERSIONS WITH PREMIUM");
   });

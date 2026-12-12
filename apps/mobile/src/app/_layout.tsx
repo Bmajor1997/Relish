@@ -69,7 +69,7 @@ function Screens() {
           <Stack.Screen name="cook" options={{ title: "Cooking mode" }} />
           {/* "Report this recipe" slides up over the recipe as its own screen (a pop-up there didn't show on some phones). */}
           <Stack.Screen name="report" options={{ headerShown: false, presentation: "modal", animation: "slide_from_bottom" }} />
-          {/* Premium tools: the meal planner, shopping list and pantry. */}
+          {/* Standalone routes for the meal plan, shopping list and pantry. */}
           <Stack.Screen name="plan" options={{ title: "Meal plan" }} />
           <Stack.Screen name="shopping" options={{ title: "Shopping list" }} />
           <Stack.Screen name="pantry" options={{ title: "Pantry" }} />

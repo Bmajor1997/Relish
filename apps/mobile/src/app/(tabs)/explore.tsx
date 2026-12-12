@@ -1,8 +1,8 @@
 import { SegmentedTabs } from "../../ui/SegmentedTabs";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { router, useLocalSearchParams } from "expo-router";
-import { type ComponentRef, useEffect, useMemo, useRef, useState } from "react";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
+import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FlatList, Pressable, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ALCOHOL_FREE_ROWS, is_dry_january, is_shelf_id, SHELVES, type ShelfId } from "../../recipes/shelves";
@@ -38,6 +38,10 @@ import { goal_score, tilt_by_goals } from "../../health/goals";
 import { useHealthSettings } from "../../health/useHealth";
 import { VEGGIE_PACKED } from "../../health/copy";
 import { IntroCard } from "../../health/IntroCard";
+import { useApp } from "../../AppContext";
+import { pantry_keys, type PantryItem } from "../../planner/pantryInventory";
+import { best_matches, coverage_text } from "../../planner/pantryMatch";
+import { open_kitchen } from "../../planner/kitchen";
 
 const recent_store = create_recent_searches(AsyncStorage);
 const DIETS = ["vegetarian", "vegan", "gluten-free", "dairy-free", "nut-free"] as const;
@@ -74,7 +78,33 @@ export default function ExploreScreen() {
   const meal_diet = useOpeningDiet()("meal");
   const entries = useMemo(() => explore_entries(meal_diet), [meal_diet]);
   const bookmarks = useBookmarks();
-  const params = useLocalSearchParams<{ shelf?: string; search?: string; open?: string }>();
+  const { pantry } = useApp();
+  const [pantry_mode, set_pantry_mode] = useState(false);
+  const [pantry_items, set_pantry_items] = useState<PantryItem[] | null>(null);
+  const [pantry_failed, set_pantry_failed] = useState(false);
+  useFocusEffect(
+    useCallback(() => {
+      if (!pantry_mode) return;
+      let live = true;
+      set_pantry_failed(false);
+      void (pantry?.list() ?? Promise.resolve([])).then(
+        (items) => {
+          if (live) set_pantry_items(items);
+        },
+        () => {
+          if (live) {
+            set_pantry_items(null);
+            set_pantry_failed(true);
+          }
+        },
+      );
+      return () => {
+        live = false;
+        set_pantry_items(null);
+      };
+    }, [pantry, pantry_mode]),
+  );
+  const params = useLocalSearchParams<{ shelf?: string; search?: string; open?: string; pantry?: string }>();
   const [query, set_query] = useState("");
   const [filters, set_filters] = useState<ExploreFilters>(DEFAULT_EXPLORE_FILTERS);
   const [sheet, set_sheet] = useState(false);
@@ -84,14 +114,21 @@ export default function ExploreScreen() {
   const [opened_with, set_opened_with] = useState<string>();
   const search_box = useRef<ComponentRef<typeof TextInput>>(null);
   const list = useRef<FlatList<Block>>(null);
-  const asked = `${params.shelf ?? ""}|${params.search ?? ""}|${params.open ?? ""}`;
+  const asked = `${params.shelf ?? ""}|${params.search ?? ""}|${params.open ?? ""}|${params.pantry ?? ""}`;
   if (asked !== opened_with) {
     set_opened_with(asked);
-    if (is_shelf_id(params.shelf)) {
+    if (params.pantry) {
+      set_pantry_mode(true);
+      set_filters(DEFAULT_EXPLORE_FILTERS);
+      set_query("");
+      set_grid(false);
+    } else if (is_shelf_id(params.shelf)) {
+      set_pantry_mode(false);
       set_filters(filters_for_collection(filters, params.shelf));
       set_query("");
       set_grid(true);
     } else if (params.search || params.open) {
+      set_pantry_mode(false);
       set_filters({ ...DEFAULT_EXPLORE_FILTERS, sort: filters.sort });
       set_query("");
       set_grid(false);
@@ -105,7 +142,7 @@ export default function ExploreScreen() {
   }, []);
   useEffect(() => {
     list.current?.scrollToOffset({ offset: 0, animated: false });
-  }, [filters, query, meal_diet]);
+  }, [filters, query, meal_diet, pantry_mode]);
   const { goals, show_calories } = useHealthSettings();
   // Recommended order leans gently toward the person's health goals (none: unchanged). Search keeps its own order.
   const tilt = useMemo(
@@ -115,10 +152,33 @@ export default function ExploreScreen() {
         : list,
     [goals],
   );
-  const visible = useMemo(
+  const filtered = useMemo(
     () => tilt(explore_results(entries, filters, query), filters.sort, !!query.trim()),
     [entries, filters, query, tilt],
   );
+  const matches = useMemo(() => {
+    if (!pantry_mode || !pantry_items?.length) return [];
+    const alcohol_free = filters.collection && ALCOHOL_FREE_ROWS.includes(filters.collection);
+    return best_matches(
+      filtered.map((entry) => ({
+        kind: entry.dish.kind,
+        recipe: alcohol_free ? alcohol_free_entry(entry).recipe : entry.recipe,
+        bundled_id: entry.dish.id,
+      })),
+      pantry_keys(pantry_items),
+      { limit: Infinity },
+    );
+  }, [filtered, filters.collection, pantry_items, pantry_mode]);
+  const match_labels = useMemo(() => new Map(matches.map((match) => [match.bundled_id, coverage_text(match)])), [matches]);
+  const visible = useMemo(() => {
+    if (!pantry_mode) return filtered;
+    if (filters.sort !== "recommended") return filtered.filter((entry) => match_labels.has(entry.dish.id));
+    const by_id = new Map(filtered.map((entry) => [entry.dish.id, entry]));
+    return matches.flatMap((match) => {
+      const entry = by_id.get(match.bundled_id ?? "");
+      return entry ? [entry] : [];
+    });
+  }, [filtered, filters.sort, matches, match_labels, pantry_mode]);
   const january = is_dry_january(new Date());
   // Every collection with enough recipes, goal-matched ones first (health/rows.ts, shared with Home).
   const collections = useMemo(
@@ -147,7 +207,7 @@ export default function ExploreScreen() {
     };
   }, [collections, goals, show_calories, january]);
   const count = active_filter_count(filters);
-  const curated = !grid && !query.trim() && filters.kind === "all" && !count;
+  const curated = !pantry_mode && !grid && !query.trim() && filters.kind === "all" && !count;
   const suggestions = useMemo(() => (focused ? search_suggestions(entries, query) : []), [entries, query, focused]);
   const spellings = useMemo(() => (visible.length ? [] : spelling_suggestions(entries, query)), [entries, query, visible.length]);
   const popular = useMemo(
@@ -156,14 +216,16 @@ export default function ExploreScreen() {
   );
   const blocks: Block[] = curated
     ? [...(sections.leftover.length ? [{ id: "collections", collections: sections.leftover }] : []), ...sections.blocks]
-    : (query.trim() ? search_sections(visible, query) : [{ title: "", entries: visible }]).flatMap((section, section_index) => [
-        ...(section.title ? [{ id: `heading-${section_index}`, title: section.title }] : []),
-        ...Array.from({ length: Math.ceil(section.entries.length / columns) }, (_, index) => ({
-          id: `${section_index}-${index}`,
-          entries: section.entries.slice(index * columns, (index + 1) * columns),
-        })),
-      ]);
-  const forget_route = () => router.setParams({ shelf: undefined, search: undefined, open: undefined });
+    : (query.trim() && !pantry_mode ? search_sections(visible, query) : [{ title: "", entries: visible }]).flatMap(
+        (section, section_index) => [
+          ...(section.title ? [{ id: `heading-${section_index}`, title: section.title }] : []),
+          ...Array.from({ length: Math.ceil(section.entries.length / columns) }, (_, index) => ({
+            id: `${section_index}-${index}`,
+            entries: section.entries.slice(index * columns, (index + 1) * columns),
+          })),
+        ],
+      );
+  const forget_route = () => router.setParams({ shelf: undefined, search: undefined, open: undefined, pantry: undefined });
   const patch = (next: Partial<ExploreFilters>) => set_filters((old) => ({ ...old, ...next }));
   const remember = (value: string) => {
     if (value.trim())
@@ -185,6 +247,7 @@ export default function ExploreScreen() {
     if (clear_query) set_query("");
   };
   const choose_collection = (id: ShelfId) => {
+    set_pantry_mode(false);
     set_filters(filters_for_collection(DEFAULT_EXPLORE_FILTERS, id));
     set_query("");
     set_grid(true);
@@ -208,6 +271,7 @@ export default function ExploreScreen() {
         width={card_width}
         badge_limit={in_row ? ROW_CARD_BADGE_LIMIT : undefined}
         alcohol_free={alcohol_free}
+        pantry_coverage={pantry_mode ? match_labels.get(entry.dish.id) : undefined}
         saved={!!bookmarks.find(shown)}
         busy={bookmarks.busy.has(entry.dish.id)}
         on_open={() => {
@@ -303,7 +367,23 @@ export default function ExploreScreen() {
           ))}
         </View>
       )}
-      {!curated && (
+      <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+        <Chip
+          label="Use my pantry"
+          selected={pantry_mode}
+          onPress={() => {
+            set_pantry_mode(!pantry_mode);
+            forget_route();
+          }}
+        />
+        {pantry_mode && <Chip label="Open Pantry" onPress={() => open_kitchen("pantry")} />}
+      </View>
+      {pantry_mode && !!pantry_items?.length && (
+        <Text style={type.muted}>
+          {filters.sort === "recommended" ? "Best pantry matches first. " : ""}Check ingredient amounts before cooking.
+        </Text>
+      )}
+      {!curated && (!pantry_mode || pantry_items !== null) && (
         <Text
           style={type.muted}
           accessibilityLiveRegion="polite"
@@ -331,7 +411,11 @@ export default function ExploreScreen() {
         onSelect={(key) => {
           if (key === filters.kind && key !== "all") return;
           if (key === "all") {
-            reset(true);
+            if (pantry_mode) {
+              set_filters(DEFAULT_EXPLORE_FILTERS);
+              set_query("");
+              forget_route();
+            } else reset(true);
             return;
           }
           set_filters(filters_for_kind(filters, key as "meal" | "cocktail"));
@@ -453,8 +537,28 @@ export default function ExploreScreen() {
             header
           ) : item.empty ? (
             <View style={{ paddingVertical: 20, gap: 8 }}>
-              {heading("No recipes match")}
-              <Text style={type.body}>{query.trim() ? `No recipes found for “${query.trim()}”.` : "Try changing your filters."}</Text>
+              {heading(
+                pantry_mode
+                  ? pantry_failed
+                    ? "Couldn’t load Pantry"
+                    : pantry_items === null
+                      ? "Loading Pantry…"
+                      : pantry_items.length === 0
+                        ? "Your pantry is empty"
+                        : "No pantry matches"
+                  : "No recipes match",
+              )}
+              {pantry_mode ? (
+                pantry_items !== null && (
+                  <Text style={type.body}>
+                    {pantry_items.length
+                      ? "Try a different search or add more ingredients in Kitchen → Pantry."
+                      : "Add ingredients in Kitchen → Pantry to find recipes that use them."}
+                  </Text>
+                )
+              ) : (
+                <Text style={type.body}>{query.trim() ? `No recipes found for “${query.trim()}”.` : "Try changing your filters."}</Text>
+              )}
               {!!spellings.length && (
                 <View>
                   {heading("Did you mean")}
@@ -464,7 +568,15 @@ export default function ExploreScreen() {
                 </View>
               )}
               {(!!count || filters.kind !== "all") && <Chip label="Clear filters" onPress={() => reset()} />}
-              {(!!count || filters.kind !== "all") && <Chip label="Search all recipes" onPress={() => reset()} />}
+              {(pantry_mode || !!count || filters.kind !== "all") && (
+                <Chip
+                  label="Search all recipes"
+                  onPress={() => {
+                    set_pantry_mode(false);
+                    reset();
+                  }}
+                />
+              )}
               {filters.alcohol === "alcohol-free" && (
                 <Chip label="Show drinks with alcohol-free versions" onPress={() => patch({ alcohol: "adaptable" })} />
               )}
@@ -578,7 +690,7 @@ export default function ExploreScreen() {
             "Sort",
             (
               [
-                ["recommended", "Recommended"],
+                ["recommended", pantry_mode ? "Best pantry matches" : "Recommended"],
                 ["quickest", "Quickest"],
                 ["name", "A–Z"],
               ] as const

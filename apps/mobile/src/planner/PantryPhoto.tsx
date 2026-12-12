@@ -8,6 +8,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { ApiError } from "../api/client";
 import { CameraSheet, type Photo } from "../camera/CameraSheet";
+import { usePremium } from "../paywall/usePremium";
 import { prepare_photo } from "../photos/prepare";
 import { bundled_photo_uri, bundled_recipe, find_bundled_dish } from "../recipes/bundled";
 import { NO_IMAGE, type PantryIdea, type PantryIdeas } from "../recipes/types";
@@ -26,6 +27,7 @@ export function PantryPhoto({
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const { api, set_current } = useApp();
+  const { premium, require_premium } = usePremium();
   const [camera, set_camera] = useState(false);
   const [busy, set_busy] = useState(false);
   const [found, set_found] = useState<Extract<PantryIdeas, { kind: "food" }> | null>(null);
@@ -39,6 +41,14 @@ export function PantryPhoto({
     },
     [],
   );
+
+  async function open_camera() {
+    try {
+      if (await require_premium("pantry")) set_camera(true);
+    } catch (error) {
+      set_problem((error as Error).message || "Couldn't check your plan. Please try again.");
+    }
+  }
 
   async function send(photo: Photo) {
     set_camera(false);
@@ -96,10 +106,10 @@ export function PantryPhoto({
       <ActionRow
         icon="camera-outline"
         title={found ? "Try another photo" : "Add from a photo"}
-        detail={busy ? "Looking at what you have…" : "Snap your fridge, pantry or shelf"}
+        detail={busy ? "Looking at what you have…" : premium === false ? "Premium · scan your pantry" : "Snap your fridge, pantry or shelf"}
         hint="Finds the ingredients in a photo, for you to tick and add"
         busy={busy}
-        onPress={() => set_camera(true)}
+        onPress={() => void open_camera()}
       />
       {found && (
         <View style={styles.box}>

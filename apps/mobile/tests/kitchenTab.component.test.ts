@@ -1,4 +1,4 @@
-// The Kitchen tab: Saved, Plan, List and Pantry as sections; Plan, List and Pantry behind the Premium gate with a lock
+// The Kitchen tab exposes Saved, List and Pantry freely and gates the meal plan
 // for a free account; and a shortcut (Home's row) opening a section, also when the tab is already open.
 import { createRequire } from "node:module";
 import { createElement, type ReactElement, type ReactNode } from "react";
@@ -47,7 +47,7 @@ beforeEach(() => {
   mocks.premium = true;
 });
 
-it("opens on Saved and switches sections, with Plan, List and Pantry behind the Premium gate", async () => {
+it("opens on Saved and switches sections, with only Plan behind the Premium gate", async () => {
   await act(async () => {
     tree = create(createElement(KitchenScreen));
   });
@@ -58,7 +58,10 @@ it("opens on Saved and switches sections, with Plan, List and Pantry behind the 
   expect(tree.root.findAllByProps({ reason: "planner" }).length).toBeGreaterThan(0);
   await act(async () => (tab("Pantry").props.onPress as () => void)());
   expect(shown()).toContain("PANTRY VIEW");
-  expect(tree.root.findAllByProps({ reason: "pantry" }).length).toBeGreaterThan(0);
+  expect(tree.root.findAllByProps({ reason: "pantry" })).toHaveLength(0);
+  await act(async () => (tab("Shopping list").props.onPress as () => void)());
+  expect(shown()).toContain("LIST VIEW");
+  expect(tree.root.findAllByProps({ reason: "planner" })).toHaveLength(0);
   await act(async () => (tab("Saved").props.onPress as () => void)());
   expect(shown()).toContain("SAVED VIEW");
   expect(shown()).not.toContain("PANTRY VIEW");
@@ -70,8 +73,8 @@ it("marks the Premium sections for a free account, never Saved", async () => {
     tree = create(createElement(KitchenScreen));
   });
   expect(tab("Meal plan").props.accessibilityLabel).toBe("Meal plan, part of Premium, tab, 2 of 5");
-  expect(tab("Shopping list").props.accessibilityLabel).toBe("Shopping list, part of Premium, tab, 3 of 5");
-  expect(tab("Pantry").props.accessibilityLabel).toBe("Pantry, part of Premium, tab, 4 of 5");
+  expect(tab("Shopping list").props.accessibilityLabel).toBe("Shopping list, tab, 3 of 5");
+  expect(tab("Pantry").props.accessibilityLabel).toBe("Pantry, tab, 4 of 5");
   expect(tab("Saved").props.accessibilityLabel).toBe("Saved, tab, 1 of 5");
 });
 

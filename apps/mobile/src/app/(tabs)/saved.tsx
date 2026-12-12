@@ -1,5 +1,5 @@
 // The Kitchen tab (it was Saved): everything personal in one place, as sections across the top. Saved and the
-// optional Portion log are free; Plan, List and Pantry are Premium, each checked when shown, with the paywall for a free account. Home's shortcuts
+// optional Portion log, basic list and manual pantry are free. The meal plan is Premium. Kitchen links
 // open a section with the `section` parameter. The route keeps its name, so links to /saved still work.
 import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
@@ -23,7 +23,7 @@ const LABELS: Record<KitchenSection, string> = {
   pantry: "Pantry",
   log: "Portion log",
 };
-const PREMIUM_SECTIONS: readonly KitchenSection[] = ["plan", "list", "pantry"];
+const PREMIUM_SECTIONS: readonly KitchenSection[] = ["plan"];
 const SHORT_LABELS = { saved: "Saved", plan: "Plan", list: "List", pantry: "Pantry", log: "Log" };
 
 export default function KitchenScreen() {
@@ -77,16 +77,8 @@ export default function KitchenScreen() {
             />
           </PremiumGate>
         )}
-        {section === "list" && (
-          <PremiumGate reason="planner" kept="Your shopping list stays on this phone and comes back when Premium is on." on_back={back}>
-            <ShoppingView key={list_note ?? ""} initial_note={list_note} />
-          </PremiumGate>
-        )}
-        {section === "pantry" && (
-          <PremiumGate reason="pantry" kept="Your pantry stays on this phone and comes back when Premium is on." on_back={back}>
-            <PantryView />
-          </PremiumGate>
-        )}
+        {section === "list" && <ShoppingView key={list_note ?? ""} initial_note={list_note} />}
+        {section === "pantry" && <PantryView />}
         {section === "log" && <LogView />}
       </View>
     </View>

@@ -1,10 +1,11 @@
-// The shopping list (Premium): ingredients from recipes added together, typed items, each one editable, ticked off in
-// the shop and cleared afterwards. What the pantry already has is left out when a recipe is added.
+// The shopping list combines ingredients from recipes with typed items the person can edit or check off.
+// Premium can pull ingredients from the meal plan and skip pantry matches.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
 import { type ComponentRef, useCallback, useRef, useState } from "react";
 import { BackHandler, Modal, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { usePremium } from "../paywall/usePremium";
 import { useApp } from "../AppContext";
 import { open_kitchen } from "../planner/kitchen";
 import { match_ingredient } from "../planner/ingredientNames";
@@ -31,6 +32,7 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const { shopping, saved, pantry, plan } = useApp();
+  const { premium, require_premium } = usePremium();
   const params = useLocalSearchParams<{ note?: string }>();
   const [items, set_items] = useState<ShoppingItem[] | null>(null);
   const [recipes, set_recipes] = useState<SavedRecipe[]>([]);
@@ -60,9 +62,9 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
       const [list, kept, planned, entries, on_list] = await Promise.all([
         shopping?.list() ?? [],
         saved.list(),
-        shopping?.planned_meals() ?? 0,
-        plan?.list().catch(() => []) ?? [],
-        shopping?.planned_on_list() ?? {},
+        premium === true ? (shopping?.planned_meals() ?? 0) : 0,
+        premium === true ? (plan?.list().catch(() => []) ?? []) : [],
+        premium === true ? (shopping?.planned_on_list() ?? {}) : {},
       ]);
       const week = new Set(week_ahead(new Date()));
       set_items(list);
@@ -79,13 +81,14 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
       set_items((shown) => shown ?? []);
       set_load_failed(true);
     }
-  }, [shopping, saved, plan]);
+  }, [shopping, saved, plan, premium]);
 
   async function add_pending() {
     if (!shopping || adding_planned || !pending.length) return;
     set_adding_planned(true);
     set_problem(null);
     try {
+      if (!(await require_premium("planner"))) return;
       set_note(await add_planned_to_list(shopping, (await pantry?.list()) ?? [], pending));
       await reload();
     } catch (error) {
@@ -142,7 +145,7 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
     set_problem(null);
     set_removed(null);
     try {
-      const have = pantry_keys((await pantry?.list()) ?? []);
+      const have = pantry_keys(premium === true ? ((await pantry?.list()) ?? []) : []);
       const result = await shopping?.add_recipes([{ recipe: c.recipe }], {
         skip: (item) => match_ingredient(item, have).strength === "have",
       });
@@ -270,10 +273,14 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
             <EmptyState
               icon="cart-outline"
               title="Your list is empty"
-              body="Type an item above, or add the ingredients of a saved recipe or of your planned meals."
+              body={
+                premium === true
+                  ? "Type an item above, or add ingredients from a saved recipe or your meal plan."
+                  : "Type an item above or add ingredients from a saved recipe."
+              }
             />
 
-            {pending.length > 0 ? (
+            {premium === true && pending.length > 0 ? (
               <Button
                 label={`Add ingredients for ${pending.length} planned ${pending.length === 1 ? "meal" : "meals"}`}
                 hint="From your meal plan for the next 7 days; what your pantry has is left out"
@@ -281,6 +288,7 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
                 onPress={() => void add_pending()}
               />
             ) : (
+              premium === true &&
               planned_meals === 0 && (
                 <Pressable
                   accessibilityRole="link"
@@ -296,7 +304,7 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
                 </Pressable>
               )
             )}
-            {planned_meals > 0 && (
+            {premium === true && planned_meals > 0 && (
               <>
                 <Text style={type.muted}>
                   {`${planned_meals} planned ${planned_meals === 1 ? "meal was" : "meals were"} added before, so ${planned_meals === 1 ? "it isn't" : "they aren't"} added again.`}
@@ -341,7 +349,9 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Add from a saved recipe"
-          accessibilityHint="Adds that recipe's ingredients, leaving out what your pantry has"
+          accessibilityHint={
+            premium === true ? "Adds that recipe’s ingredients, leaving out what your pantry has" : "Adds that recipe’s ingredients"
+          }
           onPress={() => set_picking(true)}
           style={styles.recipeLink}
           hitSlop={8}

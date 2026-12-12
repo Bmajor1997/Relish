@@ -1,4 +1,4 @@
-// "What can I make?" from the pantry (Premium): saved and library recipes ranked by how much of them the pantry
+// "What can I make?" from the pantry: saved and library recipes ranked by how much of them the pantry
 // covers. Each ingredient is "have", "maybe" (shares a word with a pantry item, so the person checks) or missing.
 import type { Ingredient, Kind, Recipe } from "../recipes/types";
 import { always_on_hand, ingredient_key, match_ingredient, type MatchStrength } from "./ingredientNames";

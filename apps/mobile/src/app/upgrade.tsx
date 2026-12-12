@@ -1,4 +1,4 @@
-// The paywall route, opened after the 3 free photos, when a free account tries to save a 4th recipe or add a 4th of
+// The paywall route, opened after the 3 free photos, when a free account tries to save an 11th recipe or add a 4th of
 // its own, or when its free diet versions (5 with each photo) are used up, when a Premium tool (folders, planner,
 // nutrition, pantry ideas, sync) is tapped, or from "See Premium" in Settings → Account.
 import { router, useLocalSearchParams } from "expo-router";
