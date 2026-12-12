@@ -60,7 +60,9 @@ it("an unselected chip has no × and no removal hint; a chip that isn't a filter
 
 it("keeps a touch target of at least 48 points", async () => {
   const { button, tree } = await render({ label: "Gin" });
-  const style = [button.props.style].flat(3).filter(Boolean) as { minHeight?: number }[];
+  // The style is a function of the pressed state (the shared pressed look), so it's read as it is at rest.
+  const at_rest = typeof button.props.style === "function" ? button.props.style({ pressed: false }) : button.props.style;
+  const style = [at_rest].flat(3).filter(Boolean) as { minHeight?: number }[];
   expect(Math.max(...style.map((s) => s.minHeight ?? 0))).toBeGreaterThanOrEqual(48);
   tree.unmount();
 });

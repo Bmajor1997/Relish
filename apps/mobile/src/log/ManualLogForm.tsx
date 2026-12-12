@@ -1,9 +1,11 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AccessibilityInfo, Pressable, Text, View } from "react-native";
 import { useOnboarding } from "../onboarding/OnboardingProvider";
 import { useApp } from "../AppContext";
 import { Button, Chip, Notice, useTheme } from "../ui/theme";
 import { SegmentedTabs } from "../ui/SegmentedTabs";
+import { pressed_style } from "../ui/pressed";
 import { COLLECTION } from "../recipes/collectionPhotos";
 import { opening_recipe } from "../recipes/cardLabel";
 import { built_facts } from "../recipes/nutrition";
@@ -26,6 +28,7 @@ import {
 } from "./estimate";
 import { fill_pending, request_calorie_estimate } from "./pendingEstimates";
 import type { Kind } from "../recipes/types";
+const styles_total = { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 4 } as const;
 const COMMON = [
   "Water",
   "Black coffee",
@@ -41,13 +44,16 @@ export function ManualLogForm({
   log,
   on_saved,
   on_cancel,
+  initial,
 }: {
   log: PortionLogStore;
+  /** A past entry to start from (a "Log again" chip held down): filled in with its calories and extras, to change. */
+  initial?: LogEntry;
   on_saved: (entry: LogEntry) => void;
   on_cancel: () => void;
 }) {
   const { api, user } = useApp();
-  const { type } = useTheme();
+  const { colors, type } = useTheme();
   const { values: onboarding_values, update: update_onboarding } = useOnboarding();
   const [privacy_open, set_privacy_open] = useState(!onboarding_values.estimate_privacy_seen);
   useEffect(() => {
@@ -250,6 +256,27 @@ export function ManualLogForm({
         },
       });
   }
+  // The pencil beside the total: "About 700 calories ✎" (the old separate "Edit calories" link).
+  const edit_button = (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="Edit calories"
+      accessibilityHint="Type the calories yourself"
+      accessibilityState={{ expanded: editing }}
+      onPress={() => set_editing(true)}
+      style={({ pressed }) => [{ minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" }, pressed_style(pressed)]}
+    >
+      <Ionicons name="create-outline" size={20} color={colors.text} accessible={false} />
+    </Pressable>
+  );
+  // Once, on opening: a held "Log again" chip fills the form in, the same way choosing a suggestion does.
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current || !initial) return;
+    started.current = true;
+    choose({ label: entry_title(initial), entry: initial, dish: null });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once for the entry the form opened with
+  }, [initial]);
   return (
     <LogSheet
       title="Add food or drink"
@@ -262,18 +289,35 @@ export function ManualLogForm({
       <LogInput
         label="What did you have?"
         label_action={
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="About automatic estimates"
-            accessibilityHint="Shows where your description is sent"
-            onPress={() => {
-              set_privacy_open(true);
-              AccessibilityInfo.announceForAccessibility("About automatic estimates");
-            }}
-            style={{ minHeight: 44, minWidth: 44, alignItems: "center", justifyContent: "center" }}
-          >
-            <Text style={type.body}>ⓘ</Text>
-          </Pressable>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="About automatic estimates"
+              accessibilityHint="Shows where your description is sent"
+              onPress={() => {
+                set_privacy_open(true);
+                AccessibilityInfo.announceForAccessibility("About automatic estimates");
+              }}
+              style={{ minHeight: 44, minWidth: 44, alignItems: "center", justifyContent: "center" }}
+            >
+              <Text style={type.body}>ⓘ</Text>
+            </Pressable>
+            {/* Food or drink: chosen from the words on its own, and can still be changed here. */}
+            <SegmentedTabs
+              compact
+              accessibility_label="Food or drink"
+              items={[
+                { key: "meal", label: "Food", accessibility_label: "Food" },
+                { key: "cocktail", label: "Drink", accessibility_label: "Drink" },
+              ]}
+              selected_key={answer ? estimate_log_kind(answer) : kind}
+              onSelect={(key) => {
+                invalidate_requests();
+                set_kind(key as Kind);
+                set_chosen(null);
+              }}
+            />
+          </View>
         }
         value={name}
         on_change={change_name}
@@ -282,21 +326,19 @@ export function ManualLogForm({
       {privacy_open && (
         <View accessibilityLiveRegion="polite" style={{ marginVertical: 8 }}>
           <Text style={type.muted}>Automatic estimates send this description to the server and its AI provider.</Text>
-          <LogTextAction label="Dismiss estimate privacy note" on_press={() => set_privacy_open(false)} />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Dismiss the estimate privacy note"
+            onPress={() => set_privacy_open(false)}
+            style={({ pressed }) => [
+              { minHeight: 44, minWidth: 44, justifyContent: "center", alignSelf: "flex-start" },
+              pressed_style(pressed),
+            ]}
+          >
+            <Text style={[type.body, { fontWeight: "600", textDecorationLine: "underline" }]}>Got it</Text>
+          </Pressable>
         </View>
       )}
-      <SegmentedTabs
-        items={[
-          { key: "meal", label: "Food", accessibility_label: "Food" },
-          { key: "cocktail", label: "Drink", accessibility_label: "Drink" },
-        ]}
-        selected_key={answer ? estimate_log_kind(answer) : kind}
-        onSelect={(key) => {
-          invalidate_requests();
-          set_kind(key as Kind);
-          set_chosen(null);
-        }}
-      />
       {suggestions.map((item) => (
         <LogTextAction key={item.label} label={item.label} on_press={() => choose(item)} />
       ))}
@@ -304,12 +346,15 @@ export function ManualLogForm({
         {answer ? (
           <>
             {show_calories ? (
-              <Text style={type.heading}>
-                {single_line ? `${single_line} · ` : ""}
-                {override.trim()
-                  ? `${override} calories · Your total`
-                  : `About ${scale_estimate(answer, multiplier).toLocaleString()} calories`}
-              </Text>
+              <View style={styles_total}>
+                <Text style={[type.heading, { flexShrink: 1, marginTop: 0, marginBottom: 0 }]}>
+                  {single_line ? `${single_line} · ` : ""}
+                  {override.trim()
+                    ? `${override} calories · Your total`
+                    : `About ${scale_estimate(answer, multiplier).toLocaleString()} calories`}
+                </Text>
+                {edit_button}
+              </View>
             ) : (
               <Text style={type.heading}>
                 {[single_line, extras_summary(estimate_extras(answer, multiplier))].filter(Boolean).join(" · ") || "Estimate ready"}
@@ -336,11 +381,13 @@ export function ManualLogForm({
             </View>
           </>
         ) : name.trim() ? (
-          <Text style={type.muted}>{show_calories ? "Calories pending" : "Details pending"}</Text>
+          <View style={styles_total}>
+            <Text style={type.muted}>{show_calories ? "Calories pending" : "Details pending"}</Text>
+            {show_calories && edit_button}
+          </View>
         ) : null}
         {!!problem && <Notice tone="error">{problem}</Notice>}
       </View>
-      {show_calories && <LogTextAction label="Edit calories" on_press={() => set_editing(true)} />}
       {show_calories && editing && <LogInput label="Calories for what you had" value={override} on_change={set_override} numeric />}
       <CompactLogTime at={at} on_change={set_at} />
     </LogSheet>

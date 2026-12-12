@@ -13,6 +13,7 @@ import type { Candidate } from "./pantryMatch";
 import { health_facts } from "../health/facts";
 import { goal_score, tilt_by_goals } from "../health/goals";
 import { useHealthSettings } from "../health/useHealth";
+import { pressed_style } from "../ui/pressed";
 
 const MAX_SHOWN = 60;
 
@@ -78,7 +79,7 @@ export function RecipePicker({
                 accessibilityRole="button"
                 accessibilityLabel={`Choose ${item.recipe.title}`}
                 onPress={() => on_pick(item)}
-                style={({ pressed }) => [styles.row, pressed && { opacity: 0.6 }]}
+                style={({ pressed }) => [styles.row, pressed_style(pressed)]}
               >
                 <Text style={[type.body, { flex: 1 }]}>{item.recipe.title}</Text>
                 <Text style={type.muted}>{item.kind === "cocktail" ? "Drink" : "Meal"}</Text>

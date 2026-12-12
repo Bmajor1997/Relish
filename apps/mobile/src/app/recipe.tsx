@@ -41,7 +41,7 @@ import { ingredients_heading, METHOD_HAS_AMOUNTS } from "../recipes/servingInfo"
 import { ReportRecipe } from "../recipes/ReportRecipe";
 import { curated_version } from "../recipes/curatedVersions";
 import { record_viewed } from "../recipes/recentItems";
-import { type Addition, additions_for, is_free_bundled_version, is_premium_diet } from "../recipes/premiumVersions";
+import { type Addition, additions_for, plan_from_allowance, version_needs_premium } from "../recipes/premiumVersions";
 import { useRecipePlanActions } from "../planner/RecipePlanActions";
 import { NutritionPanel } from "../recipes/NutritionPanel";
 import { AddToLog } from "../log/AddToLog";
@@ -70,7 +70,9 @@ import { GLANCE_HINT } from "../health/copy";
 import { make_it_chips, type MakeItChip } from "../recipes/makeIt";
 import { DietAllergens } from "../recipes/DietAllergens";
 import { MakeItRow } from "../recipes/MakeItRow";
+import { header_shown, RecipeHeader } from "../recipes/RecipeHeader";
 import { FadeOnChange } from "../ui/FadeOnChange";
+import { pressed_style } from "../ui/pressed";
 import { bundled_lighter } from "../health/lighterVersion";
 import { useHealthSettings } from "../health/useHealth";
 import { IntroCard } from "../health/IntroCard";
@@ -296,9 +298,12 @@ function Sheet({
   footer,
   on_share,
   share_tip,
+  header,
 }: {
   children: React.ReactNode;
   footer?: React.ReactNode;
+  /** The recipe's title and how far the page has scrolled past its photo, for the solid bar that fades in. */
+  header?: { title: string; scrolled: number; cover_height: number };
   /** Shows a share button at the top right, beside the close button. */
   on_share?: () => void;
   /** The one-time "you can share this" tip, shown under the share button after a first save. */
@@ -311,6 +316,11 @@ function Sheet({
   // On iOS it's a sheet below the status bar and needs no band.
   const [footer_height, set_footer_height] = useState(0);
   const status_space = Platform.OS === "android" ? insets.top : 0;
+  const bar_shown = header ? header_shown(header.scrolled, header.cover_height, status_space) : false;
+  const close = () => {
+    recipe_requests.invalidate();
+    router.back();
+  };
   return (
     <View style={styles.screen}>
       <View
@@ -331,19 +341,16 @@ function Sheet({
         )}
       </UndoHost>
       {status_space > 0 && <View style={[styles.statusBand, { height: status_space }]} pointerEvents="none" />}
-      <View style={[styles.topBar, { top: 18 + status_space }]} pointerEvents="box-none">
-        <RoundButton
-          icon="chevron-down"
-          label="Close recipe"
-          onPress={() => {
-            recipe_requests.invalidate();
-            router.back();
-          }}
-        />
-        {on_share && <RoundButton icon="share-outline" label="Share recipe" onPress={on_share} />}
-      </View>
+      {/* Over the photo: round floating buttons. Once the photo has scrolled away: a solid bar with the title. */}
+      {!bar_shown && (
+        <View style={[styles.topBar, { top: 18 + status_space }]} pointerEvents="box-none">
+          <RoundButton icon="chevron-down" label="Close recipe" onPress={close} />
+          {on_share && <RoundButton icon="share-outline" label="Share recipe" onPress={on_share} />}
+        </View>
+      )}
+      {header && <RecipeHeader shown={bar_shown} title={header.title} top={status_space} on_close={close} on_share={on_share} />}
       {share_tip && (
-        <View style={[styles.shareTip, { top: 18 + status_space + 52 }]} pointerEvents="box-none">
+        <View style={[styles.shareTip, { top: (bar_shown ? 8 : 18) + status_space + 52 }]} pointerEvents="box-none">
           {share_tip}
         </View>
       )}
@@ -416,7 +423,13 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   const preferences = usePreferences();
   const saving = useRef(false);
   const version_pending = useRef(false);
-  const { photosLeft } = useCamera();
+  const { photosLeft, refresh_allowance } = useCamera();
+  // Premium, free, or still loading: decides which versions show a lock. Opening a version checks the same allowance.
+  const plan = plan_from_allowance(photosLeft);
+  // An allowance that couldn't be loaded is asked for again here, so the locks settle instead of guessing.
+  useEffect(() => {
+    if (photosLeft === undefined) refresh_allowance?.();
+  }, [photosLeft, refresh_allowance]);
   const insets = useSafeAreaInsets();
   const { width, height, fontScale = 1 } = useWindowDimensions();
   const { recipe, kind, guesses, selected } = current;
@@ -622,8 +635,8 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
       set_problem(null);
       set_notice(null);
       const local = current.bundledId && same ? bundled_version(current.bundledId, nextDiet) : null;
-      const free_version = local && is_free_bundled_version(current.bundledId, nextDiet);
-      if (is_premium_diet(nextDiet) && !free_version && !(await premium_or_problem(active))) return;
+      // The same rule the Make it cards and the Diet versions sheet use for their locks (premiumVersions.ts).
+      if (version_needs_premium(local ? current.bundledId : undefined, nextDiet) && !(await premium_or_problem(active))) return;
       if (!active()) return;
       // The standard recipe: the one kept from before, the regular recipe on screen, or, when the dish opened in a diet
       // version on its own, the bundled dish's regular recipe. Never a diet version.
@@ -788,7 +801,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         return;
       }
       const active = recipe_requests.begin();
-      if (!is_free_bundled_version(current.bundledId, "lighter") && !(await premium_or_problem(active))) return;
+      if (version_needs_premium(current.bundledId, "lighter") && !(await premium_or_problem(active))) return;
       if (!active()) return;
       set_lighter_from(recipe);
       set_current({ ...current, recipe: lighter.recipe, savedId: null });
@@ -962,9 +975,9 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               accessibilityRole="button"
               accessibilityLabel="Edit your recipe"
               onPress={() => router.push({ pathname: "/my-recipe", params: { id: current.savedId } })}
-              style={({ pressed }) => [styles.save, compact_save && styles.saveCompact, pressed && { opacity: 0.8 }]}
+              style={({ pressed }) => [styles.save, compact_save && styles.saveCompact, pressed_style(pressed)]}
             >
-              <Ionicons name="create-outline" size={20} color={colors.accentText} />
+              <Ionicons name="create-outline" size={20} color={colors.text} accessible={false} />
               {!compact_save && <Text style={styles.saveText}>Edit</Text>}
             </Pressable>
           ) : (
@@ -978,17 +991,11 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
                 styles.save,
                 compact_save && styles.saveCompact,
                 current.savedId && styles.saved,
-                pressed && { opacity: 0.8 },
+                pressed_style(pressed),
               ]}
             >
-              <Ionicons
-                name={current.savedId ? "bookmark" : "bookmark-outline"}
-                size={20}
-                color={current.savedId ? colors.text : colors.accentText}
-              />
-              {!compact_save && (
-                <Text style={[styles.saveText, current.savedId && { color: colors.text }]}>{current.savedId ? "Saved" : "Save"}</Text>
-              )}
+              <Ionicons name={current.savedId ? "bookmark" : "bookmark-outline"} size={20} color={colors.text} accessible={false} />
+              {!compact_save && <Text style={styles.saveText}>{current.savedId ? "Saved" : "Save"}</Text>}
             </Pressable>
           )}
         </View>
@@ -1000,6 +1007,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     <Sheet
       footer={footer}
       on_share={share_recipe}
+      header={{ title: recipe.title, scrolled: cover_offset, cover_height: coverHeight }}
       share_tip={
         just_saved && tips.is_due("share") ? (
           <TipBubble
@@ -1111,7 +1119,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
                 onPress={show_regular}
                 style={{ minHeight: 44, maxWidth: "100%", flexShrink: 1, justifyContent: "center" }}
               >
-                <Text style={[type.muted, { color: colors.accentInk, fontWeight: "600" }]}>Show regular</Text>
+                <Text style={[type.muted, { color: colors.text, fontWeight: "600", textDecorationLine: "underline" }]}>Show regular</Text>
               </Pressable>
             </View>
           )}
@@ -1149,18 +1157,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           {!(mine && recipe.prep_minutes + recipe.cook_minutes + (recipe.wait_minutes ?? 0) <= 0) && (
             <Text style={styles.totalTime}>{total_time_line(recipe)}</Text>
           )}
-          {/* Every version, high on the page: Lighter, Alcohol-free, Vegetarian, Vegan and the rest. */}
-          <MakeItRow chips={changes} locked={photosLeft !== null} busy={busy} on_choose={choose_version} />
-          <DietAllergens
-            recipe={recipe}
-            fits={diet === null && !addition && !lighter_from ? profile.fits : diet_profile(recipe, kind).fits}
-            versions={make_it.filter((chip) => chip.key !== "lighter")}
-            locked={photosLeft !== null}
-            busy={busy}
-            mine={mine}
-            on_choose={choose_version}
-          />
-          {/* The health line is plain text in small pills, so it never looks like the "Allergens" link under it. */}
+          {/* The health line, right under the times on every version, from the nutrition of the version on screen. */}
           {glance && (
             <Pressable
               testID="recipe-glance"
@@ -1168,7 +1165,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               accessibilityLabel={glance.spoken}
               accessibilityHint={GLANCE_HINT}
               onPress={() => void jump_to(nutrition_at, nutrition_heading)}
-              style={styles.glance}
+              style={({ pressed }) => [styles.glance, pressed_style(pressed)]}
             >
               {glance.parts.map((part) => (
                 <View key={part} style={styles.glancePill}>
@@ -1177,13 +1174,25 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               ))}
             </Pressable>
           )}
+          {/* Every version, high on the page: Lighter, Alcohol-free, Vegetarian, Vegan and the rest. */}
+          <MakeItRow chips={changes} plan={plan} busy={busy} on_choose={choose_version} />
+          <DietAllergens
+            recipe={recipe}
+            kind={kind}
+            fits={diet === null && !addition && !lighter_from ? profile.fits : diet_profile(recipe, kind).fits}
+            versions={make_it.filter((chip) => chip.key !== "lighter")}
+            plan={plan}
+            busy={busy}
+            mine={mine}
+            on_choose={choose_version}
+          />
           {top_notice && <Notice tone={top_notice.tone}>{top_notice.text}</Notice>}
           {/* The recipe page's one-time introduction, only for Relish's own recipes (the glance line it describes). */}
           {glance && !mine && <IntroCard screen="recipe" />}
 
           {!!(recipe.cocktail?.glass.trim() || recipe.cocktail?.garnish.trim()) && (
             <View style={styles.serve}>
-              <Ionicons name="wine-outline" size={22} color={colors.accentInk} />
+              <Ionicons name="wine-outline" size={22} color={colors.muted} accessible={false} />
               <Text style={[type.body, { flex: 1 }]}>{serve_line(recipe.cocktail!)}</Text>
             </View>
           )}
@@ -1248,7 +1257,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               </Text>
               {recipe.tips.map((tip, i) => (
                 <View key={i} style={styles.tip}>
-                  <Ionicons name="bulb-outline" size={20} color={colors.accentInk} accessible={false} />
+                  <Ionicons name="bulb-outline" size={20} color={colors.muted} accessible={false} />
                   <Text style={[type.body, { flex: 1 }]}>{tip}</Text>
                 </View>
               ))}
@@ -1269,7 +1278,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               </Text>
               {recipe.variations.map((variation, i) => (
                 <View key={i} style={styles.tip}>
-                  <Ionicons name="swap-horizontal-outline" size={20} color={colors.accentInk} accessible={false} />
+                  <Ionicons name="swap-horizontal-outline" size={20} color={colors.muted} accessible={false} />
                   <Text style={[type.body, { flex: 1 }]}>{variation}</Text>
                 </View>
               ))}
@@ -1483,7 +1492,7 @@ function MatchCard({ kind, guess, selected, onPress }: { kind: Kind; guess: Gues
       accessibilityLabel={guess.name}
       accessibilityState={{ selected }}
       onPress={onPress}
-      style={({ pressed }) => [styles.match, selected && styles.matchSelected, pressed && { opacity: 0.8 }]}
+      style={({ pressed }) => [styles.match, selected && styles.matchSelected, pressed_style(pressed)]}
     >
       <View style={styles.matchImage}>
         {uri ? (
@@ -1532,7 +1541,7 @@ function RoundButton({
       accessibilityLabel={label}
       onPress={onPress}
       hitSlop={6}
-      style={({ pressed }) => [styles.round, { width: size, height: size, borderRadius: size / 2 }, pressed && { opacity: 0.7 }]}
+      style={({ pressed }) => [styles.round, { width: size, height: size, borderRadius: size / 2 }, pressed_style(pressed)]}
     >
       <Ionicons name={icon} size={small ? 22 : 26} color="#FFFFFF" />
     </Pressable>
@@ -1570,7 +1579,7 @@ const create_styles = (colors: Palette) =>
     body: { paddingHorizontal: 20 },
     findingRow: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 20, marginBottom: 16 },
     skeleton: { height: 16, borderRadius: 8, backgroundColor: colors.surface, marginBottom: 12 },
-    kicker: { color: colors.accentInk, fontSize: 12, fontWeight: "700", letterSpacing: 1.2, marginTop: 16 },
+    kicker: { color: colors.muted, fontSize: 12, fontWeight: "700", letterSpacing: 1.2, marginTop: 16 },
     title: { color: colors.text, fontSize: 28, lineHeight: 34, fontFamily: fonts.display, marginTop: 4 },
     matches: { flexDirection: "row", gap: 12, marginTop: 12 },
     match: { flex: 1, borderRadius: 14, padding: 8, backgroundColor: colors.surface, borderWidth: 1.5, borderColor: "transparent" },
@@ -1598,7 +1607,7 @@ const create_styles = (colors: Palette) =>
       borderRadius: 12,
       backgroundColor: colors.surface,
     },
-    glance: { flexDirection: "row", flexWrap: "wrap", gap: 8, minHeight: 44, alignItems: "center", alignSelf: "flex-start", marginTop: 8 },
+    glance: { flexDirection: "row", flexWrap: "wrap", gap: 8, minHeight: 44, alignItems: "center", alignSelf: "flex-start", marginTop: 12 },
     glancePill: { backgroundColor: colors.raised, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 4 },
     glanceText: { color: colors.text, fontSize: 14, lineHeight: 20, fontWeight: "600" },
     wrap: { flexDirection: "row", flexWrap: "wrap" },
@@ -1618,10 +1627,10 @@ const create_styles = (colors: Palette) =>
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
-    amount: { color: colors.accentInk, fontSize: 16, fontWeight: "700", minWidth: 76 },
+    amount: { color: colors.text, fontSize: 16, fontWeight: "700", minWidth: 76 },
     step: { flexDirection: "row", gap: 16, marginBottom: 20 },
     tip: { flexDirection: "row", gap: 12, marginBottom: 12 },
-    stepNumber: { color: colors.accentInk, fontSize: 24, lineHeight: 28, fontFamily: fonts.displayMedium, minWidth: 36 },
+    stepNumber: { color: colors.muted, fontSize: 24, lineHeight: 28, fontFamily: fonts.displayMedium, minWidth: 36 },
     shareRow: { marginTop: 16 },
     shareTip: { position: "absolute", left: 16, right: 16 },
     topBar: { position: "absolute", left: 16, right: 16, flexDirection: "row", justifyContent: "space-between" },
@@ -1647,13 +1656,16 @@ const create_styles = (colors: Palette) =>
       flexDirection: "row",
       alignItems: "center",
       gap: 8,
-      backgroundColor: colors.accent,
+      // Neutral: "Start cooking" is the page's one primary button (palette.ts).
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.control,
       borderRadius: 24,
       minHeight: 48,
       paddingHorizontal: 20,
     },
     saveCompact: { paddingHorizontal: 16 },
     actionsRow: { flexDirection: "row", alignItems: "center", gap: 8 },
-    saved: { backgroundColor: colors.raised },
-    saveText: { color: colors.accentText, fontSize: 16, fontWeight: "700" },
+    saved: { backgroundColor: colors.raised, borderColor: colors.raised },
+    saveText: { color: colors.text, fontSize: 16, fontWeight: "700" },
   });

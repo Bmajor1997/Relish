@@ -1,8 +1,9 @@
-// Home's "Your kitchen" statuses and the Kitchen tab's badge: every wording, singular and plural, and the shopping
+// Home's "Your kitchen" statuses and the Kitchen tab's dot: every wording, singular and plural, and the shopping
 // list store telling listeners about each change (which keeps the badge current without polling).
 import { describe, expect, it } from "vitest";
 import {
-  kitchen_badge_text,
+  kitchen_dot,
+  kitchen_list_tab,
   kitchen_tab_label,
   list_status,
   pantry_status,
@@ -70,13 +71,16 @@ it("reads the · separator as a pause for screen readers", () => {
   expect(spoken_status("6 items to buy")).toBe("6 items to buy");
 });
 
-describe("the Kitchen tab badge", () => {
-  it("shows the count up to 9, then 9+, and nothing at 0", () => {
-    expect(kitchen_badge_text(0)).toBeUndefined();
-    expect(kitchen_badge_text(1)).toBe("1");
-    expect(kitchen_badge_text(9)).toBe("9");
-    expect(kitchen_badge_text(10)).toBe("9+");
-    expect(kitchen_badge_text(250)).toBe("9+");
+describe("the Kitchen tab's dot (G1)", () => {
+  it("shows a dot, with no number, only while items are left to buy", () => {
+    expect(kitchen_dot(0)).toBe(false);
+    expect(kitchen_dot(1)).toBe(true);
+    expect(kitchen_dot(250)).toBe(true);
+  });
+  it("shows the count inside the Kitchen, on the List tab, said in full", () => {
+    expect(kitchen_list_tab(0)).toEqual({ label: "List", spoken: "Shopping list" });
+    expect(kitchen_list_tab(1)).toEqual({ label: "List · 1", spoken: "Shopping list, 1 item to buy" });
+    expect(kitchen_list_tab(12)).toEqual({ label: "List · 12", spoken: "Shopping list, 12 items to buy" });
   });
   it("puts the full count in the tab's spoken label", () => {
     expect(kitchen_tab_label(0)).toBe("Kitchen");

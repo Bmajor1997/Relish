@@ -6,6 +6,7 @@ import type { ComponentRef, Ref } from "react";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import { useTheme, useThemedStyles, type Palette } from "./theme";
+import { pressed_style } from "./pressed";
 
 export function ActionRow({
   icon,
@@ -48,9 +49,9 @@ export function ActionRow({
       accessibilityState={{ busy, disabled: busy || disabled }}
       disabled={busy || disabled}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, grouped && styles.grouped, pressed && { opacity: 0.8 }, disabled && { opacity: 0.5 }]}
+      style={({ pressed }) => [styles.row, grouped && styles.grouped, pressed_style(pressed), disabled && { opacity: 0.5 }]}
     >
-      <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={20} color={colors.accentInk} accessible={false} />
+      <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={20} color={colors.text} accessible={false} />
       <View style={{ flex: 1 }}>
         <Text style={styles.title}>{title}</Text>
         {pending && !detail ? (
@@ -64,7 +65,7 @@ export function ActionRow({
         )}
       </View>
       {busy ? (
-        <ActivityIndicator color={colors.accentInk} accessible={false} />
+        <ActivityIndicator color={colors.muted} accessible={false} />
       ) : (
         <Ionicons name="chevron-forward" size={18} color={colors.muted} accessible={false} />
       )}

@@ -26,6 +26,7 @@ import { SavedCard } from "../../saved/SavedCard";
 import { useTheme, useThemedStyles, type Palette } from "../../ui/theme";
 import { PhotoWall } from "../../ui/PhotoWall";
 import { useLocalClock } from "../../ui/useLocalClock";
+import { pressed_style } from "../../ui/pressed";
 
 /**
  * A recently viewed recipe's small photo: the bundled one, or for a recipe made with AI its copy in Saved (the same
@@ -148,7 +149,7 @@ export default function HomeScreen() {
           accessibilityLabel="Search recipes"
           accessibilityHint="Opens search in Explore"
           onPress={() => router.push({ pathname: "/explore", params: { search: fresh_open() } })}
-          style={({ pressed }) => [styles.searchBar, pressed && { opacity: 0.7 }]}
+          style={({ pressed }) => [styles.searchBar, pressed_style(pressed)]}
         >
           <Ionicons name="search" size={20} color={colors.muted} accessible={false} />
           <Text style={[type.muted, { fontSize: 16 }]}>Search by recipe or ingredient</Text>
@@ -179,7 +180,7 @@ export default function HomeScreen() {
                       set_current(generated_as_current(item.entry));
                       router.push("/recipe");
                     }}
-                    style={({ pressed }) => [styles.recentChip, pressed && { opacity: 0.7 }]}
+                    style={({ pressed }) => [styles.recentChip, pressed_style(pressed)]}
                   >
                     <RecentPhoto item={item} saved_photo={saved_photo_of(item, all_saved)} style={styles.recentPhoto} />
                     <Text style={[type.body, { maxWidth: 140 }]} numberOfLines={1}>
@@ -262,7 +263,7 @@ function SectionHeader({
   see_all?: string;
   on_see_all?: () => void;
 }) {
-  const { type } = useTheme();
+  const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
   return (
     <View style={[styles.pad, styles.sectionHeader]}>
@@ -280,7 +281,10 @@ function SectionHeader({
           style={{ minHeight: 44, minWidth: 44, justifyContent: "center" }}
           onPress={on_see_all}
         >
-          <Text style={styles.seeAll}>See all</Text>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 2 }}>
+            <Text style={styles.seeAll}>See all</Text>
+            <Ionicons name="chevron-forward" size={16} color={colors.muted} accessible={false} />
+          </View>
         </Pressable>
       )}
     </View>
@@ -299,7 +303,7 @@ const create_styles = (colors: Palette) =>
       borderRadius: 14,
       backgroundColor: colors.surface,
     },
-    badgeText: { color: colors.accentInk, fontSize: 14, fontWeight: "600" },
+    badgeText: { color: colors.muted, fontSize: 14, fontWeight: "600" },
     sectionHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 20, marginBottom: 12 },
     searchBar: {
       marginTop: 16,
@@ -323,5 +327,5 @@ const create_styles = (colors: Palette) =>
       backgroundColor: colors.surface,
     },
     recentPhoto: { width: 44, height: 44, borderRadius: 10 },
-    seeAll: { color: colors.accentInk, fontSize: 14, fontWeight: "600" },
+    seeAll: { color: colors.text, fontSize: 14, fontWeight: "600" },
   });

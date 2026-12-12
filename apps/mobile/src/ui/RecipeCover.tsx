@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
-import { Image, Text, View, type ImageSourcePropType } from "react-native";
+import { Image, View, type ImageSourcePropType } from "react-native";
 import type { Kind } from "../recipes/types";
 import { useTheme, type Palette } from "./theme";
 
@@ -9,11 +9,15 @@ import { useTheme, type Palette } from "./theme";
 export function cover_color(id: string, colors: Palette): string {
   let hash = 0;
   for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-  return [colors.accentTint, colors.surface, colors.raised][hash % 3];
+  // Neutral tones only (palette.ts keeps the accent for the primary button and selected states).
+  return [colors.raised, colors.surface, colors.raised][hash % 3];
 }
+/**
+ * A recipe's cover: its photo, or (with none) a plain tile with the meal or drink icon. The cover never prints the
+ * title: each card shows it once, under the cover (G2), so a recipe without a photo doesn't show its name twice.
+ */
 export function RecipeCover({
   id,
-  title,
   kind,
   uri,
   source,
@@ -22,6 +26,7 @@ export function RecipeCover({
   fade_in = false,
 }: {
   id: string;
+  /** Shown by the card, under the cover, never on it. */
   title: string;
   kind: Kind;
   uri?: string | null;
@@ -30,7 +35,7 @@ export function RecipeCover({
   height?: number;
   fade_in?: boolean;
 }) {
-  const { colors, type } = useTheme();
+  const { colors } = useTheme();
   const [failed, set_failed] = useState(false);
   const reduced = useReducedMotion();
   const opacity = useSharedValue(fade_in && !reduced ? 0 : 1);
@@ -71,14 +76,8 @@ export function RecipeCover({
           photo
         )
       ) : (
-        <View style={{ padding: 12, gap: 8, alignItems: "center" }}>
-          <Ionicons
-            name={kind === "cocktail" ? "wine-outline" : "restaurant-outline"}
-            size={28}
-            color={colors.accentInk}
-            accessible={false}
-          />
-          {!fade_in && <Text style={[type.body, { textAlign: "center", fontWeight: "600" }]}>{title}</Text>}
+        <View testID="recipe-cover-icon" style={{ padding: 12, alignItems: "center" }}>
+          <Ionicons name={kind === "cocktail" ? "wine-outline" : "restaurant-outline"} size={28} color={colors.muted} accessible={false} />
         </View>
       )}
     </View>

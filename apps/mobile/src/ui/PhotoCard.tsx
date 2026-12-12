@@ -12,6 +12,7 @@ import { RecipeCover } from "./RecipeCover";
 import type { Badge } from "../health/badges";
 import { CardBadges, spoken_badges } from "../health/HealthBadges";
 import { fonts, useTheme } from "./theme";
+import { pressed_style } from "./pressed";
 
 export function PhotoCard({
   title,
@@ -64,7 +65,7 @@ export function PhotoCard({
       onAccessibilityAction={onLongPress ? (e) => e.nativeEvent.actionName === "longpress" && onLongPress() : undefined}
       onPress={onPress}
       onLongPress={onLongPress}
-      style={({ pressed }) => [styles.card, { width, height, backgroundColor: colors.surface }, pressed && { opacity: 0.85 }]}
+      style={({ pressed }) => [styles.card, { width, height, backgroundColor: colors.surface }, pressed_style(pressed)]}
     >
       <View style={[styles.photo, { backgroundColor: colors.surface }]} onLayout={(e) => set_photo_height(e.nativeEvent.layout.height)}>
         {photoSource ? (

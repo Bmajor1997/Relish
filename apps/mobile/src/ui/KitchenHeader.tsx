@@ -14,7 +14,10 @@ export function KitchenHeader({
   children,
   on_action,
   action_label,
+  bare = false,
 }: {
+  /** Only the trailing button, for a card's own header row (the Log's Today card). */
+  bare?: boolean;
   count: string;
   help: string;
   note?: string | null;
@@ -25,39 +28,46 @@ export function KitchenHeader({
 }) {
   const { colors, type } = useTheme();
   const [open, set_open] = useState(false);
+  const button = (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={action_label ?? (actions.length ? "Kitchen actions and help" : "About this section")}
+      accessibilityHint="Opens a sheet with help and available actions"
+      onPress={on_action ?? (() => set_open(true))}
+      style={{
+        minWidth: 44,
+        minHeight: 44,
+        alignItems: "center",
+        justifyContent: "center",
+        borderRadius: 22,
+        backgroundColor: colors.surface,
+      }}
+    >
+      <Ionicons
+        name={actions.length || on_action ? "ellipsis-horizontal" : "information-circle-outline"}
+        size={22}
+        color={colors.text}
+        accessible={false}
+      />
+    </Pressable>
+  );
   return (
     <>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 12 }}>
-        <View style={{ flex: 1 }} accessibilityLiveRegion="polite">
-          {!!count && (
-            <Text style={[type.body, { fontWeight: "600" }]} accessibilityRole="header">
-              {count}
-            </Text>
-          )}
-          {!!note && <Text style={type.muted}>{note}</Text>}
+      {bare ? (
+        button
+      ) : (
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 12 }}>
+          <View style={{ flex: 1 }} accessibilityLiveRegion="polite">
+            {!!count && (
+              <Text style={[type.body, { fontWeight: "600" }]} accessibilityRole="header">
+                {count}
+              </Text>
+            )}
+            {!!note && <Text style={type.muted}>{note}</Text>}
+          </View>
+          {button}
         </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={action_label ?? (actions.length ? "Kitchen actions and help" : "About this section")}
-          accessibilityHint="Opens a sheet with help and available actions"
-          onPress={on_action ?? (() => set_open(true))}
-          style={{
-            minWidth: 44,
-            minHeight: 44,
-            alignItems: "center",
-            justifyContent: "center",
-            borderRadius: 22,
-            backgroundColor: colors.surface,
-          }}
-        >
-          <Ionicons
-            name={actions.length || on_action ? "ellipsis-horizontal" : "information-circle-outline"}
-            size={22}
-            color={colors.accentInk}
-            accessible={false}
-          />
-        </Pressable>
-      </View>
+      )}
       {open && (
         <KitchenSheet title="Actions and help" on_close={() => set_open(false)}>
           {actions.map((action) => (

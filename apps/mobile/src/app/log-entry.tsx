@@ -9,6 +9,7 @@ import { open_logged_recipe } from "../log/openLogged";
 import { AmountControl, LogInput, PortionCaloriesInput, WhenControl } from "../log/LogControls";
 import { calorie_input, estimate_for_portion } from "../log/calories";
 import { amount_label, type LogEntry } from "../log/portionLog";
+import { entry_source } from "../log/logDisplay";
 import { NutrientGrid } from "../recipes/NutritionPanel";
 import { useHealthSettings } from "../health/useHealth";
 import { entry_extras, extras_summary } from "../log/extras";
@@ -124,7 +125,7 @@ export default function LogEntryScreen() {
           {title}
         </Text>
         <Text style={type.muted}>
-          {entry.manual ? "Manual entry" : `${entry.kind === "cocktail" ? "Drink" : "Meal"} · ${entry.version} version`}
+          {entry.manual ? entry_source(entry) : `${entry.kind === "cocktail" ? "Drink" : "Meal"} · ${entry_source(entry)} version`}
         </Text>
         {entry.manual ? (
           <>

@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme, useThemedStyles, type Palette, create_type } from "../ui/theme";
 import { HEALTH_AND_NUTRITION, TASTE_AND_DIET } from "../health/copy";
+import { pressed_style } from "../ui/pressed";
 
 export const CATEGORIES = {
   account: "Account",
@@ -95,7 +96,7 @@ export function Row({
       accessibilityLabel={label}
       accessibilityHint={detail}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.raised }]}
+      style={({ pressed }) => [styles.row, pressed_style(pressed)]}
     >
       <Ionicons name={icon} size={24} color={colors.accentInk} accessible={false} />
       <View style={styles.copy}>

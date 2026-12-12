@@ -8,7 +8,7 @@ import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } 
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { day_key, day_label } from "../planner/mealPlan";
-import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { useLocalClock } from "../ui/useLocalClock";
 import { calorie_summary, entry_calories } from "./calories";
 import { calorie_total, DailyCalories, ManualLogForm, MissingCalorieAction, WeeklyProgress } from "./CalorieLogControls";
@@ -16,7 +16,8 @@ import { LogTextAction } from "./LogControls";
 import { EmptyState } from "../ui/EmptyState";
 import { focus_on } from "../ui/a11yFocus";
 import { useReducedMotion } from "react-native-reanimated";
-import { added_message, entry_title } from "./logDisplay";
+import { added_message, entry_source, entry_title } from "./logDisplay";
+import { quick_picks, relog } from "./quickRelog";
 import { resume_pending } from "./pendingEstimates";
 import { take_removal } from "./removalUndo";
 import { LogSheet } from "./LogSheet";
@@ -28,6 +29,7 @@ import { NUTRITION_DISCLAIMER } from "../health/copy";
 import { monday_to_sunday, tracked_goal, week_stats, type CalorieGoals } from "../health/logFacts";
 import { useHealthSettings } from "../health/useHealth";
 import { IntroCard } from "../health/IntroCard";
+import { pressed_style } from "../ui/pressed";
 
 /** Entries grouped under their day, in the order given (newest first). */
 export function group_by_day(entries: LogEntry[]): { day: string; entries: LogEntry[] }[] {
@@ -44,7 +46,7 @@ export function group_by_day(entries: LogEntry[]): { day: string; entries: LogEn
 /** "Chana Masala, 1½ servings, 7:30 PM" and, for a version, "Vegan" / "Alcohol-free". */
 export function entry_summary(e: LogEntry): string {
   const time = at_date(e.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-  if (e.manual) return `${e.estimated ? "Estimated" : "Entered"} · ${time}`;
+  if (e.manual) return `${entry_source(e)} · ${time}`;
   const version = e.version === "Regular" ? "" : ` · ${e.version}`;
   return `${amount_label(e.kind, e.amount)}${version} · ${time}`;
 }
@@ -76,8 +78,11 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
   const [week_open, set_week_open] = useState(false);
   const reduced = useReducedMotion();
   const [sheet, set_sheet] = useState<"manual" | { day: string } | null>(null);
+  // A "Log again" chip held down opens "Add food or drink" with that entry filled in, to change it first.
+  const [prefill, set_prefill] = useState<LogEntry | null>(null);
+  const relogging = useRef(false);
   const [history, set_history] = useState<
-    { action: "add" | "remove"; entry: LogEntry } | { action: "water"; day: string; token: number } | null
+    { action: "add" | "remove"; entry: LogEntry; message?: string } | { action: "water"; day: string; token: number } | null
   >(null);
   const { show_calories, water_glass_fl_oz } = useHealthSettings();
   const [water, set_water] = useState<Record<string, WaterDay>>({});
@@ -220,6 +225,43 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
       set_failed(true);
     }
   }
+  const picks = quick_picks(entries ?? [], now);
+  async function log_again(entry: LogEntry) {
+    if (!log || relogging.current) return;
+    relogging.current = true;
+    try {
+      const added = await relog(log, entry);
+      set_entries((current) => sort_log([...(current ?? []), added]));
+      set_history({ action: "add", entry: added, message: `Logged ${entry_title(added)}` });
+      set_failed(false);
+    } catch {
+      set_failed(true);
+    } finally {
+      relogging.current = false;
+    }
+  }
+  const log_again_row = picks.length > 0 && (
+    <View testID="log-again" style={styles.again}>
+      <Text style={type.label} accessibilityRole="header">
+        Log again
+      </Text>
+      <View style={styles.againChips}>
+        {picks.map((pick) => (
+          <Chip
+            key={pick.key}
+            label={pick.label}
+            accessibility_label={`Log ${pick.label} again`}
+            hint="Logs it now with the same calories. Hold to change it first."
+            onPress={() => void log_again(pick.entry)}
+            onLongPress={() => {
+              set_prefill(pick.entry);
+              set_sheet("manual");
+            }}
+          />
+        ))}
+      </View>
+    </View>
+  );
   // Monday to today: the days after today haven't happened yet.
   const look_back = week_stats(
     week_days
@@ -237,21 +279,27 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
       }),
     show_calories,
   );
+  const help_button = (bare: boolean) => (
+    <KitchenHeader
+      bare={bare}
+      count=""
+      help={`An optional record of what you had. Log a portion from a recipe or enter food and drinks here. ${LOG_STORAGE_NOTE}`}
+    >
+      <Text style={[type.body, { marginTop: 8 }]}>{NUTRITION_DISCLAIMER}</Text>
+    </KitchenHeader>
+  );
   return (
     <View style={{ flex: 1 }}>
       <ScrollView ref={scroll} contentContainerStyle={styles.pad} keyboardShouldPersistTaps="handled">
-        <KitchenHeader
-          count=""
-          help={`An optional record of what you had. Log a portion from a recipe or enter food and drinks here. ${LOG_STORAGE_NOTE}`}
-        >
-          <Text style={[type.body, { marginTop: 8 }]}>{NUTRITION_DISCLAIMER}</Text>
-        </KitchenHeader>
+        {/* The ⓘ sits on the Today card's header row; on its own only until the log has loaded. */}
+        {entries === null && help_button(false)}
         <IntroCard screen="log" />
         {failed && <Notice tone="error">{"Couldn't open your log. Please try again."}</Notice>}
         {/* One card for today: calories and the colored goal bar (when shown), the three main macros, then "Show all
             nutrition" for the rest and water. With calories hidden, Protein, Carbs and Fat lead. */}
         {entries !== null && (
           <TodayCard
+            info={help_button(true)}
             calories={
               show_calories && (
                 <DailyCalories
@@ -284,14 +332,24 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
             />
           </TodayCard>
         )}
-        <Button label="Add food or drink" onPress={() => set_sheet("manual")} />
-        {entries?.length === 0 && (
+        {today_entries.length > 0 && log_again_row}
+        <Button
+          label="Add food or drink"
+          onPress={() => {
+            set_prefill(null);
+            set_sheet("manual");
+          }}
+        />
+        {/* Nothing yet today: the empty state, with the person's usual entries one tap away under it. */}
+        {entries !== null && today_entries.length === 0 && (
           <EmptyState
             testID="log-empty"
             icon="restaurant-outline"
             title="Nothing logged yet"
             body="Add a meal or drink, or tap Add to log on any recipe. Your day fills in here."
-          />
+          >
+            {log_again_row}
+          </EmptyState>
         )}
         {group_by_day(entries ?? []).map((group) => (
           <View key={group.day}>
@@ -339,13 +397,13 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
                     if (event.nativeEvent.actionName === "delete") void remove(e);
                   }}
                   onPress={() => open_entry(e)}
-                  style={({ pressed }) => [styles.row, pressed && { opacity: 0.8 }]}
+                  style={({ pressed }) => [styles.row, pressed_style(pressed)]}
                   testID={`log-entry-${e.id}`}
                 >
                   <Ionicons
                     name={e.kind === "cocktail" ? "wine-outline" : "restaurant-outline"}
                     size={22}
-                    color={colors.accentInk}
+                    color={colors.muted}
                     accessible={false}
                   />
                   <View style={styles.rowContent}>
@@ -402,7 +460,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
         <UndoBar
           key={`${history.action}:${history.entry.id}`}
           name={entry_title(history.entry)}
-          message={history.action === "add" ? added_message(history.entry) : undefined}
+          message={history.action === "add" ? (history.message ?? added_message(history.entry)) : undefined}
           undo_label={history.action === "add" ? `Undo adding ${entry_title(history.entry)}` : undefined}
           on_undo={() => void undo()}
           on_expire={expire_undo}
@@ -411,13 +469,18 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
       {sheet === "manual" && (
         <ManualLogForm
           log={log}
+          initial={prefill ?? undefined}
           on_saved={(entry) => {
             set_sheet(null);
+            set_prefill(null);
             set_entries((current) => sort_log([...(current ?? []).filter((item) => item.id !== entry.id), entry]));
             set_history({ action: "add", entry });
             void reload();
           }}
-          on_cancel={() => set_sheet(null)}
+          on_cancel={() => {
+            set_sheet(null);
+            set_prefill(null);
+          }}
         />
       )}
       {sheet && sheet !== "manual" && (
@@ -465,4 +528,6 @@ const create_styles = (colors: Palette) =>
     entryDetails: { flexGrow: 1, flexShrink: 1, flexBasis: 145 },
     rowCalories: { marginStart: "auto", flexShrink: 1, textAlign: "right", fontVariant: ["tabular-nums"] },
     title: { color: colors.text, fontSize: 16, fontWeight: "600" },
+    again: { gap: 8, marginTop: 8 },
+    againChips: { flexDirection: "row", flexWrap: "wrap", alignItems: "flex-start" },
   });

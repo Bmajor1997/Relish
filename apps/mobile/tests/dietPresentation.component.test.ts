@@ -42,20 +42,25 @@ it("shows only real Lighter and Alcohol-free changes as Make it cards, with no r
   const chips = make_it_chips(base);
   let tree: ReturnType<typeof create>;
   await act(async () => {
-    tree = create(createElement(MakeItRow, { chips, locked: false, busy: false, on_choose: vi.fn() }));
+    tree = create(createElement(MakeItRow, { chips, plan: "premium" as const, busy: false, on_choose: vi.fn() }));
   });
   const content = JSON.stringify(tree!.toJSON());
   expect(content).toContain("390 cal (was 464)");
   expect(content).not.toContain("Vegan");
   await act(async () => {
     tree.update(
-      createElement(MakeItRow, { chips: chips.filter((c) => c.key !== "lighter"), locked: false, busy: false, on_choose: vi.fn() }),
+      createElement(MakeItRow, {
+        chips: chips.filter((c) => c.key !== "lighter"),
+        plan: "premium" as const,
+        busy: false,
+        on_choose: vi.fn(),
+      }),
     );
   });
   expect(tree!.toJSON()).toBeNull();
   const free = make_it_chips({ ...base, kind: "cocktail", diets: ["non-alcoholic"], lighter: null });
   await act(async () => {
-    tree.update(createElement(MakeItRow, { chips: free, locked: false, busy: false, on_choose: vi.fn() }));
+    tree.update(createElement(MakeItRow, { chips: free, plan: "premium" as const, busy: false, on_choose: vi.fn() }));
   });
   expect(JSON.stringify(tree!.toJSON())).toContain("Alcohol-free");
   await act(async () => tree.unmount());
@@ -66,7 +71,16 @@ it("reads Fits and Contains as words, opens allergen help and shows every versio
   let tree: ReturnType<typeof create>;
   await act(async () => {
     tree = create(
-      createElement(DietAllergens, { recipe, fits: ["vegetarian"], versions, locked: true, busy: false, mine: false, on_choose: choose }),
+      createElement(DietAllergens, {
+        recipe,
+        kind: "meal" as const,
+        fits: ["vegetarian"],
+        versions,
+        plan: "free" as const,
+        busy: false,
+        mine: false,
+        on_choose: choose,
+      }),
     );
   });
   const press = async (label: string) =>
@@ -82,10 +96,10 @@ it("reads Fits and Contains as words, opens allergen help and shows every versio
   expect(JSON.stringify(tree!.toJSON())).toContain("A photo can't show every ingredient");
   await press("Close sheet");
   await press("Diet versions");
-  expect(tree!.root.findAllByProps({ accessibilityLabel: "Vegetarian, Already fits" })[0].props.disabled).toBe(true);
-  expect(tree!.root.findAllByProps({ accessibilityLabel: "Dairy-free, Not available" })[0].props.disabled).toBe(true);
-  expect(tree!.root.findAllByProps({ accessibilityLabel: "Gluten-free, Version available" })[0].props.disabled).toBe(false);
-  await press("Vegan, Premium");
+  expect(tree!.root.findAllByProps({ accessibilityLabel: "Vegetarian. No meat or fish. Already fits" })[0].props.disabled).toBe(true);
+  expect(tree!.root.findAllByProps({ accessibilityLabel: "Dairy-free. No dairy. Not available" })[0].props.disabled).toBe(true);
+  expect(tree!.root.findAllByProps({ accessibilityLabel: "Gluten-free. No gluten. Version available" })[0].props.disabled).toBe(false);
+  await press("Vegan. No animal products. Premium");
   expect(choose).toHaveBeenCalledWith(expect.objectContaining({ key: "vegan", premium: true }));
   expect(tree!.root.findAllByProps({ accessibilityLabel: "Close sheet" })).toHaveLength(0);
   await act(async () => tree.unmount());

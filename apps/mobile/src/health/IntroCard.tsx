@@ -43,7 +43,7 @@ export function IntroCard({ screen }: { screen: IntroScreen }) {
   };
   return (
     <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.surface }]} testID={`intro-${screen}`}>
-      <Ionicons name="sparkles-outline" size={20} color={colors.accentInk} accessible={false} />
+      <Ionicons name="sparkles-outline" size={20} color={colors.muted} accessible={false} />
       <Text style={[type.body, { flex: 1 }]}>{WHATS_NEW[screen]}</Text>
       <Pressable
         accessibilityRole="button"
@@ -52,7 +52,7 @@ export function IntroCard({ screen }: { screen: IntroScreen }) {
         onPress={dismiss}
         style={styles.close}
       >
-        <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>Got it</Text>
+        <Text style={[type.body, { fontWeight: "600", textDecorationLine: "underline" }]}>Got it</Text>
       </Pressable>
     </View>
   );

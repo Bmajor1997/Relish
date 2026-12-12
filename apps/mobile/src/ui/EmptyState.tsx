@@ -23,7 +23,7 @@ export function EmptyState({
   return (
     <View style={styles.box} testID={testID}>
       <View style={styles.circle} accessible={false} importantForAccessibility="no-hide-descendants">
-        <Ionicons name={icon} size={28} color={colors.accentInk} />
+        <Ionicons name={icon} size={28} color={colors.muted} />
       </View>
       <Text style={[type.heading, styles.title]} accessibilityRole="header">
         {title}
@@ -43,7 +43,7 @@ const create_styles = (colors: Palette) =>
       borderRadius: 32,
       alignItems: "center",
       justifyContent: "center",
-      backgroundColor: colors.accentTint,
+      backgroundColor: colors.raised,
       marginBottom: 4,
     },
     title: { marginTop: 0, marginBottom: 0, textAlign: "center" },

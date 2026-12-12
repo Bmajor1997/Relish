@@ -2,6 +2,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useEffect } from "react";
 import { AccessibilityInfo, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
 import { useTheme, useThemedStyles, type Palette } from "./theme";
+import { pressed_style } from "./pressed";
 
 /**
  * A one-time tip: a small bubble with an arrow pointing at the feature it explains, and a button to dismiss it.
@@ -43,7 +44,7 @@ export function TipBubble({
           accessibilityLabel="Dismiss tip"
           onPress={on_dismiss}
           hitSlop={8}
-          style={({ pressed }) => [styles.close, pressed && { opacity: 0.6 }]}
+          style={({ pressed }) => [styles.close, pressed_style(pressed)]}
         >
           <Ionicons name="close" size={20} color={colors.accentText} />
         </Pressable>

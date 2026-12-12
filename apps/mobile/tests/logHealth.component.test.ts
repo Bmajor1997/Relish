@@ -3,7 +3,7 @@
 // sheet, and "Show calories" off leaving no calories anywhere in the log.
 import { createRequire } from "node:module";
 import { createElement, type ReactElement } from "react";
-import { beforeEach, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 type Instance = {
   type: unknown;
@@ -62,8 +62,30 @@ vi.mock("../src/ui/theme", async () => {
     useThemedStyles: (f: (c: object) => unknown) => f({}),
     Button: ({ label, onPress, disabled }: { label: string; onPress: () => void; disabled?: boolean }) =>
       h("Pressable", { accessibilityLabel: label, onPress, disabled, testID: `button:${label}` }, h("Text", null, label)),
-    Chip: ({ label, onPress, selected }: { label: string; onPress: () => void; selected?: boolean }) =>
-      h("Pressable", { accessibilityLabel: label, onPress, accessibilityState: { selected: Boolean(selected) }, testID: `chip:${label}` }),
+    Chip: ({
+      label,
+      onPress,
+      onLongPress,
+      selected,
+      accessibility_label,
+    }: {
+      label: string;
+      onPress: () => void;
+      onLongPress?: () => void;
+      selected?: boolean;
+      accessibility_label?: string;
+    }) =>
+      h(
+        "Pressable",
+        {
+          accessibilityLabel: accessibility_label ?? label,
+          onPress,
+          onLongPress,
+          accessibilityState: { selected: Boolean(selected) },
+          testID: `chip:${label}`,
+        },
+        h("Text", null, label),
+      ),
     Notice: ({ children }: { children: string }) => h("Text", null, children),
   };
 });
@@ -656,7 +678,7 @@ it("shows estimate privacy once, then keeps the same notice behind the field's i
     );
   let screen = await render(form());
   expect(text(screen)).toContain("Automatic estimates send this description");
-  await press(screen, "Dismiss estimate privacy note");
+  await press(screen, "Dismiss the estimate privacy note");
   expect(text(screen)).not.toContain("Automatic estimates send this description");
   await act(async () => screen.unmount());
   screen = await render(form());
@@ -725,4 +747,257 @@ it("lets long Log field labels wrap while keeping the privacy action in reserved
     expect(text_label.props.numberOfLines).toBeUndefined();
     await act(async () => screen.unmount());
   }
+});
+
+// Expert polish, Part D.
+const { quick_picks, relog } = await import("../src/log/quickRelog");
+const days_ago = (n: number, hour = 8) => {
+  const d = new Date();
+  d.setDate(d.getDate() - n);
+  d.setHours(hour, 0, 0, 0);
+  return local_at(d);
+};
+async function a_usual_month() {
+  const log = create_portion_log(memory_storage(), "u1");
+  mocks.app = { log, set_current: vi.fn() };
+  const coffee = {
+    kind: "cocktail" as const,
+    name: "Coffee",
+    calories: 5,
+    estimated: true,
+    extras: { protein_g: 0, fiber_g: 0, fruit_veg_servings: 0, carbs_g: 1 },
+  };
+  for (const n of [1, 2, 3, 4]) await log.add_manual({ ...coffee, at: days_ago(n) });
+  for (const n of [1, 2, 3]) await log.add_manual({ kind: "cocktail", name: "Water", at: days_ago(n, 9), calories: 0 });
+  for (const n of [2, 5])
+    await log.add({ kind: "meal", recipe: CHANA, version: "Vegan", amount: 1, at: days_ago(n, 19), bundled_id: "chana-masala" });
+  for (const n of [3, 6]) await log.add_manual({ kind: "meal", name: "oatmeal ", at: days_ago(n, 7), calories: 300 });
+  await log.add_manual({ kind: "meal", name: "Pizza", at: days_ago(1, 20), calories: 800 });
+  // Too long ago to count.
+  for (const n of [40, 41, 42]) await log.add_manual({ kind: "meal", name: "Toast", at: days_ago(n), calories: 200 });
+  return log;
+}
+
+describe("quick re-log (D3)", () => {
+  it("picks the 3 most frequent entries of the last 30 days, by name and by recipe, used at least twice", async () => {
+    const log = await a_usual_month();
+    const picks = quick_picks(await log.list(), new Date());
+    expect(picks.map((p) => p.label)).toEqual(["Coffee", "Water", CHANA.title]);
+    expect(picks).toHaveLength(3);
+    expect(picks.map((p) => p.uses)).toEqual([4, 3, 2]);
+    // A tie (Chana Masala's Vegan version and oatmeal, twice each) goes to the one logged most recently.
+    expect(picks[2].label).toBe(CHANA.title);
+    expect(picks.map((p) => p.label)).not.toContain("Pizza");
+    expect(picks.map((p) => p.label)).not.toContain("Toast");
+    expect(quick_picks(await log.list(), new Date(), 10).map((p) => p.label)).toContain("oatmeal");
+  });
+  it("logs a copy now with its stored calories and extras", async () => {
+    const log = await a_usual_month();
+    const [coffee] = quick_picks(await log.list(), new Date());
+    const added = await relog(log, coffee.entry);
+    expect(added).toMatchObject({ manual: true, name: "Coffee", calories: 5, estimated: true, extras: { carbs_g: 1 } });
+    expect(added.at.slice(0, 10)).toBe(local_at(new Date()).slice(0, 10));
+    const recipe = quick_picks(await log.list(), new Date()).find((p) => !p.entry.manual)!;
+    expect(await relog(log, recipe.entry)).toMatchObject({ version: "Vegan", amount: 1, bundled_id: "chana-masala" });
+  });
+  it("shows the chips under Nothing logged yet, logs one tap at once with Undo, and hides when there's nothing to suggest", async () => {
+    const log = await a_usual_month();
+    const tree = await render(with_settings(true));
+    await settle();
+    const empty = tree.root.findAllByProps({ testID: "log-empty" })[0];
+    expect(empty.findAllByProps({ testID: "log-again" })).toHaveLength(1);
+    await press(tree, "Log Coffee again");
+    await settle();
+    expect(text(tree)).toContain("Logged Coffee");
+    const today = local_at(new Date()).slice(0, 10);
+    expect((await log.list()).filter((e) => e.at.startsWith(today)).map((e) => (e.manual ? e.name : ""))).toEqual(["Coffee"]);
+    // Today has an entry now: the row moves under the Today card, and the empty state goes.
+    expect(tree.root.findAllByProps({ testID: "log-empty" })).toHaveLength(0);
+    expect(tree.root.findAllByProps({ testID: "log-again" })).toHaveLength(1);
+    await press(tree, "Undo adding Coffee");
+    await settle();
+    expect((await log.list()).filter((e) => e.at.startsWith(today))).toHaveLength(0);
+    await act(async () => tree.unmount());
+    mocks.app = { log: create_portion_log(memory_storage(), "u1"), set_current: vi.fn() };
+    const fresh = await render(with_settings(true));
+    await settle();
+    expect(fresh.root.findAllByProps({ testID: "log-again" })).toHaveLength(0);
+  });
+  it("opens a held chip in Add food or drink, filled in, to change it first", async () => {
+    await a_usual_month();
+    const tree = await render(with_settings(true));
+    await settle();
+    const chip = tree.root.findAllByProps({ accessibilityLabel: "Log Coffee again" }).filter((i) => i.props.onLongPress)[0];
+    await act(async () => (chip.props.onLongPress as () => void)());
+    await settle();
+    expect(text(tree)).toContain("Add food or drink");
+    const input = tree.root
+      .findAllByProps({ accessibilityLabel: "What did you have?" })
+      .find((i) => typeof i.props.onChangeText === "function")!;
+    expect(input.props.value).toBe("Coffee");
+    expect(text(tree)).toContain("About 5 calories");
+  });
+});
+
+describe("the Today card (D1, D2)", () => {
+  it("holds Today and the ⓘ button on one header row, with no separate row for the ⓘ", async () => {
+    await a_logged_day();
+    const tree = await render(with_settings(true));
+    await settle();
+    const header = tree.root.findAllByProps({ testID: "log-today-header" })[0];
+    const buttons = (root: Instance) =>
+      root.findAll((i) => i.props.accessibilityLabel === "About this section" && typeof i.props.onPress === "function");
+    expect(buttons(header)).toHaveLength(1);
+    expect(buttons(tree.root)).toHaveLength(1);
+    expect(JSON.stringify(header.findAll((i) => i.props.accessibilityRole === "header").map((i) => i.props.children))).toContain("Today");
+  });
+  it("shows Edit goal and This week as quiet text buttons, and Show all nutrition as a disclosure row at the bottom", async () => {
+    const log = await a_logged_day();
+    await log.set_goals({ daily: 2000, weekly: null, track: "daily" });
+    const tree = await render(with_settings(true));
+    await settle();
+    for (const label of ["Edit goal", "This week"]) {
+      const button = tree.root.findAllByProps({ accessibilityLabel: label }).filter((i) => i.props.onPress)[0];
+      const style = Object.assign(
+        {},
+        ...[(button.props.style as (s: { pressed: boolean }) => unknown)({ pressed: false })].flat(3).filter(Boolean),
+      );
+      expect(style.borderWidth ?? 0, label).toBe(0);
+      expect(style.minHeight).toBeGreaterThanOrEqual(44);
+    }
+    const card = tree.root.findAllByProps({ testID: "log-today" })[0];
+    const toggle = () => tree.root.findAllByProps({ testID: "log-nutrition-toggle" }).filter((i) => i.props.onPress)[0];
+    expect(card.findAll((i) => i === toggle())).toHaveLength(1);
+    expect(toggle().props.accessibilityState).toEqual({ expanded: false });
+    const chevron = () => tree.root.findAllByProps({ testID: "log-nutrition-chevron" })[0];
+    expect(chevron().props.style).toEqual({ transform: [{ rotate: "0deg" }] });
+    await press(tree, "Show all nutrition");
+    expect(toggle().props.accessibilityLabel).toBe("Hide nutrition");
+    expect(toggle().props.accessibilityState).toEqual({ expanded: true });
+    expect(chevron().props.style).toEqual({ transform: [{ rotate: "180deg" }] });
+  });
+});
+
+describe("the Log entry page (D4)", () => {
+  it("says Estimated, Entered or the recipe version under the title, as the list does, never Manual entry", async () => {
+    const log = await a_logged_day();
+    const entered = await log.add_manual({ kind: "meal", name: "Apple", at: local_at(new Date()), calories: 95 });
+    const entries = await log.list();
+    const estimated = entries.find((e) => e.manual && e.estimated)!;
+    const portion = entries.find((e) => !e.manual)!;
+    for (const [entry, line] of [
+      [estimated, "Estimated"],
+      [entered, "Entered"],
+      [portion, "Meal · Regular version"],
+    ] as const) {
+      mocks.params = { id: entry.id };
+      const page = await render(createElement(LogEntryScreen));
+      await settle();
+      expect(text(page)).toContain(`"${line}"`);
+      expect(text(page)).not.toContain("Manual entry");
+      await act(async () => page.unmount());
+    }
+  });
+});
+
+const { portion_choices } = await import("../src/log/estimate");
+describe("Add food or drink (E1-E4)", () => {
+  const one = (name: string, unit: string, quantity = 1) => ({
+    items: [{ name, kind: "food" as const, quantity, unit, grams_or_ml: 0, calories: 700, confidence: "high" as const }],
+    total_calories: 700,
+    understood_as: "",
+  });
+  const form = async (estimate: ReturnType<typeof one> | null) => {
+    const log = create_portion_log(memory_storage(), "add");
+    const calorie_estimate = vi.fn(async () => {
+      if (!estimate) throw new Error("offline");
+      return estimate;
+    });
+    mocks.app = { log, api: { calorie_estimate }, user: { uid: "add" } };
+    const values = { ...DEFAULT_ONBOARDING, estimate_privacy_seen: true, show_calories: true };
+    return render(
+      createElement(
+        OnboardingContext.Provider,
+        { value: { loaded: true, values, update: () => {} } },
+        createElement(ManualLogForm, { log, on_saved: () => {}, on_cancel: () => {} }),
+      ),
+    );
+  };
+  const wait_for_estimate = () => act(async () => new Promise((r) => setTimeout(r, 650)));
+  it("puts a compact Food / Drink control on the label's line, chosen on its own and still changeable (E1)", async () => {
+    const screen = await form(one("burger", "burger"));
+    const tabs = screen.root.findAllByProps({ testID: "segmented-tabs" })[0];
+    expect(tabs.props.accessibilityLabel).toBe("Food or drink");
+    // It sits in the same row as the field's label.
+    let row: Instance | null = tabs as Instance & { parent: Instance | null };
+    while (row && !row.findAll((i) => i.props.children === "What did you have?").length)
+      row = (row as unknown as { parent: Instance | null }).parent;
+    expect(row).not.toBeNull();
+    expect(Object.assign({}, ...[tabs.props.style].flat())).toMatchObject({ alignSelf: "flex-end" });
+    await type_into(screen, "What did you have?", "a glass of wine");
+    const selected = () =>
+      screen.root.findAll(
+        (i) => i.props.accessibilityRole === "tab" && (i.props.accessibilityState as { selected?: boolean })?.selected === true,
+      )[0].props.accessibilityLabel;
+    expect(selected()).toBe("Drink, tab, 2 of 2");
+    await press(screen, "Food");
+    expect(selected()).toBe("Food, tab, 1 of 2");
+    await act(async () => screen.unmount());
+  });
+  it("puts the pencil beside the total and has no separate Edit calories link (E2)", async () => {
+    const screen = await form(one("burger", "burger"));
+    await type_into(screen, "What did you have?", "a burger");
+    await wait_for_estimate();
+    const edits = screen.root.findAll((i) => i.props.accessibilityLabel === "Edit calories" && typeof i.props.onPress === "function");
+    expect(edits).toHaveLength(1);
+    expect(edits[0].findAll((i) => i.props.name === "create-outline")).toHaveLength(1);
+    const total_row = (edits[0] as unknown as { parent: Instance }).parent;
+    expect(JSON.stringify(total_row.findAll((i) => i.type === "Text").map((i) => i.props.children))).toContain("About 700 calories");
+    await press(screen, "Edit calories");
+    expect(
+      screen.root.findAll((i) => i.props.accessibilityLabel === "Calories for what you had" && typeof i.props.onChangeText === "function"),
+    ).toHaveLength(1);
+    await act(async () => screen.unmount());
+  });
+  it("names portions by the item's unit, or Half / As described / Double for several items, and keeps the choice selected (E3)", async () => {
+    expect(portion_choices(one("burger", "burger")).map((p) => p.label)).toEqual(["½ burger", "1 burger", "2 burgers"]);
+    expect(portion_choices(one("Gatorade", "bottle")).map((p) => p.label)).toEqual(["½ bottle", "1 bottle", "2 bottles"]);
+    expect(portion_choices(one("orange juice", "glass")).map((p) => p.label)).toEqual(["½ glass", "1 glass", "2 glasses"]);
+    const several = { ...one("toast", "slice"), items: [...one("toast", "slice").items, ...one("eggs", "egg", 2).items] };
+    expect(portion_choices(several)).toEqual([
+      { multiplier: 0.5, label: "Half" },
+      { multiplier: 1, label: "As described" },
+      { multiplier: 2, label: "Double" },
+    ]);
+    const screen = await form(one("burger", "burger"));
+    await type_into(screen, "What did you have?", "a burger");
+    await wait_for_estimate();
+    const chip = (label: string) => screen.root.findAllByProps({ testID: `chip:${label}` })[0];
+    expect(chip("1 burger").props.accessibilityState).toEqual({ selected: true });
+    await press(screen, "2 burgers");
+    expect(chip("2 burgers").props.accessibilityState).toEqual({ selected: true });
+    expect(chip("1 burger").props.accessibilityState).toEqual({ selected: false });
+    expect(text(screen)).toContain("About 1,400 calories");
+    await act(async () => screen.unmount());
+  });
+  it("dismisses the privacy note with Got it (E4)", async () => {
+    const log = create_portion_log(memory_storage(), "got-it");
+    mocks.app = { log, api: {}, user: { uid: "got-it" } };
+    const values = { ...DEFAULT_ONBOARDING, estimate_privacy_seen: false };
+    const screen = await render(
+      createElement(
+        OnboardingContext.Provider,
+        { value: { loaded: true, values, update: () => {} } },
+        createElement(ManualLogForm, { log, on_saved: () => {}, on_cancel: () => {} }),
+      ),
+    );
+    const button = screen.root.findAll(
+      (i) => i.props.accessibilityLabel === "Dismiss the estimate privacy note" && typeof i.props.onPress === "function",
+    )[0];
+    expect(button.props.accessibilityRole).toBe("button");
+    expect(JSON.stringify(button.findAll((i) => i.type === "Text").map((i) => i.props.children))).toContain("Got it");
+    await press(screen, "Dismiss the estimate privacy note");
+    expect(text(screen)).not.toContain("Automatic estimates send this description");
+    await act(async () => screen.unmount());
+  });
 });

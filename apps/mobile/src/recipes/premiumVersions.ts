@@ -44,3 +44,29 @@ export function additions_for(profile: DietProfile, kind: Kind): Addition[] {
   const vegetarian = vegan || profile.fits.includes("vegetarian");
   return [...(vegetarian ? (["non-vegetarian"] as const) : []), ...(vegan ? (["non-vegan"] as const) : [])];
 }
+
+/** What the app knows about the account's plan: Premium, free, or not known yet (the allowance is still loading). */
+export type Plan = "premium" | "free" | "loading";
+
+/** The camera allowance's photos left as a plan: null is Premium, a number is a free account, undefined not known yet. */
+export const plan_from_allowance = (photos_left: number | null | undefined): Plan =>
+  photos_left === undefined ? "loading" : photos_left === null ? "premium" : "free";
+
+/**
+ * Whether opening this version asks for Premium: the same rule the recipe page uses before it opens one. Lighter, the
+ * vegetarian and vegan versions and the "add meat / add dairy" versions are Premium, except the free bundled samples.
+ * The other diets (gluten-free, dairy-free…) are free within the server's allowance.
+ */
+export function version_needs_premium(bundled_id: string | undefined, key: string | null): boolean {
+  if (key === null || is_free_bundled_version(bundled_id, key)) return false;
+  return key === "lighter" || key === "non-vegetarian" || key === "non-vegan" || is_premium_diet(key as Diet);
+}
+
+/**
+ * Whether a version shows a lock: only when this person can't open it. Premium members never see one; neither does
+ * anyone while the plan is still loading (opening the version checks the plan with the server), nor for the version
+ * already on screen.
+ */
+export function version_locked(version: { premium: boolean; selected: boolean }, plan: Plan): boolean {
+  return plan === "free" && version.premium && !version.selected;
+}

@@ -1,4 +1,13 @@
 // The light and dark colours. Kept apart from theme.tsx so plain code and tests can read them.
+//
+// HOW THE ACCENT IS USED (one rule for every screen, checked by tests/accentUse.component.test.ts):
+// - The accent (coral unless changed in Settings) is only for the ONE primary button on a screen and for SELECTED
+//   states: the selected tab or pill, a selected chip or card, switches and progress bars.
+// - Everything else is neutral. Kicker labels ("Meal", "Drink") are muted text. Secondary links ("Show all
+//   nutrition", "About allergens", "See all", "Edit calories", "Show regular") use the normal text colour with an
+//   underline or a chevron, or the muted style. Outlined pills ("Edit goal", "This week") and secondary buttons use a
+//   neutral surface or a neutral outline with normal text. Decorative icons are muted or text-coloured.
+// - Status is never told by colour alone: the green "Fits" tags also carry a check icon and the word "Fits".
 
 export type Scheme = "light" | "dark";
 
@@ -26,6 +35,9 @@ export type Palette = {
   /** The green behind the "Plant-packed" label, with white text on top (5:1 contrast). */
   fresh: string;
   freshText: string;
+  /** The soft green behind a "Fits vegan" tag on the recipe page, with fits_text on top (7:1 or more in both themes). */
+  fits_bg: string;
+  fits_text: string;
   /**
    * The Log's calorie bar and legend: where calories came from. Fixed (never the accent), at least 3:1 against the
    * card and the empty track in their theme, and told apart under protanopia and deuteranopia (tests/accentContrast).
@@ -64,6 +76,8 @@ export const DARK_COLORS: Palette = {
   border: "#2E2E33",
   fresh: "#15803D",
   freshText: "#FFFFFF",
+  fits_bg: "#15291C",
+  fits_text: "#A8E4B8",
   macro_protein: "#29A8F0",
   macro_carbs: "#807A52",
   macro_fat: "#A66BFF",
@@ -93,6 +107,8 @@ export const LIGHT_COLORS: Palette = {
   border: "#E4DDD8",
   fresh: "#15803D",
   freshText: "#FFFFFF",
+  fits_bg: "#E4F2E7",
+  fits_text: "#1E5631",
   macro_protein: "#0080BD",
   macro_carbs: "#3F351E",
   macro_fat: "#5B21B6",

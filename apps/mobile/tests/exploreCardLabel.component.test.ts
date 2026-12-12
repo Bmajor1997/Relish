@@ -405,16 +405,84 @@ it("clearing filters also turns off Use my pantry", async () => {
   expect(text_of(row("margarita"))).not.toMatch(/✓/);
 });
 // Codex, #190: a drink card with a two-line title, the drink tag and the pantry tag overflowed the fixed height.
-it("pantry results make every card tall enough for the pantry tag", async () => {
-  mocks.params = { pantry: "1" };
-  mocks.pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
-  await render();
-  await search("chana");
-  const pantry_height = (row("chana-masala").props.style as { height: number }).height;
-  mocks.params = {};
-  await render();
-  await search("chana");
-  expect(pantry_height - (row("chana-masala").props.style as { height: number }).height).toBeGreaterThanOrEqual(36);
+describe("card heights and the bookmark (F1)", () => {
+  const style_of = (node: Instance) =>
+    Object.assign(
+      {},
+      ...[typeof node.props.style === "function" ? node.props.style({ pressed: false }) : node.props.style].flat(3).filter(Boolean),
+    );
+  it("sizes cards to their content, stretches a grid row's cards to its tallest, and has no empty badge area", async () => {
+    await render();
+    await search("chana");
+    const card = row("chana-masala");
+    expect(style_of(card).height).toBeUndefined();
+    const grid = nodes((node) => node.props.testID === "explore-grid-row")[0];
+    expect(style_of(grid)).toMatchObject({ flexDirection: "row", alignItems: "stretch" });
+    // No reserved space for badges a card doesn't have.
+    for (const view of card.findAll((node) => node.type === "View" && !node.findAll((n) => n.type === "Image").length))
+      expect(style_of(view).minHeight ?? 0).toBe(0);
+  });
+  it("takes the pantry tag's room only in a row where a card has the tag", async () => {
+    mocks.params = { pantry: "1" };
+    mocks.pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
+    await render();
+    await search("chana");
+    const tagged = row("chana-masala").findAll(
+      (node) => node.props.accessible === true && /^Have /i.test(String(node.props.accessibilityLabel)),
+    );
+    expect(tagged).toHaveLength(1);
+    // The grid stretches the other card in the row to match; nothing fixed is added to rows without a tag.
+    mocks.params = {};
+    await render();
+    await search("chana");
+    expect(row("chana-masala").findAll((node) => /^Have /i.test(String(node.props.accessibilityLabel)))).toHaveLength(0);
+    expect(style_of(row("chana-masala")).height).toBeUndefined();
+  });
+  it("draws a 32-point bookmark with a subtle background inside a 44-point touch area", async () => {
+    await render();
+    await search("chana");
+    const bookmark = row("chana-masala").findAll((node) => node.props.testID === "explore-bookmark")[0];
+    expect(style_of(bookmark)).toMatchObject({ width: 44, height: 44 });
+    const circle = bookmark.findAll((node) => node.props.testID === "explore-bookmark-circle")[0];
+    expect(style_of(circle)).toMatchObject({ width: 32, height: 32, borderRadius: 16 });
+    expect(style_of(circle)).toHaveProperty("backgroundColor");
+  });
+});
+
+const { active_filters_text } = await import("../src/app/(tabs)/explore");
+describe("the Filters sheet (F2)", () => {
+  const in_scroll = (node: Instance) => {
+    for (let at: Instance | null = node; at; at = (at as unknown as { parent: Instance | null }).parent)
+      if (at.type === "ScrollView") return true;
+    return false;
+  };
+  it("puts Sort first, pins Clear all and Show N recipes under the list, and shows × only on chips that are on and not the default", async () => {
+    await render();
+    await filters();
+    const sheet_headers = headers().slice(headers().indexOf("Filters") + 1);
+    expect(sheet_headers[0]).toBe("Sort");
+    const footer = nodes((node) => node.props.testID === "filters-footer")[0];
+    expect(in_scroll(footer)).toBe(false);
+    expect(
+      footer.findAll((node) => node.props.accessibilityLabel === "Clear all" && typeof node.props.onPress === "function"),
+    ).toHaveLength(1);
+    expect(footer.findAll((node) => /^Show \d+ recipes?$/.test(String(node.props.accessibilityLabel)))).toHaveLength(1);
+    const chip = (label: string) => nodes((node) => node.type === "Chip" && node.props.label === label)[0];
+    expect(chip("Any time").props.selected).toBe(true);
+    expect(chip("Any time").props.removable).toBe(false);
+    expect(chip("30 min or less").props.removable).toBe(true);
+    // A single chip sits in a wrapping row, so it keeps its own width.
+    const veggie = nodes((node) => node.props.testID === "filters-veggie")[0];
+    expect(veggie.props.style).toMatchObject({ flexDirection: "row", flexWrap: "wrap" });
+    expect(text_of(footer)).toContain("No active filters");
+    await tap("30 min or less");
+    expect(text_of(nodes((node) => node.props.testID === "filters-footer")[0])).toContain("1 active filter");
+  });
+  it("writes active filters with correct plurals", () => {
+    expect(active_filters_text(0)).toBe("No active filters");
+    expect(active_filters_text(1)).toBe("1 active filter");
+    expect(active_filters_text(2)).toBe("2 active filters");
+  });
 });
 it("bookmarks save and unsave, guard double taps, and route to the existing paywall at the free Saved limit", async () => {
   await render();

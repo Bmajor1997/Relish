@@ -21,6 +21,7 @@ import { useOpeningDiet } from "../recipes/useOpenWallDish";
 import { saved_cover } from "../saved/savedCover";
 import { CardBadges, spoken_badges } from "../health/HealthBadges";
 import { ROW_CARD_BADGE_LIMIT } from "../health/rules";
+import { pressed_style } from "../ui/pressed";
 import { RecipeCover } from "../ui/RecipeCover";
 import { UndoBar } from "../ui/UndoBar";
 import { useTheme } from "../ui/theme";
@@ -185,7 +186,10 @@ export function TonightCard({
             accessibilityLabel={`${planned ? title : `Tonight's pick: ${title}`}. ${candidate.kind === "meal" ? "Meal" : "Drink"}, ${minutes === null ? "time unavailable" : `${minutes} minutes`}${spoken_badges(badges)}.`}
             accessibilityHint="Opens the recipe"
             onPress={() => void open(candidate)}
-            style={{ minHeight: tile * 0.75, paddingTop: tile * 0.38, justifyContent: "flex-end" }}
+            style={({ pressed }) => [
+              { minHeight: tile * 0.75, paddingTop: tile * 0.38, justifyContent: "flex-end" },
+              pressed_style(pressed),
+            ]}
           >
             <View pointerEvents="none" style={{ position: "absolute", top: 0, bottom: 0, left: 0, right: 0 }}>
               <RecipeCover
@@ -215,17 +219,20 @@ export function TonightCard({
               accessibilityRole="button"
               accessibilityLabel={`Open ${drink_version ? `${drink_version} ` : ""}${pairing.drink.name} recipe, Drink`}
               onPress={() => void open(suggestions[1])}
-              style={{
-                position: "absolute",
-                top: 12,
-                right: 12,
-                width: 60,
-                height: 60,
-                borderRadius: 30,
-                overflow: "hidden",
-                borderWidth: 2,
-                borderColor: colors.photoText,
-              }}
+              style={({ pressed }) => [
+                {
+                  position: "absolute",
+                  top: 12,
+                  right: 12,
+                  width: 60,
+                  height: 60,
+                  borderRadius: 30,
+                  overflow: "hidden",
+                  borderWidth: 2,
+                  borderColor: colors.photoText,
+                },
+                pressed_style(pressed),
+              ]}
             >
               <RecipeCover
                 id={pairing.drink.id}
@@ -248,7 +255,9 @@ export function TonightCard({
               onPress={() => void open(candidate, !planned)}
               style={{ minHeight: 44, justifyContent: "center" }}
             >
-              <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>{planned ? "Open recipe" : "Cook tonight"}</Text>
+              <Text style={[type.body, { fontWeight: "600", textDecorationLine: "underline" }]}>
+                {planned ? "Open recipe" : "Cook tonight"}
+              </Text>
             </Pressable>
             {!planned && alcohol_free_option && (
               <Pressable
@@ -258,7 +267,7 @@ export function TonightCard({
                 onPress={() => set_chose_alcohol_free(`${today}|${pairing.drink.id}`)}
                 style={{ minHeight: 44, justifyContent: "center" }}
               >
-                <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>Make it alcohol-free</Text>
+                <Text style={[type.body, { fontWeight: "600", textDecorationLine: "underline" }]}>Make it alcohol-free</Text>
               </Pressable>
             )}
             {!planned && (

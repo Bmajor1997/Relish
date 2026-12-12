@@ -2,6 +2,7 @@
 // Screens read the current colours with useTheme(), and build their styles with useThemedStyles(create_styles).
 import { createContext, type ReactNode, useContext, useMemo } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, type TextStyle, View } from "react-native";
+import { pressed_style } from "./pressed";
 import { type AccentColor, DARK_COLORS, LIGHT_COLORS, palette_for, type Palette, type Scheme } from "./palette";
 
 /** Serif display font for titles (Fraunces, loaded in the root layout). Body text stays in the phone's own font. */
@@ -103,11 +104,19 @@ export function Chip({
   selected,
   removable = false,
   onPress,
+  onLongPress,
+  hint,
+  accessibility_label,
 }: {
   label: string;
   selected?: boolean;
   removable?: boolean;
   onPress: () => void;
+  /** A second action on a long press (the Log's "Log again" chips open the entry to change it first). */
+  onLongPress?: () => void;
+  hint?: string;
+  /** What screen readers say, when it should differ from the label. */
+  accessibility_label?: string;
 }) {
   const { colors } = useTheme();
   const styles = useThemedStyles(create_styles);
@@ -115,11 +124,18 @@ export function Chip({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={accessibility_label ?? label}
       accessibilityState={{ selected: Boolean(selected) }}
-      accessibilityHint={can_remove ? "Double-tap to remove this filter" : undefined}
+      accessibilityHint={can_remove ? "Double-tap to remove this filter" : hint}
+      accessibilityActions={onLongPress ? [{ name: "longpress", label: "Change it first" }] : undefined}
+      onAccessibilityAction={onLongPress ? (event) => event.nativeEvent.actionName === "longpress" && onLongPress() : undefined}
       onPress={onPress}
-      style={[styles.chip, selected && { backgroundColor: colors.accent, borderColor: colors.accent }]}
+      onLongPress={onLongPress}
+      style={({ pressed }) => [
+        styles.chip,
+        selected && { backgroundColor: colors.accent, borderColor: colors.accent },
+        pressed_style(pressed),
+      ]}
     >
       <Text style={[styles.chipLabel, selected && { color: colors.accentText }]}>
         {label}
