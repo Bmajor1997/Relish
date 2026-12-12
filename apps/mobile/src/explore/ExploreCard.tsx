@@ -23,6 +23,9 @@ export function card_facts(entry: Pick<ExploreResult, "recipe" | "dish">, show_c
   return out;
 }
 
+/** Extra card height for the pantry tag: its line, padding and the gap above it. */
+const PANTRY_TAG_ROOM = 36;
+
 export function ExploreCard({
   entry,
   width,
@@ -33,6 +36,7 @@ export function ExploreCard({
   badge_limit = GRID_CARD_BADGE_LIMIT,
   alcohol_free = false,
   pantry_coverage,
+  reserve_pantry_tag = false,
 }: {
   entry: ExploreResult;
   /** One badge in a row, two in a grid (health/rules.ts). */
@@ -40,6 +44,8 @@ export function ExploreCard({
   /** A drink in an alcohol-free row: the card shows, and opens, its alcohol-free version. */
   alcohol_free?: boolean;
   pantry_coverage?: string;
+  /** In "Use my pantry" results every card makes room for the pantry tag, so a row stays one height. */
+  reserve_pantry_tag?: boolean;
   width: number;
   saved: boolean;
   busy: boolean;
@@ -77,7 +83,8 @@ export function ExploreCard({
       testID={`explore-card-${dish.id}`}
       style={{
         width,
-        height: width * 0.75 + (fontScale > 1.4 ? 240 : 184) * fontScale,
+        // Title (2 lines), details, the drink tag and the badges fit in 184; the pantry tag needs 36 more (Codex, #190).
+        height: width * 0.75 + ((fontScale > 1.4 ? 240 : 184) + (reserve_pantry_tag ? PANTRY_TAG_ROOM : 0)) * fontScale,
         backgroundColor: colors.surface,
         borderRadius: 16,
         overflow: "hidden",
@@ -107,7 +114,9 @@ export function ExploreCard({
           )}
           {pantry_coverage && (
             <View style={tag_style} accessible accessibilityLabel={pantry_coverage}>
-              <Text style={type.muted}>{pantry_coverage.replace(/^Have /i, "")} ✓</Text>
+              <Text numberOfLines={fontScale > 1.4 ? undefined : 1} style={type.muted}>
+                {pantry_coverage.replace(/^Have /i, "")} ✓
+              </Text>
             </View>
           )}
           <View style={{ minHeight: 28 * fontScale, gap: 8 }}>

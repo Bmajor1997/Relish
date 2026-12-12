@@ -246,8 +246,10 @@ export default function ExploreScreen() {
     search_box.current?.blur();
     remember(value);
   };
+  // "Clear all" and "Clear filters" clear everything the filter badge counts, "Use my pantry" included.
   const reset = (clear_query = false) => {
     set_filters(DEFAULT_EXPLORE_FILTERS);
+    set_pantry_mode(false);
     set_grid(false);
     forget_route();
     if (clear_query) set_query("");
@@ -278,6 +280,7 @@ export default function ExploreScreen() {
         badge_limit={in_row ? ROW_CARD_BADGE_LIMIT : undefined}
         alcohol_free={alcohol_free}
         pantry_coverage={pantry_mode ? match_labels.get(entry.dish.id) : undefined}
+        reserve_pantry_tag={pantry_mode}
         saved={!!bookmarks.find(shown)}
         busy={bookmarks.busy.has(entry.dish.id)}
         on_open={() => {

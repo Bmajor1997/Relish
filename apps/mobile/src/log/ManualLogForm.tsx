@@ -8,7 +8,7 @@ import { COLLECTION } from "../recipes/collectionPhotos";
 import { opening_recipe } from "../recipes/cardLabel";
 import { built_facts } from "../recipes/nutrition";
 import { log_entry_for } from "./logEntry";
-import { entry_extras, extras_summary, serving_extras } from "./extras";
+import { entry_extras, extras_summary, serving_extras, stored_extras } from "./extras";
 import { useHealthSettings } from "../health/useHealth";
 import { calorie_input, entry_calories } from "./calories";
 import { entry_title } from "./logDisplay";
@@ -226,7 +226,8 @@ export function ManualLogForm({
     const calories = item.entry ? entry_calories(item.entry) : recipe ? built_facts(recipe)?.nutrition?.per_serving.calories : null;
     const quantity = item.entry && !item.entry.manual ? item.entry.amount : 1;
     const unit = item.entry?.manual ? "portion" : next_kind === "cocktail" ? "drink" : "serving";
-    // Protein, fiber and fruit and veg come along, like the calories: for the whole past entry, or a recipe serving.
+    // Every stored extra comes along, like the calories: macros, fruit and veg, and a drink's alcohol grams, for the
+    // whole past entry or a recipe serving. Leaving alcohol_g out sent a repeated beer's alcohol to "Other".
     const extras = item.entry ? entry_extras(item.entry) : recipe ? serving_extras(recipe, next_kind) : null;
     if (calories != null)
       set_estimate({
@@ -240,9 +241,7 @@ export function ManualLogForm({
               unit,
               grams_or_ml: 0,
               calories: Math.round(calories),
-              protein_g: extras?.protein_g,
-              fiber_g: extras?.fiber_g,
-              fruit_veg_servings: extras?.fruit_veg_servings,
+              ...stored_extras(extras),
               confidence: "high",
             },
           ],

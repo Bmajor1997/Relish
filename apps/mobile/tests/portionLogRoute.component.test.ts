@@ -580,6 +580,31 @@ it("recent multi-serving suggestions save the portion displayed instead of the o
     await act(async () => form.unmount());
   }
 });
+// Codex, #190: picking a past estimated drink from the suggestions kept its calories but dropped alcohol_g (and the
+// macros), so the repeat's alcohol fell into "Other".
+it("a recent estimated drink keeps its alcohol and macros when logged again", async () => {
+  const { ManualLogForm } = await import("../src/log/ManualLogForm");
+  const { entry_alcohol_calories } = await import("../src/log/extras");
+  const log = create_portion_log(memory_storage(), "recent-beer");
+  await log.add_manual({
+    name: "Lager beer",
+    kind: "cocktail",
+    at: "2026-12-09T19:00",
+    calories: 150,
+    estimated: true,
+    extras: { protein_g: 2, carbs_g: 13, fat_g: 0, fiber_g: null, fruit_veg_servings: null, alcohol_g: 14 },
+  });
+  mocks.app = { log, user: { uid: "recent-beer" }, api: { calorie_estimate: vi.fn() } };
+  const saved = vi.fn();
+  const form = await render(createElement(ManualLogForm, { log, on_saved: saved, on_cancel: () => undefined }));
+  await type_into(form, "What did you have?", "Lager beer");
+  await press(form, "Lager beer");
+  await press(form, "Save entry");
+  const entry = saved.mock.calls[0][0];
+  expect(entry.extras).toMatchObject({ protein_g: 2, carbs_g: 13, alcohol_g: 14 });
+  expect(entry_alcohol_calories(entry)).toBe(98);
+  await act(async () => form.unmount());
+});
 it("editing only an estimated entry's time keeps About in the entry and daily total", async () => {
   const log = create_portion_log(memory_storage(), "time-estimate");
   const entry = await log.add_manual({ name: "Estimated soup", kind: "meal", at: "2026-12-09T12:00", calories: 200, estimated: true });

@@ -390,6 +390,32 @@ it("uses Kitchen pantry ingredients to filter Explore and shows coverage for the
   await tap("Close sheet");
   expect(row_ids()).toContain("margarita");
 });
+// Codex, #190: "Clear all" and "Clear filters" left "Use my pantry" on, still counted and still filtering.
+it("clearing filters also turns off Use my pantry", async () => {
+  mocks.params = { pantry: "1" };
+  mocks.pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
+  await render();
+  await search("margarita");
+  expect(row_ids()).toHaveLength(0);
+  await filters();
+  await tap("Clear all");
+  await tap("Close sheet");
+  await search("margarita");
+  expect(row_ids()).toContain("margarita");
+  expect(text_of(row("margarita"))).not.toMatch(/✓/);
+});
+// Codex, #190: a drink card with a two-line title, the drink tag and the pantry tag overflowed the fixed height.
+it("pantry results make every card tall enough for the pantry tag", async () => {
+  mocks.params = { pantry: "1" };
+  mocks.pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
+  await render();
+  await search("chana");
+  const pantry_height = (row("chana-masala").props.style as { height: number }).height;
+  mocks.params = {};
+  await render();
+  await search("chana");
+  expect(pantry_height - (row("chana-masala").props.style as { height: number }).height).toBeGreaterThanOrEqual(36);
+});
 it("bookmarks save and unsave, guard double taps, and route to the existing paywall at the free Saved limit", async () => {
   await render();
   await search("chana");
