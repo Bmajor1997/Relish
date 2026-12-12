@@ -35,3 +35,15 @@ describe("the design scale", () => {
     expect(off).toEqual([]);
   });
 });
+
+it("keeps section headings in sentence case instead of all caps", () => {
+  const off = checked.flatMap((file) =>
+    [...file.text.matchAll(/<Text\b[^>]*accessibilityRole="header"[^>]*>\s*([A-Z][A-Z &?]+)\s*<\/Text>/g)].map(
+      (m) => `${file.rel}: ${m[1].trim()}`,
+    ),
+  );
+  const groups = checked.flatMap((file) =>
+    [...file.text.matchAll(/<Group\s+title="([A-Z][A-Z &?]+)"/g)].map((m) => `${file.rel}: ${m[1]}`),
+  );
+  expect([...off, ...groups]).toEqual([]);
+});

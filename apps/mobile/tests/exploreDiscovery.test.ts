@@ -73,12 +73,28 @@ it("persists recent searches, serializes concurrent writes, deduplicates, caps a
     },
     removeItem: async () => {},
   };
-  const recent = create_recent_searches(storage);
+  const recent = create_recent_searches(storage, (query) => query.startsWith("search "));
   await Promise.all(Array.from({ length: 10 }, (_, index) => recent.add(`search ${index}`)));
   expect(await recent.list()).toEqual([9, 8, 7, 6, 5, 4, 3, 2].map((index) => `search ${index}`));
   await recent.add(" SEARCH 5 ");
-  expect((await recent.list())[0]).toBe("SEARCH 5");
-  expect(await create_recent_searches(storage).list()).toHaveLength(8);
+  expect((await recent.list())[0]).toBe("search 5");
+  expect(await create_recent_searches(storage, (query) => query.startsWith("search ")).list()).toHaveLength(8);
   await recent.clear();
   expect(await recent.list()).toEqual([]);
+});
+
+it("cleans legacy recent searches and skips unrun junk that matches no recipe or ingredient", async () => {
+  let raw = JSON.stringify(["m", "mojitoan", " MOJITO ", "mojito", "garlic"]);
+  const storage = {
+    getItem: async () => raw,
+    setItem: async (_key: string, value: string) => {
+      raw = value;
+    },
+    removeItem: async () => {},
+  };
+  const recent = create_recent_searches(storage);
+  expect(await recent.list()).toEqual(["mojito", "garlic"]);
+  expect(JSON.parse(raw)).toEqual(["mojito", "garlic"]);
+  expect(await recent.add("nonexistentzzzz")).toEqual(["mojito", "garlic"]);
+  expect(await recent.add("a")).toEqual(["mojito", "garlic"]);
 });

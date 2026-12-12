@@ -1102,7 +1102,9 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
 
           {guesses.length > 1 && (
             <>
-              <Text style={[type.label, { marginTop: 20 }]}>CLOSEST MATCHES</Text>
+              <Text style={type.heading} accessibilityRole="header">
+                Closest matches
+              </Text>
               <View style={styles.matches}>
                 {guesses.map((g, i) => (
                   <MatchCard
@@ -1485,7 +1487,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   const styles = useThemedStyles(create_styles);
   return (
     <View style={styles.stat} accessible accessibilityLabel={`${label}: ${value}`}>
-      <Text style={type.label}>{label.toUpperCase()}</Text>
+      <Text style={type.label}>{label}</Text>
       <Text style={styles.statValue}>{value}</Text>
     </View>
   );
@@ -1551,7 +1553,7 @@ const create_styles = (colors: Palette) =>
     body: { paddingHorizontal: 20 },
     findingRow: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 20, marginBottom: 16 },
     skeleton: { height: 16, borderRadius: 8, backgroundColor: colors.surface, marginBottom: 12 },
-    kicker: { color: colors.accentInk, fontSize: 12, fontWeight: "700", letterSpacing: 1.2, textTransform: "uppercase", marginTop: 16 },
+    kicker: { color: colors.accentInk, fontSize: 12, fontWeight: "700", letterSpacing: 1.2, marginTop: 16 },
     title: { color: colors.text, fontSize: 28, lineHeight: 34, fontFamily: fonts.display, marginTop: 4 },
     matches: { flexDirection: "row", gap: 12, marginTop: 12 },
     match: { flex: 1, borderRadius: 14, padding: 8, backgroundColor: colors.surface, borderWidth: 1.5, borderColor: "transparent" },

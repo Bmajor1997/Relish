@@ -1,4 +1,13 @@
-import { explore_title, search_text, type ExploreEntry, type ExploreFilters, type ExploreResult } from "../recipes/exploreCatalog";
+import {
+  DEFAULT_EXPLORE_FILTERS,
+  explore_entries,
+  explore_results,
+  explore_title,
+  search_text,
+  type ExploreEntry,
+  type ExploreFilters,
+  type ExploreResult,
+} from "../recipes/exploreCatalog";
 import type { KeyValueStorage } from "../saved/savedRecipes";
 
 /** "Results for “gin”" (names), then "Also made with gin" (ingredients), or just "Made with gin" when no name matches. */
@@ -62,25 +71,51 @@ export function spelling_suggestions(entries: ExploreEntry[], query: string): st
 }
 
 const RECENT_KEY = "mealsandmixers.explore.searches.v1";
-export function create_recent_searches(storage: KeyValueStorage) {
+export function create_recent_searches(
+  storage: KeyValueStorage,
+  matches: (query: string) => boolean = (query) => explore_results(explore_entries(null), DEFAULT_EXPLORE_FILTERS, query).length > 0,
+) {
   let queue: Promise<unknown> = Promise.resolve();
+  const normalize = (query: string) => query.trim().toLowerCase().replace(/\s+/g, " ").slice(0, 120);
+  const clean = (values: unknown): string[] =>
+    Array.isArray(values)
+      ? [
+          ...new Set(
+            values
+              .filter((v): v is string => typeof v === "string")
+              .map(normalize)
+              .filter((v) => v.length >= 2 && matches(v)),
+          ),
+        ].slice(0, 8)
+      : [];
   const read = async (): Promise<string[]> => {
     try {
-      const value: unknown = JSON.parse((await storage.getItem(RECENT_KEY)) ?? "[]");
-      return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string" && !!item.trim()).slice(0, 8) : [];
+      const raw = await storage.getItem(RECENT_KEY);
+      const values = clean(JSON.parse(raw ?? "[]"));
+      if (raw !== null && raw !== JSON.stringify(values)) await storage.setItem(RECENT_KEY, JSON.stringify(values));
+      return values;
     } catch {
       return [];
     }
   };
-  const write = (query: string | null): Promise<string[]> => {
-    const task = queue.then(async () => {
-      const cleaned = query?.trim().slice(0, 120);
-      const values = cleaned ? [cleaned, ...(await read()).filter((item) => search_text(item) !== search_text(cleaned))].slice(0, 8) : [];
-      await storage.setItem(RECENT_KEY, JSON.stringify(values));
-      return values;
-    });
-    queue = task.catch(() => {});
-    return task;
+  const enqueue = (task: () => Promise<string[]>) => {
+    const next = queue.then(task);
+    queue = next.catch(() => {});
+    return next;
   };
-  return { list: () => queue.then(read), add: (query: string) => write(query), clear: () => write(null) };
+  return {
+    list: () => enqueue(read),
+    add: (query: string) =>
+      enqueue(async () => {
+        const old = await read();
+        const values = clean([query, ...old]);
+        await storage.setItem(RECENT_KEY, JSON.stringify(values));
+        return values;
+      }),
+    clear: () =>
+      enqueue(async () => {
+        await storage.setItem(RECENT_KEY, "[]");
+        return [];
+      }),
+  };
 }
