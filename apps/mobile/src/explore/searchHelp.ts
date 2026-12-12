@@ -8,6 +8,7 @@ import {
   type ExploreFilters,
   type ExploreResult,
 } from "../recipes/exploreCatalog";
+import { BUNDLED_DIETS } from "../recipes/bundled";
 import type { KeyValueStorage } from "../saved/savedRecipes";
 
 /** "Results for “gin”" (names), then "Also made with gin" (ingredients), or just "Made with gin" when no name matches. */
@@ -71,10 +72,13 @@ export function spelling_suggestions(entries: ExploreEntry[], query: string): st
 }
 
 const RECENT_KEY = "mealsandmixers.explore.searches.v1";
-export function create_recent_searches(
-  storage: KeyValueStorage,
-  matches: (query: string) => boolean = (query) => explore_results(explore_entries(null), DEFAULT_EXPLORE_FILTERS, query).length > 0,
-) {
+let recent_catalog: ExploreEntry[] | null = null;
+/** History survives a diet change: a query can match any version Explore can open, not just the regular recipe. */
+function matches_recent(query: string): boolean {
+  recent_catalog ??= [null, ...BUNDLED_DIETS].flatMap((diet) => explore_entries(diet));
+  return explore_results(recent_catalog, DEFAULT_EXPLORE_FILTERS, query).length > 0;
+}
+export function create_recent_searches(storage: KeyValueStorage, matches: (query: string) => boolean = matches_recent) {
   let queue: Promise<unknown> = Promise.resolve();
   const normalize = (query: string) => query.trim().toLowerCase().replace(/\s+/g, " ").slice(0, 120);
   const clean = (values: unknown): string[] =>

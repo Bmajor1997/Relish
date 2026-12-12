@@ -98,3 +98,30 @@ it("cleans legacy recent searches and skips unrun junk that matches no recipe or
   expect(await recent.add("nonexistentzzzz")).toEqual(["mojito", "garlic"]);
   expect(await recent.add("a")).toEqual(["mojito", "garlic"]);
 });
+
+it("keeps version-specific searches through history cleanup and changes of diet", async () => {
+  const queries = ["vegetarian", "vegan"].map((diet) => {
+    const versions = explore_entries(diet as "vegetarian" | "vegan");
+    const entry = versions.find(
+      (entry) => entry.version === diet && explore_results(entries, DEFAULT_EXPLORE_FILTERS, entry.recipe.title).length === 0,
+    );
+    expect(entry, diet).toBeDefined();
+    const query = entry!.recipe.title.toLowerCase();
+    expect(explore_results(versions, DEFAULT_EXPLORE_FILTERS, query).length).toBeGreaterThan(0);
+    return query;
+  });
+  let raw = JSON.stringify(["m", ...queries, "mojitoan"]);
+  const storage = {
+    getItem: async () => raw,
+    setItem: async (_key: string, value: string) => {
+      raw = value;
+    },
+    removeItem: async () => {},
+  };
+  const recent = create_recent_searches(storage);
+  expect(await recent.list()).toEqual(queries);
+  expect(JSON.parse(raw)).toEqual(queries);
+  await recent.clear();
+  for (const query of queries) await recent.add(query);
+  expect(await create_recent_searches(storage).list()).toEqual([...queries].reverse());
+});
