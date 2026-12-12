@@ -9,7 +9,8 @@ import { useTheme, type Palette } from "./theme";
 export function cover_color(id: string, colors: Palette): string {
   let hash = 0;
   for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-  return [colors.accentTint, colors.surface, colors.raised][hash % 3];
+  // Neutral tones only (palette.ts keeps the accent for the primary button and selected states).
+  return [colors.raised, colors.surface, colors.raised][hash % 3];
 }
 export function RecipeCover({
   id,
@@ -72,12 +73,7 @@ export function RecipeCover({
         )
       ) : (
         <View style={{ padding: 12, gap: 8, alignItems: "center" }}>
-          <Ionicons
-            name={kind === "cocktail" ? "wine-outline" : "restaurant-outline"}
-            size={28}
-            color={colors.accentInk}
-            accessible={false}
-          />
+          <Ionicons name={kind === "cocktail" ? "wine-outline" : "restaurant-outline"} size={28} color={colors.muted} accessible={false} />
           {!fade_in && <Text style={[type.body, { textAlign: "center", fontWeight: "600" }]}>{title}</Text>}
         </View>
       )}

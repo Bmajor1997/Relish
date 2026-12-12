@@ -1,6 +1,7 @@
 import { SegmentedTabs } from "../../ui/SegmentedTabs";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { pressed_style } from "../../ui/pressed";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FlatList, Pressable, Switch, Text, TextInput, useWindowDimensions, View } from "react-native";
@@ -485,7 +486,7 @@ export default function ExploreScreen() {
             alignItems: "center",
           }}
         >
-          <Ionicons name="options-outline" size={22} color={count ? colors.accentInk : colors.text} accessible={false} />
+          <Ionicons name="options-outline" size={22} color={colors.text} accessible={false} />
           {!!count && (
             <View
               testID="explore-filter-count"
@@ -606,9 +607,13 @@ export default function ExploreScreen() {
                   accessibilityRole="button"
                   accessibilityLabel={`See all ${item.collection.title}`}
                   onPress={() => choose_collection(item.collection!.id)}
-                  style={{ minHeight: 44, minWidth: 60, justifyContent: "center" }}
+                  style={({ pressed }) => [
+                    { minHeight: 44, minWidth: 60, flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 2 },
+                    pressed_style(pressed),
+                  ]}
                 >
-                  <Text style={{ color: colors.accentInk }}>See all</Text>
+                  <Text style={{ color: colors.text, fontSize: 14, fontWeight: "600" }}>See all</Text>
+                  <Ionicons name="chevron-forward" size={16} color={colors.muted} accessible={false} />
                 </Pressable>
               </View>
               <FlatList

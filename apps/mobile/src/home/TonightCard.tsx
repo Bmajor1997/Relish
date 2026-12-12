@@ -248,7 +248,9 @@ export function TonightCard({
               onPress={() => void open(candidate, !planned)}
               style={{ minHeight: 44, justifyContent: "center" }}
             >
-              <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>{planned ? "Open recipe" : "Cook tonight"}</Text>
+              <Text style={[type.body, { fontWeight: "600", textDecorationLine: "underline" }]}>
+                {planned ? "Open recipe" : "Cook tonight"}
+              </Text>
             </Pressable>
             {!planned && alcohol_free_option && (
               <Pressable
@@ -258,7 +260,7 @@ export function TonightCard({
                 onPress={() => set_chose_alcohol_free(`${today}|${pairing.drink.id}`)}
                 style={{ minHeight: 44, justifyContent: "center" }}
               >
-                <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>Make it alcohol-free</Text>
+                <Text style={[type.body, { fontWeight: "600", textDecorationLine: "underline" }]}>Make it alcohol-free</Text>
               </Pressable>
             )}
             {!planned && (

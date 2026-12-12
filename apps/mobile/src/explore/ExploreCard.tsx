@@ -142,7 +142,7 @@ export function ExploreCard({
           justifyContent: "center",
         }}
       >
-        <Ionicons name={saved ? "bookmark" : "bookmark-outline"} size={22} color={colors.accentInk} accessible={false} />
+        <Ionicons name={saved ? "bookmark" : "bookmark-outline"} size={22} color={colors.text} accessible={false} />
       </Pressable>
     </View>
   );

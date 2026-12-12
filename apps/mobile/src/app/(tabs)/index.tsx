@@ -262,7 +262,7 @@ function SectionHeader({
   see_all?: string;
   on_see_all?: () => void;
 }) {
-  const { type } = useTheme();
+  const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
   return (
     <View style={[styles.pad, styles.sectionHeader]}>
@@ -280,7 +280,10 @@ function SectionHeader({
           style={{ minHeight: 44, minWidth: 44, justifyContent: "center" }}
           onPress={on_see_all}
         >
-          <Text style={styles.seeAll}>See all</Text>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 2 }}>
+            <Text style={styles.seeAll}>See all</Text>
+            <Ionicons name="chevron-forward" size={16} color={colors.muted} accessible={false} />
+          </View>
         </Pressable>
       )}
     </View>
@@ -299,7 +302,7 @@ const create_styles = (colors: Palette) =>
       borderRadius: 14,
       backgroundColor: colors.surface,
     },
-    badgeText: { color: colors.accentInk, fontSize: 14, fontWeight: "600" },
+    badgeText: { color: colors.muted, fontSize: 14, fontWeight: "600" },
     sectionHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 20, marginBottom: 12 },
     searchBar: {
       marginTop: 16,
@@ -323,5 +326,5 @@ const create_styles = (colors: Palette) =>
       backgroundColor: colors.surface,
     },
     recentPhoto: { width: 44, height: 44, borderRadius: 10 },
-    seeAll: { color: colors.accentInk, fontSize: 14, fontWeight: "600" },
+    seeAll: { color: colors.text, fontSize: 14, fontWeight: "600" },
   });

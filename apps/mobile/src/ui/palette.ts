@@ -2,7 +2,7 @@
 //
 // HOW THE ACCENT IS USED (one rule for every screen, checked by tests/accentUse.component.test.ts):
 // - The accent (coral unless changed in Settings) is only for the ONE primary button on a screen and for SELECTED
-//   states: the selected tab or pill, a selected chip or card, switches, progress bars and the undo bar's action.
+//   states: the selected tab or pill, a selected chip or card, switches and progress bars.
 // - Everything else is neutral. Kicker labels ("Meal", "Drink") are muted text. Secondary links ("Show all
 //   nutrition", "About allergens", "See all", "Edit calories", "Show regular") use the normal text colour with an
 //   underline or a chevron, or the muted style. Outlined pills ("Edit goal", "This week") and secondary buttons use a

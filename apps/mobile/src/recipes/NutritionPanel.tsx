@@ -248,5 +248,5 @@ const create_styles = (colors: Palette) =>
     // Two tiles to a row (2 by 2 for the main four and for the rest), so none is left alone at full width.
     cell: { flexBasis: "40%", flexGrow: 1, padding: 12, borderRadius: 12, backgroundColor: colors.surface },
     value: { color: colors.text, fontSize: 18, fontWeight: "700" },
-    link: { color: colors.accentInk, fontWeight: "600" },
+    link: { color: colors.text, fontWeight: "600", textDecorationLine: "underline" },
   });

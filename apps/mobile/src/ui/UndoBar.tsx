@@ -72,7 +72,7 @@ function UndoNotice({
         onPress={on_undo}
         style={{ minWidth: 64, minHeight: 44, justifyContent: "center", alignItems: "center" }}
       >
-        <Text style={[type.body, { color: colors.accentInk, fontWeight: "700" }]}>Undo</Text>
+        <Text style={[type.body, { fontWeight: "700", textDecorationLine: "underline" }]}>Undo</Text>
       </Pressable>
     </View>
   );
