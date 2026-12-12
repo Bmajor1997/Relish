@@ -42,7 +42,7 @@ import { ingredients_heading, METHOD_HAS_AMOUNTS } from "../recipes/servingInfo"
 import { ReportRecipe } from "../recipes/ReportRecipe";
 import { curated_version } from "../recipes/curatedVersions";
 import { record_viewed } from "../recipes/recentItems";
-import { ADDITION_HINTS, type Addition, additions_for, is_premium_diet } from "../recipes/premiumVersions";
+import { ADDITION_HINTS, type Addition, additions_for, is_free_bundled_version, is_premium_diet } from "../recipes/premiumVersions";
 import { useRecipePlanActions } from "../planner/RecipePlanActions";
 import { NutritionPanel } from "../recipes/NutritionPanel";
 import { AddToLog } from "../log/AddToLog";
@@ -622,7 +622,9 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
       const same = index === selected;
       set_problem(null);
       set_notice(null);
-      if (is_premium_diet(nextDiet) && !(await premium_or_problem(active))) return;
+      const local = current.bundledId && same ? bundled_version(current.bundledId, nextDiet) : null;
+      const free_version = local && is_free_bundled_version(current.bundledId, nextDiet);
+      if (is_premium_diet(nextDiet) && !free_version && !(await premium_or_problem(active))) return;
       if (!active()) return;
       // The standard recipe: the one kept from before, the regular recipe on screen, or, when the dish opened in a diet
       // version on its own, the bundled dish's regular recipe. Never a diet version.
@@ -644,7 +646,6 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         return;
       }
       // A dish from the bundled collection has hand-written vegetarian and vegan versions: shown at once, offline.
-      const local = current.bundledId && same ? bundled_version(current.bundledId, nextDiet) : null;
       if (local) {
         keep_standard();
         set_addition(null);
@@ -788,7 +789,8 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         return;
       }
       const active = recipe_requests.begin();
-      if (!(await premium_or_problem(active)) || !active()) return;
+      if (!is_free_bundled_version(current.bundledId, "lighter") && !(await premium_or_problem(active))) return;
+      if (!active()) return;
       set_lighter_from(recipe);
       set_current({ ...current, recipe: lighter.recipe, savedId: null });
     } finally {
@@ -820,7 +822,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         if (!active()) return;
         set_current({ ...current, savedId: entry.id });
       } else {
-        // Saved with its cover photo, downloaded to the phone so Saved works offline. Free accounts keep up to 3
+        // Saved with its cover photo, downloaded to the phone so Saved works offline. Free accounts keep up to 10
         // recipes, however they found them (a photo or the Home wall); photosLeft is null only for subscribers.
         const limit = (await is_subscriber()) ? undefined : FREE_SAVED_RECIPES;
         if (!active()) return;
@@ -883,6 +885,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     diet,
     addition,
     lighter_showing: Boolean(lighter_from),
+    bundled_id: current.bundledId,
   });
   const showing = make_it.find((chip) => chip.selected) ?? null;
   function choose_version(chip: MakeItChip) {
@@ -1139,7 +1142,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             <Text style={[type.muted, { marginTop: 4 }]}>
               {make_it.filter((chip) => chip.premium).every((chip) => chip.key === "lighter")
                 ? "The Lighter version is part of Premium."
-                : "Vegetarian, vegan and lighter versions, and versions with added meat, seafood, dairy or eggs, are part of Premium."}
+                : "Premium unlocks more recipe versions."}
             </Text>
           )}
           {/* The health line is plain text in small pills, so it never looks like the "Allergens" link under it. */}

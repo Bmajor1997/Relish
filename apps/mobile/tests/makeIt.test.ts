@@ -1,6 +1,10 @@
 // The recipe page's "Make it" chips: every version a recipe has, in one order, with what each does for screen readers.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { bundled_lighter } from "../src/health/lighterVersion";
+import { bundled_version } from "../src/recipes/bundled";
 import { make_it_chips } from "../src/recipes/makeIt";
+
+vi.mock("expo-asset", () => ({}));
 
 const none = { additions: [], lighter: null, diet: null, addition: null, lighter_showing: false } as const;
 
@@ -36,6 +40,24 @@ describe("make_it_chips", () => {
   it("gives a recipe with no versions no chips (so no row)", () => {
     expect(make_it_chips({ ...none, kind: "meal", diets: [] })).toEqual([]);
   });
+  it("unlocks the bundled free samples with an actual recipe behind each option", () => {
+    for (const id of ["dan-dan-noodles", "tuna-and-cucumber-maki"]) {
+      const diets = ["vegetarian", "vegan"] as const;
+      for (const diet of diets) expect(bundled_version(id, diet)?.already, `${id} ${diet}`).toBe(false);
+      const chips = make_it_chips({ ...none, kind: "meal", diets, bundled_id: id });
+      expect(chips).toHaveLength(2);
+      expect(chips.every((chip) => !chip.premium)).toBe(true);
+    }
+    for (const [id, kind] of [
+      ["chicken-enchiladas", "meal"],
+      ["moscow-mule", "cocktail"],
+    ] as const) {
+      expect(bundled_lighter(id)?.recipe, id).toBeDefined();
+      const chips = make_it_chips({ ...none, kind, diets: [], bundled_id: id, lighter: { detail: "" } });
+      expect(chips[0]).toMatchObject({ key: "lighter", premium: false });
+    }
+  });
+
   it("marks the version on screen as selected", () => {
     const shown = (o: Partial<Parameters<typeof make_it_chips>[0]>) =>
       make_it_chips({ ...none, kind: "meal", diets: ["vegan"], lighter: { detail: "" }, ...o })

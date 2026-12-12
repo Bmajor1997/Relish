@@ -14,11 +14,11 @@ export type Plan = {
 export const FREE_TRIAL_DAYS = 7;
 
 /**
- * What the free plan includes: 3 photos (counted on the server; reading a recipe card uses one too), up to 3 Relish
+ * What the free plan includes: 3 photos (counted on the server; reading a recipe card uses one too), up to 10 Revel
  * recipes in Saved and up to 3 of the person's own recipes in My Recipes (both counted on the phone).
  */
 export const FREE_PHOTOS = 3;
-export const FREE_SAVED_RECIPES = 3;
+export const FREE_SAVED_RECIPES = 10;
 export const FREE_OWN_RECIPES = 3;
 
 /**
@@ -63,8 +63,8 @@ export const PREMIUM_FEATURES: readonly PremiumFeature[] = [
   { icon: "camera-outline", title: "Unlimited scans", detail: "Any dish, drink or recipe card" },
   { icon: "book-outline", title: "My Recipes", detail: "All your family recipes, backed up" },
   { icon: "leaf-outline", title: "Every diet version", detail: "Vegetarian, vegan, add meat or dairy" },
-  { icon: "calendar-outline", title: "Plan the week", detail: "Meal planner and one shopping list" },
-  { icon: "basket-outline", title: "Cook from your pantry", detail: "See what you can make tonight" },
+  { icon: "calendar-outline", title: "Plan the week", detail: "Meal planner, weekly lists and pantry-aware shopping" },
+  { icon: "basket-outline", title: "Scan your pantry", detail: "Find ingredients and recipe ideas from a photo" },
   // Estimates are for dishes and drinks found from a photo; My Recipes (typed or from a recipe card) don't get one, so
   // the line doesn't say "any recipe" (2026-12-07 audit F6).
   { icon: "nutrition-outline", title: "Nutrition estimates", detail: "For dishes and drinks you snap" },
@@ -72,13 +72,13 @@ export const PREMIUM_FEATURES: readonly PremiumFeature[] = [
 ];
 
 /** The line under the list, so nobody thinks the app stops working without Premium. */
-export const ALWAYS_FREE = "Always free: allergens, nutrition on Relish recipes, health badges and your Portion log.";
+export const ALWAYS_FREE = "Always free: allergens, built-in nutrition, your Portion log, shopping list and manual pantry.";
 
 const TOOL_EYEBROWS: Partial<Record<PaywallReason, string>> = {
   folders: "SAVED FOLDERS WITH PREMIUM",
-  planner: "MEAL PLANS AND SHOPPING LISTS WITH PREMIUM",
+  planner: "MEAL PLANNING AND SMART SHOPPING WITH PREMIUM",
   nutrition: "NUTRITION ESTIMATES WITH PREMIUM",
-  pantry: "YOUR PANTRY AND WHAT TO MAKE, WITH PREMIUM",
+  pantry: "PANTRY PHOTO SCANS WITH PREMIUM",
   sync: "SYNC SAVED TO YOUR ACCOUNT WITH PREMIUM",
   tools: "PART OF RELISH PREMIUM",
 };

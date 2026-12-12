@@ -1,4 +1,4 @@
-// The paywall, shown after the 3 free photos, when a free account tries to save a 4th recipe, or from "See Premium" in
+// The paywall, shown after the 3 free photos, when a free account tries to save an 11th recipe, or from "See Premium" in
 // the first-launch tour (design "A · Plan picker", approved 2026-11-15; art: the outline place setting with a martini, approved 2026-11-20,
 // drawn straight on the background with no card behind it).
 // Buying goes through RevenueCat (subscriptions.ts), like Votic. The store's own prices replace the built-in ones as

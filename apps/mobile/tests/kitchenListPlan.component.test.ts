@@ -64,6 +64,7 @@ vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
 vi.mock("@react-native-async-storage/async-storage", () => ({
   default: { getItem: async () => null, setItem: async () => undefined, removeItem: async () => undefined },
 }));
+vi.mock("../src/paywall/usePremium", () => ({ usePremium: () => ({ premium: true, require_premium: async () => true }) }));
 vi.mock("../src/AppContext", () => ({
   useApp: () => ({ shopping: mocks.shopping, plan: mocks.plan, saved: mocks.saved, pantry: mocks.pantry, set_current: vi.fn() }),
 }));

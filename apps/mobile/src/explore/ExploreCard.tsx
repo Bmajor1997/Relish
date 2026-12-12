@@ -33,12 +33,14 @@ export function ExploreCard({
   on_bookmark,
   badge_limit = GRID_CARD_BADGE_LIMIT,
   alcohol_free = false,
+  pantry_coverage,
 }: {
   entry: ExploreResult;
   /** One badge in a row, two in a grid (health/rules.ts). */
   badge_limit?: number;
   /** A drink in an alcohol-free row: the card shows, and opens, its alcohol-free version. */
   alcohol_free?: boolean;
+  pantry_coverage?: string;
   width: number;
   saved: boolean;
   busy: boolean;
@@ -62,7 +64,7 @@ export function ExploreCard({
     <View testID={`explore-card-${dish.id}`} style={{ width, backgroundColor: colors.surface, borderRadius: 16, overflow: "hidden" }}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${title}, ${kind}, ${time}${facts.map((f) => `, ${f}`).join("")}${spoken_badges(badges)}${free ? ", alcohol-free version" : version ? `, ${version} version` : ""}${ingredient_match ? ", matched by ingredient" : ""}`}
+        accessibilityLabel={`${title}, ${kind}, ${time}${facts.map((f) => `, ${f}`).join("")}${spoken_badges(badges)}${free ? ", alcohol-free version" : version ? `, ${version} version` : ""}${ingredient_match ? ", matched by ingredient" : ""}${pantry_coverage ? `, ${pantry_coverage}` : ""}`}
         accessibilityHint="Opens the recipe"
         onPress={on_open}
         style={{ flex: 1 }}
@@ -75,6 +77,7 @@ export function ExploreCard({
             {title}
           </Text>
           <Text style={type.muted}>{[`${kind} · ${time}`, ...facts].join(" · ")}</Text>
+          {pantry_coverage && <Text style={type.body}>{pantry_coverage}</Text>}
           <View style={{ minHeight: 28 * fontScale, gap: 8 }}>
             <CardBadges badges={badges} />
           </View>

@@ -1,5 +1,5 @@
 import { useLocalClock } from "../ui/useLocalClock";
-// The pantry (Premium): ingredients the person has, with optional amounts, and the recipes they can make from them.
+// The pantry: ingredients the person has, with optional amounts, and the recipes they can make from them.
 // Each recipe shows what the pantry certainly has, what to check (only a similar name), and what's missing, which can
 // go straight onto the shopping list. Ingredients can also be added from a photo.
 import { KitchenHeader, KitchenSheet } from "../ui/KitchenHeader";
@@ -7,10 +7,11 @@ import { UndoBar } from "../ui/UndoBar";
 import { group_by_aisle } from "./aisles";
 import { RecipePreview } from "./RecipePreview";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useFocusEffect } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { type ComponentRef, useCallback, useMemo, useRef, useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { usePremium } from "../paywall/usePremium";
 import { useApp } from "../AppContext";
 import { all_candidates, open_candidate } from "../planner/candidates";
 import { open_kitchen } from "../planner/kitchen";
@@ -35,6 +36,7 @@ export function PantryView() {
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const { pantry, shopping, saved, set_current } = useApp();
+  const { premium, require_premium } = usePremium();
   const [items, set_items] = useState<PantryItem[] | null>(null);
   const [recipes, set_recipes] = useState<SavedRecipe[]>([]);
   const [name, set_name] = useState("");
@@ -107,6 +109,7 @@ export function PantryView() {
     set_list_note(null);
     if (!shopping) return;
     try {
+      if (!(await require_premium("planner"))) return;
       const { added, already } = await shopping.add_missing(
         m.missing.map((x) => x.ingredient),
         m.recipe.title,
@@ -189,7 +192,13 @@ export function PantryView() {
             <Text style={type.muted}>Check similar names and amounts before you cook.</Text>
           </View>
         )}
-        {!!m.missing.length && <ActionRow icon="add" title="Add missing ingredients" onPress={() => void add_missing(m)} />}
+        {!!m.missing.length && (
+          <ActionRow
+            icon="add"
+            title={premium === false ? "Add missing ingredients · Premium" : "Add missing ingredients"}
+            onPress={() => void add_missing(m)}
+          />
+        )}
         {list_note?.key === m.key && (
           <View>
             <Notice>{list_note.text}</Notice>
@@ -235,6 +244,11 @@ export function PantryView() {
           help='Add ingredients by typing or from a photo. Amounts are optional. Matches compare names, not quantities. "To check" means a similar name: check it before cooking.'
         />
         <IntroCard screen="pantry" />
+        <ActionRow
+          icon="search-outline"
+          title="Find recipes in Explore"
+          onPress={() => router.navigate({ pathname: "/explore", params: { pantry: String(Date.now()) } })}
+        />
         {load_failed && (
           <View>
             <Notice tone="error">{"Couldn't load your pantry. Nothing in it has been removed."}</Notice>

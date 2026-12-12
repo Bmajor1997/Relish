@@ -2,9 +2,21 @@
 //
 // Free accounts see every diet label ("Already vegan") and can still ask for the other diets (gluten-free and the
 // rest, within the server's free allowance). Vegetarian and vegan versions, and the reverse versions below, are
-// Premium: a free tap opens the Premium screen.
+// Premium, with a few bundled samples available to everyone.
 import type { DietProfile } from "./diets";
 import type { Diet, Kind } from "./types";
+
+const FREE_BUNDLED_VERSIONS: Readonly<Record<string, readonly string[]>> = {
+  "dan-dan-noodles": ["vegetarian", "vegan"],
+  "tuna-and-cucumber-maki": ["vegetarian", "vegan"],
+  "chicken-enchiladas": ["lighter"],
+  "moscow-mule": ["lighter"],
+};
+
+/** A small set of complete, bundled recipes that anyone can switch to offline. */
+export function is_free_bundled_version(id: string | undefined, version: string | null): boolean {
+  return Boolean(id && version && Object.hasOwn(FREE_BUNDLED_VERSIONS, id) && FREE_BUNDLED_VERSIONS[id].includes(version));
+}
 
 export const PREMIUM_DIETS: readonly Diet[] = ["vegetarian", "vegan"];
 export const is_premium_diet = (diet: Diet | null): boolean => diet !== null && PREMIUM_DIETS.includes(diet);

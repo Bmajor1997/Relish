@@ -29,6 +29,7 @@ const mocks = vi.hoisted(() => ({
   saved: undefined as unknown as SavedRecipes,
   current: vi.fn(),
   allowance: vi.fn(),
+  pantry: { list: vi.fn() },
   storage: new Map<string, string>(),
   params: {} as Record<string, string>,
   photos_left: 3 as number | null | undefined,
@@ -37,7 +38,7 @@ const mocks = vi.hoisted(() => ({
   font_scale: 1,
 }));
 vi.mock("expo-router", () => ({
-  router: { push: vi.fn(), setParams: vi.fn() },
+  router: { push: vi.fn(), navigate: vi.fn(), setParams: vi.fn() },
   useLocalSearchParams: () => mocks.params,
   useFocusEffect: (effect: () => () => void) => useEffect(effect, [effect]),
 }));
@@ -91,6 +92,7 @@ vi.mock("../src/AppContext", () => ({
   // recipe_requests: opening a dish checks it is still the latest open, as the app's provider allows.
   useApp: () => ({
     api: { allowance: mocks.allowance },
+    pantry: mocks.pantry,
     saved: mocks.saved,
     saved_sync: null,
     set_current: mocks.current,
@@ -180,6 +182,7 @@ beforeEach(() => {
   mocks.font_scale = 1;
   mocks.storage.clear();
   mocks.current.mockClear();
+  mocks.pantry.list.mockReset().mockResolvedValue([]);
   vi.mocked(router.push).mockClear();
   mocks.saved = create_saved_recipes(
     {
@@ -359,20 +362,36 @@ it("offers suggestions while typing and recent/popular searches without writing 
   await tap("Clear recent searches");
   expect(nodes((node) => node.type === "Chip" && node.props.label === "Chana masala")).toHaveLength(0);
 });
+it("uses Kitchen pantry ingredients to filter Explore and shows coverage for the matching recipe", async () => {
+  mocks.params = { pantry: "1" };
+  mocks.pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
+  await render();
+  await search("chana");
+  expect(mocks.pantry.list).toHaveBeenCalled();
+  expect(card("chana-masala").props.accessibilityLabel).toMatch(/Have 1 of \d+/i);
+  await search("margarita");
+  expect(row_ids()).toHaveLength(0);
+  await tap("Use my pantry");
+  expect(row_ids()).toContain("margarita");
+});
 it("bookmarks save and unsave, guard double taps, and route to the existing paywall at the free Saved limit", async () => {
   await render();
   await search("chana");
   await tap("Save Chana masala");
-  expect(await mocks.saved.list()).toHaveLength(1);
+  const saved = await mocks.saved.list();
+  expect(saved).toHaveLength(1);
   await tap("Remove Chana masala from Saved");
   expect(await mocks.saved.list()).toHaveLength(0);
+  for (let index = 0; index < 7; index++) {
+    await mocks.saved.save("meal", { ...saved[0].recipe, title: `Saved meal ${index}` }, null);
+  }
   for (const name of ["Chana masala", "Ropa Vieja", "Fish and chips"]) {
     await search(name);
     await tap(`Save ${name}`);
   }
   await search("Old Fashioned");
   await tap("Save Old Fashioned");
-  expect(await mocks.saved.list()).toHaveLength(3);
+  expect(await mocks.saved.list()).toHaveLength(10);
   expect(router.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "saved" } });
 });
 it("uses one column at large font sizes and retains Home route reset behavior", async () => {

@@ -2,7 +2,7 @@
 // Alcohol-free, Vegetarian, Vegan, Dairy-free, Gluten-free, the other diets, and the "add meat or seafood / dairy or
 // eggs" versions of a vegetarian or vegan meal). A version the recipe doesn't have isn't offered; with none, no row.
 import type { Addition } from "./premiumVersions";
-import { is_premium_diet } from "./premiumVersions";
+import { is_free_bundled_version, is_premium_diet } from "./premiumVersions";
 import type { Diet, Kind } from "./types";
 
 export type MakeItKey = "lighter" | Diet | Addition;
@@ -98,6 +98,7 @@ export function make_it_chips({
   diet,
   addition,
   lighter_showing,
+  bundled_id,
 }: {
   kind: Kind;
   /** The diet versions this recipe has (or the one showing). */
@@ -110,6 +111,7 @@ export function make_it_chips({
   diet: Diet | null;
   addition: Addition | null;
   lighter_showing: boolean;
+  bundled_id?: string;
 }): MakeItChip[] {
   const has = new Set<MakeItKey>([...(lighter ? (["lighter"] as const) : []), ...diets, ...additions]);
   return ORDER.filter((key) => has.has(key)).map((key) => ({
@@ -117,7 +119,9 @@ export function make_it_chips({
     label: NAMES[key],
     hint: hint_for(key, kind),
     icon: ICONS[key],
-    premium: key === "lighter" || key === "non-vegetarian" || key === "non-vegan" || is_premium_diet(key as Diet),
+    premium:
+      !is_free_bundled_version(bundled_id, key) &&
+      (key === "lighter" || key === "non-vegetarian" || key === "non-vegan" || is_premium_diet(key as Diet)),
     selected: key === "lighter" ? lighter_showing : key === diet || key === addition,
     ...(key === "lighter" && lighter?.detail ? { detail: lighter.detail } : {}),
     banner: BANNERS[key],

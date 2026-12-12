@@ -68,6 +68,7 @@ vi.mock("../src/ui/theme", () => ({
   Chip: (props: { label: string }) => createElement("Chip", props),
 }));
 vi.mock("../src/planner/RecipePicker", () => ({ RecipePicker: () => null }));
+vi.mock("../src/paywall/usePremium", () => ({ usePremium: () => ({ premium: true, require_premium: async () => true }) }));
 vi.mock("../src/AppContext", () => ({
   useApp: () => ({ shopping: mocks.shopping, saved: mocks.saved, pantry: mocks.pantry }),
 }));

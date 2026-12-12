@@ -21,6 +21,7 @@ const mocks = vi.hoisted(() => ({
   resume: null as null | ((state: string) => void),
   focus_epoch: 0,
   navigate: vi.fn(),
+  premium: true,
   scroll_to: vi.fn(),
   focus: vi.fn(),
 }));
@@ -72,6 +73,9 @@ vi.mock("../src/recipes/bundled", () => ({
   find_bundled_dish: () => null,
 }));
 vi.mock("../src/planner/PantryPhoto", () => ({ PantryPhoto: () => null }));
+vi.mock("../src/paywall/usePremium", () => ({
+  usePremium: () => ({ premium: mocks.premium, require_premium: async () => mocks.premium }),
+}));
 vi.mock("../src/AppContext", () => ({ useApp: () => app.value }));
 const { PantryView } = await import("../src/planner/PantryView");
 
@@ -132,6 +136,7 @@ const render = async () =>
   });
 
 beforeEach(() => {
+  mocks.premium = true;
   vi.clearAllMocks();
   shopping = create_shopping_list(memory(), "a");
   pantry_items = [pantry_item("rice"), pantry_item("chicken")];
@@ -171,6 +176,13 @@ it("sums up the pantry and jumps to What you can make", async () => {
   await act(async () => (section.props.onLayout as (e: unknown) => void)({ nativeEvent: { layout: { y: 640 } } }));
   await press({ title: "Find recipes for your pantry" });
   expect(mocks.scroll_to).toHaveBeenCalledWith({ y: 640, animated: true });
+});
+
+it("opens Explore in pantry mode from a free account's pantry", async () => {
+  mocks.premium = false;
+  await render();
+  await press({ title: "Find recipes in Explore" });
+  expect(mocks.navigate).toHaveBeenCalledWith({ pathname: "/explore", params: { pantry: expect.any(String) } });
 });
 
 it("leads each match with the recipe and an honest coverage line, with the details behind Show ingredients", async () => {

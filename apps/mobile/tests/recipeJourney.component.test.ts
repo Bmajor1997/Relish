@@ -26,6 +26,7 @@ const mocks = vi.hoisted(() => ({
   push: vi.fn(),
   screen_reader: vi.fn(),
   focus: vi.fn(),
+  photos_left: null as number | null | undefined,
 }));
 vi.mock("../src/AppContext", async () => {
   const { createContext: create_context, useContext } = await import("react");
@@ -57,7 +58,7 @@ vi.mock("react-native", () => ({
   useWindowDimensions: () => ({ width: 400, height: 800 }),
 }));
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
-vi.mock("../src/camera/CameraProvider", () => ({ useCamera: () => ({ photosLeft: undefined }) }));
+vi.mock("../src/camera/CameraProvider", () => ({ useCamera: () => ({ photosLeft: mocks.photos_left }) }));
 vi.mock("../src/onboarding/OnboardingProvider", () => ({ useOnboarding: () => ({ values: { diets: [] } }) }));
 vi.mock("../src/settings/PreferencesProvider", () => ({ usePreferences: () => ({ busy: false, error: null, values: {} }) }));
 vi.mock("../src/recipes/collectionPhotos", () => ({ COLLECTION: [] }));
@@ -140,6 +141,7 @@ async function press(label: string) {
 }
 beforeEach(() => {
   vi.resetAllMocks();
+  mocks.photos_left = null;
   const data = new Map<string, string>();
   shopping = create_shopping_list(
     {
@@ -181,6 +183,7 @@ it("keeps the meat addition and its undo action after a replacement fails, then 
 });
 
 it("routes a free account to Premium before spending a recipe request", async () => {
+  mocks.photos_left = undefined;
   mocks.allowance.mockResolvedValue({ premium: false });
   await act(async () => {
     tree = create(createElement(Harness));
@@ -232,15 +235,16 @@ it("adds only ingredients missing from Pantry at the selected servings and never
   );
 });
 
-it("adds all shopping ingredients when Pantry is empty, and uses the existing Premium gate", async () => {
-  mocks.allowance.mockResolvedValueOnce({ premium: false });
+it("lets free users add recipe ingredients while leaving pantry-aware shopping for Premium", async () => {
+  mocks.photos_left = 3;
+  mocks.allowance.mockResolvedValue({ premium: false });
+  pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
   await act(async () => {
     tree = create(createElement(Harness));
   });
-  await press("Add missing to shopping list");
-  expect(mocks.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "planner" } });
-  expect(await shopping.list()).toEqual([]);
-  await press("Add missing to shopping list");
+  await press("Add ingredients to shopping list");
+  expect(mocks.push).not.toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "planner" } });
+  expect(pantry.list).not.toHaveBeenCalled();
   expect((await shopping.list()).map(shopping_label)).toEqual(["1 can chickpeas", "50 g feta"]);
 });
 

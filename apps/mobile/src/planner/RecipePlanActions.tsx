@@ -73,8 +73,8 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
     set_shopping_busy(true);
     set_shopping_result(null);
     try {
-      if (!(await require_premium("planner")) || !shopping) return;
-      const have = pantry_keys((await pantry?.list()) ?? []);
+      if (!shopping) return;
+      const have = pantry_keys(premium === true ? ((await pantry?.list()) ?? []) : []);
       const shopping_ingredients = recipe.ingredients.filter(({ item }) => !always_on_hand(item));
       const missing = shopping_ingredients.filter(({ item }) => match_ingredient(item, have).strength !== "have");
       const { added, already } = await shopping.add_missing(missing, recipe.title, { servings, recipe_servings: recipe.servings });
@@ -107,8 +107,13 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
   const result = shopping_result?.recipe === recipe ? shopping_result : null;
   const shopping_action = (
     <View style={{ gap: 8, marginVertical: 12 }}>
-      <Button label="Add missing to shopping list" variant="secondary" busy={shopping_busy} onPress={() => void add_to_list()} />
-      <Text style={styles.noteText}>{locked ? "Premium. " : ""}Skips ingredients that match your Pantry by name.</Text>
+      <Button
+        label={premium === true ? "Add missing to shopping list" : "Add ingredients to shopping list"}
+        variant="secondary"
+        busy={shopping_busy}
+        onPress={() => void add_to_list()}
+      />
+      {premium === true && <Text style={styles.noteText}>Skips ingredients that match your Pantry by name.</Text>}
       {result && (
         <View style={styles.note} accessibilityLiveRegion="polite">
           {result.error ? (

@@ -321,7 +321,7 @@ describe("server replies are checked again", () => {
 describe("paywall and account data", () => {
   it("names each Premium tool on the paywall, and keeps allergy safety out of Premium", () => {
     for (const reason of PAYWALL_REASONS) expect(paywall_eyebrow(reason)).toMatch(/\S/);
-    expect(paywall_eyebrow("planner")).toBe("MEAL PLANS AND SHOPPING LISTS WITH PREMIUM");
+    expect(paywall_eyebrow("planner")).toBe("MEAL PLANNING AND SMART SHOPPING WITH PREMIUM");
     const listed = PREMIUM_FEATURES.map((f) => `${f.title} ${f.detail}`).join(" ");
     expect(listed).not.toMatch(/allergen|cook mode|shar|portion log|plant-packed/i);
     expect(PREMIUM_FEATURES.map((f) => f.title)).toEqual([
@@ -329,11 +329,11 @@ describe("paywall and account data", () => {
       "My Recipes",
       "Every diet version",
       "Plan the week",
-      "Cook from your pantry",
+      "Scan your pantry",
       "Nutrition estimates",
       "Unlimited Saved",
     ]);
-    expect(ALWAYS_FREE).toMatch(/allergens.*nutrition on Relish recipes.*health badges.*Portion log/);
+    expect(ALWAYS_FREE).toMatch(/allergens.*built-in nutrition.*Portion log.*shopping list.*manual pantry/);
   });
 
   it("deleting the account clears its plan, pantry, shopping list and removed-recipe record on this phone", async () => {
