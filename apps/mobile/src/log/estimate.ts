@@ -1,3 +1,4 @@
+import { plural_name } from "../planner/shoppingList";
 import {
   ESTIMATE_MAX_CARBS_G,
   ESTIMATE_MAX_FAT_G,
@@ -125,6 +126,9 @@ export const estimate_log_kind = (estimate: CalorieEstimate): "cocktail" | "meal
   estimate.items.every((item) => item.kind === "drink" || (item.kind === undefined && guess_log_kind(item.name) === "cocktail"))
     ? "cocktail"
     : "meal";
+/** "burger" → "burgers", "glass" → "glasses" (plural_name leaves words ending in s alone). */
+const unit_plural = (unit: string) => (/(?:ss|sh|ch|x)$/.test(unit) ? `${unit}es` : plural_name(unit));
+
 export function portion_choices(estimate: CalorieEstimate) {
   const item = estimate.items.length === 1 ? estimate.items[0] : null;
   let unit = "portion",
@@ -155,12 +159,19 @@ export function portion_choices(estimate: CalorieEstimate) {
     base = 1;
     unit = "portion";
   }
+  // Several items have no one unit: Half, As described, Double.
+  if (!item)
+    return [
+      { multiplier: 0.5, label: "Half" },
+      { multiplier: 1, label: "As described" },
+      { multiplier: 2, label: "Double" },
+    ];
   // The amount the estimate describes is always one of the choices, so it can show as selected when the estimate arrives.
   const own = Math.round(base * 100) / 100;
   const quantities = [0.5, 1, 2].includes(own) ? [0.5, 1, 2] : [0.5, 1, 2, own].sort((x, y) => x - y);
   return quantities.map((quantity) => ({
     multiplier: quantity === own ? 1 : quantity / base,
-    label: `${quantity === 0.5 ? "½" : quantity} ${unit}${quantity > 1 ? "s" : ""}`,
+    label: `${quantity === 0.5 ? "½" : quantity} ${quantity > 1 ? unit_plural(unit) : unit}`,
   }));
 }
 

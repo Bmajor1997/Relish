@@ -23,9 +23,11 @@ type Props = {
   onSelect: (key: string) => void;
   role?: "tabs" | "buttons";
   accessibility_label?: string;
+  /** A small two-option control that sits at the end of a line (Food / Drink beside "What did you have?"). */
+  compact?: boolean;
 };
 /** One pair of UI-thread edges makes the highlight stretch, including across nonadjacent tabs. */
-export function SegmentedTabs({ items, selected_key, onSelect, role = "tabs", accessibility_label }: Props) {
+export function SegmentedTabs({ items, selected_key, onSelect, role = "tabs", accessibility_label, compact = false }: Props) {
   const { colors } = useTheme();
   const reduced = useReducedMotion();
   const [width, set_width] = useState(0);
@@ -87,7 +89,10 @@ export function SegmentedTabs({ items, selected_key, onSelect, role = "tabs", ac
       accessibilityRole={role === "tabs" ? "tablist" : undefined}
       accessibilityLabel={accessibility_label}
       testID="segmented-tabs"
-      style={{ padding: 4, borderRadius: 20, backgroundColor: colors.surface, overflow: "hidden" }}
+      style={[
+        { padding: 4, borderRadius: 20, backgroundColor: colors.surface, overflow: "hidden" },
+        compact && { padding: 2, minWidth: 136, alignSelf: "flex-end" },
+      ]}
     >
       <View onLayout={(event) => set_width(event.nativeEvent.layout.width)} style={{ flexDirection: "row" }}>
         <Animated.View
@@ -106,7 +111,14 @@ export function SegmentedTabs({ items, selected_key, onSelect, role = "tabs", ac
               role === "tabs" ? `${item.accessibility_label}, tab, ${index + 1} of ${items.length}` : item.accessibility_label
             }
             onPress={() => onSelect(item.key)}
-            style={{ flex: 1, minHeight: 44, paddingHorizontal: 2, paddingVertical: 10, alignItems: "center", justifyContent: "center" }}
+            style={{
+              flex: 1,
+              minHeight: 44,
+              paddingHorizontal: compact ? 12 : 2,
+              paddingVertical: compact ? 8 : 10,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
           >
             <SegmentLabel
               item={item}

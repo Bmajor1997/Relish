@@ -678,7 +678,7 @@ it("shows estimate privacy once, then keeps the same notice behind the field's i
     );
   let screen = await render(form());
   expect(text(screen)).toContain("Automatic estimates send this description");
-  await press(screen, "Dismiss estimate privacy note");
+  await press(screen, "Dismiss the estimate privacy note");
   expect(text(screen)).not.toContain("Automatic estimates send this description");
   await act(async () => screen.unmount());
   screen = await render(form());
@@ -897,5 +897,107 @@ describe("the Log entry page (D4)", () => {
       expect(text(page)).not.toContain("Manual entry");
       await act(async () => page.unmount());
     }
+  });
+});
+
+const { portion_choices } = await import("../src/log/estimate");
+describe("Add food or drink (E1-E4)", () => {
+  const one = (name: string, unit: string, quantity = 1) => ({
+    items: [{ name, kind: "food" as const, quantity, unit, grams_or_ml: 0, calories: 700, confidence: "high" as const }],
+    total_calories: 700,
+    understood_as: "",
+  });
+  const form = async (estimate: ReturnType<typeof one> | null) => {
+    const log = create_portion_log(memory_storage(), "add");
+    const calorie_estimate = vi.fn(async () => {
+      if (!estimate) throw new Error("offline");
+      return estimate;
+    });
+    mocks.app = { log, api: { calorie_estimate }, user: { uid: "add" } };
+    const values = { ...DEFAULT_ONBOARDING, estimate_privacy_seen: true, show_calories: true };
+    return render(
+      createElement(
+        OnboardingContext.Provider,
+        { value: { loaded: true, values, update: () => {} } },
+        createElement(ManualLogForm, { log, on_saved: () => {}, on_cancel: () => {} }),
+      ),
+    );
+  };
+  const wait_for_estimate = () => act(async () => new Promise((r) => setTimeout(r, 650)));
+  it("puts a compact Food / Drink control on the label's line, chosen on its own and still changeable (E1)", async () => {
+    const screen = await form(one("burger", "burger"));
+    const tabs = screen.root.findAllByProps({ testID: "segmented-tabs" })[0];
+    expect(tabs.props.accessibilityLabel).toBe("Food or drink");
+    // It sits in the same row as the field's label.
+    let row: Instance | null = tabs as Instance & { parent: Instance | null };
+    while (row && !row.findAll((i) => i.props.children === "What did you have?").length)
+      row = (row as unknown as { parent: Instance | null }).parent;
+    expect(row).not.toBeNull();
+    expect(Object.assign({}, ...[tabs.props.style].flat())).toMatchObject({ alignSelf: "flex-end" });
+    await type_into(screen, "What did you have?", "a glass of wine");
+    const selected = () =>
+      screen.root.findAll(
+        (i) => i.props.accessibilityRole === "tab" && (i.props.accessibilityState as { selected?: boolean })?.selected === true,
+      )[0].props.accessibilityLabel;
+    expect(selected()).toBe("Drink, tab, 2 of 2");
+    await press(screen, "Food");
+    expect(selected()).toBe("Food, tab, 1 of 2");
+    await act(async () => screen.unmount());
+  });
+  it("puts the pencil beside the total and has no separate Edit calories link (E2)", async () => {
+    const screen = await form(one("burger", "burger"));
+    await type_into(screen, "What did you have?", "a burger");
+    await wait_for_estimate();
+    const edits = screen.root.findAll((i) => i.props.accessibilityLabel === "Edit calories" && typeof i.props.onPress === "function");
+    expect(edits).toHaveLength(1);
+    expect(edits[0].findAll((i) => i.props.name === "create-outline")).toHaveLength(1);
+    const total_row = (edits[0] as unknown as { parent: Instance }).parent;
+    expect(JSON.stringify(total_row.findAll((i) => i.type === "Text").map((i) => i.props.children))).toContain("About 700 calories");
+    await press(screen, "Edit calories");
+    expect(
+      screen.root.findAll((i) => i.props.accessibilityLabel === "Calories for what you had" && typeof i.props.onChangeText === "function"),
+    ).toHaveLength(1);
+    await act(async () => screen.unmount());
+  });
+  it("names portions by the item's unit, or Half / As described / Double for several items, and keeps the choice selected (E3)", async () => {
+    expect(portion_choices(one("burger", "burger")).map((p) => p.label)).toEqual(["½ burger", "1 burger", "2 burgers"]);
+    expect(portion_choices(one("Gatorade", "bottle")).map((p) => p.label)).toEqual(["½ bottle", "1 bottle", "2 bottles"]);
+    expect(portion_choices(one("orange juice", "glass")).map((p) => p.label)).toEqual(["½ glass", "1 glass", "2 glasses"]);
+    const several = { ...one("toast", "slice"), items: [...one("toast", "slice").items, ...one("eggs", "egg", 2).items] };
+    expect(portion_choices(several)).toEqual([
+      { multiplier: 0.5, label: "Half" },
+      { multiplier: 1, label: "As described" },
+      { multiplier: 2, label: "Double" },
+    ]);
+    const screen = await form(one("burger", "burger"));
+    await type_into(screen, "What did you have?", "a burger");
+    await wait_for_estimate();
+    const chip = (label: string) => screen.root.findAllByProps({ testID: `chip:${label}` })[0];
+    expect(chip("1 burger").props.accessibilityState).toEqual({ selected: true });
+    await press(screen, "2 burgers");
+    expect(chip("2 burgers").props.accessibilityState).toEqual({ selected: true });
+    expect(chip("1 burger").props.accessibilityState).toEqual({ selected: false });
+    expect(text(screen)).toContain("About 1,400 calories");
+    await act(async () => screen.unmount());
+  });
+  it("dismisses the privacy note with Got it (E4)", async () => {
+    const log = create_portion_log(memory_storage(), "got-it");
+    mocks.app = { log, api: {}, user: { uid: "got-it" } };
+    const values = { ...DEFAULT_ONBOARDING, estimate_privacy_seen: false };
+    const screen = await render(
+      createElement(
+        OnboardingContext.Provider,
+        { value: { loaded: true, values, update: () => {} } },
+        createElement(ManualLogForm, { log, on_saved: () => {}, on_cancel: () => {} }),
+      ),
+    );
+    const button = screen.root.findAll(
+      (i) => i.props.accessibilityLabel === "Dismiss the estimate privacy note" && typeof i.props.onPress === "function",
+    )[0];
+    expect(button.props.accessibilityRole).toBe("button");
+    expect(JSON.stringify(button.findAll((i) => i.type === "Text").map((i) => i.props.children))).toContain("Got it");
+    await press(screen, "Dismiss the estimate privacy note");
+    expect(text(screen)).not.toContain("Automatic estimates send this description");
+    await act(async () => screen.unmount());
   });
 });
