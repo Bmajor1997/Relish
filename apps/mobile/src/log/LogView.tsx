@@ -11,7 +11,7 @@ import { day_key, day_label } from "../planner/mealPlan";
 import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { useLocalClock } from "../ui/useLocalClock";
 import { calorie_summary, entry_calories } from "./calories";
-import { calorie_total, DailyCalories, ManualLogForm, MissingCalorieAction, WeeklyProgress } from "./CalorieLogControls";
+import { calorie_total, DailyCalories, ManualLogForm, MissingCalorieAction } from "./CalorieLogControls";
 import { LogTextAction } from "./LogControls";
 import { EmptyState } from "../ui/EmptyState";
 import { focus_on } from "../ui/a11yFocus";
@@ -26,7 +26,7 @@ import { day_extras, entry_alcohol_calories, entry_extras } from "./extras";
 import { AllNutrition, MacroLegend, MacroRow, TodayCard, WeekLookBack } from "./LogExtras";
 import { bar_summary, macro_legend, macro_sections, with_shares } from "../health/macros";
 import { NUTRITION_DISCLAIMER } from "../health/copy";
-import { monday_to_sunday, tracked_goal, week_stats, type CalorieGoals } from "../health/logFacts";
+import { monday_to_sunday, tracked_goal, week_chart, week_stats, type CalorieGoals } from "../health/logFacts";
 import { useHealthSettings } from "../health/useHealth";
 import { IntroCard } from "../health/IntroCard";
 import { pressed_style } from "../ui/pressed";
@@ -74,6 +74,8 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
   // "This week" at the bottom: opened, and scrolled to, from the Today card's "This week" button.
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const week_at = useRef(0);
+  // A new number for each glass added, so each "Added a glass of water" bar starts afresh.
+  const glasses_added = useRef(0);
   const week_toggle = useRef<ComponentRef<typeof View>>(null);
   const [week_open, set_week_open] = useState(false);
   const reduced = useReducedMotion();
@@ -135,8 +137,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
     }, [log, reload, refresh_clock, api, user]),
   );
 
-  const tracked = tracked_goal(goals);
-  const goal = tracked?.track === "daily" ? tracked.goal : null;
+  const goal = tracked_goal(goals);
   if (!log) {
     return (
       <View style={styles.pad}>
@@ -201,10 +202,6 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
     bar.sections,
     bar.total,
   );
-  // Monday to today, for the weekly goal.
-  const week_so_far = week_days.filter((day) => day <= today);
-  const week_calories = calorie_summary((entries ?? []).filter((entry) => week_so_far.includes(entry.at.slice(0, 10))));
-  const week = { total: week_calories.total, estimated: week_calories.estimated, partial: week_calories.missing > 0 };
   function show_week() {
     set_week_open(true);
     scroll.current?.scrollTo({ y: Math.max(0, week_at.current - 12), animated: !reduced });
@@ -225,7 +222,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
       await log.change_water(today, 1, water_glass_fl_oz);
       const added = await log.water_days([today]);
       set_water((current) => ({ ...current, ...added }));
-      set_history({ action: "water", day: today, token: Date.now() });
+      set_history({ action: "water", day: today, token: ++glasses_added.current });
     } catch {
       set_failed(true);
     }
@@ -284,6 +281,17 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
       }),
     show_calories,
   );
+  // A bar a day, Monday to Sunday: calories (or protein with calories hidden); a day with nothing logged stays empty.
+  const chart = week_chart(
+    week_days.map((day) => {
+      const on_day = (entries ?? []).filter((entry) => entry.at.startsWith(day));
+      if (!on_day.length) return { day, value: null };
+      if (!show_calories) return { day, value: day_extras(on_day).protein_g };
+      const calories = calorie_summary(on_day);
+      return { day, value: calories.missing === on_day.length ? null : calories.total };
+    }),
+    { today, goal, show_calories },
+  );
   const help_button = (bare: boolean) => (
     <KitchenHeader
       bare={bare}
@@ -313,7 +321,6 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
                   goals={goals}
                   sections={bar.sections}
                   summary={bar_summary(bar.total, goal, legend)}
-                  week={week}
                   actions={week_button}
                   on_missing={() => show_missing(today)}
                   on_goals={async (next) => {
@@ -423,31 +430,14 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
             })}
           </View>
         ))}
-        {/* The week last, collapsed until opened: the weekly goal's bar and each day's total when that goal is tracked,
-            then the look-back facts. */}
+        {/* The week last, collapsed until opened: a bar a day toward the daily goal, then the look-back facts. */}
         <View onLayout={(event) => (week_at.current = event.nativeEvent.layout.y)}>
           <WeekLookBack
             ref={week_toggle}
             week={look_back}
             open={week_open}
             on_toggle={() => set_week_open(!week_open)}
-            weekly={
-              show_calories && tracked?.track === "weekly" ? (
-                <WeeklyProgress total={week.total} goal={tracked.goal} estimated={week.estimated} partial={week.partial} />
-              ) : undefined
-            }
-            days={
-              show_calories && tracked?.track === "weekly"
-                ? week_so_far.map((day) => {
-                    const on_day = (entries ?? []).filter((entry) => entry.at.startsWith(day));
-                    return {
-                      day,
-                      label: day_label(day, now),
-                      value: on_day.length ? calorie_total(on_day) : "Nothing logged",
-                    };
-                  })
-                : undefined
-            }
+            chart={{ ...chart, goal: show_calories ? goal : null }}
           />
         </View>
       </ScrollView>

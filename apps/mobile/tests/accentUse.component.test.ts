@@ -196,7 +196,7 @@ describe("the accent is only for the primary button and selected states (C1)", (
     const at = local_at(new Date());
     await log.add_manual({ kind: "meal", name: "Oatmeal", at, calories: 300, estimated: true });
     await log.add_manual({ kind: "meal", name: "Oatmeal", at, calories: 300, estimated: true });
-    await log.set_goals({ daily: 2000, weekly: null, track: "daily" });
+    await log.set_goals({ daily: 2000 });
     mocks.app = { ...base_app(), log };
     const { LogView } = await import("../src/log/LogView");
     const tree = await render(createElement(LogView));

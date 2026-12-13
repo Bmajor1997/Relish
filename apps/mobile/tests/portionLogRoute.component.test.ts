@@ -192,7 +192,7 @@ it("adds a manual drink and updates today's total and optional goal", async () =
   expect(await log.list()).toMatchObject([{ manual: true, kind: "cocktail", name: "Smoothie", calories: 220 }]);
   const shown = JSON.stringify(kitchen.toJSON());
   expect(shown).toContain("220 calories");
-  expect(shown).toContain("1,780 left");
+  expect(shown).toContain("1,780 to go");
   await press(kitchen, "Add food or drink");
   await type_into(kitchen, "What did you have?", "Sandwich");
   await press(kitchen, "Edit calories");
@@ -412,13 +412,13 @@ it("moves today's calories to the new day at midnight while the log stays open",
     await log.add_manual({ kind: "meal", name: "Late soup", at: "2026-12-07T23:50", calories: 500 });
     mocks.app = { log };
     const view = await render(createElement(LogView));
-    expect(JSON.stringify(view.toJSON())).toContain("1,500 left");
+    expect(JSON.stringify(view.toJSON())).toContain("1,500 to go");
     await act(async () => {
       vi.advanceTimersByTime(7 * 60000);
     });
     const after = JSON.stringify(view.toJSON());
     expect(after).not.toContain("0 entries today");
-    expect(after).toContain("2,000 left");
+    expect(after).toContain("2,000 to go");
     expect(after).toContain("Yesterday");
     await act(async () => view.unmount());
   } finally {
@@ -535,12 +535,12 @@ it("shows goal progress, gentle overage, estimated totals and pending status", a
   let screen = await render(
     createElement(DailyCalories, {
       entries: await log.list(),
-      goals: { daily: 2000, weekly: null, track: "daily" },
+      goals: { daily: 2000 },
       on_goals: async () => undefined,
       on_missing: () => undefined,
     }),
   );
-  expect(JSON.stringify(screen.toJSON())).toContain("About 750 left of 2,000");
+  expect(JSON.stringify(screen.toJSON())).toContain("About 750 to go");
   expect(JSON.stringify(screen.toJSON())).toContain("63%");
   await act(async () => screen.unmount());
   await log.add_manual({ name: "Snack", kind: "meal", at: "2026-12-09T13:00", calories: 900 });
@@ -553,12 +553,12 @@ it("shows goal progress, gentle overage, estimated totals and pending status", a
   screen = await render(
     createElement(DailyCalories, {
       entries: await log.list(),
-      goals: { daily: 2000, weekly: null, track: "daily" },
+      goals: { daily: 2000 },
       on_goals: async () => undefined,
       on_missing: () => undefined,
     }),
   );
-  expect(JSON.stringify(screen.toJSON())).toContain("150 over 2,000");
+  expect(JSON.stringify(screen.toJSON())).toContain("150 over");
   // Past the goal the ring is full and its center keeps counting.
   expect(JSON.stringify(screen.toJSON())).toContain("108%");
   expect(JSON.stringify(screen.toJSON())).toContain("+ pending");

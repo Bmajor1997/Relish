@@ -28,12 +28,7 @@ describe("compact_recipe_title", () => {
 describe("health_row_detail", () => {
   const base = { goal_count: 0, show_calories: true, glass_fl_oz: 8 };
   it("leads with the calorie goal the Log tracks", () => {
-    expect(health_row_detail({ ...base, calorie_goals: { daily: 2000, weekly: null, track: "daily" } })).toBe(
-      "2,000 a day · Calories shown · 8 fl oz glass",
-    );
-    expect(health_row_detail({ ...base, calorie_goals: { daily: 2000, weekly: 14000, track: "weekly" } })).toBe(
-      "14,000 a week · Calories shown · 8 fl oz glass",
-    );
+    expect(health_row_detail({ ...base, calorie_goals: { daily: 2000 } })).toBe("2,000 a day · Calories shown · 8 fl oz glass");
   });
   it("counts health goals only when some are picked, and hides the calorie goal with calories", () => {
     expect(health_row_detail({ ...base, calorie_goals: null })).toBe("Calories shown · 8 fl oz glass");
@@ -42,7 +37,7 @@ describe("health_row_detail", () => {
         goal_count: 2,
         show_calories: false,
         glass_fl_oz: 12,
-        calorie_goals: { daily: 2000, weekly: null, track: "daily" },
+        calorie_goals: { daily: 2000 },
       }),
     ).toBe("2 health goals · Calories hidden · 12 fl oz glass");
   });

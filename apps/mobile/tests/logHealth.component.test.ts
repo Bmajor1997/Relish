@@ -95,7 +95,7 @@ vi.mock("../src/paywall/usePremium", () => ({ usePremium: () => ({ premium: mock
 
 const recipes = (await import("../src/recipes/collection.json")).default as unknown as Record<string, unknown>;
 const { parse_recipe } = await import("../src/recipes/parse");
-const { create_portion_log, local_at } = await import("../src/log/portionLog");
+const { create_portion_log, local_at, weekly_goal_storage_name } = await import("../src/log/portionLog");
 const { LogView } = await import("../src/log/LogView");
 const { OnboardingContext } = await import("../src/onboarding/onboardingContext");
 const { DEFAULT_ONBOARDING } = await import("../src/onboarding/onboarding");
@@ -503,104 +503,63 @@ it("splits the calorie ring into colored arcs by source, with a legend of amount
   expect(text(tree)).toContain("112 cal");
   // Each color's share of the calories eaten sits under its amount: 136 of 597 calories is protein.
   expect(tree.root.findAllByProps({ testID: "share-protein" })[0].props.children).toBe("23%");
-  // Sugar is a dot in Show all nutrition, never its own arc.
+  // Sugar is never its own arc.
   expect(arcs.some((i) => i.props.testID === "ring-sugar")).toBe(false);
+  // Dots only for the macros in the ring, on every one of them (D4)…
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- react-test-renderer's own method name
+  const dotted = (node: { findAll: (f: (i: { props: Record<string, unknown> }) => boolean) => unknown[] }) =>
+    node.findAll((i) => (i.props.style as { borderRadius?: number }[] | undefined)?.[0]?.borderRadius === 5).length;
+  for (const key of ["protein", "carbs", "fat"]) expect(dotted(tree.root.findAllByProps({ testID: `macro-${key}` })[0]), key).toBe(1);
   await press(tree, "Show all nutrition");
   expect(tree.root.findAllByProps({ testID: "nutrient-sugar_g" })).toHaveLength(1);
-  // Under the total: what's left of the goal (the total itself is the line above).
-  expect(text(tree)).toContain("About 1,403 left of 2,000");
+  // …and none in Show all nutrition, where no row is in the ring.
+  expect(dotted(tree.root.findAllByProps({ testID: "log-extras" })[0])).toBe(0);
+  // Under the total: what's left of the goal (the total itself is the line above), and "of goal" in normal small text.
+  expect(text(tree)).toContain("About 1,403 to go");
+  expect(text(tree)).not.toContain("left of");
+  expect(text(tree)).toContain('"of goal"');
+  expect(text(tree)).not.toContain("OF GOAL");
 });
 
-it("edits the goal as Daily or Weekly from the Today card, and tracks the weekly goal with its own bar", async () => {
+it("edits one daily goal from the Today card, with no Daily | Weekly choice (D1)", async () => {
   const log = await a_logged_day();
   await log.set_goal(2000);
   const tree = await render(with_settings(true));
   await settle();
   await press(tree, "Edit goal");
-  const tab = (name: string) =>
-    tree.root.findAll((i) => i.props.accessibilityRole === "tab" && String(i.props.accessibilityLabel).startsWith(name))[0];
-  expect(tab("Daily goal").props.accessibilityState).toEqual({ selected: true });
-  await act(async () => (tab("Weekly goal").props.onPress as () => void)());
-  // Daily 2,000 suggests 14,000 for the week.
-  const weekly = tree.root.findAll(
-    (i) => i.props.accessibilityLabel === "Weekly calorie goal" && typeof i.props.onChangeText === "function",
+  expect(tree.root.findAll((i) => i.props.accessibilityRole === "tab")).toHaveLength(0);
+  expect(tree.root.findAllByProps({ accessibilityLabel: "Weekly calorie goal" })).toHaveLength(0);
+  const daily = tree.root.findAll(
+    (i) => i.props.accessibilityLabel === "Daily calorie goal" && typeof i.props.onChangeText === "function",
   )[0];
-  expect(weekly.props.value).toBe("14000");
-  expect(weekly.props.selectTextOnFocus).toBe(true);
-  await type_into(tree, "Weekly calorie goal", "14000");
+  expect(daily.props.value).toBe("2000");
+  expect(daily.props.selectTextOnFocus).toBe(true);
+  await type_into(tree, "Daily calorie goal", "900");
   await press(tree, "Save goal");
-  expect(await log.get_goals()).toEqual({ daily: 2000, weekly: 14000, track: "weekly" });
-  // Today shows today's calories and the week's progress; the daily bar gives way to the weekly one.
-  const card = tree.root.findAllByProps({ testID: "log-today" })[0];
-  expect(card.findAllByProps({ testID: "calorie-bar" })).toHaveLength(0);
-  const week = card.findAllByProps({ testID: "weekly-progress" })[0];
-  expect(
-    JSON.stringify(
-      week
-        .findAll(() => true)
-        .map((i) => i.props.children)
-        .filter((c) => typeof c === "string"),
-    ),
-  ).toMatch(/This week: about [\d,]+ of 14,000 · [\d,]+ left/);
-  const bar = week.findAll((i) => i.props.accessibilityRole === "progressbar")[0];
-  // Named once, with the sentence as its value, so a screen reader doesn't read the sentence twice.
-  expect(bar.props.accessibilityLabel).toBe("Weekly calorie goal");
-  expect(String((bar.props.accessibilityValue as { text: string }).text)).toMatch(
-    /^This week, Monday to Sunday: about [\d,]+ of 14,000 calories, [\d,]+ left\./,
-  );
-  // And back to Daily: the daily goal works as before.
-  await press(tree, "Edit goal");
-  await act(async () => (tab("Daily goal").props.onPress as () => void)());
-  await press(tree, "Save goal");
-  expect(await log.get_goals()).toEqual({ daily: 2000, weekly: 14000, track: "daily" });
-  expect(tree.root.findAllByProps({ testID: "calorie-bar" })).toHaveLength(1);
-});
-
-it("suggests the other goal only while it's blank or a suggestion, never replacing one the person chose", async () => {
-  const log = await a_logged_day();
-  await log.set_goals({ daily: 2000, weekly: 15000, track: "daily" });
-  let tree = await render(with_settings(true));
-  await settle();
-  // Only the chosen tab's field is shown, so read the other one by switching tabs.
-  const tab = (name: string) =>
-    act(async () =>
-      (
-        tree.root.findAll((i) => i.props.accessibilityRole === "tab" && String(i.props.accessibilityLabel).startsWith(name))[0].props
-          .onPress as () => void
-      )(),
-    );
-  const value = (label: string) =>
-    tree.root.findAll((i) => i.props.accessibilityLabel === label && typeof i.props.onChangeText === "function")[0].props.value;
-  await press(tree, "Edit goal");
-  // Both are saved goals: changing the daily one leaves the weekly one alone.
+  expect(text(tree)).toContain(LOW_GOAL_MESSAGE);
+  expect(await log.get_goals()).toEqual({ daily: 2000 });
   await type_into(tree, "Daily calorie goal", "1800");
-  await tab("Weekly goal");
-  expect(value("Weekly calorie goal")).toBe("15000");
-  await tab("Daily goal");
   await press(tree, "Save goal");
-  expect(await log.get_goals()).toEqual({ daily: 1800, weekly: 15000, track: "daily" });
-  // A blank weekly goal takes the suggestion, and keeps following while it's still a suggestion…
-  await log.set_goals({ daily: 2000, weekly: null, track: "daily" });
-  await act(async () => tree.unmount());
-  tree = await render(with_settings(true));
-  await settle();
-  await press(tree, "Edit goal");
-  await type_into(tree, "Daily calorie goal", "2100");
-  await type_into(tree, "Daily calorie goal", "2200");
-  await tab("Weekly goal");
-  expect(value("Weekly calorie goal")).toBe("15400");
-  // …until the person types their own; then the daily one they typed stays too, and so does this one.
-  await type_into(tree, "Weekly calorie goal", "15000");
-  await tab("Daily goal");
-  expect(value("Daily calorie goal")).toBe("2200");
-  await type_into(tree, "Daily calorie goal", "2000");
-  await tab("Weekly goal");
-  expect(value("Weekly calorie goal")).toBe("15000");
+  expect(await log.get_goals()).toEqual({ daily: 1800 });
+  expect(tree.root.findAllByProps({ testID: "calorie-bar" })).toHaveLength(1);
+  expect(text(tree)).not.toMatch(/This week: /);
 });
 
-it("has a This week button beside Edit goal that opens This week, with the weekly bar and each day's total", async () => {
+it("says what's to go, or how far over, beside the ring (D3)", async () => {
+  const log = create_portion_log(memory_storage(), "over");
+  mocks.app = { log, set_current: vi.fn() };
+  await log.set_goal(1200);
+  await log.add_manual({ kind: "meal", name: "Feast", at: local_at(new Date()), calories: 1350 });
+  const tree = await render(with_settings(true));
+  await settle();
+  const remainder = tree.root.findAllByProps({ testID: "calorie-remainder" })[0];
+  expect(remainder.props.children).toBe("150 over");
+  await act(async () => tree.unmount());
+});
+
+it("has a This week button beside Edit goal that opens This week, with a bar a day and its text table (D2)", async () => {
   const log = await a_logged_day();
-  await log.set_goals({ daily: 2000, weekly: 14000, track: "weekly" });
+  await log.set_goals({ daily: 2000 });
   const tree = await render(with_settings(true));
   await settle();
   const button = tree.root.findAll((i) => i.props.accessibilityLabel === "This week" && typeof i.props.onPress === "function")[0];
@@ -612,17 +571,31 @@ it("has a This week button beside Edit goal that opens This week, with the weekl
   await press(tree, "This week");
   expect(toggle().props.accessibilityState).toEqual({ expanded: true });
   const card = tree.root.findAllByProps({ testID: "week-look-back" })[0];
-  expect(card.findAllByProps({ testID: "weekly-progress" })).toHaveLength(1);
-  const days = card.findAllByProps({ testID: "week-days" })[0];
-  const labels = days.findAll((i) => i.props.accessible === true).map((i) => String(i.props.accessibilityLabel));
-  expect(labels.at(-1)).toMatch(/^Today: (About )?[\d,]+ calories/);
+  const chart = card.findAllByProps({ testID: "week-chart" })[0];
+  const days = chart.findAll((i) => i.props.accessible === true).map((i) => String(i.props.accessibilityLabel));
+  expect(days).toHaveLength(7);
+  expect(days[0]).toMatch(/^Monday/);
+  expect(days[6]).toMatch(/^Sunday/);
+  // Today's bar is the highlighted one, read with its calories against the goal.
+  expect(days.find((d) => d.includes(", today, "))).toMatch(/, today, [\d,]+ calories, under goal$/);
+  expect(chart.findAllByProps({ testID: "week-bar-today" })).toHaveLength(1);
+  expect(chart.findAllByProps({ testID: "week-chart-goal" })).toHaveLength(1);
+  expect(card.findAllByProps({ testID: "week-on-target" })[0].props.children).toBe("On target 1 of 1 day");
+  // No weekly goal or its progress anywhere.
+  expect(tree.root.findAllByProps({ testID: "weekly-progress" })).toHaveLength(0);
   await act(async () => tree.unmount());
-  // With calories hidden, the button is still there (no goal or calories are shown).
+  // With calories hidden, the chart shows protein a day, with no goal line and no calorie wording.
   const off = await render(with_settings(false));
   await settle();
   await press(off, "This week");
   expect(text(off)).not.toMatch(/calorie/i);
-  expect(off.root.findAllByProps({ testID: "weekly-progress" })).toHaveLength(0);
+  expect(off.root.findAllByProps({ testID: "week-chart-goal" })).toHaveLength(0);
+  expect(off.root.findAllByProps({ testID: "week-on-target" })).toHaveLength(0);
+  const protein = off.root
+    .findAllByProps({ testID: "week-chart" })[0]
+    .findAll((i) => i.props.accessible === true)
+    .map((i) => String(i.props.accessibilityLabel));
+  expect(protein.find((d) => d.includes(", today, "))).toMatch(/, today, \d+ g protein$/);
 });
 
 it("Add food or drink shows the chosen portion as selected, starting with the estimate's own amount", async () => {
@@ -664,7 +637,7 @@ it("keeps an empty Today card quiet and puts the entry count only beside the Tod
   const screen = await render(with_settings(true));
   await settle();
   expect(screen.root.findAllByProps({ testID: "log-macros" })).toHaveLength(0);
-  expect(text(screen)).toContain("2,000 left of 2,000");
+  expect(text(screen)).toContain("2,000 to go");
   const card = screen.root.findAllByProps({ testID: "log-today" })[0];
   expect(card.findAllByProps({ children: "Calories" })).toHaveLength(0);
   await act(async () => {
@@ -726,22 +699,21 @@ it("shows a multi-item estimate breakdown and total once, without its repetitive
   await act(async () => screen.unmount());
 });
 
-it("prefills Daily from a saved weekly-only goal and selects the converted field", async () => {
-  const log = create_portion_log(memory_storage(), "weekly-only");
+it("moves a saved weekly-only goal onto the daily goal (weekly ÷ 7) and prefills it (D1)", async () => {
+  const storage = memory_storage();
+  await storage.setItem(weekly_goal_storage_name("weekly-only"), JSON.stringify({ weekly: 14000, track: "weekly" }));
+  const log = create_portion_log(storage, "weekly-only");
   mocks.app = { log, set_current: vi.fn() };
-  await log.set_goals({ daily: null, weekly: 14000, track: "weekly" });
   const screen = await render(with_settings(true));
   await settle();
+  expect(text(screen)).toContain("2,000 to go");
   await press(screen, "Edit goal");
-  const tab = screen.root.findAll(
-    (i) => i.props.accessibilityRole === "tab" && String(i.props.accessibilityLabel).startsWith("Daily goal"),
-  )[0];
-  await act(async () => (tab.props.onPress as () => void)());
   const input = screen.root.findAll(
     (i) => i.props.accessibilityLabel === "Daily calorie goal" && typeof i.props.onChangeText === "function",
   )[0];
   expect(input.props.value).toBe("2000");
   expect(input.props.selectTextOnFocus).toBe(true);
+  expect(await storage.getItem(weekly_goal_storage_name("weekly-only"))).toBeNull();
   await act(async () => screen.unmount());
 });
 
@@ -867,7 +839,7 @@ describe("the Today card (D1, D2)", () => {
   });
   it("shows Edit goal and This week as quiet text buttons, and Show all nutrition as a disclosure row at the bottom", async () => {
     const log = await a_logged_day();
-    await log.set_goals({ daily: 2000, weekly: null, track: "daily" });
+    await log.set_goals({ daily: 2000 });
     const tree = await render(with_settings(true));
     await settle();
     for (const label of ["Edit goal", "This week"]) {
