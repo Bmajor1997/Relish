@@ -18,9 +18,9 @@ function fake_sdk() {
   const yearly = {
     identifier: "$rc_annual",
     packageType: "ANNUAL",
-    product: { priceString: "$24.99", defaultOption: { freePhase: { billingPeriod: { iso8601: "P1W" } } } },
+    product: { priceString: "€42,99", defaultOption: { freePhase: { billingPeriod: { iso8601: "P1W" } } } },
   };
-  const monthly = { identifier: "$rc_monthly", packageType: "MONTHLY", product: { priceString: "$3.99", defaultOption: null } };
+  const monthly = { identifier: "$rc_monthly", packageType: "MONTHLY", product: { priceString: "€6,49", defaultOption: null } };
   const sdk = {
     configure: vi.fn(({ appUserID }: { appUserID: string | null }) => void (user = appUserID)),
     logIn: vi.fn(async (uid: string) => {
@@ -67,8 +67,8 @@ describe("RevenueCat subscriptions", () => {
     const subs = service(fake_sdk());
     await subs.identify("alice");
     expect(await subs.get_plans()).toEqual([
-      { id: "yearly", price: "$24.99", trial_days: 7 },
-      { id: "monthly", price: "$3.99", trial_days: null },
+      { id: "yearly", price: "€42,99", trial_days: 7 },
+      { id: "monthly", price: "€6,49", trial_days: null },
     ]);
   });
 
@@ -121,9 +121,9 @@ describe("RevenueCat subscriptions", () => {
 describe("paywall text with store prices", () => {
   it("uses the store's price and names the right store", () => {
     expect(store_plan_detail("yearly", "€27,99")).toBe("€27,99 / year");
-    expect(store_trial_terms("yearly", "$24.99", 7, "android")).toBe("Free for 7 days, then $24.99 / year. Cancel anytime in Google Play.");
-    expect(store_trial_terms("monthly", "$3.99", null, "ios")).toBe(
-      "$3.99 / month, renews automatically. Cancel anytime in the App Store.",
+    expect(store_trial_terms("yearly", "€42,99", 7, "android")).toBe("Free for 7 days, then €42,99 / year. Cancel anytime in Google Play.");
+    expect(store_trial_terms("monthly", "€6,49", null, "ios")).toBe(
+      "€6,49 / month, renews automatically. Cancel anytime in the App Store.",
     );
     expect(purchase_label(7)).toBe("Start 7-day free trial");
     expect(purchase_label(null)).toBe("Subscribe");

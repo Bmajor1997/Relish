@@ -110,6 +110,7 @@ export function Paywall({ reason, onClose }: { reason: PaywallReason; onClose: (
       <View accessibilityRole="radiogroup" style={styles.plans}>
         {PLAN_ORDER.map((id) => {
           const isSelected = selected === id;
+          const show_saving = id === "yearly" && !store_plans.yearly && !store_plans.monthly;
           const detail = (plan: PlanId) => {
             const sold = store_plans[plan];
             return sold ? store_plan_detail(plan, sold.price) : plan_detail(plan);
@@ -119,7 +120,7 @@ export function Paywall({ reason, onClose }: { reason: PaywallReason; onClose: (
               key={id}
               accessibilityRole="radio"
               accessibilityState={{ checked: isSelected }}
-              accessibilityLabel={`${PLANS[id].title}, ${detail(id)}${id === "yearly" ? `, save ${yearly_saving_percent()} percent` : ""}`}
+              accessibilityLabel={`${PLANS[id].title}, ${detail(id)}${show_saving ? `, save ${yearly_saving_percent()} percent` : ""}`}
               onPress={() => set_selected(id)}
               style={[styles.plan, isSelected && styles.planSelected]}
             >
@@ -130,7 +131,7 @@ export function Paywall({ reason, onClose }: { reason: PaywallReason; onClose: (
                 <Text style={styles.planTitle}>{PLANS[id].title}</Text>
                 <Text style={styles.planDetail}>{detail(id)}</Text>
               </View>
-              {id === "yearly" && !store_plans.yearly && (
+              {show_saving && (
                 <View style={styles.badge}>
                   <Text style={styles.badgeText}>{`SAVE ${yearly_saving_percent()}%`}</Text>
                 </View>
