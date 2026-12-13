@@ -63,7 +63,7 @@ vi.mock("react-native", async () => {
     ActivityIndicator: "Spinner",
     // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method names
     AppState: { addEventListener: () => ({ remove: () => undefined }) },
-    Keyboard: { addListener: () => ({ remove: () => undefined }) },
+    Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
     // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method names
     AccessibilityInfo: { isScreenReaderEnabled: async () => false, announceForAccessibility: vi.fn(), sendAccessibilityEvent: vi.fn() },
     Alert: { alert: vi.fn() },
@@ -196,7 +196,7 @@ describe("the accent is only for the primary button and selected states (C1)", (
     const at = local_at(new Date());
     await log.add_manual({ kind: "meal", name: "Oatmeal", at, calories: 300, estimated: true });
     await log.add_manual({ kind: "meal", name: "Oatmeal", at, calories: 300, estimated: true });
-    await log.set_goals({ daily: 2000, weekly: null, track: "daily" });
+    await log.set_goals({ daily: 2000 });
     mocks.app = { ...base_app(), log };
     const { LogView } = await import("../src/log/LogView");
     const tree = await render(createElement(LogView));
@@ -227,6 +227,27 @@ describe("the accent is only for the primary button and selected states (C1)", (
     const use = accent_use(tree);
     expect(use.primary).toEqual(["Start cooking"]);
     expect(use.other).toEqual([]);
+    tree.unmount();
+  });
+  it("on the Plan tab: the week arrows and Plan a balanced week are neutral (E1)", async () => {
+    const { day_key } = await import("../src/planner/mealPlan");
+    const today = day_key(new Date());
+    mocks.app = {
+      ...base_app(),
+      plan: {
+        list: async () => [{ id: "p1", day: today, meal: "dinner", recipe: parse_recipe(recipes["beef-stroganoff"]) }],
+        subscribe: () => () => undefined,
+      },
+    };
+    const { PlanView } = await import("../src/planner/PlanView");
+    const tree = await render(createElement(PlanView));
+    const use = accent_use(tree);
+    expect(use.other).toEqual([]);
+    const arrow = tree.root.findAll((n) => n.props.accessibilityLabel === "Next week" && n.type === "Pressable")[0];
+    const icon = arrow.findAll((n) => n.type === "Icon")[0];
+    expect(icon.props.color).toBe(C.text);
+    const balanced = tree.root.findAll((n) => n.props.testID === "balanced-week")[0];
+    for (const i of balanced.findAll((n) => n.type === "Icon")) expect(ACCENTS.has(String(i.props.color))).toBe(false);
     tree.unmount();
   });
   it("on Explore", async () => {

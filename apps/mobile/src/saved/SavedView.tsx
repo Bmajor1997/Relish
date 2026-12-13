@@ -247,7 +247,6 @@ export function SavedView() {
         renderItem={({ item }) => (
           <SavedCard
             item={item}
-            kitchen
             width={cardWidth}
             height={cardWidth * 1.25}
             on_long_press={() => void start_move(item)}

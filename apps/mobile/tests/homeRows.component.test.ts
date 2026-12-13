@@ -107,6 +107,28 @@ it("shows its sections in order, For you before the two general rows, with no em
   tree.unmount();
 });
 
+it("gives every card's title, and each Recently viewed name, two lines, never a one-line cut (E2)", async () => {
+  ctx.app.recent = { list: async () => [{ type: "bundled", id: "harissa-salmon-with-cucumber-yogurt" }] } as never;
+  let tree!: Rendered;
+  await act(async () => {
+    tree = create(createElement(HomeScreen));
+  });
+  await act(async () => new Promise((r) => setTimeout(r, 0)));
+  const cards = tree.root.findAll((i) => i.props.testID === "photo-card");
+  expect(cards.length).toBeGreaterThan(3);
+  for (const card of cards) {
+    const title = card.findAll((i) => i.type === "Text" && typeof i.props.numberOfLines === "number")[0];
+    expect(title.props.numberOfLines).toBe(2);
+  }
+  const recent = tree.root.findAll(
+    (i) => i.type === "Text" && text_of(i) === "Harissa Salmon with Cucumber Yogurt" && typeof i.props.numberOfLines === "number",
+  );
+  expect(recent.length).toBeGreaterThan(0);
+  for (const name of recent) expect(name.props.numberOfLines).toBe(2);
+  tree.unmount();
+  ctx.app.recent = { list: async () => [] };
+});
+
 it("shows at most one badge on a row card, and opens For you's drinks alcohol-free", async () => {
   let tree!: Rendered;
   await act(async () => {

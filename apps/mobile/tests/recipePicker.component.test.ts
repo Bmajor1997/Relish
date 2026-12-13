@@ -31,6 +31,7 @@ vi.mock("react-native", async () => {
     Pressable: "Pressable",
     TextInput: "TextInput",
     Modal: "Modal",
+    Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
     KeyboardAvoidingView: "KeyboardAvoidingView",
     StyleSheet: { create: (v: unknown) => v, hairlineWidth: 1 },
     FlatList: (p: ListProps) => {

@@ -9,7 +9,7 @@ import { RecipePreview } from "./RecipePreview";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect } from "expo-router";
 import { type ComponentRef, useCallback, useMemo, useRef, useState } from "react";
-import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { usePremium } from "../paywall/usePremium";
 import { useApp } from "../AppContext";
@@ -26,6 +26,7 @@ import { SegmentedTabs } from "../ui/SegmentedTabs";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { IntroCard } from "../health/IntroCard";
 import { ListPlaceholder } from "../ui/ListPlaceholder";
+import { SheetModal } from "../ui/SheetModal";
 
 const ingredient_line = (m: RecipeMatch["have"][number]) => m.ingredient.item;
 // The best matches shown at once; the summary counts every match, so its number is never just the ones shown.
@@ -441,7 +442,7 @@ function EditPantryItem({
   const [quantity, set_quantity] = useState(item.quantity);
   const [unit, set_unit] = useState(item.unit);
   return (
-    <Modal transparent visible animationType="slide" onRequestClose={on_close} statusBarTranslucent>
+    <SheetModal on_close={on_close}>
       <Pressable style={styles.backdrop} accessibilityRole="button" accessibilityLabel="Close" onPress={on_close} />
       <View style={[styles.sheet, { paddingBottom: insets.bottom + 16 }]} accessibilityViewIsModal>
         <Text style={type.heading} accessibilityRole="header">
@@ -478,7 +479,7 @@ function EditPantryItem({
         <Button label="Save" disabled={!name.trim()} onPress={() => on_save({ name, quantity, unit })} />
         <Button label="Cancel" variant="secondary" onPress={on_close} />
       </View>
-    </Modal>
+    </SheetModal>
   );
 }
 

@@ -1,7 +1,6 @@
 // Settings → Health & nutrition: the goals ("What would you like more of?", the same answer the first-launch tour
-// saves), "Show calories", the calorie goals (the same goals as the Log's Today card, kept with the log for this
-// account: daily 1,200 to 6,000, weekly 8,400 to 42,000, and which one is tracked) and the water glass size the Log's
-// "+ 1 glass" adds.
+// saves), "Show calories", the daily calorie goal (the same goal as the Log's Today card, kept with the log for this
+// account: 1,200 to 6,000) and the water glass size the Log's "+ 1 glass" adds.
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { Pressable, StyleSheet, Switch, Text, View } from "react-native";
@@ -80,8 +79,7 @@ export function HealthSettings() {
 }
 
 /**
- * The Log's calorie goals for the signed-in account: daily and weekly, both shown, and the same Daily | Weekly editor as
- * the Log's "Edit goal" (the chosen tab is the goal the Log tracks).
+ * The Log's daily calorie goal for the signed-in account, with the same editor as the Log's "Edit goal".
  */
 function CalorieGoal() {
   const { type } = useTheme();
@@ -115,13 +113,10 @@ function CalorieGoal() {
       </Text>
       {goals && (
         <View accessible testID="calorie-goals-summary" style={{ gap: 2 }}>
-          <Text style={type.body}>{`Daily: ${shown(goals.daily)}${goals.track === "daily" && goals.daily ? " · tracked" : ""}`}</Text>
-          <Text
-            style={type.body}
-          >{`Weekly (Monday to Sunday): ${shown(goals.weekly)}${goals.track === "weekly" && goals.weekly ? " · tracked" : ""}`}</Text>
+          <Text style={type.body}>{`Daily: ${shown(goals.daily)}`}</Text>
         </View>
       )}
-      <Text style={type.muted}>The same goal as the Log. Choose Daily or Weekly for the one the Log tracks.</Text>
+      <Text style={type.muted}>The same goal as the Log.</Text>
       {goals && (
         <GoalEditor
           key={round}

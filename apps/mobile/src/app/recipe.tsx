@@ -45,6 +45,7 @@ import { type Addition, additions_for, plan_from_allowance, version_needs_premiu
 import { useRecipePlanActions } from "../planner/RecipePlanActions";
 import { NutritionPanel } from "../recipes/NutritionPanel";
 import { AddToLog } from "../log/AddToLog";
+import { IconAction } from "../ui/IconAction";
 import { logged_diet } from "../log/portionLog";
 import { recipe_notice } from "../recipes/recipeNotice";
 import { RateRecipe } from "../recipes/RateRecipe";
@@ -932,22 +933,26 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     ai: current.ai,
     mine,
   });
-  const compact_save = width < 400 && plan_actions.buttons !== null;
-  // Use a compact stepper on very narrow screens so the actions stay in reach.
-  const tight = width < 360 && plan_actions.buttons !== null;
+  // The bottom bar holds the stepper, Save and Start cooking. On phone widths Save puts its word under its icon and the
+  // stepper's buttons draw a little smaller (their touch area stays 44 with hitSlop), and on very narrow ones the
+  // stepper gets compact, so Start cooking keeps its words on one line.
+  const compact_save = width < 440;
+  const tight = width < 360;
+  const step_size = tight ? 36 : compact_save ? 40 : undefined;
+  const start_label = kind === "cocktail" ? "Start mixing" : "Start cooking";
   const footer = (
     <View style={[styles.bottomBar, { position: "relative", paddingBottom: insets.bottom + 12 }]}>
       {plan_actions.panel}
       {save_problem && <Notice tone="error">{save_problem}</Notice>}
       <View style={styles.bottomRow}>
-        <View style={[styles.stepper, tight && { gap: 8 }]}>
+        <View style={[styles.stepper, compact_save && { gap: 4 }]}>
           {/* A version written as a sentence keeps its amounts in the method, which can't be scaled: its yield is fixed. */}
           {fixed_yield ? null : (
             <RoundButton
               icon="remove"
               label="Fewer servings"
               small
-              size={tight ? 36 : undefined}
+              size={step_size}
               onPress={() => set_servings(Math.max(1, servings - 1))}
             />
           )}
@@ -959,17 +964,10 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             {tight ? `×${servings}` : `Serves ${servings}`}
           </Text>
           {fixed_yield ? null : (
-            <RoundButton
-              icon="add"
-              label="More servings"
-              small
-              size={tight ? 36 : undefined}
-              onPress={() => set_servings(Math.min(50, servings + 1))}
-            />
+            <RoundButton icon="add" label="More servings" small size={step_size} onPress={() => set_servings(Math.min(50, servings + 1))} />
           )}
         </View>
         <View style={styles.actionsRow}>
-          {plan_actions.buttons}
           {mine && current.savedId ? (
             <Pressable
               accessibilityRole="button"
@@ -978,7 +976,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               style={({ pressed }) => [styles.save, compact_save && styles.saveCompact, pressed_style(pressed)]}
             >
               <Ionicons name="create-outline" size={20} color={colors.text} accessible={false} />
-              {!compact_save && <Text style={styles.saveText}>Edit</Text>}
+              <Text style={[styles.saveText, compact_save && styles.saveWordCompact]}>Edit</Text>
             </Pressable>
           ) : (
             <Pressable
@@ -995,30 +993,26 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               ]}
             >
               <Ionicons name={current.savedId ? "bookmark" : "bookmark-outline"} size={20} color={colors.text} accessible={false} />
-              {!compact_save && <Text style={styles.saveText}>{current.savedId ? "Saved" : "Save"}</Text>}
+              <Text style={[styles.saveText, compact_save && styles.saveWordCompact]}>{current.savedId ? "Saved" : "Save"}</Text>
             </Pressable>
           )}
+          {/* The page's one primary (accent) button. */}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={start_label}
+            accessibilityHint="Opens the steps one at a time, for your servings"
+            onPress={() => router.push({ pathname: "/cook", params: { servings: String(servings) } })}
+            style={({ pressed }) => [styles.start, pressed_style(pressed)]}
+          >
+            <Text style={styles.startText}>{start_label}</Text>
+          </Pressable>
         </View>
       </View>
     </View>
   );
 
   return (
-    <Sheet
-      footer={footer}
-      on_share={share_recipe}
-      header={{ title: recipe.title, scrolled: cover_offset, cover_height: coverHeight }}
-      share_tip={
-        just_saved && tips.is_due("share") ? (
-          <TipBubble
-            text="Saved. Tap share to send it to a friend."
-            arrow="up"
-            arrow_at="right"
-            on_dismiss={() => tips.mark_seen("share")}
-          />
-        ) : null
-      }
-    >
+    <Sheet footer={footer} header={{ title: recipe.title, scrolled: cover_offset, cover_height: coverHeight }}>
       {/* "handled": with the keyboard up (the name box, or the report sheet, whose touches pass through this screen), a
           tap on a button works first time instead of only closing the keyboard. */}
       <ScrollView
@@ -1174,6 +1168,37 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               ))}
             </Pressable>
           )}
+          {/* What to do with the version on screen: Log it · Plan · Shop · Share, as equal icon buttons with their words. */}
+          <View style={styles.actionRow} testID="recipe-actions">
+            <AddToLog
+              trigger="action"
+              kind={kind}
+              recipe={recipe}
+              diet={diet ?? logged_diet({ version: current.loggedVersion, recipe: current.loggedRecipe }, recipe)}
+              bundled_id={bundled_cover_id}
+              saved_id={current.savedId}
+              mine={mine}
+              estimated_calories={calorie_estimate?.key === nutrition_key ? calorie_estimate.calories : undefined}
+            />
+            {plan_actions.plan_action}
+            {plan_actions.shop_action}
+            <IconAction
+              icon="share-outline"
+              word="Share"
+              hint="Sends this recipe, as shown, to another app"
+              stretch
+              on_press={() => void share_recipe()}
+            />
+          </View>
+          {plan_actions.shopping_note("row")}
+          {just_saved && tips.is_due("share") && (
+            <TipBubble
+              text="Saved. Tap Share to send it to a friend."
+              arrow="up"
+              arrow_at="right"
+              on_dismiss={() => tips.mark_seen("share")}
+            />
+          )}
           {/* Every version, high on the page: Lighter, Alcohol-free, Vegetarian, Vegan and the rest. */}
           <MakeItRow chips={changes} plan={plan} busy={busy} on_choose={choose_version} />
           <DietAllergens
@@ -1197,28 +1222,16 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             </View>
           )}
 
-          <View style={{ marginTop: 20 }}>
-            <Button
-              label={kind === "cocktail" ? "Start mixing" : "Start cooking"}
-              onPress={() => router.push({ pathname: "/cook", params: { servings: String(servings) } })}
-            />
+          <View style={styles.ingredientsHead}>
+            <Text style={[type.heading, { flex: 1 }]} accessibilityRole="header">
+              Ingredients
+            </Text>
+            {plan_actions.shopping_link}
           </View>
-          <AddToLog
-            kind={kind}
-            recipe={recipe}
-            diet={diet ?? logged_diet({ version: current.loggedVersion, recipe: current.loggedRecipe }, recipe)}
-            bundled_id={bundled_cover_id}
-            saved_id={current.savedId}
-            mine={mine}
-            estimated_calories={calorie_estimate?.key === nutrition_key ? calorie_estimate.calories : undefined}
-          />
-          <Text style={type.heading} accessibilityRole="header">
-            Ingredients
-          </Text>
           <Text style={type.muted} testID="ingredients-for" accessibilityLiveRegion="polite">
             {ingredients_heading(kind, recipe, servings)}
           </Text>
-          {plan_actions.shopping_action}
+          {plan_actions.shopping_note("ingredients")}
           {recipe.ingredients.length === 0 && <Text style={type.body}>{METHOD_HAS_AMOUNTS}</Text>}
           <FadeOnChange change_key={recipe.title}>
             {recipe.ingredients.map((ingredient, i) => {
@@ -1345,10 +1358,6 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               <RelatedRecipes dishes={related} on_open={on_open_related} />
             </View>
           )}
-
-          <View style={styles.shareRow}>
-            <Button label="Share recipe" variant="secondary" onPress={share_recipe} />
-          </View>
 
           {current.ai && (
             <View style={{ marginTop: 16 }}>
@@ -1631,7 +1640,6 @@ const create_styles = (colors: Palette) =>
     step: { flexDirection: "row", gap: 16, marginBottom: 20 },
     tip: { flexDirection: "row", gap: 12, marginBottom: 12 },
     stepNumber: { color: colors.muted, fontSize: 24, lineHeight: 28, fontFamily: fonts.displayMedium, minWidth: 36 },
-    shareRow: { marginTop: 16 },
     shareTip: { position: "absolute", left: 16, right: 16 },
     topBar: { position: "absolute", left: 16, right: 16, flexDirection: "row", justifyContent: "space-between" },
     round: { backgroundColor: "rgba(0,0,0,0.5)", alignItems: "center", justifyContent: "center" },
@@ -1664,8 +1672,22 @@ const create_styles = (colors: Palette) =>
       minHeight: 48,
       paddingHorizontal: 20,
     },
-    saveCompact: { paddingHorizontal: 16 },
-    actionsRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+    // The word under the icon, so the button keeps its word on phone widths.
+    saveCompact: { flexDirection: "column", gap: 0, paddingHorizontal: 12, paddingVertical: 2, borderRadius: 16 },
+    saveWordCompact: { fontSize: 12, lineHeight: 16 },
+    actionsRow: { flexDirection: "row", alignItems: "center", gap: 8, flexShrink: 1 },
+    start: {
+      minHeight: 48,
+      paddingHorizontal: 12,
+      borderRadius: 24,
+      backgroundColor: colors.accent,
+      alignItems: "center",
+      justifyContent: "center",
+      flexShrink: 1,
+    },
+    startText: { color: colors.accentText, fontSize: 16, fontWeight: "700", textAlign: "center" },
+    actionRow: { flexDirection: "row", alignItems: "flex-start", marginTop: 16, gap: 4 },
+    ingredientsHead: { flexDirection: "row", alignItems: "center", gap: 12, flexWrap: "wrap" },
     saved: { backgroundColor: colors.raised, borderColor: colors.raised },
     saveText: { color: colors.text, fontSize: 16, fontWeight: "700" },
   });

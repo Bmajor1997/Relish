@@ -48,6 +48,8 @@ vi.mock("react-native", () => ({
   ScrollView: "ScrollView",
   TextInput: "TextInput",
   Modal: "Modal",
+  AccessibilityInfo: { announceForAccessibility: vi.fn() },
+  Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   ActivityIndicator: "Spinner",
   Share: { share: vi.fn() },
   StyleSheet: { create: (v: unknown) => v },

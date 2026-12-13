@@ -18,7 +18,7 @@ export function health_row_detail({
 }): string {
   const tracked = show_calories ? tracked_goal(calorie_goals) : null;
   return [
-    tracked && `${tracked.goal.toLocaleString("en-US")} a ${tracked.track === "weekly" ? "week" : "day"}`,
+    tracked && `${tracked.toLocaleString("en-US")} a day`,
     goal_count > 0 && `${goal_count} health ${goal_count === 1 ? "goal" : "goals"}`,
     show_calories ? "Calories shown" : "Calories hidden",
     `${glass_fl_oz} fl oz glass`,

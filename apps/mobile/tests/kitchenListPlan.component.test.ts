@@ -42,6 +42,8 @@ vi.mock("react-native", () => ({
   ScrollView: "ScrollView",
   TextInput: "TextInput",
   Modal: "Modal",
+  AccessibilityInfo: { announceForAccessibility: vi.fn() },
+  Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   ActivityIndicator: "Spinner",
   Share: { share: vi.fn() },
   StyleSheet: { create: (v: unknown) => v, hairlineWidth: 1 },
@@ -230,11 +232,11 @@ it("says to type an item and sends it with an arrow; a whole recipe is a small l
   expect(send.findAllByProps({ name: "add" })).toHaveLength(0);
   expect(shown()).not.toContain('"or"');
   expect(by_label("Add all of a recipe's ingredients")).toBeUndefined();
-  // The link sits under the items, above Share list.
+  // The link sits under the items; Share is an icon button in the header, next to ⋯, not a button under the list.
   const text = shown();
   expect(text.indexOf("Add from a saved recipe")).toBeGreaterThan(text.indexOf("milk"));
   expect(by_label("Shopping list actions")).toBeTruthy();
-  expect(by_label("Share list")).toBeUndefined();
+  expect(text.indexOf('"Share"')).toBeLessThan(text.indexOf("milk"));
   expect(by_label("Add from a saved recipe").props.accessibilityRole).toBe("button");
 });
 
@@ -359,7 +361,7 @@ it("adds this week's planned meals from an empty list without leaving it, once",
   expect(shown()).toContain("Add ingredients for 1 planned meal");
 });
 
-it("groups shopping by aisle and keeps ticked items collapsed until requested", async () => {
+it("groups shopping by aisle and keeps a checked item in its aisle, struck through", async () => {
   for (const name of ["gin", "lime", "chicken broth", "cheddar"]) await shopping.add_item(name);
   await act(async () => {
     tree = create(createElement(ShoppingView));
@@ -369,16 +371,17 @@ it("groups shopping by aisle and keeps ticked items collapsed until requested", 
   expect(text.indexOf('"Dairy & eggs"')).toBeLessThan(text.indexOf('"Pantry staples"'));
   expect(text.indexOf('"Pantry staples"')).toBeLessThan(text.indexOf('"Drinks & bar"'));
   await press("gin");
-  expect(by_label("Edit gin")).toBeUndefined();
-  expect(by_label("In the cart (1)").props.accessibilityState).toEqual({ expanded: false });
-  await press("In the cart (1)");
+  // Checked in place: still under Drinks & bar, still editable, with no "In the cart" section.
   expect(by_label("Edit gin")).toBeTruthy();
+  expect(shown().indexOf('"Drinks & bar"')).toBeLessThan(shown().indexOf("Edit gin"));
+  expect(shown()).not.toContain("In the cart");
   await press("Shopping list actions");
   await press("Share list");
   const { Share } = await import("react-native");
   expect(Share.share).toHaveBeenCalledWith(expect.objectContaining({ title: "Shopping list" }));
-  await press("Shopping list actions");
-  await press("Clear ticked items");
+  // The selection bar's Remove (asked first) takes the checked items off.
+  await press("Remove");
+  await press("Remove");
   expect((await shopping.list()).map((item) => item.name)).not.toContain("gin");
 });
 

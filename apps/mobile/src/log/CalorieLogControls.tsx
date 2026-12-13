@@ -4,7 +4,7 @@ import { useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { calorie_summary } from "./calories";
 import { LogTextAction } from "./LogControls";
 import { type LogEntry } from "./portionLog";
-import { tracked_goal, weekly_progress_summary, weekly_progress_text, type CalorieGoals } from "../health/logFacts";
+import { goal_remainder_text, tracked_goal, type CalorieGoals } from "../health/logFacts";
 import { GoalEditor } from "./GoalEditor";
 import { goal_percent, type BarSection } from "../health/macros";
 import { MacroRing } from "./MacroRing";
@@ -18,43 +18,6 @@ export function calorie_total(entries: LogEntry[]) {
   return missing > 0 ? `${label} logged · partial${pending ? " + pending" : ""}` : label;
 }
 
-/** A thin bar toward this week's goal, with its text, for when the weekly goal is tracked. */
-export function WeeklyProgress({
-  total,
-  goal,
-  estimated,
-  partial,
-}: {
-  total: number;
-  goal: number;
-  estimated?: boolean;
-  partial?: boolean;
-}) {
-  const { type, colors } = useTheme();
-  const styles = useThemedStyles(create_styles);
-  return (
-    <View style={{ gap: 8 }} testID="weekly-progress">
-      <View
-        accessible
-        accessibilityRole="progressbar"
-        accessibilityLabel="Weekly calorie goal"
-        accessibilityValue={{
-          min: 0,
-          max: goal,
-          now: Math.min(goal, total),
-          text: weekly_progress_summary(total, goal, { estimated, partial }),
-        }}
-        style={styles.thinTrack}
-      >
-        <View style={[styles.thinFill, { width: `${Math.min(100, (total / goal) * 100)}%`, backgroundColor: colors.accentInk }]} />
-      </View>
-      <Text style={type.muted} importantForAccessibility="no" accessibilityElementsHidden>
-        {weekly_progress_text(total, goal, { estimated, partial })}
-      </Text>
-    </View>
-  );
-}
-
 export function DailyCalories({
   entries,
   goals,
@@ -63,14 +26,13 @@ export function DailyCalories({
   bare = false,
   sections,
   summary,
-  week,
   actions,
   children,
 }: {
   entries: LogEntry[];
   /** Inside the Log's Today card, which draws the card and the "Today" heading. */
   bare?: boolean;
-  /** Both goals and which one is tracked; undefined while loading. */
+  /** The daily goal; undefined while loading. */
   goals: CalorieGoals | undefined;
   on_goals: (goals: CalorieGoals) => Promise<void>;
   on_missing: () => void;
@@ -78,8 +40,6 @@ export function DailyCalories({
   sections?: readonly BarSection[];
   /** What a screen reader hears for the bar, in place of the plain "477 of 2,000". */
   summary?: string;
-  /** This week's calories so far, for the weekly goal. */
-  week?: { total: number; estimated: boolean; partial: boolean };
   /** More text buttons beside "Edit goal" (the Log's "This week"). */
   actions?: ReactNode;
   /** Shown right under the bar (the Log's macro legend). */
@@ -89,9 +49,7 @@ export function DailyCalories({
   const styles = useThemedStyles(create_styles);
   const [editing, set_editing] = useState(false);
   const { total, missing, at_least, estimated } = calorie_summary(entries);
-  const tracked = tracked_goal(goals);
-  const goal = tracked?.track === "daily" ? tracked.goal : null;
-  const remainder = goal == null ? 0 : goal - total;
+  const goal = tracked_goal(goals);
 
   return (
     <View style={bare ? styles.bare : styles.panel}>
@@ -109,9 +67,9 @@ export function DailyCalories({
             </Text>
           )}
           {goal != null && (
-            <Text
-              style={type.muted}
-            >{`${estimated ? "About " : ""}${Math.abs(remainder).toLocaleString()} ${remainder >= 0 ? "left of" : "over"} ${goal.toLocaleString()}${missing ? " · partial" : ""}`}</Text>
+            <Text style={type.muted} testID="calorie-remainder">
+              {`${estimated ? "About " : ""}${goal_remainder_text(total, goal)}${missing ? " · partial" : ""}`}
+            </Text>
           )}
         </View>
         {goal != null ? (
@@ -131,8 +89,8 @@ export function DailyCalories({
               <Text style={[type.title, styles.ringNumber]} maxFontSizeMultiplier={1.3} numberOfLines={1} adjustsFontSizeToFit>
                 {goal_percent(total, goal)}
               </Text>
-              <Text style={[type.label, styles.ringCaption]} maxFontSizeMultiplier={1.3}>
-                OF GOAL
+              <Text style={[type.muted, styles.ringCaption]} maxFontSizeMultiplier={1.3}>
+                of goal
               </Text>
             </MacroRing>
           </View>
@@ -156,15 +114,12 @@ export function DailyCalories({
       {missing > 0 && <MissingCalorieAction count={missing} on_press={on_missing} />}
       {at_least && <Text style={type.muted}>Some recipe estimates are lower bounds.</Text>}
       {children}
-      {tracked?.track === "weekly" && week && (
-        <WeeklyProgress total={week.total} goal={tracked.goal} estimated={week.estimated} partial={week.partial} />
-      )}
       {editing && goals ? (
         <GoalEditor goals={goals} on_save={on_goals} on_saved={() => set_editing(false)} on_cancel={() => set_editing(false)} />
       ) : (
         <View style={styles.actions}>
           {goals !== undefined && (
-            <LogTextAction label={tracked ? "Edit goal" : "Set a goal"} icon="create-outline" on_press={() => set_editing(true)} />
+            <LogTextAction label={goal ? "Edit goal" : "Set a goal"} icon="create-outline" on_press={() => set_editing(true)} />
           )}
           {actions}
         </View>
@@ -186,8 +141,6 @@ const create_styles = (colors: Palette) =>
     lead: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 16 },
     leadText: { flex: 1, minWidth: 160, gap: 4 },
     ringNumber: { fontVariant: ["tabular-nums"], textAlign: "center" },
-    ringCaption: { textAlign: "center", marginTop: 2 },
+    ringCaption: { textAlign: "center", fontSize: 12, lineHeight: 16 },
     actions: { flexDirection: "row", flexWrap: "wrap", gap: 12, marginTop: 4 },
-    thinTrack: { height: 8, borderRadius: 4, overflow: "hidden", backgroundColor: colors.raised },
-    thinFill: { height: 8 },
   });

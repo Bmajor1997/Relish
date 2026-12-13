@@ -32,6 +32,7 @@ vi.mock("react-native", async () => {
   type ListProps = Record<string, unknown> & { data: SavedRecipe[] };
   return {
     Modal: "Modal",
+    Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
     ScrollView: "ScrollView",
     View: "View",
     Text: "Text",

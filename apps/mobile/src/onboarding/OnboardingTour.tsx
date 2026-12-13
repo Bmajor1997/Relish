@@ -1,10 +1,11 @@
 // The first-launch tour (design "Relish onboarding mockup", approved 2026-11-17): welcome, try a sample dish,
 // cocktails or meals, diet, health goals, camera, and what's free. Every step after the welcome can be skipped. The root layout
 // shows it in place of the app until it is finished, so nothing else (and no navigation) can open before it.
+import { SheetModal } from "../ui/SheetModal";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useCameraPermissions } from "expo-camera";
 import { type ReactNode, useState } from "react";
-import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { DietPicker, GoalPicker, InterestPicker } from "./Choices";
 import { GOALS_NOTE, GOALS_QUESTION, toggle_goal } from "../health/goals";
@@ -195,7 +196,7 @@ function SampleRecipe({ dish: d, onClose }: { dish: CollectionDish | null; onClo
   const insets = useSafeAreaInsets();
   const recipe = d ? bundled_recipe(d) : null;
   return (
-    <Modal visible={Boolean(d && recipe)} animationType="slide" onRequestClose={onClose}>
+    <SheetModal visible={Boolean(d && recipe)} transparent={false} on_close={onClose}>
       {d && recipe && (
         <View style={[styles.screen, { paddingTop: insets.top }]}>
           <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
@@ -229,7 +230,7 @@ function SampleRecipe({ dish: d, onClose }: { dish: CollectionDish | null; onClo
           </Pressable>
         </View>
       )}
-    </Modal>
+    </SheetModal>
   );
 }
 
@@ -320,9 +321,9 @@ function FreePlan({ onStart }: { onStart: () => void }) {
           <Text style={styles.linkText}>See Premium</Text>
         </Pressable>
       </View>
-      <Modal visible={premium} animationType="slide" onRequestClose={() => set_premium(false)}>
+      <SheetModal visible={premium} transparent={false} on_close={() => set_premium(false)}>
         <Paywall reason="intro" onClose={() => set_premium(false)} />
-      </Modal>
+      </SheetModal>
     </>
   );
 }

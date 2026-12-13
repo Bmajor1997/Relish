@@ -2,7 +2,7 @@
 // The sheet rises above the keyboard while you search: Android draws this pop-up edge to edge, so its window doesn't
 // shrink for the keyboard on its own, and the whole sheet used to sit hidden behind it.
 import { useMemo, useState } from "react";
-import { FlatList, KeyboardAvoidingView, Modal, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { FlatList, KeyboardAvoidingView, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { filter_by_words } from "../recipes/textSearch";
 import type { SavedRecipe } from "../recipes/types";
@@ -14,6 +14,7 @@ import { health_facts } from "../health/facts";
 import { goal_score, tilt_by_goals } from "../health/goals";
 import { useHealthSettings } from "../health/useHealth";
 import { pressed_style } from "../ui/pressed";
+import { SheetModal } from "../ui/SheetModal";
 
 const MAX_SHOWN = 60;
 
@@ -43,7 +44,7 @@ export function RecipePicker({
     return filter_by_words(list, query, (c) => [c.recipe.title, ...c.recipe.ingredients.map((i) => i.item)].join(" ")).slice(0, MAX_SHOWN);
   }, [items, query, source, goals]);
   return (
-    <Modal transparent visible animationType="slide" onRequestClose={on_close} statusBarTranslucent>
+    <SheetModal on_close={on_close}>
       <KeyboardAvoidingView style={styles.fill} behavior="padding">
         <Pressable style={styles.backdrop} accessibilityRole="button" accessibilityLabel="Close" onPress={on_close} />
         <View style={[styles.sheet, { paddingBottom: insets.bottom + 16 }]} accessibilityViewIsModal>
@@ -94,7 +95,7 @@ export function RecipePicker({
           <Button label="Cancel" variant="secondary" onPress={on_close} />
         </View>
       </KeyboardAvoidingView>
-    </Modal>
+    </SheetModal>
   );
 }
 

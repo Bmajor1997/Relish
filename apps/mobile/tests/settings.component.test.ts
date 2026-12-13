@@ -42,7 +42,7 @@ const mocks = vi.hoisted(() => ({
   replace: vi.fn(),
   canGoBack: vi.fn(),
   category: "preferences",
-  goals: { daily: null, weekly: null, track: "daily" } as { daily: number | null; weekly: number | null; track: "daily" | "weekly" },
+  goals: { daily: null } as { daily: number | null },
   set_goals: vi.fn(),
 }));
 vi.mock("@react-native-async-storage/async-storage", () => ({
@@ -80,6 +80,7 @@ vi.mock("react-native", () => ({
   Image: "Image",
   TextInput: "TextInput",
   ActivityIndicator: "ActivityIndicator",
+  Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   Modal: ({ visible, children, ...props }: { visible: boolean; children: ReactElement }) =>
     createElement("Modal", props, visible ? children : null),
   StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1 },
@@ -150,7 +151,7 @@ describe("Settings interactions", () => {
     expect(tree.root.findAllByProps({ accessibilityLabel: "Show calories" })).toHaveLength(0);
   });
   it("sets the daily calorie goal the Log uses, within 1,200 to 6,000, and the water glass size", async () => {
-    mocks.goals = { daily: 2000, weekly: null, track: "daily" };
+    mocks.goals = { daily: 2000 };
     const tree = await render(createElement(SettingsDetails, { category: "health" }));
     await act(async () => new Promise((r) => setTimeout(r, 0)));
     const input = () => tree.root.findAll((i) => i.type === "TextInput" && i.props.accessibilityLabel === "Daily calorie goal")[0];
@@ -161,10 +162,8 @@ describe("Settings interactions", () => {
     expect(mocks.set_goals).not.toHaveBeenCalled();
     await act(async () => (input().props.onChangeText as (t: string) => void)("1800"));
     await press(tree, "Save goal");
-    // The weekly goal is filled in as a suggestion (daily × 7); daily stays the one tracked.
-    expect(mocks.set_goals).toHaveBeenLastCalledWith({ daily: 1800, weekly: 12600, track: "daily" });
-    expect(text(tree)).toContain("Daily: 1,800 calories · tracked");
-    expect(text(tree)).toContain("Weekly (Monday to Sunday): 12,600 calories");
+    expect(mocks.set_goals).toHaveBeenLastCalledWith({ daily: 1800 });
+    expect(text(tree)).toContain("Daily: 1,800 calories");
     const size = (label: string) =>
       tree.root.findAll((i) => i.props.accessibilityRole === "radio" && i.props.accessibilityLabel === label)[0];
     expect(size("8 fl oz").props.accessibilityState).toEqual({ checked: true });
@@ -173,29 +172,14 @@ describe("Settings interactions", () => {
     expect(saved.water_glass_fl_oz).toBe(16);
     expect(size("16 fl oz").props.accessibilityState).toEqual({ checked: true });
   });
-  it("offers a weekly goal from 8,400 to 42,000, suggests the daily one, and tracks the one chosen", async () => {
-    mocks.goals = { daily: 2000, weekly: null, track: "daily" };
-    const { LOW_WEEKLY_GOAL_MESSAGE, HIGH_WEEKLY_GOAL_MESSAGE } = await import("../src/health/logFacts");
+  it("offers one daily goal: no Daily | Weekly choice and no weekly goal (D1)", async () => {
+    mocks.goals = { daily: 2000 };
     const tree = await render(createElement(SettingsDetails, { category: "health" }));
     await act(async () => new Promise((r) => setTimeout(r, 0)));
-    const tab = (name: string) =>
-      tree.root.findAll((i) => i.props.accessibilityRole === "tab" && String(i.props.accessibilityLabel).startsWith(name))[0];
-    expect(tab("Daily goal").props.accessibilityState).toEqual({ selected: true });
-    await act(async () => (tab("Weekly goal").props.onPress as () => void)());
-    expect(tab("Weekly goal").props.accessibilityState).toEqual({ selected: true });
-    const weekly = () => tree.root.findAll((i) => i.type === "TextInput" && i.props.accessibilityLabel === "Weekly calorie goal")[0];
-    await act(async () => (weekly().props.onChangeText as (t: string) => void)("8000"));
-    await press(tree, "Save goal");
-    expect(text(tree)).toContain(LOW_WEEKLY_GOAL_MESSAGE);
-    await act(async () => (weekly().props.onChangeText as (t: string) => void)("50000"));
-    await press(tree, "Save goal");
-    expect(text(tree)).toContain(HIGH_WEEKLY_GOAL_MESSAGE);
-    expect(mocks.set_goals).not.toHaveBeenCalled();
-    await act(async () => (weekly().props.onChangeText as (t: string) => void)("14000"));
-    expect(text(tree)).toContain("That's about 2,000 a day.");
-    await press(tree, "Save goal");
-    expect(mocks.set_goals).toHaveBeenLastCalledWith({ daily: 2000, weekly: 14000, track: "weekly" });
-    expect(text(tree)).toContain("Weekly (Monday to Sunday): 14,000 calories · tracked");
+    expect(tree.root.findAll((i) => i.props.accessibilityRole === "tab")).toHaveLength(0);
+    expect(tree.root.findAll((i) => i.type === "TextInput" && i.props.accessibilityLabel === "Weekly calorie goal")).toHaveLength(0);
+    expect(text(tree)).not.toMatch(/weekly|Monday to Sunday/i);
+    expect(text(tree)).toContain("Daily: 2,000 calories");
   });
   it("asks what the person would like more of, and saves Show calories, under Health & nutrition", async () => {
     const tree = await render(createElement(SettingsDetails, { category: "health" }));

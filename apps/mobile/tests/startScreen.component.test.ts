@@ -32,6 +32,7 @@ vi.mock("react-native", () => ({
   Image: "Image",
   TextInput: "TextInput",
   Modal: "Modal",
+  Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   KeyboardAvoidingView: "KeyboardAvoidingView",
   Linking: { openURL: vi.fn() },
   Platform: { OS: "android" },

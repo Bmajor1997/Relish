@@ -15,6 +15,7 @@ vi.mock("react-native", () => ({
   Pressable: "Pressable",
   ScrollView: "ScrollView",
   Modal: "Modal",
+  Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   ActivityIndicator: "Spinner",
   StyleSheet: { create: (s: unknown) => s },
   AccessibilityInfo: { announceForAccessibility: vi.fn(), sendAccessibilityEvent: vi.fn() },

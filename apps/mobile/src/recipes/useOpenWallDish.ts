@@ -7,7 +7,7 @@ import { ApiError } from "../api/client";
 import { automatic_diet, diets_for_kind } from "../onboarding/onboarding";
 import { useOnboarding } from "../onboarding/OnboardingProvider";
 import { bundled_photo_uri, find_bundled_dish } from "./bundled";
-import { dish_card_badges, opening_recipe } from "./cardLabel";
+import { dish_card_badges, dish_card_calories, opening_recipe } from "./cardLabel";
 import type { Badge } from "../health/badges";
 import { useHealthSettings } from "../health/useHealth";
 import type { CollectionDish } from "./collectionPhotos";
@@ -102,6 +102,16 @@ export function useOpenWallDish() {
  * A card's badges in Home and Explore, for the recipe that card opens for this person: one on a card in a row, two in
  * a grid (health/rules.ts). "Healthy choice" or "Alcohol-free" first, then the person's goals.
  */
+/** A card's calories for its detail line, for the version it opens; none with Show calories off. */
+export function useCardCalories(): (dish: CollectionDish, alcohol_free?: boolean) => string[] {
+  const opening_diet = useOpeningDiet();
+  const { show_calories } = useHealthSettings();
+  return useCallback(
+    (dish: CollectionDish, alcohol_free = false) => dish_card_calories(dish, opening_diet(dish.kind), alcohol_free, show_calories),
+    [opening_diet, show_calories],
+  );
+}
+
 export function useCardBadges(): (dish: CollectionDish, limit: number, alcohol_free?: boolean) => Badge[] {
   const opening_diet = useOpeningDiet();
   const { goals, show_calories } = useHealthSettings();

@@ -2,10 +2,10 @@
 import { Fraunces_500Medium } from "@expo-google-fonts/fraunces/500Medium";
 import { Fraunces_600SemiBold } from "@expo-google-fonts/fraunces/600SemiBold";
 import { useFonts } from "expo-font";
-import { Stack } from "expo-router";
+import { Stack, usePathname } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
-import { type ReactNode, useEffect } from "react";
+import { type ReactNode, useEffect, useLayoutEffect, useRef } from "react";
 import { ActivityIndicator, useColorScheme, View } from "react-native";
 import { AppProvider, useApp } from "../AppContext";
 import { CameraProvider } from "../camera/CameraProvider";
@@ -13,6 +13,7 @@ import { OnboardingTour } from "../onboarding/OnboardingTour";
 import { OnboardingProvider, useOnboarding } from "../onboarding/OnboardingProvider";
 import { PreferencesProvider, usePreferences } from "../settings/PreferencesProvider";
 import { TipsProvider } from "../tips/TipsProvider";
+import { close_all_sheets } from "../ui/sheetStack";
 import { theme_for, ThemeProvider, useTheme } from "../ui/theme";
 
 /** Light or dark: the person's choice in Settings, or the phone's own setting ("Match phone", the default); and the
@@ -32,6 +33,22 @@ function Themed({ children }: { children: ReactNode }) {
       {children}
     </ThemeProvider>
   );
+}
+
+/** A sheet left open on a screen that's been navigated away from would stay behind as an invisible window holding focus
+ * (no keyboard, no back gesture, no later sheets), so every open sheet closes when the screen changes. */
+function CloseSheetsOnNavigation() {
+  const path = usePathname();
+  const first = useRef(true);
+  // A layout effect, placed before the screens: it runs before a sheet on the new screen registers, so only the old ones close.
+  useLayoutEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    close_all_sheets();
+  }, [path]);
+  return null;
 }
 
 function Screens() {
@@ -57,6 +74,7 @@ function Screens() {
   };
   return (
     <CameraProvider>
+      <CloseSheetsOnNavigation />
       <Stack screenOptions={header}>
         {/* People must be signed in before their first photo. */}
         <Stack.Protected guard={Boolean(user)}>

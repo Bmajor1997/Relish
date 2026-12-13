@@ -15,7 +15,7 @@ import { tonights_pick_for } from "../../health/tonight";
 import { useHealthSettings } from "../../health/useHealth";
 import { type SavedRecipe } from "../../recipes/types";
 import { first_working, generated_as_current, saved_photo_of, type ViewedItem, viewed_items } from "../../recipes/recentItems";
-import { useCardBadges, useOpenWallDish, useOpeningDiet } from "../../recipes/useOpenWallDish";
+import { useCardBadges, useCardCalories, useOpenWallDish, useOpeningDiet } from "../../recipes/useOpenWallDish";
 import { useOnboarding } from "../../onboarding/OnboardingProvider";
 import { open_kitchen } from "../../planner/kitchen";
 import { first_name, home_question } from "../../home/homeCopy";
@@ -183,7 +183,7 @@ export default function HomeScreen() {
                     style={({ pressed }) => [styles.recentChip, pressed_style(pressed)]}
                   >
                     <RecentPhoto item={item} saved_photo={saved_photo_of(item, all_saved)} style={styles.recentPhoto} />
-                    <Text style={[type.body, { maxWidth: 140 }]} numberOfLines={1}>
+                    <Text style={[type.body, { maxWidth: 140 }]} numberOfLines={2}>
                       {item.name}
                     </Text>
                   </Pressable>
@@ -215,6 +215,7 @@ export default function HomeScreen() {
 function HomeCards({ row }: { row: HomeRow }) {
   const open = useOpenWallDish();
   const badges_for = useCardBadges();
+  const calories_for = useCardCalories();
   return (
     <View testID={`home-row-${row.id}`}>
       <SectionHeader
@@ -243,6 +244,7 @@ function HomeCards({ row }: { row: HomeRow }) {
             height={180}
             onPress={() => void open(item.dish, { alcohol_free: item.alcohol_free })}
             badges={badges_for(item.dish, ROW_CARD_BADGE_LIMIT, item.alcohol_free)}
+            details={calories_for(item.dish, item.alcohol_free)}
           />
         )}
       />

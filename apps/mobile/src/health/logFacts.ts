@@ -1,7 +1,7 @@
 // The log's extra totals (protein, carbs, fat, sugar, fiber, saturated fat, sodium, fruit and veg, water) and its
 // Monday-to-Sunday look-back. Plain facts: no
 // scores, grades or streaks.
-import { CALORIE_GOAL_MAX, CALORIE_GOAL_MIN, FRUIT_VEG_SERVING_G, WEEKLY_CALORIE_GOAL_MAX, WEEKLY_CALORIE_GOAL_MIN } from "./rules";
+import { CALORIE_GOAL_MAX, CALORIE_GOAL_MIN, FRUIT_VEG_SERVING_G } from "./rules";
 
 /** Every nutrient a log entry can carry beyond calories, all per the whole portion logged. */
 export const EXTRA_KEYS = [
@@ -241,45 +241,104 @@ export function check_calorie_goal(value: number): { ok: true; goal: number } | 
 
 const n = (value: number) => value.toLocaleString("en-US");
 
-export const LOW_WEEKLY_GOAL_MESSAGE = `For a weekly goal under ${n(WEEKLY_CALORIE_GOAL_MIN)} calories (${n(CALORIE_GOAL_MIN)} a day), it's best to talk with a doctor or dietitian.`;
-export const HIGH_WEEKLY_GOAL_MESSAGE = `Choose a weekly goal of ${n(WEEKLY_CALORIE_GOAL_MAX)} calories or less.`;
+/** The daily calorie goal, kept with the log for each account; null means none set. */
+export type CalorieGoals = { daily: number | null };
+export const NO_GOALS: CalorieGoals = { daily: null };
 
-/** A new weekly goal, Monday to Sunday: accepted between 8,400 and 42,000 (the daily bounds × 7); otherwise a note. */
-export function check_weekly_goal(value: number): { ok: true; goal: number } | { ok: false; message: string } {
-  if (!Number.isFinite(value)) return { ok: false, message: "Type a number of calories." };
-  const goal = Math.round(value);
-  if (goal < WEEKLY_CALORIE_GOAL_MIN) return { ok: false, message: LOW_WEEKLY_GOAL_MESSAGE };
-  if (goal > WEEKLY_CALORIE_GOAL_MAX) return { ok: false, message: HIGH_WEEKLY_GOAL_MESSAGE };
-  return { ok: true, goal };
+/**
+ * An older weekly goal (Monday to Sunday) as a daily one: weekly ÷ 7, rounded to the nearest 10, kept within the daily
+ * bounds (1,200 to 6,000). Null for anything that isn't a positive number.
+ */
+export function daily_from_weekly(weekly: unknown): number | null {
+  if (typeof weekly !== "number" || !Number.isFinite(weekly) || weekly <= 0) return null;
+  return Math.min(CALORIE_GOAL_MAX, Math.max(CALORIE_GOAL_MIN, Math.round(weekly / 70) * 10));
 }
 
-/** Which goal the Log tracks. Daily unless the person chooses Weekly. */
-export type GoalTrack = "daily" | "weekly";
-/** Both goals, kept with the log for each account; null means none set. */
-export type CalorieGoals = { daily: number | null; weekly: number | null; track: GoalTrack };
-export const NO_GOALS: CalorieGoals = { daily: null, weekly: null, track: "daily" };
-
-/** Setting a daily goal suggests daily × 7 for the week. */
-export const suggest_weekly = (daily: number) => daily * 7;
-/** Setting a weekly goal suggests weekly ÷ 7 a day, rounded to the nearest 10. */
-export const suggest_daily = (weekly: number) => Math.round(weekly / 70) * 10;
-
-/** The goal the Log tracks, or null when that one isn't set. */
-export function tracked_goal(goals: CalorieGoals | null | undefined): { track: GoalTrack; goal: number } | null {
-  if (!goals) return null;
-  const goal = goals.track === "weekly" ? goals.weekly : goals.daily;
-  return goal ? { track: goals.track, goal } : null;
+/** The daily goal the Log tracks, or null when none is set. */
+export function tracked_goal(goals: CalorieGoals | null | undefined): number | null {
+  return goals?.daily ?? null;
 }
 
-/** "This week: 6,200 of 14,000 · 7,800 left" (or "· 300 over"), "About" when estimated, and "· partial" when some
- * entries this week have no calories. */
-export function weekly_progress_text(total: number, goal: number, flags: { estimated?: boolean; partial?: boolean } = {}): string {
+/** "2,000 to go", or "150 over" once past the goal. */
+export function goal_remainder_text(total: number, goal: number): string {
   const left = goal - total;
-  return `This week: ${flags.estimated ? "about " : ""}${n(total)} of ${n(goal)} · ${n(Math.abs(left))} ${left >= 0 ? "left" : "over"}${flags.partial ? " · partial" : ""}`;
+  return left >= 0 ? `${n(left)} to go` : `${n(-left)} over`;
 }
 
-/** What a screen reader hears for the weekly bar, with the same "about" and "partial" as the text on screen. */
-export function weekly_progress_summary(total: number, goal: number, flags: { estimated?: boolean; partial?: boolean } = {}): string {
-  const left = goal - total;
-  return `This week, Monday to Sunday: ${flags.estimated ? "about " : ""}${n(total)} of ${n(goal)} calories, ${n(Math.abs(left))} ${left >= 0 ? "left" : "over"}.${flags.partial ? " Partial: some entries have no calories." : ""}`;
+/** "On target" means at or under the goal, or within 10% over it: a plain fact, never a grade. */
+export const on_target = (calories: number, goal: number) => calories <= goal * 1.1;
+
+/**
+ * One day of the look-back chart. `value` is null for a day with nothing logged (or not yet here), or whose amount
+ * isn't known, never zero. `partial`: some of the day's entries don't know the amount, so `value` is only a minimum.
+ */
+export type ChartDay = {
+  day: string;
+  /** "Monday". */
+  name: string;
+  /** "M". */
+  short: string;
+  value: number | null;
+  partial: boolean;
+  today: boolean;
+  /** "Monday, 1,850 calories, under goal". */
+  spoken: string;
+};
+
+const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+/**
+ * The look-back chart, Monday to Sunday: one bar a day (calories, or protein when calories are hidden), with its
+ * sentence for screen readers, and "On target 4 of 6 days" when there's a goal and calories are shown. Days with
+ * nothing logged are empty and aren't counted.
+ */
+export function week_chart(
+  days: readonly { day: string; value: number | null; logged?: boolean; partial?: boolean }[],
+  options: { today: string; goal: number | null; show_calories: boolean },
+): { metric: "calories" | "protein"; days: ChartDay[]; on_target: string | null; partial_note: string | null } {
+  const metric = options.show_calories ? "calories" : "protein";
+  const goal = options.show_calories ? options.goal : null;
+  const what = metric === "calories" ? "calories" : "protein";
+  const chart = days.map(({ day, value, logged = value !== null, partial = false }, i): ChartDay => {
+    const name = WEEKDAYS[i] ?? day;
+    const amount = value === null ? null : Math.round(value);
+    const part = amount !== null && partial;
+    const said =
+      amount === null
+        ? day > options.today
+          ? "not yet"
+          : logged
+            ? `${what} not known`
+            : "nothing logged"
+        : part
+          ? `at least ${n(amount)}${metric === "calories" ? " calories" : " g protein"}, some entries have no ${what}`
+          : metric === "calories"
+            ? `${n(amount)} calories${goal ? (amount <= goal ? ", under goal" : on_target(amount, goal) ? ", near goal" : ", over goal") : ""}`
+            : `${n(amount)} g protein`;
+    return {
+      day,
+      name,
+      short: name.slice(0, 1),
+      value: amount,
+      partial: part,
+      today: day === options.today,
+      spoken: `${name}${day === options.today ? ", today" : ""}, ${said}`,
+    };
+  });
+  // Only days whose whole amount is known count toward the goal: a minimum can't say a day was on target.
+  const counted = chart.filter((d) => d.value !== null && !d.partial);
+  const hits = goal ? counted.filter((d) => on_target(d.value as number, goal)).length : 0;
+  const any_partial = chart.some((d) => d.partial);
+  const any_unknown = days.some((d, i) => d.value === null && (d.logged ?? false) && chart[i].day <= options.today);
+  const not_counted = goal ? " Those days aren't counted toward the goal." : "";
+  return {
+    metric,
+    days: chart,
+    on_target: goal && counted.length ? `On target ${hits} of ${counted.length} day${counted.length === 1 ? "" : "s"}` : null,
+    partial_note: any_partial
+      ? `Paler bars are minimums: some entries have no ${what}.${not_counted}`
+      : any_unknown
+        ? `Some days have no ${what} known, so they have no bar.${not_counted}`
+        : null,
+  };
 }

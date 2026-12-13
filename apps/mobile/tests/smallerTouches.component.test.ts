@@ -35,10 +35,12 @@ vi.mock("react-native", () => ({
   Image: "Image",
   ScrollView: "ScrollView",
   StyleSheet: { create: (v: unknown) => v, absoluteFill: {} },
+  useWindowDimensions: () => ({ width: 400, height: 800, fontScale: 1 }),
   // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method name
   BackHandler: { addEventListener: () => ({ remove: () => undefined }) },
 }));
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
+vi.mock("expo-linear-gradient", () => ({ LinearGradient: "Gradient" }));
 vi.mock("../src/ui/theme", () => ({
   useTheme: () => ({ colors: mocks.colors, type: { body: {}, muted: {} } }),
   useThemedStyles: (f: (c: object) => unknown) => f(mocks.colors),
@@ -123,9 +125,10 @@ describe("G2: a cover without a photo shows the title once", () => {
       folder: null,
       recipe: { title: "Grandma's Stew", ingredients: [], steps: [], prep_minutes: 10, cook_minutes: 20, servings: 2 },
     };
-    const tree = await render(createElement(SavedCard, { item: item as never, width: 160, height: 220, kitchen: true }));
+    const tree = await render(createElement(SavedCard, { item: item as never, width: 160, height: 220 }));
     expect(texts(tree).filter((t) => t === "Grandma's Stew")).toHaveLength(1);
-    expect(tree.root.findAllByProps({ testID: "own-cover-title" }).length).toBeGreaterThan(0);
+    // The app's art fills the card, with the title over it (C3).
+    expect(tree.root.findAllByProps({ testID: "photo-card-footer" }).length).toBeGreaterThan(0);
   });
 });
 

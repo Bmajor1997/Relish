@@ -53,6 +53,7 @@ vi.mock("react-native", () => ({
   ScrollView: "ScrollView",
   TextInput: "TextInput",
   Modal: "Modal",
+  Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   ActivityIndicator: "Spinner",
   StyleSheet: { create: (v: unknown) => v, hairlineWidth: 1 },
   // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method name

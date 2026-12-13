@@ -1,8 +1,9 @@
 import { router, useFocusEffect } from "expo-router";
+import { SheetModal } from "../ui/SheetModal";
 import { useCallback, useRef, useState } from "react";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Linking, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
+import { Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../AppContext";
 import { clear_account_device_data, delete_account, delete_account_problem } from "../auth/deleteAccount";
@@ -254,11 +255,10 @@ function Account() {
           }}
         />
       </Group>
-      <Modal
+      <SheetModal
         visible={confirm}
-        transparent
-        animationType="none"
-        onRequestClose={() => {
+        animation="none"
+        on_close={() => {
           if (!busy) set_confirm(false);
         }}
       >
@@ -276,7 +276,7 @@ function Account() {
             <Button label="Confirm sign out" busy={busy} onPress={() => void run("sign-out")} />
           </ScrollView>
         </View>
-      </Modal>
+      </SheetModal>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Delete account"
@@ -292,11 +292,10 @@ function Account() {
         <Text style={styles.deleteText}>Delete account</Text>
         <Text style={[type.muted, { textAlign: "center" }]}>Permanently removes your account and saved recipes</Text>
       </Pressable>
-      <Modal
+      <SheetModal
         visible={deleting}
-        transparent
-        animationType="none"
-        onRequestClose={() => {
+        animation="none"
+        on_close={() => {
           if (!busy) set_deleting(false);
         }}
       >
@@ -344,7 +343,7 @@ function Account() {
             />
           </ScrollView>
         </View>
-      </Modal>
+      </SheetModal>
     </>
   );
 }

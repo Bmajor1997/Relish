@@ -45,6 +45,7 @@ vi.mock("expo-router", () => ({
 // eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset's own method name
 vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
+vi.mock("expo-linear-gradient", () => ({ LinearGradient: "Gradient" }));
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 vi.mock("react-native", async () => {
   const { createElement: h } = await import("react");
@@ -57,6 +58,7 @@ vi.mock("react-native", async () => {
     Image: "Image",
     ScrollView: "ScrollView",
     Modal: "Modal",
+    Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
     Switch: "Switch",
     StyleSheet: { create: (v: unknown) => v, absoluteFill: {} },
     useWindowDimensions: () => ({ width: mocks.width, height: 568, fontScale: mocks.font_scale }),
@@ -76,6 +78,7 @@ vi.mock("react-native", async () => {
 });
 vi.mock("../src/ui/theme", () => ({
   useTheme: () => ({ colors: {}, type: {} }),
+  fonts: {},
   Chip: (props: { label: string }) => createElement("Chip", props),
 }));
 vi.mock("@react-native-async-storage/async-storage", () => ({
@@ -422,21 +425,21 @@ describe("card heights and the bookmark (F1)", () => {
     for (const view of card.findAll((node) => node.type === "View" && !node.findAll((n) => n.type === "Image").length))
       expect(style_of(view).minHeight ?? 0).toBe(0);
   });
-  it("takes the pantry tag's room only in a row where a card has the tag", async () => {
+  it("puts the pantry tag on the detail line (C2), so a card with it is the same height as one without", async () => {
     mocks.params = { pantry: "1" };
     mocks.pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
     await render();
     await search("chana");
-    const tagged = row("chana-masala").findAll(
-      (node) => node.props.accessible === true && /^Have /i.test(String(node.props.accessibilityLabel)),
-    );
-    expect(tagged).toHaveLength(1);
-    // The grid stretches the other card in the row to match; nothing fixed is added to rows without a tag.
+    const detail = () => row("chana-masala").findAll((node) => node.props.testID === "photo-card-detail")[0];
+    expect(String(detail().props.children)).toMatch(/ · \d+ of \d+ ✓$/);
+    const label = row("chana-masala").findAll((node) => node.props.testID === "photo-card")[0].props.accessibilityLabel;
+    expect(String(label)).toMatch(/, have \d+ of \d+/i);
+    const tagged_height = style_of(row("chana-masala")).minHeight;
     mocks.params = {};
     await render();
     await search("chana");
-    expect(row("chana-masala").findAll((node) => /^Have /i.test(String(node.props.accessibilityLabel)))).toHaveLength(0);
-    expect(style_of(row("chana-masala")).height).toBeUndefined();
+    expect(String(detail().props.children)).not.toContain("✓");
+    expect(style_of(row("chana-masala")).minHeight).toBe(tagged_height);
   });
   it("draws a 32-point bookmark with a subtle background inside a 44-point touch area", async () => {
     await render();
