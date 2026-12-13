@@ -80,6 +80,7 @@ vi.mock("react-native", () => ({
   Image: "Image",
   TextInput: "TextInput",
   ActivityIndicator: "ActivityIndicator",
+  Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   Modal: ({ visible, children, ...props }: { visible: boolean; children: ReactElement }) =>
     createElement("Modal", props, visible ? children : null),
   StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1 },

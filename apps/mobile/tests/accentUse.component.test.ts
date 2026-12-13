@@ -63,7 +63,7 @@ vi.mock("react-native", async () => {
     ActivityIndicator: "Spinner",
     // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method names
     AppState: { addEventListener: () => ({ remove: () => undefined }) },
-    Keyboard: { addListener: () => ({ remove: () => undefined }) },
+    Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
     // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method names
     AccessibilityInfo: { isScreenReaderEnabled: async () => false, announceForAccessibility: vi.fn(), sendAccessibilityEvent: vi.fn() },
     Alert: { alert: vi.fn() },

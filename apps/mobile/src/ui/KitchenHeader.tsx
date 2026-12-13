@@ -1,8 +1,9 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState, type ReactNode } from "react";
-import { AccessibilityInfo, Modal, Pressable, ScrollView, Text, View } from "react-native";
+import { AccessibilityInfo, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ActionRow } from "./ActionRow";
+import { SheetModal } from "./SheetModal";
 import { useTheme } from "./theme";
 
 /** One trailing control: actions and help share a sheet when a tab has actions. */
@@ -111,13 +112,7 @@ export function KitchenSheet({
   const { colors, type } = useTheme();
   const insets = useSafeAreaInsets();
   return (
-    <Modal
-      transparent
-      visible
-      animationType={animation}
-      onRequestClose={on_close}
-      onShow={() => AccessibilityInfo.announceForAccessibility(title)}
-    >
+    <SheetModal animation={animation} on_close={on_close} on_show={() => AccessibilityInfo.announceForAccessibility(title)}>
       <View style={{ flex: 1, paddingBottom: keyboard_height, backgroundColor: colors.scrim }}>
         <Pressable accessible={false} disabled={close_disabled} onPress={on_close} style={{ flex: 1 }} />
         <View
@@ -152,6 +147,6 @@ export function KitchenSheet({
           {footer && <View style={{ marginTop: 8, flexShrink: 0 }}>{footer}</View>}
         </View>
       </View>
-    </Modal>
+    </SheetModal>
   );
 }

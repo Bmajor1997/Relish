@@ -3,7 +3,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
 import { type ComponentRef, useCallback, useRef, useState } from "react";
-import { BackHandler, Modal, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from "react-native";
+import { BackHandler, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { usePremium } from "../paywall/usePremium";
 import { useApp } from "../AppContext";
@@ -26,6 +26,7 @@ import type { SavedRecipe } from "../recipes/types";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { EmptyState } from "../ui/EmptyState";
 import { ListPlaceholder } from "../ui/ListPlaceholder";
+import { SheetModal } from "../ui/SheetModal";
 
 /** `initial_note`: a message from where the person came from (the planner's "Added this week's ingredients..."). */
 export function ShoppingView({ initial_note }: { initial_note?: string | null } = {}) {
@@ -463,7 +464,7 @@ function EditItem({
   );
   const [unit, set_unit] = useState(item.unit);
   return (
-    <Modal transparent visible animationType="slide" onRequestClose={on_close} statusBarTranslucent>
+    <SheetModal on_close={on_close}>
       <Pressable style={styles.backdrop} accessibilityRole="button" accessibilityLabel="Close" onPress={on_close} />
       <View style={[styles.sheet, { paddingBottom: insets.bottom + 16 }]} accessibilityViewIsModal>
         <Text style={type.heading} accessibilityRole="header">
@@ -501,7 +502,7 @@ function EditItem({
         <Button label="Save" disabled={!name.trim()} onPress={() => on_save({ name, amount, unit })} />
         <Button label="Cancel" variant="secondary" onPress={on_close} />
       </View>
-    </Modal>
+    </SheetModal>
   );
 }
 

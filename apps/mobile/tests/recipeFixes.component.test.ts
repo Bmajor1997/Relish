@@ -82,7 +82,7 @@ vi.mock("react-native", () => ({
   TextInput: "TextInput",
   ActivityIndicator: "Spinner",
   Modal: "Modal",
-  Keyboard: { addListener: () => ({ remove: () => undefined }) },
+  Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method names
   AppState: { addEventListener: () => ({ remove: () => undefined }) },
   // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method names

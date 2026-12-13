@@ -40,7 +40,7 @@ vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("react-native", () => ({
   // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method name
   AppState: { addEventListener: () => ({ remove: () => undefined }) },
-  Keyboard: { addListener: () => ({ remove: () => undefined }) },
+  Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   Platform: { OS: "android" },
   View: "View",
   Text: "Text",

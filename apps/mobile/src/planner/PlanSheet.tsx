@@ -1,12 +1,13 @@
 // Chooses a day (the next four weeks) and a meal, to add a recipe to the meal plan or move one already on it.
 // `inline` shows it in place instead of as a pop-up: on the recipe screen a pop-up never appears (see PR #118).
 import { useState } from "react";
-import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { PlanDays } from "./PlanDays";
 import { SegmentedTabs } from "../ui/SegmentedTabs";
 import { day_label, MEAL_LABELS, MEALS, plan_days, type Meal, type PlanTarget } from "./mealPlan";
+import { SheetModal } from "../ui/SheetModal";
 
 export function PlanSheet({
   title,
@@ -60,10 +61,10 @@ export function PlanSheet({
   );
   if (inline) return content;
   return (
-    <Modal transparent visible animationType="slide" onRequestClose={on_close} statusBarTranslucent>
+    <SheetModal on_close={on_close}>
       <Pressable style={styles.backdrop} accessibilityRole="button" accessibilityLabel="Close" onPress={on_close} />
       {content}
-    </Modal>
+    </SheetModal>
   );
 }
 

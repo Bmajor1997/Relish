@@ -57,6 +57,7 @@ vi.mock("react-native", async () => {
     Image: "Image",
     ScrollView: "ScrollView",
     Modal: "Modal",
+    Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
     Switch: "Switch",
     StyleSheet: { create: (v: unknown) => v, absoluteFill: {} },
     useWindowDimensions: () => ({ width: mocks.width, height: 568, fontScale: mocks.font_scale }),

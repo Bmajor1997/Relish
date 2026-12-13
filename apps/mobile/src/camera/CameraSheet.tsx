@@ -12,7 +12,6 @@ import {
   Easing,
   Image,
   Linking,
-  Modal,
   PanResponder,
   Pressable,
   StyleSheet,
@@ -36,6 +35,7 @@ import {
   usable_capture,
 } from "./cameraOptions";
 import { pressed_style } from "../ui/pressed";
+import { SheetModal } from "../ui/SheetModal";
 
 // The camera keeps its dark look in light mode too, like every phone camera.
 const { colors, type } = CAMERA_THEME;
@@ -227,7 +227,7 @@ export function CameraSheet({ visible, onClose, onPhoto, message, footnote, conf
   const sheetHeight = Math.min(height * 0.82, height - insets.top - 24);
 
   return (
-    <Modal transparent visible animationType="none" statusBarTranslucent onRequestClose={onClose}>
+    <SheetModal animation="none" on_close={onClose}>
       <Animated.View style={[StyleSheet.absoluteFill, styles.backdrop, { opacity: backdrop }]}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Close camera" accessibilityRole="button" />
       </Animated.View>
@@ -361,7 +361,7 @@ export function CameraSheet({ visible, onClose, onPhoto, message, footnote, conf
         )}
         {!!footnote && <Text style={styles.footnote}>{footnote}</Text>}
       </Animated.View>
-    </Modal>
+    </SheetModal>
   );
 }
 

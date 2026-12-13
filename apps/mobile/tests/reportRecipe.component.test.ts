@@ -43,6 +43,7 @@ vi.mock("react-native", () => ({
   TextInput: "TextInput",
   KeyboardAvoidingView: "KeyboardAvoidingView",
   Modal: "Modal",
+  Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   Platform: { OS: "android" },
 }));
 vi.mock("../src/settings/SettingsUI", () => ({

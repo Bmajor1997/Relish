@@ -26,6 +26,7 @@ vi.mock("react-native", () => ({
   ScrollView: "ScrollView",
   Image: "Image",
   Modal: "Modal",
+  Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   Platform: { OS: "android" },
   StyleSheet: { create: (value: unknown) => value, absoluteFill: {}, hairlineWidth: 1 },
   useWindowDimensions: () => ({ width: 360, height: 640 }),
