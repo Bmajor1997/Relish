@@ -46,6 +46,20 @@ describe("the ring's arcs", () => {
   it("never runs past a full ring", () => {
     expect(ring_arcs([{ key: "carbs", label: "Carbs", calories: 1, width: 1.2 }])[0].end).toBe(1);
   });
+  it("is a worklet, since the ring's animated props call it on the UI thread", async () => {
+    // The tests' Reanimated mock runs animated props on the JS thread, so check the real Babel output: Expo's preset
+    // (with the worklets plugin) must turn arc_dash into a worklet, or a phone throws instead of drawing the ring.
+    const babel = createRequire(import.meta.url)("@babel/core") as Record<
+      string,
+      (file: string, options: object) => { code?: string | null } | null
+    >;
+    const out = babel["transformFileSync"](new URL("../src/log/MacroRing.tsx", import.meta.url).pathname, {
+      presets: ["babel-preset-expo"],
+      babelrc: false,
+      configFile: false,
+    });
+    expect(out?.code).toContain("function arc_dash_MacroRingTsx");
+  });
   it("keeps each arc's true length with its round caps inside it", () => {
     const circumference = 2 * Math.PI * ((RING_SIZE - RING_STROKE) / 2);
     expect(arc_dash(0.5).length).toBeCloseTo(circumference / 2 - RING_STROKE, 6);
