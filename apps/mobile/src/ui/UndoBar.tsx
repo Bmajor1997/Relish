@@ -1,8 +1,9 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { Pressable, Text, View } from "react-native";
+import { AccessibilityInfo, Pressable, Text, View } from "react-native";
 import { useTheme } from "./theme";
 
-type UndoProps = { name: string; on_undo: () => void; on_expire: () => void; message?: string; undo_label?: string };
+/** Without `on_undo` it is a passing notice ("Added ingredients for 1 recipe."): no Undo button, gone after 5 seconds. */
+type UndoProps = { name: string; on_undo?: () => void; on_expire: () => void; message?: string; undo_label?: string };
 const UndoContext = createContext<((bar: UndoProps | null) => void) | null>(null);
 /** Hosts scroll-content notices above a measured screen footer (which includes its safe area). */
 export function UndoHost({ children, bottom }: { children?: ReactNode; bottom: number }) {
@@ -27,7 +28,14 @@ export function UndoBar(props: UndoProps) {
   const { name, message, undo_label } = props;
   useEffect(() => {
     if (!host) return;
-    host({ name, message, undo_label, on_undo: () => latest.current.on_undo(), on_expire: () => latest.current.on_expire() });
+    const undoable = Boolean(latest.current.on_undo);
+    host({
+      name,
+      message,
+      undo_label,
+      on_undo: undoable ? () => latest.current.on_undo?.() : undefined,
+      on_expire: () => latest.current.on_expire(),
+    });
     return () => host(null);
   }, [host, name, message, undo_label]);
   return host ? null : <UndoNotice {...props} />;
@@ -41,19 +49,24 @@ function UndoNotice({
   undo_label,
 }: {
   name: string;
-  on_undo: () => void;
+  on_undo?: () => void;
   on_expire: () => void;
   message?: string;
   undo_label?: string;
 }) {
   const { colors, type } = useTheme();
+  const text = message ?? `Removed ${name}`;
   useEffect(() => {
     const timer = setTimeout(on_expire, 5000);
     return () => clearTimeout(timer);
   }, [name, on_expire]);
+  // A passing notice is read out once as it appears (it has no button to find later).
+  useEffect(() => {
+    if (!on_undo) AccessibilityInfo.announceForAccessibility(text);
+  }, [on_undo, text]);
   return (
     <View
-      accessibilityLiveRegion="polite"
+      accessibilityLiveRegion={on_undo ? "polite" : "none"}
       style={{
         flexDirection: "row",
         alignItems: "center",
@@ -65,15 +78,17 @@ function UndoNotice({
         margin: 12,
       }}
     >
-      <Text style={[type.body, { flex: 1, flexShrink: 1 }]}>{message ?? `Removed ${name}`}</Text>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={undo_label ?? `Undo removing ${name}`}
-        onPress={on_undo}
-        style={{ minWidth: 64, minHeight: 44, justifyContent: "center", alignItems: "center" }}
-      >
-        <Text style={[type.body, { fontWeight: "700", textDecorationLine: "underline" }]}>Undo</Text>
-      </Pressable>
+      <Text style={[type.body, { flex: 1, flexShrink: 1 }]}>{text}</Text>
+      {on_undo && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={undo_label ?? `Undo removing ${name}`}
+          onPress={on_undo}
+          style={{ minWidth: 64, minHeight: 44, justifyContent: "center", alignItems: "center" }}
+        >
+          <Text style={[type.body, { fontWeight: "700", textDecorationLine: "underline" }]}>Undo</Text>
+        </Pressable>
+      )}
     </View>
   );
 }

@@ -2,8 +2,9 @@
 // Premium can pull ingredients from the meal plan and skip pantry matches.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
-import { type ComponentRef, useCallback, useRef, useState } from "react";
-import { BackHandler, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from "react-native";
+import { type ComponentRef, useCallback, useEffect, useRef, useState } from "react";
+import { AccessibilityInfo, BackHandler, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from "react-native";
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { usePremium } from "../paywall/usePremium";
 import { useApp } from "../AppContext";
@@ -15,11 +16,20 @@ import { pantry_keys } from "../planner/pantryInventory";
 import { add_planned_to_list, planned_not_on_list } from "../planner/planToList";
 import type { Candidate } from "../planner/pantryMatch";
 import { RecipePicker } from "../planner/RecipePicker";
-import { shopping_amount, shopping_label, shopping_list_text, ShoppingListFullError, type ShoppingItem } from "../planner/shoppingList";
+import {
+  shopping_amount,
+  shopping_list_text,
+  ShoppingListFullError,
+  spoken_amount,
+  spoken_label,
+  with_fraction_glyphs,
+  type ShoppingItem,
+} from "../planner/shoppingList";
 import { KitchenHeader, KitchenSheet } from "../ui/KitchenHeader";
 import { UndoBar } from "../ui/UndoBar";
 import { SwipeRow } from "../ui/SwipeRow";
 import { ActionRow } from "../ui/ActionRow";
+import { IconAction } from "../ui/IconAction";
 import { group_by_aisle } from "./aisles";
 import { format_quantity } from "../recipes/scale";
 import type { SavedRecipe } from "../recipes/types";
@@ -42,14 +52,19 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
   // "Clear the list" asks first, in place under the button (no pop-up), and clears only on "Yes, clear the list".
   const [confirming_clear, set_confirming_clear] = useState(false);
   const [menu, set_menu] = useState(false);
-  const [cart_open, set_cart_open] = useState(false);
+  // "Remove" in the selection bar asks first, in place in the bar.
+  const [confirming_remove, set_confirming_remove] = useState(false);
+  // Which items' "For 3 recipes" lines are opened to show every recipe.
+  const [open_from, set_open_from] = useState<ReadonlySet<string>>(new Set());
   const [text, set_text] = useState("");
   const [problem, set_problem] = useState<string | null>(null);
   const [note, set_note] = useState<string | null>(initial_note ?? (typeof params.note === "string" ? params.note.slice(0, 400) : null));
-  // The item just removed and where it was, for Undo. Any other change to the list ends the chance to undo it, so
-  // Undo always puts back exactly what was removed, once.
-  const [removed, set_removed] = useState<{ item: ShoppingItem; index: number } | null>(null);
+  // The items just removed and where they were, for Undo (one by a swipe, or every checked one by "Remove"). Any other
+  // change to the list ends the chance to undo it, so Undo always puts back exactly what was removed, once.
+  const [removed, set_removed] = useState<{ item: ShoppingItem; index: number }[] | null>(null);
   const expire_undo = useCallback(() => set_removed(null), []);
+  // A message from adding ingredients shows for a few seconds as a passing notice (read out), not a lasting paragraph.
+  const expire_note = useCallback(() => set_note(null), []);
   // The list couldn't be read: say so with Try again, instead of showing an empty list.
   const [load_failed, set_load_failed] = useState(false);
   // Planned meals remembered as already added. With an empty list this is the only way to add them again.
@@ -105,6 +120,7 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
       // there on return; nothing is removed unless "Yes, clear the list" is tapped.
       return () => {
         set_confirming_clear(false);
+        set_confirming_remove(false);
         set_menu(false);
       };
     }, [reload]),
@@ -171,13 +187,32 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
 
   async function remove(item: ShoppingItem) {
     const index = (items ?? []).findIndex((i) => i.id === item.id);
-    if (await apply(shopping?.remove(item.id))) set_removed({ item, index });
+    if (await apply(shopping?.remove(item.id))) set_removed([{ item, index }]);
+  }
+  async function remove_checked() {
+    set_confirming_remove(false);
+    if (!shopping) return;
+    set_problem(null);
+    try {
+      const result = await shopping.remove_checked();
+      set_items(result.items);
+      set_removed(result.removed.length ? result.removed : null);
+    } catch (error) {
+      set_problem((error as Error).message || "Couldn't change the list. Please try again.");
+    }
   }
   async function undo() {
     if (!removed) return;
-    const { item, index } = removed;
-    await apply(shopping?.restore(item, index));
+    const entries = removed;
+    await apply(entries.length === 1 ? shopping?.restore(entries[0].item, entries[0].index) : shopping?.restore_many(entries));
   }
+  const toggle_from = (id: string) =>
+    set_open_from((open) => {
+      const next = new Set(open);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
 
   if (!items)
     return (
@@ -186,42 +221,65 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
       </View>
     );
   const left = items.filter((i) => !i.checked);
-  const done = items.filter((i) => i.checked);
+  const checked_count = items.length - left.length;
   function row(item: ShoppingItem) {
+    const done = item.checked;
+    const struck = done ? { textDecorationLine: "line-through" as const, color: colors.muted } : null;
+    const many = item.from.length >= 3;
+    const from_open = open_from.has(item.id);
     return (
       <SwipeRow key={item.id} on_delete={() => void remove(item)}>
         <View style={styles.row}>
+          {/* Checking keeps the item where it is, in its aisle: the box fills and the words are struck through. */}
           <Pressable
             accessibilityRole="checkbox"
-            accessibilityState={{ checked: item.checked }}
-            accessibilityLabel={shopping_label(item)}
+            accessibilityState={{ checked: done }}
+            accessibilityLabel={spoken_label(item)}
+            accessibilityHint={done ? "Double-tap to uncheck" : "Double-tap to check off"}
             onPress={() => void apply(shopping?.toggle(item.id))}
             style={styles.iconButton}
           >
-            <Ionicons
-              name={item.checked ? "checkbox" : "square-outline"}
-              size={24}
-              color={item.checked ? colors.muted : colors.accentInk}
-              accessible={false}
-            />
+            <View testID="shopping-checkbox" style={[styles.box, done ? styles.boxChecked : styles.boxEmpty]}>
+              {done && <Ionicons name="checkmark" size={18} color={colors.accentText} accessible={false} />}
+            </View>
           </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`Edit ${shopping_label(item)}`}
-            accessibilityHint="Tap to edit. Swipe left or use Delete to remove."
-            accessibilityActions={[{ name: "delete", label: "Delete" }]}
-            onAccessibilityAction={(event) => {
-              if (event.nativeEvent.actionName === "delete") void remove(item);
-            }}
-            onPress={() => set_editing(item)}
-            style={{ flex: 1, minHeight: 44, justifyContent: "center" }}
-          >
-            <Text style={[type.body, item.checked && { textDecorationLine: "line-through", color: colors.muted }]}>
-              {item.label ?? item.name}
-            </Text>
-            {!!item.from.length && <Text style={type.muted}>For {item.from.join(", ")}</Text>}
-          </Pressable>
-          <Text style={[type.muted, { maxWidth: "35%", textAlign: "right" }]}>{shopping_amount(item)}</Text>
+          <View style={{ flex: 1 }}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Edit ${spoken_label(item)}`}
+              accessibilityHint="Tap to edit. Swipe left or use Delete to remove."
+              accessibilityActions={[{ name: "delete", label: "Delete" }]}
+              onAccessibilityAction={(event) => {
+                if (event.nativeEvent.actionName === "delete") void remove(item);
+              }}
+              onPress={() => set_editing(item)}
+              style={styles.itemText}
+            >
+              <Text style={[type.body, struck]}>{item.label ?? item.name}</Text>
+              {!!item.from.length && !many && (
+                <Text style={[type.muted, struck]} numberOfLines={2}>
+                  For {item.from.join(", ")}
+                </Text>
+              )}
+            </Pressable>
+            {many && (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`For ${item.from.length} recipes`}
+                accessibilityHint={from_open ? "Hides the recipe names" : "Shows the recipe names"}
+                accessibilityState={{ expanded: from_open }}
+                onPress={() => toggle_from(item.id)}
+                style={styles.fromToggle}
+              >
+                <Text style={[type.muted, struck]}>{`For ${item.from.length} recipes`}</Text>
+                <Ionicons name={from_open ? "chevron-up" : "chevron-down"} size={16} color={colors.muted} accessible={false} />
+              </Pressable>
+            )}
+            {many && from_open && <Text style={[type.muted, struck, { paddingBottom: 4 }]}>{item.from.join(", ")}</Text>}
+          </View>
+          <Text style={[type.muted, { maxWidth: "35%", textAlign: "right" }, struck]} accessibilityLabel={spoken_amount(item) || undefined}>
+            {with_fraction_glyphs(shopping_amount(item))}
+          </Text>
         </View>
       </SwipeRow>
     );
@@ -239,7 +297,19 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
           count={`${left.length} ${left.length === 1 ? "item" : "items"} to buy`}
           help="The same ingredient in the same unit is added together. Tap an item to edit it; swipe left or use Delete to remove it."
           action_label="Shopping list actions"
+          action_word="More"
           on_action={() => set_menu(true)}
+          extra={
+            !!items.length && (
+              <IconAction
+                icon="share-outline"
+                word="Share"
+                accessibility_label="Share list"
+                hint="Sends the list to another app"
+                on_press={() => void share()}
+              />
+            )
+          }
         />
         {load_failed && (
           <View style={styles.confirm}>
@@ -250,7 +320,6 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
           </View>
         )}
         {problem && <Notice tone="error">{problem}</Notice>}
-        {note && <Notice>{note}</Notice>}
         {/* Type a single item and send it with the arrow. Adding a whole recipe is a small link under the list
           (most people do it from the recipe's own page). */}
         <View style={styles.addRow}>
@@ -325,7 +394,7 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
             )}
           </View>
         )}
-        {group_by_aisle(left).map((group) => (
+        {group_by_aisle(items).map((group) => (
           <View key={group.aisle}>
             <Text style={type.heading} accessibilityRole="header">
               {group.aisle}
@@ -333,20 +402,6 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
             {group.items.map(row)}
           </View>
         ))}
-        {!!done.length && (
-          <>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={`In the cart (${done.length})`}
-              accessibilityState={{ expanded: cart_open }}
-              onPress={() => set_cart_open(!cart_open)}
-              style={{ minHeight: 48, justifyContent: "center" }}
-            >
-              <Text style={type.heading}>{`In the cart (${done.length}) ${cart_open ? "−" : "+"}`}</Text>
-            </Pressable>
-            {cart_open && done.map(row)}
-          </>
-        )}
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Add from a saved recipe"
@@ -378,16 +433,6 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
                 onPress={() => {
                   set_menu(false);
                   void share();
-                }}
-              />
-            )}
-            {!!done.length && (
-              <ActionRow
-                title="Clear ticked items"
-                icon="checkmark-done-outline"
-                onPress={() => {
-                  set_menu(false);
-                  void apply(shopping?.clear_checked());
                 }}
               />
             )}
@@ -437,8 +482,103 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
           />
         )}
       </ScrollView>
-      {removed && <UndoBar name={removed.item.label ?? removed.item.name} on_undo={() => void undo()} on_expire={expire_undo} />}
+      {note && !removed && <UndoBar name="note" message={note} on_expire={expire_note} />}
+      {removed && (
+        <UndoBar
+          name={removed.length === 1 ? (removed[0].item.label ?? removed[0].item.name) : `${removed.length} items`}
+          undo_label={removed.length === 1 ? undefined : `Undo removing ${removed.length} items`}
+          on_undo={() => void undo()}
+          on_expire={expire_undo}
+        />
+      )}
+      {checked_count > 0 && (
+        <SelectionBar
+          count={checked_count}
+          all_checked={checked_count === items.length}
+          confirming={confirming_remove}
+          on_uncheck_all={() => void apply(shopping?.set_all_checked(false))}
+          on_check_all={() => void apply(shopping?.set_all_checked(true))}
+          on_remove={() => set_confirming_remove(true)}
+          on_cancel={() => set_confirming_remove(false)}
+          on_confirm={() => void remove_checked()}
+        />
+      )}
     </View>
+  );
+}
+
+/**
+ * Shown while anything is checked, above the tab bar: how many, Uncheck all, Check all and Remove. Remove asks first,
+ * in the bar ("Remove 3 items from your list?"). It slides up (or simply appears with Reduce motion on) and says its
+ * count when it appears.
+ */
+function SelectionBar({
+  count,
+  all_checked,
+  confirming,
+  on_uncheck_all,
+  on_check_all,
+  on_remove,
+  on_cancel,
+  on_confirm,
+}: {
+  count: number;
+  all_checked: boolean;
+  confirming: boolean;
+  on_uncheck_all: () => void;
+  on_check_all: () => void;
+  on_remove: () => void;
+  on_cancel: () => void;
+  on_confirm: () => void;
+}) {
+  const { type } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  const reduced = useReducedMotion();
+  const rise = useSharedValue(reduced ? 0 : 24);
+  const counted = `${count} checked`;
+  const items_word = `${count} ${count === 1 ? "item" : "items"}`;
+  useEffect(() => {
+    rise.value = withTiming(0, { duration: reduced ? 0 : 200 });
+  }, [reduced, rise]);
+  // Said once as the bar appears; later counts are read from the live region.
+  useEffect(() => {
+    AccessibilityInfo.announceForAccessibility(`${count} checked. Selection actions below.`);
+    // Only when the bar first appears.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const motion = useAnimatedStyle(() => ({ transform: [{ translateY: rise.value }] }));
+  return (
+    <Animated.View style={[styles.selectionBar, motion]} testID="selection-bar">
+      {confirming ? (
+        <>
+          <Text style={[type.body, { flexBasis: "100%" }]} accessibilityRole="alert">
+            {`Remove ${items_word} from your list?`}
+          </Text>
+          <BarButton label="Cancel" onPress={on_cancel} />
+          <BarButton label="Remove" strong onPress={on_confirm} />
+        </>
+      ) : (
+        <>
+          <Text style={[type.body, { fontWeight: "600", flexGrow: 1 }]} accessibilityLiveRegion="polite">
+            {counted}
+          </Text>
+          <BarButton label="Uncheck all" onPress={on_uncheck_all} />
+          {!all_checked && <BarButton label="Check all" onPress={on_check_all} />}
+          <BarButton label="Remove" hint={`Asks before removing ${items_word}`} onPress={on_remove} />
+        </>
+      )}
+    </Animated.View>
+  );
+}
+
+/** A neutral outlined button in the selection bar (the accent stays for the one primary button and checked boxes). */
+function BarButton({ label, hint, strong = false, onPress }: { label: string; hint?: string; strong?: boolean; onPress: () => void }) {
+  const { type } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityHint={hint} onPress={onPress} style={styles.barButton}>
+      <Text style={[type.body, { fontWeight: strong ? "700" : "600" }]}>{label}</Text>
+    </Pressable>
   );
 }
 
@@ -525,6 +665,36 @@ const create_styles = (colors: Palette) =>
     recipeLink: { flexDirection: "row", alignItems: "center", gap: 4, alignSelf: "flex-start", minHeight: 44, marginTop: 8 },
     backdrop: { flex: 1, backgroundColor: colors.scrim },
     iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
+    // Unchecked: a gray outline (muted, 3:1 or more on the page in both themes), never the accent. Checked: filled with
+    // the accent, edged with accentInk (3:1 or more on the page even for light accents) and a check mark in accentText,
+    // the accent's own paired ink (4.5:1 or more on every accent; white on a pale accent would not be readable).
+    box: { width: 24, height: 24, borderRadius: 6, borderWidth: 2, alignItems: "center", justifyContent: "center" },
+    boxEmpty: { borderColor: colors.muted, backgroundColor: colors.transparent },
+    boxChecked: { borderColor: colors.accentInk, backgroundColor: colors.accent },
+    itemText: { minHeight: 44, justifyContent: "center" },
+    fromToggle: { flexDirection: "row", alignItems: "center", gap: 4, minHeight: 44, alignSelf: "flex-start" },
+    selectionBar: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      alignItems: "center",
+      gap: 8,
+      paddingHorizontal: 16,
+      paddingVertical: 8,
+      backgroundColor: colors.raised,
+      borderTopWidth: 1,
+      borderTopColor: colors.border,
+    },
+    barButton: {
+      minHeight: 44,
+      minWidth: 44,
+      paddingHorizontal: 12,
+      borderRadius: 22,
+      borderWidth: 1,
+      borderColor: colors.border,
+      backgroundColor: colors.surface,
+      alignItems: "center",
+      justifyContent: "center",
+    },
     confirm: { marginTop: 12, padding: 16, borderRadius: 16, backgroundColor: colors.surface, gap: 4 },
     sheet: { backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 8 },
   });

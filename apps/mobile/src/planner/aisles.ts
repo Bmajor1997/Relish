@@ -27,7 +27,7 @@ const RULES: [Aisle, RegExp][] = [
   ],
   [
     "Meat & seafood",
-    /\b(anchov(?:y|ies)|ribeye|sirloin|prosciutto|pancetta|chorizo|haddock|halibut|tilapia|trout|sardines?|clams?|squid|octopus|lobster)\b/i,
+    /\b(anchov(?:y|ies)|ribeye|sirloin|prosciutto|pancetta|chorizo|hake|pollock|haddock|halibut|snapper|mahi[- ]?mahi|tilapia|trout|sardines?|mackerel|swordfish|sea bass|branzino|catfish|mussels?|clams?|scallops?|crab(?:meat)?|lobster|squid|calamari|octopus|fish fillets?)\b/i,
   ],
   ["Dairy & eggs", /\b(buttermilk|monterey jack|queso|ricotta|mascarpone|gruyère|gruyere|gouda|paneer|halloumi)\b/i],
 
@@ -60,8 +60,35 @@ const RULES: [Aisle, RegExp][] = [
     /\b(corn|bean sprouts?|pomegranate|blackberries|arugula|plums?|shallots?|jalapeño|jalapeno|chiles?|chilli|chillies|serrano|habanero|poblano|radishes?|turnips?|parsnips?|beets?|beetroot|peas?|fennel|artichokes?|okra|chard|watercress|endive|radicchio|bok choy|lemongrass|galangal|tamarind|mango(?:es)?|pineapple|peaches?|pears?|grapes?|cherries|grapefruit|tangerines?|clementines?|apricots?|dates?|figs?|cantaloupe|melon|kiwi|passion fruit|raspberries)\b/i,
   ],
 ];
+// Added after the 2026-12-13 emulator test: what most often still landed in "Other".
+const MORE_RULES: [Aisle, RegExp][] = [
+  [
+    "Meat & seafood",
+    /\b(oxtail|veal|bratwursts?|kielbasa|salami|pepperoni|chouriço|linguiça|ground chuck|cornish hens?|unagi|eel|crayfish)\b/i,
+  ],
+  ["Dairy & eggs", /\b(pecorino|crema)\b/i],
+  ["Bakery", /\b(pitas?|flatbreads?|english muffins?|brioche|challah|tostadas|injera|paratha|roti|pie crusts?)\b/i],
+  [
+    "Spices & seasonings",
+    /\b(chil(?:i|e|li)(?:es|ies|s)? flakes|marjoram|ras el hanout|five-spice|berbere|gochugaru|togarashi|herbes de provence|za'atar|zaatar|baharat|sambar powder|masala|tajín|tajin|filé|ajwain|carom)\b/i,
+  ],
+  [
+    "Pantry staples",
+    /\b(miso|nori|kombu|wakame|bonito|katsuobushi|aonori|olives?|prunes|cranberries|ziti|linguine|penne|rigatoni|orzo|vermicelli|fideo|freekeh|dal|grits|hominy|crackers?|panko|wrappers|tempeh|kimchi|sauerkraut|harissa|doubanjiang|kecap manis|sriracha|hoisin|wasabi|horseradish|preserves|hearts of palm|jackfruit|ackee|matcha|savoiardi|ladyfingers|cookies|aquafaba|rosewater|farofa)\b/i,
+  ],
+  [
+    "Drinks & bar",
+    /\b(espresso|lemonade|lager|guinness|kahlúa|kahlua|chambord|southern comfort|single malt|applejack|shochu|jägermeister|rhum|grappa|cordial|dubonnet|pimm's)\b/i,
+  ],
+  [
+    "Produce",
+    /\b(eggplants|romaine|salad greens|collard greens|brussels sprouts|daikon|plantains?|papaya|pandan|edamame|portobello|pumpkin|chil(?:i|e|li)(?:es|ies|s)?|strawberry|blackberry|cherry|peach|watermelon|honeydew|passionfruit|ginseng|yuca|moringa)\b/i,
+  ],
+];
+
 export function aisle_for(name: string): Aisle {
-  return RULES.find(([, pattern]) => pattern.test(name.toLowerCase()))?.[0] ?? "Other";
+  const lower = name.toLowerCase();
+  return (RULES.find(([, pattern]) => pattern.test(lower)) ?? MORE_RULES.find(([, pattern]) => pattern.test(lower)))?.[0] ?? "Other";
 }
 export function group_by_aisle<T extends { name: string }>(items: T[]): { aisle: Aisle; items: T[] }[] {
   return AISLES.map((aisle) => ({ aisle, items: items.filter((item) => aisle_for(item.name) === aisle) })).filter(

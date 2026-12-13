@@ -44,7 +44,7 @@ it("keeps the amount column separate from plural ingredient names and preserves 
   expect(shopping_amount({ ...item, quantity: null, extra: ["to taste"] })).toBe("(to taste)");
 });
 
-it("keeps fewer than five percent of every bundled ingredient line in Other", () => {
+it("keeps fewer than one percent of every bundled ingredient line in Other", () => {
   function ingredient_lines(value: unknown): string[] {
     if (Array.isArray(value)) return value.flatMap(ingredient_lines);
     if (!value || typeof value !== "object") return [];
@@ -58,5 +58,6 @@ it("keeps fewer than five percent of every bundled ingredient line in Other", ()
   }
   const lines = ingredient_lines([collection, variants]);
   const other = lines.filter((line) => aisle_for(line) === "Other");
-  expect(other.length / lines.length).toBeLessThan(0.05);
+  // 3.9% before the 2026-12-13 additions (hake and other fish, pasta shapes, olives, flatbreads…), 0.24% after.
+  expect(other.length / lines.length).toBeLessThan(0.01);
 });

@@ -62,19 +62,41 @@ export const shopping_unit = (unit: string): string => {
 };
 // Words that only describe the cut, written before a comma ("boneless, skinless chicken thighs"): not a name on their own.
 const CUT_WORDS = /^(?:boneless|skinless|bone-in|skin-on)$/i;
+// How an ingredient is prepared ("peeled, deveined raw shrimp", "shrimp, peeled"): a note, never the item's name. A part
+// made only of these words is left out of the name; a part after the name is dropped as before.
+const PREP_WORD =
+  /^(?:peeled|deveined|chopped|diced|minced|sliced|divided|grated|shredded|crushed|trimmed|halved|quartered|rinsed|drained|softened|melted|cubed|julienned|seeded|cored|pitted|zested|juiced|thawed|beaten|toasted|patted|cleaned|scrubbed|stemmed|torn|finely|roughly|coarsely|thinly|freshly|lightly|very|and|or|plus|more|optional)$/i;
+const PREP_PHRASE = /\b(?:to taste|as needed|at room temperature|room temperature|for garnish|for serving|to serve|optional)\b.*$/i;
+const only_prep = (part: string) => {
+  const words = part.split(/\s+/).filter(Boolean);
+  return words.length > 0 && words.every((word) => PREP_WORD.test(word));
+};
+
+const strip_leading_prep = (part: string) => {
+  const words = part.split(" ");
+  while (words.length > 1 && PREP_WORD.test(words[0])) words.shift();
+  return words.join(" ");
+};
 
 /**
  * "Roma tomato, diced (about 1 cup)" → "Roma tomato": the ingredient as the recipe wrote it, without its preparation.
  * "boneless, skinless chicken thighs, cut into pieces" → "boneless skinless chicken thighs": a part that is only a cut
- * word joins the next part, so the name keeps its noun.
+ * word joins the next part, so the name keeps its noun. "peeled, deveined raw shrimp" → "raw shrimp": a part that is only
+ * preparation is a note, never the name. "salt to taste" → "salt".
  */
 export const shopping_display_name = (item: string): string => {
   const parts = item
     .replace(/\([^)]*\)/g, " ")
-    .split(/,|\bfor serving\b|\bto serve\b/i)
-    .map((part) => part.replace(/\s+/g, " ").trim());
+    .split(/,|;|\bfor serving\b|\bto serve\b/i)
+    .map((part) => part.replace(PREP_PHRASE, "").replace(/\s+/g, " ").trim())
+    .filter(Boolean);
   const words: string[] = [];
-  for (const part of parts) {
+  let at = 0;
+  // Leading parts that are only preparation ("peeled", "peeled, deveined") are skipped, unless nothing else is left.
+  while (at < parts.length - 1 && only_prep(parts[at])) at += 1;
+  // …and the list of preparations can run on into the name: "peeled, deveined raw shrimp".
+  if (at > 0) parts[at] = strip_leading_prep(parts[at]);
+  for (const part of parts.slice(at)) {
     words.push(part);
     if (!CUT_WORDS.test(part)) break;
   }
@@ -165,6 +187,79 @@ export function shopping_label(item: ShoppingItem): string {
   const shown = !item.unit && top !== null && top > 1 ? plural_name(name) : name;
   const main = [amount, unit, shown].filter(Boolean).join(" ");
   return item.extra.length ? `${main} (${item.extra.join(" + ")})` : main;
+}
+
+const FRACTION_GLYPHS: Record<string, string> = { "1/2": "½", "1/3": "⅓", "2/3": "⅔", "1/4": "¼", "3/4": "¾", "1/8": "⅛" };
+/** "1 1/2 lb" → "1½ lb", "3/4 tsp" → "¾ tsp": for display only (stored amounts, merging and sharing keep "1 1/2"). */
+export function with_fraction_glyphs(text: string): string {
+  return text.replace(/(?:(\d+) )?\b(\d)\/(\d)\b/g, (whole_match, whole: string | undefined, top: string, bottom: string) => {
+    const glyph = FRACTION_GLYPHS[`${top}/${bottom}`];
+    return glyph ? `${whole ?? ""}${glyph}` : whole_match;
+  });
+}
+
+const FRACTION_WORDS: Record<string, { alone: string; after: string; of_a: string }> = {
+  "1/2": { alone: "a half", after: "a half", of_a: "half a" },
+  "1/3": { alone: "a third", after: "a third", of_a: "a third of a" },
+  "2/3": { alone: "two thirds", after: "two thirds", of_a: "two thirds of a" },
+  "1/4": { alone: "a quarter", after: "a quarter", of_a: "a quarter of a" },
+  "3/4": { alone: "three quarters", after: "three quarters", of_a: "three quarters of a" },
+  "1/8": { alone: "an eighth", after: "an eighth", of_a: "an eighth of a" },
+};
+const SPOKEN_UNITS: Record<string, [string, string]> = {
+  tsp: ["teaspoon", "teaspoons"],
+  tbsp: ["tablespoon", "tablespoons"],
+  oz: ["ounce", "ounces"],
+  lb: ["pound", "pounds"],
+  g: ["gram", "grams"],
+  kg: ["kilogram", "kilograms"],
+  ml: ["milliliter", "milliliters"],
+  l: ["liter", "liters"],
+  cup: ["cup", "cups"],
+  clove: ["clove", "cloves"],
+  can: ["can", "cans"],
+};
+function spoken_unit(unit: string, many: boolean) {
+  const known = SPOKEN_UNITS[unit];
+  return known ? known[many ? 1 : 0] : unit;
+}
+/** One number as words for a screen reader: 1.5 → "1 and a half", 0.75 → "three quarters". */
+function spoken_number(value: number): { words: string; fraction_only: string | null } {
+  const text = format_quantity(value);
+  const [whole, fraction] = !text.includes("/") ? [text, ""] : text.includes(" ") ? text.split(" ") : ["", text];
+  const words = fraction ? FRACTION_WORDS[fraction] : undefined;
+  if (!fraction) return { words: whole, fraction_only: null };
+  if (!words) return { words: [whole, fraction].filter(Boolean).join(" "), fraction_only: null };
+  if (!whole) return { words: words.alone, fraction_only: fraction };
+  return { words: `${whole} and ${words.after}`, fraction_only: null };
+}
+/** The amount as a screen reader says it: "1 and a half pounds", "three quarters of a teaspoon", "2 to 4 cups". */
+export function spoken_amount(item: ShoppingItem): string {
+  const extra = item.extra.length ? item.extra.join(" plus ") : "";
+  if (item.quantity === null) return extra;
+  const top = item.high ?? item.quantity;
+  let amount: string;
+  if (item.high !== undefined) {
+    amount = `${spoken_number(item.quantity).words} to ${spoken_number(item.high).words}`;
+    if (item.unit) amount += ` ${spoken_unit(item.unit, top > 1)}`;
+  } else {
+    const n = spoken_number(item.quantity);
+    const of_a = n.fraction_only ? FRACTION_WORDS[n.fraction_only]?.of_a : undefined;
+    amount =
+      item.unit && of_a
+        ? `${of_a} ${spoken_unit(item.unit, false)}`
+        : [n.words, item.unit ? spoken_unit(item.unit, top > 1) : ""].filter(Boolean).join(" ");
+  }
+  return extra ? `${amount}, plus ${extra}` : amount;
+}
+/** The whole item as a screen reader says it: "1 and a half pounds shrimp", "half a cup rice". */
+export function spoken_label(item: ShoppingItem): string {
+  const name = item.label ?? item.name;
+  const top = item.high ?? item.quantity;
+  const shown = !item.unit && top !== null && top > 1 ? plural_name(name) : name;
+  // An amount that isn't a number reads after the name: "salt, a pinch".
+  if (item.quantity === null) return item.extra.length ? `${shown}, ${spoken_amount(item)}` : shown;
+  return [spoken_amount(item), shown].filter(Boolean).join(" ");
 }
 
 /**
@@ -469,6 +564,31 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
         });
       }),
     toggle: (id: string) => change((items) => items.map((i) => (i.id === id ? { ...i, checked: !i.checked } : i))),
+    /** Checks or unchecks every item ("Check all", "Uncheck all"). */
+    set_all_checked: (checked: boolean) => change((items) => items.map((i) => (i.checked === checked ? i : { ...i, checked }))),
+    /**
+     * Removes the checked items ("Remove" in the selection bar). Returns the new list and each removed item with where it
+     * was, so Undo puts them all back exactly.
+     */
+    async remove_checked(): Promise<{ items: ShoppingItem[]; removed: { item: ShoppingItem; index: number }[] }> {
+      let removed: { item: ShoppingItem; index: number }[] = [];
+      const items = await change((list) => {
+        removed = list.flatMap((item, index) => (item.checked ? [{ item, index }] : []));
+        return list.filter((i) => !i.checked);
+      });
+      return { items, removed };
+    },
+    /** Puts back several removed items where they were (Undo after "Remove"), in their original order. */
+    restore_many: (entries: { item: ShoppingItem; index: number }[]) =>
+      change((items) => {
+        let next = items;
+        for (const { item, index } of [...entries].sort((a, b) => a.index - b.index)) {
+          if (next.some((i) => i.id === item.id)) continue;
+          const at = Math.max(0, Math.min(index, next.length));
+          next = [...next.slice(0, at), { ...item, extra: [...item.extra], from: [...item.from] }, ...next.slice(at)];
+        }
+        return next;
+      }),
     remove: (id: string) => change((items) => items.filter((i) => i.id !== id)),
     clear_checked: () => change((items) => items.filter((i) => !i.checked)),
     /** Empties the list; planned meals can then be added again. */
