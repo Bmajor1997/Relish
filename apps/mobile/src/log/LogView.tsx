@@ -24,7 +24,7 @@ import { LogSheet } from "./LogSheet";
 import { amount_label, at_date, sort_log, type LogEntry, type PortionLogStore, type WaterDay } from "./portionLog";
 import { day_extras, entry_alcohol_calories, entry_extras } from "./extras";
 import { AllNutrition, MacroLegend, MacroRow, TodayCard, WeekLookBack } from "./LogExtras";
-import { bar_summary, macro_legend, macro_sections } from "../health/macros";
+import { bar_summary, macro_legend, macro_sections, with_shares } from "../health/macros";
 import { NUTRITION_DISCLAIMER } from "../health/copy";
 import { monday_to_sunday, tracked_goal, week_stats, type CalorieGoals } from "../health/logFacts";
 import { useHealthSettings } from "../health/useHealth";
@@ -195,7 +195,12 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
     goal,
   );
   const section_calories = (key: "alcohol" | "other") => bar.sections.find((section) => section.key === key)?.calories ?? 0;
-  const legend = macro_legend(today_totals, section_calories("other"), true, section_calories("alcohol"));
+  // Each color's share of today's calories sits under its amount, so the legend reads like the ring.
+  const legend = with_shares(
+    macro_legend(today_totals, section_calories("other"), true, section_calories("alcohol")),
+    bar.sections,
+    bar.total,
+  );
   // Monday to today, for the weekly goal.
   const week_so_far = week_days.filter((day) => day <= today);
   const week_calories = calorie_summary((entries ?? []).filter((entry) => week_so_far.includes(entry.at.slice(0, 10))));

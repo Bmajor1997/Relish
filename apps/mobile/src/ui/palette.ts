@@ -39,8 +39,9 @@ export type Palette = {
   fits_bg: string;
   fits_text: string;
   /**
-   * The Log's calorie bar and legend: where calories came from. Fixed (never the accent), at least 3:1 against the
-   * card and the empty track in their theme, and told apart under protanopia and deuteranopia (tests/accentContrast).
+   * The Log's calorie ring and legend: where calories came from (sky protein, honey carbs, violet fat, teal alcohol).
+   * Fixed (never the accent), at least 3:1 against the card and the empty track in their theme, and told apart under
+   * protanopia and deuteranopia (tests/macroBar and tests/accentContrast).
    * Sugar is only a dot in "Show all nutrition": it is part of carbs, so it never gets its own bar section.
    */
   macro_protein: string;
@@ -78,11 +79,11 @@ export const DARK_COLORS: Palette = {
   freshText: "#FFFFFF",
   fits_bg: "#15291C",
   fits_text: "#A8E4B8",
-  macro_protein: "#29A8F0",
-  macro_carbs: "#807A52",
-  macro_fat: "#A66BFF",
+  macro_protein: "#4FB3FF",
+  macro_carbs: "#EBB042",
+  macro_fat: "#8B5CF6",
   macro_sugar: "#FF5C9A",
-  macro_alcohol: "#5EEAD4",
+  macro_alcohol: "#3FD6BF",
   macro_other: "#8E8E93",
   photoText: "#FFFFFF",
   photoShade: "rgba(0, 0, 0, 0.82)",
@@ -109,9 +110,9 @@ export const LIGHT_COLORS: Palette = {
   freshText: "#FFFFFF",
   fits_bg: "#E4F2E7",
   fits_text: "#1E5631",
-  macro_protein: "#0080BD",
-  macro_carbs: "#3F351E",
-  macro_fat: "#5B21B6",
+  macro_protein: "#1F7FD1",
+  macro_carbs: "#B07200",
+  macro_fat: "#6D3FD6",
   macro_sugar: "#D3236F",
   macro_alcohol: "#065F46",
   macro_other: "#7F7F7F",
