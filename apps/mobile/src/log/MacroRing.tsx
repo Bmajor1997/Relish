@@ -14,12 +14,16 @@ export const RING_STROKE = 14;
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 /** One arc's dash for a ring of this size: drawn from the top to `end` of the ring, with its round caps inside. */
-export function arc_dash(end: number, size = RING_SIZE, stroke = RING_STROKE): { length: number; circumference: number } {
+export function arc_dash(end: number, size?: number, stroke?: number): { length: number; circumference: number } {
   // Called from useAnimatedProps on the UI thread, so it must be a worklet (plain JS functions can't run there).
   "worklet";
-  const circumference = 2 * Math.PI * ((size - stroke) / 2);
+  // Worklets capture references in the body, but not in default parameter initializers.
+  // Resolve these here so the UI runtime receives the constants in the serialized closure.
+  const ring_size = size ?? RING_SIZE;
+  const ring_stroke = stroke ?? RING_STROKE;
+  const circumference = 2 * Math.PI * ((ring_size - ring_stroke) / 2);
   // The round caps add half the stroke at each end, so the dash is a stroke shorter to keep the arc's true length.
-  return { length: Math.max(0, end * circumference - stroke), circumference };
+  return { length: Math.max(0, end * circumference - ring_stroke), circumference };
 }
 
 function RingArc({ id, end, color, progress }: { id: MacroKey; end: number; color: string; progress: SharedValue<number> }) {
