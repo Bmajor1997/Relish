@@ -23,7 +23,7 @@ If the app is unsure, it shows its top two or three guesses and the user picks o
 | AI service | Same as Votic: our backend calls OpenAI; the key stays on the server |
 | Sign-in | Required before the first photo (Firebase, like Votic) |
 | Free use | 3 free photos per account, and up to **3 recipes in Saved** (from photos or the Home wall, decided 2026-11-15); then the paid plan (RevenueCat, like Votic) |
-| Paid plan (decided 2026-11-15) | **$3.99 a month** or **$24.99 a year** (about $2.08 a month, "Save 48%"), both with a **7-day free trial**; Yearly is selected by default |
+| Paid plan (US pricing updated 2026-12-13) | **$5.99 a month** or **$39.99 a year** (about $3.33 a month, "Save 44%"), both with a **7-day free trial**; Yearly is selected by default |
 | Saved recipes | A **Saved** screen in the app; **each account has its own list** (decided 2026-11-15), stored on the phone first, synced to the account later |
 | Diet versions | Users can ask for vegetarian, vegan, gluten-free, dairy-free and other versions of a recipe |
 | Units | US measurements (cups, tablespoons, ounces, °F) |
@@ -106,8 +106,8 @@ Approved on 2026-11-15 from three options (plan picker, Free vs Pro table, photo
 - "You've used your 3 free photos" (or "You've saved your 3 free recipes", "You've added your 3 free recipes", or the Premium tool that was tapped) and the title **Keep snapping. Keep cooking.**,
 - what Premium adds (updated 2026-12-06), each with an icon, a name and one line: **Unlimited scans** (any dish, drink or recipe card), **My Recipes** (all your family recipes, backed up), **Every diet version** (vegetarian, vegan, add meat or dairy), **Plan the week** (meal planner and one shopping list), **Cook from your pantry** (see what you can make tonight), **Nutrition estimates** (for dishes and drinks you snap; not My Recipes) and **Unlimited Saved** (in folders, synced to your account),
 - one small line on what stays free: "Always free: allergens, nutrition on Relish recipes, Plant-packed and your Portion log.",
-- two plan choices, **Yearly** ($24.99 / year · just $2.08 / month, with a "Save 48%" badge, selected first) and **Monthly** ($3.99 / month),
-- a **Start 7-day free trial** button, the trial terms for the selected plan ("Free for 7 days, then $24.99 / year. Cancel anytime in Google Play.") and **Restore purchase**.
+- two plan choices, **Yearly** ($39.99 / year · just $3.33 / month, with a "Save 44%" badge, selected first) and **Monthly** ($5.99 / month),
+- a **Start 7-day free trial** button, the trial terms for the selected plan ("Free for 7 days, then $39.99 / year. Cancel anytime in Google Play.") and **Restore purchase**.
 
 The prices live in one place, `apps/mobile/src/paywall/plans.ts`. Until RevenueCat is connected, the buttons explain that subscriptions aren't open yet. Once it is, the store's own prices are shown, so the Play Console products must use these same prices.
 

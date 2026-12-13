@@ -1,4 +1,4 @@
-// The paid plans and their prices, decided 2026-11-15 (see docs/PROJECT-PLAN.md, "Paid plan").
+// The paid plans and their fallback US prices (see docs/PROJECT-PLAN.md, "Paid plan").
 // When RevenueCat is connected (phase 3), the store's own localized prices replace these labels.
 
 export type PlanId = "yearly" | "monthly";
@@ -93,8 +93,8 @@ export function paywall_eyebrow(reason: PaywallReason): string {
 }
 
 export const PLANS: Record<PlanId, Plan> = {
-  yearly: { id: "yearly", title: "Yearly", priceUsd: 24.99, period: "year" },
-  monthly: { id: "monthly", title: "Monthly", priceUsd: 3.99, period: "month" },
+  yearly: { id: "yearly", title: "Yearly", priceUsd: 39.99, period: "year" },
+  monthly: { id: "monthly", title: "Monthly", priceUsd: 5.99, period: "month" },
 };
 
 /** The plan that starts selected on the paywall. */
@@ -109,13 +109,13 @@ export function yearly_per_month(): number {
   return Math.floor((PLANS.yearly.priceUsd / 12) * 100) / 100;
 }
 
-/** Saving of the yearly plan against paying monthly for 12 months, to the nearest whole percent (47.8% → 48). */
+/** Saving of the yearly plan against paying monthly for 12 months, to the nearest whole percent (44.4% → 44). */
 export function yearly_saving_percent(): number {
   const twelveMonths = PLANS.monthly.priceUsd * 12;
   return Math.round((1 - PLANS.yearly.priceUsd / twelveMonths) * 100);
 }
 
-/** The small line under a plan's name, e.g. "$24.99 / year · just $2.08 / month". */
+/** The small line under a plan's name, e.g. "$39.99 / year · just $3.33 / month". */
 export function plan_detail(id: PlanId): string {
   const plan = PLANS[id];
   const base = `${format_usd(plan.priceUsd)} / ${plan.period}`;

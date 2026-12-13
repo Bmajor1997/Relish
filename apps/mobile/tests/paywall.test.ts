@@ -12,9 +12,9 @@ import {
 } from "../src/paywall/plans";
 
 describe("paywall plans", () => {
-  it("uses the prices decided on 2026-11-15", () => {
-    expect(PLANS.monthly.priceUsd).toBe(3.99);
-    expect(PLANS.yearly.priceUsd).toBe(24.99);
+  it("uses the fallback US prices and trial", () => {
+    expect(PLANS.monthly.priceUsd).toBe(5.99);
+    expect(PLANS.yearly.priceUsd).toBe(39.99);
     expect(FREE_TRIAL_DAYS).toBe(7);
     expect(DEFAULT_PLAN).toBe("yearly");
   });
@@ -28,13 +28,14 @@ describe("paywall plans", () => {
   });
 
   it("works out the yearly deal without overstating it", () => {
-    expect(yearly_per_month()).toBe(2.08);
-    expect(yearly_saving_percent()).toBe(48);
+    expect(yearly_per_month()).toBe(3.33);
+    expect(yearly_saving_percent()).toBe(44);
   });
 
   it("writes the plan and trial lines shown on the paywall", () => {
-    expect(plan_detail("yearly")).toBe("$24.99 / year · just $2.08 / month");
-    expect(plan_detail("monthly")).toBe("$3.99 / month");
-    expect(trial_terms("yearly")).toBe("Free for 7 days, then $24.99 / year. Cancel anytime in Google Play.");
+    expect(plan_detail("yearly")).toBe("$39.99 / year · just $3.33 / month");
+    expect(plan_detail("monthly")).toBe("$5.99 / month");
+    expect(trial_terms("yearly")).toBe("Free for 7 days, then $39.99 / year. Cancel anytime in Google Play.");
+    expect(trial_terms("monthly")).toBe("Free for 7 days, then $5.99 / month. Cancel anytime in Google Play.");
   });
 });
