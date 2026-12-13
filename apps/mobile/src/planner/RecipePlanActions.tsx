@@ -1,5 +1,6 @@
-// Premium recipe actions use the version and serving count on screen. The meal plan button stays beside Save;
-// the shopping action and its feedback sit with Ingredients.
+// Premium recipe actions use the version and serving count on screen. "Plan" and "Shop" sit in the recipe's action row
+// (Log it · Plan · Shop · Share); "Add missing to list" also sits beside the Ingredients heading. What happened is said
+// next to whichever was tapped.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import { type ReactNode, useRef, useState } from "react";
@@ -7,7 +8,8 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { usePremium } from "../paywall/usePremium";
 import type { Kind, Recipe } from "../recipes/types";
-import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { IconAction } from "../ui/IconAction";
 import { always_on_hand, match_ingredient } from "./ingredientNames";
 import { day_key, default_meal, type PlanTarget } from "./mealPlan";
 import { pantry_keys } from "./pantryInventory";
@@ -26,11 +28,20 @@ type Props = {
   mine?: boolean;
 };
 
-/** Returns the meal-plan controls and the shopping action for their places on the recipe screen. */
+type Where = "row" | "ingredients";
+
+/** Returns the meal-plan and shopping controls for their places on the recipe screen. */
 export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled_id, ai, mine }: Props): {
-  buttons: ReactNode;
+  /** "Plan" for the action row. */
+  plan_action: ReactNode;
+  /** "Shop" for the action row: adds the missing ingredients. */
+  shop_action: ReactNode;
+  /** The small "Add missing to list" link beside the Ingredients heading: the same as Shop. */
+  shopping_link: ReactNode;
+  /** What adding to the list did, under the control that was tapped. */
+  shopping_note: (where: Where) => ReactNode;
+  /** The inline "Add to plan" chooser and its messages, in the bottom bar. */
   panel: ReactNode;
-  shopping_action: ReactNode;
 } {
   const { colors } = useTheme();
   const styles = useThemedStyles(create_styles);
@@ -67,8 +78,8 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
   }
   const adding = useRef(false);
   const [shopping_busy, set_shopping_busy] = useState(false);
-  const [shopping_result, set_shopping_result] = useState<{ recipe: Recipe; text: string; error?: boolean } | null>(null);
-  async function add_to_list() {
+  const [shopping_result, set_shopping_result] = useState<{ recipe: Recipe; text: string; error?: boolean; where: Where } | null>(null);
+  async function add_to_list(where: Where) {
     if (adding.current) return;
     adding.current = true;
     set_shopping_busy(true);
@@ -95,53 +106,64 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
             : "There are no shopping items to add.",
         );
       }
-      set_shopping_result({ recipe, text: messages.join(" ") });
+      set_shopping_result({ recipe, text: messages.join(" "), where });
     } catch (error) {
-      set_shopping_result({ recipe, text: (error as Error).message || "Couldn't add ingredients. Please try again.", error: true });
+      set_shopping_result({ recipe, text: (error as Error).message || "Couldn't add ingredients. Please try again.", error: true, where });
     } finally {
       adding.current = false;
       set_shopping_busy(false);
     }
   }
 
-  if (!recipe.ingredients.length) return { buttons: null, panel: null, shopping_action: null };
+  if (!recipe.ingredients.length)
+    return { plan_action: null, shop_action: null, shopping_link: null, shopping_note: () => null, panel: null };
   const result = shopping_result?.recipe === recipe ? shopping_result : null;
-  const shopping_action = (
-    <View style={{ gap: 8, marginVertical: 12 }}>
-      <Button
-        label={premium === true ? "Add missing to shopping list" : "Add ingredients to shopping list"}
-        variant="secondary"
-        busy={shopping_busy}
-        onPress={() => void add_to_list()}
-      />
-      {premium === true && <Text style={styles.noteText}>Skips ingredients that match your Pantry by name.</Text>}
-      {result && (
-        <View style={styles.note} accessibilityLiveRegion="polite">
-          {result.error ? (
-            <Notice tone="error">{result.text}</Notice>
-          ) : (
-            <>
-              <Text style={[styles.noteText, { flex: 1 }]}>{result.text}</Text>
-              <Pressable accessibilityRole="button" hitSlop={8} onPress={() => router.push("/shopping")}>
-                <Text style={styles.link}>Open shopping list</Text>
-              </Pressable>
-            </>
-          )}
-        </View>
-      )}
-    </View>
+  const shop_hint =
+    premium === true
+      ? "Adds the missing ingredients to your shopping list, leaving out what matches your Pantry"
+      : "Adds the ingredients to your shopping list";
+  const shop_action = (
+    <IconAction icon="cart-outline" word="Shop" hint={shop_hint} busy={shopping_busy} stretch on_press={() => void add_to_list("row")} />
   );
-  const buttons = (
-    <View style={styles.row}>
-      <BarIcon
-        name="calendar-outline"
-        label="Add to meal plan"
-        locked={locked}
-        busy={busy}
-        active={planning}
-        on_press={() => (planning ? set_planning(false) : void premium_only(() => set_planning(true)))}
-      />
-    </View>
+  const shopping_link = (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="Add missing to list"
+      accessibilityHint={shop_hint}
+      accessibilityState={{ disabled: shopping_busy, busy: shopping_busy }}
+      disabled={shopping_busy}
+      onPress={() => void add_to_list("ingredients")}
+      hitSlop={4}
+      style={({ pressed }) => [styles.linkButton, pressed_style(pressed)]}
+    >
+      <Text style={styles.linkText}>Add missing to list</Text>
+    </Pressable>
+  );
+  const shopping_note = (where: Where) =>
+    result && result.where === where ? (
+      <View style={styles.note} accessibilityLiveRegion="polite">
+        {result.error ? (
+          <Notice tone="error">{result.text}</Notice>
+        ) : (
+          <>
+            <Text style={[styles.noteText, { flex: 1 }]}>{result.text}</Text>
+            <Pressable accessibilityRole="button" hitSlop={8} onPress={() => router.push("/shopping")} style={styles.linkButton}>
+              <Text style={styles.linkText}>Open shopping list</Text>
+            </Pressable>
+          </>
+        )}
+      </View>
+    ) : null;
+  const plan_action = (
+    <IconAction
+      icon="calendar-outline"
+      word="Plan"
+      accessibility_label={locked ? "Plan, part of Premium" : "Plan"}
+      hint="Adds this recipe to your meal plan"
+      busy={busy}
+      stretch
+      on_press={() => (planning ? set_planning(false) : void premium_only(() => set_planning(true)))}
+    />
   );
   const panel = planning ? (
     <PlanSheet
@@ -160,8 +182,8 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
   ) : note ? (
     <View style={styles.note} accessibilityLiveRegion="polite">
       <Text style={[styles.noteText, { flex: 1 }]}>{note}</Text>
-      <Pressable accessibilityRole="button" hitSlop={8} onPress={() => router.push("/plan")}>
-        <Text style={styles.link}>Open meal plan</Text>
+      <Pressable accessibilityRole="button" hitSlop={8} onPress={() => router.push("/plan")} style={styles.linkButton}>
+        <Text style={styles.linkText}>Open meal plan</Text>
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel="Dismiss" hitSlop={8} onPress={() => set_note(null)}>
         <Ionicons name="close" size={18} color={colors.muted} />
@@ -170,57 +192,14 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
   ) : problem ? (
     <Notice tone="error">{problem}</Notice>
   ) : null;
-  return { buttons, panel, shopping_action };
+  return { plan_action, shop_action, shopping_link, shopping_note, panel };
 }
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
-    row: { flexDirection: "row", gap: 8 },
-    icon: {
-      width: 40,
-      height: 40,
-      borderRadius: 20,
-      borderWidth: 1,
-      borderColor: colors.border,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    lock: { position: "absolute", right: 3, bottom: 3 },
-    note: { flexDirection: "row", alignItems: "center", gap: 12 },
+    note: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 12, marginVertical: 8 },
     noteText: { color: colors.text, fontSize: 14 },
-    link: { color: colors.accentInk, fontSize: 14, fontWeight: "700" },
+    // A neutral link (the accent stays for the one primary button): normal text, underlined.
+    linkButton: { minHeight: 44, justifyContent: "center" },
+    linkText: { color: colors.text, fontSize: 14, fontWeight: "600", textDecorationLine: "underline" },
   });
-
-/** One small round button in the recipe's bottom bar, with a lock for a free account. */
-function BarIcon({
-  name,
-  label,
-  locked,
-  busy,
-  active = false,
-  on_press,
-}: {
-  name: keyof typeof Ionicons.glyphMap;
-  label: string;
-  locked: boolean;
-  busy: boolean;
-  active?: boolean;
-  on_press: () => void;
-}) {
-  const { colors } = useTheme();
-  const styles = useThemedStyles(create_styles);
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={locked ? `${label}, part of Premium` : label}
-      accessibilityState={{ disabled: busy, expanded: active }}
-      disabled={busy}
-      hitSlop={4}
-      onPress={on_press}
-      style={({ pressed }) => [styles.icon, active && { borderColor: colors.accentInk }, pressed_style(pressed)]}
-    >
-      <Ionicons name={name} size={20} color={colors.text} />
-      {locked && <Ionicons name="lock-closed" size={10} color={colors.muted} style={styles.lock} accessible={false} />}
-    </Pressable>
-  );
-}

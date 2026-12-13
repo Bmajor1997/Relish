@@ -29,6 +29,7 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
 const mocks = vi.hoisted(() => ({
   log: null as unknown,
+  kitchen: null as null | { shopping: unknown; plan: unknown },
   change_current: null as null | ((next: CurrentRecipe | null) => void),
   blur: () => {},
   focus: () => {},
@@ -214,6 +215,7 @@ function Harness() {
     ratings: { get: async () => null },
     recent: { add: mocks.add_recent },
     ...(mocks.log ? { log: mocks.log, user: { uid: "u1" } } : {}),
+    ...(mocks.kitchen ?? {}),
   };
   useEffect(() => {
     mocks.latest = current;
@@ -271,6 +273,7 @@ async function press(label: string) {
 
 beforeEach(() => {
   vi.resetAllMocks();
+  mocks.kitchen = null;
   show_calories = true;
   mocks.collection.length = 0;
   mocks.photo.mockResolvedValue(null);
@@ -761,10 +764,12 @@ describe("saving while a version is loading", () => {
   });
 });
 
-// Both share buttons (top right and under the recipe) run the same share.
+// Share is one button, in the action row under the health line (Log it · Plan · Shop · Share): not in the top bar
+// and not again under the recipe.
 async function press_share() {
-  const buttons = tree!.root.findAllByProps({ label: "Share recipe" });
-  expect(buttons.length).toBeGreaterThan(0);
+  const buttons = tree!.root.findAll((i) => i.props.accessibilityLabel === "Share" && typeof i.props.onPress === "function");
+  expect(buttons).toHaveLength(1);
+  expect(tree!.root.findAll((i) => i.props.accessibilityLabel === "Share recipe")).toHaveLength(0);
   await act(async () => {
     await (buttons[0].props.onPress as () => Promise<void>)();
   });
@@ -802,7 +807,11 @@ describe("the recipe bar on a narrow phone (Codex review of PR 119)", () => {
     expect(tree!.root.findByProps({ accessibilityLabel: "Save recipe" })).toBeTruthy();
     expect(text()).not.toContain('"Save"');
     // A free account (3 photos left) sees them marked as Premium.
-    expect(tree!.root.findAllByProps({ accessibilityLabel: "Add to meal plan, part of Premium" }).length).toBeGreaterThan(0);
+    expect(tree!.root.findAllByProps({ accessibilityLabel: "Plan, part of Premium" }).length).toBeGreaterThan(0);
+    // Start cooking keeps its words in the bar.
+    expect(tree!.root.findAll((i) => i.props.accessibilityLabel === "Start cooking" && typeof i.props.onPress === "function")).toHaveLength(
+      1,
+    );
   });
 
   it("keeps the full labels on a normal phone", async () => {
@@ -1217,7 +1226,7 @@ describe("Add to log from the recipe page", () => {
         expect(found.length, label).toBeGreaterThan(0);
         await (found[0].props.onPress as () => Promise<void>)();
       });
-    await press_button("Add to log");
+    await press_button("Log it");
     await press_button("Log 1 serving");
     await act(async () => new Promise((r) => setTimeout(r, 0)));
     expect(await log.list()).toHaveLength(1);
@@ -1446,9 +1455,10 @@ describe("the header that fades in (B3)", () => {
     expect(tree!.root.findByProps({ testID: "recipe-header-title" }).props.numberOfLines).toBe(1);
     // Only the bar's own buttons remain, so nothing floats over the text.
     expect(close_buttons()).toHaveLength(1);
-    expect(
-      tree!.root.findAll((i) => i.props.accessibilityLabel === "Share recipe" && typeof i.props.onPress === "function").length,
-    ).toBeGreaterThan(0);
+    // Share lives in the action row, not in this bar.
+    expect(tree!.root.findAll((i) => i.props.accessibilityLabel === "Share recipe" && typeof i.props.onPress === "function")).toHaveLength(
+      0,
+    );
     expect(motion_mock.timing).toHaveBeenCalled();
     await scroll_to(0);
     expect(header().props.accessibilityElementsHidden).toBe(true);
@@ -1466,5 +1476,123 @@ describe("the header that fades in (B3)", () => {
     } finally {
       motion_mock.reduced = false;
     }
+  });
+});
+
+// B1-B3 (2026-12-13): Start cooking is the bottom bar's one accent button, after Save; Log it · Plan · Shop · Share are
+// one row of icon buttons with their words under the health line; "Add missing to list" sits by the Ingredients
+// heading. Each uses the version on screen.
+describe("the recipe page's actions", () => {
+  const by_spoken = (label: string) =>
+    tree!.root.findAll((i) => i.props.accessibilityLabel === label && typeof i.props.onPress === "function");
+  const tap = async (label: string) =>
+    act(async () => {
+      const [found] = by_spoken(label);
+      expect(found, label).toBeTruthy();
+      await (found.props.onPress as () => Promise<void>)();
+    });
+  const flat = (style: unknown): Record<string, unknown> =>
+    Array.isArray(style)
+      ? Object.assign({}, ...style.map(flat))
+      : typeof style === "function"
+        ? flat((style as (s: { pressed: boolean }) => unknown)({ pressed: false }))
+        : ((style as Record<string, unknown>) ?? {});
+
+  it("puts Start cooking in the bottom bar after the stepper and Save, as the page's only accent button", async () => {
+    const { palette_for } = await import("../src/ui/palette");
+    const accent = palette_for("dark").accent;
+    await open(ready(PASTA, "meal", { picked: true }));
+    const start_buttons = by_spoken("Start cooking");
+    expect(start_buttons).toHaveLength(1);
+    const order = tree!.root
+      .findAll((i) => typeof i.props.onPress === "function" && typeof i.type === "string")
+      .map((i) => String(i.props.accessibilityLabel));
+    const [fewer, save, start_at] = ["Fewer servings", "Save recipe", "Start cooking"].map((l) => order.indexOf(l));
+    expect(fewer).toBeGreaterThan(-1);
+    expect(fewer).toBeLessThan(save);
+    expect(save).toBeLessThan(start_at);
+    // Accent fill only on Start cooking; Save is a neutral outlined button.
+    expect(flat(start_buttons[0].props.style).backgroundColor).toBe(accent);
+    expect(flat(by_spoken("Save recipe")[0].props.style).backgroundColor).not.toBe(accent);
+    await tap("Start cooking");
+    expect(mocks.push).toHaveBeenCalledWith({ pathname: "/cook", params: { servings: "4" } });
+  });
+
+  it("shows Log it, Plan, Shop and Share as equal icon buttons with their words, and no big Add to log or shopping buttons", async () => {
+    await open(ready(PASTA, "meal", { picked: true }));
+    const row = tree!.root.findByProps({ testID: "recipe-actions" });
+    const buttons = row.findAll((i) => i.type === "Pressable" && typeof i.props.onPress === "function");
+    expect(buttons.map((b) => b.props.accessibilityLabel)).toEqual(["Log it", "Plan, part of Premium", "Shop", "Share"]);
+    for (const button of buttons) {
+      // An equal share of the row, a 44-point target, and its word visible under the icon.
+      const style = flat(button.props.style);
+      expect(Number(style.minHeight)).toBeGreaterThanOrEqual(44);
+      const word = button.findAll((i) => i.type === "Text")[0].props.children as string;
+      expect(String(button.props.accessibilityLabel).startsWith(word)).toBe(true);
+    }
+    for (const label of ["Plan, part of Premium", "Shop", "Share"]) expect(flat(by_spoken(label)[0].props.style).flex).toBe(1);
+    // Neutral icons (never the accent).
+    expect(
+      row.findAll((i) => i.type === "Icon").every((icon) => icon.props.color === row.findAll((x) => x.type === "Icon")[0].props.color),
+    ).toBe(true);
+    expect(by_spoken("Add to log")).toHaveLength(0);
+    expect(tree!.root.findAll((i) => i.props.label === "Add missing to shopping list")).toHaveLength(0);
+    expect(tree!.root.findAll((i) => i.props.label === "Start cooking")).toHaveLength(0);
+    // The row sits under the health line and above Make it.
+    const shown = text();
+    expect(shown.indexOf('"Log it"')).toBeLessThan(shown.indexOf('"Ingredients"'));
+    // "Add missing to list" by the Ingredients heading.
+    const link = by_spoken("Add missing to list")[0];
+    expect(link.props.accessibilityRole).toBe("button");
+  });
+
+  it("logs, plans, shops and shares the version on screen", async () => {
+    const { parse_recipe } = await import("../src/recipes/parse");
+    const raw = (await import("../src/recipes/collection.json")).default as Record<string, unknown>;
+    const regular = parse_recipe(raw["moscow-mule"]);
+    const { curated_version } = await import("../src/recipes/curatedVersions");
+    const af = curated_version(regular, "non-alcoholic")!;
+    mocks.bundled_version.mockImplementation((_id: string, diet: string | null) =>
+      diet === null ? { recipe: regular, already: false } : null,
+    );
+    const { create_shopping_list } = await import("../src/planner/shoppingList");
+    const { create_portion_log } = await import("../src/log/portionLog");
+    const memory = () => {
+      const data = new Map<string, string>();
+      return {
+        getItem: async (key: string) => data.get(key) ?? null,
+        setItem: async (key: string, value: string) => void data.set(key, value),
+        removeItem: async (key: string) => void data.delete(key),
+      };
+    };
+    const shopping = create_shopping_list(memory(), "u1");
+    const plan = { add: vi.fn(async () => []) };
+    mocks.kitchen = { shopping, plan };
+    mocks.log = create_portion_log(memory(), "u1");
+    mocks.camera.photosLeft = null as unknown as number;
+    await open(ready(af, "cocktail", { picked: true, bundledId: "moscow-mule", diet: "non-alcoholic" }));
+    // Log it: the existing Add to log sheet, for the alcohol-free version.
+    await tap("Log it");
+    expect(text()).toContain(`${af.title} · `);
+    await tap("Close sheet");
+    // Shop and the Ingredients link add the version's ingredients, never the vodka.
+    await tap("Shop");
+    const names = (await shopping.list()).map((i) => i.name).join(" ");
+    expect(names).not.toContain("vodka");
+    expect(names.length).toBeGreaterThan(0);
+    expect(text()).toContain("to your shopping list");
+    await tap("Add missing to list");
+    expect(text()).toContain("already on your shopping list");
+    // Plan: the add-to-plan chooser, then the version is what's planned.
+    await tap("Plan");
+    const choose = tree!.root.findAll((i) => String(i.props.label ?? "").startsWith("Add to plan:"))[0];
+    await act(async () => (choose.props.onPress as () => void)());
+    expect(plan.add).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ recipe: af }));
+    // Share sends the version.
+    const { Share } = await import("react-native");
+    vi.mocked(Share.share).mockResolvedValue({ action: "sharedAction", activityType: undefined });
+    await tap("Share");
+    expect(String(vi.mocked(Share.share).mock.calls[0][0].message)).toContain(af.title);
+    mocks.log = null;
   });
 });

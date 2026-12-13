@@ -15,6 +15,7 @@ import { entry_extras, extras_summary } from "./extras";
 import { useHealthSettings } from "../health/useHealth";
 import { amount_label, local_at, version_label, type PortionEntry } from "./portionLog";
 import { done_haptic } from "../ui/haptics";
+import { IconAction } from "../ui/IconAction";
 
 export function AddToLog({
   kind,
@@ -24,7 +25,10 @@ export function AddToLog({
   saved_id,
   mine,
   estimated_calories,
+  trigger = "button",
 }: {
+  /** "action": the recipe page's "Log it" icon button in its action row; "button": a full-width button. */
+  trigger?: "button" | "action";
   kind: Kind;
   recipe: Recipe;
   diet: Diet | null;
@@ -108,13 +112,22 @@ export function AddToLog({
   }
 
   return (
-    <View style={styles.section}>
-      <Button
-        label="Add to log"
-        variant="secondary"
-        onPress={start}
-        hint="Records that you had this, in Kitchen’s Portion log. Optional."
-      />
+    <View style={trigger === "action" ? { flex: 1, alignItems: "center" } : styles.section}>
+      {trigger === "action" ? (
+        <IconAction
+          icon="add-circle-outline"
+          word="Log it"
+          hint="Opens Add to log, to record that you had this. Optional."
+          on_press={start}
+        />
+      ) : (
+        <Button
+          label="Add to log"
+          variant="secondary"
+          onPress={start}
+          hint="Records that you had this, in Kitchen’s Portion log. Optional."
+        />
+      )}
       {added && log && (
         <>
           <UndoBar

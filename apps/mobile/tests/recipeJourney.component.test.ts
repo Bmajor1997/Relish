@@ -139,7 +139,12 @@ function control(label: string) {
   if (MAKE_IT[label]) return tree!.root.findByProps({ testID: MAKE_IT[label] });
   if (label === "Back to original recipe")
     return tree!.root.findAll((i) => i.props.accessibilityLabel === "Show the regular recipe" && typeof i.props.onPress === "function")[0];
-  return tree!.root.findByProps({ label });
+  // Icon buttons and links are found by what a screen reader says.
+  return (
+    tree!.root.findAll((i) => i.props.label === label && typeof i.props.onPress === "function")[0] ??
+    tree!.root.findAll((i) => i.props.accessibilityLabel === label && typeof i.props.onPress === "function")[0] ??
+    tree!.root.findByProps({ label })
+  );
 }
 async function press(label: string) {
   if (MAKE_IT[label]?.startsWith("diet-version-"))
@@ -232,11 +237,11 @@ it("adds only ingredients missing from Pantry at the selected servings and never
     tree = create(createElement(Harness));
   });
   await press("More servings");
-  await press("Add missing to shopping list");
+  await press("Add missing to list");
   expect((await shopping.list()).map(shopping_label)).toEqual(["75 g feta"]);
   expect(JSON.stringify(tree!.toJSON())).toContain("Added 1 ingredient to your shopping list.");
   await press("More servings");
-  await press("Add missing to shopping list");
+  await press("Add missing to list");
   expect((await shopping.list()).map(shopping_label)).toEqual(["75 g feta"]);
   expect(JSON.stringify(tree!.toJSON())).toContain(
     "These ingredients are already on your shopping list. Check the amounts for your servings.",
@@ -250,7 +255,8 @@ it("lets free users add recipe ingredients while leaving pantry-aware shopping f
   await act(async () => {
     tree = create(createElement(Harness));
   });
-  await press("Add ingredients to shopping list");
+  // "Shop" in the action row does the same as "Add missing to list" by Ingredients.
+  await press("Shop");
   expect(mocks.push).not.toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "planner" } });
   expect(pantry.list).not.toHaveBeenCalled();
   expect((await shopping.list()).map(shopping_label)).toEqual(["1 can chickpeas", "50 g feta"]);
@@ -261,7 +267,7 @@ it("leaves the shopping list alone when Pantry covers the recipe", async () => {
   await act(async () => {
     tree = create(createElement(Harness));
   });
-  await press("Add missing to shopping list");
+  await press("Add missing to list");
   expect(await shopping.list()).toEqual([]);
   expect(JSON.stringify(tree!.toJSON())).toContain("All shopping ingredients match your Pantry. Check that you have enough.");
 });
@@ -293,10 +299,10 @@ it("preserves the list if Pantry storage can't be read and lets the shopper retr
   await act(async () => {
     tree = create(createElement(Harness));
   });
-  await press("Add missing to shopping list");
+  await press("Add missing to list");
   expect(await shopping.list()).toEqual([]);
   expect(JSON.stringify(tree!.toJSON())).toContain("Couldn't read Pantry");
-  await press("Add missing to shopping list");
+  await press("Add missing to list");
   expect((await shopping.list()).map(shopping_label)).toEqual(["1 can chickpeas", "50 g feta"]);
 });
 
@@ -305,9 +311,9 @@ it("asks users to check quantities when it adds some ingredients and keeps other
   await act(async () => {
     tree = create(createElement(Harness));
   });
-  await press("Add missing to shopping list");
+  await press("Add missing to list");
   await press("More servings");
-  await press("Add missing to shopping list");
+  await press("Add missing to list");
   expect((await shopping.list()).map(shopping_label)).toEqual(["50 g feta", "1 1/2 cans chickpeas"]);
   const text = JSON.stringify(tree!.toJSON());
   expect(text).toContain("Added 1 ingredient to your shopping list.");
