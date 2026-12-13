@@ -559,7 +559,7 @@ function SelectionBar({
         </>
       ) : (
         <>
-          <Text style={[type.body, { fontWeight: "600", flexGrow: 1 }]} accessibilityLiveRegion="polite">
+          <Text style={[type.body, { fontWeight: "600", flexBasis: "100%" }]} accessibilityLiveRegion="polite">
             {counted}
           </Text>
           <BarButton label="Uncheck all" onPress={on_uncheck_all} />
@@ -684,7 +684,9 @@ const create_styles = (colors: Palette) =>
       borderTopWidth: 1,
       borderTopColor: colors.border,
     },
+    // The count on its own line, then the buttons sharing the row equally (wrapping at large text sizes).
     barButton: {
+      flexGrow: 1,
       minHeight: 44,
       minWidth: 44,
       paddingHorizontal: 12,

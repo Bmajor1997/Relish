@@ -804,8 +804,14 @@ describe("the recipe bar on a narrow phone (Codex review of PR 119)", () => {
     const fewer = tree!.root.findByProps({ accessibilityLabel: "Fewer servings" });
     const style = (fewer.props.style as (s: { pressed: boolean }) => object[])({ pressed: false }).flat() as { width?: number }[];
     expect(style.find((s) => s?.width)?.width).toBe(36);
-    expect(tree!.root.findByProps({ accessibilityLabel: "Save recipe" })).toBeTruthy();
-    expect(text()).not.toContain('"Save"');
+    // Save keeps its word, under its icon, so every icon button has a visible word.
+    const save = tree!.root.findAll((i) => i.props.accessibilityLabel === "Save recipe" && typeof i.props.onPress === "function")[0];
+    expect(save.findAll((i) => i.type === "Text" && i.props.children === "Save")).toHaveLength(1);
+    const save_style = Object.assign(
+      {},
+      ...((save.props.style as (s: { pressed: boolean }) => object[])({ pressed: false }).flat() as object[]),
+    );
+    expect(save_style).toMatchObject({ flexDirection: "column" });
     // A free account (3 photos left) sees them marked as Premium.
     expect(tree!.root.findAllByProps({ accessibilityLabel: "Plan, part of Premium" }).length).toBeGreaterThan(0);
     // Start cooking keeps its words in the bar.
@@ -814,10 +820,15 @@ describe("the recipe bar on a narrow phone (Codex review of PR 119)", () => {
     );
   });
 
-  it("keeps the full labels on a normal phone", async () => {
+  it("keeps the full labels on a normal phone, with Save's word under its icon below 440 points", async () => {
     await open(ready(PASTA, "meal", { picked: true }));
     expect(text()).toContain("Serves ");
     expect(text()).toContain('"Save"');
+    const fewer = tree!.root.findByProps({ accessibilityLabel: "Fewer servings" });
+    const style = (fewer.props.style as (s: { pressed: boolean }) => object[])({ pressed: false }).flat() as { width?: number }[];
+    // Drawn at 40 on a phone; hitSlop keeps the touch area above 44.
+    expect(style.find((s) => s?.width)?.width).toBe(mocks.width < 440 ? 40 : 44);
+    expect(fewer.props.hitSlop).toBeGreaterThanOrEqual(2);
   });
 });
 

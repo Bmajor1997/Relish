@@ -120,7 +120,8 @@ export function PhotoCard({
         </View>
         {badges.length > 0 && (
           <View
-            style={styles.badges}
+            // Room for the bookmark on the right only when the card has one.
+            style={[styles.badges, { right: children ? 52 : 8 }]}
             accessible={false}
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
@@ -151,7 +152,7 @@ export function PhotoCard({
 
 const styles = StyleSheet.create({
   card: { borderRadius: 16, overflow: "hidden", justifyContent: "flex-end", flexGrow: 1 },
-  badges: { position: "absolute", top: 8, left: 8, right: 52, flexDirection: "row", flexWrap: "wrap", gap: 4 },
+  badges: { position: "absolute", top: 8, left: 8, flexDirection: "row", flexWrap: "wrap", gap: 4 },
   pill: { backgroundColor: SHADE, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2, maxWidth: "100%" },
   pillText: { color: PHOTO_TEXT, fontSize: 12, lineHeight: 16, fontWeight: "700", flexShrink: 1 },
   footer: { backgroundColor: SHADE, paddingHorizontal: 12, paddingBottom: 12, paddingTop: 4, marginTop: 48 },

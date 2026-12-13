@@ -933,24 +933,26 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     ai: current.ai,
     mine,
   });
-  // The bottom bar holds the stepper, Save and Start cooking: Save shows only its icon on narrower screens, and the
-  // stepper gets compact on very narrow ones, so Start cooking keeps its words.
-  const compact_save = width < 400;
+  // The bottom bar holds the stepper, Save and Start cooking. On phone widths Save puts its word under its icon and the
+  // stepper's buttons draw a little smaller (their touch area stays 44 with hitSlop), and on very narrow ones the
+  // stepper gets compact, so Start cooking keeps its words on one line.
+  const compact_save = width < 440;
   const tight = width < 360;
+  const step_size = tight ? 36 : compact_save ? 40 : undefined;
   const start_label = kind === "cocktail" ? "Start mixing" : "Start cooking";
   const footer = (
     <View style={[styles.bottomBar, { position: "relative", paddingBottom: insets.bottom + 12 }]}>
       {plan_actions.panel}
       {save_problem && <Notice tone="error">{save_problem}</Notice>}
       <View style={styles.bottomRow}>
-        <View style={[styles.stepper, tight && { gap: 8 }]}>
+        <View style={[styles.stepper, compact_save && { gap: 4 }]}>
           {/* A version written as a sentence keeps its amounts in the method, which can't be scaled: its yield is fixed. */}
           {fixed_yield ? null : (
             <RoundButton
               icon="remove"
               label="Fewer servings"
               small
-              size={tight ? 36 : undefined}
+              size={step_size}
               onPress={() => set_servings(Math.max(1, servings - 1))}
             />
           )}
@@ -962,13 +964,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             {tight ? `×${servings}` : `Serves ${servings}`}
           </Text>
           {fixed_yield ? null : (
-            <RoundButton
-              icon="add"
-              label="More servings"
-              small
-              size={tight ? 36 : undefined}
-              onPress={() => set_servings(Math.min(50, servings + 1))}
-            />
+            <RoundButton icon="add" label="More servings" small size={step_size} onPress={() => set_servings(Math.min(50, servings + 1))} />
           )}
         </View>
         <View style={styles.actionsRow}>
@@ -980,7 +976,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               style={({ pressed }) => [styles.save, compact_save && styles.saveCompact, pressed_style(pressed)]}
             >
               <Ionicons name="create-outline" size={20} color={colors.text} accessible={false} />
-              {!compact_save && <Text style={styles.saveText}>Edit</Text>}
+              <Text style={[styles.saveText, compact_save && styles.saveWordCompact]}>Edit</Text>
             </Pressable>
           ) : (
             <Pressable
@@ -997,7 +993,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               ]}
             >
               <Ionicons name={current.savedId ? "bookmark" : "bookmark-outline"} size={20} color={colors.text} accessible={false} />
-              {!compact_save && <Text style={styles.saveText}>{current.savedId ? "Saved" : "Save"}</Text>}
+              <Text style={[styles.saveText, compact_save && styles.saveWordCompact]}>{current.savedId ? "Saved" : "Save"}</Text>
             </Pressable>
           )}
           {/* The page's one primary (accent) button. */}
@@ -1676,11 +1672,13 @@ const create_styles = (colors: Palette) =>
       minHeight: 48,
       paddingHorizontal: 20,
     },
-    saveCompact: { paddingHorizontal: 16 },
+    // The word under the icon, so the button keeps its word on phone widths.
+    saveCompact: { flexDirection: "column", gap: 0, paddingHorizontal: 12, paddingVertical: 2, borderRadius: 16 },
+    saveWordCompact: { fontSize: 12, lineHeight: 16 },
     actionsRow: { flexDirection: "row", alignItems: "center", gap: 8, flexShrink: 1 },
     start: {
       minHeight: 48,
-      paddingHorizontal: 16,
+      paddingHorizontal: 12,
       borderRadius: 24,
       backgroundColor: colors.accent,
       alignItems: "center",

@@ -100,7 +100,8 @@ describe("the recipe card", () => {
   it("C2: puts badges on the photo's top-left corner as small dark pills, with no strip under the photo", async () => {
     const tree = await card({ badges: ["healthy-choice", "alcohol-free"] as never });
     const [badges] = by_id(tree, "card-badges");
-    expect(flat(badges.props.style)).toMatchObject({ position: "absolute", top: 8, left: 8 });
+    // Without a bookmark the pills may use the card's width; with one they stop short of it.
+    expect(flat(badges.props.style)).toMatchObject({ position: "absolute", top: 8, left: 8, right: 8 });
     const pills = by_id(tree, "card-badge");
     expect(pills).toHaveLength(2);
     for (const pill of pills) {
@@ -109,6 +110,8 @@ describe("the recipe card", () => {
     }
     // Badges are part of the card's spoken label, not read twice.
     expect(badges.props.accessibilityElementsHidden).toBe(true);
+    const marked = await card({ badges: ["healthy-choice"] as never, children: createElement("View", { testID: "bookmark" }) });
+    expect(flat(by_id(marked, "card-badges")[0].props.style)).toMatchObject({ right: 52 });
     // Nothing below the photo: the card's only children in flow are the photo layer, the badges and the words.
     expect(JSON.stringify(tree.toJSON())).not.toContain("strip");
   });
