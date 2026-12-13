@@ -7,11 +7,12 @@ import { useTheme } from "../ui/theme";
 import type { CollectionDish } from "./collectionPhotos";
 import { dish_minutes } from "./shelves";
 import { ROW_CARD_BADGE_LIMIT } from "../health/rules";
-import { useCardBadges } from "./useOpenWallDish";
+import { useCardBadges, useCardCalories } from "./useOpenWallDish";
 
 export function RelatedRecipes({ dishes, on_open }: { dishes: CollectionDish[]; on_open: (dish: CollectionDish) => void }) {
   const { type } = useTheme();
   const badges_for = useCardBadges();
+  const calories_for = useCardCalories();
   if (!dishes.length) return null;
   return (
     <View>
@@ -37,6 +38,7 @@ export function RelatedRecipes({ dishes, on_open }: { dishes: CollectionDish[]; 
             height={180}
             onPress={() => on_open(dish)}
             badges={badges_for(dish, ROW_CARD_BADGE_LIMIT)}
+            details={calories_for(dish)}
           />
         ))}
       </ScrollView>

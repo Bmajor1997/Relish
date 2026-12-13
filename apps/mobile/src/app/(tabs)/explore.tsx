@@ -287,7 +287,6 @@ export default function ExploreScreen() {
         badge_limit={in_row ? ROW_CARD_BADGE_LIMIT : undefined}
         alcohol_free={alcohol_free}
         pantry_coverage={pantry_mode ? match_labels.get(entry.dish.id) : undefined}
-        fill_height={in_row}
         saved={!!bookmarks.find(shown)}
         busy={bookmarks.busy.has(entry.dish.id)}
         on_open={() => {

@@ -4,6 +4,7 @@
 // the regular one. Badges are health/badges.ts: "Healthy choice" or "Alcohol-free" first, then the person's goals.
 import { card_badges, recipe_badges, type Badge } from "../health/badges";
 import { health_facts } from "../health/facts";
+import { recipe_calories } from "../health/cardCalories";
 import type { HealthGoal } from "../health/goals";
 import { is_healthy_choice } from "../health/healthyChoice";
 import { bundled_recipe, bundled_version } from "./bundled";
@@ -111,4 +112,11 @@ export function row_dishes(id: ShelfId, diet_of: (kind: Kind) => Diet | null): C
     rows.set(key, list);
   }
   return list;
+}
+
+/** A card's calories for its detail line ("294 cal"), from the recipe it opens; nothing with Show calories off. */
+export function dish_card_calories(dish: CollectionDish, diet: Diet | null, alcohol_free = false, show_calories = true): string[] {
+  if (!show_calories) return [];
+  const recipe = opened_recipe(dish, diet, alcohol_free);
+  return recipe ? recipe_calories(recipe, dish.kind) : [];
 }
