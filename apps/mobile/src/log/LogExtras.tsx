@@ -179,11 +179,14 @@ export function WeekChart({
   metric,
   goal,
   on_target,
+  partial_note = null,
 }: {
   days: readonly ChartDay[];
   metric: "calories" | "protein";
   goal: number | null;
   on_target: string | null;
+  /** Says that paler bars are minimums, when some are. */
+  partial_note?: string | null;
 }) {
   const { type, colors } = useTheme();
   const styles = useThemedStyles(create_styles);
@@ -227,6 +230,11 @@ export function WeekChart({
           {on_target}
         </Text>
       )}
+      {partial_note && (
+        <Text style={type.muted} testID="week-partial-note">
+          {partial_note}
+        </Text>
+      )}
     </View>
   );
 }
@@ -243,7 +251,13 @@ export const WeekLookBack = forwardRef<
     open: boolean;
     on_toggle: () => void;
     /** The bars (health/logFacts week_chart) and the daily goal. */
-    chart?: { metric: "calories" | "protein"; days: ChartDay[]; on_target: string | null; goal?: number | null };
+    chart?: {
+      metric: "calories" | "protein";
+      days: ChartDay[];
+      on_target: string | null;
+      partial_note?: string | null;
+      goal?: number | null;
+    };
   }
 >(function WeekLookBack({ week, open, on_toggle, chart }, ref) {
   const { type, colors } = useTheme();
@@ -266,7 +280,15 @@ export const WeekLookBack = forwardRef<
         <>
           {week.headline ? (
             <>
-              {chart && <WeekChart days={chart.days} metric={chart.metric} goal={chart.goal ?? null} on_target={chart.on_target} />}
+              {chart && (
+                <WeekChart
+                  days={chart.days}
+                  metric={chart.metric}
+                  goal={chart.goal ?? null}
+                  on_target={chart.on_target}
+                  partial_note={chart.partial_note}
+                />
+              )}
               <Text style={type.body}>{week.headline}</Text>
               {/* A tile a stat: the number large, what it counts under it; each read as its one sentence. */}
               <View style={styles.grid} testID="week-stats">

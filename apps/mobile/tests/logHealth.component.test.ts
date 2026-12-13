@@ -558,7 +558,15 @@ it("says what's to go, or how far over, beside the ring (D3)", async () => {
 });
 
 it("has a This week button beside Edit goal that opens This week, with a bar a day and its text table (D2)", async () => {
-  const log = await a_logged_day();
+  const log = create_portion_log(memory_storage(), "week-chart");
+  mocks.app = { log, set_current: vi.fn() };
+  await log.add_manual({
+    kind: "meal",
+    name: "Chicken salad",
+    at: local_at(new Date()),
+    calories: 600,
+    extras: { protein_g: 40, fiber_g: 4, fruit_veg_servings: 2 },
+  });
   await log.set_goals({ daily: 2000 });
   const tree = await render(with_settings(true));
   await settle();
@@ -697,6 +705,39 @@ it("shows a multi-item estimate breakdown and total once, without its repetitive
   expect(text(screen)).toContain("Beer");
   expect(text(screen)).not.toMatch(/397|300 calories|97 calories/);
   await act(async () => screen.unmount());
+});
+
+it("shows a day with unknown calories or protein as a minimum, never a full total (Codex review)", async () => {
+  const log = create_portion_log(memory_storage(), "partial-week");
+  mocks.app = { log, set_current: vi.fn() };
+  await log.set_goal(2000);
+  const at = local_at(new Date());
+  await log.add_manual({
+    kind: "meal",
+    name: "Soup",
+    at,
+    calories: 400,
+    extras: { protein_g: 20, fiber_g: null, fruit_veg_servings: null },
+  });
+  await log.add_manual({ kind: "meal", name: "Mystery", at });
+  for (const calories of [true, false]) {
+    const tree = await render(with_settings(calories));
+    await settle();
+    await press(tree, "This week");
+    const today = tree.root
+      .findAllByProps({ testID: "week-chart" })[0]
+      .findAll((i) => i.props.accessible === true)
+      .map((i) => String(i.props.accessibilityLabel))
+      .find((d) => d.includes(", today, "));
+    expect(today).toMatch(
+      calories
+        ? /, today, at least 400 calories, some entries have no calories$/
+        : /, today, at least 20 g protein, some entries have no protein$/,
+    );
+    expect(tree.root.findAllByProps({ testID: "week-on-target" })).toHaveLength(0);
+    expect(tree.root.findAllByProps({ testID: "week-partial-note" })).toHaveLength(1);
+    await act(async () => tree.unmount());
+  }
 });
 
 it("moves a saved weekly-only goal onto the daily goal (weekly ÷ 7) and prefills it (D1)", async () => {

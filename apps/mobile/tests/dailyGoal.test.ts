@@ -113,6 +113,30 @@ describe("the week's chart (D2)", () => {
     expect(chart.days.filter((d) => d.today).map((d) => d.name)).toEqual(["Saturday"]);
     expect(chart.on_target).toBe("On target 4 of 5 days");
   });
+  it("keeps unknown amounts unknown: a minimum is said as one and never counts toward the goal (Codex review)", () => {
+    const chart = week_chart(
+      [
+        { day: week[0], value: 1500, logged: true, partial: true },
+        { day: week[1], value: null, logged: true },
+        { day: week[2], value: 1900, logged: true },
+        ...week.slice(3).map((day) => ({ day, value: null })),
+      ],
+      { today: "2026-12-12", goal: 2000, show_calories: true },
+    );
+    expect(chart.days[0]).toMatchObject({ value: 1500, partial: true });
+    expect(chart.days[0].spoken).toBe("Monday, at least 1,500 calories, some entries have no calories");
+    expect(chart.days[1].spoken).toBe("Tuesday, calories not known");
+    expect(chart.on_target).toBe("On target 1 of 1 day");
+    expect(chart.partial_note).toBe("Paler bars are minimums: some entries have no calories. Those days aren't counted toward the goal.");
+    const protein = week_chart(
+      week.map((day, i) => (i === 0 ? { day, value: null, logged: true } : { day, value: null })),
+      { today: "2026-12-12", goal: 2000, show_calories: false },
+    );
+    expect(protein.days[0].spoken).toBe("Monday, protein not known");
+    expect(protein.days[0].value).toBeNull();
+    expect(protein.partial_note).toBe("Some days have no protein known, so they have no bar.");
+    expect(week_chart(days, { today: "2026-12-12", goal: 2000, show_calories: true }).partial_note).toBeNull();
+  });
   it("leaves out the goal count without a goal, and shows protein with calories hidden", () => {
     expect(week_chart(days, { today: "2026-12-12", goal: null, show_calories: true }).on_target).toBeNull();
     const protein = week_chart(

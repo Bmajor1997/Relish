@@ -268,7 +268,10 @@ export function goal_remainder_text(total: number, goal: number): string {
 /** "On target" means at or under the goal, or within 10% over it: a plain fact, never a grade. */
 export const on_target = (calories: number, goal: number) => calories <= goal * 1.1;
 
-/** One day of the look-back chart. `value` is null for a day with nothing logged (or not yet here), never zero. */
+/**
+ * One day of the look-back chart. `value` is null for a day with nothing logged (or not yet here), or whose amount
+ * isn't known, never zero. `partial`: some of the day's entries don't know the amount, so `value` is only a minimum.
+ */
 export type ChartDay = {
   day: string;
   /** "Monday". */
@@ -276,6 +279,7 @@ export type ChartDay = {
   /** "M". */
   short: string;
   value: number | null;
+  partial: boolean;
   today: boolean;
   /** "Monday, 1,850 calories, under goal". */
   spoken: string;
@@ -289,36 +293,52 @@ const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Satur
  * nothing logged are empty and aren't counted.
  */
 export function week_chart(
-  days: readonly { day: string; value: number | null }[],
+  days: readonly { day: string; value: number | null; logged?: boolean; partial?: boolean }[],
   options: { today: string; goal: number | null; show_calories: boolean },
-): { metric: "calories" | "protein"; days: ChartDay[]; on_target: string | null } {
+): { metric: "calories" | "protein"; days: ChartDay[]; on_target: string | null; partial_note: string | null } {
   const metric = options.show_calories ? "calories" : "protein";
   const goal = options.show_calories ? options.goal : null;
-  const chart = days.map(({ day, value }, i): ChartDay => {
+  const what = metric === "calories" ? "calories" : "protein";
+  const chart = days.map(({ day, value, logged = value !== null, partial = false }, i): ChartDay => {
     const name = WEEKDAYS[i] ?? day;
     const amount = value === null ? null : Math.round(value);
+    const part = amount !== null && partial;
     const said =
       amount === null
         ? day > options.today
           ? "not yet"
-          : "nothing logged"
-        : metric === "calories"
-          ? `${n(amount)} calories${goal ? (amount <= goal ? ", under goal" : on_target(amount, goal) ? ", near goal" : ", over goal") : ""}`
-          : `${n(amount)} g protein`;
+          : logged
+            ? `${what} not known`
+            : "nothing logged"
+        : part
+          ? `at least ${n(amount)}${metric === "calories" ? " calories" : " g protein"}, some entries have no ${what}`
+          : metric === "calories"
+            ? `${n(amount)} calories${goal ? (amount <= goal ? ", under goal" : on_target(amount, goal) ? ", near goal" : ", over goal") : ""}`
+            : `${n(amount)} g protein`;
     return {
       day,
       name,
       short: name.slice(0, 1),
       value: amount,
+      partial: part,
       today: day === options.today,
       spoken: `${name}${day === options.today ? ", today" : ""}, ${said}`,
     };
   });
-  const counted = chart.filter((d) => d.value !== null);
+  // Only days whose whole amount is known count toward the goal: a minimum can't say a day was on target.
+  const counted = chart.filter((d) => d.value !== null && !d.partial);
   const hits = goal ? counted.filter((d) => on_target(d.value as number, goal)).length : 0;
+  const any_partial = chart.some((d) => d.partial);
+  const any_unknown = days.some((d, i) => d.value === null && (d.logged ?? false) && chart[i].day <= options.today);
+  const not_counted = goal ? " Those days aren't counted toward the goal." : "";
   return {
     metric,
     days: chart,
     on_target: goal && counted.length ? `On target ${hits} of ${counted.length} day${counted.length === 1 ? "" : "s"}` : null,
+    partial_note: any_partial
+      ? `Paler bars are minimums: some entries have no ${what}.${not_counted}`
+      : any_unknown
+        ? `Some days have no ${what} known, so they have no bar.${not_counted}`
+        : null,
   };
 }

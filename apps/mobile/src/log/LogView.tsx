@@ -286,9 +286,15 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
     week_days.map((day) => {
       const on_day = (entries ?? []).filter((entry) => entry.at.startsWith(day));
       if (!on_day.length) return { day, value: null };
-      if (!show_calories) return { day, value: day_extras(on_day).protein_g };
+      // Unknown amounts stay unknown: a day that only partly knows them is a minimum, never a full total.
+      if (!show_calories) {
+        const extras = day_extras(on_day);
+        const known = extras.known.protein_g;
+        return { day, logged: true, value: known ? extras.protein_g : null, partial: known > 0 && known < on_day.length };
+      }
       const calories = calorie_summary(on_day);
-      return { day, value: calories.missing === on_day.length ? null : calories.total };
+      const known = calories.missing < on_day.length;
+      return { day, logged: true, value: known ? calories.total : null, partial: known && (calories.missing > 0 || calories.at_least) };
     }),
     { today, goal, show_calories },
   );
