@@ -41,7 +41,8 @@ export const DRINKS_SECTION = "Drinks";
 export const GLANCE_HINT = "Goes to this recipe's nutrition";
 
 // --- The planner: plain words in sentences.
-export const vegetable_rich_dinners = (n: number): string => `${n} vegetable-rich ${n === 1 ? "dinner" : "dinners"}`;
+/** "3 healthy-choice dinners": the Healthy choice badge's own name, in a sentence. */
+export const healthy_choice_dinners = (n: number): string => `${n} healthy-choice ${n === 1 ? "dinner" : "dinners"}`;
 export const BALANCED_WEEK = "Plan a balanced week";
 export const BALANCED_WEEK_DONE = "Your week's dinners are planned";
 

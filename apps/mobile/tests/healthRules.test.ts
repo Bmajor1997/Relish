@@ -302,17 +302,22 @@ describe("the planner", () => {
     expect(main_protein({ ingredients: [line("4||eggs")] })).toBe("eggs");
     expect(main_protein({ ingredients: [line("1|head|broccoli")] })).toBeNull();
   });
-  it("summarizes only what is there", () => {
+  it("summarizes only what is there, counting Healthy choice dinners in the badge's own words", () => {
+    const light = { saturated_fat_g: 3, sodium_mg: 500 };
     expect(
       week_summary([
-        { facts: facts({ veg_g: 200 }), protein: "beans" },
+        { facts: facts({ veg_g: 200 }, { ...light, fiber_g: 8 }), protein: "beans" },
         { facts: facts({ plant_forward: true }), protein: null },
-        { facts: facts({}, { protein_g: 35 }), protein: "fish" },
+        { facts: facts({}, { ...light, protein_g: 35, calories: 450 }), protein: "fish" },
         { facts: facts({}, { protein_g: 30 }), protein: "chicken" },
-        { facts: facts({ veg_g: 155 }), protein: "tofu" },
+        { facts: facts({ veg_g: 155 }, { ...light, calories: 400 }), protein: "tofu" },
       ]),
-    ).toBe("This week: 3 vegetable-rich dinners, 1 fish, 2 high-protein");
-    expect(week_summary([{ facts: facts({ veg_g: 200 }), protein: null }])).toBe("This week: 1 vegetable-rich dinner");
+    ).toBe("This week: 3 healthy-choice dinners, 1 fish, 2 high-protein");
+    expect(week_summary([{ facts: facts({ veg_g: 200 }, { ...light, fiber_g: 8 }), protein: null }])).toBe(
+      "This week: 1 healthy-choice dinner",
+    );
+    // Vegetables alone aren't a Healthy choice, and the summary never says "vegetable-rich".
+    expect(week_summary([{ facts: facts({ veg_g: 200 }), protein: null }])).toBeNull();
     expect(week_summary([{ facts: facts(), protein: "beef" }])).toBeNull();
     expect(week_summary([])).toBeNull();
   });

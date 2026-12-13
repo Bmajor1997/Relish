@@ -370,7 +370,7 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
                         onPress={() => void add_side()}
                         style={styles.sideButton}
                       >
-                        <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>Add the salad</Text>
+                        <Text style={[type.body, styles.link]}>Add the salad</Text>
                       </Pressable>
                       <Pressable
                         accessibilityRole="button"
@@ -462,7 +462,7 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
                 onPress={() => swap(i)}
                 style={styles.sideButton}
               >
-                <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>Swap</Text>
+                <Text style={[type.body, styles.link]}>Swap</Text>
               </Pressable>
             </View>
           ))}
@@ -486,6 +486,8 @@ const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     pad: { paddingHorizontal: 20 },
+    // Text buttons in the plan are neutral, underlined: coral is for the one primary button and selected states.
+    link: { color: colors.text, fontWeight: "600", textDecorationLine: "underline" },
     days: { flexDirection: "row", flexWrap: "wrap", gap: 2, paddingBottom: 8 },
     meal: { marginTop: 16, paddingBottom: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
     mealHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 4 },

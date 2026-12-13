@@ -229,6 +229,27 @@ describe("the accent is only for the primary button and selected states (C1)", (
     expect(use.other).toEqual([]);
     tree.unmount();
   });
+  it("on the Plan tab: the week arrows and Plan a balanced week are neutral (E1)", async () => {
+    const { day_key } = await import("../src/planner/mealPlan");
+    const today = day_key(new Date());
+    mocks.app = {
+      ...base_app(),
+      plan: {
+        list: async () => [{ id: "p1", day: today, meal: "dinner", recipe: parse_recipe(recipes["beef-stroganoff"]) }],
+        subscribe: () => () => undefined,
+      },
+    };
+    const { PlanView } = await import("../src/planner/PlanView");
+    const tree = await render(createElement(PlanView));
+    const use = accent_use(tree);
+    expect(use.other).toEqual([]);
+    const arrow = tree.root.findAll((n) => n.props.accessibilityLabel === "Next week" && n.type === "Pressable")[0];
+    const icon = arrow.findAll((n) => n.type === "Icon")[0];
+    expect(icon.props.color).toBe(C.text);
+    const balanced = tree.root.findAll((n) => n.props.testID === "balanced-week")[0];
+    for (const i of balanced.findAll((n) => n.type === "Icon")) expect(ACCENTS.has(String(i.props.color))).toBe(false);
+    tree.unmount();
+  });
   it("on Explore", async () => {
     mocks.app = base_app();
     const { default: ExploreScreen } = await import("../src/app/(tabs)/explore");

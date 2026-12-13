@@ -2,9 +2,9 @@
 // empty dinners, and "Add a side salad?" under a dinner with few vegetables. Plain facts and suggestions only.
 import type { Recipe } from "../recipes/types";
 import { known, type HealthFacts } from "./facts";
-import { vegetable_rich_dinners } from "./copy";
+import { healthy_choice_dinners } from "./copy";
 import { tilt_by_goals } from "./goals";
-import { is_veggie_packed } from "./healthyChoice";
+import { is_healthy_choice, is_veggie_packed } from "./healthyChoice";
 import { FEW_VEGETABLES_MAX_G, HIGH_PROTEIN_MIN_G, MAX_SAME_PROTEIN, MIN_VEGGIE_FORWARD_DINNERS } from "./rules";
 
 export const PROTEINS = ["seafood", "fish", "chicken", "turkey", "beef", "pork", "lamb", "tofu", "beans", "eggs"] as const;
@@ -45,16 +45,17 @@ export type Dinner = { facts: HealthFacts; protein: Protein | null };
 const count_of = (n: number, one: string, many = one) => `${n} ${n === 1 ? one : many}`;
 
 /**
- * "This week: 3 vegetable-rich dinners, 1 fish, 2 high-protein". Only what is there is mentioned; with nothing to
+ * "This week: 3 healthy-choice dinners, 1 fish, 2 high-protein" (the Healthy choice badge's dinners). Only what is
+ * there is mentioned; with nothing to
  * say, null (no line at all).
  */
 export function week_summary(dinners: readonly Dinner[]): string | null {
-  const veggie = dinners.filter((d) => is_veggie_forward(d.facts)).length;
+  const healthy = dinners.filter((d) => is_healthy_choice(d.facts)).length;
   const fish = dinners.filter((d) => d.protein === "fish").length;
   const seafood = dinners.filter((d) => d.protein === "seafood").length;
   const protein = dinners.filter((d) => (known(d.facts, "protein_g", true) ?? 0) >= HIGH_PROTEIN_MIN_G).length;
   const parts = [
-    veggie ? vegetable_rich_dinners(veggie) : "",
+    healthy ? healthy_choice_dinners(healthy) : "",
     fish ? count_of(fish, "fish") : "",
     seafood ? count_of(seafood, "seafood") : "",
     protein ? count_of(protein, "high-protein") : "",

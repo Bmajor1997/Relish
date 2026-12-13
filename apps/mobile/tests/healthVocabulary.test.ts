@@ -23,7 +23,8 @@ const strings = (source: string) =>
   ].map((m) => m[1] ?? m[2] ?? m[3]);
 
 /** The old names for the same ideas. */
-const RETIRED = /\b(?:plant-packed|mocktail hour|alcohol-free and mocktails|drinks hour|veggie-forward|vegetable-forward)\b/i;
+const RETIRED =
+  /\b(?:plant-packed|mocktail hour|alcohol-free and mocktails|drinks hour|veggie-forward|vegetable-forward|vegetable-rich)\b/i;
 
 describe("one vocabulary", () => {
   it("never shows a retired name in apps/mobile/src", () => {
@@ -35,6 +36,7 @@ describe("one vocabulary", () => {
   it("finds a retired name when one is there (the scan itself works)", () => {
     expect(strings('const a = "Mocktail hour";').some((s) => RETIRED.test(s))).toBe(true);
     expect(strings("<Text>Plant-packed meals</Text>").some((s) => RETIRED.test(s))).toBe(true);
+    expect(strings("`This week: ${n} vegetable-rich dinners`").some((s) => RETIRED.test(s))).toBe(true);
     expect(strings("// Plant-packed, in a comment").some((s) => RETIRED.test(s))).toBe(false);
   });
   it("names the rows and badges once, in copy.ts", () => {

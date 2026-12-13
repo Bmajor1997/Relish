@@ -39,7 +39,7 @@ export function PlanDays({
               <Ionicons
                 name={direction < 0 ? "chevron-back" : "chevron-forward"}
                 size={20}
-                color={disabled ? colors.muted : colors.accentInk}
+                color={disabled ? colors.muted : colors.text}
                 accessible={false}
               />
             </Pressable>

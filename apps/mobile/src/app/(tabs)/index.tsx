@@ -183,7 +183,7 @@ export default function HomeScreen() {
                     style={({ pressed }) => [styles.recentChip, pressed_style(pressed)]}
                   >
                     <RecentPhoto item={item} saved_photo={saved_photo_of(item, all_saved)} style={styles.recentPhoto} />
-                    <Text style={[type.body, { maxWidth: 140 }]} numberOfLines={1}>
+                    <Text style={[type.body, { maxWidth: 140 }]} numberOfLines={2}>
                       {item.name}
                     </Text>
                   </Pressable>
