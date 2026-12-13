@@ -591,6 +591,10 @@ export function create_shopping_list(storage: KeyValueStorage, uid: string, { ne
       }),
     remove: (id: string) => change((items) => items.filter((i) => i.id !== id)),
     clear_checked: () => change((items) => items.filter((i) => !i.checked)),
+    /** Clear only the repeat-addition record, and only while the list is still empty.
+     * Recheck inside the serialized mutation so a concurrent addition cannot be doubled or removed. */
+    reset_planned_additions: async () =>
+      (await change_stored((stored) => (stored.items.length ? stored : { ...stored, planned: {} }))).items,
     /** Empties the list; planned meals can then be added again. */
     clear_all: async () => (await change_stored(() => ({ items: [], planned: {} }))).items,
   };

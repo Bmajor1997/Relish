@@ -201,10 +201,11 @@ it("gives an empty list a next step, and still asks before clearing (Cancel keep
     tree = create(createElement(ShoppingView));
   });
   expect(shown()).toContain("Your list is empty");
-  // Nothing planned: only a small link to the Meal plan, no big button.
-  expect(shown()).toContain("Nothing planned? ");
+  // One visible next step; the meal plan remains available in More.
+  expect(by_label("Add from a saved recipe")).toBeDefined();
   expect(by_label("Add ingredients for 1 planned meal")).toBeUndefined();
-  await press("Plan your week");
+  await press("Shopping list actions");
+  await press("Open meal plan");
   expect(mocks.navigate).toHaveBeenCalledWith(expect.objectContaining({ params: expect.objectContaining({ section: "plan" }) }));
 
   await act(async () => {

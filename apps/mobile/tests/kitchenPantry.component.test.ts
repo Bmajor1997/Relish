@@ -158,31 +158,20 @@ beforeEach(() => {
   };
 });
 
-it("sums up the pantry and jumps to What you can make", async () => {
+it("keeps ingredient entry first and one Explore action beside the recipe section", async () => {
   await render();
-  // One tappable row: the matches and the ingredients they come from (no separate button).
-  expect(shown()).toContain("Find recipes for your pantry");
   expect(shown()).toContain("2 in your pantry");
   expect(shown()).toContain("Ready to cook");
   expect(shown()).toContain("Almost there");
-  expect(tree.root.findAllByProps({ label: "See what you can make" })).toHaveLength(0);
-  // Found on the emulator, 2026-11-30: the summary drawn above the form pushed the box and Add button down after the
-  // first item, so the next tap missed. The form now comes first; the summary appears below it.
-  const json = shown();
-  expect(json.indexOf("Ingredient, e.g. eggs")).toBeGreaterThan(-1);
-  expect(json.indexOf("Ingredient, e.g. eggs")).toBeLessThan(json.indexOf("Find recipes for your pantry"));
-  expect(json.indexOf("Add to pantry")).toBeLessThan(json.indexOf("Find recipes for your pantry"));
-  // The section reports where it is; the button scrolls there.
-  const section = tree.root.findAllByProps({}).find((n) => typeof n.props.onLayout === "function")!;
-  await act(async () => (section.props.onLayout as (e: unknown) => void)({ nativeEvent: { layout: { y: 640 } } }));
-  await press({ title: "Find recipes for your pantry" });
-  expect(mocks.scroll_to).toHaveBeenCalledWith({ y: 640, animated: true });
+  expect(shown()).not.toContain("Find recipes for your pantry");
+  expect(shown().indexOf("Add to pantry")).toBeLessThan(shown().indexOf("Explore recipes"));
+  expect(by({ accessibilityLabel: "Find recipes in Explore" })).toHaveLength(1);
 });
 
 it("opens Explore in pantry mode from a free account's pantry", async () => {
   mocks.premium = false;
   await render();
-  await press({ title: "Find recipes in Explore" });
+  await press({ accessibilityLabel: "Find recipes in Explore" });
   expect(mocks.navigate).toHaveBeenCalledWith({ pathname: "/explore", params: { pantry: expect.any(String) } });
 });
 
@@ -224,10 +213,12 @@ it("gives an empty pantry its explanation and a first step, without an empty mat
   pantry_items = [];
   await render();
   expect(shown()).toContain("Nothing yet.");
-  expect(shown()).not.toContain("What you can make");
+  expect(shown()).toContain("Add ingredients above");
   expect(shown()).not.toContain("recipe match");
-  await press({ label: "Add your first ingredient" });
-  expect(mocks.focus).toHaveBeenCalled();
+  expect(by({ accessibilityLabel: "Ingredient" })).toHaveLength(1);
+  expect(by({ label: "Add your first ingredient" })).toHaveLength(0);
+  await press({ accessibilityLabel: "Find recipes in Explore" });
+  expect(mocks.navigate).toHaveBeenCalledWith({ pathname: "/explore", params: { pantry: expect.any(String) } });
 });
 
 it("gives Remove a 44-point target", async () => {

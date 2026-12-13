@@ -258,19 +258,23 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
           {!load_failed && (
             <View style={{ marginTop: 8 }} testID="balanced-week">
               {empty_days.length > 0 ? (
-                <ActionRow
-                  icon="sparkles-outline"
-                  title={BALANCED_WEEK}
-                  detail={
-                    entries.length
-                      ? `Suggests dinners for the ${empty_days.length} empty ${empty_days.length === 1 ? "day" : "days"} in the next 7. You choose what to add.`
-                      : "Suggests dinners for the next 7 days. You choose what to add."
-                  }
-                  hint="Opens a preview. Nothing is added until you tap Add to plan"
-                  onPress={open_preview}
-                />
+                <View style={styles.balancedSuggestion}>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={BALANCED_WEEK}
+                    accessibilityHint="Opens a dinner preview. Nothing is added until you tap Add to plan"
+                    onPress={open_preview}
+                    style={styles.balancedLink}
+                  >
+                    <Text style={[type.body, { flexShrink: 1, fontWeight: "600", textDecorationLine: "underline" }]}>{BALANCED_WEEK}</Text>
+                    <Ionicons name="chevron-forward" size={18} color={colors.muted} accessible={false} />
+                  </Pressable>
+                  <Text
+                    style={type.muted}
+                  >{`Dinner ideas for ${empty_days.length} empty ${empty_days.length === 1 ? "day" : "days"}. You choose what to add.`}</Text>
+                </View>
               ) : (
-                <ActionRow icon="checkmark-circle-outline" title={BALANCED_WEEK_DONE} disabled onPress={() => undefined} />
+                <Text style={type.muted}>{BALANCED_WEEK_DONE}</Text>
               )}
             </View>
           )}
@@ -484,6 +488,8 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
+    balancedSuggestion: { gap: 0, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border, paddingBottom: 12 },
+    balancedLink: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, alignSelf: "flex-start", maxWidth: "100%" },
     screen: { flex: 1, backgroundColor: colors.background },
     pad: { paddingHorizontal: 20 },
     // Text buttons in the plan are neutral, underlined: coral is for the one primary button and selected states.

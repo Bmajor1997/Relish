@@ -124,7 +124,9 @@ export default function Settings() {
         </Group>
       )}
       {link_problem && <Notice tone="error">{link_problem}</Notice>}
-      <Text style={[type.muted, { textAlign: "center" }]}>{`${version_line(Constants.expoConfig?.version)} · Made by Benjamin Major`}</Text>
+      <Text
+        style={[type.muted, { paddingHorizontal: 4, marginBottom: 8 }]}
+      >{`${version_line(Constants.expoConfig?.version)} · Made by Benjamin Major`}</Text>
     </SettingsScreen>
   );
 }

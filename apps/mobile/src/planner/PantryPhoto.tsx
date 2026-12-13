@@ -12,7 +12,6 @@ import { usePremium } from "../paywall/usePremium";
 import { prepare_photo } from "../photos/prepare";
 import { bundled_photo_uri, bundled_recipe, find_bundled_dish } from "../recipes/bundled";
 import { NO_IMAGE, type PantryIdea, type PantryIdeas } from "../recipes/types";
-import { ActionRow } from "../ui/ActionRow";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
 export function PantryPhoto({
@@ -103,14 +102,25 @@ export function PantryPhoto({
   return (
     <View>
       {problem && <Notice tone="error">{problem}</Notice>}
-      <ActionRow
-        icon="camera-outline"
-        title={found ? "Try another photo" : "Add from a photo"}
-        detail={busy ? "Looking at what you have…" : premium === false ? "Premium · scan your pantry" : "Snap your fridge, pantry or shelf"}
-        hint="Finds the ingredients in a photo, for you to tick and add"
-        busy={busy}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={found ? "Try another photo" : "Add from a photo"}
+        accessibilityHint={
+          premium === false
+            ? "Premium. Finds ingredients in a photo for you to review and add"
+            : "Finds ingredients in a photo for you to review and add"
+        }
+        accessibilityState={{ disabled: busy, busy }}
+        disabled={busy}
         onPress={() => void open_camera()}
-      />
+        style={styles.photoLink}
+      >
+        <Ionicons name="camera-outline" size={20} color={colors.muted} accessible={false} />
+        <Text style={[type.body, { flexShrink: 1, textDecorationLine: "underline" }]}>
+          {busy ? "Looking at what you have…" : found ? "Try another photo" : "Add from a photo"}
+        </Text>
+        {premium === false && <Text style={type.muted}>Premium</Text>}
+      </Pressable>
       {found && (
         <View style={styles.box}>
           <Text style={type.body}>{"Tick what's really there, then add it. A photo can miss or misread things."}</Text>
@@ -176,6 +186,16 @@ export function PantryPhoto({
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
+    photoLink: {
+      minHeight: 44,
+      flexDirection: "row",
+      flexWrap: "wrap",
+      alignItems: "center",
+      gap: 8,
+      alignSelf: "flex-start",
+      maxWidth: "100%",
+      paddingVertical: 8,
+    },
     box: { marginTop: 12, padding: 16, borderRadius: 16, backgroundColor: colors.surface, gap: 8 },
     wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginVertical: 8 },
     tick: {

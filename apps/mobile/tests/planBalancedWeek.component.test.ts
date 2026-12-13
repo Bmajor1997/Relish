@@ -120,7 +120,7 @@ it("previews dinners for only the empty days, swaps one, adds them all and undoe
   await plan.add({ day: days[0], meal: "dinner" }, cheeseburger);
   await plan.add({ day: days[1], meal: "lunch" }, library("greek-salad"));
   await render();
-  await tap(by("title", "Plan a balanced week"));
+  await tap(by("accessibilityLabel", "Plan a balanced week"));
   const picks = () => nodes((i) => i.props.testID === "balanced-pick" && i.type === "View");
   expect(picks()).toHaveLength(6);
   const titles = () => picks().map((p) => text_of(p.findAll((i) => i.type === "Text")[1]));
@@ -158,7 +158,7 @@ it("keeps to the person's diet settings", async () => {
   mocks.values.diets = ["vegetarian"];
   await plan.add({ day: days[0], meal: "dinner" }, library("chana-masala"));
   await render();
-  await tap(by("title", "Plan a balanced week"));
+  await tap(by("accessibilityLabel", "Plan a balanced week"));
   await tap(nodes((i) => i.type === "Button" && String(i.props.label).endsWith("to plan"))[0]);
   const meats = /\b(?:beef|chicken|pork|bacon|lamb|turkey|sausage|ham|steak|shrimp|salmon|tuna|fish)\b/i;
   for (const d of await plan.list())
@@ -206,7 +206,7 @@ it("fills a dinner with only a drink while preserving existing meals and that dr
   await plan.add({ day: days[1], meal: "dinner" }, meal);
   const before = await plan.list();
   await render();
-  await tap(by("title", "Plan a balanced week"));
+  await tap(by("accessibilityLabel", "Plan a balanced week"));
   expect(nodes((node) => node.type === "View" && node.props.testID === "balanced-pick")).toHaveLength(6);
   await tap(by("label", "Add 6 dinners to plan"));
   const after = await plan.list();
@@ -220,21 +220,22 @@ it("never offers a side salad for a drink-only dinner", async () => {
   await plan.add({ day: day_key(today), meal: "dinner" }, library("moscow-mule"));
   await render();
   expect(nodes((node) => node.props.testID === "side-salad")).toHaveLength(0);
-  await tap(by("title", "Plan a balanced week"));
+  await tap(by("accessibilityLabel", "Plan a balanced week"));
   expect(nodes((node) => node.type === "View" && node.props.testID === "balanced-pick")).toHaveLength(7);
 });
 
 it("offers Plan a balanced week in one place, and says the week's dinners are planned once they all are", async () => {
-  const rows = (title: string) => nodes((i) => i.type === "ActionRow" && i.props.title === title);
+  const rows = (title: string) => nodes((i) => i.type === "Pressable" && i.props.accessibilityLabel === title);
   await render();
   // An empty plan: still one row, under the week summary, not a second one in the intro.
   expect(rows("Plan a balanced week")).toHaveLength(1);
+  expect(nodes((i) => i.type === "Icon" && String(i.props.name).includes("sparkles"))).toHaveLength(0);
   const ids = ["cheeseburger", "chana-masala", "greek-salad", "ratatouille", "pad-thai", "lasagna", "carbonara"];
   for (const [i, day] of days.entries()) await plan.add({ day, meal: "dinner" }, library(ids[i]) ?? library("chana-masala"));
   await act(async () => tree.unmount());
   await render();
   expect(rows("Plan a balanced week")).toHaveLength(0);
-  const done = rows("Your week's dinners are planned");
+  const done = nodes((i) => i.type === "Text" && i.props.children === "Your week's dinners are planned");
   expect(done).toHaveLength(1);
-  expect(done[0].props.disabled).toBe(true);
+  expect(done[0].props.onPress).toBeUndefined();
 });

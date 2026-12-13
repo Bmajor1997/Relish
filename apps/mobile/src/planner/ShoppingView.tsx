@@ -350,47 +350,13 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
               }
             />
 
-            {premium === true && pending.length > 0 ? (
+            {premium === true && pending.length > 0 && (
               <Button
                 label={`Add ingredients for ${pending.length} planned ${pending.length === 1 ? "meal" : "meals"}`}
                 hint="From your meal plan for the next 7 days; what your pantry has is left out"
                 busy={adding_planned}
                 onPress={() => void add_pending()}
               />
-            ) : (
-              premium === true &&
-              planned_meals === 0 && (
-                <Pressable
-                  accessibilityRole="link"
-                  accessibilityLabel="Plan your week"
-                  onPress={() => open_kitchen("plan")}
-                  style={styles.planLink}
-                  hitSlop={8}
-                >
-                  <Text style={type.muted}>
-                    {"Nothing planned? "}
-                    <Text style={{ color: colors.accentInk, fontWeight: "600" }}>Plan your week →</Text>
-                  </Text>
-                </Pressable>
-              )
-            )}
-            {premium === true && planned_meals > 0 && (
-              <>
-                <Text style={type.muted}>
-                  {`${planned_meals} planned ${planned_meals === 1 ? "meal was" : "meals were"} added before, so ${planned_meals === 1 ? "it isn't" : "they aren't"} added again.`}
-                </Text>
-                <Button
-                  label="Let planned meals be added again"
-                  variant="secondary"
-                  onPress={async () => {
-                    if (await apply(shopping?.clear_all())) {
-                      // Re-read the plan too, so this week's meals are offered again instead of "Nothing planned?".
-                      await reload();
-                      set_note("List cleared. You can add ingredients from Meal plan again.");
-                    }
-                  }}
-                />
-              </>
             )}
           </View>
         )}
@@ -402,19 +368,21 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
             {group.items.map(row)}
           </View>
         ))}
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Add from a saved recipe"
-          accessibilityHint={
-            premium === true ? "Adds that recipe’s ingredients, leaving out what your pantry has" : "Adds that recipe’s ingredients"
-          }
-          onPress={() => set_picking(true)}
-          style={styles.recipeLink}
-          hitSlop={8}
-        >
-          <Ionicons name="add" size={18} color={colors.accentInk} />
-          <Text style={[type.body, { color: colors.accentInk, fontWeight: "600" }]}>Add from a saved recipe</Text>
-        </Pressable>
+        {(items.length > 0 || pending.length === 0 || premium !== true) && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Add from a saved recipe"
+            accessibilityHint={
+              premium === true ? "Adds that recipe’s ingredients, leaving out what your pantry has" : "Adds that recipe’s ingredients"
+            }
+            onPress={() => set_picking(true)}
+            style={styles.recipeLink}
+            hitSlop={8}
+          >
+            <Ionicons name="add" size={18} color={colors.accentInk} />
+            <Text style={[type.body, { color: colors.accentInk, fontWeight: "600", flexShrink: 1 }]}>Add from a saved recipe</Text>
+          </Pressable>
+        )}
         {menu && (
           <KitchenSheet
             title="Shopping list actions"
@@ -426,6 +394,56 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
             <Text style={type.muted}>
               The same ingredient in the same unit is added together. Tap to edit; swipe left or use Delete to remove.
             </Text>
+            {premium === true && pending.length > 0 && items.length > 0 && (
+              <ActionRow
+                title={`Add ingredients for ${pending.length} planned ${pending.length === 1 ? "meal" : "meals"}`}
+                icon="add"
+                busy={adding_planned}
+                onPress={() => {
+                  set_menu(false);
+                  void add_pending();
+                }}
+              />
+            )}
+            {items.length === 0 && pending.length > 0 && (
+              <ActionRow
+                title="Add from a saved recipe"
+                icon="book-outline"
+                onPress={() => {
+                  set_menu(false);
+                  set_picking(true);
+                }}
+              />
+            )}
+            {premium === true && (
+              <ActionRow
+                title="Open meal plan"
+                icon="calendar-outline"
+                onPress={() => {
+                  set_menu(false);
+                  open_kitchen("plan");
+                }}
+              />
+            )}
+            {premium === true && !items.length && planned_meals > 0 && (
+              <View style={{ gap: 8 }}>
+                <Text
+                  style={type.muted}
+                >{`${planned_meals} previously added planned ${planned_meals === 1 ? "meal is" : "meals are"} remembered to prevent duplicate ingredients. Reset this record to add them again. No ingredients are added by resetting.`}</Text>
+                <ActionRow
+                  title="Reset planned meal additions"
+                  icon="refresh-outline"
+                  hint="Lets previously added planned meals be added again; does not add any ingredients now"
+                  onPress={async () => {
+                    if (await apply(shopping?.reset_planned_additions())) {
+                      await reload();
+                      set_menu(false);
+                      set_note("Planned meal additions reset. You can add ingredients from Meal plan again.");
+                    }
+                  }}
+                />
+              </View>
+            )}
             {!!items.length && (
               <ActionRow
                 title="Share list"
@@ -662,7 +680,15 @@ const create_styles = (colors: Palette) =>
     },
     addButton: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" },
     planLink: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start", marginTop: 4 },
-    recipeLink: { flexDirection: "row", alignItems: "center", gap: 4, alignSelf: "flex-start", minHeight: 44, marginTop: 8 },
+    recipeLink: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 4,
+      alignSelf: "flex-start",
+      maxWidth: "100%",
+      minHeight: 44,
+      marginTop: 8,
+    },
     backdrop: { flex: 1, backgroundColor: colors.scrim },
     iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
     // Unchecked: a gray outline (muted, 3:1 or more on the page in both themes), never the accent. Checked: filled with

@@ -148,10 +148,13 @@ it("an empty list that remembers planned meals offers to let them be added again
   await list.clear_checked();
   mocks.shopping = list;
   await render();
-  expect(shown()).toContain("1 planned meal was added before");
-  await press("Let planned meals be added again");
+  expect(button("Reset planned meal additions")).toBeUndefined();
+  expect((await list.add_planned([{ id: "p1", recipe: meal as never }])).added).toBe(0);
+  await press("Shopping list actions");
+  expect(shown()).toContain("prevent duplicate ingredients");
+  await press("Reset planned meal additions");
   expect(await list.planned_meals()).toBe(0);
-  expect(button("Let planned meals be added again")).toBeUndefined();
+  expect(button("Reset planned meal additions")).toBeUndefined();
   expect(shown()).toContain("You can add ingredients from Meal plan again");
   expect((await list.add_planned([{ id: "p1", recipe: meal as never }])).added).toBe(1);
 });
@@ -159,7 +162,7 @@ it("an empty list that remembers planned meals offers to let them be added again
 it("an empty list with no planned meals remembered doesn't offer it", async () => {
   mocks.shopping = create_shopping_list(memory(), "alice");
   await render();
-  expect(button("Let planned meals be added again")).toBeUndefined();
+  expect(button("Reset planned meal additions")).toBeUndefined();
 });
 
 // Found on the emulator, 2026-11-30: after clearing, the planner's note was still shown over the empty list.

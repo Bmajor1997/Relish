@@ -53,9 +53,7 @@ export function PantryView() {
   // that recipe's card, where the person tapped, with View list).
   const [open_details, set_open_details] = useState<string[]>([]);
   const [list_note, set_list_note] = useState<{ key: string; text: string } | null>(null);
-  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const name_input = useRef<ComponentRef<typeof TextInput>>(null);
-  const matches_at = useRef(0);
 
   const { now, refresh: refresh_clock } = useLocalClock();
   const reload = useCallback(async () => {
@@ -234,22 +232,12 @@ export function PantryView() {
   }
   return (
     <View style={styles.screen}>
-      <ScrollView
-        ref={scroll}
-        style={styles.screen}
-        contentContainerStyle={{ padding: 20, paddingBottom: 40 }}
-        keyboardShouldPersistTaps="handled"
-      >
+      <ScrollView style={styles.screen} contentContainerStyle={{ padding: 20, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
         <KitchenHeader
           count={`${items.length} in your pantry`}
           help='Add ingredients by typing or from a photo. Amounts are optional. Matches compare names, not quantities. "To check" means a similar name: check it before cooking.'
         />
         <IntroCard screen="pantry" />
-        <ActionRow
-          icon="search-outline"
-          title="Find recipes in Explore"
-          onPress={() => router.navigate({ pathname: "/explore", params: { pantry: String(Date.now()) } })}
-        />
         {load_failed && (
           <View>
             <Notice tone="error">{"Couldn't load your pantry. Nothing in it has been removed."}</Notice>
@@ -311,14 +299,6 @@ export function PantryView() {
           under the person's finger (the summary appearing above it after the first item made the next tap miss). */}
         {problem && <Notice tone="error">{problem}</Notice>}
         {note && <Notice>{note}</Notice>}
-        {!!items.length && ready.length + almost.length > 0 && (
-          <ActionRow
-            icon="restaurant-outline"
-            title="Find recipes for your pantry"
-            hint="Scrolls to Ready to cook and Almost there"
-            onPress={() => scroll.current?.scrollTo({ y: matches_at.current, animated: true })}
-          />
-        )}
         <Text style={type.heading} accessibilityRole="header">
           {`In your pantry (${items.length})`}
         </Text>
@@ -327,7 +307,6 @@ export function PantryView() {
             <Text style={type.muted}>
               Nothing yet. Add what you have, by typing it or from a photo, and Relish shows the recipes you can make with it.
             </Text>
-            <Button label="Add your first ingredient" variant="secondary" onPress={() => name_input.current?.focus()} />
           </View>
         )}
         {group_by_aisle(items).map((group) => (
@@ -381,26 +360,43 @@ export function PantryView() {
           </View>
         ))}
 
-        {!!items.length && (
-          <View onLayout={(event) => (matches_at.current = event.nativeEvent.layout.y)}>
-            <Text style={type.heading} accessibilityRole="header">
+        <View>
+          <View style={styles.matchesHeader}>
+            <Text style={[type.heading, { flexGrow: 1, flexShrink: 1 }]} accessibilityRole="header">
               What you can make
             </Text>
-            <SegmentedTabs
-              accessibility_label="Recipe type"
-              selected_key={kind ?? "all"}
-              items={[
-                { key: "all", label: "All", accessibility_label: "All recipes" },
-                { key: "meal", label: "Meals", accessibility_label: "Meals" },
-                { key: "cocktail", label: "Drinks", accessibility_label: "Drinks" },
-              ]}
-              onSelect={(key) => set_kind(key === "all" ? null : (key as "meal" | "cocktail"))}
-            />
-            {!ready.length && !almost.length && <Text style={type.muted}>Add a few more ingredients to find a recipe close to ready.</Text>}
-            {match_group("Ready to cook", ready, "ready")}
-            {match_group("Almost there", almost, "almost")}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Find recipes in Explore"
+              accessibilityHint="Opens Explore with Use my pantry enabled"
+              onPress={() => router.navigate({ pathname: "/explore", params: { pantry: String(Date.now()) } })}
+              style={styles.exploreLink}
+            >
+              <Text style={[type.body, { flexShrink: 1, textDecorationLine: "underline" }]}>Explore recipes</Text>
+              <Ionicons name="arrow-forward" size={18} color={colors.muted} accessible={false} />
+            </Pressable>
           </View>
-        )}
+          {!!items.length && (
+            <>
+              <SegmentedTabs
+                accessibility_label="Recipe type"
+                selected_key={kind ?? "all"}
+                items={[
+                  { key: "all", label: "All", accessibility_label: "All recipes" },
+                  { key: "meal", label: "Meals", accessibility_label: "Meals" },
+                  { key: "cocktail", label: "Drinks", accessibility_label: "Drinks" },
+                ]}
+                onSelect={(key) => set_kind(key === "all" ? null : (key as "meal" | "cocktail"))}
+              />
+              {!ready.length && !almost.length && (
+                <Text style={type.muted}>Add a few more ingredients to find a recipe close to ready.</Text>
+              )}
+              {match_group("Ready to cook", ready, "ready")}
+              {match_group("Almost there", almost, "almost")}
+            </>
+          )}
+          {!items.length && <Text style={type.muted}>Add ingredients above to see recipes that use what you have.</Text>}
+        </View>
 
         {editing && (
           <EditPantryItem
@@ -485,6 +481,8 @@ function EditPantryItem({
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
+    matchesHeader: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12 },
+    exploreLink: { minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8, maxWidth: "100%" },
     screen: { flex: 1, backgroundColor: colors.background },
     row: { flexDirection: "row", gap: 8, marginTop: 8, alignItems: "center" },
     input: {

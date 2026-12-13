@@ -1,6 +1,7 @@
 // The Log's calorie ring: arcs that meet with no divider, drawn longest first, sweeping in (or not, with Reduce
 // motion), the center's percent, and the legend's shares that match the colors.
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 import { createElement, type ReactElement } from "react";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { motion_mock } from "./motionControl";
@@ -53,7 +54,7 @@ describe("the ring's arcs", () => {
       string,
       (file: string, options: object) => { code?: string | null } | null
     >;
-    const out = babel["transformFileSync"](new URL("../src/log/MacroRing.tsx", import.meta.url).pathname, {
+    const out = babel["transformFileSync"](fileURLToPath(new URL("../src/log/MacroRing.tsx", import.meta.url)), {
       presets: ["babel-preset-expo"],
       babelrc: false,
       configFile: false,
