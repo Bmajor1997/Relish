@@ -26,7 +26,6 @@ export function DailyCalories({
   bare = false,
   sections,
   summary,
-  actions,
   children,
 }: {
   entries: LogEntry[];
@@ -40,8 +39,6 @@ export function DailyCalories({
   sections?: readonly BarSection[];
   /** What a screen reader hears for the bar, in place of the plain "477 of 2,000". */
   summary?: string;
-  /** More text buttons beside "Edit goal" (the Log's "This week"). */
-  actions?: ReactNode;
   /** Shown right under the bar (the Log's macro legend). */
   children?: ReactNode;
 }) {
@@ -121,7 +118,6 @@ export function DailyCalories({
           {goals !== undefined && (
             <LogTextAction label={goal ? "Edit goal" : "Set a goal"} icon="create-outline" on_press={() => set_editing(true)} />
           )}
-          {actions}
         </View>
       )}
     </View>

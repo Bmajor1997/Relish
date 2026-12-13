@@ -145,3 +145,24 @@ describe("the week's planned meals on the shopping list", () => {
     expect(await list.planned_meals()).toBe(0);
   });
 });
+
+it("resets only the planned-meal record on an empty list and preserves concurrent additions", async () => {
+  const list = create_shopping_list(memory(), "reset", { new_id: ids });
+  const week = [{ id: "p1", recipe: bowl }];
+  await list.add_planned(week);
+  // The reset never empties a populated list or permits it to be doubled.
+  const before = await list.list();
+  expect(await list.reset_planned_additions()).toEqual(before);
+  expect((await list.add_planned(week)).added).toBe(0);
+  for (const item of await list.list()) await list.toggle(item.id);
+  await list.clear_checked();
+  expect((await list.add_planned(week)).added).toBe(0);
+  await list.reset_planned_additions();
+  expect(await list.list()).toEqual([]);
+  expect((await list.add_planned(week)).added).toBe(1);
+  for (const item of await list.list()) await list.toggle(item.id);
+  await list.clear_checked();
+  await Promise.all([list.add_item("milk"), list.reset_planned_additions()]);
+  expect((await list.list()).map(shopping_label)).toEqual(["milk"]);
+  expect((await list.add_planned(week)).added).toBe(0);
+});

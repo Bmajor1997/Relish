@@ -27,6 +27,7 @@ const mocks = vi.hoisted(() => ({
   params: {} as Record<string, string>,
   app: {} as Record<string, unknown>,
   premium: true,
+  scheme: "dark" as "light" | "dark",
 }));
 vi.mock("expo-router", () => ({
   router: { push: mocks.push, back: mocks.back, navigate: mocks.navigate },
@@ -58,9 +59,11 @@ vi.mock("react-native", () => ({
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 vi.mock("../src/ui/theme", async () => {
   const { createElement: h } = await import("react");
+  const { DARK_COLORS, LIGHT_COLORS } = await import("../src/ui/palette");
+  const palette = () => (mocks.scheme === "dark" ? DARK_COLORS : LIGHT_COLORS);
   return {
-    useTheme: () => ({ colors: {}, type: {} }),
-    useThemedStyles: (f: (c: object) => unknown) => f({}),
+    useTheme: () => ({ colors: palette(), type: {} }),
+    useThemedStyles: (f: (c: object) => unknown) => f(palette()),
     Button: ({ label, onPress, disabled }: { label: string; onPress: () => void; disabled?: boolean }) =>
       h("Pressable", { accessibilityLabel: label, onPress, disabled, testID: `button:${label}` }, h("Text", null, label)),
     Chip: ({
@@ -186,18 +189,9 @@ it("shows today's macros, then the rest and water under Show all nutrition, and 
   await press(tree, "Undo adding a glass of water");
   expect(await log.water([today])).toEqual({ [today]: 1 });
   expect(text(tree)).toContain("Water 1 glass");
-  // The look-back: plain facts for Monday to today, no scores, grades or streaks, collapsed until opened.
-  const toggle = tree.root.findAllByProps({ accessibilityLabel: "This week, Monday to Sunday" }).filter((i) => i.props.onPress)[0];
-  expect(toggle.props.accessibilityRole).toBe("button");
-  expect(toggle.props.accessibilityState).toEqual({ expanded: false });
-  expect(text(tree)).not.toMatch(/You logged something on/);
-  await press(tree, "This week, Monday to Sunday");
-  expect(
-    tree.root.findAllByProps({ accessibilityLabel: "This week, Monday to Sunday" }).filter((i) => i.props.onPress)[0].props
-      .accessibilityState,
-  ).toEqual({
-    expanded: true,
-  });
+  // Weekly analysis is visible without a disclosure or a navigation button.
+  expect(tree.root.findAllByProps({ accessibilityLabel: "This week" })).toHaveLength(0);
+  expect(tree.root.findAll((i) => i.props.accessibilityRole === "header" && i.props.children === "Weekly summary")).toHaveLength(1);
   const facts = JSON.stringify((tree.toJSON() as object) ?? {});
   expect(facts).toMatch(/You logged something on 1 of \d days\./);
   expect(facts).toMatch(/Protein: about \d+ g a day\./);
@@ -245,7 +239,7 @@ it("puts today in one card, calories first, then Add food or drink, the entries 
     "Adds 12 fl oz to today. You can undo it.",
   );
   const all = text(tree);
-  const order = ['"Today"', "Add food or drink", "Chicken salad", "This week, Monday to Sunday"].map((t) => all.indexOf(t));
+  const order = ['"Today"', "Add food or drink", "Chicken salad", "Weekly summary"].map((t) => all.indexOf(t));
   expect(order.every((i) => i >= 0)).toBe(true);
   expect([...order].sort((a, b) => a - b)).toEqual(order);
 });
@@ -445,7 +439,6 @@ it("omits nutrient and calorie minimums from unqualified weekly averages", async
   );
   const screen = await render(with_settings(true));
   await settle();
-  await press(screen, "This week, Monday to Sunday");
   expect(text(screen)).not.toMatch(/Calories: about|Protein: about|Fiber: about/);
   expect(text(screen)).toContain("—");
   await act(async () => screen.unmount());
@@ -512,8 +505,8 @@ it("splits the calorie ring into colored arcs by source, with a legend of amount
   for (const key of ["protein", "carbs", "fat"]) expect(dotted(tree.root.findAllByProps({ testID: `macro-${key}` })[0]), key).toBe(1);
   await press(tree, "Show all nutrition");
   expect(tree.root.findAllByProps({ testID: "nutrient-sugar_g" })).toHaveLength(1);
-  // …and none in Show all nutrition, where no row is in the ring.
-  expect(dotted(tree.root.findAllByProps({ testID: "log-extras" })[0])).toBe(0);
+  // Daily nutrient markers do not invent additional calorie arcs.
+  expect(dotted(tree.root.findAllByProps({ testID: "log-extras" })[0])).toBe(6);
   // Under the total: what's left of the goal (the total itself is the line above), and "of goal" in normal small text.
   expect(text(tree)).toContain("About 1,403 to go");
   expect(text(tree)).not.toContain("left of");
@@ -557,7 +550,7 @@ it("says what's to go, or how far over, beside the ring (D3)", async () => {
   await act(async () => tree.unmount());
 });
 
-it("has a This week button beside Edit goal that opens This week, with a bar a day and its text table (D2)", async () => {
+it("shows a passive weekly summary of daily entries without weekly navigation", async () => {
   const log = create_portion_log(memory_storage(), "week-chart");
   mocks.app = { log, set_current: vi.fn() };
   await log.add_manual({
@@ -570,14 +563,9 @@ it("has a This week button beside Edit goal that opens This week, with a bar a d
   await log.set_goals({ daily: 2000 });
   const tree = await render(with_settings(true));
   await settle();
-  const button = tree.root.findAll((i) => i.props.accessibilityLabel === "This week" && typeof i.props.onPress === "function")[0];
-  expect(button.props.accessibilityRole).toBe("button");
-  expect(button.props.accessibilityHint).toBe("Scrolls to This week at the bottom of the Log and opens it");
-  const toggle = () =>
-    tree.root.findAll((i) => i.props.accessibilityLabel === "This week, Monday to Sunday" && typeof i.props.onPress === "function")[0];
-  expect(toggle().props.accessibilityState).toEqual({ expanded: false });
-  await press(tree, "This week");
-  expect(toggle().props.accessibilityState).toEqual({ expanded: true });
+  expect(
+    tree.root.findAll((i) => String(i.props.accessibilityLabel).includes("This week") && typeof i.props.onPress === "function"),
+  ).toHaveLength(0);
   const card = tree.root.findAllByProps({ testID: "week-look-back" })[0];
   const chart = card.findAllByProps({ testID: "week-chart" })[0];
   const days = chart.findAll((i) => i.props.accessible === true).map((i) => String(i.props.accessibilityLabel));
@@ -595,7 +583,6 @@ it("has a This week button beside Edit goal that opens This week, with a bar a d
   // With calories hidden, the chart shows protein a day, with no goal line and no calorie wording.
   const off = await render(with_settings(false));
   await settle();
-  await press(off, "This week");
   expect(text(off)).not.toMatch(/calorie/i);
   expect(off.root.findAllByProps({ testID: "week-chart-goal" })).toHaveLength(0);
   expect(off.root.findAllByProps({ testID: "week-on-target" })).toHaveLength(0);
@@ -723,7 +710,6 @@ it("shows a day with unknown calories or protein as a minimum, never a full tota
   for (const calories of [true, false]) {
     const tree = await render(with_settings(calories));
     await settle();
-    await press(tree, "This week");
     const today = tree.root
       .findAllByProps({ testID: "week-chart" })[0]
       .findAll((i) => i.props.accessible === true)
@@ -878,12 +864,12 @@ describe("the Today card (D1, D2)", () => {
     expect(buttons(tree.root)).toHaveLength(1);
     expect(JSON.stringify(header.findAll((i) => i.props.accessibilityRole === "header").map((i) => i.props.children))).toContain("Today");
   });
-  it("shows Edit goal and This week as quiet text buttons, and Show all nutrition as a disclosure row at the bottom", async () => {
+  it("shows Edit goal as a quiet text button, and Show all nutrition as a disclosure row at the bottom", async () => {
     const log = await a_logged_day();
     await log.set_goals({ daily: 2000 });
     const tree = await render(with_settings(true));
     await settle();
-    for (const label of ["Edit goal", "This week"]) {
+    for (const label of ["Edit goal"]) {
       const button = tree.root.findAllByProps({ accessibilityLabel: label }).filter((i) => i.props.onPress)[0];
       const style = Object.assign(
         {},
@@ -1027,4 +1013,56 @@ describe("Add food or drink (E1-E4)", () => {
     expect(text(screen)).not.toContain("Automatic estimates send this description");
     await act(async () => screen.unmount());
   });
+});
+
+it("keeps all six nutrient markers visible on an empty day without filling the ring, in both themes", async () => {
+  const { contrast_ratio } = await import("../src/ui/contrast");
+  const { DARK_COLORS, LIGHT_COLORS } = await import("../src/ui/palette");
+  for (const scheme of ["light", "dark"] as const) {
+    mocks.scheme = scheme;
+    const log = create_portion_log(memory_storage(), `empty-${scheme}`);
+    await log.set_goal(2000);
+    mocks.app = { log, set_current: vi.fn() };
+    const tree = await render(with_settings(true));
+    await settle();
+    await press(tree, "Show all nutrition");
+    for (const key of ["sugar_g", "fiber_g", "saturated_fat_g", "sodium_mg", "fruit_veg_servings", "water"]) {
+      const dot = tree.root.findAllByProps({ testID: `nutrient-dot-${key}` })[0];
+      const color = (dot.props.style as { backgroundColor?: string }[])[1].backgroundColor!;
+      expect(color).toMatch(/^#[0-9A-F]{6}$/i);
+      expect(dot.props.accessible).toBe(false);
+      const palette = scheme === "light" ? LIGHT_COLORS : DARK_COLORS;
+      expect(contrast_ratio(color, palette.surface)).toBeGreaterThanOrEqual(3);
+    }
+    expect(tree.root.findAll((i) => String(i.props.testID).startsWith("ring-"))).toHaveLength(0);
+    expect(text(tree)).toContain("Sugar not known");
+    expect(text(tree)).toContain("Water 0 glasses");
+    expect(text(tree)).toContain("Nothing logged this week yet");
+    await act(async () => tree.unmount());
+  }
+  mocks.scheme = "dark";
+});
+
+it("keeps historical entries available day by day and excludes missing days from weekly averages", async () => {
+  const log = create_portion_log(memory_storage(), "historical");
+  const now = new Date();
+  const earlier = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 12);
+  await log.add_manual({ kind: "meal", name: "Yesterday soup", at: local_at(earlier), calories: 300 });
+  await log.add_manual({ kind: "meal", name: "Today salad", at: local_at(now), calories: 500 });
+  mocks.app = { log, set_current: vi.fn() };
+  const tree = await render(with_settings(true));
+  await settle();
+  expect(text(tree)).toContain("Yesterday soup");
+  expect(text(tree)).toContain("Today salad");
+  const yesterday = tree.root.findAll(
+    (i) => String(i.props.accessibilityLabel).startsWith("Yesterday soup.") && typeof i.props.onPress === "function",
+  )[0];
+  await act(async () => (yesterday.props.onPress as () => void)());
+  expect(mocks.push).toHaveBeenCalledWith(expect.objectContaining({ pathname: "/log-entry" }));
+  const expected = now.getDay() === 1 ? "500" : "400";
+  const card = tree.root.findAllByProps({ testID: "week-stat-calories" })[0];
+  expect(card.props.accessibilityLabel).toContain(`about ${expected} a day`);
+  expect(
+    tree.root.findAll((i) => String(i.props.accessibilityLabel).includes("This week") && typeof i.props.onPress === "function"),
+  ).toHaveLength(0);
 });

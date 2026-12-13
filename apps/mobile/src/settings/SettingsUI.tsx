@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
-import type { ReactNode } from "react";
+import { Children, type ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme, useThemedStyles, type Palette, create_type } from "../ui/theme";
@@ -66,11 +66,18 @@ export function Group({ title, children }: { title?: string; children: ReactNode
   return (
     <View style={styles.group}>
       {title && (
-        <Text accessibilityRole="header" style={type.heading}>
+        <Text accessibilityRole="header" style={[type.heading, styles.sectionTitle]}>
           {title}
         </Text>
       )}
-      <View style={styles.card}>{children}</View>
+      <View style={styles.card}>
+        {Children.toArray(children).map((child, index) => (
+          <View key={index}>
+            {index > 0 && <View style={styles.separator} accessible={false} />}
+            {child}
+          </View>
+        ))}
+      </View>
     </View>
   );
 }
@@ -98,31 +105,35 @@ export function Row({
       onPress={onPress}
       style={({ pressed }) => [styles.row, pressed_style(pressed)]}
     >
-      <Ionicons name={icon} size={24} color={colors.accentInk} accessible={false} />
+      <View style={styles.icon}>
+        <Ionicons name={icon} size={21} color={colors.muted} accessible={false} />
+      </View>
       <View style={styles.copy}>
         <Text style={styles.label}>{label}</Text>
         <Text style={type.muted}>{detail}</Text>
       </View>
-      <Ionicons name={trailing} size={20} color={colors.muted} accessible={false} />
+      <Ionicons name={trailing} size={18} color={colors.muted} accessible={false} />
     </Pressable>
   );
 }
 const create_styles = (colors: Palette, type = create_type(colors)) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
-    content: { paddingHorizontal: 20, gap: 16, width: "100%", maxWidth: 720, alignSelf: "center" },
+    content: { paddingHorizontal: 20, gap: 24, width: "100%", maxWidth: 720, alignSelf: "center" },
     back: { flexDirection: "row", alignItems: "center", minHeight: 48, gap: 8, alignSelf: "flex-start" },
-    group: { gap: 12 },
-    card: { borderWidth: 1, borderColor: colors.border, borderRadius: 18, overflow: "hidden", backgroundColor: colors.surface },
+    group: { gap: 8 },
+    sectionTitle: { marginTop: 0, marginBottom: 0, paddingHorizontal: 4 },
+    separator: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border, marginStart: 60, marginEnd: 16 },
+    icon: { width: 30, alignItems: "center", flexShrink: 0 },
+    card: { borderRadius: 18, overflow: "hidden", backgroundColor: colors.surface },
     row: {
-      minHeight: 84,
-      padding: 16,
+      minHeight: 76,
+      paddingHorizontal: 16,
+      paddingVertical: 16,
       flexDirection: "row",
       alignItems: "center",
-      gap: 16,
-      borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: colors.border,
+      gap: 12,
     },
-    copy: { flex: 1, gap: 8 },
+    copy: { flex: 1, flexShrink: 1, gap: 4 },
     label: { ...type.body, fontWeight: "600" },
   });
