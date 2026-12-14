@@ -62,7 +62,7 @@ describe("the ring's arcs", () => {
       type Worklet = (() => unknown) & { __initData: { code: string }; __closure: Record<string, unknown> | unknown[] };
       const callbacks: Worklet[] = [];
       const exported: Record<string, unknown> = {};
-      const keep_value = <T,>(value: T): T => value;
+      const keep_value = <T>(value: T): T => value;
       const modules: Record<string, unknown> = {
         react: require_module("react"),
         "react/jsx-runtime": require_module("react/jsx-runtime"),
