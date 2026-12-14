@@ -92,7 +92,10 @@ function WeeklySummarySheet({ now, on_close }: { now: Date; on_close: () => void
             <View style={styles.days} testID="weekly-summary-days">
               {summary.rows.map((row) => (
                 <View key={row.day} style={styles.row} accessible accessibilityLabel={row.spoken} testID={`weekly-day-${row.day}`}>
-                  <Text style={[type.body, styles.dayName]}>{`${row.name.slice(0, 3)} ${row.date}`}</Text>
+                  {/* "Sun · Dec 13" on one line; at large text sizes the column grows instead of breaking the date. */}
+                  <Text style={[type.body, styles.dayName]} numberOfLines={1}>
+                    {`${row.name.slice(0, 3)}, ${row.date}`}
+                  </Text>
                   <Text style={[row.logged ? type.body : type.muted, { flex: 1 }]}>{row.text}</Text>
                 </View>
               ))}
@@ -134,7 +137,7 @@ const create_styles = (colors: Palette) =>
     },
     days: { gap: 8 },
     row: { flexDirection: "row", gap: 12, alignItems: "flex-start", minHeight: 28 },
-    dayName: { width: 88, fontWeight: "600" },
+    dayName: { minWidth: 112, fontWeight: "600" },
     grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
     tile: { backgroundColor: colors.raised, borderRadius: 12, padding: 12, minWidth: 96, flexGrow: 1, flexBasis: "30%" },
   });
