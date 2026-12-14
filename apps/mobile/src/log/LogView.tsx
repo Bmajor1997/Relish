@@ -4,13 +4,13 @@ import { KitchenHeader } from "../ui/KitchenHeader";
 import { UndoBar } from "../ui/UndoBar";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect } from "expo-router";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { day_key, day_label } from "../planner/mealPlan";
 import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { useLocalClock } from "../ui/useLocalClock";
-import { calorie_summary, entry_calories } from "./calories";
+import { entry_calories } from "./calories";
 import { calorie_total, DailyCalories, ManualLogForm, MissingCalorieAction } from "./CalorieLogControls";
 import { EmptyState } from "../ui/EmptyState";
 import { added_message, entry_source, entry_title } from "./logDisplay";
@@ -20,10 +20,10 @@ import { take_removal } from "./removalUndo";
 import { LogSheet } from "./LogSheet";
 import { amount_label, at_date, sort_log, type LogEntry, type PortionLogStore, type WaterDay } from "./portionLog";
 import { day_extras, entry_alcohol_calories, entry_extras } from "./extras";
-import { AllNutrition, MacroLegend, MacroRow, TodayCard, WeekLookBack } from "./LogExtras";
+import { AllNutrition, MacroLegend, MacroRow, TodayCard } from "./LogExtras";
 import { bar_summary, macro_legend, macro_sections, with_shares } from "../health/macros";
 import { NUTRITION_DISCLAIMER } from "../health/copy";
-import { monday_to_sunday, tracked_goal, week_chart, week_stats, type CalorieGoals } from "../health/logFacts";
+import { tracked_goal, type CalorieGoals } from "../health/logFacts";
 import { useHealthSettings } from "../health/useHealth";
 import { pressed_style } from "../ui/pressed";
 
@@ -83,19 +83,18 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
   const [failed, set_failed] = useState(false);
   // "Today" moves on at midnight and when the app comes back to the front, even if this screen stays open.
   const { now, refresh: refresh_clock } = useLocalClock();
-  const week_key = useMemo(() => monday_to_sunday(now).join(","), [now]);
-  const week_days = week_key.split(",");
+  const today = day_key(now);
   const reload = useCallback(async () => {
     if (!log) return;
     try {
-      const [list, glasses] = await Promise.all([log.list(), log.water_days(week_key.split(","))]);
+      const [list, glasses] = await Promise.all([log.list(), log.water_days([today])]);
       set_entries(list);
       set_water(glasses);
       set_failed(false);
     } catch {
       set_failed(true);
     }
-  }, [log, week_key]);
+  }, [log, today]);
   useEffect(
     () =>
       log?.subscribe(() => {
@@ -173,7 +172,6 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
     if (unknown.length === 1) open_entry(unknown[0], true);
     else if (unknown.length > 1) set_sheet({ day });
   }
-  const today = day_key(now);
   const today_entries = (entries ?? []).filter((entry) => entry.at.slice(0, 10) === today);
   const today_totals = day_extras(today_entries);
   // The bar's colored sections: where today's calories came from, toward the goal.
@@ -239,40 +237,6 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
         ))}
       </View>
     </View>
-  );
-  // Monday to today: the days after today haven't happened yet.
-  const look_back = week_stats(
-    week_days
-      .filter((day) => day <= today)
-      .map((day) => {
-        const on_day = (entries ?? []).filter((entry) => entry.at.startsWith(day));
-        const calories = calorie_summary(on_day);
-        return {
-          day,
-          entries: on_day.length,
-          calories: on_day.length && calories.missing === 0 && !calories.at_least ? calories.total : null,
-          extras: day_extras(on_day),
-          water: water[day]?.glasses ?? 0,
-        };
-      }),
-    show_calories,
-  );
-  // A bar a day, Monday to Sunday: calories (or protein with calories hidden); a day with nothing logged stays empty.
-  const chart = week_chart(
-    week_days.map((day) => {
-      const on_day = (entries ?? []).filter((entry) => entry.at.startsWith(day));
-      if (!on_day.length) return { day, value: null };
-      // Unknown amounts stay unknown: a day that only partly knows them is a minimum, never a full total.
-      if (!show_calories) {
-        const extras = day_extras(on_day);
-        const known = extras.known.protein_g;
-        return { day, logged: true, value: known ? extras.protein_g : null, partial: known > 0 && known < on_day.length };
-      }
-      const calories = calorie_summary(on_day);
-      const known = calories.missing < on_day.length;
-      return { day, logged: true, value: known ? calories.total : null, partial: known && (calories.missing > 0 || calories.at_least) };
-    }),
-    { today, goal, show_calories },
   );
   const help_button = (bare: boolean) => (
     <KitchenHeader
@@ -408,8 +372,6 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
             })}
           </View>
         ))}
-        {/* Passive analysis of daily entries; never a tracking period or navigation control. */}
-        {entries !== null && <WeekLookBack week={look_back} chart={{ ...chart, goal: show_calories ? goal : null }} />}
       </ScrollView>
       {history?.action === "water" && (
         <UndoBar

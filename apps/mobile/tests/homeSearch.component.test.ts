@@ -4,6 +4,7 @@
 import { createRequire } from "node:module";
 import { createElement, type ReactElement, type ReactNode } from "react";
 import { expect, it, vi } from "vitest";
+import type { PortionLogStore } from "../src/log/portionLog";
 
 type Instance = {
   type: unknown;
@@ -27,12 +28,14 @@ vi.mock("expo-router", async () => {
 // eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset's own method name
 vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
 vi.mock("expo-linear-gradient", () => ({ LinearGradient: "Gradient" }));
+vi.mock("../src/ui/SheetModal", () => ({ SheetModal: "Modal" }));
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 vi.mock("react-native", async () => {
   const { createElement: h } = await import("react");
   type ListProps = Record<string, unknown> & { data: unknown[] };
   return {
+    AppState: { currentState: "active", addEventListener: vi.fn(() => ({ remove: () => undefined })) },
     View: "View",
     Text: "Text",
     Pressable: "Pressable",
@@ -50,6 +53,9 @@ vi.mock("../src/ui/theme", () => ({
   useTheme: () => ({ colors: {}, type: {} }),
   useThemedStyles: (f: (c: object) => unknown) => f({}),
   fonts: {},
+  Button: ({ label, onPress }: { label: string; onPress: () => void }) =>
+    createElement("Pressable", { accessibilityLabel: label, onPress }),
+  Notice: "Notice",
 }));
 // A fixed afternoon, so the title reads "What are you having?".
 const clock = vi.hoisted(() => ({ now: new Date(2026, 11, 1, 13, 0), refresh: () => undefined }));
@@ -60,6 +66,7 @@ vi.mock("../src/saved/SavedCard", () => ({ SavedCard: () => null }));
 const ctx = vi.hoisted(() => ({
   app: {
     user: null as { displayName?: string | null; name?: string | null; email?: string | null } | null,
+    log: undefined as PortionLogStore | undefined,
     saved: { list: async () => [] },
     set_current: () => undefined,
     recent: { list: async () => [] },
@@ -101,6 +108,54 @@ it("puts the search bar at the top, under the title and above the photo wall, an
   expect(mocks.push).toHaveBeenCalledWith({ pathname: "/explore", params: { search: expect.any(String) } });
   expect(search[0].props.accessibilityHint).toBe("Opens search in Explore");
   tree.unmount();
+});
+
+it("offers the story beside the greeting from 6 a.m. Sunday and removes it on Monday", async () => {
+  const { create_portion_log } = await import("../src/log/portionLog");
+  const memory = new Map<string, string>();
+  const log = create_portion_log(
+    {
+      getItem: async (key) => memory.get(key) ?? null,
+      setItem: async (key, value) => void memory.set(key, value),
+      removeItem: async (key) => void memory.delete(key),
+    },
+    "wrap",
+  );
+  await log.add_manual({ kind: "meal", name: "Eggs", calories: 180, at: "2026-12-19T08:00" });
+  ctx.app.log = log;
+  ctx.app.user = { displayName: "Ben Major" };
+  const previous = clock.now;
+  clock.now = new Date(2026, 11, 20, 5, 59);
+  let tree!: Rendered;
+  await act(async () => {
+    tree = create(createElement(HomeScreen));
+  });
+  const label = "Open your weekly wrap-up";
+  const find = (name: string) => tree.root.findAll((node) => node.props.accessibilityLabel === name)[0];
+  expect(find(label)).toBeUndefined();
+  const update = tree as Rendered & { update: (node: ReactElement) => void };
+  await act(async () => {
+    clock.now = new Date(2026, 11, 20, 6);
+    update.update(createElement(HomeScreen));
+  });
+  expect(JSON.stringify(tree.toJSON())).toContain("Good morning, Ben");
+  expect(tree.root.findAll((node) => node.type === "Modal")).toHaveLength(0);
+  await act(async () => (find(label).props.onPress as () => void)());
+  expect(JSON.stringify(tree.toJSON())).toContain("Your week in food");
+  for (let i = 0; i < 6; i++) await act(async () => (find("Next").props.onPress as () => void)());
+  expect(find("Share image")).toBeDefined();
+  expect(find("Plan next week →")).toBeDefined();
+  expect(find(label).props.accessibilityHint).toBe("Already watched");
+  await act(async () => {
+    clock.now = new Date(2026, 11, 21, 0);
+    update.update(createElement(HomeScreen));
+  });
+  expect(find(label)).toBeUndefined();
+  expect(tree.root.findAll((node) => node.type === "Modal")).toHaveLength(0);
+  await act(async () => tree.unmount());
+  clock.now = previous;
+  ctx.app.user = null;
+  ctx.app.log = undefined;
 });
 
 it("no longer has the Explore the collection card or its photo collage", async () => {

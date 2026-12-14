@@ -76,7 +76,6 @@ describe("log extras and water", () => {
 it("keeps bundled nutrient minimums incomplete across servings and stored snapshots", async () => {
   const recipe = parse_recipe(recipes["beef-wellington"]);
   const { log_entry_for } = await import("../src/log/logEntry");
-  const { week_look_back } = await import("../src/health/logFacts");
   expect(serving_extras(recipe, "meal")).toMatchObject({ protein_g: null, fiber_g: null });
   const storage = memory();
   const log = create_portion_log(storage, "u");
@@ -85,9 +84,6 @@ it("keeps bundled nutrient minimums incomplete across servings and stored snapsh
   expect(entry_extras(entries[0])).toMatchObject({ protein_g: null, fiber_g: null });
   const totals = day_extras(entries);
   expect(totals.known).toMatchObject({ protein_g: 0, fiber_g: 0 });
-  expect(week_look_back([{ day: "2026-12-07", entries: 1, calories: null, extras: totals, water: 0 }]).join(" ")).not.toMatch(
-    /Protein:|Fiber:/,
-  );
   const portion = entries[0];
   if (portion.manual) throw new Error("Expected a recipe portion");
   const nutrition = portion.nutrition!;
