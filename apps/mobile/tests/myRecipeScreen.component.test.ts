@@ -54,6 +54,7 @@ vi.mock("react-native", () => ({
 vi.mock("../src/ui/theme", async () => {
   const { createElement: h } = await import("react");
   return {
+    fonts: {},
     useTheme: () => ({ colors: {}, type: {} }),
     useThemedStyles: (f: (c: object) => unknown) => f({}),
     Button: (props: { label: string }) => h("Button", props),
@@ -121,11 +122,15 @@ beforeEach(() => {
 
 it("says what's missing, then saves a typed recipe to My Recipes and opens it", async () => {
   await render();
+  expect(tree.root.findAllByProps({ testID: "own-recipe-cover-initial" })).toHaveLength(0);
   await press("Save to My Recipes");
   expect(shown()).toContain("Add a name, at least one ingredient and at least one step.");
   expect(mocks.save_own).not.toHaveBeenCalled();
 
+  await type_in("Name", "Test Hake Stew");
+  expect(tree.root.findAllByProps({ testID: "own-recipe-cover-initial" })[0].props.children).toBe("T");
   await type_in("Name", "Nana's Stew");
+  expect(tree.root.findAllByProps({ testID: "own-recipe-cover-initial" })[0].props.children).toBe("N");
   await type_in("Ingredients", "2 lb beef chuck\n1 cup milk");
   await type_in("Steps", "Brown the beef.\nSimmer for 2 hours.");
   await type_in("Serves", "6x");
@@ -243,6 +248,9 @@ it("changes an own recipe in place, and deletes it only after asking", async () 
   });
   await render();
   expect(input("Name").props.value).toBe("Nana's Stew");
+  expect(tree.root.findAllByProps({ accessibilityLabel: "Photo of Nana's Stew" })[0].props.source).toEqual({
+    uri: "file:///kept/own1.jpg",
+  });
   expect(shown()).not.toContain("Read a recipe card");
   await type_in("Name", "Nana's Beef Stew");
   await press("Save changes");

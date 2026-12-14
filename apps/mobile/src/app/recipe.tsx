@@ -54,6 +54,7 @@ import { useDishImage } from "../recipes/useDishImage";
 import { usePreferences } from "../settings/PreferencesProvider";
 import { OwnRecipeLimitError, SavedLimitError } from "../saved/savedRecipes";
 import { STORE_URL } from "../settings/legalLinks";
+import { OwnRecipeCover } from "../saved/OwnRecipeCover";
 import { RecipeCover } from "../ui/RecipeCover";
 import { FocusedCover } from "../ui/FocusedCover";
 import { Button, Chip, fonts, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
@@ -1022,13 +1023,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         {/* Cover photo from the shared library; the app's art shows while it's being created. */}
         <View style={[styles.cover, { width, height: coverHeight }]}>
           {mine && !coverUri ? (
-            <RecipeCover
-              id={current.ownCoverId ?? current.savedId ?? recipe.title}
-              title={recipe.title}
-              kind={kind}
-              width={width}
-              height={coverHeight}
-            />
+            <OwnRecipeCover title={recipe.title} width={width} height={coverHeight} />
           ) : coverUri ? (
             <FocusedCover uri={coverUri} width={width} height={coverHeight} label={cover_label} />
           ) : (

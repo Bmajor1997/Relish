@@ -33,6 +33,7 @@ export function PhotoCard({
   photoUri,
   photoSource,
   fallbackUri = null,
+  render_fallback,
   cover_id,
   width,
   height,
@@ -56,6 +57,8 @@ export function PhotoCard({
   photoSource?: number | null;
   /** Tried when photoUri can't be shown (a kept copy that's gone), before the app's art. */
   fallbackUri?: string | null;
+  /** Custom art shown when neither URI is available. */
+  render_fallback?: (height: number) => ReactNode;
   /** Picks the art's colour when there is no photo (defaults to the title). */
   cover_id?: string;
   width: number;
@@ -115,7 +118,9 @@ export function PhotoCard({
               onError={() => set_failed((list) => [...list, uri])}
             />
           ) : (
-            <RecipeCover id={cover_id ?? title} title={title} kind={kind} width={width} height={card_height} />
+            (render_fallback?.(card_height) ?? (
+              <RecipeCover id={cover_id ?? title} title={title} kind={kind} width={width} height={card_height} />
+            ))
           )}
         </View>
         {badges.length > 0 && (

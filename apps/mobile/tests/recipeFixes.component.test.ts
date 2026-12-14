@@ -895,10 +895,11 @@ it("shows a dash for times someone's own recipe leaves out, and no total", async
   expect(shown).toContain("—");
 });
 
-it("uses a generated RecipeCover for an own recipe without a photo, with no old default asset", async () => {
-  const { RecipeCover } = await import("../src/ui/RecipeCover");
-  await open(ready(PASTA, "meal", { mine: true, savedId: "own-no-photo" }));
-  expect(tree!.root.findAllByType(RecipeCover).length).toBeGreaterThan(0);
+it("puts the recipe initial on the default cover when opening a personal recipe without a photo", async () => {
+  const own = { ...PASTA, title: "Test Hake Stew" };
+  await open(ready(own, "meal", { guesses: [], savedId: "own1", mine: true }));
+  const initials = tree!.root.findAllByProps({ testID: "own-recipe-cover-initial" });
+  expect(initials.map((item) => item.props.children)).toEqual(["T"]);
 });
 
 describe("the Lighter version", () => {
