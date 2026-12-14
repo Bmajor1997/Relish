@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run in Google Cloud Shell, the same way as Votic. Creates (or reuses) Recipeak's small server in your Google Cloud
+# Run in Google Cloud Shell, the same way as Votic. Creates (or reuses) Relish's small server in your Google Cloud
 # project: one e2-micro VM in us-east1 with a 30 GB standard persistent disk, a static IP and HTTP/HTTPS open,
 # then installs the recipe server on it with vm-bootstrap.sh. Existing resources are reused.
 # Usage: PROJECT=<your Google Cloud project ID> COMMIT_SHA=<full commit ID on main> bash deploy/backend/gce-create.sh
@@ -39,5 +39,5 @@ gcloud compute ssh "$VM" --zone "$ZONE" --quiet --command \
   "set -eu; sudo install -m 0600 -o root -g root '$REMOTE_BOOTSTRAP' /root/recipeak-bootstrap.sh; rm -f '$REMOTE_BOOTSTRAP'; echo '$BOOTSTRAP_SHA  /root/recipeak-bootstrap.sh' | sudo sha256sum --check --status; sudo env RECIPEAK_BACKEND_HOST='$HOST' COMMIT_SHA='$COMMIT_SHA' bash /root/recipeak-bootstrap.sh"
 
 echo
-echo "Recipeak server address: https://$HOST"
+echo "Relish server address: https://$HOST"
 echo "Put this address in the app as EXPO_PUBLIC_API_BASE_URL (GitHub Actions variable) for Google Play builds."

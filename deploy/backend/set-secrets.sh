@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs on the Recipeak VM as root. Asks for the backend's secret keys without showing them on screen,
+# Runs on the Relish VM as root. Asks for the backend's secret keys without showing them on screen,
 # saves them to /etc/recipeak/backend.env (mode 0600), restarts the backend and checks it's healthy.
 # Press Enter at a prompt to keep the value already saved.
 set -euo pipefail
@@ -22,8 +22,8 @@ set_key OPENAI_API_KEY "Paste the OpenAI API key"
 systemctl restart recipeak-backend
 sleep 4
 if curl -fsS http://127.0.0.1:8787/healthz >/dev/null; then
-  echo "Recipeak server is running."
+  echo "Relish server is running."
 else
-  echo "Recipeak server did not start. Last log lines (no secret values are logged):"
+  echo "Relish server did not start. Last log lines (no secret values are logged):"
   journalctl -u recipeak-backend -n 20 --no-pager
 fi

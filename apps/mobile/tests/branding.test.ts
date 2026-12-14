@@ -26,6 +26,7 @@ describe("Relish legal pages", () => {
     for (const page of ["privacy", "terms"]) {
       const html = fs.readFileSync(new URL(`../../../server/legal/${page}.html`, import.meta.url), "utf8");
       expect(html, page).toMatch(/<h1>Relish (Privacy Policy|Terms of Use)<\/h1>/);
+      expect(html, page).not.toMatch(/\bRevel\b/i);
       expect(html.match(/Recipeak/g), page).toHaveLength(1);
       expect(html, page).toContain("Relish was previously called Recipeak; only the name has changed.");
     }
