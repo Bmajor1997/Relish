@@ -12,6 +12,7 @@ import { total_minutes } from "../recipes/search";
 import type { SavedRecipe } from "../recipes/types";
 import { recipe_calories } from "../health/cardCalories";
 import { PhotoCard } from "../ui/PhotoCard";
+import { OwnRecipeCover } from "./OwnRecipeCover";
 import { saved_as_current, saved_cover } from "./savedCover";
 import { card_badges, recipe_badges } from "../health/badges";
 import { health_facts } from "../health/facts";
@@ -62,6 +63,9 @@ export function SavedCard({
       photoUri={cover.uri}
       photoSource={cover.source}
       fallbackUri={cover.fallback_uri}
+      render_fallback={
+        item.mine ? (card_height) => <OwnRecipeCover title={item.recipe.title} width={width} height={card_height} /> : undefined
+      }
       cover_id={item.id}
       width={width}
       height={height}

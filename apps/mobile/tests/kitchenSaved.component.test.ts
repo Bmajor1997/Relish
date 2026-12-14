@@ -222,3 +222,22 @@ it("offers Add your own and a My Recipes filter that shows only the person's own
   await press(tree.root.findAllByProps({ title: "Add your own recipe" })[0]);
   expect(mocks.push).toHaveBeenLastCalledWith("/my-recipe");
 });
+
+it("uses the personal cover as a fallback after trying the user's own photo", async () => {
+  const uri = "file:///kept/personal.jpg";
+  mocks.list.mockResolvedValue([
+    recipe("Curry"),
+    { ...recipe("My Stew"), mine: true, photo_uri: null },
+    { ...recipe("Test Hake Stew"), mine: true, photo_uri: uri },
+  ]);
+  await render();
+  const initials = () => tree.root.findAllByProps({ testID: "own-recipe-cover-initial" }).map((node) => node.props.children);
+  expect(initials()).toEqual(["M"]);
+  expect(tree.root.findAllByProps({ testID: "recipe-cover-icon" }).length).toBeGreaterThan(0);
+
+  const photo = tree.root.findAllByProps({ resizeMode: "cover" }).find((node) => (node.props.source as { uri?: string })?.uri === uri);
+  expect(photo).toBeTruthy();
+  await act(async () => (photo!.props.onError as () => void)());
+  expect(initials()).toEqual(["M", "T"]);
+  expect(tree.root.findAllByProps({ testID: "recipe-cover-icon" }).length).toBeGreaterThan(0);
+});
