@@ -10,7 +10,7 @@ import { COLLECTION } from "../recipes/collectionPhotos";
 import { opening_recipe } from "../recipes/cardLabel";
 import { built_facts } from "../recipes/nutrition";
 import { log_entry_for } from "./logEntry";
-import { entry_extras, extras_summary, serving_extras, stored_extras } from "./extras";
+import { entry_extras, estimate_nutrient_parts, extras_summary, serving_extras, stored_extras } from "./extras";
 import { useHealthSettings } from "../health/useHealth";
 import { calorie_input, entry_calories } from "./calories";
 import { entry_title } from "./logDisplay";
@@ -25,6 +25,7 @@ import {
   scale_estimate,
   selected_portion,
   type CalorieEstimate,
+  serving_words,
 } from "./estimate";
 import { fill_pending, request_calorie_estimate } from "./pendingEstimates";
 import type { Kind } from "../recipes/types";
@@ -89,9 +90,10 @@ export function ManualLogForm({
   const in_flight = useRef<{ key: string; revision: number; promise: Promise<CalorieEstimate> } | null>(null);
   const answer = estimate?.key === query_key ? estimate.answer : null;
   const single = answer?.items.length === 1 ? answer.items[0] : null;
-  const single_line = single
-    ? `${single.quantity * multiplier} ${single.unit}${single.quantity * multiplier !== 1 && /^(?:serving|drink|portion)$/.test(single.unit) ? "s" : ""} ${single.name}`
-    : null;
+  const single_line = single ? serving_words(single, multiplier) : null;
+  // Protein, carbs and fat, then the rest the estimate knows, for what was had: shown with every estimate, so the
+  // macros never depend on typing calories. Unknown ones read "—" (not known), never zero.
+  const nutrients = answer ? estimate_nutrient_parts(estimate_extras(answer, multiplier), answer.items.some((item) => item.kind === "drink" || (item.alcohol_g ?? 0) > 0)) : null;
   useEffect(() => {
     mounted.current = true;
     void log
@@ -125,7 +127,8 @@ export function ManualLogForm({
     return promise;
   }
   useEffect(() => {
-    if (!name.trim() || chosen || override.trim()) return;
+    // Typed calories don't stop the estimate: they replace its calories, never its protein, carbs and fat.
+    if (!name.trim() || chosen) return;
     const revision = request_revision.current;
     const timer = setTimeout(() => {
       if (request_revision.current !== revision) return;
@@ -133,7 +136,7 @@ export function ManualLogForm({
     }, 600);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- text and kind own the debounce; replies are key-guarded
-  }, [query_key, override, chosen, query_revision]);
+  }, [query_key, chosen, query_revision]);
   const suggestions = useMemo(() => {
     const needle = name.trim().toLowerCase();
     if (!needle || chosen) return [];
@@ -190,15 +193,17 @@ export function ManualLogForm({
               : {}),
         });
       } else {
-        const pending =
-          exact === null && !answer
-            ? {
-                text: name,
-                kind: kind === "cocktail" ? ("drink" as const) : ("food" as const),
-                multiplier,
-                token: `${Date.now()}-${Math.random()}`,
-              }
-            : undefined;
+        // No estimate yet: save now and fill in the nutrition when it arrives. Typed calories stay as typed; the fill
+        // only adds protein, carbs, fat and the rest.
+        const pending = !answer
+          ? {
+              text: name,
+              kind: kind === "cocktail" ? ("drink" as const) : ("food" as const),
+              multiplier,
+              token: `${Date.now()}-${Math.random()}`,
+              ...(exact !== null ? { keep_calories: true } : {}),
+            }
+          : undefined;
         entry = await log.add_manual({
           kind: answer ? estimate_log_kind(answer) : kind,
           name,
@@ -208,7 +213,8 @@ export function ManualLogForm({
             ? { calories: exact }
             : answer
               ? { calories: scale_estimate(answer, multiplier), estimated: selected?.manual ? selected.estimated === true : true }
-              : { pending }),
+              : {}),
+          ...(pending ? { pending } : {}),
         });
         if (entry.manual && entry.pending && user) void fill_pending(log, api, user.uid, entry);
       }
@@ -360,6 +366,21 @@ export function ManualLogForm({
                 {[single_line, extras_summary(estimate_extras(answer, multiplier))].filter(Boolean).join(" · ") || "Estimate ready"}
               </Text>
             )}
+            {nutrients && (
+              <View testID="estimate-nutrients" style={{ gap: 2 }}>
+                <Text style={type.body} accessibilityLabel={nutrients.main_spoken}>
+                  {nutrients.main}
+                </Text>
+                {!!nutrients.more && (
+                  <Text style={type.muted} accessibilityLabel={nutrients.more_spoken}>
+                    {nutrients.more}
+                  </Text>
+                )}
+                <Text style={type.muted}>
+                  {nutrition_source(chosen, override.trim() !== "")}
+                </Text>
+              </View>
+            )}
             {answer.items.length > 1 &&
               answer.items.map((item, index) => (
                 <Text
@@ -392,4 +413,12 @@ export function ManualLogForm({
       <CompactLogTime at={at} on_change={set_at} />
     </LogSheet>
   );
+}
+
+/** Where the preview's nutrition came from, in one short line. */
+function nutrition_source(chosen: LogEntry | { dish_id: string } | null, typed_calories: boolean): string {
+  if (chosen && "dish_id" in chosen) return "From Revel's recipe.";
+  if (chosen && !chosen.manual) return "From the recipe you logged.";
+  if (chosen) return "From your earlier entry.";
+  return typed_calories ? "Estimated nutrition. Your calories replace the estimate's." : "Estimated nutrition. — means not known.";
 }

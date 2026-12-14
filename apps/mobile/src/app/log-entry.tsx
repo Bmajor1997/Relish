@@ -12,14 +12,16 @@ import { amount_label, type LogEntry } from "../log/portionLog";
 import { entry_source } from "../log/logDisplay";
 import { NutrientGrid } from "../recipes/NutritionPanel";
 import { useHealthSettings } from "../health/useHealth";
-import { entry_extras, extras_summary } from "../log/extras";
+import { entry_extras, estimate_nutrient_parts, extras_summary } from "../log/extras";
+import { fill_pending } from "../log/pendingEstimates";
 import { nutrient_rows, scale_nutrients } from "../recipes/nutrition";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
 export default function LogEntryScreen() {
   const { type } = useTheme();
   const styles = useThemedStyles(create_styles);
-  const { log, set_current } = useApp();
+  const { log, set_current, api, user } = useApp();
+  const [refreshing, set_refreshing] = useState(false);
   const { show_calories } = useHealthSettings();
   const { id, focus } = useLocalSearchParams<{ id?: string; focus?: string }>();
   const [entry, set_entry] = useState<LogEntry | null | undefined>(undefined);
@@ -112,6 +114,25 @@ export default function LogEntryScreen() {
       set_busy(false);
     }
   }
+  // A typed entry's nutrition, from its estimate: protein, carbs and fat first, then the rest ("—" where not known).
+  const manual_nutrition = entry.manual && entry.extras ? estimate_nutrient_parts(entry.extras, entry.kind === "cocktail") : null;
+  async function refresh_nutrition() {
+    if (!entry?.manual || !log || !user || refreshing) return;
+    set_refreshing(true);
+    set_problem(null);
+    try {
+      const asked = await log.refresh_nutrition(entry.id);
+      if (asked) await fill_pending(log, api, user.uid, asked);
+      const fresh = await log.get(entry.id);
+      if (!mounted.current) return;
+      if (fresh?.manual && !fresh.pending) set_entry(fresh);
+      else set_problem("Couldn't estimate the nutrition right now. It will fill in when it can.");
+    } catch {
+      if (mounted.current) set_problem("Couldn't estimate the nutrition right now.");
+    } finally {
+      if (mounted.current) set_refreshing(false);
+    }
+  }
   const nutrition = entry.manual ? undefined : entry.nutrition;
   const rows = nutrition
     ? nutrient_rows(scale_nutrients(nutrition.per_serving, amount), nutrition.at_least).filter(
@@ -158,6 +179,38 @@ export default function LogEntryScreen() {
             <Text style={type.heading}>Nutrition</Text>
             <Text style={type.muted}>{`For ${amount_label(entry.kind, amount)}, from the recipe as you logged it.`}</Text>
             <NutrientGrid rows={rows} />
+          </View>
+        )}
+        {entry.manual && (
+          <View testID="log-manual-nutrition">
+            <Text style={type.heading}>Nutrition</Text>
+            {manual_nutrition ? (
+              <>
+                <Text style={type.body} accessibilityLabel={manual_nutrition.main_spoken}>
+                  {manual_nutrition.main}
+                </Text>
+                <Text style={type.body} accessibilityLabel={manual_nutrition.more_spoken}>
+                  {manual_nutrition.more}
+                </Text>
+                <Text style={type.muted}>
+                  {entry.estimated || entry.calories === undefined
+                    ? "Estimated from what you entered. — means not known."
+                    : "Estimated from what you entered; the calories are yours. — means not known."}
+                </Text>
+              </>
+            ) : (
+              <Text style={type.muted}>
+                {entry.pending ? "Still being estimated." : "No protein, carbs or fat for this entry yet."}
+              </Text>
+            )}
+            <ActionRow
+              icon="refresh-outline"
+              title={manual_nutrition ? "Refresh nutrition" : "Fill in nutrition"}
+              detail={entry.calories !== undefined && !entry.estimated ? "Keeps your calories" : undefined}
+              busy={refreshing}
+              disabled={busy || refreshing || changed}
+              onPress={() => void refresh_nutrition()}
+            />
           </View>
         )}
         {problem && <Notice tone="error">{problem}</Notice>}

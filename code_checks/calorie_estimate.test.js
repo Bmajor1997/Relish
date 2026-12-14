@@ -102,7 +102,7 @@ test("estimates carry carbs, fat, sugar, saturated fat and sodium, validated, ca
  assert.equal(eggs.items[0].fat_g,9.5);assert.equal(eggs.items[0].sodium_mg,142);assert.equal(eggs.items[0].carbs_g,0.7);
  assert.equal(local_calorie_estimate("water").total_fat_g,0);
 });
-test("the AI is asked for the five new fields, the cache key moved to v3, and the route returns them",async(t)=>{
+test("the AI is asked for the five new fields, the cache key moved on (now v5), and the route returns them",async(t)=>{
  const {calorie_payload} = await import("../server/calorie_estimate.js");
  const payload = calorie_payload("a sandwich","food","m");
  const schema = payload.text.format.schema.properties.items.items;
@@ -114,11 +114,11 @@ test("the AI is asked for the five new fields, the cache key moved to v3, and th
  const reply=await s.post({text:"20 oz gatorade"});
  assert.equal(reply.status,200);assert.equal(reply.body.total_calories,130);assert.equal(s.calls(),1);
  assert.equal(reply.body.items[0].carbs_g,null);assert.equal(reply.body.total_fat_g,null);
- assert.ok(s.store.get_calorie_cache("v4:auto:20 oz gatorade"));
+ assert.ok(s.store.get_calorie_cache("v5:auto:20 oz gatorade"));
 });
 
 
-test("mixed food and drinks carry capped alcohol grams through the mocked AI route and v4 cache", async (t) => {
+test("mixed food and drinks carry capped alcohol grams through the mocked AI route and v5 cache", async (t) => {
  const item={quantity:1,unit:"portion",grams_or_ml:100,calories:300,protein_g:20,fiber_g:1,fruit_veg_servings:0,confidence:"medium"};
  const mixed={items:[{...item,name:"Turkey sandwich",kind:"food",alcohol_g:40},{...item,name:"Beer",kind:"drink",calories:97,protein_g:0,alcohol_g:10}]};
  const s=await start(t,{reply_answer:mixed});
@@ -127,9 +127,41 @@ test("mixed food and drinks carry capped alcohol grams through the mocked AI rou
  assert.deepEqual(response.body.items.map((i)=>[i.kind,i.alcohol_g]),[["food",0],["drink",10]]);
  assert.equal(response.body.total_alcohol_g,10);
  assert.equal(s.calls(),1);
- assert.ok(s.store.get_calorie_cache("v4:auto:turkey sandwich and a beer"));
+ assert.ok(s.store.get_calorie_cache("v5:auto:turkey sandwich and a beer"));
  const capped=validate_calorie_estimate({items:[{...item,name:"Beer",kind:"drink",calories:97,alcohol_g:9999}]}).items[0];
  assert.ok(capped.alcohol_g*7<=capped.calories);
  assert.equal(validate_calorie_estimate({items:[{...item,name:"Alcohol-free beer",kind:"drink",alcohol_g:20}]}).items[0].alcohol_g,0);
  for(const value of [-1,"10",NaN,Infinity]) assert.throws(()=>validate_calorie_estimate({items:[{...item,name:"Beer",alcohol_g:value}]}));
+});
+test("eggs answer from USDA in plain serving words, by size and preparation, without AI", () => {
+ const one = local_calorie_estimate(normalize_calorie_text("1 serving of eggs"));
+ assert.equal(one.understood_as,"1 large egg");
+ assert.deepEqual([one.total_calories,one.total_protein_g,one.total_carbs_g,one.total_fat_g],[72,6.3,0.4,4.8]);
+ assert.equal(local_calorie_estimate("one large egg").understood_as,"1 large egg");
+ assert.equal(local_calorie_estimate("eggs").understood_as,"1 large egg");
+ const two = local_calorie_estimate("2 eggs");
+ assert.equal(two.understood_as,"2 large eggs");
+ // Two eggs are exactly twice one: nothing scales twice.
+ assert.equal(two.total_calories,143);assert.equal(two.total_protein_g,12.6);
+ const fried = local_calorie_estimate("2 eggs fried in butter");
+ assert.equal(fried.understood_as,"2 large eggs, fried");
+ assert.ok(fried.total_fat_g > two.total_fat_g && fried.total_calories > two.total_calories);
+ assert.equal(local_calorie_estimate("a hard-boiled egg").understood_as,"1 large egg, hard-boiled");
+ assert.equal(local_calorie_estimate("boiled eggs").understood_as,"1 large egg, hard-boiled");
+ assert.equal(local_calorie_estimate("two jumbo eggs").items[0].grams_or_ml,126);
+ assert.equal(local_calorie_estimate("2 eggs and 2 slices of toast").understood_as,"2 large eggs, 2 slices white bread");
+ // Recipes with more in them (scrambled with milk, omelettes) go to the AI, and unknown foods aren't guessed.
+ for (const text of ["scrambled eggs","cheese omelette","egg whites","chicken caesar salad","eggs benedict"]) assert.equal(local_calorie_estimate(text),null);
+ for (const key of ["sugar_g","saturated_fat_g","sodium_mg","fiber_g"]) assert.equal(typeof one[`total_${key}`],"number");
+});
+test("the AI is asked for natural serving units with preparation", async (t) => {
+ const { calorie_payload } = await import("../server/calorie_estimate.js");
+ const prompt = JSON.stringify(calorie_payload("2 eggs scrambled in butter","food","m"));
+ assert.match(prompt,/large egg/);assert.match(prompt,/prepared/);
+});
+test("the AI's serving reads in plain words, never repeating the count", async () => {
+ const { serving_words } = await import("../server/calorie_estimate.js");
+ assert.equal(serving_words({quantity:1,unit:"egg",name:"eggs"}),"1 egg");
+ assert.equal(serving_words({quantity:2,unit:"large egg",name:"large egg, fried in butter"}),"2 large eggs, fried in butter");
+ assert.equal(serving_words({quantity:12,unit:"fl oz",name:"beer"}),"12 fl oz beer");
 });

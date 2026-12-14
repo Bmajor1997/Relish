@@ -99,6 +99,7 @@ vi.mock("../src/paywall/usePremium", () => ({ usePremium: () => ({ premium: mock
 const recipes = (await import("../src/recipes/collection.json")).default as unknown as Record<string, unknown>;
 const { parse_recipe } = await import("../src/recipes/parse");
 const { create_portion_log, local_at, weekly_goal_storage_name } = await import("../src/log/portionLog");
+type LogEntry = import("../src/log/portionLog").LogEntry;
 const { LogView } = await import("../src/log/LogView");
 const { OnboardingContext } = await import("../src/onboarding/onboardingContext");
 const { DEFAULT_ONBOARDING } = await import("../src/onboarding/onboarding");
@@ -1065,4 +1066,128 @@ it("keeps historical entries available day by day and excludes missing days from
   expect(
     tree.root.findAll((i) => String(i.props.accessibilityLabel).includes("This week") && typeof i.props.onPress === "function"),
   ).toHaveLength(0);
+});
+
+describe("automatic nutrition from the food and serving (2026-12-14 eggs)", () => {
+  const egg = (quantity: number, unit = "large egg", name = "large egg") => ({
+    items: [
+      {
+        name,
+        kind: "food" as const,
+        quantity,
+        unit,
+        grams_or_ml: 50 * quantity,
+        calories: 72 * quantity,
+        protein_g: 6.3 * quantity,
+        carbs_g: 0.4 * quantity,
+        fat_g: 4.8 * quantity,
+        sugar_g: 0.2 * quantity,
+        saturated_fat_g: 1.6 * quantity,
+        sodium_mg: 71 * quantity,
+        fiber_g: 0,
+        fruit_veg_servings: 0,
+        alcohol_g: 0,
+        confidence: "high" as const,
+      },
+    ],
+    total_calories: 72 * quantity,
+    understood_as: "",
+  });
+  const form = async (answer: (text: string) => unknown) => {
+    const log = create_portion_log(memory_storage(), "eggs");
+    const calorie_estimate = vi.fn(async (text: string) => answer(text));
+    mocks.app = { log, api: { calorie_estimate }, user: { uid: "eggs" } };
+    const values = { ...DEFAULT_ONBOARDING, estimate_privacy_seen: true, show_calories: true };
+    const saved: LogEntry[] = [];
+    const screen = await render(
+      createElement(
+        OnboardingContext.Provider,
+        { value: { loaded: true, values, update: () => {} } },
+        createElement(ManualLogForm, { log, on_saved: (e: LogEntry) => saved.push(e), on_cancel: () => {} }),
+      ),
+    );
+    return { screen, log, calorie_estimate, saved };
+  };
+  const wait = () => act(async () => new Promise((r) => setTimeout(r, 650)));
+
+  it("shows one large egg in plain words with calories, protein, carbs and fat, without typing calories, and saves them", async () => {
+    const { screen, log, saved } = await form(() => egg(1));
+    await type_into(screen, "What did you have?", "1 serving of eggs");
+    await wait();
+    const shown = text(screen);
+    expect(shown).toContain("1 large egg · ");
+    expect(shown).toContain("About 72 calories");
+    expect(shown).toContain("Protein 6 g · Carbs <1 g · Fat 5 g");
+    expect(shown).toContain("Sodium 71 mg");
+    expect(shown).toContain("Estimated nutrition");
+    await press(screen, "2 large eggs");
+    expect(text(screen)).toContain("2 large eggs · ");
+    expect(text(screen)).toContain("About 144 calories");
+    expect(text(screen)).toContain("Protein 13 g · Carbs <1 g · Fat 10 g");
+    await press(screen, "Save entry");
+    await settle();
+    const [entry] = await log.list();
+    expect(saved).toHaveLength(1);
+    expect(entry).toMatchObject({ manual: true, calories: 144, estimated: true });
+    // Scaled once: two eggs are exactly twice one.
+    expect(entry.manual && entry.extras).toMatchObject({ protein_g: 12.6, carbs_g: 0.8, fat_g: 9.6, sodium_mg: 142 });
+    await act(async () => screen.unmount());
+  });
+
+  it("keeps the estimate's protein, carbs and fat when the calories are typed (the old 'Entered' eggs had none)", async () => {
+    const { screen, log, calorie_estimate } = await form(() => egg(1));
+    await type_into(screen, "What did you have?", "eggs");
+    await wait();
+    await press(screen, "Edit calories");
+    await type_into(screen, "Calories for what you had", "70");
+    await wait();
+    expect(calorie_estimate).toHaveBeenCalled();
+    expect(text(screen)).toContain("70 calories · Your total");
+    expect(text(screen)).toContain("Protein 6 g · Carbs <1 g · Fat 5 g");
+    await press(screen, "Save entry");
+    await settle();
+    const [entry] = await log.list();
+    expect(entry).toMatchObject({ calories: 70 });
+    expect(entry.manual && entry.estimated).toBeFalsy();
+    expect(entry.manual && entry.extras?.protein_g).toBe(6.3);
+    await act(async () => screen.unmount());
+  });
+
+  it("saves typed calories before the estimate arrives, then adds nutrition without changing the calories", async () => {
+    let release: (value: unknown) => void = () => {};
+    const later = new Promise((r) => (release = r));
+    const { screen, log } = await form(() => later);
+    await type_into(screen, "What did you have?", "eggs");
+    await press(screen, "Edit calories");
+    await type_into(screen, "Calories for what you had", "70");
+    await press(screen, "Save entry");
+    await settle();
+    let [entry] = await log.list();
+    expect(entry).toMatchObject({ calories: 70, pending: { keep_calories: true } });
+    await act(async () => {
+      release(egg(1));
+      await later;
+    });
+    await settle();
+    await settle();
+    [entry] = await log.list();
+    expect(entry).toMatchObject({ calories: 70 });
+    expect(entry.manual && entry.pending).toBeUndefined();
+    expect(entry.manual && entry.extras?.fat_g).toBe(4.8);
+    await act(async () => screen.unmount());
+  });
+
+  it("an older calories-only entry can fill in its nutrition, keeping its calories; a rename asks again", async () => {
+    const log = create_portion_log(memory_storage(), "older");
+    const old = await log.add_manual({ kind: "meal", name: "Eggs", at: "2026-12-13T15:13", calories: 70 });
+    const asked = await log.refresh_nutrition(old.id);
+    expect(asked?.pending).toMatchObject({ text: "Eggs", keep_calories: true, multiplier: 1 });
+    await log.fill_estimate(old.id, asked!.pending!.token, 72, { protein_g: 6.3, fiber_g: 0, fruit_veg_servings: 0, fat_g: 4.8 });
+    let [entry] = await log.list();
+    expect(entry).toMatchObject({ calories: 70, at: "2026-12-13T15:13", extras: { protein_g: 6.3, fat_g: 4.8 } });
+    await log.update(old.id, { name: "2 fried eggs" });
+    [entry] = await log.list();
+    expect(entry.manual && entry.extras).toBeUndefined();
+    expect(entry).toMatchObject({ calories: 70, pending: { text: "2 fried eggs", keep_calories: true } });
+  });
 });

@@ -38,7 +38,11 @@ export type ManualEntry = EntryBase & {
   estimated?: boolean;
   /** Protein, carbs, fat and the rest for what was had, from the estimate (null where unknown). */
   extras?: DayExtras;
-  pending?: { text: string; kind: "food" | "drink"; multiplier: number; token: string };
+  /**
+   * Nutrition still on its way: the estimate fills it in when it arrives. `keep_calories`: the person typed their own
+   * calories, so the fill adds protein, carbs, fat and the rest without changing them.
+   */
+  pending?: { text: string; kind: "food" | "drink"; multiplier: number; token: string; keep_calories?: boolean };
 };
 
 export type PortionEntry = EntryBase & {
@@ -253,8 +257,19 @@ function valid_pending(value: unknown): value is NonNullable<ManualEntry["pendin
     ["food", "drink"].includes(p.kind as string) &&
     typeof p.multiplier === "number" &&
     p.multiplier > 0 &&
-    p.multiplier <= 20
+    p.multiplier <= 20 &&
+    (p.keep_calories === undefined || typeof p.keep_calories === "boolean")
   );
+}
+/** A fresh nutrition request for a typed entry, from its name; its own calories stay when it has them. */
+function nutrition_request(entry: ManualEntry): NonNullable<ManualEntry["pending"]> {
+  return {
+    text: entry.name,
+    kind: entry.kind === "cocktail" ? "drink" : "food",
+    multiplier: 1,
+    token: `${Date.now()}-${Math.random()}`,
+    ...(entry.calories !== undefined ? { keep_calories: true } : {}),
+  };
 }
 function check_calories(calories: unknown) {
   if (!valid_calories(calories)) throw new Error("Enter a whole number of calories.");
@@ -417,7 +432,14 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
       const kept = parse_extras(extras);
       return change((entries) =>
         entries.map((e) => {
-          if (!e.manual || e.id !== id || e.pending?.token !== token || e.calories !== undefined) return e;
+          if (!e.manual || e.id !== id || e.pending?.token !== token) return e;
+          if (e.pending.keep_calories) {
+            // Their own calories stay; the estimate adds what they couldn't type.
+            const next = { ...e, ...(kind ? { kind } : {}), ...(kept ? { extras: kept } : {}) };
+            delete next.pending;
+            return next;
+          }
+          if (e.calories !== undefined) return e;
           const next = { ...e, ...(kind ? { kind } : {}), calories, estimated: true, ...(kept ? { extras: kept } : {}) };
           delete next.pending;
           return next;
@@ -435,10 +457,20 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
           const at = edit.at ?? e.at;
           if (e.manual) {
             if (edit.calories === null) throw new Error("Enter calories for this item.");
-            const next = { ...e, at, name: name ?? e.name, calories: edit.calories ?? e.calories };
+            const next: ManualEntry = { ...e, at, name: name ?? e.name, calories: edit.calories ?? e.calories };
             const changed_calories = edit.calories !== undefined && edit.calories !== e.calories;
-            if (changed_calories || (name !== undefined && name !== e.name)) delete next.pending;
+            const renamed = name !== undefined && name !== e.name;
             if (changed_calories) delete next.estimated;
+            if (renamed) {
+              // The nutrition described the old food: ask again for the new one, keeping any calories already there
+              // unless they were the old food's estimate.
+              delete next.extras;
+              if (e.estimated && !changed_calories) {
+                delete next.calories;
+                delete next.estimated;
+              }
+              next.pending = nutrition_request(next);
+            } else if (changed_calories && e.pending) next.pending = { ...e.pending, keep_calories: true };
             return next;
           }
           const next = { ...e, at, amount: edit.amount !== undefined ? clean_amount(edit.amount) : e.amount };
@@ -447,6 +479,21 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
           return next;
         }),
       );
+    },
+    /**
+     * Ask again for an older typed entry's nutrition (protein, carbs, fat and the rest) from its name, keeping its
+     * calories when it has them. Returns the entry with its new pending request, for `fill_pending`.
+     */
+    async refresh_nutrition(id: string): Promise<ManualEntry | null> {
+      let found: ManualEntry | null = null;
+      await change((entries) =>
+        entries.map((e) => {
+          if (e.id !== id || !e.manual) return e;
+          found = { ...e, pending: nutrition_request(e) };
+          return found;
+        }),
+      );
+      return found;
     },
     restore(entry: LogEntry) {
       return change((entries) => {

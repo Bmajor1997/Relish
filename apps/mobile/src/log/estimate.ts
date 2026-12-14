@@ -129,6 +129,29 @@ export const estimate_log_kind = (estimate: CalorieEstimate): "cocktail" | "meal
 /** "burger" → "burgers", "glass" → "glasses" (plural_name leaves words ending in s alone). */
 const unit_plural = (unit: string) => (/(?:ss|sh|ch|x)$/.test(unit) ? `${unit}es` : plural_name(unit));
 
+const MEASURES = /^(?:g|kg|ml|l|oz|fl oz|lb)$/;
+const amount_text = (n: number) => (n === 0.5 ? "½" : n === 0.25 ? "¼" : n === 0.75 ? "¾" : String(Math.round(n * 100) / 100));
+
+/**
+ * One estimate item's serving in plain words, at the amount chosen: "1 large egg", "2 large eggs, fried",
+ * "1 slice white bread", "12 fl oz beer", "2 servings chicken curry". The count word is never said twice, so an answer
+ * with unit "egg" and name "eggs" reads "1 egg", not "1 egg eggs".
+ */
+export function serving_words(item: Pick<CalorieEstimate["items"][number], "quantity" | "unit" | "name">, multiplier = 1): string {
+  const quantity = item.quantity * multiplier;
+  const unit = item.unit.trim();
+  const name = item.name.trim();
+  const many = quantity > 1;
+  const counted = (word: string) => (many && !MEASURES.test(word.toLowerCase()) ? unit_plural(word) : word);
+  const lower_unit = unit.toLowerCase();
+  const lower_name = name.toLowerCase();
+  if (lower_name === lower_unit || lower_name === unit_plural(lower_unit)) return `${amount_text(quantity)} ${counted(unit)}`;
+  // The name starts with the count ("large egg, fried"): say the count once.
+  if (lower_name.startsWith(`${lower_unit},`) || lower_name.startsWith(`${lower_unit} `))
+    return `${amount_text(quantity)} ${counted(unit)}${name.slice(unit.length)}`;
+  return `${amount_text(quantity)} ${counted(unit)} ${name}`;
+}
+
 export function portion_choices(estimate: CalorieEstimate) {
   const item = estimate.items.length === 1 ? estimate.items[0] : null;
   let unit = "portion",

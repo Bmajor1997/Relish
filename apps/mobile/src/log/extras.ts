@@ -3,7 +3,18 @@
 import { alcohol_grams } from "../health/drinks";
 import { health_facts } from "../health/facts";
 import { ALCOHOL_CALORIES_PER_G } from "../health/rules";
-import { EXTRA_KEYS, extra_totals, fruit_veg_servings, type DayExtras, type ExtraKey, type ExtraTotals } from "../health/logFacts";
+import {
+  EXTRA_KEYS,
+  MAIN_EXTRAS,
+  MORE_EXTRAS,
+  extra_part,
+  extra_totals,
+  fruit_veg_servings,
+  grams_text,
+  type DayExtras,
+  type ExtraKey,
+  type ExtraTotals,
+} from "../health/logFacts";
 import type { Kind, Recipe } from "../recipes/types";
 import type { LogEntry, LoggedNutrition } from "./portionLog";
 
@@ -61,4 +72,25 @@ export function stored_extras(extras: DayExtras | null): Partial<Record<ExtraKey
   const out: Partial<Record<ExtraKey | "alcohol_g", number | null>> = {};
   for (const key of [...EXTRA_KEYS, "alcohol_g"] as const) if (extras[key] !== undefined) out[key] = extras[key];
   return out;
+}
+
+/**
+ * One entry's (or one estimate's) nutrition as two short lines: "Protein 13 g · Carbs <1 g · Fat 10 g", then
+ * "Sugar <1 g · Fiber 0 g · Saturated fat 3 g · Sodium 142 mg · Fruit and veg 0 servings", with "Alcohol 14 g" for a
+ * drink. A nutrient the estimate doesn't know reads "—" (spoken "not known"), never 0.
+ */
+export function estimate_nutrient_parts(extras: DayExtras, drink = false) {
+  const totals = extra_totals([extras]);
+  const main = MAIN_EXTRAS.map((key) => extra_part(totals, key));
+  const more = MORE_EXTRAS.map((key) => extra_part(totals, key));
+  const alcohol = extras.alcohol_g;
+  if (drink || (typeof alcohol === "number" && alcohol > 0))
+    more.push(
+      typeof alcohol === "number" && Number.isFinite(alcohol)
+        ? { key: "alcohol_g", label: "Alcohol", value: `${grams_text(alcohol)} g`, spoken: `${grams_text(alcohol) === "<1" ? "less than 1" : grams_text(alcohol)} grams` }
+        : { key: "alcohol_g", label: "Alcohol", value: "—", spoken: "not known" },
+    );
+  const line = (parts: typeof main) => parts.map((part) => `${part.label} ${part.value}`).join(" · ");
+  const said = (parts: typeof main) => parts.map((part) => `${part.label} ${part.spoken}`).join(", ");
+  return { main: line(main), main_spoken: said(main), more: line(more), more_spoken: said(more), parts: [...main, ...more] };
 }
