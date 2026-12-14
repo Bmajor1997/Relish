@@ -60,11 +60,13 @@ export type Palette = {
 };
 
 // "Black and grapefruit": near-black so food photos carry the colour; the accent is the grapefruit in the app icon.
+// Three clear layers (screen #0F0F10 → card #1C1C20 → raised #2B2B31) and a visible hairline (#38383F), so cards
+// read as cards on an OLED screen instead of one flat black.
 export const DARK_COLORS: Palette = {
   background: "#0F0F10",
   backgroundTransparent: "#0F0F1000",
-  surface: "#1A1A1C",
-  raised: "#26262A",
+  surface: "#1C1C20",
+  raised: "#2B2B31",
   scrim: "rgba(15, 15, 16, 0.92)",
   text: "#FFFFFF",
   muted: "#A9A9AD",
@@ -74,7 +76,7 @@ export const DARK_COLORS: Palette = {
   accentTint: "#1F1513",
   control: "#5A5A60",
   danger: "#FFB3AB",
-  border: "#2E2E33",
+  border: "#38383F",
   fresh: "#15803D",
   freshText: "#FFFFFF",
   fits_bg: "#15291C",

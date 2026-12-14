@@ -62,6 +62,7 @@ vi.mock("../src/ui/theme", async () => {
   const { DARK_COLORS, LIGHT_COLORS } = await import("../src/ui/palette");
   const palette = () => (mocks.scheme === "dark" ? DARK_COLORS : LIGHT_COLORS);
   return {
+    fonts: {},
     useTheme: () => ({ colors: palette(), type: {} }),
     useThemedStyles: (f: (c: object) => unknown) => f(palette()),
     Button: ({ label, onPress, disabled }: { label: string; onPress: () => void; disabled?: boolean }) =>
@@ -422,8 +423,8 @@ it("visibly marks unknown and partial daily nutrients instead of showing complet
     });
   });
   await settle();
-  expect(text(screen)).toContain("At least 20 g (partial)");
-  expect(text(screen)).toContain("At least 5 g (partial)");
+  expect(text(screen)).toContain("≥20 g");
+  expect(text(screen)).toContain("≥5 g");
   await act(async () => screen.unmount());
 });
 

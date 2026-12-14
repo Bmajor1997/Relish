@@ -49,3 +49,8 @@ vi.mock("expo-haptics", () => ({
 
 // SVG is native-only: tests see its elements as plain host components with their props.
 vi.mock("react-native-svg", () => ({ default: "Svg", Svg: "Svg", Circle: "Circle", G: "G", Path: "Path", Line: "Line" }));
+
+// Native-only capture and the date picker: tests see a stub (the Weekly Wrap's share card, the Log's time picker).
+vi.mock("react-native-view-shot", () => ({ captureRef: async () => "file:///capture.png" }));
+vi.mock("@react-native-community/datetimepicker", () => ({ default: "DateTimePicker", DateTimePickerAndroid: { open: vi.fn() } }));
+vi.mock("expo-sharing", () => ({ isAvailableAsync: async () => true, shareAsync: async () => undefined }));

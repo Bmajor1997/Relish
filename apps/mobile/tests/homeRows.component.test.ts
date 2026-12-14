@@ -150,15 +150,15 @@ it("shows at most one badge on a row card, and opens For you's drinks alcohol-fr
   tree.unmount();
 });
 
-it("shows See your weekly summary under Tonight's pick on Sunday only", async () => {
+it("shows the Weekly Wrap's small round button beside the greeting on Sunday from 6 AM only", async () => {
   const before = clock.now;
   try {
     for (const [date, shown] of [
-      [new Date(2026, 11, 13, 9), true],
+      [new Date(2026, 11, 13, 6, 0), true],
       [new Date(2026, 11, 13, 23, 59), true],
+      [new Date(2026, 11, 13, 5, 59), false],
       [new Date(2026, 11, 14, 0, 0), false],
-      [new Date(2026, 11, 16, 12), false],
-      [new Date(2026, 11, 19, 23, 59), false],
+      [new Date(2026, 11, 19, 12), false],
     ] as const) {
       clock.now = date;
       let tree!: Rendered;
@@ -166,8 +166,10 @@ it("shows See your weekly summary under Tonight's pick on Sunday only", async ()
         tree = create(createElement(HomeScreen));
       });
       const json = JSON.stringify(tree.toJSON());
-      expect(json.includes("See your weekly summary"), date.toString()).toBe(shown);
-      if (shown) expect(json.indexOf("Tonight's pick")).toBeLessThan(json.indexOf("See your weekly summary"));
+      expect(json.includes("wrap-button"), date.toString()).toBe(shown);
+      // Beside the greeting, above search: never down among the recipe rows.
+      if (shown) expect(json.indexOf("wrap-button")).toBeLessThan(json.indexOf("Search recipes"));
+      expect(json).not.toContain("See your weekly summary");
       await act(async () => tree.unmount());
     }
   } finally {

@@ -1,4 +1,5 @@
 import { SegmentedTabs } from "../../ui/SegmentedTabs";
+import { ListPlaceholder } from "../../ui/ListPlaceholder";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { pressed_style } from "../../ui/pressed";
@@ -549,17 +550,18 @@ export default function ExploreScreen() {
             pinned
           ) : item.intro ? (
             header
+          ) : item.empty && pantry_mode && pantry_items === null && !pantry_failed ? (
+            // Pantry still loading: the cards' shapes, not a "Loading…" heading with buttons that would vanish.
+            <ListPlaceholder label="Loading your pantry matches" rows={4} />
           ) : item.empty ? (
             <View style={{ paddingVertical: 20, gap: 8 }}>
               {heading(
                 pantry_mode
                   ? pantry_failed
                     ? "Couldn’t load Pantry"
-                    : pantry_items === null
-                      ? "Loading Pantry…"
-                      : pantry_items.length === 0
-                        ? "Your pantry is empty"
-                        : "No pantry matches"
+                    : pantry_items?.length === 0
+                      ? "Your pantry is empty"
+                      : "No pantry matches"
                   : "No recipes match",
               )}
               {pantry_mode ? (

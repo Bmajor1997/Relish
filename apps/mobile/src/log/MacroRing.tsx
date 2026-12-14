@@ -3,7 +3,7 @@
 // start, like an activity ring. Without a goal the ring is the whole day, so it shows the mix on its own.
 import { useEffect, type ReactNode } from "react";
 import { View } from "react-native";
-import Animated, { useAnimatedProps, useReducedMotion, useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";
+import Animated, { useAnimatedProps, useReducedMotion, useSharedValue, withSpring, type SharedValue } from "react-native-reanimated";
 import Svg, { Circle, G } from "react-native-svg";
 import { ring_arcs, type BarSection, type MacroKey } from "../health/macros";
 import { useTheme } from "../ui/theme";
@@ -54,7 +54,8 @@ export function MacroRing({ sections, children }: { sections: readonly BarSectio
   const reduced = useReducedMotion();
   const progress = useSharedValue(reduced ? 1 : 0);
   useEffect(() => {
-    progress.set(reduced ? 1 : withTiming(1, { duration: 700 }));
+    // A soft spring (clamped, so no arc ever sweeps past its share), instead of a straight timed sweep.
+    progress.set(reduced ? 1 : withSpring(1, { damping: 20, stiffness: 90, overshootClamping: true }));
   }, [progress, reduced]);
   // Longest first: each shorter arc is drawn over the one before, so every boundary is the next arc's rounded end.
   const arcs = ring_arcs(sections)

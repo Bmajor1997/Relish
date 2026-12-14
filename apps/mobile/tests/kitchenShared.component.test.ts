@@ -16,10 +16,12 @@ vi.mock("react-native", () => ({
   Image: "Image",
   Pressable: "Pressable",
   PanResponder: { create: (handlers: unknown) => ({ panHandlers: handlers }) },
+  StyleSheet: { create: (v: unknown) => v, absoluteFill: {} },
 }));
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("../src/ui/theme", () => ({
   useTheme: () => ({ colors: { surface: "surface", raised: "raised", accentTint: "tint" }, type: {} }),
+  fonts: {},
 }));
 const { RecipeCover, cover_color } = await import("../src/ui/RecipeCover");
 const { UndoBar } = await import("../src/ui/UndoBar");

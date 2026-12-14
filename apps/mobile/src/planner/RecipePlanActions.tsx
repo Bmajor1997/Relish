@@ -60,7 +60,7 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
     try {
       if (await require_premium("planner")) await work();
     } catch (error) {
-      set_problem((error as Error).message || "Couldn't check your plan. Please try again.");
+      set_problem((error as Error).message || "Couldn't confirm your Premium membership. Check your connection and try again.");
     }
   }
   async function add_to_plan(target: PlanTarget) {

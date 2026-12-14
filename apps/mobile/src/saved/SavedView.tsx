@@ -103,7 +103,7 @@ export function SavedView() {
     try {
       if (await require_premium("folders")) set_moving(item);
     } catch {
-      set_sync_note("Couldn't check your plan. Please try again.");
+      set_sync_note("Couldn't confirm your Premium membership. Check your connection and try again.");
     }
   }
   async function move(item: SavedRecipe, to: string | null) {

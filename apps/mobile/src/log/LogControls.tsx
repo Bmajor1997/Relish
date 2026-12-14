@@ -1,9 +1,10 @@
 // The amount and the "when" controls shared by "Add to log" and the entry screen. Amounts move in quarters (¼, ½, ¾,
-// 1, 1¼…); the time moves in 15-minute steps and the day one day at a time, with "Now" to reset. No date picker
-// package is needed, and every control is a plain labelled button for screen readers.
+// 1, 1¼…). "When" is Today / Yesterday chips, the phone's own date and time pickers, and "Now"; every control is a
+// plain labelled button for screen readers.
 import { useState } from "react";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import DateTimePicker, { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
+import { Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { day_label } from "../planner/mealPlan";
 import type { Kind } from "../recipes/types";
 import { pressed_style } from "../ui/pressed";
@@ -99,6 +100,24 @@ export function AmountControl({ kind, amount, on_change }: { kind: Kind; amount:
   );
 }
 
+/** `at` moved to `days_back` days before today, keeping its time of day, never later than now. */
+export function on_day(at: string, days_back: number, now: Date): string {
+  const time = at_date(at);
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() - days_back, time.getHours(), time.getMinutes());
+  return local_at(next.getTime() > now.getTime() ? now : next);
+}
+
+/** The date part of `date` with the time of day of `at` (or the reverse), never later than now. */
+function combine(day: Date, time: Date, now: Date): string {
+  const next = new Date(day.getFullYear(), day.getMonth(), day.getDate(), time.getHours(), time.getMinutes());
+  return local_at(next.getTime() > now.getTime() ? now : next);
+}
+
+/**
+ * When something was eaten: Today and Yesterday as one-tap chips, "Earlier…" for the phone's own date picker, and the
+ * time as a pill that opens the phone's own time picker (Android's clock dialog; the compact picker on iOS). Never a
+ * time in the future.
+ */
 export function WhenControl({
   at,
   now,
@@ -110,32 +129,103 @@ export function WhenControl({
   on_change: (at: string) => void;
   on_now?: () => void;
 }) {
-  const { type } = useTheme();
+  const { type, colors } = useTheme();
   const styles = useThemedStyles(create_styles);
-  const latest = at >= local_at(now);
+  const date = at_date(at);
+  const today = local_at(now).slice(0, 10);
+  const yesterday = on_day(at, 1, now).slice(0, 10);
+  const day = at.slice(0, 10);
+  const older = day !== today && day !== yesterday;
+  const time = date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  function pick(mode: "date" | "time") {
+    if (Platform.OS !== "android") return;
+    DateTimePickerAndroid.open({
+      value: date,
+      mode,
+      is24Hour: false,
+      maximumDate: mode === "date" ? now : undefined,
+      onChange: (event, picked) => {
+        if (event.type !== "set" || !picked) return;
+        tick_haptic();
+        on_change(mode === "date" ? combine(picked, date, now) : combine(date, picked, now));
+      },
+    });
+  }
   return (
     <View>
       <Text style={type.label}>When</Text>
       <Text style={[styles.value, { textAlign: "left", marginTop: 4 }]} accessibilityLiveRegion="polite" testID="log-when">
         {when_label(at, now)}
       </Text>
-      <View style={styles.row}>
-        <Step icon="remove" label="A day earlier" onPress={() => on_change(shift_at(at, -1440, now))} />
-        <Text style={type.muted}>Day</Text>
-        <Step icon="add" label="A day later" disabled={latest} onPress={() => on_change(shift_at(at, 1440, now))} />
-        <View style={{ width: 12 }} />
-        <Step icon="remove" label="15 minutes earlier" onPress={() => on_change(shift_at(at, -15, now))} />
-        <Text style={type.muted}>Time</Text>
-        <Step icon="add" label="15 minutes later" disabled={latest} onPress={() => on_change(shift_at(at, 15, now))} />
+      <View style={styles.chips}>
+        {[
+          { label: "Today", on: day === today, press: () => on_change(on_day(at, 0, now)) },
+          { label: "Yesterday", on: day === yesterday, press: () => on_change(on_day(at, 1, now)) },
+        ].map((chip) => (
+          <Pressable
+            key={chip.label}
+            accessibilityRole="button"
+            accessibilityLabel={chip.label}
+            accessibilityState={{ selected: chip.on }}
+            onPress={() => {
+              tick_haptic();
+              chip.press();
+            }}
+            style={({ pressed }) => [styles.whenPill, chip.on && styles.pillOn, pressed_style(pressed)]}
+          >
+            <Text style={[styles.pillText, chip.on && { color: colors.accentText }]}>{chip.label}</Text>
+          </Pressable>
+        ))}
+        {Platform.OS === "android" ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={older ? `Date, ${day_label(day, now)}. Change` : "Earlier date"}
+            accessibilityState={{ selected: older }}
+            onPress={() => pick("date")}
+            style={({ pressed }) => [styles.whenPill, older && styles.pillOn, pressed_style(pressed)]}
+          >
+            <Ionicons name="calendar-outline" size={16} color={older ? colors.accentText : colors.text} accessible={false} />
+            <Text style={[styles.pillText, older && { color: colors.accentText }]}>{older ? day_label(day, now) : "Earlier…"}</Text>
+          </Pressable>
+        ) : (
+          <DateTimePicker
+            value={date}
+            mode="date"
+            display="compact"
+            maximumDate={now}
+            onChange={(_event: unknown, picked?: Date) => picked && on_change(combine(picked, date, now))}
+          />
+        )}
       </View>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Set to now"
-        onPress={on_now ?? (() => on_change(local_at(now)))}
-        style={{ paddingVertical: 8 }}
-      >
-        <Text style={styles.link}>Now</Text>
-      </Pressable>
+      <View style={styles.chips}>
+        {Platform.OS === "android" ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Time, ${time}. Change`}
+            onPress={() => pick("time")}
+            style={({ pressed }) => [styles.whenPill, pressed_style(pressed)]}
+            testID="log-when-time"
+          >
+            <Ionicons name="time-outline" size={16} color={colors.text} accessible={false} />
+            <Text style={styles.pillText}>{time}</Text>
+          </Pressable>
+        ) : (
+          <DateTimePicker
+            value={date}
+            mode="time"
+            display="compact"
+            onChange={(_event: unknown, picked?: Date) => picked && on_change(combine(date, picked, now))}
+          />
+        )}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Set to now"
+          onPress={on_now ?? (() => on_change(local_at(now)))}
+          style={({ pressed }) => [styles.whenPill, pressed_style(pressed)]}
+        >
+          <Text style={styles.pillText}>Now</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
@@ -291,6 +381,20 @@ const create_styles = (colors: Palette) =>
       fontSize: 16,
     },
     row: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 8, flexWrap: "wrap" },
+    // Selected is the accent (palette.ts: selected states), the rest a neutral outline.
+    whenPill: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      minHeight: 44,
+      paddingHorizontal: 16,
+      borderRadius: 22,
+      borderWidth: 1,
+      borderColor: colors.border,
+      backgroundColor: colors.surface,
+    },
+    pillOn: { backgroundColor: colors.accent, borderColor: colors.accent },
+    pillText: { color: colors.text, fontSize: 16, fontWeight: "600" },
     step: {
       width: 44,
       height: 44,
@@ -300,7 +404,7 @@ const create_styles = (colors: Palette) =>
       justifyContent: "center",
     },
     value: { color: colors.text, fontSize: 18, fontWeight: "700", minWidth: 120, textAlign: "center" },
-    chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
+    chips: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8, marginTop: 12 },
     chip: { minHeight: 40, paddingHorizontal: 16, borderRadius: 20, backgroundColor: colors.surface, justifyContent: "center" },
     chipText: { color: colors.text, fontWeight: "600" },
     link: { color: colors.text, fontWeight: "600", fontSize: 16 },

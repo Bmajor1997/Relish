@@ -21,6 +21,7 @@ import { open_kitchen } from "../../planner/kitchen";
 import { first_name, home_question } from "../../home/homeCopy";
 import { TonightCard } from "../../home/TonightCard";
 import { WrapButton } from "../../home/wrap/WeeklyWrap";
+import { OfflineBanner } from "../../ui/OfflineBanner";
 import { greeting } from "../../ui/greeting";
 import { PhotoCard } from "../../ui/PhotoCard";
 import { SavedCard } from "../../saved/SavedCard";
@@ -143,6 +144,7 @@ export default function HomeScreen() {
           </View>
           <WrapButton now={clock.now} />
         </View>
+        <OfflineBanner style={{ marginTop: 12, marginBottom: 0 }} />
         {allowance && (
           <View style={styles.badge}>
             <Text style={styles.badgeText}>{allowance}</Text>

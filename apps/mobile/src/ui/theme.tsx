@@ -10,15 +10,18 @@ export const fonts = { display: "Fraunces_600SemiBold", displayMedium: "Fraunces
 
 export { type AccentColor, DARK_COLORS, LIGHT_COLORS, type Palette, type Scheme };
 
+// Fixed-width digits everywhere, so totals and counters don't shift sideways as they change (1,093 → 1,111).
+const DIGITS = { fontVariant: ["tabular-nums" as const] };
+
 export function create_type(colors: Palette) {
   return StyleSheet.create({
-    display: { color: colors.text, fontSize: 28, lineHeight: 34, fontFamily: fonts.display },
-    title: { color: colors.text, fontSize: 24, lineHeight: 30, fontFamily: fonts.display },
-    heading: { color: colors.text, fontSize: 20, lineHeight: 26, fontFamily: fonts.display, marginTop: 24, marginBottom: 8 },
-    label: { color: colors.muted, fontSize: 12, fontWeight: "600", letterSpacing: 0.6 },
-    body: { color: colors.text, fontSize: 16, lineHeight: 24 },
-    muted: { color: colors.muted, fontSize: 14, lineHeight: 20 },
-    error: { color: colors.danger, fontSize: 16, lineHeight: 24 },
+    display: { ...DIGITS, color: colors.text, fontSize: 28, lineHeight: 34, fontFamily: fonts.display },
+    title: { ...DIGITS, color: colors.text, fontSize: 24, lineHeight: 30, fontFamily: fonts.display },
+    heading: { ...DIGITS, color: colors.text, fontSize: 20, lineHeight: 26, fontFamily: fonts.display, marginTop: 24, marginBottom: 8 },
+    label: { ...DIGITS, color: colors.muted, fontSize: 12, fontWeight: "600", letterSpacing: 0.6 },
+    body: { ...DIGITS, color: colors.text, fontSize: 16, lineHeight: 24 },
+    muted: { ...DIGITS, color: colors.muted, fontSize: 14, lineHeight: 20 },
+    error: { ...DIGITS, color: colors.danger, fontSize: 16, lineHeight: 24 },
   });
 }
 
@@ -84,12 +87,17 @@ export function Button({
       accessibilityState={{ disabled: disabled || busy, busy }}
       disabled={disabled || busy}
       onPress={onPress}
-      style={({ pressed }) => [styles.button, primary ? styles.primary : styles.secondary, (pressed || disabled) && { opacity: 0.7 }]}
+      // Disabled is neutral gray, never a faded accent (a dim coral reads as an error or a warning).
+      style={({ pressed }) => [
+        styles.button,
+        disabled && !busy ? styles.disabled : primary ? styles.primary : styles.secondary,
+        pressed_style(pressed),
+      ]}
     >
       {busy ? (
         <ActivityIndicator color={primary ? colors.accentText : colors.text} />
       ) : (
-        <Text style={[styles.label, { color: primary ? colors.accentText : colors.text }]}>{label}</Text>
+        <Text style={[styles.label, { color: disabled ? colors.muted : primary ? colors.accentText : colors.text }]}>{label}</Text>
       )}
     </Pressable>
   );
@@ -165,6 +173,7 @@ const create_styles = (colors: Palette) =>
     button: { minHeight: 52, borderRadius: 26, paddingHorizontal: 20, alignItems: "center", justifyContent: "center", marginTop: 12 },
     primary: { backgroundColor: colors.accent },
     secondary: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+    disabled: { backgroundColor: colors.raised },
     label: { fontSize: 16, fontWeight: "700" },
     chip: {
       minHeight: 48,

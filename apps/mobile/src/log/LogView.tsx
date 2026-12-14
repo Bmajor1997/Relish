@@ -10,6 +10,7 @@ import { useApp } from "../AppContext";
 import { day_key, day_label } from "../planner/mealPlan";
 import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { useLocalClock } from "../ui/useLocalClock";
+import { OfflineBanner } from "../ui/OfflineBanner";
 import { entry_calories } from "./calories";
 import { calorie_total, DailyCalories, ManualLogForm, MissingCalorieAction } from "./CalorieLogControls";
 import { EmptyState } from "../ui/EmptyState";
@@ -18,6 +19,8 @@ import { quick_picks, relog } from "./quickRelog";
 import { resume_pending } from "./pendingEstimates";
 import { take_removal } from "./removalUndo";
 import { LogSheet } from "./LogSheet";
+import { FreshWash } from "./FreshWash";
+import { done_haptic } from "../ui/haptics";
 import { amount_label, at_date, sort_log, type LogEntry, type PortionLogStore, type WaterDay } from "./portionLog";
 import { day_extras, entry_alcohol_calories, entry_extras } from "./extras";
 import { AllNutrition, MacroLegend, MacroRow, TodayCard } from "./LogExtras";
@@ -81,6 +84,8 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
   const [water, set_water] = useState<Record<string, WaterDay>>({});
   const undoing = useRef(false);
   const expire_undo = useCallback(() => set_history(null), []);
+  // The entry just added gets a brief wash in the list (see FreshWash).
+  const fresh_id = history?.action === "add" ? history.entry.id : null;
   const [failed, set_failed] = useState(false);
   // "Today" moves on at midnight and when the app comes back to the front, even if this screen stays open.
   const { now, refresh: refresh_clock } = useLocalClock();
@@ -211,6 +216,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
       const added = await relog(log, entry);
       set_entries((current) => sort_log([...(current ?? []), added]));
       set_history({ action: "add", entry: added, message: `Logged ${entry_title(added)}` });
+      done_haptic();
       set_failed(false);
     } catch {
       set_failed(true);
@@ -254,6 +260,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
       <ScrollView contentContainerStyle={styles.pad} keyboardShouldPersistTaps="handled">
         {/* The ⓘ sits on the Today card's header row; on its own only until the log has loaded. */}
         {entries === null && help_button(false)}
+        <OfflineBanner />
         <IntroCard screen="log" />
         {failed && <Notice tone="error">{"Couldn't open your log. Please try again."}</Notice>}
         {/* One card for today: calories and the colored goal bar (when shown), the three main macros, then "Show all
@@ -357,6 +364,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
                   style={({ pressed }) => [styles.row, pressed_style(pressed)]}
                   testID={`log-entry-${e.id}`}
                 >
+                  {fresh_id === e.id && <FreshWash />}
                   <Ionicons
                     name={e.kind === "cocktail" ? "wine-outline" : "restaurant-outline"}
                     size={22}
@@ -406,6 +414,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
             set_prefill(null);
             set_entries((current) => sort_log([...(current ?? []).filter((item) => item.id !== entry.id), entry]));
             set_history({ action: "add", entry });
+            done_haptic();
             void reload();
           }}
           on_cancel={() => {

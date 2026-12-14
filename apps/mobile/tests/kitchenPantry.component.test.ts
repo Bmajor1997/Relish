@@ -63,6 +63,7 @@ vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ t
 vi.mock("../src/ui/theme", () => ({
   useTheme: () => ({ colors: {}, type: {} }),
   useThemedStyles: (f: (c: object) => unknown) => f({}),
+  fonts: {},
   Button: (props: { label: string }) => createElement("Button", props),
   Notice: (props: { children: string }) => createElement("Notice", null, props.children),
   Chip: (props: { label: string }) => createElement("Chip", props),

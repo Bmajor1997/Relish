@@ -745,7 +745,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
       router.push({ pathname: "/upgrade", params: { reason: "versions" } });
     } catch {
       if (!active()) return false;
-      set_problem("Couldn't check your plan. Please try again.");
+      set_problem("Couldn't confirm your Premium membership. Check your connection and try again.");
     }
     return false;
   }
@@ -858,7 +858,9 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
       else if (error instanceof OwnRecipeLimitError) router.push({ pathname: "/upgrade", params: { reason: "own_recipes" } });
       else
         set_save_problem(
-          error instanceof ApiError ? "Couldn't check your plan to save this recipe. Please try again." : (error as Error).message,
+          error instanceof ApiError
+            ? "Couldn't confirm your Premium membership to save this recipe. Check your connection and try again."
+            : (error as Error).message,
         );
     } finally {
       saving.current = false;

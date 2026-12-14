@@ -198,7 +198,7 @@ it("adds a manual drink and updates today's total and optional goal", async () =
   await press(kitchen, "Edit calories");
   await type_into(kitchen, "Calories for what you had", "300");
   await press(kitchen, "When: Now");
-  await press(kitchen, "A day earlier");
+  await press(kitchen, "Yesterday");
   const when = kitchen.root
     .findAllByProps({ accessibilityRole: "button" })
     .find((node) => String(node.props.accessibilityLabel).startsWith("When: Yesterday"))!;
@@ -254,7 +254,7 @@ it("recalculates the affected day after an entry is edited and moved", async () 
   mocks.params = { id: entry.id };
   const editor = await render(createElement(LogEntryScreen));
   await type_into(editor, "Calories eaten or drunk", "350");
-  await press(editor, "A day earlier");
+  await press(editor, "Yesterday");
   await press(editor, "Save changes");
   expect(mocks.back).toHaveBeenCalledOnce();
   await act(async () => editor.unmount());
@@ -508,7 +508,7 @@ it("an estimate failure remains savable as pending and explains manual calories"
   await act(async () => {
     await new Promise((resolve) => setTimeout(resolve, 650));
   });
-  expect(JSON.stringify(form.toJSON())).toContain("Couldn't estimate. You can type the calories.");
+  expect(JSON.stringify(form.toJSON())).toContain("No estimate right now. Save it and the nutrition fills in later, or type the calories.");
   await press(form, "Save entry");
   expect(saved.mock.calls[0][0].pending).toBeDefined();
   await act(async () => form.unmount());
@@ -614,7 +614,12 @@ it("editing only an estimated entry's time keeps About in the entry and daily to
   mocks.app = { log };
   mocks.params = { id: entry.id };
   const screen = await render(createElement(LogEntryScreen));
-  await press(screen, "15 minutes earlier");
+  // The phone's own time picker (stubbed): 11:45 is chosen.
+  const { DateTimePickerAndroid } = await import("@react-native-community/datetimepicker");
+  vi.mocked(DateTimePickerAndroid.open).mockImplementationOnce(({ onChange }) =>
+    onChange?.({ type: "set", nativeEvent: { timestamp: 0, utcOffset: 0 } }, new Date(2026, 11, 9, 11, 45)),
+  );
+  await press(screen, "Time, 12:00 PM. Change");
   await press(screen, "Save changes");
   expect(await log.get(entry.id)).toMatchObject({ at: "2026-12-09T11:45", estimated: true });
   await act(async () => screen.unmount());

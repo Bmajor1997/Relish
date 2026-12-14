@@ -1,4 +1,5 @@
 import { parse_estimate } from "../log/estimate";
+import { report_reachable } from "./connection";
 // Talks to the Recipeak backend. The OpenAI key never reaches the phone: only the user's Firebase ID token is sent.
 import {
   parse_allowance,
@@ -77,6 +78,7 @@ export function create_api({ baseUrl, id_token, fetch_impl = fetch, timeoutMs = 
         body: init.body === undefined ? undefined : JSON.stringify(init.body),
       });
       const json: unknown = await response.json().catch(() => null);
+      report_reachable(true);
       if (!response.ok) {
         const body = (json ?? {}) as { error?: unknown; code?: unknown };
         const message = typeof body.error === "string" && body.error.length < 300 ? body.error : "Something went wrong. Please try again.";
@@ -86,6 +88,7 @@ export function create_api({ baseUrl, id_token, fetch_impl = fetch, timeoutMs = 
     } catch (error) {
       if (error instanceof ApiError) throw error;
       // React Native doesn't always name an aborted request "AbortError", so check the timer's signal too.
+      report_reachable(false);
       if (controller.signal.aborted || (error as Error)?.name === "AbortError")
         throw new ApiError("That took too long. Check your connection and try again.", 0);
       throw new ApiError("Couldn't reach the recipe server. Check your connection and try again.", 0);

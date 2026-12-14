@@ -27,7 +27,6 @@ vi.mock("@react-native-async-storage/async-storage", () => ({
   },
 }));
 vi.mock("expo-router", () => ({ router: { push: mocks.push } }));
-vi.mock("expo-sharing", () => ({ isAvailableAsync: async () => true, shareAsync: vi.fn(async () => undefined) }));
 vi.mock("react-native-view-shot", () => ({ captureRef: vi.fn(async () => "file:///wrap.png") }));
 vi.mock("expo-linear-gradient", () => ({ LinearGradient: "Gradient" }));
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));

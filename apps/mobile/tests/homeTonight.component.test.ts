@@ -43,7 +43,7 @@ vi.mock("react-native", () => ({
   StyleSheet: { create: (value: unknown) => value },
 }));
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
-vi.mock("../src/ui/theme", () => ({ useTheme: () => ({ colors: {}, type: {} }) }));
+vi.mock("../src/ui/theme", () => ({ useTheme: () => ({ colors: {}, type: {} }), fonts: {} }));
 vi.mock("../src/AppContext", () => ({
   useApp: () => ({ plan: mocks.plan, set_current: mocks.current, api: { image_uri: (path: string | null) => path } }),
 }));

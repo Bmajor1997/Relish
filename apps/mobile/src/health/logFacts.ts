@@ -85,6 +85,13 @@ export function grams_text(grams: number): string {
   return grams > 0 && grams < 1 ? "<1" : Math.round(grams).toLocaleString("en-US");
 }
 
+/**
+ * Before a total that only some of the day's entries know ("≥20 g"): a minimum. One footnote under the numbers explains
+ * it (PARTIAL_NOTE), instead of "(partial)" after every one. Screen readers hear "at least 20 grams, partial".
+ */
+export const PARTIAL_MARK = "≥";
+export const PARTIAL_NOTE = "≥ Some of today's entries don't say how much, so this is at least the amount.";
+
 /** Shown when nothing logged today has a number for a nutrient, in place of a misleading "0 g". */
 export const NOT_KNOWN_MARK = "—";
 
@@ -103,7 +110,7 @@ export function extra_part(totals: ExtraTotals, key: ExtraKey): ExtraPart {
   const spoken_unit = amount === 1 || under_a_gram ? spoken.replace(/s$/, "") : spoken.endsWith("s") ? spoken : `${spoken}s`;
   const said = under_a_gram ? `less than 1 ${spoken_unit}` : `${amount.toLocaleString("en-US")} ${spoken_unit}`;
   return totals.known[key] < totals.entries
-    ? { key, label, value: `At least ${shown} (partial)`, spoken: `at least ${said}, partial` }
+    ? { key, label, value: `${PARTIAL_MARK}${shown}`, spoken: `at least ${said}, partial` }
     : { key, label, value: shown, spoken: said };
 }
 

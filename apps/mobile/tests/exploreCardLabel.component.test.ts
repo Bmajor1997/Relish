@@ -78,6 +78,7 @@ vi.mock("react-native", async () => {
 });
 vi.mock("../src/ui/theme", () => ({
   useTheme: () => ({ colors: {}, type: {} }),
+  useThemedStyles: (f: (c: object) => unknown) => f({}),
   fonts: {},
   Chip: (props: { label: string }) => createElement("Chip", props),
 }));

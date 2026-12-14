@@ -14,6 +14,7 @@ import { NutrientGrid } from "../recipes/NutritionPanel";
 import { useHealthSettings } from "../health/useHealth";
 import { entry_extras, estimate_nutrient_parts, extras_summary } from "../log/extras";
 import { fill_pending } from "../log/pendingEstimates";
+import { done_haptic } from "../ui/haptics";
 import { nutrient_rows, scale_nutrients } from "../recipes/nutrition";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 
@@ -22,6 +23,8 @@ export default function LogEntryScreen() {
   const styles = useThemedStyles(create_styles);
   const { log, set_current, api, user } = useApp();
   const [refreshing, set_refreshing] = useState(false);
+  // A quiet line (not an error) when nutrition can't be estimated yet.
+  const [note, set_note] = useState<string | null>(null);
   const { show_calories } = useHealthSettings();
   const { id, focus } = useLocalSearchParams<{ id?: string; focus?: string }>();
   const [entry, set_entry] = useState<LogEntry | null | undefined>(undefined);
@@ -94,6 +97,7 @@ export default function LogEntryScreen() {
         ...(entry.manual && (value === null || value === entry.calories) ? {} : { calories: value }),
         ...(entry.manual ? { name } : { amount }),
       });
+      done_haptic();
       if (mounted.current && focused.current) router.back();
     } catch (error) {
       set_problem(error instanceof Error ? error.message : "Couldn't save the change. Please try again.");
@@ -119,16 +123,16 @@ export default function LogEntryScreen() {
   async function refresh_nutrition() {
     if (!entry?.manual || !log || !user || refreshing) return;
     set_refreshing(true);
-    set_problem(null);
+    set_note(null);
     try {
       const asked = await log.refresh_nutrition(entry.id);
       if (asked) await fill_pending(log, api, user.uid, asked);
       const fresh = await log.get(entry.id);
       if (!mounted.current) return;
       if (fresh?.manual && !fresh.pending) set_entry(fresh);
-      else set_problem("Couldn't estimate the nutrition right now. It will fill in when it can.");
+      else set_note("No estimate right now. The nutrition fills in by itself when it can.");
     } catch {
-      if (mounted.current) set_problem("Couldn't estimate the nutrition right now.");
+      if (mounted.current) set_note("No estimate right now. The nutrition fills in by itself when it can.");
     } finally {
       if (mounted.current) set_refreshing(false);
     }
@@ -209,6 +213,7 @@ export default function LogEntryScreen() {
               disabled={busy || refreshing || changed}
               onPress={() => void refresh_nutrition()}
             />
+            {note && <Notice>{note}</Notice>}
           </View>
         )}
         {problem && <Notice tone="error">{problem}</Notice>}

@@ -5,7 +5,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { type ReactNode, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { main_parts, more_parts, NOT_KNOWN_MARK, type ExtraPart, type ExtraTotals } from "../health/logFacts";
+import { main_parts, more_parts, NOT_KNOWN_MARK, PARTIAL_MARK, PARTIAL_NOTE, type ExtraPart, type ExtraTotals } from "../health/logFacts";
 import type { LegendItem, MacroKey } from "../health/macros";
 import { WATER_GLASS_FL_OZ } from "../health/rules";
 import type { WaterDay } from "./portionLog";
@@ -76,6 +76,11 @@ export function MacroLegend({ items, covered = false }: { items: readonly Legend
           )}
         </View>
       ))}
+      {!covered && items.some((item) => item.value.startsWith(PARTIAL_MARK)) && (
+        <Text style={[type.muted, styles.footnote]} testID="macro-partial-note">
+          {PARTIAL_NOTE}
+        </Text>
+      )}
     </View>
   );
 }
@@ -162,6 +167,7 @@ export function AllNutrition({
               </View>
             ))}
           </View>
+          {parts.some((p) => p.value.startsWith(PARTIAL_MARK)) && <Text style={type.muted}>{PARTIAL_NOTE}</Text>}
           {show_calories && <Text style={type.muted}>Daily amounts · these aren’t extra sections of the calorie ring.</Text>}
           <Pressable
             accessibilityRole="button"
@@ -206,6 +212,7 @@ const create_styles = (colors: Palette) =>
     legendItem: { flexGrow: 1, flexBasis: "28%", minWidth: 88, gap: 2 },
     legendName: { flexDirection: "row", alignItems: "center", gap: 8 },
     dot: { width: 10, height: 10, borderRadius: 5, flexShrink: 0 },
+    footnote: { flexBasis: "100%" },
     number: { fontWeight: "600", fontVariant: ["tabular-nums"] },
     list: { gap: 8, paddingTop: 4 },
     rows: { gap: 8 },

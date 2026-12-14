@@ -73,6 +73,7 @@ export function ManualLogForm({
   const [recent, set_recent] = useState<LogEntry[]>([]);
   const [busy, set_busy] = useState(false);
   const [problem, set_problem] = useState("");
+  const [no_estimate, set_no_estimate] = useState(false);
   const saving = useRef(false);
   const request_revision = useRef(0);
   const [query_revision, set_query_revision] = useState(0);
@@ -119,14 +120,13 @@ export function ManualLogForm({
       (value) => {
         if (mounted.current && latest_key.current === key && request_revision.current === revision) {
           set_estimate({ key, answer: value });
-          set_problem("");
+          set_no_estimate(false);
         }
       },
       () => {
         if (mounted.current && latest_key.current === key && request_revision.current === revision)
-          set_problem(
-            show_calories ? "Couldn't estimate. You can type the calories." : "Couldn't estimate it right now. You can still add it.",
-          );
+          // Not an error: the entry still saves, and its nutrition fills in later (one quiet line, never red).
+          set_no_estimate(true);
       },
     );
     return promise;
@@ -163,6 +163,7 @@ export function ManualLogForm({
     set_kind(guess_log_kind(text));
     set_multiplier(1);
     set_problem("");
+    set_no_estimate(false);
   }
   async function add() {
     if (saving.current || !name.trim()) return;
@@ -257,12 +258,14 @@ export function ManualLogForm({
               quantity,
               unit,
               grams_or_ml: 0,
-              calories: Math.round(calories),
+              // Unrounded, like the saved entry (estimate_for_portion), so 2 servings of a 471.6-calorie recipe read
+              // "About 943" here and in the Log, not 944 here and 943 there.
+              calories,
               ...stored_extras(extras),
               confidence: "high",
             },
           ],
-          total_calories: Math.round(calories),
+          total_calories: calories,
           understood_as: `${item.entry?.manual ? "1 portion" : amount_label(next_kind, quantity)} ${item.label}`,
         },
       });
@@ -406,13 +409,29 @@ export function ManualLogForm({
           </>
         ) : name.trim() ? (
           <View style={styles_total}>
-            <Text style={type.muted}>{show_calories ? "Calories pending" : "Details pending"}</Text>
+            <Text
+              style={[type.muted, { flexShrink: 1 }]}
+              testID="estimate-pending"
+              onPress={show_calories ? () => set_editing(true) : undefined}
+              suppressHighlighting
+            >
+              {no_estimate
+                ? show_calories
+                  ? "No estimate right now. Save it and the nutrition fills in later, or type the calories."
+                  : "No estimate right now. Save it and the details fill in later."
+                : show_calories
+                  ? "Calories pending"
+                  : "Details pending"}
+            </Text>
             {show_calories && edit_button}
           </View>
         ) : null}
         {!!problem && <Notice tone="error">{problem}</Notice>}
       </View>
-      {show_calories && editing && <LogInput label="Calories for what you had" value={override} on_change={set_override} numeric />}
+      {/* Opens focused, on the number pad, so typing calories is one tap from the pencil or the pending line. */}
+      {show_calories && editing && (
+        <LogInput label="Calories for what you had" value={override} on_change={set_override} numeric auto_focus select_all />
+      )}
       <CompactLogTime at={at} on_change={set_at} />
     </LogSheet>
   );

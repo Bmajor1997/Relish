@@ -86,6 +86,7 @@ describe("the ring's arcs", () => {
             };
           },
           withTiming: keep_value,
+          withSpring: keep_value,
         },
         "../health/macros": { ring_arcs },
         "../ui/theme": { useTheme: () => ({ colors: DARK_COLORS }) },
@@ -149,12 +150,13 @@ describe("drawing the ring", () => {
     expect(lengths[2]).toBeCloseTo(arc_dash(0.165).length, 6);
   });
   it("sweeps in when the Log opens, with motion on", async () => {
-    motion_mock.timing.mockClear();
+    motion_mock.spring.mockClear();
     const tree = await render();
     const first = tree.root.findAllByType("Circle")[1];
     // It starts from nothing and animates to the full amount.
     expect((first.props.animatedProps as { strokeDasharray: number[] }).strokeDasharray[0]).toBe(0);
-    expect(motion_mock.timing).toHaveBeenCalledWith(1, { duration: 700 });
+    // A clamped spring: it settles softly and never sweeps past its share.
+    expect(motion_mock.spring).toHaveBeenCalledWith(1, { damping: 20, stiffness: 90, overshootClamping: true });
   });
   it("is hidden from screen readers itself: its container says the sentence", async () => {
     const tree = await render();

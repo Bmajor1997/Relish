@@ -1,5 +1,6 @@
 // The meal planner (Premium): recipes on a day and a meal, moved or removed as plans change, and one shopping list
 // for the week ahead that leaves out what the pantry already has.
+import { OfflineBanner } from "../ui/OfflineBanner";
 import { PlanDays } from "./PlanDays";
 import { KitchenHeader, KitchenSheet } from "../ui/KitchenHeader";
 import { UndoBar } from "../ui/UndoBar";
@@ -246,6 +247,7 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
             count={`${this_week.length} ${this_week.length === 1 ? "meal" : "meals"} this week`}
             help="Pick a day and add a recipe beside any meal. Move a recipe to change its day or slot. Add ingredients to your list once the week is planned."
           />
+          <OfflineBanner />
           <IntroCard screen="plan" />
           <PlanDays days={days} day={day} onSelect={set_day} counts={counts} today={today} />
           {!!summary && (

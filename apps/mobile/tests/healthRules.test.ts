@@ -428,14 +428,14 @@ describe("the log", () => {
       known: { protein_g: 2, fiber_g: 2, fruit_veg_servings: 2, carbs_g: 0, fat_g: 0 },
     });
     expect([...main_parts(totals), ...more_parts(totals, 1)].map((p) => `${p.label} ${p.value}`)).toEqual([
-      "Protein At least 42 g (partial)",
+      "Protein ≥42 g",
       "Carbs —",
       "Fat —",
       "Sugar —",
-      "Fiber At least 8 g (partial)",
+      "Fiber ≥8 g",
       "Saturated fat —",
       "Sodium —",
-      "Fruit and veg At least 3.5 servings (partial)",
+      "Fruit and veg ≥3.5 servings",
       "Water 1 glass",
     ]);
     expect(fruit_veg_servings(160, 0)).toBe(2);
@@ -500,8 +500,8 @@ it("daily nutrient displays hide unknown numbers, and keep partial and measured 
   expect(nothing.map((p) => p.spoken)).toEqual(["not known", "not known", "not known"]);
   expect(main_parts(extra_totals([])).map((p) => p.value)).toEqual(["—", "—", "—"]);
   const partial = extra_totals([{ protein_g: 20, fiber_g: null, fruit_veg_servings: 0 }, unknown]);
-  expect(extra_part(partial, "protein_g")).toMatchObject({ value: "At least 20 g (partial)", spoken: "at least 20 grams, partial" });
-  expect(more_parts(partial, 0).map((p) => p.value)).toEqual(["—", "—", "—", "—", "At least 0 servings (partial)", "0 glasses"]);
+  expect(extra_part(partial, "protein_g")).toMatchObject({ value: "≥20 g", spoken: "at least 20 grams, partial" });
+  expect(more_parts(partial, 0).map((p) => p.value)).toEqual(["—", "—", "—", "—", "≥0 servings", "0 glasses"]);
   const zero = extra_totals([{ protein_g: 0, fiber_g: 0, fruit_veg_servings: 0, carbs_g: 0, fat_g: 0, sodium_mg: 0 }]);
   expect(main_parts(zero).map((p) => p.value)).toEqual(["0 g", "0 g", "0 g"]);
   expect(extra_part(zero, "sodium_mg")).toMatchObject({ value: "0 mg", spoken: "0 milligrams" });
