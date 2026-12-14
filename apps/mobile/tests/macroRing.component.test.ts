@@ -62,6 +62,7 @@ describe("the ring's arcs", () => {
       type Worklet = (() => unknown) & { __initData: { code: string }; __closure: Record<string, unknown> | unknown[] };
       const callbacks: Worklet[] = [];
       const exported: Record<string, unknown> = {};
+      const keep_value = <T,>(value: T): T => value;
       const modules: Record<string, unknown> = {
         react: require_module("react"),
         "react/jsx-runtime": require_module("react/jsx-runtime"),
@@ -69,7 +70,7 @@ describe("the ring's arcs", () => {
         "react-native-svg": { __esModule: true, default: "Svg", Circle: "Circle", G: "G" },
         "react-native-reanimated": {
           __esModule: true,
-          default: { createAnimatedComponent: (value: unknown) => value },
+          default: { createAnimatedComponent: keep_value },
           useAnimatedProps: (callback: Worklet) => {
             callbacks.push(callback);
             return {};
@@ -84,7 +85,7 @@ describe("the ring's arcs", () => {
               },
             };
           },
-          withTiming: (value: number) => value,
+          withTiming: keep_value,
         },
         "../health/macros": { ring_arcs },
         "../ui/theme": { useTheme: () => ({ colors: DARK_COLORS }) },
