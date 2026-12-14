@@ -20,8 +20,8 @@ export function TipsProvider({ children }: { children: ReactNode }) {
     let live = true;
     store.load().then(
       (next) => live && set_seen(next),
-      // Storage could not be read: skip the tips rather than show them every launch.
-      () => live && set_seen(new Set(["photo-wall", "snap", "share"])),
+      // Suppress the tip if storage could not be read.
+      () => live && set_seen(new Set(["snap"])),
     );
     return () => {
       live = false;

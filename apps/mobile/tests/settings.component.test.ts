@@ -155,6 +155,9 @@ describe("Settings interactions", () => {
     const tree = await render(createElement(SettingsDetails, { category: "health" }));
     await act(async () => new Promise((r) => setTimeout(r, 0)));
     const input = () => tree.root.findAll((i) => i.type === "TextInput" && i.props.accessibilityLabel === "Daily calorie goal")[0];
+    expect(input()).toBeUndefined();
+    expect(text(tree)).toContain("2,000 cal/day");
+    await press(tree, "Daily calorie goal");
     expect(input().props.value).toBe("2000");
     await act(async () => (input().props.onChangeText as (t: string) => void)("900"));
     await press(tree, "Save goal");
@@ -163,13 +166,18 @@ describe("Settings interactions", () => {
     await act(async () => (input().props.onChangeText as (t: string) => void)("1800"));
     await press(tree, "Save goal");
     expect(mocks.set_goals).toHaveBeenLastCalledWith({ daily: 1800 });
-    expect(text(tree)).toContain("Daily: 1,800 calories");
+    expect(text(tree)).toContain("1,800 cal/day");
+    expect(input()).toBeUndefined();
+    await press(tree, "Water glass size");
     const size = (label: string) =>
       tree.root.findAll((i) => i.props.accessibilityRole === "radio" && i.props.accessibilityLabel === label)[0];
     expect(size("8 fl oz").props.accessibilityState).toEqual({ checked: true });
     await press(tree, "16 fl oz");
     const saved = JSON.parse(String(mocks.set.mock.calls.at(-1)![1])) as Record<string, unknown>;
     expect(saved.water_glass_fl_oz).toBe(16);
+    expect(size("16 fl oz")).toBeUndefined();
+    expect(text(tree)).toContain("16 fl oz");
+    await press(tree, "Water glass size");
     expect(size("16 fl oz").props.accessibilityState).toEqual({ checked: true });
   });
   it("offers one daily goal: no Daily | Weekly choice and no weekly goal (D1)", async () => {
@@ -179,12 +187,14 @@ describe("Settings interactions", () => {
     expect(tree.root.findAll((i) => i.props.accessibilityRole === "tab")).toHaveLength(0);
     expect(tree.root.findAll((i) => i.type === "TextInput" && i.props.accessibilityLabel === "Weekly calorie goal")).toHaveLength(0);
     expect(text(tree)).not.toMatch(/weekly|Monday to Sunday/i);
-    expect(text(tree)).toContain("Daily: 2,000 calories");
+    expect(text(tree)).toContain("2,000 cal/day");
   });
-  it("asks what the person would like more of, and saves Show calories, under Health & nutrition", async () => {
+  it("lets people change their onboarding goals and calorie visibility from the compact settings", async () => {
     const tree = await render(createElement(SettingsDetails, { category: "health" }));
     const choice = (label: string) => tree.root.findByProps({ accessibilityLabel: label, accessibilityRole: "checkbox" });
-    expect(text(tree)).toContain("What would you like more of?");
+    expect(text(tree)).toContain("None selected");
+    expect(text(tree)).not.toContain("More protein");
+    await press(tree, "Recommendation goals");
     expect(choice("None of these").props.accessibilityState).toEqual({ checked: true });
     await press(tree, "More protein");
     await press(tree, "Fewer drinks");
@@ -193,7 +203,7 @@ describe("Settings interactions", () => {
     expect(saved().goals).toEqual(["more-protein", "fewer-drinks"]);
     expect(choice("More protein").props.accessibilityState).toEqual({ checked: true });
     expect(choice("None of these").props.accessibilityState).toEqual({ checked: false });
-    expect(choice("More protein").props.accessibilityHint).toBeTruthy();
+    expect(text(tree)).toContain("2 selected");
     await press(tree, "None of these");
     expect(saved().goals).toEqual([]);
     const show = tree.root.findByProps({ accessibilityLabel: "Show calories" });
@@ -201,12 +211,13 @@ describe("Settings interactions", () => {
     await act(async () => (show.props.onValueChange as (v: boolean) => void)(false));
     expect(saved().show_calories).toBe(false);
     expect(tree.root.findByProps({ accessibilityLabel: "Show calories" }).props.value).toBe(false);
+    expect(text(tree)).not.toContain("Daily calorie goal");
   });
   it("Help explains nutrition and calories, with the estimate note", async () => {
     const tree = await render(createElement(SettingsDetails, { category: "help" }));
     expect(text(tree)).toContain("Nutrition and calories");
     expect(text(tree)).toContain("Calories and nutrition are estimates to guide you, not medical advice.");
-    // "What's new": the same lines as the one-time introductions.
+    // The feature notes stay available in Help.
     expect(text(tree)).toContain("What's new");
     const { WHATS_NEW } = await import("../src/health/copy");
     for (const line of Object.values(WHATS_NEW)) expect(text(tree)).toContain(line.replace(/^New: /, ""));

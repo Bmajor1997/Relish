@@ -26,7 +26,6 @@ import { useTips } from "../tips/TipsProvider";
 import { APPEARANCES, type Appearance } from "./preferences";
 import { ACCENT_COLORS, type AccentColor, palette_for } from "../ui/palette";
 import { CATEGORIES, type Category, Group, Row, SettingsScreen } from "./SettingsUI";
-import { INTRO_SCREENS } from "../health/introductions";
 import { pressed_style } from "../ui/pressed";
 
 /** How this account signs in, for the account card. */
@@ -671,7 +670,7 @@ function Help() {
   return (
     <>
       <Button
-        label={tips_reset ? "Tips will show again" : "Show tips again"}
+        label={tips_reset ? "Camera tip will show on Home" : "Show camera tip again"}
         variant="secondary"
         onPress={() => {
           tips.reset();
@@ -684,6 +683,13 @@ function Help() {
       <Text style={type.body}>
         Tap Snap, take a photo or choose one from your gallery, then tap Send. Choose another match if needed. Open a recipe to adjust
         servings, request a diet version, save it, or share its text.
+      </Text>
+      <Text accessibilityRole="header" style={type.heading}>
+        Use your Kitchen
+      </Text>
+      <Text style={type.body}>
+        Saved recipes are in Kitchen. Add ingredients in Pantry, then tap Explore recipes to see matches. In Meal plan, choose recipes for
+        the week and send their ingredients to your shopping list. To track what you had, use Add food or drink in the Log.
       </Text>
       <Text accessibilityRole="header" style={type.heading}>
         Photos &amp; AI
@@ -713,8 +719,8 @@ function Help() {
         What&apos;s new
       </Text>
       <View testID="whats-new">
-        {INTRO_SCREENS.map((screen) => (
-          <Text key={screen} style={type.body}>{`• ${WHATS_NEW[screen].replace(/^New: /, "")}`}</Text>
+        {Object.entries(WHATS_NEW).map(([screen, line]) => (
+          <Text key={screen} style={type.body}>{`• ${line.replace(/^New: /, "")}`}</Text>
         ))}
       </View>
       <Text accessibilityRole="header" style={type.heading}>

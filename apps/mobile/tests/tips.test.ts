@@ -12,14 +12,10 @@ function memory_storage() {
 }
 
 describe("one-time tips", () => {
-  it("shows the photo-wall tip first, then Snap, and the share tip whenever it's unseen", () => {
-    const none = new Set<Tip>();
-    expect(tip_is_due("photo-wall", none)).toBe(true);
-    expect(tip_is_due("snap", none)).toBe(false);
-    expect(tip_is_due("share", none)).toBe(true);
-    const wall_seen = new Set<Tip>(["photo-wall"]);
-    expect(tip_is_due("snap", wall_seen)).toBe(true);
-    expect(tip_is_due("photo-wall", wall_seen)).toBe(false);
+  it("shows Snap by itself and preserves dismissal from older installs", () => {
+    expect(tip_is_due("snap", new Set<Tip>())).toBe(true);
+    expect(tip_is_due("snap", parse_seen_tips('["photo-wall","share"]'))).toBe(true);
+    expect(tip_is_due("snap", parse_seen_tips('["photo-wall","snap","share"]'))).toBe(false);
   });
 
   it("remembers seen tips, ignores damaged values, and can show them all again", async () => {
@@ -27,8 +23,8 @@ describe("one-time tips", () => {
     expect(parse_seen_tips('["snap","made-up",3]')).toEqual(new Set(["snap"]));
     const storage = memory_storage();
     const store = create_tip_store(storage);
-    await store.save(new Set<Tip>(["photo-wall", "share"]));
-    expect(await store.load()).toEqual(new Set(["photo-wall", "share"]));
+    await store.save(new Set<Tip>(["snap"]));
+    expect(await store.load()).toEqual(new Set(["snap"]));
     await store.reset();
     expect(await store.load()).toEqual(new Set());
   });

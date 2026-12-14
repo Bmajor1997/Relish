@@ -25,7 +25,6 @@ import { bar_summary, macro_legend, macro_sections, with_shares } from "../healt
 import { NUTRITION_DISCLAIMER } from "../health/copy";
 import { monday_to_sunday, tracked_goal, week_chart, week_stats, type CalorieGoals } from "../health/logFacts";
 import { useHealthSettings } from "../health/useHealth";
-import { IntroCard } from "../health/IntroCard";
 import { pressed_style } from "../ui/pressed";
 
 /** Entries grouped under their day, in the order given (newest first). */
@@ -289,7 +288,6 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
       <ScrollView contentContainerStyle={styles.pad} keyboardShouldPersistTaps="handled">
         {/* The ⓘ sits on the Today card's header row; on its own only until the log has loaded. */}
         {entries === null && help_button(false)}
-        <IntroCard screen="log" />
         {failed && <Notice tone="error">{"Couldn't open your log. Please try again."}</Notice>}
         {/* One card for today: calories and the colored goal bar (when shown), the three main macros, then "Show all
             nutrition" for the rest and water. With calories hidden, Protein, Carbs and Fat lead. */}

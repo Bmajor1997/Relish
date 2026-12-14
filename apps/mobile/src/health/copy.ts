@@ -51,7 +51,7 @@ export const TASTE_AND_DIET = "Taste & diet";
 export const HEALTH_AND_NUTRITION = "Health & nutrition";
 export const WATER_GLASS_SIZE = "Water glass size";
 
-// --- One-time introductions (introductions.ts) and Help's "What's new", word for word the same.
+// Updates available in Help.
 export const WHATS_NEW = {
   explore: "New: Healthy choice marks meals that are high in protein or fiber, lower in calories, or packed with vegetables.",
   recipe: "New: see a dish's health at a glance under its times. Tap it for nutrition.",

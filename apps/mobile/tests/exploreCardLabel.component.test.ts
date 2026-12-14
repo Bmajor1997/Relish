@@ -371,6 +371,16 @@ it("offers suggestions while typing and recent/popular searches without writing 
   await tap("Clear recent searches");
   expect(nodes((node) => node.type === "Chip" && node.props.label === "Chana masala")).toHaveLength(0);
 });
+it("exposes pantry matching from Explore without opening a sheet or focusing search", async () => {
+  mocks.pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
+  await render();
+  await tap("Use my pantry");
+  expect(mocks.pantry.list).toHaveBeenCalled();
+  expect(row_ids()).toContain("chana-masala");
+  await tap("Use my pantry");
+  expect(nodes((node) => node.type === "Chip" && node.props.label === "Use my pantry")[0].props.selected).toBe(false);
+});
+
 it("uses Kitchen pantry ingredients to filter Explore and shows coverage for the matching recipe", async () => {
   mocks.params = { pantry: "1" };
   mocks.pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
