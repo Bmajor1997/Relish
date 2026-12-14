@@ -2,6 +2,7 @@
 // motion), the center's percent, and the legend's shares that match the colors.
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { runInNewContext } from "node:vm";
 import { createElement, type ReactElement } from "react";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { motion_mock } from "./motionControl";
@@ -47,20 +48,81 @@ describe("the ring's arcs", () => {
   it("never runs past a full ring", () => {
     expect(ring_arcs([{ key: "carbs", label: "Carbs", calories: 1, width: 1.2 }])[0].end).toBe(1);
   });
-  it("is a worklet, since the ring's animated props call it on the UI thread", async () => {
-    // The tests' Reanimated mock runs animated props on the JS thread, so check the real Babel output: Expo's preset
-    // (with the worklets plugin) must turn arc_dash into a worklet, or a phone throws instead of drawing the ring.
-    const babel = createRequire(import.meta.url)("@babel/core") as Record<
-      string,
-      (file: string, options: object) => { code?: string | null } | null
-    >;
-    const out = babel["transformFileSync"](fileURLToPath(new URL("../src/log/MacroRing.tsx", import.meta.url)), {
-      presets: ["babel-preset-expo"],
-      babelrc: false,
-      configFile: false,
-    });
-    expect(out?.code).toContain("function arc_dash_MacroRingTsx");
-  });
+  it.each(["development", "production"])(
+    "runs %s animation callbacks in an isolated UI runtime without module globals",
+    async (env_name) => {
+      const require_module = createRequire(import.meta.url);
+      const babel = require_module("@babel/core") as Record<string, (file: string, options: object) => { code: string }>;
+      const out = babel["transformFileSync"](fileURLToPath(new URL("../src/log/MacroRing.tsx", import.meta.url)), {
+        envName: env_name,
+        presets: ["babel-preset-expo"],
+        babelrc: false,
+        configFile: false,
+      });
+      type Worklet = (() => unknown) & { __initData: { code: string }; __closure: Record<string, unknown> | unknown[] };
+      const callbacks: Worklet[] = [];
+      const exported: Record<string, unknown> = {};
+      const keep_value = <T>(value: T): T => value;
+      const modules: Record<string, unknown> = {
+        react: require_module("react"),
+        "react/jsx-runtime": require_module("react/jsx-runtime"),
+        "react-native": { View: "View" },
+        "react-native-svg": { __esModule: true, default: "Svg", Circle: "Circle", G: "G" },
+        "react-native-reanimated": {
+          __esModule: true,
+          default: { createAnimatedComponent: keep_value },
+          useAnimatedProps: (callback: Worklet) => {
+            callbacks.push(callback);
+            return {};
+          },
+          useReducedMotion: () => true,
+          useSharedValue: (initial: number) => {
+            let value = initial;
+            return {
+              get: () => value,
+              set: (next: number) => {
+                value = next;
+              },
+            };
+          },
+          withTiming: keep_value,
+        },
+        "../health/macros": { ring_arcs },
+        "../ui/theme": { useTheme: () => ({ colors: DARK_COLORS }) },
+      };
+      // Evaluate the real Expo/Babel output with just the native import boundaries stubbed.
+      runInNewContext(out.code, {
+        global: { Error },
+        exports: exported,
+        require: (name: string) => {
+          if (name.startsWith("@babel/runtime/")) return require_module(name);
+          if (!(name in modules)) throw new Error(`Unexpected import ${name}`);
+          return modules[name];
+        },
+      });
+      await act(async () => {
+        create(createElement(exported.MacroRing as (props: { sections: BarSection[] }) => ReactElement, { sections }));
+      });
+      expect(callbacks).toHaveLength(3);
+      const revive = (value: unknown): unknown => {
+        const worklet = value as Worklet;
+        if (typeof value !== "function" || !worklet.__initData) return value;
+        // Only the serialized closure is available on the UI thread. Module-level constants are deliberately absent.
+        const closure = Array.isArray(worklet.__closure)
+          ? worklet.__closure.map(revive)
+          : Object.fromEntries(Object.entries(worklet.__closure).map(([key, item]) => [key, revive(item)]));
+        const fn = runInNewContext(`(${worklet.__initData.code})`) as (this: { __closure: Record<string, unknown> | unknown[] }) => unknown;
+        return fn.bind({ __closure: closure });
+      };
+      const actual = callbacks.map((callback) => (revive(callback) as () => { strokeDasharray: number[] })().strokeDasharray);
+      const ends = [0.74, 0.525, 0.165];
+      for (const [index, end] of ends.entries()) {
+        const expected = arc_dash(end);
+        expect(actual[index][0]).toBeCloseTo(expected.length, 6);
+        expect(actual[index][1]).toBeCloseTo(expected.circumference, 6);
+      }
+    },
+  );
   it("keeps each arc's true length with its round caps inside it", () => {
     const circumference = 2 * Math.PI * ((RING_SIZE - RING_STROKE) / 2);
     expect(arc_dash(0.5).length).toBeCloseTo(circumference / 2 - RING_STROKE, 6);

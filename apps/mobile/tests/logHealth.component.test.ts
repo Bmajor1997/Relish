@@ -193,7 +193,7 @@ it("shows today's macros, then the rest and water under Show all nutrition, and 
   expect(tree.root.findAllByProps({ accessibilityLabel: "This week" })).toHaveLength(0);
   expect(tree.root.findAll((i) => i.props.accessibilityRole === "header" && i.props.children === "Weekly summary")).toHaveLength(1);
   const facts = JSON.stringify((tree.toJSON() as object) ?? {});
-  expect(facts).toMatch(/You logged something on 1 of \d days\./);
+  expect(facts).toMatch(/You logged something on 1 of (?:1 day|[2-7] days)\./);
   expect(facts).toMatch(/Protein: about \d+ g a day\./);
   expect(facts).not.toMatch(/streak|score|grade|great job|well done|bad|cheat/i);
 });
