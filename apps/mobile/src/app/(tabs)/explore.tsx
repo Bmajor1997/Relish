@@ -40,7 +40,6 @@ import { health_facts } from "../../health/facts";
 import { goal_score, tilt_by_goals } from "../../health/goals";
 import { useHealthSettings } from "../../health/useHealth";
 import { VEGGIE_PACKED } from "../../health/copy";
-import { IntroCard } from "../../health/IntroCard";
 import { useApp } from "../../AppContext";
 import { pantry_keys, type PantryItem } from "../../planner/pantryInventory";
 import { best_matches, coverage_text } from "../../planner/pantryMatch";
@@ -342,7 +341,6 @@ export default function ExploreScreen() {
   );
   const header = (
     <View style={{ gap: 8 }}>
-      {curated && <IntroCard screen="explore" />}
       {!!bookmarks.error && (
         <Text accessibilityLiveRegion="polite" style={{ color: colors.danger }}>
           {bookmarks.error}
@@ -350,16 +348,18 @@ export default function ExploreScreen() {
       )}
       {!!filters.collection &&
         heading(collections.find((collection) => collection.id === filters.collection)?.title ?? SHELVES[filters.collection].title)}
+      {(curated || pantry_mode || (focused && !query.trim())) && (
+        <Chip
+          label="Use my pantry"
+          selected={pantry_mode}
+          onPress={() => {
+            set_pantry_mode(!pantry_mode);
+            forget_route();
+          }}
+        />
+      )}
       {focused && !query.trim() && (
         <View>
-          <Chip
-            label="Use my pantry"
-            selected={pantry_mode}
-            onPress={() => {
-              set_pantry_mode(!pantry_mode);
-              forget_route();
-            }}
-          />
           {heading("Recent")}
           {!!recent.length && (
             <Chip

@@ -36,7 +36,6 @@ import { health_facts } from "../health/facts";
 import { seeded_random } from "../health/pairing";
 import { useHealthSettings } from "../health/useHealth";
 import { main_protein, needs_side_salad, plan_balanced_week, side_for, swap_pick, week_summary, type WeekCandidate } from "../health/week";
-import { IntroCard } from "../health/IntroCard";
 import { ListPlaceholder } from "../ui/ListPlaceholder";
 
 /** Set once someone taps "Don't suggest sides": the side-salad suggestion stays off on this phone. */
@@ -246,7 +245,6 @@ export function PlanView({ on_list_ready }: { on_list_ready?: (note: string) => 
             count={`${this_week.length} ${this_week.length === 1 ? "meal" : "meals"} this week`}
             help="Pick a day and add a recipe beside any meal. Move a recipe to change its day or slot. Add ingredients to your list once the week is planned."
           />
-          <IntroCard screen="plan" />
           <PlanDays days={days} day={day} onSelect={set_day} counts={counts} today={today} />
           {!!summary && (
             <Text style={[type.muted, { marginTop: 8 }]} testID="week-summary">

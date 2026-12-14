@@ -24,7 +24,6 @@ import { ActionRow } from "../ui/ActionRow";
 import type { Kind, SavedRecipe } from "../recipes/types";
 import { SegmentedTabs } from "../ui/SegmentedTabs";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
-import { IntroCard } from "../health/IntroCard";
 import { ListPlaceholder } from "../ui/ListPlaceholder";
 import { SheetModal } from "../ui/SheetModal";
 
@@ -237,7 +236,6 @@ export function PantryView() {
           count={`${items.length} in your pantry`}
           help='Add ingredients by typing or from a photo. Amounts are optional. Matches compare names, not quantities. "To check" means a similar name: check it before cooking.'
         />
-        <IntroCard screen="pantry" />
         {load_failed && (
           <View>
             <Notice tone="error">{"Couldn't load your pantry. Nothing in it has been removed."}</Notice>
