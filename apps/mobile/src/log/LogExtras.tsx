@@ -1,10 +1,11 @@
 // The Log's "Today" card: calories and the colored goal bar (when calories are shown), then the three main macros
 // (Protein, Carbs, Fat) with their colored dots, and "Show all nutrition", which opens Sugar, Fiber, Saturated fat,
-// Sodium, Fruit and veg and Water (with a small "+ 1 glass" button) in place. The weekly summary is always visible.
+// Sodium, Fruit and veg and Water (with a small "+ 1 glass" button) in place. The week's bars (WeekChart) are drawn in
+// Home's Sunday weekly summary; the Log itself has no weekly panel.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { type ReactNode, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { main_parts, more_parts, NOT_KNOWN_MARK, type ChartDay, type ExtraPart, type ExtraTotals, type WeekStat } from "../health/logFacts";
+import { main_parts, more_parts, NOT_KNOWN_MARK, type ChartDay, type ExtraPart, type ExtraTotals } from "../health/logFacts";
 import type { LegendItem, MacroKey } from "../health/macros";
 import { WATER_GLASS_FL_OZ } from "../health/rules";
 import type { WaterDay } from "./portionLog";
@@ -268,60 +269,6 @@ export function WeekChart({
   );
 }
 
-/**
- * Passive weekly analysis at the bottom of the Log: daily bars and averages over logged days.
- */
-export function WeekLookBack({
-  week,
-  chart,
-}: {
-  week: { headline: string | null; stats: WeekStat[] };
-  chart?: {
-    metric: "calories" | "protein";
-    days: ChartDay[];
-    on_target: string | null;
-    partial_note?: string | null;
-    goal?: number | null;
-  };
-}) {
-  const { type } = useTheme();
-  const styles = useThemedStyles(create_styles);
-  return (
-    <View style={styles.panel} testID="week-look-back">
-      <Text accessibilityRole="header" style={[type.heading, { marginTop: 0 }]}>
-        Weekly summary
-      </Text>
-      <Text style={type.muted}>Monday to Sunday · based on logged days. Unlogged days aren’t counted as zero.</Text>
-      {week.headline ? (
-        <>
-          {chart && (
-            <WeekChart
-              days={chart.days}
-              metric={chart.metric}
-              goal={chart.goal ?? null}
-              on_target={chart.on_target}
-              partial_note={chart.partial_note}
-            />
-          )}
-          <Text style={type.body}>{week.headline}</Text>
-          {/* A tile a stat: the number large, what it counts under it; each read as its one sentence. */}
-          <View style={styles.grid} testID="week-stats">
-            {week.stats.map((stat) => (
-              <View key={stat.key} style={styles.tile} accessible accessibilityLabel={stat.spoken} testID={`week-stat-${stat.key}`}>
-                <Text style={[type.heading, styles.number, styles.tileValue]}>{stat.value}</Text>
-                <Text style={type.muted}>{stat.label}</Text>
-                {!!stat.note && <Text style={[type.muted, styles.tileNote]}>{stat.note}</Text>}
-              </View>
-            ))}
-          </View>
-        </>
-      ) : (
-        <Text style={type.body}>Nothing logged this week yet.</Text>
-      )}
-    </View>
-  );
-}
-
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     panel: { backgroundColor: colors.surface, padding: 16, borderRadius: 16, gap: 8, marginVertical: 8 },
@@ -334,10 +281,6 @@ const create_styles = (colors: Palette) =>
     number: { fontWeight: "600", fontVariant: ["tabular-nums"] },
     list: { gap: 8, paddingTop: 4 },
     rows: { gap: 8 },
-    grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-    tile: { flexGrow: 1, flexBasis: "45%", backgroundColor: colors.raised, borderRadius: 12, padding: 12, gap: 2 },
-    tileValue: { marginTop: 0, marginBottom: 0 },
-    tileNote: { fontSize: 14 },
     row: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8, minHeight: 28 },
     nutrientName: { flexDirection: "row", alignItems: "center", gap: 8, flexGrow: 1, flexShrink: 1, flexBasis: 140 },
     rowLabel: { flexShrink: 1 },

@@ -190,12 +190,11 @@ it("shows today's macros, then the rest and water under Show all nutrition, and 
   await press(tree, "Undo adding a glass of water");
   expect(await log.water([today])).toEqual({ [today]: 1 });
   expect(text(tree)).toContain("Water 1 glass");
-  // Weekly analysis is visible without a disclosure or a navigation button.
+  // The weekly summary lives on Home on Sundays now: no weekly panel, card or link in the Log.
   expect(tree.root.findAllByProps({ accessibilityLabel: "This week" })).toHaveLength(0);
-  expect(tree.root.findAll((i) => i.props.accessibilityRole === "header" && i.props.children === "Weekly summary")).toHaveLength(1);
+  expect(tree.root.findAll((i) => i.props.accessibilityRole === "header" && i.props.children === "Weekly summary")).toHaveLength(0);
   const facts = JSON.stringify((tree.toJSON() as object) ?? {});
-  expect(facts).toMatch(/You logged something on 1 of (?:1 day|[2-7] days)\./);
-  expect(facts).toMatch(/Protein: about \d+ g a day\./);
+  expect(facts).not.toMatch(/You logged something on|week-look-back|week-chart|See your weekly summary/);
   expect(facts).not.toMatch(/streak|score|grade|great job|well done|bad|cheat/i);
 });
 
@@ -218,7 +217,7 @@ it("keeps water logged before a glass-size change at its own size", async () => 
   expect(text(large)).toContain("2 glasses (16 fl oz)");
 });
 
-it("puts today in one card, calories first, then Add food or drink, the entries and This week last", async () => {
+it("puts today in one card, calories first, then Add food or drink and the entries, with no weekly panel", async () => {
   await a_logged_day();
   const tree = await render(with_settings(true, 12));
   await settle();
@@ -240,8 +239,9 @@ it("puts today in one card, calories first, then Add food or drink, the entries 
     "Adds 12 fl oz to today. You can undo it.",
   );
   const all = text(tree);
-  const order = ['"Today"', "Add food or drink", "Chicken salad", "Weekly summary"].map((t) => all.indexOf(t));
+  const order = ['"Today"', "Add food or drink", "Chicken salad"].map((t) => all.indexOf(t));
   expect(order.every((i) => i >= 0)).toBe(true);
+  expect(all).not.toContain("Weekly summary");
   expect([...order].sort((a, b) => a - b)).toEqual(order);
 });
 
@@ -551,39 +551,39 @@ it("says what's to go, or how far over, beside the ring (D3)", async () => {
   await act(async () => tree.unmount());
 });
 
-it("shows a passive weekly summary of daily entries without weekly navigation", async () => {
-  const log = create_portion_log(memory_storage(), "week-chart");
-  mocks.app = { log, set_current: vi.fn() };
-  await log.add_manual({
-    kind: "meal",
-    name: "Chicken salad",
-    at: local_at(new Date()),
-    calories: 600,
-    extras: { protein_g: 40, fiber_g: 4, fruit_veg_servings: 2 },
-  });
-  await log.set_goals({ daily: 2000 });
-  const tree = await render(with_settings(true));
-  await settle();
-  expect(
-    tree.root.findAll((i) => String(i.props.accessibilityLabel).includes("This week") && typeof i.props.onPress === "function"),
-  ).toHaveLength(0);
-  const card = tree.root.findAllByProps({ testID: "week-look-back" })[0];
-  const chart = card.findAllByProps({ testID: "week-chart" })[0];
-  const days = chart.findAll((i) => i.props.accessible === true).map((i) => String(i.props.accessibilityLabel));
-  expect(days).toHaveLength(7);
-  expect(days[0]).toMatch(/^Monday/);
-  expect(days[6]).toMatch(/^Sunday/);
-  // Today's bar is the highlighted one, read with its calories against the goal.
-  expect(days.find((d) => d.includes(", today, "))).toMatch(/, today, [\d,]+ calories, under goal$/);
-  expect(chart.findAllByProps({ testID: "week-bar-today" })).toHaveLength(1);
+it("draws Home's Sunday summary chart Sunday to Saturday, with the goal line and protein when calories are hidden", async () => {
+  const { WeekChart } = await import("../src/log/LogExtras");
+  const { previous_week, week_summary } = await import("../src/health/weekSummary");
+  const days = previous_week(new Date(2026, 11, 13, 9));
+  const entries = [
+    {
+      id: "a",
+      kind: "meal",
+      manual: true,
+      name: "Chicken salad",
+      at: "2026-12-09T12:30",
+      calories: 600,
+      extras: { protein_g: 40, fiber_g: 4, fruit_veg_servings: 2 },
+    },
+  ] as LogEntry[];
+  const draw = async (show_calories: boolean) => {
+    const { chart } = week_summary(entries, {}, days, { goal: 2000, show_calories });
+    return render(createElement(WeekChart, { ...chart }));
+  };
+  const tree = await draw(true);
+  const chart = tree.root.findAllByProps({ testID: "week-chart" })[0];
+  const labels = chart.findAll((i) => i.props.accessible === true).map((i) => String(i.props.accessibilityLabel));
+  expect(labels).toHaveLength(7);
+  expect(labels[0]).toBe("Sunday, nothing logged");
+  expect(labels[3]).toBe("Wednesday, 600 calories, under goal");
+  expect(labels[6]).toBe("Saturday, nothing logged");
+  // Last week is all in the past: no "today" bar and no "not yet".
+  expect(chart.findAllByProps({ testID: "week-bar-today" })).toHaveLength(0);
+  expect(labels.join(" ")).not.toMatch(/today|not yet/);
   expect(chart.findAllByProps({ testID: "week-chart-goal" })).toHaveLength(1);
-  expect(card.findAllByProps({ testID: "week-on-target" })[0].props.children).toBe("On target 1 of 1 day");
-  // No weekly goal or its progress anywhere.
-  expect(tree.root.findAllByProps({ testID: "weekly-progress" })).toHaveLength(0);
+  expect(tree.root.findAllByProps({ testID: "week-on-target" })[0].props.children).toBe("On target 1 of 1 day");
   await act(async () => tree.unmount());
-  // With calories hidden, the chart shows protein a day, with no goal line and no calorie wording.
-  const off = await render(with_settings(false));
-  await settle();
+  const off = await draw(false);
   expect(text(off)).not.toMatch(/calorie/i);
   expect(off.root.findAllByProps({ testID: "week-chart-goal" })).toHaveLength(0);
   expect(off.root.findAllByProps({ testID: "week-on-target" })).toHaveLength(0);
@@ -591,7 +591,8 @@ it("shows a passive weekly summary of daily entries without weekly navigation", 
     .findAllByProps({ testID: "week-chart" })[0]
     .findAll((i) => i.props.accessible === true)
     .map((i) => String(i.props.accessibilityLabel));
-  expect(protein.find((d) => d.includes(", today, "))).toMatch(/, today, \d+ g protein$/);
+  expect(protein[3]).toBe("Wednesday, 40 g protein");
+  await act(async () => off.unmount());
 });
 
 it("Add food or drink shows the chosen portion as selected, starting with the estimate's own amount", async () => {
@@ -696,31 +697,34 @@ it("shows a multi-item estimate breakdown and total once, without its repetitive
 });
 
 it("shows a day with unknown calories or protein as a minimum, never a full total (Codex review)", async () => {
-  const log = create_portion_log(memory_storage(), "partial-week");
-  mocks.app = { log, set_current: vi.fn() };
-  await log.set_goal(2000);
-  const at = local_at(new Date());
-  await log.add_manual({
-    kind: "meal",
-    name: "Soup",
-    at,
-    calories: 400,
-    extras: { protein_g: 20, fiber_g: null, fruit_veg_servings: null },
-  });
-  await log.add_manual({ kind: "meal", name: "Mystery", at });
+  const { WeekChart } = await import("../src/log/LogExtras");
+  const { previous_week, week_summary } = await import("../src/health/weekSummary");
+  const days = previous_week(new Date(2026, 11, 13, 9));
+  const entries = [
+    {
+      id: "s",
+      kind: "meal",
+      manual: true,
+      name: "Soup",
+      at: "2026-12-10T12:00",
+      calories: 400,
+      extras: { protein_g: 20, fiber_g: null, fruit_veg_servings: null },
+    },
+    { id: "m", kind: "meal", manual: true, name: "Mystery", at: "2026-12-10T13:00" },
+  ] as LogEntry[];
   for (const calories of [true, false]) {
-    const tree = await render(with_settings(calories));
-    await settle();
-    const today = tree.root
+    const summary = week_summary(entries, {}, days, { goal: 2000, show_calories: calories });
+    const tree = await render(createElement(WeekChart, { ...summary.chart }));
+    const thursday = tree.root
       .findAllByProps({ testID: "week-chart" })[0]
       .findAll((i) => i.props.accessible === true)
-      .map((i) => String(i.props.accessibilityLabel))
-      .find((d) => d.includes(", today, "));
-    expect(today).toMatch(
+      .map((i) => String(i.props.accessibilityLabel))[4];
+    expect(thursday).toBe(
       calories
-        ? /, today, at least 400 calories, some entries have no calories$/
-        : /, today, at least 20 g protein, some entries have no protein$/,
+        ? "Thursday, at least 400 calories, some entries have no calories"
+        : "Thursday, at least 20 g protein, some entries have no protein",
     );
+    expect(summary.rows[4].text).toContain(calories ? "at least 400 calories" : "at least 20 g protein");
     expect(tree.root.findAllByProps({ testID: "week-on-target" })).toHaveLength(0);
     expect(tree.root.findAllByProps({ testID: "week-partial-note" })).toHaveLength(1);
     await act(async () => tree.unmount());
@@ -1038,14 +1042,15 @@ it("keeps all six nutrient markers visible on an empty day without filling the r
     expect(tree.root.findAll((i) => String(i.props.testID).startsWith("ring-"))).toHaveLength(0);
     expect(text(tree)).toContain("Sugar not known");
     expect(text(tree)).toContain("Water 0 glasses");
-    expect(text(tree)).toContain("Nothing logged this week yet");
+    expect(text(tree)).not.toContain("Weekly summary");
     await act(async () => tree.unmount());
   }
   mocks.scheme = "dark";
 });
 
-it("keeps historical entries available day by day and excludes missing days from weekly averages", async () => {
+it("keeps yesterday's entries under Yesterday, out of today's totals, and still open from the history", async () => {
   const log = create_portion_log(memory_storage(), "historical");
+  await log.set_goal(2000);
   const now = new Date();
   const earlier = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 12);
   await log.add_manual({ kind: "meal", name: "Yesterday soup", at: local_at(earlier), calories: 300 });
@@ -1060,9 +1065,12 @@ it("keeps historical entries available day by day and excludes missing days from
   )[0];
   await act(async () => (yesterday.props.onPress as () => void)());
   expect(mocks.push).toHaveBeenCalledWith(expect.objectContaining({ pathname: "/log-entry" }));
-  const expected = now.getDay() === 1 ? "500" : "400";
-  const card = tree.root.findAllByProps({ testID: "week-stat-calories" })[0];
-  expect(card.props.accessibilityLabel).toContain(`about ${expected} a day`);
+  // Today counts today's 500 only (2,000 − 500), and yesterday's soup sits under its own day.
+  expect(text(tree)).toContain("1,500 to go");
+  expect(text(tree)).not.toContain("1,200 to go");
+  expect(text(tree)).toContain("Today · 1 entry");
+  expect(text(tree)).toContain("Yesterday");
+  expect(tree.root.findAllByProps({ testID: "week-look-back" })).toHaveLength(0);
   expect(
     tree.root.findAll((i) => String(i.props.accessibilityLabel).includes("This week") && typeof i.props.onPress === "function"),
   ).toHaveLength(0);

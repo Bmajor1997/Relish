@@ -285,10 +285,16 @@ export type ChartDay = {
   spoken: string;
 };
 
-const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+/** "2026-12-06" → "Sunday", by the local calendar (noon, so a daylight-saving change never moves the day). */
+const weekday_of = (day: string) => {
+  const [y, m, d] = day.split("-").map(Number);
+  const date = new Date(y, m - 1, d, 12);
+  return Number.isNaN(date.getTime()) ? day : WEEKDAYS[date.getDay()];
+};
 
 /**
- * The look-back chart, Monday to Sunday: one bar a day (calories, or protein when calories are hidden), with its
+ * The week's chart, a day at a time in the order given: one bar a day (calories, or protein when calories are hidden), with its
  * sentence for screen readers, and "On target 4 of 6 days" when there's a goal and calories are shown. Days with
  * nothing logged are empty and aren't counted.
  */
@@ -299,8 +305,9 @@ export function week_chart(
   const metric = options.show_calories ? "calories" : "protein";
   const goal = options.show_calories ? options.goal : null;
   const what = metric === "calories" ? "calories" : "protein";
-  const chart = days.map(({ day, value, logged = value !== null, partial = false }, i): ChartDay => {
-    const name = WEEKDAYS[i] ?? day;
+  const chart = days.map(({ day, value, logged = value !== null, partial = false }): ChartDay => {
+    // Named by the date itself, so a week can start on Sunday (Home's weekly summary) or Monday.
+    const name = weekday_of(day);
     const amount = value === null ? null : Math.round(value);
     const part = amount !== null && partial;
     const said =

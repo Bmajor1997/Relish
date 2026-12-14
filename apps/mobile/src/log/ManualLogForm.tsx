@@ -93,7 +93,12 @@ export function ManualLogForm({
   const single_line = single ? serving_words(single, multiplier) : null;
   // Protein, carbs and fat, then the rest the estimate knows, for what was had: shown with every estimate, so the
   // macros never depend on typing calories. Unknown ones read "—" (not known), never zero.
-  const nutrients = answer ? estimate_nutrient_parts(estimate_extras(answer, multiplier), answer.items.some((item) => item.kind === "drink" || (item.alcohol_g ?? 0) > 0)) : null;
+  const nutrients = answer
+    ? estimate_nutrient_parts(
+        estimate_extras(answer, multiplier),
+        answer.items.some((item) => item.kind === "drink" || (item.alcohol_g ?? 0) > 0),
+      )
+    : null;
   useEffect(() => {
     mounted.current = true;
     void log
@@ -376,9 +381,7 @@ export function ManualLogForm({
                     {nutrients.more}
                   </Text>
                 )}
-                <Text style={type.muted}>
-                  {nutrition_source(chosen, override.trim() !== "")}
-                </Text>
+                <Text style={type.muted}>{nutrition_source(chosen, override.trim() !== "")}</Text>
               </View>
             )}
             {answer.items.length > 1 &&

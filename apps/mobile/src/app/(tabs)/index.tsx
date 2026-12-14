@@ -20,6 +20,7 @@ import { useOnboarding } from "../../onboarding/OnboardingProvider";
 import { open_kitchen } from "../../planner/kitchen";
 import { first_name, home_question } from "../../home/homeCopy";
 import { TonightCard } from "../../home/TonightCard";
+import { WeeklySummaryButton } from "../../home/WeeklySummary";
 import { greeting } from "../../ui/greeting";
 import { PhotoCard } from "../../ui/PhotoCard";
 import { SavedCard } from "../../saved/SavedCard";
@@ -159,6 +160,8 @@ export default function HomeScreen() {
       <PhotoWall scrolling={scrolling} />
 
       <TonightCard pairing={pick} now={clock.now} saved_items={all_saved} />
+      {/* Sundays only: last week's summary, in a sheet. */}
+      <WeeklySummaryButton now={clock.now} />
 
       {sections.map((section) => {
         if (section === "for-you" && for_you) return <HomeCards key="for-you" row={for_you} />;

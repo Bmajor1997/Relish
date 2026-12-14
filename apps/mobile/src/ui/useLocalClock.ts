@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AppState } from "react-native";
 import { ms_until_next_hour } from "./greeting";
 
@@ -27,8 +27,6 @@ export function clock_moved(earlier: Date, later: Date): boolean {
  */
 export function useLocalClock(): { now: Date; refresh: () => void } {
   const [now, set_now] = useState(() => new Date());
-  const latest = useRef(now);
-  latest.current = now;
   const refresh = useCallback(() => set_now(new Date()), []);
 
   useEffect(() => {
@@ -38,10 +36,10 @@ export function useLocalClock(): { now: Date; refresh: () => void } {
 
   useEffect(() => {
     const check = setInterval(() => {
-      if (clock_moved(latest.current, new Date())) refresh();
+      if (clock_moved(now, new Date())) refresh();
     }, CLOCK_CHECK_MS);
     return () => clearInterval(check);
-  }, [refresh]);
+  }, [now, refresh]);
 
   useEffect(() => {
     const sub = AppState.addEventListener("change", (state) => {

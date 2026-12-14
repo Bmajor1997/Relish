@@ -16,7 +16,14 @@ describe("serving_words", () => {
 
 describe("estimate_nutrient_parts", () => {
   it("shows protein, carbs and fat first and the rest after, with unknown as a dash, never zero", () => {
-    const parts = estimate_nutrient_parts({ protein_g: 6.3, carbs_g: 0.4, fat_g: 4.8, fiber_g: null, fruit_veg_servings: 0, sodium_mg: 71 });
+    const parts = estimate_nutrient_parts({
+      protein_g: 6.3,
+      carbs_g: 0.4,
+      fat_g: 4.8,
+      fiber_g: null,
+      fruit_veg_servings: 0,
+      sodium_mg: 71,
+    });
     expect(parts.main).toBe("Protein 6 g · Carbs <1 g · Fat 5 g");
     expect(parts.more).toContain("Fiber —");
     expect(parts.more).toContain("Sodium 71 mg");
@@ -24,7 +31,9 @@ describe("estimate_nutrient_parts", () => {
     expect(parts.more).not.toContain("Alcohol");
   });
   it("adds alcohol for drinks, known or not", () => {
-    expect(estimate_nutrient_parts({ protein_g: 1, fiber_g: 0, fruit_veg_servings: 0, alcohol_g: 14 }, true).more).toContain("Alcohol 14 g");
+    expect(estimate_nutrient_parts({ protein_g: 1, fiber_g: 0, fruit_veg_servings: 0, alcohol_g: 14 }, true).more).toContain(
+      "Alcohol 14 g",
+    );
     expect(estimate_nutrient_parts({ protein_g: 0, fiber_g: 0, fruit_veg_servings: 0, alcohol_g: 0 }, true).more).toContain("Alcohol 0 g");
     expect(estimate_nutrient_parts({ protein_g: null, fiber_g: null, fruit_veg_servings: null }, true).more).toContain("Alcohol —");
   });

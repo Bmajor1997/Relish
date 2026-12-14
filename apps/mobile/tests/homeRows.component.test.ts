@@ -149,3 +149,28 @@ it("shows at most one badge on a row card, and opens For you's drinks alcohol-fr
   expect(ready.at(-1)).toMatchObject({ diet: "non-alcoholic" });
   tree.unmount();
 });
+
+it("shows See your weekly summary under Tonight's pick on Sunday only", async () => {
+  const before = clock.now;
+  try {
+    for (const [date, shown] of [
+      [new Date(2026, 11, 13, 9), true],
+      [new Date(2026, 11, 13, 23, 59), true],
+      [new Date(2026, 11, 14, 0, 0), false],
+      [new Date(2026, 11, 16, 12), false],
+      [new Date(2026, 11, 19, 23, 59), false],
+    ] as const) {
+      clock.now = date;
+      let tree!: Rendered;
+      await act(async () => {
+        tree = create(createElement(HomeScreen));
+      });
+      const json = JSON.stringify(tree.toJSON());
+      expect(json.includes("See your weekly summary"), date.toString()).toBe(shown);
+      if (shown) expect(json.indexOf("Tonight's pick")).toBeLessThan(json.indexOf("See your weekly summary"));
+      await act(async () => tree.unmount());
+    }
+  } finally {
+    clock.now = before;
+  }
+});

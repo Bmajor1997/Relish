@@ -199,9 +199,7 @@ export default function LogEntryScreen() {
                 </Text>
               </>
             ) : (
-              <Text style={type.muted}>
-                {entry.pending ? "Still being estimated." : "No protein, carbs or fat for this entry yet."}
-              </Text>
+              <Text style={type.muted}>{entry.pending ? "Still being estimated." : "No protein, carbs or fat for this entry yet."}</Text>
             )}
             <ActionRow
               icon="refresh-outline"

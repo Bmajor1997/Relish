@@ -87,7 +87,12 @@ export function estimate_nutrient_parts(extras: DayExtras, drink = false) {
   if (drink || (typeof alcohol === "number" && alcohol > 0))
     more.push(
       typeof alcohol === "number" && Number.isFinite(alcohol)
-        ? { key: "alcohol_g", label: "Alcohol", value: `${grams_text(alcohol)} g`, spoken: `${grams_text(alcohol) === "<1" ? "less than 1" : grams_text(alcohol)} grams` }
+        ? {
+            key: "alcohol_g",
+            label: "Alcohol",
+            value: `${grams_text(alcohol)} g`,
+            spoken: `${grams_text(alcohol) === "<1" ? "less than 1" : grams_text(alcohol)} grams`,
+          }
         : { key: "alcohol_g", label: "Alcohol", value: "—", spoken: "not known" },
     );
   const line = (parts: typeof main) => parts.map((part) => `${part.label} ${part.value}`).join(" · ");

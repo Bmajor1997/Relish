@@ -154,7 +154,7 @@ test("eggs answer from USDA in plain serving words, by size and preparation, wit
  for (const text of ["scrambled eggs","cheese omelette","egg whites","chicken caesar salad","eggs benedict"]) assert.equal(local_calorie_estimate(text),null);
  for (const key of ["sugar_g","saturated_fat_g","sodium_mg","fiber_g"]) assert.equal(typeof one[`total_${key}`],"number");
 });
-test("the AI is asked for natural serving units with preparation", async (t) => {
+test("the AI is asked for natural serving units with preparation", async () => {
  const { calorie_payload } = await import("../server/calorie_estimate.js");
  const prompt = JSON.stringify(calorie_payload("2 eggs scrambled in butter","food","m"));
  assert.match(prompt,/large egg/);assert.match(prompt,/prepared/);
