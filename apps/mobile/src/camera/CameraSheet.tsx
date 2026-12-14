@@ -52,9 +52,10 @@ type Props = {
   message?: string | null;
   /** Shown under the shutter, for example "2 free recipe scans left". */
   footnote?: string | null;
+  onViewUsage?: () => void;
 };
 
-export function CameraSheet({ visible, onClose, onPhoto, message, footnote, confirm_label = "Find recipe" }: Props) {
+export function CameraSheet({ visible, onClose, onPhoto, message, footnote, onViewUsage, confirm_label = "Find recipe" }: Props) {
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const [permission, request_permission] = useCameraPermissions();
@@ -360,6 +361,11 @@ export function CameraSheet({ visible, onClose, onPhoto, message, footnote, conf
           </View>
         )}
         {!!footnote && <Text style={styles.footnote}>{footnote}</Text>}
+        {onViewUsage && (
+          <Pressable accessibilityRole="button" onPress={onViewUsage} style={({ pressed }) => [styles.usageLink, pressed_style(pressed)]}>
+            <Text style={styles.usageLinkText}>View AI usage</Text>
+          </Pressable>
+        )}
       </Animated.View>
     </SheetModal>
   );
@@ -440,6 +446,8 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
   },
   footnote: { color: "#D9D9D9", fontSize: 14, textAlign: "center", paddingBottom: 16 },
+  usageLink: { alignSelf: "center", justifyContent: "center", minHeight: 48, paddingHorizontal: 16, marginTop: -12 },
+  usageLinkText: { color: "#FFFFFF", fontSize: 14, fontWeight: "600", textDecorationLine: "underline" },
   reviewButton: { flex: 1, minHeight: 56, borderRadius: 28, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
   retake: { backgroundColor: "rgba(255,255,255,0.14)", marginRight: 12 },
   send: { backgroundColor: colors.accent },

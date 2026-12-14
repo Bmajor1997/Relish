@@ -17,6 +17,8 @@ const mocks = vi.hoisted(() => ({
   set_current: vi.fn(),
   identify: vi.fn(),
   allowance: vi.fn(),
+  push: vi.fn(),
+  on_view_usage: undefined as undefined | (() => void),
   on_photo: null as null | ((photo: { uri: string; width: number; height: number }) => Promise<void>),
 }));
 const requests = create_recipe_requests();
@@ -24,7 +26,7 @@ const api = { identify: mocks.identify, allowance: mocks.allowance };
 vi.mock("../src/AppContext", () => ({
   useApp: () => ({ recipe_requests: requests, user: mocks.user, set_current: mocks.set_current, api }),
 }));
-vi.mock("expo-router", () => ({ router: { push: vi.fn(), replace: vi.fn() } }));
+vi.mock("expo-router", () => ({ router: { push: mocks.push, replace: vi.fn() } }));
 vi.mock("../src/photos/prepare", () => ({ prepare_photo: async () => ({ dataUrl: "data:image/jpeg;base64,x" }) }));
 vi.mock("../src/recipes/bundled", () => ({
   find_bundled_dish: () => null,
@@ -32,8 +34,9 @@ vi.mock("../src/recipes/bundled", () => ({
   bundled_photo_uri: async () => null,
 }));
 vi.mock("../src/camera/CameraSheet", () => ({
-  CameraSheet: (props: { onPhoto: typeof mocks.on_photo }) => {
+  CameraSheet: (props: { onPhoto: typeof mocks.on_photo; onViewUsage?: () => void }) => {
     mocks.on_photo = props.onPhoto;
+    mocks.on_view_usage = props.onViewUsage;
     return null;
   },
 }));
@@ -55,6 +58,19 @@ beforeEach(() => {
 afterEach(async () => {
   await act(async () => tree?.unmount());
   tree = undefined;
+});
+
+it("offers an AI usage shortcut only when a free account has one scan or fewer", async () => {
+  await act(async () => {
+    tree = create(app());
+  });
+  expect(mocks.on_view_usage).toBeUndefined();
+  mocks.allowance.mockResolvedValue({ premium: false, free_photos_left: 1 });
+  mocks.user = { uid: "bob" };
+  await act(async () => tree!.update(app()));
+  expect(mocks.on_view_usage).toBeTypeOf("function");
+  await act(async () => mocks.on_view_usage?.());
+  expect(mocks.push).toHaveBeenLastCalledWith({ pathname: "/settings/[category]", params: { category: "ai-usage" } });
 });
 
 it("ignores a photo answer meant for the account that signed out", async () => {

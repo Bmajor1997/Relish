@@ -40,7 +40,13 @@ export type Identification =
   | { kind: "not_food"; guesses: []; free_photos_left: number | null; premium: boolean; reason?: "unusable" }
   | { kind: Kind; guesses: Guess[]; free_photos_left: number | null; premium: boolean };
 
-export type Allowance = { premium: boolean; free_photos_left: number | null; free_photos_total: number };
+export type UsageCount = { total: number; remaining: number };
+export type AiUsage = {
+  nutrition_estimates: UsageCount & { resets_at: string };
+  recipe_followups: UsageCount | null;
+  monthly_usage: { percent_remaining: number; resets_at: string };
+};
+export type Allowance = { premium: boolean; free_photos_left: number | null; free_photos_total: number; ai_usage?: AiUsage };
 
 export const DIETS = ["vegetarian", "vegan", "gluten-free", "dairy-free", "nut-free", "low-carb", "non-alcoholic"] as const;
 export type Diet = (typeof DIETS)[number];

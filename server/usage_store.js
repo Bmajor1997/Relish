@@ -94,6 +94,12 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
     "SELECT COUNT(*) AS n FROM ai_usage WHERE user_id=? AND free_photo=1 AND photo_counted=1 AND status='completed' AND feature<>'recipe_card'").get(user_id).n;
   const followups_used = (user_id) => db.prepare(
     "SELECT COUNT(*) AS n FROM ai_usage WHERE user_id=? AND feature='recipe' AND status<>'rejected'").get(user_id).n;
+  const free_followup_limit = (user_id) => Math.ceil(counted_photos(user_id) * limits.followups_per_photo);
+  const calorie_limit = (premium) =>
+    number_setting(env, premium ? "MM_CALORIE_PREMIUM_DAILY" : "MM_CALORIE_FREE_DAILY", premium ? 180 : 60);
+  const month_start = (timestamp) => timestamp.slice(0, 7) + "-01T00:00:00.000Z";
+  const monthly_cost = (user_id, month) => db.prepare(
+    "SELECT COALESCE(SUM(estimated_cost_usd),0) AS cost FROM ai_usage WHERE user_id=? AND started_at>=?").get(user_id, month).cost;
 
   // Feature requests and bug reports share this private ledger. Anything older than a year is removed.
   // A deleted account's sign-in token stays valid for up to an hour, so its id is refused for a week after deletion.
@@ -116,11 +122,32 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
     set_calorie_cache(key, answer) { db.prepare("DELETE FROM calorie_cache WHERE created_at<?").run(new Date(now().getTime()-30*86400000).toISOString()); db.prepare("INSERT OR REPLACE INTO calorie_cache VALUES (?,?,?)").run(key,JSON.stringify(answer),now().toISOString()); db.prepare("DELETE FROM calorie_cache WHERE key IN (SELECT key FROM calorie_cache ORDER BY created_at DESC LIMIT -1 OFFSET 10000)").run(); },
     use_calorie_estimate(user_id, premium) {
       const day = now().toISOString().slice(0,10);
-      const limit = number_setting(env, premium ? "MM_CALORIE_PREMIUM_DAILY" : "MM_CALORIE_FREE_DAILY", premium ? 180 : 60);
+      const limit = calorie_limit(premium);
       db.prepare("DELETE FROM calorie_usage WHERE day<?").run(day);
       if (limit === 0) throw new AiLimitError("Calorie estimates are currently unavailable.");
       const changed = db.prepare("INSERT INTO calorie_usage VALUES (?,?,1) ON CONFLICT(user_id,day) DO UPDATE SET count=count+1 WHERE count<? RETURNING count").get(user_id,day,limit);
       if (!changed || limit === 0) throw new AiLimitError("Today's calorie estimate limit has been reached. You can still enter calories yourself.");
+    },
+    ai_allowance(user_id, premium) {
+      const date = now();
+      const timestamp = date.toISOString();
+      const day = timestamp.slice(0, 10);
+      const calories = Math.ceil(calorie_limit(premium));
+      const estimates_used = db.prepare("SELECT count FROM calorie_usage WHERE user_id=? AND day=?").get(user_id, day)?.count ?? 0;
+      const followups = premium ? 0 : free_followup_limit(user_id);
+      const cost = monthly_cost(user_id, month_start(timestamp));
+      return {
+        nutrition_estimates: {
+          total: calories,
+          remaining: Math.max(0, calories - estimates_used),
+          resets_at: new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + 1)).toISOString(),
+        },
+        recipe_followups: premium ? null : { total: followups, remaining: Math.max(0, followups - followups_used(user_id)) },
+        monthly_usage: {
+          percent_remaining: limits.user_cost === 0 ? 0 : Math.max(0, (1 - cost / limits.user_cost) * 100),
+          resets_at: new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 1)).toISOString(),
+        },
+      };
     },
     limits,
     feedback,
@@ -154,7 +181,7 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
     /** Atomically check every limit and reserve the worst-case cost before calling the provider. */
     reserve({ user_id, feature, model, input_bound, output_bound, rates, premium }) {
       const started_at = now().toISOString();
-      const month = started_at.slice(0, 7) + "-01T00:00:00.000Z", day = started_at.slice(0, 10) + "T00:00:00.000Z";
+      const month = month_start(started_at), day = started_at.slice(0, 10) + "T00:00:00.000Z";
       const minute = new Date(Date.parse(started_at) - 60000).toISOString();
       const reserved_tokens = input_bound + output_bound;
       const reserved_cost = estimate_cost({ input_tokens: input_bound, output_tokens: output_bound, cached_tokens: 0, cache_write_tokens: 0 },
@@ -169,17 +196,17 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
         if (!premium) {
           if (free_photo && photos_used(user_id) >= limits.free_photos)
             throw new AiLimitError("You've used your free photos. Upgrade to keep finding recipes.", "FREE_PHOTOS_USED");
-          if (feature === "recipe" && followups_used(user_id) >= counted_photos(user_id) * limits.followups_per_photo)
+          if (feature === "recipe" && followups_used(user_id) >= free_followup_limit(user_id))
             throw new AiLimitError("You've used your free diet versions and other matches. Upgrade for unlimited.", "FREE_VERSIONS_USED");
         }
-        const sums = db.prepare("SELECT COALESCE(SUM(estimated_cost_usd),0) AS cost FROM ai_usage WHERE user_id=? AND started_at>=?").get(user_id, month);
+        const cost = monthly_cost(user_id, month);
         const global = db.prepare("SELECT COALESCE(SUM(estimated_cost_usd),0) AS cost FROM ai_usage WHERE started_at>=?").get(month);
         const counts = db.prepare("SELECT COALESCE(SUM(started_at>=? AND feature<>'calorie_estimate'),0) AS daily, COALESCE(SUM(started_at>=?),0) AS minute, COALESCE(SUM(status='pending'),0) AS active FROM ai_usage WHERE user_id=? AND feature<>'image'").get(day, minute, user_id);
         const global_daily = db.prepare("SELECT COUNT(*) AS n FROM ai_usage WHERE started_at>=? AND feature<>'image'").get(day).n;
         if (global.cost + reserved_cost > limits.global_cost) throw new AiLimitError("Recipe finding is paused for the rest of the month. Please try again later.");
         if ((feature !== "calorie_estimate" && counts.daily >= limits.user_daily) || global_daily >= limits.global_daily) throw new AiLimitError("Today's limit has been reached. Try again tomorrow.");
         if (counts.minute >= limits.user_rate || counts.active >= limits.concurrency) throw new AiLimitError("Too many requests. Please wait a moment and try again.");
-        if (sums.cost + reserved_cost > limits.user_cost) throw new AiLimitError("You've reached this month's limit. Try again next month.");
+        if (cost + reserved_cost > limits.user_cost) throw new AiLimitError("You've reached this month's limit. Try again next month.");
         const request_id = randomUUID();
         db.prepare(`INSERT INTO ai_usage (request_id,user_id,feature,model,started_at,status,reserved_tokens,reserved_cost,estimated_cost_usd,pricing_json,free_photo,photo_counted)
           VALUES (?,?,?,?,?,'pending',?,?,?,?,?,?)`).run(request_id, user_id, feature, model, started_at, reserved_tokens, reserved_cost, reserved_cost, JSON.stringify(rates), free_photo, free_photo);
@@ -214,15 +241,15 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
      */
     reserve_image({ user_id, model, cost }) {
       const started_at = now().toISOString();
-      const month = started_at.slice(0, 7) + "-01T00:00:00.000Z", day = started_at.slice(0, 10) + "T00:00:00.000Z";
+      const month = month_start(started_at), day = started_at.slice(0, 10) + "T00:00:00.000Z";
       db.exec("BEGIN IMMEDIATE");
       try {
         const global = db.prepare("SELECT COALESCE(SUM(estimated_cost_usd),0) AS cost FROM ai_usage WHERE started_at>=?").get(month);
-        const user_month = db.prepare("SELECT COALESCE(SUM(estimated_cost_usd),0) AS cost FROM ai_usage WHERE user_id=? AND started_at>=?").get(user_id, month);
+        const user_month = monthly_cost(user_id, month);
         const images = db.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(user_id=?),0) AS mine FROM ai_usage WHERE feature='image' AND started_at>=?").get(user_id, day);
         if (global.cost + cost > limits.global_cost) throw new AiLimitError("Cover photos are paused for the rest of the month.");
         if (images.n >= limits.image_global_daily || images.mine >= limits.image_user_daily) throw new AiLimitError("Cover photos are paused for today.");
-        if (user_month.cost + cost > limits.user_cost) throw new AiLimitError("This account's monthly limit has been reached.");
+        if (user_month + cost > limits.user_cost) throw new AiLimitError("This account's monthly limit has been reached.");
         const request_id = randomUUID();
         db.prepare(`INSERT INTO ai_usage (request_id,user_id,feature,model,started_at,status,reserved_tokens,reserved_cost,estimated_cost_usd,pricing_json)
           VALUES (?,?,'image',?,?,'pending',0,?,?,?)`).run(request_id, user_id, model, started_at, cost, cost, JSON.stringify({ per_image: cost }));

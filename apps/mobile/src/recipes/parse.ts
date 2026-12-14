@@ -1,5 +1,6 @@
 // The app re-checks everything the server sends before showing or saving it.
 import {
+  type AiUsage,
   type Allowance,
   type CocktailDetails,
   type DishImage,
@@ -14,6 +15,7 @@ import {
   type Recipe,
   type RecipeCard,
   type SavedRecipe,
+  type UsageCount,
 } from "./types";
 
 const is_object = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -103,11 +105,44 @@ export function parse_identification(v: unknown): Identification {
 
 export function parse_allowance(v: unknown): Allowance {
   if (!is_object(v)) throw new Error("Invalid reply");
+  const ai_usage = parse_ai_usage(v.ai_usage);
   return {
     premium: v.premium === true,
     free_photos_left: photos_left(v.free_photos_left),
     free_photos_total: whole(v.free_photos_total, 1000),
+    ...(ai_usage && { ai_usage }),
   };
+}
+
+function parse_ai_usage(v: unknown): AiUsage | undefined {
+  if (!is_object(v)) return undefined;
+  // A legacy or malformed usage block must not affect the plan or gate the camera and Premium tools.
+  try {
+    const { nutrition_estimates, recipe_followups, monthly_usage } = v;
+    if (!is_object(nutrition_estimates) || !is_object(monthly_usage)) return undefined;
+    const percent = monthly_usage.percent_remaining;
+    if (typeof percent !== "number" || !Number.isFinite(percent) || percent < 0 || percent > 100) return undefined;
+    return {
+      nutrition_estimates: { ...usage_count(nutrition_estimates), resets_at: reset_time(nutrition_estimates.resets_at) },
+      recipe_followups: recipe_followups === null ? null : usage_count(recipe_followups),
+      monthly_usage: { percent_remaining: percent, resets_at: reset_time(monthly_usage.resets_at) },
+    };
+  } catch {
+    return undefined;
+  }
+}
+
+function usage_count(v: unknown): UsageCount {
+  if (!is_object(v)) throw new Error("Invalid usage count");
+  const total = whole(v.total, Number.MAX_SAFE_INTEGER);
+  return { total, remaining: whole(v.remaining, total) };
+}
+
+function reset_time(v: unknown): string {
+  const timestamp = str(v, 32);
+  const date = new Date(timestamp);
+  if (Number.isNaN(date.getTime()) || date.toISOString() !== timestamp) throw new Error("Invalid usage reset");
+  return timestamp;
 }
 
 const ISO_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;

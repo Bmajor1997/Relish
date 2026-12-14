@@ -67,6 +67,12 @@ export default function Settings() {
           onPress={() => open("account")}
         />
         <Row label={CATEGORIES.usage} detail="Your plan, photos left and purchases" icon="sparkles-outline" onPress={() => open("usage")} />
+        <Row
+          label={CATEGORIES["ai-usage"]}
+          detail="See what’s left and when it resets"
+          icon="stats-chart-outline"
+          onPress={() => open("ai-usage")}
+        />
       </Group>
       <Group title="Preferences">
         <Row

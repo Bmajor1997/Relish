@@ -28,6 +28,7 @@ import { ACCENT_COLORS, type AccentColor, palette_for } from "../ui/palette";
 import { CATEGORIES, type Category, Group, Row, SettingsScreen } from "./SettingsUI";
 import { INTRO_SCREENS } from "../health/introductions";
 import { pressed_style } from "../ui/pressed";
+import { AiUsageScreen } from "./AiUsageScreen";
 
 /** How this account signs in, for the account card. */
 export function signed_in_with(providers: string[] | undefined): string {
@@ -43,8 +44,9 @@ export function photos_left_line(plan: Allowance): string {
 }
 
 export function SettingsDetails({ category }: { category: Category }) {
+  const { user } = useApp();
   return (
-    <SettingsScreen title={CATEGORIES[category]} back>
+    <SettingsScreen title={CATEGORIES[category]} back back_label={category === "ai-usage" ? "Back" : undefined}>
       {category === "account" ? (
         <Account />
       ) : category === "preferences" ? (
@@ -55,6 +57,8 @@ export function SettingsDetails({ category }: { category: Category }) {
         <HealthSettings />
       ) : category === "usage" ? (
         <Usage />
+      ) : category === "ai-usage" ? (
+        <AiUsageScreen key={user?.uid} />
       ) : category === "feedback" ? (
         <Feedback />
       ) : (
