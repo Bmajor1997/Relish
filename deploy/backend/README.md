@@ -28,4 +28,4 @@ runs by itself: running `gce-create.sh` creates Cloud resources and can cost mon
 
 The e2-micro VM and 30 GB standard disk can fit Google's Free Tier, but the public IPv4 address (about $3.65 a month)
 and network traffic can be billed. The bootstrap sets the server's own OpenAI budget to $20 a month; that limits
-Recipeak's spending, not the Google Cloud bill.
+Relish's spending, not the Google Cloud bill.

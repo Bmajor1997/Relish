@@ -1,6 +1,6 @@
 # Continue with Google: setup per build
 
-"Google sign-in isn't available in this version of Recipeak" means the build was made **without a Web client ID**
+"Google sign-in isn't available in this version of Relish" means the build was made **without a Web client ID**
 (`EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`). That's what happened to the test APKs built on 2026-11-23: the repository's
 Actions variables held the four Firebase settings but no `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`.
 
@@ -10,10 +10,10 @@ belong in secrets or on the server only.
 
 ## 1. The Web client ID (all Android builds)
 
-1. Firebase console → project Recipeak → **Authentication → Sign-in method → Google**. Turn it on if it's off.
+1. Firebase console → the project used by Relish → **Authentication → Sign-in method → Google**. Turn it on if it's off.
 2. Open **Web SDK configuration** and copy the **Web client ID** (it ends in `.apps.googleusercontent.com`). Use the
    *Web* one, not an Android client ID.
-3. GitHub → Bmajor1997/Recipeak → **Settings → Secrets and variables → Actions → Variables → New repository variable**:
+3. In the GitHub repository, open **Settings → Secrets and variables → Actions → Variables → New repository variable**:
    name `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`, value the Web client ID.
 4. For local development builds, put the same line in `apps/mobile/.env` (ignored by Git).
 
@@ -27,7 +27,7 @@ too):
 | --- | --- | --- | --- |
 | Test APK (Actions → "Test APK…", `preview`) | React Native's public debug key (`RECIPEAK_LOCAL_DEBUG_SIGNING=1`) | `5E:8F:16:06:2E:A3:CD:2C:4A:0D:54:78:76:BA:A6:F3:8C:AB:F6:25` | Read from the 2026-11-23 test APK with `apksigner verify --print-certs`. The workflow prints it on every run under "Print signing fingerprint". |
 | Local `npx expo run:android` | The debug keystore in the generated `android/app` | Usually the same debug SHA-1. Check with `cd apps/mobile/android && ./gradlew signingReport`. | Your computer |
-| Google Play (Actions → "Google Play App Bundle", `production`) | Your private **upload key**. Play re-signs with its **app signing key**. | **Both**: the upload key's SHA-1, and the app signing key's SHA-1 | Play Console → Recipeak → **Test and release → App integrity → App signing**. The upload key's SHA-1 is also printed by the AAB workflow ("SHA1"). |
+| Google Play (Actions → "Google Play App Bundle", `production`) | Your private **upload key**. Play re-signs with its **app signing key**. | **Both**: the upload key's SHA-1, and the app signing key's SHA-1 | Play Console → Relish → **Test and release → App integrity → App signing**. The upload key's SHA-1 is also printed by the AAB workflow ("SHA1"). |
 
 The preview and production fingerprints are different, so registering one doesn't make the other work. Builds from
 Google Play (internal testing included) are signed with Play's app signing key, not the upload key.

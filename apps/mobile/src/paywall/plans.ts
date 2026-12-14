@@ -14,7 +14,7 @@ export type Plan = {
 export const FREE_TRIAL_DAYS = 7;
 
 /**
- * What the free plan includes: 3 photos (counted on the server; reading a recipe card uses one too), up to 10 Revel
+ * What the free plan includes: 3 photos (counted on the server; reading a recipe card uses one too), up to 10 Relish
  * recipes in Saved and up to 3 of the person's own recipes in My Recipes (both counted on the phone).
  */
 export const FREE_PHOTOS = 3;

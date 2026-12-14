@@ -22,7 +22,7 @@ for attempt in $(seq 1 30); do
   if grep -q 'Get started' android-smoke-ui.xml; then
     adb shell dumpsys activity activities > android-smoke-activity.txt
     grep -E 'mResumedActivity|topResumedActivity' android-smoke-activity.txt | grep -q "$package"
-    echo 'Bundled Recipeak opened its first-launch screen.'
+    echo 'Bundled Relish opened its first-launch screen.'
     exit 0
   fi
   # A busy CI emulator can freeze one of Android's own apps (its launcher, "Quickstep"), and that app's "isn't
@@ -46,7 +46,7 @@ for attempt in $(seq 1 30); do
   fi
   sleep 2
 done
-echo 'Recipeak did not render its first-launch screen within 60 seconds.' >&2
+echo 'Relish did not render its first-launch screen within 60 seconds.' >&2
 # Say why in the job log too, so a failure can be read without downloading the evidence: the app's own errors,
 # whether it is still running, and the words on screen.
 echo '--- app errors (ReactNativeJS, AndroidRuntime) ---' >&2

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs on the Recipeak VM as root (gce-create.sh calls it). Installs Node 24, Caddy and the recipe server from GitHub,
+# Runs on the Relish VM as root (gce-create.sh calls it). Installs Node 24, Caddy and the recipe server from GitHub,
 # keeps the usage ledger and cover-photo library on the VM's persistent disk, and serves it at https://$RECIPEAK_BACKEND_HOST.
 # Secrets are never written here: /etc/recipeak/backend.env is created with blank keys for the owner to fill in
 # (set-secrets.sh asks for them without showing them on screen).
@@ -59,7 +59,7 @@ caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 systemctl enable --now caddy && systemctl reload caddy
 systemctl enable recipeak-backend
 if grep -qE '^(OPENAI_API_KEY|REVENUECAT_SECRET_API_KEY|FIREBASE_PROJECT_ID)=$' /etc/recipeak/backend.env; then
-  echo "Recipeak is installed. Add the Firebase project ID and the OpenAI and RevenueCat secret keys: sudo bash /opt/recipeak/deploy/backend/set-secrets.sh"
+  echo "Relish is installed. Add the Firebase project ID and the OpenAI and RevenueCat secret keys: sudo bash /opt/recipeak/deploy/backend/set-secrets.sh"
 else
   systemctl restart recipeak-backend
   sleep 3

@@ -13,7 +13,7 @@ import { ACCENT_LABELS, APPEARANCE_LABELS } from "../../settings/SettingsDetails
 import { legal_page_urls, STORE_URL, SUPPORT_EMAIL, support_mail_url } from "../../settings/legalLinks";
 import { Notice, useTheme } from "../../ui/theme";
 
-/** "Recipeak 0.1.0", so people can tell support which version they have. */
+/** "Relish 0.1.0", so people can tell support which version they have. */
 export function version_line(version: string | null | undefined): string {
   return version ? `Relish ${version}` : "Relish";
 }
