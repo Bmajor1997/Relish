@@ -4,6 +4,7 @@ import { NUTRIENT_KEYS, type NutrientKey, type NutrientValues } from "../recipes
 import type { Diet, Kind, Recipe } from "../recipes/types";
 import type { KeyValueStorage } from "../saved/savedRecipes";
 import { valid_calories } from "./calories";
+import { sunday_wrap, wrap_available, wrap_dates, wrap_seen_storage_name } from "./sundayWrap";
 import { one_at_a_time_for } from "../saved/keyQueue";
 import { daily_from_weekly, EXTRA_KEYS, type CalorieGoals, type DayExtras, type ExtraKey } from "../health/logFacts";
 import {
@@ -339,6 +340,27 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
       };
     },
     list: () => one_at_a_time(read),
+    get_sunday_wrap(date: Date) {
+      if (!wrap_available(date)) return Promise.resolve(null);
+      return one_at_a_time(async () => {
+        const all = await read_water();
+        const water = Object.fromEntries(wrap_dates(date).map((day) => [day, water_day(all[day] ?? [])]));
+        return sunday_wrap(await read(), date, (await read_goals()).daily, water);
+      });
+    },
+    claim_wrap_ring(week: string) {
+      return one_at_a_time(async () => {
+        const key = wrap_seen_storage_name(uid);
+        const seen = await storage.getItem(key);
+        if (seen === `${week}:watched`) return "watched";
+        if (seen === `${week}:shown`) return "unwatched";
+        await storage.setItem(key, `${week}:shown`);
+        return "new";
+      });
+    },
+    mark_wrap_watched(week: string) {
+      return one_at_a_time(() => storage.setItem(wrap_seen_storage_name(uid), `${week}:watched`));
+    },
     get: async (id: string) => (await one_at_a_time(read)).find((e) => e.id === id) ?? null,
     get_goal: () => one_at_a_time(async () => (await read_goals()).daily),
     set_goal(goal: number | null) {

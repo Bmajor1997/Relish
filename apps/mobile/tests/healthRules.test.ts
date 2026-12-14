@@ -20,9 +20,6 @@ import {
   main_parts,
   more_parts,
   LOW_GOAL_MESSAGE,
-  monday_to_sunday,
-  week_look_back,
-  type DaySummary,
 } from "../src/health/logFacts";
 import { alcohol_free_count, alcohol_free_nights, seeded_random, suggest_alcohol_free } from "../src/health/pairing";
 import { produce_kind, use_soon } from "../src/health/produce";
@@ -441,55 +438,6 @@ describe("the log", () => {
     expect(fruit_veg_servings(160, 0)).toBe(2);
     expect(fruit_veg_servings(null, null)).toBeNull();
   });
-  it("looks back over Monday to Sunday with plain facts", () => {
-    expect(monday_to_sunday(new Date(2026, 11, 9))).toEqual([
-      "2026-12-07",
-      "2026-12-08",
-      "2026-12-09",
-      "2026-12-10",
-      "2026-12-11",
-      "2026-12-12",
-      "2026-12-13",
-    ]);
-    const day = (d: string, entries: number, calories: number | null, protein: number, water: number): DaySummary => ({
-      day: d,
-      entries,
-      calories,
-      extras: extra_totals(
-        Array.from({ length: entries }, () => ({ protein_g: protein / entries, fiber_g: 10 / entries, fruit_veg_servings: 2 / entries })),
-      ),
-      water,
-    });
-    const days = [day("a", 2, 1800, 80, 4), day("b", 3, 2200, 100, 2), day("c", 0, null, 0, 0)];
-    const facts = week_look_back(days);
-    expect(facts).toEqual([
-      "You logged something on 2 of 3 days.",
-      "Calories: about 2,000 a day.",
-      "Protein: about 90 g a day.",
-      "Fiber: about 10 g a day.",
-      "Fruit and veg: about 2 servings a day.",
-      "Water: 6 glasses in all.",
-    ]);
-    expect(week_look_back(days, false).some((f) => /calorie/i.test(f))).toBe(false);
-    for (const f of facts) expect(f).not.toMatch(/streak|score|grade|great|well done|over|under/i);
-    expect(week_look_back([day("a", 0, null, 0, 0)])).toEqual([]);
-  });
-});
-
-it("omits unknown weekly nutrients and qualifies averages based only on complete days", () => {
-  const summary = (
-    day: string,
-    items: { protein_g: number | null; fiber_g: number | null; fruit_veg_servings: number | null }[],
-  ): DaySummary => ({ day, entries: items.length, calories: null, extras: extra_totals(items), water: 0 });
-  const unknown = { protein_g: null, fiber_g: null, fruit_veg_servings: null };
-  expect(week_look_back([summary("a", [unknown])], false)).toEqual(["You logged something on 1 of 1 day."]);
-  const mixed = week_look_back([summary("a", [{ protein_g: 20, fiber_g: null, fruit_veg_servings: 0 }]), summary("b", [unknown])], false);
-  expect(mixed).toContain("Protein: about 20 g a day (1 of 2 logged days with complete details).");
-  expect(mixed.some((line) => line.startsWith("Fiber:"))).toBe(false);
-  expect(mixed).toContain("Fruit and veg: about 0 servings a day (1 of 2 logged days with complete details).");
-  expect(week_look_back([summary("a", [{ protein_g: 20, fiber_g: 5, fruit_veg_servings: 1 }, unknown])], false)).toEqual([
-    "You logged something on 1 of 1 day.",
-  ]);
 });
 
 it("daily nutrient displays hide unknown numbers, and keep partial and measured zero values apart", () => {

@@ -20,6 +20,9 @@ import { useOnboarding } from "../../onboarding/OnboardingProvider";
 import { open_kitchen } from "../../planner/kitchen";
 import { first_name, home_question } from "../../home/homeCopy";
 import { TonightCard } from "../../home/TonightCard";
+import { day_key } from "../../planner/mealPlan";
+import { wrap_available } from "../../log/sundayWrap";
+import { SundayWrapButton } from "../../home/SundayWrapButton";
 import { greeting } from "../../ui/greeting";
 import { PhotoCard } from "../../ui/PhotoCard";
 import { SavedCard } from "../../saved/SavedCard";
@@ -50,7 +53,7 @@ const fresh_open = () => `${Date.now()}-${(see_all_taps += 1)}`;
 export default function HomeScreen() {
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
-  const { user, saved, set_current, recent: recently_viewed } = useApp();
+  const { user, log, saved, set_current, recent: recently_viewed } = useApp();
   const open = useOpenWallDish();
   const { claim } = useRecipeOpenGuard(useApp().recipe_requests);
   // Home can stay open overnight, so the greeting and the day's picks follow the clock, not the first render.
@@ -119,6 +122,7 @@ export default function HomeScreen() {
   const name = first_name(user);
   const hello = `${greeting(hour)}${name ? `, ${name}` : ""}`;
   const question = home_question(clock.now);
+  const sunday = Boolean(user && log && wrap_available(clock.now));
 
   return (
     <ScrollView
@@ -130,11 +134,35 @@ export default function HomeScreen() {
       contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: 32 }}
     >
       <View style={styles.pad}>
-        <View accessible accessibilityRole="header" accessibilityLabel={`${hello}. ${question}`}>
-          <Text style={type.muted} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-            {hello}
-          </Text>
-          <Text style={[type.display, { marginTop: 4 }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        <View
+          accessible={!sunday}
+          accessibilityRole={sunday ? undefined : "header"}
+          accessibilityLabel={sunday ? undefined : `${hello}. ${question}`}
+        >
+          <View style={styles.greeting}>
+            <Text
+              style={[type.muted, styles.greetingText]}
+              accessibilityElementsHidden={!sunday}
+              importantForAccessibility={sunday ? "auto" : "no-hide-descendants"}
+            >
+              {hello}
+            </Text>
+            {sunday && log && (
+              <SundayWrapButton
+                key={`${user?.uid}:${day}`}
+                log={log}
+                week={day_key(clock.now)}
+                date={clock.now}
+                show_calories={show_calories}
+              />
+            )}
+          </View>
+          <Text
+            style={[type.display, { marginTop: 4 }]}
+            accessibilityRole={sunday ? "header" : undefined}
+            accessibilityElementsHidden={!sunday}
+            importantForAccessibility={sunday ? "auto" : "no-hide-descendants"}
+          >
             {question}
           </Text>
         </View>
@@ -297,6 +325,8 @@ const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     pad: { paddingHorizontal: 20 },
+    greeting: { flexDirection: "row", alignItems: "center", gap: 4 },
+    greetingText: { flexShrink: 1 },
     badge: {
       alignSelf: "flex-start",
       marginTop: 12,

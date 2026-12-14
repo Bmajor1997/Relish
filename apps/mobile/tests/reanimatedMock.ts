@@ -36,6 +36,8 @@ vi.mock("react-native-reanimated", async () => {
     },
     withRepeat: (value: number) => value,
     withSequence: (...values: number[]) => values[values.length - 1],
+    FadeIn: { delay: () => ({ duration: () => undefined }), duration: () => undefined },
+    FadeInUp: { duration: () => undefined },
     ReduceMotion: { Never: "never" },
   };
 });
@@ -48,4 +50,4 @@ vi.mock("expo-haptics", () => ({
 }));
 
 // SVG is native-only: tests see its elements as plain host components with their props.
-vi.mock("react-native-svg", () => ({ default: "Svg", Svg: "Svg", Circle: "Circle", G: "G" }));
+vi.mock("react-native-svg", () => ({ default: "Svg", Svg: "Svg", Circle: "Circle", G: "G", Path: "Path", Rect: "Rect", Text: "SvgText" }));
