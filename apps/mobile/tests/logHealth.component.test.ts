@@ -551,10 +551,9 @@ it("says what's to go, or how far over, beside the ring (D3)", async () => {
   await act(async () => tree.unmount());
 });
 
-it("draws Home's Sunday summary chart Sunday to Saturday, with the goal line and protein when calories are hidden", async () => {
-  const { WeekChart } = await import("../src/log/LogExtras");
-  const { previous_week, week_summary } = await import("../src/health/weekSummary");
-  const days = previous_week(new Date(2026, 11, 13, 9));
+it("draws the Weekly Wrap's bars Sunday to Saturday, stacked by macro, with the goal line, a glow and unlogged days", async () => {
+  const { WrapBars } = await import("../src/home/wrap/WrapBars");
+  const { weekly_wrap } = await import("../src/health/weeklyWrap");
   const entries = [
     {
       id: "a",
@@ -563,36 +562,32 @@ it("draws Home's Sunday summary chart Sunday to Saturday, with the goal line and
       name: "Chicken salad",
       at: "2026-12-09T12:30",
       calories: 600,
-      extras: { protein_g: 40, fiber_g: 4, fruit_veg_servings: 2 },
+      extras: { protein_g: 40, carbs_g: 20, fat_g: 30, fiber_g: 4, fruit_veg_servings: 2 },
     },
+    { id: "b", kind: "meal", manual: true, name: "Toast", at: "2026-12-11T08:00", calories: 150 },
   ] as LogEntry[];
-  const draw = async (show_calories: boolean) => {
-    const { chart } = week_summary(entries, {}, days, { goal: 2000, show_calories });
-    return render(createElement(WeekChart, { ...chart }));
-  };
-  const tree = await draw(true);
-  const chart = tree.root.findAllByProps({ testID: "week-chart" })[0];
-  const labels = chart.findAll((i) => i.props.accessible === true).map((i) => String(i.props.accessibilityLabel));
-  expect(labels).toHaveLength(7);
-  expect(labels[0]).toBe("Sunday, nothing logged");
-  expect(labels[3]).toBe("Wednesday, 600 calories, under goal");
-  expect(labels[6]).toBe("Saturday, nothing logged");
-  // Last week is all in the past: no "today" bar and no "not yet".
-  expect(chart.findAllByProps({ testID: "week-bar-today" })).toHaveLength(0);
-  expect(labels.join(" ")).not.toMatch(/today|not yet/);
-  expect(chart.findAllByProps({ testID: "week-chart-goal" })).toHaveLength(1);
-  expect(tree.root.findAllByProps({ testID: "week-on-target" })[0].props.children).toBe("On target 1 of 1 day");
+  const wrap = weekly_wrap(entries, {}, new Date(2026, 11, 13, 9), 2000);
+  const tree = await render(createElement(WrapBars, { days: wrap.days, goal: 2000 }));
+  const bars = tree.root.findAll((i) => String(i.props.testID ?? "").startsWith("wrap-bar-2026") && typeof i.props.onPress === "function");
+  expect(bars.map((b) => b.props.accessibilityLabel)).toEqual([
+    "Sunday: nothing logged",
+    "Monday: nothing logged",
+    "Tuesday: nothing logged",
+    "Wednesday: 600 calories",
+    "Thursday: nothing logged",
+    "Friday: 150 calories",
+    "Saturday: nothing logged",
+  ]);
+  // Wednesday is stacked protein, carbs and fat; Friday's calories have no known source, so they're Other.
+  expect(tree.root.findAllByProps({ testID: "wrap-seg-2026-12-09-protein" })).toHaveLength(1);
+  expect(tree.root.findAllByProps({ testID: "wrap-seg-2026-12-09-fat" })).toHaveLength(1);
+  expect(tree.root.findAllByProps({ testID: "wrap-seg-2026-12-11-other" })).toHaveLength(1);
+  expect(tree.root.findAllByProps({ testID: "wrap-bar-empty-2026-12-06" })).toHaveLength(1);
+  expect(tree.root.findAllByProps({ testID: "wrap-goal-line" })).toHaveLength(1);
+  expect(tree.root.findAllByProps({ testID: "wrap-bar-glow" })).toHaveLength(1);
+  await act(async () => (bars[3].props.onPress as () => void)());
+  expect(tree.root.findAllByProps({ testID: "wrap-bar-detail" })[0].props.children).toBe("Wednesday: 600 calories");
   await act(async () => tree.unmount());
-  const off = await draw(false);
-  expect(text(off)).not.toMatch(/calorie/i);
-  expect(off.root.findAllByProps({ testID: "week-chart-goal" })).toHaveLength(0);
-  expect(off.root.findAllByProps({ testID: "week-on-target" })).toHaveLength(0);
-  const protein = off.root
-    .findAllByProps({ testID: "week-chart" })[0]
-    .findAll((i) => i.props.accessible === true)
-    .map((i) => String(i.props.accessibilityLabel));
-  expect(protein[3]).toBe("Wednesday, 40 g protein");
-  await act(async () => off.unmount());
 });
 
 it("Add food or drink shows the chosen portion as selected, starting with the estimate's own amount", async () => {
@@ -696,10 +691,9 @@ it("shows a multi-item estimate breakdown and total once, without its repetitive
   await act(async () => screen.unmount());
 });
 
-it("shows a day with unknown calories or protein as a minimum, never a full total (Codex review)", async () => {
-  const { WeekChart } = await import("../src/log/LogExtras");
-  const { previous_week, week_summary } = await import("../src/health/weekSummary");
-  const days = previous_week(new Date(2026, 11, 13, 9));
+it("shows a day with unknown calories as a minimum in the Wrap, never a full total, and gives it no glow (Codex review)", async () => {
+  const { WrapBars } = await import("../src/home/wrap/WrapBars");
+  const { weekly_wrap } = await import("../src/health/weeklyWrap");
   const entries = [
     {
       id: "s",
@@ -712,23 +706,12 @@ it("shows a day with unknown calories or protein as a minimum, never a full tota
     },
     { id: "m", kind: "meal", manual: true, name: "Mystery", at: "2026-12-10T13:00" },
   ] as LogEntry[];
-  for (const calories of [true, false]) {
-    const summary = week_summary(entries, {}, days, { goal: 2000, show_calories: calories });
-    const tree = await render(createElement(WeekChart, { ...summary.chart }));
-    const thursday = tree.root
-      .findAllByProps({ testID: "week-chart" })[0]
-      .findAll((i) => i.props.accessible === true)
-      .map((i) => String(i.props.accessibilityLabel))[4];
-    expect(thursday).toBe(
-      calories
-        ? "Thursday, at least 400 calories, some entries have no calories"
-        : "Thursday, at least 20 g protein, some entries have no protein",
-    );
-    expect(summary.rows[4].text).toContain(calories ? "at least 400 calories" : "at least 20 g protein");
-    expect(tree.root.findAllByProps({ testID: "week-on-target" })).toHaveLength(0);
-    expect(tree.root.findAllByProps({ testID: "week-partial-note" })).toHaveLength(1);
-    await act(async () => tree.unmount());
-  }
+  const wrap = weekly_wrap(entries, {}, new Date(2026, 11, 13, 9), 2000);
+  expect(wrap.days[4]).toMatchObject({ calories: 400, partial: true, spoken: "Thursday: at least 400 calories, some entries have none" });
+  expect(wrap.average).toBeNull();
+  const tree = await render(createElement(WrapBars, { days: wrap.days, goal: 2000 }));
+  expect(tree.root.findAllByProps({ testID: "wrap-bar-glow" })).toHaveLength(0);
+  await act(async () => tree.unmount());
 });
 
 it("moves a saved weekly-only goal onto the daily goal (weekly ÷ 7) and prefills it (D1)", async () => {

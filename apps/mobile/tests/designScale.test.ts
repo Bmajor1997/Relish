@@ -5,7 +5,16 @@ import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const SRC = join(__dirname, "..", "src");
-const EXCLUDE = ["app/sign-in.tsx", "onboarding/", "paywall/", "ui/StartScreen.tsx", "ui/SignInWall.tsx", "ui/SegmentedTabs.tsx"];
+// The Weekly Wrap's story slides (home/wrap/) are full-screen posters with their own hero type, like the paywall.
+const EXCLUDE = [
+  "app/sign-in.tsx",
+  "onboarding/",
+  "paywall/",
+  "ui/StartScreen.tsx",
+  "ui/SignInWall.tsx",
+  "ui/SegmentedTabs.tsx",
+  "home/wrap/",
+];
 /** Label, small, body, big number, heading, title, display, hero numbers. */
 const TYPE_SCALE = [12, 14, 16, 18, 20, 24, 28, 32];
 

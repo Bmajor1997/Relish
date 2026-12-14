@@ -20,7 +20,7 @@ import { useOnboarding } from "../../onboarding/OnboardingProvider";
 import { open_kitchen } from "../../planner/kitchen";
 import { first_name, home_question } from "../../home/homeCopy";
 import { TonightCard } from "../../home/TonightCard";
-import { WeeklySummaryButton } from "../../home/WeeklySummary";
+import { WrapButton } from "../../home/wrap/WeeklyWrap";
 import { greeting } from "../../ui/greeting";
 import { PhotoCard } from "../../ui/PhotoCard";
 import { SavedCard } from "../../saved/SavedCard";
@@ -131,13 +131,17 @@ export default function HomeScreen() {
       contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: 32 }}
     >
       <View style={styles.pad}>
-        <View accessible accessibilityRole="header" accessibilityLabel={`${hello}. ${question}`}>
-          <Text style={type.muted} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-            {hello}
-          </Text>
-          <Text style={[type.display, { marginTop: 4 }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-            {question}
-          </Text>
+        {/* The greeting, and on Sunday mornings the Weekly Wrap's round button beside it. */}
+        <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 12 }}>
+          <View style={{ flex: 1 }} accessible accessibilityRole="header" accessibilityLabel={`${hello}. ${question}`}>
+            <Text style={type.muted} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+              {hello}
+            </Text>
+            <Text style={[type.display, { marginTop: 4 }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+              {question}
+            </Text>
+          </View>
+          <WrapButton now={clock.now} />
         </View>
         {allowance && (
           <View style={styles.badge}>
@@ -160,8 +164,6 @@ export default function HomeScreen() {
       <PhotoWall scrolling={scrolling} />
 
       <TonightCard pairing={pick} now={clock.now} saved_items={all_saved} />
-      {/* Sundays only: last week's summary, in a sheet. */}
-      <WeeklySummaryButton now={clock.now} />
 
       {sections.map((section) => {
         if (section === "for-you" && for_you) return <HomeCards key="for-you" row={for_you} />;
