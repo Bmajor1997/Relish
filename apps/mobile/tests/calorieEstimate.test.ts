@@ -62,8 +62,21 @@ it("pending survives storage, completes after closing, and never overwrites edit
     pending: { text: "other", kind: "food", token: "second", multiplier: 1 },
   });
   await log.update(other.id, { calories: 99 });
-  await log.fill_estimate(other.id, "second", 400);
-  expect((await log.get(other.id))?.calories).toBe(99);
+  await log.fill_estimate(other.id, "second", 400, { protein_g: 12, fiber_g: null });
+  expect(await log.get(other.id)).toMatchObject({ calories: 99, extras: { protein_g: 12 } });
+  expect(await log.get(other.id)).not.toHaveProperty("estimated");
+  expect(await log.get(other.id)).not.toHaveProperty("pending");
+  const renamed = await log.add_manual({
+    name: "Eggs",
+    kind: "meal",
+    at: entry.at,
+    calories: 75,
+    pending: { text: "Eggs", kind: "food", token: "rename", multiplier: 1 },
+  });
+  await log.update(renamed.id, { name: "Toast" });
+  await log.fill_estimate(renamed.id, "rename", 72, { protein_g: 6, fiber_g: null });
+  expect(await log.get(renamed.id)).toMatchObject({ name: "Toast", calories: 75 });
+  expect(await log.get(renamed.id)).not.toHaveProperty("extras");
   await log.remove(entry.id);
   await log.fill_estimate(entry.id, "first", 999);
   expect(await log.get(entry.id)).toBeNull();

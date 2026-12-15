@@ -125,7 +125,7 @@ export function ManualLogForm({
     return promise;
   }
   useEffect(() => {
-    if (!name.trim() || chosen || override.trim()) return;
+    if (!name.trim() || chosen) return;
     const revision = request_revision.current;
     const timer = setTimeout(() => {
       if (request_revision.current !== revision) return;
@@ -133,7 +133,7 @@ export function ManualLogForm({
     }, 600);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- text and kind own the debounce; replies are key-guarded
-  }, [query_key, override, chosen, query_revision]);
+  }, [query_key, chosen, query_revision]);
   const suggestions = useMemo(() => {
     const needle = name.trim().toLowerCase();
     if (!needle || chosen) return [];
@@ -190,25 +190,24 @@ export function ManualLogForm({
               : {}),
         });
       } else {
-        const pending =
-          exact === null && !answer
-            ? {
-                text: name,
-                kind: kind === "cocktail" ? ("drink" as const) : ("food" as const),
-                multiplier,
-                token: `${Date.now()}-${Math.random()}`,
-              }
-            : undefined;
+        const pending = !answer
+          ? {
+              text: name,
+              kind: kind === "cocktail" ? ("drink" as const) : ("food" as const),
+              multiplier,
+              token: `${Date.now()}-${Math.random()}`,
+            }
+          : undefined;
         entry = await log.add_manual({
           kind: answer ? estimate_log_kind(answer) : kind,
           name,
           at: at ?? local_at(new Date()),
-          ...(answer ? { extras: estimate_extras(answer, multiplier) } : {}),
+          ...(answer ? { extras: estimate_extras(answer, multiplier) } : { pending }),
           ...(exact !== null
             ? { calories: exact }
             : answer
               ? { calories: scale_estimate(answer, multiplier), estimated: selected?.manual ? selected.estimated === true : true }
-              : { pending }),
+              : {}),
         });
         if (entry.manual && entry.pending && user) void fill_pending(log, api, user.uid, entry);
       }
@@ -382,7 +381,7 @@ export function ManualLogForm({
           </>
         ) : name.trim() ? (
           <View style={styles_total}>
-            <Text style={type.muted}>{show_calories ? "Calories pending" : "Details pending"}</Text>
+            <Text style={type.muted}>{show_calories && !override.trim() ? "Calories pending" : "Details pending"}</Text>
             {show_calories && edit_button}
           </View>
         ) : null}
