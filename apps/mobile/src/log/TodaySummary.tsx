@@ -6,12 +6,12 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { NUTRITION_DISCLAIMER } from "../health/copy";
-import { goal_remainder_text, more_parts, NOT_KNOWN_MARK, tracked_goal, type CalorieGoals, type ExtraTotals } from "../health/logFacts";
+import { more_parts, NOT_KNOWN_MARK, tracked_goal, type CalorieGoals, type ExtraTotals } from "../health/logFacts";
 import { goal_percent, type BarSection, type LegendItem, type MacroKey } from "../health/macros";
 import { WATER_GLASS_FL_OZ } from "../health/rules";
 import { pressed_style } from "../ui/pressed";
 import { useTheme, useThemedStyles, type Palette } from "../ui/theme";
-import { calorie_summary } from "./calories";
+import { calorie_summary, today_calorie_lines } from "./calories";
 import { MissingCalorieAction } from "./CalorieLogControls";
 import { GoalEditor } from "./GoalEditor";
 import { macro_color, nutrient_color } from "./LogExtras";
@@ -75,18 +75,11 @@ export function TodaySummary({
   const styles = useThemedStyles(create_styles);
   const [editing, set_editing] = useState(false);
   const [details, set_details] = useState(false);
-  const { total, missing, at_least, estimated } = calorie_summary(entries);
+  const { total, missing } = calorie_summary(entries);
   const goal = tracked_goal(goals);
   const covered = show_calories && goal != null && entries.length > 0;
-  const about_word = estimated || at_least ? (at_least ? "At least " : "About ") : "";
-  const headline =
-    goal != null
-      ? `${about_word}${total.toLocaleString("en-US")} of ${goal.toLocaleString("en-US")} cal`
-      : `${about_word}${total.toLocaleString("en-US")} cal`;
-  const detail =
-    goal != null
-      ? `${estimated ? "About " : ""}${goal_remainder_text(total, goal)}${missing ? " · partial" : ""}`
-      : "Tap to set a daily goal";
+  // Unknown or pending calories never show as 0 cal, and a total missing some entries says partial.
+  const { known, headline, detail } = today_calorie_lines(entries, goal);
   const all_parts = more_parts(totals, water.glasses, water.fl_oz);
   const rest = all_parts.filter((p) => p.key !== "water");
   // "2 glasses (16 fl oz)": each glass keeps the size it was logged at.
@@ -120,7 +113,7 @@ export function TodaySummary({
                   }
                 >
                   <Text style={[type.title, styles.ringNumber]} maxFontSizeMultiplier={1.3} numberOfLines={1} adjustsFontSizeToFit>
-                    {goal != null ? goal_percent(total, goal) : total.toLocaleString("en-US")}
+                    {known ? (goal != null ? goal_percent(total, goal) : total.toLocaleString("en-US")) : NOT_KNOWN_MARK}
                   </Text>
                   <Text style={[type.muted, styles.ringCaption]} maxFontSizeMultiplier={1.3}>
                     {goal != null ? "of goal" : "cal"}
