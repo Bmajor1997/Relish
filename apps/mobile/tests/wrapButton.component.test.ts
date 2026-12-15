@@ -4,7 +4,7 @@
 import { createRequire } from "node:module";
 import { createElement, type ReactElement } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { AnimatedWrapMark, DRAW_MS, REST_MS } from "../src/home/WrapBrand";
+import { AnimatedWrapMark, DRAW_DELAY_MS, DRAW_MS, REST_MS } from "../src/home/WrapBrand";
 import type { PortionLogStore } from "../src/log/portionLog";
 import { motion_mock } from "./motionControl";
 
@@ -100,6 +100,19 @@ async function render(status: "new" | "unwatched" | "watched") {
   return { tree, log, mark, ring, offset, button, rerender, wait };
 }
 
+/**
+ * How much of the ring shows `ms` after the Wrap is claimed, worked out from the animation the mark scheduled: its
+ * delay, then a timing with its duration and easing. (The reanimated mock finishes animations at once, so this follows
+ * the same plan in time.)
+ */
+function ring_drawn_at(ms: number) {
+  const [, sweep] = motion_mock.timing.mock.calls.find(([, config]) => (config as { duration?: number }).duration === DRAW_MS)!;
+  const { duration, easing } = sweep as { duration: number; easing: (t: number) => number };
+  expect(motion_mock.delay.mock.calls[0][0]).toBe(DRAW_DELAY_MS);
+  if (ms <= DRAW_DELAY_MS) return 0;
+  return easing(Math.min(1, (ms - DRAW_DELAY_MS) / duration));
+}
+
 beforeEach(() => {
   vi.useFakeTimers();
   motion_mock.reduced = false;
@@ -109,13 +122,24 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-it("a new Wrap shows the R with no ring, then sweeps the gradient ring from 0% to 100% in about 600 ms", async () => {
+it("a new Wrap shows the R with no ring, waits 400 ms, then sweeps the gradient ring from 0% to 100% over 1.4 seconds", async () => {
+  expect(DRAW_DELAY_MS).toBe(400);
+  expect(DRAW_MS).toBe(1400);
   const view = await render("new");
   expect(view.offset()).toBeCloseTo(RING);
   expect(view.ring().props.stroke).toBe("url(#wrap-ring)");
   expect(view.ring().props.rotation).toBe(-90);
   expect(view.ring().props.strokeWidth).toBe(2.5);
-  expect(motion_mock.timing).toHaveBeenCalledWith(1, expect.objectContaining({ duration: DRAW_MS }));
+  // Still no ring during the pause.
+  for (const ms of [0, 200, DRAW_DELAY_MS]) expect(ring_drawn_at(ms)).toBe(0);
+  // Partly drawn on the way round, eased in and out: slow at first, half way at the middle.
+  const early = ring_drawn_at(DRAW_DELAY_MS + 200);
+  expect(early).toBeGreaterThan(0);
+  expect(early).toBeLessThan(200 / DRAW_MS);
+  expect(ring_drawn_at(DRAW_DELAY_MS + DRAW_MS / 2)).toBeCloseTo(0.5);
+  expect(ring_drawn_at(DRAW_DELAY_MS + DRAW_MS - 200)).toBeLessThan(1);
+  // Whole once the pause and the sweep are over.
+  expect(ring_drawn_at(DRAW_DELAY_MS + DRAW_MS)).toBe(1);
   await view.rerender();
   expect(view.offset()).toBeCloseTo(0);
   // The same labels as before; the mark itself is decorative.
@@ -129,8 +153,9 @@ it("a new Wrap shows the R with no ring, then sweeps the gradient ring from 0% t
 it("bounces the R in pairs with a 4-second rest after the ring closes, and stops for good on the first tap", async () => {
   const view = await render("new");
   expect(view.mark().props.bounce).toBe(true);
-  // The first pairs wait for the ring; then two pops and a rest, repeated.
-  expect(motion_mock.delay.mock.calls.map(([ms]) => ms)).toEqual(expect.arrayContaining([DRAW_MS, REST_MS]));
+  // The first pairs wait for the pause and the whole sweep; then two pops and a rest, repeated. The ring's own pause
+  // comes first, and the bounce's first wait is never shorter than the time it takes the ring to close.
+  expect(motion_mock.delay.mock.calls.map(([ms]) => ms)).toEqual([DRAW_DELAY_MS, REST_MS, DRAW_DELAY_MS + DRAW_MS]);
   expect(motion_mock.repeat).toHaveBeenCalledWith(expect.anything(), -1);
   expect(motion_mock.timing).toHaveBeenCalledWith(1.12, expect.objectContaining({ duration: 170 }));
   // Only the disc and R scale, never the 44-point tap area.
@@ -225,7 +250,7 @@ it("pauses while Home is hidden or the app is in the background, and keeps the r
   await act(async () => view.tree.unmount());
 });
 
-it("with reduced motion, shows the whole gradient ring at once with no sweep and no bounce", async () => {
+it("with reduced motion, shows the whole gradient ring at once with no pause, no sweep and no bounce", async () => {
   motion_mock.reduced = true;
   const view = await render("new");
   await view.rerender();
@@ -233,12 +258,13 @@ it("with reduced motion, shows the whole gradient ring at once with no sweep and
   expect(view.ring().props.stroke).toBe("url(#wrap-ring)");
   expect(view.mark().props.bounce).toBe(false);
   expect(motion_mock.timing).not.toHaveBeenCalled();
+  expect(motion_mock.delay).not.toHaveBeenCalled();
   expect(motion_mock.repeat).not.toHaveBeenCalled();
   await act(async () => view.tree.unmount());
   motion_mock.reduced = false;
 });
 
-it("a watched Wrap is a still gray ring with no sweep and no bounce", async () => {
+it("a watched Wrap is a still gray ring with no pause, no sweep and no bounce", async () => {
   const view = await render("watched");
   await view.rerender();
   expect(view.ring().props.stroke).toBe("#A9A9AD");
@@ -246,6 +272,7 @@ it("a watched Wrap is a still gray ring with no sweep and no bounce", async () =
   expect(view.mark().props.bounce).toBe(false);
   expect(view.button().props.accessibilityHint).toBe("Already watched");
   expect(motion_mock.timing).not.toHaveBeenCalled();
+  expect(motion_mock.delay).not.toHaveBeenCalled();
   expect(motion_mock.repeat).not.toHaveBeenCalled();
   await act(async () => view.tree.unmount());
 });
