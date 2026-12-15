@@ -363,7 +363,7 @@ function Account() {
         <Group>
           <Row
             label="Delete account"
-            detail="Removes your account and recipes for good"
+            detail="Erases your account and recipes"
             icon="trash-outline"
             trailing={null}
             danger

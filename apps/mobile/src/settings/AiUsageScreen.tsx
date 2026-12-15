@@ -5,6 +5,7 @@ import { useApp } from "../AppContext";
 import type { Allowance, UsageCount } from "../recipes/types";
 import { Button, Notice, type Palette, useTheme, useThemedStyles } from "../ui/theme";
 import { Group } from "./SettingsUI";
+import { PLAN_TIMEOUT_MS, within } from "./usePlan";
 
 export function AiUsageScreen() {
   const { api } = useApp();
@@ -21,7 +22,8 @@ export function AiUsageScreen() {
       let active = true;
       void attempt;
       set_result(null);
-      api.allowance().then(
+      // The same 8-second limit as the Premium screen, so an unreachable server shows the error quickly.
+      within(api.allowance(), PLAN_TIMEOUT_MS).then(
         (allowance) => {
           if (active) set_result(allowance);
         },

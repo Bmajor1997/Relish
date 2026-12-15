@@ -5,7 +5,7 @@ import { fonts } from "../ui/theme";
 export const WRAP_BASE = "#0F0F10";
 export const MARK_DISC = "#1C1C1E";
 export const MARK_COLORS = ["#F37967", "#F9BA56"] as const;
-const GLOWS = ["#F379673D", "#F9BA5638", "#F9916640", "#F3A85638"] as const;
+const GLOWS = ["#F3796773", "#F9BA5666", "#F9916670", "#F3A85666"] as const;
 
 export function WrapMark({ size, muted }: { size: number; muted?: string }) {
   return (
@@ -33,7 +33,7 @@ export function WrapGlow({ step }: { step: number }) {
     <View pointerEvents="none" style={StyleSheet.absoluteFill} importantForAccessibility="no-hide-descendants">
       <LinearGradient
         colors={[GLOWS[step % GLOWS.length], WRAP_BASE, WRAP_BASE]}
-        locations={[0, 0.62, 1]}
+        locations={[0, 0.72, 1]}
         start={{ x, y }}
         end={{ x: 1 - x, y: 1 - y }}
         style={StyleSheet.absoluteFill}

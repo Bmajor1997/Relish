@@ -125,7 +125,7 @@ export function PlateDonut({ macros, progress }: { macros: SundayWrap["macros"];
 export function RecipeGallery({ recipes, foods }: { recipes: SundayWrap["recipes"]; foods: SundayWrap["text_foods"] }) {
   if (!recipes.length && !foods.length) return null;
   return (
-    <ScrollView horizontal contentContainerStyle={styles.gallery}>
+    <ScrollView horizontal style={styles.galleryScroll} contentContainerStyle={styles.gallery}>
       {recipes.map((item) => (
         <View key={item.title} style={styles.recipe}>
           <RecipeCover
@@ -197,7 +197,9 @@ const styles = StyleSheet.create({
   macroLegend: { alignSelf: "stretch", gap: 8 },
   macroItem: { flexDirection: "row", alignItems: "center", gap: 8 },
   legendDot: { width: 10, height: 10, borderRadius: 5 },
-  gallery: { gap: 12, alignItems: "center" },
+  // flexGrow 0: a horizontal ScrollView otherwise fills the page and floats the chips far below the title.
+  galleryScroll: { flexGrow: 0 },
+  gallery: { gap: 12, alignItems: "flex-start" },
   chip: { maxWidth: 150, borderRadius: 12, backgroundColor: "#FFFFFF23", padding: 8 },
   tiles: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   tile: { flex: 1, minWidth: 82, padding: 8, gap: 4, backgroundColor: "#FFFFFF18", borderRadius: 12 },
