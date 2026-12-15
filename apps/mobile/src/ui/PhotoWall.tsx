@@ -4,8 +4,6 @@ import { RecipeCover } from "./RecipeCover";
 import { useEffect, useState } from "react";
 import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from "react-native";
 import { usePreferences } from "../settings/PreferencesProvider";
-import { useTips } from "../tips/TipsProvider";
-import { TipBubble } from "./TipBubble";
 import { useOpenWallDish } from "../recipes/useOpenWallDish";
 import { useTheme, useThemedStyles, type Palette } from "./theme";
 import { row_motion, WALL_GAP, WALL_TILE } from "./wallMotion";
@@ -100,10 +98,8 @@ export function PhotoWall({ scrolling = false }: { scrolling?: boolean }) {
   const reduced = useReducedMotion();
   const still = reduced || systemReduceMotion || !preferences.ready || preferences.values.pausePhotoWall;
   const open_dish = useOpenWallDish();
-  const tips = useTips();
   const [held, set_held] = useState(false);
   const open = (dish: WallPhoto) => {
-    tips.mark_seen("photo-wall");
     open_dish(dish);
   };
   return (
@@ -135,9 +131,6 @@ export function PhotoWall({ scrolling = false }: { scrolling?: boolean }) {
           style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: 28 }}
         />
       </View>
-      {tips.is_due("photo-wall") && (
-        <TipBubble text="Tap any photo to see its recipe." arrow="up" on_dismiss={() => tips.mark_seen("photo-wall")} style={styles.tip} />
-      )}
       <View style={styles.caption}>
         <Text style={type.muted}>Tap any photo for its recipe</Text>
       </View>
@@ -152,5 +145,4 @@ const create_styles = (colors: Palette) =>
     row: { flexDirection: "row", gap: WALL_GAP, marginBottom: WALL_GAP },
     tile: { width: WALL_TILE, height: WALL_TILE, borderRadius: 16, backgroundColor: colors.surface },
     caption: { paddingHorizontal: 20, marginTop: 12 },
-    tip: { marginHorizontal: 16, marginTop: 12 },
   });

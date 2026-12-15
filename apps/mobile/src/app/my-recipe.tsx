@@ -5,7 +5,6 @@ import { SegmentedTabs } from "../ui/SegmentedTabs";
 // server), and it is unlimited with Premium. Their recipes show under "My Recipes" in Saved and work like any saved recipe (meal plan, shopping list,
 // Portion log), with allergens and diet labels from the ingredients. Opened with `id` to change one, and with
 // `scan=1` to start with the card camera.
-import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { type ComponentRef, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
@@ -19,6 +18,7 @@ import { usePremium } from "../paywall/usePremium";
 import { prepare_photo } from "../photos/prepare";
 import { ingredient_allergens, MAJOR_ALLERGENS } from "../recipes/allergenRisk";
 import { DRINK_ALLERGENS, EMPTY_FORM, form_from_recipe, form_problem, recipe_from_form, type OwnRecipeForm } from "../saved/ownRecipe";
+import { OwnRecipeCover } from "../saved/OwnRecipeCover";
 import { saved_as_current } from "../saved/savedCover";
 import { OwnRecipeLimitError } from "../saved/savedRecipes";
 import { ActionRow } from "../ui/ActionRow";
@@ -422,8 +422,8 @@ export default function MyRecipeScreen() {
           {photo.uri ? (
             <Image source={{ uri: photo.uri }} style={styles.photo} accessibilityLabel={`Photo of ${form.title || "your recipe"}`} />
           ) : (
-            <View style={[styles.photo, styles.noPhoto]}>
-              <Ionicons name="image-outline" size={28} color={colors.muted} accessible={false} />
+            <View style={styles.photo}>
+              <OwnRecipeCover title={form.title} width={96} height={96} />
             </View>
           )}
           <View style={{ flex: 1 }}>
@@ -502,8 +502,7 @@ const create_styles = (colors: Palette) =>
       fontSize: 16,
     },
     photoRow: { flexDirection: "row", gap: 12, marginTop: 8, alignItems: "center" },
-    photo: { width: 96, height: 96, borderRadius: 14 },
-    noPhoto: { backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" },
+    photo: { width: 96, height: 96, borderRadius: 14, overflow: "hidden" },
     confirm: { marginTop: 12, padding: 16, borderRadius: 16, backgroundColor: colors.surface, gap: 4 },
     deleteLink: { minHeight: 44, justifyContent: "center", alignSelf: "center", marginTop: 12 },
   });

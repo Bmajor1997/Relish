@@ -4,6 +4,7 @@ import { NUTRIENT_KEYS, type NutrientKey, type NutrientValues } from "../recipes
 import type { Diet, Kind, Recipe } from "../recipes/types";
 import type { KeyValueStorage } from "../saved/savedRecipes";
 import { valid_calories } from "./calories";
+import { sunday_wrap, wrap_available, wrap_dates, wrap_seen_storage_name } from "./sundayWrap";
 import { one_at_a_time_for } from "../saved/keyQueue";
 import { daily_from_weekly, EXTRA_KEYS, type CalorieGoals, type DayExtras, type ExtraKey } from "../health/logFacts";
 import {
@@ -96,21 +97,24 @@ const STORED_CAPS: Record<ExtraKey | "alcohol_g", number> = {
   fiber_g: ESTIMATE_MAX_FIBER_G,
   saturated_fat_g: ESTIMATE_MAX_SATURATED_FAT_G,
   sodium_mg: ESTIMATE_MAX_SODIUM_MG,
-  fruit_veg_servings: ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
+  fruit_servings: ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
+  veg_servings: ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
+  juice_servings: ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
 };
 
 /**
- * The extras as stored: each a number in range or null. Anything else is dropped. The nutrients added after protein,
- * fiber and fruit and veg are kept only when present, so older entries stay exactly as they were.
+ * The extras as stored: each a number in range or null. Anything else is dropped. The nutrients added after protein
+ * and fiber are kept only when present, so older entries stay exactly as they were. An older combined fruit-and-veg
+ * number can't be split into fruit and vegetables, so it's dropped (read as not known).
  */
 export function parse_extras(v: unknown): DayExtras | undefined {
   if (!v || typeof v !== "object") return undefined;
   const x = v as Record<string, unknown>;
   const one = (n: unknown, max: number) => (typeof n === "number" && Number.isFinite(n) && n >= 0 && n <= max ? n : null);
-  const out: DayExtras = { protein_g: null, fiber_g: null, fruit_veg_servings: null };
+  const out: DayExtras = { protein_g: null, fiber_g: null };
   for (const key of [...EXTRA_KEYS, "alcohol_g"] as const) {
     const value = one(x[key], STORED_CAPS[key] * MAX_AMOUNT);
-    if (value !== null || key === "protein_g" || key === "fiber_g" || key === "fruit_veg_servings") out[key] = value;
+    if (value !== null || key === "protein_g" || key === "fiber_g") out[key] = value;
   }
   return ([...EXTRA_KEYS, "alcohol_g"] as const).every((key) => out[key] == null) ? undefined : out;
 }
@@ -339,6 +343,27 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
       };
     },
     list: () => one_at_a_time(read),
+    get_sunday_wrap(date: Date) {
+      if (!wrap_available(date)) return Promise.resolve(null);
+      return one_at_a_time(async () => {
+        const all = await read_water();
+        const water = Object.fromEntries(wrap_dates(date).map((day) => [day, water_day(all[day] ?? [])]));
+        return sunday_wrap(await read(), date, (await read_goals()).daily, water);
+      });
+    },
+    claim_wrap_ring(week: string) {
+      return one_at_a_time(async () => {
+        const key = wrap_seen_storage_name(uid);
+        const seen = await storage.getItem(key);
+        if (seen === `${week}:watched`) return "watched";
+        if (seen === `${week}:shown`) return "unwatched";
+        await storage.setItem(key, `${week}:shown`);
+        return "new";
+      });
+    },
+    mark_wrap_watched(week: string) {
+      return one_at_a_time(() => storage.setItem(wrap_seen_storage_name(uid), `${week}:watched`));
+    },
     get: async (id: string) => (await one_at_a_time(read)).find((e) => e.id === id) ?? null,
     get_goal: () => one_at_a_time(async () => (await read_goals()).daily),
     set_goal(goal: number | null) {

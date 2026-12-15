@@ -23,7 +23,7 @@ export type PlantMeasure =
       plants: number;
       /** Vegetables on their own (not beans, fruit or grains), per serving, for Veggie-packed. */
       veg_per_serving_g?: number;
-      /** Whole fruit on its own, per serving, for the log's fruit and veg servings. */
+      /** Whole fruit on its own, per serving, for the log's fruit servings. */
       fruit_per_serving_g?: number;
     }
   | { unknown: string };

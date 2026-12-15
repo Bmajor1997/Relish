@@ -54,10 +54,9 @@ import { useDishImage } from "../recipes/useDishImage";
 import { usePreferences } from "../settings/PreferencesProvider";
 import { OwnRecipeLimitError, SavedLimitError } from "../saved/savedRecipes";
 import { STORE_URL } from "../settings/legalLinks";
-import { useTips } from "../tips/TipsProvider";
+import { OwnRecipeCover } from "../saved/OwnRecipeCover";
 import { RecipeCover } from "../ui/RecipeCover";
 import { FocusedCover } from "../ui/FocusedCover";
-import { TipBubble } from "../ui/TipBubble";
 import { Button, Chip, fonts, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { useStoreReviewPrompt } from "../review/useStoreReviewPrompt";
 import { dish_by_id } from "../recipes/dishById";
@@ -76,7 +75,6 @@ import { FadeOnChange } from "../ui/FadeOnChange";
 import { pressed_style } from "../ui/pressed";
 import { bundled_lighter } from "../health/lighterVersion";
 import { useHealthSettings } from "../health/useHealth";
-import { IntroCard } from "../health/IntroCard";
 
 type Ready = Extract<CurrentRecipe, { status: "ready" }>;
 
@@ -453,14 +451,12 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   const [problem, set_problem] = useState<string | null>(null);
   // Save problems show beside the Save button, not at the top of the page, so they're seen and announced.
   const [save_problem, set_save_problem] = useState<string | null>(null);
-  const [just_saved, set_just_saved] = useState(false);
-  const tips = useTips();
+  const [saved_notice, set_saved_notice] = useState<string | null>(null);
   // Shares the version on screen: its serving size, its diet version, the person's own note and, for a recipe from
   // their own photo, that photo. Android can't send text and a photo together, so it asks which one. A bundled recipe's
   // cover is Relish's own picture, not the person's photo, so its recipe is shared straight away with no question
   // (that question was a pop-up some Android phones never drew, so Share looked like it did nothing).
   const share_recipe = async () => {
-    tips.mark_seen("share");
     const rating = await ratings?.get(kind, dishName).catch(() => null);
     const message = recipe_as_text(recipe, { servings, diet, note: rating?.note, store_url: STORE_URL });
     const photo = bundled_cover_id ? null : current.localPhoto;
@@ -819,6 +815,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     saving.current = true;
     const active = recipe_requests.begin();
     set_save_problem(null);
+    set_saved_notice(null);
     try {
       if (current.savedId) {
         await saved.remove(current.savedId);
@@ -834,6 +831,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         sync_saved();
         if (!active()) return;
         set_current({ ...current, savedId: entry.id });
+        set_saved_notice(entry.id);
       } else {
         // Saved with its cover photo, downloaded to the phone so Saved works offline. Free accounts keep up to 10
         // recipes, however they found them (a photo or the Home wall); photosLeft is null only for subscribers.
@@ -849,7 +847,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         sync_saved();
         if (!active()) return;
         set_current({ ...current, savedId: entry.id });
-        set_just_saved(true);
+        set_saved_notice(entry.id);
         after_save();
       }
     } catch (error) {
@@ -1025,13 +1023,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         {/* Cover photo from the shared library; the app's art shows while it's being created. */}
         <View style={[styles.cover, { width, height: coverHeight }]}>
           {mine && !coverUri ? (
-            <RecipeCover
-              id={current.ownCoverId ?? current.savedId ?? recipe.title}
-              title={recipe.title}
-              kind={kind}
-              width={width}
-              height={coverHeight}
-            />
+            <OwnRecipeCover title={recipe.title} width={width} height={coverHeight} />
           ) : coverUri ? (
             <FocusedCover uri={coverUri} width={width} height={coverHeight} label={cover_label} />
           ) : (
@@ -1191,13 +1183,10 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             />
           </View>
           {plan_actions.shopping_note("row")}
-          {just_saved && tips.is_due("share") && (
-            <TipBubble
-              text="Saved. Tap Share to send it to a friend."
-              arrow="up"
-              arrow_at="right"
-              on_dismiss={() => tips.mark_seen("share")}
-            />
+          {saved_notice && current.savedId === saved_notice && (
+            <Text style={type.muted} accessibilityLiveRegion="polite">
+              Saved to Kitchen
+            </Text>
           )}
           {/* Every version, high on the page: Lighter, Alcohol-free, Vegetarian, Vegan and the rest. */}
           <MakeItRow chips={changes} plan={plan} busy={busy} on_choose={choose_version} />
@@ -1212,8 +1201,6 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             on_choose={choose_version}
           />
           {top_notice && <Notice tone={top_notice.tone}>{top_notice.text}</Notice>}
-          {/* The recipe page's one-time introduction, only for Relish's own recipes (the glance line it describes). */}
-          {glance && !mine && <IntroCard screen="recipe" />}
 
           {!!(recipe.cocktail?.glass.trim() || recipe.cocktail?.garnish.trim()) && (
             <View style={styles.serve}>

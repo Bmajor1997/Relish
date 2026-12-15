@@ -11,22 +11,26 @@ import { confirm_method } from "../auth/confirmMethod";
 import { firebase } from "../auth/firebase";
 import { remove_photo } from "../saved/photoStore";
 import { FREE_OWN_RECIPES, FREE_SAVED_RECIPES } from "../paywall/plans";
-import type { Allowance } from "../recipes/types";
+import type { Allowance, Diet } from "../recipes/types";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { FEEDBACK_KINDS, FEEDBACK_TEXT, type FeedbackKind } from "../feedback/feedback";
-import { DietPicker, InterestPicker } from "../onboarding/Choices";
+import { InterestPicker } from "../onboarding/Choices";
+import { GOAL_CHOICES, toggle_goal, type HealthGoal } from "../health/goals";
 import { HealthSettings } from "./HealthSettings";
-import { NUTRITION_DISCLAIMER, WHATS_NEW } from "../health/copy";
-import { toggle_diet } from "../onboarding/onboarding";
+import { HEALTH_AND_NUTRITION, NUTRITION_DISCLAIMER, WHATS_NEW } from "../health/copy";
+import Constants from "expo-constants";
+import { ListPlaceholder } from "../ui/ListPlaceholder";
+import { photos_line, usePlan } from "./usePlan";
+import { version_line } from "./versionLine";
 import { useOnboarding } from "../onboarding/OnboardingProvider";
-import { manage_subscription_url } from "./legalLinks";
+import { automatic_diet } from "../onboarding/onboarding";
+import { legal_page_urls, manage_subscription_url, SUPPORT_EMAIL, support_mail_url } from "./legalLinks";
 import { subscriptions } from "../paywall/subscriptions";
 import { usePreferences } from "./PreferencesProvider";
 import { useTips } from "../tips/TipsProvider";
 import { APPEARANCES, type Appearance } from "./preferences";
 import { ACCENT_COLORS, type AccentColor, palette_for } from "../ui/palette";
-import { CATEGORIES, type Category, Group, Row, SettingsScreen } from "./SettingsUI";
-import { INTRO_SCREENS } from "../health/introductions";
+import { CATEGORIES, type Category, ChoiceChips, Disclosure, Group, Row, SettingsScreen } from "./SettingsUI";
 import { pressed_style } from "../ui/pressed";
 import { AiUsageScreen } from "./AiUsageScreen";
 
@@ -46,7 +50,7 @@ export function photos_left_line(plan: Allowance): string {
 export function SettingsDetails({ category }: { category: Category }) {
   const { user } = useApp();
   return (
-    <SettingsScreen title={CATEGORIES[category]} back back_label={category === "ai-usage" ? "Back" : undefined}>
+    <SettingsScreen title={CATEGORIES[category]} back back_label={category === "ai-usage" ? CATEGORIES.usage : undefined}>
       {category === "account" ? (
         <Account />
       ) : category === "preferences" ? (
@@ -68,44 +72,103 @@ export function SettingsDetails({ category }: { category: Category }) {
   );
 }
 
+/** Diets are one at a time (Everything clears them); what to avoid can be any number, alongside the diet. */
+export const DIET_GROUP = [
+  { value: "everything", label: "Everything" },
+  { value: "vegetarian", label: "Vegetarian" },
+  { value: "vegan", label: "Vegan" },
+  { value: "low-carb", label: "Low-carb" },
+] as const;
+export const AVOID_GROUP = [
+  { value: "gluten-free", label: "Gluten" },
+  { value: "dairy-free", label: "Dairy" },
+  { value: "nut-free", label: "Nuts" },
+  { value: "non-alcoholic", label: "Alcohol" },
+] as const;
+type DietValue = (typeof DIET_GROUP)[number]["value"];
+type AvoidValue = (typeof AVOID_GROUP)[number]["value"];
+const DIET_ONLY: Diet[] = ["vegetarian", "vegan", "low-carb"];
+
+/** Choosing a diet replaces the one before (Everything clears it) and keeps what to avoid. */
+export function choose_diet(diets: Diet[], choice: DietValue): Diet[] {
+  const avoid = diets.filter((d) => !DIET_ONLY.includes(d));
+  return choice === "everything" ? avoid : [choice, ...avoid];
+}
 /**
- * The answers from the first-launch tour: what Home shows more of, which diet recipes open in, and what the person
- * would like more of. Also the "Show calories" switch, which hides calories everywhere when off.
+ * The one diet Settings shows, matching what recipes open in: vegan wins over vegetarian (as in automatic_diet), then
+ * low-carb. Older saves and onboarding can hold more than one diet.
+ */
+export function main_diet(diets: Diet[]): DietValue {
+  return (automatic_diet(diets) ?? (diets.includes("low-carb") ? "low-carb" : "everything")) as DietValue;
+}
+/** Avoiding something turns on or off on its own, beside the diet. Any extra diets collapse to the one shown. */
+export function toggle_avoid(diets: Diet[], choice: AvoidValue): Diet[] {
+  const next = diets.includes(choice) ? diets.filter((d) => d !== choice) : [...diets, choice];
+  return choose_diet(next, main_diet(diets));
+}
+
+/**
+ * Food preferences: what Home shows more of, the diet (one) and what to avoid (any), and what to see more of in
+ * suggestions. Saved on this phone right away.
  */
 function Taste() {
   const { type } = useTheme();
   const { values, update } = useOnboarding();
+  const diet = main_diet(values.diets);
+  const goals = values.goals ?? [];
   return (
     <>
-      <Text style={type.muted}>Changes are saved on this phone right away.</Text>
       <Group title="What are you here for?">
         <View style={{ padding: 12 }}>
           <InterestPicker value={values.interest} onChange={(interest) => update({ interest })} />
         </View>
       </Group>
-      <Text style={type.muted}>{"You'll still see both. This only changes the mix on Home."}</Text>
-      <Group title="How do you eat?">
+      <Group title="Diet">
         <View style={{ padding: 12 }}>
-          <DietPicker value={values.diets} onToggle={(choice) => update({ diets: toggle_diet(values.diets, choice) })} />
+          <ChoiceChips
+            label="Diet"
+            single
+            choices={DIET_GROUP}
+            selected={(value) => value === diet}
+            on_press={(value) => update({ diets: choose_diet(values.diets, value) })}
+          />
         </View>
       </Group>
-      <Text style={type.muted}>
-        Vegetarian and vegan versions of the dishes on Home and Explore open on their own. For other diets, tap the diet under &quot;Make
-        it…&quot; on a recipe.
-      </Text>
+      <Group title="Avoid">
+        <View style={{ padding: 12 }}>
+          <ChoiceChips
+            label="Avoid"
+            choices={AVOID_GROUP}
+            selected={(value) => values.diets.includes(value)}
+            on_press={(value) => update({ diets: toggle_avoid(values.diets, value) })}
+          />
+        </View>
+      </Group>
+      <Group title="See more of">
+        <View style={{ padding: 12 }}>
+          <ChoiceChips
+            label="See more of"
+            choices={GOAL_CHOICES.filter((c) => c.goal !== null).map((c) => ({ value: c.goal as HealthGoal, label: c.label }))}
+            selected={(value) => goals.includes(value)}
+            on_press={(value) => update({ goals: toggle_goal(goals, value) })}
+          />
+        </View>
+      </Group>
+      <Text style={type.muted}>{'Recipes open in your diet. For others, use "Make it…" on a recipe.'}</Text>
     </>
   );
 }
 
 const FEEDBACK_ICONS: Record<FeedbackKind, "bulb-outline" | "bug-outline"> = { feature: "bulb-outline", bug: "bug-outline" };
 
-/** Ported from Votic: two private forms, one for ideas and one for problems. */
+/** Ported from Votic: two private forms, one for ideas and one for problems, and email for anything else. */
 function Feedback() {
   const { type } = useTheme();
+  const [problem, set_problem] = useState<string | null>(null);
   return (
     <>
       <Text style={type.muted}>Tell us what would make Relish better, or what went wrong. Only the Relish team sees it.</Text>
-      <Group title="Send us feedback">
+      <Group>
         {FEEDBACK_KINDS.map((kind) => (
           <Row
             key={kind}
@@ -115,7 +178,20 @@ function Feedback() {
             onPress={() => router.push({ pathname: "/feedback/[kind]", params: { kind } })}
           />
         ))}
+        <Row
+          label="Email support"
+          detail={SUPPORT_EMAIL}
+          icon="mail-outline"
+          trailing="open-outline"
+          onPress={() => {
+            set_problem(null);
+            Linking.openURL(support_mail_url()).catch(() =>
+              set_problem(`Couldn’t open your email app. You can write to ${SUPPORT_EMAIL}.`),
+            );
+          }}
+        />
       </Group>
+      {problem && <Notice tone="error">{problem}</Notice>}
     </>
   );
 }
@@ -252,6 +328,7 @@ function Account() {
           label="Sign out"
           detail="Your saved recipes stay with your account"
           icon="log-out-outline"
+          trailing={null}
           onPress={() => {
             if (busy) return;
             set_error(null);
@@ -281,21 +358,24 @@ function Account() {
           </ScrollView>
         </View>
       </SheetModal>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Delete account"
-        accessibilityHint="Permanently removes your account and saved recipes"
-        disabled={busy}
-        onPress={() => {
-          set_delete_error(null);
-          set_password("");
-          set_deleting(true);
-        }}
-        style={({ pressed }) => [styles.deleteLink, pressed_style(pressed)]}
-      >
-        <Text style={styles.deleteText}>Delete account</Text>
-        <Text style={[type.muted, { textAlign: "center" }]}>Permanently removes your account and saved recipes</Text>
-      </Pressable>
+      {/* Set apart at the bottom: the one action that can't be undone (it asks first). */}
+      <View style={{ marginTop: 24 }}>
+        <Group>
+          <Row
+            label="Delete account"
+            detail="Permanently removes your account and saved recipes"
+            icon="trash-outline"
+            trailing={null}
+            danger
+            onPress={() => {
+              if (busy) return;
+              set_delete_error(null);
+              set_password("");
+              set_deleting(true);
+            }}
+          />
+        </Group>
+      </View>
       <SheetModal
         visible={deleting}
         animation="none"
@@ -358,25 +438,32 @@ function Preferences() {
   const state = usePreferences();
   return (
     <>
-      <Text style={type.muted}>
-        These choices are saved for your account on this device. The app also respects your phone’s text size and Reduce Motion settings.
-      </Text>
       {!state.ready && !state.error && <Notice>Loading preferences…</Notice>}
       {state.error && <Notice tone="error">{state.error}</Notice>}
       {!state.ready && state.error && <Button label="Retry loading preferences" onPress={state.reload} />}
       <Text accessibilityRole="header" style={type.heading}>
         Appearance
       </Text>
-      <View accessibilityRole="radiogroup" accessibilityLabel="Appearance" style={styles.card}>
-        {APPEARANCES.map((choice) => (
-          <AppearanceOption
-            key={choice}
-            choice={choice}
-            selected={state.values.appearance === choice}
-            disabled={!state.ready || state.busy}
-            onPress={() => void state.update("appearance", choice)}
-          />
-        ))}
+      {/* One compact selector: System | Light | Dark. */}
+      <View accessibilityRole="radiogroup" accessibilityLabel="Appearance" style={styles.segments} testID="appearance-segments">
+        {APPEARANCES.map((choice) => {
+          const selected = state.values.appearance === choice;
+          const disabled = !state.ready || state.busy;
+          return (
+            <Pressable
+              key={choice}
+              accessibilityRole="radio"
+              accessibilityLabel={APPEARANCE_LABELS[choice].label}
+              accessibilityHint={APPEARANCE_LABELS[choice].detail}
+              accessibilityState={{ checked: selected, disabled }}
+              disabled={disabled}
+              onPress={() => void state.update("appearance", choice)}
+              style={({ pressed }) => [styles.segment, selected && styles.segmentOn, pressed_style(pressed)]}
+            >
+              <Text style={[styles.segmentText, selected && styles.segmentTextOn]}>{APPEARANCE_LABELS[choice].short}</Text>
+            </Pressable>
+          );
+        })}
       </View>
       <Text accessibilityRole="header" style={type.heading}>
         Button color
@@ -401,28 +488,27 @@ function Preferences() {
       <View style={styles.card}>
         <Toggle
           label="Pause photo wall"
-          detail="Keep the Home photo wall still. Your phone’s Reduce Motion setting always pauses it."
+          detail="Keep the Home photo wall still."
           value={state.values.pausePhotoWall}
           disabled={!state.ready || state.busy}
           onChange={(v) => void state.update("pausePhotoWall", v)}
         />
         <Toggle
           label="Keep offline cover photos"
-          detail="Keep a cover photo with newly saved recipes. Turning this off keeps existing photos and still saves recipe text."
+          detail="Save a cover photo with each new recipe."
           value={state.values.saveCoverPhotos}
           disabled={!state.ready || state.busy}
           onChange={(v) => void state.update("saveCoverPhotos", v)}
         />
       </View>
       {state.busy ? <Notice>Saving preference…</Notice> : state.notice ? <Notice>{state.notice}</Notice> : null}
-      <Text style={type.muted}>The camera always stays dark. Recipe measurements use US units.</Text>
     </>
   );
 }
-export const APPEARANCE_LABELS: Record<Appearance, { label: string; detail: string }> = {
-  system: { label: "Match phone", detail: "Light or dark, following your phone’s setting" },
-  light: { label: "Light", detail: "A light background, always" },
-  dark: { label: "Dark", detail: "A dark background, always" },
+export const APPEARANCE_LABELS: Record<Appearance, { label: string; short: string; detail: string }> = {
+  system: { label: "Match phone", short: "System", detail: "Light or dark, following your phone’s setting" },
+  light: { label: "Light", short: "Light", detail: "A light background, always" },
+  dark: { label: "Dark", short: "Dark", detail: "A dark background, always" },
 };
 
 export const ACCENT_LABELS: Record<AccentColor, { label: string; detail: string }> = {
@@ -500,41 +586,6 @@ function AccentOption({
   );
 }
 
-function AppearanceOption({
-  choice,
-  selected,
-  disabled,
-  onPress,
-}: {
-  choice: Appearance;
-  selected: boolean;
-  disabled: boolean;
-  onPress: () => void;
-}) {
-  const { colors, type } = useTheme();
-  const styles = useThemedStyles(create_styles);
-  const { label, detail } = APPEARANCE_LABELS[choice];
-  return (
-    <Pressable
-      accessibilityRole="radio"
-      accessibilityLabel={label}
-      accessibilityHint={detail}
-      accessibilityState={{ checked: selected, disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => [styles.toggle, pressed_style(pressed), disabled && { opacity: 0.6 }]}
-    >
-      <View style={styles.copy}>
-        <Text style={type.body}>{label}</Text>
-        <Text style={type.muted}>{detail}</Text>
-      </View>
-      <View style={[styles.radio, selected && { backgroundColor: colors.accent, borderColor: colors.accent }]}>
-        {selected && <Ionicons name="checkmark" size={14} color={colors.accentText} />}
-      </View>
-    </Pressable>
-  );
-}
-
 function Toggle({
   label,
   detail,
@@ -570,41 +621,16 @@ function Toggle({
   );
 }
 
+/** Premium: the plan first, in numbers, then the way to Premium (or to manage it), the fine print folded away, and
+ * "Restore purchase" as a small link at the bottom. Checking happens on its own each time the screen opens. */
 function Usage() {
-  const { type } = useTheme();
-  const { api } = useApp();
-  const [value, set_value] = useState<Allowance | null>(null);
+  const { type, colors } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  const { state, counts, retry } = usePlan();
   const [error, set_error] = useState<string | null>(null);
   const [notice, set_notice] = useState<string | null>(null);
-  const [attempt, set_attempt] = useState(0);
-  const [busy, set_busy] = useState(false);
   const [restoring, set_restoring] = useState(false);
-  useFocusEffect(
-    useCallback(() => {
-      // Reading the retry token starts a fresh request when Refresh is pressed.
-      void attempt;
-      let live = true;
-      set_busy(true);
-      set_error(null);
-      set_value(null);
-      api
-        .allowance()
-        .then(
-          (next) => {
-            if (live) set_value(next);
-          },
-          () => {
-            if (live) set_error("Couldn’t load your plan. Check your connection and try again.");
-          },
-        )
-        .finally(() => {
-          if (live) set_busy(false);
-        });
-      return () => {
-        live = false;
-      };
-    }, [api, attempt]),
-  );
+  const plan = state.status === "ready" ? state.plan : null;
   async function restore() {
     if (restoring) return;
     set_restoring(true);
@@ -615,32 +641,89 @@ function Usage() {
     if (outcome.kind === "failed") set_error(outcome.message);
     else if (outcome.kind === "purchased") {
       set_notice("Premium is on for this account.");
-      set_attempt((n) => n + 1);
+      retry();
     }
   }
   const open_page = (url: string) => {
     set_error(null);
     Linking.openURL(url).catch(() => set_error("Couldn’t open that page. Check your connection and try again."));
   };
+  const meters = plan
+    ? [
+        ...(plan.premium || plan.free_photos_left == null
+          ? []
+          : [
+              {
+                key: "photos",
+                label: "Free photos",
+                used: plan.free_photos_total - plan.free_photos_left,
+                total: plan.free_photos_total,
+              },
+            ]),
+        ...(counts && !plan.premium
+          ? [
+              { key: "saved", label: "Saved recipes", used: counts.saved, total: FREE_SAVED_RECIPES },
+              { key: "own", label: "My Recipes", used: counts.own, total: FREE_OWN_RECIPES },
+            ]
+          : []),
+      ]
+    : [];
   return (
     <>
-      {busy && <Notice>Checking your plan…</Notice>}
-      {value && (
-        <Text style={type.body}>
-          {value.premium
-            ? "You have Premium: unlimited recipe scans and saved recipes, all your family recipes in My Recipes, every diet version, and the meal planner, pantry and nutrition tools."
-            : value.free_photos_left == null
-              ? "Free plan. Your recipe scan count is unavailable right now."
-              : `Free plan: ${value.free_photos_left} of ${value.free_photos_total} free recipe scans left.`}
-        </Text>
+      {state.status === "loading" && <ListPlaceholder label="Checking your plan" rows={2} />}
+      {state.status === "error" && (
+        <>
+          <Notice>{"Couldn't check your plan. Check your connection and try again."}</Notice>
+          <Button label="Try again" variant="secondary" onPress={retry} />
+        </>
+      )}
+      {plan && (
+        <View style={styles.planCard} testID="plan-card">
+          <Text style={type.title}>{plan.premium ? "Premium" : "Free plan"}</Text>
+          <Text style={type.muted}>{photos_line(plan)}</Text>
+          {meters.map((m) => (
+            <View
+              key={m.key}
+              style={{ gap: 8 }}
+              accessible
+              accessibilityLabel={`${m.label}: ${m.used} of ${m.total} used`}
+              testID={`plan-meter-${m.key}`}
+            >
+              <View style={styles.meterHead}>
+                <Text style={type.body}>{m.label}</Text>
+                <Text style={[type.body, { fontWeight: "600" }]}>{`${m.used} of ${m.total}`}</Text>
+              </View>
+              <View style={styles.meterTrack}>
+                <View style={[styles.meterFill, { width: `${Math.min(100, Math.round((m.used / Math.max(1, m.total)) * 100))}%` }]} />
+              </View>
+            </View>
+          ))}
+        </View>
       )}
       {error && <Notice tone="error">{error}</Notice>}
       {notice && <Notice>{notice}</Notice>}
-      {value && !value.premium && (
-        <Button label="See Premium" onPress={() => router.push({ pathname: "/upgrade", params: { reason: "intro" } })} />
+      {plan && !plan.premium && (
+        <View style={styles.planCard} testID="plan-benefits">
+          <Text style={type.heading}>What Premium adds</Text>
+          {PREMIUM_BENEFITS.map((line) => (
+            <View key={line} style={styles.benefit}>
+              <Ionicons name="checkmark-circle" size={20} color={colors.accentInk} accessible={false} />
+              <Text style={[type.body, { flex: 1 }]}>{line}</Text>
+            </View>
+          ))}
+          <Button label="Upgrade to Premium" onPress={() => router.push({ pathname: "/upgrade", params: { reason: "intro" } })} />
+        </View>
       )}
       <Group>
-        {value?.premium && (
+        <Row
+          label={CATEGORIES["ai-usage"]}
+          detail="What's left and when it resets"
+          icon="stats-chart-outline"
+          onPress={() => router.push({ pathname: "/settings/[category]", params: { category: "ai-usage" } })}
+        />
+      </Group>
+      {plan?.premium && (
+        <Group>
           <Row
             label="Manage subscription"
             detail={`Change or cancel in ${Platform.OS === "ios" ? "the App Store" : "Google Play"}`}
@@ -648,87 +731,128 @@ function Usage() {
             trailing="open-outline"
             onPress={() => open_page(manage_subscription_url(Platform.OS))}
           />
-        )}
-        <Row
-          label="Restore purchase"
-          detail={restoring ? "Checking with the store…" : "Bought Premium on another phone"}
-          icon="refresh-outline"
-          onPress={() => void restore()}
-        />
-        <Row label="Refresh" detail="Check your plan and photos again" icon="sync-outline" onPress={() => set_attempt((n) => n + 1)} />
+        </Group>
+      )}
+      <Group>
+        <Disclosure label="How free photos count" icon="information-circle-outline">
+          <Text style={type.body}>
+            A photo counts when it returns a meal, a drink or a recipe card&apos;s recipe. Failed requests and photos with none of those
+            don’t use a free photo. Opening a Home photo-wall recipe is free.
+          </Text>
+          <Text style={type.body}>
+            {`The free plan keeps up to ${FREE_SAVED_RECIPES} recipes in Saved and ${FREE_OWN_RECIPES} of your own in My Recipes. The ones you have always stay yours.`}
+          </Text>
+        </Disclosure>
       </Group>
-      <Text style={type.muted}>
-        A photo counts when it returns a meal, a drink or a recipe card&apos;s recipe. Failed requests and photos with none of those don’t
-        use a free photo. Opening a Home photo-wall recipe is free.
-      </Text>
-      <Text style={type.muted}>
-        {`The free plan also keeps up to ${FREE_SAVED_RECIPES} recipes in Saved, from photos or the Home photo wall, and up to ${FREE_OWN_RECIPES} of your own in My Recipes. Adding more opens Premium; the ones you have always stay yours.`}
-      </Text>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Restore purchase"
+        accessibilityHint="If you bought Premium on another phone"
+        disabled={restoring}
+        onPress={() => void restore()}
+        style={({ pressed }) => [styles.smallLink, pressed_style(pressed)]}
+      >
+        <Text style={type.muted}>{restoring ? "Checking with the store…" : "Bought Premium on another phone? "}</Text>
+        {!restoring && <Text style={styles.linkText}>Restore purchase</Text>}
+      </Pressable>
     </>
   );
 }
 
+export const PREMIUM_BENEFITS = [
+  "Unlimited recipe photos and saved recipes",
+  "All your family recipes in My Recipes",
+  "Every diet version of a recipe",
+  "Meal planner, pantry and nutrition tools",
+] as const;
+
+/** "New: see a dish's health…" → "See a dish's health…", for the list in Help. */
+export function whats_new_line(line: string): string {
+  const text = line.replace(/^New: /, "");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/** Help as a list of topics that open in place, with What's new as its own row (with the version). */
 function Help() {
   const { type } = useTheme();
   const tips = useTips();
   const [tips_reset, set_tips_reset] = useState(false);
+  const pages = legal_page_urls(process.env.EXPO_PUBLIC_API_BASE_URL);
+  const [problem, set_problem] = useState<string | null>(null);
+  const privacy_link = pages && (
+    <Pressable
+      accessibilityRole="link"
+      accessibilityLabel="Read the privacy policy"
+      onPress={() => {
+        set_problem(null);
+        Linking.openURL(pages.privacy).catch(() => set_problem("Couldn’t open that page. Check your connection and try again."));
+      }}
+      style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}
+    >
+      <Text style={[type.body, { fontWeight: "600", textDecorationLine: "underline" }]}>Read the privacy policy</Text>
+    </Pressable>
+  );
   return (
     <>
-      <Button
-        label={tips_reset ? "Tips will show again" : "Show tips again"}
-        variant="secondary"
-        onPress={() => {
-          tips.reset();
-          set_tips_reset(true);
-        }}
-      />
-      <Text accessibilityRole="header" style={type.heading}>
-        Find a recipe
-      </Text>
-      <Text style={type.body}>
-        Tap Snap, take a photo or choose one from your gallery, then tap Send. Choose another match if needed. Open a recipe to adjust
-        servings, request a diet version, save it, or share its text.
-      </Text>
-      <Text accessibilityRole="header" style={type.heading}>
-        Photos &amp; AI
-      </Text>
-      <Text style={type.body}>
-        Sending a photo shares it with our recipe server and OpenAI to identify the dish. The server requests that OpenAI not store the
-        response. Your original photo isn’t added to Saved. Cover photos come from the shared dish library.
-      </Text>
-      <Text accessibilityRole="header" style={type.heading}>
-        Your data
-      </Text>
-      <Text style={type.body}>
-        Firebase handles sign-in, with email, Google or Apple. The recipe server tracks usage and costs to enforce limits. Each account’s
-        saved recipes and offline cover photos are kept separately on this device. Signing out keeps them for when you sign in again.
-        Feedback you send is stored privately on our server for up to a year.
-      </Text>
-      <Text accessibilityRole="header" style={type.heading}>
-        Nutrition and calories
-      </Text>
-      <Text style={type.body}>
-        Relish works out nutrition from USDA values for the ingredients as written, and drinks&apos; standard drinks from typical strengths.
-        Badges like High protein state a recipe&apos;s own numbers. Your goals only change the order of suggestions. You can hide calories,
-        set a daily calorie goal and choose your water glass size in Settings, under Health &amp; nutrition.
-      </Text>
-      <Text style={type.body}>{NUTRITION_DISCLAIMER}</Text>
-      <Text accessibilityRole="header" style={type.heading}>
-        What&apos;s new
-      </Text>
-      <View testID="whats-new">
-        {INTRO_SCREENS.map((screen) => (
-          <Text key={screen} style={type.body}>{`• ${WHATS_NEW[screen].replace(/^New: /, "")}`}</Text>
-        ))}
-      </View>
-      <Text accessibilityRole="header" style={type.heading}>
-        Recipe guidance
-      </Text>
-      <Text style={type.body}>
-        Recipes represent the kind of dish or drink, rather than the restaurant’s exact recipe. Photos cannot reveal every ingredient. Check
-        ingredients and labels when allergies matter. Leaving out an ingredient doesn’t remove traces of it from shared kitchens or packaged
-        foods.
-      </Text>
+      <Group>
+        <Disclosure label="Getting started" icon="camera-outline" testID="help-getting-started">
+          <Text style={type.body}>
+            Tap Snap, take a photo or choose one from your gallery, then tap Send. Choose another match if needed. Open a recipe to adjust
+            servings, request a diet version, save it, or share its text.
+          </Text>
+          <Button
+            label={tips_reset ? "Camera tip will show on Home" : "Show camera tip again"}
+            variant="secondary"
+            onPress={() => {
+              tips.reset();
+              set_tips_reset(true);
+            }}
+          />
+        </Disclosure>
+        <Disclosure label="Your Kitchen" icon="restaurant-outline">
+          <Text style={type.body}>
+            Saved recipes are in Kitchen. Add ingredients in Pantry, then tap Explore recipes to see matches. In Meal plan, choose recipes
+            for the week and send their ingredients to your shopping list. To track what you had, use Add in the Log.
+          </Text>
+        </Disclosure>
+        <Disclosure label="Photos & AI" icon="sparkles-outline">
+          <Text style={type.body}>
+            Your photo goes to our recipe server and OpenAI to identify the dish, and isn&apos;t added to Saved.
+          </Text>
+          {privacy_link}
+        </Disclosure>
+        <Disclosure label="Your data" icon="lock-closed-outline">
+          <Text style={type.body}>
+            Each account&apos;s saved recipes are kept separately on this phone, and are still there when you sign in again.
+          </Text>
+          {privacy_link}
+        </Disclosure>
+        <Disclosure label="Nutrition & calories" icon="nutrition-outline">
+          <Text style={type.body}>
+            Relish works out nutrition from USDA values for the ingredients as written, and drinks&apos; standard drinks from typical
+            strengths. Badges like High protein state a recipe&apos;s own numbers. You can hide calories, set a daily goal and choose your
+            water glass in Settings → {HEALTH_AND_NUTRITION}.
+          </Text>
+          <Text style={type.body}>{NUTRITION_DISCLAIMER}</Text>
+        </Disclosure>
+        <Disclosure label="Recipe guidance" icon="alert-circle-outline">
+          <Text style={type.body}>
+            Recipes represent the kind of dish or drink, rather than the restaurant’s exact recipe. Photos cannot reveal every ingredient.
+            Check ingredients and labels when allergies matter. Leaving out an ingredient doesn’t remove traces of it from shared kitchens
+            or packaged foods.
+          </Text>
+        </Disclosure>
+      </Group>
+      <Group>
+        <Disclosure label={`What's new in ${version_line(Constants.expoConfig?.version)}`} icon="gift-outline">
+          <View testID="whats-new" style={{ gap: 8 }}>
+            {Object.entries(WHATS_NEW).map(([screen, line]) => (
+              <Text key={screen} style={type.body}>{`• ${whats_new_line(line)}`}</Text>
+            ))}
+          </View>
+        </Disclosure>
+      </Group>
+      {problem && <Notice tone="error">{problem}</Notice>}
     </>
   );
 }
@@ -754,6 +878,19 @@ const create_styles = (colors: Palette) =>
       justifyContent: "center",
     },
     accentCard: { padding: 12, gap: 12 },
+    planCard: { borderRadius: 18, backgroundColor: colors.surface, padding: 16, gap: 12 },
+    meterHead: { flexDirection: "row", justifyContent: "space-between", gap: 8, flexWrap: "wrap" },
+    meterTrack: { height: 8, borderRadius: 4, backgroundColor: colors.raised, overflow: "hidden" },
+    meterFill: { height: 8, borderRadius: 4, backgroundColor: colors.text },
+    benefit: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
+    smallLink: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", alignItems: "center", minHeight: 48 },
+    linkText: { color: colors.accentInk, fontSize: 16, fontWeight: "600" },
+    segments: { flexDirection: "row", padding: 4, gap: 4, borderRadius: 24, backgroundColor: colors.surface },
+    segment: { flex: 1, minHeight: 44, borderRadius: 20, alignItems: "center", justifyContent: "center" },
+    // Selected is the accent (palette.ts: selected states).
+    segmentOn: { backgroundColor: colors.accent },
+    segmentText: { color: colors.text, fontSize: 16, fontWeight: "600" },
+    segmentTextOn: { color: colors.accentText },
     swatches: { flexDirection: "row", flexWrap: "wrap", justifyContent: "flex-start", rowGap: 8 },
     swatchChoice: { width: 84, minHeight: 88, alignItems: "center", gap: 4, paddingVertical: 4 },
     swatchRing: { width: 54, height: 54, borderRadius: 27, borderWidth: 3, alignItems: "center", justifyContent: "center" },

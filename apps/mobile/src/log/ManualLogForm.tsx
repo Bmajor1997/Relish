@@ -65,7 +65,7 @@ export function ManualLogForm({
   const [editing, set_editing] = useState(false);
   const [at, set_at] = useState<string | null>(null);
   // "Show calories" off: the estimate still fills the log (totals stay right if it's turned back on), but no calories
-  // are shown or asked for here; protein, fiber and fruit and veg show instead.
+  // are shown or asked for here; protein, fiber, fruit and vegetables show instead.
   const { show_calories } = useHealthSettings();
   const [estimate, set_estimate] = useState<{ key: string; answer: CalorieEstimate } | null>(null);
   const [multiplier, set_multiplier] = useState(1);
@@ -232,7 +232,7 @@ export function ManualLogForm({
     const calories = item.entry ? entry_calories(item.entry) : recipe ? built_facts(recipe)?.nutrition?.per_serving.calories : null;
     const quantity = item.entry && !item.entry.manual ? item.entry.amount : 1;
     const unit = item.entry?.manual ? "portion" : next_kind === "cocktail" ? "drink" : "serving";
-    // Every stored extra comes along, like the calories: macros, fruit and veg, and a drink's alcohol grams, for the
+    // Every stored extra comes along, like the calories: macros, fruit, vegetables, and a drink's alcohol grams, for the
     // whole past entry or a recipe serving. Leaving alcohol_g out sent a repeated beer's alcohol to "Other".
     const extras = item.entry ? entry_extras(item.entry) : recipe ? serving_extras(recipe, next_kind) : null;
     if (calories != null)

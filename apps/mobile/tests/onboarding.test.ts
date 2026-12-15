@@ -34,6 +34,7 @@ describe("first-launch tour answers", () => {
       goals: [],
       show_calories: true,
       water_glass_fl_oz: 8,
+      weekly_wrap: true,
     });
   });
 
@@ -47,6 +48,7 @@ describe("first-launch tour answers", () => {
       goals: ["more-protein" as const, "fewer-drinks" as const],
       show_calories: false,
       water_glass_fl_oz: 12 as const,
+      weekly_wrap: false,
     };
     await store.save(answers);
     expect(await store.load()).toEqual(answers);
@@ -57,9 +59,9 @@ describe("first-launch tour answers", () => {
     const answers = { done: true, interest: "meals" as const, diets: [], entry: "create" as const };
     storage.data.set("recipeek.onboarding.v1", JSON.stringify(answers));
     const store = create_onboarding_store(storage);
-    // Answers saved before health goals existed read as no goals, with calories shown.
-    expect(await store.load()).toEqual({ ...answers, goals: [], show_calories: true, water_glass_fl_oz: 8 });
-    await store.save({ ...answers, interest: "both", goals: [], show_calories: true, water_glass_fl_oz: 8 });
+    // Answers saved before health goals existed read as no goals, with calories shown (and the Weekly Wrap on).
+    expect(await store.load()).toEqual({ ...answers, goals: [], show_calories: true, water_glass_fl_oz: 8, weekly_wrap: true });
+    await store.save({ ...answers, interest: "both", goals: [], show_calories: true, water_glass_fl_oz: 8, weekly_wrap: true });
     expect(storage.data.get("recipeak.onboarding.v1")).toContain('"both"');
     expect((await store.load()).interest).toBe("both");
   });
@@ -91,6 +93,7 @@ describe("first-launch tour answers", () => {
       goals: ["less-sugar"],
       show_calories: true,
       water_glass_fl_oz: 8,
+      weekly_wrap: true,
     });
   });
 

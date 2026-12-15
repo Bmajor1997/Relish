@@ -7,7 +7,7 @@ import { DARK_COLORS, LIGHT_COLORS } from "../src/ui/palette";
 import { contrast_ratio } from "../src/ui/contrast";
 import { color_difference, VISIONS } from "./colorVision";
 
-const none = { protein_g: null, fiber_g: null, fruit_veg_servings: null };
+const none = { protein_g: null, fiber_g: null, veg_servings: null };
 const meal = (protein_g: number | null, carbs_g: number | null, fat_g: number | null) => ({ ...none, protein_g, carbs_g, fat_g });
 
 describe("macro calories", () => {
@@ -78,7 +78,7 @@ describe("the legend and what screen readers hear", () => {
 });
 
 describe("alcohol in the bar", () => {
-  const none = { protein_g: null, fiber_g: null, fruit_veg_servings: null };
+  const none = { protein_g: null, fiber_g: null, veg_servings: null };
   it("takes what's left after the macros, never more, and the rest stays Other", () => {
     expect(entry_macro_calories(174, { ...none, carbs_g: 12 }, 131)).toEqual({ protein: 0, carbs: 48, fat: 0, alcohol: 126, other: 0 });
     expect(entry_macro_calories(200, { ...none, carbs_g: 10 }, 100)).toEqual({ protein: 0, carbs: 40, fat: 0, alcohol: 100, other: 60 });

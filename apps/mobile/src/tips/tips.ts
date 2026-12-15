@@ -1,9 +1,7 @@
-// One-time tips (approved 2026-11-19): a small bubble beside a feature people might miss, shown once on this phone.
-// Kept on the device, like the tour's answers. Settings > Help can show them again.
+// The one-time Snap tip is stored on the device. Keep the storage key so users who saw it do not see it again.
 import type { KeyValueStorage } from "../saved/savedRecipes";
 
-/** The tips, in the order they appear: the Home photo wall, then the Snap button, then sharing after a first save. */
-export const TIPS = ["photo-wall", "snap", "share"] as const;
+export const TIPS = ["snap"] as const;
 export type Tip = (typeof TIPS)[number];
 
 const KEY = "recipeak.tips.v1";
@@ -34,10 +32,6 @@ export function create_tip_store(storage: KeyValueStorage) {
   };
 }
 
-/** Shows one tip at a time, in order: a later tip waits until the ones before it were seen. */
 export function tip_is_due(tip: Tip, seen: Set<Tip>): boolean {
-  if (seen.has(tip)) return false;
-  // The share tip appears only after a save, so it doesn't wait for the others.
-  if (tip === "share") return true;
-  return TIPS.slice(0, TIPS.indexOf(tip)).every((earlier) => earlier === "share" || seen.has(earlier));
+  return !seen.has(tip);
 }

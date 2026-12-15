@@ -1,5 +1,5 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { Tabs } from "expo-router";
+import { Tabs, usePathname } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useCamera } from "../../camera/CameraProvider";
 import { kitchen_dot, kitchen_tab_label } from "../../home/kitchenStatus";
@@ -110,10 +110,11 @@ export default function TabsLayout() {
   );
 }
 
-/** The one-time tip above the Snap button, after the photo-wall tip. The tab bar is 78 high, safe area included. */
+/** Teach the camera on Home without covering content while someone is exploring or using Kitchen. */
 function SnapTip() {
   const tips = useTips();
-  if (!tips.is_due("snap")) return null;
+  const path = usePathname();
+  if (path !== "/" || !tips.is_due("snap")) return null;
   return (
     <View style={{ position: "absolute", left: 16, right: 16, bottom: 78 }} pointerEvents="box-none">
       <TipBubble text="Snap a meal or drink to get its recipe." arrow="down" on_dismiss={() => tips.mark_seen("snap")} />
