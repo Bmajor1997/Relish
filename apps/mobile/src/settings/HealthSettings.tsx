@@ -4,7 +4,6 @@ import { type ReactNode, useCallback, useState } from "react";
 import { Pressable, StyleSheet, Switch, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { WATER_GLASS_SIZE } from "../health/copy";
-import { GOAL_CHOICES, toggle_goal } from "../health/goals";
 import type { CalorieGoals } from "../health/logFacts";
 import { WATER_GLASS_SIZES } from "../health/rules";
 import { GoalEditor } from "../log/GoalEditor";
@@ -13,42 +12,20 @@ import { pressed_style } from "../ui/pressed";
 import { Notice, type Palette, useTheme, useThemedStyles } from "../ui/theme";
 import { Group } from "./SettingsUI";
 
-type Editor = "recommendations" | "calorie-goal" | "water";
+type Editor = "calorie-goal" | "water";
 
 export function HealthSettings() {
   const { type, colors } = useTheme();
   const styles = useThemedStyles(create_styles);
   const { values, update } = useOnboarding();
   const [editor, set_editor] = useState<Editor | null>(null);
-  const goals = values.goals ?? [];
   const glass = values.water_glass_fl_oz ?? 8;
   const show_calories = values.show_calories !== false;
-  const goal_summary =
-    goals.length > 1 ? `${goals.length} selected` : (GOAL_CHOICES.find((choice) => choice.goal === goals[0])?.label ?? "None selected");
   const toggle_editor = (next: Editor) => set_editor((current) => (current === next ? null : next));
 
   return (
     <>
-      <Group title="Recipe discovery">
-        <Preference
-          label="Recommendation goals"
-          value={goal_summary}
-          expanded={editor === "recommendations"}
-          on_press={() => toggle_editor("recommendations")}
-        >
-          <Text style={[type.muted, styles.hint]}>Choose what appears higher in your recipe suggestions.</Text>
-          {GOAL_CHOICES.map(({ goal, label }) => (
-            <Choice
-              key={goal ?? "none"}
-              label={label}
-              role="checkbox"
-              selected={goal === null ? goals.length === 0 : goals.includes(goal)}
-              on_press={() => update({ goals: toggle_goal(goals, goal) })}
-            />
-          ))}
-        </Preference>
-      </Group>
-      <Group title="Nutrition & hydration">
+      <Group title="In the Log">
         <View style={styles.row}>
           <Text style={[type.body, styles.label]}>Show calories</Text>
           <Switch
@@ -88,6 +65,23 @@ export function HealthSettings() {
             ))}
           </View>
         </Preference>
+      </Group>
+      <Group title="Weekly Wrap">
+        <View style={styles.row}>
+          <View style={{ flex: 1, gap: 4 }}>
+            <Text style={type.body}>Sunday recap</Text>
+            <Text style={type.muted}>Last week&apos;s story on Home, Sunday mornings</Text>
+          </View>
+          <Switch
+            accessibilityLabel="Weekly Wrap"
+            accessibilityHint="Shows last week's recap on Home on Sundays"
+            accessibilityState={{ checked: values.weekly_wrap !== false }}
+            value={values.weekly_wrap !== false}
+            onValueChange={(next) => update({ weekly_wrap: next })}
+            trackColor={{ true: colors.accentInk, false: colors.raised }}
+            thumbColor="#FFFFFF"
+          />
+        </View>
       </Group>
     </>
   );

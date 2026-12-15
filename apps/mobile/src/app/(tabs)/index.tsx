@@ -122,7 +122,9 @@ export default function HomeScreen() {
   const name = first_name(user);
   const hello = `${greeting(hour)}${name ? `, ${name}` : ""}`;
   const question = home_question(clock.now);
-  const sunday = Boolean(user && log && wrap_available(clock.now));
+  // The Weekly Wrap can be turned off in Settings → Log & nutrition.
+  const wrap_on = useOnboarding().values.weekly_wrap !== false;
+  const sunday = Boolean(user && log && wrap_on && wrap_available(clock.now));
 
   return (
     <ScrollView

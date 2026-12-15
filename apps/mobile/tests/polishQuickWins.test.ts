@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
 import { compact_recipe_title } from "../src/recipes/compactRecipeTitle";
-import { health_row_detail } from "../src/settings/healthRowDetail";
 import { search_sections } from "../src/explore/searchHelp";
 import type { ExploreResult } from "../src/recipes/exploreCatalog";
 
@@ -25,21 +24,12 @@ describe("compact_recipe_title", () => {
   });
 });
 
-describe("health_row_detail", () => {
-  const base = { goal_count: 0, show_calories: true, glass_fl_oz: 8 };
-  it("leads with the calorie goal the Log tracks", () => {
-    expect(health_row_detail({ ...base, calorie_goals: { daily: 2000 } })).toBe("2,000 a day · Calories shown · 8 fl oz glass");
-  });
-  it("counts health goals only when some are picked, and hides the calorie goal with calories", () => {
-    expect(health_row_detail({ ...base, calorie_goals: null })).toBe("Calories shown · 8 fl oz glass");
-    expect(
-      health_row_detail({
-        goal_count: 2,
-        show_calories: false,
-        glass_fl_oz: 12,
-        calorie_goals: { daily: 2000 },
-      }),
-    ).toBe("2 health goals · Calories hidden · 12 fl oz glass");
+describe("log_row_detail", () => {
+  it("is one short line: the calorie goal (or that calories are hidden) and the glass size", async () => {
+    const { log_row_detail } = await import("../src/settings/logRowDetail");
+    expect(log_row_detail({ daily: 2000 }, true, 8)).toBe("2,000 cal · 8 fl oz");
+    expect(log_row_detail(null, true, 8)).toBe("No calorie goal · 8 fl oz");
+    expect(log_row_detail({ daily: 2000 }, false, 12)).toBe("Calories hidden · 12 fl oz");
   });
 });
 

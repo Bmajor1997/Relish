@@ -26,6 +26,8 @@ export type Onboarding = {
   goals: HealthGoal[];
   show_calories: boolean;
   water_glass_fl_oz: WaterGlass;
+  /** Settings → Log & nutrition → "Weekly Wrap": Home's Sunday recap button. On unless turned off. */
+  weekly_wrap: boolean;
 };
 export const DEFAULT_ONBOARDING: Onboarding = {
   done: false,
@@ -35,6 +37,7 @@ export const DEFAULT_ONBOARDING: Onboarding = {
   goals: [],
   show_calories: true,
   water_glass_fl_oz: WATER_GLASS_FL_OZ,
+  weekly_wrap: true,
 };
 
 const KEY = "recipeak.onboarding.v1";
@@ -64,6 +67,7 @@ export function parse_onboarding(raw: string | null): Onboarding {
     entry: v.entry === "sign-in" ? "sign-in" : "create",
     goals: Array.isArray(v.goals) ? [...new Set(v.goals.filter(is_health_goal))] : [],
     show_calories: v.show_calories !== false,
+    weekly_wrap: v.weekly_wrap !== false,
     water_glass_fl_oz: is_water_glass(v.water_glass_fl_oz) ? v.water_glass_fl_oz : WATER_GLASS_FL_OZ,
   };
 }
