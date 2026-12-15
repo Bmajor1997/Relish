@@ -58,4 +58,8 @@ export const WHATS_NEW = {
   log: "New: type what you had and Relish fills in the calories.",
   pantry: "New: produce shows Use soon, and recipes that use it come first.",
   plan: "New: Plan a balanced week fills empty dinners. You choose what to add.",
+  wrap: "New: Open your Weekly Wrap from Home on Sunday mornings.",
+  produce: "New: Fruit and vegetables are counted separately in the Log. 100% fruit juice counts once a day.",
+  today: "New: The cleaner Today card puts goals, macros and water in one place.",
+  usage: "New: See your AI usage from the Premium screen.",
 } as const;

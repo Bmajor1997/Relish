@@ -1,8 +1,9 @@
 import { useRef, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import Svg, { Circle, Rect, Text as SvgText } from "react-native-svg";
+import Svg, { Circle, Defs, LinearGradient, Rect, Stop, Text as SvgText } from "react-native-svg";
 import type { SundayWrap } from "../log/sundayWrap";
 import { Button } from "../ui/theme";
+import { MARK_COLORS, MARK_DISC, WRAP_BASE } from "./WrapBrand";
 import { WRAP_INK, wrap_range } from "./WrapVisuals";
 
 export function WrapShareCard({ wrap, show_calories }: { wrap: SundayWrap; show_calories: boolean }) {
@@ -46,9 +47,9 @@ export function WrapShareCard({ wrap, show_calories }: { wrap: SundayWrap; show_
       });
       const file = new disk.File(disk.Paths.cache, "Relish-weekly-wrap.png");
       await file.write(png.replace(/^data:image\/png;base64,/, ""), { encoding: "base64" });
-      await system.shareAsync(file.uri, { mimeType: "image/png", UTI: "public.png", dialogTitle: "Share your Relish wrap-up" });
+      await system.shareAsync(file.uri, { mimeType: "image/png", UTI: "public.png", dialogTitle: "Share your Weekly Wrap" });
     } catch {
-      set_error("Couldn’t share your recap image. Please try again.");
+      set_error("Couldn’t share your Weekly Wrap image. Try again.");
     } finally {
       sharing.current = false;
       set_busy(false);
@@ -65,11 +66,24 @@ export function WrapShareCard({ wrap, show_calories }: { wrap: SundayWrap; show_
         accessible
         accessibilityLabel={`Relish. ${wrap_range(wrap)}. ${wrap.logged_days} of 7 days logged. ${totals}. ${on_track}`}
       >
-        <Rect width={320} height={240} fill="#482343" rx={18} />
-        <Circle cx={309} cy={43} r={74} stroke="#CF806A" strokeWidth={2} fill="none" />
-        <Circle cx={309} cy={43} r={57} stroke="#CF806A" strokeWidth={2} fill="none" />
-        <SvgText x={20} y={38} fill={WRAP_INK} fontSize={28} fontFamily="serif">
-          Relish
+        <Defs>
+          <LinearGradient id="cardGlow" x1="100%" y1="0%" x2="0%" y2="100%">
+            <Stop offset="0" stopColor="#44291F" />
+            <Stop offset="0.72" stopColor={WRAP_BASE} />
+          </LinearGradient>
+          <LinearGradient id="markRing" x1="0%" y1="0%" x2="100%" y2="100%">
+            <Stop offset="0" stopColor={MARK_COLORS[0]} />
+            <Stop offset="1" stopColor={MARK_COLORS[1]} />
+          </LinearGradient>
+        </Defs>
+        <Rect width={320} height={240} fill="url(#cardGlow)" rx={18} />
+        <Circle cx={272} cy={47} r={26} fill="url(#markRing)" />
+        <Circle cx={272} cy={47} r={23.5} fill={MARK_DISC} />
+        <SvgText x={272} y={58} textAnchor="middle" fill="#FFFFFF" fontSize={33} fontFamily="serif">
+          R
+        </SvgText>
+        <SvgText x={20} y={38} fill={WRAP_INK} fontSize={24} fontFamily="serif">
+          Weekly Wrap
         </SvgText>
         <SvgText x={20} y={66} fill={WRAP_INK} fontSize={14}>
           {wrap_range(wrap)}

@@ -402,7 +402,7 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
         return Object.fromEntries(days.map((d) => [d, water_day(all[d] ?? [])])) as Record<string, WaterDay>;
       }),
     /**
-     * "+ 1 glass" (change 1, a glass of `fl_oz`) and its undo (change -1, which takes off the last glass added, at its
+     * The Water + button (change 1, a glass of `fl_oz`) and its undo (change -1, which takes off the last glass added, at its
      * own size). Returns the day's new count.
      */
     change_water(day: string, change: 1 | -1, fl_oz: WaterGlass = WATER_GLASS_FL_OZ) {

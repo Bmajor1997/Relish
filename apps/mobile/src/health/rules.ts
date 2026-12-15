@@ -69,7 +69,7 @@ export const FEW_VEGETABLES_MAX_G = 75;
 // --- Log (logFacts.ts).
 /** One serving of fruit or vegetables: 80 g (WHO and the NHS "5 A Day" portion). */
 export const FRUIT_VEG_SERVING_G = 80;
-/** "+ 1 glass" of water: 8 fl oz, a common cup, unless the person picks another size in Settings. */
+/** Water + button serving: 8 fl oz, a common cup, unless the person picks another size in Settings. */
 export const WATER_GLASS_FL_OZ = 8;
 /** The glass sizes Settings offers (Health & nutrition → Water glass size). */
 export const WATER_GLASS_SIZES = [8, 12, 16] as const;

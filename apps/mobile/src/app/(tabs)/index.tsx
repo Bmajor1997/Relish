@@ -141,13 +141,21 @@ export default function HomeScreen() {
           accessibilityRole={sunday ? undefined : "header"}
           accessibilityLabel={sunday ? undefined : `${hello}. ${question}`}
         >
-          <View style={styles.greeting}>
+          <Text
+            style={type.muted}
+            accessibilityElementsHidden={!sunday}
+            importantForAccessibility={sunday ? "auto" : "no-hide-descendants"}
+          >
+            {hello}
+          </Text>
+          <View style={styles.homeHeadline}>
             <Text
-              style={[type.muted, styles.greetingText]}
+              style={[type.display, styles.headlineText]}
+              accessibilityRole={sunday ? "header" : undefined}
               accessibilityElementsHidden={!sunday}
               importantForAccessibility={sunday ? "auto" : "no-hide-descendants"}
             >
-              {hello}
+              {question}
             </Text>
             {sunday && log && (
               <SundayWrapButton
@@ -159,14 +167,6 @@ export default function HomeScreen() {
               />
             )}
           </View>
-          <Text
-            style={[type.display, { marginTop: 4 }]}
-            accessibilityRole={sunday ? "header" : undefined}
-            accessibilityElementsHidden={!sunday}
-            importantForAccessibility={sunday ? "auto" : "no-hide-descendants"}
-          >
-            {question}
-          </Text>
         </View>
         {allowance && (
           <View style={styles.badge}>
@@ -327,8 +327,8 @@ const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     pad: { paddingHorizontal: 20 },
-    greeting: { flexDirection: "row", alignItems: "center", gap: 4 },
-    greetingText: { flexShrink: 1 },
+    homeHeadline: { flexDirection: "row", alignItems: "center", gap: 4, marginTop: 4 },
+    headlineText: { flex: 1 },
     badge: {
       alignSelf: "flex-start",
       marginTop: 12,

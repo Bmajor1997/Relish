@@ -84,7 +84,7 @@ it("never opens the screen when the plan can't be checked", async () => {
   mocks.allowance.mockRejectedValue(new Error("offline"));
   const shown = await render();
   expect(shown).not.toContain("THE PLANNER");
-  expect(shown).toContain("Couldn't check your plan");
+  expect(shown).toContain("Couldn't check your Premium status. Check your connection and try again.");
   expect(mocks.push).not.toHaveBeenCalled();
 });
 

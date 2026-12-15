@@ -1,8 +1,10 @@
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeIn } from "react-native-reanimated";
-import Svg, { Circle, Path } from "react-native-svg";
+import Svg, { Circle } from "react-native-svg";
 import type { SundayWrap } from "../log/sundayWrap";
 import { dish_by_id } from "../recipes/dishById";
+import { fonts } from "../ui/theme";
 import { RecipeCover } from "../ui/RecipeCover";
 
 export const WRAP_INK = "#FFF8ED";
@@ -22,25 +24,6 @@ export function wrap_range(wrap: SundayWrap) {
   const last = date_from_key(wrap.days[6].date);
   const month_day = (day: Date) => day.toLocaleDateString(undefined, { month: "short", day: "numeric" });
   return first.getMonth() === last.getMonth() ? `${month_day(first)}–${last.getDate()}` : `${month_day(first)}–${month_day(last)}`;
-}
-
-export function FoodShapes() {
-  return (
-    <View pointerEvents="none" accessible={false} style={StyleSheet.absoluteFill}>
-      <Svg width="100%" height="100%" viewBox="0 0 360 740" preserveAspectRatio="xMidYMid slice">
-        <Circle cx="350" cy="136" r="126" fill="none" stroke="#FFFFFF22" strokeWidth="2" />
-        <Circle cx="350" cy="136" r="105" fill="none" stroke="#FFFFFF1C" strokeWidth="2" />
-        <Circle cx="-6" cy="664" r="116" fill="none" stroke="#FFFFFF22" strokeWidth="16" />
-        <Path
-          d="M50 564c-44-36 37-61 9-106M91 567c-41-31 39-61 8-108"
-          fill="none"
-          stroke="#FFFFFF20"
-          strokeWidth="4"
-          strokeLinecap="round"
-        />
-      </Svg>
-    </View>
-  );
 }
 
 export function WeekDots({ days, reduced }: { days: SundayWrap["days"]; reduced: boolean }) {
@@ -64,43 +47,41 @@ export function WeekDots({ days, reduced }: { days: SundayWrap["days"]; reduced:
   );
 }
 
-export function CalorieChart({ wrap }: { wrap: SundayWrap }) {
-  const max = Math.max(1, wrap.goal ?? 0, ...wrap.days.map((day) => day.calories ?? 0));
+export function CalorieChart({ wrap, progress }: { wrap: SundayWrap; progress: number }) {
+  const max = Math.max(1, ...wrap.days.map((day) => day.calories ?? 0));
   return (
-    <View>
+    <View style={styles.chartArea}>
       <View style={styles.chart}>
-        {wrap.goal !== null && (
-          <View accessible={false} pointerEvents="none" style={[styles.goal, { bottom: `${(wrap.goal / max) * 100}%` }]} />
-        )}
         {wrap.days.map((day) => (
           <View
             key={day.date}
-            style={[styles.column, styles.chartColumn]}
+            style={styles.column}
             accessible
             accessibilityLabel={`${weekday(day.date)}, ${!day.count ? "nothing logged" : day.calories === null ? "calories unknown" : `${day.partial ? "at least " : day.estimated ? "about " : ""}${day.calories.toLocaleString()} calories`}`}
           >
-            {day.calories === null ? (
-              <Text style={styles.small}>—</Text>
-            ) : (
-              <View style={[styles.bar, { height: `${(day.calories / max) * 100}%`, opacity: day.partial ? 0.5 : 1 }]} />
+            <Text style={styles.barLabel} adjustsFontSizeToFit numberOfLines={1}>
+              {day.calories === null ? "—" : day.calories.toLocaleString()}
+            </Text>
+            {day.calories !== null && (
+              <View style={[styles.bar, { height: Math.max(2, (day.calories / max) * 96 * progress), opacity: day.partial ? 0.55 : 1 }]} />
             )}
           </View>
         ))}
       </View>
-      <View style={styles.dots} accessible={false}>
+      <View style={styles.dayLabels} accessible={false}>
         {wrap.days.map((day) => (
-          <View key={day.date} style={styles.column}>
-            <Text style={styles.small}>{LETTERS[date_from_key(day.date).getDay()]}</Text>
-          </View>
+          <Text key={day.date} style={[styles.small, styles.dayLabel]}>
+            {LETTERS[date_from_key(day.date).getDay()]}
+          </Text>
         ))}
       </View>
-      {wrap.goal !== null && <Text style={styles.small}>{`Dashed line · ${wrap.goal.toLocaleString()} calorie goal`}</Text>}
+      {wrap.goal !== null && <Text style={styles.small}>{`Goal ${wrap.goal.toLocaleString()} cal a day`}</Text>}
       {wrap.days.some((day) => day.partial) && <Text style={styles.small}>Lighter bars show partial totals.</Text>}
     </View>
   );
 }
 
-export function PlateDonut({ macros }: { macros: SundayWrap["macros"] }) {
+export function PlateDonut({ macros, progress }: { macros: SundayWrap["macros"]; progress: number }) {
   const weights = macros.map(({ grams }, i) => (grams ?? 0) * (i === 2 ? 9 : 4));
   const sum = weights.reduce((a, b) => a + b, 0);
   const perimeter = 2 * Math.PI * 71;
@@ -121,7 +102,7 @@ export function PlateDonut({ macros }: { macros: SundayWrap["macros"] }) {
                 strokeWidth={24}
                 rotation={-90}
                 origin="92, 92"
-                strokeDasharray={[(perimeter * weight) / sum, perimeter]}
+                strokeDasharray={[(perimeter * weight * progress) / sum, perimeter]}
                 strokeDashoffset={(-perimeter * weights.slice(0, index).reduce((a, b) => a + b, 0)) / sum}
               />
             ),
@@ -141,16 +122,12 @@ export function PlateDonut({ macros }: { macros: SundayWrap["macros"] }) {
   );
 }
 
-export function RecipeGallery({ recipes }: { recipes: SundayWrap["recipes"] }) {
+export function RecipeGallery({ recipes, foods }: { recipes: SundayWrap["recipes"]; foods: SundayWrap["text_foods"] }) {
+  if (!recipes.length && !foods.length) return null;
   return (
-    <FlatList
-      horizontal
-      data={recipes}
-      keyExtractor={(item) => item.title}
-      contentContainerStyle={styles.gallery}
-      initialNumToRender={4}
-      renderItem={({ item }) => (
-        <View style={styles.recipe}>
+    <ScrollView horizontal contentContainerStyle={styles.gallery}>
+      {recipes.map((item) => (
+        <View key={item.title} style={styles.recipe}>
           <RecipeCover
             id={item.id ?? item.title}
             kind={item.kind}
@@ -163,8 +140,43 @@ export function RecipeGallery({ recipes }: { recipes: SundayWrap["recipes"] }) {
             {item.title}
           </Text>
         </View>
-      )}
-    />
+      ))}
+      {foods.map((title) => (
+        <View key={title} style={styles.chip}>
+          <Text style={styles.small}>{title}</Text>
+        </View>
+      ))}
+    </ScrollView>
+  );
+}
+
+export function HighlightTiles({ wrap, progress }: { wrap: SundayWrap; progress: number }) {
+  const tiles = [
+    { label: "Water", icon: "water-outline", value: wrap.water_fl_oz || null, unit: "fl oz", partial: false },
+    { label: "Fruit", icon: "nutrition-outline", value: wrap.fruit, unit: "servings", partial: wrap.fruit_partial },
+    { label: "Vegetables", icon: "leaf-outline", value: wrap.veg, unit: "servings", partial: wrap.veg_partial },
+  ] as const;
+  return (
+    <View style={styles.tiles}>
+      {tiles.map(({ label, icon, value, unit, partial }) => (
+        <View
+          key={label}
+          style={styles.tile}
+          accessible
+          accessibilityLabel={
+            value === null
+              ? `${label}, unknown`
+              : `${label}, ${partial ? "at least " : ""}${(Math.round(value * 10) / 10).toLocaleString()} ${unit}`
+          }
+        >
+          <Ionicons name={icon} size={20} color="#FFCD8B" accessible={false} />
+          <Text style={styles.small}>{label}</Text>
+          {value !== null && partial && <Text style={styles.small}>At least</Text>}
+          <Text style={styles.tileValue}>{value === null ? "—" : (Math.round(value * progress * 10) / 10).toLocaleString()}</Text>
+          {value !== null && <Text style={styles.small}>{unit}</Text>}
+        </View>
+      ))}
+    </View>
   );
 }
 
@@ -173,16 +185,22 @@ const styles = StyleSheet.create({
   dotItem: { flex: 1, alignItems: "center", gap: 8 },
   dot: { width: 22, height: 22, borderRadius: 11, borderWidth: 1, borderColor: WRAP_INK, padding: 2 },
   dotFill: { flex: 1, borderRadius: 9, backgroundColor: WRAP_INK },
-  chart: { height: 120, flexDirection: "row", alignItems: "flex-end", gap: 4, paddingTop: 8 },
-  column: { flex: 1, alignItems: "center", justifyContent: "flex-end" },
-  chartColumn: { height: "100%" },
-  bar: { width: "58%", minHeight: 2, borderTopLeftRadius: 5, borderTopRightRadius: 5, backgroundColor: "#FFE09F" },
-  goal: { position: "absolute", left: 0, right: 0, borderTopWidth: 1, borderStyle: "dashed", borderColor: WRAP_INK, zIndex: 1 },
+  chartArea: { gap: 8 },
+  chart: { minHeight: 116, flexDirection: "row", alignItems: "flex-end", gap: 4 },
+  column: { flex: 1, alignItems: "center", justifyContent: "flex-end", gap: 4 },
+  barLabel: { color: WRAP_INK, fontSize: 12, maxWidth: "100%" },
+  bar: { width: "58%", borderTopLeftRadius: 5, borderTopRightRadius: 5, backgroundColor: "#FFE09F" },
+  dayLabels: { flexDirection: "row", gap: 4 },
+  dayLabel: { flex: 1, textAlign: "center" },
   small: { fontSize: 14, lineHeight: 20, color: WRAP_INK },
   macro: { alignItems: "center", gap: 12 },
   macroLegend: { alignSelf: "stretch", gap: 8 },
   macroItem: { flexDirection: "row", alignItems: "center", gap: 8 },
   legendDot: { width: 10, height: 10, borderRadius: 5 },
-  gallery: { gap: 12 },
+  gallery: { gap: 12, alignItems: "center" },
+  chip: { maxWidth: 150, borderRadius: 12, backgroundColor: "#FFFFFF23", padding: 8 },
+  tiles: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  tile: { flex: 1, minWidth: 82, padding: 8, gap: 4, backgroundColor: "#FFFFFF18", borderRadius: 12 },
+  tileValue: { fontFamily: fonts.display, fontSize: 24, color: WRAP_INK },
   recipe: { width: 96, gap: 8 },
 });

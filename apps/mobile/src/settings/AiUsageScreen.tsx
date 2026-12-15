@@ -39,8 +39,8 @@ export function AiUsageScreen() {
   if (result === "error") {
     return (
       <>
-        <Notice tone="error">Couldn’t load your AI usage. Check your connection and try again.</Notice>
-        <Button label="Try again" onPress={refresh} />
+        <Notice>Couldn’t load your AI usage. Check your connection and try again.</Notice>
+        <Button label="Try again" variant="secondary" onPress={refresh} />
       </>
     );
   }
