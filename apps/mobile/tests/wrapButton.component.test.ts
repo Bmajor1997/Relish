@@ -157,6 +157,41 @@ it("bounces the R in pairs with a 4-second rest after the ring closes, and stops
   await act(async () => view.tree.unmount());
 });
 
+it("keeps the Wrap watched when it's opened before its stored state has loaded", async () => {
+  for (const outcome of ["new", "fail"] as const) {
+    let settle!: () => void;
+    const log = {
+      claim_wrap_ring: vi.fn(
+        () =>
+          new Promise<"new">((resolve, reject) => {
+            settle = () => (outcome === "new" ? resolve("new") : reject(new Error("storage")));
+          }),
+      ),
+      mark_wrap_watched: vi.fn(async () => undefined),
+      get_sunday_wrap: vi.fn(() => new Promise(() => undefined)),
+    };
+    let tree!: Rendered;
+    await act(async () => {
+      tree = create(
+        createElement(SundayWrapButton, {
+          log: log as unknown as PortionLogStore,
+          week: "2026-12-13",
+          date: new Date(2026, 11, 20, 9),
+          show_calories: true,
+        }),
+      );
+    });
+    const button = tree.root.findAll((i) => i.type === "Pressable" && i.props.accessibilityLabel === "Open your Weekly Wrap")[0];
+    await act(async () => (button.props.onPress as () => void)());
+    await act(async () => settle());
+    const mark = tree.root.findAll((i) => i.type === AnimatedWrapMark)[0];
+    expect(log.mark_wrap_watched).toHaveBeenCalledWith("2026-12-13");
+    expect(mark.props.muted).toBe("#A9A9AD");
+    expect(mark.props.bounce).toBe(false);
+    await act(async () => tree.unmount());
+  }
+});
+
 it("stops the bounce after 30 seconds on Home, and starts it again on the next visit while the Wrap is unwatched", async () => {
   const view = await render("unwatched");
   await view.rerender(); // The mock reads shared values at render time.

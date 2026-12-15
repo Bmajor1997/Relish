@@ -44,11 +44,12 @@ export function SundayWrapButton({
   useEffect(() => {
     let active = true;
     void log.claim_wrap_ring(week).then(
+      // A tap while the claim is still loading has already marked the Wrap watched: keep that.
       (claimed) => {
-        if (active) set_status(claimed);
+        if (active) set_status((current) => (current === "watched" ? current : claimed));
       },
       () => {
-        if (active) set_status("unwatched");
+        if (active) set_status((current) => (current === "watched" ? current : "unwatched"));
       },
     );
     return () => {
