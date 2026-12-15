@@ -20,6 +20,13 @@ class NativeBuildScopeTest(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(native_build_scope([path]), "ios")
 
+    def test_log_and_wrap_changes_run_the_android_flows(self):
+        for path in ("apps/mobile/src/log/ManualLogForm.tsx", "apps/mobile/src/home/SundayWrapButton.tsx",
+                     "apps/mobile/src/app/(tabs)/index.tsx", "security/prepare-android-smoke.py",
+                     "security/android-feature-smoke.py"):
+            with self.subTest(path=path):
+                self.assertEqual(native_build_scope([path]), "android")
+
     def test_shared_native_inputs(self):
         for path in ("apps/mobile/package-lock.json", "apps/mobile/app.config.js",
                      "apps/mobile/plugins/with-revenuecat.js", "apps/mobile/plugins/with-android.js",

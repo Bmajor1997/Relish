@@ -32,9 +32,15 @@ def native_build_scope(paths):
             ".github/workflows/assurance.yml", ".github/workflows/native-checks.yml",
         } or path.startswith(("apps/mobile/app.config.", "apps/mobile/assets/", "apps/mobile/vendor/"))):
             android = ios = True
+        elif path.startswith(("apps/mobile/src/log/", "apps/mobile/src/home/")) or path in {
+            "apps/mobile/src/AppContext.tsx", "apps/mobile/src/app/(tabs)/index.tsx",
+            "apps/mobile/src/app/(tabs)/saved.tsx", "apps/mobile/src/ui/useLocalClock.ts",
+        }:
+            android = True
         elif path in {
             "security/install-android-ndk.sh", "security/maven-central-mirror.init.gradle",
-            "security/android-smoke.sh", ".github/workflows/android-development-apk.yml",
+            "security/android-smoke.sh", "security/android-feature-smoke.py", "security/prepare-android-smoke.py",
+            ".github/workflows/android-development-apk.yml",
             ".github/workflows/android-test-apk.yml", ".github/workflows/android-play-aab.yml",
         }:
             android = True
