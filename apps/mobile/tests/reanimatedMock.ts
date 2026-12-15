@@ -21,7 +21,7 @@ vi.mock("react-native-reanimated", async () => {
     useAnimatedProps: (props: () => object) => props(),
     createAnimatedComponent: (component: unknown) => component,
     interpolateColor: (amount: number, _range: number[], colors: string[]) => colors[amount >= 0.5 ? 1 : 0],
-    cancelAnimation: vi.fn(),
+    cancelAnimation: (value: unknown) => motion_mock.cancel(value),
     withSpring: (value: number, config: unknown) => {
       motion_mock.spring(value, config);
       return value;
@@ -34,11 +34,22 @@ vi.mock("react-native-reanimated", async () => {
       motion_mock.timing(value, config);
       return value;
     },
-    withRepeat: (value: number) => value,
+    withRepeat: (value: number, count?: number) => {
+      motion_mock.repeat(value, count);
+      return value;
+    },
     withSequence: (...values: number[]) => values[values.length - 1],
     FadeIn: { delay: () => ({ duration: () => undefined }), duration: () => undefined },
     FadeInUp: { duration: () => undefined },
     ReduceMotion: { Never: "never" },
+    Easing: {
+      linear: (t: number) => t,
+      quad: (t: number) => t * t,
+      cubic: (t: number) => t * t * t,
+      in: (easing: (t: number) => number) => easing,
+      out: (easing: (t: number) => number) => easing,
+      inOut: (easing: (t: number) => number) => easing,
+    },
   };
 });
 

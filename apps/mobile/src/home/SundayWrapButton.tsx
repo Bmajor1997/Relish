@@ -1,7 +1,8 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useEffect, useRef, useState } from "react";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AppState, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
-import Animated, { FadeIn, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
+import Animated, { FadeIn, useReducedMotion } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { PortionLogStore } from "../log/portionLog";
 import type { SundayWrap } from "../log/sundayWrap";
@@ -10,10 +11,14 @@ import { pressed_style } from "../ui/pressed";
 import { SheetModal } from "../ui/SheetModal";
 import { fonts, useTheme } from "../ui/theme";
 import { CalorieChart, HighlightTiles, PlateDonut, RecipeGallery, WeekDots, weekday, WRAP_INK, WRAP_SOFT, wrap_range } from "./WrapVisuals";
-import { WrapGlow, WrapMark, WRAP_BASE } from "./WrapBrand";
+import { AnimatedWrapMark, WrapGlow, WrapMark, WRAP_BASE, type RingState } from "./WrapBrand";
 import { WrapShareCard } from "./WrapShareCard";
 
 const SLIDE_MS = 7200;
+/** The bounce stops after this much time on Home per visit: motion over 5 seconds must stop, and it saves battery. */
+export const BOUNCE_BUDGET_MS = 30_000;
+
+type RingStatus = "new" | "unwatched" | "watched";
 const BACK_ACTION = [{ name: "back", label: "Previous page" }];
 
 export function SundayWrapButton({
@@ -29,24 +34,59 @@ export function SundayWrapButton({
 }) {
   const { colors } = useTheme();
   const reduced = useReducedMotion();
-  const scale = useSharedValue(1);
-  const pulse = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }));
-  const [watched, set_watched] = useState(false);
+  const [status, set_status] = useState<RingStatus | null>(null);
   const [opened_at, set_opened_at] = useState<Date | null>(null);
+  const [focused, set_focused] = useState(true);
+  const [foreground, set_foreground] = useState(AppState.currentState !== "background");
+  const [tired, set_tired] = useState(false);
+  const spent = useRef(0);
+  const watched = status === "watched";
   useEffect(() => {
     let active = true;
     void log.claim_wrap_ring(week).then(
-      (status) => {
-        if (!active) return;
-        set_watched(status === "watched");
-        if (status === "new" && !reduced) scale.set(withSequence(withTiming(1.14, { duration: 280 }), withTiming(1, { duration: 360 })));
+      (claimed) => {
+        if (active) set_status(claimed);
       },
-      () => {},
+      () => {
+        if (active) set_status("unwatched");
+      },
     );
     return () => {
       active = false;
     };
-  }, [log, week, reduced, scale]);
+  }, [log, week]);
+  // Each time Home shows, the bounce gets a fresh 30 seconds; it pauses while Home is hidden.
+  useFocusEffect(
+    useCallback(() => {
+      spent.current = 0;
+      set_tired(false);
+      set_focused(true);
+      return () => set_focused(false);
+    }, []),
+  );
+  useEffect(() => {
+    const listener = AppState.addEventListener("change", (state) => set_foreground(state === "active"));
+    return () => listener.remove();
+  }, []);
+  const visible_bounce = status !== null && !watched && !reduced && focused && foreground && !opened_at;
+  useEffect(() => {
+    if (!visible_bounce) return;
+    const started = Date.now();
+    const timer = setTimeout(() => set_tired(true), Math.max(0, BOUNCE_BUDGET_MS - spent.current));
+    return () => {
+      clearTimeout(timer);
+      spent.current += Date.now() - started;
+    };
+  }, [visible_bounce]);
+  const ring: RingState = status === null ? "none" : status === "new" ? "draw" : "full";
+  const open = () => {
+    // Opening the Wrap stops the bounce for good: the ring turns gray, now and on later visits.
+    if (!watched) {
+      set_status("watched");
+      void log.mark_wrap_watched(week).catch(() => {});
+    }
+    set_opened_at(date);
+  };
   const close = () => set_opened_at(null);
   return (
     <>
@@ -54,12 +94,10 @@ export function SundayWrapButton({
         accessibilityRole="button"
         accessibilityLabel="Open your Weekly Wrap"
         accessibilityHint={watched ? "Already watched" : "A recap of last week"}
-        onPress={() => set_opened_at(date)}
+        onPress={open}
         style={({ pressed }) => [styles.trigger, pressed_style(pressed)]}
       >
-        <Animated.View style={pulse}>
-          <WrapMark size={32} muted={watched ? colors.muted : undefined} />
-        </Animated.View>
+        <AnimatedWrapMark size={32} ring={ring} muted={watched ? colors.muted : undefined} bounce={visible_bounce && !tired} />
       </Pressable>
       {opened_at && (
         <SheetModal transparent={false} animation="fade" on_close={close}>
@@ -68,7 +106,7 @@ export function SundayWrapButton({
             week={week}
             date={opened_at}
             show_calories={show_calories}
-            on_watched={() => set_watched(true)}
+            on_watched={() => set_status("watched")}
             on_close={close}
           />
         </SheetModal>

@@ -1,10 +1,10 @@
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import Animated, { FadeIn } from "react-native-reanimated";
 import Svg, { Circle } from "react-native-svg";
 import type { SundayWrap } from "../log/sundayWrap";
 import { dish_by_id } from "../recipes/dishById";
 import { fonts } from "../ui/theme";
+import { ForkKnifeIcon, FruitIcon, HIGHLIGHT_DARK, TintedIcon, VegetableIcon, WaterGlassIcon } from "../ui/icons";
 import { RecipeCover } from "../ui/RecipeCover";
 
 export const WRAP_INK = "#FFF8ED";
@@ -122,43 +122,111 @@ export function PlateDonut({ macros, progress }: { macros: SundayWrap["macros"];
   );
 }
 
+/** The Wrap page's side padding (SundayWrapButton's content), so two tiles and their gap fill the page exactly. */
+export const WRAP_PAGE_PADDING = 20;
+export const GALLERY_GAP = 12;
+export const GALLERY_MAX = 6;
+const TILE_PAD = 8;
+const PHOTO_HEIGHT = 72;
+const TITLE_LINE = 20;
+// Words that make a typed entry a drink, so it gets the glass in place of the fork and knife.
+const DRINK_WORDS =
+  /\b(water|juice|coffee|tea|latte|espresso|cappuccino|milk|smoothie|shake|soda|cola|lemonade|beer|wine|cider|cocktail|spritz|martini|margarita|negroni|kombucha|drink|glass|cup|mug)s?\b/i;
+
+export const capitalize_first = (text: string) => text.trim().replace(/^\S/, (first) => first.toUpperCase());
+export const is_drink_name = (text: string) => DRINK_WORDS.test(text);
+
+type GalleryItem =
+  | { kind: "recipe"; key: string; title: string; recipe: SundayWrap["recipes"][number] }
+  | { kind: "typed"; key: string; title: string; drink: boolean }
+  | { kind: "more"; key: string; title: string; count: number };
+
+/** Recipes first, then typed foods (first letter capitalized), at most six tiles: past six, the sixth is "+N more". */
+export function gallery_items(recipes: SundayWrap["recipes"], foods: SundayWrap["text_foods"]): GalleryItem[] {
+  const all: GalleryItem[] = [
+    ...recipes.map((recipe, index) => ({ kind: "recipe" as const, key: `recipe:${index}:${recipe.title}`, title: recipe.title, recipe })),
+    ...foods.map((food, index) => ({
+      kind: "typed" as const,
+      key: `typed:${index}:${food}`,
+      title: capitalize_first(food),
+      drink: is_drink_name(food),
+    })),
+  ];
+  if (all.length <= GALLERY_MAX) return all;
+  const count = all.length - (GALLERY_MAX - 1);
+  return [...all.slice(0, GALLERY_MAX - 1), { kind: "more", key: "more", title: `+${count} more`, count }];
+}
+
+/**
+ * "What you had this week": a two-column grid of equal tiles, each half the page width less the gap and the same
+ * height. A Relish recipe shows its photo with the title under it; a typed entry shows a small fork and knife (or a
+ * glass for a drink) in the same spot, so every row lines up. Names wrap to two lines at most; each tile reads the
+ * full name.
+ */
 export function RecipeGallery({ recipes, foods }: { recipes: SundayWrap["recipes"]; foods: SundayWrap["text_foods"] }) {
+  const { width, fontScale } = useWindowDimensions();
   if (!recipes.length && !foods.length) return null;
+  const tile_width = Math.floor((width - WRAP_PAGE_PADDING * 2 - GALLERY_GAP) / 2);
+  const inner_width = tile_width - TILE_PAD * 2;
+  // Two lines of the title at the reader's text size, so larger text still fits and every tile stays the same height.
+  const title_height = Math.ceil(TITLE_LINE * 2 * Math.max(1, fontScale || 1));
+  const tile = { width: tile_width, height: TILE_PAD * 2 + PHOTO_HEIGHT + TILE_PAD + title_height };
   return (
-    <ScrollView horizontal style={styles.galleryScroll} contentContainerStyle={styles.gallery}>
-      {recipes.map((item) => (
-        <View key={item.title} style={styles.recipe}>
-          <RecipeCover
-            id={item.id ?? item.title}
-            kind={item.kind}
-            title={item.title}
-            width={96}
-            height={72}
-            source={dish_by_id(item.id)?.source}
-          />
-          <Text style={styles.small} numberOfLines={3}>
+    <View style={styles.gallery} testID="wrap-gallery">
+      {gallery_items(recipes, foods).map((item) => (
+        <View
+          key={item.key}
+          testID="wrap-gallery-tile"
+          style={[styles.galleryTile, tile]}
+          accessible
+          accessibilityLabel={item.kind === "more" ? `${item.count} more` : item.title}
+        >
+          {item.kind === "recipe" ? (
+            <RecipeCover
+              id={item.recipe.id ?? item.recipe.title}
+              kind={item.recipe.kind}
+              title={item.recipe.title}
+              width={inner_width}
+              height={PHOTO_HEIGHT}
+              source={dish_by_id(item.recipe.id)?.source}
+            />
+          ) : (
+            <View style={[styles.galleryMark, { width: inner_width }]}>
+              {item.kind === "typed" && (
+                <TintedIcon
+                  icon={item.drink ? WaterGlassIcon : ForkKnifeIcon}
+                  color={WRAP_INK}
+                  testID={item.drink ? "mark-drink" : "mark-food"}
+                />
+              )}
+              {item.kind === "more" && <Text style={styles.moreCount}>{`+${item.count}`}</Text>}
+            </View>
+          )}
+          <Text style={[styles.small, { maxHeight: title_height }]} numberOfLines={2} ellipsizeMode="tail">
             {item.title}
           </Text>
         </View>
       ))}
-      {foods.map((title) => (
-        <View key={title} style={styles.chip}>
-          <Text style={styles.small}>{title}</Text>
-        </View>
-      ))}
-    </ScrollView>
+    </View>
   );
 }
 
 export function HighlightTiles({ wrap, progress }: { wrap: SundayWrap; progress: number }) {
   const tiles = [
-    { label: "Water", icon: "water-outline", value: wrap.water_fl_oz || null, unit: "fl oz", partial: false },
-    { label: "Fruit", icon: "nutrition-outline", value: wrap.fruit, unit: "servings", partial: wrap.fruit_partial },
-    { label: "Vegetables", icon: "leaf-outline", value: wrap.veg, unit: "servings", partial: wrap.veg_partial },
+    { label: "Water", icon: WaterGlassIcon, color: HIGHLIGHT_DARK.water, value: wrap.water_fl_oz || null, unit: "fl oz", partial: false },
+    { label: "Fruit", icon: FruitIcon, color: HIGHLIGHT_DARK.fruit, value: wrap.fruit, unit: "servings", partial: wrap.fruit_partial },
+    {
+      label: "Vegetables",
+      icon: VegetableIcon,
+      color: HIGHLIGHT_DARK.vegetables,
+      value: wrap.veg,
+      unit: "servings",
+      partial: wrap.veg_partial,
+    },
   ] as const;
   return (
     <View style={styles.tiles}>
-      {tiles.map(({ label, icon, value, unit, partial }) => (
+      {tiles.map(({ label, icon, color, value, unit, partial }) => (
         <View
           key={label}
           style={styles.tile}
@@ -169,7 +237,7 @@ export function HighlightTiles({ wrap, progress }: { wrap: SundayWrap; progress:
               : `${label}, ${partial ? "at least " : ""}${(Math.round(value * 10) / 10).toLocaleString()} ${unit}`
           }
         >
-          <Ionicons name={icon} size={20} color="#FFCD8B" accessible={false} />
+          <TintedIcon icon={icon} color={color} testID={`highlight-icon-${label}`} />
           <Text style={styles.small}>{label}</Text>
           {value !== null && partial && <Text style={styles.small}>At least</Text>}
           <Text style={styles.tileValue}>{value === null ? "—" : (Math.round(value * progress * 10) / 10).toLocaleString()}</Text>
@@ -197,12 +265,11 @@ const styles = StyleSheet.create({
   macroLegend: { alignSelf: "stretch", gap: 8 },
   macroItem: { flexDirection: "row", alignItems: "center", gap: 8 },
   legendDot: { width: 10, height: 10, borderRadius: 5 },
-  // flexGrow 0: a horizontal ScrollView otherwise fills the page and floats the chips far below the title.
-  galleryScroll: { flexGrow: 0 },
-  gallery: { gap: 12, alignItems: "flex-start" },
-  chip: { maxWidth: 150, borderRadius: 12, backgroundColor: "#FFFFFF23", padding: 8 },
+  gallery: { flexDirection: "row", flexWrap: "wrap", gap: GALLERY_GAP },
+  galleryTile: { padding: TILE_PAD, gap: TILE_PAD, borderRadius: 12, backgroundColor: "#FFFFFF18", overflow: "hidden" },
+  galleryMark: { height: PHOTO_HEIGHT, borderRadius: 8, backgroundColor: "#FFFFFF10", alignItems: "center", justifyContent: "center" },
+  moreCount: { fontFamily: fonts.display, fontSize: 28, color: WRAP_INK },
   tiles: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   tile: { flex: 1, minWidth: 82, padding: 8, gap: 4, backgroundColor: "#FFFFFF18", borderRadius: 12 },
   tileValue: { fontFamily: fonts.display, fontSize: 24, color: WRAP_INK },
-  recipe: { width: 96, gap: 8 },
 });
