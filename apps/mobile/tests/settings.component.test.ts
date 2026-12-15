@@ -233,6 +233,25 @@ describe("Settings interactions", () => {
     expect(text(tree)).not.toMatch(/weekly goal|Monday to Sunday/i);
     expect(text(tree)).toContain("2,000 cal/day");
   });
+  it("shows the diet recipes open in when older saves hold more than one, and collapses them on the next change", async () => {
+    mocks.get.mockImplementation(async (key: string) =>
+      key.includes("onboarding") ? JSON.stringify({ interest: "both", diets: ["vegetarian", "vegan", "gluten-free"], goals: [] }) : null,
+    );
+    const tree = await render(createElement(SettingsDetails, { category: "taste" }));
+    await act(async () => new Promise((r) => setTimeout(r, 0)));
+    const state = (label: string) =>
+      (
+        tree.root.findAll((i) => i.props.accessibilityLabel === label && typeof i.props.onPress === "function")[0].props
+          .accessibilityState as {
+          checked: boolean;
+        }
+      ).checked;
+    expect(state("Vegan")).toBe(true);
+    expect(state("Vegetarian")).toBe(false);
+    await press(tree, "Dairy");
+    const saved = JSON.parse(String(mocks.set.mock.calls.at(-1)![1])) as Record<string, unknown>;
+    expect(saved.diets).toEqual(["vegan", "gluten-free", "dairy-free"]);
+  });
   it("Log & nutrition: calorie visibility and the Weekly Wrap switch, with recommendation goals moved out", async () => {
     const tree = await render(createElement(SettingsDetails, { category: "health" }));
     expect(text(tree)).not.toContain("Recommendation goals");
@@ -352,7 +371,7 @@ describe("Settings interactions", () => {
     await act(async () => new Promise((r) => setTimeout(r, 0)));
     expect(text(tree)).toContain("Free plan");
     expect(text(tree)).toContain("2 of 3 photos left");
-    expect(String(tree.root.findByProps({ testID: "plan-meter-photos" }).props.accessibilityLabel)).toBe("Photos this month: 1 of 3 used");
+    expect(String(tree.root.findByProps({ testID: "plan-meter-photos" }).props.accessibilityLabel)).toBe("Free photos: 1 of 3 used");
     expect(text(tree)).not.toContain("Refresh");
   });
   it("shows who is signed in and their plan, and arranges the account actions", async () => {

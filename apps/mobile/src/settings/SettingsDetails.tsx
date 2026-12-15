@@ -23,6 +23,7 @@ import { ListPlaceholder } from "../ui/ListPlaceholder";
 import { photos_line, usePlan } from "./usePlan";
 import { version_line } from "./versionLine";
 import { useOnboarding } from "../onboarding/OnboardingProvider";
+import { automatic_diet } from "../onboarding/onboarding";
 import { legal_page_urls, manage_subscription_url, SUPPORT_EMAIL, support_mail_url } from "./legalLinks";
 import { subscriptions } from "../paywall/subscriptions";
 import { usePreferences } from "./PreferencesProvider";
@@ -89,9 +90,17 @@ export function choose_diet(diets: Diet[], choice: DietValue): Diet[] {
   const avoid = diets.filter((d) => !DIET_ONLY.includes(d));
   return choice === "everything" ? avoid : [choice, ...avoid];
 }
-/** Avoiding something turns on or off on its own, beside the diet. */
+/**
+ * The one diet Settings shows, matching what recipes open in: vegan wins over vegetarian (as in automatic_diet), then
+ * low-carb. Older saves and onboarding can hold more than one diet.
+ */
+export function main_diet(diets: Diet[]): DietValue {
+  return (automatic_diet(diets) ?? (diets.includes("low-carb") ? "low-carb" : "everything")) as DietValue;
+}
+/** Avoiding something turns on or off on its own, beside the diet. Any extra diets collapse to the one shown. */
 export function toggle_avoid(diets: Diet[], choice: AvoidValue): Diet[] {
-  return diets.includes(choice) ? diets.filter((d) => d !== choice) : [...diets, choice];
+  const next = diets.includes(choice) ? diets.filter((d) => d !== choice) : [...diets, choice];
+  return choose_diet(next, main_diet(diets));
 }
 
 /**
@@ -101,7 +110,7 @@ export function toggle_avoid(diets: Diet[], choice: AvoidValue): Diet[] {
 function Taste() {
   const { type } = useTheme();
   const { values, update } = useOnboarding();
-  const diet = DIET_GROUP.find((d) => d.value !== "everything" && values.diets.includes(d.value as Diet))?.value ?? "everything";
+  const diet = main_diet(values.diets);
   const goals = values.goals ?? [];
   return (
     <>
@@ -642,7 +651,7 @@ function Usage() {
           : [
               {
                 key: "photos",
-                label: "Photos this month",
+                label: "Free photos",
                 used: plan.free_photos_total - plan.free_photos_left,
                 total: plan.free_photos_total,
               },
