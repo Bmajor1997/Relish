@@ -67,7 +67,7 @@ export function PremiumGate({
       )}
       {access === "unknown" && (
         <>
-          <Notice tone="error">{"Couldn't check your plan. Check your connection and try again."}</Notice>
+          <Notice tone="error">{"Couldn't check your Premium status. Check your connection and try again."}</Notice>
           <Button
             label="Try again"
             onPress={() => {

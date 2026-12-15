@@ -50,4 +50,15 @@ vi.mock("expo-haptics", () => ({
 }));
 
 // SVG is native-only: tests see its elements as plain host components with their props.
-vi.mock("react-native-svg", () => ({ default: "Svg", Svg: "Svg", Circle: "Circle", G: "G", Path: "Path", Rect: "Rect", Text: "SvgText" }));
+vi.mock("react-native-svg", () => ({
+  default: "Svg",
+  Svg: "Svg",
+  Circle: "Circle",
+  Defs: "Defs",
+  LinearGradient: "SvgGradient",
+  Stop: "Stop",
+  G: "G",
+  Path: "Path",
+  Rect: "Rect",
+  Text: "SvgText",
+}));

@@ -1,28 +1,20 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useRef, useState } from "react";
-import { AppState, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import Animated, {
-  FadeIn,
-  FadeInUp,
-  useAnimatedStyle,
-  useReducedMotion,
-  useSharedValue,
-  withSequence,
-  withTiming,
-} from "react-native-reanimated";
+import { AppState, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import Animated, { FadeIn, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { PortionLogStore } from "../log/portionLog";
 import type { SundayWrap } from "../log/sundayWrap";
 import { open_kitchen } from "../planner/kitchen";
 import { pressed_style } from "../ui/pressed";
 import { SheetModal } from "../ui/SheetModal";
-import { Button, fonts, Notice, useTheme } from "../ui/theme";
-import { CalorieChart, FoodShapes, PlateDonut, RecipeGallery, WeekDots, weekday, WRAP_INK, WRAP_SOFT, wrap_range } from "./WrapVisuals";
+import { fonts, useTheme } from "../ui/theme";
+import { CalorieChart, HighlightTiles, PlateDonut, RecipeGallery, WeekDots, weekday, WRAP_INK, WRAP_SOFT, wrap_range } from "./WrapVisuals";
+import { WrapGlow, WrapMark, WRAP_BASE } from "./WrapBrand";
 import { WrapShareCard } from "./WrapShareCard";
 
 const SLIDE_MS = 7200;
-const STORY_COLORS = ["#9B3C32", "#465638", "#794712", "#562E53", "#8B3931", "#3D543D", "#482343"] as const;
+const BACK_ACTION = [{ name: "back", label: "Previous page" }];
 
 export function SundayWrapButton({
   log,
@@ -60,17 +52,13 @@ export function SundayWrapButton({
     <>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Open your weekly wrap-up"
-        accessibilityHint={watched ? "Already watched" : "A recap of the last seven completed days"}
+        accessibilityLabel="Open your Weekly Wrap"
+        accessibilityHint={watched ? "Already watched" : "A recap of last week"}
         onPress={() => set_opened_at(date)}
         style={({ pressed }) => [styles.trigger, pressed_style(pressed)]}
       >
         <Animated.View style={pulse}>
-          <LinearGradient colors={watched ? [colors.muted, colors.muted] : ["#F37967", "#F9BA56"]} style={styles.ring}>
-            <View style={[styles.ringCore, { backgroundColor: colors.background }]}>
-              <Ionicons name="sparkles" size={19} color={watched ? colors.muted : colors.accentInk} accessible={false} />
-            </View>
-          </LinearGradient>
+          <WrapMark size={32} muted={watched ? colors.muted : undefined} />
         </Animated.View>
       </Pressable>
       {opened_at && (
@@ -92,6 +80,7 @@ export function SundayWrapButton({
 type StoryPage = {
   title: string;
   detail: string;
+  number?: { value: number; prefix?: string; suffix: string };
   kind: "intro" | "days" | "calories" | "macros" | "favorites" | "highlights" | "summary" | "empty";
 };
 
@@ -111,6 +100,7 @@ function WrapStory({
   on_close: () => void;
 }) {
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   const reduced = useReducedMotion();
   const [wrap, set_wrap] = useState<SundayWrap | null | "error">(null);
   const [{ step, elapsed }, set_position] = useState({ step: 0, elapsed: 0 });
@@ -169,13 +159,10 @@ function WrapStory({
 
   return (
     <View
-      style={[
-        styles.screen,
-        { backgroundColor: STORY_COLORS[step % STORY_COLORS.length], paddingTop: insets.top, paddingBottom: insets.bottom },
-      ]}
+      style={[styles.screen, { backgroundColor: WRAP_BASE, paddingTop: insets.top, paddingBottom: insets.bottom }]}
       accessibilityViewIsModal
     >
-      <FoodShapes />
+      <WrapGlow step={step} />
       {page && (
         <View style={styles.segments} accessible accessibilityLabel={`Slide ${step + 1} of ${pages.length}`}>
           {pages.map(({ kind }, index) => (
@@ -191,7 +178,7 @@ function WrapStory({
         </View>
       )}
       <View style={styles.top}>
-        <Text style={styles.small}>{data && page?.kind !== "intro" ? wrap_range(data) : "Relish wrap-up"}</Text>
+        <Text style={styles.small}>Weekly Wrap</Text>
         <View style={styles.controls}>
           {page && !last && (
             <Pressable
@@ -203,59 +190,52 @@ function WrapStory({
               <Ionicons name={paused ? "play" : "pause"} size={22} color={WRAP_INK} accessible={false} />
             </Pressable>
           )}
-          <Pressable accessibilityRole="button" accessibilityLabel="Close weekly wrap-up" onPress={on_close} style={styles.trigger}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Close Weekly Wrap" onPress={on_close} style={styles.trigger}>
             <Ionicons name="close" size={26} color={WRAP_INK} accessible={false} />
           </Pressable>
         </View>
       </View>
       <ScrollView key={step} style={styles.scroll} contentContainerStyle={styles.content}>
         {page && data ? (
-          <Animated.View entering={reduced ? FadeIn.duration(160) : FadeInUp.duration(320)} style={styles.slide}>
+          <Animated.View entering={reduced ? undefined : FadeIn.duration(160)} style={styles.pageBody}>
             <Pressable
-              onPress={last ? undefined : () => move(1)}
+              testID="weekly-wrap-page"
+              onPress={(event) => move(event.nativeEvent.pageX < width / 2 ? -1 : 1)}
               onPressIn={() => set_holding(true)}
               onPressOut={() => set_holding(false)}
               onLongPress={() => {}}
               delayLongPress={220}
               accessible={false}
-              style={styles.slide}
+              style={styles.pageTap}
             >
-              <Text accessibilityRole="header" accessibilityLiveRegion="polite" style={styles.headline}>
-                {page.title}
-              </Text>
-              <Text style={styles.body}>{page.detail}</Text>
-              {page.kind === "days" && <WeekDots days={data.days} reduced={reduced} />}
-              {page.kind === "calories" && <CalorieChart wrap={data} />}
-              {page.kind === "macros" && <PlateDonut macros={data.macros} />}
+              <PageContent page={page} data={data} reduced={reduced} show_calories={show_calories} />
             </Pressable>
-            {page.kind === "favorites" && data.recipes.length > 0 && (
-              <>
-                <Text style={styles.small}>Relish recipes you logged</Text>
-                <RecipeGallery recipes={data.recipes} />
-              </>
-            )}
             {page.kind === "summary" && <WrapShareCard wrap={data} show_calories={show_calories} />}
           </Animated.View>
         ) : (
-          <Notice tone={wrap === "error" ? "error" : undefined}>
-            {wrap === "error" ? "Couldn’t load your wrap-up. Close it and try again." : "Getting your week ready…"}
-          </Notice>
+          <Text accessibilityLiveRegion="polite" style={styles.body}>
+            {wrap === "error" ? "Couldn’t load your Weekly Wrap. Close it and try again." : "Getting your Weekly Wrap ready…"}
+          </Text>
         )}
       </ScrollView>
       {page && (
         <View style={styles.bottom}>
-          {step > 0 && <Button label="Back" variant="secondary" onPress={() => move(-1)} />}
-          {page.kind === "summary" ? (
-            <Button
-              label="Plan next week →"
-              onPress={() => {
-                on_close();
-                open_kitchen("plan");
-              }}
-            />
-          ) : (
-            <Button label={last ? "Done" : "Next"} onPress={last ? on_close : () => move(1)} />
-          )}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={page.kind === "summary" ? "Plan next week" : last ? "Done" : "Next"}
+            accessibilityActions={step > 0 ? BACK_ACTION : undefined}
+            onAccessibilityAction={(event) => {
+              if (event.nativeEvent.actionName === "back") move(-1);
+            }}
+            onPress={() => {
+              if (!last) return move(1);
+              on_close();
+              if (page.kind === "summary") open_kitchen("plan");
+            }}
+            style={({ pressed }) => [styles.next, last && styles.finalAction, pressed_style(pressed)]}
+          >
+            <Text style={styles.small}>{page.kind === "summary" ? "Plan next week →" : last ? "Done" : "Next →"}</Text>
+          </Pressable>
         </View>
       )}
     </View>
@@ -268,7 +248,12 @@ function story_pages(wrap: SundayWrap, show_calories: boolean): StoryPage[] {
   }
   const pages: StoryPage[] = [
     { kind: "intro", title: "Your week in food", detail: wrap_range(wrap) },
-    { kind: "days", title: `You logged ${wrap.logged_days} of 7 days`, detail: "Days with food or drinks recorded." },
+    {
+      kind: "days",
+      title: `You logged ${wrap.logged_days} of 7 days`,
+      detail: "Days with food or drinks recorded.",
+      number: { value: wrap.logged_days, prefix: "You logged ", suffix: " of 7 days" },
+    },
   ];
   if (show_calories) {
     pages.push({
@@ -277,6 +262,9 @@ function story_pages(wrap: SundayWrap, show_calories: boolean): StoryPage[] {
         wrap.average === null
           ? "Calories at a glance"
           : `${wrap.average_estimated ? "About " : ""}${wrap.average.toLocaleString()} calories a day`,
+      ...(wrap.average === null
+        ? {}
+        : { number: { value: wrap.average, prefix: wrap.average_estimated ? "About " : "", suffix: " calories a day" } }),
       detail:
         wrap.average === null
           ? "There weren’t any complete calorie days to average."
@@ -296,15 +284,15 @@ function story_pages(wrap: SundayWrap, show_calories: boolean): StoryPage[] {
   });
   pages.push({
     kind: "favorites",
-    title: wrap.favorite ? `${wrap.favorite.count} ${wrap.favorite.count === 1 ? "time" : "times"}` : "Your favorites",
-    detail: wrap.favorite ? `You logged ${wrap.favorite.title} most often.` : "Foods and drinks you log will show up here.",
+    title: wrap.favorite ? `${wrap.favorite.count} times` : "What you had this week",
+    detail: wrap.favorite ? `You logged ${wrap.favorite.title} most often.` : "Foods and drinks from your log.",
+    ...(wrap.favorite ? { number: { value: wrap.favorite.count, suffix: " times" } } : {}),
   });
-  const best = wrap.most_logged ? `${weekday(wrap.most_logged.date)} had the most food and drink entries. ` : "";
-  const produce = `${servings_line(wrap.fruit, wrap.fruit_partial, "fruit")} ${servings_line(wrap.veg, wrap.veg_partial, "vegetables")}`;
+  const best = wrap.most_logged ? `${weekday(wrap.most_logged.date)} had the most entries.` : "";
   pages.push({
     kind: "highlights",
-    title: `${wrap.water_fl_oz.toLocaleString()} fl oz of water`,
-    detail: `${best}${produce}`,
+    title: "What you logged",
+    detail: [best, wrap.fruit === null && wrap.veg === null ? "Fruit and vegetable totals are unknown." : ""].filter(Boolean).join(" "),
   });
   const missed = wrap.days.filter((day) => !day.count).map((day) => weekday(day.date));
   pages.push({
@@ -315,6 +303,72 @@ function story_pages(wrap: SundayWrap, show_calories: boolean): StoryPage[] {
   return pages;
 }
 
+const PAGE_LABELS: Record<StoryPage["kind"], string> = {
+  intro: "Your recap",
+  days: "Days logged",
+  calories: "Calories",
+  macros: "Macros",
+  favorites: "Favorites",
+  highlights: "Highlights",
+  summary: "Summary",
+  empty: "Your recap",
+};
+
+function PageContent({
+  page,
+  data,
+  reduced,
+  show_calories,
+}: {
+  page: StoryPage;
+  data: SundayWrap;
+  reduced: boolean;
+  show_calories: boolean;
+}) {
+  const [progress, set_progress] = useState(reduced ? 1 : 0);
+  useEffect(() => {
+    if (reduced) return;
+    const start = Date.now();
+    const timer = setInterval(() => {
+      const portion = Math.min(1, (Date.now() - start) / 600);
+      set_progress(1 - (1 - portion) ** 3);
+      if (portion === 1) clearInterval(timer);
+    }, 32);
+    return () => clearInterval(timer);
+  }, [reduced]);
+  const shown = reduced ? 1 : progress;
+  const number = page.number;
+  const headline = number ? `${number.prefix ?? ""}${Math.round(number.value * shown).toLocaleString()}${number.suffix}` : page.title;
+  const teaser = [
+    data.logged_days ? `${data.logged_days} ${data.logged_days === 1 ? "day" : "days"} logged` : "",
+    show_calories && data.total !== null
+      ? `${data.total_partial ? "At least " : data.total_estimated ? "About " : ""}${data.total.toLocaleString()} calories`
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  return (
+    <>
+      {page.kind === "intro" && <WrapMark size={56} />}
+      <Text style={styles.eyebrow}>{PAGE_LABELS[page.kind]}</Text>
+      <Text
+        accessibilityRole="header"
+        accessibilityLabel={page.title}
+        style={[styles.headline, page.kind === "intro" && styles.introTitle]}
+      >
+        {headline}
+      </Text>
+      {!!page.detail && <Text style={styles.body}>{page.detail}</Text>}
+      {page.kind === "intro" && !!teaser && <Text style={styles.body}>{teaser}</Text>}
+      {page.kind === "days" && <WeekDots days={data.days} reduced={reduced} />}
+      {page.kind === "calories" && <CalorieChart wrap={data} progress={shown} />}
+      {page.kind === "macros" && <PlateDonut macros={data.macros} progress={shown} />}
+      {page.kind === "favorites" && <RecipeGallery recipes={data.recipes} foods={data.text_foods} />}
+      {page.kind === "highlights" && <HighlightTiles wrap={data} progress={shown} />}
+    </>
+  );
+}
+
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   segments: { flexDirection: "row", gap: 4, paddingHorizontal: 20, paddingTop: 12 },
@@ -323,20 +377,16 @@ const styles = StyleSheet.create({
   top: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, paddingHorizontal: 20, paddingTop: 8 },
   controls: { flexDirection: "row" },
   trigger: { minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" },
-  ring: { width: 44, height: 44, borderRadius: 22, padding: 2 },
-  ringCore: { flex: 1, borderRadius: 20, alignItems: "center", justifyContent: "center" },
   scroll: { flex: 1 },
   content: { flexGrow: 1, justifyContent: "center", padding: 20 },
-  slide: { gap: 16 },
-  headline: { color: WRAP_INK, fontSize: 32, lineHeight: 38, fontFamily: fonts.display },
+  pageBody: { flexGrow: 1, gap: 16 },
+  pageTap: { flexGrow: 1, justifyContent: "center", gap: 16 },
+  headline: { color: WRAP_INK, fontSize: 28, lineHeight: 36, fontFamily: fonts.display },
+  eyebrow: { color: "#FFCD8B", fontSize: 14 },
+  introTitle: { fontSize: 32, lineHeight: 40 },
   body: { color: WRAP_INK, fontSize: 16, lineHeight: 24 },
   small: { color: WRAP_INK, fontSize: 14, lineHeight: 20 },
-  bottom: { paddingHorizontal: 20, paddingVertical: 8, gap: 8 },
+  bottom: { paddingHorizontal: 20, paddingVertical: 8, alignItems: "flex-end" },
+  next: { minWidth: 44, minHeight: 44, justifyContent: "center", paddingHorizontal: 12 },
+  finalAction: { backgroundColor: "#FFFFFF26", borderRadius: 14 },
 });
-
-/** "About 6 servings of fruit." or "Vegetable totals are unknown." for the highlights page. */
-export function servings_line(n: number | null, partial: boolean, what: "fruit" | "vegetables"): string {
-  if (n === null) return `${what === "fruit" ? "Fruit" : "Vegetable"} totals are unknown.`;
-  const amount = Math.round(n * 10) / 10;
-  return `${partial ? "At least " : "About "}${amount.toLocaleString()} serving${amount === 1 ? "" : "s"} of ${what}.`;
-}

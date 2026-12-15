@@ -404,6 +404,16 @@ describe("Settings interactions", () => {
     expect(text(usage)).toContain("Detailed AI usage is unavailable");
     expect(text(usage)).not.toContain("54 of 60 left today");
   });
+  it("keeps the status-bar shield on AI usage and offers a neutral retry after a failed request", async () => {
+    mocks.category = "ai-usage";
+    mocks.allowance.mockRejectedValueOnce(new Error("offline"));
+    const tree = await render(createElement(CategoryScreen));
+    expect(tree.root.findByProps({ testID: "settings-status-bar" })).toBeTruthy();
+    expect(text(tree)).toContain("Couldn’t load your AI usage");
+    expect(tree.root.findByProps({ label: "Try again" }).props.variant).toBe("secondary");
+    await press(tree, "Try again");
+    expect(text(tree)).toContain("Detailed AI usage is unavailable");
+  });
   it("shows who is signed in and their plan, and arranges the account actions", async () => {
     const tree = await render(createElement(SettingsDetails, { category: "account" }));
     expect(text(tree)).toContain("first@example.test");

@@ -8,12 +8,12 @@ export const is_feedback_kind = (value: unknown): value is FeedbackKind => FEEDB
 export const FEEDBACK_TEXT: Record<FeedbackKind, { title: string; detail: string; thanks: string }> = {
   feature: {
     title: "Suggest a feature",
-    detail: "Suggest improvements to make Relish work better for you.",
+    detail: "Ideas to make Relish better",
     thanks: "Thanks for your suggestion! Your feedback helps make Relish better.",
   },
   bug: {
     title: "Report a bug",
-    detail: "Tell us about a problem you had in Relish.",
+    detail: "Something isn't working",
     thanks: "Thanks for reporting this! Your feedback helps us fix Relish.",
   },
 };

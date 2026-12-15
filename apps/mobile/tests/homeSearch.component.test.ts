@@ -110,7 +110,7 @@ it("puts the search bar at the top, under the title and above the photo wall, an
   tree.unmount();
 });
 
-it("offers the story beside the greeting from 6 a.m. Sunday and removes it on Monday", async () => {
+it("opens the redesigned story from the Home headline on Sunday only", async () => {
   const { create_portion_log } = await import("../src/log/portionLog");
   const memory = new Map<string, string>();
   const log = create_portion_log(
@@ -121,6 +121,7 @@ it("offers the story beside the greeting from 6 a.m. Sunday and removes it on Mo
     },
     "wrap",
   );
+  await log.set_goals({ daily: 2000 });
   await log.add_manual({ kind: "meal", name: "Eggs", calories: 180, at: "2026-12-19T08:00" });
   ctx.app.log = log;
   ctx.app.user = { displayName: "Ben Major" };
@@ -130,7 +131,7 @@ it("offers the story beside the greeting from 6 a.m. Sunday and removes it on Mo
   await act(async () => {
     tree = create(createElement(HomeScreen));
   });
-  const label = "Open your weekly wrap-up";
+  const label = "Open your Weekly Wrap";
   const find = (name: string) => tree.root.findAll((node) => node.props.accessibilityLabel === name)[0];
   expect(find(label)).toBeUndefined();
   const update = tree as Rendered & { update: (node: ReactElement) => void };
@@ -142,9 +143,36 @@ it("offers the story beside the greeting from 6 a.m. Sunday and removes it on Mo
   expect(tree.root.findAll((node) => node.type === "Modal")).toHaveLength(0);
   await act(async () => (find(label).props.onPress as () => void)());
   expect(JSON.stringify(tree.toJSON())).toContain("Your week in food");
-  for (let i = 0; i < 6; i++) await act(async () => (find("Next").props.onPress as () => void)());
+  expect(JSON.stringify(tree.toJSON())).toContain("1 day logged · 180 calories");
+  const tap_side = async (page_x: number) => {
+    const page = tree.root.findAll((node) => node.props.testID === "weekly-wrap-page")[0];
+    await act(async () => (page.props.onPress as (event: { nativeEvent: { pageX: number } }) => void)({ nativeEvent: { pageX: page_x } }));
+  };
+  await tap_side(390);
+  expect(find("Slide 2 of 7")).toBeDefined();
+  await tap_side(20);
+  expect(find("Slide 1 of 7")).toBeDefined();
+  const next = async () => act(async () => (find("Next").props.onPress as () => void)());
+  await next();
+  await next();
+  expect(JSON.stringify(tree.toJSON())).toContain("Goal 2,000 cal a day");
+  await act(async () => {
+    (find("Next").props.onAccessibilityAction as (event: { nativeEvent: { actionName: string } }) => void)({
+      nativeEvent: { actionName: "back" },
+    });
+  });
+  expect(find("Slide 2 of 7")).toBeDefined();
+  await next();
+  await next();
+  await next();
+  expect(find("What you had this week")).toBeDefined();
+  expect(JSON.stringify(tree.toJSON())).toContain("Eggs");
+  await next();
+  expect(find("Fruit, unknown")).toBeDefined();
+  expect(find("Vegetables, unknown")).toBeDefined();
+  await next();
   expect(find("Share image")).toBeDefined();
-  expect(find("Plan next week →")).toBeDefined();
+  expect(find("Plan next week")).toBeDefined();
   expect(find(label).props.accessibilityHint).toBe("Already watched");
   await act(async () => {
     clock.now = new Date(2026, 11, 21, 0);
