@@ -232,9 +232,16 @@ function WrapStory({
               on_close();
               if (page.kind === "summary") open_kitchen("plan");
             }}
-            style={({ pressed }) => [styles.next, last && styles.finalAction, pressed_style(pressed)]}
+            style={({ pressed }) => [
+              styles.next,
+              last && styles.finalAction,
+              page.kind === "summary" && styles.planAction,
+              pressed_style(pressed),
+            ]}
           >
-            <Text style={styles.small}>{page.kind === "summary" ? "Plan next week →" : last ? "Done" : "Next →"}</Text>
+            <Text style={page.kind === "summary" ? styles.planText : styles.small}>
+              {page.kind === "summary" ? "Plan next week" : last ? "Done" : "Next →"}
+            </Text>
           </Pressable>
         </View>
       )}
@@ -349,8 +356,8 @@ function PageContent({
     .join(" · ");
   return (
     <>
-      {page.kind === "intro" && <WrapMark size={56} />}
-      <Text style={styles.eyebrow}>{PAGE_LABELS[page.kind]}</Text>
+      {(page.kind === "intro" || page.kind === "empty") && <WrapMark size={56} />}
+      <Text style={styles.eyebrow}>{page.kind === "favorites" && !data.favorite ? "This week" : PAGE_LABELS[page.kind]}</Text>
       <Text
         accessibilityRole="header"
         accessibilityLabel={page.title}
@@ -389,4 +396,7 @@ const styles = StyleSheet.create({
   bottom: { paddingHorizontal: 20, paddingVertical: 8, alignItems: "flex-end" },
   next: { minWidth: 44, minHeight: 44, justifyContent: "center", paddingHorizontal: 12 },
   finalAction: { backgroundColor: "#FFFFFF26", borderRadius: 14 },
+  // The summary's main action: full width in the brand coral, above "Share image".
+  planAction: { alignSelf: "stretch", alignItems: "center", minHeight: 52, backgroundColor: "#F37967" },
+  planText: { color: "#2B0A06", fontSize: 16, lineHeight: 22, fontWeight: "700" },
 });

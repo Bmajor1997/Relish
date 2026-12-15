@@ -127,117 +127,121 @@ export default function HomeScreen() {
   const sunday = Boolean(user && log && wrap_on && wrap_available(clock.now));
 
   return (
-    <ScrollView
-      style={styles.screen}
-      onScrollBeginDrag={() => set_scrolling(true)}
-      onScrollEndDrag={() => set_scrolling(false)}
-      onMomentumScrollBegin={() => set_scrolling(true)}
-      onMomentumScrollEnd={() => set_scrolling(false)}
-      contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: 32 }}
-    >
-      <View style={styles.pad}>
-        <View
-          accessible={!sunday}
-          accessibilityRole={sunday ? undefined : "header"}
-          accessibilityLabel={sunday ? undefined : `${hello}. ${question}`}
-        >
-          <Text
-            style={type.muted}
-            accessibilityElementsHidden={!sunday}
-            importantForAccessibility={sunday ? "auto" : "no-hide-descendants"}
+    <View style={styles.screen}>
+      {/* A solid strip behind the status bar, so scrolled content never runs under the clock. */}
+      <View testID="home-status-bar" accessible={false} style={[styles.statusBar, { height: insets.top }]} />
+      <ScrollView
+        style={styles.scroll}
+        onScrollBeginDrag={() => set_scrolling(true)}
+        onScrollEndDrag={() => set_scrolling(false)}
+        onMomentumScrollBegin={() => set_scrolling(true)}
+        onMomentumScrollEnd={() => set_scrolling(false)}
+        contentContainerStyle={{ paddingTop: 16, paddingBottom: 32 }}
+      >
+        <View style={styles.pad}>
+          <View
+            accessible={!sunday}
+            accessibilityRole={sunday ? undefined : "header"}
+            accessibilityLabel={sunday ? undefined : `${hello}. ${question}`}
           >
-            {hello}
-          </Text>
-          <View style={styles.homeHeadline}>
             <Text
-              style={[type.display, styles.headlineText]}
-              accessibilityRole={sunday ? "header" : undefined}
+              style={type.muted}
               accessibilityElementsHidden={!sunday}
               importantForAccessibility={sunday ? "auto" : "no-hide-descendants"}
             >
-              {question}
+              {hello}
             </Text>
-            {sunday && log && (
-              <SundayWrapButton
-                key={`${user?.uid}:${day}`}
-                log={log}
-                week={day_key(clock.now)}
-                date={clock.now}
-                show_calories={show_calories}
-              />
-            )}
+            <View style={styles.homeHeadline}>
+              <Text
+                style={[type.display, styles.headlineText]}
+                accessibilityRole={sunday ? "header" : undefined}
+                accessibilityElementsHidden={!sunday}
+                importantForAccessibility={sunday ? "auto" : "no-hide-descendants"}
+              >
+                {question}
+              </Text>
+              {sunday && log && (
+                <SundayWrapButton
+                  key={`${user?.uid}:${day}`}
+                  log={log}
+                  week={day_key(clock.now)}
+                  date={clock.now}
+                  show_calories={show_calories}
+                />
+              )}
+            </View>
           </View>
+          {allowance && (
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>{allowance}</Text>
+            </View>
+          )}
+          {/* Search the whole collection, right at the top: it opens Explore with the search box ready. */}
+          <Pressable
+            accessibilityRole="search"
+            accessibilityLabel="Search recipes"
+            accessibilityHint="Opens search in Explore"
+            onPress={() => router.push({ pathname: "/explore", params: { search: fresh_open() } })}
+            style={({ pressed }) => [styles.searchBar, pressed_style(pressed)]}
+          >
+            <Ionicons name="search" size={20} color={colors.muted} accessible={false} />
+            <Text style={[type.muted, { fontSize: 16 }]}>Search by recipe or ingredient</Text>
+          </Pressable>
         </View>
-        {allowance && (
-          <View style={styles.badge}>
-            <Text style={styles.badgeText}>{allowance}</Text>
-          </View>
-        )}
-        {/* Search the whole collection, right at the top: it opens Explore with the search box ready. */}
-        <Pressable
-          accessibilityRole="search"
-          accessibilityLabel="Search recipes"
-          accessibilityHint="Opens search in Explore"
-          onPress={() => router.push({ pathname: "/explore", params: { search: fresh_open() } })}
-          style={({ pressed }) => [styles.searchBar, pressed_style(pressed)]}
-        >
-          <Ionicons name="search" size={20} color={colors.muted} accessible={false} />
-          <Text style={[type.muted, { fontSize: 16 }]}>Search by recipe or ingredient</Text>
-        </Pressable>
-      </View>
 
-      <PhotoWall scrolling={scrolling} />
+        <PhotoWall scrolling={scrolling} />
 
-      <TonightCard pairing={pick} now={clock.now} saved_items={all_saved} />
+        <TonightCard pairing={pick} now={clock.now} saved_items={all_saved} />
 
-      {sections.map((section) => {
-        if (section === "for-you" && for_you) return <HomeCards key="for-you" row={for_you} />;
-        if (section === "rows") return general.map((row) => <HomeCards key={row.id} row={row} />);
-        if (section === "recent")
-          return (
-            <View key="recent">
-              <SectionHeader title="Recently viewed" />
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}>
-                {viewed.map((item) => (
-                  <Pressable
-                    key={item.key}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Open ${item.name} recipe, ${item.kind === "meal" ? "meal" : "drink"}`}
-                    onPress={() => {
-                      if (item.dish) return void open(item.dish);
-                      if (!item.entry || !claim()) return;
-                      // A recipe made with AI reopens as it was kept: no AI request and no allowance used.
-                      set_current(generated_as_current(item.entry));
-                      router.push("/recipe");
-                    }}
-                    style={({ pressed }) => [styles.recentChip, pressed_style(pressed)]}
-                  >
-                    <RecentPhoto item={item} saved_photo={saved_photo_of(item, all_saved)} style={styles.recentPhoto} />
-                    <Text style={[type.body, { maxWidth: 140 }]} numberOfLines={2}>
-                      {item.name}
-                    </Text>
-                  </Pressable>
-                ))}
-              </ScrollView>
-            </View>
-          );
-        if (section === "saved")
-          return (
-            <View key="saved">
-              <SectionHeader title="Saved" see_all="See all saved recipes" on_see_all={() => open_kitchen("saved")} />
-              <FlatList
-                horizontal
-                data={recent}
-                keyExtractor={(item) => item.id}
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}
-                renderItem={({ item }) => <SavedCard item={item} width={160} height={200} badge_limit={ROW_CARD_BADGE_LIMIT} />}
-              />
-            </View>
-          );
-        return null;
-      })}
-    </ScrollView>
+        {sections.map((section) => {
+          if (section === "for-you" && for_you) return <HomeCards key="for-you" row={for_you} />;
+          if (section === "rows") return general.map((row) => <HomeCards key={row.id} row={row} />);
+          if (section === "recent")
+            return (
+              <View key="recent">
+                <SectionHeader title="Recently viewed" />
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}>
+                  {viewed.map((item) => (
+                    <Pressable
+                      key={item.key}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Open ${item.name} recipe, ${item.kind === "meal" ? "meal" : "drink"}`}
+                      onPress={() => {
+                        if (item.dish) return void open(item.dish);
+                        if (!item.entry || !claim()) return;
+                        // A recipe made with AI reopens as it was kept: no AI request and no allowance used.
+                        set_current(generated_as_current(item.entry));
+                        router.push("/recipe");
+                      }}
+                      style={({ pressed }) => [styles.recentChip, pressed_style(pressed)]}
+                    >
+                      <RecentPhoto item={item} saved_photo={saved_photo_of(item, all_saved)} style={styles.recentPhoto} />
+                      <Text style={[type.body, { maxWidth: 140 }]} numberOfLines={2}>
+                        {item.name}
+                      </Text>
+                    </Pressable>
+                  ))}
+                </ScrollView>
+              </View>
+            );
+          if (section === "saved")
+            return (
+              <View key="saved">
+                <SectionHeader title="Saved" see_all="See all saved recipes" on_see_all={() => open_kitchen("saved")} />
+                <FlatList
+                  horizontal
+                  data={recent}
+                  keyExtractor={(item) => item.id}
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}
+                  renderItem={({ item }) => <SavedCard item={item} width={160} height={200} badge_limit={ROW_CARD_BADGE_LIMIT} />}
+                />
+              </View>
+            );
+          return null;
+        })}
+      </ScrollView>
+    </View>
   );
 }
 
@@ -326,6 +330,8 @@ function SectionHeader({
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
+    statusBar: { backgroundColor: colors.background },
+    scroll: { flex: 1 },
     pad: { paddingHorizontal: 20 },
     homeHeadline: { flexDirection: "row", alignItems: "center", gap: 4, marginTop: 4 },
     headlineText: { flex: 1 },

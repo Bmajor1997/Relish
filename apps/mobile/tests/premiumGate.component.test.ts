@@ -95,3 +95,21 @@ it("doesn't trust a stale free count alone: Premium is still asked for, and a la
   expect(shown).not.toContain("THE PLANNER");
   expect(mocks.allowance).toHaveBeenCalled();
 });
+
+it("says it's checking, and gives up after 8 seconds when the server never answers", async () => {
+  vi.useFakeTimers();
+  try {
+    mocks.allowance.mockReturnValue(new Promise(() => {}));
+    const checking = await render();
+    expect(checking).toContain("Checking your Premium status…");
+    expect(checking).not.toContain("Couldn't check");
+    await act(async () => {
+      vi.advanceTimersByTime(8000);
+    });
+    const shown = JSON.stringify(tree!.toJSON());
+    expect(shown).toContain("Couldn't check your Premium status. Check your connection and try again.");
+    expect(shown).not.toContain("THE PLANNER");
+  } finally {
+    vi.useRealTimers();
+  }
+});

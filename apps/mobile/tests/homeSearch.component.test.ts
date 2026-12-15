@@ -167,12 +167,18 @@ it("opens the redesigned story from the Home headline on Sunday only", async () 
   await next();
   expect(find("What you had this week")).toBeDefined();
   expect(JSON.stringify(tree.toJSON())).toContain("Eggs");
+  // With no real favorite, the small label says "This week", not "Favorites".
+  expect(JSON.stringify(tree.toJSON())).toContain("This week");
+  expect(JSON.stringify(tree.toJSON())).not.toContain('"Favorites"');
   await next();
   expect(find("Fruit, unknown")).toBeDefined();
   expect(find("Vegetables, unknown")).toBeDefined();
   await next();
   expect(find("Share image")).toBeDefined();
   expect(find("Plan next week")).toBeDefined();
+  // Plan next week is the summary's main action, a full-width button.
+  const plan_style = find("Plan next week").props.style as (state: { pressed: boolean }) => unknown;
+  expect(JSON.stringify(plan_style({ pressed: false }))).toContain('"alignSelf":"stretch"');
   expect(find(label).props.accessibilityHint).toBe("Already watched");
   await act(async () => {
     clock.now = new Date(2026, 11, 21, 0);
