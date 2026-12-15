@@ -9,6 +9,7 @@ import { NUTRITION_DISCLAIMER } from "../health/copy";
 import { more_parts, NOT_KNOWN_MARK, tracked_goal, type CalorieGoals, type ExtraTotals } from "../health/logFacts";
 import { goal_percent, type BarSection, type LegendItem, type MacroKey } from "../health/macros";
 import { WATER_GLASS_FL_OZ } from "../health/rules";
+import { FruitIcon, highlight_colors, TintedIcon, VegetableIcon, WaterGlassIcon } from "../ui/icons";
 import { pressed_style } from "../ui/pressed";
 import { useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { calorie_summary, today_calorie_lines } from "./calories";
@@ -18,6 +19,8 @@ import { macro_color, nutrient_color } from "./LogExtras";
 import { LogSheet } from "./LogSheet";
 import { MacroRing } from "./MacroRing";
 import type { LogEntry, WaterDay } from "./portionLog";
+
+const MARKER_SIZE = 28;
 
 export type MacroBar = { key: MacroKey; label: string; value: string; spoken: string; fraction: number; share?: string };
 
@@ -72,6 +75,7 @@ export function TodaySummary({
   about: string;
 }) {
   const { colors, type } = useTheme();
+  const highlight = highlight_colors(colors.surface);
   const styles = useThemedStyles(create_styles);
   const [editing, set_editing] = useState(false);
   const [details, set_details] = useState(false);
@@ -180,7 +184,7 @@ export function TodaySummary({
 
       {/* Water: today's glasses and one round + button. */}
       <View style={styles.water} testID="log-water">
-        <Ionicons name="water-outline" size={20} color={colors.macro_protein} accessible={false} />
+        <TintedIcon icon={WaterGlassIcon} color={highlight.water} testID="log-water-icon" />
         <Text style={[type.body, { flex: 1 }]} accessibilityLabel={`Water today: ${water_part?.spoken ?? `${water.glasses} glasses`}`}>
           {`Water ${water_part?.value ?? `${water.glasses} glasses`}`}
         </Text>
@@ -219,12 +223,23 @@ export function TodaySummary({
                 accessible
                 accessibilityLabel={`${p.label} ${p.spoken}`}
               >
-                <View
-                  testID={`nutrient-dot-${p.key}`}
-                  style={[styles.dot, { backgroundColor: nutrient_color(colors, p.key) }]}
-                  accessible={false}
-                  importantForAccessibility="no"
-                />
+                <View style={styles.marker}>
+                  {p.key === "fruit_servings" || p.key === "veg_servings" ? (
+                    <TintedIcon
+                      icon={p.key === "fruit_servings" ? FruitIcon : VegetableIcon}
+                      color={p.key === "fruit_servings" ? highlight.fruit : highlight.vegetables}
+                      size={MARKER_SIZE}
+                      testID={`nutrient-icon-${p.key}`}
+                    />
+                  ) : (
+                    <View
+                      testID={`nutrient-dot-${p.key}`}
+                      style={[styles.dot, { backgroundColor: nutrient_color(colors, p.key) }]}
+                      accessible={false}
+                      importantForAccessibility="no"
+                    />
+                  )}
+                </View>
                 <Text style={[type.body, { flex: 1 }]}>{p.label}</Text>
                 <Text style={[type.body, styles.barValue, p.value === NOT_KNOWN_MARK && { color: colors.muted }]}>{p.value}</Text>
               </View>
@@ -280,4 +295,6 @@ const create_styles = (colors: Palette) =>
     details: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 44 },
     detailRow: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 32 },
     dot: { width: 10, height: 10, borderRadius: 5 },
+    // One slot for every marker, so labels line up whether a row has a dot or an icon; it fits the 32-point row.
+    marker: { width: MARKER_SIZE, alignItems: "center", justifyContent: "center" },
   });

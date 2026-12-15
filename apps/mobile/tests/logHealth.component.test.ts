@@ -1053,14 +1053,30 @@ it("keeps the macro bars and every nutrient marker visible on an empty day witho
       expect(JSON.stringify(fill.props.style)).toContain('"width":"0%"');
     }
     await press(tree, "Nutrition details");
-    for (const key of ["sugar_g", "fiber_g", "saturated_fat_g", "sodium_mg", "fruit_servings", "veg_servings"]) {
+    const palette = scheme === "light" ? LIGHT_COLORS : DARK_COLORS;
+    for (const key of ["sugar_g", "fiber_g", "saturated_fat_g", "sodium_mg"]) {
       const dot = tree.root.findAllByProps({ testID: `nutrient-dot-${key}` })[0];
       const color = (dot.props.style as { backgroundColor?: string }[])[1].backgroundColor!;
       expect(color).toMatch(/^#[0-9A-F]{6}$/i);
       expect(dot.props.accessible).toBe(false);
-      const palette = scheme === "light" ? LIGHT_COLORS : DARK_COLORS;
       expect(contrast_ratio(color, palette.surface)).toBeGreaterThanOrEqual(3);
     }
+    // Fruit and Vegetables show Relish's apple and carrot in place of a dot, in the theme's shade of each color, and
+    // the water row shows the glass. All three are decorative.
+    const { FruitIcon, VegetableIcon, WaterGlassIcon, TintedIcon, HIGHLIGHT_DARK, HIGHLIGHT_LIGHT } = await import("../src/ui/icons");
+    const shades = scheme === "light" ? HIGHLIGHT_LIGHT : HIGHLIGHT_DARK;
+    for (const [key, icon, color] of [
+      ["fruit_servings", FruitIcon, shades.fruit],
+      ["veg_servings", VegetableIcon, shades.vegetables],
+    ] as const) {
+      expect(tree.root.findAllByProps({ testID: `nutrient-dot-${key}` })).toHaveLength(0);
+      const marker = tree.root.findAll((i) => i.type === TintedIcon && i.props.testID === `nutrient-icon-${key}`)[0];
+      expect(marker.props).toMatchObject({ icon, color, size: 28 });
+      expect(contrast_ratio(color, palette.surface)).toBeGreaterThanOrEqual(3);
+    }
+    const water = tree.root.findAll((i) => i.type === TintedIcon && i.props.testID === "log-water-icon")[0];
+    expect(water.props).toMatchObject({ icon: WaterGlassIcon, color: shades.water });
+    expect(tree.root.findAll((i) => i.type === "Icon" && i.props.name === "water-outline")).toHaveLength(0);
     expect(tree.root.findAll((i) => String(i.props.testID).startsWith("ring-"))).toHaveLength(0);
     expect(text(tree)).toContain("Sugar not known");
     expect(text(tree)).toContain("Water 0 glasses");
