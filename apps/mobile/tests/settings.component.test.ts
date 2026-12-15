@@ -128,27 +128,71 @@ afterEach(async () => {
 });
 
 describe("Settings interactions", () => {
-  it("opens each category through the Settings hub", async () => {
+  it("leads with a profile card and a Premium card with real numbers, then opens each category", async () => {
     const tree = await render(createElement(Settings));
+    await act(async () => new Promise((r) => setTimeout(r, 0)));
+    const profile = tree.root.findByProps({ testID: "settings-profile" });
+    expect(String(profile.props.accessibilityLabel)).toBe("Account, first@example.test, Free plan");
+    expect(text(tree)).toContain("2 of 3 photos left");
+    await press(tree, "Upgrade to Premium");
+    expect(mocks.push).toHaveBeenLastCalledWith({ pathname: "/upgrade", params: { reason: "intro" } });
+    await act(async () => (profile.props.onPress as () => void)());
+    expect(mocks.push).toHaveBeenLastCalledWith({ pathname: "/settings/[category]", params: { category: "account" } });
+    await press(tree, "Premium. 2 of 3 photos left");
+    expect(mocks.push).toHaveBeenLastCalledWith({ pathname: "/settings/[category]", params: { category: "usage" } });
     for (const [label, category] of [
-      ["Account", "account"],
-      ["Premium", "usage"],
       ["Appearance & photos", "preferences"],
-      ["Taste & diet", "taste"],
-      ["Health & nutrition", "health"],
+      ["Food preferences", "taste"],
+      ["Log & nutrition", "health"],
       ["Help", "help"],
       ["Send feedback", "feedback"],
     ]) {
       await press(tree, label);
       expect(mocks.push).toHaveBeenLastCalledWith({ pathname: "/settings/[category]", params: { category } });
     }
+    // Two groups below the cards, and Contact support lives inside Send feedback now.
+    const headers = tree.root.findAll((i) => i.props.accessibilityRole === "header").map((i) => i.props.children);
+    expect(headers).toEqual(["Settings", "Preferences", "Help & info"]);
+    expect(text(tree)).not.toContain("Contact support");
   });
-  it("keeps interest and diets under Taste & diet, and nothing about health there", async () => {
+  it("shows Couldn't check your plan with Try again on the hub instead of Checking forever", async () => {
+    mocks.allowance
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockResolvedValue({ premium: false, free_photos_left: 1, free_photos_total: 3 });
+    const tree = await render(createElement(Settings));
+    await act(async () => new Promise((r) => setTimeout(r, 0)));
+    expect(text(tree)).toContain("Couldn't check your plan");
+    await press(tree, "Try again");
+    await act(async () => new Promise((r) => setTimeout(r, 0)));
+    expect(text(tree)).toContain("1 of 3 photos left");
+  });
+  it("Food preferences: interest, one diet, anything to avoid, and what to see more of", async () => {
     const tree = await render(createElement(SettingsDetails, { category: "taste" }));
     expect(text(tree)).toContain("What are you here for?");
-    expect(text(tree)).toContain("How do you eat?");
-    expect(text(tree)).not.toContain("What would you like more of?");
+    const saved = () => JSON.parse(String(mocks.set.mock.calls.at(-1)![1])) as Record<string, unknown>;
+    const state = (label: string) =>
+      (
+        tree.root.findAll((i) => i.props.accessibilityLabel === label && typeof i.props.onPress === "function")[0].props
+          .accessibilityState as {
+          checked: boolean;
+        }
+      ).checked;
+    expect(state("Everything")).toBe(true);
+    await press(tree, "Vegetarian");
+    await press(tree, "Nuts");
+    expect(saved().diets).toEqual(["vegetarian", "nut-free"]);
+    // A diet is one at a time: Vegan replaces Vegetarian and keeps what to avoid.
+    await press(tree, "Vegan");
+    expect(saved().diets).toEqual(["vegan", "nut-free"]);
+    expect(state("Vegetarian")).toBe(false);
+    await press(tree, "Everything");
+    expect(saved().diets).toEqual(["nut-free"]);
+    await press(tree, "More protein");
+    await press(tree, "Fewer drinks");
+    expect(saved().goals).toEqual(["more-protein", "fewer-drinks"]);
+    expect(state("More protein")).toBe(true);
     expect(tree.root.findAllByProps({ accessibilityLabel: "Show calories" })).toHaveLength(0);
+    expect(text(tree)).not.toContain("None of these");
   });
   it("sets the daily calorie goal the Log uses, within 1,200 to 6,000, and the water glass size", async () => {
     mocks.goals = { daily: 2000 };
@@ -186,42 +230,65 @@ describe("Settings interactions", () => {
     await act(async () => new Promise((r) => setTimeout(r, 0)));
     expect(tree.root.findAll((i) => i.props.accessibilityRole === "tab")).toHaveLength(0);
     expect(tree.root.findAll((i) => i.type === "TextInput" && i.props.accessibilityLabel === "Weekly calorie goal")).toHaveLength(0);
-    expect(text(tree)).not.toMatch(/weekly|Monday to Sunday/i);
+    expect(text(tree)).not.toMatch(/weekly goal|Monday to Sunday/i);
     expect(text(tree)).toContain("2,000 cal/day");
   });
-  it("lets people change their onboarding goals and calorie visibility from the compact settings", async () => {
+  it("shows the diet recipes open in when older saves hold more than one, and collapses them on the next change", async () => {
+    mocks.get.mockImplementation(async (key: string) =>
+      key.includes("onboarding") ? JSON.stringify({ interest: "both", diets: ["vegetarian", "vegan", "gluten-free"], goals: [] }) : null,
+    );
+    const tree = await render(createElement(SettingsDetails, { category: "taste" }));
+    await act(async () => new Promise((r) => setTimeout(r, 0)));
+    const state = (label: string) =>
+      (
+        tree.root.findAll((i) => i.props.accessibilityLabel === label && typeof i.props.onPress === "function")[0].props
+          .accessibilityState as {
+          checked: boolean;
+        }
+      ).checked;
+    expect(state("Vegan")).toBe(true);
+    expect(state("Vegetarian")).toBe(false);
+    await press(tree, "Dairy");
+    const saved = JSON.parse(String(mocks.set.mock.calls.at(-1)![1])) as Record<string, unknown>;
+    expect(saved.diets).toEqual(["vegan", "gluten-free", "dairy-free"]);
+  });
+  it("Log & nutrition: calorie visibility and the Weekly Wrap switch, with recommendation goals moved out", async () => {
     const tree = await render(createElement(SettingsDetails, { category: "health" }));
-    const choice = (label: string) => tree.root.findByProps({ accessibilityLabel: label, accessibilityRole: "checkbox" });
-    expect(text(tree)).toContain("None selected");
-    expect(text(tree)).not.toContain("More protein");
-    await press(tree, "Recommendation goals");
-    expect(choice("None of these").props.accessibilityState).toEqual({ checked: true });
-    await press(tree, "More protein");
-    await press(tree, "Fewer drinks");
+    expect(text(tree)).not.toContain("Recommendation goals");
     const saved = () => JSON.parse(String(mocks.set.mock.calls.at(-1)![1])) as Record<string, unknown>;
-    expect(mocks.set.mock.calls.at(-1)![0]).toBe("recipeak.onboarding.v1");
-    expect(saved().goals).toEqual(["more-protein", "fewer-drinks"]);
-    expect(choice("More protein").props.accessibilityState).toEqual({ checked: true });
-    expect(choice("None of these").props.accessibilityState).toEqual({ checked: false });
-    expect(text(tree)).toContain("2 selected");
-    await press(tree, "None of these");
-    expect(saved().goals).toEqual([]);
     const show = tree.root.findByProps({ accessibilityLabel: "Show calories" });
     expect(show.props.value).toBe(true);
     await act(async () => (show.props.onValueChange as (v: boolean) => void)(false));
     expect(saved().show_calories).toBe(false);
-    expect(tree.root.findByProps({ accessibilityLabel: "Show calories" }).props.value).toBe(false);
     expect(text(tree)).not.toContain("Daily calorie goal");
+    const wrap = tree.root.findByProps({ accessibilityLabel: "Weekly Wrap" });
+    expect(wrap.props.value).toBe(true);
+    await act(async () => (wrap.props.onValueChange as (v: boolean) => void)(false));
+    expect(saved().weekly_wrap).toBe(false);
+    expect(tree.root.findByProps({ accessibilityLabel: "Weekly Wrap" }).props.value).toBe(false);
   });
-  it("Help explains nutrition and calories, with the estimate note", async () => {
+  it("Help is a list of topics that open in place, with What's new (capitalized) as its own row", async () => {
     const tree = await render(createElement(SettingsDetails, { category: "help" }));
-    expect(text(tree)).toContain("Nutrition and calories");
+    expect(text(tree)).not.toContain("Calories and nutrition are estimates");
+    await press(tree, "Nutrition & calories");
     expect(text(tree)).toContain("Calories and nutrition are estimates to guide you, not medical advice.");
-    // The feature notes stay available in Help.
-    expect(text(tree)).toContain("What's new");
+    expect(text(tree)).toContain("Log & nutrition");
+    await press(tree, "What's new in Relish 0.1.0");
     const { WHATS_NEW } = await import("../src/health/copy");
-    for (const line of Object.values(WHATS_NEW)) expect(text(tree)).toContain(line.replace(/^New: /, ""));
-    expect(text(tree)).toContain("Health & nutrition");
+    const { whats_new_line } = await import("../src/settings/SettingsDetails");
+    for (const line of Object.values(WHATS_NEW)) expect(text(tree)).toContain(whats_new_line(line));
+    expect(whats_new_line("New: see a dish's health.")).toBe("See a dish's health.");
+    // The camera tip is under Getting started now, not at the top.
+    expect(tree.root.findAllByProps({ accessibilityLabel: "Show camera tip again" })).toHaveLength(0);
+    await press(tree, "Getting started");
+    expect(tree.root.findAllByProps({ accessibilityLabel: "Show camera tip again" }).length).toBeGreaterThan(0);
+  });
+  it("Send feedback has one title, sentence-case rows and Email support", async () => {
+    const tree = await render(createElement(SettingsDetails, { category: "feedback" }));
+    expect(text(tree)).not.toContain("Send us feedback");
+    expect(text(tree)).toContain("Suggest a feature");
+    expect(text(tree)).toContain("Report a bug");
+    expect(tree.root.findAllByProps({ accessibilityLabel: "Email support" }).length).toBeGreaterThan(0);
   });
   it("handles unknown routes and returns to the hub without a history entry", async () => {
     mocks.category = "not-a-category";
@@ -297,10 +364,15 @@ describe("Settings interactions", () => {
       .mockRejectedValueOnce(new Error("offline"))
       .mockResolvedValue({ premium: false, free_photos_left: 2, free_photos_total: 3 });
     const tree = await render(createElement(SettingsDetails, { category: "usage" }));
-    expect(text(tree)).toContain("Couldn’t load your plan");
+    await act(async () => new Promise((r) => setTimeout(r, 0)));
+    expect(text(tree)).toContain("Couldn't check your plan");
     expect(text(tree)).not.toContain("0 of");
-    await press(tree, "Refresh");
-    expect(text(tree)).toContain("Free plan: 2 of 3 free recipe scans left.");
+    await press(tree, "Try again");
+    await act(async () => new Promise((r) => setTimeout(r, 0)));
+    expect(text(tree)).toContain("Free plan");
+    expect(text(tree)).toContain("2 of 3 photos left");
+    expect(String(tree.root.findByProps({ testID: "plan-meter-photos" }).props.accessibilityLabel)).toBe("Free photos: 1 of 3 used");
+    expect(text(tree)).not.toContain("Refresh");
   });
   it("shows who is signed in and their plan, and arranges the account actions", async () => {
     const tree = await render(createElement(SettingsDetails, { category: "account" }));
@@ -310,10 +382,19 @@ describe("Settings interactions", () => {
     await press(tree, "See Premium");
     expect(mocks.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "intro" } });
   });
-  it("keeps plan actions on the Premium screen: See Premium and Restore for free accounts", async () => {
+  it("puts the plan first on the Premium screen, then Upgrade, the fine print folded, and Restore as a small link", async () => {
+    mocks.list.mockResolvedValue([{ mine: false }, { mine: false }, { mine: true }]);
     const tree = await render(createElement(SettingsDetails, { category: "usage" }));
+    await act(async () => new Promise((r) => setTimeout(r, 0)));
     expect(text(tree)).not.toContain("Manage subscription");
-    await press(tree, "See Premium");
+    expect(String(tree.root.findByProps({ testID: "plan-meter-saved" }).props.accessibilityLabel)).toBe("Saved recipes: 2 of 10 used");
+    expect(String(tree.root.findByProps({ testID: "plan-meter-own" }).props.accessibilityLabel)).toBe("My Recipes: 1 of 3 used");
+    const all = text(tree);
+    expect(all.indexOf("Free plan")).toBeLessThan(all.indexOf("What Premium adds"));
+    expect(all).not.toContain("Opening a Home photo-wall recipe is free");
+    await press(tree, "How free photos count");
+    expect(text(tree)).toContain("Opening a Home photo-wall recipe is free");
+    await press(tree, "Upgrade to Premium");
     expect(mocks.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "intro" } });
     mocks.restore.mockResolvedValueOnce({ kind: "failed", message: "No subscription was found for this store account." });
     await press(tree, "Restore purchase");
@@ -323,9 +404,10 @@ describe("Settings interactions", () => {
     mocks.user = { uid: "first", email: "first@example.test", providers: ["google.com"] } as typeof mocks.user;
     mocks.allowance.mockResolvedValue({ premium: true, free_photos_left: null, free_photos_total: 3 });
     const premium = await render(createElement(SettingsDetails, { category: "usage" }));
-    expect(text(premium)).toContain("You have Premium");
+    await act(async () => new Promise((r) => setTimeout(r, 0)));
+    expect(text(premium)).toContain("Unlimited photos");
     expect(text(premium)).toContain("Manage subscription");
-    expect(text(premium)).not.toContain("See Premium");
+    expect(text(premium)).not.toContain("Upgrade to Premium");
     const account = await render(createElement(SettingsDetails, { category: "account" }));
     expect(text(account)).toContain("Signed in with Google");
     expect(text(account)).not.toContain("Change password");

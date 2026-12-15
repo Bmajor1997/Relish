@@ -47,8 +47,8 @@ export const BALANCED_WEEK = "Plan a balanced week";
 export const BALANCED_WEEK_DONE = "Your week's dinners are planned";
 
 // --- Settings.
-export const TASTE_AND_DIET = "Taste & diet";
-export const HEALTH_AND_NUTRITION = "Health & nutrition";
+export const TASTE_AND_DIET = "Food preferences";
+export const HEALTH_AND_NUTRITION = "Log & nutrition";
 export const WATER_GLASS_SIZE = "Water glass size";
 
 // Updates available in Help.

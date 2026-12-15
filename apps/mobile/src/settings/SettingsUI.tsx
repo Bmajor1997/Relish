@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
-import { Children, type ReactNode } from "react";
+import { Children, type ReactNode, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme, useThemedStyles, type Palette, create_type } from "../ui/theme";
@@ -87,13 +87,19 @@ export function Row({
   icon,
   trailing = "chevron-forward",
   onPress,
+  danger = false,
 }: {
   label: string;
   detail: string;
   icon: keyof typeof Ionicons.glyphMap;
-  /** The small mark on the right: a chevron for screens in the app, open-outline for pages outside it. */
-  trailing?: keyof typeof Ionicons.glyphMap;
+  /**
+   * The small mark on the right: a chevron for screens in the app, open-outline for pages outside it, and null for an
+   * action that happens right here (Sign out), so it doesn't look like it opens another screen.
+   */
+  trailing?: keyof typeof Ionicons.glyphMap | null;
   onPress: () => void;
+  /** A destructive action (Delete account): its label in the danger color. */
+  danger?: boolean;
 }) {
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
@@ -106,14 +112,103 @@ export function Row({
       style={({ pressed }) => [styles.row, pressed_style(pressed)]}
     >
       <View style={styles.icon}>
-        <Ionicons name={icon} size={21} color={colors.muted} accessible={false} />
+        <Ionicons name={icon} size={21} color={danger ? colors.danger : colors.muted} accessible={false} />
       </View>
       <View style={styles.copy}>
-        <Text style={styles.label}>{label}</Text>
+        <Text style={[styles.label, danger && { color: colors.danger }]}>{label}</Text>
         <Text style={type.muted}>{detail}</Text>
       </View>
-      <Ionicons name={trailing} size={18} color={colors.muted} accessible={false} />
+      {trailing && <Ionicons name={trailing} size={18} color={colors.muted} accessible={false} />}
     </Pressable>
+  );
+}
+
+/** A row that opens in place to show more (Help topics, "How free photos count"). */
+export function Disclosure({
+  label,
+  icon,
+  children,
+  testID,
+}: {
+  label: string;
+  icon?: keyof typeof Ionicons.glyphMap;
+  children: ReactNode;
+  testID?: string;
+}) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  const [open, set_open] = useState(false);
+  return (
+    <View testID={testID}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        accessibilityState={{ expanded: open }}
+        onPress={() => set_open(!open)}
+        style={({ pressed }) => [styles.disclosure, pressed_style(pressed)]}
+      >
+        {icon && (
+          <View style={styles.icon}>
+            <Ionicons name={icon} size={21} color={colors.muted} accessible={false} />
+          </View>
+        )}
+        <Text style={[styles.label, { flex: 1 }]}>{label}</Text>
+        {/* Turned, not animated, so it's the same with Reduce motion on. */}
+        <Ionicons
+          name="chevron-down"
+          size={18}
+          color={colors.muted}
+          accessible={false}
+          style={{ transform: [{ rotate: open ? "180deg" : "0deg" }] }}
+        />
+      </Pressable>
+      {open && <View style={styles.disclosureBody}>{children}</View>}
+    </View>
+  );
+}
+
+/**
+ * Pill choices in a wrapping row. `single`: radio buttons (one at a time); otherwise checkboxes. Selected is the accent
+ * (palette.ts: selected states); the rest a neutral outline.
+ */
+export function ChoiceChips<T extends string>({
+  label,
+  choices,
+  selected,
+  single = false,
+  on_press,
+}: {
+  label: string;
+  choices: readonly { value: T; label: string }[];
+  selected: (value: T) => boolean;
+  single?: boolean;
+  on_press: (value: T) => void;
+}) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(create_styles);
+  return (
+    <View style={styles.chips} accessibilityRole={single ? "radiogroup" : undefined} accessibilityLabel={label}>
+      {choices.map((choice) => {
+        const on = selected(choice.value);
+        return (
+          <Pressable
+            key={choice.value}
+            accessibilityRole={single ? "radio" : "checkbox"}
+            accessibilityLabel={choice.label}
+            accessibilityState={{ checked: on }}
+            onPress={() => on_press(choice.value)}
+            style={({ pressed }) => [
+              styles.chip,
+              on && { backgroundColor: colors.accent, borderColor: colors.accent },
+              pressed_style(pressed),
+            ]}
+          >
+            {on && !single && <Ionicons name="checkmark" size={16} color={colors.accentText} accessible={false} />}
+            <Text style={[styles.chipText, on && { color: colors.accentText }]}>{choice.label}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
   );
 }
 const create_styles = (colors: Palette, type = create_type(colors)) =>
@@ -136,4 +231,19 @@ const create_styles = (colors: Palette, type = create_type(colors)) =>
     },
     copy: { flex: 1, flexShrink: 1, gap: 4 },
     label: { ...type.body, fontWeight: "600" },
+    disclosure: { minHeight: 56, paddingHorizontal: 16, paddingVertical: 12, flexDirection: "row", alignItems: "center", gap: 12 },
+    disclosureBody: { paddingHorizontal: 16, paddingBottom: 16, gap: 12 },
+    chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+    chip: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 4,
+      minHeight: 44,
+      paddingHorizontal: 16,
+      borderRadius: 22,
+      borderWidth: 1,
+      borderColor: colors.border,
+      backgroundColor: colors.background,
+    },
+    chipText: { ...type.body, fontWeight: "600" },
   });
