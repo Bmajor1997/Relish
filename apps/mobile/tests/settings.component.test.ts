@@ -6,6 +6,7 @@ import { PreferencesProvider, usePreferences } from "../src/settings/Preferences
 import { SettingsDetails } from "../src/settings/SettingsDetails";
 import Settings from "../src/app/(tabs)/settings";
 import CategoryScreen from "../src/app/settings/[category]";
+import { parse_allowance } from "../src/recipes/parse";
 
 type Instance = {
   type: unknown;
@@ -373,6 +374,35 @@ describe("Settings interactions", () => {
     expect(text(tree)).toContain("2 of 3 photos left");
     expect(String(tree.root.findByProps({ testID: "plan-meter-photos" }).props.accessibilityLabel)).toBe("Free photos: 1 of 3 used");
     expect(text(tree)).not.toContain("Refresh");
+  });
+  it("opens AI usage from the Premium screen and shows the server’s counts and reset dates", async () => {
+    const settings = await render(createElement(SettingsDetails, { category: "usage" }));
+    await act(async () => new Promise((r) => setTimeout(r, 0)));
+    await press(settings, "AI usage");
+    expect(mocks.push).toHaveBeenCalledWith({ pathname: "/settings/[category]", params: { category: "ai-usage" } });
+    mocks.category = "ai-usage";
+    const resets_at = "2027-01-01T04:00:00.000Z";
+    mocks.allowance.mockResolvedValueOnce(
+      parse_allowance({
+        premium: false,
+        free_photos_left: 1,
+        free_photos_total: 3,
+        ai_usage: {
+          nutrition_estimates: { total: 60, remaining: 54, resets_at },
+          recipe_followups: { total: 5, remaining: 2 },
+          monthly_usage: { percent_remaining: 0.5, resets_at },
+        },
+      }),
+    );
+    const usage = await render(createElement(CategoryScreen));
+    expect(text(usage)).toContain("1 of 3 left");
+    expect(text(usage)).toContain("2 of 5 left");
+    expect(text(usage)).toContain("54 of 60 left today");
+    expect(text(usage)).toContain("Less than 1% remaining");
+    expect(text(usage)).toContain("Resets ");
+    await press(usage, "Refresh usage");
+    expect(text(usage)).toContain("Detailed AI usage is unavailable");
+    expect(text(usage)).not.toContain("54 of 60 left today");
   });
   it("shows who is signed in and their plan, and arranges the account actions", async () => {
     const tree = await render(createElement(SettingsDetails, { category: "account" }));

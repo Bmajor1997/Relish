@@ -113,11 +113,21 @@ export function CameraProvider({ children }: { children: ReactNode }) {
   }, [recipe_requests]);
   useEffect(() => () => recipe_requests.invalidate(), [recipe_requests]);
 
+  const view_usage = () => {
+    set_open(false);
+    router.push({ pathname: "/settings/[category]", params: { category: "ai-usage" } });
+  };
   const value = useMemo(() => ({ open_camera, photosLeft, refresh_allowance }), [open_camera, photosLeft, refresh_allowance]);
   return (
     <Context.Provider value={value}>
       {children}
-      <CameraSheet visible={open} onClose={() => set_open(false)} onPhoto={find_recipe} footnote={photos_left_text(photosLeft)} />
+      <CameraSheet
+        visible={open}
+        onClose={() => set_open(false)}
+        onPhoto={find_recipe}
+        footnote={photos_left_text(photosLeft)}
+        onViewUsage={typeof photosLeft === "number" && photosLeft <= 1 ? view_usage : undefined}
+      />
     </Context.Provider>
   );
 }

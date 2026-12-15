@@ -10,6 +10,7 @@ import { pressed_style } from "../ui/pressed";
 export const CATEGORIES = {
   account: "Account",
   usage: "Premium",
+  "ai-usage": "AI usage",
   preferences: "Appearance & photos",
   taste: TASTE_AND_DIET,
   health: HEALTH_AND_NUTRITION,
@@ -45,7 +46,7 @@ export function SettingsScreen({
       {back && (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Back to ${back_label}`}
+          accessibilityLabel={back_label === "Back" ? back_label : `Back to ${back_label}`}
           onPress={on_back ?? (() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/settings")))}
           style={styles.back}
         >

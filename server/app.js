@@ -208,7 +208,12 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
 
   async function allowance(user) {
     const is_premium = await premium(user.uid);
-    return { premium: is_premium, free_photos_left: is_premium ? null : store.free_photos_left(user.uid), free_photos_total: store.limits.free_photos };
+    return {
+      premium: is_premium,
+      free_photos_left: is_premium ? null : store.free_photos_left(user.uid),
+      free_photos_total: store.limits.free_photos,
+      ai_usage: store.ai_allowance(user.uid, is_premium),
+    };
   }
 
   // ---- Premium tools (premium_tools.js) ----

@@ -39,8 +39,8 @@ function provider(reply, { status = 200, delay = 0 } = {}) {
   return { fetch_impl, calls };
 }
 
-async function start({ reply = IDENTIFIED, status, delay, premium = async () => false, env = {}, featured } = {}) {
-  const store = create_usage_store(env);
+async function start({ reply = IDENTIFIED, status, delay, premium = async () => false, env = {}, featured, now } = {}) {
+  const store = create_usage_store(env, { now });
   const { fetch_impl, calls } = provider(reply, { status, delay });
   const warnings = [];
   const authorize = async (request) => {
@@ -90,6 +90,36 @@ test("a photo returns only guesses (no recipe until the person asks), and uses o
   assert.equal(row.status, "completed");
   assert.equal(row.usage_known, 1);
   assert.equal(row.total_tokens, 1200);
+});
+
+test("AI allowance reflects account usage and resets only the expiring counters", async (t) => {
+  let date = new Date("2026-12-31T23:59:00.000Z");
+  const s = await start({
+    now: () => date,
+    premium: async (uid) => uid === "bob",
+    env: { MM_CALORIE_FREE_DAILY: "2", MM_CALORIE_PREMIUM_DAILY: "9", MM_FREE_FOLLOWUPS_PER_PHOTO: "4" },
+  });
+  t.after(s.close);
+  assert.equal((await s.call("/api/allowance", { user: null })).status, 401);
+  await s.call("/api/identify", { body: { image: JPEG } });
+  s.store.use_calorie_estimate("alice", false);
+  const ai = (await s.call("/api/allowance")).json.ai_usage;
+  assert.deepEqual(ai.nutrition_estimates, { total: 2, remaining: 1, resets_at: "2027-01-01T00:00:00.000Z" });
+  assert.deepEqual(ai.recipe_followups, { total: 4, remaining: 4 });
+  assert.ok(ai.monthly_usage.percent_remaining < 100 && ai.monthly_usage.percent_remaining > 0);
+  assert.equal(ai.monthly_usage.resets_at, "2027-01-01T00:00:00.000Z");
+  const bob = (await s.call("/api/allowance", { user: "bob" })).json;
+  assert.equal(bob.free_photos_left, null);
+  assert.equal(bob.ai_usage.recipe_followups, null);
+  assert.equal(bob.ai_usage.nutrition_estimates.remaining, 9);
+  assert.equal(bob.ai_usage.monthly_usage.percent_remaining, 100);
+  assert.equal(s.calls.length, 1, "reading usage does not make AI requests");
+  date = new Date("2027-01-01T00:00:00.000Z");
+  const after = (await s.call("/api/allowance")).json;
+  assert.equal(after.free_photos_left, 2);
+  assert.deepEqual(after.ai_usage.recipe_followups, ai.recipe_followups);
+  assert.equal(after.ai_usage.nutrition_estimates.remaining, 2);
+  assert.deepEqual(after.ai_usage.monthly_usage, { percent_remaining: 100, resets_at: "2027-02-01T00:00:00.000Z" });
 });
 
 test("'not food' and unusable replies give the free photo back", async (t) => {

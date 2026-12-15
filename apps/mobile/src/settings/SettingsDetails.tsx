@@ -32,6 +32,7 @@ import { APPEARANCES, type Appearance } from "./preferences";
 import { ACCENT_COLORS, type AccentColor, palette_for } from "../ui/palette";
 import { CATEGORIES, type Category, ChoiceChips, Disclosure, Group, Row, SettingsScreen } from "./SettingsUI";
 import { pressed_style } from "../ui/pressed";
+import { AiUsageScreen } from "./AiUsageScreen";
 
 /** How this account signs in, for the account card. */
 export function signed_in_with(providers: string[] | undefined): string {
@@ -47,8 +48,9 @@ export function photos_left_line(plan: Allowance): string {
 }
 
 export function SettingsDetails({ category }: { category: Category }) {
+  const { user } = useApp();
   return (
-    <SettingsScreen title={CATEGORIES[category]} back>
+    <SettingsScreen title={CATEGORIES[category]} back back_label={category === "ai-usage" ? CATEGORIES.usage : undefined}>
       {category === "account" ? (
         <Account />
       ) : category === "preferences" ? (
@@ -59,6 +61,8 @@ export function SettingsDetails({ category }: { category: Category }) {
         <HealthSettings />
       ) : category === "usage" ? (
         <Usage />
+      ) : category === "ai-usage" ? (
+        <AiUsageScreen key={user?.uid} />
       ) : category === "feedback" ? (
         <Feedback />
       ) : (
@@ -710,6 +714,14 @@ function Usage() {
           <Button label="Upgrade to Premium" onPress={() => router.push({ pathname: "/upgrade", params: { reason: "intro" } })} />
         </View>
       )}
+      <Group>
+        <Row
+          label={CATEGORIES["ai-usage"]}
+          detail="What's left and when it resets"
+          icon="stats-chart-outline"
+          onPress={() => router.push({ pathname: "/settings/[category]", params: { category: "ai-usage" } })}
+        />
+      </Group>
       {plan?.premium && (
         <Group>
           <Row
