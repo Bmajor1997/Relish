@@ -47,6 +47,6 @@ describe("healthier choices copy", () => {
       }
     };
     walk(root);
-    expect(uses.sort()).toEqual(["LogView.tsx", "SettingsDetails.tsx"]);
+    expect(uses.sort()).toEqual(["SettingsDetails.tsx", "TodaySummary.tsx"]);
   });
 });
