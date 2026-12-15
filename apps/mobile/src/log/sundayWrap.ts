@@ -65,7 +65,8 @@ export function sunday_wrap(entries: readonly LogEntry[], date: Date, goal: numb
     recipes: [...recipes.values()],
     most_logged,
     water_fl_oz: dates.reduce((sum, day) => sum + (water[day]?.fl_oz ?? 0), 0),
-    fruit: totals.known.fruit_servings ? totals.fruit_servings : null,
+    // Fruit is added day by day: each day's 100% juice counts once, up to one serving.
+    fruit: totals.known.fruit_servings ? Array.from(by_day.values()).reduce((sum, day) => sum + day_extras(day).fruit_servings, 0) : null,
     fruit_partial: totals.known.fruit_servings < logged.length,
     veg: totals.known.veg_servings ? totals.veg_servings : null,
     veg_partial: totals.known.veg_servings < logged.length,

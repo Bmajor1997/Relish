@@ -99,6 +99,7 @@ const STORED_CAPS: Record<ExtraKey | "alcohol_g", number> = {
   sodium_mg: ESTIMATE_MAX_SODIUM_MG,
   fruit_servings: ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
   veg_servings: ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
+  juice_servings: ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
 };
 
 /**

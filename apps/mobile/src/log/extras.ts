@@ -3,7 +3,15 @@
 import { alcohol_grams } from "../health/drinks";
 import { health_facts } from "../health/facts";
 import { ALCOHOL_CALORIES_PER_G } from "../health/rules";
-import { EXTRA_KEYS, extra_totals, produce_servings, type DayExtras, type ExtraKey, type ExtraTotals } from "../health/logFacts";
+import {
+  EXTRA_KEYS,
+  extra_totals,
+  JUICE_SERVINGS_PER_DAY,
+  produce_servings,
+  type DayExtras,
+  type ExtraKey,
+  type ExtraTotals,
+} from "../health/logFacts";
 import type { Kind, Recipe } from "../recipes/types";
 import type { LogEntry, LoggedNutrition } from "./portionLog";
 
@@ -36,10 +44,15 @@ export function extras_summary(e: DayExtras): string | null {
   const parts = [
     e.protein_g === null ? null : `${Math.round(e.protein_g)} g protein`,
     e.fiber_g === null ? null : `${Math.round(e.fiber_g)} g fiber`,
-    servings_text(e.fruit_servings, "fruit"),
+    servings_text(entry_fruit(e), "fruit"),
     servings_text(e.veg_servings, "vegetables"),
   ].filter((p): p is string => p !== null);
   return parts.length ? `About ${parts.join(" · ")}` : null;
+}
+/** An entry's fruit, with its 100% fruit juice counted up to one serving. */
+function entry_fruit(e: DayExtras): number | null | undefined {
+  if (e.juice_servings == null) return e.fruit_servings;
+  return (e.fruit_servings ?? 0) + Math.min(JUICE_SERVINGS_PER_DAY, e.juice_servings);
 }
 /** "1 serving of fruit", "2.5 servings of vegetables"; nothing when unknown or none. */
 function servings_text(n: number | null | undefined, what: string): string | null {

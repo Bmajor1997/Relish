@@ -14,6 +14,7 @@ export const EXTRA_KEYS = [
   "sodium_mg",
   "fruit_servings",
   "veg_servings",
+  "juice_servings",
 ] as const;
 export type ExtraKey = (typeof EXTRA_KEYS)[number];
 /**
@@ -45,11 +46,21 @@ export function produce_servings(grams: number | null): number | null {
   return grams === null ? null : Math.round((grams / FRUIT_VEG_SERVING_G) * 10) / 10;
 }
 /** Servings are shown to the nearest half. */
-const SERVING_KEYS: readonly ExtraKey[] = ["fruit_servings", "veg_servings"];
+const SERVING_KEYS: readonly ExtraKey[] = ["fruit_servings", "veg_servings", "juice_servings"];
 
 const zeros = () => Object.fromEntries(EXTRA_KEYS.map((key) => [key, 0])) as Record<ExtraKey, number>;
 
-/** Adds up the extras; an entry without a value counts as missing, never as zero. */
+/**
+ * 100% fruit juice counts toward fruit, but only once a day however much is drunk: a glass (150 ml, about 5 fl oz, or
+ * more) is one fruit serving, a smaller glass part of one (USDA MyPlate counts 100% juice as fruit; the NHS and the
+ * 2025-2030 Dietary Guidelines say to limit it, and the NHS counts it as one portion a day at most).
+ */
+export const JUICE_SERVINGS_PER_DAY = 1;
+
+/**
+ * Adds up one day's extras; an entry without a value counts as missing, never as zero. Fruit includes that day's
+ * 100% fruit juice, up to one serving.
+ */
 export function extra_totals(items: readonly DayExtras[]): ExtraTotals {
   const out: ExtraTotals = { ...zeros(), entries: items.length, missing: 0, known: zeros() };
   for (const item of items) {
@@ -60,6 +71,10 @@ export function extra_totals(items: readonly DayExtras[]): ExtraTotals {
       out.known[key] += 1;
       out[key] += value;
     }
+  }
+  if (out.known.juice_servings > 0) {
+    out.fruit_servings += Math.min(JUICE_SERVINGS_PER_DAY, out.juice_servings);
+    out.known.fruit_servings = Math.max(out.known.fruit_servings, out.known.juice_servings);
   }
   return out;
 }
@@ -75,6 +90,7 @@ export const EXTRA_LABELS: Record<ExtraKey, { label: string; unit: string; spoke
   sodium_mg: { label: "Sodium", unit: "mg", spoken: "milligrams" },
   fruit_servings: { label: "Fruit", unit: "serving", spoken: "serving" },
   veg_servings: { label: "Vegetables", unit: "serving", spoken: "serving" },
+  juice_servings: { label: "Fruit juice", unit: "serving", spoken: "serving" },
 };
 
 /** One shown nutrient: `value` on screen, `spoken` for screen readers ("—" is read as "not known"). */

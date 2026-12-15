@@ -22,6 +22,7 @@ export function nutrient_color(colors: Palette, key: string): string {
       return colors.macro_other;
     case "fruit_servings":
       return colors.macro_alcohol;
+    case "juice_servings":
     case "veg_servings":
       return colors.macro_carbs;
     default:
