@@ -64,6 +64,22 @@ jobs:
         run: ./gradlew :app:assembleRelease :app:lintRelease --no-daemon --max-workers=2 -PreactNativeArchitectures=x86_64,arm64-v8a
         env:
           NODE_ENV: production
+      - name: Build a disposable offline fixture APK
+        env:
+          NODE_ENV: production
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/relish-first-launch.apk"
+          cd ../..
+          restore_sources() {
+            git -C "$GITHUB_WORKSPACE" restore -- apps/mobile/src/AppContext.tsx apps/mobile/src/onboarding/onboarding.ts \
+              apps/mobile/src/tips/tips.ts apps/mobile/src/ui/useLocalClock.ts
+          }
+          trap restore_sources EXIT
+          python3 security/prepare-android-smoke.py
+          cd apps/mobile/android
+          ./gradlew :app:assembleRelease --no-daemon --max-workers=2 -PreactNativeArchitectures=x86_64,arm64-v8a
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/relish-fixtures.apk"
+          cd ../../..
       - name: Enable emulator acceleration
         run: sudo chmod 666 /dev/kvm
       - name: Launch the bundled app
@@ -73,7 +89,9 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          script: bash security/android-smoke.sh apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+          script: >-
+            bash security/android-smoke.sh "$RUNNER_TEMP/relish-first-launch.apk" &&
+            python3 security/android-feature-smoke.py "$RUNNER_TEMP/relish-fixtures.apk"
       - name: Preserve native evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

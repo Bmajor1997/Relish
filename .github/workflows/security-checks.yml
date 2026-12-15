@@ -60,6 +60,10 @@ jobs:
           languages: javascript-typescript, actions
       - name: Analyze with CodeQL
         uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        with:
+          output: codeql-sarif
+      - name: Block high and critical CodeQL findings
+        run: node security/check-codeql.cjs codeql-sarif
 
   # Check the workflow files themselves for syntax and security mistakes.
   workflow-lint:
