@@ -28,7 +28,10 @@ export type CalorieEstimate = {
     saturated_fat_g?: number | null;
     sodium_mg?: number | null;
     fiber_g?: number | null;
-    fruit_veg_servings?: number | null;
+    fruit_servings?: number | null;
+    veg_servings?: number | null;
+    /** 100% fruit juice, 150 ml a serving; counted toward fruit up to one serving a day. */
+    juice_servings?: number | null;
     confidence: "high" | "medium" | "low";
   }[];
   total_calories: number;
@@ -43,7 +46,9 @@ const EXTRA_CAPS = {
   saturated_fat_g: ESTIMATE_MAX_SATURATED_FAT_G,
   sodium_mg: ESTIMATE_MAX_SODIUM_MG,
   fiber_g: ESTIMATE_MAX_FIBER_G,
-  fruit_veg_servings: ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
+  fruit_servings: ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
+  veg_servings: ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
+  juice_servings: ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
 };
 type ExtraKey = keyof typeof EXTRA_CAPS;
 const EXTRA_KEYS = Object.keys(EXTRA_CAPS) as ExtraKey[];

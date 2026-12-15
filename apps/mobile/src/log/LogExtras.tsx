@@ -20,8 +20,11 @@ export function nutrient_color(colors: Palette, key: string): string {
       return colors.macro_fat;
     case "sodium_mg":
       return colors.macro_other;
-    case "fruit_veg_servings":
+    case "fruit_servings":
       return colors.macro_alcohol;
+    case "juice_servings":
+    case "veg_servings":
+      return colors.macro_carbs;
     default:
       return colors.macro_protein;
   }

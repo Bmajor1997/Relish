@@ -39,14 +39,14 @@ it("leaves unlogged dates empty and excludes incomplete days, without losing kno
     at: "2026-12-13T08:00",
     name: "Eggs",
     calories: 1900,
-    extras: { protein_g: 20, fiber_g: null, fruit_veg_servings: 2 },
+    extras: { protein_g: 20, fiber_g: null, veg_servings: 2, fruit_servings: 1.5 },
   });
   await log.add_manual({
     kind: "meal",
     at: "2026-12-17T08:00",
     name: "Soup",
     calories: 400,
-    extras: { protein_g: 10, fiber_g: null, fruit_veg_servings: null },
+    extras: { protein_g: 10, fiber_g: null, veg_servings: null },
   });
   await log.add_manual({ kind: "meal", at: "2026-12-17T12:00", name: "Eggs" });
   await log.add_manual({ kind: "meal", at: "2026-12-19T08:00", name: "Dinner", calories: 2300 });
@@ -63,8 +63,10 @@ it("leaves unlogged dates empty and excludes incomplete days, without losing kno
     favorite: { title: "Eggs", count: 2 },
     most_logged: { date: "2026-12-17", count: 2 },
     water_fl_oz: 12,
-    fruit_veg: 2,
-    fruit_veg_partial: true,
+    fruit: 1.5,
+    fruit_partial: true,
+    veg: 2,
+    veg_partial: true,
   });
   expect(wrap?.days[1]).toMatchObject({ calories: null, count: 0 });
   expect(wrap?.days[4]).toMatchObject({ calories: 400, partial: true });
