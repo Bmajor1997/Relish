@@ -1066,12 +1066,15 @@ it("keeps the macro bars and every nutrient marker visible on an empty day witho
       expect(color).toMatch(/^#[0-9A-F]{6}$/i);
       expect(contrast_ratio(color, palette.surface)).toBeGreaterThanOrEqual(3);
     }
-    expect(dot_color("fruit_servings")).toBe(palette.macro_alcohol);
-    expect(dot_color("veg_servings")).toBe(palette.macro_carbs);
-    expect(tree.root.findAll((i) => String(i.props.testID).startsWith("nutrient-icon-"))).toHaveLength(0);
-    // The water row on the Today card keeps the glass icon. It's decorative.
     const { WaterGlassIcon, TintedIcon, HIGHLIGHT_DARK, HIGHLIGHT_LIGHT } = await import("../src/ui/icons");
     const shades = scheme === "light" ? HIGHLIGHT_LIGHT : HIGHLIGHT_DARK;
+    expect(dot_color("fruit_servings")).toBe(palette.macro_alcohol);
+    // Vegetables has its own green (the Wrap's vegetables color for this theme), never Fiber's amber.
+    expect(dot_color("veg_servings")).toBe(shades.vegetables);
+    const all = ["sugar_g", "fiber_g", "saturated_fat_g", "sodium_mg", "fruit_servings", "veg_servings"].map(dot_color);
+    expect(new Set(all.map((c) => c.toLowerCase())).size).toBe(6);
+    expect(tree.root.findAll((i) => String(i.props.testID).startsWith("nutrient-icon-"))).toHaveLength(0);
+    // The water row on the Today card keeps the glass icon. It's decorative.
     const water = tree.root.findAll((i) => i.type === TintedIcon && i.props.testID === "log-water-icon")[0];
     expect(water.props).toMatchObject({ icon: WaterGlassIcon, color: shades.water });
     expect(tree.root.findAll((i) => i.type === "Icon" && i.props.name === "water-outline")).toHaveLength(0);
