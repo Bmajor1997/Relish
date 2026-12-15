@@ -93,14 +93,14 @@ it("keeps each nutrient unknown when any estimated item lacks it, including afte
     ...answer,
     total_calories: 260,
     items: [
-      { ...answer.items[0], protein_g: 20, fiber_g: 0, fruit_veg_servings: 2 },
+      { ...answer.items[0], protein_g: 20, fiber_g: 0, veg_servings: 2 },
       { ...answer.items[0], protein_g: null, fiber_g: 0 },
     ],
   });
-  expect(estimate_extras(mixed, 2)).toMatchObject({ protein_g: null, fiber_g: 0, fruit_veg_servings: null });
-  expect(estimate_extras(answer, 1)).toMatchObject({ protein_g: null, fiber_g: null, fruit_veg_servings: null });
-  const complete = { ...mixed, items: mixed.items.map((i) => ({ ...i, protein_g: 20, fruit_veg_servings: 2 })) };
-  expect(estimate_extras(complete, 0.5)).toMatchObject({ protein_g: 20, fiber_g: 0, fruit_veg_servings: 2 });
+  expect(estimate_extras(mixed, 2)).toMatchObject({ protein_g: null, fiber_g: 0, veg_servings: null });
+  expect(estimate_extras(answer, 1)).toMatchObject({ protein_g: null, fiber_g: null, veg_servings: null });
+  const complete = { ...mixed, items: mixed.items.map((i) => ({ ...i, protein_g: 20, veg_servings: 2 })) };
+  expect(estimate_extras(complete, 0.5)).toMatchObject({ protein_g: 20, fiber_g: 0, veg_servings: 2 });
   const log = store();
   const entry = await log.add_manual({
     name: "Mixed meal",
@@ -111,8 +111,10 @@ it("keeps each nutrient unknown when any estimated item lacks it, including afte
   await fill_pending(log, { calorie_estimate: async () => mixed } as unknown as Api, "alice", entry);
   expect((await log.list())[0]).toMatchObject({
     calories: 520,
-    extras: { protein_g: null, fiber_g: 0, fruit_veg_servings: null },
+    extras: { protein_g: null, fiber_g: 0 },
   });
+  // Unknown vegetables stay unknown in storage (left out), never 0.
+  expect((await log.list())[0]).not.toHaveProperty("extras.veg_servings", 0);
 });
 
 it("always offers the estimate's own amount, so a portion is selected when the estimate arrives", () => {

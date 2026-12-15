@@ -72,6 +72,7 @@ vi.mock("../src/paywall/usePremium", () => ({ usePremium: () => ({ premium: mock
 const recipes = (await import("../src/recipes/collection.json")).default as unknown as Record<string, unknown>;
 const { parse_recipe } = await import("../src/recipes/parse");
 const { create_portion_log, local_at } = await import("../src/log/portionLog");
+type LogEntry = import("../src/log/portionLog").LogEntry;
 const { AddToLog } = await import("../src/log/AddToLog");
 const { LogView } = await import("../src/log/LogView");
 const { default: LogEntryScreen } = await import("../src/app/log-entry");
@@ -135,7 +136,7 @@ it("goes from a recipe into the log and from Kitchen back to the entry and its r
   // 2. Kitchen's Log lists it and opens it.
   const kitchen = await render(createElement(LogView));
   expect(JSON.stringify(kitchen.toJSON())).toContain("Chana Masala");
-  await press(kitchen, "About this section");
+  await press(kitchen, "Nutrition details");
   expect(JSON.stringify(kitchen.toJSON())).toContain("Automatic calorie estimates send");
   await press(kitchen, "Close sheet");
   const row = kitchen.root.findAllByProps({ testID: `log-entry-${entry.id}` })[0];
@@ -180,7 +181,7 @@ it("adds a manual drink and updates today's total and optional goal", async () =
   const log = create_portion_log(memory_storage(), "u1");
   mocks.app = { log };
   const kitchen = await render(createElement(LogView));
-  await press(kitchen, "Set a goal");
+  await press(kitchen, "Set a daily goal");
   await type_into(kitchen, "Daily calorie goal", "2000");
   await press(kitchen, "Save goal");
   await press(kitchen, "Add food or drink");
@@ -191,7 +192,7 @@ it("adds a manual drink and updates today's total and optional goal", async () =
   await press(kitchen, "Save entry");
   expect(await log.list()).toMatchObject([{ manual: true, kind: "cocktail", name: "Smoothie", calories: 220 }]);
   const shown = JSON.stringify(kitchen.toJSON());
-  expect(shown).toContain("220 calories");
+  expect(shown).toContain("220 of 2,000 cal");
   expect(shown).toContain("1,780 to go");
   await press(kitchen, "Add food or drink");
   await type_into(kitchen, "What did you have?", "Sandwich");
@@ -205,18 +206,20 @@ it("adds a manual drink and updates today's total and optional goal", async () =
   await press(kitchen, String(when.props.accessibilityLabel));
   await press(kitchen, "Save entry");
   expect(await log.list()).toMatchObject([{ name: "Smoothie" }, { kind: "meal", name: "Sandwich", calories: 300 }]);
-  expect(JSON.stringify(kitchen.toJSON())).toContain("300 calories");
+  // Yesterday's sandwich gets its own day line ("Yesterday · 300 cal"), and today's numbers stay at 220.
+  expect(JSON.stringify(kitchen.toJSON())).toContain('"300 cal"');
+  expect(JSON.stringify(kitchen.toJSON())).toContain("220 of 2,000 cal");
   await press(kitchen, "Undo adding Sandwich");
   expect(await log.list()).toMatchObject([{ name: "Smoothie" }]);
-  expect(JSON.stringify(kitchen.toJSON())).not.toContain("300 calories");
+  expect(JSON.stringify(kitchen.toJSON())).not.toContain('"300 cal"');
   await press(kitchen, "Add food or drink");
   await type_into(kitchen, "What did you have?", "Yogurt");
   await press(kitchen, "Edit calories");
   await type_into(kitchen, "Calories for what you had", "120");
   await press(kitchen, "Save entry");
-  expect(JSON.stringify(kitchen.toJSON())).toContain("340 calories");
+  expect(JSON.stringify(kitchen.toJSON())).toContain("340 of 2,000 cal");
   await press(kitchen, "Undo adding Yogurt");
-  expect(JSON.stringify(kitchen.toJSON())).toContain("220 calories");
+  expect(JSON.stringify(kitchen.toJSON())).toContain("220 of 2,000 cal");
   await act(async () => kitchen.unmount());
 });
 
@@ -228,7 +231,8 @@ it("opens the one missing entry directly or lets people select from only the mis
   const first = await log.add({ kind: "cocktail", recipe: { ...CHANA, title: "First drink" }, amount: 1, at, version: "Regular" });
   mocks.app = { log };
   const one = await render(createElement(LogView));
-  expect(JSON.stringify(one.toJSON())).toContain("0 calories logged");
+  expect(JSON.stringify(one.toJSON())).toContain("0 of 2,000 cal");
+  expect(JSON.stringify(one.toJSON())).toContain("2,000 to go · partial");
   expect(JSON.stringify(one.toJSON())).not.toContain("calories left");
   await press(one, "1 entry missing calories");
   expect(mocks.push).toHaveBeenLastCalledWith({ pathname: "/log-entry", params: { id: first.id, focus: "calories" } });
@@ -528,18 +532,28 @@ it("hosts a wrapping undo notice above the measured bottom bar", async () => {
   await act(async () => screen.unmount());
 });
 
-it("shows goal progress, gentle overage, estimated totals and pending status", async () => {
-  const { DailyCalories } = await import("../src/log/CalorieLogControls");
-  const log = create_portion_log(memory_storage(), "progress");
-  await log.add_manual({ name: "Food", kind: "meal", at: "2026-12-09T12:00", calories: 1250, estimated: true });
-  let screen = await render(
-    createElement(DailyCalories, {
-      entries: await log.list(),
+it("shows goal progress, gentle overage, estimated totals and partial status on the Today card", async () => {
+  const { TodaySummary } = await import("../src/log/TodaySummary");
+  const { day_extras } = await import("../src/log/extras");
+  const card = (entries: LogEntry[]) =>
+    createElement(TodaySummary, {
+      entries,
       goals: { daily: 2000 },
       on_goals: async () => undefined,
       on_missing: () => undefined,
-    }),
-  );
+      show_calories: true,
+      sections: [],
+      summary: "",
+      bars: [],
+      totals: day_extras(entries),
+      water: { glasses: 0, fl_oz: 0 },
+      on_water: () => undefined,
+      about: "",
+    });
+  const log = create_portion_log(memory_storage(), "progress");
+  await log.add_manual({ name: "Food", kind: "meal", at: "2026-12-09T12:00", calories: 1250, estimated: true });
+  let screen = await render(card(await log.list()));
+  expect(JSON.stringify(screen.toJSON())).toContain("About 1,250 of 2,000 cal");
   expect(JSON.stringify(screen.toJSON())).toContain("About 750 to go");
   expect(JSON.stringify(screen.toJSON())).toContain("63%");
   await act(async () => screen.unmount());
@@ -550,18 +564,12 @@ it("shows goal progress, gentle overage, estimated totals and pending status", a
     at: "2026-12-09T14:00",
     pending: { text: "pending", kind: "food", multiplier: 1, token: "p" },
   });
-  screen = await render(
-    createElement(DailyCalories, {
-      entries: await log.list(),
-      goals: { daily: 2000 },
-      on_goals: async () => undefined,
-      on_missing: () => undefined,
-    }),
-  );
+  screen = await render(card(await log.list()));
   expect(JSON.stringify(screen.toJSON())).toContain("150 over");
   // Past the goal the ring is full and its center keeps counting.
   expect(JSON.stringify(screen.toJSON())).toContain("108%");
-  expect(JSON.stringify(screen.toJSON())).toContain("+ pending");
+  // The pending entry has no calories yet, so the total is marked partial.
+  expect(JSON.stringify(screen.toJSON())).toContain("· partial");
   await act(async () => screen.unmount());
 });
 
@@ -595,7 +603,7 @@ it("a recent estimated drink keeps its alcohol and macros when logged again", as
     at: "2026-12-09T19:00",
     calories: 150,
     estimated: true,
-    extras: { protein_g: 2, carbs_g: 13, fat_g: 0, fiber_g: null, fruit_veg_servings: null, alcohol_g: 14 },
+    extras: { protein_g: 2, carbs_g: 13, fat_g: 0, fiber_g: null, veg_servings: null, alcohol_g: 14 },
   });
   mocks.app = { log, user: { uid: "recent-beer" }, api: { calorie_estimate: vi.fn() } };
   const saved = vi.fn();
@@ -618,8 +626,8 @@ it("editing only an estimated entry's time keeps About in the entry and daily to
   await press(screen, "Save changes");
   expect(await log.get(entry.id)).toMatchObject({ at: "2026-12-09T11:45", estimated: true });
   await act(async () => screen.unmount());
-  const { calorie_total } = await import("../src/log/CalorieLogControls");
-  expect(calorie_total(await log.list())).toContain("About 200");
+  const { day_total } = await import("../src/log/LogView");
+  expect(day_total(await log.list())).toBe("About 200 cal");
 });
 
 it("selecting an exact recent suggestion invalidates an outstanding AI reply and queued debounce", async () => {
