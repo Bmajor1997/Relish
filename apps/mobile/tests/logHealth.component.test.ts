@@ -345,6 +345,63 @@ const calories_off = (node: ReactElement) =>
     node,
   );
 
+it.each(["before saving", "after saving"])("fills macros %s while keeping the typed calories", async (timing) => {
+  const log = create_portion_log(memory_storage(), "manual-calorie-macros");
+  const answer = {
+    items: [
+      {
+        name: "Eggs",
+        quantity: 1,
+        unit: "egg",
+        calories: 72,
+        grams_or_ml: 50,
+        protein_g: 6,
+        carbs_g: 0.4,
+        fat_g: 5,
+        confidence: "high" as const,
+      },
+    ],
+    total_calories: 72,
+    understood_as: "1 egg",
+  };
+  let finish!: (value: typeof answer) => void;
+  const calorie_estimate = vi.fn(
+    () =>
+      new Promise<typeof answer>((resolve) => {
+        finish = resolve;
+      }),
+  );
+  mocks.app = { log, api: { calorie_estimate }, user: { uid: "manual-calorie-macros" } };
+  const tree = await render(with_settings(true));
+  await settle();
+  await press(tree, "Add food or drink");
+  await type_into(tree, "What did you have?", "Eggs");
+  await press(tree, "Edit calories");
+  await type_into(tree, "Calories for what you had", "75");
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 650)));
+  expect(calorie_estimate).toHaveBeenCalledTimes(1);
+
+  if (timing === "before saving")
+    await act(async () => {
+      finish(answer);
+    });
+  await press(tree, "Save entry");
+  if (timing === "after saving") {
+    expect((await log.list())[0]).toMatchObject({ calories: 75, pending: { text: "Eggs" } });
+    await act(async () => {
+      finish(answer);
+    });
+    await settle();
+  }
+
+  const [entry] = await log.list();
+  expect(entry).toMatchObject({ calories: 75, extras: { protein_g: 6, carbs_g: 0.4, fat_g: 5 } });
+  expect(entry).not.toHaveProperty("estimated");
+  expect(entry).not.toHaveProperty("pending");
+  expect(calorie_estimate).toHaveBeenCalledTimes(1);
+  await act(async () => tree.unmount());
+});
+
 it("with Show calories off, the Add food or drink form shows protein, fiber, fruit and vegetables instead of calories", async () => {
   const log = create_portion_log(memory_storage(), "u1");
   const calorie_estimate = vi.fn(async () => ({

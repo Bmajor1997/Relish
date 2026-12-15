@@ -39,6 +39,7 @@ export type ManualEntry = EntryBase & {
   estimated?: boolean;
   /** Protein, carbs, fat and the rest for what was had, from the estimate (null where unknown). */
   extras?: DayExtras;
+  /** A description waiting for nutrition, even if calories were entered by hand. */
   pending?: { text: string; kind: "food" | "drink"; multiplier: number; token: string };
 };
 
@@ -442,8 +443,13 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
       const kept = parse_extras(extras);
       return change((entries) =>
         entries.map((e) => {
-          if (!e.manual || e.id !== id || e.pending?.token !== token || e.calories !== undefined) return e;
-          const next = { ...e, ...(kind ? { kind } : {}), calories, estimated: true, ...(kept ? { extras: kept } : {}) };
+          if (!e.manual || e.id !== id || e.pending?.token !== token) return e;
+          const next = {
+            ...e,
+            ...(kind ? { kind } : {}),
+            ...(e.calories === undefined ? { calories, estimated: true } : {}),
+            ...(kept ? { extras: kept } : {}),
+          };
           delete next.pending;
           return next;
         }),
@@ -462,7 +468,7 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
             if (edit.calories === null) throw new Error("Enter calories for this item.");
             const next = { ...e, at, name: name ?? e.name, calories: edit.calories ?? e.calories };
             const changed_calories = edit.calories !== undefined && edit.calories !== e.calories;
-            if (changed_calories || (name !== undefined && name !== e.name)) delete next.pending;
+            if (name !== undefined && name !== e.name) delete next.pending;
             if (changed_calories) delete next.estimated;
             return next;
           }
