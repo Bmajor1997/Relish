@@ -46,9 +46,10 @@ vi.mock("react-native-reanimated", async () => {
       linear: (t: number) => t,
       quad: (t: number) => t * t,
       cubic: (t: number) => t * t * t,
+      // The real curves, so tests can work out where an animation is at a given moment.
       in: (easing: (t: number) => number) => easing,
-      out: (easing: (t: number) => number) => easing,
-      inOut: (easing: (t: number) => number) => easing,
+      out: (easing: (t: number) => number) => (t: number) => 1 - easing(1 - t),
+      inOut: (easing: (t: number) => number) => (t: number) => (t < 0.5 ? easing(t * 2) / 2 : 1 - easing((1 - t) * 2) / 2),
     },
   };
 });

@@ -23,7 +23,10 @@ const GLOWS = ["#F3796773", "#F9BA5666", "#F9916670", "#F3A85666"] as const;
 
 // The ring is 2.5 points wide at every size, so its outer edge matches WrapMark's gradient border exactly.
 export const RING_WIDTH = 2.5;
-export const DRAW_MS = 600;
+/** A short pause after Home appears, so the eye has landed before the ring starts; the R shows alone meanwhile. */
+export const DRAW_DELAY_MS = 400;
+/** The sweep itself: slow enough to be clearly seen, eased in and out. */
+export const DRAW_MS = 1400;
 export const POP_MS = 450;
 export const REST_MS = 4000;
 const POP_SCALE = 1.12;
@@ -50,8 +53,9 @@ function pop() {
 }
 
 /**
- * The Relish mark for Home's Weekly Wrap button. The ring is an SVG stroke that can sweep in clockwise from 12 o'clock,
- * and the dark disc with its R can bounce toward the viewer: two pops, a 4-second rest, repeated while `bounce` is on.
+ * The Relish mark for Home's Weekly Wrap button. The ring is an SVG stroke that can sweep in clockwise from 12 o'clock
+ * (a 400 ms pause, then a 1.4-second eased sweep), and once it closes the dark disc with its R can bounce toward the
+ * viewer: two pops, a 4-second rest, repeated while `bounce` is on.
  * Only the disc and R scale; the ring and the button's tap area stay still. With `muted` (watched) the ring is that
  * color, fully drawn and still; with reduced motion the ring is drawn at once and nothing bounces.
  */
@@ -68,7 +72,7 @@ export function AnimatedWrapMark({ size, muted, ring, bounce }: { size: number; 
     cancelAnimation(progress);
     if (!still && ring === "draw") {
       progress.set(0);
-      progress.set(withTiming(1, { duration: DRAW_MS, easing: Easing.out(Easing.cubic) }));
+      progress.set(withDelay(DRAW_DELAY_MS, withTiming(1, { duration: DRAW_MS, easing: Easing.inOut(Easing.cubic) })));
     } else progress.set(ring_shown(ring, still, !!muted));
   }, [ring, still, muted, progress]);
 
@@ -80,7 +84,7 @@ export function AnimatedWrapMark({ size, muted, ring, bounce }: { size: number; 
       return;
     }
     // The first pairs wait for the ring to close; later visits start straight away.
-    const wait = !bounced.current && ring === "draw" ? DRAW_MS : 0;
+    const wait = !bounced.current && ring === "draw" ? DRAW_DELAY_MS + DRAW_MS : 0;
     bounced.current = true;
     scale.set(withDelay(wait, withRepeat(withSequence(pop(), pop(), withDelay(REST_MS, withTiming(1, { duration: 0 }))), -1)));
     return () => {
