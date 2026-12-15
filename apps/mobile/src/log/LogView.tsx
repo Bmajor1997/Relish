@@ -1,6 +1,7 @@
-// Kitchen's Log section: the portions a person chose to log, newest first, grouped by day. Tapping one opens it to
-// edit the entry, delete it, or go back to the original recipe snapshot.
-import { KitchenHeader } from "../ui/KitchenHeader";
+// Kitchen's Log section, in three parts: how today is going (one card: the ring and numbers, macro bars, water,
+// Details), today's meals (a header with the one Add button, then the entries or one quiet line with one-tap re-log
+// chips), and earlier days (one header line each, a week shown, then "See earlier days"). Tapping an entry opens it to
+// edit it, delete it, or go back to the original recipe snapshot.
 import { UndoBar } from "../ui/UndoBar";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect } from "expo-router";
@@ -9,20 +10,19 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { day_key, day_label } from "../planner/mealPlan";
 import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
+import { done_haptic } from "../ui/haptics";
 import { useLocalClock } from "../ui/useLocalClock";
-import { entry_calories } from "./calories";
-import { calorie_total, DailyCalories, ManualLogForm, MissingCalorieAction } from "./CalorieLogControls";
-import { EmptyState } from "../ui/EmptyState";
-import { added_message, entry_source, entry_title } from "./logDisplay";
+import { calorie_summary, entry_calories } from "./calories";
+import { ManualLogForm, MissingCalorieAction } from "./CalorieLogControls";
+import { added_message, entry_title } from "./logDisplay";
 import { quick_picks, relog } from "./quickRelog";
 import { resume_pending } from "./pendingEstimates";
 import { take_removal } from "./removalUndo";
 import { LogSheet } from "./LogSheet";
 import { amount_label, at_date, sort_log, type LogEntry, type PortionLogStore, type WaterDay } from "./portionLog";
 import { day_extras, entry_alcohol_calories, entry_extras } from "./extras";
-import { AllNutrition, MacroLegend, MacroRow, TodayCard } from "./LogExtras";
+import { macro_bars, TodaySummary } from "./TodaySummary";
 import { bar_summary, macro_legend, macro_sections, with_shares } from "../health/macros";
-import { NUTRITION_DISCLAIMER } from "../health/copy";
 import { tracked_goal, type CalorieGoals } from "../health/logFacts";
 import { useHealthSettings } from "../health/useHealth";
 import { pressed_style } from "../ui/pressed";
@@ -39,16 +39,27 @@ export function group_by_day(entries: LogEntry[]): { day: string; entries: LogEn
   return groups;
 }
 
-/** "Chana Masala, 1½ servings, 7:30 PM" and, for a version, "Vegan" / "Alcohol-free". */
+/** "1½ servings · Vegan · 7:30 PM" for a recipe; just "7:30 PM" for something typed in (no "Entered" label). */
 export function entry_summary(e: LogEntry): string {
   const time = at_date(e.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-  if (e.manual) return `${entry_source(e)} · ${time}`;
+  if (e.manual) return time;
   const version = e.version === "Regular" ? "" : ` · ${e.version}`;
   return `${amount_label(e.kind, e.amount)}${version} · ${time}`;
 }
 
 // Relish never sends the log anywhere, but Android's own backup (and iCloud on iPhone), when it's on, copies app data,
 // so the note doesn't promise that nothing ever backs it up (2026-12-07 audit F5).
+/** Days shown before "See earlier days": this week. */
+export const RECENT_DAYS = 7;
+
+/** "150 cal", "About 943 cal", "≥ 400 cal", "No calories yet" for a day's header line. */
+export function day_total(entries: LogEntry[]): string {
+  const { total, missing, at_least, estimated } = calorie_summary(entries);
+  if (entries.length > 0 && missing === entries.length) return "Calories not known";
+  const amount = `${total.toLocaleString("en-US")} cal`;
+  return missing > 0 || at_least ? `≥ ${amount}` : estimated ? `About ${amount}` : amount;
+}
+
 export const LOG_STORAGE_NOTE =
   "Only you can see your log in Relish. It's kept on this phone for your account. Automatic calorie estimates send your food or drink description to the server and its AI provider. Your phone's own backup may include it if you've turned that on.";
 
@@ -81,6 +92,8 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
   const undoing = useRef(false);
   const expire_undo = useCallback(() => set_history(null), []);
   const [failed, set_failed] = useState(false);
+  // Days older than a week stay folded until "See earlier days".
+  const [earlier, set_earlier] = useState(false);
   // "Today" moves on at midnight and when the app comes back to the front, even if this screen stays open.
   const { now, refresh: refresh_clock } = useLocalClock();
   const today = day_key(now);
@@ -190,6 +203,12 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
     bar.sections,
     bar.total,
   );
+  // With nothing logged yet, the bars read "0 g" (nothing yet), not "—" (not known).
+  const bars = macro_bars(
+    today_entries.length ? legend : legend.map((item) => ({ ...item, value: "0 g", spoken: "0 grams" })),
+    bar.sections,
+    show_calories,
+  );
   async function add_glass() {
     if (!log) return;
     try {
@@ -209,6 +228,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
       const added = await relog(log, entry);
       set_entries((current) => sort_log([...(current ?? []), added]));
       set_history({ action: "add", entry: added, message: `Logged ${entry_title(added)}` });
+      done_haptic();
       set_failed(false);
     } catch {
       set_failed(true);
@@ -218,9 +238,6 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
   }
   const log_again_row = picks.length > 0 && (
     <View testID="log-again" style={styles.again}>
-      <Text style={type.label} accessibilityRole="header">
-        Log again
-      </Text>
       <View style={styles.againChips}>
         {picks.map((pick) => (
           <Chip
@@ -238,140 +255,145 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
       </View>
     </View>
   );
-  const help_button = (bare: boolean) => (
-    <KitchenHeader
-      bare={bare}
-      count=""
-      help={`An optional record of what you had. Log a portion from a recipe or enter food and drinks here. ${LOG_STORAGE_NOTE}`}
-    >
-      <Text style={[type.body, { marginTop: 8 }]}>{NUTRITION_DISCLAIMER}</Text>
-    </KitchenHeader>
-  );
+  function row(e: LogEntry) {
+    const calories = entry_calories(e);
+    const prefix = e.manual
+      ? e.estimated
+        ? "About "
+        : ""
+      : e.calories !== undefined
+        ? ""
+        : e.nutrition?.at_least.includes("calories")
+          ? "At least "
+          : "About ";
+    const calorie_label =
+      calories === null ? (e.manual && e.pending ? "Pending" : "—") : `${prefix}${calories.toLocaleString("en-US")} cal`;
+    const spoken_calories =
+      calories === null
+        ? e.manual && e.pending
+          ? "Calories pending"
+          : "Calories unknown"
+        : `${prefix}${calories.toLocaleString("en-US")} calories`;
+    return (
+      <Pressable
+        key={e.id}
+        accessibilityRole="button"
+        accessibilityLabel={`${entry_title(e)}. ${entry_summary(e)}. ${show_calories ? `${spoken_calories}. ` : ""}Open to change or delete.`}
+        accessibilityActions={[{ name: "delete", label: "Delete" }]}
+        onAccessibilityAction={(event) => {
+          if (event.nativeEvent.actionName === "delete") void remove(e);
+        }}
+        onPress={() => open_entry(e)}
+        style={({ pressed }) => [styles.row, pressed_style(pressed)]}
+        testID={`log-entry-${e.id}`}
+      >
+        <View style={styles.icon}>
+          <Ionicons
+            name={e.kind === "cocktail" ? "wine-outline" : "restaurant-outline"}
+            size={18}
+            color={colors.muted}
+            accessible={false}
+          />
+        </View>
+        <View style={styles.rowContent}>
+          <View style={styles.entryDetails}>
+            <Text style={styles.title} numberOfLines={2}>
+              {entry_title(e)}
+            </Text>
+            <Text style={type.muted}>{entry_summary(e)}</Text>
+          </View>
+          {show_calories && <Text style={[type.body, styles.rowCalories]}>{calorie_label}</Text>}
+        </View>
+      </Pressable>
+    );
+  }
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={styles.pad} keyboardShouldPersistTaps="handled">
-        {/* The ⓘ sits on the Today card's header row; on its own only until the log has loaded. */}
-        {entries === null && help_button(false)}
         {failed && <Notice tone="error">{"Couldn't open your log. Please try again."}</Notice>}
-        {/* One card for today: calories and the colored goal bar (when shown), the three main macros, then "Show all
-            nutrition" for the rest and water. With calories hidden, Protein, Carbs and Fat lead. */}
+        {/* 1. How today is going: one card. */}
         {entries !== null && (
-          <TodayCard
-            info={help_button(true)}
-            calories={
-              show_calories && (
-                <DailyCalories
-                  bare
-                  entries={today_entries}
-                  goals={goals}
-                  sections={bar.sections}
-                  summary={bar_summary(bar.total, goal, legend)}
-                  on_missing={() => show_missing(today)}
-                  on_goals={async (next) => {
-                    await log.set_goals(next);
-                    set_goals(next);
-                  }}
-                >
-                  {today_entries.length > 0 && <MacroLegend items={legend} covered={goal != null} />}
-                </DailyCalories>
-              )
-            }
-          >
-            {!show_calories && <MacroRow totals={today_totals} />}
-            <AllNutrition
-              totals={today_totals}
-              water={water[today] ?? { glasses: 0, fl_oz: 0 }}
-              glass_fl_oz={water_glass_fl_oz}
-              on_water={() => void add_glass()}
-            />
-          </TodayCard>
+          <TodaySummary
+            entries={today_entries}
+            goals={goals}
+            on_goals={async (next) => {
+              await log.set_goals(next);
+              set_goals(next);
+            }}
+            on_missing={() => show_missing(today)}
+            show_calories={show_calories}
+            sections={bar.sections}
+            summary={bar_summary(bar.total, goal, legend)}
+            bars={bars}
+            totals={today_totals}
+            water={water[today] ?? { glasses: 0, fl_oz: 0 }}
+            glass_fl_oz={water_glass_fl_oz}
+            on_water={() => void add_glass()}
+            about={`An optional record of what you had. ${LOG_STORAGE_NOTE}`}
+          />
         )}
-        {today_entries.length > 0 && log_again_row}
-        <Button
-          label="Add food or drink"
-          onPress={() => {
-            set_prefill(null);
-            set_sheet("manual");
-          }}
-        />
-        {/* Nothing yet today: the empty state, with the person's usual entries one tap away under it. */}
+        {/* 2. What today's meals were: a header with the one Add button, then the entries (or one quiet line and
+            the person's usual entries as one-tap chips). */}
+        <View style={styles.sectionHeader}>
+          <Text style={[type.heading, styles.sectionTitle]} accessibilityRole="header">
+            {"Today's meals"}
+          </Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Add food or drink"
+            onPress={() => {
+              set_prefill(null);
+              set_sheet("manual");
+            }}
+            style={({ pressed }) => [styles.addPill, pressed_style(pressed)]}
+            testID="log-add"
+          >
+            <Ionicons name="add" size={20} color={colors.accentText} accessible={false} />
+            <Text style={styles.addText}>Add</Text>
+          </Pressable>
+        </View>
         {entries !== null && today_entries.length === 0 && (
-          <EmptyState
-            testID="log-empty"
-            icon="restaurant-outline"
-            title="Nothing logged yet"
-            body="Add a meal or drink, or tap Add to log on any recipe. Your day fills in here."
-          >
+          <View testID="log-empty" style={styles.empty}>
+            <Text style={type.muted}>Nothing yet today.</Text>
             {log_again_row}
-          </EmptyState>
-        )}
-        {group_by_day(entries ?? []).map((group) => (
-          <View key={group.day}>
-            {/* Today's list is "Logged today", so it doesn't repeat the Today card's heading right above it. */}
-            <Text style={type.heading} accessibilityRole="header">
-              {group.day === today
-                ? `Today · ${group.entries.length} ${group.entries.length === 1 ? "entry" : "entries"}`
-                : day_label(group.day, now)}
-            </Text>
-            {group.day !== today && show_calories && (
-              <>
-                <Text style={type.muted}>{calorie_total(group.entries)}</Text>
-                {group.entries.some((entry) => entry_calories(entry) === null) && (
-                  <MissingCalorieAction
-                    count={group.entries.filter((entry) => entry_calories(entry) === null).length}
-                    on_press={() => show_missing(group.day)}
-                  />
-                )}
-              </>
-            )}
-            {group.entries.map((e) => {
-              const calories = entry_calories(e);
-              const prefix = e.manual
-                ? e.estimated
-                  ? "About "
-                  : ""
-                : e.calories !== undefined
-                  ? ""
-                  : e.nutrition?.at_least.includes("calories")
-                    ? "At least "
-                    : "About ";
-              const calorie_label =
-                calories === null
-                  ? e.manual && e.pending
-                    ? "Calories pending"
-                    : "Calories unknown"
-                  : `${prefix}${calories.toLocaleString()} calories`;
-              return (
-                <Pressable
-                  key={e.id}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${entry_title(e)}. ${entry_summary(e)}. ${show_calories ? `${calorie_label}. ` : ""}Open to change or delete.`}
-                  accessibilityActions={[{ name: "delete", label: "Delete" }]}
-                  onAccessibilityAction={(event) => {
-                    if (event.nativeEvent.actionName === "delete") void remove(e);
-                  }}
-                  onPress={() => open_entry(e)}
-                  style={({ pressed }) => [styles.row, pressed_style(pressed)]}
-                  testID={`log-entry-${e.id}`}
-                >
-                  <Ionicons
-                    name={e.kind === "cocktail" ? "wine-outline" : "restaurant-outline"}
-                    size={22}
-                    color={colors.muted}
-                    accessible={false}
-                  />
-                  <View style={styles.rowContent}>
-                    <View style={styles.entryDetails}>
-                      <Text style={styles.title}>{entry_title(e)}</Text>
-                      <Text style={type.muted}>{entry_summary(e)}</Text>
-                    </View>
-                    {show_calories && <Text style={[type.muted, styles.rowCalories]}>{calorie_label}</Text>}
-                  </View>
-                </Pressable>
-              );
-            })}
           </View>
-        ))}
+        )}
+        {today_entries.map(row)}
+        {/* 3. Earlier days: one header line each ("Yesterday · 150 cal"); after a week, behind "See earlier days". */}
+        {(() => {
+          const past = group_by_day(entries ?? []).filter((group) => group.day !== today);
+          const shown = earlier ? past : past.slice(0, RECENT_DAYS);
+          return (
+            <>
+              {shown.map((group) => (
+                <View key={group.day} style={styles.day}>
+                  <View style={styles.dayHeader} accessible accessibilityRole="header">
+                    <Text style={[type.heading, styles.sectionTitle]}>{day_label(group.day, now)}</Text>
+                    {show_calories && <Text style={[type.muted, styles.dayTotal]}>{day_total(group.entries)}</Text>}
+                  </View>
+                  {show_calories && group.entries.some((entry) => entry_calories(entry) === null) && (
+                    <MissingCalorieAction
+                      count={group.entries.filter((entry) => entry_calories(entry) === null).length}
+                      on_press={() => show_missing(group.day)}
+                    />
+                  )}
+                  {group.entries.map(row)}
+                </View>
+              ))}
+              {!earlier && past.length > RECENT_DAYS && (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`See earlier days, ${past.length - RECENT_DAYS} more`}
+                  onPress={() => set_earlier(true)}
+                  style={({ pressed }) => [styles.earlier, pressed_style(pressed)]}
+                >
+                  <Text style={[type.body, { fontWeight: "600" }]}>See earlier days</Text>
+                  <Ionicons name="chevron-down" size={18} color={colors.muted} accessible={false} />
+                </Pressable>
+              )}
+            </>
+          );
+        })()}
       </ScrollView>
       {history?.action === "water" && (
         <UndoBar
@@ -453,8 +475,26 @@ const create_styles = (colors: Palette) =>
     },
     rowContent: { flex: 1, flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, rowGap: 4 },
     entryDetails: { flexGrow: 1, flexShrink: 1, flexBasis: 145 },
-    rowCalories: { marginStart: "auto", flexShrink: 1, textAlign: "right", fontVariant: ["tabular-nums"] },
+    rowCalories: { marginStart: "auto", flexShrink: 1, textAlign: "right", fontWeight: "600", fontVariant: ["tabular-nums"] },
     title: { color: colors.text, fontSize: 16, fontWeight: "600" },
-    again: { gap: 8, marginTop: 8 },
+    again: { gap: 8 },
     againChips: { flexDirection: "row", flexWrap: "wrap", alignItems: "flex-start" },
+    sectionHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, marginTop: 16, marginBottom: 8 },
+    sectionTitle: { marginTop: 0, marginBottom: 0, flexShrink: 1 },
+    addPill: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 4,
+      minHeight: 44,
+      paddingHorizontal: 16,
+      borderRadius: 22,
+      backgroundColor: colors.accent,
+    },
+    addText: { color: colors.accentText, fontSize: 16, fontWeight: "700" },
+    empty: { gap: 12, paddingVertical: 4, marginBottom: 8 },
+    day: { marginTop: 16 },
+    dayHeader: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", gap: 12, marginBottom: 8 },
+    dayTotal: { fontVariant: ["tabular-nums"] },
+    icon: { width: 32, height: 32, borderRadius: 16, backgroundColor: colors.raised, alignItems: "center", justifyContent: "center" },
+    earlier: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, minHeight: 48, marginTop: 8 },
   });

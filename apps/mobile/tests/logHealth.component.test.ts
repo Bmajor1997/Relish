@@ -165,18 +165,22 @@ async function a_logged_day() {
   return log;
 }
 
-it("shows today's macros, then the rest and water under Show all nutrition, and + 1 glass with Undo", async () => {
+it("shows today's macros as bars, water as its own row with + and Undo, and the rest under Details", async () => {
   const log = await a_logged_day();
   const tree = await render(with_settings(true));
   await settle();
   const macros = String(tree.root.findAllByProps({ testID: "log-macros" })[0].props.accessibilityLabel);
-  expect(macros).toMatch(/^Today: Protein \d+ grams, Carbs .+, Fat .+$/);
+  expect(macros).toMatch(/^Today: Protein \d+ grams, \d+% of calories, Carbs .+, Fat .+$/);
   expect(Number(/Protein (\d+) grams/.exec(macros)![1])).toBeGreaterThan(30);
+  // Each bar fills to its share of today's calories (the same split as the ring).
+  const fill = tree.root.findAllByProps({ testID: "macro-fill-protein" })[0];
+  expect(JSON.stringify(fill.props.style)).toMatch(/"width":"[1-9]\d?%"/);
   expect(tree.root.findAllByProps({ testID: "log-extras" })).toHaveLength(0);
-  await press(tree, "Show all nutrition");
-  const row = tree.root.findAllByProps({ testID: "log-extras" })[0];
-  const label = String(row.findAllByProps({ accessible: true })[0].props.accessibilityLabel);
-  expect(label).toMatch(/^Today: Sugar .+, Fiber \d+ grams, Saturated fat .+, Sodium .+, Fruit and veg [\d.]+ servings?, Water 0 glasses$/);
+  await press(tree, "Nutrition details");
+  const rows = tree.root.findAllByProps({ testID: "log-extras" })[0];
+  const labels = rows.findAll((i) => i.props.accessible === true).map((i) => String(i.props.accessibilityLabel));
+  expect(labels.map((l) => l.split(" ")[0])).toEqual(["Sugar", "Fiber", "Saturated", "Sodium", "Fruit"]);
+  expect(labels[1]).toMatch(/^Fiber \d+ grams/);
   const glass = tree.root.findAllByProps({ accessibilityLabel: "Add a glass of water" })[0];
   expect(glass.props.accessibilityRole).toBe("button");
   expect(glass.props.accessibilityHint).toBe("Adds 8 fl oz to today. You can undo it.");
@@ -196,14 +200,12 @@ it("keeps water logged before a glass-size change at its own size", async () => 
   await a_logged_day();
   const small = await render(with_settings(true, 8));
   await settle();
-  await press(small, "Show all nutrition");
   await press(small, "Add a glass of water");
   await press(small, "Add a glass of water");
   expect(text(small)).toContain("2 glasses (16 fl oz)");
   await act(async () => small.unmount());
   const large = await render(with_settings(true, 16));
   await settle();
-  await press(large, "Show all nutrition");
   expect(text(large)).toContain("2 glasses (16 fl oz)");
   await press(large, "Add a glass of water");
   expect(text(large)).toContain("3 glasses (32 fl oz)");
@@ -211,46 +213,44 @@ it("keeps water logged before a glass-size change at its own size", async () => 
   expect(text(large)).toContain("2 glasses (16 fl oz)");
 });
 
-it("puts today in one card, calories first, then Add food or drink, the entries, without a weekly summary", async () => {
+it("puts today in one card (numbers, macros, water, Details), then Today's meals with the one Add button, then the entries", async () => {
   await a_logged_day();
   const tree = await render(with_settings(true, 12));
   await settle();
-  await press(tree, "Show all nutrition");
   const card = tree.root.findAllByProps({ testID: "log-today" })[0];
-  const card_text = JSON.stringify(
-    card
-      .findAll(() => true)
-      .map((i) => i.props.children)
-      .filter((c) => typeof c === "string"),
-  );
-  expect(card_text).not.toContain("Calories");
-  expect(card.findAllByProps({ testID: "log-extras" })).toHaveLength(1);
   expect(card.findAllByProps({ testID: "log-macros" })).toHaveLength(1);
+  expect(card.findAllByProps({ testID: "log-water" })).toHaveLength(1);
+  expect(card.findAllByProps({ testID: "calorie-headline" })).toHaveLength(1);
+  // No ⓘ, no "Edit goal" row, no "Show all nutrition" row: the lead itself edits the goal, and Details opens the rest.
+  expect(card.findAll((i) => i.props.accessibilityLabel === "About this section")).toHaveLength(0);
   expect(
-    card.findAll((i) => i.props.accessibilityRole === "progressbar" || i.props.accessibilityLabel === "Add a glass of water").length,
-  ).toBeGreaterThan(0);
+    card.findAll((i) => i.props.accessibilityLabel === "Edit goal" || i.props.accessibilityLabel === "Show all nutrition"),
+  ).toHaveLength(0);
   expect(tree.root.findAllByProps({ accessibilityLabel: "Add a glass of water" })[0].props.accessibilityHint).toBe(
     "Adds 12 fl oz to today. You can undo it.",
   );
+  // One Add button on the screen, on the Today's meals header (no big bar between the card and the list).
+  expect(
+    tree.root.findAll((i) => i.props.accessibilityLabel === "Add food or drink" && typeof i.props.onPress === "function"),
+  ).toHaveLength(1);
   const all = text(tree);
   expect(all).not.toContain("Weekly summary");
-  const order = ['"Today"', "Add food or drink", "Chicken salad"].map((t) => all.indexOf(t));
+  expect(all).not.toContain("Entered");
+  const order = ['"Today"', "Today's meals", "Add food or drink", "Chicken salad"].map((t) => all.indexOf(t));
   expect(order.every((i) => i >= 0)).toBe(true);
   expect([...order].sort((a, b) => a - b)).toEqual(order);
 });
 
-it("with calories off, the Today card leads with Protein, Carbs and Fat, and Show all nutrition still works", async () => {
+it("with calories off, the Today card has no ring or calorie numbers, and the bars compare the macros' grams", async () => {
   await a_logged_day();
   const tree = await render(with_settings(false));
   await settle();
   const card = tree.root.findAllByProps({ testID: "log-today" })[0];
-  const lead = card.findAll((i) => typeof i.props.testID === "string" && /^(log-macros|calorie-bar)$/.test(i.props.testID as string));
-  expect(lead.map((i) => i.props.testID)).toEqual(["log-macros"]);
-  expect(String(lead[0].props.accessibilityLabel)).toMatch(/^Today: Protein \d+ grams, Carbs/);
-  await press(tree, "Show all nutrition");
-  expect(tree.root.findAllByProps({ testID: "log-extras" })).toHaveLength(1);
-  await press(tree, "Hide nutrition");
-  expect(tree.root.findAllByProps({ testID: "log-extras" })).toHaveLength(0);
+  expect(card.findAllByProps({ testID: "calorie-bar" })).toHaveLength(0);
+  expect(card.findAllByProps({ testID: "log-today-lead" })).toHaveLength(0);
+  const macros = card.findAllByProps({ testID: "log-macros" })[0];
+  expect(String(macros.props.accessibilityLabel)).toMatch(/^Today: Protein \d+ grams, Carbs/);
+  expect(String(macros.props.accessibilityLabel)).not.toMatch(/calorie/i);
   expect(
     JSON.stringify(
       card
@@ -259,6 +259,8 @@ it("with calories off, the Today card leads with Protein, Carbs and Fat, and Sho
         .filter((c) => typeof c === "string"),
     ),
   ).not.toMatch(/calorie/i);
+  await press(tree, "Nutrition details");
+  expect(tree.root.findAllByProps({ testID: "log-extras" })).toHaveLength(1);
 });
 
 it("keeps calorie goals between 1,200 and 6,000 without changing the last goal", async () => {
@@ -266,7 +268,7 @@ it("keeps calorie goals between 1,200 and 6,000 without changing the last goal",
   await log.set_goal(2000);
   const tree = await render(with_settings(true));
   await settle();
-  await press(tree, "Edit goal");
+  await act(async () => (tree.root.findAllByProps({ testID: "log-today-lead" })[0].props.onPress as () => void)());
   await type_into(tree, "Daily calorie goal", "1000");
   await press(tree, "Save goal");
   expect(text(tree)).toContain(LOW_GOAL_MESSAGE);
@@ -282,13 +284,14 @@ it("keeps calorie goals between 1,200 and 6,000 without changing the last goal",
   expect(await log.get_goal()).toBe(1800);
 });
 
-it("puts the disclaimer in the ⓘ sheet", async () => {
+it("puts the disclaimer and the privacy note in Details (the card no longer has an ⓘ)", async () => {
   await a_logged_day();
   const tree = await render(with_settings(true));
   await settle();
   expect(text(tree)).not.toContain(NUTRITION_DISCLAIMER);
-  await press(tree, "About this section");
+  await press(tree, "Nutrition details");
   expect(text(tree)).toContain(NUTRITION_DISCLAIMER);
+  expect(text(tree)).toContain("Only you can see your log");
 });
 
 it("with Show calories off, the log says nothing about calories and still shows protein, fiber, fruit and veg and water", async () => {
@@ -296,15 +299,17 @@ it("with Show calories off, the log says nothing about calories and still shows 
   await log.set_goal(2000);
   const tree = await render(with_settings(false));
   await settle();
-  await press(tree, "Show all nutrition");
-  const all = text(tree);
+  await press(tree, "Nutrition details");
+  const all = text(tree)
+    .replace(NUTRITION_DISCLAIMER, "")
+    .replace(/Only you can see your log[^"]*/, "");
   expect(all).not.toMatch(/calorie/i);
   expect(all).toContain("Protein");
   expect(all).toContain("Carbs");
   expect(all).toContain("Fiber");
   expect(all).toContain("Fruit and veg");
   expect(all).toContain("Water");
-  expect(tree.root.findAllByProps({ accessibilityRole: "progressbar" })).toHaveLength(0);
+  expect(tree.root.findAllByProps({ testID: "calorie-bar" })).toHaveLength(0);
 });
 
 it("carries the estimate's extras into a typed entry, scaled to the portion", async () => {
@@ -400,7 +405,7 @@ it("visibly marks unknown and partial daily nutrients instead of showing complet
   await log.add_manual({ kind: "meal", name: "Older entry", calories: 100, at });
   const screen = await render(with_settings(true));
   await settle();
-  await press(screen, "Show all nutrition");
+  await press(screen, "Nutrition details");
   expect(screen.root.findAllByProps({ testID: "log-extras" })[0]).toBeDefined();
   // Nothing logged knows it: "—" (read as "not known"), never "0 g".
   expect(text(screen)).toContain("—");
@@ -487,21 +492,21 @@ it("splits the calorie ring into colored arcs by source, with a legend of amount
   // The legend shows each color's name and number; the bar's sentence already says them, so screen readers skip it.
   const legend = tree.root.findAllByProps({ testID: "log-macros" })[0];
   expect(legend.props.importantForAccessibility).toBe("no-hide-descendants");
+  // Each macro is a bar filled to its share of today's calories, in its ring color.
+  expect(JSON.stringify(tree.root.findAllByProps({ testID: "macro-fill-protein" })[0].props.style)).toContain('"width":"23%"');
   expect(text(tree)).toContain("34 g");
   expect(text(tree)).toContain("112 cal");
   // Each color's share of the calories eaten sits under its amount: 136 of 597 calories is protein.
   expect(tree.root.findAllByProps({ testID: "share-protein" })[0].props.children).toBe("23%");
   // Sugar is never its own arc.
   expect(arcs.some((i) => i.props.testID === "ring-sugar")).toBe(false);
-  // Dots only for the macros in the ring, on every one of them (D4)…
-  // eslint-disable-next-line @typescript-eslint/naming-convention -- react-test-renderer's own method name
-  const dotted = (node: { findAll: (f: (i: { props: Record<string, unknown> }) => boolean) => unknown[] }) =>
-    node.findAll((i) => (i.props.style as { borderRadius?: number }[] | undefined)?.[0]?.borderRadius === 5).length;
-  for (const key of ["protein", "carbs", "fat"]) expect(dotted(tree.root.findAllByProps({ testID: `macro-${key}` })[0]), key).toBe(1);
-  await press(tree, "Show all nutrition");
+  // A bar for each macro in the ring (D4), and Other for the wine's alcohol.
+  for (const key of ["protein", "carbs", "fat", "other"])
+    expect(tree.root.findAllByProps({ testID: `macro-fill-${key}` }), key).toHaveLength(1);
+  await press(tree, "Nutrition details");
   expect(tree.root.findAllByProps({ testID: "nutrient-sugar_g" })).toHaveLength(1);
-  // Daily nutrient markers do not invent additional calorie arcs.
-  expect(dotted(tree.root.findAllByProps({ testID: "log-extras" })[0])).toBe(6);
+  // Daily nutrient markers (sugar, fiber…) are in Details, never extra calorie arcs or bars.
+  expect(tree.root.findAllByProps({ testID: "macro-fill-sugar" })).toHaveLength(0);
   // Under the total: what's left of the goal (the total itself is the line above), and "of goal" in normal small text.
   expect(text(tree)).toContain("About 1,403 to go");
   expect(text(tree)).not.toContain("left of");
@@ -514,7 +519,7 @@ it("edits one daily goal from the Today card, with no Daily | Weekly choice (D1)
   await log.set_goal(2000);
   const tree = await render(with_settings(true));
   await settle();
-  await press(tree, "Edit goal");
+  await press(tree, "Edit daily goal");
   expect(tree.root.findAll((i) => i.props.accessibilityRole === "tab")).toHaveLength(0);
   expect(tree.root.findAllByProps({ accessibilityLabel: "Weekly calorie goal" })).toHaveLength(0);
   const daily = tree.root.findAll(
@@ -599,25 +604,47 @@ it("Add food or drink shows the chosen portion as selected, starting with the es
   expect(selected()).toEqual(["½ bottle"]);
 });
 
-it("keeps an empty Today card quiet and puts the entry count only beside the Today list heading", async () => {
+it("keeps an empty Today card complete (0 g bars) with one quiet line under Today's meals, and no 'Entered' labels", async () => {
   const log = create_portion_log(memory_storage(), "quiet-today");
   mocks.app = { log, set_current: vi.fn() };
   await log.set_goal(2000);
   const screen = await render(with_settings(true));
   await settle();
-  expect(screen.root.findAllByProps({ testID: "log-macros" })).toHaveLength(0);
+  // Nothing logged: the bars are there at 0 g (nothing yet), empty, not "—".
+  const macros = screen.root.findAllByProps({ testID: "log-macros" })[0];
+  expect(String(macros.props.accessibilityLabel)).toBe("Today: Protein 0 grams, Carbs 0 grams, Fat 0 grams");
+  expect(JSON.stringify(screen.root.findAllByProps({ testID: "macro-fill-protein" })[0].props.style)).toContain('"width":"0%"');
+  expect(text(screen)).toContain("0 of 2,000 cal");
   expect(text(screen)).toContain("2,000 to go");
-  const card = screen.root.findAllByProps({ testID: "log-today" })[0];
-  expect(card.findAllByProps({ children: "Calories" })).toHaveLength(0);
+  expect(text(screen)).toContain("Nothing yet today.");
+  expect(text(screen)).not.toContain("Nothing logged yet");
   await act(async () => {
     await log.add_manual({ kind: "meal", name: "Soup", at: local_at(new Date()), calories: 200, estimated: true });
   });
   await settle();
-  expect(text(screen)).toContain("Today · 1 entry");
-  expect(text(screen)).not.toContain("1 entry today");
-  expect(text(screen)).toMatch(/Estimated · /);
-  expect(text(screen)).not.toContain("Manual entry");
-  expect(screen.root.findAllByProps({ testID: "log-macros" }).length).toBeGreaterThan(0);
+  expect(text(screen)).not.toContain("Nothing yet today.");
+  expect(text(screen)).toContain("About 200 cal");
+  expect(text(screen)).not.toMatch(/Estimated · |Entered · |Manual entry/);
+  await act(async () => screen.unmount());
+});
+
+it("gives each earlier day one header line with its total, and folds days after a week behind See earlier days", async () => {
+  const log = create_portion_log(memory_storage(), "history");
+  mocks.app = { log, set_current: vi.fn() };
+  const now = new Date();
+  for (let back = 1; back <= 9; back += 1) {
+    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back, 12);
+    await log.add_manual({ kind: "meal", name: `Meal ${back}`, at: local_at(day), calories: 100 * back });
+  }
+  const screen = await render(with_settings(true));
+  await settle();
+  const all = text(screen);
+  expect(all).toContain('"Yesterday"');
+  expect(all).toContain('"100 cal"');
+  expect(all).toContain("Meal 7");
+  expect(all).not.toContain("Meal 8");
+  await press(screen, "See earlier days, 2 more");
+  expect(text(screen)).toContain("Meal 9");
   await act(async () => screen.unmount());
 });
 
@@ -676,7 +703,7 @@ it("moves a saved weekly-only goal onto the daily goal (weekly ÷ 7) and prefill
   const screen = await render(with_settings(true));
   await settle();
   expect(text(screen)).toContain("2,000 to go");
-  await press(screen, "Edit goal");
+  await press(screen, "Edit daily goal");
   const input = screen.root.findAll(
     (i) => i.props.accessibilityLabel === "Daily calorie goal" && typeof i.props.onChangeText === "function",
   )[0];
@@ -755,7 +782,7 @@ describe("quick re-log (D3)", () => {
     const recipe = quick_picks(await log.list(), new Date()).find((p) => !p.entry.manual)!;
     expect(await relog(log, recipe.entry)).toMatchObject({ version: "Vegan", amount: 1, bundled_id: "chana-masala" });
   });
-  it("shows the chips under Nothing logged yet, logs one tap at once with Undo, and hides when there's nothing to suggest", async () => {
+  it("shows the chips under Nothing yet today, logs one tap at once with Undo, and hides when there's nothing to suggest", async () => {
     const log = await a_usual_month();
     const tree = await render(with_settings(true));
     await settle();
@@ -766,9 +793,9 @@ describe("quick re-log (D3)", () => {
     expect(text(tree)).toContain("Logged Coffee");
     const today = local_at(new Date()).slice(0, 10);
     expect((await log.list()).filter((e) => e.at.startsWith(today)).map((e) => (e.manual ? e.name : ""))).toEqual(["Coffee"]);
-    // Today has an entry now: the row moves under the Today card, and the empty state goes.
+    // Today has an entry now: the quiet line and its chips give way to the entry itself (fewer buttons on screen).
     expect(tree.root.findAllByProps({ testID: "log-empty" })).toHaveLength(0);
-    expect(tree.root.findAllByProps({ testID: "log-again" })).toHaveLength(1);
+    expect(tree.root.findAllByProps({ testID: "log-again" })).toHaveLength(0);
     await press(tree, "Undo adding Coffee");
     await settle();
     expect((await log.list()).filter((e) => e.at.startsWith(today))).toHaveLength(0);
@@ -795,41 +822,37 @@ describe("quick re-log (D3)", () => {
 });
 
 describe("the Today card (D1, D2)", () => {
-  it("holds Today and the ⓘ button on one header row, with no separate row for the ⓘ", async () => {
+  it("has a plain Today heading with no ⓘ button anywhere on the Log", async () => {
     await a_logged_day();
     const tree = await render(with_settings(true));
     await settle();
-    const header = tree.root.findAllByProps({ testID: "log-today-header" })[0];
-    const buttons = (root: Instance) =>
-      root.findAll((i) => i.props.accessibilityLabel === "About this section" && typeof i.props.onPress === "function");
-    expect(buttons(header)).toHaveLength(1);
-    expect(buttons(tree.root)).toHaveLength(1);
-    expect(JSON.stringify(header.findAll((i) => i.props.accessibilityRole === "header").map((i) => i.props.children))).toContain("Today");
+    const card = tree.root.findAllByProps({ testID: "log-today" })[0];
+    expect(tree.root.findAll((i) => i.props.accessibilityLabel === "About this section")).toHaveLength(0);
+    expect(JSON.stringify(card.findAll((i) => i.props.accessibilityRole === "header").map((i) => i.props.children))).toContain("Today");
   });
-  it("shows Edit goal as a quiet text button, and Show all nutrition as a disclosure row at the bottom", async () => {
+  it("makes the numbers the goal button and Details a row at the bottom, each at least 44 points tall", async () => {
     const log = await a_logged_day();
     await log.set_goals({ daily: 2000 });
     const tree = await render(with_settings(true));
     await settle();
-    for (const label of ["Edit goal"]) {
-      const button = tree.root.findAllByProps({ accessibilityLabel: label }).filter((i) => i.props.onPress)[0];
-      const style = Object.assign(
-        {},
-        ...[(button.props.style as (s: { pressed: boolean }) => unknown)({ pressed: false })].flat(3).filter(Boolean),
-      );
-      expect(style.borderWidth ?? 0, label).toBe(0);
-      expect(style.minHeight).toBeGreaterThanOrEqual(44);
-    }
     const card = tree.root.findAllByProps({ testID: "log-today" })[0];
-    const toggle = () => tree.root.findAllByProps({ testID: "log-nutrition-toggle" }).filter((i) => i.props.onPress)[0];
-    expect(card.findAll((i) => i === toggle())).toHaveLength(1);
-    expect(toggle().props.accessibilityState).toEqual({ expanded: false });
-    const chevron = () => tree.root.findAllByProps({ testID: "log-nutrition-chevron" })[0];
-    expect(chevron().props.style).toEqual({ transform: [{ rotate: "0deg" }] });
-    await press(tree, "Show all nutrition");
-    expect(toggle().props.accessibilityLabel).toBe("Hide nutrition");
-    expect(toggle().props.accessibilityState).toEqual({ expanded: true });
-    expect(chevron().props.style).toEqual({ transform: [{ rotate: "180deg" }] });
+    const goal = card.findAll((i) => i.props.accessibilityLabel === "Edit daily goal" && typeof i.props.onPress === "function")[0];
+    expect(String(goal.props.accessibilityHint)).toMatch(/of 2,000 cal\. About [\d,]+ to go/);
+    const details = card.findAll((i) => i.props.testID === "log-nutrition-toggle" && typeof i.props.onPress === "function")[0];
+    const style = Object.assign(
+      {},
+      ...[(details.props.style as (s: { pressed: boolean }) => unknown)({ pressed: false })].flat(3).filter(Boolean),
+    );
+    expect(style.minHeight).toBeGreaterThanOrEqual(44);
+    // The round + for water is a 44-point target too.
+    const plus = card.findAll((i) => i.props.accessibilityLabel === "Add a glass of water" && typeof i.props.onPress === "function")[0];
+    const plus_style = Object.assign(
+      {},
+      ...[(plus.props.style as (s: { pressed: boolean }) => unknown)({ pressed: false })].flat(3).filter(Boolean),
+    );
+    expect(plus_style.width).toBeGreaterThanOrEqual(44);
+    await press(tree, "Nutrition details");
+    expect(text(tree)).toContain("Today's nutrition");
   });
 });
 
@@ -957,7 +980,7 @@ describe("Add food or drink (E1-E4)", () => {
   });
 });
 
-it("keeps all six nutrient markers visible on an empty day without filling the ring, in both themes", async () => {
+it("keeps the macro bars and every nutrient marker visible on an empty day without filling the ring, in both themes", async () => {
   const { contrast_ratio } = await import("../src/ui/contrast");
   const { DARK_COLORS, LIGHT_COLORS } = await import("../src/ui/palette");
   for (const scheme of ["light", "dark"] as const) {
@@ -967,8 +990,13 @@ it("keeps all six nutrient markers visible on an empty day without filling the r
     mocks.app = { log, set_current: vi.fn() };
     const tree = await render(with_settings(true));
     await settle();
-    await press(tree, "Show all nutrition");
-    for (const key of ["sugar_g", "fiber_g", "saturated_fat_g", "sodium_mg", "fruit_veg_servings", "water"]) {
+    // Protein, Carbs and Fat are empty bars at 0 g; the rest are in Details, each with its marker.
+    for (const key of ["protein", "carbs", "fat"]) {
+      const fill = tree.root.findAllByProps({ testID: `macro-fill-${key}` })[0];
+      expect(JSON.stringify(fill.props.style)).toContain('"width":"0%"');
+    }
+    await press(tree, "Nutrition details");
+    for (const key of ["sugar_g", "fiber_g", "saturated_fat_g", "sodium_mg", "fruit_veg_servings"]) {
       const dot = tree.root.findAllByProps({ testID: `nutrient-dot-${key}` })[0];
       const color = (dot.props.style as { backgroundColor?: string }[])[1].backgroundColor!;
       expect(color).toMatch(/^#[0-9A-F]{6}$/i);
