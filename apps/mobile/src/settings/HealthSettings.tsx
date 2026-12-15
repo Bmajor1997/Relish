@@ -49,7 +49,7 @@ export function HealthSettings() {
           />
         )}
         <Preference label={WATER_GLASS_SIZE} value={`${glass} fl oz`} expanded={editor === "water"} on_press={() => toggle_editor("water")}>
-          <Text style={[type.muted, styles.hint]}>Amount added by “+ 1 glass” in the Log.</Text>
+          <Text style={[type.muted, styles.hint]}>Amount added each time you tap + on Water in the Log.</Text>
           <View accessibilityRole="radiogroup" accessibilityLabel={WATER_GLASS_SIZE}>
             {WATER_GLASS_SIZES.map((size) => (
               <Choice

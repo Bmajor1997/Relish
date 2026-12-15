@@ -73,6 +73,13 @@ it("leaves unlogged dates empty and excludes incomplete days, without losing kno
   expect(wrap?.macros[0]).toMatchObject({ grams: 30, partial: true });
   expect(await log.get_sunday_wrap(new Date(2026, 11, 21, 7))).toBeNull();
 
+  await log.add_manual({ kind: "meal", name: "Soup", at: "2026-12-19T13:00" });
+  expect(await log.get_sunday_wrap(sunday)).toMatchObject({
+    favorite: null,
+    most_logged: null,
+    text_foods: ["Eggs", "Soup", "Dinner"],
+  });
+
   expect(await log.claim_wrap_ring("2026-12-20")).toBe("new");
   expect(await log.claim_wrap_ring("2026-12-20")).toBe("unwatched");
   await log.mark_wrap_watched("2026-12-20");

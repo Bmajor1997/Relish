@@ -35,6 +35,7 @@ export function sunday_wrap(entries: readonly LogEntry[], date: Date, goal: numb
   const logged = Array.from(by_day.values()).flat();
   const totals = day_extras(logged);
   const favorites = new Map<string, { title: string; count: number }>();
+  const text_foods = new Map<string, string>();
   const recipes = new Map<string, { title: string; id: string | undefined; kind: LogEntry["kind"] }>();
   for (const entry of logged) {
     const title = entry.manual ? entry.name : entry.recipe.title;
@@ -42,9 +43,11 @@ export function sunday_wrap(entries: readonly LogEntry[], date: Date, goal: numb
     const favorite = favorites.get(key);
     if (favorite) favorite.count += 1;
     else favorites.set(key, { title, count: 1 });
-    if (!entry.manual && !entry.mine) recipes.set(key, { title, id: entry.bundled_id, kind: entry.kind });
+    if (!entry.manual && entry.bundled_id) recipes.set(key, { title, id: entry.bundled_id, kind: entry.kind });
+    else if (key) text_foods.set(key, title);
   }
-  const most_logged = logged_days.reduce<(typeof days)[number] | null>((best, day) => (!best || day.count > best.count ? day : best), null);
+  const [first, second] = [...favorites.values()].sort((a, b) => b.count - a.count);
+  const [busiest, next_day] = [...logged_days].sort((a, b) => b.count - a.count);
   return {
     days,
     logged_days: logged_days.length,
@@ -61,9 +64,10 @@ export function sunday_wrap(entries: readonly LogEntry[], date: Date, goal: numb
       grams: totals.known[key] ? totals[key] : null,
       partial: totals.known[key] < logged.length,
     })),
-    favorite: [...favorites.values()].sort((a, b) => b.count - a.count)[0] ?? null,
+    favorite: first && first.count >= 2 && first.count > (second?.count ?? 0) ? first : null,
     recipes: [...recipes.values()],
-    most_logged,
+    text_foods: [...text_foods].filter(([key]) => !recipes.has(key)).map(([, title]) => title),
+    most_logged: busiest && busiest.count > (next_day?.count ?? 0) ? busiest : null,
     water_fl_oz: dates.reduce((sum, day) => sum + (water[day]?.fl_oz ?? 0), 0),
     // Fruit is added day by day: each day's 100% juice counts once, up to one serving.
     fruit: totals.known.fruit_servings ? Array.from(by_day.values()).reduce((sum, day) => sum + day_extras(day).fruit_servings, 0) : null,

@@ -38,27 +38,30 @@ export function SettingsScreen({
   const styles = useThemedStyles(create_styles);
   const insets = useSafeAreaInsets();
   return (
-    <ScrollView
-      keyboardShouldPersistTaps="handled"
-      style={styles.screen}
-      contentContainerStyle={[styles.content, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 32 }]}
-    >
-      {back && (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={back_label === "Back" ? back_label : `Back to ${back_label}`}
-          onPress={on_back ?? (() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/settings")))}
-          style={styles.back}
-        >
-          <Ionicons name="chevron-back" size={22} color={colors.accentInk} />
-          <Text style={type.body}>{back_label}</Text>
-        </Pressable>
-      )}
-      <Text accessibilityRole="header" style={type.display}>
-        {title}
-      </Text>
-      {children}
-    </ScrollView>
+    <View style={styles.screen}>
+      <View testID="settings-status-bar" accessible={false} style={{ height: insets.top, backgroundColor: colors.background }} />
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        style={styles.scroll}
+        contentContainerStyle={[styles.content, { paddingTop: 24, paddingBottom: insets.bottom + 32 }]}
+      >
+        {back && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={back_label === "Back" ? back_label : `Back to ${back_label}`}
+            onPress={on_back ?? (() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/settings")))}
+            style={styles.back}
+          >
+            <Ionicons name="chevron-back" size={22} color={colors.accentInk} />
+            <Text style={type.body}>{back_label}</Text>
+          </Pressable>
+        )}
+        <Text accessibilityRole="header" style={type.display}>
+          {title}
+        </Text>
+        {children}
+      </ScrollView>
+    </View>
   );
 }
 export function Group({ title, children }: { title?: string; children: ReactNode }) {
@@ -214,6 +217,7 @@ export function ChoiceChips<T extends string>({
 }
 const create_styles = (colors: Palette, type = create_type(colors)) =>
   StyleSheet.create({
+    scroll: { flex: 1 },
     screen: { flex: 1, backgroundColor: colors.background },
     content: { paddingHorizontal: 20, gap: 24, width: "100%", maxWidth: 720, alignSelf: "center" },
     back: { flexDirection: "row", alignItems: "center", minHeight: 48, gap: 8, alignSelf: "flex-start" },

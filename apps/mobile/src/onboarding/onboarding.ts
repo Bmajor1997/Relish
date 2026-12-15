@@ -15,7 +15,7 @@ export type Entry = "create" | "sign-in";
 /**
  * `goals`: "What would you like more of?" (empty is "None of these"). `show_calories`: Settings' "Show calories"
  * switch; when off, calories are hidden everywhere. `water_glass_fl_oz`: Settings' "Water glass size", what the
- * Log's "+ 1 glass" adds. All are kept with the other answers, on this device.
+ * Log’s Water + button adds. All are kept with the other answers, on this device.
  */
 export type Onboarding = {
   estimate_privacy_seen?: boolean;

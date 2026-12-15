@@ -154,7 +154,7 @@ function Taste() {
           />
         </View>
       </Group>
-      <Text style={type.muted}>{'Recipes open in your diet. For others, use "Make it…" on a recipe.'}</Text>
+      <Text style={type.muted}>{'Recipes open in your diet. Use "Make it…" for others.'}</Text>
     </>
   );
 }
@@ -326,7 +326,7 @@ function Account() {
       <Group>
         <Row
           label="Sign out"
-          detail="Your saved recipes stay with your account"
+          detail="Saved recipes stay with your account"
           icon="log-out-outline"
           trailing={null}
           onPress={() => {
@@ -363,7 +363,7 @@ function Account() {
         <Group>
           <Row
             label="Delete account"
-            detail="Permanently removes your account and saved recipes"
+            detail="Removes your account and recipes for good"
             icon="trash-outline"
             trailing={null}
             danger
@@ -495,7 +495,7 @@ function Preferences() {
         />
         <Toggle
           label="Keep offline cover photos"
-          detail="Save a cover photo with each new recipe."
+          detail="Save a photo with each new recipe"
           value={state.values.saveCoverPhotos}
           disabled={!state.ready || state.busy}
           onChange={(v) => void state.update("saveCoverPhotos", v)}

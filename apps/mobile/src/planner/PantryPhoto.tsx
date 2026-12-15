@@ -45,7 +45,7 @@ export function PantryPhoto({
     try {
       if (await require_premium("pantry")) set_camera(true);
     } catch (error) {
-      set_problem((error as Error).message || "Couldn't check your plan. Please try again.");
+      set_problem((error as Error).message || "Couldn't check your Premium status. Check your connection and try again.");
     }
   }
 
