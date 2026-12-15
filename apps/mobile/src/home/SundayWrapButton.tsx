@@ -300,10 +300,7 @@ function story_pages(wrap: SundayWrap, show_calories: boolean): StoryPage[] {
     detail: wrap.favorite ? `You logged ${wrap.favorite.title} most often.` : "Foods and drinks you log will show up here.",
   });
   const best = wrap.most_logged ? `${weekday(wrap.most_logged.date)} had the most food and drink entries. ` : "";
-  const produce =
-    wrap.fruit_veg === null
-      ? "Fruit and veg totals are unknown."
-      : `${wrap.fruit_veg_partial ? "At least " : "About "}${(Math.round(wrap.fruit_veg * 10) / 10).toLocaleString()} servings of fruit and veg.`;
+  const produce = `${servings_line(wrap.fruit, wrap.fruit_partial, "fruit")} ${servings_line(wrap.veg, wrap.veg_partial, "vegetables")}`;
   pages.push({
     kind: "highlights",
     title: `${wrap.water_fl_oz.toLocaleString()} fl oz of water`,
@@ -336,3 +333,10 @@ const styles = StyleSheet.create({
   small: { color: WRAP_INK, fontSize: 14, lineHeight: 20 },
   bottom: { paddingHorizontal: 20, paddingVertical: 8, gap: 8 },
 });
+
+/** "About 6 servings of fruit." or "Vegetable totals are unknown." for the highlights page. */
+export function servings_line(n: number | null, partial: boolean, what: "fruit" | "vegetables"): string {
+  if (n === null) return `${what === "fruit" ? "Fruit" : "Vegetable"} totals are unknown.`;
+  const amount = Math.round(n * 10) / 10;
+  return `${partial ? "At least " : "About "}${amount.toLocaleString()} serving${amount === 1 ? "" : "s"} of ${what}.`;
+}

@@ -1,4 +1,4 @@
-// The log's healthier parts: protein, fiber, fruit and veg and water under the daily tracker, "+ 1 glass" with Undo,
+// The log's healthier parts: protein, fiber, fruit, vegetables and water under the daily tracker, "+ 1 glass" with Undo,
 // calorie goals kept between 1,200 and 6,000, the disclaimer in the ⓘ
 // sheet, and "Show calories" off leaving no calories anywhere in the log.
 import { createRequire } from "node:module";
@@ -160,7 +160,7 @@ async function a_logged_day() {
     at: now,
     calories: 400,
     estimated: true,
-    extras: { protein_g: 30, fiber_g: 4, fruit_veg_servings: 2 },
+    extras: { protein_g: 30, fiber_g: 4, veg_servings: 2 },
   });
   return log;
 }
@@ -179,7 +179,7 @@ it("shows today's macros as bars, water as its own row with + and Undo, and the 
   await press(tree, "Nutrition details");
   const rows = tree.root.findAllByProps({ testID: "log-extras" })[0];
   const labels = rows.findAll((i) => i.props.accessible === true).map((i) => String(i.props.accessibilityLabel));
-  expect(labels.map((l) => l.split(" ")[0])).toEqual(["Sugar", "Fiber", "Saturated", "Sodium", "Fruit"]);
+  expect(labels.map((l) => l.split(" ")[0])).toEqual(["Sugar", "Fiber", "Saturated", "Sodium", "Fruit", "Vegetables"]);
   expect(labels[1]).toMatch(/^Fiber \d+ grams/);
   const glass = tree.root.findAllByProps({ accessibilityLabel: "Add a glass of water" })[0];
   expect(glass.props.accessibilityRole).toBe("button");
@@ -294,7 +294,7 @@ it("puts the disclaimer and the privacy note in Details (the card no longer has 
   expect(text(tree)).toContain("Only you can see your log");
 });
 
-it("with Show calories off, the log says nothing about calories and still shows protein, fiber, fruit and veg and water", async () => {
+it("with Show calories off, the log says nothing about calories and still shows protein, fiber, fruit, vegetables and water", async () => {
   const log = await a_logged_day();
   await log.set_goal(2000);
   const tree = await render(with_settings(false));
@@ -307,7 +307,7 @@ it("with Show calories off, the log says nothing about calories and still shows 
   expect(all).toContain("Protein");
   expect(all).toContain("Carbs");
   expect(all).toContain("Fiber");
-  expect(all).toContain("Fruit and veg");
+  expect(all).toContain("Vegetables");
   expect(all).toContain("Water");
   expect(tree.root.findAllByProps({ testID: "calorie-bar" })).toHaveLength(0);
 });
@@ -324,7 +324,7 @@ it("carries the estimate's extras into a typed entry, scaled to the portion", as
         calories: 300,
         protein_g: 20,
         fiber_g: 6,
-        fruit_veg_servings: 2,
+        veg_servings: 2,
         confidence: "medium",
       },
       { name: "b", quantity: 1, unit: "slice", grams_or_ml: 30, calories: 80, protein_g: 3, fiber_g: null, confidence: "medium" },
@@ -333,7 +333,7 @@ it("carries the estimate's extras into a typed entry, scaled to the portion", as
     understood_as: "a, b",
   });
   const extras = estimate_extras(answer, 0.5);
-  expect(extras).toMatchObject({ protein_g: 11.5, fiber_g: null, fruit_veg_servings: null, carbs_g: null, fat_g: null });
+  expect(extras).toMatchObject({ protein_g: 11.5, fiber_g: null, veg_servings: null, carbs_g: null, fat_g: null });
   expect(() => parse_estimate({ ...answer, items: [{ ...answer.items[0], protein_g: -1 }], total_calories: 300 })).toThrow();
   expect(() => parse_estimate({ ...answer, items: [{ ...answer.items[0], fiber_g: 1e6 }], total_calories: 300 })).toThrow();
 });
@@ -345,7 +345,7 @@ const calories_off = (node: ReactElement) =>
     node,
   );
 
-it("with Show calories off, the Add food or drink form shows protein, fiber and fruit and veg instead of calories", async () => {
+it("with Show calories off, the Add food or drink form shows protein, fiber, fruit and vegetables instead of calories", async () => {
   const log = create_portion_log(memory_storage(), "u1");
   const calorie_estimate = vi.fn(async () => ({
     items: [
@@ -357,7 +357,7 @@ it("with Show calories off, the Add food or drink form shows protein, fiber and 
         calories: 420,
         protein_g: 28,
         fiber_g: 5,
-        fruit_veg_servings: 1,
+        veg_servings: 1,
         confidence: "medium",
       },
     ],
@@ -373,7 +373,7 @@ it("with Show calories off, the Add food or drink form shows protein, fiber and 
   await settle();
   expect(calorie_estimate).toHaveBeenCalled();
   const shown = text(tree);
-  expect(shown).toContain("About 28 g protein · 5 g fiber · 1 serving of fruit and veg");
+  expect(shown).toContain("About 28 g protein · 5 g fiber · 1 serving of vegetables");
   expect(shown).not.toMatch(/calorie/i);
   expect(tree.root.findAllByProps({ accessibilityLabel: "Edit calories" })).toHaveLength(0);
 });
@@ -417,7 +417,7 @@ it("visibly marks unknown and partial daily nutrients instead of showing complet
       name: "Known entry",
       calories: 200,
       at,
-      extras: { protein_g: 20, fiber_g: 5, fruit_veg_servings: 1 },
+      extras: { protein_g: 20, fiber_g: 5, veg_servings: 1 },
     });
   });
   await settle();
@@ -455,7 +455,7 @@ it("splits the calorie ring into colored arcs by source, with a legend of amount
     at,
     calories: 477,
     estimated: true,
-    extras: { protein_g: 34, carbs_g: 81, fat_g: 1, fiber_g: 9, fruit_veg_servings: 1, sugar_g: 6 },
+    extras: { protein_g: 34, carbs_g: 81, fat_g: 1, fiber_g: 9, veg_servings: 1, sugar_g: 6 },
   });
   // Wine: 4 g of carbs (16 calories); the rest is alcohol, which goes in Other.
   await log.add_manual({
@@ -463,7 +463,7 @@ it("splits the calorie ring into colored arcs by source, with a legend of amount
     name: "Glass of wine",
     at,
     calories: 120,
-    extras: { protein_g: 0, carbs_g: 4, fat_g: 0, fiber_g: 0, fruit_veg_servings: 0 },
+    extras: { protein_g: 0, carbs_g: 4, fat_g: 0, fiber_g: 0, veg_servings: 0 },
   });
   motion_mock.reduced = true;
   onTestFinished(() => {
@@ -747,7 +747,7 @@ async function a_usual_month() {
     name: "Coffee",
     calories: 5,
     estimated: true,
-    extras: { protein_g: 0, fiber_g: 0, fruit_veg_servings: 0, carbs_g: 1 },
+    extras: { protein_g: 0, fiber_g: 0, veg_servings: 0, carbs_g: 1 },
   };
   for (const n of [1, 2, 3, 4]) await log.add_manual({ ...coffee, at: days_ago(n) });
   for (const n of [1, 2, 3]) await log.add_manual({ kind: "cocktail", name: "Water", at: days_ago(n, 9), calories: 0 });
@@ -996,7 +996,7 @@ it("keeps the macro bars and every nutrient marker visible on an empty day witho
       expect(JSON.stringify(fill.props.style)).toContain('"width":"0%"');
     }
     await press(tree, "Nutrition details");
-    for (const key of ["sugar_g", "fiber_g", "saturated_fat_g", "sodium_mg", "fruit_veg_servings"]) {
+    for (const key of ["sugar_g", "fiber_g", "saturated_fat_g", "sodium_mg", "fruit_servings", "veg_servings"]) {
       const dot = tree.root.findAllByProps({ testID: `nutrient-dot-${key}` })[0];
       const color = (dot.props.style as { backgroundColor?: string }[])[1].backgroundColor!;
       expect(color).toMatch(/^#[0-9A-F]{6}$/i);

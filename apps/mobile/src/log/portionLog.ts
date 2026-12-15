@@ -97,21 +97,23 @@ const STORED_CAPS: Record<ExtraKey | "alcohol_g", number> = {
   fiber_g: ESTIMATE_MAX_FIBER_G,
   saturated_fat_g: ESTIMATE_MAX_SATURATED_FAT_G,
   sodium_mg: ESTIMATE_MAX_SODIUM_MG,
-  fruit_veg_servings: ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
+  fruit_servings: ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
+  veg_servings: ESTIMATE_MAX_FRUIT_VEG_SERVINGS,
 };
 
 /**
- * The extras as stored: each a number in range or null. Anything else is dropped. The nutrients added after protein,
- * fiber and fruit and veg are kept only when present, so older entries stay exactly as they were.
+ * The extras as stored: each a number in range or null. Anything else is dropped. The nutrients added after protein
+ * and fiber are kept only when present, so older entries stay exactly as they were. An older combined fruit-and-veg
+ * number can't be split into fruit and vegetables, so it's dropped (read as not known).
  */
 export function parse_extras(v: unknown): DayExtras | undefined {
   if (!v || typeof v !== "object") return undefined;
   const x = v as Record<string, unknown>;
   const one = (n: unknown, max: number) => (typeof n === "number" && Number.isFinite(n) && n >= 0 && n <= max ? n : null);
-  const out: DayExtras = { protein_g: null, fiber_g: null, fruit_veg_servings: null };
+  const out: DayExtras = { protein_g: null, fiber_g: null };
   for (const key of [...EXTRA_KEYS, "alcohol_g"] as const) {
     const value = one(x[key], STORED_CAPS[key] * MAX_AMOUNT);
-    if (value !== null || key === "protein_g" || key === "fiber_g" || key === "fruit_veg_servings") out[key] = value;
+    if (value !== null || key === "protein_g" || key === "fiber_g") out[key] = value;
   }
   return ([...EXTRA_KEYS, "alcohol_g"] as const).every((key) => out[key] == null) ? undefined : out;
 }

@@ -19,11 +19,13 @@ const memory = () => {
 
 describe("log extras and water", () => {
   it("keeps valid extras and reads bad ones as unknown", () => {
-    expect(parse_extras({ protein_g: 20, fiber_g: -1, fruit_veg_servings: "2" })).toEqual({
+    expect(parse_extras({ protein_g: 20, fiber_g: -1, veg_servings: "2", fruit_servings: 1 })).toEqual({
       protein_g: 20,
       fiber_g: null,
-      fruit_veg_servings: null,
+      fruit_servings: 1,
     });
+    // An entry saved when fruit and veg were one number: it can't be split, so neither is known.
+    expect(parse_extras({ protein_g: 5, fiber_g: 1, fruit_veg_servings: 2 })).toEqual({ protein_g: 5, fiber_g: 1 });
     expect(parse_extras({ protein_g: Number.NaN })).toBeUndefined();
     expect(parse_extras(null)).toBeUndefined();
   });
@@ -69,7 +71,8 @@ describe("log extras and water", () => {
     const two = entry_extras({ id: "b", kind: "meal", at: "2026-12-07T12:00", recipe, version: "Regular", amount: 2 });
     expect(one.protein_g).toBeGreaterThan(5);
     expect(two.protein_g).toBeCloseTo(one.protein_g! * 2, 0);
-    expect(one.fruit_veg_servings).toBeGreaterThan(0);
+    expect(one.veg_servings).toBeGreaterThan(0);
+    expect(two.veg_servings).toBeCloseTo(one.veg_servings! * 2, 0);
   });
 });
 

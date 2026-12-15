@@ -1,7 +1,7 @@
 // The Log's Today card, laid out as one piece: the ring and today's numbers ("1,093 of 2,000 cal", "907 left"), which
 // open the goal editor when tapped; Protein, Carbs and Fat as thin bars (always there, even at 0 g); water as its own
 // row with a round + button; and a quiet "Details" link that opens the rest (sugar, fiber, saturated fat, sodium, fruit
-// and veg) in a sheet. No ⓘ button and no separate "Edit goal" or "Show all nutrition" rows.
+// and vegetables) in a sheet. No ⓘ button and no separate "Edit goal" or "Show all nutrition" rows.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
@@ -199,7 +199,7 @@ export function TodaySummary({
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Nutrition details"
-        accessibilityHint="Opens sugar, fiber, saturated fat, sodium, and fruit and veg for today"
+        accessibilityHint="Opens sugar, fiber, saturated fat, sodium, fruit and vegetables for today"
         onPress={() => set_details(true)}
         style={({ pressed }) => [styles.details, pressed_style(pressed)]}
         testID="log-nutrition-toggle"

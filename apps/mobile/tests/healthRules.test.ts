@@ -16,7 +16,7 @@ import {
   check_calorie_goal,
   extra_part,
   extra_totals,
-  fruit_veg_servings,
+  produce_servings,
   main_parts,
   more_parts,
   LOW_GOAL_MESSAGE,
@@ -410,19 +410,19 @@ describe("the log", () => {
     expect(check_calorie_goal(6001).ok).toBe(false);
     expect(check_calorie_goal(Number.NaN).ok).toBe(false);
   });
-  it("adds up protein, fiber and fruit and veg, keeping unknowns apart", () => {
+  it("adds up protein, fiber, fruit and vegetables, keeping unknowns apart", () => {
     const totals = extra_totals([
-      { protein_g: 30, fiber_g: 5, fruit_veg_servings: 2 },
-      { protein_g: null, fiber_g: null, fruit_veg_servings: null },
-      { protein_g: 12.4, fiber_g: 3, fruit_veg_servings: 1.5 },
+      { protein_g: 30, fiber_g: 5, veg_servings: 2, fruit_servings: 1 },
+      { protein_g: null, fiber_g: null, veg_servings: null },
+      { protein_g: 12.4, fiber_g: 3, veg_servings: 1.5 },
     ]);
     expect(totals).toMatchObject({
       entries: 3,
       protein_g: 42.4,
       fiber_g: 8,
-      fruit_veg_servings: 3.5,
+      veg_servings: 3.5,
       missing: 1,
-      known: { protein_g: 2, fiber_g: 2, fruit_veg_servings: 2, carbs_g: 0, fat_g: 0 },
+      known: { protein_g: 2, fiber_g: 2, veg_servings: 2, carbs_g: 0, fat_g: 0 },
     });
     expect([...main_parts(totals), ...more_parts(totals, 1)].map((p) => `${p.label} ${p.value}`)).toEqual([
       "Protein At least 42 g (partial)",
@@ -432,25 +432,27 @@ describe("the log", () => {
       "Fiber At least 8 g (partial)",
       "Saturated fat —",
       "Sodium —",
-      "Fruit and veg At least 3.5 servings (partial)",
+      "Fruit At least 1 serving (partial)",
+      "Vegetables At least 3.5 servings (partial)",
       "Water 1 glass",
     ]);
-    expect(fruit_veg_servings(160, 0)).toBe(2);
-    expect(fruit_veg_servings(null, null)).toBeNull();
+    expect(produce_servings(160)).toBe(2);
+    expect(produce_servings(40)).toBe(0.5);
+    expect(produce_servings(null)).toBeNull();
   });
 });
 
 it("daily nutrient displays hide unknown numbers, and keep partial and measured zero values apart", () => {
-  const unknown = { protein_g: null, fiber_g: null, fruit_veg_servings: null };
+  const unknown = { protein_g: null, fiber_g: null, veg_servings: null };
   // Nothing logged today knows it: "—" on screen and "not known" for screen readers, never "0 g".
   const nothing = main_parts(extra_totals([unknown]));
   expect(nothing.map((p) => p.value)).toEqual(["—", "—", "—"]);
   expect(nothing.map((p) => p.spoken)).toEqual(["not known", "not known", "not known"]);
   expect(main_parts(extra_totals([])).map((p) => p.value)).toEqual(["—", "—", "—"]);
-  const partial = extra_totals([{ protein_g: 20, fiber_g: null, fruit_veg_servings: 0 }, unknown]);
+  const partial = extra_totals([{ protein_g: 20, fiber_g: null, veg_servings: 0 }, unknown]);
   expect(extra_part(partial, "protein_g")).toMatchObject({ value: "At least 20 g (partial)", spoken: "at least 20 grams, partial" });
-  expect(more_parts(partial, 0).map((p) => p.value)).toEqual(["—", "—", "—", "—", "At least 0 servings (partial)", "0 glasses"]);
-  const zero = extra_totals([{ protein_g: 0, fiber_g: 0, fruit_veg_servings: 0, carbs_g: 0, fat_g: 0, sodium_mg: 0 }]);
+  expect(more_parts(partial, 0).map((p) => p.value)).toEqual(["—", "—", "—", "—", "—", "At least 0 servings (partial)", "0 glasses"]);
+  const zero = extra_totals([{ protein_g: 0, fiber_g: 0, veg_servings: 0, carbs_g: 0, fat_g: 0, sodium_mg: 0 }]);
   expect(main_parts(zero).map((p) => p.value)).toEqual(["0 g", "0 g", "0 g"]);
   expect(extra_part(zero, "sodium_mg")).toMatchObject({ value: "0 mg", spoken: "0 milligrams" });
   expect(extra_part(extra_totals([{ ...unknown, sodium_mg: 1234.4 }]), "sodium_mg").value).toBe("1,234 mg");

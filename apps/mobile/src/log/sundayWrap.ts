@@ -65,8 +65,10 @@ export function sunday_wrap(entries: readonly LogEntry[], date: Date, goal: numb
     recipes: [...recipes.values()],
     most_logged,
     water_fl_oz: dates.reduce((sum, day) => sum + (water[day]?.fl_oz ?? 0), 0),
-    fruit_veg: totals.known.fruit_veg_servings ? totals.fruit_veg_servings : null,
-    fruit_veg_partial: totals.known.fruit_veg_servings < logged.length,
+    fruit: totals.known.fruit_servings ? totals.fruit_servings : null,
+    fruit_partial: totals.known.fruit_servings < logged.length,
+    veg: totals.known.veg_servings ? totals.veg_servings : null,
+    veg_partial: totals.known.veg_servings < logged.length,
   };
 }
 

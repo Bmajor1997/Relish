@@ -1,4 +1,4 @@
-// The log's extra totals (protein, carbs, fat, sugar, fiber, saturated fat, sodium, fruit and veg, water) and its
+// The log's extra totals (protein, carbs, fat, sugar, fiber, saturated fat, sodium, fruit, vegetables, water) and its
 // Monday-to-Sunday look-back. Plain facts: no
 // scores, grades or streaks.
 import { CALORIE_GOAL_MAX, CALORIE_GOAL_MIN, FRUIT_VEG_SERVING_G } from "./rules";
@@ -12,19 +12,20 @@ export const EXTRA_KEYS = [
   "fiber_g",
   "saturated_fat_g",
   "sodium_mg",
-  "fruit_veg_servings",
+  "fruit_servings",
+  "veg_servings",
 ] as const;
 export type ExtraKey = (typeof EXTRA_KEYS)[number];
 /**
  * The per-item extras. null (or, for the nutrients added later, missing) means not known, never zero. Entries saved
- * before carbs, fat, sugar, saturated fat and sodium were tracked simply don't have them.
+ * before carbs, fat, sugar, saturated fat and sodium were tracked simply don't have them, and entries saved when fruit and
+ * vegetables were one combined number have neither (that number can't be split, so it reads as not known).
  */
 export type DayExtras = {
   alcohol_g?: number | null;
   protein_g: number | null;
   fiber_g: number | null;
-  fruit_veg_servings: number | null;
-} & Partial<Record<Exclude<ExtraKey, "protein_g" | "fiber_g" | "fruit_veg_servings">, number | null>>;
+} & Partial<Record<Exclude<ExtraKey, "protein_g" | "fiber_g">, number | null>>;
 export type ExtraTotals = Record<ExtraKey, number> & {
   entries: number;
   /** Entries that know none of the extras. */
@@ -39,11 +40,12 @@ export const extra_of = (item: DayExtras, key: ExtraKey): number | null => {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
 };
 
-/** Fruit and veg servings in a serving of a recipe, from its grams of vegetables and whole fruit (80 g a serving). */
-export function fruit_veg_servings(veg_g: number | null, fruit_g: number | null): number | null {
-  if (veg_g === null && fruit_g === null) return null;
-  return Math.round((((veg_g ?? 0) + (fruit_g ?? 0)) / FRUIT_VEG_SERVING_G) * 10) / 10;
+/** Fruit, or vegetable, servings in a serving of a recipe, from its grams of whole fruit or of vegetables (80 g a serving). */
+export function produce_servings(grams: number | null): number | null {
+  return grams === null ? null : Math.round((grams / FRUIT_VEG_SERVING_G) * 10) / 10;
 }
+/** Servings are shown to the nearest half. */
+const SERVING_KEYS: readonly ExtraKey[] = ["fruit_servings", "veg_servings"];
 
 const zeros = () => Object.fromEntries(EXTRA_KEYS.map((key) => [key, 0])) as Record<ExtraKey, number>;
 
@@ -71,7 +73,8 @@ export const EXTRA_LABELS: Record<ExtraKey, { label: string; unit: string; spoke
   fiber_g: { label: "Fiber", unit: "g", spoken: "grams" },
   saturated_fat_g: { label: "Saturated fat", unit: "g", spoken: "grams" },
   sodium_mg: { label: "Sodium", unit: "mg", spoken: "milligrams" },
-  fruit_veg_servings: { label: "Fruit and veg", unit: "serving", spoken: "serving" },
+  fruit_servings: { label: "Fruit", unit: "serving", spoken: "serving" },
+  veg_servings: { label: "Vegetables", unit: "serving", spoken: "serving" },
 };
 
 /** One shown nutrient: `value` on screen, `spoken` for screen readers ("—" is read as "not known"). */
@@ -95,7 +98,7 @@ export const NOT_KNOWN_MARK = "—";
 export function extra_part(totals: ExtraTotals, key: ExtraKey): ExtraPart {
   const { label, unit, spoken } = EXTRA_LABELS[key];
   if (totals.known[key] === 0) return { key, label, value: NOT_KNOWN_MARK, spoken: "not known" };
-  const amount = key === "fruit_veg_servings" ? Math.round(totals[key] * 2) / 2 : Math.round(totals[key]);
+  const amount = SERVING_KEYS.includes(key) ? Math.round(totals[key] * 2) / 2 : Math.round(totals[key]);
   const under_a_gram = unit === "g" && grams_text(totals[key]) === "<1";
   const plural = unit === "serving" && amount !== 1 ? "s" : "";
   const shown = `${under_a_gram ? "<1" : amount.toLocaleString("en-US")} ${unit}${plural}`;
@@ -121,13 +124,14 @@ export const MORE_EXTRAS = [
   "fiber_g",
   "saturated_fat_g",
   "sodium_mg",
-  "fruit_veg_servings",
+  "fruit_servings",
+  "veg_servings",
 ] as const satisfies readonly ExtraKey[];
 
 /** "Protein 34 g", "Carbs 81 g", "Fat 31 g". */
 export const main_parts = (totals: ExtraTotals): ExtraPart[] => MAIN_EXTRAS.map((key) => extra_part(totals, key));
 
-/** Sugar, Fiber, Saturated fat, Sodium, Fruit and veg and Water, for "Show all nutrition". */
+/** Sugar, Fiber, Saturated fat, Sodium, Fruit, Vegetables and Water, for "Show all nutrition". */
 export const more_parts = (totals: ExtraTotals, water_glasses: number, water_fl_oz?: number): ExtraPart[] => [
   ...MORE_EXTRAS.map((key) => extra_part(totals, key)),
   water_part(water_glasses, water_fl_oz),

@@ -603,7 +603,7 @@ it("a recent estimated drink keeps its alcohol and macros when logged again", as
     at: "2026-12-09T19:00",
     calories: 150,
     estimated: true,
-    extras: { protein_g: 2, carbs_g: 13, fat_g: 0, fiber_g: null, fruit_veg_servings: null, alcohol_g: 14 },
+    extras: { protein_g: 2, carbs_g: 13, fat_g: 0, fiber_g: null, veg_servings: null, alcohol_g: 14 },
   });
   mocks.app = { log, user: { uid: "recent-beer" }, api: { calorie_estimate: vi.fn() } };
   const saved = vi.fn();
