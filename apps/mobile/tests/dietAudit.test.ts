@@ -127,6 +127,35 @@ const dish = (title: string, items: string[], extra: Partial<Recipe> = {}): Reci
 });
 
 describe("diet rules", () => {
+  it("knows regional fish names, and never calls a dish that lists fish or shellfish vegetarian", () => {
+    for (const fish of [
+      "whole sea bass or branzino, cleaned",
+      "sole fillets (Dover or lemon sole)",
+      "red snapper fillets",
+      "hake fillets",
+    ]) {
+      const p = diet_profile(dish("Steamed Fish", [fish, "ginger", "green onions"]), "meal");
+      expect(p.fits, fish).not.toContain("vegetarian");
+      expect(p.fits, fish).not.toContain("vegan");
+    }
+    // A fish the word list doesn't know yet is still caught by the recipe's own allergen list.
+    const unknown = diet_profile(dish("Grilled Barramundi", ["barramundi fillets", "lemon"], { allergens: ["fish"] }), "meal");
+    expect(unknown.fits).not.toContain("vegetarian");
+    expect(unknown.status.vegetarian?.status).toBe("option");
+    // Words that merely contain a fish name are not fish.
+    const ugali = diet_profile(dish("Ugali", ["fine white cornmeal (unga wa mahindi)", "water"]), "meal");
+    expect(ugali.fits).toEqual(expect.arrayContaining(["vegetarian", "vegan"]));
+    expect(diet_profile(dish("Mahi-Mahi Tacos", ["mahi-mahi fillets", "corn tortillas"]), "meal").fits).not.toContain("vegetarian");
+  });
+
+  it("reads flax eggs and cream of tartar as plant ingredients", () => {
+    const p = diet_profile(
+      dish("Vegan Cookies", ["flax eggs (each 1 tbsp ground flaxseed stirred with 3 tbsp water)", "cream of tartar", "flour"]),
+      "meal",
+    );
+    expect(p.fits).toEqual(expect.arrayContaining(["vegetarian", "vegan", "dairy-free"]));
+  });
+
   it("labels what a recipe already meets and offers only what needs a change", () => {
     const p = diet_profile(dish("Lentil Soup", ["brown lentils", "vegetable broth", "olive oil", "onion"]), "meal");
     expect(p.fits).toEqual(expect.arrayContaining(["vegetarian", "vegan", "gluten-free", "dairy-free", "nut-free"]));

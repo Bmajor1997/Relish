@@ -23,6 +23,34 @@ W 120 | chilling the assembled cake
 T The cake contains uncooked kirsch; for children or anyone avoiding alcohol, use only cherry juice in the syrup.
 T Dark chocolate can contain milk and soy lecithin; check the label if those matter.
 S Bake the sponges up to 1 day ahead. The assembled cake keeps, refrigerated, for 2 days.
+@@ vegetarian = same
+@@ vegan | Vegan Black Forest Cake | 50 | 35 | soy, wheat | A moist vegan chocolate cake soaked with kirsch, layered with tart sour cherries and whipped coconut cream, finished with dark chocolate shavings.
+- 2 1/4 | cups | all-purpose flour
+- 1 1/2 | cups | sugar
+- 2/3 | cup | unsweetened cocoa powder
+- 1 1/2 | tsp | baking soda
+- 1/2 | tsp | kosher salt
+- 2 | cups | unsweetened soy milk
+- 2/3 | cup | vegetable oil
+- 2 | tbsp | white vinegar
+- 2 | tsp | vanilla extract
+- 1 | jar | Morello cherries in juice (24 oz), drained, juice reserved
+- 2 | tbsp | cornstarch
+- 1/4 | cup | sugar, for the cherries
+- 1/4 | cup | kirsch (cherry brandy)
+- 2 | cans | coconut cream (13.5 oz each), chilled overnight
+- 1/3 | cup | powdered sugar
+- 2 | oz | vegan dark chocolate, for shaving
+# Heat the oven to 350°F and grease and line two 9-inch cake pans. Whisk the flour, sugar, cocoa, baking soda and salt.
+# Whisk the soy milk, oil, vinegar and vanilla, then stir into the dry ingredients until just smooth. Divide between the pans.
+# Bake for 30 to 35 minutes, until a toothpick comes out clean. Cool completely, then split one cake in half horizontally to make 3 layers.
+# Whisk 1 cup of the reserved cherry juice with the cornstarch and 1/4 cup sugar and simmer for 2 minutes, until thick. Stir in the Morello cherries and cool. Mix the remaining juice with the kirsch.
+# Scoop the firm coconut cream from the chilled cans and whip with the powdered sugar until fluffy. Brush a cake layer with kirsch syrup, spread with coconut cream and half the cherries. Repeat with a second layer, then top with the third layer, brushed with syrup.
+# Cover the top and sides with the remaining coconut cream, scatter with shaved dark chocolate and refrigerate for at least 2 hours before slicing.
+W 120 | chilling the assembled cake
+T The cake contains uncooked kirsch; for children or anyone avoiding alcohol, use only cherry juice in the syrup.
+T Many dark chocolates contain milk; choose one labeled vegan.
+S Bake the cakes up to 1 day ahead. The assembled cake keeps, refrigerated, for 2 days.
 
 @ mochi-ice-cream | Mochi Ice Cream | 12 | 45 | 20 | milk | Japanese-American treats: balls of cold ice cream wrapped in soft, chewy sweet rice dough. Fun to make and endlessly customizable with flavors like matcha, strawberry and mango.
 - 1 | pint | ice cream, any flavor
@@ -40,6 +68,13 @@ W 135 | freezing the ice cream balls, then the filled mochi
 T Glutinous rice flour (mochiko or shiratamako) is gluten-free despite its name; regular rice flour won't give a stretchy dough.
 T Ice cream can contain eggs, nuts or soy; check the label for your chosen flavor.
 S Wrap each mochi in plastic and freeze for up to 2 weeks.
+@@ vegetarian = same
+@@ vegan | Vegan Mochi Ice Cream | 45 | 20 | - | Balls of cold dairy-free ice cream wrapped in soft, chewy sweet rice dough.
+~ ice cream, any flavor => vegan ice cream, any flavor
+~ Scoop the ice cream => Scoop the vegan ice cream
+~ set an ice cream ball => set a ball of vegan ice cream
+T Glutinous rice flour (mochiko or shiratamako) is gluten-free despite its name; regular rice flour won't give a stretchy dough.
+T Dairy-free ice creams are often made with coconut, oat, soy or nuts; check the label for allergens.
 
 @ halo-halo | Halo-Halo | 4 | 25 | 0 | eggs, milk | The Philippines' famous "mix-mix" summer dessert: layers of sweetened beans, jellies and fruit buried under shaved ice and evaporated milk, crowned with purple ube jam, leche flan and ice cream.
 - 1/2 | cup | sweetened red mung beans or adzuki beans
@@ -62,6 +97,16 @@ S Wrap each mochi in plastic and freeze for up to 2 weeks.
 T Most toppings are sold ready-made in jars at Filipino and Asian groceries; try the Flan recipe in this collection for homemade leche flan.
 T Shave the ice in a blender or with a shaved-ice machine; it should be fluffy, not chunky. Check labels on jarred toppings and ice cream for other allergens.
 S Assemble just before serving.
+@@ vegetarian = same
+@@ vegan | Vegan Halo-Halo | 25 | 0 | - | The Philippine "mix-mix" dessert made vegan: sweetened beans, jellies and fruit under shaved ice and coconut milk, crowned with ube jam, sweet potato and dairy-free ice cream.
+~ evaporated milk => full-fat coconut milk
+~ ube halaya (purple yam jam) => vegan ube halaya (made with coconut milk)
+~ leche flan, cut into cubes => sweet potato (camote), steamed and cubed
+~ ice cream (ube or vanilla) => vegan ice cream (ube or coconut)
+~ Pour the evaporated milk over the ice. => Pour the coconut milk over the ice.
+~ the leche flan cubes, a scoop of ice cream => the sweet potato cubes, a scoop of vegan ice cream
+T Most ube halaya is made with condensed milk and butter; look for one made with coconut milk, or make your own.
+T Shave the ice in a blender or with a shaved-ice machine; it should be fluffy, not chunky. Check labels on jarred toppings for other allergens.
 
 @ brigadeiros | Brigadeiros | 24 | 10 | 15 | milk | Brazil's beloved party sweets: condensed milk, cocoa and butter cooked into a glossy fudge, rolled into balls and coated in chocolate sprinkles.
 - 1 | can | sweetened condensed milk (14 oz)
@@ -78,6 +123,18 @@ W 60 | cooling before rolling
 T Don't stop stirring; condensed milk scorches easily.
 T Chocolate sprinkles can contain soy; check the label if that matters.
 S Keep airtight at room temperature for 2 days or refrigerated for 1 week.
+@@ vegetarian = same
+@@ vegan | Vegan Brigadeiros | 10 | 20 | - | Brazil's party sweets made with sweetened condensed coconut milk, cocoa and vegan butter, cooked into a glossy fudge and rolled in vegan chocolate sprinkles.
+~ sweetened condensed milk (14 oz) => sweetened condensed coconut milk (11 oz)
+~ unsalted butter, plus more for your hands => vegan butter, plus more for your hands
+~ chocolate sprinkles => vegan chocolate sprinkles
+~ Put the condensed milk, cocoa powder, butter and salt => Put the condensed coconut milk, cocoa powder, vegan butter and salt
+~ Cook, stirring constantly with a spatula, for 10 to 15 minutes => Cook, stirring constantly with a spatula, for 15 to 20 minutes
+~ Scrape onto a buttered plate => Scrape onto a greased plate
+~ With buttered hands => With greased hands
+~ Roll each ball in the chocolate sprinkles => Roll each ball in the vegan chocolate sprinkles
+T Don't stop stirring; condensed coconut milk scorches easily. Chill for 30 minutes if it's too soft to roll.
+T Many chocolate sprinkles contain milk; choose ones labeled vegan.
 
 @ pasteis-de-nata | Pastéis de Nata | 12 | 40 | 20 | eggs, milk, wheat | Portugal's famous custard tarts: crisp, flaky pastry cups filled with creamy, lemon-and-cinnamon-scented custard and baked in a very hot oven until blistered and caramelized on top.
 - 1 | lb | all-butter puff pastry, thawed
@@ -98,6 +155,28 @@ S Keep airtight at room temperature for 2 days or refrigerated for 1 week.
 # Bake for 12 to 15 minutes, until the pastry is crisp and the custard is set and blistered with dark spots. Cool for 10 minutes and dust with cinnamon.
 T The scorched spots are part of the charm; Lisbon bakeries use ovens hotter than any home oven.
 T The custard sets fully in the hot oven; serve warm or at room temperature on the day they're baked.
+S Best on the day they're made. Recrisp at 400°F for 5 minutes.
+@@ vegetarian = same
+@@ vegan | Vegan Pastéis de Nata | 40 | 20 | soy, wheat | Crisp, flaky vegan pastry cups filled with a creamy lemon-and-cinnamon-scented custard made with soy milk, baked until blistered and caramelized on top.
+- 1 | lb | vegan puff pastry, thawed
+- 1 | cup | sugar
+- 1/3 | cup | water
+- 1 | | cinnamon stick
+- 1 | strip | lemon peel
+- 1 3/4 | cups | unsweetened soy milk, divided
+- 1/4 | cup | cornstarch
+- 1 | tbsp | all-purpose flour
+- 1/8 | tsp | ground turmeric, for color
+- 1 | tbsp | vegan butter
+- 1 | tsp | vanilla extract
+- 1/2 | tsp | ground cinnamon, to serve
+# Roll the puff pastry into a tight log and chill for 20 minutes. Cut into 12 rounds and press each into a cup of a 12-cup muffin tin with wet thumbs, thinning the pastry up the sides. Chill.
+# Simmer the sugar, water, cinnamon stick and lemon peel for 3 minutes, until syrupy. Remove the cinnamon stick and lemon peel.
+# Whisk the cornstarch, flour and turmeric with 1/2 cup of the soy milk. Heat the remaining soy milk until steaming, whisk in the cornstarch mixture and the syrup and cook, whisking, for 2 to 3 minutes, until thick. Whisk in the vegan butter and vanilla.
+# Heat the oven to 550°F, or as hot as it goes. Fill the pastry cups three-quarters full with the custard.
+# Bake for 12 to 15 minutes, until the pastry is crisp and the tops are blistered with dark spots. Cool for 10 minutes and dust with cinnamon.
+T Many store-bought puff pastries are made with oil instead of butter; check the label for one that's vegan.
+T The filling firms as it cools; serve warm or at room temperature on the day they're baked.
 S Best on the day they're made. Recrisp at 400°F for 5 minutes.
 
 @ sachertorte | Sachertorte | 12 | 40 | 55 | eggs, milk, wheat | Vienna's legendary chocolate cake: a dense, fine-crumbed chocolate sponge layered with apricot jam under a smooth, shiny chocolate glaze. Traditionally served with unsweetened whipped cream.
@@ -121,6 +200,30 @@ W 60 | setting the glaze
 T The jam layer keeps the cake moist and lets the glaze set smoothly.
 T Bittersweet chocolate can contain milk and soy lecithin; check the label if those matter.
 S Sachertorte keeps well; store covered at cool room temperature for 3 days or refrigerate for a week.
+@@ vegetarian = same
+@@ vegan | Vegan Sachertorte | 40 | 45 | soy, wheat | A dense, fine-crumbed vegan chocolate cake layered with apricot jam under a smooth, shiny dark chocolate glaze.
+- 5 | oz | vegan dark chocolate, chopped, for the cake
+- 1 3/4 | cups | all-purpose flour
+- 1 | cup | sugar
+- 1/4 | cup | unsweetened cocoa powder
+- 1 | tsp | baking soda
+- 1/2 | tsp | kosher salt
+- 1 1/4 | cups | unsweetened soy milk
+- 1/3 | cup | vegetable oil
+- 1 | tbsp | white vinegar
+- 1 | tsp | vanilla extract
+- 3/4 | cup | apricot jam
+- 6 | oz | vegan dark chocolate, chopped, for the glaze
+- 1/2 | cup | full-fat coconut milk
+# Heat the oven to 350°F and grease and line a 9-inch springform pan. Melt the 5 oz chocolate and cool slightly.
+# Whisk the flour, sugar, cocoa, baking soda and salt. Whisk the soy milk, oil, vinegar, vanilla and melted chocolate, then stir into the dry ingredients until just smooth.
+# Pour into the pan and bake for 40 to 45 minutes, until a toothpick comes out clean. Cool completely in the pan.
+# Split the cake horizontally. Warm the apricot jam, strain it and spread some between the layers; brush the rest over the top and sides. Let it set for 20 minutes.
+# Bring the coconut milk to a simmer, pour over the 6 oz chocolate and stir until glossy. Pour over the cake, smoothing the sides. Chill for 1 hour to set.
+W 60 | setting the glaze
+T The jam layer keeps the cake moist and lets the glaze set smoothly.
+T Many dark chocolates contain milk; choose one labeled vegan.
+S Store covered at cool room temperature for 3 days or refrigerate for a week.
 
 @ mango-sticky-rice | Mango Sticky Rice | 4 | 15 | 25 | sesame | Thailand's beloved street dessert, khao niao mamuang: tender sticky rice soaked in sweet, salty coconut cream, served with ripe mango and a drizzle of thick coconut sauce.
 - 1 1/2 | cups | Thai sticky rice (glutinous rice)
@@ -139,6 +242,8 @@ W 240 | soaking the sticky rice
 T Thai vendors often top it with crisp yellow mung beans instead of sesame seeds.
 T Use regular jasmine rice and it won't work: you need glutinous (sticky) rice.
 S Best the day it's made, at room temperature. Don't refrigerate the rice; it hardens.
+@@ vegetarian = same
+@@ vegan = same
 
 @ lemon-meringue-pie | Lemon Meringue Pie | 8 | 40 | 45 | eggs, milk, wheat | A tall, tangy lemon custard in a buttery crust, crowned with billowing toasted meringue.
 - 1 1/4 | cups | all-purpose flour
@@ -163,6 +268,32 @@ W 270 | chilling the dough, then cooling and chilling the pie
 T Heating the whites with the sugar (Swiss meringue) cooks them to 160°F and makes a stable meringue that weeps less.
 T Sealing the meringue to the crust stops it shrinking.
 S Best on the day it's made; keep refrigerated for up to 2 days.
+@@ vegetarian = same
+@@ vegan | Vegan Lemon Meringue Pie | 40 | 45 | wheat | A tall, tangy egg-free lemon filling in a flaky vegan butter crust, crowned with billowing toasted aquafaba meringue.
+- 1 1/4 | cups | all-purpose flour
+- 1/2 | cup | cold vegan butter, cubed
+- 1/4 | tsp | kosher salt
+- 3 | tbsp | ice water
+- 1 1/4 | cups | sugar, for the filling
+- 1/2 | cup | cornstarch
+- 1 1/2 | cups | water
+- 1/8 | tsp | ground turmeric, for color
+- 1/2 | cup | lemon juice
+- 1 | tbsp | lemon zest
+- 2 | tbsp | vegan butter, for the filling
+- 1/2 | cup | aquafaba (the liquid from a 15-oz can of chickpeas)
+- 1/4 | tsp | cream of tartar
+- 1/2 | cup | sugar, for the meringue
+# Rub the cold vegan butter into the flour and salt, stir in the ice water and chill for 30 minutes. Roll out, fit into a 9-inch pie plate, prick, line with foil and weights and bake at 375°F for 15 minutes. Remove the weights and bake for 10 minutes more, until golden.
+# Whisk the 1 1/4 cups sugar, cornstarch, water and turmeric in a saucepan and bring to a boil, whisking, for 2 minutes, until very thick.
+# Off the heat, whisk in the lemon juice, lemon zest and vegan butter. Pour into the crust and cool for 30 minutes.
+# For the meringue, beat the aquafaba and cream of tartar to soft peaks, then add the 1/2 cup sugar a spoonful at a time and beat for 8 to 10 minutes, until stiff and glossy.
+# Spread the meringue over the filling, sealing it to the crust, and swirl into peaks. Brown with a kitchen torch, or under a hot broiler for 1 to 2 minutes, watching closely.
+# Refrigerate for at least 3 hours before slicing.
+W 210 | chilling the dough, then cooling and chilling the pie
+T Aquafaba meringue doesn't need baking; toast it quickly so it doesn't deflate.
+T Sealing the meringue to the crust stops it shrinking.
+S Best on the day it's made; keep refrigerated for up to 1 day.
 
 @ strawberry-shortcake | Strawberry Shortcake | 8 | 25 | 18 | milk, wheat | The American early-summer favorite: tender, flaky cream biscuits split and piled high with juicy macerated strawberries and softly whipped cream.
 - 2 | lb | strawberries, hulled and sliced
@@ -184,6 +315,17 @@ S Best on the day it's made; keep refrigerated for up to 2 days.
 W 30 | macerating the strawberries
 T Handle the biscuit dough as little as possible for tender, flaky shortcakes.
 S Bake the biscuits up to 1 day ahead; warm briefly before assembling.
+@@ vegetarian = same
+@@ vegan | Vegan Strawberry Shortcake | 25 | 18 | soy, wheat | Tender, flaky vegan biscuits split and piled high with juicy macerated strawberries and whipped coconut cream.
+~ cold unsalted butter, cubed => cold vegan butter, cubed
+~ heavy cream, for the biscuits, plus 2 tbsp for brushing => unsweetened soy milk, for the biscuits, plus 2 tbsp for brushing
+~ heavy cream, for whipping => coconut cream (from a chilled 13.5-oz can), for whipping
+~ Rub in the butter until it looks like coarse crumbs, then stir in 1 cup cream => Rub in the vegan butter until it looks like coarse crumbs, then stir in 1 cup soy milk
+~ brush with the 2 tbsp cream => brush with the 2 tbsp soy milk
+~ Whip the 1 1/2 cups cream with the vanilla to soft peaks. => Scoop the firm coconut cream from the chilled can and whip with the vanilla until fluffy.
+~ their juice and whipped cream => their juice and coconut cream
+T Handle the biscuit dough as little as possible for tender, flaky shortcakes.
+T Chill the coconut cream can overnight so the thick cream separates and whips.
 
 @ new-orleans-bread-pudding | New Orleans Bread Pudding with Whiskey Sauce | 10 | 20 | 55 | eggs, milk, wheat | A Crescent City classic: day-old French bread soaked in cinnamon custard with raisins, baked until puffed and golden and drenched in buttery bourbon sauce.
 - 1 | lb | day-old French bread, torn into 1-inch pieces
@@ -203,6 +345,29 @@ S Bake the biscuits up to 1 day ahead; warm briefly before assembling.
 # Heat the oven to 350°F. Pour the melted butter into a 9-by-13-inch baking dish, swirl and add the bread mixture.
 # Bake for 45 to 55 minutes, until puffed, golden and the center reaches 160°F.
 # For the sauce, simmer the butter, sugar and cream for 5 minutes, stirring, until slightly thick. Off the heat, stir in the bourbon.
+# Serve the pudding warm with the sauce spooned over.
+W 30 | soaking the bread
+T The sauce's bourbon is added off the heat, so most of its alcohol remains; use 1 tsp vanilla instead for children.
+S Assemble the pudding up to 1 day ahead and refrigerate; bake 10 minutes longer. Refrigerate leftovers for 3 days and reheat until hot.
+@@ vegetarian = same
+@@ vegan | Vegan New Orleans Bread Pudding with Whiskey Sauce | 20 | 55 | soy, wheat | Day-old vegan French bread soaked in a cinnamon soy milk custard with raisins, baked until golden and drenched in buttery bourbon sauce.
+- 1 | lb | day-old vegan French bread, torn into 1-inch pieces
+- 4 | cups | unsweetened soy milk
+- 1/4 | cup | cornstarch
+- 1 | cup | sugar
+- 1 | tbsp | vanilla extract
+- 1 1/2 | tsp | ground cinnamon
+- 1/4 | tsp | ground nutmeg
+- 1/2 | cup | raisins
+- 4 | tbsp | vegan butter, melted, for the pudding
+- 1/2 | cup | vegan butter, for the sauce
+- 1/2 | cup | sugar, for the sauce
+- 1/2 | cup | full-fat coconut milk
+- 3 | tbsp | bourbon
+# Whisk the soy milk, cornstarch, 1 cup sugar, vanilla, cinnamon and nutmeg. Add the bread and raisins, press down and let it soak for 30 minutes.
+# Heat the oven to 350°F. Pour the melted vegan butter into a 9-by-13-inch baking dish, swirl and add the bread mixture.
+# Bake for 45 to 55 minutes, until puffed, golden and set in the center.
+# For the sauce, simmer the vegan butter, sugar and coconut milk for 5 minutes, stirring, until slightly thick. Off the heat, stir in the bourbon.
 # Serve the pudding warm with the sauce spooned over.
 W 30 | soaking the bread
 T The sauce's bourbon is added off the heat, so most of its alcohol remains; use 1 tsp vanilla instead for children.
@@ -227,6 +392,14 @@ S Assemble the pudding up to 1 day ahead and refrigerate; bake 10 minutes longer
 T Many cooks use orange peel instead of lemon.
 T The pudding thickens as it cools; stir in a splash of milk to loosen it.
 S Refrigerate for up to 4 days.
+@@ vegetarian = same
+@@ vegan | Vegan Arroz con Leche | 5 | 45 | - | Creamy Latin American rice pudding made with oat and coconut milk, simmered with cinnamon and citrus peel and finished with cinnamon.
+~ whole milk => unsweetened oat milk
+~ sweetened condensed milk => sweetened condensed coconut milk
+~ Stir in the whole milk and salt => Stir in the oat milk and salt
+~ Stir in the condensed milk and raisins => Stir in the condensed coconut milk and raisins
+T Many cooks use orange peel instead of lemon. Oat milk can contain gluten; choose one labeled gluten-free if needed.
+T The pudding thickens as it cools; stir in a splash of oat milk to loosen it.
 
 @ profiteroles | Profiteroles | 8 | 30 | 30 | eggs, milk, wheat | The French bistro classic: crisp, airy choux puffs filled with sweet vanilla Chantilly cream and drowned in warm chocolate sauce.
 - 1/2 | cup | water
@@ -250,6 +423,22 @@ S Refrigerate for up to 4 days.
 T In Paris they're often filled with vanilla ice cream instead; freeze the filled puffs briefly before saucing.
 T Semisweet chocolate can contain milk and soy lecithin; check the label if those matter.
 S Baked, unfilled puffs freeze for a month; recrisp at 350°F for 5 minutes. Fill just before serving.
+@@ vegetarian = same
+@@ vegan | Vegan Cream Puffs with Chocolate Sauce | 30 | 20 | soy, wheat | Crisp, flaky vegan puff pastry rounds sandwiched with vanilla coconut cream and drowned in warm dark chocolate sauce: a vegan take on profiteroles.
+- 1 | lb | vegan puff pastry, thawed
+- 1 | can | coconut cream (13.5 oz), chilled overnight
+- 2 | tbsp | powdered sugar
+- 1 | tsp | vanilla extract
+- 6 | oz | vegan dark chocolate, chopped
+- 3/4 | cup | full-fat coconut milk
+# Heat the oven to 400°F and line two sheet pans. Cut the puff pastry into 24 rounds about 2 inches across and set them on the pans.
+# Bake for 15 to 18 minutes, until puffed, deep golden and crisp. Cool, then split each round in half.
+# Scoop the firm coconut cream from the chilled can and whip with the powdered sugar and vanilla until fluffy. Sandwich a spoonful between the halves of each round.
+# Heat the coconut milk until steaming, pour over the chocolate and stir until smooth.
+# Pile the puffs in bowls and pour the warm chocolate sauce over them.
+T Classic choux needs eggs, so this version uses puff pastry; fill them with vegan ice cream for the Paris style.
+T Many puff pastries and dark chocolates are vegan, but some contain butter or milk; check the labels.
+S Baked, unfilled rounds keep airtight for 2 days; recrisp at 350°F for 5 minutes. Fill just before serving.
 
 @ madeleines | Madeleines | 24 | 20 | 12 | eggs, milk, wheat | Little shell-shaped French sponge cakes with crisp, golden edges, a tender, buttery crumb, a hint of lemon and their signature hump.
 - 1/2 | cup | unsalted butter, plus more for the pans
@@ -271,6 +460,26 @@ S Baked, unfilled puffs freeze for a month; recrisp at 350°F for 5 minutes. Fil
 W 60 | chilling the batter
 T The temperature shock of cold batter in a hot oven creates the hump.
 S Best within hours of baking. The batter keeps, refrigerated, for 2 days.
+@@ vegetarian = same
+@@ vegan | Vegan Madeleines | 20 | 12 | soy, wheat | Little shell-shaped sponge cakes made with vegan butter and soy milk, with crisp golden edges, a hint of lemon and a tender crumb.
+- 1/2 | cup | vegan butter, melted, plus more for the pans
+- 1/2 | cup | sugar
+- 1/2 | cup | unsweetened soy milk
+- 1 | tbsp | maple syrup
+- 1 | tsp | lemon zest
+- 1 | tsp | vanilla extract
+- 1 | cup | all-purpose flour, plus more for the pans
+- 1 1/2 | tsp | baking powder
+- 1/8 | tsp | kosher salt
+- 2 | tbsp | powdered sugar, for dusting
+# Whisk the melted vegan butter, sugar, soy milk, maple syrup, lemon zest and vanilla until smooth.
+# Fold in the flour, baking powder and salt until just combined. Cover and refrigerate for at least 1 hour.
+# Heat the oven to 400°F. Grease and flour the madeleine pans. Spoon a heaped tablespoon of batter into each shell.
+# Bake for 9 to 11 minutes, until golden at the edges and risen in the center.
+# Turn out at once and dust with powdered sugar. Eat warm.
+W 60 | chilling the batter
+T The temperature shock of cold batter in a hot oven helps the center rise.
+S Best within hours of baking. The batter keeps, refrigerated, for 2 days.
 
 @ cranachan | Cranachan | 4 | 15 | 8 | milk | Scotland's harvest dessert: toasted oats, whisky-and-honey-laced whipped cream and fresh raspberries, layered in glasses.
 - 1/3 | cup | steel-cut or pinhead oats
@@ -286,6 +495,16 @@ S Best within hours of baking. The batter keeps, refrigerated, for 2 days.
 T Oats are often processed alongside wheat; choose oats labeled gluten-free if that matters.
 T The whisky isn't cooked; leave it out for children or anyone avoiding alcohol.
 S Toast the oats up to 3 days ahead. Assemble no more than 2 hours before serving and refrigerate.
+@@ vegetarian = same
+@@ vegan | Vegan Cranachan | 15 | 8 | - | Toasted oats, whisky-and-maple-laced whipped coconut cream and fresh raspberries, layered in glasses.
+~ heavy cream => coconut cream (from 1 chilled 13.5-oz can)
+~ honey, plus more to drizzle => maple syrup, plus more to drizzle
+~ Whip the cream to soft peaks, then fold in the honey and whisky. => Scoop the firm coconut cream from the chilled can and whip until fluffy, then fold in the maple syrup and whisky.
+~ Fold most of the toasted oats into the cream. => Fold most of the toasted oats into the coconut cream.
+~ Layer the cream with => Layer the coconut cream with
+~ a drizzle of honey => a drizzle of maple syrup
+T Oats are often processed alongside wheat; choose oats labeled gluten-free if that matters.
+T The whisky isn't cooked; leave it out for children or anyone avoiding alcohol.
 
 @ chocolate-souffle | Chocolate Soufflé | 6 | 20 | 18 | eggs, milk | A towering, airy French chocolate soufflé with a crisp sugared crust and a deep, molten-soft heart. Bring it straight to the table.
 - 2 | tbsp | unsalted butter, softened, for the dishes
@@ -306,6 +525,26 @@ S Toast the oats up to 3 days ahead. Assemble no more than 2 hours before servin
 T A soft center is classic; use pasteurized eggs for anyone pregnant, very young, elderly or immune-compromised, or bake 3 minutes longer for a set center.
 T Bittersweet chocolate can contain milk and soy lecithin; check the label if those matter.
 S Fill the ramekins, cover and refrigerate for up to 2 hours; bake 2 minutes longer.
+@@ vegetarian = same
+@@ vegan | Vegan Chocolate Aquafaba Soufflé | 20 | 18 | - | An airy vegan chocolate soufflé lifted with whipped chickpea water, with a crisp sugared crust and a soft, molten heart.
+- 2 | tbsp | vegan butter, softened, for the dishes
+- 1/3 | cup | sugar, plus 2 tbsp for the dishes
+- 6 | oz | vegan dark chocolate, chopped
+- 3 | tbsp | full-fat coconut milk
+- 1 | tsp | vanilla extract
+- 3/4 | cup | aquafaba (the liquid from a 15-oz can of chickpeas)
+- 1/4 | tsp | cream of tartar
+- 1/8 | tsp | kosher salt
+- 1 | tbsp | powdered sugar, for dusting
+# Heat the oven to 375°F with a sheet pan inside. Brush six 6-oz ramekins with the vegan butter, using upward strokes, and coat with the 2 tbsp sugar.
+# Melt the chocolate with the coconut milk over simmering water. Off the heat, stir in the vanilla and cool for 5 minutes.
+# Beat the aquafaba, cream of tartar and salt to soft peaks, then gradually add the 1/3 cup sugar and beat for 8 to 10 minutes, to stiff, glossy peaks.
+# Stir a quarter of the aquafaba into the chocolate, then gently fold in the rest.
+# Fill the ramekins and bake on the hot sheet pan for 12 to 15 minutes, until risen and just set at the edges.
+# Dust with powdered sugar and serve immediately.
+T Aquafaba soufflés rise less than egg ones and sink faster, so have everyone seated before they come out.
+T Many dark chocolates contain milk; choose one labeled vegan.
+S Fill the ramekins, cover and refrigerate for up to 1 hour; bake 2 minutes longer.
 
 @ snickerdoodles | Snickerdoodles | 30 | 20 | 11 | eggs, milk, wheat | Soft, chewy American butter cookies with crackly tops, rolled in cinnamon sugar. Cream of tartar gives their signature tang.
 - 1 | cup | unsalted butter, softened
@@ -324,6 +563,23 @@ S Fill the ramekins, cover and refrigerate for up to 2 hours; bake 2 minutes lon
 # Bake 2 inches apart for 9 to 11 minutes, until set at the edges and still soft in the center. Cool on the pans for 5 minutes.
 T Pull them from the oven while the centers look underdone; they firm as they cool.
 S Keep airtight for 5 days. Freeze rolled dough balls for 3 months and bake from frozen for 2 minutes longer.
+@@ vegetarian = same
+@@ vegan | Vegan Snickerdoodles | 20 | 11 | soy, wheat | Soft, chewy vegan butter cookies with crackly tops, rolled in cinnamon sugar, with the signature tang of cream of tartar.
+- 1 | cup | vegan butter (block style), softened
+- 1 1/2 | cups | sugar, divided
+- 1/4 | cup | unsweetened soy milk
+- 1 | tsp | vanilla extract
+- 2 3/4 | cups | all-purpose flour
+- 2 | tsp | cream of tartar
+- 1 | tsp | baking soda
+- 1/2 | tsp | kosher salt
+- 1 | tbsp | ground cinnamon
+~ unsalted butter, softened => vegan butter (block style), softened
+~ large eggs => tbsp unsweetened soy milk, plus 2 tbsp more
+~ Beat the butter and 1 1/4 cups of the sugar until fluffy, then beat in the eggs and vanilla. => Beat the vegan butter and 1 1/4 cups of the sugar until fluffy, then beat in the soy milk and vanilla.
+~ mix into the butter => mix into the vegan butter mixture
+T Pull them from the oven while the centers look underdone; they firm as they cool.
+T Chill the dough for 30 minutes if it's soft; vegan butters vary.
 
 @ scottish-shortbread | Scottish Shortbread | 16 | 15 | 40 | milk, wheat | Scotland's classic three-ingredient biscuit: rich, sandy, buttery shortbread baked low and slow until pale gold.
 - 1 | cup | salted butter, softened
@@ -339,3 +595,9 @@ S Keep airtight for 5 days. Freeze rolled dough balls for 3 months and bake from
 T Good butter is everything here; it's the main flavor.
 T Rice flour or cornstarch gives a classic sandy texture.
 S Keeps airtight for 2 weeks.
+@@ vegetarian = same
+@@ vegan | Vegan Scottish Shortbread | 15 | 40 | wheat | Rich, sandy, buttery shortbread made with salted vegan butter and baked low and slow until pale gold.
+~ salted butter, softened => salted vegan butter (block style), softened
+~ Beat the butter and 1/2 cup sugar => Beat the vegan butter and 1/2 cup sugar
+T Block-style vegan butter gives the best texture; it's the main flavor, so choose one you like.
+T Rice flour or cornstarch gives a classic sandy texture.

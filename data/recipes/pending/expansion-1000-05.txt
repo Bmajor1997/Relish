@@ -22,6 +22,23 @@
 T Dip quickly; soaked rolls fall apart. The sauce should only coat the outside.
 T Mexican chorizo is raw; cook it through. Spanish chorizo is cured and won't give the same result. Rolls can contain milk or egg; check the label.
 S The chile sauce keeps for 5 days and the filling for 3 days, refrigerated; reheat the filling to 165°F. Dip and griddle the rolls just before serving.
+@@ vegetarian | Potato and Soyrizo Pambazos | 30 | 30 | milk, soy, wheat | Soft rolls dunked in red guajillo chile sauce, griddled until crisp, then stuffed with potato and soyrizo, lettuce, crema and crumbled cheese.
+~ fresh Mexican pork chorizo, casings removed => soyrizo, casing removed
+~ Cook the chorizo with the chopped onion and remaining garlic, minced, for 8 minutes, breaking it up, until it reaches 160°F. => Cook the soyrizo with the chopped onion and remaining garlic, minced, for 5 to 6 minutes, breaking it up, until browned.
+~ Fill with the potato and chorizo => Fill with the potato and soyrizo
+T Dip quickly; soaked rolls fall apart. The sauce should only coat the outside.
+T Soyrizo is a soy-based Mexican-style chorizo; it often contains wheat, so check the label. Rolls can contain milk or egg.
+S The chile sauce keeps for 5 days and the filling for 3 days, refrigerated. Dip and griddle the rolls just before serving.
+@@ vegan | Vegan Potato and Soyrizo Pambazos | 30 | 30 | soy, wheat | Soft vegan rolls dunked in red guajillo chile sauce, griddled until crisp, then stuffed with potato and soyrizo, lettuce, avocado and dairy-free crema.
+~ fresh Mexican pork chorizo, casings removed => soyrizo (vegan), casing removed
+~ bolillo or soft white rolls (pambazo bread if you can find it) => vegan bolillo rolls
+~ Mexican crema => dairy-free sour cream, thinned with lime juice
+~ crumbled queso fresco => avocado, diced (from 1 large avocado)
+~ Cook the chorizo with the chopped onion and remaining garlic, minced, for 8 minutes, breaking it up, until it reaches 160°F. => Cook the soyrizo with the chopped onion and remaining garlic, minced, for 5 to 6 minutes, breaking it up, until browned.
+~ Fill with the potato and chorizo, lettuce, crema and queso fresco => Fill with the potato and soyrizo, lettuce, crema and avocado
+T Dip quickly; soaked rolls fall apart. The sauce should only coat the outside.
+T Soyrizo often contains wheat; check the label. Choose rolls labeled vegan.
+S The chile sauce keeps for 5 days and the filling for 3 days, refrigerated. Dip and griddle the rolls just before serving.
 
 @ cuban-sandwich | Cuban Sandwich | 4 | 20 | 15 | milk, wheat | The cubano of Miami and Tampa: Cuban bread layered with mojo roast pork, ham, Swiss cheese, pickles and yellow mustard, buttered and pressed flat until golden and melty.
 - 1 | lb | Cuban bread or soft French bread, cut into four 8-inch lengths
@@ -40,6 +57,51 @@ T Leftover pork shoulder roasted with garlic, orange and lime (mojo) is traditio
 T In Tampa, a slice of Genoa salami goes in too.
 T Breads and deli meats can contain other allergens; check the labels.
 S Assemble up to 4 hours ahead and refrigerate; press just before serving until the center is hot, 165°F.
+@@ vegetarian | Mojo Mushroom Cuban Sandwich | 20 | 25 | milk, wheat | Cuban bread layered with garlicky mojo-roasted portobellos, Swiss cheese, pickles and yellow mustard, buttered and pressed flat until golden and melty.
+- 1 | lb | Cuban bread or soft French bread, cut into four 8-inch lengths
+- 1 1/2 | lb | portobello mushroom caps, sliced 1/2 inch thick
+- 2 | tbsp | olive oil
+- 2 | tbsp | orange juice
+- 1 | tbsp | lime juice
+- 1 | clove | garlic, minced
+- 1/2 | tsp | ground cumin
+- 1/2 | tsp | kosher salt
+- 3 | tbsp | yellow mustard
+- 1/2 | cup | jarred roasted red peppers, drained
+- 8 | slices | Swiss cheese
+- 16 | | dill pickle slices
+- 3 | tbsp | unsalted butter, softened
+# Heat the oven to 425°F. Toss the mushrooms with the olive oil, orange juice, lime juice, garlic, cumin and salt and roast on a sheet pan for 15 to 20 minutes, until browned. Pat dry.
+# Split each length of bread horizontally. Spread mustard on both cut sides.
+# Layer the bottom halves with the Swiss cheese, mojo mushrooms, roasted peppers and pickle slices. Close the sandwiches.
+# Spread the outsides of the bread with the unsalted butter.
+# Heat a large skillet or griddle over medium heat. Cook the sandwiches 2 at a time, pressing down with a heavy skillet or a foil-wrapped brick, for 3 to 4 minutes per side, until the bread is crisp, the cheese melts and the filling is hot.
+# Cut diagonally and serve hot.
+T Pat the roasted mushrooms dry before layering so the bread stays crisp.
+T Breads can contain other allergens; check the labels.
+S Roast the mushrooms up to 3 days ahead and refrigerate. Assemble and press just before serving.
+@@ vegan | Vegan Mojo Mushroom Cuban Sandwich | 20 | 25 | wheat | Vegan French bread layered with garlicky mojo-roasted portobellos, vegan cheese, pickles and yellow mustard, pressed flat until golden.
+- 1 | lb | vegan French bread, cut into four 8-inch lengths
+- 1 1/2 | lb | portobello mushroom caps, sliced 1/2 inch thick
+- 2 | tbsp | olive oil
+- 2 | tbsp | orange juice
+- 1 | tbsp | lime juice
+- 1 | clove | garlic, minced
+- 1/2 | tsp | ground cumin
+- 1/2 | tsp | kosher salt
+- 3 | tbsp | yellow mustard
+- 1/2 | cup | jarred roasted red peppers, drained
+- 8 | slices | vegan cheese slices
+- 16 | | dill pickle slices
+- 3 | tbsp | vegan butter, softened
+# Heat the oven to 425°F. Toss the mushrooms with the olive oil, orange juice, lime juice, garlic, cumin and salt and roast on a sheet pan for 15 to 20 minutes, until browned. Pat dry.
+# Split each length of bread horizontally. Spread mustard on both cut sides.
+# Layer the bottom halves with the vegan cheese, mojo mushrooms, roasted peppers and pickle slices. Close the sandwiches.
+# Spread the outsides of the bread with the vegan butter.
+# Heat a large skillet or griddle over medium heat. Cook the sandwiches 2 at a time, pressing down with a heavy skillet or a foil-wrapped brick, for 3 to 4 minutes per side, until the bread is crisp, the vegan cheese softens and the filling is hot.
+# Cut diagonally and serve hot.
+T Pat the roasted mushrooms dry before layering so the bread stays crisp. Traditional Cuban bread is made with lard; choose a French bread labeled vegan.
+S Roast the mushrooms up to 3 days ahead and refrigerate. Assemble and press just before serving.
 
 @ jamaican-jerk-chicken | Jamaican Jerk Chicken | 6 | 25 | 50 | soy, wheat | Chicken marinated overnight in a fiery paste of Scotch bonnets, scallions, allspice and thyme, then grilled low and slow until smoky and charred. Jamaica's most famous flavor.
 - 4 | lb | bone-in chicken thighs and drumsticks
@@ -70,6 +132,19 @@ T No grill? Roast on a rack at 425°F for 40 to 45 minutes, until 165°F, then b
 T Soy sauce contains wheat. Discard any leftover marinade that touched raw chicken.
 S Refrigerate cooked chicken for up to 3 days and reheat to 165°F. The jerk paste keeps refrigerated for 1 week before use.
 V Jerk pork: use 3 lb pork shoulder steaks and grill until they reach 145°F.
+@@ vegetarian | Jamaican Jerk Tofu | 25 | 20 | soy, wheat | Thick slabs of extra-firm tofu marinated in a fiery paste of Scotch bonnets, scallions, allspice and thyme, then grilled until smoky and charred.
+~ bone-in chicken thighs and drumsticks => extra-firm tofu (four 16-oz blocks), each cut into 3 slabs and pressed
+~ Slash the chicken pieces to the bone in 2 or 3 places. Rub the paste all over and into the cuts. Cover and refrigerate for at least 4 hours, ideally overnight. => Score the tofu slabs lightly in a crosshatch. Rub the paste all over and into the cuts. Cover and refrigerate for at least 1 hour, or up to overnight.
+~ Prepare a grill for two-zone cooking, medium heat on one side and no heat on the other. => Prepare a grill for medium-high heat and oil the grates well.
+~ Grill the chicken on the cool side, covered, for 35 to 40 minutes, turning now and then, until the thickest pieces reach 165°F. => Grill the tofu for 5 to 6 minutes per side, turning carefully with a wide spatula, until charred and hot through.
+~ Move to the hot side for 3 to 5 minutes per side to char. => Brush with any paste left in the dish and grill for 1 minute more per side.
+~ Rest for 5 minutes and serve with lime wedges. => Serve with lime wedges.
+W 60 | marinating the tofu
+T Scotch bonnets are very hot; wash hands and tools well and keep them away from your eyes.
+T No grill? Roast on an oiled sheet pan at 425°F for 25 minutes, turning once, then broil for 3 minutes.
+T Soy sauce contains wheat.
+S Refrigerate for up to 4 days. The jerk paste keeps refrigerated for 1 week before use.
+@@ vegan = vegetarian
 
 @ jamaican-beef-patties | Jamaican Beef Patties | 10 | 50 | 30 | eggs, milk, wheat | Flaky golden turnovers tinted with turmeric and curry powder, filled with spicy, thyme-scented ground beef. Jamaica's favorite on-the-go lunch.
 - 3 | cups | all-purpose flour
@@ -102,6 +177,67 @@ T Keep the fat and water cold; that's where the flaky layers come from.
 T Cool the filling completely so it doesn't melt the pastry before baking.
 S Freeze baked or unbaked patties for up to 3 months. Bake from frozen at 375°F for 35 to 40 minutes, or reheat baked patties until 165°F inside.
 V Patty and coco bread: tuck a hot patty inside a split coco bread roll, as Jamaicans do.
+@@ vegetarian | Jamaican Vegetable Patties | 50 | 30 | eggs, milk, wheat | Flaky golden turnovers tinted with turmeric and curry powder, filled with spicy, thyme-scented lentils, potato and carrot.
+- 3 | cups | all-purpose flour
+- 2 | tsp | curry powder, divided
+- 1 | tsp | ground turmeric
+- 1 1/2 | tsp | kosher salt, divided
+- 1/2 | cup | cold unsalted butter, cubed
+- 1/2 | cup | vegetable shortening, cold
+- 3/4 | cup | ice water
+- 1 | can | brown lentils (15 oz), drained
+- 1 |  | small potato, finely diced
+- 1 |  | carrot, finely diced
+- 1 | tbsp | vegetable oil
+- 1 |  | yellow onion, finely chopped
+- 3 |  | green onions, finely chopped
+- 1 |  | Scotch bonnet chile, minced
+- 2 | cloves | garlic, minced
+- 1 | tsp | fresh thyme leaves
+- 1/2 | tsp | ground allspice
+- 1/2 | tsp | ground black pepper
+- 1/2 | cup | dried breadcrumbs
+- 3/4 | cup | low-sodium vegetable broth
+- 1 |  | large egg, beaten
+~ ground beef => cooked brown lentils (from a 15-oz can), drained, plus 1 small potato and 1 carrot, finely diced
+~ low-sodium beef broth => low-sodium vegetable broth
+~ Add the ground beef and cook, breaking it up, for 6 to 8 minutes, until it reaches 160°F. => Add the potato and carrot and cook for 8 minutes, until tender, then stir in the lentils.
+T Keep the fat and water cold; that's where the flaky layers come from.
+T Cool the filling completely so it doesn't melt the pastry before baking.
+S Freeze baked or unbaked patties for up to 3 months. Bake from frozen at 375°F for 35 to 40 minutes, or reheat baked patties until hot inside.
+@@ vegan | Vegan Jamaican Vegetable Patties | 50 | 30 | soy, wheat | Flaky golden turnovers tinted with turmeric and curry powder, filled with spicy, thyme-scented lentils, potato and carrot.
+- 3 | cups | all-purpose flour
+- 2 | tsp | curry powder, divided
+- 1 | tsp | ground turmeric
+- 1 1/2 | tsp | kosher salt, divided
+- 1/2 | cup | cold vegan butter, cubed
+- 1/2 | cup | vegetable shortening, cold
+- 3/4 | cup | ice water
+- 1 | can | brown lentils (15 oz), drained
+- 1 |  | small potato, finely diced
+- 1 |  | carrot, finely diced
+- 1 | tbsp | vegetable oil
+- 1 |  | yellow onion, finely chopped
+- 3 |  | green onions, finely chopped
+- 1 |  | Scotch bonnet chile, minced
+- 2 | cloves | garlic, minced
+- 1 | tsp | fresh thyme leaves
+- 1/2 | tsp | ground allspice
+- 1/2 | tsp | ground black pepper
+- 1/2 | cup | vegan dried breadcrumbs
+- 3/4 | cup | low-sodium vegetable broth
+- 1 | tbsp | unsweetened soy milk, for brushing
+~ ground beef => cooked brown lentils (from a 15-oz can), drained, plus 1 small potato and 1 carrot, finely diced
+~ cold unsalted butter, cubed => cold vegan butter, cubed
+~ dried breadcrumbs => vegan dried breadcrumbs
+~ low-sodium beef broth => low-sodium vegetable broth
+~ large egg, beaten => tbsp unsweetened soy milk, for brushing
+~ Cut in the butter and shortening => Cut in the vegan butter and shortening
+~ Add the ground beef and cook, breaking it up, for 6 to 8 minutes, until it reaches 160°F. => Add the potato and carrot and cook for 8 minutes, until tender, then stir in the lentils.
+~ brush the edge with egg, fold over and crimp with a fork. Brush the tops with egg. => brush the edge with water, fold over and crimp with a fork. Brush the tops with the soy milk.
+T Keep the fat and water cold; that's where the flaky layers come from.
+T Cool the filling completely so it doesn't melt the pastry before baking.
+S Freeze baked or unbaked patties for up to 3 months. Bake from frozen at 375°F for 35 to 40 minutes, or reheat baked patties until hot inside.
 
 @ mexican-menudo | Menudo Rojo | 8 | 30 | 240 | - | Mexico's weekend soup: beef tripe simmered for hours with hominy in a brick-red chile broth, finished at the table with onion, oregano, lime and chile flakes.
 - 3 | lb | honeycomb tripe, rinsed and cut into 1-inch pieces
@@ -127,13 +263,37 @@ V Patty and coco bread: tuck a hot patty inside a split coco bread roll, as Jama
 T Buy cleaned, bleached honeycomb tripe; it needs only a rinse.
 T Many families add a split beef foot with the tripe for a richer, more gelatinous broth.
 S Menudo is better the next day. Refrigerate for up to 4 days or freeze for 3 months and bring to a boil before serving.
+@@ vegetarian | Menudo de Hongos (Mushroom and Hominy Soup) | 30 | 60 | - | A meatless take on Mexico's weekend soup: oyster mushrooms and hominy simmered in a brick-red chile broth, finished at the table with onion, oregano, lime and chile flakes.
+- 2 | lb | oyster mushrooms, torn into 1-inch strips
+- 3 | tbsp | vegetable oil, for browning
+- 1 | tbsp | white vinegar
+- 4 | quarts | water, plus more for rinsing
+- 1 |  | white onion, halved, plus 1 finely chopped for serving
+- 6 | cloves | garlic, divided
+- 2 |  | bay leaves
+- 1 | tbsp | kosher salt
+- 6 |  | guajillo chiles, stemmed and seeded
+- 3 |  | ancho chiles, stemmed and seeded
+- 1 | tsp | ground cumin
+- 2 | tsp | dried Mexican oregano, plus more for serving
+- 2 | cans | white hominy (25 oz each), drained and rinsed
+- 3 |  | limes, cut into wedges
+- 1 | tsp | red pepper flakes, for serving
+~ honeycomb tripe, rinsed and cut into 1-inch pieces => oyster mushrooms, torn into 1-inch strips, plus 3 tbsp vegetable oil for browning
+~ Soak the tripe in cold water with the vinegar for 15 minutes, then rinse well. => Heat 3 tbsp vegetable oil in a large pot over medium-high heat and brown the mushrooms in 2 batches for 6 to 8 minutes. Return them all to the pot.
+~ Put the tripe in a large pot with the 4 quarts water, the halved onion, 3 garlic cloves, bay leaves and salt. Bring to a boil, skim, then simmer, partly covered, for 3 hours, until the tripe is tender. => Add 3 quarts of the water, the vinegar, the halved onion, 3 garlic cloves, bay leaves and salt. Bring to a boil, then simmer, partly covered, for 20 minutes.
+~ Simmer for 45 minutes more, until the broth is rich and the tripe is very tender. Taste for salt. => Simmer for 30 minutes more, until the broth is rich. Taste for salt.
+T Oyster mushrooms give the chewy, ruffled texture tripe brings; browning them well deepens the broth.
+T A 1-inch piece of kombu simmered with the onion adds savory depth.
+S Refrigerate for up to 4 days or freeze for 3 months and bring to a boil before serving.
+@@ vegan = vegetarian
 
 @ mexican-sopes | Sopes | 4 | 30 | 25 | milk | Thick, hand-pinched masa rounds with raised edges, griddled and lightly fried, then piled with refried beans, salsa verde, lettuce, crema and queso fresco. A Mexican street snack that makes a filling meal.
 - 2 | cups | masa harina
 - 1 1/2 | cups | warm water
 - 1/2 | tsp | kosher salt
 - 3 | tbsp | vegetable oil
-- 1 1/2 | cups | refried beans, warmed
+- 1 1/2 | cups | vegetarian refried beans, warmed
 - 3/4 | cup | salsa verde
 - 2 | cups | shredded romaine lettuce
 - 1/2 | cup | Mexican crema
@@ -149,6 +309,14 @@ T Rest the dough so the masa fully hydrates; add water a spoonful at a time if i
 T Add shredded chicken tinga or carnitas for a meatier sope.
 T Canned refried beans are sometimes made with lard; check the label for a vegetarian dish.
 S Griddle and pinch the sopes up to 1 day ahead and refrigerate; fry and top just before serving.
+@@ vegetarian = same
+@@ vegan | Vegan Sopes | 30 | 25 | - | Thick, hand-pinched masa rounds griddled and lightly fried, then piled with vegan refried beans, salsa verde, lettuce, dairy-free crema and avocado.
+~ vegetarian refried beans, warmed => vegan refried beans, warmed
+~ Mexican crema => dairy-free sour cream, thinned with lime juice
+~ crumbled queso fresco => avocado, diced
+~ top with salsa verde, lettuce, crema, queso fresco and onion => top with salsa verde, lettuce, crema, avocado and onion
+T Rest the dough so the masa fully hydrates; add water a spoonful at a time if it cracks when pressed.
+T Many canned refried beans are made with lard; choose ones labeled vegan.
 
 @ bandeja-paisa | Bandeja Paisa | 6 | 45 | 120 | eggs | Colombia's hearty Antioquian platter: slow-cooked red beans with rice, seasoned ground beef, crisp chicharrón, chorizo, sweet fried plantain, avocado and a fried egg, with a small arepa on the side.
 - 1 | lb | dried red beans (cargamanto or kidney), soaked overnight and drained
@@ -181,6 +349,60 @@ T Paisas like the egg yolk runny; cook it longer for a set yolk, or use pasteuri
 T Boiling dried red beans hard for 10 minutes destroys a natural toxin; don't skip it.
 T Chorizo brands vary; check the label for allergens.
 S Refrigerate the beans and meats separately for up to 4 days and reheat to 165°F. Cool and refrigerate rice within 1 hour. Fry eggs and plantains fresh.
+@@ vegetarian | Vegetarian Bandeja Paisa | 45 | 120 | eggs | The Antioquian platter made meatless: slow-cooked red beans with rice, mushrooms cooked in hogao, sweet fried plantain, avocado and a fried egg, with a small arepa on the side.
+- 1 | lb | dried red beans (cargamanto or kidney), soaked overnight and drained
+- 1 | | carrot, halved
+- 8 | cups | water
+- 2 | tsp | kosher salt, divided
+- 4 | tbsp | vegetable oil, divided
+- 1 | | yellow onion, finely chopped
+- 2 | | tomatoes, chopped
+- 3 | | green onions, chopped
+- 2 | cloves | garlic, minced
+- 1 | tsp | ground cumin
+- 1 1/2 | lb | cremini mushrooms, finely chopped
+- 1 | tsp | smoked paprika
+- 2 | | ripe plantains, sliced on the diagonal
+- 2 | cups | long-grain white rice
+- 6 | | large eggs
+- 2 | | avocados, sliced
+- 6 | | small white corn arepas, warmed
+# Boil the soaked beans hard in the water for 10 minutes, then add the carrot, cover and simmer for 1 1/2 hours, until tender, adding water as needed.
+# Make the hogao: heat 1 tbsp of the oil and cook the onion, tomatoes, green onions, garlic and cumin with 1/2 tsp of the salt for 10 minutes. Stir half into the beans with 1 tsp of the salt and simmer for 20 minutes more.
+# Heat 1 tbsp of the oil in a large skillet over medium-high heat and cook the mushrooms with the smoked paprika for 10 minutes, until browned and dry. Stir in the rest of the hogao and remaining 1/2 tsp salt and cook for 3 minutes. Cook the rice according to the package directions.
+# Fry the plantain slices in 1 tbsp of the oil for 3 minutes per side, until caramelized.
+# Fry the eggs in the remaining 1 tbsp oil to your liking.
+# Arrange each tray with rice, beans, mushrooms, plantain, avocado, an egg and an arepa.
+W 480 | soaking the beans
+T Paisas like the egg yolk runny; cook it longer for a set yolk, or use pasteurized eggs for anyone vulnerable.
+T Boiling dried red beans hard for 10 minutes destroys a natural toxin; don't skip it.
+S Refrigerate the beans and mushrooms separately for up to 4 days and reheat until steaming. Cool and refrigerate rice within 1 hour. Fry eggs and plantains fresh.
+@@ vegan | Vegan Bandeja Paisa | 45 | 120 | - | Slow-cooked red beans with rice, mushrooms cooked in hogao, sweet fried plantain and avocado, with a small arepa on the side.
+- 1 | lb | dried red beans (cargamanto or kidney), soaked overnight and drained
+- 1 | | carrot, halved
+- 8 | cups | water
+- 2 | tsp | kosher salt, divided
+- 3 | tbsp | vegetable oil, divided
+- 1 | | yellow onion, finely chopped
+- 2 | | tomatoes, chopped
+- 3 | | green onions, chopped
+- 2 | cloves | garlic, minced
+- 1 | tsp | ground cumin
+- 1 1/2 | lb | cremini mushrooms, finely chopped
+- 1 | tsp | smoked paprika
+- 2 | | ripe plantains, sliced on the diagonal
+- 2 | cups | long-grain white rice
+- 2 | | avocados, sliced
+- 6 | | small white corn arepas (vegan), warmed
+# Boil the soaked beans hard in the water for 10 minutes, then add the carrot, cover and simmer for 1 1/2 hours, until tender, adding water as needed.
+# Make the hogao: heat 1 tbsp of the oil and cook the onion, tomatoes, green onions, garlic and cumin with 1/2 tsp of the salt for 10 minutes. Stir half into the beans with 1 tsp of the salt and simmer for 20 minutes more.
+# Heat 1 tbsp of the oil in a large skillet over medium-high heat and cook the mushrooms with the smoked paprika for 10 minutes, until browned and dry. Stir in the rest of the hogao and remaining 1/2 tsp salt and cook for 3 minutes. Cook the rice according to the package directions.
+# Fry the plantain slices in the remaining 1 tbsp oil for 3 minutes per side, until caramelized.
+# Arrange each tray with rice, beans, mushrooms, plantain, avocado and an arepa.
+W 480 | soaking the beans
+T Boiling dried red beans hard for 10 minutes destroys a natural toxin; don't skip it.
+T Some arepas are made with butter or cheese; choose plain corn arepas.
+S Refrigerate the beans and mushrooms separately for up to 4 days and reheat until steaming. Cool and refrigerate rice within 1 hour. Fry plantains fresh.
 
 @ aji-de-gallina | Ají de Gallina | 6 | 30 | 50 | eggs, milk, tree nuts, wheat | Peru's beloved creamy chicken: shredded chicken in a golden sauce of ají amarillo, onions, milk-soaked bread, walnuts and Parmesan, served with rice, potatoes, egg and black olives.
 - 2 | lb | chicken breasts, boneless and skinless
@@ -208,6 +430,40 @@ S Refrigerate the beans and meats separately for up to 4 days and reheat to 165�
 T Ají amarillo paste is sold in jars in Latin markets; it is fruity and moderately hot.
 T Some cooks use pecans instead of walnuts; both are tree nuts.
 S Refrigerate for up to 3 days and reheat gently with a splash of broth or milk until 165°F. Cool and refrigerate rice within 1 hour.
+@@ vegetarian | Ají de Champiñones (Creamy Ají Mushrooms) | 30 | 40 | eggs, milk, tree nuts, wheat | Mushrooms in Peru's golden sauce of ají amarillo, onions, milk-soaked bread, walnuts and a vegetarian hard cheese, served with rice, potatoes, egg and black olives.
+~ chicken breasts, boneless and skinless => cremini or oyster mushrooms, sliced
+~ grated Parmesan => grated vegetarian Parmesan-style cheese
+~ Simmer the chicken in the water with 1/2 tsp of the salt for 18 to 20 minutes, until it reaches 165°F. Reserve 1 cup of the broth and shred the chicken. => Heat 2 tbsp oil in a large skillet over medium-high heat and cook the mushrooms with 1/2 tsp of the salt for 10 minutes, until browned. Set aside.
+~ Stir in the bread mixture, walnuts and the reserved broth => Stir in the bread mixture, walnuts and 1 cup of the water
+~ Stir in the Parmesan, chicken and remaining 1/2 tsp salt and heat through. => Stir in the cheese, mushrooms and remaining 1/2 tsp salt and heat through.
+T Ají amarillo paste is sold in jars in Latin markets; it is fruity and moderately hot.
+T Look for a hard cheese made with microbial rennet; Parmesan itself is made with animal rennet.
+S Refrigerate for up to 3 days and reheat gently with a splash of milk. Cool and refrigerate rice within 1 hour.
+@@ vegan | Vegan Ají de Champiñones | 30 | 40 | soy, tree nuts, wheat | Mushrooms in Peru's golden sauce of ají amarillo, onions, soy milk-soaked bread and walnuts, served with rice, potatoes, avocado and black olives.
+- 2 | lb | cremini or oyster mushrooms, sliced
+- 1 | tsp | kosher salt, divided
+- 4 | slices | vegan white sandwich bread, crusts removed
+- 1 1/2 | cups | unsweetened soy milk
+- 4 | tbsp | vegetable oil, divided
+- 1 | | yellow onion, finely chopped
+- 3 | cloves | garlic, minced
+- 1/3 | cup | aji amarillo paste
+- 1/2 | tsp | ground cumin
+- 1/2 | cup | walnuts, finely ground
+- 1/4 | cup | nutritional yeast
+- 1 | cup | water
+- 2 | cups | long-grain white rice
+- 1 1/2 | lb | yellow potatoes, boiled and halved
+- 2 | | avocados, sliced
+- 12 | | black olives (Botija or Kalamata)
+# Heat 2 tbsp of the oil in a large skillet over medium-high heat and cook the mushrooms with 1/2 tsp of the salt for 10 minutes, until browned. Set aside.
+# Soak the bread in the soy milk for 10 minutes, then blend until smooth.
+# Cook the rice according to the package directions.
+# Heat the remaining 2 tbsp oil in the skillet over medium heat. Cook the onion for 8 minutes, add the garlic, aji amarillo paste and cumin and cook for 5 minutes, stirring.
+# Stir in the bread mixture, walnuts and water and simmer for 8 to 10 minutes, stirring, until thick and creamy. Stir in the nutritional yeast, mushrooms and remaining 1/2 tsp salt and heat through.
+# Serve over rice with the potatoes, avocado and olives.
+T Ají amarillo paste is sold in jars in Latin markets; it is fruity and moderately hot.
+S Refrigerate for up to 3 days and reheat gently with a splash of soy milk. Cool and refrigerate rice within 1 hour.
 
 @ brazilian-coxinha | Brazilian Coxinha | 20 | 60 | 40 | eggs, milk, wheat | Brazil's favorite bar snack: teardrop-shaped croquettes of creamy shredded chicken wrapped in a soft dough made with chicken broth, breaded and fried until crisp.
 - 1 | lb | chicken breasts, boneless and skinless
@@ -234,6 +490,29 @@ S Refrigerate for up to 3 days and reheat gently with a splash of broth or milk 
 T Oil your hands lightly to keep the dough from sticking while shaping.
 T Frying safety: keep a lid nearby and never leave hot oil unattended. The bouillon can contain wheat or soy; check the label.
 S Freeze shaped, breaded coxinhas on a tray, then bag them, for up to 3 months. Fry from frozen for 6 to 7 minutes, until 165°F inside.
+@@ vegetarian | Hearts of Palm Coxinha | 60 | 40 | eggs, milk, wheat | Brazil's teardrop croquettes filled with creamy hearts of palm, wrapped in a soft vegetable-broth dough, breaded and fried until crisp.
+~ chicken breasts, boneless and skinless => hearts of palm (from two 14-oz cans), drained and finely chopped
+~ chicken bouillon cube => vegan vegetable bouillon cube
+~ Simmer the chicken in the water with the bouillon cube for 18 to 20 minutes, until it reaches 165°F. Strain and measure 2 1/2 cups of the broth. Shred the chicken finely. => Dissolve the bouillon cube in the water and measure 2 1/2 cups.
+~ Off the heat, mix with the chicken, cream cheese => Add the hearts of palm and cook for 3 minutes more. Off the heat, mix with the cream cheese
+~ fill with a spoonful of chicken => fill with a spoonful of filling
+T Oil your hands lightly to keep the dough from sticking while shaping.
+T Frying safety: keep a lid nearby and never leave hot oil unattended. The bouillon can contain wheat or soy; check the label.
+S Freeze shaped, breaded coxinhas on a tray, then bag them, for up to 3 months. Fry from frozen for 6 to 7 minutes, until hot inside.
+@@ vegan | Vegan Hearts of Palm Coxinha | 60 | 40 | soy, wheat | Brazil's teardrop croquettes filled with creamy hearts of palm, wrapped in a soft vegetable-broth dough, breaded and fried until crisp.
+~ chicken breasts, boneless and skinless => hearts of palm (from two 14-oz cans), drained and finely chopped
+~ chicken bouillon cube => vegan vegetable bouillon cube
+~ cream cheese, softened => vegan cream cheese, softened
+~ unsalted butter => vegan butter
+~ large eggs, beaten => flax eggs (each 1 tbsp ground flaxseed stirred with 3 tbsp water)
+~ dried breadcrumbs => vegan dried breadcrumbs
+~ Simmer the chicken in the water with the bouillon cube for 18 to 20 minutes, until it reaches 165°F. Strain and measure 2 1/2 cups of the broth. Shred the chicken finely. => Dissolve the bouillon cube in the water and measure 2 1/2 cups.
+~ Off the heat, mix with the chicken, cream cheese => Add the hearts of palm and cook for 3 minutes more. Off the heat, mix with the vegan cream cheese
+~ Bring the 2 1/2 cups broth, butter => Bring the 2 1/2 cups broth, vegan butter
+~ fill with a spoonful of chicken and pinch closed into a teardrop shape. Dip in beaten egg => fill with a spoonful of filling and pinch closed into a teardrop shape. Dip in the flax egg
+T Oil your hands lightly to keep the dough from sticking while shaping.
+T Frying safety: keep a lid nearby and never leave hot oil unattended. The bouillon can contain wheat or soy; check the label.
+S Freeze shaped, breaded coxinhas on a tray, then bag them, for up to 3 months. Fry from frozen for 6 to 7 minutes, until hot inside.
 
 @ salvadoran-yuca-frita | Salvadoran Yuca Frita con Chicharrón | 6 | 40 | 60 | - | A Salvadoran street-food plate: boiled-then-fried yuca, crisp nuggets of pork, tangy cabbage curtido and a thin tomato salsa.
 - 1/2 | head | green cabbage, finely shredded
@@ -260,6 +539,25 @@ T Yuca must always be peeled and fully cooked; never eat it raw. Remove the thic
 T Frozen peeled yuca saves time and is already cleaned.
 T Frying safety: pat the yuca dry before frying, keep a lid nearby and never leave hot oil unattended.
 S Curtido keeps, refrigerated, for 1 week and gets better. Boiled yuca keeps 2 days; fry just before serving.
+@@ vegetarian | Salvadoran Yuca Frita con Tofu Crujiente | 40 | 50 | soy | Boiled-then-fried yuca with crisp, salty tofu nuggets, tangy cabbage curtido and a thin tomato salsa.
+- 1/2 | head | green cabbage, finely shredded
+- 1 |  | carrot, grated
+- 1/2 |  | white onion, thinly sliced
+- 1 | tsp | dried Mexican oregano
+- 1/2 | cup | white vinegar
+- 1/2 | cup | water, for the curtido
+- 1 1/2 | tsp | kosher salt, divided
+- 2 | lb | yuca (cassava), peeled
+- 1 | lb | extra-firm tofu, pressed and cut into 1-inch pieces
+- 2 | tbsp | cornstarch
+- 3 |  | Roma tomatoes
+- 1/4 |  | onion, for the salsa
+- 1 | clove | garlic
+- 4 | cups | vegetable oil, for frying
+~ pork belly, cut into 1-inch pieces => extra-firm tofu, pressed and cut into 1-inch pieces, plus 2 tbsp cornstarch
+~ For the chicharrón, put the pork belly in a skillet with 1/2 cup water and 1/2 tsp of the salt. Simmer until the water evaporates, about 20 minutes, then keep cooking in the rendered fat for 15 minutes, until crisp and browned. => For the crispy tofu, pat the tofu dry, toss with 1/2 tsp of the salt and 2 tbsp cornstarch and fry in 3 tbsp of the oil in a skillet for 10 minutes, turning, until crisp and golden.
+~ Pile the yuca on plates with the chicharrón => Pile the yuca on plates with the crispy tofu
+@@ vegan = vegetarian
 
 @ cuban-picadillo | Cuban Picadillo | 6 | 15 | 30 | - | Cuba's savory-sweet ground beef hash simmered with sofrito, tomato, cumin, green olives and raisins. Served with white rice, black beans and fried plantains.
 - 2 | lb | ground beef
@@ -286,6 +584,49 @@ S Curtido keeps, refrigerated, for 1 week and gets better. Boiled yuca keeps 2 d
 T Some Cuban families add diced fried potatoes; stir them in at the end so they stay crisp.
 S Refrigerate for up to 4 days or freeze for 3 months. Reheat until steaming, 165°F. Cool and refrigerate rice within 1 hour.
 V Empanadas or papas rellenas: use cooled picadillo as a filling.
+@@ vegetarian | Cuban Lentil and Mushroom Picadillo | 15 | 30 | - | Cuba's savory-sweet hash made with lentils and mushrooms, simmered with sofrito, tomato, cumin, green olives and raisins.
+- 2 | cans | brown lentils (15 oz each), drained
+- 8 | oz | mushrooms, finely chopped
+- 2 | tbsp | olive oil
+- 1 |  | yellow onion, finely chopped
+- 1 |  | green bell pepper, finely chopped
+- 4 | cloves | garlic, minced
+- 1 | tsp | ground cumin
+- 1 | tsp | dried oregano
+- 1/2 | cup | dry white wine
+- 1 | cup | tomato sauce
+- 1/2 | cup | pimiento-stuffed green olives, halved
+- 1/3 | cup | raisins
+- 1 | tbsp | capers
+- 1 | tsp | kosher salt
+- 1 |  | bay leaf
+- 2 | cups | long-grain white rice
+~ ground beef => cooked brown lentils (from 2 cans), drained, plus 8 oz mushrooms, finely chopped
+~ Add the ground beef and cook, breaking it up, for 6 to 8 minutes, until browned. Spoon off excess fat. => Add the mushrooms and cook for 6 to 8 minutes, until browned, then stir in the lentils.
+~ until thick and the beef is well past 160°F. => until thick.
+S Refrigerate for up to 4 days or freeze for 3 months. Reheat until steaming. Cool and refrigerate rice within 1 hour.
+@@ vegan | Vegan Cuban Lentil and Mushroom Picadillo | 15 | 30 | - | Cuba's savory-sweet hash made with lentils and mushrooms, simmered with sofrito, tomato, cumin, green olives and raisins.
+- 2 | cans | brown lentils (15 oz each), drained
+- 8 | oz | mushrooms, finely chopped
+- 2 | tbsp | olive oil
+- 1 |  | yellow onion, finely chopped
+- 1 |  | green bell pepper, finely chopped
+- 4 | cloves | garlic, minced
+- 1 | tsp | ground cumin
+- 1 | tsp | dried oregano
+- 1/2 | cup | vegan dry white wine
+- 1 | cup | tomato sauce
+- 1/2 | cup | pimiento-stuffed green olives, halved
+- 1/3 | cup | raisins
+- 1 | tbsp | capers
+- 1 | tsp | kosher salt
+- 1 |  | bay leaf
+- 2 | cups | long-grain white rice
+~ ground beef => cooked brown lentils (from 2 cans), drained, plus 8 oz mushrooms, finely chopped
+~ dry white wine => vegan dry white wine
+~ Add the ground beef and cook, breaking it up, for 6 to 8 minutes, until browned. Spoon off excess fat. => Add the mushrooms and cook for 6 to 8 minutes, until browned, then stir in the lentils.
+~ until thick and the beef is well past 160°F. => until thick.
+S Refrigerate for up to 4 days or freeze for 3 months. Reheat until steaming. Cool and refrigerate rice within 1 hour.
 
 @ chiles-rellenos | Chiles Rellenos | 4 | 45 | 30 | eggs, milk, wheat | Roasted poblano chiles stuffed with melting cheese, dipped in a fluffy egg batter and fried until golden, then bathed in a light tomato caldillo. A Puebla classic.
 - 4 | | large poblano chiles
@@ -309,6 +650,30 @@ T Keep the stems on; they make the chiles easy to turn and look beautiful.
 T Dusting with flour helps the batter cling. Fry right after battering so the egg foam doesn't deflate.
 S Best fresh. Roast and stuff the chiles up to 1 day ahead and refrigerate; batter and fry to serve. Reheat leftovers at 375°F until hot, to 165°F.
 V Picadillo-stuffed chiles: fill with Cuban or Mexican picadillo instead of cheese.
+@@ vegetarian = same
+@@ vegan | Vegan Chiles Rellenos | 45 | 30 | - | Roasted poblano chiles stuffed with potato and black beans, dipped in a light chickpea-flour batter and fried until golden, then bathed in a light tomato caldillo.
+- 4 | | large poblano chiles
+- 1 | | russet potato, boiled, peeled and mashed
+- 1 | cup | canned black beans, drained and lightly mashed
+- 3 | | Roma tomatoes
+- 1/4 | | white onion
+- 1 | clove | garlic
+- 1 | cup | water, for the sauce
+- 1/2 | tsp | dried Mexican oregano
+- 1 | tsp | kosher salt, divided
+- 1 | cup | chickpea flour
+- 3/4 | cup | cold sparkling water
+- 1/3 | cup | cornstarch
+- 2 | cups | vegetable oil, for frying
+# Char the poblanos directly over a gas flame or under the broiler, turning, for 8 to 10 minutes until blackened. Seal in a bowl for 10 minutes, then peel off the skin.
+# Mix the potato and beans with 1/4 tsp of the salt. Make a slit down one side of each chile and remove the seeds, keeping the stems on. Stuff with the filling and close, securing with a toothpick if needed.
+# Blend the tomatoes, onion, garlic, water, oregano and 1/2 tsp of the salt. Simmer in a saucepan for 10 minutes. Keep warm.
+# Whisk the chickpea flour, sparkling water and remaining 1/4 tsp salt into a smooth batter about as thick as pancake batter.
+# Heat the oil in a large skillet to 350°F, about 1/2 inch deep. Dust each chile in cornstarch, then coat in the batter.
+# Fry 2 at a time for 2 to 3 minutes per side, until golden and crisp. Drain briefly and serve in a pool of the tomato sauce.
+T Keep the stems on; they make the chiles easy to turn and look beautiful.
+T Dusting with cornstarch helps the batter cling; fry right after battering.
+S Best fresh. Roast and stuff the chiles up to 1 day ahead and refrigerate; batter and fry to serve. Reheat leftovers at 375°F until hot.
 
 @ tlayudas | Tlayudas | 4 | 20 | 20 | milk | Oaxaca's giant crisp tortillas spread with pork lard and black beans, covered with stringy quesillo, then grilled and folded or served open with grilled steak, cabbage and avocado.
 - 4 | | very large corn tortillas (tlayudas, about 12 inches)
@@ -329,6 +694,29 @@ V Picadillo-stuffed chiles: fill with Cuban or Mexican picadillo instead of chee
 T Real tlayudas are sold in Mexican markets; large thin corn tortillas or two overlapping regular ones work.
 T Asiento is the toasty, unrefined lard from making chicharrón; regular lard with a pinch of salt is a fine stand-in.
 S Best eaten hot off the grill. Refrigerate leftover steak within 2 hours for up to 3 days.
+@@ vegetarian | Mushroom Tlayudas | 20 | 20 | milk | Oaxaca's giant crisp tortillas spread with black beans and covered with stringy quesillo, grilled and topped with seared mushrooms, cabbage and avocado.
+~ lard (asiento if you can find it) => vegetable oil
+~ refried black beans => vegetarian refried black beans
+~ thin skirt steak => oyster or cremini mushrooms, sliced
+~ Season the skirt steak with the salt and lime juice. Grill or sear in a very hot cast-iron pan for 2 to 3 minutes per side, until it reaches 145°F. Rest 5 minutes and slice thinly. => Sear the mushrooms in 1 tbsp of the oil in a very hot cast-iron pan for 6 to 8 minutes, until browned. Season with the salt and lime juice.
+~ Spread each tortilla with a thin layer of lard => Brush each tortilla with the rest of the oil
+~ top with the sliced steak => top with the mushrooms
+T Real tlayudas are sold in Mexican markets; large thin corn tortillas or two overlapping regular ones work.
+T Many canned refried beans are made with lard; choose ones labeled vegetarian.
+S Best eaten hot off the grill. Refrigerate leftover mushrooms for up to 3 days.
+@@ vegan | Vegan Mushroom Tlayudas | 20 | 20 | - | Giant crisp tortillas spread with black beans and vegan cheese, grilled and topped with seared mushrooms, cabbage and avocado.
+~ lard (asiento if you can find it) => vegetable oil
+~ refried black beans => vegan refried black beans
+~ Oaxaca cheese, pulled into strings => shredded vegan cheese
+~ thin skirt steak => oyster or cremini mushrooms, sliced
+~ Season the skirt steak with the salt and lime juice. Grill or sear in a very hot cast-iron pan for 2 to 3 minutes per side, until it reaches 145°F. Rest 5 minutes and slice thinly. => Sear the mushrooms in 1 tbsp of the oil in a very hot cast-iron pan for 6 to 8 minutes, until browned. Season with the salt and lime juice.
+~ Spread each tortilla with a thin layer of lard => Brush each tortilla with the rest of the oil
+~ Scatter the Oaxaca cheese => Scatter the vegan cheese
+~ the cheese melts => the vegan cheese softens
+~ top with the sliced steak => top with the mushrooms
+T Real tlayudas are sold in Mexican markets; large thin corn tortillas or two overlapping regular ones work.
+T Many canned refried beans are made with lard; choose ones labeled vegan.
+S Best eaten hot off the grill. Refrigerate leftover mushrooms for up to 3 days.
 
 @ tinga-de-pollo | Tinga de Pollo | 6 | 20 | 40 | milk | Puebla's smoky shredded chicken stewed with tomatoes, onions and chipotles in adobo, piled onto crisp tostadas with beans, lettuce, crema and cheese.
 - 2 | lb | chicken breasts, boneless and skinless
@@ -355,6 +743,29 @@ S Best eaten hot off the grill. Refrigerate leftover steak within 2 hours for up
 T Chipotles vary in heat; start with 2 and add more to taste.
 T Canned refried beans can contain lard; check the label.
 S The tinga keeps, refrigerated, for 4 days or frozen for 3 months; reheat to 165°F. Assemble tostadas just before eating so they stay crisp.
+@@ vegetarian | Tinga de Hongos (Smoky Mushroom Tinga) | 20 | 30 | milk | Puebla's smoky tinga made with shredded oyster mushrooms stewed with tomatoes, onions and chipotles in adobo, piled onto crisp tostadas with beans, lettuce, crema and cheese.
+~ chicken breasts, boneless and skinless => oyster mushrooms, shredded by hand
+~ refried beans, warmed => vegetarian refried beans, warmed
+~ Simmer the chicken in the water with 1/2 tsp of the salt for 18 to 20 minutes, until it reaches 165°F. Reserve 1/2 cup of the broth and shred the chicken. => Brown the mushrooms in 1 tbsp of the oil with 1/2 tsp of the salt in a large skillet over medium-high heat for 8 minutes. Set aside.
+~ garlic and reserved broth until smooth. => garlic and 1/2 cup water until smooth.
+~ Heat the oil in a large skillet => Heat the remaining oil in the skillet
+~ Add the chicken and simmer for 5 minutes more, until the sauce clings and the chicken is hot. => Add the mushrooms and simmer for 5 minutes more, until the sauce clings.
+T Chipotles vary in heat; start with 2 and add more to taste.
+T Many canned refried beans are made with lard; choose ones labeled vegetarian.
+S The tinga keeps, refrigerated, for 4 days or frozen for 3 months. Assemble tostadas just before eating so they stay crisp.
+@@ vegan | Vegan Tinga de Hongos | 20 | 30 | - | Smoky shredded oyster mushrooms stewed with tomatoes, onions and chipotles in adobo, piled onto crisp tostadas with beans, lettuce, dairy-free crema and avocado.
+~ chicken breasts, boneless and skinless => oyster mushrooms, shredded by hand
+~ refried beans, warmed => vegan refried beans, warmed
+~ Mexican crema => dairy-free sour cream, thinned with lime juice
+~ crumbled queso fresco => toasted pepitas
+~ Simmer the chicken in the water with 1/2 tsp of the salt for 18 to 20 minutes, until it reaches 165°F. Reserve 1/2 cup of the broth and shred the chicken. => Brown the mushrooms in 1 tbsp of the oil with 1/2 tsp of the salt in a large skillet over medium-high heat for 8 minutes. Set aside.
+~ garlic and reserved broth until smooth. => garlic and 1/2 cup water until smooth.
+~ Heat the oil in a large skillet => Heat the remaining oil in the skillet
+~ Add the chicken and simmer for 5 minutes more, until the sauce clings and the chicken is hot. => Add the mushrooms and simmer for 5 minutes more, until the sauce clings.
+~ lettuce, crema, queso fresco and avocado => lettuce, crema, pepitas and avocado
+T Chipotles vary in heat; start with 2 and add more to taste.
+T Many canned refried beans are made with lard; choose ones labeled vegan.
+S The tinga keeps, refrigerated, for 4 days or frozen for 3 months. Assemble tostadas just before eating so they stay crisp.
 
 @ guatemalan-pepian | Guatemalan Pepián | 6 | 35 | 60 | sesame | Guatemala's national dish: chicken and vegetables stewed in a thick, smoky sauce of roasted tomatoes, tomatillos, dried chiles and toasted pumpkin and sesame seeds, scented with cinnamon.
 - 3 | lb | bone-in chicken thighs and drumsticks
@@ -383,6 +794,32 @@ S The tinga keeps, refrigerated, for 4 days or frozen for 3 months; reheat to 16
 T Toast the seeds and chiles gently; scorched seeds or chiles make the sauce bitter.
 T The toasted tortilla thickens the sauce, as in many Guatemalan stews.
 S Refrigerate for up to 3 days or freeze for 3 months. Reheat until steaming, 165°F. Cool and refrigerate rice within 1 hour.
+@@ vegetarian | Guatemalan Vegetable Pepián | 35 | 45 | sesame | Guatemala's national stew made with vegetables and chickpeas in a thick, smoky sauce of roasted tomatoes, tomatillos, dried chiles and toasted pumpkin and sesame seeds, scented with cinnamon.
+- 3 | cans | chickpeas (15 oz each), drained
+- 12 | oz | mushrooms, halved
+- 8 | cups | water
+- 2 | tsp | kosher salt, divided
+- 4 |  | Roma tomatoes
+- 4 |  | tomatillos, husked
+- 1 |  | yellow onion, quartered
+- 4 | cloves | garlic, unpeeled
+- 2 |  | guajillo chiles, stemmed and seeded
+- 1 |  | pasilla chile, stemmed and seeded
+- 1/4 | cup | hulled pumpkin seeds (pepitas)
+- 2 | tbsp | sesame seeds
+- 1 |  | cinnamon stick
+- 2 |  | corn tortillas, torn
+- 2 |  | chayotes or zucchini, cut into chunks
+- 2 |  | potatoes, peeled and cut into chunks
+- 1 | cup | green beans, cut into 2-inch pieces
+- 2 | cups | long-grain white rice
+~ bone-in chicken thighs and drumsticks => cooked chickpeas (from 3 cans), drained, plus 12 oz mushrooms, halved
+~ Simmer the chicken in the water with 1 tsp of the salt for 20 minutes. Lift out the chicken and keep the broth. => Bring the water to a simmer with 1 tsp of the salt.
+~ Add the chicken, chayotes, potatoes, green beans and remaining 1 tsp salt. Simmer for 30 minutes, until the vegetables are tender, the sauce thickens and the chicken reaches 165°F. => Add the chickpeas and mushrooms, chayotes, potatoes, green beans and remaining 1 tsp salt. Simmer for 30 minutes, until the vegetables are tender and the sauce thickens.
+T Toast the seeds and chiles gently; scorched seeds or chiles make the sauce bitter.
+T The toasted tortilla thickens the sauce, as in many Guatemalan stews.
+S Refrigerate for up to 3 days or freeze for 3 months. Reheat until steaming. Cool and refrigerate rice within 1 hour.
+@@ vegan = vegetarian
 
 @ honduran-baleadas | Honduran Baleadas | 6 | 30 | 20 | milk, wheat | Honduras' favorite street breakfast and snack: soft, thick homemade flour tortillas folded around refried red beans, tangy cream and crumbly cheese.
 - 3 | cups | all-purpose flour
@@ -404,6 +841,19 @@ T Rest the dough fully; it relaxes the gluten so the tortillas stretch without s
 T Canned refried beans can contain lard; check the label for a vegetarian dish.
 S Store cooked tortillas wrapped for 2 days or freeze for 1 month. Warm on a griddle before filling.
 V Baleada con todo: add scrambled eggs, cooked until set, and avocado or grilled steak.
+@@ vegetarian | Vegetarian Baleadas | 30 | 20 | milk, wheat | Soft, thick homemade flour tortillas folded around vegetarian refried red beans, tangy cream and crumbly cheese.
+~ refried red beans, warmed => vegetarian refried red beans, warmed
+~ crumbled cotija or queso seco => crumbled queso fresco (made with microbial rennet)
+~ sour cream and cotija => sour cream and cheese
+T Rest the dough fully; it relaxes the gluten so the tortillas stretch without springing back.
+T Many canned refried beans are made with lard; choose ones labeled vegetarian.
+@@ vegan | Vegan Baleadas | 30 | 20 | wheat | Soft, thick homemade flour tortillas folded around vegan refried red beans, dairy-free sour cream and avocado.
+~ refried red beans, warmed => vegan refried red beans, warmed
+~ sour cream or Honduran mantequilla => dairy-free sour cream
+~ crumbled cotija or queso seco => pickled red onion
+~ then sour cream and cotija => then the dairy-free sour cream and pickled onion
+T Rest the dough fully; it relaxes the gluten so the tortillas stretch without springing back.
+T Many canned refried beans are made with lard; choose ones labeled vegan.
 
 @ pao-de-queijo | Pão de Queijo | 24 | 20 | 25 | eggs, milk | Brazilian cheese bread: crisp-shelled, chewy and hollow little rolls made from tapioca starch and cheese. Naturally gluten-free and impossible to stop eating.
 - 1 | cup | whole milk
@@ -422,3 +872,24 @@ V Baleada con todo: add scrambled eggs, cooked until set, and avocado or grilled
 T Brazilians often mix sour tapioca starch (polvilho azedo) with the sweet kind for extra puff and tang.
 T Check that the tapioca starch and cheeses are labeled gluten-free if cooking for someone with celiac disease.
 S Freeze unbaked balls on a tray, then bag them, for up to 3 months; bake from frozen for 25 to 30 minutes. Baked rolls are best the same day; rewarm at 350°F for 5 minutes.
+@@ vegetarian | Vegetarian Pão de Queijo | 20 | 25 | eggs, milk | Brazilian cheese bread made with a vegetarian hard cheese: crisp-shelled, chewy and hollow little tapioca rolls.
+~ grated Parmesan => grated vegetarian Parmesan-style cheese
+~ Mix in the Parmesan and mozzarella. => Mix in the grated cheese and mozzarella.
+T Brazilians often mix sour tapioca starch (polvilho azedo) with the sweet kind for extra puff and tang.
+T Look for a hard cheese made with microbial rennet; Parmesan itself is made with animal rennet.
+@@ vegan | Vegan Pão de Queijo | 20 | 30 | - | Brazilian-style tapioca rolls made cheesy with nutritional yeast and mashed potato: crisp-shelled, chewy and soft inside.
+- 1 | cup | water
+- 1/2 | cup | vegetable oil
+- 1 | tsp | kosher salt
+- 2 | cups | tapioca starch (polvilho doce)
+- 1 | cup | mashed russet potato (from 1 medium potato), cooled
+- 1/3 | cup | nutritional yeast
+- 1/2 | tsp | garlic powder
+# Heat the oven to 400°F and line 2 sheet pans with parchment.
+# Bring the water, oil and salt just to a boil in a saucepan. Pour over the tapioca starch in a bowl and stir until it forms a sticky, lumpy dough. Let it cool for 10 minutes.
+# Knead in the mashed potato, nutritional yeast and garlic powder until smooth and elastic, adding a spoonful of water if it's crumbly.
+# With oiled hands or a small scoop, form 24 balls about 1 1/2 inches across and space them on the pans.
+# Bake for 25 to 30 minutes, until puffed and golden. Serve warm.
+T Mash the potato with nothing added; butter or milk would make the rolls non-vegan.
+T Check that the tapioca starch is labeled gluten-free if cooking for someone with celiac disease.
+S Freeze unbaked balls on a tray, then bag them, for up to 3 months; bake from frozen for 30 to 35 minutes. Baked rolls are best the same day.

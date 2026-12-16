@@ -20,6 +20,35 @@ T Cold, day-old rice fries up without going mushy.
 T A soft, barely set omelet is traditional. Use pasteurized eggs if serving young children, pregnant people, older adults or anyone with a weakened immune system, or cook the omelet until fully set.
 S The ketchup rice keeps, refrigerated, for up to 3 days; reheat until steaming, 165°F. Make the omelets fresh. Cool and refrigerate cooked rice within 1 hour.
 V Demi-glace omurice: replace the ketchup on top with a quick brown gravy.
+@@ vegetarian | Mushroom Omurice | 15 | 20 | eggs, milk | Ketchup-seasoned mushroom fried rice wrapped in a soft, glossy omelet and finished with a ribbon of ketchup.
+~ chicken thighs, boneless and skinless, cut into 1/2-inch pieces => mushrooms (cremini or shiitake), diced
+~ Season the chicken with half the salt and the pepper. Melt 1 tbsp of the butter in a skillet over medium heat and cook the onion for 3 minutes. => Melt 1 tbsp of the butter in a skillet over medium heat and cook the onion for 3 minutes.
+~ Add the chicken and cook for 5 to 6 minutes, until it reaches 165°F. => Add the mushrooms with half the salt and the pepper and cook for 5 minutes, until browned.
+T Cold, day-old rice fries up without going mushy.
+T A soft, barely set omelet is traditional. Use pasteurized eggs if serving young children, pregnant people, older adults or anyone with a weakened immune system, or cook the omelet until fully set.
+S The ketchup rice keeps, refrigerated, for up to 3 days; reheat until steaming. Make the omelets fresh. Cool and refrigerate cooked rice within 1 hour.
+@@ vegan | Vegan Mushroom Omurice | 15 | 20 | soy | Ketchup-seasoned mushroom fried rice wrapped in a soft, golden tofu and chickpea omelet and finished with ketchup.
+- 6 | oz | mushrooms (cremini or shiitake), diced
+- 1/2 | tsp | kosher salt, divided
+- 1/8 | tsp | ground black pepper
+- 2 | tbsp | vegetable oil, divided, plus more for the pan
+- 1/2 | | yellow onion, finely chopped
+- 1/4 | cup | frozen peas
+- 2 | cups | cooked short-grain rice, preferably day-old
+- 3 | tbsp | ketchup, plus more to finish
+- 7 | oz | silken tofu
+- 1/2 | cup | chickpea flour
+- 1/2 | cup | water
+- 1/4 | tsp | ground turmeric
+- 1/4 | tsp | kala namak (black salt), optional
+# Heat 1 tbsp of the oil in a skillet over medium heat and cook the onion for 3 minutes. Add the mushrooms with 1/4 tsp of the salt and the pepper and cook for 5 minutes, until browned.
+# Stir in the peas, then the rice, breaking up clumps, and cook for 3 minutes until hot. Stir in the 3 tbsp ketchup and cook for 1 minute more. Divide between 2 plates and shape each portion into an oval mound.
+# Blend the silken tofu, chickpea flour, water, turmeric, kala namak, if using, and the remaining 1/4 tsp salt until smooth.
+# Heat 1/2 tbsp of the oil in a nonstick 8-inch pan over medium heat. Pour in half the batter and swirl into a round. Cover and cook for 3 to 4 minutes, until set on top and golden underneath.
+# Slide the omelet over a rice mound, or drape it on top. Repeat with the remaining oil and batter. Finish each omurice with a line of ketchup.
+T Cold, day-old rice fries up without going mushy.
+T Kala namak, an Indian black salt, gives the omelet an eggy taste.
+S The ketchup rice keeps, refrigerated, for up to 3 days; reheat until steaming. Make the omelets fresh. Cool and refrigerate cooked rice within 1 hour.
 
 @ hainanese-chicken-rice | Hainanese Chicken Rice | 6 | 30 | 75 | sesame, soy, wheat | Singapore and Malaysia's beloved hawker dish: silky poached chicken, fragrant rice cooked in chicken fat and broth, a punchy chili-lime sauce, ginger-scallion oil and sweet dark soy.
 - 1 | | whole chicken (about 3 1/2 lb)
@@ -49,6 +78,32 @@ T The ice bath gives the famous smooth, gelatinous skin.
 T Check the thigh near the bone with a thermometer; a pink tinge near the bone is normal once the meat reads 165°F.
 T Dark soy sauce contains wheat.
 S Refrigerate chicken and rice separately within 1 hour of cooking, for up to 3 days. Reheat the rice until steaming, 165°F. Freeze the leftover broth for up to 3 months.
+@@ vegetarian | Hainanese-Style Tofu Rice | 30 | 40 | sesame, soy, wheat | Silky ginger-poached tofu with fragrant rice cooked in a ginger-garlic vegetable broth, punchy chili-lime sauce, ginger-scallion oil and sweet dark soy.
+- 28 | oz | firm tofu, cut into thick slabs
+- 1 1/2 | tsp | kosher salt, divided
+- 3 | inch | ginger, sliced, plus 2 tbsp finely grated ginger, divided
+- 6 | | green onions, 3 whole and 3 finely chopped, divided
+- 6 | cups | low-sodium vegetable broth
+- 2 | tbsp | vegetable oil, plus 3 tbsp for the ginger-scallion oil
+- 6 | cloves | garlic, minced, divided
+- 2 1/4 | cups | jasmine rice, rinsed and drained
+- 2 | | pandan leaves, knotted (optional)
+- 4 | | fresh red chiles, chopped
+- 2 | tbsp | lime juice
+- 1 | tsp | sugar
+- 1 | tbsp | toasted sesame oil
+- 3 | tbsp | dark soy sauce
+- 1 | | cucumber, sliced
+- 1/4 | cup | cilantro sprigs
+# Bring the broth to a simmer with the sliced ginger and 3 whole green onions. Lower in the tofu and poach gently for 10 minutes. Lift out the tofu, brush with the sesame oil and keep warm. Keep the broth hot.
+# Heat the 2 tbsp vegetable oil in a saucepan over medium heat. Fry half the garlic and 1 tbsp of the grated ginger for 1 minute, add the rice and stir for 2 minutes. Add 3 cups of the hot broth, the pandan leaves and 1 tsp of the salt. Cover and cook on low for 18 minutes, then rest for 10 minutes off the heat.
+# For the chili sauce, blend the red chiles, remaining garlic, 1 tsp of the grated ginger, the lime juice, sugar, 2 tbsp of the broth and a pinch of salt until smooth.
+# For the ginger-scallion oil, mix the remaining grated ginger and chopped green onions with the remaining 1/2 tsp salt in a heatproof bowl. Heat the 3 tbsp oil until very hot and pour it over them.
+# Slice the tofu. Serve with the rice, cucumber, cilantro, the chili sauce, ginger-scallion oil and dark soy sauce, plus a bowl of the hot broth.
+T Poach the tofu gently; a hard boil makes it spongy.
+T Dark soy sauce contains wheat.
+S Refrigerate the tofu and rice separately within 1 hour of cooking, for up to 3 days. Reheat the rice until steaming.
+@@ vegan = vegetarian
 
 @ korean-gimbap | Korean Gimbap | 4 | 50 | 20 | eggs, sesame, soy, wheat | Korean seaweed rice rolls packed with seasoned beef, egg ribbons, spinach, carrot and crunchy yellow pickled radish, brushed with sesame oil. The picnic and lunchbox classic.
 - 3 | cups | cooked short-grain rice, warm
@@ -77,6 +132,21 @@ T Pickled radish is sold in Korean markets, already cut into long strips.
 T Soy sauce contains wheat.
 S Gimbap is best the day it's made; keep it cool and eat within 4 hours, or refrigerate within 2 hours. Chilled rice hardens: dip leftover slices in beaten egg and pan-fry until hot, to 165°F.
 V Tuna gimbap: replace the beef with 1 can tuna mixed with 2 tbsp mayonnaise and add a perilla leaf.
+@@ vegetarian | Vegetable Gimbap | 50 | 20 | eggs, sesame, soy, wheat | Korean seaweed rice rolls packed with soy-glazed shiitake, egg ribbons, spinach, carrot and crunchy yellow pickled radish, brushed with sesame oil.
+~ lean ground beef => shiitake mushrooms, thinly sliced
+~ Cook the ground beef with the soy sauce, sugar and garlic in a skillet over medium-high heat, breaking it up, for 5 minutes, until it reaches 160°F. Set aside. => Cook the shiitake with the soy sauce, sugar, garlic and 1 tsp of the vegetable oil in a skillet over medium-high heat for 5 minutes, until glossy. Set aside.
+~ Line up a quarter of the beef => Line up a quarter of the mushrooms
+S Gimbap is best the day it's made; keep it cool and eat within 4 hours, or refrigerate within 2 hours. Chilled rice hardens: dip leftover slices in beaten egg and pan-fry until hot.
+@@ vegan | Vegan Gimbap | 50 | 20 | sesame, soy, wheat | Korean seaweed rice rolls packed with soy-glazed shiitake, seared tofu, spinach, carrot and crunchy yellow pickled radish, brushed with sesame oil.
+~ lean ground beef => shiitake mushrooms, thinly sliced
+~ large eggs, beaten => slabs firm tofu (about 2 oz each), cut into long 1/2-inch sticks and patted dry
+~ Cook the ground beef with the soy sauce, sugar and garlic in a skillet over medium-high heat, breaking it up, for 5 minutes, until it reaches 160°F. Set aside. => Cook the shiitake with the soy sauce, sugar, garlic and 1 tsp of the vegetable oil in a skillet over medium-high heat for 5 minutes, until glossy. Set aside.
+~ Pour in the eggs and cook without stirring for 3 to 4 minutes, until fully set. Flip, cook 30 seconds, then cut into long strips. => Sear the tofu sticks with a pinch of the salt for 6 to 8 minutes, turning, until golden on all sides.
+~ Line up a quarter of the beef, egg strips => Line up a quarter of the mushrooms, tofu sticks
+T Spread the rice thinly; too much makes rolls that burst.
+T Pickled radish is sold in Korean markets, already cut into long strips.
+T Soy sauce contains wheat.
+S Gimbap is best the day it's made; keep it cool and eat within 4 hours, or refrigerate within 2 hours. Chilled rice hardens: pan-fry leftover slices in a little oil until hot.
 
 @ shabu-shabu | Shabu-Shabu | 4 | 30 | 20 | sesame, soy, wheat | The Japanese tabletop hot pot: paper-thin beef and vegetables swished through simmering kombu broth, then dipped in tangy ponzu and creamy sesame sauce. The name echoes the swish-swish sound.
 - 1 | piece | kombu (about 4 by 6 inches)
@@ -106,6 +176,13 @@ T Keep separate chopsticks for raw meat and for eating, and keep the raw beef co
 T Asian groceries sell beef pre-sliced for shabu-shabu; or freeze ribeye for 1 hour and slice it paper-thin.
 T Run portable burners in a ventilated room and keep the pot steady and away from the table's edge.
 S Hot pot is meant to be eaten at once. Refrigerate leftover broth within 2 hours for up to 2 days and bring to a boil before using as soup.
+@@ vegetarian | Vegetable and Tofu Shabu-Shabu | 30 | 20 | sesame, soy, wheat | The Japanese tabletop hot pot made with tofu, mushrooms and vegetables swished through simmering kombu broth and dipped in tangy ponzu and creamy sesame sauce.
+~ very thinly sliced beef ribeye (shabu-shabu cut) => yuba (fresh tofu skin) or extra firm tofu, thinly sliced
+~ Using serving chopsticks, swish a slice of beef through the simmering broth for 10 to 20 seconds, until no pink remains, then dip it in either sauce and eat. => Using chopsticks, swish the yuba or sliced tofu through the simmering broth for 20 to 30 seconds, until hot, then dip it in either sauce and eat.
+~ When the meat is gone => When the tofu is gone
+T Fresh or frozen yuba is sold in Japanese and Chinese markets; it soaks up the sauces beautifully.
+T Run portable burners in a ventilated room and keep the pot steady and away from the table's edge.
+@@ vegan = vegetarian
 
 @ lions-head-meatballs | Lion's Head Meatballs | 4 | 25 | 50 | eggs, sesame, soy, wheat | Shanghai's tender, oversized pork meatballs braised on a bed of napa cabbage, which frames each one like a lion's mane. Light, savory and soothing.
 - 1 1/2 | lb | ground pork (not lean)
@@ -131,6 +208,55 @@ T Stirring the meat in one direction builds the springy, tender texture.
 T Shaoxing wine and soy sauce contain wheat.
 S Refrigerate for up to 3 days or freeze the meatballs in their broth for up to 3 months. Reheat covered until steaming, 165°F.
 V Add 1/2 cup finely chopped water chestnuts to the meat for crunch.
+@@ vegetarian | Tofu and Mushroom Lion's Head | 30 | 30 | eggs, sesame, soy, wheat | Large, tender tofu and shiitake balls braised on a bed of napa cabbage, which frames each one like a lion's mane.
+- 14 | oz | firm tofu, pressed and crumbled
+- 6 | oz | shiitake mushrooms, finely chopped
+- 3 | | green onions, finely chopped
+- 1 | tbsp | finely grated ginger
+- 2 | tbsp | Shaoxing wine
+- 3 | tbsp | soy sauce, divided
+- 1 | tsp | sugar
+- 1 | | large egg
+- 1/3 | cup | cornstarch
+- 1/2 | cup | panko breadcrumbs
+- 1/4 | tsp | ground white pepper
+- 1 | tsp | toasted sesame oil
+- 3 | tbsp | vegetable oil, divided
+- 1 1/2 | lb | napa cabbage, cut into 2-inch pieces
+- 2 | cups | low-sodium vegetable broth
+# Heat 1 tbsp of the vegetable oil in a skillet over medium-high heat and cook the shiitake for 5 minutes, until dry and browned. Let cool.
+# Mix the tofu, shiitake, green onions, ginger, Shaoxing wine, 2 tbsp of the soy sauce, sugar, egg, cornstarch, panko, white pepper and sesame oil until it holds together. With damp hands, shape 8 balls and chill for 15 minutes.
+# Heat the remaining 2 tbsp vegetable oil in a Dutch oven over medium-high heat. Brown the balls gently in batches, about 2 minutes per side. Lift out.
+# Put the cabbage in the pot and pour in the broth and the remaining 1 tbsp soy sauce. Bring to a boil, cover and simmer for 10 minutes.
+# Lay the balls on top, cover and simmer gently for 10 minutes more, until the balls are hot through and the cabbage is silky.
+# Serve the balls on the cabbage with plenty of the broth.
+T Chilling the balls helps them hold together; lay them on top of the cabbage so they don't sit in the broth too long.
+T Shaoxing wine and soy sauce contain wheat.
+S Refrigerate for up to 3 days. Reheat covered until steaming.
+@@ vegan | Vegan Tofu and Mushroom Lion's Head | 30 | 30 | sesame, soy, wheat | Large, tender tofu and shiitake balls braised on a bed of napa cabbage, which frames each one like a lion's mane.
+- 14 | oz | firm tofu, pressed and crumbled
+- 6 | oz | shiitake mushrooms, finely chopped
+- 3 | | green onions, finely chopped
+- 1 | tbsp | finely grated ginger
+- 2 | tbsp | mirin
+- 3 | tbsp | soy sauce, divided
+- 1 | tsp | sugar
+- 1/2 | cup | cornstarch
+- 1/2 | cup | vegan panko breadcrumbs
+- 1/4 | tsp | ground white pepper
+- 1 | tsp | toasted sesame oil
+- 3 | tbsp | vegetable oil, divided
+- 1 1/2 | lb | napa cabbage, cut into 2-inch pieces
+- 2 | cups | low-sodium vegetable broth
+# Heat 1 tbsp of the vegetable oil in a skillet over medium-high heat and cook the shiitake for 5 minutes, until dry and browned. Let cool.
+# Mix the tofu, shiitake, green onions, ginger, mirin, 2 tbsp of the soy sauce, sugar, cornstarch, panko, white pepper and sesame oil until it holds together. With damp hands, shape 8 balls and chill for 15 minutes.
+# Heat the remaining 2 tbsp vegetable oil in a Dutch oven over medium-high heat. Brown the balls gently in batches, about 2 minutes per side. Lift out.
+# Put the cabbage in the pot and pour in the broth and the remaining 1 tbsp soy sauce. Bring to a boil, cover and simmer for 10 minutes.
+# Lay the balls on top, cover and simmer gently for 10 minutes more, until the balls are hot through and the cabbage is silky.
+# Serve the balls on the cabbage with plenty of the broth.
+T Chilling the balls helps them hold together; lay them on top of the cabbage so they don't sit in the broth too long.
+T Soy sauce contains wheat.
+S Refrigerate for up to 3 days. Reheat covered until steaming.
 
 @ taiwanese-popcorn-chicken | Taiwanese Popcorn Chicken | 4 | 20 | 20 | soy, wheat | Night-market yan su ji: bite-size chicken marinated with soy, garlic and five-spice, coated in coarse starch, double-fried until shatteringly crisp and tossed with spiced salt and fried basil.
 - 1 1/2 | lb | chicken thighs, boneless and skinless, cut into 1-inch pieces
@@ -156,6 +282,19 @@ T Taiwanese sweet potato starch, with its coarse pearls, is the most traditional
 T Pat the basil leaves completely dry; any water makes the hot oil spatter.
 T Frying safety: never fill the pot more than halfway, keep a lid nearby and never leave hot oil unattended. Soy sauce and Shaoxing wine contain wheat.
 S Best right away. Refrigerate leftovers for up to 3 days and recrisp at 400°F for 8 to 10 minutes, until 165°F.
+@@ vegetarian | Taiwanese Popcorn Mushrooms | 20 | 20 | soy, wheat | Night-market style: bite-size king oyster mushrooms marinated with soy, garlic and five-spice, coated in coarse starch, double-fried until shatteringly crisp and tossed with spiced salt and fried basil.
+~ chicken thighs, boneless and skinless, cut into 1-inch pieces => king oyster mushrooms, cut into 1-inch pieces
+~ Shaoxing wine => mirin
+~ Mix the chicken with the soy sauce => Mix the mushrooms with the soy sauce
+~ Toss the chicken pieces in the potato starch => Toss the mushroom pieces in the potato starch
+~ Fry in batches for 4 minutes, until pale golden and the chicken reaches 165°F. => Fry in batches for 3 minutes, until pale golden.
+~ fry the chicken again => fry the mushrooms again
+~ Toss the chicken and basil => Toss the mushrooms and basil
+T Taiwanese sweet potato starch, with its coarse pearls, is the most traditional coating; potato starch works well.
+T Pat the basil leaves completely dry; any water makes the hot oil spatter.
+T Frying safety: never fill the pot more than halfway, keep a lid nearby and never leave hot oil unattended. Soy sauce contains wheat.
+S Best right away. Recrisp leftovers at 400°F for 6 to 8 minutes.
+@@ vegan = vegetarian
 
 @ jajangmyeon | Jajangmyeon | 4 | 20 | 25 | soy, wheat | Korean-Chinese black bean noodles: chewy wheat noodles under a glossy, savory-sweet sauce of fried black bean paste, pork, onion and zucchini. A Korean takeout icon.
 - 8 | oz | pork belly, cut into 1/2-inch cubes
@@ -180,6 +319,14 @@ T Frying the black bean paste first removes its raw bitterness; don't skip it.
 T Chunjang is sold in Korean markets and usually contains wheat and soy.
 S The sauce keeps, refrigerated, for up to 4 days; reheat until steaming, 165°F, and cook noodles fresh.
 V Ganjjajang: leave out the water and cornstarch for a drier, more intensely flavored sauce.
+@@ vegetarian | Mushroom Jajangmyeon | 20 | 25 | soy, wheat | Korean-Chinese black bean noodles with a glossy, savory-sweet sauce of fried black bean paste, shiitake, onion and zucchini.
+~ pork belly, cut into 1/2-inch cubes => shiitake mushrooms, cut into 1/2-inch pieces
+~ Cook the pork belly for 5 to 6 minutes until browned and the fat has rendered. => Cook the mushrooms for 5 minutes until browned.
+~ until the potato is tender and the pork reaches 145°F or higher. => until the potato is tender.
+T Frying the black bean paste first removes its raw bitterness; don't skip it.
+T Chunjang is sold in Korean markets and usually contains wheat and soy. Fresh noodles vary; check the label for egg.
+S The sauce keeps, refrigerated, for up to 4 days; reheat until steaming and cook noodles fresh.
+@@ vegan = vegetarian
 
 @ bun-bo-hue | Bún Bò Huế | 6 | 40 | 180 | fish, shellfish | The spicy, lemongrass-scented beef noodle soup of Huế, Vietnam's old imperial city: rich beef and pork broth tinted red with chili oil and funky with fermented shrimp paste, over thick round rice noodles.
 - 2 | lb | beef shank
@@ -210,6 +357,36 @@ V Ganjjajang: leave out the water and cornstarch for a drier, more intensely fla
 T Fermented shrimp paste is pungent; dissolve and settle it so only its flavor, not its grit, goes into the broth.
 T Pork hock and cubes of pig's blood are traditional additions in Huế; add the hock with the shank if you like.
 S Refrigerate the broth and meat separately for up to 4 days, or freeze the broth for 3 months. Bring the broth to a rolling boil before serving.
+@@ vegetarian | Bún Huế Chay (Vegetarian Spicy Lemongrass Noodle Soup) | 30 | 60 | soy, wheat | The vegetarian take on Huế's spicy lemongrass noodle soup: a sweet vegetable and mushroom broth tinted red with lemongrass chili oil, with fried tofu over thick round rice noodles.
+- 3 | quarts | water
+- 6 | stalks | lemongrass, divided
+- 1 | | yellow onion, halved
+- 1 | | daikon (about 1 lb), cut into chunks
+- 2 | | carrots, cut into chunks
+- 1 | oz | dried shiitake mushrooms
+- 3 | tbsp | soy sauce
+- 2 | tbsp | sugar
+- 2 | tsp | kosher salt
+- 14 | oz | fried tofu puffs or firm tofu, cubed
+- 8 | oz | oyster mushrooms, torn
+- 3 | tbsp | vegetable oil
+- 3 | cloves | garlic, minced
+- 1 | tbsp | red pepper flakes
+- 2 | tsp | smoked paprika
+- 1 | lb | thick round dried rice noodles
+- 2 | cups | bean sprouts
+- 1 | cup | mixed herbs (mint, cilantro, Thai basil)
+- 2 | | limes, cut into wedges
+- 1/2 | | red onion, thinly sliced
+# Put the water, 4 stalks of the lemongrass, bruised with the back of a knife, the onion, daikon, carrots and dried shiitake in a large pot. Bring to a boil, then simmer, partly covered, for 45 minutes.
+# Strain the broth, keeping the shiitake. Slice them and return to the broth with the soy sauce, sugar, salt, tofu and oyster mushrooms. Simmer for 10 minutes.
+# For the chili oil, heat the vegetable oil in a small pan over medium-low heat. Finely mince the remaining 2 stalks of lemongrass and fry with the garlic for 2 minutes, then take off the heat and stir in the red pepper flakes and paprika. Stir half into the broth.
+# Cook the rice noodles according to the package directions and drain. Divide among bowls with the tofu and mushrooms, and ladle over the boiling broth.
+# Serve with bean sprouts, herbs, lime wedges, red onion and the rest of the chili oil.
+T Daikon and carrots give the broth its sweetness; taste and add more soy sauce or salt at the end.
+T Use a gluten-free soy sauce or tamari if you avoid wheat.
+S Refrigerate the broth for up to 4 days, or freeze for 3 months. Bring the broth to a rolling boil before serving.
+@@ vegan = vegetarian
 
 @ filipino-lumpia | Filipino Lumpia Shanghai | 8 | 45 | 25 | eggs, soy, wheat | Crisp, cigar-thin Filipino egg rolls filled with seasoned ground pork and vegetables, fried until golden and dunked in sweet chili sauce. The must-have dish at every Filipino party.
 - 1 1/2 | lb | ground pork
@@ -235,6 +412,22 @@ T Keep the rolls thin, about the width of a finger, so the filling cooks through
 T Wash your hands and the counter after handling the raw pork.
 T Frying safety: never fill the pan more than halfway, keep a lid nearby and never leave hot oil unattended.
 S Freeze uncooked lumpia in a single layer, then bag them, for up to 3 months. Fry from frozen for 7 to 8 minutes, until the filling reaches 160°F.
+@@ vegetarian | Vegetable Lumpia Shanghai | 45 | 25 | eggs, soy, wheat | Crisp, cigar-thin Filipino rolls filled with seasoned tofu, mushrooms and vegetables, fried until golden and dunked in sweet chili sauce.
+~ ground pork => firm tofu, pressed and crumbled, mixed with 4 oz finely chopped mushrooms
+~ Mix the ground pork => Mix the tofu and mushrooms
+~ until deep golden and the filling reaches 160°F. => until deep golden and the filling is hot.
+T Keep the rolls thin, about the width of a finger, so they crisp evenly.
+T Frying safety: never fill the pan more than halfway, keep a lid nearby and never leave hot oil unattended.
+S Freeze uncooked lumpia in a single layer, then bag them, for up to 3 months. Fry from frozen for 7 to 8 minutes, until golden and hot in the center.
+@@ vegan | Vegan Lumpia Shanghai | 45 | 25 | soy, wheat | Crisp, cigar-thin Filipino rolls filled with seasoned tofu, mushrooms and vegetables, fried until golden and dunked in sweet chili sauce.
+~ ground pork => firm tofu, pressed and crumbled, mixed with 4 oz finely chopped mushrooms
+~ large egg => flax egg (1 tbsp ground flaxseed stirred with 3 tbsp water)
+~ lumpia wrappers or thin spring roll wrappers, thawed => vegan lumpia wrappers, thawed
+~ Mix the ground pork, carrot, onion, garlic, green onions, egg => Mix the tofu and mushrooms, carrot, onion, garlic, green onions, flax egg
+~ until deep golden and the filling reaches 160°F. => until deep golden and the filling is hot.
+T Keep the rolls thin, about the width of a finger, so they crisp evenly. Many lumpia wrappers are egg-free; check the label.
+T Frying safety: never fill the pan more than halfway, keep a lid nearby and never leave hot oil unattended.
+S Freeze uncooked lumpia in a single layer, then bag them, for up to 3 months. Fry from frozen for 7 to 8 minutes, until golden and hot in the center.
 
 @ pad-kra-pao | Pad Kra Pao (Thai Holy Basil Stir-Fry) | 4 | 15 | 15 | eggs, fish, shellfish, soy, wheat | Thailand's favorite quick lunch: ground pork stir-fried with fiery chiles, garlic and peppery holy basil, served over jasmine rice with a crispy-edged fried egg.
 - 1 1/2 | cups | jasmine rice
@@ -261,6 +454,54 @@ T Holy basil (kra pao) tastes peppery and clove-like; Thai basil is the easier-t
 T Oyster sauce contains shellfish; soy sauces contain wheat.
 S Refrigerate the pork within 2 hours for up to 3 days and reheat until steaming, 165°F. Cool and refrigerate rice within 1 hour.
 V Pad kra pao gai: use ground chicken and cook until it reaches 165°F.
+@@ vegetarian | Tofu Pad Kra Pao | 15 | 15 | eggs, soy, wheat | Crumbled tofu and mushrooms stir-fried with fiery chiles, garlic and peppery holy basil, served over jasmine rice with a crispy-edged fried egg.
+- 1 1/2 | cups | jasmine rice
+- 14 | oz | firm tofu, crumbled
+- 4 | oz | mushrooms, chopped
+- 6 | cloves | garlic
+- 4 |  | Thai chiles, or to taste
+- 3 | tbsp | vegetable oil, divided
+- 1 | tbsp | mushroom stir-fry sauce
+- 1 | tbsp | soy sauce
+- 2 | tsp | light soy sauce
+- 1 | tsp | dark soy sauce
+- 1 | tsp | sugar
+- 2 | tbsp | water
+- 2 | cups | holy basil leaves (or Thai basil)
+- 4 |  | large eggs
+~ ground pork => firm tofu (14 oz) crumbled, plus 4 oz mushrooms, chopped
+~ oyster sauce => mushroom stir-fry sauce
+~ fish sauce => light soy sauce
+~ then add the ground pork and stir-fry for 4 to 5 minutes, breaking it up, until it reaches 160°F. => then add the tofu and mushrooms and stir-fry for 5 to 6 minutes, until browned in spots.
+~ Add the oyster sauce, soy sauce, fish sauce => Add the mushroom stir-fry sauce, soy sauce, light soy sauce
+~ Serve the pork over rice => Serve the tofu over rice
+T Thai cooks like the yolk runny; for a fully set yolk, cook it longer or flip it. Use pasteurized eggs for anyone vulnerable if leaving it runny.
+T Holy basil (kra pao) tastes peppery and clove-like; Thai basil is the easier-to-find substitute.
+T Mushroom stir-fry sauce is the vegetarian stand-in for oyster sauce; soy sauces contain wheat.
+S Refrigerate within 2 hours for up to 3 days and reheat until steaming. Cool and refrigerate rice within 1 hour.
+@@ vegan | Vegan Tofu Pad Kra Pao | 15 | 15 | soy, wheat | Crumbled tofu and mushrooms stir-fried with fiery chiles, garlic and peppery holy basil, served over jasmine rice with cucumber.
+- 1 1/2 | cups | jasmine rice
+- 14 | oz | firm tofu, pressed and crumbled
+- 4 | oz | mushrooms, chopped
+- 6 | cloves | garlic
+- 4 | | Thai chiles, or to taste
+- 2 | tbsp | vegetable oil
+- 1 | tbsp | mushroom stir-fry sauce
+- 1 | tbsp | soy sauce
+- 2 | tsp | light soy sauce
+- 1 | tsp | dark soy sauce
+- 1 | tsp | sugar
+- 2 | tbsp | water
+- 2 | cups | holy basil leaves (or Thai basil)
+- 1 | | cucumber, sliced
+# Cook the rice according to the package directions and keep warm.
+# Pound the garlic and Thai chiles to a coarse paste in a mortar, or chop them finely together.
+# Heat the oil in a wok over high heat. Stir-fry the garlic and chile paste for 20 seconds, then add the tofu and mushrooms and stir-fry for 5 to 6 minutes, until browned in spots.
+# Add the mushroom stir-fry sauce, soy sauce, light soy sauce, dark soy sauce, sugar and water and toss for 1 minute. Off the heat, stir in the holy basil until it wilts.
+# Serve over rice with cucumber slices.
+T Holy basil (kra pao) tastes peppery and clove-like; Thai basil is the easier-to-find substitute.
+T Mushroom stir-fry sauce is the vegan stand-in for oyster sauce; soy sauces contain wheat.
+S Refrigerate within 2 hours for up to 3 days and reheat until steaming. Cool and refrigerate rice within 1 hour.
 
 @ bo-luc-lac | Bò Lúc Lắc (Vietnamese Shaking Beef) | 4 | 20 | 10 | fish, milk, shellfish, soy, wheat | Cubes of tender beef seared in a smoking-hot wok and "shaken" with garlic and a savory glaze, served on watercress and tomatoes with a lime, salt and pepper dip.
 - 1 1/2 | lb | beef sirloin, cut into 1-inch cubes
@@ -287,6 +528,29 @@ V Pad kra pao gai: use ground chicken and cook until it reaches 165°F.
 T Sear in batches; a crowded pan steams the beef instead of browning it.
 T Oyster sauce contains shellfish, soy sauce contains wheat and fish sauce contains fish.
 S Best eaten straight from the wok. Refrigerate leftovers within 2 hours for up to 2 days and reheat briefly in a hot pan.
+@@ vegetarian | Shaking King Oyster Mushrooms | 20 | 10 | milk, soy, wheat | Thick cubes of king oyster mushroom seared in a smoking-hot wok and "shaken" with garlic and a savory glaze, served on watercress and tomatoes with a lime, salt and pepper dip.
+~ beef sirloin, cut into 1-inch cubes => king oyster mushrooms, cut into 1-inch chunks
+~ oyster sauce => mushroom stir-fry sauce
+~ fish sauce => light soy sauce
+~ Toss the beef with the oyster sauce, soy sauce, fish sauce => Toss the mushrooms with the mushroom stir-fry sauce, soy sauce, light soy sauce
+~ Add half the beef in a single layer and sear for 1 minute without moving, then shake the pan and sear for 1 to 2 minutes more until browned. => Add half the mushrooms in a single layer and sear for 2 minutes without moving, then shake the pan and sear for 2 minutes more until browned.
+~ Return all the beef to the pan with the red onion, butter and remaining garlic and toss for 1 minute, until glossy and the beef reaches 145°F for medium. => Return all the mushrooms to the pan with the red onion, butter and remaining garlic and toss for 1 minute, until glossy.
+~ Spoon the beef and pan juices => Spoon the mushrooms and pan juices
+T Sear in batches; a crowded pan steams the mushrooms instead of browning them.
+T Mushroom stir-fry sauce is the vegetarian stand-in for oyster sauce; soy sauce contains wheat.
+S Best eaten straight from the wok. Refrigerate leftovers for up to 2 days and reheat briefly in a hot pan.
+@@ vegan | Vegan Shaking King Oyster Mushrooms | 20 | 10 | soy, wheat | Thick cubes of king oyster mushroom seared in a smoking-hot wok and "shaken" with garlic and a savory glaze, on watercress and tomatoes with a lime, salt and pepper dip.
+~ beef sirloin, cut into 1-inch cubes => king oyster mushrooms, cut into 1-inch chunks
+~ oyster sauce => mushroom stir-fry sauce
+~ fish sauce => light soy sauce
+~ unsalted butter => vegetable oil, extra
+~ Toss the beef with the oyster sauce, soy sauce, fish sauce => Toss the mushrooms with the mushroom stir-fry sauce, soy sauce, light soy sauce
+~ Add half the beef in a single layer and sear for 1 minute without moving, then shake the pan and sear for 1 to 2 minutes more until browned. => Add half the mushrooms in a single layer and sear for 2 minutes without moving, then shake the pan and sear for 2 minutes more until browned.
+~ Return all the beef to the pan with the red onion, butter and remaining garlic and toss for 1 minute, until glossy and the beef reaches 145°F for medium. => Return all the mushrooms to the pan with the red onion, the extra 1 tbsp oil and remaining garlic and toss for 1 minute, until glossy.
+~ Spoon the beef and pan juices => Spoon the mushrooms and pan juices
+T Sear in batches; a crowded pan steams the mushrooms instead of browning them.
+T Mushroom stir-fry sauce is the vegan stand-in for oyster sauce; soy sauce contains wheat.
+S Best eaten straight from the wok. Refrigerate leftovers for up to 2 days and reheat briefly in a hot pan.
 
 @ com-tam | Cơm Tấm Sườn Nướng | 4 | 30 | 20 | fish | Saigon's broken rice plate: thin pork chops marinated in lemongrass, garlic and fish sauce and grilled until caramelized, with fluffy broken rice, scallion oil, pickles and nước chấm.
 - 4 | | thin bone-in pork chops (about 1/2 inch thick)
@@ -319,6 +583,20 @@ T Broken rice (cơm tấm) is sold in Asian markets; jasmine rice is the next be
 T The honey and sugar char quickly; keep the heat at medium-high and move the chops if they flare up.
 S Refrigerate cooked pork for up to 3 days and reheat until steaming, 165°F. Cool and refrigerate rice within 1 hour. Nước chấm and the pickles keep for 1 week refrigerated.
 V Add a fried egg and a slice of steamed egg meatloaf (chả trứng) for the full "cơm tấm đặc biệt."
+@@ vegetarian | Cơm Tấm Chay (Lemongrass Tofu with Broken Rice) | 30 | 20 | soy, wheat | Saigon's broken rice plate made meatless: firm tofu marinated in lemongrass and garlic and grilled until caramelized, with fluffy broken rice, scallion oil, pickles and a soy-lime dipping sauce.
+~ thin bone-in pork chops (about 1/2 inch thick) => slabs of extra-firm tofu (from 28 oz), pressed and patted dry
+~ fish sauce, divided => soy sauce, divided
+~ honey => maple syrup
+~ Refrigerate while the pork marinates. => Refrigerate while the tofu marinates.
+~ Mix the lemongrass, half the garlic, the shallots, 2 tbsp of the fish sauce, 1 tbsp of the sugar, the honey, 1 tbsp of the oil and the pepper. Coat the pork chops and marinate in the fridge for at least 1 hour. => Mix the lemongrass, half the garlic, the shallots, 2 tbsp of the soy sauce, 1 tbsp of the sugar, the maple syrup, 1 tbsp of the oil and the pepper. Coat the tofu and marinate in the fridge for at least 1 hour.
+~ For the nước chấm, stir the remaining 2 tbsp sugar into the warm water until dissolved, then add the remaining 2 tbsp fish sauce => For the dipping sauce, stir the remaining 2 tbsp sugar into the warm water until dissolved, then add the remaining 2 tbsp soy sauce
+~ Grill the pork chops over medium-high heat, or broil, for 4 to 5 minutes per side, until charred at the edges and the pork reaches 145°F. Rest for 3 minutes. => Grill the tofu over medium-high heat on an oiled grill pan, or broil, for 4 to 5 minutes per side, until charred at the edges and hot through.
+~ Serve each chop over broken rice with scallion oil, the drained pickles, cucumber and a bowl of nước chấm for spooning over. => Serve the tofu over broken rice with scallion oil, the drained pickles, cucumber and a bowl of the dipping sauce for spooning over.
+W 60 | marinating the tofu
+T Broken rice (cơm tấm) is sold in Asian markets; jasmine rice is the next best thing.
+T The maple syrup and sugar char quickly; keep the heat at medium-high. Soy sauce contains wheat.
+S Refrigerate cooked tofu for up to 3 days and reheat until steaming. Cool and refrigerate rice within 1 hour. The dipping sauce and the pickles keep for 1 week refrigerated.
+@@ vegan = vegetarian
 
 @ ca-kho-to | Cá Kho Tộ (Vietnamese Caramelized Clay Pot Fish) | 4 | 15 | 45 | fish | Catfish braised in a clay pot with dark caramel, fish sauce, coconut water and black pepper until sticky, salty-sweet and peppery. A homestyle Mekong Delta dish eaten with plenty of rice.
 - 1 1/2 | lb | catfish steaks or thick fillets, cut into 2-inch pieces
@@ -343,6 +621,30 @@ T Take the caramel dark, but not black; burnt caramel tastes bitter.
 T Hot caramel causes serious burns. Keep children away and add the liquids slowly, standing back.
 S Refrigerate within 2 hours for up to 2 days; reheat gently until steaming, 165°F.
 V Thịt kho: use 1 1/2 lb pork belly and simmer for 1 hour, adding hard-boiled eggs for the last 20 minutes.
+@@ vegetarian | Đậu Hũ Kho (Caramelized Clay Pot Tofu) | 15 | 40 | soy, wheat | Golden tofu and shiitake braised in a clay pot with dark caramel, soy sauce, coconut water and black pepper until sticky, salty-sweet and peppery, eaten with plenty of rice.
+- 1 1/2 | lb | extra-firm tofu, cut into 1 1/2-inch cubes
+- 6 |  | shiitake mushrooms, halved
+- 3 | tbsp | soy sauce, divided
+- 1 | tsp | ground black pepper, divided
+- 1/4 | cup | sugar
+- 2 | tbsp | water
+- 1 | tbsp | vegetable oil
+- 3 |  | shallots, sliced
+- 3 | cloves | garlic, minced
+- 1 | cup | coconut water
+- 1 |  | Thai chile, sliced
+- 3 |  | green onions, sliced
+- 1 1/2 | cups | jasmine rice
+~ catfish steaks or thick fillets, cut into 2-inch pieces => extra-firm tofu, cut into 1 1/2-inch cubes, plus 6 shiitake mushrooms, halved
+~ fish sauce, divided => soy sauce, divided
+~ Toss the catfish with 1 tbsp of the fish sauce and 1/2 tsp of the pepper. Leave for 15 minutes while you make the caramel. => Pat the tofu dry and brown it with the shiitake in 2 tbsp oil in a nonstick skillet for 8 minutes, turning, until golden. Toss with 1 tbsp of the soy sauce and 1/2 tsp of the pepper.
+~ Add the coconut water and remaining 2 tbsp fish sauce => Add the coconut water and remaining 2 tbsp soy sauce
+~ Lay in the fish in a single layer with the Thai chile. Simmer gently, uncovered, for 30 minutes, basting and turning once, until the sauce is thick and syrupy and the fish reaches 145°F. => Add the tofu, shiitake and Thai chile. Simmer gently, uncovered, for 20 minutes, basting and turning once, until the sauce is thick and syrupy.
+T Take the caramel dark, but not black; burnt caramel tastes bitter.
+T Hot caramel causes serious burns. Keep children away and add the liquids slowly, standing back.
+T Soy sauce contains wheat; use tamari to avoid it.
+S Refrigerate for up to 4 days; reheat gently until steaming.
+@@ vegan = vegetarian
 
 @ hong-shao-rou | Hong Shao Rou (Red-Braised Pork Belly) | 6 | 15 | 100 | soy, wheat | Chairman Mao's favorite from Hunan, beloved across China: pork belly blanched, caramelized with rock sugar and braised with soy, Shaoxing wine and spices until glossy, mahogany and meltingly tender.
 - 2 | lb | skin-on pork belly, cut into 1 1/2-inch cubes
@@ -367,6 +669,50 @@ T Blanching removes impurities so the sauce stays clean and glossy.
 T Soy sauce and Shaoxing wine contain wheat.
 S Refrigerate for up to 4 days or freeze for up to 2 months. Reheat until steaming, 165°F.
 V Add 4 peeled hard-boiled eggs for the last 20 minutes of braising.
+@@ vegetarian | Hong Shao Tofu (Red-Braised Tofu and Mushrooms) | 15 | 40 | soy, wheat | Fried tofu and shiitake caramelized with rock sugar and braised with soy, Shaoxing wine and spices until glossy and mahogany.
+- 28 | oz | extra-firm tofu, cut into 1 1/2-inch cubes
+- 8 |  | shiitake mushrooms
+- 1 | tbsp | vegetable oil
+- 2 | tbsp | sugar (rock sugar if you have it)
+- 3 | slices | ginger
+- 3 |  | green onions, cut into 2-inch lengths, plus 1 sliced for garnish
+- 2 |  | star anise
+- 1 |  | cinnamon stick
+- 1/4 | cup | Shaoxing wine
+- 2 | tbsp | light soy sauce
+- 1 | tbsp | dark soy sauce
+- 2 | cups | hot water
+- 2 | cups | jasmine rice
+~ skin-on pork belly, cut into 1 1/2-inch cubes => extra-firm tofu (28 oz), cut into 1 1/2-inch cubes, plus 8 shiitake mushrooms
+~ Put the pork belly in a pot of cold water, bring to a boil and boil for 3 minutes. Drain, rinse and pat dry. => Pat the tofu dry. Fry it in 3 tbsp oil in a nonstick skillet for 8 to 10 minutes, turning, until golden on all sides.
+~ Add the pork belly and stir over medium heat for 3 to 4 minutes, until coated in caramel. => Add the tofu and shiitake and stir gently over medium heat for 2 minutes, until coated in caramel.
+~ simmer gently for 75 minutes, until the pork is very tender. => simmer gently for 20 minutes.
+T Fry the tofu well first so it holds its shape in the braise.
+T Soy sauce and Shaoxing wine contain wheat.
+S Refrigerate for up to 4 days. Reheat until steaming.
+V Add 4 peeled hard-boiled eggs for the last 10 minutes of braising.
+@@ vegan | Vegan Hong Shao Tofu | 15 | 40 | soy, wheat | Fried tofu and shiitake caramelized with sugar and braised with soy, mirin and spices until glossy and mahogany.
+- 28 | oz | extra-firm tofu, cut into 1 1/2-inch cubes
+- 8 |  | shiitake mushrooms
+- 1 | tbsp | vegetable oil
+- 2 | tbsp | sugar (rock sugar if you have it)
+- 3 | slices | ginger
+- 3 |  | green onions, cut into 2-inch lengths, plus 1 sliced for garnish
+- 2 |  | star anise
+- 1 |  | cinnamon stick
+- 1/4 | cup | mirin
+- 2 | tbsp | light soy sauce
+- 1 | tbsp | dark soy sauce
+- 2 | cups | hot water
+- 2 | cups | jasmine rice
+~ skin-on pork belly, cut into 1 1/2-inch cubes => extra-firm tofu (28 oz), cut into 1 1/2-inch cubes, plus 8 shiitake mushrooms
+~ Shaoxing wine => mirin
+~ Put the pork belly in a pot of cold water, bring to a boil and boil for 3 minutes. Drain, rinse and pat dry. => Pat the tofu dry. Fry it in 3 tbsp oil in a nonstick skillet for 8 to 10 minutes, turning, until golden on all sides.
+~ Add the pork belly and stir over medium heat for 3 to 4 minutes, until coated in caramel. => Add the tofu and shiitake and stir gently over medium heat for 2 minutes, until coated in caramel.
+~ simmer gently for 75 minutes, until the pork is very tender. => simmer gently for 20 minutes.
+T Fry the tofu well first so it holds its shape in the braise.
+T Soy sauce contains wheat.
+S Refrigerate for up to 4 days. Reheat until steaming.
 
 @ xinjiang-cumin-lamb | Xinjiang Cumin Lamb | 4 | 20 | 10 | soy, wheat | The Silk Road stir-fry from China's far west: thin slices of lamb seared with toasted cumin, chili, garlic and onion. Smoky, spicy and fragrant like the lamb skewers of Ürümqi's night markets.
 - 1 1/4 | lb | boneless lamb leg or shoulder, thinly sliced
@@ -391,6 +737,24 @@ T Partly freeze the lamb for 30 minutes to make thin slicing easy.
 T Soy sauce and Shaoxing wine contain wheat.
 S Refrigerate within 2 hours for up to 3 days and reheat quickly in a hot wok until steaming. Cool and refrigerate rice within 1 hour.
 V Cumin beef: use flank steak sliced against the grain.
+@@ vegetarian | Xinjiang Cumin Mushrooms | 20 | 15 | soy, wheat | King oyster mushrooms seared with toasted cumin, chili, garlic and onion: smoky, spicy and fragrant like the skewers of Ürümqi's night markets.
+~ boneless lamb leg or shoulder, thinly sliced => king oyster mushrooms, sliced 1/4 inch thick
+~ Toss the lamb with => Toss the mushrooms with
+~ Sear the lamb in 2 batches for 2 minutes each, until browned and it reaches 145°F. Set aside. => Sear the mushrooms in 2 batches for 3 to 4 minutes each, until browned. Set aside.
+~ Return the lamb => Return the mushrooms
+T Slice the mushrooms evenly so they brown at the same rate.
+T Soy sauce and Shaoxing wine contain wheat.
+S Refrigerate within 2 hours for up to 3 days and reheat quickly in a hot wok. Cool and refrigerate rice within 1 hour.
+V Cumin tofu: use 14 oz extra-firm tofu, cut into thin slabs and seared until golden.
+@@ vegan | Vegan Xinjiang Cumin Mushrooms | 20 | 15 | soy, wheat | King oyster mushrooms seared with toasted cumin, chili, garlic and onion: smoky, spicy and fragrant.
+~ boneless lamb leg or shoulder, thinly sliced => king oyster mushrooms, sliced 1/4 inch thick
+~ Shaoxing wine => mirin
+~ Toss the lamb with the soy sauce, Shaoxing wine and cornstarch. => Toss the mushrooms with the soy sauce, mirin and cornstarch.
+~ Sear the lamb in 2 batches for 2 minutes each, until browned and it reaches 145°F. Set aside. => Sear the mushrooms in 2 batches for 3 to 4 minutes each, until browned. Set aside.
+~ Return the lamb => Return the mushrooms
+T Slice the mushrooms evenly so they brown at the same rate.
+T Soy sauce contains wheat.
+S Refrigerate within 2 hours for up to 3 days and reheat quickly in a hot wok. Cool and refrigerate rice within 1 hour.
 
 @ tomato-and-egg-stir-fry | Chinese Tomato and Egg Stir-Fry | 4 | 10 | 10 | eggs, wheat | Fanqie chao dan, the first dish many Chinese home cooks learn: fluffy scrambled eggs folded into juicy, sweet-sour tomatoes. Ten minutes from start to rice bowl.
 - 6 | | large eggs
@@ -412,6 +776,28 @@ V Cumin beef: use flank steak sliced against the grain.
 T Use the ripest tomatoes you can find; a spoonful of ketchup helps pale winter tomatoes.
 T Shaoxing wine contains wheat; leave it out for a wheat-free dish.
 S Best fresh. Refrigerate within 2 hours for up to 2 days and reheat until steaming, 165°F.
+@@ vegetarian = same
+@@ vegan | Chinese Tomato and Tofu Stir-Fry | 10 | 10 | soy | Soft, golden scrambled tofu folded into juicy, sweet-sour tomatoes, the meatless and eggless take on a Chinese home classic.
+- 14 | oz | soft or medium tofu, drained
+- 1/4 | tsp | ground turmeric
+- 1/4 | tsp | kala namak (black salt), optional
+- 1/2 | tsp | kosher salt, divided
+- 3 | tbsp | vegetable oil, divided
+- 4 | | ripe tomatoes, cut into wedges
+- 2 | | green onions, sliced, whites and greens separated
+- 2 | tsp | sugar
+- 1/4 | cup | water
+- 1 | tsp | cornstarch
+- 1 1/2 | cups | jasmine rice
+# Cook the rice according to the package directions.
+# Pat the tofu dry and break it into large pieces with your fingers.
+# Heat 2 tbsp of the oil in a wok over medium-high heat. Add the tofu with the turmeric, kala namak, if using, and 1/4 tsp of the salt and stir gently for 3 to 4 minutes, until hot and lightly golden. Take it out.
+# Add the remaining 1 tbsp oil and the green onion whites. Add the tomatoes and stir-fry for 3 to 4 minutes, until soft and juicy.
+# Mix the water, cornstarch, sugar and remaining 1/4 tsp salt and stir in until the sauce turns glossy.
+# Return the tofu and fold gently for 1 minute, until hot. Scatter with the green onion greens and serve with rice.
+T Use the ripest tomatoes you can find; a spoonful of ketchup helps pale winter tomatoes.
+T Kala namak, an Indian black salt, gives the tofu an eggy taste.
+S Best fresh. Refrigerate within 2 hours for up to 2 days and reheat until steaming.
 
 @ cantonese-steamed-fish | Cantonese Steamed Fish with Ginger and Scallion | 4 | 15 | 15 | fish, soy, wheat | A centerpiece of Cantonese banquets and family dinners: a whole fish steamed until just tender, then showered with ginger, scallions and cilantro, sizzled with hot oil and dressed with seasoned soy.
 - 1 | | whole sea bass or branzino (about 2 lb), cleaned and scaled
@@ -434,3 +820,13 @@ T Use the freshest fish you can find: clear eyes, red gills and a clean sea smel
 T Hot oil splatters; pour it slowly from a ladle and keep your face back. Soy sauce contains wheat.
 S Best eaten straight away. Refrigerate leftovers within 2 hours for up to 1 day and eat cold or warm gently.
 V Use 1 1/2 lb thick white fish fillets and steam for 7 to 8 minutes.
+@@ vegetarian | Cantonese Steamed Tofu with Ginger and Scallion | 15 | 10 | soy, wheat | Silken tofu steamed until just warm, then showered with ginger, scallions and cilantro, sizzled with hot oil and dressed with seasoned soy.
+~ whole sea bass or branzino (about 2 lb), cleaned and scaled => block silken or soft tofu (16 to 19 oz), drained
+~ Pat the fish dry and make 2 or 3 diagonal slashes on each side. Rub lightly with the salt and put the ginger slices and whole green onions inside and under the fish on a heatproof plate. => Slide the tofu onto a heatproof plate and cut it into thick slices, keeping the shape. Sprinkle with the salt and tuck the ginger slices and whole green onions around it.
+~ Steam the fish over boiling water in a covered wok or steamer for 10 to 12 minutes, until the flesh at the thickest part is opaque, flakes from the bone and reaches 145°F. => Steam the tofu over boiling water in a covered wok or steamer for 8 to 10 minutes, until hot through.
+~ discard the cooked ginger and green onions. Top the fish with => discard the cooked ginger and green onions. Top the tofu with
+~ Pour the warm soy around the fish => Pour the warm soy around the tofu
+T Lift the plate out with a towel or plate gripper; the steam is very hot.
+T Hot oil splatters; pour it slowly from a ladle and keep your face back. Soy sauce contains wheat.
+S Best eaten straight away. Refrigerate leftovers for up to 2 days and eat cold or warm gently.
+@@ vegan = vegetarian

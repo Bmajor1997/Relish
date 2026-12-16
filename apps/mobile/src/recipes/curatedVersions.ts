@@ -51,7 +51,7 @@ const NOT_AN_ALLERGEN =
 // A free-from word settles only the allergen it names: "wheat-free egg noodles" is still eggs. Spirits distilled from
 // malted grain ("single malt") aren't wheat.
 const NOT_THIS_ALLERGEN: Record<string, RegExp> = {
-  eggs: /\begg-free\b/g,
+  eggs: /\b(?:egg-free|flax eggs?)\b/g,
   wheat: /\b(?:wheat|gluten)-free(?: (?!and\b|or\b|with\b)[a-z'-]+){1,3}|\bsingle malt\b|\bmalt whiske?y\b/g,
 };
 

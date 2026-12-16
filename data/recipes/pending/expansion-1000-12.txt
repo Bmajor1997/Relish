@@ -168,7 +168,7 @@ G rocks glass | - | y | Shake 1 1/2 oz espresso with 1/2 oz vanilla syrup and a 
 T Egg liqueur is sold bottled and already contains alcohol and sugar; heat it gently so it doesn't curdle.
 T Use a commercially bottled egg liqueur; if you make your own, use pasteurized eggs.
 T A "Calimero" adds a shot of espresso.
-G heatproof glass | whipped cream and cinnamon | y | Warm 3 oz eggnog, top with whipped cream and cinnamon.
+G heatproof glass | whipped cream and cinnamon | y | Warm 3 oz store-bought non-alcoholic eggnog, top with whipped cream and cinnamon.
 
 @ mauresque | Mauresque | 1 | 2 | 0 | tree nuts | A southern French apéritif: anise-scented pastis turned cloudy and sweet with almond orgeat syrup and cold water.
 - 1 | oz | pastis (such as Ricard)
@@ -181,7 +181,7 @@ G heatproof glass | whipped cream and cinnamon | y | Warm 3 oz eggnog, top with 
 # Serve at once.
 T Add the water before the ice: ice added to neat pastis can make the anise oils crystallize.
 T Orgeat is made from almonds.
-G highball glass | - | y | Mix 1/2 oz orgeat syrup with cold water and a drop of anise extract.
+G highball glass | - | y | Steep 1 star anise in 5 oz hot water for 5 minutes, chill, then stir with 1/2 oz orgeat syrup over ice. (Anise extract is usually alcohol-based, so it is left out.)
 
 @ batida-de-coco | Batida de Coco | 1 | 3 | 0 | milk | A creamy Brazilian beach drink: cachaça shaken with coconut milk and sweetened condensed milk until frothy and cold.
 - 2 | oz | cachaça
