@@ -85,6 +85,7 @@ def fail(stem, msg):
 
 
 pending = set()
+waited = set()  # ids of the recipes and versions that already have a W line: the builder would keep only the last
 for path in sorted(SRC.glob("*.txt")) + sorted(PENDING.glob("*.txt")):
     waiting = path.parent == PENDING
     current = None
@@ -173,6 +174,10 @@ for path in sorted(SRC.glob("*.txt")) + sorted(PENDING.glob("*.txt")):
         elif tag == "V":
             current["variations"].append(rest)
         elif tag == "W":
+            if id(current) in waited:
+                fail(current["stem"], "a second W line; give the whole wait in one")
+                continue
+            waited.add(id(current))
             if rest.strip() == "0":  # a version without the regular recipe's wait
                 if not current.get("variant_of"):
                     fail(current["stem"], "W 0 is only for a version, to drop the regular recipe's wait")
