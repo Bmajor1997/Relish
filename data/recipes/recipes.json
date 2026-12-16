@@ -7927,6 +7927,135 @@
    "variations": []
   }
  },
+ "bouillabaisse": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Bouillabaisse",
+   "description": "Marseille's legendary fish stew: several kinds of fish and mussels poached in a saffron, fennel and orange-scented tomato broth, served with toasted baguette and a garlicky potato rouille.",
+   "servings": 6,
+   "prep_minutes": 45,
+   "cook_minutes": 60,
+   "ingredients": [
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "olive oil, plus 1/3 cup for the rouille"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "yellow onion, sliced"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "leek, white and light green parts, sliced"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "fennel bulb, sliced"
+    },
+    {
+     "amount": "6",
+     "unit": "cloves",
+     "item": "garlic, minced, plus 2 cloves for the rouille"
+    },
+    {
+     "amount": "3",
+     "unit": "",
+     "item": "tomatoes, chopped"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "tomato paste"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "strip orange zest"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "saffron threads, divided"
+    },
+    {
+     "amount": "2",
+     "unit": "sprigs",
+     "item": "fresh thyme"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "bay leaf"
+    },
+    {
+     "amount": "8",
+     "unit": "cups",
+     "item": "fish stock"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "tsp",
+     "item": "kosher salt, divided"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "small russet potato, peeled and diced"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "cayenne"
+    },
+    {
+     "amount": "3",
+     "unit": "lb",
+     "item": "mixed firm white fish fillets (monkfish, snapper, halibut), cut into 2-inch pieces"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "mussels, scrubbed and debearded"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "baguette, sliced and toasted"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "chopped fresh parsley"
+    }
+   ],
+   "steps": [
+    "Heat 1/4 cup olive oil in a large, wide pot over medium heat. Cook the onion, leek and fennel for 10 minutes, until soft. Add the minced garlic for 1 minute.",
+    "Add the tomatoes, tomato paste, orange zest, 1/4 tsp of the saffron, thyme and bay leaf and cook for 5 minutes.",
+    "Pour in the fish stock with 1 tsp of the salt, bring to a boil and boil hard for 10 minutes; the rolling boil emulsifies the oil into the broth (bouillabaisse means \"boil and lower\"). Then simmer for 20 minutes.",
+    "For the rouille, boil the potato in a little of the broth for 10 minutes until soft. Mash it with the 2 garlic cloves, remaining saffron, cayenne and remaining 1/2 tsp salt, then whisk in the 1/3 cup olive oil in a thin stream to make a thick, glossy sauce.",
+    "Add the firmest fish first and simmer for 3 minutes, then the more delicate fish and the mussels. Cover and simmer for 4 to 5 minutes, until the mussels open and the fish flakes and reaches 145°F.",
+    "Discard any unopened mussels, the bay leaf, thyme stems and orange zest. Ladle the broth over toasted baguette in bowls, serve the fish and mussels alongside, and pass the rouille. Sprinkle with parsley."
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Ask your fishmonger for a mix of firm and flaky fish, plus heads and bones to make the stock, as Marseille cooks do.",
+    "Throw away any mussels with cracked shells or that don't close when tapped before cooking.",
+    "Store-bought fish stock varies in salt; taste before seasoning."
+   ],
+   "make_ahead": "The broth can be made a day ahead and refrigerated; add the fish only when reheating. Eat cooked fish within 1 day. The rouille keeps refrigerated for 2 days.",
+   "variations": []
+  }
+ },
  "boulevardier": {
   "kind": "cocktail",
   "recipe": {
@@ -11793,6 +11922,113 @@
    "vegan": "same"
   }
  },
+ "carbonnade-flamande": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Carbonnade Flamande (Flemish Beef and Beer Stew)",
+   "description": "Belgium's beef stew braised in dark abbey ale with heaps of caramelized onions, a little brown sugar and vinegar, and a slice of mustard-spread bread that melts in to thicken it.",
+   "servings": 6,
+   "prep_minutes": 25,
+   "cook_minutes": 165,
+   "ingredients": [
+    {
+     "amount": "3",
+     "unit": "lb",
+     "item": "boneless beef chuck, cut into 2-inch pieces"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "tsp",
+     "item": "kosher salt, divided"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "ground black pepper"
+    },
+    {
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "unsalted butter, divided"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "vegetable oil"
+    },
+    {
+     "amount": "3",
+     "unit": "",
+     "item": "yellow onions, thinly sliced"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "2",
+     "unit": "bottles (12 oz each)",
+     "item": "Belgian brown or dubbel beer"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "low-sodium beef broth"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "brown sugar"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "cider vinegar"
+    },
+    {
+     "amount": "4",
+     "unit": "sprigs",
+     "item": "fresh thyme"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "bay leaves"
+    },
+    {
+     "amount": "2",
+     "unit": "slices",
+     "item": "wheat bread"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "dijon mustard"
+    }
+   ],
+   "steps": [
+    "Season the beef with 1 tsp of the salt and the pepper. Heat 1 tbsp of the butter with the oil in a Dutch oven over medium-high heat and brown the beef well in batches. Set aside.",
+    "Lower the heat to medium, add the remaining 2 tbsp butter and the onions with the remaining 1/2 tsp salt. Cook, stirring often, for 20 minutes, until deep golden.",
+    "Stir in the flour for 1 minute, then the beer, scraping the bottom, then the broth, brown sugar, vinegar, thyme and bay leaves.",
+    "Return the beef. Spread the bread with the mustard and lay it on top, mustard side down.",
+    "Cover and simmer very gently for 2 to 2 1/2 hours, stirring the bread in after the first hour, until the beef is very tender and the sauce is thick.",
+    "Remove the thyme stems and bay leaves and serve with fries or boiled potatoes."
+   ],
+   "allergens": [
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Use a malty, not too hoppy beer; very bitter beers make the sauce bitter. Beer contains gluten.",
+    "Long simmering cooks off much, but not all, of the alcohol."
+   ],
+   "make_ahead": "Even better the next day. Refrigerate for up to 4 days or freeze for 3 months; reheat until steaming, 165°F.",
+   "variations": []
+  }
+ },
  "cardinale": {
   "kind": "cocktail",
   "recipe": {
@@ -12297,6 +12533,109 @@
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
    "make_ahead": "",
+   "variations": []
+  }
+ },
+ "cassoulet": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Cassoulet",
+   "description": "The slow-baked bean casserole of Languedoc: creamy white beans layered with duck confit, Toulouse-style sausage and pork, under a golden crust that's broken and re-formed as it bakes.",
+   "servings": 8,
+   "prep_minutes": 40,
+   "cook_minutes": 210,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "dried white beans (Tarbais or cannellini), soaked overnight and drained"
+    },
+    {
+     "amount": "8",
+     "unit": "oz",
+     "item": "pancetta or slab bacon, in one piece"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "yellow onion, halved"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "carrot, halved"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "head garlic, halved crosswise, plus 4 cloves minced"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "bay leaves"
+    },
+    {
+     "amount": "4",
+     "unit": "sprigs",
+     "item": "fresh thyme"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "kosher salt, divided"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "lb",
+     "item": "boneless pork shoulder, cut into 2-inch pieces"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "garlicky pork sausages (Toulouse style)"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "lb",
+     "item": "duck confit legs (about 4), store-bought or homemade"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "tomato paste"
+    },
+    {
+     "amount": "4",
+     "unit": "cups",
+     "item": "low-sodium chicken broth"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "dried breadcrumbs"
+    }
+   ],
+   "steps": [
+    "Put the beans in a pot with the pancetta, onion, carrot, halved garlic head, bay leaves and thyme, cover with water by 2 inches and simmer for 45 minutes, until almost tender. Add 1 tsp of the salt in the last 10 minutes. Drain, keeping the liquid; discard the vegetables and herbs. Cut the pancetta into chunks.",
+    "Season the pork shoulder with the remaining 1 tsp salt. Warm the duck confit legs in a large skillet to release 3 tbsp of their fat, then lift them out. Brown the pork shoulder in the duck fat for 8 minutes, then the sausages for 5 minutes. Cut the sausages into thirds.",
+    "Stir the minced garlic and tomato paste into the skillet for 1 minute, then add the chicken broth and scrape up the browned bits.",
+    "Heat the oven to 300°F. Layer half the beans in a large, deep earthenware dish or Dutch oven. Add the pork, sausages, pancetta and duck legs, then the rest of the beans. Pour over the broth mixture and enough bean liquid to just cover.",
+    "Scatter half the breadcrumbs over the top. Bake uncovered for 2 1/2 hours, breaking the crust and pushing it down every 45 minutes and adding bean liquid if it looks dry. Scatter the remaining breadcrumbs for the last 45 minutes, until the crust is deep golden.",
+    "Rest for 15 minutes before serving straight from the dish."
+   ],
+   "wait_minutes": 480,
+   "wait_for": "soaking the beans",
+   "allergens": [
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Tradition says to break the crust seven times. Three or four times still gives a lovely, deep crust.",
+    "Sausages and store-bought confit vary; check labels for allergens."
+   ],
+   "make_ahead": "Cassoulet is even better reheated. Refrigerate for up to 4 days or freeze for 3 months; reheat covered at 325°F until 165°F in the center.",
    "variations": []
   }
  },
@@ -14496,6 +14835,101 @@
    "variations": [
     "Serve with mashed potatoes and green beans for the classic diner plate."
    ]
+  }
+ },
+ "chicken-kiev": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Chicken Kiev",
+   "description": "A Ukrainian-born classic: chicken breasts rolled around cold garlic-herb butter, breaded and fried until crisp, so the butter bursts out when you cut in.",
+   "servings": 4,
+   "prep_minutes": 40,
+   "cook_minutes": 30,
+   "ingredients": [
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "unsalted butter, softened"
+    },
+    {
+     "amount": "3",
+     "unit": "cloves",
+     "item": "garlic, finely grated"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "chopped fresh parsley"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "chopped fresh dill"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "lemon zest"
+    },
+    {
+     "amount": "4",
+     "unit": "",
+     "item": "chicken breasts, boneless and skinless (about 6 oz each)"
+    },
+    {
+     "amount": "3/4",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "ground black pepper"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "large eggs, beaten"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "panko breadcrumbs"
+    },
+    {
+     "amount": "3",
+     "unit": "cups",
+     "item": "vegetable oil, for frying"
+    }
+   ],
+   "steps": [
+    "Mash the butter with the garlic, parsley, dill and lemon zest. Shape into a 4-inch log on plastic wrap and freeze for 30 minutes until firm.",
+    "Pound each chicken breast between plastic wrap to an even 1/4-inch thickness. Season with the salt and pepper.",
+    "Cut the butter into 4 sticks. Lay one at the narrow end of each breast, fold in the sides and roll up tightly to enclose it completely.",
+    "Roll each in flour, then the beaten eggs, then the panko. Dip in egg and panko a second time and chill for 20 minutes.",
+    "Heat the oven to 375°F. Heat 1 inch of the oil in a deep skillet to 350°F. Fry the rolls 2 at a time for 3 to 4 minutes, turning, until golden.",
+    "Move to a rack on a sheet pan and bake for 15 to 18 minutes, until the chicken reaches 165°F. Rest for 5 minutes and warn diners about the hot butter."
+   ],
+   "wait_minutes": 30,
+   "wait_for": "freezing the herb butter",
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "A double coat of crumbs is the best guard against butter leaks.",
+    "Wash hands and surfaces after handling raw chicken, and use clean tongs for the cooked rolls."
+   ],
+   "make_ahead": "Freeze breaded, uncooked rolls for up to 2 months; fry from frozen and bake for 30 to 35 minutes, until 165°F. Refrigerate cooked leftovers for up to 3 days.",
+   "variations": []
   }
  },
  "chicken-marsala": {
@@ -20224,6 +20658,101 @@
    "vegan": "same"
   }
  },
+ "cornish-pasties": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Cornish Pasties",
+   "description": "Cornwall's protected-name hand pie: sturdy shortcrust crimped around raw diced beef, potato, swede and onion with plenty of pepper, baked until the filling steams in its own juices.",
+   "servings": 6,
+   "prep_minutes": 50,
+   "cook_minutes": 55,
+   "ingredients": [
+    {
+     "amount": "4",
+     "unit": "cups",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "tsp",
+     "item": "kosher salt, divided"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "cold unsalted butter, cubed"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "cold lard"
+    },
+    {
+     "amount": "2/3",
+     "unit": "cup",
+     "item": "ice water"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "beef skirt steak or chuck, cut into 1/2-inch pieces"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "russet potatoes, peeled and thinly sliced"
+    },
+    {
+     "amount": "8",
+     "unit": "oz",
+     "item": "rutabaga (swede), peeled and thinly sliced"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "yellow onion, finely chopped"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "tsp",
+     "item": "ground black pepper"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "unsalted butter, for the filling"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "large egg, beaten"
+    }
+   ],
+   "steps": [
+    "Whisk the flour and 1/2 tsp of the salt. Rub in the cold butter and lard until crumbly, then stir in the ice water until the dough holds together. Wrap and chill for 1 hour.",
+    "Heat the oven to 400°F and line a sheet pan with parchment.",
+    "Divide the dough into 6 pieces and roll each into an 8-inch round.",
+    "Layer a sixth of the potatoes, rutabaga, onion and beef across the middle of each round, seasoning each layer with the remaining salt and the pepper. Top each with a dot of the butter for the filling.",
+    "Fold the pastry over into a half-moon, press the edges to seal and crimp them over along the side. Brush with the beaten egg and cut a small steam hole in the top.",
+    "Bake for 20 minutes, then lower the oven to 350°F and bake for 30 to 35 minutes more, until deep golden and the filling is tender when tested through the hole."
+   ],
+   "wait_minutes": 60,
+   "wait_for": "chilling the pastry",
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Slice the vegetables thinly and cut the beef small so everything cooks through inside the pastry.",
+    "The crimp along the side is the Cornish way, and is said to have given miners a handle to hold."
+   ],
+   "make_ahead": "Refrigerate for up to 3 days and reheat at 350°F for 20 minutes, until 165°F inside. Freeze baked pasties for 3 months.",
+   "variations": []
+  }
+ },
  "corpse-reviver": {
   "kind": "cocktail",
   "recipe": {
@@ -22650,6 +23179,88 @@
    "variations": []
   }
  },
+ "cullen-skink": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Cullen Skink",
+   "description": "A thick, creamy Scottish soup from the fishing village of Cullen, made with smoked haddock, potatoes and onion simmered in milk.",
+   "servings": 4,
+   "prep_minutes": 15,
+   "cook_minutes": 30,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "smoked haddock (finnan haddie), skin on"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "whole milk"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "water"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "bay leaf"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "unsalted butter"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "yellow onion, finely chopped"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "leek, white part, thinly sliced"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "russet potatoes, peeled and diced"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "ground white pepper"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "chopped fresh parsley"
+    }
+   ],
+   "steps": [
+    "Put the smoked haddock, milk, water and bay leaf in a wide pan. Bring to a gentle simmer and poach for 5 minutes, until the fish flakes and reaches 145°F. Lift out the fish and strain the liquid.",
+    "Melt the butter in a saucepan over medium heat. Cook the onion and leek for 8 minutes, until soft.",
+    "Add the potatoes and the poaching liquid and simmer for 15 minutes, until the potatoes are very tender.",
+    "Mash about half the potatoes into the soup to thicken it.",
+    "Flake the haddock, discarding the skin and bones, and stir it in with the white pepper. Heat gently without boiling.",
+    "Serve sprinkled with parsley."
+   ],
+   "allergens": [
+    "fish",
+    "milk"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Choose undyed smoked haddock if you can; it tastes the same without the bright yellow color.",
+    "Smoked fish is salty; taste before adding any salt."
+   ],
+   "make_ahead": "Refrigerate for up to 2 days and reheat gently until steaming, without boiling. It doesn't freeze well.",
+   "variations": []
+  }
+ },
  "cynar-julep": {
   "kind": "cocktail",
   "recipe": {
@@ -24450,6 +25061,75 @@
    "variations": []
   }
  },
+ "duck-confit": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Duck Confit",
+   "description": "The great preserve of Gascony: duck legs cured overnight with salt, garlic and thyme, slowly poached in their own fat until meltingly tender, then crisped until the skin crackles.",
+   "servings": 4,
+   "prep_minutes": 20,
+   "cook_minutes": 195,
+   "ingredients": [
+    {
+     "amount": "2 1/2",
+     "unit": "lb",
+     "item": "duck legs (4 legs)"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "ground black pepper"
+    },
+    {
+     "amount": "4",
+     "unit": "cloves",
+     "item": "garlic, smashed"
+    },
+    {
+     "amount": "6",
+     "unit": "sprigs",
+     "item": "fresh thyme"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "bay leaves, crumbled"
+    },
+    {
+     "amount": "4",
+     "unit": "cups",
+     "item": "duck fat, for frying and confiting"
+    }
+   ],
+   "steps": [
+    "Rub the duck legs all over with the salt and pepper. Put them in a dish with the garlic, thyme and bay leaves, cover and refrigerate for at least 8 hours or up to 24.",
+    "Heat the oven to 275°F. Rinse the cure off the duck and pat it very dry.",
+    "Put the legs snugly in a Dutch oven, skin side up, with the garlic and thyme from the cure. Melt the duck fat and pour it over to cover the legs.",
+    "Bring just to a bare simmer on the stove, then cover and transfer to the oven. Cook for 2 1/2 to 3 hours, until the meat is very tender and pulls easily from the bone (well above 165°F).",
+    "Lift out the legs. To serve now, heat a cast-iron skillet over medium heat with 1 tbsp of the fat and cook the legs skin side down for 8 to 10 minutes, until deep golden and crisp, then turn to warm through.",
+    "Strain the fat and keep it in the fridge for roasting potatoes or another batch of confit."
+   ],
+   "wait_minutes": 480,
+   "wait_for": "curing the duck",
+   "allergens": [],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Rinsing off the cure is important; otherwise the confit will be too salty.",
+    "Duck fat is sold in tubs at butchers and many supermarkets; lard can stretch it if you're short.",
+    "Keep the curing duck refrigerated in a covered dish on the bottom shelf, away from foods eaten raw."
+   ],
+   "make_ahead": "To preserve, cool the legs completely submerged in their strained fat, cover and refrigerate for up to 2 weeks. Crisp and heat until 165°F before serving.",
+   "variations": [
+    "Serve with potatoes roasted in the duck fat and a sharp frisée salad."
+   ]
+  }
+ },
  "dumplings": {
   "kind": "meal",
   "recipe": {
@@ -25919,6 +26599,92 @@
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
    "tips": [],
    "make_ahead": "",
+   "variations": []
+  }
+ },
+ "fabada-asturiana": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Fabada Asturiana",
+   "description": "The famous bean stew of Asturias in northern Spain: large, creamy white beans simmered slowly with chorizo, morcilla and cured pork, colored with saffron and paprika.",
+   "servings": 6,
+   "prep_minutes": 20,
+   "cook_minutes": 165,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "dried large white beans (fabes or large cannellini), soaked overnight and drained"
+    },
+    {
+     "amount": "8",
+     "unit": "cups",
+     "item": "cold water"
+    },
+    {
+     "amount": "8",
+     "unit": "oz",
+     "item": "Spanish chorizo (cured), in 2 links"
+    },
+    {
+     "amount": "8",
+     "unit": "oz",
+     "item": "morcilla (Spanish blood sausage)"
+    },
+    {
+     "amount": "8",
+     "unit": "oz",
+     "item": "slab pancetta or salt pork, in one piece"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "yellow onion, halved"
+    },
+    {
+     "amount": "3",
+     "unit": "cloves",
+     "item": "garlic"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "bay leaf"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "saffron threads"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "sweet smoked paprika"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "kosher salt"
+    }
+   ],
+   "steps": [
+    "Put the beans in a heavy pot with the cold water, onion, garlic and bay leaf. Bring slowly to a boil and skim.",
+    "Add the chorizo, morcilla and pancetta, lower the heat and simmer very gently, partly covered, for 30 minutes.",
+    "Crumble in the saffron and add the paprika. Keep simmering gently for 2 hours, until the beans are creamy, adding cold water a splash at a time if they become exposed (\"scaring\" the beans keeps them whole).",
+    "Shake the pot rather than stirring, so the beans don't break.",
+    "Taste and add salt only at the end; the cured meats are salty. Remove the onion and bay leaf.",
+    "Lift out the meats, slice them and return them to the pot, or serve them on a platter beside the beans."
+   ],
+   "wait_minutes": 480,
+   "wait_for": "soaking the beans",
+   "allergens": [],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Shake the pot instead of stirring: the skins of these big beans tear easily.",
+    "Chorizo and morcilla recipes vary; some contain milk, gluten or onion. Check the labels."
+   ],
+   "make_ahead": "Fabada is better the next day. Refrigerate for up to 4 days or freeze for 3 months; reheat gently until steaming, 165°F.",
    "variations": []
   }
  },
@@ -29288,6 +30054,90 @@
   "variants": {
    "vegetarian": "same",
    "vegan": "same"
+  }
+ },
+ "german-currywurst": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Currywurst",
+   "description": "Berlin's beloved street snack since 1949: grilled bratwurst sliced and smothered in warm, spiced curry ketchup, dusted with curry powder and served with fries.",
+   "servings": 4,
+   "prep_minutes": 10,
+   "cook_minutes": 25,
+   "ingredients": [
+    {
+     "amount": "4",
+     "unit": "",
+     "item": "fresh bratwursts (about 1 lb)"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "vegetable oil"
+    },
+    {
+     "amount": "1/2",
+     "unit": "",
+     "item": "yellow onion, finely chopped"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "curry powder, plus more for dusting"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "smoked paprika"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "ketchup"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "tomato paste"
+    },
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "water"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "cider vinegar"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "sugar"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "frozen french fries"
+    }
+   ],
+   "steps": [
+    "Bake the french fries according to the package directions.",
+    "Heat the oil in a small saucepan over medium heat. Cook the onion for 5 minutes, until soft. Stir in the curry powder and paprika for 30 seconds.",
+    "Add the ketchup, tomato paste, water, cider vinegar and sugar and simmer for 10 minutes, stirring. Blend until smooth if you like.",
+    "Meanwhile, grill or pan-fry the bratwursts over medium heat for 12 to 15 minutes, turning, until browned and they reach 160°F inside.",
+    "Slice the bratwursts into thick coins, spoon over the warm curry ketchup and dust with more curry powder.",
+    "Serve with the fries."
+   ],
+   "allergens": [],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "In Berlin, ask for it \"mit Darm\" (with skin) or \"ohne Darm\" (skinless).",
+    "Bratwurst recipes vary and some contain milk; check the label if you have allergies."
+   ],
+   "make_ahead": "The sauce keeps, refrigerated, for 1 week. Refrigerate cooked bratwurst for 3 days and reheat until 165°F.",
+   "variations": []
   }
  },
  "ghanaian-red-red": {
@@ -35871,6 +36721,90 @@
    "variations": []
   }
  },
+ "irish-stew": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Irish Stew",
+   "description": "Ireland's humble, hearty stew of lamb, potatoes, onions and carrots slowly simmered with thyme until the potatoes melt into a thick, savory broth.",
+   "servings": 6,
+   "prep_minutes": 20,
+   "cook_minutes": 135,
+   "ingredients": [
+    {
+     "amount": "3",
+     "unit": "lb",
+     "item": "lamb neck or shoulder chops, bone-in"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "kosher salt, divided"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "ground black pepper"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "vegetable oil"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "yellow onions, thickly sliced"
+    },
+    {
+     "amount": "4",
+     "unit": "",
+     "item": "carrots, cut into chunks"
+    },
+    {
+     "amount": "3",
+     "unit": "lb",
+     "item": "potatoes, peeled, half thinly sliced and half in chunks"
+    },
+    {
+     "amount": "4",
+     "unit": "sprigs",
+     "item": "fresh thyme"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "bay leaf"
+    },
+    {
+     "amount": "4",
+     "unit": "cups",
+     "item": "water"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "chopped fresh parsley"
+    }
+   ],
+   "steps": [
+    "Season the lamb with 1 1/2 tsp of the salt and the pepper. Heat the oil in a Dutch oven over medium-high heat and brown the lamb lightly in batches. Set aside.",
+    "Layer the thinly sliced potatoes in the bottom of the pot, then the onions, carrots and lamb, then the potato chunks.",
+    "Tuck in the thyme and bay leaf, add the water and remaining 1/2 tsp salt and bring to a boil.",
+    "Cover and simmer very gently for 2 hours, until the lamb is falling from the bone and the sliced potatoes have broken down to thicken the broth.",
+    "Remove the bones, thyme stems and bay leaf. Taste for salt and pepper.",
+    "Serve in bowls, sprinkled with parsley."
+   ],
+   "allergens": [],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "The thin potato slices dissolve to thicken the stew; the chunks hold their shape.",
+    "Mutton or lamb neck on the bone gives the most flavor; skim the fat before serving."
+   ],
+   "make_ahead": "Refrigerate for up to 4 days or freeze for 3 months. Reheat until steaming, 165°F.",
+   "variations": []
+  }
+ },
  "iskender-kebab": {
   "kind": "meal",
   "recipe": {
@@ -37780,6 +38714,84 @@
    "variations": [
     "Blue Kamikaze: use blue curaçao instead of triple sec."
    ]
+  }
+ },
+ "kasespatzle": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Käsespätzle",
+   "description": "The Swabian and Alpine answer to mac and cheese: tender homemade egg noodles layered with nutty melted cheese and topped with sweet, crispy fried onions.",
+   "servings": 4,
+   "prep_minutes": 20,
+   "cook_minutes": 25,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "kosher salt, plus 1 tbsp for the cooking water"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "ground nutmeg"
+    },
+    {
+     "amount": "4",
+     "unit": "",
+     "item": "large eggs"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "whole milk"
+    },
+    {
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "unsalted butter, divided"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "yellow onions, thinly sliced"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "shredded Emmental or Gruyère"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "chopped chives"
+    }
+   ],
+   "steps": [
+    "Whisk the flour, 1 tsp salt and nutmeg. Beat in the eggs and milk with a wooden spoon for 3 to 4 minutes, until the batter is smooth, thick and bubbly. Rest for 10 minutes.",
+    "Melt 2 tbsp of the butter in a skillet over medium heat and cook the onions, stirring often, for 15 to 18 minutes, until deep golden and crisp at the edges.",
+    "Heat the oven to 350°F. Bring a large pot of water to a boil with the 1 tbsp salt.",
+    "Press the batter through a spätzle maker or the large holes of a colander into the boiling water, in 2 batches. Cook for 2 minutes after they float, then lift out with a slotted spoon.",
+    "Layer the spätzle and cheese in a buttered baking dish, finishing with cheese. Dot with the remaining 1 tbsp butter.",
+    "Bake for 8 to 10 minutes, until the cheese melts. Top with the crispy onions and chives."
+   ],
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "The batter should drip slowly from a spoon; add a splash of milk or flour to adjust.",
+    "Many Alpine cheeses are made with animal rennet; look for a vegetarian Swiss-style cheese if needed."
+   ],
+   "make_ahead": "Refrigerate for up to 3 days and reheat, covered, at 350°F with a splash of milk until hot.",
+   "variations": []
   }
  },
  "katsudon": {
@@ -47561,6 +48573,100 @@
    "tips": [],
    "make_ahead": "",
    "variations": []
+  }
+ },
+ "moules-frites": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Moules-Frites",
+   "description": "Belgium's national dish: pots of mussels steamed in white wine, shallots and butter, served with a cone of golden double-fried potatoes for dunking into the broth.",
+   "servings": 4,
+   "prep_minutes": 30,
+   "cook_minutes": 45,
+   "ingredients": [
+    {
+     "amount": "4",
+     "unit": "lb",
+     "item": "mussels, scrubbed and debearded"
+    },
+    {
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "unsalted butter"
+    },
+    {
+     "amount": "3",
+     "unit": "",
+     "item": "shallots, finely chopped"
+    },
+    {
+     "amount": "3",
+     "unit": "cloves",
+     "item": "garlic, minced"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "dry white wine"
+    },
+    {
+     "amount": "4",
+     "unit": "sprigs",
+     "item": "fresh thyme"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "heavy cream (optional)"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "chopped fresh parsley"
+    },
+    {
+     "amount": "2 1/2",
+     "unit": "lb",
+     "item": "russet potatoes, cut into 1/2-inch sticks"
+    },
+    {
+     "amount": "8",
+     "unit": "cups",
+     "item": "vegetable oil, for frying"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "flaky sea salt"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "lemon, cut into wedges"
+    }
+   ],
+   "steps": [
+    "Rinse the potato sticks in cold water and dry them very well.",
+    "Heat the oil in a heavy, deep pot to 320°F, no more than half full. Fry the potatoes in batches for 5 to 6 minutes, until soft but pale. Drain on a rack.",
+    "Raise the oil to 375°F. Fry the potatoes again in batches for 2 to 3 minutes, until golden and crisp. Drain and sprinkle with the flaky sea salt.",
+    "While the fries finish, melt the butter in a large pot over medium heat. Cook the shallots and garlic for 3 minutes, then add the white wine and thyme and bring to a boil.",
+    "Add the mussels, cover and steam for 4 to 6 minutes, shaking the pot, until the shells open. Discard any that stay closed.",
+    "Stir in the cream, if using, and the parsley. Serve the mussels and broth in bowls with the fries and lemon."
+   ],
+   "allergens": [
+    "milk",
+    "shellfish"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Discard mussels with cracked shells, or open ones that don't close when tapped, before cooking.",
+    "Frying safety: never fill the pot more than halfway, dry the potatoes well, keep a lid nearby and never leave hot oil unattended."
+   ],
+   "make_ahead": "Mussels are best eaten right away. Refrigerate leftover shelled mussels in their broth within 2 hours for up to 1 day.",
+   "variations": [
+    "Serve the frites with mayonnaise, as the Belgians do."
+   ]
   }
  },
  "moussaka": {
@@ -61972,6 +63078,84 @@
    }
   }
  },
+ "scotch-eggs": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Scotch Eggs",
+   "description": "The British picnic and pub classic: soft-boiled eggs wrapped in herby pork sausage meat, crumbed and fried until golden, with yolks that are still jammy in the middle.",
+   "servings": 6,
+   "prep_minutes": 40,
+   "cook_minutes": 25,
+   "ingredients": [
+    {
+     "amount": "7",
+     "unit": "",
+     "item": "large eggs, divided"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "lb",
+     "item": "bulk pork sausage"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "chopped fresh parsley"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "chopped fresh sage"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "dijon mustard"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "ground nutmeg"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "panko breadcrumbs"
+    },
+    {
+     "amount": "6",
+     "unit": "cups",
+     "item": "vegetable oil, for frying"
+    }
+   ],
+   "steps": [
+    "Lower 6 of the eggs into boiling water and cook for 6 1/2 minutes. Transfer to ice water for 10 minutes, then peel carefully.",
+    "Mix the sausage, parsley, sage, mustard and nutmeg. Divide into 6 portions and flatten each into a thin patty on plastic wrap.",
+    "Dust each egg with flour, set it on a patty and use the plastic to wrap the meat evenly around it, sealing the seams.",
+    "Beat the remaining egg. Roll each Scotch egg in flour, then the beaten egg, then the panko.",
+    "Heat the oil in a heavy, deep pot to 340°F, no more than half full. Fry 2 or 3 at a time for 7 to 8 minutes, turning, until deep golden and the sausage reaches 160°F.",
+    "Drain on a rack and rest for 3 minutes before cutting in half."
+   ],
+   "allergens": [
+    "eggs",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Jammy yolks are traditional. For fully set yolks, boil the eggs for 9 minutes; use pasteurized eggs if serving anyone vulnerable soft yolks.",
+    "Wash hands, board and plastic wrap after handling raw sausage meat.",
+    "Frying safety: never fill the pot more than halfway, keep a lid nearby and never leave hot oil unattended. Sausage brands vary; check labels for allergens."
+   ],
+   "make_ahead": "Refrigerate within 2 hours for up to 2 days; Scotch eggs are traditionally eaten cold on picnics.",
+   "variations": []
+  }
+ },
  "scrambled-eggs": {
   "kind": "meal",
   "recipe": {
@@ -64517,6 +65701,83 @@
    }
   }
  },
+ "sole-meuniere": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Sole Meunière",
+   "description": "The French bistro classic that famously converted Julia Child: delicate sole fillets dusted in flour, pan-fried in butter until golden, and finished with nutty brown butter, lemon and parsley.",
+   "servings": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 10,
+   "ingredients": [
+    {
+     "amount": "4",
+     "unit": "",
+     "item": "sole fillets (Dover or lemon sole, about 12 oz total)"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "ground black pepper"
+    },
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "vegetable oil"
+    },
+    {
+     "amount": "5",
+     "unit": "tbsp",
+     "item": "unsalted butter, divided"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "lemon juice"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "chopped fresh parsley"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "lemon, cut into wedges"
+    }
+   ],
+   "steps": [
+    "Pat the sole dry and season with the salt and pepper. Dredge in the flour and shake off the excess.",
+    "Heat the oil and 1 tbsp of the butter in a large nonstick skillet over medium-high heat until foaming.",
+    "Cook the fillets for 2 minutes, then turn carefully and cook for 1 to 2 minutes more, until golden and just opaque, 145°F. Move to warm plates.",
+    "Wipe out the pan and add the remaining 4 tbsp butter. Cook over medium heat, swirling, for 2 to 3 minutes, until it smells nutty and turns light brown.",
+    "Off the heat, add the lemon juice (it will foam) and parsley. Spoon over the fish and serve at once with lemon wedges."
+   ],
+   "allergens": [
+    "fish",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Flour the fish at the last moment so the coating stays light.",
+    "Brown butter goes from golden to burnt quickly; take it off the heat as soon as it smells like toasted nuts."
+   ],
+   "make_ahead": "Best eaten straight away. Refrigerate leftovers within 2 hours for up to 1 day.",
+   "variations": []
+  }
+ },
  "som-tam": {
   "kind": "meal",
   "recipe": {
@@ -66967,6 +68228,139 @@
    }
   }
  },
+ "swedish-meatballs": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Swedish Meatballs (Köttbullar)",
+   "description": "Sweden's tender little beef and pork meatballs, warmly spiced with allspice and nutmeg, in a creamy brown gravy. Served the classic way with potatoes, lingonberry jam and quick-pickled cucumber.",
+   "servings": 6,
+   "prep_minutes": 30,
+   "cook_minutes": 30,
+   "ingredients": [
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "dried breadcrumbs"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "whole milk"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "ground beef"
+    },
+    {
+     "amount": "1/2",
+     "unit": "lb",
+     "item": "ground pork"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "small yellow onion, grated"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "large egg"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "ground allspice"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "ground nutmeg"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "tsp",
+     "item": "kosher salt, divided"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "ground white pepper"
+    },
+    {
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "unsalted butter, divided"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "low-sodium beef broth"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "heavy cream"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "dijon mustard"
+    },
+    {
+     "amount": "2",
+     "unit": "lb",
+     "item": "small waxy potatoes, boiled"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "lingonberry jam"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "cucumber, thinly sliced"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "white vinegar"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "sugar"
+    }
+   ],
+   "steps": [
+    "Soak the breadcrumbs in the milk for 5 minutes. Mix in the ground beef, ground pork, onion, egg, allspice, nutmeg, 1 tsp of the salt and the white pepper. Roll into about 36 small meatballs.",
+    "Melt 1 tbsp of the butter in a large skillet over medium heat. Brown the meatballs in batches for 8 to 10 minutes, shaking the pan, until browned all over and they reach 160°F. Set aside.",
+    "Melt the remaining 2 tbsp butter in the skillet, whisk in the flour and cook for 1 minute. Gradually whisk in the beef broth and simmer for 3 minutes.",
+    "Stir in the cream, mustard and remaining 1/2 tsp salt. Return the meatballs and simmer for 5 minutes in the gravy.",
+    "Toss the cucumber with the vinegar, sugar and a pinch of salt and let it stand while the meatballs simmer.",
+    "Serve the meatballs and gravy with the boiled potatoes, lingonberry jam and pickled cucumber."
+   ],
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Small, uniform meatballs brown evenly; a cookie scoop helps.",
+    "Cranberry sauce is the closest substitute for lingonberry jam."
+   ],
+   "make_ahead": "Refrigerate for up to 3 days or freeze the meatballs in gravy for 3 months. Reheat until steaming, 165°F.",
+   "variations": []
+  }
+ },
  "sweet-and-sour-pork": {
   "kind": "meal",
   "recipe": {
@@ -68126,6 +69520,77 @@
   "variants": {
    "vegetarian": "same",
    "vegan": "same"
+  }
+ },
+ "tartiflette": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Tartiflette",
+   "description": "A rich Savoyard gratin of potatoes, smoky lardons, onions and white wine, crowned with a whole wheel of runny Reblochon cheese. Made for cold Alpine evenings.",
+   "servings": 6,
+   "prep_minutes": 20,
+   "cook_minutes": 50,
+   "ingredients": [
+    {
+     "amount": "2 1/2",
+     "unit": "lb",
+     "item": "Yukon Gold potatoes"
+    },
+    {
+     "amount": "6",
+     "unit": "oz",
+     "item": "bacon lardons or thick-cut bacon, diced"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "yellow onion, thinly sliced"
+    },
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "dry white wine"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "heavy cream"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "ground black pepper"
+    },
+    {
+     "amount": "1",
+     "unit": "clove",
+     "item": "garlic, halved"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "Reblochon cheese (about 1 lb), or another washed-rind cheese"
+    }
+   ],
+   "steps": [
+    "Boil the whole potatoes in salted water for 15 to 18 minutes, until just tender. Cool slightly, peel and cut into thick slices.",
+    "Heat the oven to 400°F. Cook the bacon in a large skillet over medium heat for 6 minutes, until browned. Add the onion and cook for 8 minutes, until soft.",
+    "Add the white wine and simmer for 2 minutes. Fold in the potatoes and pepper.",
+    "Rub a baking dish with the cut garlic. Spread the potato mixture in the dish and pour the cream over.",
+    "Cut the Reblochon in half horizontally and lay the halves on top, rind side up.",
+    "Bake for 20 to 25 minutes, until the cheese has melted into the potatoes and the top is golden and bubbling. Serve with a green salad and cornichons."
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Reblochon is sometimes hard to find outside France; Taleggio, Fontina or a soft-ripened washed-rind cheese works.",
+    "The traditional cream is crème fraîche; heavy cream is a close substitute."
+   ],
+   "make_ahead": "Refrigerate for up to 3 days and reheat, covered, at 350°F until 165°F.",
+   "variations": []
   }
  },
  "tempura": {
@@ -69636,6 +71101,89 @@
     "Asiento is the toasty, unrefined lard from making chicharrón; regular lard with a pinch of salt is a fine stand-in."
    ],
    "make_ahead": "Best eaten hot off the grill. Refrigerate leftover steak within 2 hours for up to 3 days.",
+   "variations": []
+  }
+ },
+ "toad-in-the-hole": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Toad in the Hole",
+   "description": "A British family favorite: plump pork sausages baked in a puffed, crisp Yorkshire pudding batter and served with rich onion gravy.",
+   "servings": 4,
+   "prep_minutes": 15,
+   "cook_minutes": 40,
+   "ingredients": [
+    {
+     "amount": "8",
+     "unit": "",
+     "item": "British-style pork sausages (bangers)"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "vegetable oil"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "all-purpose flour, plus 1 tbsp for the gravy"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "3",
+     "unit": "",
+     "item": "large eggs"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "whole milk"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "unsalted butter"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "yellow onions, thinly sliced"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "brown sugar"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "low-sodium beef broth"
+    }
+   ],
+   "steps": [
+    "Whisk the 1 cup flour and salt. Whisk in the eggs, then the milk, until smooth. Rest the batter for at least 15 minutes.",
+    "Heat the oven to 425°F. Put the sausages and oil in a 9 by 13-inch metal pan and roast for 12 minutes, until browned.",
+    "Working quickly, pour the batter around the sausages in the hot fat; it should sizzle.",
+    "Bake for 25 to 28 minutes without opening the oven, until the batter is tall, crisp and deep golden and the sausages reach 160°F.",
+    "Meanwhile, melt the butter in a saucepan and cook the onions with the brown sugar for 15 minutes, until golden. Stir in the 1 tbsp flour, then the beef broth and simmer for 5 minutes, until thick.",
+    "Cut into portions and serve with the onion gravy."
+   ],
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "The fat must be smoking hot when the batter goes in, or it won't rise.",
+    "Sausage brands vary in allergens; check the label."
+   ],
+   "make_ahead": "Best eaten fresh from the oven. Refrigerate leftovers for up to 2 days and reheat at 375°F for 10 minutes, until 165°F.",
    "variations": []
   }
  },
