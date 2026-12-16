@@ -9,8 +9,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: assurance-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: assurance-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   changes:
     runs-on: ubuntu-latest
@@ -43,7 +43,10 @@ jobs:
             exit 0
           fi
           python3 -m unittest code_checks.native_build_scope_test
-          platform=$(python3 scripts/native_build_scope.py < "$RUNNER_TEMP/changed-paths-zero")
+          python3 -m unittest code_checks.android_smoke_test
+          scope_args=()
+          if [[ "$EVENT" == push ]]; then scope_args+=(--post-merge); fi
+          platform=$(python3 scripts/native_build_scope.py "${scope_args[@]}" < "$RUNNER_TEMP/changed-paths-zero")
           echo "native_platform=$platform" >> "$GITHUB_OUTPUT"
           tr '\0' '\n' < "$RUNNER_TEMP/changed-paths-zero" > "$RUNNER_TEMP/changed-paths"
           for scope in mobile web motion; do
@@ -92,10 +95,18 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const results = JSON.parse(process.env.RESULTS);
-          const mandatory = ['changes', 'security', 'app'];
-          let failed = false;
+          function assurance_passed(results, platform) {
+            if (!results || typeof results !== "object" || Array.isArray(results)) return false;
+            if (!["none", "android", "ios", "both"].includes(platform)) return false;
+            const expected = ["changes", "security", "app", "native"];
+            if (Object.keys(results).length !== expected.length) return false;
+            return expected.every(name => {
+              const result = results[name]?.result;
+              return name === "native" && platform === "none" ? result === "skipped" : result === "success";
+            });
+          }
+          const failed = !assurance_passed(results, process.env.NATIVE_PLATFORM);
           const rows = Object.entries(results).map(([name, job]) => {
-            if (!(job.result === 'success' || (job.result === 'skipped' && !mandatory.includes(name)))) failed = true;
             return `| ${name} | ${job.result} |`;
           });
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `# ${process.env.REPOSITORY}\n\nCommit: ${process.env.REVISION}\n\nNative verification: ${process.env.NATIVE_PLATFORM || 'undetermined'}\n\n| Suite | Result |\n| --- | --- |\n${rows.join('\n')}\n\nNative jobs run selectively based on changed files. Security and app checks always run. Codex review is enforced separately by Review readiness.\n`);

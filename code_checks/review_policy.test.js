@@ -9,10 +9,10 @@ test("review gate rejects stale, missing and spoofed reviews and unresolved thre
   for (const comments of [[], [summary("old")], [summary("new", false, { id: 1, type: "User" })]])
     assert.equal(policy.evaluate_review({ ...data, comments }).ready, false);
   assert.equal(policy.evaluate_review({ ...data, threads: [{ isResolved: false }] }).ready, false);
-  const with_findings = { ...data, comments: [summary("new", true)], reviews: [{ user: bot, commit_id: "new", state: "COMMENTED" }], threads: [{ isResolved: true }] };
+  const with_findings = { ...data, comments: [summary("new", true)], reviews: [{ user: bot, commit_id: "new", state: "APPROVED" }], threads: [{ isResolved: true }] };
   assert.equal(policy.evaluate_review(with_findings).ready, true);
   assert.equal(policy.evaluate_review({ ...with_findings, reviews: [] }).ready, false);
-  assert.equal(policy.evaluate_review({ ...with_findings, reviews: [{ user: bot, commit_id: "old", state: "COMMENTED" }] }).ready, false);
+  assert.equal(policy.evaluate_review({ ...with_findings, reviews: [{ user: bot, commit_id: "old", state: "APPROVED" }] }).ready, false);
 });
 
 test("a no-findings receipt for the exact head counts after earlier findings, and nothing else does", () => {
@@ -34,7 +34,7 @@ test("a no-findings receipt for the exact head counts after earlier findings, an
   assert.equal(policy.evaluate_review({ ...data, threads: [{ isResolved: false }] }).ready, false);
 });
 
-test("a Claude Code receipt from the owner for the exact head counts in place of Codex, and nothing else does", () => {
+test("owner-authored Claude receipts cannot prove independent fallback approval", () => {
   const head = "958127243ecda271accd3c7080d8290f858f6913";
   const owner = { id: 5, type: "User" };
   const claude = (sha = head, result = "No unresolved findings", user = owner, association = "OWNER", marker = "<!-- claude-code-review-receipt:v1 -->") => ({
@@ -44,9 +44,9 @@ test("a Claude Code receipt from the owner for the exact head counts in place of
   });
   const data = { head, comments: [claude()], reviews: [], threads: [] };
   const result = policy.evaluate_review(data);
-  assert.equal(result.ready, true);
-  assert.equal(result.reviewer, "Claude Code");
-  assert.equal(result.reviewed, head);
+  assert.equal(result.ready, false);
+  assert.equal(result.reviewer, null);
+  assert.equal(result.reviewed, null);
   // Open review conversations still block it.
   assert.equal(policy.evaluate_review({ ...data, threads: [{ isResolved: false }] }).ready, false);
   // Another commit, a short commit, findings left open, someone other than the owner, a bot, or no marker: not ready.
@@ -71,17 +71,33 @@ test("the trusted workflow runs the same policy covered by these tests", async (
   const { readFileSync } = await import("node:fs");
   const source = readFileSync(new URL("../security/review-policy.cjs", import.meta.url), "utf8").replaceAll("\r\n", "\n").replace("module.exports = { evaluate_review };", "").trim();
   const workflow = readFileSync(new URL("../.github/workflows/review-readiness.yml", import.meta.url), "utf8").replaceAll("\r\n", "\n");
-  const inline = workflow.split("          script: |\n")[1].split("\n").map(line => line.slice(12)).join("\n");
+  const inline = workflow.split("          script: |\n").at(-1).split("\n").map(line => line.slice(12)).join("\n");
   assert.ok(inline.includes(source));
   assert.doesNotMatch(workflow, /uses: actions\/checkout/);
+});
+
+test("findings-only receipts and unresolved Codex findings cannot approve a commit", () => {
+  const head = "a".repeat(40);
+  const data = { head, comments: [summary(head, true)], threads: [], reviews: [] };
+  for (const state of ["COMMENTED", "CHANGES_REQUESTED", "PENDING", "DISMISSED"])
+    assert.equal(policy.evaluate_review({ ...data, reviews: [{ user: bot, commit_id: head, state }] }).ready, false);
+  const comment = summary(head);
+  comment.body = comment.body.replace('"has_any_findings":false', '"has_any_findings":false,"has_unresolved_findings":true');
+  assert.equal(policy.evaluate_review({ ...data, comments: [comment], reviews: [{ user: bot, commit_id: head, state: "APPROVED" }] }).ready, false);
+  assert.equal(policy.evaluate_review({ ...data, comments: [summary(head)], reviews: [{ user: bot, commit_id: head, state: "CHANGES_REQUESTED" }] }).ready, false);
+});
+
+test("malformed authenticated review evidence fails closed", () => {
+  assert.throws(() => policy.evaluate_review({ head: "head", comments: [{ user: bot,
+    body: '<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 {broken} -->' }], reviews: [], threads: [] }));
 });
 
 async function workflow_harness() {
   const { readFileSync } = await import("node:fs");
   const workflow = readFileSync(new URL("../.github/workflows/review-readiness.yml", import.meta.url), "utf8").replaceAll("\r\n", "\n");
-  const script = workflow.split("          script: |\n")[1].split("\n").map((line) => line.slice(12)).join("\n");
+  const script = workflow.split("          script: |\n").at(-1).split("\n").map((line) => line.slice(12)).join("\n");
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-  const run = new AsyncFunction("github", "context", "core", script);
+  const run = new AsyncFunction("github", "context", "core", "process", script);
   const head = "abc123";
   const statuses = [], messages = [], lookups = [];
   const pr = { number: 7, state: "open", draft: false, head: { sha: head } };
@@ -112,7 +128,7 @@ async function workflow_harness() {
   };
   const context = { repo: { owner: "a", repo: "b" }, payload: { pull_request: { number: 7 } }, serverUrl: "https://github.com", runId: 9 };
   const core = { error: () => {}, summary: { addHeading() { return this; }, addRaw() { return this; }, async write() {} } };
-  return { workflow, head, statuses, messages, lookups, evidence, github, context, execute: () => run(github, context, core) };
+  return { workflow, head, statuses, messages, lookups, evidence, github, context, execute: () => run(github, context, core, { env: { PR_NUMBER: "7" } }) };
 }
 
 test("workflow publishes a commit status only from trusted refs and fails closed on API errors", async () => {
@@ -120,6 +136,8 @@ test("workflow publishes a commit status only from trusted refs and fails closed
   assert.match(workflow, /statuses: write/);
   assert.match(workflow, /github.ref == format\('refs\/heads\/\{0\}', github.event.repository.default_branch\)/);
   assert.doesNotMatch(workflow, /^  pull_request(?:_review)?:/m);
+  assert.doesNotMatch(workflow, /^  pull_request_target:/m);
+  assert.match(workflow, /workflows: \[Assurance\]/);
   assert.doesNotMatch(workflow, /github\.rest\.checks\.(create|update)/);
   await execute();
   assert.deepEqual(statuses.map((status) => status.state), ["pending", "success"]);
@@ -218,4 +236,91 @@ test("an event-driven recheck clears a previous success before reading fresh evi
   };
   await assert.rejects(execute(), /Review evidence is unavailable/);
   assert.deepEqual(statuses.map(({ state }) => state), ["pending"]);
+});
+
+test("every thread page is verified and invalid pagination fails closed", async () => {
+  const { github, statuses, execute } = await workflow_harness();
+  github.graphql = async (_query, variables) => ({ repository: { pullRequest: { reviewThreads: {
+    nodes: [{ isResolved: !variables.cursor }],
+    pageInfo: variables.cursor ? { hasNextPage: false } : { hasNextPage: true, endCursor: "page2" },
+  } } } });
+  await execute();
+  assert.equal(statuses.at(-1).state, "failure", "unresolved threads on later pages block approval");
+  for (const endCursor of [null, "repeat"]) {
+    statuses.length = 0;
+    github.graphql = async () => ({ repository: { pullRequest: { reviewThreads: {
+      nodes: [], pageInfo: { hasNextPage: true, endCursor },
+    } } } });
+    await assert.rejects(execute(), /pagination did not advance/);
+    assert.equal(statuses.at(-1).state, "failure");
+  }
+});
+
+test("a changed head during verification cannot publish approval for the new head", async () => {
+  const { github, evidence, statuses, head, execute } = await workflow_harness();
+  const graphql = github.graphql;
+  github.graphql = async (...args) => {
+    evidence.current_pr = { ...evidence.current_pr, head: { sha: "new-head" } };
+    return graphql(...args);
+  };
+  await execute();
+  assert.equal(statuses.at(-1).state, "failure");
+  assert.ok(statuses.every(item => item.sha === head));
+});
+
+test("unchanged summary comments are not rewritten on repeated reconciliation", async () => {
+  const { github, evidence, messages, execute } = await workflow_harness();
+  await execute();
+  evidence.comments.push({ id: 99, user: { type: "Bot", login: "github-actions[bot]" }, body: messages[0] });
+  let updates = 0;
+  github.rest.issues.updateComment = async () => { updates += 1; };
+  await execute();
+  assert.equal(messages.length, 1);
+  assert.equal(updates, 0);
+});
+
+test("draft and closed statuses are deduplicated and publication errors fail the job", async () => {
+  for (const update of [{ draft: true }, { state: "closed" }]) {
+    const { evidence, statuses, github, execute } = await workflow_harness();
+    evidence.current_pr = { ...evidence.current_pr, ...update };
+    await execute();
+    assert.equal(statuses.length, 1);
+    assert.equal(statuses[0].state, "failure");
+    evidence.commit_statuses = [{ ...statuses[0], creator: { login: "github-actions[bot]" } }];
+    statuses.length = 0;
+    await execute();
+    assert.equal(statuses.length, 0, "unchanged drafts do not consume the status quota");
+    evidence.commit_statuses = [];
+    github.rest.repos.createCommitStatus = async () => { throw new Error("Status API unavailable"); };
+    await assert.rejects(execute(), /Status API unavailable/);
+  }
+});
+
+test("scheduled and event checks serialize per PR without a shared pending slot", async () => {
+  const { workflow, context, evidence, execute, statuses } = await workflow_harness();
+  assert.match(workflow, /group: review-readiness-\$\{\{ matrix.pr \}\}/);
+  assert.doesNotMatch(workflow, /^concurrency:/m);
+  assert.match(workflow, /fail-fast: false/);
+  context.eventName = "schedule";
+  delete context.payload.pull_request;
+  evidence.threads = [{ isResolved: false }];
+  await execute();
+  assert.equal(statuses.at(-1).state, "failure");
+  const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+  const selector = workflow.split("          script: |\n")[1].split("\n  review:")[0].split("\n").map(line => line.slice(12)).join("\n");
+  const select = new AsyncFunction("github", "context", selector);
+  const github = { rest: { pulls: { list: () => {} } }, paginate: async () => [{ number: 7 }, { number: 8 }] };
+  assert.deepEqual(await select(github, { payload: {}, repo: { owner: "a", repo: "b" } }), [7, 8]);
+  assert.deepEqual(await select(github, { payload: { pull_request: { number: 8 } } }), [8]);
+  await assert.rejects(select(github, { payload: { inputs: { pr_number: "garbage" } } }), /Invalid PR number/);
+  github.paginate = async () => [];
+  assert.deepEqual(await select(github, { payload: {}, repo: { owner: "a", repo: "b" } }), [0]);
+  const head_a = "a".repeat(40), head_b = "b".repeat(40);
+  github.paginate = async () => [{ number: 7, head: { sha: head_a } }, { number: 8, head: { sha: head_b } }];
+  const event = { eventName: "workflow_run", payload: { workflow_run: { head_sha: head_a } }, repo: { owner: "a", repo: "b" } };
+  assert.deepEqual(await select(github, event), [7], "PR B is not reconciled after PR A's CI finishes");
+  event.payload.workflow_run.head_sha = "c".repeat(40);
+  assert.deepEqual(await select(github, event), [0], "stale and main runs do not recheck unrelated PRs");
+  delete event.payload.workflow_run.head_sha;
+  await assert.rejects(select(github, event), /Missing or invalid triggering revision/);
 });

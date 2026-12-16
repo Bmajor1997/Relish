@@ -6,7 +6,16 @@ evidence() {
   adb exec-out screencap -p > android-smoke-screen.png || true
 }
 trap evidence EXIT
+# A standalone release must contain its JS bundle before it reaches the emulator.
+python3 - "$1" <<'PY'
+import sys
+import zipfile
+with zipfile.ZipFile(sys.argv[1]) as apk:
+    if apk.getinfo('assets/index.android.bundle').file_size == 0:
+        raise SystemExit('The APK has an empty JavaScript bundle')
+PY
 adb install -r "$1"
+adb logcat -c
 # The start screen's photos drift without end, and uiautomator can't capture a screen that never goes idle. With
 # animations off, Android reports Reduce Motion, so the photos hold still (as they do for people who turn it on).
 for scale in window_animation_scale transition_animation_scale animator_duration_scale; do
@@ -22,7 +31,14 @@ for attempt in $(seq 1 30); do
   if grep -q 'Get started' android-smoke-ui.xml; then
     adb shell dumpsys activity activities > android-smoke-activity.txt
     grep -E 'mResumedActivity|topResumedActivity' android-smoke-activity.txt | grep -q "$package"
-    echo 'Bundled Relish opened its first-launch screen.'
+    python3 security/android-smoke-ui.py
+    adb logcat -d -s ReactNativeJS:E ReactNative:E AndroidRuntime:E > android-smoke-errors.txt
+    if grep -Eq 'FATAL EXCEPTION|JavascriptException|TypeError:|ReferenceError:|Invariant Violation|Unable to load script' android-smoke-errors.txt; then
+      echo 'A fatal application error occurred during the smoke test.' >&2
+      exit 1
+    fi
+    adb shell pidof "$package" >/dev/null
+    echo 'Bundled Relish completed its offline recipe smoke test.'
     exit 0
   fi
   # A busy CI emulator can freeze one of Android's own apps (its launcher, "Quickstep"), and that app's "isn't

@@ -92,6 +92,47 @@ test("a stalled subscription service fails closed within its timeout", async () 
   await assert.rejects(authorize("alice"), PremiumVerificationError);
 });
 
+test("an invalidation during a shared subscription read cannot restore revoked access", async () => {
+  let release;
+  let calls = 0;
+  const active = { subscriber: { entitlements: { premium: {
+    purchase_date: "2026-01-01T00:00:00Z", expires_date: null,
+  } } } };
+  const pending = new Promise(resolve => { release = resolve; });
+  const authorize = create_premium_authorizer({ REVENUECAT_SECRET_API_KEY: "sk-test" }, {
+    now: () => Date.parse("2026-06-01T00:00:00Z"),
+    fetch_impl: async () => {
+      calls += 1;
+      return { ok: true, json: async () => calls === 1 ? pending : { subscriber: { entitlements: {} } } };
+    },
+  });
+  const first = authorize("alice"), second = authorize("alice");
+  const rejected = [assert.rejects(first, PremiumVerificationError), assert.rejects(second, PremiumVerificationError)];
+  assert.equal(calls, 1, "concurrent requests share one verification");
+  authorize.forget("alice");
+  release(active);
+  await Promise.all(rejected);
+  assert.equal(await authorize("alice"), false, "the stale response did not repopulate the cache");
+  assert.equal(calls, 2);
+});
+
+test("subscription caching cannot extend paid access past its expiry", async () => {
+  let now = Date.parse("2026-06-01T00:00:00Z"), calls = 0;
+  const authorize = create_premium_authorizer({ REVENUECAT_SECRET_API_KEY: "sk-test" }, {
+    now: () => now,
+    fetch_impl: async () => {
+      calls += 1;
+      return { ok: true, json: async () => ({ subscriber: { entitlements: { premium: {
+        purchase_date: "2026-01-01T00:00:00Z", expires_date: "2026-06-01T00:00:01Z",
+      } } } }) };
+    },
+  });
+  assert.equal(await authorize("alice"), true);
+  now += 1001;
+  assert.equal(await authorize("alice"), false);
+  assert.equal(calls, 2);
+});
+
 // Repeated requests must not overdraw a free allowance or use another account's allowance.
 test("a burst of uploads cannot spend the same remaining free photo twice", async (t) => {
   const s = await start_test_server({ delay: 30, env: { MM_FREE_PHOTOS: "1" } }); t.after(s.close);

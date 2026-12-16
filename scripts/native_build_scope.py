@@ -4,10 +4,13 @@ import re
 import sys
 
 
-def native_build_scope(paths):
+def native_build_scope(paths, post_merge=False):
     android = ios = False
     for path in paths:
         path = path.replace("\\", "/")
+        if post_merge and path.startswith(("apps/mobile/src/", "data/")):
+            # Reuse native verification to publish the merged app/data revision.
+            android = True
         if path.startswith("apps/mobile/android/"):
             android = True
         elif path.startswith("apps/mobile/ios/"):
@@ -38,10 +41,24 @@ def native_build_scope(paths):
             ".github/workflows/android-test-apk.yml", ".github/workflows/android-play-aab.yml",
         }:
             android = True
+        elif path.startswith((".github/", "security/", "scripts/")) or path in {
+            "package.json", "package-lock.json", ".npmrc", ".node-version", ".nvmrc",
+        }:
+            android = True
+        elif path.startswith("apps/") and not path.startswith("apps/mobile/"):
+            # A new application/shared workspace needs validation until classified.
+            android = True
+        elif path.startswith("apps/mobile/") and not (
+            path.startswith(("apps/mobile/src/", "apps/mobile/tests/"))
+            or path.endswith((".md", ".test.ts", ".test.tsx"))
+        ):
+            android = True
+        elif "/" not in path and path.endswith((".json", ".js", ".cjs", ".mjs", ".ts", ".yml", ".yaml")):
+            android = True
     return "both" if android and ios else "android" if android else "ios" if ios else "none"
 
 
 if __name__ == "__main__":
     # os.fsdecode preserves unusual filenames; git diff uses -z and --no-renames.
     changed_paths = [os.fsdecode(path) for path in sys.stdin.buffer.read().split(b"\0") if path]
-    print(native_build_scope(changed_paths))
+    print(native_build_scope(changed_paths, post_merge="--post-merge" in sys.argv[1:]))
