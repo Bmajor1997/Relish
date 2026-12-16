@@ -34,6 +34,23 @@ class NativeBuildScopeTest(unittest.TestCase):
         self.assertEqual(native_build_scope(["apps/mobile/plugins/native.js", "docs/native.md"]), "both")
         self.assertEqual(native_build_scope([]), "none")
 
+    def test_unclassified_build_inputs_fail_open_to_android_validation(self):
+        for path in ("apps/shared/runtime.ts", "apps/new-app/package.json", "apps/mobile/metro.config.js",
+                     "apps/mobile/babel.config.js", "apps/mobile/.npmrc", "package-lock.json", ".npmrc",
+                     "security/check-mobile-release.cjs", "scripts/new_validator.py", ".github/actions/setup/action.yml"):
+            with self.subTest(path=path):
+                self.assertEqual(native_build_scope([path]), "android")
+
+    def test_documentation_does_not_require_an_android_build(self):
+        self.assertEqual(native_build_scope(["docs/build.md", "apps/mobile/README.md"]), "none")
+
+    def test_merged_app_and_catalog_reuse_the_verified_apk_build(self):
+        for path in ("apps/mobile/src/app/recipe.tsx", "data/recipes/src/new.txt", "data/curated-photos/new.jpg"):
+            with self.subTest(path=path):
+                self.assertEqual(native_build_scope([path]), "none")
+                self.assertEqual(native_build_scope([path], post_merge=True), "android")
+        self.assertEqual(native_build_scope(["README.md"], post_merge=True), "none")
+
 
 if __name__ == "__main__":
     unittest.main()

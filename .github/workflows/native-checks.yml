@@ -74,6 +74,36 @@ jobs:
           profile: pixel_6
           disable-animations: true
           script: bash security/android-smoke.sh apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+      - name: Record the verified APK revision and checksum
+        working-directory: .
+        env:
+          REVISION: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import pathlib
+          import subprocess
+          apk = pathlib.Path('apps/mobile/android/app/build/outputs/apk/release/app-release.apk')
+          metadata = {
+              'checkout_sha': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+              'workflow_sha': os.environ['REVISION'],
+              'sha256': hashlib.sha256(apk.read_bytes()).hexdigest(),
+              'version': json.loads(pathlib.Path('apps/mobile/app.json').read_text())['expo']['version'],
+              'signing': 'CI debug key; not for Google Play',
+          }
+          pathlib.Path('android-smoke-apk.json').write_text(json.dumps(metadata, indent=2) + '\n')
+          PY
+      - name: Publish the verified standalone APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: relish-verified-apk-${{ github.sha }}-NOT-FOR-PLAY
+          path: |
+            apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+            android-smoke-apk.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Preserve native evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

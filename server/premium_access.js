@@ -36,23 +36,42 @@ export function create_premium_authorizer(env, { fetch_impl = fetch, timeoutMs =
   if (!entitlementId || !/^[A-Za-z0-9_.-]+$/.test(entitlementId))
     throw new Error("REVENUECAT_ENTITLEMENT_ID must be a nonempty RevenueCat entitlement identifier.");
   const confirmed = new Map();
+  const in_flight = new Map();
   const subscription = async (uid) => {
     if (typeof uid !== "string" || !uid) return { allowed: false, productId: null, store: null };
     if (!key) throw new PremiumVerificationError();
     const cached = confirmed.get(uid);
     if (cached?.until > now()) return cached.profile;
     confirmed.delete(uid);
-    const profile = await verify(uid);
-    if (profile.allowed && cacheMs > 0) {
-      if (confirmed.size >= PREMIUM_CACHE_LIMIT) confirmed.clear();
-      confirmed.set(uid, { until: now() + cacheMs, profile });
+    let pending = in_flight.get(uid);
+    if (!pending) {
+      pending = { read: verify(uid), invalidated: false };
+      in_flight.set(uid, pending);
     }
-    return profile;
+    try {
+      const profile = await pending.read;
+      // A webhook may revoke access while the older subscriber read is in flight.
+      // That response must neither authorize this request nor repopulate the cache.
+      if (pending.invalidated) throw new PremiumVerificationError();
+      if (profile.allowed && cacheMs > 0) {
+        if (confirmed.size >= PREMIUM_CACHE_LIMIT) confirmed.clear();
+        const expiry = profile.periodEnd === null ? Infinity : Date.parse(profile.periodEnd);
+        confirmed.set(uid, { until: Math.min(now() + cacheMs, expiry), profile });
+      }
+      return profile;
+    } finally {
+      if (in_flight.get(uid) === pending) in_flight.delete(uid);
+    }
   };
   const authorize = async (uid) => (await subscription(uid)).allowed;
   authorize.subscription = subscription;
   // A RevenueCat event (renewal, expiration, refund) means the remembered profile may be out of date.
-  authorize.forget = (uid) => { confirmed.delete(uid); };
+  authorize.forget = (uid) => {
+    confirmed.delete(uid);
+    const pending = in_flight.get(uid);
+    if (pending) pending.invalidated = true;
+    in_flight.delete(uid);
+  };
   return authorize;
   async function verify(uid) {
     const controller = new AbortController();

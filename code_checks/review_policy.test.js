@@ -9,10 +9,10 @@ test("review gate rejects stale, missing and spoofed reviews and unresolved thre
   for (const comments of [[], [summary("old")], [summary("new", false, { id: 1, type: "User" })]])
     assert.equal(policy.evaluate_review({ ...data, comments }).ready, false);
   assert.equal(policy.evaluate_review({ ...data, threads: [{ isResolved: false }] }).ready, false);
-  const with_findings = { ...data, comments: [summary("new", true)], reviews: [{ user: bot, commit_id: "new", state: "COMMENTED" }], threads: [{ isResolved: true }] };
+  const with_findings = { ...data, comments: [summary("new", true)], reviews: [{ user: bot, commit_id: "new", state: "APPROVED" }], threads: [{ isResolved: true }] };
   assert.equal(policy.evaluate_review(with_findings).ready, true);
   assert.equal(policy.evaluate_review({ ...with_findings, reviews: [] }).ready, false);
-  assert.equal(policy.evaluate_review({ ...with_findings, reviews: [{ user: bot, commit_id: "old", state: "COMMENTED" }] }).ready, false);
+  assert.equal(policy.evaluate_review({ ...with_findings, reviews: [{ user: bot, commit_id: "old", state: "APPROVED" }] }).ready, false);
 });
 
 test("a no-findings receipt for the exact head counts after earlier findings, and nothing else does", () => {
@@ -34,7 +34,7 @@ test("a no-findings receipt for the exact head counts after earlier findings, an
   assert.equal(policy.evaluate_review({ ...data, threads: [{ isResolved: false }] }).ready, false);
 });
 
-test("a Claude Code receipt from the owner for the exact head counts in place of Codex, and nothing else does", () => {
+test("owner-authored Claude receipts cannot prove independent fallback approval", () => {
   const head = "958127243ecda271accd3c7080d8290f858f6913";
   const owner = { id: 5, type: "User" };
   const claude = (sha = head, result = "No unresolved findings", user = owner, association = "OWNER", marker = "<!-- claude-code-review-receipt:v1 -->") => ({
@@ -44,9 +44,9 @@ test("a Claude Code receipt from the owner for the exact head counts in place of
   });
   const data = { head, comments: [claude()], reviews: [], threads: [] };
   const result = policy.evaluate_review(data);
-  assert.equal(result.ready, true);
-  assert.equal(result.reviewer, "Claude Code");
-  assert.equal(result.reviewed, head);
+  assert.equal(result.ready, false);
+  assert.equal(result.reviewer, null);
+  assert.equal(result.reviewed, null);
   // Open review conversations still block it.
   assert.equal(policy.evaluate_review({ ...data, threads: [{ isResolved: false }] }).ready, false);
   // Another commit, a short commit, findings left open, someone other than the owner, a bot, or no marker: not ready.
@@ -74,6 +74,22 @@ test("the trusted workflow runs the same policy covered by these tests", async (
   const inline = workflow.split("          script: |\n")[1].split("\n").map(line => line.slice(12)).join("\n");
   assert.ok(inline.includes(source));
   assert.doesNotMatch(workflow, /uses: actions\/checkout/);
+});
+
+test("findings-only receipts and unresolved Codex findings cannot approve a commit", () => {
+  const head = "a".repeat(40);
+  const data = { head, comments: [summary(head, true)], threads: [], reviews: [] };
+  for (const state of ["COMMENTED", "CHANGES_REQUESTED", "PENDING", "DISMISSED"])
+    assert.equal(policy.evaluate_review({ ...data, reviews: [{ user: bot, commit_id: head, state }] }).ready, false);
+  const comment = summary(head);
+  comment.body = comment.body.replace('"has_any_findings":false', '"has_any_findings":false,"has_unresolved_findings":true');
+  assert.equal(policy.evaluate_review({ ...data, comments: [comment], reviews: [{ user: bot, commit_id: head, state: "APPROVED" }] }).ready, false);
+  assert.equal(policy.evaluate_review({ ...data, comments: [summary(head)], reviews: [{ user: bot, commit_id: head, state: "CHANGES_REQUESTED" }] }).ready, false);
+});
+
+test("malformed authenticated review evidence fails closed", () => {
+  assert.throws(() => policy.evaluate_review({ head: "head", comments: [{ user: bot,
+    body: '<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 {broken} -->' }], reviews: [], threads: [] }));
 });
 
 async function workflow_harness() {
@@ -218,4 +234,45 @@ test("an event-driven recheck clears a previous success before reading fresh evi
   };
   await assert.rejects(execute(), /Review evidence is unavailable/);
   assert.deepEqual(statuses.map(({ state }) => state), ["pending"]);
+});
+
+test("every thread page is verified and invalid pagination fails closed", async () => {
+  const { github, statuses, execute } = await workflow_harness();
+  github.graphql = async (_query, variables) => ({ repository: { pullRequest: { reviewThreads: {
+    nodes: [{ isResolved: !variables.cursor }],
+    pageInfo: variables.cursor ? { hasNextPage: false } : { hasNextPage: true, endCursor: "page2" },
+  } } } });
+  await execute();
+  assert.equal(statuses.at(-1).state, "failure", "unresolved threads on later pages block approval");
+  for (const endCursor of [null, "repeat"]) {
+    statuses.length = 0;
+    github.graphql = async () => ({ repository: { pullRequest: { reviewThreads: {
+      nodes: [], pageInfo: { hasNextPage: true, endCursor },
+    } } } });
+    await assert.rejects(execute(), /pagination did not advance/);
+    assert.equal(statuses.at(-1).state, "failure");
+  }
+});
+
+test("a changed head during verification cannot publish approval for the new head", async () => {
+  const { github, evidence, statuses, head, execute } = await workflow_harness();
+  const graphql = github.graphql;
+  github.graphql = async (...args) => {
+    evidence.current_pr = { ...evidence.current_pr, head: { sha: "new-head" } };
+    return graphql(...args);
+  };
+  await execute();
+  assert.equal(statuses.at(-1).state, "failure");
+  assert.ok(statuses.every(item => item.sha === head));
+});
+
+test("unchanged summary comments are not rewritten on repeated reconciliation", async () => {
+  const { github, evidence, messages, execute } = await workflow_harness();
+  await execute();
+  evidence.comments.push({ id: 99, user: { type: "Bot", login: "github-actions[bot]" }, body: messages[0] });
+  let updates = 0;
+  github.rest.issues.updateComment = async () => { updates += 1; };
+  await execute();
+  assert.equal(messages.length, 1);
+  assert.equal(updates, 0);
 });
