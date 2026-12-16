@@ -36,8 +36,7 @@ S Bake the sponges up to 1 day ahead. The assembled cake keeps, refrigerated, fo
 # Roll the dough 1/8 inch thick and cut 12 rounds, about 3 1/2 inches across. Brush off excess cornstarch and chill the rounds for 10 minutes.
 # Working quickly, set an ice cream ball in the center of each round, pull the dough up around it and pinch to seal. Set seam-side down on the tray.
 # Freeze for at least 2 hours until firm. Let them sit for 5 minutes at room temperature before eating.
-W 60 | freezing the ice cream balls
-W 120 | freezing the filled mochi
+W 180 | freezing the ice cream balls, then the filled mochi
 T Glutinous rice flour (mochiko or shiratamako) is gluten-free despite its name; regular rice flour won't give a stretchy dough.
 T Ice cream can contain eggs, nuts or soy; check the label for your chosen flavor.
 S Wrap each mochi in plastic and freeze for up to 2 weeks.
@@ -160,8 +159,7 @@ S Best the day it's made, at room temperature. Don't refrigerate the rice; it ha
 # For the meringue, whisk the egg whites and 1/2 cup sugar in a heatproof bowl over simmering water for 3 to 4 minutes, until the sugar dissolves and the mixture reaches 160°F. Beat off the heat to stiff, glossy peaks.
 # Spread the meringue over the hot filling, sealing it to the crust, and swirl into peaks. Bake at 375°F for 10 minutes, until golden.
 # Cool for 1 hour, then refrigerate for at least 3 hours before slicing.
-W 30 | chilling the dough
-W 240 | cooling and chilling the pie
+W 270 | chilling the dough, then cooling and chilling the pie
 T Heating the whites with the sugar (Swiss meringue) cooks them to 160°F and makes a stable meringue that weeps less.
 T Sealing the meringue to the crust stops it shrinking.
 S Best on the day it's made; keep refrigerated for up to 2 days.

@@ -210,7 +210,7 @@ FOODS = [
     F("kaong", r"\bkaong\b|\bsugar palm fruit\b", "Sugar Palm Fruit, Sweet (Tasty Joy), branded", "sweetener", state="as sold", cup=272),
     F("ube halaya", r"\bube halaya\b|\bpurple yam jam\b", "Sweet Purple Yam Jam (Tasty Joy), branded", "sweetener", state="as sold", cup=272),
     F("flan", r"\bleche flan\b|\bflan\b(?! pan| mold| dish| tin)", "Flan", "other", state="as sold", cup="cup", units={"slice": 50}),
-    F("lingonberry jam", r"\blingonberr(?:y|ies)\b(?! juice)", "Fruit Spread, Lingonberry (Scandinavian Delights), branded", "sweetener",
+    F("lingonberry jam", r"\blingonberr(?:y|ies)\b(?! juice)", "Lingonberry Preserves (Kedainiu Konservai), branded", "sweetener",
       state="as sold", tbsp=19, cup=304),
     F("lumpia wrappers", r"\blumpia wrappers\b", "Spring Roll Skin (Panda Brand), branded", "grain", state="as sold", each=15),
     F("tapioca starch", r"\btapioca starch\b|\btapioca flour\b", "Finely Ground Tapioca Flour (Bob's Red Mill), branded", "grain", state="as sold",

@@ -121,8 +121,7 @@ S Bake and sauce the pudding up to 2 days ahead; refrigerate and warm, covered, 
 # Pour into the crust and set the pie on a sheet pan.
 # Bake for 55 to 60 minutes, until the edges are set, the center jiggles only slightly and it reaches 200°F. Shield the crust with foil if it browns too fast.
 # Cool completely on a rack, at least 3 hours, before slicing.
-W 30 | chilling the dough
-W 180 | cooling the pie so it sets
+W 210 | chilling the dough and cooling the pie so it sets
 T Toast the pecans at 350°F for 6 minutes first for a deeper, nuttier flavor.
 T Pecan pie keeps setting as it cools; cutting it warm gives a runny filling.
 S Bake up to 2 days ahead; keep covered in the fridge and bring to room temperature to serve.
@@ -374,8 +373,7 @@ S Best within an hour of baking. Assemble up to 1 day ahead, refrigerate unbaked
 # Roll the dough very thin and cut into 4-inch rounds. Wrap each loosely around a greased cannoli tube and seal the overlap with egg white.
 # Heat the oil in a heavy, deep pot to 350°F, no more than half full. Fry a few shells at a time for 2 to 3 minutes, until blistered and golden. Drain, cool for 1 minute and carefully slide off the tubes.
 # Just before serving, pipe the filling into the cooled shells and dip the ends in the remaining chocolate chips.
-W 720 | draining the ricotta
-W 30 | resting the dough
+W 750 | draining the ricotta and resting the dough
 T Fill cannoli at the last minute; filled shells go soggy within an hour.
 T Chopped pistachios or candied orange peel are classic Sicilian alternatives for the ends; pistachios are tree nuts.
 T Frying safety: the tubes get very hot, so use tongs and a towel. Never leave hot oil unattended. Mini chocolate chips can contain milk and soy; check the label.

@@ -1576,18 +1576,18 @@
    },
    "weights": []
   },
-  "Fruit Spread, Lingonberry (Scandinavian Delights), branded": {
-   "ndb": "FDC 399187",
+  "Lingonberry Preserves (Kedainiu Konservai), branded": {
+   "ndb": "FDC 2490187",
    "dataset": "Branded Foods (label values)",
    "per_100g": {
-    "208": 211.0,
+    "208": 233.0,
     "203": 0.0,
-    "205": 47.37,
+    "205": 56.67,
     "204": 0.0,
-    "606": null,
-    "291": null,
-    "269": 42.11,
-    "307": 0.0
+    "606": 0.0,
+    "291": 3.3,
+    "269": 53.33,
+    "307": 17.0
    },
    "weights": []
   },

@@ -110,8 +110,7 @@ S Make the pico up to 1 day ahead. Assemble and broil just before serving.
 # Roll a walnut-size piece of topping between plastic wrap into a thin round, press onto each bun and score in a shell pattern with a knife or concha cutter.
 # Let rise for 1 hour, until puffy. Heat the oven to 375°F.
 # Bake for 18 to 22 minutes, until the buns are golden underneath and sound hollow. Cool on a rack.
-W 90 | first rise
-W 60 | second rise
+W 150 | rising twice
 T Don't cut too deeply into the topping or it will slide off.
 S Best on the day they're baked. Keep airtight for 2 days or freeze for 1 month.
 
@@ -195,8 +194,7 @@ S Make the cheese mixture up to 3 days ahead and refrigerate; spread and broil t
 # Heat the oven to 450°F. Bring a large pot of water to a boil with the honey and baking soda.
 # Boil the bagels 2 or 3 at a time for 1 minute per side. Drain, dip the tops in sesame seeds and return to the sheet pan.
 # Bake for 18 to 22 minutes, until deep golden brown. Cool for 20 minutes before slicing.
-W 60 | resting the dough
-W 720 | the overnight cold rise
+W 780 | resting the dough and the overnight cold rise
 T High-protein bread flour gives an even chewier bagel; use the same amount.
 T Bagels are ready to boil when one floats within 10 seconds in a bowl of cold water.
 S Best on the day they're baked. Slice and freeze for up to 3 months; toast from frozen.

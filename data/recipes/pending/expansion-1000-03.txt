@@ -392,7 +392,7 @@ T Soy sauce and Shaoxing wine contain wheat.
 S Refrigerate within 2 hours for up to 3 days and reheat quickly in a hot wok until steaming. Cool and refrigerate rice within 1 hour.
 V Cumin beef: use flank steak sliced against the grain.
 
-@ tomato-and-egg-stir-fry | Chinese Tomato and Egg Stir-Fry | 4 | 10 | 10 | eggs | Fanqie chao dan, the first dish many Chinese home cooks learn: fluffy scrambled eggs folded into juicy, sweet-sour tomatoes. Ten minutes from start to rice bowl.
+@ tomato-and-egg-stir-fry | Chinese Tomato and Egg Stir-Fry | 4 | 10 | 10 | eggs, wheat | Fanqie chao dan, the first dish many Chinese home cooks learn: fluffy scrambled eggs folded into juicy, sweet-sour tomatoes. Ten minutes from start to rice bowl.
 - 6 | | large eggs
 - 1/2 | tsp | kosher salt, divided
 - 1 | tsp | Shaoxing wine (optional)

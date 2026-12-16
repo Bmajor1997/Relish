@@ -13148,8 +13148,8 @@
     "Heat the oil in a heavy, deep pot to 350°F, no more than half full. Fry a few shells at a time for 2 to 3 minutes, until blistered and golden. Drain, cool for 1 minute and carefully slide off the tubes.",
     "Just before serving, pipe the filling into the cooled shells and dip the ends in the remaining chocolate chips."
    ],
-   "wait_minutes": 30,
-   "wait_for": "resting the dough",
+   "wait_minutes": 750,
+   "wait_for": "draining the ricotta and resting the dough",
    "allergens": [
     "eggs",
     "milk",
@@ -21172,8 +21172,8 @@
     "Beat the cream cheese, powdered sugar and vanilla until smooth.",
     "Spread the icing over the warm rolls and serve."
    ],
-   "wait_minutes": 45,
-   "wait_for": "second rise",
+   "wait_minutes": 135,
+   "wait_for": "rising twice",
    "allergens": [
     "eggs",
     "milk",
@@ -22802,8 +22802,8 @@
     "Let rise for 1 hour, until puffy. Heat the oven to 375°F.",
     "Bake for 18 to 22 minutes, until the buns are golden underneath and sound hollow. Cool on a rack."
    ],
-   "wait_minutes": 60,
-   "wait_for": "second rise",
+   "wait_minutes": 150,
+   "wait_for": "rising twice",
    "allergens": [
     "eggs",
     "milk",
@@ -46084,8 +46084,8 @@
     "Spread the meringue over the hot filling, sealing it to the crust, and swirl into peaks. Bake at 375°F for 10 minutes, until golden.",
     "Cool for 1 hour, then refrigerate for at least 3 hours before slicing."
    ],
-   "wait_minutes": 240,
-   "wait_for": "cooling and chilling the pie",
+   "wait_minutes": 270,
+   "wait_for": "chilling the dough, then cooling and chilling the pie",
    "allergens": [
     "eggs",
     "milk",
@@ -51813,8 +51813,8 @@
     "Working quickly, set an ice cream ball in the center of each round, pull the dough up around it and pinch to seal. Set seam-side down on the tray.",
     "Freeze for at least 2 hours until firm. Let them sit for 5 minutes at room temperature before eating."
    ],
-   "wait_minutes": 120,
-   "wait_for": "freezing the filled mochi",
+   "wait_minutes": 180,
+   "wait_for": "freezing the ice cream balls, then the filled mochi",
    "allergens": [
     "milk"
    ],
@@ -55758,8 +55758,8 @@
     "Boil the bagels 2 or 3 at a time for 1 minute per side. Drain, dip the tops in sesame seeds and return to the sheet pan.",
     "Bake for 18 to 22 minutes, until deep golden brown. Cool for 20 minutes before slicing."
    ],
-   "wait_minutes": 720,
-   "wait_for": "the overnight cold rise",
+   "wait_minutes": 780,
+   "wait_for": "resting the dough and the overnight cold rise",
    "allergens": [
     "sesame",
     "wheat"
@@ -60161,8 +60161,8 @@
     "Bake for 55 to 60 minutes, until the edges are set, the center jiggles only slightly and it reaches 200°F. Shield the crust with foil if it browns too fast.",
     "Cool completely on a rack, at least 3 hours, before slicing."
    ],
-   "wait_minutes": 180,
-   "wait_for": "cooling the pie so it sets",
+   "wait_minutes": 210,
+   "wait_for": "chilling the dough and cooling the pie so it sets",
    "allergens": [
     "eggs",
     "milk",
@@ -79068,7 +79068,8 @@
     "Return the eggs and fold gently for 1 minute, until they are fully set and hot. Scatter with the green onion greens and serve with rice."
    ],
    "allergens": [
-    "eggs"
+    "eggs",
+    "wheat"
    ],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
