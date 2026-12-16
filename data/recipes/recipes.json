@@ -81384,7 +81384,12 @@
     {
      "amount": "2",
      "unit": "tbsp",
-     "item": "vegetable oil, plus 4 cups for frying"
+     "item": "vegetable oil, for the filling"
+    },
+    {
+     "amount": "4",
+     "unit": "cups",
+     "item": "vegetable oil, for frying"
     },
     {
      "amount": "1",
