@@ -27,7 +27,22 @@ def adb(*args):
     return subprocess.run(["adb", *args], check=True, capture_output=True, text=True, timeout=15).stdout
 
 
-def wait_for(label, stage):
+def dismiss_launcher_anr(xml):
+    """Dismiss only the emulator launcher's known ANR, never an application ANR."""
+    root = ET.fromstring(xml)
+    titles = [node.get("text", "") for node in root.iter("node")]
+    if not any("isn't responding" in title or "is not responding" in title for title in titles):
+        return False
+    if "Quickstep isn't responding" not in titles:
+        raise RuntimeError("An unexpected app stopped responding during the smoke test")
+    for node in root.iter("node"):
+        if node.get("package") == "android" and node.get("resource-id") == "android:id/aerr_close":
+            adb("shell", "input", "tap", *tap_point(node))
+            return True
+    raise RuntimeError("The launcher ANR has no visible Close app control")
+
+
+def wait_for(label, stage, retry_control=None):
     for _ in range(12):
         # Never accept an old successful dump after a failed dump command.
         try:
@@ -35,9 +50,16 @@ def wait_for(label, stage):
             adb("shell", "uiautomator", "dump", "/sdcard/relish-functional.xml")
             xml = adb("shell", "cat", "/sdcard/relish-functional.xml")
             Path(f"android-smoke-{stage}.xml").write_text(xml, encoding="utf-8")
+            if dismiss_launcher_anr(xml):
+                continue
             node = find_node(xml, label)
             if node is not None:
                 return node
+            # A launcher dialog can intercept the first tap. Retry only while the
+            # original control is still visible; never advance an extra tour step.
+            previous = find_node(xml, retry_control) if retry_control else None
+            if previous is not None:
+                adb("shell", "input", "tap", *tap_point(previous))
         except (subprocess.SubprocessError, ET.ParseError):
             pass
         time.sleep(1)
@@ -46,7 +68,7 @@ def wait_for(label, stage):
 
 def main():
     adb("shell", "input", "tap", *tap_point(wait_for("Get started", "welcome")))
-    wait_for("See it work", "samples")
+    wait_for("See it work", "samples", retry_control="Get started")
     adb("shell", "input", "tap", *tap_point(wait_for("Margarita, Cocktail. See recipe", "sample-button")))
     wait_for("Ingredients", "recipe")
     adb("shell", "input", "tap", *tap_point(wait_for("Close recipe", "recipe-close")))

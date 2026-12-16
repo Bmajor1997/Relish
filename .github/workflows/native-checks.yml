@@ -127,7 +127,7 @@ jobs:
     needs: validate
     if: inputs.platform == 'both' || inputs.platform == 'ios'
     name: iOS simulator build
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     timeout-minutes: 90
     defaults:
       run:
