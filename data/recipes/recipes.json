@@ -3384,6 +3384,96 @@
    "variations": []
   }
  },
+ "banana-pudding": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Southern Banana Pudding",
+   "description": "The potluck favorite of the American South: layers of homemade vanilla custard, ripe banana slices and vanilla wafers that soften into cake, topped with whipped cream.",
+   "servings": 10,
+   "prep_minutes": 25,
+   "cook_minutes": 15,
+   "ingredients": [
+    {
+     "amount": "2/3",
+     "unit": "cup",
+     "item": "sugar"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "cornstarch"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "4",
+     "unit": "",
+     "item": "large egg yolks"
+    },
+    {
+     "amount": "3",
+     "unit": "cups",
+     "item": "whole milk"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "unsalted butter"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "vanilla extract"
+    },
+    {
+     "amount": "11",
+     "unit": "oz",
+     "item": "vanilla wafer cookies"
+    },
+    {
+     "amount": "5",
+     "unit": "",
+     "item": "ripe bananas, sliced"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "heavy cream"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "powdered sugar"
+    }
+   ],
+   "steps": [
+    "Whisk the sugar, cornstarch, salt and egg yolks in a saucepan, then gradually whisk in the milk.",
+    "Cook over medium heat, whisking constantly, for 8 to 10 minutes, until the custard boils for 1 minute and is thick, well above 160°F.",
+    "Off the heat, whisk in the butter and vanilla. Press plastic wrap onto the surface and cool for 20 minutes.",
+    "In a 2-quart dish, layer a third of the vanilla wafer cookies, a third of the bananas and a third of the custard. Repeat twice.",
+    "Whip the cream with the powdered sugar to soft peaks and spread over the top. Crush a few wafers over it.",
+    "Refrigerate for at least 4 hours so the wafers soften."
+   ],
+   "wait_minutes": 240,
+   "wait_for": "chilling so the wafers soften",
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Cover the bananas completely with custard so they don't brown.",
+    "For the old-fashioned version, top with meringue made from the 4 leftover egg whites beaten with 1/3 cup sugar and bake at 350°F for 15 minutes, until golden."
+   ],
+   "make_ahead": "Best within 1 day; keep refrigerated for up to 2 days.",
+   "variations": []
+  }
+ },
  "bandeja-paisa": {
   "kind": "meal",
   "recipe": {
@@ -8086,6 +8176,116 @@
    "variations": []
   }
  },
+ "boston-cream-pie": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Boston Cream Pie",
+   "description": "Massachusetts' official dessert, which is really a cake: two layers of tender butter sponge filled with thick vanilla pastry cream and crowned with glossy chocolate glaze.",
+   "servings": 10,
+   "prep_minutes": 45,
+   "cook_minutes": 35,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "whole milk, for the pastry cream"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "sugar, for the pastry cream"
+    },
+    {
+     "amount": "5",
+     "unit": "",
+     "item": "large egg yolks"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "cornstarch"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "unsalted butter, for the pastry cream"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "vanilla extract, divided"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "tsp",
+     "item": "baking powder"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "3",
+     "unit": "",
+     "item": "large eggs"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "sugar, for the cake"
+    },
+    {
+     "amount": "3/4",
+     "unit": "cup",
+     "item": "whole milk, for the cake"
+    },
+    {
+     "amount": "4",
+     "unit": "tbsp",
+     "item": "unsalted butter, for the cake"
+    },
+    {
+     "amount": "4",
+     "unit": "oz",
+     "item": "semisweet chocolate, chopped"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "heavy cream"
+    }
+   ],
+   "steps": [
+    "For the pastry cream, whisk the 1/2 cup sugar, egg yolks and cornstarch, then whisk in the 2 cups milk. Cook over medium heat, whisking constantly, for 6 to 8 minutes, until it boils for 1 minute and is very thick. Whisk in the 2 tbsp butter and 1 tsp of the vanilla, cover the surface and chill for at least 2 hours.",
+    "Heat the oven to 350°F and grease and line two 9-inch cake pans. Whisk the flour, baking powder and salt.",
+    "Beat the eggs and 1 cup sugar for 5 minutes, until thick and pale. Heat the 3/4 cup milk and 4 tbsp butter until the butter melts. Fold the flour into the eggs, then the hot milk mixture and remaining vanilla.",
+    "Divide between the pans and bake for 20 to 25 minutes, until springy. Cool completely.",
+    "Set one cake on a plate, spread with the pastry cream and top with the second cake.",
+    "Heat the cream until steaming, pour over the chocolate, let it sit for 3 minutes and stir until glossy. Pour over the top of the cake, letting it drip down the sides. Refrigerate for 30 minutes to set."
+   ],
+   "wait_minutes": 120,
+   "wait_for": "chilling the pastry cream",
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Semisweet chocolate can contain milk and soy lecithin; check the label if those matter.",
+    "Keep the finished cake refrigerated because of the custard filling."
+   ],
+   "make_ahead": "Make the pastry cream and cakes up to 1 day ahead. The assembled cake keeps in the fridge for 2 days.",
+   "variations": []
+  }
+ },
  "bouillabaisse": {
   "kind": "meal",
   "recipe": {
@@ -11351,6 +11551,102 @@
     "Traditionally it's served in a small clay cup that keeps the drink cold."
    ],
    "make_ahead": "",
+   "variations": []
+  }
+ },
+ "cannoli": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Sicilian Cannoli",
+   "description": "Sicily's famous pastry: blistered, crackling fried shells filled at the last moment with sweet, creamy ricotta, orange zest and chocolate, the ends dipped in more chocolate.",
+   "servings": 12,
+   "prep_minutes": 60,
+   "cook_minutes": 20,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "lb",
+     "item": "whole-milk ricotta"
+    },
+    {
+     "amount": "3/4",
+     "unit": "cup",
+     "item": "powdered sugar"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "orange zest"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "ground cinnamon, divided"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "mini chocolate chips, divided"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "sugar"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "cold unsalted butter"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "large egg, separated"
+    },
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "dry Marsala wine"
+    },
+    {
+     "amount": "6",
+     "unit": "cups",
+     "item": "vegetable oil, for frying"
+    }
+   ],
+   "steps": [
+    "Drain the ricotta in a cheesecloth-lined sieve over a bowl in the fridge overnight.",
+    "Beat the drained ricotta with the powdered sugar, orange zest and 1/4 tsp of the cinnamon until smooth. Fold in 1/3 cup of the chocolate chips and refrigerate.",
+    "Mix the flour, sugar, salt and remaining cinnamon. Rub in the butter, then add the egg yolk and Marsala and knead into a firm, smooth dough. Wrap and rest for 30 minutes.",
+    "Roll the dough very thin and cut into 4-inch rounds. Wrap each loosely around a greased cannoli tube and seal the overlap with egg white.",
+    "Heat the oil in a heavy, deep pot to 350°F, no more than half full. Fry a few shells at a time for 2 to 3 minutes, until blistered and golden. Drain, cool for 1 minute and carefully slide off the tubes.",
+    "Just before serving, pipe the filling into the cooled shells and dip the ends in the remaining chocolate chips."
+   ],
+   "wait_minutes": 30,
+   "wait_for": "resting the dough",
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Fill cannoli at the last minute; filled shells go soggy within an hour.",
+    "Chopped pistachios or candied orange peel are classic Sicilian alternatives for the ends; pistachios are tree nuts.",
+    "Frying safety: the tubes get very hot, so use tongs and a towel. Never leave hot oil unattended. Mini chocolate chips can contain milk and soy; check the label."
+   ],
+   "make_ahead": "Fried shells keep in an airtight tin for 1 week. The filling keeps, refrigerated, for 2 days.",
    "variations": []
   }
  },
@@ -18550,6 +18846,79 @@
    "note": "Many chocolate chips contain soy lecithin; check your brand.",
    "tips": [],
    "make_ahead": "",
+   "variations": []
+  }
+ },
+ "chocolate-lava-cake": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Chocolate Lava Cakes",
+   "description": "Individual dark chocolate cakes baked just until the outside sets and the center flows like warm fudge when you cut in.",
+   "servings": 4,
+   "prep_minutes": 15,
+   "cook_minutes": 14,
+   "ingredients": [
+    {
+     "amount": "4",
+     "unit": "oz",
+     "item": "bittersweet chocolate (60 to 70%), chopped"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "unsalted butter, plus more for the ramekins"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "unsweetened cocoa powder, for the ramekins"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "large eggs"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "large egg yolks"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "sugar"
+    },
+    {
+     "amount": "1/8",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "all-purpose flour"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 425°F. Butter four 6-oz ramekins well, dust them with cocoa and set them on a sheet pan.",
+    "Melt the chocolate and butter together in a bowl set over simmering water, stirring, then cool for 5 minutes.",
+    "Beat the eggs, egg yolks, sugar and salt for 3 to 4 minutes, until thick and pale.",
+    "Fold the chocolate mixture into the eggs, then fold in the flour.",
+    "Divide among the ramekins and bake for 12 to 14 minutes, until the sides are firm but the centers still soft.",
+    "Let them sit for 1 minute, run a knife around the edges and turn out onto plates. Serve at once."
+   ],
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "The molten center isn't fully cooked; use pasteurized eggs for anyone pregnant, very young, elderly or immune-compromised, or bake 3 to 4 minutes longer for a set, fudgy center.",
+    "Bittersweet chocolate can contain milk and soy lecithin; check the label if those matter."
+   ],
+   "make_ahead": "Fill the ramekins up to 1 day ahead and refrigerate; bake straight from the fridge for 2 minutes longer.",
    "variations": []
   }
  },
@@ -29671,6 +30040,95 @@
    "variations": []
   }
  },
+ "fried-green-tomatoes": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Fried Green Tomatoes",
+   "description": "A Southern summer classic: tart, firm green tomatoes in a crunchy cornmeal crust, fried golden and served hot with a squeeze of lemon and a splash of hot sauce.",
+   "servings": 4,
+   "prep_minutes": 15,
+   "cook_minutes": 15,
+   "ingredients": [
+    {
+     "amount": "3",
+     "unit": "",
+     "item": "green tomatoes, large, firm and unripe, sliced 1/3 inch thick"
+    },
+    {
+     "amount": "1 1/4",
+     "unit": "tsp",
+     "item": "kosher salt, divided"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "large egg"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "buttermilk"
+    },
+    {
+     "amount": "3/4",
+     "unit": "cup",
+     "item": "fine yellow cornmeal"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "cayenne pepper"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "ground black pepper"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "vegetable oil, for frying"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "lemon, cut into wedges"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "hot sauce, to serve"
+    }
+   ],
+   "steps": [
+    "Sprinkle the green tomatoes with 1/2 tsp of the salt and let them sit on paper towels for 10 minutes. Pat dry.",
+    "Set up three shallow dishes: the flour; the egg beaten with the buttermilk; and the cornmeal mixed with the cayenne, black pepper and remaining salt.",
+    "Dredge each tomato slice in flour, dip in the buttermilk mixture, then press into the cornmeal to coat well.",
+    "Heat 1/2 inch of oil in a large cast-iron skillet over medium-high heat to 350°F. Fry the tomatoes in batches for 2 to 3 minutes per side, until deep golden.",
+    "Drain on a rack and serve hot with lemon wedges and hot sauce."
+   ],
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Choose very firm, fully green tomatoes; they hold their shape and have the right tang.",
+    "Frying safety: keep a lid nearby and never leave hot oil unattended."
+   ],
+   "make_ahead": "Best eaten freshly fried. Recrisp leftovers at 400°F for 6 to 8 minutes.",
+   "variations": [
+    "Serve topped with a spoonful of rémoulade or pimento cheese."
+   ]
+  }
+ },
  "ful-medames-fava-beans": {
   "kind": "meal",
   "recipe": {
@@ -33961,6 +34419,95 @@
    "vegan": "same"
   }
  },
+ "gulab-jamun": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Gulab Jamun",
+   "description": "India's beloved festival sweet: soft milk-dough dumplings fried slowly to a deep golden brown, then soaked in warm cardamom and rose syrup.",
+   "servings": 8,
+   "prep_minutes": 25,
+   "cook_minutes": 30,
+   "ingredients": [
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "sugar"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "water"
+    },
+    {
+     "amount": "4",
+     "unit": "",
+     "item": "green cardamom pods, crushed"
+    },
+    {
+     "amount": "1/8",
+     "unit": "tsp",
+     "item": "saffron threads"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "rose water"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "nonfat dry milk powder"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "baking soda"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "ghee, melted"
+    },
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "whole milk, warmed"
+    },
+    {
+     "amount": "4",
+     "unit": "cups",
+     "item": "vegetable oil, for frying"
+    }
+   ],
+   "steps": [
+    "For the syrup, simmer the sugar, water, cardamom and saffron for 8 minutes, until slightly sticky. Stir in the rose water and keep warm.",
+    "Mix the dry milk powder, flour and baking soda. Rub in the ghee, then add the warm milk a little at a time, mixing gently into a soft, smooth dough. Rest for 10 minutes.",
+    "Roll into 20 smooth, crack-free balls.",
+    "Heat the oil in a wide, heavy pot over low heat to 300°F, no more than half full. Fry the balls in batches for 7 to 9 minutes, stirring the oil gently so they turn evenly, until deep golden brown.",
+    "Drain and drop them straight into the warm syrup. Let them soak for at least 2 hours, until swollen and soft.",
+    "Serve warm or at room temperature with a spoonful of syrup."
+   ],
+   "wait_minutes": 120,
+   "wait_for": "soaking in the syrup",
+   "allergens": [
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Fry low and slow; if the oil is too hot, the outside browns before the center cooks.",
+    "Cracks in the balls make them split in the oil; knead gently until very smooth. Frying safety: never leave hot oil unattended."
+   ],
+   "make_ahead": "Keep in their syrup in the fridge for up to 5 days. Warm gently before serving.",
+   "variations": []
+  }
+ },
  "gumbo": {
   "kind": "meal",
   "recipe": {
@@ -36171,6 +36718,98 @@
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
    "make_ahead": "",
+   "variations": []
+  }
+ },
+ "hush-puppies": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Hush Puppies",
+   "description": "Crisp, golden cornmeal fritters flecked with onion: the essential side at Southern fish fries and barbecue joints.",
+   "servings": 6,
+   "prep_minutes": 15,
+   "cook_minutes": 15,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "fine yellow cornmeal"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "sugar"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "baking powder"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "baking soda"
+    },
+    {
+     "amount": "3/4",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "cayenne pepper"
+    },
+    {
+     "amount": "1/2",
+     "unit": "",
+     "item": "small yellow onion, grated"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "green onions, thinly sliced"
+    },
+    {
+     "amount": "3/4",
+     "unit": "cup",
+     "item": "buttermilk"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "large egg"
+    },
+    {
+     "amount": "6",
+     "unit": "cups",
+     "item": "vegetable oil, for frying"
+    }
+   ],
+   "steps": [
+    "Whisk the cornmeal, flour, sugar, baking powder, baking soda, salt and cayenne in a bowl.",
+    "Whisk the grated onion, green onions, buttermilk and egg together, then stir into the dry ingredients just until combined. Let the batter rest for 10 minutes.",
+    "Heat the oil in a heavy, deep pot to 350°F, no more than half full.",
+    "Drop the batter in by heaped tablespoons, a few at a time, and fry for 3 to 4 minutes, turning, until deep golden and cooked through.",
+    "Drain on a rack and serve hot."
+   ],
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "A small cookie scoop makes even, round hush puppies.",
+    "Frying safety: keep a lid nearby and never leave hot oil unattended."
+   ],
+   "make_ahead": "Best freshly fried. Recrisp at 375°F for 5 minutes.",
    "variations": []
   }
  },
@@ -39958,6 +40597,85 @@
    "variations": []
   }
  },
+ "key-lime-pie": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Key Lime Pie",
+   "description": "The Florida Keys' signature pie: a tart, creamy lime filling in a buttery graham cracker crust, topped with whipped cream.",
+   "servings": 8,
+   "prep_minutes": 20,
+   "cook_minutes": 30,
+   "ingredients": [
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "graham cracker crumbs"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "sugar"
+    },
+    {
+     "amount": "6",
+     "unit": "tbsp",
+     "item": "unsalted butter, melted"
+    },
+    {
+     "amount": "4",
+     "unit": "",
+     "item": "large egg yolks"
+    },
+    {
+     "amount": "1",
+     "unit": "can",
+     "item": "sweetened condensed milk (14 oz)"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "fresh Key lime juice"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "lime zest"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "heavy cream"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "powdered sugar"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 350°F. Mix the graham cracker crumbs, sugar and butter and press into a 9-inch pie plate. Bake for 10 minutes and cool for 10 minutes.",
+    "Whisk the egg yolks and lime zest for 1 minute, then whisk in the condensed milk and then the Key lime juice until smooth and slightly thick.",
+    "Pour into the crust and bake for 15 to 17 minutes, until set at the edges with a slight wobble in the center, which should reach 160°F.",
+    "Cool for 1 hour, then refrigerate for at least 3 hours, until cold and firm.",
+    "Whip the cream with the powdered sugar to soft peaks and spread or pipe over the pie."
+   ],
+   "wait_minutes": 240,
+   "wait_for": "cooling and chilling the pie",
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Key limes are small and floral; bottled Key lime juice works well. Regular (Persian) limes make a tarter pie.",
+    "Early Key lime pies weren't baked; baking the filling until 160°F cooks the yolks. Pasteurized eggs are an extra safeguard for vulnerable guests."
+   ],
+   "make_ahead": "Make the pie up to 2 days ahead and refrigerate; top with whipped cream just before serving.",
+   "variations": []
+  }
+ },
  "kimchi-jjigae": {
   "kind": "meal",
   "recipe": {
@@ -40891,6 +41609,89 @@
     "make_ahead": "Refrigerate leftovers promptly for up to 3 days and reheat until hot.",
     "variations": []
    }
+  }
+ },
+ "kunafa": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Kunafa",
+   "description": "The Levant's celebration dessert: crisp, buttery shredded pastry around a molten layer of mild cheese, drenched in orange blossom syrup and showered with pistachios.",
+   "servings": 12,
+   "prep_minutes": 30,
+   "cook_minutes": 45,
+   "ingredients": [
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "sugar"
+    },
+    {
+     "amount": "3/4",
+     "unit": "cup",
+     "item": "water"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "lemon juice"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "orange blossom water"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "shredded phyllo (kataifi), thawed"
+    },
+    {
+     "amount": "3/4",
+     "unit": "cup",
+     "item": "ghee or clarified butter, melted"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "fresh low-moisture mozzarella, shredded"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "whole-milk ricotta"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "sugar, for the cheese"
+    },
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "chopped pistachios"
+    }
+   ],
+   "steps": [
+    "For the syrup, simmer the sugar, water and lemon juice for 10 minutes. Stir in the orange blossom water and cool completely.",
+    "Heat the oven to 375°F. Pull apart the shredded phyllo with your fingers into short strands and toss well with the ghee.",
+    "Press half the phyllo firmly into a 12-inch round pan or 9-by-13-inch dish.",
+    "Mix the mozzarella, ricotta and 2 tbsp sugar and spread over the pastry, leaving a 1/2-inch border. Cover with the remaining phyllo and press down.",
+    "Bake for 40 to 45 minutes, until deep golden and crisp.",
+    "Immediately pour the cool syrup over the hot kunafa. Let it sit for 5 minutes, turn out onto a platter, scatter with pistachios and serve warm while the cheese is stretchy."
+   ],
+   "allergens": [
+    "milk",
+    "tree nuts",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "In Nablus, kunafa is made with akkawi or nabulsi cheese soaked to remove salt; mozzarella and ricotta are a common substitute.",
+    "Pouring cool syrup onto the hot pastry keeps it crisp."
+   ],
+   "make_ahead": "Best within an hour of baking. Assemble up to 1 day ahead, refrigerate unbaked and bake 5 to 10 minutes longer.",
+   "variations": []
   }
  },
  "kung-pao-chicken": {
@@ -53725,6 +54526,84 @@
    "variations": []
   }
  },
+ "panna-cotta": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Vanilla Panna Cotta",
+   "description": "Piedmont's \"cooked cream\": a silky, just-set vanilla cream that trembles on the plate, served with a bright, quick berry sauce.",
+   "servings": 6,
+   "prep_minutes": 15,
+   "cook_minutes": 10,
+   "ingredients": [
+    {
+     "amount": "2 1/4",
+     "unit": "tsp",
+     "item": "powdered gelatin (one 1/4-oz envelope)"
+    },
+    {
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "cold water"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "heavy cream"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "whole milk"
+    },
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "sugar"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "vanilla bean, split, or 2 tsp vanilla extract"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "mixed berries"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "sugar, for the berries"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "lemon juice"
+    }
+   ],
+   "steps": [
+    "Sprinkle the gelatin over the cold water and let it soften for 5 minutes.",
+    "Heat the cream, milk, 1/3 cup sugar and vanilla bean in a saucepan over medium heat for 4 to 5 minutes, until steaming and the sugar dissolves. Do not boil.",
+    "Off the heat, stir in the gelatin until completely dissolved. Remove the vanilla bean, scraping its seeds into the cream.",
+    "Divide among six lightly oiled ramekins or glasses and refrigerate for at least 4 hours, until set.",
+    "For the sauce, cook the berries with the 2 tbsp sugar and lemon juice for 5 minutes, until juicy. Cool.",
+    "To unmold, dip each ramekin in hot water for 5 seconds and turn out onto a plate. Spoon the berry sauce around."
+   ],
+   "wait_minutes": 240,
+   "wait_for": "setting the panna cotta",
+   "allergens": [
+    "milk"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Gelatin is made from animal collagen; use 1 tsp agar powder, boiled with the cream for 2 minutes, for a vegetarian version.",
+    "The right panna cotta just holds its shape and wobbles; too much gelatin makes it rubbery."
+   ],
+   "make_ahead": "Make up to 3 days ahead and keep covered in the fridge.",
+   "variations": []
+  }
+ },
  "panzanella-tomato-bread-salad": {
   "kind": "meal",
   "recipe": {
@@ -54710,6 +55589,86 @@
    ]
   }
  },
+ "pavlova": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Pavlova",
+   "description": "The Antipodean party dessert claimed by Australia and New Zealand: a crisp-shelled, marshmallow-soft meringue piled with whipped cream and tangy fruit.",
+   "servings": 8,
+   "prep_minutes": 25,
+   "cook_minutes": 75,
+   "ingredients": [
+    {
+     "amount": "4",
+     "unit": "",
+     "item": "large egg whites, at room temperature"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "superfine sugar"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "cornstarch"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "white vinegar"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "vanilla extract"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "heavy cream"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "strawberries, sliced"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "raspberries"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "blueberries"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 300°F. Draw an 8-inch circle on parchment and turn it over onto a sheet pan.",
+    "Beat the egg whites to soft peaks. Add the sugar a spoonful at a time, beating until stiff, glossy and no longer gritty, about 8 minutes.",
+    "Beat in the cornstarch, vinegar and vanilla.",
+    "Pile the meringue into the circle and shape it into a round with slightly raised sides.",
+    "Put it in the oven, immediately reduce to 250°F and bake for 75 minutes, until crisp outside and dry to the touch. Turn off the oven and let the meringue cool inside with the door ajar for at least 1 hour.",
+    "Just before serving, whip the cream to soft peaks, spread over the pavlova and top with the strawberries, raspberries and blueberries."
+   ],
+   "wait_minutes": 60,
+   "wait_for": "cooling the meringue in the oven",
+   "allergens": [
+    "eggs",
+    "milk"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Make the meringue on a dry day; humidity makes it weep and soften.",
+    "Cracks are part of a pavlova's charm; the cream covers them.",
+    "Sliced kiwifruit and passion fruit pulp are the classic Australian and New Zealand toppings."
+   ],
+   "make_ahead": "Bake the meringue up to 2 days ahead and keep it airtight at room temperature. Top only just before serving.",
+   "variations": []
+  }
+ },
  "peach-black-pepper-rum-smash": {
   "kind": "cocktail",
   "recipe": {
@@ -54772,6 +55731,98 @@
   "variants": {
    "vegetarian": "same",
    "vegan": "same"
+  }
+ },
+ "peach-cobbler": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Peach Cobbler",
+   "description": "Juicy, cinnamon-scented summer peaches bubbling under a golden, tender buttermilk biscuit topping. Best warm with vanilla ice cream.",
+   "servings": 8,
+   "prep_minutes": 25,
+   "cook_minutes": 45,
+   "ingredients": [
+    {
+     "amount": "3",
+     "unit": "lb",
+     "item": "ripe peaches, peeled and sliced"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "sugar, for the fruit"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "cornstarch"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "lemon juice"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "ground cinnamon"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "ground nutmeg"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "sugar, for the topping, plus 1 tbsp for sprinkling"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "baking powder"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "6",
+     "unit": "tbsp",
+     "item": "cold unsalted butter, cubed"
+    },
+    {
+     "amount": "3/4",
+     "unit": "cup",
+     "item": "buttermilk"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 375°F. Toss the peaches with the 1/2 cup sugar, cornstarch, lemon juice, cinnamon and nutmeg and spread in a 9-by-13-inch baking dish.",
+    "Bake the fruit alone for 10 minutes, until it starts to bubble.",
+    "Meanwhile, whisk the flour, 1/4 cup sugar, baking powder and salt. Rub in the butter until it looks like coarse crumbs, then stir in the buttermilk until just combined.",
+    "Drop spoonfuls of the biscuit dough over the hot peaches, leaving gaps, and sprinkle with the remaining 1 tbsp sugar.",
+    "Bake for 30 to 35 minutes, until the topping is golden and cooked through and the fruit bubbles thickly around it.",
+    "Cool for 15 minutes before serving."
+   ],
+   "allergens": [
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "To peel peaches, blanch them in boiling water for 30 seconds, then plunge into ice water; the skins slip off.",
+    "Frozen sliced peaches work out of season; don't thaw them, and add 10 minutes to the baking time."
+   ],
+   "make_ahead": "Best on the day it's baked. Refrigerate leftovers for 3 days and rewarm at 350°F.",
+   "variations": []
   }
  },
  "peach-oolong-bourbon-tea": {
@@ -55347,6 +56398,92 @@
     "Gardenia mix: beat 1 tbsp softened unsalted butter with 1 tbsp honey and a pinch each of cinnamon and vanilla. It makes enough for two drinks and keeps a week in the fridge."
    ],
    "make_ahead": "",
+   "variations": []
+  }
+ },
+ "pecan-pie": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Southern Pecan Pie",
+   "description": "The Thanksgiving centerpiece of the American South: a buttery, flaky crust filled with a rich, gooey caramel custard and a crown of toasted pecans.",
+   "servings": 8,
+   "prep_minutes": 30,
+   "cook_minutes": 60,
+   "ingredients": [
+    {
+     "amount": "1 1/4",
+     "unit": "cups",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "kosher salt, divided"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "cold unsalted butter, cubed, for the crust"
+    },
+    {
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "ice water"
+    },
+    {
+     "amount": "3",
+     "unit": "",
+     "item": "large eggs"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "dark corn syrup"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "light brown sugar"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "unsalted butter, melted, for the filling"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "vanilla extract"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "pecan halves"
+    }
+   ],
+   "steps": [
+    "Mix the flour and 1/4 tsp of the salt, rub in the cold butter until pea-size bits remain, then stir in the ice water until the dough holds together. Flatten into a disk and chill for 30 minutes.",
+    "Heat the oven to 350°F. Roll the dough to a 12-inch round, fit it into a 9-inch pie plate and crimp the edge. Chill while you make the filling.",
+    "Whisk the eggs, corn syrup, brown sugar, melted butter, vanilla and remaining salt until smooth. Stir in the pecans.",
+    "Pour into the crust and set the pie on a sheet pan.",
+    "Bake for 55 to 60 minutes, until the edges are set, the center jiggles only slightly and it reaches 200°F. Shield the crust with foil if it browns too fast.",
+    "Cool completely on a rack, at least 3 hours, before slicing."
+   ],
+   "wait_minutes": 180,
+   "wait_for": "cooling the pie so it sets",
+   "allergens": [
+    "eggs",
+    "milk",
+    "tree nuts",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Toast the pecans at 350°F for 6 minutes first for a deeper, nuttier flavor.",
+    "Pecan pie keeps setting as it cools; cutting it warm gives a runny filling."
+   ],
+   "make_ahead": "Bake up to 2 days ahead; keep covered in the fridge and bring to room temperature to serve.",
    "variations": []
   }
  },
@@ -60161,6 +61298,109 @@
   "variants": {
    "vegetarian": "same",
    "vegan": "same"
+  }
+ },
+ "red-velvet-cake": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Red Velvet Cake",
+   "description": "The Southern showstopper: a tender, faintly chocolatey buttermilk cake in deep red, layered with tangy cream cheese frosting.",
+   "servings": 12,
+   "prep_minutes": 30,
+   "cook_minutes": 30,
+   "ingredients": [
+    {
+     "amount": "2 1/2",
+     "unit": "cups",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "unsweetened cocoa powder"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "baking soda"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "sugar"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "vegetable oil"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "large eggs"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "buttermilk"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "red food coloring"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "white vinegar"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "vanilla extract, divided"
+    },
+    {
+     "amount": "16",
+     "unit": "oz",
+     "item": "cream cheese, softened"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "unsalted butter, softened"
+    },
+    {
+     "amount": "3",
+     "unit": "cups",
+     "item": "powdered sugar"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 350°F and grease and line two 9-inch cake pans. Whisk the flour, cocoa, baking soda and salt.",
+    "Whisk the sugar, oil and eggs until smooth, then the buttermilk, red food coloring, vinegar and 1 tsp of the vanilla.",
+    "Stir the dry ingredients into the wet until just combined and divide between the pans.",
+    "Bake for 25 to 30 minutes, until a toothpick comes out clean. Cool for 10 minutes in the pans, then completely on a rack.",
+    "Beat the cream cheese and butter until smooth, then beat in the powdered sugar and remaining vanilla until fluffy.",
+    "Spread frosting between the layers and over the top and sides of the cake. Refrigerate for 30 minutes before slicing."
+   ],
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Gel food coloring gives a deep red with less liquid; use 2 tsp. Beet powder gives a natural, browner red.",
+    "Keep the cake refrigerated because of the cream cheese frosting; bring it to room temperature for 30 minutes before serving."
+   ],
+   "make_ahead": "Bake the layers up to 1 day ahead or freeze, well wrapped, for a month. The frosted cake keeps in the fridge for 4 days.",
+   "variations": []
   }
  },
  "remember-the-maine": {
@@ -67660,6 +68900,77 @@
    "variations": []
   }
  },
+ "southern-cornbread": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Southern Skillet Cornbread",
+   "description": "Old-fashioned Southern cornbread: all cornmeal, no flour and little or no sugar, poured into a smoking-hot greased cast-iron skillet for a crackling crust.",
+   "servings": 8,
+   "prep_minutes": 10,
+   "cook_minutes": 25,
+   "ingredients": [
+    {
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "unsalted butter or bacon drippings"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "stone-ground yellow cornmeal"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "baking powder"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "baking soda"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "sugar (optional)"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "buttermilk"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "large eggs"
+    }
+   ],
+   "steps": [
+    "Put the butter in a 10-inch cast-iron skillet and set it in the oven. Heat the oven to 450°F.",
+    "Whisk the cornmeal, baking powder, baking soda, salt and sugar in a bowl.",
+    "Whisk the buttermilk and eggs together and stir into the dry ingredients just until combined.",
+    "Carefully take out the hot skillet, swirl the fat to coat, and pour most of it into the batter. Stir, then pour the batter into the sizzling skillet.",
+    "Bake for 20 to 25 minutes, until golden and a toothpick comes out clean. Turn out and serve hot."
+   ],
+   "allergens": [
+    "eggs",
+    "milk"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "The sizzle as the batter hits the skillet is what makes the crisp crust; get the pan really hot.",
+    "Bacon drippings are the traditional fat and give a savory, smoky edge; butter keeps it vegetarian. All-cornmeal cornbread is naturally wheat-free; check that your baking powder is labeled gluten-free if that matters."
+   ],
+   "make_ahead": "Best warm. Keep wrapped at room temperature for 1 day; leftovers make excellent cornbread dressing.",
+   "variations": []
+  }
+ },
  "southern-fried-chicken": {
   "kind": "meal",
   "recipe": {
@@ -68951,6 +70262,103 @@
    "variations": [
     "Serve with grilled chorizo, provoleta (grilled provolone) or grilled vegetables, the way an Argentine asado would."
    ]
+  }
+ },
+ "sticky-toffee-pudding": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Sticky Toffee Pudding",
+   "description": "Britain's favorite pudding: a moist, dark date sponge drenched in hot butterscotch-toffee sauce. Serve with cream or vanilla ice cream.",
+   "servings": 8,
+   "prep_minutes": 25,
+   "cook_minutes": 35,
+   "ingredients": [
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "pitted Medjool dates, chopped"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "boiling water"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "baking soda"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "unsalted butter, softened, for the cake"
+    },
+    {
+     "amount": "3/4",
+     "unit": "cup",
+     "item": "dark brown sugar, for the cake"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "large eggs"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "vanilla extract"
+    },
+    {
+     "amount": "1 1/4",
+     "unit": "cups",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "baking powder"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "unsalted butter, for the sauce"
+    },
+    {
+     "amount": "3/4",
+     "unit": "cup",
+     "item": "dark brown sugar, for the sauce"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "heavy cream"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 350°F and butter an 8-inch square pan. Pour the boiling water over the dates, stir in the baking soda and let them sit for 10 minutes. Mash roughly.",
+    "Beat the butter and brown sugar for the cake until fluffy, then beat in the eggs one at a time and the vanilla.",
+    "Fold in the flour, baking powder and salt, then the dates and their liquid. Pour into the pan.",
+    "Bake for 30 to 35 minutes, until springy and a toothpick comes out clean.",
+    "Meanwhile, simmer the butter, brown sugar and cream for the sauce for 5 minutes, until glossy and slightly thick.",
+    "Poke holes all over the warm cake, pour over half the sauce and let it soak in for 10 minutes. Cut into squares and serve with the remaining hot sauce."
+   ],
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "The baking soda softens the date skins and darkens the sponge."
+   ],
+   "make_ahead": "Bake and sauce the pudding up to 2 days ahead; refrigerate and warm, covered, at 325°F for 15 minutes. The sauce keeps a week.",
+   "variations": []
   }
  },
  "stinger": {
@@ -73637,6 +75045,106 @@
     "make_ahead": "Keeps 2 days in the fridge; it's great at room temperature.",
     "variations": []
    }
+  }
+ },
+ "tres-leches-cake": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Tres Leches Cake",
+   "description": "Latin America's beloved \"three milks\" cake: a light sponge soaked with evaporated milk, condensed milk and cream until it's cool, creamy and impossibly moist, then topped with whipped cream and cinnamon.",
+   "servings": 12,
+   "prep_minutes": 30,
+   "cook_minutes": 30,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "tsp",
+     "item": "baking powder"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "5",
+     "unit": "",
+     "item": "large eggs, separated"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "sugar, divided"
+    },
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "whole milk"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "vanilla extract"
+    },
+    {
+     "amount": "1",
+     "unit": "can",
+     "item": "evaporated milk (12 oz)"
+    },
+    {
+     "amount": "1",
+     "unit": "can",
+     "item": "sweetened condensed milk (14 oz)"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "heavy cream, for the soak"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "heavy cream, for the topping"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "powdered sugar"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "ground cinnamon"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 350°F and butter a 9-by-13-inch baking dish. Whisk the flour, baking powder and salt together.",
+    "Beat the egg yolks with 3/4 cup of the sugar until pale, then beat in the milk and vanilla. Fold in the flour mixture.",
+    "Beat the egg whites to soft peaks, add the remaining 1/4 cup sugar and beat to stiff peaks. Fold gently into the batter and spread in the dish.",
+    "Bake for 25 to 30 minutes, until golden and a toothpick comes out clean. Cool for 15 minutes.",
+    "Whisk the evaporated milk, condensed milk and 1/2 cup cream. Poke holes all over the cake and slowly pour the milks over it. Cover and refrigerate for at least 4 hours, until fully soaked.",
+    "Whip the 1 1/2 cups cream with the powdered sugar to soft peaks, spread over the cake and dust with cinnamon."
+   ],
+   "wait_minutes": 240,
+   "wait_for": "soaking the cake in the fridge",
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "It looks like too much liquid, but the sponge drinks it all; pour slowly and let it sink in.",
+    "Keep the cake refrigerated; it's a dairy-rich dessert."
+   ],
+   "make_ahead": "Make up to 2 days ahead; add the whipped cream on the day you serve it.",
+   "variations": []
   }
  },
  "trident": {
