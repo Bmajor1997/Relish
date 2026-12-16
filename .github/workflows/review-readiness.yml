@@ -17,21 +17,56 @@ on:
         type: string
 permissions:
   contents: read
-  pull-requests: write
-  issues: read
-  checks: read
-  statuses: write
-concurrency:
-  group: review-readiness
-  cancel-in-progress: false
 jobs:
-  review:
+  select-prs:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name != 'issue_comment' || github.event.issue.pull_request)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      numbers: ${{ steps.prs.outputs.result }}
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        id: prs
+        with:
+          script: |
+            const payload = context.payload;
+            const requested = payload.pull_request?.number || (payload.issue?.pull_request && payload.issue.number) || payload.inputs?.pr_number;
+            if (requested) {
+              const number = Number(requested);
+              if (!Number.isSafeInteger(number) || number <= 0) throw new Error("Invalid PR number");
+              return [number];
+            }
+            const pulls = await github.paginate(github.rest.pulls.list, { ...context.repo, state: "open", per_page: 100 });
+            // A sentinel avoids an empty matrix when no pull requests are open.
+            return pulls.length ? pulls.map(pr => pr.number) : [0];
+  review:
+    needs: select-prs
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: read
+      checks: read
+      statuses: write
+    if: needs.select-prs.outputs.numbers != '[0]'
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        pr: ${{ fromJSON(needs.select-prs.outputs.numbers) }}
+    # Schedule and event jobs for the same PR share a lock. Replaced pending
+    # jobs can only belong to that same PR, whose newest job rereads its state.
+    concurrency:
+      group: review-readiness-${{ matrix.pr }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       # No checkout: untrusted PR code never receives the status-writing token.
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          PR_NUMBER: ${{ matrix.pr }}
         with:
           script: |
             const BOT_ID = 199175422;
@@ -75,16 +110,10 @@ jobs:
             const REVIEW_CONTEXT = "Review readiness";
             const owner = context.repo.owner;
             const repo = context.repo.repo;
-            const payload = context.payload;
-            const number = payload.pull_request?.number || (payload.issue?.pull_request && payload.issue.number) || Number(payload.inputs?.pr_number);
-            const pulls = number ? [(await github.rest.pulls.get({ owner, repo, pull_number: number })).data] : await github.paginate(github.rest.pulls.list, { owner, repo, state: "open", per_page: 100 });
+            const number = Number(process.env.PR_NUMBER);
+            const pulls = [(await github.rest.pulls.get({ owner, repo, pull_number: number })).data];
             let verification_error;
             for (const pr of pulls) {
-              if (pr.state !== "open" || pr.draft) {
-                await github.rest.repos.createCommitStatus({ owner, repo, sha: pr.head.sha, context: REVIEW_CONTEXT,
-                  state: "failure", description: "PR is closed or draft; review approval is inactive" });
-                continue;
-              }
               const head = pr.head.sha;
               // Commit statuses are not attached to a workflow check suite, so GitHub can
               // consistently match the required context even when this workflow runs again.
@@ -104,6 +133,13 @@ jobs:
                   if (previous) break;
                 }
                 const from_actions = previous?.creator?.login === "github-actions[bot]";
+                if (pr.state !== "open" || pr.draft) {
+                  const description = "PR is closed or draft; review approval is inactive";
+                  if (!from_actions || previous.state !== "failure" || previous.description !== description) {
+                    await publish_status("failure", description);
+                  }
+                  continue;
+                }
                 const age = Date.now() - Date.parse(previous?.updated_at ?? "");
                 const recent = from_actions && age >= 0 && age < 24 * 60 * 60 * 1000;
                 // Event-driven revalidation closes the previous success before reading fresh evidence.

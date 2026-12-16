@@ -71,7 +71,7 @@ test("the trusted workflow runs the same policy covered by these tests", async (
   const { readFileSync } = await import("node:fs");
   const source = readFileSync(new URL("../security/review-policy.cjs", import.meta.url), "utf8").replaceAll("\r\n", "\n").replace("module.exports = { evaluate_review };", "").trim();
   const workflow = readFileSync(new URL("../.github/workflows/review-readiness.yml", import.meta.url), "utf8").replaceAll("\r\n", "\n");
-  const inline = workflow.split("          script: |\n")[1].split("\n").map(line => line.slice(12)).join("\n");
+  const inline = workflow.split("          script: |\n").at(-1).split("\n").map(line => line.slice(12)).join("\n");
   assert.ok(inline.includes(source));
   assert.doesNotMatch(workflow, /uses: actions\/checkout/);
 });
@@ -95,9 +95,9 @@ test("malformed authenticated review evidence fails closed", () => {
 async function workflow_harness() {
   const { readFileSync } = await import("node:fs");
   const workflow = readFileSync(new URL("../.github/workflows/review-readiness.yml", import.meta.url), "utf8").replaceAll("\r\n", "\n");
-  const script = workflow.split("          script: |\n")[1].split("\n").map((line) => line.slice(12)).join("\n");
+  const script = workflow.split("          script: |\n").at(-1).split("\n").map((line) => line.slice(12)).join("\n");
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-  const run = new AsyncFunction("github", "context", "core", script);
+  const run = new AsyncFunction("github", "context", "core", "process", script);
   const head = "abc123";
   const statuses = [], messages = [], lookups = [];
   const pr = { number: 7, state: "open", draft: false, head: { sha: head } };
@@ -128,7 +128,7 @@ async function workflow_harness() {
   };
   const context = { repo: { owner: "a", repo: "b" }, payload: { pull_request: { number: 7 } }, serverUrl: "https://github.com", runId: 9 };
   const core = { error: () => {}, summary: { addHeading() { return this; }, addRaw() { return this; }, async write() {} } };
-  return { workflow, head, statuses, messages, lookups, evidence, github, context, execute: () => run(github, context, core) };
+  return { workflow, head, statuses, messages, lookups, evidence, github, context, execute: () => run(github, context, core, { env: { PR_NUMBER: "7" } }) };
 }
 
 test("workflow publishes a commit status only from trusted refs and fails closed on API errors", async () => {
@@ -275,4 +275,42 @@ test("unchanged summary comments are not rewritten on repeated reconciliation", 
   await execute();
   assert.equal(messages.length, 1);
   assert.equal(updates, 0);
+});
+
+test("draft and closed statuses are deduplicated and publication errors fail the job", async () => {
+  for (const update of [{ draft: true }, { state: "closed" }]) {
+    const { evidence, statuses, github, execute } = await workflow_harness();
+    evidence.current_pr = { ...evidence.current_pr, ...update };
+    await execute();
+    assert.equal(statuses.length, 1);
+    assert.equal(statuses[0].state, "failure");
+    evidence.commit_statuses = [{ ...statuses[0], creator: { login: "github-actions[bot]" } }];
+    statuses.length = 0;
+    await execute();
+    assert.equal(statuses.length, 0, "unchanged drafts do not consume the status quota");
+    evidence.commit_statuses = [];
+    github.rest.repos.createCommitStatus = async () => { throw new Error("Status API unavailable"); };
+    await assert.rejects(execute(), /Status API unavailable/);
+  }
+});
+
+test("scheduled and event checks serialize per PR without a shared pending slot", async () => {
+  const { workflow, context, evidence, execute, statuses } = await workflow_harness();
+  assert.match(workflow, /group: review-readiness-\$\{\{ matrix.pr \}\}/);
+  assert.doesNotMatch(workflow, /^concurrency:/m);
+  assert.match(workflow, /fail-fast: false/);
+  context.eventName = "schedule";
+  delete context.payload.pull_request;
+  evidence.threads = [{ isResolved: false }];
+  await execute();
+  assert.equal(statuses.at(-1).state, "failure");
+  const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+  const selector = workflow.split("          script: |\n")[1].split("\n  review:")[0].split("\n").map(line => line.slice(12)).join("\n");
+  const select = new AsyncFunction("github", "context", selector);
+  const github = { rest: { pulls: { list: () => {} } }, paginate: async () => [{ number: 7 }, { number: 8 }] };
+  assert.deepEqual(await select(github, { payload: {}, repo: { owner: "a", repo: "b" } }), [7, 8]);
+  assert.deepEqual(await select(github, { payload: { pull_request: { number: 8 } } }), [8]);
+  await assert.rejects(select(github, { payload: { inputs: { pr_number: "garbage" } } }), /Invalid PR number/);
+  github.paginate = async () => [];
+  assert.deepEqual(await select(github, { payload: {}, repo: { owner: "a", repo: "b" } }), [0]);
 });
