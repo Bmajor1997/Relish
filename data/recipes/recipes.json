@@ -13148,8 +13148,8 @@
     "Heat the oil in a heavy, deep pot to 350°F, no more than half full. Fry a few shells at a time for 2 to 3 minutes, until blistered and golden. Drain, cool for 1 minute and carefully slide off the tubes.",
     "Just before serving, pipe the filling into the cooled shells and dip the ends in the remaining chocolate chips."
    ],
-   "wait_minutes": 750,
-   "wait_for": "draining the ricotta and resting the dough",
+   "wait_minutes": 510,
+   "wait_for": "draining the ricotta overnight and resting the dough",
    "allergens": [
     "eggs",
     "milk",
@@ -21172,7 +21172,7 @@
     "Beat the cream cheese, powdered sugar and vanilla until smooth.",
     "Spread the icing over the warm rolls and serve."
    ],
-   "wait_minutes": 135,
+   "wait_minutes": 105,
    "wait_for": "rising twice",
    "allergens": [
     "eggs",
@@ -51813,8 +51813,8 @@
     "Working quickly, set an ice cream ball in the center of each round, pull the dough up around it and pinch to seal. Set seam-side down on the tray.",
     "Freeze for at least 2 hours until firm. Let them sit for 5 minutes at room temperature before eating."
    ],
-   "wait_minutes": 180,
-   "wait_for": "freezing the ice cream balls, then the filled mochi",
+   "wait_minutes": 120,
+   "wait_for": "freezing the filled mochi",
    "allergens": [
     "milk"
    ],

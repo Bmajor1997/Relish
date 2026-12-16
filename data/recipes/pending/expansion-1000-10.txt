@@ -225,7 +225,7 @@ S Best cooked and eaten at once.
 # Heat the oven to 350°F and bake for 25 to 30 minutes, until golden and the centers reach 190°F.
 # Beat the cream cheese, powdered sugar and vanilla until smooth.
 # Spread the icing over the warm rolls and serve.
-W 135 | rising twice
+W 105 | rising twice
 T Unflavored dental floss slides through the dough for neat slices.
 S Shape the rolls the night before, cover and refrigerate; bring to room temperature for 45 minutes and bake.
 

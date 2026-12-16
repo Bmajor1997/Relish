@@ -36,7 +36,7 @@ S Bake the sponges up to 1 day ahead. The assembled cake keeps, refrigerated, fo
 # Roll the dough 1/8 inch thick and cut 12 rounds, about 3 1/2 inches across. Brush off excess cornstarch and chill the rounds for 10 minutes.
 # Working quickly, set an ice cream ball in the center of each round, pull the dough up around it and pinch to seal. Set seam-side down on the tray.
 # Freeze for at least 2 hours until firm. Let them sit for 5 minutes at room temperature before eating.
-W 180 | freezing the ice cream balls, then the filled mochi
+W 120 | freezing the filled mochi
 T Glutinous rice flour (mochiko or shiratamako) is gluten-free despite its name; regular rice flour won't give a stretchy dough.
 T Ice cream can contain eggs, nuts or soy; check the label for your chosen flavor.
 S Wrap each mochi in plastic and freeze for up to 2 weeks.
