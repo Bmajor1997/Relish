@@ -51813,8 +51813,8 @@
     "Working quickly, set an ice cream ball in the center of each round, pull the dough up around it and pinch to seal. Set seam-side down on the tray.",
     "Freeze for at least 2 hours until firm. Let them sit for 5 minutes at room temperature before eating."
    ],
-   "wait_minutes": 120,
-   "wait_for": "freezing the filled mochi",
+   "wait_minutes": 135,
+   "wait_for": "freezing the ice cream balls, then the filled mochi",
    "allergens": [
     "milk"
    ],
