@@ -136,6 +136,8 @@ test("workflow publishes a commit status only from trusted refs and fails closed
   assert.match(workflow, /statuses: write/);
   assert.match(workflow, /github.ref == format\('refs\/heads\/\{0\}', github.event.repository.default_branch\)/);
   assert.doesNotMatch(workflow, /^  pull_request(?:_review)?:/m);
+  assert.doesNotMatch(workflow, /^  pull_request_target:/m);
+  assert.match(workflow, /workflows: \[Assurance\]/);
   assert.doesNotMatch(workflow, /github\.rest\.checks\.(create|update)/);
   await execute();
   assert.deepEqual(statuses.map((status) => status.state), ["pending", "success"]);

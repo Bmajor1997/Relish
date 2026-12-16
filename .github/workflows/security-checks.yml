@@ -151,10 +151,21 @@ jobs:
       - name: Scan source code with Semgrep
         if: always()
         # The official image bundles compatible Python dependencies; pin its content as well as its version.
-        run: >-
-          docker run --rm -v "$PWD:/src" -w /src
-          semgrep/semgrep:1.140.0@sha256:4372a1de903521f9f10f877b6caf15d150d17e1ca592582682c8d02b77cbd4f6
-          semgrep scan --config auto . --error
+        shell: bash
+        run: |
+          set -euo pipefail
+          # This public image needs no runner-level Docker Hub credentials.
+          # Isolate configuration rather than logging out or changing shared credentials.
+          registry_config=$(mktemp -d "$RUNNER_TEMP/semgrep-docker.XXXXXX")
+          trap 'rm -rf -- "$registry_config"' EXIT
+          image='semgrep/semgrep:1.140.0@sha256:4372a1de903521f9f10f877b6caf15d150d17e1ca592582682c8d02b77cbd4f6'
+          for attempt in 1 2 3; do
+            if docker --config "$registry_config" pull "$image"; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep "$((attempt * 5))"
+          done
+          docker --config "$registry_config" run --pull=never --rm -v "$PWD:/src" -w /src "$image" \
+            semgrep scan --config auto . --error
 
       - name: Scan repository for exposed secrets
         if: always()
