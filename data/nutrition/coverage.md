@@ -5,8 +5,8 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
 - Meals: 798; recipes including vegetarian and vegan versions: 1194
-- With nutrition: 1004 (84%)
-- With Plant-packed quantities: 1073 (90%)
+- With nutrition: 1008 (84%)
+- With Plant-packed quantities: 1077 (90%)
 - Meeting the quantity thresholds: 137
 
 ## Lines that need a food mapping or an amount
@@ -39,7 +39,6 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no food mapping: 4  fresh blackberries
 - 1 × no weight for one strawberries: 3  strawberries
 - 1 × no amount: celery salt, lime wedge and pepper
-- 1 × no food mapping: 1/2 tsp prepared horseradish
 - 1 × no amount: pinch of celery salt and black pepper
 - 1 × no food mapping: 1 cup farofa (toasted manioc meal), to serve
 - 1 × no exact USDA food yet: pickled turnips, carrots and onions: 1/2 cup pickled carrot
@@ -51,7 +50,6 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no food mapping: 1 oz unsweetened cherry juice
 - 1 × no food mapping: cherry garnish
 - 1 × no exact USDA food yet: cashew cream: 3/4 cup cashew cream
-- 1 × no food mapping: 1 tsp red fermented bean curd or a few drops red food coloring (optional)
 - 1 × no exact USDA food yet: mandarin pancakes: 20  mandarin pancakes, warmed
 - 1 × no exact USDA food yet: canned clams (USDA has no figure for how much of a can is clam and how much is juice): 3 cans (6.5 oz) chopped clams, with juice
 - 1 × no food mapping: 1  small clementine twist, for garnish
@@ -100,13 +98,9 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: dashi: 2/3 cup dashi
 - 1 × no exact USDA food yet: takoyaki sauce and Japanese mayonnaise: 1 tbsp Japanese mayonnaise
 - 1 × no food mapping: 1  cocktail cherry (optional, such as Luxardo)
-- 1 × no exact USDA food yet: paneer: 8 oz paneer, cubed
 - 1 × no food mapping: 1 oz unsweetened passion-fruit purée
 - 1 × no food mapping: 1 oz unsweetened passion fruit puree
 - 1 × no food mapping: 1/2  passion fruit, for garnish
-- 1 × no food mapping: 1/2  ripe peach, pitted and chopped
-- 1 × no food mapping: 1  thin peach wedge, for garnish
-- 1 × no food mapping: 1  fresh peach slice
 - 1 × no food mapping: 2 oz pear juice
 - 1 × no weight for a slice of pear: 1  thin pear slice
 - 1 × no food mapping: 1/4 oz Islay single malt, to float

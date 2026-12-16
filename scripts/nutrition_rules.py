@@ -212,9 +212,9 @@ def drink_ingredient_grams(food, ingredient):
     if food.group not in ("fruit", "vegetable") and food.key not in ("lemon", "lime"):
         return ingredient_grams(food, ingredient)
     piece = shape[1].rstrip("s").replace(" ", "-")
-    # A citrus wheel/wedge is estimated as 1/8 fruit; a half-wheel is half that portion.
+    # A citrus or peach wheel/wedge/slice is estimated as 1/8 fruit; a half-wheel is half that portion.
     portions = {"orange": 131 / 8, "lemon": 7, "lime": 67 / 8, "apple": 182 / 8,
-                "pineapple": 56, "cucumber": 301 / (66 if "thin" in (unit + " " + name) else 33)}
+                "pineapple": 56, "peaches": 150 / 8, "cucumber": 301 / (66 if "thin" in (unit + " " + name) else 33)}
     if food.key not in portions:
         raise Unknown(f"no weight for a {piece} of {food.key}")
     amount = amount_range(ingredient["amount"])

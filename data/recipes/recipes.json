@@ -23017,9 +23017,14 @@
      "item": "vegetable oil, for frying"
     },
     {
-     "amount": "",
-     "unit": "",
-     "item": "yellow mustard and ketchup, to serve"
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "yellow mustard, to serve"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "ketchup, to serve"
     }
    ],
    "steps": [
@@ -23028,7 +23033,7 @@
     "Pat the hot dogs completely dry, push a skewer into each, and roll them in the 2 tbsp flour for dusting, tapping off the excess.",
     "Dip a hot dog into the glass of batter, twisting to coat evenly, and lift it out letting the excess drip back.",
     "Lower it into the oil, holding the stick for a few seconds so it doesn't stick to the bottom. Fry 2 or 3 at a time for 3 to 4 minutes, turning, until deep golden and the hot dog is steaming hot, 165°F in the center.",
-    "Drain on a rack and serve hot with mustard and ketchup."
+    "Drain on a rack and serve hot with the mustard and ketchup."
    ],
    "allergens": [
     "eggs",
@@ -37390,7 +37395,7 @@
     {
      "amount": "4",
      "unit": "scoops",
-     "item": "ube or vanilla ice cream"
+     "item": "ice cream (ube or vanilla)"
     },
     {
      "amount": "1/4",
@@ -56187,7 +56192,12 @@
     {
      "amount": "2",
      "unit": "cups",
-     "item": "dashi"
+     "item": "water"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "instant dashi granules (hondashi)"
     },
     {
      "amount": "3",
@@ -56224,7 +56234,7 @@
     "Cook the rice according to the package directions.",
     "Heat the oil in a wide pot over medium-high heat. Stir-fry the beef for 1 to 2 minutes, until it just loses its pink color, then add the onion and stir for 1 minute.",
     "Add the potatoes and carrot and stir to coat in the fat.",
-    "Pour in the dashi, sake, mirin and sugar and bring to a boil, skimming off any foam. Add the soy sauce.",
+    "Pour in the water, dashi granules, sake, mirin and sugar and bring to a boil, skimming off any foam. Add the soy sauce.",
     "Cover with a drop lid or a round of parchment resting on the stew and simmer gently for 20 to 25 minutes, until the potatoes are tender and the liquid has reduced by about half.",
     "Blanch the snow peas in boiling water for 1 minute and scatter them over. Serve in bowls with a little broth and the rice."
    ],
@@ -56237,12 +56247,12 @@
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
    "tips": [
     "A drop lid (otoshibuta) keeps the ingredients submerged in a little liquid so they cook evenly without breaking apart.",
-    "Instant dashi granules often contain fish and sometimes wheat; check the label. Soy sauce contains wheat.",
+    "Instant dashi granules are what most Japanese home cooks use; 2 cups of homemade kombu and bonito dashi in place of the water and granules tastes even better. The granules often contain fish and sometimes wheat; check the label. Soy sauce contains wheat.",
     "Nikujaga tastes even better the next day, once the potatoes have absorbed more of the broth."
    ],
    "make_ahead": "Refrigerate for up to 3 days and reheat until steaming, 165°F. The potatoes turn grainy if frozen. Cool and refrigerate rice within 1 hour.",
    "variations": [
-    "Add a handful of shirataki noodles with the dashi, as many Japanese families do."
+    "Add a handful of shirataki noodles with the water, as many Japanese families do."
    ]
   }
  },

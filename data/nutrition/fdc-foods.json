@@ -1395,6 +1395,248 @@
     "307": 375.0
    },
    "weights": []
+  },
+  "Paneer (Karoun), branded": {
+   "ndb": "FDC 590122",
+   "dataset": "Branded Foods (label values)",
+   "per_100g": {
+    "208": 321.0,
+    "203": 25.0,
+    "205": 3.57,
+    "204": 25.0,
+    "606": 17.86,
+    "291": 0.0,
+    "269": 3.57,
+    "307": 18.0
+   },
+   "weights": []
+  },
+  "Black Bean Paste (Assi), branded": {
+   "ndb": "FDC 360607",
+   "dataset": "Branded Foods (label values)",
+   "per_100g": {
+    "208": 205.0,
+    "203": 10.0,
+    "205": 25.0,
+    "204": 5.0,
+    "606": 0.0,
+    "291": 5.0,
+    "269": 5.0,
+    "307": 3050.0
+   },
+   "weights": []
+  },
+  "Sunchang Doenjang Soybean Paste (Chung Jung One), branded": {
+   "ndb": "FDC 2067532",
+   "dataset": "Branded Foods (label values)",
+   "per_100g": {
+    "208": 167.0,
+    "203": 13.33,
+    "205": 20.0,
+    "204": 3.33,
+    "606": 1.67,
+    "291": 0.7,
+    "269": 8.0,
+    "307": 3833.0
+   },
+   "weights": []
+  },
+  "Spring Roll Skin (Panda Brand), branded": {
+   "ndb": "FDC 475567",
+   "dataset": "Branded Foods (label values)",
+   "per_100g": {
+    "208": 329.0,
+    "203": 8.0,
+    "205": 72.0,
+    "204": 0.75,
+    "606": 0.31,
+    "291": 1.6,
+    "269": 0.73,
+    "307": 1425.0
+   },
+   "weights": []
+  },
+  "Coconut Gel In Syrup (Buenas), branded": {
+   "ndb": "FDC 397807",
+   "dataset": "Branded Foods (label values)",
+   "per_100g": {
+    "208": 118.0,
+    "203": 0.0,
+    "205": 30.88,
+    "204": 0.0,
+    "606": 0.0,
+    "291": 1.5,
+    "269": 23.53,
+    "307": 0.0
+   },
+   "weights": []
+  },
+  "Sugar Palm Fruit, Sweet (Tasty Joy), branded": {
+   "ndb": "FDC 393732",
+   "dataset": "Branded Foods (label values)",
+   "per_100g": {
+    "208": 103.0,
+    "203": 0.0,
+    "205": 26.47,
+    "204": 0.0,
+    "606": 0.0,
+    "291": 2.9,
+    "269": 23.53,
+    "307": 24.0
+   },
+   "weights": []
+  },
+  "Sweet Purple Yam Jam (Tasty Joy), branded": {
+   "ndb": "FDC 393687",
+   "dataset": "Branded Foods (label values)",
+   "per_100g": {
+    "208": 309.0,
+    "203": 2.94,
+    "205": 73.53,
+    "204": 0.0,
+    "606": 0.0,
+    "291": 4.4,
+    "269": 58.82,
+    "307": 4.0
+   },
+   "weights": []
+  },
+  "Jackfruit In Syrup (Lucia), branded": {
+   "ndb": "FDC 465384",
+   "dataset": "Branded Foods (label values)",
+   "per_100g": {
+    "208": 86.0,
+    "203": 0.0,
+    "205": 21.43,
+    "204": 0.0,
+    "606": 0.0,
+    "291": 0.7,
+    "269": 17.86,
+    "307": 7.0
+   },
+   "weights": []
+  },
+  "Dashi Powder Umami Broth (Muso), branded": {
+   "ndb": "FDC 2272898",
+   "dataset": "Branded Foods (label values)",
+   "per_100g": {
+    "208": 200.0,
+    "203": 20.0,
+    "205": 40.0,
+    "204": 0.0,
+    "606": null,
+    "291": null,
+    "269": 0.0,
+    "307": 10600.0
+   },
+   "weights": []
+  },
+  "Finely Ground Tapioca Flour (Bob's Red Mill), branded": {
+   "ndb": "FDC 368811",
+   "dataset": "Branded Foods (label values)",
+   "per_100g": {
+    "208": 333.0,
+    "203": 0.0,
+    "205": 86.67,
+    "204": 0.0,
+    "606": 0.0,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 0.0
+   },
+   "weights": []
+  },
+  "Mixed Giardiniera (Bell-Carter), branded": {
+   "ndb": "FDC 461417",
+   "dataset": "Branded Foods (label values)",
+   "per_100g": {
+    "208": 18.0,
+    "203": 0.0,
+    "205": 3.57,
+    "204": 0.0,
+    "606": 0.0,
+    "291": 3.6,
+    "269": 0.0,
+    "307": 1107.0
+   },
+   "weights": []
+  },
+  "Whole Baby Corn (MW Polar), branded": {
+   "ndb": "FDC 2421228",
+   "dataset": "Branded Foods (label values)",
+   "per_100g": {
+    "208": 27.0,
+    "203": 1.54,
+    "205": 5.38,
+    "204": 0.0,
+    "606": 0.0,
+    "291": 1.5,
+    "269": 3.08,
+    "307": 223.0
+   },
+   "weights": []
+  },
+  "Fruit Spread, Lingonberry (Scandinavian Delights), branded": {
+   "ndb": "FDC 399187",
+   "dataset": "Branded Foods (label values)",
+   "per_100g": {
+    "208": 211.0,
+    "203": 0.0,
+    "205": 47.37,
+    "204": 0.0,
+    "606": null,
+    "291": null,
+    "269": 42.11,
+    "307": 0.0
+   },
+   "weights": []
+  },
+  "Bean paste, sweetened": {
+   "ndb": "FDC 2710309",
+   "dataset": "FNDDS 2021-2023 (October 2024)",
+   "per_100g": {
+    "203": 6.22,
+    "204": 0.47,
+    "205": 50.0,
+    "208": 226.0,
+    "269": 33.9,
+    "291": 5.3,
+    "307": 124.0,
+    "606": 0.052
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "tablespoon",
+     "g": 20.0
+    }
+   ]
+  },
+  "Flan": {
+   "ndb": "FDC 2705683",
+   "dataset": "FNDDS 2021-2023 (October 2024)",
+   "per_100g": {
+    "203": 5.23,
+    "204": 4.94,
+    "205": 28.2,
+    "208": 178.0,
+    "269": 28.1,
+    "291": 0.0,
+    "307": 163.0,
+    "606": 2.24
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cubic inch",
+     "g": 19.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 260.0
+    }
+   ]
   }
  }
 }
