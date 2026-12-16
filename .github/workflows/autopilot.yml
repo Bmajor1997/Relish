@@ -1,0 +1,159 @@
+name: Review and merge autopilot
+# Moves each open pull request along on its own:
+#   1. Keeps it up to date with main (strict checks need that) and reruns the checks on the new commit.
+#   2. Codex reviews every new commit (its Automatic review setting). If Codex hasn't reviewed the head after
+#      CODEX_WAIT_MINUTES, or says it can't, the Claude fallback review runs instead.
+#   3. Merges it once every required check, including Review readiness, has passed.
+#   4. Stops and tells the owner when a review finds problems, a check fails or the branch has conflicts.
+#   5. After merging, builds the test APK (and reruns the checks on main).
+# It skips drafts, pull requests from forks, Dependabot, and anything labeled "hold".
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  # Only used as a wake-up: nothing from the triggering run is read, checked out or run.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: [Final commit review, Assurance, Claude fallback review]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: autopilot
+  cancel-in-progress: false
+jobs:
+  autopilot:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+      checks: read
+      statuses: read
+    steps:
+      # No checkout: this job never runs code from a pull request; it only reads and writes through the API.
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          CODEX_WAIT_MINUTES: "30"
+        with:
+          script: |
+            const CODEX_ID = 199175422;
+            const HOLD_LABEL = "hold";
+            const wait_ms = Number(process.env.CODEX_WAIT_MINUTES) * 60 * 1000;
+            const { owner, repo } = context.repo;
+            const main = context.payload.repository?.default_branch || "main";
+            const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+            const fallback_runs = (await github.rest.actions.listWorkflowRuns({ owner, repo, workflow_id: "claude-fallback-review.yml", per_page: 100 })).data.workflow_runs;
+            const merged = [];
+
+            async function notify_once(pr, kind, head, text) {
+              const marker = `<!-- autopilot-notice:v1 ${kind} ${head} -->`;
+              const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number, per_page: 100 });
+              if (comments.some(item => item.user?.login === "github-actions[bot]" && item.body?.startsWith(marker))) return;
+              await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body: `${marker}\n@${owner} ${text}\n\nThis pull request won't merge until that's sorted. Add the \`${HOLD_LABEL}\` label to keep the autopilot away from it.` });
+            }
+
+            async function dispatch(workflow_id, ref, inputs) {
+              await github.rest.actions.createWorkflowDispatch({ owner, repo, workflow_id, ref, ...(inputs ? { inputs } : {}) });
+            }
+
+            const pulls = await github.paginate(github.rest.pulls.list, { owner, repo, state: "open", base: main, per_page: 100 });
+            for (const listed of pulls) {
+              try {
+                if (listed.draft || listed.head.repo?.full_name !== `${owner}/${repo}` || listed.user?.login === "dependabot[bot]") continue;
+                if (listed.labels.some(label => label.name === HOLD_LABEL)) continue;
+                // GitHub works out mergeability in the background; ask again briefly if it isn't ready yet.
+                let pr = (await github.rest.pulls.get({ owner, repo, pull_number: listed.number })).data;
+                for (let attempt = 0; pr.mergeable_state === "unknown" && attempt < 3; attempt++) {
+                  await sleep(3000);
+                  pr = (await github.rest.pulls.get({ owner, repo, pull_number: listed.number })).data;
+                }
+                const head = pr.head.sha;
+                core.info(`#${pr.number} ${head.slice(0, 7)}: ${pr.mergeable_state}`);
+
+                if (pr.mergeable_state === "dirty") {
+                  await notify_once(pr, "conflict", head, "this branch has merge conflicts with main, so I can't update it.");
+                  continue;
+                }
+                if (pr.mergeable_state === "behind") {
+                  // The update is a new commit made with the workflow token, which doesn't start the pull request's
+                  // checks on its own, so start them here. Codex reviews the new commit like any other.
+                  await github.rest.pulls.updateBranch({ owner, repo, pull_number: pr.number, expected_head_sha: head });
+                  await sleep(5000);
+                  await dispatch("assurance.yml", pr.head.ref);
+                  core.info(`#${pr.number}: updated with main`);
+                  continue;
+                }
+
+                const checks = await github.paginate(github.rest.checks.listForRef, { owner, repo, ref: head, filter: "latest", per_page: 100 });
+                const statuses = (await github.rest.repos.getCombinedStatusForRef({ owner, repo, ref: head, per_page: 100 })).data.statuses;
+                const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number, per_page: 100 });
+                const reviews = await github.paginate(github.rest.pulls.listReviews, { owner, repo, pull_number: pr.number, per_page: 100 });
+
+                if (pr.mergeable_state === "clean") {
+                  await github.rest.pulls.merge({ owner, repo, pull_number: pr.number, sha: head, merge_method: "merge" });
+                  merged.push(pr.number);
+                  core.info(`#${pr.number}: merged`);
+                  continue;
+                }
+
+                const assurance = checks.find(item => item.name === "Required assurance");
+                const failed_checks = checks.filter(item => item.status === "completed" && ["failure", "timed_out", "action_required"].includes(item.conclusion));
+                if (failed_checks.length && assurance?.status === "completed") {
+                  await notify_once(pr, "checks", head, `checks failed on \`${head.slice(0, 7)}\`: ${failed_checks.map(item => item.name).join(", ")}.`);
+                  continue;
+                }
+
+                // Has anyone reviewed this exact commit?
+                const codex_reviewed = reviews.some(item => item.user?.id === CODEX_ID && item.commit_id === head) ||
+                  comments.some(item => item.user?.id === CODEX_ID && (item.body?.includes(`"commit_sha":"${head}"`) ||
+                    (item.body?.startsWith("<!-- codex-review-receipt:v1 -->") && head.startsWith(item.body.match(/\*\*Reviewed commit:\*\* `([0-9a-f]{7,40})`/)?.[1] || "-"))));
+                const fallback_receipt = comments.find(item => item.user?.login === "github-actions[bot]" &&
+                  item.body?.startsWith("<!-- claude-fallback-review-receipt:v1 -->") && item.body.includes(`\`${head}\``));
+                const fallback_error = comments.some(item => item.user?.login === "github-actions[bot]" &&
+                  item.body?.startsWith("<!-- claude-fallback-review-error:v1 -->") && item.body.includes(`\`${head}\``));
+                const owner_receipt = comments.some(item => item.author_association === "OWNER" && item.body?.startsWith("<!-- claude-code-review-receipt:v1 -->") && item.body.includes(head));
+                const readiness = statuses.find(item => item.context === "Review readiness");
+
+                if (codex_reviewed || fallback_receipt || owner_receipt) {
+                  // A review the gate hasn't looked at yet (for example a formal Codex review, which starts no workflow).
+                  if (!readiness || readiness.state === "pending") await dispatch("review-readiness.yml", main, { pr_number: String(pr.number) });
+                  if (readiness?.state === "failure" && readiness.description === "Review needs attention") {
+                    const findings = fallback_receipt && !/\*\*Result:\*\* No unresolved findings/.test(fallback_receipt.body);
+                    await notify_once(pr, "review", head, findings
+                      ? `the automatic Claude review found problems in \`${head.slice(0, 7)}\` (see its comment above).`
+                      : `the review of \`${head.slice(0, 7)}\` left conversations to resolve. Fix them (or resolve them if they're fine), and the new commit is reviewed again.`);
+                  }
+                  continue;
+                }
+                if (fallback_error) continue; // Already told the owner the Claude review couldn't run for this commit.
+
+                // Codex hasn't reviewed it. Fall back to Claude when Codex has said it can't, or after the wait.
+                // The wait starts when the commit's first check started, which is about when it was pushed.
+                const started = checks.map(item => Date.parse(item.started_at)).filter(Number.isFinite);
+                const since = started.length ? Math.min(...started) : Date.now();
+                const codex_unavailable = comments.some(item => item.user?.id === CODEX_ID && Date.parse(item.created_at) >= since &&
+                  /usage limit|rate limit|limit reached|unable to (review|complete)|couldn'?t (review|complete)|something went wrong|try again later/i.test(item.body || ""));
+                const already_requested = fallback_runs.some(run => run.display_title === `Claude fallback review of PR #${pr.number} at ${head}` &&
+                  (run.status !== "completed" || run.conclusion === "success"));
+                if (!already_requested && (codex_unavailable || Date.now() - since > wait_ms)) {
+                  await dispatch("claude-fallback-review.yml", main, { pr_number: String(pr.number), head_sha: head });
+                  core.info(`#${pr.number}: Codex unavailable, started the Claude review`);
+                }
+              } catch (error) {
+                core.warning(`#${listed.number}: ${error.message}`);
+              }
+            }
+
+            if (merged.length) {
+              // A merge made with the workflow token doesn't start main's own workflows, so start them here.
+              await dispatch("android-test-apk.yml", main);
+              await dispatch("assurance.yml", main);
+              const apk_page = `${context.serverUrl}/${owner}/${repo}/actions/workflows/android-test-apk.yml`;
+              for (const number of merged) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: number,
+                  body: `Merged automatically after every check and the review passed. A new test APK is building from main: [Android test APK runs](${apk_page}) (artifact "relish-test-apk-NOT-FOR-PLAY").` });
+              }
+            }
