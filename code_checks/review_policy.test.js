@@ -67,6 +67,36 @@ test("a Claude Code receipt from the owner for the exact head counts in place of
   assert.equal(codex.reviewer, "Codex");
 });
 
+test("the automatic Claude review counts only from the repository's own workflow, for a verified run and the exact head", () => {
+  const head = "4f6c2a9e0b1d3c5e7f8091a2b3c4d5e6f7a8b9c0";
+  const actions = { id: 41898282, type: "Bot", login: "github-actions[bot]" };
+  const receipt = (sha = head, result = "No unresolved findings", user = actions, run = "123", marker = "<!-- claude-fallback-review-receipt:v1 -->") => ({
+    user,
+    body: `${marker}\n## Automatic Claude review\n\n**Reviewed commit:** \`${sha}\`\n\n**Workflow run:** \`${run}\`\n\n**Result:** ${result}`,
+  });
+  const data = { head, comments: [receipt()], reviews: [], threads: [], trusted_runs: ["123"] };
+  const result = policy.evaluate_review(data);
+  assert.equal(result.ready, true);
+  assert.equal(result.reviewer, "Claude (automatic)");
+  assert.equal(result.reviewed, head);
+  assert.equal(policy.evaluate_review({ ...data, threads: [{ isResolved: false }] }).ready, false);
+  // An unverified run, another run, another commit, findings, another bot or a person, or no marker: not ready.
+  assert.equal(policy.evaluate_review({ ...data, trusted_runs: [] }).ready, false);
+  assert.equal(policy.evaluate_review({ ...data, trusted_runs: undefined }).ready, false);
+  for (const comment of [
+    receipt(head, undefined, actions, "999"),
+    receipt("0".repeat(40)),
+    receipt(head.slice(0, 10)),
+    receipt(head, "2 findings need attention"),
+    receipt(head, undefined, { id: 7, type: "Bot", login: "github-actions[bot]" }),
+    receipt(head, undefined, { id: 41898282, type: "User", login: "github-actions[bot]" }),
+    receipt(head, undefined, { id: 5, type: "User", login: "someone" }),
+    receipt(head, undefined, actions, "123", "<!-- claude-code-review-receipt:v1 -->"),
+    { ...receipt(), body: `Quoting: ${receipt().body}` },
+  ])
+    assert.equal(policy.evaluate_review({ ...data, comments: [comment] }).ready, false);
+});
+
 test("the trusted workflow runs the same policy covered by these tests", async () => {
   const { readFileSync } = await import("node:fs");
   const source = readFileSync(new URL("../security/review-policy.cjs", import.meta.url), "utf8").replaceAll("\r\n", "\n").replace("module.exports = { evaluate_review };", "").trim();
@@ -111,7 +141,7 @@ async function workflow_harness() {
     yield { data: evidence.commit_statuses };
   };
   const context = { repo: { owner: "a", repo: "b" }, payload: { pull_request: { number: 7 } }, serverUrl: "https://github.com", runId: 9 };
-  const core = { error: () => {}, summary: { addHeading() { return this; }, addRaw() { return this; }, async write() {} } };
+  const core = { error: () => {}, warning: () => {}, summary: { addHeading() { return this; }, addRaw() { return this; }, async write() {} } };
   return { workflow, head, statuses, messages, lookups, evidence, github, context, execute: () => run(github, context, core) };
 }
 
@@ -218,4 +248,38 @@ test("an event-driven recheck clears a previous success before reading fresh evi
   };
   await assert.rejects(execute(), /Review evidence is unavailable/);
   assert.deepEqual(statuses.map(({ state }) => state), ["pending"]);
+});
+
+test("the workflow checks the run an automatic Claude receipt names before it counts", async () => {
+  const long = "4f6c2a9e0b1d3c5e7f8091a2b3c4d5e6f7a8b9c0";
+  const run_for = (extra = {}) => ({
+    path: ".github/workflows/claude-fallback-review.yml", event: "workflow_dispatch", head_branch: "main",
+    repository: { full_name: "a/b" }, display_title: `Claude fallback review of PR #7 at ${long}`, ...extra,
+  });
+  const cases = [
+    [run_for(), "success"],
+    [run_for({ path: ".github/workflows/other.yml" }), "failure"],
+    [run_for({ head_branch: "feature" }), "failure"],
+    [run_for({ event: "push" }), "failure"],
+    [run_for({ display_title: `Claude fallback review of PR #8 at ${long}` }), "failure"],
+    [run_for({ repository: { full_name: "fork/b" } }), "failure"],
+    [null, "failure"],
+  ];
+  for (const [run, expected] of cases) {
+    const { statuses, evidence, github, context, execute } = await workflow_harness();
+    const head = long;
+    evidence.current_pr = { ...evidence.current_pr, head: { sha: head } };
+    context.payload.repository = { default_branch: "main" };
+    evidence.comments = [{
+      user: { id: 41898282, type: "Bot", login: "github-actions[bot]" },
+      body: `<!-- claude-fallback-review-receipt:v1 -->\n**Reviewed commit:** \`${head}\`\n\n**Workflow run:** \`42\`\n\n**Result:** No unresolved findings`,
+    }];
+    github.rest.actions = { getWorkflowRun: async ({ run_id }) => {
+      assert.equal(run_id, 42);
+      if (!run) throw new Error("Not Found");
+      return { data: run };
+    } };
+    await execute();
+    assert.equal(statuses.at(-1).state, expected, JSON.stringify(run));
+  }
 });
