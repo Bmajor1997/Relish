@@ -2161,6 +2161,31 @@
     }
    ]
   },
+  "Horseradish, prepared": {
+   "ndb": "02055",
+   "per_100g": {
+    "208": 48.0,
+    "203": 1.18,
+    "205": 11.29,
+    "204": 0.69,
+    "606": 0.09,
+    "291": 3.3,
+    "269": 7.99,
+    "307": 420.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "tsp",
+     "g": 5.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "tbsp",
+     "g": 15.0
+    }
+   ]
+  },
   "Spearmint, fresh": {
    "ndb": "02065",
    "per_100g": {
@@ -3306,6 +3331,31 @@
     }
    ]
   },
+  "Frankfurter, beef, unheated": {
+   "ndb": "07022",
+   "per_100g": {
+    "208": 316.0,
+    "203": 11.16,
+    "205": 3.36,
+    "204": 28.3,
+    "606": 10.979,
+    "291": 0.0,
+    "269": 1.31,
+    "307": 992.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "frankfurter",
+     "g": 50.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "package",
+     "g": 446.0
+    }
+   ]
+  },
   "Ham, sliced, regular (approximately 11% fat)": {
    "ndb": "07029",
    "per_100g": {
@@ -3353,6 +3403,31 @@
      "amount": 1.0,
      "desc": "link, 5/lb",
      "g": 91.0
+    }
+   ]
+  },
+  "Mortadella, beef, pork": {
+   "ndb": "07050",
+   "per_100g": {
+    "208": 311.0,
+    "203": 16.37,
+    "205": 3.05,
+    "204": 25.39,
+    "606": 9.51,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 1246.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "oz",
+     "g": 28.35
+    },
+    {
+     "amount": 1.0,
+     "desc": "slice (15 per 8 oz package)",
+     "g": 15.0
     }
    ]
   },
@@ -3788,6 +3863,26 @@
      "amount": 50.0,
      "desc": "berries",
      "g": 68.0
+    }
+   ]
+  },
+  "Cherries, sour, red, canned, water pack, solids and liquids (includes USDA commodity red tart cherries, canned)": {
+   "ndb": "09064",
+   "per_100g": {
+    "208": 36.0,
+    "203": 0.77,
+    "205": 8.94,
+    "204": 0.1,
+    "606": 0.023,
+    "291": 1.1,
+    "269": 7.6,
+    "307": 7.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 244.0
     }
    ]
   },
@@ -4262,6 +4357,51 @@
      "amount": 1.0,
      "desc": "fl oz",
      "g": 30.9
+    }
+   ]
+  },
+  "Peaches, yellow, raw": {
+   "ndb": "09236",
+   "per_100g": {
+    "208": 39.0,
+    "203": 0.91,
+    "205": 9.54,
+    "204": 0.25,
+    "606": 0.019,
+    "291": 1.5,
+    "269": 8.39,
+    "307": 0.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup slices",
+     "g": 154.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "small (2-1/2\" dia)",
+     "g": 130.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "medium (2-2/3\" dia)",
+     "g": 150.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "large (2-3/4\" dia)",
+     "g": 175.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "extra large (3\" dia)",
+     "g": 224.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "NLEA serving",
+     "g": 147.0
     }
    ]
   },
@@ -5107,6 +5247,31 @@
      "amount": 1.0,
      "desc": "spear tip (2\" long or less)",
      "g": 3.5
+    }
+   ]
+  },
+  "Bamboo shoots, canned, drained solids": {
+   "ndb": "11028",
+   "per_100g": {
+    "208": 19.0,
+    "203": 1.72,
+    "205": 3.22,
+    "204": 0.4,
+    "606": 0.092,
+    "291": 1.4,
+    "269": 1.89,
+    "307": 7.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup (1/8\" slices)",
+     "g": 131.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "can (303 x 406)",
+     "g": 262.0
     }
    ]
   },
@@ -8040,6 +8205,31 @@
     }
    ]
   },
+  "Fungi, Cloud ears, dried": {
+   "ndb": "11988",
+   "per_100g": {
+    "208": 284.0,
+    "203": 9.25,
+    "205": 73.01,
+    "204": 0.73,
+    "606": null,
+    "291": 70.1,
+    "269": null,
+    "307": 35.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 28.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "piece",
+     "g": 4.5
+    }
+   ]
+  },
   "Mushrooms, straw, canned, drained solids": {
    "ndb": "11989",
    "per_100g": {
@@ -8062,6 +8252,31 @@
      "amount": 1.0,
      "desc": "piece",
      "g": 5.5
+    }
+   ]
+  },
+  "Seeds, pumpkin and squash seed kernels, dried": {
+   "ndb": "12014",
+   "per_100g": {
+    "208": 559.0,
+    "203": 30.23,
+    "205": 10.71,
+    "204": 49.05,
+    "606": 8.659,
+    "291": 6.0,
+    "269": 1.4,
+    "307": 7.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 129.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "oz",
+     "g": 28.35
     }
    ]
   },
@@ -8340,6 +8555,36 @@
     }
    ]
   },
+  "Nuts, pistachio nuts, raw": {
+   "ndb": "12151",
+   "per_100g": {
+    "208": 560.0,
+    "203": 20.16,
+    "205": 27.17,
+    "204": 45.32,
+    "606": 5.907,
+    "291": 10.6,
+    "269": 7.66,
+    "307": 1.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 123.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "oz (49 kernels)",
+     "g": 28.35
+    },
+    {
+     "amount": 1.0,
+     "desc": "kernel",
+     "g": 0.7
+    }
+   ]
+  },
   "Nuts, walnuts, english": {
    "ndb": "12155",
    "per_100g": {
@@ -8507,6 +8752,31 @@
      "amount": 4.0,
      "desc": "oz",
      "g": 113.0
+    }
+   ]
+  },
+  "Beef, cured, corned beef, brisket, cooked": {
+   "ndb": "13347",
+   "per_100g": {
+    "208": 251.0,
+    "203": 18.17,
+    "205": 0.47,
+    "204": 18.98,
+    "606": 6.34,
+    "291": 0.0,
+    "269": 0.0,
+    "307": 973.0
+   },
+   "weights": [
+    {
+     "amount": 3.0,
+     "desc": "oz",
+     "g": 85.0
+    },
+    {
+     "amount": 1.0,
+     "desc": "piece, cooked, excluding refuse (yield from 1 lb raw meat with refuse)",
+     "g": 320.0
     }
    ]
   },
@@ -9885,6 +10155,46 @@
     }
    ]
   },
+  "Beans, adzuki, mature seeds, canned, sweetened": {
+   "ndb": "16003",
+   "per_100g": {
+    "208": 237.0,
+    "203": 3.8,
+    "205": 55.01,
+    "204": 0.03,
+    "606": 0.011,
+    "291": null,
+    "269": null,
+    "307": 218.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 296.0
+    }
+   ]
+  },
+  "Beans, baked, canned, plain or vegetarian": {
+   "ndb": "16006",
+   "per_100g": {
+    "208": 94.0,
+    "203": 4.75,
+    "205": 21.14,
+    "204": 0.37,
+    "606": 0.071,
+    "291": 4.1,
+    "269": 7.96,
+    "307": 343.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 254.0
+    }
+   ]
+  },
   "Beans, black turtle, mature seeds, canned": {
    "ndb": "16018",
    "per_100g": {
@@ -10700,6 +11010,31 @@
     }
    ]
   },
+  "Veal, leg (top round), separable lean only, raw": {
+   "ndb": "17099",
+   "per_100g": {
+    "208": 107.0,
+    "203": 21.28,
+    "205": 0.0,
+    "204": 1.76,
+    "606": 0.53,
+    "291": 0.0,
+    "269": null,
+    "307": 64.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "oz",
+     "g": 28.35
+    },
+    {
+     "amount": 1.0,
+     "desc": "lb",
+     "g": 453.6
+    }
+   ]
+  },
   "Goat, raw": {
    "ndb": "17168",
    "per_100g": {
@@ -11490,6 +11825,31 @@
     }
    ]
   },
+  "Leavening agents, cream of tartar": {
+   "ndb": "18373",
+   "per_100g": {
+    "208": 258.0,
+    "203": 0.0,
+    "205": 61.5,
+    "204": 0.0,
+    "606": 0.0,
+    "291": 0.2,
+    "269": 0.0,
+    "307": 52.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "tsp",
+     "g": 3.0
+    },
+    {
+     "amount": 0.5,
+     "desc": "tsp",
+     "g": 1.5
+    }
+   ]
+  },
   "Leavening agents, yeast, baker's, active dry": {
    "ndb": "18375",
    "per_100g": {
@@ -11602,6 +11962,26 @@
      "amount": 1.0,
      "desc": "bag",
      "g": 213.0
+    }
+   ]
+  },
+  "Ice creams, vanilla": {
+   "ndb": "19095",
+   "per_100g": {
+    "208": 207.0,
+    "203": 3.5,
+    "205": 23.6,
+    "204": 11.0,
+    "606": 6.79,
+    "291": 0.7,
+    "269": 21.22,
+    "307": 80.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "serving 1/2 cup",
+     "g": 66.0
     }
    ]
   },
@@ -12300,6 +12680,26 @@
     }
    ]
   },
+  "Semolina, enriched": {
+   "ndb": "20066",
+   "per_100g": {
+    "208": 360.0,
+    "203": 12.68,
+    "205": 72.83,
+    "204": 1.05,
+    "606": 0.15,
+    "291": 3.9,
+    "269": null,
+    "307": 1.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "cup",
+     "g": 167.0
+    }
+   ]
+  },
   "Wheat flour, whole-grain": {
    "ndb": "20080",
    "per_100g": {
@@ -12792,6 +13192,26 @@
      "amount": 1.0,
      "desc": "piece",
      "g": 68.0
+    }
+   ]
+  },
+  "Restaurant, Latino, arepa (unleavened cornmeal bread)": {
+   "ndb": "36415",
+   "per_100g": {
+    "208": 219.0,
+    "203": 5.48,
+    "205": 37.14,
+    "204": 5.38,
+    "606": 2.902,
+    "291": 2.6,
+    "269": 0.87,
+    "307": 270.0
+   },
+   "weights": [
+    {
+     "amount": 1.0,
+     "desc": "piece",
+     "g": 98.0
     }
    ]
   },

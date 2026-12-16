@@ -16801,15 +16801,15 @@
    },
    {
     "line": "2  sage leaves",
-    "food": "sage",
+    "food": "fresh sage leaves",
     "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "02038",
-     "description": "Spices, sage, ground"
-    },
-    "problem": "no weight for one sage",
-    "nutrition": "not measured; left out"
+    "grams": [
+     1.4,
+     1.4
+    ],
+    "how": "1 leaf = 0.7 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "ice",
@@ -16896,15 +16896,15 @@
    },
    {
     "line": "2  sage leaves",
-    "food": "sage",
+    "food": "fresh sage leaves",
     "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "02038",
-     "description": "Spices, sage, ground"
-    },
-    "problem": "no weight for one sage",
-    "nutrition": "not measured; left out"
+    "grams": [
+     1.4,
+     1.4
+    ],
+    "how": "1 leaf = 0.7 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "ice",
@@ -18381,8 +18381,18 @@
    },
    {
     "line": "1/2 tsp prepared horseradish",
-    "food": null,
-    "problem": "no food mapping"
+    "food": "horseradish",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02055",
+     "description": "Horseradish, prepared"
+    },
+    "grams": [
+     2.5,
+     2.5
+    ],
+    "how": "1 tsp = 5 g (USDA: 1 tsp)"
    },
    {
     "line": "pinch of celery salt and black pepper",
@@ -18398,11 +18408,16 @@
   ],
   "nutrition": null,
   "unknown": [
-   "prepared horseradish",
    "pinch of celery salt and black pepper"
   ],
   "plant": {
-   "unknown": "no food mapping: prepared horseradish"
+   "qualifying_g": 0,
+   "dish_g": 142,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
   },
   "plant_packed": false
  },
@@ -18465,8 +18480,18 @@
    },
    {
     "line": "1/2 tsp prepared horseradish",
-    "food": null,
-    "problem": "no food mapping"
+    "food": "horseradish",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02055",
+     "description": "Horseradish, prepared"
+    },
+    "grams": [
+     2.5,
+     2.5
+    ],
+    "how": "1 tsp = 5 g (USDA: 1 tsp)"
    },
    {
     "line": "pinch of celery salt and black pepper",
@@ -18483,7 +18508,6 @@
   "nutrition": null,
   "unknown": [
    "gluten-free Worcestershire sauce (such as Lea & Perrins, US)",
-   "prepared horseradish",
    "pinch of celery salt and black pepper"
   ],
   "plant": {
@@ -19675,15 +19699,15 @@
    },
    {
     "line": "2  sage leaves",
-    "food": "sage",
+    "food": "fresh sage leaves",
     "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "02038",
-     "description": "Spices, sage, ground"
-    },
-    "problem": "no weight for one sage",
-    "nutrition": "not measured; left out"
+    "grams": [
+     1.4,
+     1.4
+    ],
+    "how": "1 leaf = 0.7 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "ice",
@@ -19699,7 +19723,7 @@
   ],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 46,
+   "dish_g": 44,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0,
@@ -19755,15 +19779,15 @@
    },
    {
     "line": "2  sage leaves",
-    "food": "sage",
+    "food": "fresh sage leaves",
     "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "02038",
-     "description": "Spices, sage, ground"
-    },
-    "problem": "no weight for one sage",
-    "nutrition": "not measured; left out"
+    "grams": [
+     1.4,
+     1.4
+    ],
+    "how": "1 leaf = 0.7 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "ice",
@@ -19779,7 +19803,7 @@
   ],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 39,
+   "dish_g": 37,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0,
@@ -24784,15 +24808,15 @@
    },
    {
     "line": "8  sage leaves",
-    "food": "sage",
+    "food": "fresh sage leaves",
     "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "02038",
-     "description": "Spices, sage, ground"
-    },
-    "problem": "no weight for one sage",
-    "nutrition": "not measured; left out"
+    "grams": [
+     5.6,
+     5.6
+    ],
+    "how": "1 leaf = 0.7 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "1/3 cup grated Parmesan",
@@ -24844,10 +24868,10 @@
     "sodium_mg": 498.7
    },
    "servings": 4,
-   "at_least": [
-    "fiber_g"
+   "at_least": [],
+   "left_out": [
+    "sage leaves (no USDA data)"
    ],
-   "left_out": [],
    "notes": [
     "parmesan: sodium varies by brand; USDA's typical value is used"
    ]
@@ -24855,7 +24879,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 680,
-   "dish_g": 1563,
+   "dish_g": 1564,
    "share": 0.435,
    "per_serving_g": 170,
    "plants": 1,
@@ -42655,8 +42679,15 @@
    },
    {
     "line": "1 tsp red fermented bean curd or a few drops red food coloring (optional)",
-    "food": null,
-    "problem": "no food mapping"
+    "food": "trace seasonings",
+    "group": "seasoning",
+    "state": "raw",
+    "grams": [
+     3.0,
+     3.0
+    ],
+    "how": "1 tsp = 3 g (Relish estimate)",
+    "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
   "nutrition": {
@@ -51468,15 +51499,15 @@
    },
    {
     "line": "2  small sage leaves",
-    "food": "sage",
+    "food": "fresh sage leaves",
     "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "02038",
-     "description": "Spices, sage, ground"
-    },
-    "problem": "no weight for one sage",
-    "nutrition": "not measured; left out"
+    "grams": [
+     1.4,
+     1.4
+    ],
+    "how": "1 leaf = 0.7 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "2 oz chilled soda water",
@@ -51528,13 +51559,9 @@
     "sodium_mg": 14.4
    },
    "servings": 1,
-   "at_least": [
-    "calories",
-    "carbs_g",
-    "fat_g",
-    "fiber_g"
-   ],
+   "at_least": [],
    "left_out": [
+    "small sage leaves (no USDA data)",
     "small sage sprig, for garnish"
    ],
    "notes": []
@@ -51542,7 +51569,7 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 102,
+   "dish_g": 99,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0,
@@ -51602,15 +51629,15 @@
    },
    {
     "line": "2  small sage leaves",
-    "food": "sage",
+    "food": "fresh sage leaves",
     "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "02038",
-     "description": "Spices, sage, ground"
-    },
-    "problem": "no weight for one sage",
-    "nutrition": "not measured; left out"
+    "grams": [
+     1.4,
+     1.4
+    ],
+    "how": "1 leaf = 0.7 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "1  small sage sprig, for garnish",
@@ -105849,18 +105876,22 @@
    },
    {
     "line": "1  peach or plantain, diced",
-    "food": "plantain",
-    "group": "vegetable",
+    "food": "peaches",
+    "group": "fruit",
     "state": "raw",
     "sr": {
-     "ndb": "09277",
-     "description": "Plantains, raw"
+     "ndb": "09236",
+     "description": "Peaches, yellow, raw"
     },
-    "grams": [
-     179.0,
-     179.0
+    "alternatives": [
+     "peaches",
+     "plantain"
     ],
-    "how": "1 medium = 179 g (USDA: 1 medium)"
+    "grams": [
+     150.0,
+     150.0
+    ],
+    "how": "1 medium = 150 g (USDA: 1 medium (2-2/3\" dia))"
    },
    {
     "line": "1/4 cup raisins",
@@ -106034,29 +106065,30 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 3692.3,
-    "protein_g": 150.1,
-    "carbs_g": 264.2,
-    "fat_g": 239.6,
+    "calories": 3532.5,
+    "protein_g": 149.2,
+    "carbs_g": 221.4,
+    "fat_g": 239.4,
     "saturated_fat_g": null,
-    "fiber_g": 52.2,
+    "fiber_g": 50.3,
     "sugar_g": null,
-    "sodium_mg": 2227.0
+    "sodium_mg": 2219.8
    },
    "per_serving": {
-    "calories": 615.4,
-    "protein_g": 25.0,
-    "carbs_g": 44.0,
+    "calories": 588.7,
+    "protein_g": 24.9,
+    "carbs_g": 36.9,
     "fat_g": 39.9,
     "saturated_fat_g": null,
-    "fiber_g": 8.7,
+    "fiber_g": 8.4,
     "sugar_g": null,
-    "sodium_mg": 371.2
+    "sodium_mg": 370.0
    },
    "servings": 6,
    "at_least": [],
    "left_out": [],
    "notes": [
+    "'peach or plantain, diced': worked out with the first option, peaches",
     "'queso fresco or goat cheese': worked out with the first option, queso fresco",
     "crema: one product's label in USDA's branded foods (Lakeview Farms)",
     "queso fresco: sodium varies by brand; USDA's typical value is used"
@@ -106064,13 +106096,13 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 1769,
-   "dish_g": 2726,
-   "share": 0.649,
-   "per_serving_g": 295,
+   "qualifying_g": 1740,
+   "dish_g": 2697,
+   "share": 0.645,
+   "per_serving_g": 290,
    "plants": 8,
-   "veg_per_serving_g": 214,
-   "fruit_per_serving_g": 81
+   "veg_per_serving_g": 184,
+   "fruit_per_serving_g": 106
   },
   "plant_packed": true
  },
@@ -122103,13 +122135,16 @@
     "line": "8 oz paneer, cubed",
     "food": "paneer",
     "group": "dairy",
-    "state": "raw",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 590122",
+     "description": "Paneer (Karoun), branded"
+    },
     "grams": [
      226.8,
      226.8
     ],
-    "how": "1 oz = 28.3495 g",
-    "problem": "no exact USDA food yet: paneer"
+    "how": "1 oz = 28.3495 g"
    },
    {
     "line": "2 tbsp ghee or oil",
@@ -122245,10 +122280,40 @@
     "nutrition": "not measured; left out"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "paneer, cubed"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1317.5,
+    "protein_g": 75.2,
+    "carbs_g": 49.8,
+    "fat_g": 101.0,
+    "saturated_fat_g": 67.1,
+    "fiber_g": 14.5,
+    "sugar_g": 21.7,
+    "sodium_mg": 431.2
+   },
+   "per_serving": {
+    "calories": 329.4,
+    "protein_g": 18.8,
+    "carbs_g": 12.5,
+    "fat_g": 25.3,
+    "saturated_fat_g": 16.8,
+    "fiber_g": 3.6,
+    "sugar_g": 5.4,
+    "sodium_mg": 107.8
+   },
+   "servings": 4,
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [
+    "garam masala (no USDA data)"
+   ],
+   "notes": [
+    "'ghee or oil': worked out with the first option, ghee",
+    "paneer: one product's label in USDA's branded foods (Karoun)"
+   ]
+  },
+  "unknown": [],
   "plant": {
    "qualifying_g": 687,
    "dish_g": 1054,
@@ -124669,8 +124734,18 @@
    },
    {
     "line": "1/2  ripe peach, pitted and chopped",
-    "food": null,
-    "problem": "no food mapping"
+    "food": "peaches",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09236",
+     "description": "Peaches, yellow, raw"
+    },
+    "grams": [
+     75.0,
+     75.0
+    ],
+    "how": "1 medium = 150 g (USDA: 1 medium (2-2/3\" dia))"
    },
    {
     "line": "3/4 oz fresh lemon juice",
@@ -124716,16 +124791,65 @@
    },
    {
     "line": "1  thin peach wedge, for garnish",
-    "food": null,
-    "problem": "no food mapping"
+    "food": "peaches",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09236",
+     "description": "Peaches, yellow, raw"
+    },
+    "grams": [
+     18.8,
+     18.8
+    ],
+    "how": "Relish portion estimate: 1 wedge of peaches = 18.75 g",
+    "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "ripe peach, pitted and chopped"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 165.1,
+    "protein_g": 0.8,
+    "carbs_g": 17.6,
+    "fat_g": 0.2,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 1.2,
+    "sugar_g": 15.8,
+    "sodium_mg": 0.7
+   },
+   "per_serving": {
+    "calories": 165.1,
+    "protein_g": 0.8,
+    "carbs_g": 17.6,
+    "fat_g": 0.2,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 1.2,
+    "sugar_g": 15.8,
+    "sodium_mg": 0.7
+   },
+   "servings": 1,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fiber_g",
+    "sodium_mg"
+   ],
+   "left_out": [
+    "thin peach wedge, for garnish"
+   ],
+   "notes": [
+    "Relish portion estimate: 1 wedge of peaches = 18.75 g"
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "unknown": "no food mapping: ripe peach, pitted and chopped"
+   "qualifying_g": 75,
+   "dish_g": 121,
+   "share": 0.619,
+   "per_serving_g": 75,
+   "plants": 1,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 75
   },
   "plant_packed": false
  },
@@ -124735,8 +124859,18 @@
   "ingredients": [
    {
     "line": "1/2  ripe peach, pitted and chopped",
-    "food": null,
-    "problem": "no food mapping"
+    "food": "peaches",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09236",
+     "description": "Peaches, yellow, raw"
+    },
+    "grams": [
+     75.0,
+     75.0
+    ],
+    "how": "1 medium = 150 g (USDA: 1 medium (2-2/3\" dia))"
    },
    {
     "line": "1/2 oz simple syrup",
@@ -124767,8 +124901,19 @@
    },
    {
     "line": "1  thin peach wedge, for garnish",
-    "food": null,
-    "problem": "no food mapping"
+    "food": "peaches",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09236",
+     "description": "Peaches, yellow, raw"
+    },
+    "grams": [
+     150.0,
+     150.0
+    ],
+    "how": "1 medium = 150 g (USDA: 1 medium (2-2/3\" dia))",
+    "nutrition": "left out (garnish, optional or for serving)"
    },
    {
     "line": "3/4 oz lemon juice",
@@ -124801,12 +124946,54 @@
     "how": "1 oz = 28.3495 g"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "ripe peach, pitted and chopped"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 59.7,
+    "protein_g": 0.8,
+    "carbs_g": 15.3,
+    "fat_g": 0.2,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 1.2,
+    "sugar_g": 13.3,
+    "sodium_mg": 2.0
+   },
+   "per_serving": {
+    "calories": 59.7,
+    "protein_g": 0.8,
+    "carbs_g": 15.3,
+    "fat_g": 0.2,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 1.2,
+    "sugar_g": 13.3,
+    "sodium_mg": 2.0
+   },
+   "servings": 1,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [
+    "thin peach wedge, for garnish"
+   ],
+   "notes": [
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "unknown": "no food mapping: ripe peach, pitted and chopped"
+   "qualifying_g": 75,
+   "dish_g": 114,
+   "share": 0.655,
+   "per_serving_g": 75,
+   "plants": 1,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 75
   },
   "plant_packed": false
  },
@@ -124868,16 +125055,57 @@
    },
    {
     "line": "1  fresh peach slice",
-    "food": null,
-    "problem": "no food mapping"
+    "food": "peaches",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09236",
+     "description": "Peaches, yellow, raw"
+    },
+    "grams": [
+     18.8,
+     18.8
+    ],
+    "how": "Relish portion estimate: 1 slice of peaches = 18.75 g"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "fresh peach slice"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 170.3,
+    "protein_g": 0.3,
+    "carbs_g": 10.7,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.7,
+    "sugar_g": 9.9,
+    "sodium_mg": 7.6
+   },
+   "per_serving": {
+    "calories": 170.3,
+    "protein_g": 0.3,
+    "carbs_g": 10.7,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.7,
+    "sugar_g": 9.9,
+    "sodium_mg": 7.6
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "Relish portion estimate: 1 slice of peaches = 18.75 g"
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "unknown": "no food mapping: fresh peach slice"
+   "qualifying_g": 19,
+   "dish_g": 81,
+   "share": 0.231,
+   "per_serving_g": 19,
+   "plants": 1,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 19
   },
   "plant_packed": false
  },
@@ -127086,18 +127314,22 @@
    },
    {
     "line": "2 tbsp semolina or flour, for dusting the peel (not eaten)",
-    "food": "flour",
+    "food": "semolina",
     "group": "grain",
     "state": "dry",
     "sr": {
-     "ndb": "20081",
-     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+     "ndb": "20066",
+     "description": "Semolina, enriched"
     },
-    "grams": [
-     15.6,
-     15.6
+    "alternatives": [
+     "semolina",
+     "flour"
     ],
-    "how": "1 cup = 125 g (USDA: 1 cup)",
+    "grams": [
+     20.9,
+     20.9
+    ],
+    "how": "1 cup = 167 g (USDA: 1 cup)",
     "nutrition": "left out (garnish, optional or for serving)"
    },
    {
@@ -127141,6 +127373,7 @@
     "grated Parmesan, red pepper flakes and fresh basil, to serve"
    ],
    "notes": [
+    "'semolina or flour, for dusting the peel (not eaten)': worked out with the first option, semolina",
     "mozzarella: sodium varies by brand; USDA's typical value is used",
     "pepperoni: sodium varies by brand; USDA's typical value is used",
     "pizza dough: one product's label in USDA's branded foods (Martin's)"
@@ -135478,15 +135711,15 @@
    },
    {
     "line": "12  fresh sage leaves",
-    "food": "sage",
+    "food": "fresh sage leaves",
     "group": "seasoning",
     "state": "raw",
-    "sr": {
-     "ndb": "02038",
-     "description": "Spices, sage, ground"
-    },
-    "problem": "no weight for one sage",
-    "nutrition": "not measured; left out"
+    "grams": [
+     8.4,
+     8.4
+    ],
+    "how": "1 leaf = 0.7 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "black pepper, to taste",
@@ -135523,16 +135756,16 @@
     "sodium_mg": 497.2
    },
    "servings": 4,
-   "at_least": [
-    "fiber_g"
+   "at_least": [],
+   "left_out": [
+    "fresh sage leaves (no USDA data)"
    ],
-   "left_out": [],
    "notes": []
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 1180,
+   "dish_g": 1185,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0,
@@ -137448,7 +137681,11 @@
     "food": "seaweed",
     "group": "seasoning",
     "state": "raw",
-    "problem": "no weight for a piece (4 inch) of seaweed",
+    "grams": [
+     5.0,
+     5.0
+    ],
+    "how": "1 piece = 5 g (Relish estimate)",
     "nutrition": "left out (garnish, optional or for serving)"
    },
    {
@@ -146200,8 +146437,12 @@
     "food": "seaweed",
     "group": "seasoning",
     "state": "raw",
-    "problem": "no weight for a piece of seaweed",
-    "nutrition": "not measured; left out"
+    "grams": [
+     5.0,
+     5.0
+    ],
+    "how": "1 piece = 5 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "8 cups water",
@@ -146273,6 +146514,7 @@
    ],
    "left_out": [
     "fresh ginseng roots (or 2 tbsp dried ginseng) (no USDA data)",
+    "kombu (about 4 inches) (no USDA data)",
     "radish kimchi, to serve"
    ],
    "notes": []
@@ -146415,8 +146657,12 @@
     "food": "seaweed",
     "group": "seasoning",
     "state": "raw",
-    "problem": "no weight for a piece of seaweed",
-    "nutrition": "not measured; left out"
+    "grams": [
+     5.0,
+     5.0
+    ],
+    "how": "1 piece = 5 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
    },
    {
     "line": "8 cups water",
@@ -146488,6 +146734,7 @@
    ],
    "left_out": [
     "fresh ginseng roots (or 2 tbsp dried ginseng) (no USDA data)",
+    "kombu (about 4 inches) (no USDA data)",
     "radish kimchi, to serve"
    ],
    "notes": []

@@ -1,0 +1,218 @@
+@ black-and-tan | Black and Tan | 1 | 2 | 0 | wheat | A layered pub pour: pale ale on the bottom and dark, creamy stout floated on top, so the glass shows two distinct bands.
+- 8 | oz | pale ale beer, chilled
+- 8 | oz | Guinness or other dry stout, chilled
+# Tilt a pint glass and pour in the pale ale beer until the glass is half full.
+# Set the glass upright and hold a large spoon upside down just above the surface of the ale.
+# Pour the stout slowly over the back of the spoon so it spreads gently and floats on the ale.
+# Serve at once, before the layers mingle.
+T Nitrogenated stouts like Guinness are less dense than most pale ales, which is why the layers hold.
+T In Ireland the name is associated with a paramilitary force, so many Irish pubs call this a "half and half".
+T Beer is brewed from barley and isn't gluten-free.
+G pint glass | - | y | Layer a non-alcoholic stout over a non-alcoholic pale ale the same way.
+
+@ shandy | Shandy | 1 | 2 | 0 | wheat | The light, refreshing British pub classic: equal parts cold lager and lemonade, perfect for a long summer afternoon.
+- 8 | oz | lager, chilled
+- 8 | oz | sparkling lemonade, chilled
+- 1 | | lemon wedge
+# Pour the lager into a chilled pint glass.
+# Top slowly with the sparkling lemonade.
+# Stir once gently.
+# Garnish with the lemon wedge.
+T In Britain "lemonade" means a clear, fizzy lemon soda; American still lemonade makes a flatter, tarter shandy.
+T Ginger beer in place of the lemonade makes a shandygaff.
+G pint glass | lemon wedge | y | Mix non-alcoholic lager with sparkling lemonade.
+
+@ snakebite | Snakebite | 1 | 2 | 0 | wheat | A British student-bar staple: equal parts lager and hard apple cider, crisp, dry and dangerously easy to drink.
+- 8 | oz | lager, chilled
+- 8 | oz | dry hard apple cider, chilled
+# Pour the lager into a chilled pint glass.
+# Top with the hard apple cider.
+# Stir once gently and serve.
+T A splash of blackcurrant cordial makes a "snakebite and black".
+T It's a full pint of beer and cider; drink it slowly.
+G pint glass | - | y | Mix non-alcoholic lager with sparkling apple juice.
+
+@ corpse-reviver-no-1 | Corpse Reviver No. 1 | 1 | 3 | 0 | - | The rich, brandy-based original "reviver" from The Savoy Cocktail Book: cognac, apple brandy and sweet vermouth, stirred and served up.
+- 1 1/2 | oz | cognac
+- 3/4 | oz | calvados or apple brandy
+- 3/4 | oz | vegan sweet vermouth (such as Dolin Rouge)
+- 1 | | orange twist
+# Fill a mixing glass with ice.
+# Add the cognac, calvados and sweet vermouth.
+# Stir for 20 to 30 seconds, until very cold.
+# Strain into a chilled coupe and express the orange twist over the top.
+T It's stronger and darker than the better-known gin-based Corpse Reviver No. 2.
+G coupe | orange twist | y | Stir 2 oz apple juice, 1 oz cold black tea and 2 dashes non-alcoholic bitters with ice.
+
+@ bronx-cocktail | Bronx Cocktail | 1 | 3 | 0 | - | An early-20th-century New York classic: gin with both sweet and dry vermouth and fresh orange juice, shaken until frothy.
+- 1 1/2 | oz | gin
+- 1/2 | oz | vegan sweet vermouth (such as Dolin Rouge)
+- 1/2 | oz | dry vermouth
+- 1 | oz | fresh orange juice
+- 1 | | orange twist
+# Fill a cocktail shaker with ice.
+# Add the gin, sweet vermouth, dry vermouth and orange juice.
+# Shake for 10 to 15 seconds, until very cold.
+# Strain into a chilled coupe and garnish with the orange twist.
+T Fresh orange juice makes all the difference here.
+G coupe | orange twist | y | Shake 2 oz orange juice, 1/2 oz white grape juice and a dash of non-alcoholic bitters.
+
+@ algonquin | Algonquin | 1 | 3 | 0 | - | A crisp, gently tropical rye cocktail named for New York's literary Algonquin Hotel: rye whiskey, dry vermouth and pineapple juice.
+- 1 1/2 | oz | rye whiskey
+- 3/4 | oz | dry vermouth
+- 3/4 | oz | pineapple juice
+- 1 | | pineapple wedge
+# Fill a cocktail shaker with ice.
+# Add the rye whiskey, dry vermouth and pineapple juice.
+# Shake for 10 to 15 seconds, until frothy and very cold.
+# Strain into a chilled coupe and garnish with the pineapple wedge.
+T The pineapple froths when shaken, giving the drink a light, silky head.
+G coupe | pineapple wedge | y | Shake 2 oz pineapple juice, 1 oz cold black tea and a squeeze of lemon.
+
+@ charlie-chaplin | Charlie Chaplin | 1 | 3 | 0 | - | A tart, fruity pre-Prohibition sour named for the silent-film star: equal parts sloe gin, apricot liqueur and fresh lime.
+- 1 | oz | sloe gin
+- 1 | oz | apricot liqueur (apricot brandy)
+- 1 | oz | fresh lime juice
+- 1 | | lime wheel
+# Fill a cocktail shaker with ice.
+# Add the sloe gin, apricot liqueur and lime juice.
+# Shake for 10 to 15 seconds, until very cold.
+# Strain into a chilled coupe and garnish with the lime wheel.
+T Use a true sloe gin made with sloe berries; it's sweeter and lower in alcohol than regular gin.
+G coupe | lime wheel | y | Shake 1 oz apricot nectar, 1 oz tart cherry juice and 3/4 oz lime juice.
+
+@ tom-and-jerry | Tom and Jerry | 8 | 20 | 5 | eggs, milk | A nineteenth-century American Christmas tradition: a fluffy, spiced egg batter spooned into mugs with brandy and rum and topped with steaming milk.
+- 4 | | large pasteurized eggs, separated
+- 1/2 | cup | sugar
+- 1/2 | tsp | ground cinnamon
+- 1/4 | tsp | ground allspice
+- 1/8 | tsp | ground cloves
+- 1/2 | tsp | vanilla extract
+- 8 | oz | brandy
+- 8 | oz | dark rum
+- 4 | cups | whole milk
+- 1/2 | tsp | grated nutmeg
+# Beat the egg yolks with the sugar, cinnamon, allspice, cloves and vanilla until thick and pale.
+# Beat the egg whites to stiff peaks and gently fold them into the yolks to make a fluffy batter.
+# Heat the whole milk in a saucepan over medium heat for 4 to 5 minutes, until steaming but not boiling.
+# Spoon 3 tbsp of batter into each of 8 warmed mugs and add 1 oz brandy and 1 oz dark rum to each.
+# Top with the hot milk, stirring so the batter froths up.
+# Dust each mug with nutmeg and serve.
+T The eggs aren't fully cooked by the hot milk, so use pasteurized eggs; they're especially important for anyone pregnant, very young, elderly or immune-compromised.
+T Some families make the drink with hot water instead of milk.
+S Keep the batter covered in the fridge for up to 1 day; whisk gently before using.
+G mug | grated nutmeg | y | Top 3 tbsp of the batter with hot milk and a splash of vanilla and skip the spirits.
+
+@ sgroppino | Sgroppino | 2 | 5 | 0 | - | A Venetian after-dinner treat: lemon sorbet whisked with a splash of vodka and chilled prosecco into a frothy, icy cream.
+- 1 | cup | lemon sorbet, slightly softened
+- 1 | oz | vodka
+- 4 | oz | prosecco, chilled
+- 1 | tsp | lemon zest
+# Chill two Champagne flutes.
+# Whisk the lemon sorbet and vodka in a chilled bowl until smooth and creamy.
+# Slowly whisk in the prosecco until frothy and pourable.
+# Pour into the flutes, top with a little lemon zest and serve at once with small spoons.
+T Some sorbets contain egg white or milk; check the label.
+G Champagne flute | lemon zest | y | Whisk the lemon sorbet with chilled sparkling lemonade or alcohol-free sparkling wine.
+
+@ agua-de-valencia | Agua de Valencia | 6 | 10 | 0 | - | Valencia's celebratory pitcher drink: freshly squeezed Valencian oranges topped with cava and fortified with a little vodka and gin.
+- 2 | cups | fresh orange juice, chilled
+- 1 | bottle | cava (750 ml), chilled
+- 2 | oz | vodka
+- 2 | oz | gin
+- 2 | tbsp | sugar
+- 1 | | orange, thinly sliced
+# Stir the orange juice, vodka, gin and sugar in a large pitcher until the sugar dissolves.
+# Add a handful of ice and the orange slices.
+# Slowly pour in the cava and stir gently once.
+# Serve in chilled wine glasses or coupes.
+T Squeeze the oranges just before serving for the brightest flavor.
+G wine glass | orange slice | y | Mix the orange juice with sparkling water or alcohol-free sparkling wine and a little sugar.
+
+@ canelazo | Canelazo | 4 | 5 | 15 | - | A steaming Andean street drink from the highlands of Ecuador and Colombia: cinnamon-infused water sweetened with panela and fruit juice and spiked with cane spirit.
+- 4 | cups | water
+- 4 | | cinnamon sticks
+- 1/2 | cup | grated panela or dark brown sugar
+- 1 | cup | naranjilla or orange juice
+- 6 | oz | aguardiente or other cane spirit
+# Simmer the water, cinnamon sticks and panela for 10 to 15 minutes, until fragrant and lightly reduced.
+# Stir in the naranjilla juice and heat for 1 minute.
+# Remove from the heat and remove the cinnamon sticks.
+# Pour 1 1/2 oz aguardiente into each of 4 mugs and top with the hot cinnamon mixture.
+T Naranjilla (lulo) is a tart Andean fruit sold frozen as pulp in Latin groceries.
+T Add the spirit off the heat so it keeps its strength and character.
+S Make the cinnamon base up to 2 days ahead and reheat.
+G mug | cinnamon stick | y | Serve the hot cinnamon, panela and fruit base on its own.
+
+@ carajillo | Carajillo | 1 | 3 | 0 | - | Mexico's favorite after-dinner drink: hot espresso shaken hard over ice with Licor 43, a Spanish vanilla-citrus liqueur, until silky and topped with crema.
+- 1 1/2 | oz | Licor 43
+- 1 1/2 | oz | hot espresso
+- 1 | cup | ice
+# Fill a cocktail shaker with ice.
+# Add the Licor 43 and hot espresso.
+# Shake hard for 15 seconds, until frothy and cold.
+# Strain into a rocks glass over fresh ice.
+T In Spain, a carajillo is usually hot coffee with a splash of brandy or rum.
+T Espresso contains caffeine; it's an after-dinner pick-me-up.
+G rocks glass | - | y | Shake 1 1/2 oz espresso with 1/2 oz vanilla syrup and a little orange zest over ice.
+
+@ bombardino | Bombardino | 1 | 3 | 3 | eggs, milk | An Italian ski-resort favorite: warm egg liqueur with brandy, crowned with whipped cream and a dusting of cinnamon.
+- 2 | oz | egg liqueur (such as VOV or advocaat)
+- 1 | oz | brandy
+- 2 | tbsp | heavy cream, whipped
+- 1 | pinch | ground cinnamon
+# Warm the egg liqueur and brandy in a small saucepan over low heat for 2 to 3 minutes, stirring, until hot but not simmering.
+# Pour into a warmed heatproof glass.
+# Top with the whipped heavy cream.
+# Dust with cinnamon and serve.
+T Egg liqueur is sold bottled and already contains alcohol and sugar; heat it gently so it doesn't curdle.
+T Use a commercially bottled egg liqueur; if you make your own, use pasteurized eggs.
+T A "Calimero" adds a shot of espresso.
+G heatproof glass | whipped cream and cinnamon | y | Warm 3 oz eggnog, top with whipped cream and cinnamon.
+
+@ mauresque | Mauresque | 1 | 2 | 0 | tree nuts | A southern French apéritif: anise-scented pastis turned cloudy and sweet with almond orgeat syrup and cold water.
+- 1 | oz | pastis (such as Ricard)
+- 1/2 | oz | orgeat syrup
+- 5 | oz | cold water
+- 1 | cup | ice
+# Pour the pastis and orgeat into a tall glass.
+# Add the cold water slowly and watch the drink turn cloudy.
+# Add the ice and stir gently.
+# Serve at once.
+T Add the water before the ice: ice added to neat pastis can make the anise oils crystallize.
+T Orgeat is made from almonds.
+G highball glass | - | y | Mix 1/2 oz orgeat syrup with cold water and a drop of anise extract.
+
+@ batida-de-coco | Batida de Coco | 1 | 3 | 0 | milk | A creamy Brazilian beach drink: cachaça shaken with coconut milk and sweetened condensed milk until frothy and cold.
+- 2 | oz | cachaça
+- 2 | oz | coconut milk
+- 1 | oz | sweetened condensed milk
+- 1 | cup | ice
+# Fill a cocktail shaker with the ice.
+# Add the cachaça, coconut milk and condensed milk.
+# Shake hard for 15 seconds, until frothy and very cold.
+# Pour, ice and all, into a rocks glass.
+T Batidas are made with many fruits; passion fruit (maracujá) is another favorite.
+G rocks glass | - | y | Shake 3 oz coconut milk, 1 oz condensed milk and a squeeze of lime with ice.
+
+@ wassail | Wassail | 10 | 15 | 45 | - | The old English Christmas and Twelfth Night punch whose name means "be well": hot apple cider simmered with oranges, warm spices and brown sugar, laced with brandy and served with roasted apples.
+- 4 | | small apples
+- 2 | tbsp | light brown sugar, for the apples
+- 8 | cups | apple cider
+- 1 | cup | fresh orange juice
+- 1/4 | cup | lemon juice
+- 1/3 | cup | light brown sugar, for the punch
+- 3 | | cinnamon sticks
+- 8 | | whole cloves
+- 6 | | allspice berries
+- 1 | tbsp | thinly sliced fresh ginger
+- 10 | oz | brandy
+# Heat the oven to 350°F. Core the apples, set them in a small baking dish and sprinkle with 2 tbsp brown sugar. Bake for 30 to 40 minutes, until soft.
+# Meanwhile, combine the apple cider, orange juice, lemon juice, 1/3 cup brown sugar, cinnamon sticks, cloves, allspice berries and ginger in a large pot.
+# Bring to a simmer and cook gently for 20 minutes.
+# Strain, return to the pot, add the roasted apples and stir in the brandy off the heat.
+# Ladle into warmed mugs.
+T Some old recipes use ale or sherry; brandy keeps it clear and bright.
+T Add the brandy off the heat so it keeps its strength.
+S Make the spiced cider base up to 2 days ahead and reheat before adding the brandy.
+G mug | roasted apple piece | y | Serve the hot spiced cider and roasted apples without the brandy.

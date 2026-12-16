@@ -292,6 +292,16 @@ class RecipeConsistencyTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("W 0 is only for a version", result.stdout + result.stderr)
 
+    def test_second_wait_line_is_rejected(self):
+        # The builder keeps one wait per recipe, so a second W line would silently replace the first.
+        path = self.root / "data/recipes/src/new-meals-01.txt"
+        source = path.read_text(encoding="utf-8")
+        self.assertIn("W 120 | marinating", source)
+        path.write_text(source.replace("W 120 | marinating", "W 120 | marinating\nW 30 | resting", 1), encoding="utf-8")
+        result = subprocess.run([sys.executable, str(self.root / "scripts/build_recipes.py")], capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("haitian-griot: a second W line", result.stdout + result.stderr)
+
     def test_partly_swapped_tip_with_honey_is_rejected(self):
         path = self.root / "data/recipes/src/expansion-2026-11-27-03.txt"
         source = path.read_text(encoding="utf-8")

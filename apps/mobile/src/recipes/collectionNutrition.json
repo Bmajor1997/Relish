@@ -2330,7 +2330,11 @@
         "sodium_mg": 25.6
       },
       "at_least": ["sodium_mg"],
-      "left_out": ["fresh ginseng roots (or 2 tbsp dried ginseng) (no USDA data)", "radish kimchi, to serve"],
+      "left_out": [
+        "fresh ginseng roots (or 2 tbsp dried ginseng) (no USDA data)",
+        "kombu (about 4 inches) (no USDA data)",
+        "radish kimchi, to serve"
+      ],
       "notes": []
     }
   },
@@ -2883,7 +2887,18 @@
       "notes": ["white beans: drained, counted per gram with USDA's canned (solids and liquid) values"]
     }
   },
-  "1dcf8faf07": { "servings": 1, "plant": { "unknown": "no food mapping: prepared horseradish" } },
+  "1dcf8faf07": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 142,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    }
+  },
   "1e42333005": {
     "servings": 1,
     "plant": {
@@ -10765,28 +10780,29 @@
   "70d0070910": {
     "servings": 6,
     "plant": {
-      "qualifying_g": 1769,
-      "dish_g": 2726,
-      "share": 0.649,
-      "per_serving_g": 295,
+      "qualifying_g": 1740,
+      "dish_g": 2697,
+      "share": 0.645,
+      "per_serving_g": 290,
       "plants": 8,
-      "veg_per_serving_g": 214,
-      "fruit_per_serving_g": 81
+      "veg_per_serving_g": 184,
+      "fruit_per_serving_g": 106
     },
     "nutrition": {
       "per_serving": {
-        "calories": 615.4,
-        "protein_g": 25.0,
-        "carbs_g": 44.0,
+        "calories": 588.7,
+        "protein_g": 24.9,
+        "carbs_g": 36.9,
         "fat_g": 39.9,
         "saturated_fat_g": null,
-        "fiber_g": 8.7,
+        "fiber_g": 8.4,
         "sugar_g": null,
-        "sodium_mg": 371.2
+        "sodium_mg": 370.0
       },
       "at_least": [],
       "left_out": [],
       "notes": [
+        "'peach or plantain, diced': worked out with the first option, peaches",
         "'queso fresco or goat cheese': worked out with the first option, queso fresco",
         "crema: one product's label in USDA's branded foods (Lakeview Farms)",
         "queso fresco: sodium varies by brand; USDA's typical value is used"
@@ -12251,6 +12267,7 @@
       "at_least": [],
       "left_out": ["semolina or flour, for dusting the peel (not eaten)", "grated Parmesan, red pepper flakes and fresh basil, to serve"],
       "notes": [
+        "'semolina or flour, for dusting the peel (not eaten)': worked out with the first option, semolina",
         "mozzarella: sodium varies by brand; USDA's typical value is used",
         "pepperoni: sodium varies by brand; USDA's typical value is used",
         "pizza dough: one product's label in USDA's branded foods (Martin's)"
@@ -13102,7 +13119,7 @@
     "servings": 4,
     "plant": {
       "qualifying_g": 680,
-      "dish_g": 1563,
+      "dish_g": 1564,
       "share": 0.435,
       "per_serving_g": 170,
       "plants": 1,
@@ -13120,8 +13137,8 @@
         "sugar_g": 6.0,
         "sodium_mg": 498.7
       },
-      "at_least": ["fiber_g"],
-      "left_out": [],
+      "at_least": [],
+      "left_out": ["sage leaves (no USDA data)"],
       "notes": ["parmesan: sodium varies by brand; USDA's typical value is used"]
     }
   },
@@ -14991,6 +15008,21 @@
       "plants": 3,
       "veg_per_serving_g": 172,
       "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 329.4,
+        "protein_g": 18.8,
+        "carbs_g": 12.5,
+        "fat_g": 25.3,
+        "saturated_fat_g": 16.8,
+        "fiber_g": 3.6,
+        "sugar_g": 5.4,
+        "sodium_mg": 107.8
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": ["garam masala (no USDA data)"],
+      "notes": ["'ghee or oil': worked out with the first option, ghee", "paneer: one product's label in USDA's branded foods (Karoun)"]
     }
   },
   "9b95a43d12": {
@@ -15778,7 +15810,7 @@
     "servings": 1,
     "plant": {
       "qualifying_g": 0,
-      "dish_g": 46,
+      "dish_g": 44,
       "share": 0.0,
       "per_serving_g": 0,
       "plants": 0,
@@ -16758,7 +16790,7 @@
     "servings": 4,
     "plant": {
       "qualifying_g": 0,
-      "dish_g": 1180,
+      "dish_g": 1185,
       "share": 0.0,
       "per_serving_g": 0,
       "plants": 0,
@@ -16776,8 +16808,8 @@
         "sugar_g": 1.5,
         "sodium_mg": 497.2
       },
-      "at_least": ["fiber_g"],
-      "left_out": [],
+      "at_least": [],
+      "left_out": ["fresh sage leaves (no USDA data)"],
       "notes": []
     }
   },
@@ -18298,7 +18330,33 @@
       ]
     }
   },
-  "c32d3de205": { "servings": 1, "plant": { "unknown": "no food mapping: fresh peach slice" } },
+  "c32d3de205": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 19,
+      "dish_g": 81,
+      "share": 0.231,
+      "per_serving_g": 19,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 19
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 170.3,
+        "protein_g": 0.3,
+        "carbs_g": 10.7,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.7,
+        "sugar_g": 9.9,
+        "sodium_mg": 7.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": ["Relish portion estimate: 1 slice of peaches = 18.75 g"]
+    }
+  },
   "c391e80006": {
     "servings": 1,
     "plant": {
@@ -18588,7 +18646,33 @@
       "notes": []
     }
   },
-  "c67324e106": { "servings": 1, "plant": { "unknown": "no food mapping: ripe peach, pitted and chopped" } },
+  "c67324e106": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 75,
+      "dish_g": 121,
+      "share": 0.619,
+      "per_serving_g": 75,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 75
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 165.1,
+        "protein_g": 0.8,
+        "carbs_g": 17.6,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 1.2,
+        "sugar_g": 15.8,
+        "sodium_mg": 0.7
+      },
+      "at_least": ["calories", "carbs_g", "fiber_g", "sodium_mg"],
+      "left_out": ["thin peach wedge, for garnish"],
+      "notes": ["Relish portion estimate: 1 wedge of peaches = 18.75 g"]
+    }
+  },
   "c6c4ac4306": {
     "servings": 1,
     "plant": {
@@ -21318,7 +21402,7 @@
     "servings": 1,
     "plant": {
       "qualifying_g": 0,
-      "dish_g": 102,
+      "dish_g": 99,
       "share": 0.0,
       "per_serving_g": 0,
       "plants": 0,
@@ -21336,8 +21420,8 @@
         "sugar_g": 16.9,
         "sodium_mg": 14.4
       },
-      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g"],
-      "left_out": ["small sage sprig, for garnish"],
+      "at_least": [],
+      "left_out": ["small sage leaves (no USDA data)", "small sage sprig, for garnish"],
       "notes": []
     }
   },
@@ -26728,7 +26812,7 @@
     "servings": 1,
     "plant": {
       "qualifying_g": 0,
-      "dish_g": 39,
+      "dish_g": 37,
       "share": 0.0,
       "per_serving_g": 0,
       "plants": 0,
@@ -28511,7 +28595,33 @@
       "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
     }
   },
-  "mf807898602": { "servings": 1, "plant": { "unknown": "no food mapping: ripe peach, pitted and chopped" } },
+  "mf807898602": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 75,
+      "dish_g": 114,
+      "share": 0.655,
+      "per_serving_g": 75,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 75
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 59.7,
+        "protein_g": 0.8,
+        "carbs_g": 15.3,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 1.2,
+        "sugar_g": 13.3,
+        "sodium_mg": 2.0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["thin peach wedge, for garnish"],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
+  },
   "mf83a305002": { "servings": 6, "plant": { "unknown": "no food mapping: red grape juice" } },
   "mfa2dbb0801": {
     "servings": 1,
