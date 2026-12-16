@@ -8427,6 +8427,130 @@
    ]
   }
  },
+ "brunswick-stew": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Brunswick Stew",
+   "description": "A thick, smoky-tangy Southern barbecue stew of chicken, pulled pork, lima beans, corn and tomatoes. Georgia and Virginia both claim it; everyone agrees it belongs beside barbecue.",
+   "servings": 8,
+   "prep_minutes": 25,
+   "cook_minutes": 90,
+   "ingredients": [
+    {
+     "amount": "1 1/2",
+     "unit": "lb",
+     "item": "chicken thighs, boneless and skinless"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "vegetable oil"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "yellow onion, chopped"
+    },
+    {
+     "amount": "2",
+     "unit": "cloves",
+     "item": "garlic, minced"
+    },
+    {
+     "amount": "1",
+     "unit": "can",
+     "item": "crushed tomatoes (28 oz)"
+    },
+    {
+     "amount": "3",
+     "unit": "cups",
+     "item": "low-sodium chicken broth"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "barbecue sauce"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "Worcestershire sauce"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "cider vinegar"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "brown sugar"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "smoked paprika"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "cayenne"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "pulled pork (cooked smoked pork shoulder)"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "frozen lima beans"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "frozen corn kernels"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "russet potato, peeled and diced"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "hot sauce, to serve"
+    }
+   ],
+   "steps": [
+    "Heat the oil in a large Dutch oven over medium heat. Cook the onion for 6 minutes, until soft, then stir in the garlic for 30 seconds.",
+    "Add the crushed tomatoes, chicken broth, barbecue sauce, Worcestershire sauce, vinegar, brown sugar, paprika, cayenne and salt. Bring to a simmer.",
+    "Add the whole chicken thighs and the potato. Cover and simmer gently for 30 minutes, until the chicken reaches 165°F and is tender.",
+    "Lift out the chicken, shred it with two forks and return it to the pot with the pulled pork, lima beans and corn.",
+    "Simmer uncovered, stirring often so it doesn't catch, for 45 minutes, until thick enough to stand a spoon in and everything is steaming hot.",
+    "Taste and adjust the seasoning. Serve in bowls with hot sauce."
+   ],
+   "allergens": [
+    "fish"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Leftover smoked pork or brisket from a cookout is traditional; use any fully cooked barbecue meat.",
+    "Barbecue sauce can contain anchovies (in Worcestershire), soy or wheat; check the label.",
+    "Stir often near the end. Thick stew scorches easily on the bottom."
+   ],
+   "make_ahead": "Brunswick stew tastes even better the next day. Cool quickly, refrigerate for up to 4 days or freeze for up to 3 months, and reheat until steaming, 165°F.",
+   "variations": [
+    "Swap the lima beans for butter beans or frozen okra."
+   ]
+  }
+ },
  "buffalo-wings": {
   "kind": "meal",
   "recipe": {
@@ -12336,6 +12460,130 @@
    "variations": []
   }
  },
+ "chicken-and-dumplings": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Chicken and Dumplings",
+   "description": "Tender chicken in a creamy, herb-flecked broth with fluffy drop dumplings steamed right on top. The cozy Southern one-pot dinner for cold nights.",
+   "servings": 6,
+   "prep_minutes": 25,
+   "cook_minutes": 60,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "lb",
+     "item": "chicken thighs, boneless and skinless"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "unsalted butter"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "yellow onion, diced"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "carrots, diced"
+    },
+    {
+     "amount": "2",
+     "unit": "stalks",
+     "item": "celery, diced"
+    },
+    {
+     "amount": "2",
+     "unit": "cloves",
+     "item": "garlic, minced"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "all-purpose flour, for the stew"
+    },
+    {
+     "amount": "6",
+     "unit": "cups",
+     "item": "low-sodium chicken broth"
+    },
+    {
+     "amount": "2",
+     "unit": "sprigs",
+     "item": "fresh thyme"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "bay leaf"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "tsp",
+     "item": "kosher salt, divided"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "ground black pepper"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "heavy cream"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "all-purpose flour, for the dumplings"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "baking powder"
+    },
+    {
+     "amount": "4",
+     "unit": "tbsp",
+     "item": "cold unsalted butter, for the dumplings"
+    },
+    {
+     "amount": "3/4",
+     "unit": "cup",
+     "item": "whole milk"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "chopped fresh parsley"
+    }
+   ],
+   "steps": [
+    "Melt the 2 tbsp butter in a Dutch oven over medium heat. Add the onion, carrots and celery and cook for 8 minutes, until soft. Stir in the garlic for 30 seconds.",
+    "Sprinkle in the 1/4 cup flour and stir for 1 minute. Gradually stir in the broth, then add the thyme, bay leaf, 1 tsp of the salt and the pepper.",
+    "Add the chicken thighs and simmer, partly covered, for 25 minutes, until the chicken reaches 165°F. Lift out the chicken, shred it and return it to the pot. Remove the thyme stems and bay leaf and stir in the cream.",
+    "For the dumplings, whisk the 2 cups flour, baking powder and remaining 1/2 tsp salt. Cut in the 4 tbsp cold butter until it looks like coarse crumbs, then stir in the milk and half the parsley to make a soft, sticky dough.",
+    "Bring the stew to a gentle simmer. Drop the dough on top in 12 rounded spoonfuls. Cover tightly and simmer for 15 minutes without lifting the lid, until the dumplings are puffed and cooked through.",
+    "Sprinkle with the remaining parsley and serve."
+   ],
+   "allergens": [
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Keep the lid on while the dumplings steam; peeking lets the steam out and makes them dense.",
+    "A dumpling is done when a toothpick comes out clean from its center."
+   ],
+   "make_ahead": "Best fresh, as the dumplings soak up broth. Refrigerate leftovers for up to 3 days and reheat gently with a splash of broth until steaming, 165°F.",
+   "variations": [
+    "Rolled dumplings: roll the dough 1/8 inch thick, cut into strips and simmer for 12 to 15 minutes."
+   ]
+  }
+ },
  "chicken-and-ginger-rice-congee": {
   "kind": "meal",
   "recipe": {
@@ -12387,6 +12635,131 @@
    "tips": [],
    "make_ahead": "",
    "variations": []
+  }
+ },
+ "chicken-and-waffles": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Chicken and Waffles",
+   "description": "Crisp, buttermilk-brined fried chicken served on fluffy buttermilk waffles with warm maple syrup and a little hot sauce. A soul-food and Harlem supper-club classic where sweet, salty and crunchy all land in one bite.",
+   "servings": 4,
+   "prep_minutes": 35,
+   "cook_minutes": 50,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "lb",
+     "item": "bone-in chicken thighs and drumsticks"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "buttermilk, divided"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "hot sauce, plus more to serve"
+    },
+    {
+     "amount": "2 1/2",
+     "unit": "tsp",
+     "item": "kosher salt, divided"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "all-purpose flour, for dredging"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "smoked paprika"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "garlic powder"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "cayenne"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "ground black pepper"
+    },
+    {
+     "amount": "6",
+     "unit": "cups",
+     "item": "vegetable oil, for frying"
+    },
+    {
+     "amount": "1 3/4",
+     "unit": "cups",
+     "item": "all-purpose flour, for the waffles"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "sugar"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "baking powder"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "baking soda"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "large eggs"
+    },
+    {
+     "amount": "6",
+     "unit": "tbsp",
+     "item": "unsalted butter, melted"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "maple syrup, warmed"
+    }
+   ],
+   "steps": [
+    "Stir 1 cup of the buttermilk with the hot sauce and 1 1/2 tsp of the salt. Add the chicken, turn to coat, cover and refrigerate for at least 1 hour or up to overnight.",
+    "Heat the oil in a heavy, deep pot to 325°F; it should come no more than halfway up the sides. Heat the oven to 200°F and set a rack over a sheet pan.",
+    "Mix the 1 1/2 cups flour for dredging with the paprika, garlic powder, cayenne, black pepper and 1/2 tsp of the salt. Lift the chicken from the buttermilk, let the excess drip off and press each piece firmly into the seasoned flour.",
+    "Fry the chicken in 2 batches, turning now and then, for 12 to 15 minutes, until deep golden and an instant-read thermometer in the thickest part reads at least 165°F (thighs are juicier at 175°F). Keep the oil near 325°F. Drain on the rack and keep warm in the oven.",
+    "While the chicken fries, whisk the 1 3/4 cups waffle flour, sugar, baking powder, baking soda and remaining 1/2 tsp salt. In another bowl whisk the remaining 1 cup buttermilk with the eggs and melted butter, then stir into the dry ingredients until just combined.",
+    "Heat a waffle iron and grease it lightly. Cook the batter according to the iron's directions, 4 to 5 minutes per waffle, until crisp and golden. Keep the waffles warm on the oven rack in a single layer.",
+    "Serve each waffle topped with fried chicken, with the warm maple syrup and extra hot sauce at the table."
+   ],
+   "wait_minutes": 60,
+   "wait_for": "marinating the chicken",
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Keep raw chicken, its tongs and the dredging bowl away from the waffle batter and serving plates, and wash your hands after handling it.",
+    "Frying safety: use a deep pot no more than half full, keep a thermometer clipped on, dry tongs only, and a lid nearby to smother a flare-up. Never pour water on hot oil.",
+    "Lumpy waffle batter makes tender waffles. Stop stirring once no dry flour shows.",
+    "Hot sauce brands vary; check the label if you are avoiding an allergen."
+   ],
+   "make_ahead": "The chicken keeps, covered and refrigerated, for up to 3 days; recrisp on a rack at 400°F for 12 to 15 minutes, to 165°F. Waffles freeze for up to 2 months; toast from frozen. Let used oil cool completely before straining and storing it.",
+   "variations": [
+    "Hot honey: warm 1/2 cup honey with 1 tsp red pepper flakes and drizzle instead of maple syrup."
+   ]
   }
  },
  "chicken-artichoke-sun-dried-tomato-rice": {
@@ -12849,6 +13222,88 @@
    "tips": [],
    "make_ahead": "",
    "variations": []
+  }
+ },
+ "chicken-fried-steak": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Chicken-Fried Steak with Cream Gravy",
+   "description": "Tenderized beef steaks breaded and pan-fried like fried chicken, then smothered in peppery white cream gravy made in the same skillet. A Texas diner and Southern Sunday favorite.",
+   "servings": 4,
+   "prep_minutes": 20,
+   "cook_minutes": 25,
+   "ingredients": [
+    {
+     "amount": "1 1/4",
+     "unit": "lb",
+     "item": "cube steak (tenderized beef bottom round), cut into 4 pieces"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "all-purpose flour, divided"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "tsp",
+     "item": "kosher salt, divided"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "ground black pepper, divided"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "garlic powder"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "smoked paprika"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "large eggs"
+    },
+    {
+     "amount": "2 1/4",
+     "unit": "cups",
+     "item": "whole milk, divided"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "vegetable oil, for frying"
+    }
+   ],
+   "steps": [
+    "Pat the steaks dry. If they are thicker than 1/4 inch, pound them thinner between sheets of plastic wrap.",
+    "Mix 1 1/4 cups of the flour with 1 tsp of the salt, 1 tsp of the pepper, the garlic powder and paprika in a shallow dish. Whisk the eggs with 1/4 cup of the milk in another dish.",
+    "Dredge each steak in the seasoned flour, dip in the egg, then dredge again, pressing firmly. Let rest on a rack for 5 minutes so the coating sets.",
+    "Heat the oil in a large cast-iron skillet over medium-high heat to about 350°F. Fry 2 steaks at a time for 3 to 4 minutes per side, until deep golden and the beef is cooked through to at least 145°F. Drain on a rack and keep warm in a 200°F oven.",
+    "Pour off all but 3 tbsp of the oil, leaving the browned bits. Over medium heat, whisk in the remaining 1/4 cup flour and cook for 1 to 2 minutes, until light golden.",
+    "Slowly whisk in the remaining 2 cups milk. Simmer, whisking, for 4 to 5 minutes, until thick. Season with the remaining 1/2 tsp salt and 1 tsp pepper.",
+    "Serve the steaks smothered in the gravy."
+   ],
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Cube steak is already tenderized; if you buy plain round steak, pound it thin and score it lightly in a crosshatch.",
+    "Let the breaded steaks rest before frying so the coating doesn't slide off.",
+    "Keep the raw-meat flour and egg dishes away from finished food and discard any leftover dredge."
+   ],
+   "make_ahead": "Best eaten right away. Refrigerate leftovers for up to 3 days; reheat the steaks on a rack at 400°F until hot, to 165°F, and the gravy gently with a splash of milk.",
+   "variations": [
+    "Serve with mashed potatoes and green beans for the classic diner plate."
+   ]
   }
  },
  "chicken-marsala": {
@@ -16454,6 +16909,142 @@
    }
   }
  },
+ "cincinnati-chili": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Cincinnati Chili",
+   "description": "Cincinnati's Greek-American chili: finely textured beef simmered with cinnamon, allspice, cloves and a touch of chocolate, ladled over spaghetti and buried under mild cheddar. Ordered by \"ways\": 3-way, 4-way with onions, 5-way with beans.",
+   "servings": 6,
+   "prep_minutes": 15,
+   "cook_minutes": 120,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "lb",
+     "item": "ground beef (85% lean)"
+    },
+    {
+     "amount": "4",
+     "unit": "cups",
+     "item": "cold water"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "yellow onion, finely chopped"
+    },
+    {
+     "amount": "3",
+     "unit": "cloves",
+     "item": "garlic, minced"
+    },
+    {
+     "amount": "1",
+     "unit": "can",
+     "item": "tomato sauce (15 oz)"
+    },
+    {
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "chili powder"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "cider vinegar"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "Worcestershire sauce"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "unsweetened cocoa powder"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "tsp",
+     "item": "ground cinnamon"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "ground cumin"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "ground allspice"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "ground cloves"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "cayenne"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "bay leaf"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "spaghetti"
+    },
+    {
+     "amount": "3",
+     "unit": "cups",
+     "item": "finely shredded mild cheddar"
+    },
+    {
+     "amount": "1",
+     "unit": "can",
+     "item": "red kidney beans (15 oz), drained and warmed (optional)"
+    },
+    {
+     "amount": "1/2",
+     "unit": "",
+     "item": "white onion, finely chopped (optional)"
+    }
+   ],
+   "steps": [
+    "Put the ground beef and cold water in a large pot and break the meat up with a whisk or potato masher until there are no clumps. This is what gives the chili its fine texture.",
+    "Add the yellow onion, garlic, tomato sauce, chili powder, vinegar, Worcestershire sauce, cocoa, cinnamon, cumin, allspice, cloves, cayenne, bay leaf and salt.",
+    "Bring to a boil, then lower the heat and simmer uncovered, stirring now and then, for 1 1/2 to 2 hours, until thick but still saucy and the beef is well past 160°F.",
+    "Skim off as much fat as you like and remove the bay leaf. Taste and adjust the salt.",
+    "Near the end, cook the spaghetti in salted water according to the package directions and drain.",
+    "For a 3-way, top spaghetti with chili and a big mound of cheddar. Add the white onion for a 4-way, and the kidney beans as well for a 5-way."
+   ],
+   "allergens": [
+    "fish",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Don't brown the beef first; simmering it from raw in water is the Cincinnati method.",
+    "For easy degreasing, chill the chili overnight and lift off the solid fat.",
+    "Worcestershire sauce contains anchovies."
+   ],
+   "make_ahead": "Refrigerate for up to 4 days or freeze for up to 3 months. Reheat until steaming, 165°F.",
+   "variations": [
+    "Coney: spoon the chili over a hot dog in a bun with mustard, onion and cheddar."
+   ]
+  }
+ },
  "clam-chowder": {
   "kind": "meal",
   "recipe": {
@@ -17865,6 +18456,97 @@
    "tips": [],
    "make_ahead": "",
    "variations": []
+  }
+ },
+ "corn-dogs": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Corn Dogs",
+   "description": "Hot dogs on sticks dipped in a slightly sweet cornmeal batter and fried until puffed and golden. The state-fair favorite, made at home with a batter that clings evenly.",
+   "servings": 8,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "ingredients": [
+    {
+     "amount": "8",
+     "unit": "",
+     "item": "all-beef hot dogs"
+    },
+    {
+     "amount": "8",
+     "unit": "",
+     "item": "wooden skewers or chopsticks"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "yellow cornmeal"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "all-purpose flour, plus 2 tbsp for dusting"
+    },
+    {
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "sugar"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "baking powder"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "large egg"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "whole milk"
+    },
+    {
+     "amount": "6",
+     "unit": "cups",
+     "item": "vegetable oil, for frying"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "yellow mustard and ketchup, to serve"
+    }
+   ],
+   "steps": [
+    "Heat the oil in a heavy, deep pot to 350°F; it should come no more than halfway up the sides.",
+    "Whisk the cornmeal, 1 cup flour, sugar, baking powder and salt. Whisk in the egg and milk until smooth and thick. Pour the batter into a tall glass.",
+    "Pat the hot dogs completely dry, push a skewer into each, and roll them in the 2 tbsp flour for dusting, tapping off the excess.",
+    "Dip a hot dog into the glass of batter, twisting to coat evenly, and lift it out letting the excess drip back.",
+    "Lower it into the oil, holding the stick for a few seconds so it doesn't stick to the bottom. Fry 2 or 3 at a time for 3 to 4 minutes, turning, until deep golden and the hot dog is steaming hot, 165°F in the center.",
+    "Drain on a rack and serve hot with mustard and ketchup."
+   ],
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Drying and flouring the hot dogs is the trick that keeps the batter from sliding off.",
+    "Hot dogs are precooked but should still be heated until steaming, 165°F, especially for children, pregnant people and older adults.",
+    "Frying safety: keep the stick ends away from the flame, don't crowd the pot, and keep a lid nearby. Never leave hot oil unattended."
+   ],
+   "make_ahead": "Refrigerate cooled corn dogs for up to 3 days or freeze for up to 2 months. Reheat on a rack at 375°F for 10 to 15 minutes, until 165°F inside.",
+   "variations": [
+    "Mini corn dogs: cut each hot dog into 3 pieces and fry on toothpicks for 2 to 3 minutes."
+   ]
   }
  },
  "corn-n-oil-cocktail": {
@@ -25486,6 +26168,106 @@
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
    "tips": [],
    "make_ahead": "",
+   "variations": []
+  }
+ },
+ "fried-catfish": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Southern Fried Catfish",
+   "description": "Catfish fillets soaked in buttermilk, coated in seasoned cornmeal and fried until crunchy and flaky, with homemade tartar sauce and lemon. A Mississippi Delta fish-fry favorite.",
+   "servings": 4,
+   "prep_minutes": 20,
+   "cook_minutes": 15,
+   "ingredients": [
+    {
+     "amount": "4",
+     "unit": "",
+     "item": "catfish fillets (about 6 oz each)"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "buttermilk"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "hot sauce"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "cornmeal"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "Cajun seasoning"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "mayonnaise"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "finely chopped dill pickles"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "capers, chopped"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "lemon juice"
+    },
+    {
+     "amount": "6",
+     "unit": "cups",
+     "item": "vegetable oil, for frying"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "lemon, cut into wedges"
+    }
+   ],
+   "steps": [
+    "Stir the buttermilk and hot sauce in a shallow dish. Add the catfish and soak for 15 minutes while the oil heats.",
+    "For the tartar sauce, mix the mayonnaise, pickles, capers and lemon juice. Refrigerate.",
+    "Heat the oil in a heavy, deep pot to 350°F; it should come no more than halfway up the sides.",
+    "Mix the cornmeal, flour, Cajun seasoning and salt. Lift each fillet from the buttermilk, let the excess drip off and press into the cornmeal to coat both sides.",
+    "Fry 2 fillets at a time for 5 to 6 minutes, turning once, until golden and the fish flakes easily and reaches 145°F.",
+    "Drain on a rack and serve hot with the tartar sauce and lemon wedges."
+   ],
+   "allergens": [
+    "eggs",
+    "fish",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Fine or medium cornmeal gives the classic crunchy, sandy crust; coarse cornmeal can fall off.",
+    "Frying safety: lower the fillets in away from you, keep the oil at temperature, and never leave the pot unattended.",
+    "Keep raw fish and its coating dish away from the cooked fish."
+   ],
+   "make_ahead": "Fried fish is best right away. Refrigerate leftovers within 2 hours for up to 2 days and recrisp on a rack at 400°F until hot. The tartar sauce keeps for up to 5 days.",
    "variations": []
   }
  },
@@ -33780,6 +34562,103 @@
    }
   }
  },
+ "kentucky-hot-brown": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Kentucky Hot Brown",
+   "description": "Louisville's open-faced turkey sandwich from the Brown Hotel: thick toast and roast turkey smothered in Pecorino Mornay sauce, broiled until bubbling, then topped with bacon and tomato.",
+   "servings": 4,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "ingredients": [
+    {
+     "amount": "6",
+     "unit": "slices",
+     "item": "bacon"
+    },
+    {
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "unsalted butter"
+    },
+    {
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "heavy cream"
+    },
+    {
+     "amount": "3/4",
+     "unit": "cup",
+     "item": "grated Pecorino Romano, divided"
+    },
+    {
+     "amount": "1/8",
+     "unit": "tsp",
+     "item": "ground nutmeg"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "ground black pepper"
+    },
+    {
+     "amount": "4",
+     "unit": "slices",
+     "item": "thick-cut white bread, toasted"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "sliced turkey breast, from a roasted breast or thick-cut deli turkey"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "Roma tomatoes, sliced"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "smoked paprika"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "chopped fresh parsley"
+    }
+   ],
+   "steps": [
+    "Cook the bacon in a skillet over medium heat for 8 to 10 minutes, until crisp. Drain on paper towels.",
+    "Melt the butter in a saucepan over medium heat. Whisk in the flour and cook for 1 minute. Gradually whisk in the cream and simmer, whisking, for 3 to 4 minutes, until thickened.",
+    "Off the heat, whisk in 1/2 cup of the Pecorino Romano, the nutmeg, salt and pepper until smooth.",
+    "Heat the broiler. Put each slice of toasted bread in a shallow ovenproof dish or on a sheet pan. Top with the turkey and cover generously with the sauce. Sprinkle with the remaining 1/4 cup Pecorino Romano.",
+    "Broil 6 inches from the heat for 3 to 4 minutes, until bubbling and browned in spots and the turkey is hot, 165°F.",
+    "Top with the sliced tomatoes and crossed bacon strips, dust with paprika and parsley, and serve at once."
+   ],
+   "allergens": [
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Leftover roast turkey breast is ideal. If using deli turkey, choose thick slices so they don't dry out under the broiler.",
+    "Watch the broiler closely; the sauce goes from golden to scorched in seconds."
+   ],
+   "make_ahead": "The sauce keeps for 2 days refrigerated; rewarm gently, whisking in a splash of milk. Assemble and broil just before serving.",
+   "variations": []
+  }
+ },
  "kentucky-mule": {
   "kind": "cocktail",
   "recipe": {
@@ -36809,6 +37688,105 @@
    "tips": [],
    "make_ahead": "",
    "variations": []
+  }
+ },
+ "lowcountry-boil": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Lowcountry Boil",
+   "description": "South Carolina's one-pot shrimp boil, also called Frogmore stew: red potatoes, smoked sausage, sweet corn and shell-on shrimp simmered in a spicy, seasoned broth and tipped out onto a newspaper-lined table.",
+   "servings": 6,
+   "prep_minutes": 15,
+   "cook_minutes": 40,
+   "ingredients": [
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "Old Bay seasoning"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "lemon, halved"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "yellow onion, quartered"
+    },
+    {
+     "amount": "4",
+     "unit": "cloves",
+     "item": "garlic, smashed"
+    },
+    {
+     "amount": "4",
+     "unit": "quarts",
+     "item": "water"
+    },
+    {
+     "amount": "2",
+     "unit": "lb",
+     "item": "small red potatoes"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "lb",
+     "item": "smoked sausage (kielbasa), cut into 2-inch pieces"
+    },
+    {
+     "amount": "4",
+     "unit": "",
+     "item": "ears of corn, husked and halved"
+    },
+    {
+     "amount": "2",
+     "unit": "lb",
+     "item": "large shell-on shrimp"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "unsalted butter, melted"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "lemon, cut into wedges"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "chopped fresh parsley"
+    }
+   ],
+   "steps": [
+    "Put the water, Old Bay seasoning, salt, halved lemon, onion and garlic in a large stockpot and bring to a boil.",
+    "Add the potatoes and boil for 12 minutes.",
+    "Add the sausage and boil for 5 minutes, then add the ears of corn and boil for 5 minutes more, until the potatoes are just tender.",
+    "Turn off the heat, stir in the shrimp, cover and let sit for 3 to 5 minutes, until the shrimp are pink, opaque and firm (145°F).",
+    "Drain well, discarding the lemon halves and onion. Tip onto a platter or a paper-lined table, sprinkle with parsley and serve with the melted butter and lemon wedges."
+   ],
+   "allergens": [
+    "milk",
+    "shellfish"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Let the shrimp cook in the residual heat; boiling them hard makes them rubbery.",
+    "Old Bay seasoning is salty; taste the broth before adding more salt. Smoked sausage brands vary, so check the label for allergens.",
+    "Keep the raw shrimp cold until it goes into the pot, and use a clean platter for serving."
+   ],
+   "make_ahead": "Refrigerate leftovers within 2 hours for up to 2 days. Eat the shrimp cold, or reheat everything briefly in a little simmering broth until steaming, to 165°F.",
+   "variations": [
+    "Add 2 lb of cleaned live clams with the corn; discard any that don't open."
+   ]
   }
  },
  "lucien-gaudin-cocktail": {
@@ -43351,6 +44329,124 @@
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
    "make_ahead": "",
+   "variations": []
+  }
+ },
+ "nashville-hot-chicken": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Nashville Hot Chicken",
+   "description": "Tennessee's fiery fried chicken: pickle-brined, buttermilk-dredged and fried until craggy, then brushed with a glossy cayenne oil while it's hot. Served the Nashville way on white bread with dill pickles.",
+   "servings": 4,
+   "prep_minutes": 30,
+   "cook_minutes": 45,
+   "ingredients": [
+    {
+     "amount": "3",
+     "unit": "lb",
+     "item": "bone-in chicken thighs and drumsticks"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "dill pickle brine"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "buttermilk"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "large egg"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "hot sauce"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "ground black pepper"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "garlic powder"
+    },
+    {
+     "amount": "6",
+     "unit": "cups",
+     "item": "vegetable oil, for frying"
+    },
+    {
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "cayenne"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "brown sugar"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "smoked paprika"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "garlic powder, for the hot oil"
+    },
+    {
+     "amount": "8",
+     "unit": "slices",
+     "item": "white sandwich bread"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "dill pickle chips"
+    }
+   ],
+   "steps": [
+    "Put the chicken in a bowl with the pickle brine, cover and refrigerate for at least 2 hours or up to 8 hours.",
+    "Heat the oil in a heavy, deep pot to 325°F; it should come no more than halfway up the sides. Set a rack over a sheet pan.",
+    "Whisk the buttermilk, egg and hot sauce in one bowl. In another, mix the flour, salt, black pepper and 1 tsp garlic powder.",
+    "Drain the chicken and pat dry. Dredge each piece in the flour, dip in the buttermilk mixture, then dredge again, pressing to make a shaggy coating.",
+    "Fry in 2 batches for 13 to 16 minutes, turning occasionally, until deep brown and the thickest piece reaches at least 165°F on an instant-read thermometer. Drain on the rack.",
+    "Carefully ladle 1/2 cup of the hot frying oil into a heatproof bowl. Whisk in the cayenne, brown sugar, smoked paprika and 1/2 tsp garlic powder for the hot oil.",
+    "Brush the spiced oil all over the hot chicken. Serve each portion on 2 slices of white bread, topped with pickle chips."
+   ],
+   "wait_minutes": 120,
+   "wait_for": "brining in pickle juice",
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "The double dredge builds the craggy crust that holds onto the hot oil.",
+    "Make it milder with 1 1/2 tbsp cayenne, or hotter by adding 1 tsp ground habanero.",
+    "Frying safety: never fill the pot more than halfway, keep the thermometer on, and keep a lid nearby. Wash hands, boards and tongs after touching raw chicken.",
+    "The ladled oil is very hot. Use a metal ladle and a heatproof bowl, and let it cool for a minute before whisking in the spices."
+   ],
+   "make_ahead": "Refrigerate leftovers for up to 3 days. Reheat on a rack at 400°F for 12 to 15 minutes until 165°F in the center. The bread is best fresh.",
    "variations": []
   }
  },
@@ -51461,6 +52557,121 @@
    ]
   }
  },
+ "red-beans-and-rice": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Red Beans and Rice",
+   "description": "New Orleans' Monday supper: red kidney beans simmered low and slow with the holy trinity, andouille and thyme until creamy, then spooned over white rice.",
+   "servings": 8,
+   "prep_minutes": 20,
+   "cook_minutes": 150,
+   "ingredients": [
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "dried red kidney beans, soaked overnight and drained"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "vegetable oil"
+    },
+    {
+     "amount": "12",
+     "unit": "oz",
+     "item": "andouille sausage, sliced into coins"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "yellow onion, chopped"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "green bell pepper, chopped"
+    },
+    {
+     "amount": "3",
+     "unit": "stalks",
+     "item": "celery, chopped"
+    },
+    {
+     "amount": "4",
+     "unit": "cloves",
+     "item": "garlic, minced"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "bay leaves"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "dried thyme"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "cayenne"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "smoked paprika"
+    },
+    {
+     "amount": "10",
+     "unit": "cups",
+     "item": "water"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "long-grain white rice"
+    },
+    {
+     "amount": "4",
+     "unit": "",
+     "item": "green onions, sliced"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "hot sauce, to serve"
+    }
+   ],
+   "steps": [
+    "Put the soaked, drained beans in a large pot with 6 cups of the water. Bring to a full rolling boil and boil hard for 10 minutes, then drain and rinse.",
+    "In the same pot, heat the oil over medium heat and brown the andouille for 5 minutes. Add the onion, bell pepper and celery and cook for 8 minutes, until soft. Stir in the garlic for 1 minute.",
+    "Return the beans to the pot with the bay leaves, thyme, cayenne, paprika and the remaining 4 cups water. Bring to a boil, then lower the heat.",
+    "Simmer, partly covered and stirring now and then, for 2 hours, adding water if it gets too thick, until the beans are very tender.",
+    "Mash about a cup of the beans against the side of the pot and stir them in to make the sauce creamy. Season with the salt and simmer for 10 minutes more.",
+    "Meanwhile, cook the rice according to the package directions.",
+    "Remove the bay leaves. Serve the beans over rice, topped with green onions and with hot sauce on the side."
+   ],
+   "wait_minutes": 480,
+   "wait_for": "soaking the beans",
+   "allergens": [],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Raw and undercooked kidney beans contain a natural toxin. The 10-minute hard boil destroys it; never cook dried kidney beans only in a slow cooker on low.",
+    "Salt the beans once they are tender; the long simmer concentrates the liquid.",
+    "Andouille brands vary; check the label for allergens."
+   ],
+   "make_ahead": "Cool the beans and rice quickly and refrigerate within 1 hour for up to 4 days; freeze the beans for up to 3 months. Reheat until steaming, 165°F. Store rice separately and don't keep it at room temperature.",
+   "variations": [
+    "Meatless: skip the andouille, add 2 tsp more smoked paprika and use 1 tbsp more oil."
+   ]
+  }
+ },
  "red-lion-cocktail": {
   "kind": "cocktail",
   "recipe": {
@@ -51569,6 +52780,91 @@
    "tips": [],
    "make_ahead": "",
    "variations": []
+  }
+ },
+ "reuben-sandwich": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Reuben Sandwich",
+   "description": "Corned beef, Swiss cheese, sauerkraut and Russian dressing griddled on buttered rye until crisp and melty. The New York deli sandwich at its most indulgent.",
+   "servings": 4,
+   "prep_minutes": 15,
+   "cook_minutes": 12,
+   "ingredients": [
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "mayonnaise"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "ketchup"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "prepared horseradish"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "dill pickle relish"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "smoked paprika"
+    },
+    {
+     "amount": "8",
+     "unit": "slices",
+     "item": "rye bread"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "thinly sliced corned beef"
+    },
+    {
+     "amount": "8",
+     "unit": "slices",
+     "item": "Swiss cheese"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "sauerkraut, well drained and squeezed dry"
+    },
+    {
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "unsalted butter, softened"
+    }
+   ],
+   "steps": [
+    "Stir together the mayonnaise, ketchup, horseradish, relish and paprika to make the Russian dressing.",
+    "Warm the corned beef in a covered skillet over low heat with 1 tbsp water for 3 to 4 minutes, until steaming. Warm the sauerkraut the same way in a small pan.",
+    "Spread one side of each bread slice with dressing. On 4 slices, layer a slice of Swiss cheese, the corned beef, the sauerkraut and another slice of Swiss. Close with the remaining bread, dressing side in.",
+    "Butter the outsides of the sandwiches. Cook in a large skillet over medium-low heat for 4 to 5 minutes per side, pressing gently, until the bread is crisp and the cheese melts.",
+    "Cut in half and serve hot."
+   ],
+   "allergens": [
+    "eggs",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Squeeze the sauerkraut dry. Wet kraut makes soggy bread.",
+    "Low heat lets the cheese melt before the rye burns.",
+    "Rye bread usually contains wheat flour; deli meats and dressings vary, so check labels for allergens."
+   ],
+   "make_ahead": "The dressing keeps for up to 5 days refrigerated. Reubens are best griddled to order; refrigerate leftover corned beef for up to 4 days.",
+   "variations": [
+    "Rachel: swap the corned beef for sliced turkey and the sauerkraut for coleslaw."
+   ]
   }
  },
  "revolver-cocktail": {
@@ -53624,6 +54920,123 @@
    ],
    "make_ahead": "",
    "variations": []
+  }
+ },
+ "salisbury-steak": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Salisbury Steak with Mushroom Gravy",
+   "description": "Seasoned ground beef patties seared, then simmered in a rich onion and mushroom gravy. Classic American comfort food, far better from scratch than from a TV-dinner tray.",
+   "servings": 4,
+   "prep_minutes": 15,
+   "cook_minutes": 30,
+   "ingredients": [
+    {
+     "amount": "1 1/2",
+     "unit": "lb",
+     "item": "ground beef (85% lean)"
+    },
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "dried breadcrumbs"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "large egg"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "ketchup"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "Worcestershire sauce, divided"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "dijon mustard"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "garlic powder"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "kosher salt, divided"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "ground black pepper"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "vegetable oil"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "unsalted butter"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "yellow onion, thinly sliced"
+    },
+    {
+     "amount": "8",
+     "unit": "oz",
+     "item": "cremini mushrooms, sliced"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "low-sodium beef broth"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "chopped fresh parsley"
+    }
+   ],
+   "steps": [
+    "Mix the ground beef, breadcrumbs, egg, ketchup, 1 tsp of the Worcestershire sauce, mustard, garlic powder, 3/4 tsp of the salt and the pepper with your hands until just combined. Shape into 4 oval patties about 3/4 inch thick.",
+    "Heat the oil in a large skillet over medium-high heat. Brown the patties for 3 to 4 minutes per side. Move them to a plate; they will finish cooking in the gravy.",
+    "Lower the heat to medium and melt the butter in the skillet. Add the onion and mushrooms with the remaining 1/4 tsp salt and cook for 8 minutes, until browned.",
+    "Sprinkle in the flour and stir for 1 minute. Gradually stir in the beef broth and remaining 1 tsp Worcestershire sauce, scraping up the browned bits, and bring to a simmer.",
+    "Return the patties and their juices to the skillet. Cover and simmer gently for 10 to 12 minutes, turning once, until the gravy thickens and the patties reach 160°F in the center.",
+    "Sprinkle with parsley and serve with plenty of gravy."
+   ],
+   "allergens": [
+    "eggs",
+    "fish",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Mix the meat lightly. Overworking makes dense, springy patties.",
+    "A thermometer is the only reliable way to tell ground beef is done: 160°F in the center of the thickest patty.",
+    "Worcestershire sauce contains anchovies; broth and breadcrumbs can contain other allergens, so check the labels."
+   ],
+   "make_ahead": "Refrigerate in the gravy for up to 3 days or freeze for up to 3 months. Reheat covered over low heat until the patties reach 165°F.",
+   "variations": [
+    "Serve over mashed potatoes or buttered egg noodles."
+   ]
   }
  },
  "salmon-farro-citrus-salad": {
@@ -56233,6 +57646,249 @@
    "variations": []
   }
  },
+ "shrimp-etouffee": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Shrimp Étouffée",
+   "description": "A Cajun classic: shrimp \"smothered\" in a velvety, peanut-butter-colored roux sauce with onion, celery, bell pepper and garlic, served over rice.",
+   "servings": 6,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "ingredients": [
+    {
+     "amount": "2",
+     "unit": "lb",
+     "item": "large shrimp, peeled and deveined"
+    },
+    {
+     "amount": "6",
+     "unit": "tbsp",
+     "item": "unsalted butter"
+    },
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "yellow onion, finely chopped"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "green bell pepper, finely chopped"
+    },
+    {
+     "amount": "2",
+     "unit": "stalks",
+     "item": "celery, finely chopped"
+    },
+    {
+     "amount": "4",
+     "unit": "cloves",
+     "item": "garlic, minced"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "tomato paste"
+    },
+    {
+     "amount": "2 1/2",
+     "unit": "cups",
+     "item": "low-sodium chicken broth"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "Cajun seasoning"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "bay leaf"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "lemon juice"
+    },
+    {
+     "amount": "4",
+     "unit": "",
+     "item": "green onions, sliced"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "chopped fresh parsley"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "long-grain white rice"
+    }
+   ],
+   "steps": [
+    "Cook the rice according to the package directions and keep warm.",
+    "Melt the butter in a heavy Dutch oven over medium heat. Whisk in the flour and cook, stirring constantly, for 8 to 10 minutes, until the roux is the color of peanut butter.",
+    "Add the onion, bell pepper and celery and cook, stirring, for 8 minutes, until soft. Stir in the garlic and tomato paste for 1 minute.",
+    "Gradually stir in the broth, then add the Cajun seasoning, bay leaf and salt. Simmer gently for 15 minutes, stirring often, until thick and glossy.",
+    "Stir in the shrimp and simmer for 4 to 5 minutes, until pink, opaque and firm (145°F).",
+    "Stir in the lemon juice, most of the green onions and the parsley. Remove the bay leaf and serve over the rice, topped with the rest of the green onions."
+   ],
+   "allergens": [
+    "milk",
+    "shellfish",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Stir the roux constantly and keep the heat moderate; black flecks mean it has burned and must be restarted.",
+    "If you buy shell-on shrimp, simmer the shells in the broth for 15 minutes and strain for a deeper flavor.",
+    "Cajun seasoning blends vary; check the label for salt and allergens."
+   ],
+   "make_ahead": "Refrigerate within 2 hours for up to 2 days; reheat gently until steaming, 165°F. Cool rice quickly and refrigerate within 1 hour.",
+   "variations": [
+    "Crawfish étouffée: use 2 lb peeled crawfish tails and simmer for 3 minutes."
+   ]
+  }
+ },
+ "shrimp-po-boy": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Shrimp Po'boy",
+   "description": "New Orleans' famous sandwich: cornmeal-crusted fried shrimp stuffed into crackly French bread with tangy remoulade, shredded lettuce, tomato and pickles. Get it \"dressed,\" as they say on the Gulf Coast.",
+   "servings": 4,
+   "prep_minutes": 30,
+   "cook_minutes": 15,
+   "ingredients": [
+    {
+     "amount": "1 1/2",
+     "unit": "lb",
+     "item": "large shrimp, peeled and deveined"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "mayonnaise"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "whole-grain mustard"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "finely chopped dill pickles"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "lemon juice"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "hot sauce"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "smoked paprika, divided"
+    },
+    {
+     "amount": "1",
+     "unit": "clove",
+     "item": "garlic, finely grated"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "large egg"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "whole milk"
+    },
+    {
+     "amount": "3/4",
+     "unit": "cup",
+     "item": "cornmeal"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "Cajun seasoning"
+    },
+    {
+     "amount": "6",
+     "unit": "cups",
+     "item": "vegetable oil, for frying"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "French bread loaves (about 12 inches each), halved crosswise and split"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "shredded iceberg lettuce"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "tomatoes, thinly sliced"
+    },
+    {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "dill pickle slices"
+    }
+   ],
+   "steps": [
+    "For the remoulade, stir together the mayonnaise, mustard, chopped pickles, lemon juice, hot sauce, 1/4 tsp of the paprika and the garlic. Refrigerate until needed.",
+    "Heat the oil in a heavy, deep pot to 350°F; it should come no more than halfway up the sides.",
+    "Whisk the egg and milk in one bowl. In another, mix the cornmeal, flour, Cajun seasoning and remaining 1/4 tsp paprika.",
+    "Pat the shrimp dry. Dip them in the egg mixture, let the excess drip off, then toss in the cornmeal mixture to coat.",
+    "Fry in batches for 2 to 3 minutes, until golden and the shrimp are opaque and firm, at least 145°F inside. Drain on a rack.",
+    "Lightly toast the split bread. Spread both sides with remoulade, then fill with lettuce, sliced tomatoes, pickle slices and the hot shrimp. Serve at once."
+   ],
+   "allergens": [
+    "eggs",
+    "milk",
+    "shellfish",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Look for French bread with a thin, crackly crust and airy middle; dense baguettes make the sandwich chewy.",
+    "Cajun seasoning blends vary; check the label for salt and allergens.",
+    "Frying safety: fry in small batches so the oil stays hot, and keep a lid nearby. Keep raw shrimp and its coating bowls away from the finished sandwich."
+   ],
+   "make_ahead": "Remoulade keeps, refrigerated, for up to 5 days. Fried shrimp are best hot; refrigerate leftovers within 2 hours for up to 2 days and recrisp in a 400°F oven until hot.",
+   "variations": [
+    "Oyster po'boy: use 24 shucked oysters, fried for 2 to 3 minutes until the edges curl."
+   ]
+  }
+ },
  "shrimp-scampi-pasta": {
   "kind": "meal",
   "recipe": {
@@ -56673,6 +58329,119 @@
    "make_ahead": "",
    "variations": [
     "Swap half the sloe gin for London dry gin for a drier, stronger drink."
+   ]
+  }
+ },
+ "sloppy-joes": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Sloppy Joes",
+   "description": "Loose, saucy ground beef simmered with onion, green pepper and a sweet-tangy tomato sauce, piled onto toasted buns. An American lunchroom and weeknight staple that's ready in about half an hour.",
+   "servings": 6,
+   "prep_minutes": 10,
+   "cook_minutes": 25,
+   "ingredients": [
+    {
+     "amount": "1 1/2",
+     "unit": "lb",
+     "item": "ground beef (85% lean)"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "yellow onion, finely chopped"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "green bell pepper, finely chopped"
+    },
+    {
+     "amount": "2",
+     "unit": "cloves",
+     "item": "garlic, minced"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "tomato sauce"
+    },
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "ketchup"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "tomato paste"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "brown sugar"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "Worcestershire sauce"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "yellow mustard"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "chili powder"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1/4",
+     "unit": "tsp",
+     "item": "ground black pepper"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "water"
+    },
+    {
+     "amount": "6",
+     "unit": "",
+     "item": "hamburger buns, split and toasted"
+    },
+    {
+     "amount": "",
+     "unit": "",
+     "item": "dill pickle slices, to serve"
+    }
+   ],
+   "steps": [
+    "Brown the ground beef in a large skillet over medium-high heat, breaking it up, for 5 to 6 minutes. Spoon off all but about 1 tbsp of the fat.",
+    "Add the onion and green pepper and cook for 5 minutes, until softened. Stir in the garlic and cook for 30 seconds.",
+    "Stir in the tomato sauce, ketchup, tomato paste, brown sugar, Worcestershire sauce, mustard, chili powder, salt, black pepper and water.",
+    "Simmer, stirring now and then, for 10 to 12 minutes, until thick enough to mound on a spoon and the beef reaches 160°F. Taste and adjust the salt.",
+    "Spoon onto the toasted buns and serve with pickle slices."
+   ],
+   "allergens": [
+    "fish",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Toast the buns: a dry, crisp cut side keeps the sauce from soaking straight through.",
+    "Worcestershire sauce contains anchovies. Many buns contain milk, egg, soy or sesame, so check the label for allergies."
+   ],
+   "make_ahead": "Refrigerate the filling for up to 4 days or freeze for up to 3 months. Reheat until steaming, to 165°F, adding a splash of water if thick.",
+   "variations": [
+    "Turkey Joes: use ground turkey and cook until it reaches 165°F."
    ]
   }
  },
@@ -62698,6 +64467,107 @@
     "make_ahead": "Sushi is best eaten within a few hours. Don't refrigerate it, because cold makes the rice hard.",
     "variations": []
    }
+  }
+ },
+ "tuna-noodle-casserole": {
+  "kind": "meal",
+  "recipe": {
+   "title": "Tuna Noodle Casserole",
+   "description": "The Midwestern potluck classic, made from scratch: egg noodles and tuna in a creamy mushroom sauce with peas, under a crisp buttery crumb topping.",
+   "servings": 6,
+   "prep_minutes": 20,
+   "cook_minutes": 30,
+   "ingredients": [
+    {
+     "amount": "12",
+     "unit": "oz",
+     "item": "wide egg noodles"
+    },
+    {
+     "amount": "4",
+     "unit": "tbsp",
+     "item": "unsalted butter, divided"
+    },
+    {
+     "amount": "8",
+     "unit": "oz",
+     "item": "cremini mushrooms, sliced"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "yellow onion, finely chopped"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "2",
+     "unit": "cups",
+     "item": "whole milk"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "low-sodium chicken broth"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "ground black pepper"
+    },
+    {
+     "amount": "1 1/2",
+     "unit": "cups",
+     "item": "shredded cheddar"
+    },
+    {
+     "amount": "2",
+     "unit": "cans",
+     "item": "tuna in water (5 oz each), drained and flaked"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "frozen peas"
+    },
+    {
+     "amount": "3/4",
+     "unit": "cup",
+     "item": "panko breadcrumbs"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 375°F and butter a 9 by 13-inch baking dish.",
+    "Cook the noodles in salted boiling water for 2 minutes less than the package directions. Drain.",
+    "Melt 3 tbsp of the butter in a large skillet over medium heat. Cook the mushrooms and onion for 8 minutes, until the mushrooms are browned. Sprinkle in the flour and stir for 1 minute.",
+    "Gradually whisk in the milk and broth and simmer for 3 to 4 minutes, until thickened. Stir in the salt, pepper and 1 cup of the cheddar until melted.",
+    "Fold in the noodles, tuna and peas and spread in the baking dish. Top with the remaining 1/2 cup cheddar.",
+    "Melt the remaining 1 tbsp butter, toss with the panko and scatter over the top. Bake for 20 to 25 minutes, until bubbling and golden."
+   ],
+   "allergens": [
+    "eggs",
+    "fish",
+    "milk",
+    "wheat"
+   ],
+   "cocktail": null,
+   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "tips": [
+    "Undercook the noodles slightly; they finish softening in the oven.",
+    "Use tuna packed in water for a lighter sauce, or oil-packed tuna, drained, for richer flavor."
+   ],
+   "make_ahead": "Assemble without the panko and refrigerate for up to 1 day; add the topping and bake for 30 to 35 minutes. Refrigerate leftovers for up to 3 days and reheat until steaming, 165°F.",
+   "variations": [
+    "Add 1 cup chopped celery with the onion for crunch, as many family recipes do."
+   ]
   }
  },
  "tunisian-couscous": {
