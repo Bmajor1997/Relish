@@ -315,4 +315,12 @@ test("scheduled and event checks serialize per PR without a shared pending slot"
   await assert.rejects(select(github, { payload: { inputs: { pr_number: "garbage" } } }), /Invalid PR number/);
   github.paginate = async () => [];
   assert.deepEqual(await select(github, { payload: {}, repo: { owner: "a", repo: "b" } }), [0]);
+  const head_a = "a".repeat(40), head_b = "b".repeat(40);
+  github.paginate = async () => [{ number: 7, head: { sha: head_a } }, { number: 8, head: { sha: head_b } }];
+  const event = { eventName: "workflow_run", payload: { workflow_run: { head_sha: head_a } }, repo: { owner: "a", repo: "b" } };
+  assert.deepEqual(await select(github, event), [7], "PR B is not reconciled after PR A's CI finishes");
+  event.payload.workflow_run.head_sha = "c".repeat(40);
+  assert.deepEqual(await select(github, event), [0], "stale and main runs do not recheck unrelated PRs");
+  delete event.payload.workflow_run.head_sha;
+  await assert.rejects(select(github, event), /Missing or invalid triggering revision/);
 });

@@ -42,6 +42,12 @@ jobs:
               return [number];
             }
             const pulls = await github.paginate(github.rest.pulls.list, { ...context.repo, state: "open", per_page: 100 });
+            if (context.eventName === "workflow_run") {
+              const head = payload.workflow_run?.head_sha;
+              if (!/^[0-9a-f]{40}$/.test(head || "")) throw new Error("Missing or invalid triggering revision");
+              const matching = pulls.filter(pr => pr.head.sha === head);
+              return matching.length ? matching.map(pr => pr.number) : [0];
+            }
             // A sentinel avoids an empty matrix when no pull requests are open.
             return pulls.length ? pulls.map(pr => pr.number) : [0];
   review:
