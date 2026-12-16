@@ -16,6 +16,27 @@
 W 120 | chilling before cutting
 T Pouring the filling onto the hot crust seals it and keeps the base crisp.
 S Keep refrigerated for up to 4 days. Dust with sugar just before serving.
+@@ vegetarian = same
+@@ vegan | Vegan Lemon Bars | 20 | 25 | wheat | A crisp vegan shortbread base under a bright, tangy egg-free lemon layer, dusted with powdered sugar.
+- 1 | cup | vegan butter (block style), softened
+- 1/2 | cup | powdered sugar, plus 2 tbsp for dusting
+- 2 | cups | all-purpose flour
+- 1/4 | tsp | kosher salt
+- 1 1/2 | cups | sugar
+- 1/2 | cup | cornstarch
+- 1 1/4 | cups | water
+- 2/3 | cup | lemon juice
+- 1 | tbsp | lemon zest
+- 1/8 | tsp | ground turmeric, for color
+# Heat the oven to 350°F and line a 9-by-13-inch pan with parchment, leaving an overhang.
+# Beat the vegan butter, 1/2 cup powdered sugar, flour and salt until a soft dough forms. Press evenly into the pan and bake for 20 to 25 minutes, until lightly golden.
+# Whisk the sugar, cornstarch, water, lemon juice, lemon zest and turmeric in a saucepan. Bring to a boil, whisking, and boil for 1 to 2 minutes, until very thick and glossy.
+# Pour over the hot crust and smooth the top.
+# Cool completely, then refrigerate for at least 3 hours, until firm.
+# Lift out, dust with the remaining powdered sugar and cut into squares with a hot, clean knife.
+W 180 | chilling before cutting
+T Pouring the filling onto the hot crust seals it and keeps the base crisp.
+S Keep refrigerated for up to 4 days. Dust with sugar just before serving.
 
 @ dorayaki | Dorayaki | 8 | 20 | 20 | eggs, wheat | A beloved Japanese sweet: two fluffy, honey-sweetened pancakes sandwiched around a thick layer of sweet red bean paste.
 - 3 | | large eggs
@@ -33,6 +54,25 @@ S Keep refrigerated for up to 4 days. Dust with sugar just before serving.
 # Spread a heaped tablespoon of the sweet red bean paste on half of the pancakes, mounding it in the center.
 # Top with the remaining pancakes, pressing the edges gently, and wrap each in plastic to keep soft until serving.
 T Sweet red bean paste (anko) is sold in cans and tubs at Japanese and Asian groceries; tsubuan is chunky and koshian is smooth.
+T Keep the heat low for evenly golden pancakes.
+S Wrapped dorayaki keep at room temperature for 1 day or frozen for 1 month.
+@@ vegetarian = same
+@@ vegan | Vegan Dorayaki | 20 | 20 | soy, wheat | Two fluffy, maple-sweetened pancakes made with soy milk, sandwiched around a thick layer of sweet red bean paste.
+- 1 1/4 | cups | all-purpose flour
+- 1/3 | cup | sugar
+- 2 | tsp | baking powder
+- 1/8 | tsp | kosher salt
+- 1 | cup | unsweetened soy milk
+- 2 | tbsp | maple syrup
+- 1 | tbsp | vegetable oil, plus a little for the pan
+- 1 1/4 | cups | sweet red bean paste (anko)
+# Whisk the flour, sugar, baking powder and salt.
+# Whisk the soy milk, maple syrup and oil, then whisk into the dry ingredients until smooth. Rest for 10 minutes; the batter should be thick but pourable.
+# Heat a nonstick skillet over medium-low heat and wipe it with a little oil.
+# Pour in 2 tbsp batter to make a 3 1/2-inch pancake. Cook for 1 1/2 to 2 minutes, until bubbles appear, then flip and cook for 30 seconds. Repeat to make 16 pancakes, keeping them covered with a towel.
+# Spread a heaped tablespoon of the sweet red bean paste on half of the pancakes, mounding it in the center.
+# Top with the remaining pancakes, pressing the edges gently, and wrap each in plastic to keep soft until serving.
+T Most anko is just beans and sugar, but check the label.
 T Keep the heat low for evenly golden pancakes.
 S Wrapped dorayaki keep at room temperature for 1 day or frozen for 1 month.
 
@@ -60,6 +100,14 @@ W 60 | soaking the cake in syrup
 T Semolina is made from durum wheat.
 T Cool syrup on hot cake keeps it moist but not soggy.
 S Keep covered at room temperature for 3 days.
+@@ vegetarian = same
+@@ vegan | Vegan Basbousa | 15 | 35 | tree nuts, wheat | Egypt's golden, coconut-scented semolina cake made with vegan butter and dairy-free yogurt, soaked in lemon syrup and topped with almonds.
+~ unsalted butter, melted => vegan butter, melted
+~ plain whole-milk yogurt => plain unsweetened dairy-free yogurt
+~ butter a 9-by-13-inch pan => grease a 9-by-13-inch pan
+~ Stir in the butter, then the yogurt and vanilla => Stir in the vegan butter, then the dairy-free yogurt and vanilla
+T Semolina is made from durum wheat.
+T Cool syrup on hot cake keeps it moist but not soggy.
 
 @ apple-strudel | Apple Strudel | 10 | 60 | 40 | milk, wheat | Vienna's Apfelstrudel: tissue-thin, hand-stretched pastry rolled around cinnamon apples, rum-soaked raisins and buttery toasted breadcrumbs, baked until crackling.
 - 1 1/3 | cups | all-purpose flour, plus more for dusting
@@ -85,6 +133,17 @@ W 60 | resting the strudel dough
 T Small tears are fine once the strudel is rolled. Ten sheets of phyllo, buttered and stacked, is a quicker substitute.
 T Use apple juice instead of rum for an alcohol-free strudel.
 S Best on the day it's baked. Recrisp at 350°F for 10 minutes.
+@@ vegetarian = same
+@@ vegan | Vegan Apple Strudel | 60 | 40 | wheat | Tissue-thin, hand-stretched pastry rolled around cinnamon apples, rum-soaked raisins and toasted breadcrumbs, brushed with vegan butter and baked until crackling.
+~ unsalted butter, divided => vegan butter, divided
+~ breadcrumbs => vegan dried breadcrumbs
+~ Melt 1/4 cup of the butter => Melt 1/4 cup of the vegan butter
+~ Melt the remaining butter. => Melt the remaining vegan butter.
+~ Brush the dough with butter. => Brush the dough with the vegan butter.
+~ and brush with butter. Bake => and brush with vegan butter. Bake
+~ serve warm, with whipped cream or vanilla sauce. => serve warm, with whipped coconut cream or vegan ice cream.
+T Small tears are fine once the strudel is rolled. Ten sheets of phyllo, brushed with vegan butter and stacked, is a quicker substitute.
+T Use apple juice instead of rum for an alcohol-free strudel.
 
 @ mexican-wedding-cookies | Mexican Wedding Cookies (Polvorones) | 36 | 20 | 15 | milk, tree nuts, wheat | Melt-in-your-mouth butter cookies packed with toasted pecans and rolled twice in powdered sugar, a fixture at Mexican weddings and holidays.
 - 1 | cup | unsalted butter, softened
@@ -102,6 +161,12 @@ S Best on the day it's baked. Recrisp at 350°F for 10 minutes.
 T Rolling once warm and once cool gives the thick snowy coat.
 T Walnuts or almonds are common alternatives to pecans.
 S Keep airtight for 1 week or freeze for 3 months.
+@@ vegetarian = same
+@@ vegan | Vegan Mexican Wedding Cookies | 20 | 15 | tree nuts, wheat | Melt-in-your-mouth vegan butter cookies packed with toasted pecans and rolled twice in powdered sugar.
+~ unsalted butter, softened => vegan butter (block style), softened
+~ Beat the butter => Beat the vegan butter
+T Rolling once warm and once cool gives the thick snowy coat.
+T Chill the dough for 30 minutes if it feels soft; vegan butters vary.
 
 @ alfajores | Alfajores de Maicena | 20 | 30 | 85 | eggs, milk, wheat | Argentina's favorite cookie sandwich: crumbly, melt-away cornstarch cookies filled with thick, homemade dulce de leche and rolled in coconut.
 - 1 | can | sweetened condensed milk (14 oz)
@@ -124,6 +189,27 @@ W 30 | chilling the dough
 T Never heat an unopened can of condensed milk; it can burst.
 T Store-bought dulce de leche saves over an hour.
 S Unfilled cookies keep airtight for 1 week. Filled alfajores soften and improve overnight.
+@@ vegetarian = same
+@@ vegan | Vegan Alfajores | 30 | 60 | soy, wheat | Crumbly, melt-away cornstarch cookies made with vegan butter, filled with thick coconut dulce de leche and rolled in coconut.
+- 2 | cans | sweetened condensed coconut milk (11 oz each)
+- 1/2 | cup | vegan butter (block style), softened
+- 1/3 | cup | sugar
+- 2 | tbsp | unsweetened soy milk
+- 1 | tsp | vanilla extract
+- 1 | tsp | lemon zest
+- 1 1/4 | cups | cornstarch
+- 3/4 | cup | all-purpose flour
+- 1 | tsp | baking powder
+- 1/2 | cup | unsweetened shredded coconut
+# For the filling, simmer the condensed coconut milk in a heavy saucepan over medium-low heat, stirring constantly, for 25 to 35 minutes, until thick and caramel-colored. Cool.
+# Beat the vegan butter and sugar until fluffy, then beat in the soy milk, vanilla and lemon zest.
+# Whisk the cornstarch, flour and baking powder and mix in to form a soft dough. Wrap and chill for 30 minutes.
+# Heat the oven to 350°F. Roll the dough 1/4 inch thick, cut 40 rounds of 2 inches and set on lined sheet pans.
+# Bake for 8 to 10 minutes, until set but still pale. Cool completely; they are fragile.
+# Sandwich pairs with a teaspoon of the coconut caramel and roll the edges in shredded coconut.
+W 30 | chilling the dough
+T Keep stirring the condensed coconut milk; it scorches easily. Store-bought vegan dulce de leche saves time.
+S Unfilled cookies keep airtight for 1 week. Filled alfajores soften and improve overnight.
 
 @ gajar-ka-halwa | Gajar ka Halwa | 6 | 20 | 60 | milk, tree nuts | North India's winter dessert: grated carrots slowly simmered in milk until it's absorbed, then cooked in ghee with sugar and cardamom and topped with nuts and raisins.
 - 2 | lb | carrots, peeled and finely grated
@@ -142,6 +228,25 @@ S Unfilled cookies keep airtight for 1 week. Filled alfajores soften and improve
 T Red Delhi carrots are traditional in winter; any sweet carrot works.
 T A wide pot speeds the evaporation.
 S Refrigerate for up to 5 days; reheat with a splash of milk.
+@@ vegetarian = same
+@@ vegan | Vegan Gajar ka Halwa | 20 | 60 | tree nuts | Grated carrots slowly simmered in oat and coconut milk until absorbed, then cooked with coconut oil, sugar and cardamom and topped with nuts and raisins.
+- 2 | lb | carrots, peeled and finely grated
+- 4 | cups | unsweetened oat milk
+- 1/2 | cup | full-fat coconut milk
+- 1/4 | cup | coconut oil
+- 1/2 | cup | sugar
+- 1/2 | tsp | ground cardamom
+- 2 | tbsp | raisins
+- 1/4 | cup | sliced almonds
+~ whole milk => unsweetened oat milk, plus 1/2 cup full-fat coconut milk
+~ ghee => coconut oil
+~ Put the carrots and milk => Put the carrots, oat milk and coconut milk
+~ until the milk is almost fully absorbed. => until the liquid is almost fully absorbed.
+~ Add the ghee => Add the coconut oil
+~ until thick again and the ghee begins to separate. => until thick again and the oil begins to separate.
+T Red Delhi carrots are traditional in winter; any sweet carrot works. Oat milk can contain gluten; choose one labeled gluten-free if needed.
+T A wide pot speeds the evaporation.
+S Refrigerate for up to 5 days; reheat with a splash of oat milk.
 
 @ angel-food-cake | Angel Food Cake | 12 | 25 | 40 | eggs, wheat | A tall, snowy-white American sponge made with whipped egg whites and no fat at all: light as air, sweet and lovely with berries.
 - 1 | cup | all-purpose flour
@@ -160,6 +265,26 @@ S Refrigerate for up to 5 days; reheat with a splash of milk.
 # Turn the pan upside down over a bottle and let the cake cool completely, about 2 hours. Run a knife around the edges and remove. Serve with the mixed berries.
 W 120 | cooling the cake upside down
 T Cream of tartar is the usual stabilizer; lemon juice does the same job.
+T Don't grease the pan: the batter needs to cling to rise.
+S Keeps, covered, at room temperature for 2 days.
+@@ vegetarian = same
+@@ vegan | Vegan Aquafaba Angel Food Cake | 30 | 45 | wheat | A tall, snowy, fat-free vegan sponge lifted with whipped chickpea water, light and sweet and lovely with berries.
+- 1 | cup | all-purpose flour
+- 2 | tbsp | cornstarch
+- 1 1/2 | cups | sugar, divided
+- 1 1/2 | cups | aquafaba (from two 15-oz cans of chickpeas), chilled
+- 1 | tsp | cream of tartar
+- 1/4 | tsp | kosher salt
+- 2 | tsp | vanilla extract
+- 2 | cups | mixed berries, to serve
+# Heat the oven to 325°F. Have ready an ungreased 10-inch tube pan with a removable bottom.
+# Sift the flour, cornstarch and 3/4 cup of the sugar together twice.
+# Beat the aquafaba, cream of tartar and salt for 5 to 6 minutes, to soft peaks. Gradually beat in the remaining 3/4 cup sugar for 6 to 8 minutes more, until stiff, glossy peaks form. Beat in the vanilla.
+# Sift the flour mixture over the aquafaba in 4 additions, folding gently each time.
+# Spread in the pan and bake for 40 to 45 minutes, until golden and springy.
+# Turn the pan upside down over a bottle and let the cake cool completely, about 2 hours. Run a knife around the edges and remove. Serve with the mixed berries.
+W 120 | cooling the cake upside down
+T Whip the aquafaba longer than you would egg whites; it needs to be very stiff to hold the flour.
 T Don't grease the pan: the batter needs to cling to rise.
 S Keeps, covered, at room temperature for 2 days.
 
@@ -184,6 +309,29 @@ S Keeps, covered, at room temperature for 2 days.
 T British cooks use self-raising flour; the baking powder here does the same job.
 T The Women's Institute version uses jam alone, with no cream.
 S Unfilled sponges keep for 2 days, wrapped. Fill on the day and refrigerate leftovers.
+@@ vegetarian = same
+@@ vegan | Vegan Victoria Sponge | 25 | 25 | soy, wheat | Two golden vegan sponges sandwiched with homemade raspberry jam and whipped coconut cream, dusted with sugar.
+- 2 | cups | raspberries
+- 1/2 | cup | sugar, for the jam
+- 2 1/2 | cups | all-purpose flour
+- 1 | cup | sugar, for the cake
+- 1 | tbsp | baking powder
+- 1/2 | tsp | baking soda
+- 1/4 | tsp | kosher salt
+- 1 1/2 | cups | unsweetened soy milk
+- 1/2 | cup | vegan butter, melted
+- 1 | tbsp | lemon juice
+- 1 | tsp | vanilla extract
+- 1 | can | coconut cream (13.5 oz), chilled overnight
+- 1 | tbsp | powdered sugar, for dusting
+# For the quick jam, simmer the raspberries with 1/2 cup sugar for 10 minutes, stirring, until thick and jammy. Cool.
+# Heat the oven to 350°F and grease and line two 8-inch cake pans.
+# Whisk the flour, 1 cup sugar, baking powder, baking soda and salt.
+# Whisk the soy milk, melted vegan butter, lemon juice and vanilla, then stir into the dry ingredients until just smooth. Divide between the pans.
+# Bake for 22 to 26 minutes, until golden and springy. Cool completely.
+# Scoop the firm coconut cream from the chilled can and whip until fluffy. Spread one sponge with the raspberry jam, then the coconut cream, top with the second sponge and dust with powdered sugar.
+T The Women's Institute version uses jam alone, with no cream.
+S Unfilled sponges keep for 2 days, wrapped. Fill on the day and refrigerate leftovers.
 
 @ full-english-breakfast | Full English Breakfast | 4 | 10 | 30 | eggs, wheat | The great British fry-up: pork sausages, back bacon, fried eggs, mushrooms, grilled tomatoes, baked beans and crisp fried bread, all on one big plate.
 - 8 | | British-style pork sausages
@@ -203,6 +351,44 @@ S Unfilled sponges keep for 2 days, wrapped. Fill on the day and refrigerate lef
 # Serve everything together on warmed plates.
 T Black pudding, sliced and fried for 3 minutes per side, is a classic addition; hash browns are also common.
 T Sausages and baked beans can contain wheat and other allergens; check the labels.
+S Best cooked and eaten at once.
+@@ vegetarian | Vegetarian Full English Breakfast | 10 | 30 | eggs, soy, wheat | The great British fry-up made meatless: vegetarian sausages, fried eggs, mushrooms, grilled tomatoes, baked beans, hash browns and crisp fried bread.
+- 8 | | vegetarian bangers
+- 4 | | frozen hash brown patties
+- 2 | | tomatoes, halved
+- 8 | oz | cremini mushrooms, halved
+- 1 | can | vegetarian baked beans (15 oz)
+- 3 | tbsp | vegetable oil, divided
+- 4 | slices | white bread
+- 4 | | large eggs
+- 1/4 | tsp | ground black pepper
+# Heat the oven to 425°F. Bake the hash browns on a sheet pan according to the package directions, then turn the oven to 200°F to keep things warm.
+# Fry the bangers in 1 tbsp of the oil in a large skillet over medium heat according to the package directions, turning, until browned and hot through. Keep warm.
+# Cook the tomatoes cut-side down and the mushrooms in the pan for 5 minutes, until softened. Season with pepper. Meanwhile, warm the baked beans in a small pan.
+# Add 1 tbsp of the oil to the skillet and fry the white bread for 2 minutes per side, until crisp and golden. Keep warm.
+# Fry the eggs in the remaining 1 tbsp oil for 3 to 4 minutes, until the whites are set and the yolks thickened.
+# Serve everything together on warmed plates.
+T Vegetarian sausages often contain soy, wheat, milk or egg; check the label. Most canned baked beans are vegetarian.
+S Best cooked and eaten at once.
+@@ vegan | Vegan Full English Breakfast | 10 | 30 | soy, wheat | The British fry-up made vegan: vegan sausages, golden scrambled tofu, mushrooms, grilled tomatoes, baked beans, hash browns and crisp fried bread.
+- 8 | | vegan bangers
+- 4 | | frozen hash brown patties (vegan)
+- 2 | | tomatoes, halved
+- 8 | oz | cremini mushrooms, halved
+- 1 | can | vegan baked beans (15 oz)
+- 4 | tbsp | vegetable oil, divided
+- 4 | slices | vegan white bread
+- 14 | oz | firm tofu, drained
+- 1/4 | tsp | ground turmeric
+- 1/4 | tsp | kala namak (black salt)
+- 1/4 | tsp | ground black pepper
+# Heat the oven to 425°F. Bake the hash browns on a sheet pan according to the package directions, then turn the oven to 200°F to keep things warm.
+# Fry the bangers in 1 tbsp of the oil in a large skillet over medium heat according to the package directions, turning, until browned and hot through. Keep warm.
+# Cook the tomatoes cut-side down and the mushrooms in the pan for 5 minutes, until softened. Season with pepper. Meanwhile, warm the baked beans in a small pan.
+# Add 2 tbsp of the oil to the skillet and fry the bread for 2 minutes per side, until crisp and golden. Keep warm.
+# Crumble the tofu into the pan with the remaining 1 tbsp oil, the turmeric and kala namak and cook for 4 to 5 minutes, stirring gently, until hot and golden.
+# Serve everything together on warmed plates.
+T Vegan sausages often contain soy or wheat; check the label. Kala namak gives the tofu an eggy taste.
 S Best cooked and eaten at once.
 
 @ cinnamon-rolls | Cinnamon Rolls | 12 | 40 | 30 | eggs, milk, wheat | Big, soft bakery-style cinnamon rolls swirled with buttery brown sugar and cinnamon and spread with tangy cream cheese icing while warm.
@@ -228,6 +414,29 @@ S Best cooked and eaten at once.
 W 105 | rising twice
 T Unflavored dental floss slides through the dough for neat slices.
 S Shape the rolls the night before, cover and refrigerate; bring to room temperature for 45 minutes and bake.
+@@ vegetarian = same
+@@ vegan | Vegan Cinnamon Rolls | 40 | 30 | soy, wheat | Big, soft bakery-style cinnamon rolls made with soy milk and vegan butter, swirled with brown sugar and cinnamon and spread with tangy vegan cream cheese icing.
+- 1 1/4 | cups | unsweetened soy milk, warmed to 110°F
+- 2 1/4 | tsp | instant yeast
+- 1/3 | cup | sugar
+- 1/3 | cup | vegan butter, melted, for the dough
+- 4 1/4 | cups | all-purpose flour
+- 1 | tsp | kosher salt
+- 1/2 | cup | vegan butter, softened, for the filling
+- 3/4 | cup | light brown sugar
+- 2 | tbsp | ground cinnamon
+- 4 | oz | vegan cream cheese, softened
+- 1 | cup | powdered sugar
+- 1/2 | tsp | vanilla extract
+# Mix the warm soy milk, yeast, sugar and melted vegan butter. Add the flour and salt and knead for 8 minutes, until smooth and soft. Cover and let rise for 1 to 1 1/2 hours, until doubled.
+# Roll the dough into an 18-by-12-inch rectangle. Spread with the softened vegan butter and sprinkle with the brown sugar and cinnamon.
+# Roll up tightly from a long side and cut into 12 slices. Set in a greased 9-by-13-inch pan, cover and let rise for 45 minutes, until puffy.
+# Heat the oven to 350°F and bake for 25 to 30 minutes, until golden and the centers reach 190°F.
+# Beat the vegan cream cheese, powdered sugar and vanilla until smooth.
+# Spread the icing over the warm rolls and serve.
+W 105 | rising twice
+T Unflavored dental floss slides through the dough for neat slices.
+S Shape the rolls the night before, cover and refrigerate; bring to room temperature for 45 minutes and bake.
 
 @ banana-bread | Banana Bread | 10 | 15 | 60 | eggs, milk, wheat | A moist, deeply banana-flavored loaf with a crackly brown sugar top: the best use for speckled, overripe bananas.
 - 3 | | very ripe bananas, mashed (about 1 1/2 cups)
@@ -247,6 +456,13 @@ S Shape the rolls the night before, cover and refrigerate; bring to room tempera
 T The blacker the bananas, the sweeter and more fragrant the bread.
 T Fold in 3/4 cup toasted walnuts or chocolate chips if you like; walnuts are tree nuts.
 S Keeps, wrapped, for 3 days or frozen in slices for 3 months.
+@@ vegetarian = same
+@@ vegan | Vegan Banana Bread | 15 | 60 | wheat | A moist, deeply banana-flavored loaf made with oil and flaxseed instead of butter and eggs, with a crackly brown sugar top.
+~ unsalted butter, melted => vegetable oil
+~ large eggs => flax eggs (each 1 tbsp ground flaxseed stirred with 3 tbsp water)
+~ Whisk the bananas, butter, brown sugar, eggs and vanilla => Whisk the bananas, oil, brown sugar, flax eggs and vanilla
+T The blacker the bananas, the sweeter and more fragrant the bread.
+T Fold in 3/4 cup toasted walnuts or vegan chocolate chips if you like; walnuts are tree nuts.
 
 @ blueberry-muffins | Blueberry Muffins | 12 | 15 | 22 | eggs, milk, wheat | Tall, tender bakery-style muffins bursting with blueberries, with a hint of lemon and a crunchy sugar top.
 - 2 | cups | all-purpose flour
@@ -264,6 +480,28 @@ S Keeps, wrapped, for 3 days or frozen in slices for 3 months.
 # Whisk the flour, sugar, baking powder and salt in a large bowl.
 # Whisk the butter, eggs, milk, vanilla and lemon zest and stir into the dry ingredients until just combined; a few lumps are fine.
 # Fold in the blueberries. Fill the cups to the top and sprinkle with the coarse sugar.
+# Bake for 5 minutes, then reduce the heat to 375°F and bake for 15 to 17 minutes more, until golden and a toothpick comes out clean.
+T The hot start gives the muffins tall, domed tops.
+T Toss frozen blueberries in 1 tbsp flour and add them straight from the freezer.
+S Keeps airtight for 2 days or frozen for 2 months.
+@@ vegetarian = same
+@@ vegan | Vegan Blueberry Muffins | 15 | 22 | soy, wheat | Tall, tender bakery-style vegan muffins bursting with blueberries, with a hint of lemon and a crunchy sugar top.
+- 2 | cups | all-purpose flour
+- 3/4 | cup | sugar
+- 2 1/2 | tsp | baking powder
+- 1/2 | tsp | baking soda
+- 1/2 | tsp | kosher salt
+- 1 | cup | unsweetened soy milk
+- 1 | tbsp | lemon juice
+- 1/3 | cup | vegetable oil
+- 1 | tsp | vanilla extract
+- 1 | tsp | lemon zest
+- 1 1/2 | cups | blueberries
+- 2 | tbsp | coarse sugar, for sprinkling
+# Heat the oven to 425°F and line a 12-cup muffin tin. Stir the soy milk and lemon juice together and let stand for 5 minutes.
+# Whisk the flour, sugar, baking powder, baking soda and salt in a large bowl.
+# Whisk the soy milk mixture, oil, vanilla and lemon zest and stir into the dry ingredients until just combined; a few lumps are fine.
+# Fold in the blueberries. Fill the cups and sprinkle with the coarse sugar.
 # Bake for 5 minutes, then reduce the heat to 375°F and bake for 15 to 17 minutes more, until golden and a toothpick comes out clean.
 T The hot start gives the muffins tall, domed tops.
 T Toss frozen blueberries in 1 tbsp flour and add them straight from the freezer.
@@ -291,6 +529,29 @@ S Keeps airtight for 2 days or frozen for 2 months.
 T Plum compote (Zwetschgenröster) is the other classic accompaniment.
 T Soak the raisins in 2 tbsp rum for 15 minutes first, the Austrian way.
 S Best eaten straight from the pan. The compote keeps refrigerated for 5 days.
+@@ vegetarian = same
+@@ vegan | Vegan Kaiserschmarrn | 15 | 15 | soy, wheat | A fluffy vegan pancake lightened with whipped aquafaba, torn into pieces in the pan, caramelized and served with warm apple compote.
+- 2 | | tart apples, peeled and diced
+- 2 | tbsp | sugar, for the compote
+- 1 | tbsp | lemon juice
+- 1/4 | cup | water
+- 1 | cup | unsweetened soy milk
+- 1 | cup | all-purpose flour
+- 1 | tsp | baking powder
+- 1/8 | tsp | kosher salt
+- 1/2 | cup | aquafaba (the liquid from a 15-oz can of chickpeas)
+- 2 | tbsp | sugar, for the batter
+- 1/3 | cup | raisins
+- 3 | tbsp | vegan butter, divided
+- 2 | tbsp | powdered sugar, for dusting
+# For the compote, simmer the apples, 2 tbsp sugar, lemon juice and water for 8 to 10 minutes, until soft. Keep warm.
+# Whisk the soy milk, flour, baking powder and salt into a smooth batter. Beat the aquafaba with the 2 tbsp sugar to stiff peaks and fold into the batter.
+# Melt 2 tbsp of the vegan butter in a large nonstick skillet over medium heat. Pour in the batter and scatter with the raisins. Cook for 5 to 6 minutes, until golden underneath.
+# Cut into quarters, flip each and cook for 4 minutes more.
+# Tear into bite-size pieces with two forks, add the remaining vegan butter and a little powdered sugar and toss for 2 minutes, until caramelized and cooked through.
+# Pile onto plates, dust with the remaining powdered sugar and serve with the apple compote.
+T Plum compote (Zwetschgenröster) is the other classic accompaniment.
+S Best eaten straight from the pan. The compote keeps refrigerated for 5 days.
 
 @ dutch-baby | Dutch Baby | 4 | 10 | 20 | eggs, milk, wheat | A dramatic, puffy oven pancake with crisp, golden edges and a custardy center, served straight from the skillet with lemon and powdered sugar.
 - 3 | | large eggs, at room temperature
@@ -310,6 +571,24 @@ S Best eaten straight from the pan. The compote keeps refrigerated for 5 days.
 T Room-temperature ingredients and a very hot pan give the biggest puff.
 T It deflates quickly, so bring it straight to the table.
 S Best eaten immediately.
+@@ vegetarian = same
+@@ vegan | Vegan Lemon Oven Pancake | 10 | 22 | soy, wheat | A thick, golden vegan skillet pancake with crisp edges, baked in a hot cast-iron pan and served with lemon and powdered sugar. It won't puff like an egg-based Dutch baby, but it's every bit as cozy.
+- 1 | cup | all-purpose flour
+- 2 | tbsp | sugar
+- 2 | tsp | baking powder
+- 1/4 | tsp | kosher salt
+- 1 | cup | unsweetened soy milk
+- 1/2 | tsp | vanilla extract
+- 3 | tbsp | vegan butter
+- 1 | | lemon, cut into wedges
+- 2 | tbsp | powdered sugar
+# Put a 10-inch cast-iron skillet in the oven and heat it to 425°F.
+# Whisk the flour, sugar, baking powder and salt, then whisk in the soy milk and vanilla until smooth.
+# Add the vegan butter to the hot skillet and swirl until melted.
+# Pour in the batter and bake for 18 to 22 minutes, until risen, golden and a toothpick comes out clean.
+# Serve at once with lemon wedges squeezed over and a dusting of powdered sugar.
+T A very hot pan gives the crispest edges.
+S Best eaten immediately.
 
 @ tamagoyaki | Tamagoyaki | 2 | 5 | 10 | eggs, soy, wheat | Japan's rolled omelet: thin layers of lightly sweet seasoned egg cooked and rolled one over another into a tender, golden log. A staple of bento boxes and breakfast.
 - 4 | | large eggs
@@ -326,6 +605,26 @@ S Best eaten immediately.
 # Repeat until all the egg is used, then cook the finished roll for 1 minute more on each side until fully set.
 # Rest for 2 minutes in a bamboo mat or paper towel to shape, then slice.
 T Using dashi instead of water makes dashimaki tamago, the savory Kyoto style.
+T Soy sauce usually contains wheat; use tamari labeled gluten-free if needed.
+S Refrigerate for up to 2 days for bento; serve cold or at room temperature.
+@@ vegetarian = same
+@@ vegan | Vegan Tamagoyaki-Style Rolled Omelet | 10 | 15 | soy, wheat | A lightly sweet, golden rolled omelet made from silken tofu and chickpea flour, cooked in thin layers and rolled into a tender log.
+- 7 | oz | silken tofu
+- 1/2 | cup | chickpea flour
+- 1/3 | cup | water
+- 1 | tbsp | sugar
+- 1 | tsp | mirin
+- 1 | tsp | soy sauce
+- 1/4 | tsp | ground turmeric
+- 1/4 | tsp | kala namak (black salt)
+- 1 | tbsp | vegetable oil
+# Blend the tofu, chickpea flour, water, sugar, mirin, soy sauce, turmeric and kala namak until smooth.
+# Heat a rectangular tamagoyaki pan or small nonstick skillet over medium-low heat and wipe with a little oil.
+# Pour in a thin layer of batter and tilt to cover the pan. Cover and cook for 1 to 2 minutes, until set, then roll it from the far side toward you.
+# Push the roll to the far side, oil the pan and pour in another thin layer, lifting the roll so the batter flows under it. When set, roll it back toward you.
+# Repeat until all the batter is used, then cook the finished roll for 1 minute more on each side.
+# Rest for 2 minutes in a bamboo mat or paper towel to shape, then slice.
+T Kala namak, an Indian black salt, gives the omelet an eggy taste.
 T Soy sauce usually contains wheat; use tamari labeled gluten-free if needed.
 S Refrigerate for up to 2 days for bento; serve cold or at room temperature.
 
@@ -351,3 +650,10 @@ S Refrigerate for up to 2 days for bento; serve cold or at room temperature.
 T Street vendors use a mix of mung bean and wheat flour and a crisp fried cracker called baocui; wonton crisps are a home cook's stand-in.
 T Hoisin and chili oil brands vary; check labels for wheat, soy and sesame.
 S Best eaten immediately.
+@@ vegetarian = same
+@@ vegan | Vegan Jianbing | 15 | 15 | soy, wheat, sesame | Northern China's street-cart breakfast crêpe made vegan: a thin pancake topped with a golden chickpea layer, brushed with hoisin and chili and wrapped around crunchy fried wonton crisps, scallions and cilantro.
+~ wonton wrappers => vegan wonton wrappers
+~ large eggs => portions chickpea batter (each 2 tbsp chickpea flour whisked with 3 tbsp water and a pinch of turmeric)
+~ When the top is set, after about 1 minute, crack an egg on top, break the yolk and spread it over the crêpe. Scatter with half the scallions, cilantro and sesame seeds and cook for 2 minutes, until the egg is fully set. => When the top is set, after about 1 minute, spread one portion of the chickpea mixture over the crêpe. Scatter with half the scallions, cilantro and sesame seeds and cook for 2 minutes, until the chickpea layer is set.
+T Most wonton wrappers contain egg; look for egg-free ones, or use crisp rice crackers instead.
+T Hoisin and chili oil brands vary; check labels for wheat, soy and sesame.

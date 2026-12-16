@@ -68,6 +68,9 @@ VERSION_NAMES = DIET_NAMES + ("lighter",)
 NOT_VEGETARIAN = ["chicken", "beef", "pork", "lamb", "mutton", "goat", "bacon", "ham", "sausage", "chorizo", "kielbasa", "salami",
                   "fish", "salmon", "tuna", "anchov", "shrimp", "prawn", "crab", "conch", "squid", "tripe", "oxtail", "gelatin",
                   "veal", "turkey", "duck", "lard", "fish sauce", "oyster sauce", "dashi", "bonito", "catfish", "mackerel",
+                  "haddock", "sea bass", "branzino", "snapper", "hake", "halibut", "trout", "sardine", "bacalhau",
+                  "salt cod", "mussel", "clams", "lobster", "scallop", "octopus", "crawfish", "langoustine", "pancetta",
+                  "guanciale", "prosciutto", "pepperoni", "suet", "liver", "tripe", "andouille",
                   # Made with animal rennet by tradition (Parmesan by law): use a vegetarian hard cheese instead.
                   "parmesan", "parmigiano", "pecorino", "grana padano", "cotija"]
 NOT_VEGAN = NOT_VEGETARIAN + ["egg", "milk", "butter", "cream", "cheese", "yogurt", "yoghurt", "honey", "ghee", "ricotta",
@@ -77,7 +80,7 @@ PLANT_OK = ["coconut milk", "coconut cream", "oat milk", "soy milk", "almond mil
             "egg-free", "no egg", "vegan irish cream", "cashew cream", "oat cream", "soy cream", "dairy-free yogurt", "dairy-free", "nutritional yeast", "mushroom", "creamy", "honeydew", "agave",
             "cheesecloth", "crème de", "creme de", "kombu dashi", "mushroom dashi", "butterfly pea", "buttery", "fish-free", "fishless",
             "chicken-style", "vegetable", "jackfruit", "tofu", "seitan", "tempeh", "vegetarian parmesan-style", "vegetarian pecorino-style",
-            "vegetarian cotija-style", "vegan mayonnaise", "vegan mayo", "dairy-free sour cream", "vegan feta-style cheese", "vegan feta"]
+            "vegetarian cotija-style", "vegan mayonnaise", "vegan mayo", "dairy-free sour cream", "vegan feta-style cheese", "vegan feta", "flax egg", "vegan cream cheese", "cream of tartar", "vegan ice cream", "concha cutter"]
 
 
 def fail(stem, msg):

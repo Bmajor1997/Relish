@@ -30,6 +30,51 @@ T Lumpy waffle batter makes tender waffles. Stop stirring once no dry flour show
 T Hot sauce brands vary; check the label if you are avoiding an allergen.
 S The chicken keeps, covered and refrigerated, for up to 3 days; recrisp on a rack at 400°F for 12 to 15 minutes, to 165°F. Waffles freeze for up to 2 months; toast from frozen. Let used oil cool completely before straining and storing it.
 V Hot honey: warm 1/2 cup honey with 1 tsp red pepper flakes and drizzle instead of maple syrup.
+@@ vegetarian | Fried Oyster Mushrooms and Waffles | 35 | 35 | eggs, milk, wheat | Buttermilk-dipped oyster mushroom clusters fried until craggy and crisp, served on fluffy buttermilk waffles with warm maple syrup and hot sauce.
+~ bone-in chicken thighs and drumsticks => oyster mushrooms, torn into large clusters
+~ Add the chicken, turn to coat, cover and refrigerate for at least 1 hour or up to overnight. => Add the mushrooms and turn to coat. Let them sit for 15 minutes.
+~ to 325°F; it should => to 350°F; it should
+~ Lift the chicken from the buttermilk => Lift the mushrooms from the buttermilk
+~ Fry the chicken in 2 batches, turning now and then, for 12 to 15 minutes, until deep golden and an instant-read thermometer in the thickest part reads at least 165°F (thighs are juicier at 175°F). Keep the oil near 325°F. => Fry the mushrooms in 3 batches, turning once, for 4 to 5 minutes, until deep golden and crisp. Keep the oil near 350°F.
+~ While the chicken fries => While the mushrooms fry
+~ topped with fried chicken => topped with fried mushrooms
+W 0
+T Press the seasoned flour firmly into the folds of the mushrooms; the ruffles turn into the craggy crust.
+T Frying safety: use a deep pot no more than half full, keep a thermometer clipped on, dry tongs only, and a lid nearby to smother a flare-up. Never pour water on hot oil.
+T Lumpy waffle batter makes tender waffles. Stop stirring once no dry flour shows.
+T Hot sauce brands vary; check the label if you are avoiding an allergen.
+S Fried mushrooms are best hot; recrisp leftovers on a rack at 400°F for 5 to 8 minutes. Waffles freeze for up to 2 months; toast from frozen. Let used oil cool completely before straining and storing it.
+@@ vegan | Vegan Fried Oyster Mushrooms and Waffles | 35 | 35 | soy, wheat | Oyster mushroom clusters dipped in tangy soy "buttermilk" and fried until crisp, on egg-free waffles with warm maple syrup and hot sauce.
+- 2 | lb | oyster mushrooms, torn into large clusters
+- 2 1/2 | cups | unsweetened soy milk, divided
+- 2 | tbsp | lemon juice
+- 2 | tsp | hot sauce, plus more to serve
+- 2 1/2 | tsp | kosher salt, divided
+- 1 1/2 | cups | all-purpose flour, for dredging
+- 1 | tsp | smoked paprika
+- 1 | tsp | garlic powder
+- 1/2 | tsp | cayenne
+- 1/2 | tsp | ground black pepper
+- 6 | cups | vegetable oil, for frying
+- 1 3/4 | cups | all-purpose flour, for the waffles
+- 2 | tbsp | sugar
+- 1 | tbsp | baking powder
+- 1/4 | tsp | baking soda
+- 1/3 | cup | vegetable oil, for the waffles
+- 1 | tsp | vanilla extract
+- 1/2 | cup | maple syrup, warmed
+# Stir 1 cup of the soy milk with 1 tbsp of the lemon juice, the hot sauce and 1 1/2 tsp of the salt. Add the mushrooms, turn to coat and let sit for 15 minutes.
+# Heat the frying oil in a heavy, deep pot to 350°F; it should come no more than halfway up the sides. Heat the oven to 200°F and set a rack over a sheet pan.
+# Mix the 1 1/2 cups flour for dredging with the paprika, garlic powder, cayenne, black pepper and 1/2 tsp of the salt. Lift the mushrooms from the soy milk, let the excess drip off and press firmly into the seasoned flour.
+# Fry the mushrooms in 3 batches, turning once, for 4 to 5 minutes, until deep golden and crisp. Drain on the rack and keep warm in the oven.
+# Whisk the 1 3/4 cups waffle flour, sugar, baking powder, baking soda and remaining 1/2 tsp salt. Stir the remaining 1 1/2 cups soy milk with the remaining 1 tbsp lemon juice, the 1/3 cup oil and the vanilla, then stir into the dry ingredients until just combined.
+# Heat a waffle iron and grease it well. Cook the batter according to the iron's directions, 5 to 6 minutes per waffle, until crisp and golden. Keep the waffles warm on the oven rack in a single layer.
+# Serve each waffle topped with fried mushrooms, with the warm maple syrup and extra hot sauce at the table.
+W 0
+T Egg-free waffles stick more easily: grease the iron well and wait until it stops steaming before opening it.
+T Frying safety: use a deep pot no more than half full, keep a thermometer clipped on, dry tongs only, and a lid nearby to smother a flare-up. Never pour water on hot oil.
+T Hot sauce brands vary; check the label if you are avoiding an allergen.
+S Fried mushrooms are best hot; recrisp leftovers on a rack at 400°F for 5 to 8 minutes. Waffles freeze for up to 2 months; toast from frozen.
 
 @ sloppy-joes | Sloppy Joes | 6 | 10 | 25 | fish, wheat | Loose, saucy ground beef simmered with onion, green pepper and a sweet-tangy tomato sauce, piled onto toasted buns. An American lunchroom and weeknight staple that's ready in about half an hour.
 - 1 1/2 | lb | ground beef (85% lean)
@@ -57,6 +102,58 @@ T Toast the buns: a dry, crisp cut side keeps the sauce from soaking straight th
 T Worcestershire sauce contains anchovies. Many buns contain milk, egg, soy or sesame, so check the label for allergies.
 S Refrigerate the filling for up to 4 days or freeze for up to 3 months. Reheat until steaming, to 165°F, adding a splash of water if thick.
 V Turkey Joes: use ground turkey and cook until it reaches 165°F.
+@@ vegetarian | Lentil Sloppy Joes | 10 | 35 | wheat | Brown lentils simmered with onion, green pepper and a sweet-tangy tomato sauce until thick and saucy, piled onto toasted buns.
+- 2 | tbsp | olive oil
+- 1 1/2 | lb | cooked brown lentils (from a 15-oz can or 3/4 cup dried), drained
+- 1 |  | yellow onion, finely chopped
+- 1 |  | green bell pepper, finely chopped
+- 2 | cloves | garlic, minced
+- 1 | cup | tomato sauce
+- 1/3 | cup | ketchup
+- 2 | tbsp | tomato paste
+- 1 | tbsp | brown sugar
+- 1 | tbsp | vegan Worcestershire sauce
+- 2 | tsp | yellow mustard
+- 1 | tsp | chili powder
+- 1/2 | tsp | kosher salt
+- 1/4 | tsp | ground black pepper
+- 1/4 | cup | water
+- 6 |  | burger buns, split and toasted
+-  |  | dill pickle slices, to serve
+~ hamburger buns => burger buns
+~ ground beef (85% lean) => cooked brown lentils (from a 15-oz can or 3/4 cup dried), drained
+~ Brown the ground beef in a large skillet over medium-high heat, breaking it up, for 5 to 6 minutes. Spoon off all but about 1 tbsp of the fat. => Heat 2 tbsp olive oil in a large skillet over medium heat.
+~ Worcestershire sauce => vegan Worcestershire sauce
+~ until thick enough to mound on a spoon and the beef reaches 160°F => mashing some of the lentils with the spoon, until thick enough to mound on a spoon
+T Toast the buns: a dry, crisp cut side keeps the sauce from soaking straight through.
+T Use 1 1/2 cans of lentils, or 3/4 cup dried lentils simmered in water for 20 to 25 minutes until tender. Many buns contain milk, egg, soy or sesame, so check the label for allergies.
+S Refrigerate the filling for up to 4 days or freeze for up to 3 months. Reheat until steaming, adding a splash of water if thick.
+@@ vegan | Vegan Lentil Sloppy Joes | 10 | 35 | wheat | Brown lentils simmered with onion, green pepper and a sweet-tangy tomato sauce until thick and saucy, piled onto toasted vegan buns.
+- 2 | tbsp | olive oil
+- 1 1/2 | lb | cooked brown lentils (from a 15-oz can or 3/4 cup dried), drained
+- 1 |  | yellow onion, finely chopped
+- 1 |  | green bell pepper, finely chopped
+- 2 | cloves | garlic, minced
+- 1 | cup | tomato sauce
+- 1/3 | cup | ketchup
+- 2 | tbsp | tomato paste
+- 1 | tbsp | brown sugar
+- 1 | tbsp | vegan Worcestershire sauce
+- 2 | tsp | yellow mustard
+- 1 | tsp | chili powder
+- 1/2 | tsp | kosher salt
+- 1/4 | tsp | ground black pepper
+- 1/4 | cup | water
+- 6 |  | vegan burger buns, split and toasted
+-  |  | dill pickle slices, to serve
+~ ground beef (85% lean) => cooked brown lentils (from a 15-oz can or 3/4 cup dried), drained
+~ hamburger buns, split and toasted => vegan burger buns, split and toasted
+~ Brown the ground beef in a large skillet over medium-high heat, breaking it up, for 5 to 6 minutes. Spoon off all but about 1 tbsp of the fat. => Heat 2 tbsp olive oil in a large skillet over medium heat.
+~ Worcestershire sauce => vegan Worcestershire sauce
+~ until thick enough to mound on a spoon and the beef reaches 160°F => mashing some of the lentils with the spoon, until thick enough to mound on a spoon
+T Toast the buns: a dry, crisp cut side keeps the sauce from soaking straight through.
+T Use 1 1/2 cans of lentils, or 3/4 cup dried lentils simmered in water for 20 to 25 minutes until tender.
+S Refrigerate the filling for up to 4 days or freeze for up to 3 months. Reheat until steaming, adding a splash of water if thick.
 
 @ nashville-hot-chicken | Nashville Hot Chicken | 4 | 30 | 45 | eggs, milk, wheat | Tennessee's fiery fried chicken: pickle-brined, buttermilk-dredged and fried until craggy, then brushed with a glossy cayenne oil while it's hot. Served the Nashville way on white bread with dill pickles.
 - 3 | lb | bone-in chicken thighs and drumsticks
@@ -88,6 +185,35 @@ T Make it milder with 1 1/2 tbsp cayenne, or hotter by adding 1 tsp ground haban
 T Frying safety: never fill the pot more than halfway, keep the thermometer on, and keep a lid nearby. Wash hands, boards and tongs after touching raw chicken.
 T The ladled oil is very hot. Use a metal ladle and a heatproof bowl, and let it cool for a minute before whisking in the spices.
 S Refrigerate leftovers for up to 3 days. Reheat on a rack at 400°F for 12 to 15 minutes until 165°F in the center. The bread is best fresh.
+@@ vegetarian | Nashville Hot Cauliflower | 30 | 35 | eggs, milk, wheat | Pickle-brined cauliflower dredged twice and fried until craggy, then brushed with glossy cayenne oil and served on white bread with dill pickles.
+~ bone-in chicken thighs and drumsticks => cauliflower (2 small heads), cut into large florets
+~ Put the chicken in a bowl with the pickle brine, cover and refrigerate for at least 2 hours or up to 8 hours. => Toss the cauliflower with the pickle brine and let sit for 20 minutes.
+~ Drain the chicken and pat dry. => Drain the cauliflower and pat dry.
+~ Fry in 2 batches for 13 to 16 minutes, turning occasionally, until deep brown and the thickest piece reaches at least 165°F on an instant-read thermometer. => Fry in 3 batches for 5 to 7 minutes, turning occasionally, until deep brown and a knife slides easily into the thickest floret.
+~ over the hot chicken => over the hot cauliflower
+W 0
+T The double dredge builds the craggy crust that holds onto the hot oil.
+T Make it milder with 1 1/2 tbsp cayenne, or hotter by adding 1 tsp ground habanero.
+T Frying safety: never fill the pot more than halfway, keep the thermometer on, and keep a lid nearby.
+T The ladled oil is very hot. Use a metal ladle and a heatproof bowl, and let it cool for a minute before whisking in the spices.
+S Best eaten hot. Recrisp leftovers on a rack at 425°F for 8 to 10 minutes. The bread is best fresh.
+@@ vegan | Vegan Nashville Hot Cauliflower | 30 | 35 | soy, wheat | Pickle-brined cauliflower dipped in soy milk batter, fried until craggy and brushed with cayenne oil, on white bread with dill pickles.
+~ bone-in chicken thighs and drumsticks => cauliflower (2 small heads), cut into large florets
+~ buttermilk => unsweetened soy milk
+~ large egg => flax egg (1 tbsp ground flaxseed stirred with 3 tbsp water)
+~ white sandwich bread => vegan white sandwich bread
+~ Put the chicken in a bowl with the pickle brine, cover and refrigerate for at least 2 hours or up to 8 hours. => Toss the cauliflower with the pickle brine and let sit for 20 minutes.
+~ Whisk the buttermilk, egg and hot sauce => Whisk the soy milk, flax egg and hot sauce
+~ Drain the chicken and pat dry. => Drain the cauliflower and pat dry.
+~ dip in the buttermilk mixture => dip in the soy milk mixture
+~ Fry in 2 batches for 13 to 16 minutes, turning occasionally, until deep brown and the thickest piece reaches at least 165°F on an instant-read thermometer. => Fry in 3 batches for 5 to 7 minutes, turning occasionally, until deep brown and a knife slides easily into the thickest floret.
+~ over the hot chicken => over the hot cauliflower
+W 0
+T The double dredge builds the craggy crust that holds onto the hot oil.
+T Make it milder with 1 1/2 tbsp cayenne, or hotter by adding 1 tsp ground habanero.
+T Frying safety: never fill the pot more than halfway, keep the thermometer on, and keep a lid nearby.
+T Many sandwich breads contain milk or egg; choose one labeled vegan.
+S Best eaten hot. Recrisp leftovers on a rack at 425°F for 8 to 10 minutes. The bread is best fresh.
 
 @ chicken-fried-steak | Chicken-Fried Steak with Cream Gravy | 4 | 20 | 25 | eggs, milk, wheat | Tenderized beef steaks breaded and pan-fried like fried chicken, then smothered in peppery white cream gravy made in the same skillet. A Texas diner and Southern Sunday favorite.
 - 1 1/4 | lb | cube steak (tenderized beef bottom round), cut into 4 pieces
@@ -110,6 +236,29 @@ T Cube steak is already tenderized; if you buy plain round steak, pound it thin 
 T Let the breaded steaks rest before frying so the coating doesn't slide off.
 T Keep the raw-meat flour and egg dishes away from finished food and discard any leftover dredge.
 S Best eaten right away. Refrigerate leftovers for up to 3 days; reheat the steaks on a rack at 400°F until hot, to 165°F, and the gravy gently with a splash of milk.
+V Serve with mashed potatoes and green beans for the classic diner plate.
+@@ vegetarian | Chicken-Fried Portobellos with Cream Gravy | 20 | 25 | eggs, milk, wheat | Meaty portobello caps breaded and pan-fried diner-style, then smothered in peppery white cream gravy made in the same skillet.
+~ cube steak (tenderized beef bottom round), cut into 4 pieces => large portobello mushroom caps (4 to 6), stems and gills removed
+~ Pat the steaks dry. If they are thicker than 1/4 inch, pound them thinner between sheets of plastic wrap. => Wipe the mushroom caps clean and press each one gently with your palm to flatten it a little.
+~ Dredge each steak => Dredge each cap
+~ Fry 2 steaks at a time for 3 to 4 minutes per side, until deep golden and the beef is cooked through to at least 145°F. => Fry 2 caps at a time for 3 to 4 minutes per side, until deep golden and tender in the center.
+~ Serve the steaks => Serve the mushrooms
+T Scrape out the dark gills with a spoon so the gravy stays white.
+T Let the breaded caps rest before frying so the coating doesn't slide off.
+S Best eaten right away. Refrigerate leftovers for up to 3 days; reheat the mushrooms on a rack at 400°F until hot, and the gravy gently with a splash of milk.
+@@ vegan | Vegan Chicken-Fried Portobellos with Pepper Gravy | 20 | 25 | soy, wheat | Portobello caps breaded and pan-fried diner-style, smothered in a peppery soy milk gravy made in the same skillet.
+~ cube steak (tenderized beef bottom round), cut into 4 pieces => large portobello mushroom caps (4 to 6), stems and gills removed
+~ large eggs => flax eggs (each 1 tbsp ground flaxseed stirred with 3 tbsp water)
+~ whole milk => unsweetened soy milk
+~ Pat the steaks dry. If they are thicker than 1/4 inch, pound them thinner between sheets of plastic wrap. => Wipe the mushroom caps clean and press each one gently with your palm to flatten it a little.
+~ Whisk the eggs with 1/4 cup of the milk => Whisk the flax eggs with 1/4 cup of the soy milk
+~ Dredge each steak in the seasoned flour, dip in the egg, then dredge again => Dredge each cap in the seasoned flour, dip in the soy milk mixture, then dredge again
+~ Fry 2 steaks at a time for 3 to 4 minutes per side, until deep golden and the beef is cooked through to at least 145°F. => Fry 2 caps at a time for 3 to 4 minutes per side, until deep golden and tender in the center.
+~ remaining 2 cups milk => remaining 2 cups soy milk
+~ Serve the steaks => Serve the mushrooms
+T Scrape out the dark gills with a spoon so the gravy stays pale. Unsweetened, unflavored soy milk makes the creamiest gravy.
+T Let the breaded caps rest before frying so the coating doesn't slide off.
+S Best eaten right away. Refrigerate leftovers for up to 3 days; reheat the mushrooms on a rack at 400°F until hot, and the gravy gently with a splash of soy milk.
 V Serve with mashed potatoes and green beans for the classic diner plate.
 
 @ salisbury-steak | Salisbury Steak with Mushroom Gravy | 4 | 15 | 30 | eggs, fish, milk, wheat | Seasoned ground beef patties seared, then simmered in a rich onion and mushroom gravy. Classic American comfort food, far better from scratch than from a TV-dinner tray.
@@ -140,6 +289,62 @@ T A thermometer is the only reliable way to tell ground beef is done: 160°F in 
 T Worcestershire sauce contains anchovies; broth and breadcrumbs can contain other allergens, so check the labels.
 S Refrigerate in the gravy for up to 3 days or freeze for up to 3 months. Reheat covered over low heat until the patties reach 165°F.
 V Serve over mashed potatoes or buttered egg noodles.
+@@ vegetarian | Lentil-Mushroom Salisbury Steaks with Mushroom Gravy | 20 | 35 | eggs, milk, soy, wheat | Hearty lentil and mushroom patties seared, then simmered in a rich onion and mushroom gravy.
+- 1 | can | brown lentils (15 oz), drained, rinsed and patted dry
+- 4 | oz | cremini mushrooms, finely chopped, for the patties
+- 1/2 | cup | dried breadcrumbs
+- 1 | | large egg
+- 1 | tbsp | ketchup
+- 1 | tbsp | soy sauce
+- 2 | tsp | vegan Worcestershire sauce, divided
+- 1 | tsp | dijon mustard
+- 1/2 | tsp | garlic powder
+- 1 | tsp | kosher salt, divided
+- 1/2 | tsp | ground black pepper
+- 3 | tbsp | vegetable oil, divided
+- 2 | tbsp | unsalted butter
+- 1 | | yellow onion, thinly sliced
+- 8 | oz | cremini mushrooms, sliced
+- 2 | tbsp | all-purpose flour
+- 2 | cups | low-sodium vegetable broth
+- 1 | tbsp | chopped fresh parsley
+# Heat 1 tbsp of the oil in a large skillet over medium-high heat and cook the chopped mushrooms for 5 minutes, until dry and browned. Let cool for a few minutes.
+# Mash the lentils roughly with a fork. Mix in the cooked mushrooms, breadcrumbs, egg, ketchup, soy sauce, 1 tsp of the Worcestershire sauce, mustard, garlic powder, 1/2 tsp of the salt and the pepper. Shape into 4 oval patties about 3/4 inch thick and chill for 10 minutes.
+# Heat the remaining 2 tbsp oil in the skillet over medium heat. Brown the patties for 3 to 4 minutes per side, turning gently. Move them to a plate.
+# Melt the butter in the skillet. Add the onion and sliced mushrooms with the remaining 1/2 tsp salt and cook for 8 minutes, until browned.
+# Sprinkle in the flour and stir for 1 minute. Gradually stir in the broth and remaining 1 tsp Worcestershire sauce, scraping up the browned bits, and simmer for 3 minutes.
+# Return the patties to the skillet and spoon the gravy over them. Simmer gently for 5 minutes, until hot through. Sprinkle with parsley and serve.
+T Patting the lentils dry and chilling the patties helps them hold together; turn them with a wide spatula.
+T Broth and breadcrumbs can contain allergens, so check the labels.
+S Refrigerate in the gravy for up to 3 days. Reheat covered over low heat until hot.
+V Serve over mashed potatoes or buttered egg noodles.
+@@ vegan | Vegan Lentil-Mushroom Salisbury Steaks | 20 | 35 | soy, wheat | Lentil and mushroom patties seared, then simmered in a rich onion and mushroom gravy.
+- 1 | can | brown lentils (15 oz), drained, rinsed and patted dry
+- 4 | oz | cremini mushrooms, finely chopped, for the patties
+- 1/2 | cup | vegan dried breadcrumbs
+- 1 | tbsp | ground flaxseed mixed with 3 tbsp water
+- 1 | tbsp | ketchup
+- 1 | tbsp | soy sauce
+- 2 | tsp | vegan Worcestershire sauce, divided
+- 1 | tsp | dijon mustard
+- 1/2 | tsp | garlic powder
+- 1 | tsp | kosher salt, divided
+- 1/2 | tsp | ground black pepper
+- 5 | tbsp | olive oil, divided
+- 1 | | yellow onion, thinly sliced
+- 8 | oz | cremini mushrooms, sliced
+- 2 | tbsp | all-purpose flour
+- 2 | cups | low-sodium vegetable broth
+- 1 | tbsp | chopped fresh parsley
+# Heat 1 tbsp of the oil in a large skillet over medium-high heat and cook the chopped mushrooms for 5 minutes, until dry and browned. Let cool for a few minutes. Stir the flaxseed and water together and let it thicken.
+# Mash the lentils roughly with a fork. Mix in the cooked mushrooms, breadcrumbs, flaxseed mixture, ketchup, soy sauce, 1 tsp of the Worcestershire sauce, mustard, garlic powder, 1/2 tsp of the salt and the pepper. Shape into 4 oval patties about 3/4 inch thick and chill for 10 minutes.
+# Heat 2 tbsp of the oil in the skillet over medium heat. Brown the patties for 3 to 4 minutes per side, turning gently. Move them to a plate.
+# Add the remaining 2 tbsp oil, the onion and sliced mushrooms with the remaining 1/2 tsp salt and cook for 8 minutes, until browned.
+# Sprinkle in the flour and stir for 1 minute. Gradually stir in the broth and remaining 1 tsp Worcestershire sauce, scraping up the browned bits, and simmer for 3 minutes.
+# Return the patties to the skillet and spoon the gravy over them. Simmer gently for 5 minutes, until hot through. Sprinkle with parsley and serve.
+T Patting the lentils dry and chilling the patties helps them hold together; turn them with a wide spatula.
+T Broth and breadcrumbs can contain allergens, so check the labels.
+S Refrigerate in the gravy for up to 3 days. Reheat covered over low heat until hot.
 
 @ shrimp-po-boy | Shrimp Po'boy | 4 | 30 | 15 | eggs, milk, shellfish, wheat | New Orleans' famous sandwich: cornmeal-crusted fried shrimp stuffed into crackly French bread with tangy remoulade, shredded lettuce, tomato and pickles. Get it "dressed," as they say on the Gulf Coast.
 - 1 1/2 | lb | large shrimp, peeled and deveined
@@ -171,6 +376,29 @@ T Cajun seasoning blends vary; check the label for salt and allergens.
 T Frying safety: fry in small batches so the oil stays hot, and keep a lid nearby. Keep raw shrimp and its coating bowls away from the finished sandwich.
 S Remoulade keeps, refrigerated, for up to 5 days. Fried shrimp are best hot; refrigerate leftovers within 2 hours for up to 2 days and recrisp in a 400°F oven until hot.
 V Oyster po'boy: use 24 shucked oysters, fried for 2 to 3 minutes until the edges curl.
+@@ vegetarian | Fried Oyster Mushroom Po'boy | 30 | 15 | eggs, milk, wheat | Cornmeal-crusted fried oyster mushrooms stuffed into crackly French bread with tangy remoulade, shredded lettuce, tomato and pickles.
+~ large shrimp, peeled and deveined => oyster mushrooms, torn into bite-size pieces
+~ Pat the shrimp dry. => Pat the mushrooms dry.
+~ Fry in batches for 2 to 3 minutes, until golden and the shrimp are opaque and firm, at least 145°F inside. => Fry in batches for 3 to 4 minutes, until golden and crisp.
+~ and the hot shrimp => and the hot mushrooms
+T Look for French bread with a thin, crackly crust and airy middle; dense baguettes make the sandwich chewy.
+T Cajun seasoning blends vary; check the label for salt and allergens.
+T Frying safety: fry in small batches so the oil stays hot, and keep a lid nearby.
+S Remoulade keeps, refrigerated, for up to 5 days. Fried mushrooms are best hot; recrisp leftovers in a 400°F oven.
+@@ vegan | Vegan Fried Oyster Mushroom Po'boy | 30 | 15 | soy, wheat | Cornmeal-crusted oyster mushrooms in crackly French bread with vegan remoulade, lettuce, tomato and pickles.
+~ large shrimp, peeled and deveined => oyster mushrooms, torn into bite-size pieces
+~ mayonnaise => vegan mayonnaise
+~ large egg => flax egg (1 tbsp ground flaxseed stirred with 3 tbsp water)
+~ whole milk => unsweetened soy milk
+~ French bread loaves => vegan French bread loaves
+~ Whisk the egg and milk => Whisk the flax egg and soy milk
+~ Pat the shrimp dry. Dip them in the egg mixture => Pat the mushrooms dry. Dip them in the soy milk mixture
+~ Fry in batches for 2 to 3 minutes, until golden and the shrimp are opaque and firm, at least 145°F inside. => Fry in batches for 3 to 4 minutes, until golden and crisp.
+~ and the hot shrimp => and the hot mushrooms
+T Most French bread is made without milk or egg, but check the label.
+T Cajun seasoning blends vary; check the label for salt and allergens.
+T Frying safety: fry in small batches so the oil stays hot, and keep a lid nearby.
+S Remoulade keeps, refrigerated, for up to 5 days. Fried mushrooms are best hot; recrisp leftovers in a 400°F oven.
 
 @ reuben-sandwich | Reuben Sandwich | 4 | 15 | 12 | eggs, milk, wheat | Corned beef, Swiss cheese, sauerkraut and Russian dressing griddled on buttered rye until crisp and melty. The New York deli sandwich at its most indulgent.
 - 1/3 | cup | mayonnaise
@@ -193,6 +421,53 @@ T Low heat lets the cheese melt before the rye burns.
 T Rye bread usually contains wheat flour; deli meats and dressings vary, so check labels for allergens.
 S The dressing keeps for up to 5 days refrigerated. Reubens are best griddled to order; refrigerate leftover corned beef for up to 4 days.
 V Rachel: swap the corned beef for sliced turkey and the sauerkraut for coleslaw.
+@@ vegetarian | Mushroom Reuben | 15 | 20 | eggs, milk, soy, wheat | Seared smoky mushrooms, Swiss cheese, sauerkraut and Russian dressing griddled on buttered rye until crisp and melty.
+- 1/3 | cup | mayonnaise
+- 2 | tbsp | ketchup
+- 1 | tbsp | prepared horseradish
+- 1 | tbsp | dill pickle relish
+- 1/4 | tsp | smoked paprika
+- 8 | slices | rye bread
+- 1 | lb | cremini or portobello mushrooms, thinly sliced
+- 1 | tbsp | soy sauce
+- 1 | tbsp | vegetable oil
+- 8 | slices | Swiss cheese
+- 1 | cup | sauerkraut, well drained and squeezed dry
+- 3 | tbsp | unsalted butter, softened
+~ thinly sliced corned beef => cremini or portobello mushrooms, thinly sliced
+~ Warm the corned beef in a covered skillet over low heat with 1 tbsp water for 3 to 4 minutes, until steaming. => Cook the mushrooms in the oil in a large skillet over medium-high heat for 8 minutes, until browned, then stir in the soy sauce and a pinch of smoked paprika.
+~ the corned beef => the mushrooms
+T Squeeze the sauerkraut dry. Wet kraut makes soggy bread.
+T Low heat lets the cheese melt before the rye burns.
+T Rye bread usually contains wheat flour; dressings vary, so check labels for allergens.
+S The dressing keeps for up to 5 days refrigerated. The mushrooms keep for 3 days; griddle the sandwiches to order.
+@@ vegan | Vegan Mushroom Reuben | 15 | 20 | soy, wheat | Seared smoky mushrooms, sauerkraut and vegan Russian dressing griddled on rye until crisp.
+- 1/3 | cup | vegan mayonnaise
+- 2 | tbsp | ketchup
+- 1 | tbsp | prepared horseradish
+- 1 | tbsp | dill pickle relish
+- 1/4 | tsp | smoked paprika
+- 8 | slices | vegan rye bread
+- 1 | lb | cremini or portobello mushrooms, thinly sliced
+- 1 | tbsp | soy sauce
+- 1 | tbsp | vegetable oil
+- 8 | slices | vegan cheese slices
+- 1 | cup | sauerkraut, well drained and squeezed dry
+- 3 | tbsp | vegan butter, softened
+~ thinly sliced corned beef => cremini or portobello mushrooms, thinly sliced
+~ mayonnaise => vegan mayonnaise
+~ Swiss cheese => vegan cheese slices
+~ rye bread => vegan rye bread
+~ unsalted butter, softened => vegan butter, softened
+~ Warm the corned beef in a covered skillet over low heat with 1 tbsp water for 3 to 4 minutes, until steaming. => Cook the mushrooms in the oil in a large skillet over medium-high heat for 8 minutes, until browned, then stir in the soy sauce and a pinch of smoked paprika.
+~ the corned beef => the mushrooms
+~ a slice of Swiss cheese => a slice of vegan cheese
+~ another slice of Swiss => another slice of vegan cheese
+~ Butter the outsides => Spread vegan butter on the outsides
+~ the cheese melts => the vegan cheese softens
+T Squeeze the sauerkraut dry. Wet kraut makes soggy bread.
+T Some rye breads contain milk or honey; choose one labeled vegan.
+S The dressing keeps for up to 5 days refrigerated. The mushrooms keep for 3 days; griddle the sandwiches to order.
 
 @ corn-dogs | Corn Dogs | 8 | 20 | 20 | eggs, milk, wheat | Hot dogs on sticks dipped in a slightly sweet cornmeal batter and fried until puffed and golden. The state-fair favorite, made at home with a batter that clings evenly.
 - 8 | | all-beef hot dogs
@@ -218,6 +493,23 @@ T Hot dogs are precooked but should still be heated until steaming, 165°F, espe
 T Frying safety: keep the stick ends away from the flame, don't crowd the pot, and keep a lid nearby. Never leave hot oil unattended.
 S Refrigerate cooled corn dogs for up to 3 days or freeze for up to 2 months. Reheat on a rack at 375°F for 10 to 15 minutes, until 165°F inside.
 V Mini corn dogs: cut each hot dog into 3 pieces and fry on toothpicks for 2 to 3 minutes.
+@@ vegetarian | Veggie Corn Dogs | 20 | 20 | eggs, milk, soy, wheat | Plant-based hot dogs dipped in a slightly sweet cornmeal batter and fried until puffed and golden.
+~ all-beef hot dogs => plant-based hot dogs
+~ and the hot dog is steaming hot, 165°F in the center => and the hot dog is hot through
+T Drying and flouring the hot dogs is the trick that keeps the batter from sliding off.
+T Plant-based hot dogs vary; many contain soy or wheat gluten, so check the label.
+T Frying safety: keep the stick ends away from the flame, don't crowd the pot, and keep a lid nearby. Never leave hot oil unattended.
+S Refrigerate cooled corn dogs for up to 3 days or freeze for up to 2 months. Reheat on a rack at 375°F for 10 to 15 minutes, until hot through.
+@@ vegan | Vegan Corn Dogs | 20 | 20 | soy, wheat | Plant-based hot dogs in an egg-free cornmeal batter, fried until puffed and golden.
+~ all-beef hot dogs => plant-based hot dogs
+~ large egg => flax egg (1 tbsp ground flaxseed stirred with 3 tbsp water)
+~ whole milk => unsweetened soy milk, plus 2 tbsp if needed
+~ Whisk in the egg and milk until smooth and thick. => Whisk in the flax egg and soy milk until smooth and thick enough to coat a spoon, adding a little more soy milk if needed.
+~ and the hot dog is steaming hot, 165°F in the center => and the hot dog is hot through
+T Drying and flouring the hot dogs is the trick that keeps the batter from sliding off.
+T Plant-based hot dogs vary; many contain soy or wheat gluten, so check the label.
+T Frying safety: keep the stick ends away from the flame, don't crowd the pot, and keep a lid nearby. Never leave hot oil unattended.
+S Refrigerate cooled corn dogs for up to 3 days or freeze for up to 2 months. Reheat on a rack at 375°F for 10 to 15 minutes, until hot through.
 
 @ lowcountry-boil | Lowcountry Boil | 6 | 15 | 40 | milk, shellfish | South Carolina's one-pot shrimp boil, also called Frogmore stew: red potatoes, smoked sausage, sweet corn and shell-on shrimp simmered in a spicy, seasoned broth and tipped out onto a newspaper-lined table.
 - 1/3 | cup | Old Bay seasoning
@@ -243,6 +535,24 @@ T Old Bay seasoning is salty; taste the broth before adding more salt. Smoked sa
 T Keep the raw shrimp cold until it goes into the pot, and use a clean platter for serving.
 S Refrigerate leftovers within 2 hours for up to 2 days. Eat the shrimp cold, or reheat everything briefly in a little simmering broth until steaming, to 165°F.
 V Add 2 lb of cleaned live clams with the corn; discard any that don't open.
+@@ vegetarian | Vegetable Lowcountry Boil | 15 | 35 | milk | Red potatoes, sweet corn, mushrooms and artichoke hearts boiled in a spicy Old Bay broth and tipped out onto the table with melted butter and lemon.
+~ smoked sausage (kielbasa), cut into 2-inch pieces => whole cremini mushrooms
+~ large shell-on shrimp => canned artichoke hearts, drained and halved
+~ Add the sausage and boil for 5 minutes => Add the mushrooms and boil for 5 minutes
+~ Turn off the heat, stir in the shrimp, cover and let sit for 3 to 5 minutes, until the shrimp are pink, opaque and firm (145°F). => Turn off the heat, stir in the artichoke hearts, cover and let sit for 3 minutes to warm through.
+T Old Bay seasoning is salty; taste the broth before adding more salt.
+T Add 1 lb green beans with the corn for more color.
+S Refrigerate leftovers within 2 hours for up to 3 days. Reheat briefly in a little simmering broth until steaming.
+@@ vegan | Vegan Lowcountry Boil | 15 | 35 | - | Red potatoes, sweet corn, mushrooms and artichoke hearts boiled in a spicy Old Bay broth, served with garlicky olive oil and lemon.
+~ smoked sausage (kielbasa), cut into 2-inch pieces => whole cremini mushrooms
+~ large shell-on shrimp => canned artichoke hearts, drained and halved
+~ unsalted butter, melted => olive oil, warmed with 1 grated garlic clove
+~ Add the sausage and boil for 5 minutes => Add the mushrooms and boil for 5 minutes
+~ Turn off the heat, stir in the shrimp, cover and let sit for 3 to 5 minutes, until the shrimp are pink, opaque and firm (145°F). => Turn off the heat, stir in the artichoke hearts, cover and let sit for 3 minutes to warm through.
+~ with the melted butter => with the garlic oil
+T Old Bay seasoning is salty; taste the broth before adding more salt.
+T Add 1 lb green beans with the corn for more color.
+S Refrigerate leftovers within 2 hours for up to 3 days. Reheat briefly in a little simmering broth until steaming.
 
 @ brunswick-stew | Brunswick Stew | 8 | 25 | 90 | fish | A thick, smoky-tangy Southern barbecue stew of chicken, pulled pork, lima beans, corn and tomatoes. Georgia and Virginia both claim it; everyone agrees it belongs beside barbecue.
 - 1 1/2 | lb | chicken thighs, boneless and skinless
@@ -274,6 +584,20 @@ T Barbecue sauce can contain anchovies (in Worcestershire), soy or wheat; check 
 T Stir often near the end. Thick stew scorches easily on the bottom.
 S Brunswick stew tastes even better the next day. Cool quickly, refrigerate for up to 4 days or freeze for up to 3 months, and reheat until steaming, 165°F.
 V Swap the lima beans for butter beans or frozen okra.
+@@ vegetarian | Smoky Vegetable Brunswick Stew | 25 | 70 | - | A thick, smoky-tangy Southern stew of mushrooms, white beans, lima beans, corn and tomatoes, made for serving beside barbecue.
+~ chicken thighs, boneless and skinless => cremini mushrooms, quartered
+~ low-sodium chicken broth => low-sodium vegetable broth
+~ chicken broth, barbecue sauce => vegetable broth, barbecue sauce
+~ Worcestershire sauce => vegan Worcestershire sauce
+~ pulled pork (cooked smoked pork shoulder) => cooked white beans (from 2 cans), drained
+~ Add the whole chicken thighs and the potato. Cover and simmer gently for 30 minutes, until the chicken reaches 165°F and is tender. => Add the mushrooms and the potato. Cover and simmer gently for 20 minutes, until the potato is tender.
+~ Lift out the chicken, shred it with two forks and return it to the pot with the pulled pork, lima beans and corn. => Stir in the white beans, lima beans, corn and 1 tsp more smoked paprika.
+~ for 45 minutes, until thick => for 35 minutes, until thick
+T Mash a few of the white beans against the pot to thicken the stew.
+T Barbecue sauce can contain soy or wheat, and some contain anchovies; check the label.
+T Stir often near the end. Thick stew scorches easily on the bottom.
+S Tastes even better the next day. Refrigerate for up to 4 days or freeze for up to 3 months, and reheat until steaming.
+@@ vegan = vegetarian
 
 @ chicken-and-dumplings | Chicken and Dumplings | 6 | 25 | 60 | milk, wheat | Tender chicken in a creamy, herb-flecked broth with fluffy drop dumplings steamed right on top. The cozy Southern one-pot dinner for cold nights.
 - 2 | lb | chicken thighs, boneless and skinless
@@ -304,6 +628,61 @@ T Keep the lid on while the dumplings steam; peeking lets the steam out and make
 T A dumpling is done when a toothpick comes out clean from its center.
 S Best fresh, as the dumplings soak up broth. Refrigerate leftovers for up to 3 days and reheat gently with a splash of broth until steaming, 165°F.
 V Rolled dumplings: roll the dough 1/8 inch thick, cut into strips and simmer for 12 to 15 minutes.
+@@ vegetarian | Mushroom and White Bean Dumplings | 25 | 50 | milk, wheat | Mushrooms and white beans in a creamy, herb-flecked broth with fluffy drop dumplings steamed right on top.
+- 2 | lb | cremini mushrooms, quartered
+- 1 | can | white beans (15 oz), drained
+- 2 | tbsp | unsalted butter
+- 1 |  | yellow onion, diced
+- 2 |  | carrots, diced
+- 2 | stalks | celery, diced
+- 2 | cloves | garlic, minced
+- 1/4 | cup | all-purpose flour, for the stew
+- 6 | cups | low-sodium vegetable broth
+- 2 | sprigs | fresh thyme
+- 1 |  | bay leaf
+- 1 1/2 | tsp | kosher salt, divided
+- 1/2 | tsp | ground black pepper
+- 1/2 | cup | heavy cream
+- 2 | cups | all-purpose flour, for the dumplings
+- 1 | tbsp | baking powder
+- 4 | tbsp | cold unsalted butter, for the dumplings
+- 3/4 | cup | whole milk
+- 2 | tbsp | chopped fresh parsley
+~ chicken thighs, boneless and skinless => cremini mushrooms, quartered
+~ low-sodium chicken broth => low-sodium vegetable broth
+~ Add the chicken thighs and simmer, partly covered, for 25 minutes, until the chicken reaches 165°F. Lift out the chicken, shred it and return it to the pot. Remove => Add the mushrooms and 1 can (15 oz) white beans, drained, and simmer, partly covered, for 15 minutes. Remove
+S Best fresh, as the dumplings soak up broth. Refrigerate leftovers for up to 3 days and reheat gently with a splash of broth until steaming.
+@@ vegan | Vegan Mushroom and White Bean Dumplings | 25 | 50 | soy, wheat | Mushrooms and white beans in a creamy, herb-flecked broth with fluffy drop dumplings steamed on top.
+- 2 | lb | cremini mushrooms, quartered
+- 1 | can | white beans (15 oz), drained
+- 2 | tbsp | vegan butter
+- 1 |  | yellow onion, diced
+- 2 |  | carrots, diced
+- 2 | stalks | celery, diced
+- 2 | cloves | garlic, minced
+- 1/4 | cup | all-purpose flour, for the stew
+- 6 | cups | low-sodium vegetable broth
+- 2 | sprigs | fresh thyme
+- 1 |  | bay leaf
+- 1 1/2 | tsp | kosher salt, divided
+- 1/2 | tsp | ground black pepper
+- 1/2 | cup | unsweetened soy milk
+- 2 | cups | all-purpose flour, for the dumplings
+- 1 | tbsp | baking powder
+- 4 | tbsp | cold vegan butter, for the dumplings
+- 3/4 | cup | unsweetened soy milk
+- 2 | tbsp | chopped fresh parsley
+~ chicken thighs, boneless and skinless => cremini mushrooms, quartered
+~ low-sodium chicken broth => low-sodium vegetable broth
+~ unsalted butter => vegan butter
+~ heavy cream => unsweetened soy milk
+~ whole milk => unsweetened soy milk
+~ Melt the 2 tbsp butter => Heat the 2 tbsp vegan butter
+~ Add the chicken thighs and simmer, partly covered, for 25 minutes, until the chicken reaches 165°F. Lift out the chicken, shred it and return it to the pot. Remove => Add the mushrooms and 1 can (15 oz) white beans, drained, and simmer, partly covered, for 15 minutes. Remove
+~ stir in the cream => stir in the 1/2 cup soy milk
+~ Cut in the 4 tbsp cold butter => Cut in the 4 tbsp cold vegan butter
+~ stir in the milk => stir in the 3/4 cup soy milk
+S Best fresh, as the dumplings soak up broth. Refrigerate leftovers for up to 3 days and reheat gently with a splash of broth until steaming.
 
 @ red-beans-and-rice | Red Beans and Rice | 8 | 20 | 150 | - | New Orleans' Monday supper: red kidney beans simmered low and slow with the holy trinity, andouille and thyme until creamy, then spooned over white rice.
 - 1 | lb | dried red kidney beans, soaked overnight and drained
@@ -335,6 +714,13 @@ T Salt the beans once they are tender; the long simmer concentrates the liquid.
 T Andouille brands vary; check the label for allergens.
 S Cool the beans and rice quickly and refrigerate within 1 hour for up to 4 days; freeze the beans for up to 3 months. Reheat until steaming, 165°F. Store rice separately and don't keep it at room temperature.
 V Meatless: skip the andouille, add 2 tsp more smoked paprika and use 1 tbsp more oil.
+@@ vegetarian | Smoky Red Beans and Rice | 20 | 150 | - | Red kidney beans simmered low and slow with the holy trinity, smoked paprika and thyme until creamy, spooned over white rice.
+~ andouille sausage, sliced into coins => cremini mushrooms, diced
+~ brown the andouille for 5 minutes => brown the mushrooms in 2 tbsp more oil for 6 minutes
+~ smoked paprika => smoked paprika, plus 2 tsp more
+T Raw and undercooked kidney beans contain a natural toxin. The 10-minute hard boil destroys it; never cook dried kidney beans only in a slow cooker on low.
+T Salt the beans once they are tender; the long simmer concentrates the liquid.
+@@ vegan = vegetarian
 
 @ shrimp-etouffee | Shrimp Étouffée | 6 | 20 | 40 | milk, shellfish, wheat | A Cajun classic: shrimp "smothered" in a velvety, peanut-butter-colored roux sauce with onion, celery, bell pepper and garlic, served over rice.
 - 2 | lb | large shrimp, peeled and deveined
@@ -364,6 +750,39 @@ T If you buy shell-on shrimp, simmer the shells in the broth for 15 minutes and 
 T Cajun seasoning blends vary; check the label for salt and allergens.
 S Refrigerate within 2 hours for up to 2 days; reheat gently until steaming, 165°F. Cool rice quickly and refrigerate within 1 hour.
 V Crawfish étouffée: use 2 lb peeled crawfish tails and simmer for 3 minutes.
+@@ vegetarian | Mushroom Étouffée | 20 | 35 | milk, wheat | Mushrooms "smothered" in a velvety, peanut-butter-colored roux sauce with onion, celery, bell pepper and garlic, served over rice.
+- 2 | lb | mixed mushrooms (oyster and cremini), torn or sliced
+- 1 | tbsp | vegetable oil
+- 6 | tbsp | unsalted butter
+- 1/3 | cup | all-purpose flour
+- 1 |  | yellow onion, finely chopped
+- 1 |  | green bell pepper, finely chopped
+- 2 | stalks | celery, finely chopped
+- 4 | cloves | garlic, minced
+- 1 | tbsp | tomato paste
+- 2 1/2 | cups | low-sodium vegetable broth
+- 2 | tsp | Cajun seasoning
+- 1 |  | bay leaf
+- 1/2 | tsp | kosher salt
+- 1 | tsp | lemon juice
+- 4 |  | green onions, sliced
+- 2 | tbsp | chopped fresh parsley
+- 2 | cups | long-grain white rice
+~ large shrimp, peeled and deveined => mixed mushrooms (oyster and cremini), torn or sliced
+~ low-sodium chicken broth => low-sodium vegetable broth
+~ Stir in the shrimp and simmer for 4 to 5 minutes, until pink, opaque and firm (145°F). => Meanwhile, brown the mushrooms in 1 tbsp oil in a hot skillet for 6 to 8 minutes. Stir them into the sauce and simmer for 5 minutes.
+T Stir the roux constantly and keep the heat moderate; black flecks mean it has burned and must be restarted.
+T Cajun seasoning blends vary; check the label for salt and allergens.
+S Refrigerate for up to 3 days; reheat gently until steaming. Cool rice quickly and refrigerate within 1 hour.
+@@ vegan | Vegan Mushroom Étouffée | 20 | 35 | wheat | Mushrooms smothered in a velvety oil roux sauce with onion, celery, bell pepper and garlic, served over rice.
+~ large shrimp, peeled and deveined => mixed mushrooms (oyster and cremini), torn or sliced
+~ low-sodium chicken broth => low-sodium vegetable broth
+~ unsalted butter => vegetable oil
+~ Melt the butter => Heat the oil
+~ Stir in the shrimp and simmer for 4 to 5 minutes, until pink, opaque and firm (145°F). => Meanwhile, brown the mushrooms in 1 tbsp more oil in a hot skillet for 6 to 8 minutes. Stir them into the sauce and simmer for 5 minutes.
+T Stir the roux constantly and keep the heat moderate; black flecks mean it has burned and must be restarted.
+T Cajun seasoning blends vary; check the label for salt and allergens.
+S Refrigerate for up to 3 days; reheat gently until steaming. Cool rice quickly and refrigerate within 1 hour.
 
 @ fried-catfish | Southern Fried Catfish | 4 | 20 | 15 | eggs, fish, milk, wheat | Catfish fillets soaked in buttermilk, coated in seasoned cornmeal and fried until crunchy and flaky, with homemade tartar sauce and lemon. A Mississippi Delta fish-fry favorite.
 - 4 | | catfish fillets (about 6 oz each)
@@ -389,6 +808,24 @@ T Fine or medium cornmeal gives the classic crunchy, sandy crust; coarse cornmea
 T Frying safety: lower the fillets in away from you, keep the oil at temperature, and never leave the pot unattended.
 T Keep raw fish and its coating dish away from the cooked fish.
 S Fried fish is best right away. Refrigerate leftovers within 2 hours for up to 2 days and recrisp on a rack at 400°F until hot. The tartar sauce keeps for up to 5 days.
+@@ vegetarian | Southern Fried Tofu with Tartar Sauce | 20 | 15 | eggs, milk, soy, wheat | Slabs of firm tofu soaked in buttermilk, coated in seasoned cornmeal and fried until crunchy, with homemade tartar sauce and lemon.
+~ catfish fillets (about 6 oz each) => slabs of extra-firm tofu (from 28 oz), pressed and patted dry
+~ Add the catfish and soak => Add the tofu and soak
+~ Lift each fillet => Lift each slab
+~ Fry 2 fillets at a time for 5 to 6 minutes, turning once, until golden and the fish flakes easily and reaches 145°F. => Fry 2 slabs at a time for 4 to 5 minutes, turning once, until deep golden and crisp.
+T Press the tofu for 20 minutes under a weighted plate so it fries up crisp; 1/2 tsp kelp granules in the cornmeal adds a gentle taste of the sea.
+T Frying safety: lower the slabs in away from you, keep the oil at temperature, and never leave the pot unattended.
+S Best right away. Refrigerate leftovers for up to 3 days and recrisp on a rack at 400°F until hot. The tartar sauce keeps for up to 5 days.
+@@ vegan | Vegan Southern Fried Tofu with Tartar Sauce | 20 | 15 | soy, wheat | Firm tofu soaked in tangy soy milk, coated in seasoned cornmeal and fried until crunchy, with vegan tartar sauce and lemon.
+~ catfish fillets (about 6 oz each) => slabs of extra-firm tofu (from 28 oz), pressed and patted dry
+~ buttermilk => unsweetened soy milk mixed with 1 tbsp lemon juice
+~ mayonnaise => vegan mayonnaise
+~ Stir the buttermilk and hot sauce in a shallow dish. Add the catfish and soak => Stir the soy milk mixture and hot sauce in a shallow dish. Add the tofu and soak
+~ Lift each fillet from the buttermilk => Lift each slab from the soy milk
+~ Fry 2 fillets at a time for 5 to 6 minutes, turning once, until golden and the fish flakes easily and reaches 145°F. => Fry 2 slabs at a time for 4 to 5 minutes, turning once, until deep golden and crisp.
+T Press the tofu for 20 minutes under a weighted plate so it fries up crisp; 1/2 tsp kelp granules in the cornmeal adds a gentle taste of the sea.
+T Frying safety: lower the slabs in away from you, keep the oil at temperature, and never leave the pot unattended.
+S Best right away. Refrigerate leftovers for up to 3 days and recrisp on a rack at 400°F until hot. The tartar sauce keeps for up to 5 days.
 
 @ tuna-noodle-casserole | Tuna Noodle Casserole | 6 | 20 | 30 | eggs, fish, milk, wheat | The Midwestern potluck classic, made from scratch: egg noodles and tuna in a creamy mushroom sauce with peas, under a crisp buttery crumb topping.
 - 12 | oz | wide egg noodles
@@ -414,6 +851,30 @@ T Undercook the noodles slightly; they finish softening in the oven.
 T Use tuna packed in water for a lighter sauce, or oil-packed tuna, drained, for richer flavor.
 S Assemble without the panko and refrigerate for up to 1 day; add the topping and bake for 30 to 35 minutes. Refrigerate leftovers for up to 3 days and reheat until steaming, 165°F.
 V Add 1 cup chopped celery with the onion for crunch, as many family recipes do.
+@@ vegetarian | White Bean Noodle Casserole | 20 | 30 | eggs, milk, wheat | Egg noodles and white beans in a creamy mushroom and cheddar sauce with peas, under a crisp buttery crumb topping.
+~ low-sodium chicken broth => low-sodium vegetable broth
+~ tuna in water (5 oz each), drained and flaked => white beans (15 oz each), drained and rinsed
+~ Fold in the noodles, tuna and peas => Fold in the noodles, beans and peas
+T Undercook the noodles slightly; they finish softening in the oven.
+T Stir 1 tbsp chopped capers and a little lemon zest into the sauce for the briny bite tuna usually brings.
+S Assemble without the panko and refrigerate for up to 1 day; add the topping and bake for 30 to 35 minutes. Refrigerate leftovers for up to 3 days and reheat until steaming.
+@@ vegan | Vegan White Bean Noodle Casserole | 20 | 30 | soy, wheat | Noodles and white beans in a creamy mushroom sauce with peas, under a crisp golden crumb topping.
+~ wide egg noodles => vegan wide noodles
+~ panko breadcrumbs => vegan panko breadcrumbs
+~ unsalted butter, divided => olive oil, divided
+~ whole milk => unsweetened soy milk
+~ low-sodium chicken broth => low-sodium vegetable broth
+~ shredded cheddar => nutritional yeast, divided
+~ tuna in water (5 oz each), drained and flaked => white beans (15 oz each), drained and rinsed
+~ butter a 9 by 13-inch baking dish => oil a 9 by 13-inch baking dish
+~ Melt 3 tbsp of the butter => Heat 3 tbsp of the olive oil
+~ whisk in the milk and broth => whisk in the soy milk and broth
+~ Stir in the salt, pepper and 1 cup of the cheddar until melted. => Stir in the salt, pepper and 1 cup of the nutritional yeast.
+~ Fold in the noodles, tuna and peas and spread in the baking dish. Top with the remaining 1/2 cup cheddar. => Fold in the noodles, beans and peas and spread in the baking dish. Sprinkle with the remaining 1/2 cup nutritional yeast.
+~ Melt the remaining 1 tbsp butter, toss with the panko => Toss the remaining 1 tbsp olive oil with the panko
+T Undercook the noodles slightly; they finish softening in the oven.
+T Stir 1 tbsp chopped capers and a little lemon zest into the sauce for the briny bite tuna usually brings.
+S Assemble without the panko and refrigerate for up to 1 day; add the topping and bake for 30 to 35 minutes. Refrigerate leftovers for up to 3 days and reheat until steaming.
 
 @ cincinnati-chili | Cincinnati Chili | 6 | 15 | 120 | fish, milk, wheat | Cincinnati's Greek-American chili: finely textured beef simmered with cinnamon, allspice, cloves and a touch of chocolate, ladled over spaghetti and buried under mild cheddar. Ordered by "ways": 3-way, 4-way with onions, 5-way with beans.
 - 2 | lb | ground beef (85% lean)
@@ -447,6 +908,70 @@ T For easy degreasing, chill the chili overnight and lift off the solid fat.
 T Worcestershire sauce contains anchovies.
 S Refrigerate for up to 4 days or freeze for up to 3 months. Reheat until steaming, 165°F.
 V Coney: spoon the chili over a hot dog in a bun with mustard, onion and cheddar.
+@@ vegetarian | Cincinnati-Style Lentil Chili | 15 | 60 | milk, wheat | Brown lentils simmered with cinnamon, allspice, cloves and a touch of chocolate until thick, ladled over spaghetti and buried under mild cheddar.
+- 2 | tbsp | olive oil
+- 2 | lb | cooked brown lentils (from 3 cans, 15 oz each), drained
+- 4 | cups | water
+- 1 |  | yellow onion, finely chopped
+- 3 | cloves | garlic, minced
+- 1 | can | tomato sauce (15 oz)
+- 3 | tbsp | chili powder
+- 1 | tbsp | cider vinegar
+- 1 | tbsp | vegan Worcestershire sauce
+- 1 | tbsp | unsweetened cocoa powder
+- 1 1/2 | tsp | ground cinnamon
+- 1 | tsp | ground cumin
+- 1/2 | tsp | ground allspice
+- 1/4 | tsp | ground cloves
+- 1/4 | tsp | cayenne
+- 1 |  | bay leaf
+- 1 1/2 | tsp | kosher salt
+- 1 | lb | spaghetti
+- 3 | cups | finely shredded mild cheddar
+- 1 | can | red kidney beans (15 oz), drained and warmed (optional)
+- 1/2 |  | white onion, finely chopped (optional)
+~ ground beef (85% lean) => cooked brown lentils (from 3 cans, 15 oz each), drained
+~ cold water => water
+~ Worcestershire sauce => vegan Worcestershire sauce
+~ Put the ground beef and cold water in a large pot and break the meat up with a whisk or potato masher until there are no clumps. This is what gives the chili its fine texture. => Put the lentils and water in a large pot and mash with a potato masher until about half are broken down. This gives the chili its fine texture.
+~ for 1 1/2 to 2 hours, until thick but still saucy and the beef is well past 160°F. => for 45 minutes to 1 hour, until thick but still saucy.
+~ Skim off as much fat as you like and remove the bay leaf. => Remove the bay leaf and stir in 2 tbsp olive oil for richness.
+T Mashing half the lentils gives the fine, saucy texture Cincinnati chili is known for.
+T Many vegan Worcestershire sauces are made without anchovies; check the label.
+S Refrigerate for up to 4 days or freeze for up to 3 months. Reheat until steaming.
+@@ vegan | Vegan Cincinnati-Style Lentil Chili | 15 | 60 | wheat | Brown lentils simmered with cinnamon, allspice, cloves and a touch of chocolate, over spaghetti with onions and beans.
+- 2 | tbsp | olive oil
+- 2 | lb | cooked brown lentils (from 3 cans, 15 oz each), drained
+- 4 | cups | water
+- 1 |  | yellow onion, finely chopped
+- 3 | cloves | garlic, minced
+- 1 | can | tomato sauce (15 oz)
+- 3 | tbsp | chili powder
+- 1 | tbsp | cider vinegar
+- 1 | tbsp | vegan Worcestershire sauce
+- 1 | tbsp | unsweetened cocoa powder
+- 1 1/2 | tsp | ground cinnamon
+- 1 | tsp | ground cumin
+- 1/2 | tsp | ground allspice
+- 1/4 | tsp | ground cloves
+- 1/4 | tsp | cayenne
+- 1 |  | bay leaf
+- 1 1/2 | tsp | kosher salt
+- 1 | lb | spaghetti
+- 3 | cups | shredded vegan cheese
+- 1 | can | red kidney beans (15 oz), drained and warmed (optional)
+- 1/2 |  | white onion, finely chopped (optional)
+~ ground beef (85% lean) => cooked brown lentils (from 3 cans, 15 oz each), drained
+~ cold water => water
+~ Worcestershire sauce => vegan Worcestershire sauce
+~ finely shredded mild cheddar => shredded vegan cheese
+~ Put the ground beef and cold water in a large pot and break the meat up with a whisk or potato masher until there are no clumps. This is what gives the chili its fine texture. => Put the lentils and water in a large pot and mash with a potato masher until about half are broken down. This gives the chili its fine texture.
+~ for 1 1/2 to 2 hours, until thick but still saucy and the beef is well past 160°F. => for 45 minutes to 1 hour, until thick but still saucy.
+~ Skim off as much fat as you like and remove the bay leaf. => Remove the bay leaf and stir in 2 tbsp olive oil for richness.
+~ a big mound of cheddar => a big mound of vegan cheese
+T Mashing half the lentils gives the fine, saucy texture Cincinnati chili is known for.
+T Most dried spaghetti is made without egg; check the label.
+S Refrigerate for up to 4 days or freeze for up to 3 months. Reheat until steaming.
 
 @ kentucky-hot-brown | Kentucky Hot Brown | 4 | 20 | 20 | milk, wheat | Louisville's open-faced turkey sandwich from the Brown Hotel: thick toast and roast turkey smothered in Pecorino Mornay sauce, broiled until bubbling, then topped with bacon and tomato.
 - 6 | slices | bacon
@@ -471,3 +996,50 @@ V Coney: spoon the chili over a hot dog in a bun with mustard, onion and cheddar
 T Leftover roast turkey breast is ideal. If using deli turkey, choose thick slices so they don't dry out under the broiler.
 T Watch the broiler closely; the sauce goes from golden to scorched in seconds.
 S The sauce keeps for 2 days refrigerated; rewarm gently, whisking in a splash of milk. Assemble and broil just before serving.
+@@ vegetarian | Mushroom Hot Brown | 20 | 25 | milk, wheat | Thick toast and seared mushrooms smothered in Gruyère Mornay sauce, broiled until bubbling, then topped with tomato.
+- 1 | tbsp | olive oil
+- 1 | lb | portobello or cremini mushrooms, thickly sliced
+- 3 | tbsp | unsalted butter
+- 3 | tbsp | all-purpose flour
+- 2 | cups | heavy cream
+- 3/4 | cup | grated vegetarian Gruyère-style cheese, divided
+- 1/8 | tsp | ground nutmeg
+- 1/4 | tsp | kosher salt
+- 1/4 | tsp | ground black pepper
+- 4 | slices | thick-cut white bread, toasted
+- 2 | | Roma tomatoes, sliced
+- 1/4 | tsp | smoked paprika
+- 1 | tbsp | chopped fresh parsley
+~ Cook the bacon in a skillet over medium heat for 8 to 10 minutes, until crisp. Drain on paper towels. => Heat the oil in a skillet over medium-high heat and cook the mushrooms with a pinch of salt for 8 minutes, until browned.
+~ 1/2 cup of the Pecorino Romano => 1/2 cup of the cheese
+~ Top with the turkey => Top with the mushrooms
+~ remaining 1/4 cup Pecorino Romano => remaining 1/4 cup cheese
+~ and the turkey is hot, 165°F => and hot through
+~ Top with the sliced tomatoes and crossed bacon strips => Top with the sliced tomatoes
+T Look for a Gruyère-style cheese made with microbial rennet; traditional Gruyère uses animal rennet.
+T Watch the broiler closely; the sauce goes from golden to scorched in seconds.
+S The sauce keeps for 2 days refrigerated; rewarm gently, whisking in a splash of milk. Assemble and broil just before serving.
+@@ vegan | Vegan Mushroom Hot Brown | 20 | 25 | soy, wheat | Thick toast and seared mushrooms under a creamy soy milk sauce, broiled until golden and topped with tomato.
+- 4 | tbsp | olive oil, divided
+- 1 | lb | portobello or cremini mushrooms, thickly sliced
+- 3 | tbsp | all-purpose flour
+- 2 | cups | unsweetened soy milk
+- 1/2 | cup | nutritional yeast, divided
+- 1/8 | tsp | ground nutmeg
+- 1/4 | tsp | kosher salt
+- 1/4 | tsp | ground black pepper
+- 4 | slices | thick-cut vegan white bread, toasted
+- 2 | | Roma tomatoes, sliced
+- 1/4 | tsp | smoked paprika
+- 1 | tbsp | chopped fresh parsley
+~ Cook the bacon in a skillet over medium heat for 8 to 10 minutes, until crisp. Drain on paper towels. => Heat 1 tbsp of the oil in a skillet over medium-high heat and cook the mushrooms with a pinch of salt for 8 minutes, until browned.
+~ Melt the butter in a saucepan => Heat the remaining 3 tbsp oil in a saucepan
+~ whisk in the cream => whisk in the soy milk
+~ 1/2 cup of the Pecorino Romano => 1/4 cup of the nutritional yeast
+~ Top with the turkey => Top with the mushrooms
+~ Sprinkle with the remaining 1/4 cup Pecorino Romano. => Sprinkle with the remaining nutritional yeast.
+~ and the turkey is hot, 165°F => and hot through
+~ Top with the sliced tomatoes and crossed bacon strips => Top with the sliced tomatoes
+T Unsweetened, unflavored soy milk makes the smoothest sauce.
+T Watch the broiler closely; the sauce goes from golden to scorched in seconds.
+S The sauce keeps for 2 days refrigerated; rewarm gently, whisking in a splash of soy milk. Assemble and broil just before serving.

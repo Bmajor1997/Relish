@@ -18,9 +18,11 @@ RULES = {
     "sesame": r"\b(sesame|tahini)\b",
 }
 SAFE_WORDS = {
-    "milk": r"\b(?:(?:coconut|oat|soy|almond|cashew|rice) (?:milk|cream|yogurt)|(?:peanut|almond|cashew|cocoa) butter|butter lettuce|cream sherry)\b",
+    "milk": r"\b(?:(?:coconut|oat|soy|almond|cashew|rice) (?:milk|cream|yogurt)|(?:peanut|almond|cashew|cocoa) butter|butter lettuce|cream sherry|cream of tartar)\b",
     "wheat": r"\b(?:corn tortillas?|taco shells|tortilla (?:chips|strips)|(?:thin |flat )?rice (?:vermicelli|noodles|flour)|chickpea flour|ginger beer|root beer)\b",
     "fish": r"\b(?:kombu|mushroom) dashi\b",
+    # Ground flaxseed stirred with water, the usual egg replacer in vegan baking and breading.
+    "eggs": r"\bflax eggs?\b",
 }
 # Store-bought items whose allergens depend on the brand: list the allergen, name a checked brand with the diet word in
 # front ("gluten-free ..."), or add a tip or note that tells the cook to check the label.

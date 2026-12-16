@@ -19,6 +19,25 @@ T Choose very firm, fully green tomatoes; they hold their shape and have the rig
 T Frying safety: keep a lid nearby and never leave hot oil unattended.
 S Best eaten freshly fried. Recrisp leftovers at 400°F for 6 to 8 minutes.
 V Serve topped with a spoonful of rémoulade or pimento cheese.
+@@ vegetarian = same
+@@ vegan | Vegan Fried Green Tomatoes | 15 | 15 | soy, wheat | Tart, firm green tomatoes in a crunchy cornmeal crust, dipped in tangy soy milk instead of egg and buttermilk, fried golden and served with lemon and hot sauce.
+- 3 |  | green tomatoes, large, firm and unripe, sliced 1/3 inch thick
+- 1 1/4 | tsp | kosher salt, divided
+- 1/2 | cup | all-purpose flour
+- 1 | tbsp | cornstarch, for the dip
+- 1/2 | cup | unsweetened soy milk mixed with 1 tsp lemon juice
+- 3/4 | cup | fine yellow cornmeal
+- 1/4 | tsp | cayenne pepper
+- 1/4 | tsp | ground black pepper
+- 2 | cups | vegetable oil, for frying
+- 1 |  | lemon, cut into wedges
+- 1 | tsp | hot sauce, to serve
+~ large egg => tbsp cornstarch, for the dip
+~ buttermilk => unsweetened soy milk mixed with 1 tsp lemon juice
+~ the egg beaten with the buttermilk => the soy milk whisked with the cornstarch
+~ dip in the buttermilk mixture => dip in the soy milk mixture
+T Choose very firm, fully green tomatoes; they hold their shape and have the right tang.
+T Frying safety: keep a lid nearby and never leave hot oil unattended.
 
 @ hush-puppies | Hush Puppies | 6 | 15 | 15 | eggs, milk, wheat | Crisp, golden cornmeal fritters flecked with onion: the essential side at Southern fish fries and barbecue joints.
 - 1 | cup | fine yellow cornmeal
@@ -41,6 +60,13 @@ V Serve topped with a spoonful of rémoulade or pimento cheese.
 T A small cookie scoop makes even, round hush puppies.
 T Frying safety: keep a lid nearby and never leave hot oil unattended.
 S Best freshly fried. Recrisp at 375°F for 5 minutes.
+@@ vegetarian = same
+@@ vegan | Vegan Hush Puppies | 15 | 15 | soy, wheat | Crisp, golden egg-free cornmeal fritters flecked with onion, made with tangy soy milk.
+~ buttermilk => unsweetened soy milk mixed with 2 tsp lemon juice
+~ large egg => flax egg (1 tbsp ground flaxseed stirred with 3 tbsp water)
+~ Whisk the grated onion, green onions, buttermilk and egg together => Whisk the grated onion, green onions, soy milk mixture and flax egg together
+T A small cookie scoop makes even, round hush puppies.
+T Frying safety: keep a lid nearby and never leave hot oil unattended.
 
 @ southern-cornbread | Southern Skillet Cornbread | 8 | 10 | 25 | eggs, milk | Old-fashioned Southern cornbread: all cornmeal, no flour and little or no sugar, poured into a smoking-hot greased cast-iron skillet for a crackling crust.
 - 3 | tbsp | unsalted butter or bacon drippings
@@ -59,6 +85,19 @@ S Best freshly fried. Recrisp at 375°F for 5 minutes.
 T The sizzle as the batter hits the skillet is what makes the crisp crust; get the pan really hot.
 T Bacon drippings are the traditional fat and give a savory, smoky edge; butter keeps it vegetarian. All-cornmeal cornbread is naturally wheat-free; check that your baking powder is labeled gluten-free if that matters.
 S Best warm. Keep wrapped at room temperature for 1 day; leftovers make excellent cornbread dressing.
+@@ vegetarian | Southern Skillet Cornbread with Butter | 10 | 25 | eggs, milk | Old-fashioned all-cornmeal Southern cornbread made with butter in place of bacon drippings, poured into a smoking-hot cast-iron skillet for a crackling crust.
+~ unsalted butter or bacon drippings => unsalted butter
+T The sizzle as the batter hits the skillet is what makes the crisp crust; get the pan really hot.
+T All-cornmeal cornbread is naturally wheat-free; check that your baking powder is labeled gluten-free if that matters.
+@@ vegan | Vegan Southern Skillet Cornbread | 10 | 25 | soy | All-cornmeal Southern-style cornbread made with tangy soy milk and flaxseed, poured into a smoking-hot oiled cast-iron skillet for a crackling crust.
+~ unsalted butter or bacon drippings => vegetable oil
+~ buttermilk => unsweetened soy milk mixed with 2 tbsp lemon juice
+~ large eggs => flax eggs (each 1 tbsp ground flaxseed stirred with 3 tbsp water)
+~ Put the butter in a 10-inch => Put the oil in a 10-inch
+~ Whisk the buttermilk and eggs together => Whisk the soy milk mixture and flax eggs together
+~ swirl the fat to coat => swirl the oil to coat
+T The sizzle as the batter hits the skillet is what makes the crisp crust; get the pan really hot.
+T All-cornmeal cornbread is naturally wheat-free; check that your baking powder is labeled gluten-free if that matters.
 
 @ panna-cotta | Vanilla Panna Cotta | 6 | 15 | 10 | milk | Piedmont's "cooked cream": a silky, just-set vanilla cream that trembles on the plate, served with a bright, quick berry sauce.
 - 2 1/4 | tsp | powdered gelatin (one 1/4-oz envelope)
@@ -79,6 +118,46 @@ S Best warm. Keep wrapped at room temperature for 1 day; leftovers make excellen
 W 240 | setting the panna cotta
 T Gelatin is made from animal collagen; use 1 tsp agar powder, boiled with the cream for 2 minutes, for a vegetarian version.
 T The right panna cotta just holds its shape and wobbles; too much gelatin makes it rubbery.
+S Make up to 3 days ahead and keep covered in the fridge.
+@@ vegetarian | Vanilla Panna Cotta with Agar | 15 | 10 | milk | A silky, just-set vanilla cream made with agar instead of gelatin, served with a bright, quick berry sauce.
+- 1 | tsp | agar powder
+- 3 | tbsp | cold water
+- 2 | cups | heavy cream
+- 1 | cup | whole milk
+- 1/3 | cup | sugar
+- 1 | | vanilla bean, split, or 2 tsp vanilla extract
+- 2 | cups | mixed berries
+- 2 | tbsp | sugar, for the berries
+- 1 | tbsp | lemon juice
+# Whisk the agar into the cold water in a saucepan.
+# Add the cream, milk, 1/3 cup sugar and vanilla bean and bring to a boil, stirring. Simmer for 2 minutes, stirring, to activate the agar.
+# Off the heat, remove the vanilla bean, scraping its seeds into the pan.
+# Divide straight away among six lightly oiled ramekins or glasses and refrigerate for at least 2 hours, until set.
+# For the sauce, cook the berries with the 2 tbsp sugar and lemon juice for 5 minutes, until juicy. Cool.
+# To unmold, dip each ramekin in hot water for 5 seconds and turn out onto a plate. Spoon the berry sauce around.
+W 120 | setting the panna cotta
+T Agar sets firmer than gelatin and must boil to work; measure it carefully for a soft wobble.
+T Agar sets as it cools, so pour the cream into the ramekins straight away.
+S Make up to 3 days ahead and keep covered in the fridge.
+@@ vegan | Vegan Coconut Panna Cotta | 15 | 10 | - | A silky, just-set vanilla coconut cream made with agar, served with a bright, quick berry sauce.
+- 1 | tsp | agar powder
+- 3 | tbsp | cold water
+- 2 | cups | full-fat coconut milk
+- 1 | cup | unsweetened oat milk
+- 1/3 | cup | sugar
+- 1 | | vanilla bean, split, or 2 tsp vanilla extract
+- 2 | cups | mixed berries
+- 2 | tbsp | sugar, for the berries
+- 1 | tbsp | lemon juice
+# Whisk the agar into the cold water in a saucepan.
+# Add the coconut milk, oat milk, 1/3 cup sugar and vanilla bean and bring to a boil, stirring. Simmer for 2 minutes, stirring, to activate the agar.
+# Off the heat, remove the vanilla bean, scraping its seeds into the pan.
+# Divide straight away among six lightly oiled ramekins or glasses and refrigerate for at least 2 hours, until set.
+# For the sauce, cook the berries with the 2 tbsp sugar and lemon juice for 5 minutes, until juicy. Cool.
+# To unmold, dip each ramekin in hot water for 5 seconds and turn out onto a plate. Spoon the berry sauce around.
+W 120 | setting the panna cotta
+T Agar sets firmer than gelatin and must boil to work; measure it carefully for a soft wobble.
+T Oat milk can contain gluten; choose one labeled gluten-free if needed.
 S Make up to 3 days ahead and keep covered in the fridge.
 
 @ sticky-toffee-pudding | Sticky Toffee Pudding | 8 | 25 | 35 | eggs, milk, wheat | Britain's favorite pudding: a moist, dark date sponge drenched in hot butterscotch-toffee sauce. Serve with cream or vanilla ice cream.
@@ -103,6 +182,30 @@ S Make up to 3 days ahead and keep covered in the fridge.
 # Poke holes all over the warm cake, pour over half the sauce and let it soak in for 10 minutes. Cut into squares and serve with the remaining hot sauce.
 T The baking soda softens the date skins and darkens the sponge.
 S Bake and sauce the pudding up to 2 days ahead; refrigerate and warm, covered, at 325°F for 15 minutes. The sauce keeps a week.
+@@ vegetarian = same
+@@ vegan | Vegan Sticky Toffee Pudding | 25 | 35 | soy, wheat | A moist, dark date sponge made without egg or butter, drenched in hot coconut toffee sauce.
+- 1 1/2 | cups | pitted Medjool dates, chopped
+- 1 | cup | boiling water
+- 1 | tsp | baking soda
+- 1/3 | cup | vegetable oil
+- 3/4 | cup | dark brown sugar, for the cake
+- 1/2 | cup | unsweetened soy milk
+- 1 | tbsp | ground flaxseed
+- 1 | tsp | vanilla extract
+- 1 1/4 | cups | all-purpose flour
+- 1 | tsp | baking powder
+- 1/4 | tsp | kosher salt
+- 1/2 | cup | vegan butter, for the sauce
+- 3/4 | cup | dark brown sugar, for the sauce
+- 1 | can | full-fat coconut milk (13.5 oz)
+# Heat the oven to 350°F and oil an 8-inch square pan. Pour the boiling water over the dates, stir in the baking soda and let them sit for 10 minutes. Mash roughly.
+# Whisk the oil, brown sugar for the cake, soy milk, flaxseed and vanilla until smooth.
+# Fold in the flour, baking powder and salt, then the dates and their liquid. Pour into the pan.
+# Bake for 30 to 35 minutes, until springy and a toothpick comes out clean.
+# Meanwhile, simmer the vegan butter, brown sugar for the sauce and coconut milk for 8 to 10 minutes, until glossy and slightly thick.
+# Poke holes all over the warm cake, pour over half the sauce and let it soak in for 10 minutes. Cut into squares and serve with the remaining hot sauce.
+T The baking soda softens the date skins and darkens the sponge.
+S Bake and sauce the pudding up to 2 days ahead; refrigerate and warm, covered, at 325°F for 15 minutes. The sauce keeps a week.
 
 @ pecan-pie | Southern Pecan Pie | 8 | 30 | 60 | eggs, milk, tree nuts, wheat | The Thanksgiving centerpiece of the American South: a buttery, flaky crust filled with a rich, gooey caramel custard and a crown of toasted pecans.
 - 1 1/4 | cups | all-purpose flour
@@ -124,6 +227,29 @@ S Bake and sauce the pudding up to 2 days ahead; refrigerate and warm, covered, 
 W 210 | chilling the dough and cooling the pie so it sets
 T Toast the pecans at 350°F for 6 minutes first for a deeper, nuttier flavor.
 T Pecan pie keeps setting as it cools; cutting it warm gives a runny filling.
+S Bake up to 2 days ahead; keep covered in the fridge and bring to room temperature to serve.
+@@ vegetarian = same
+@@ vegan | Vegan Pecan Pie | 30 | 60 | soy, tree nuts, wheat | A flaky vegan butter crust filled with a rich, gooey caramel filling set with cornstarch and flaxseed instead of eggs, under a crown of toasted pecans.
+- 1 1/4 | cups | all-purpose flour
+- 1/2 | tsp | kosher salt, divided
+- 1/2 | cup | cold vegan butter, cubed, for the crust
+- 3 | tbsp | ice water
+- 3 | tbsp | cornstarch
+- 1/2 | cup | unsweetened soy milk
+- 2 | tbsp | ground flaxseed
+- 1 | cup | dark corn syrup
+- 1/2 | cup | light brown sugar
+- 1/4 | cup | vegan butter, melted, for the filling
+- 2 | tsp | vanilla extract
+- 2 | cups | pecan halves
+~ cold unsalted butter, cubed, for the crust => cold vegan butter, cubed, for the crust
+~ large eggs => tbsp cornstarch whisked with 1/2 cup unsweetened soy milk and 2 tbsp ground flaxseed
+~ unsalted butter, melted, for the filling => vegan butter, melted, for the filling
+~ rub in the cold butter => rub in the cold vegan butter
+~ Whisk the eggs, corn syrup, brown sugar, melted butter, vanilla and remaining salt until smooth. => Whisk the cornstarch, soy milk, flaxseed, corn syrup, brown sugar, melted vegan butter, vanilla and remaining salt until smooth. Simmer in a saucepan, whisking, for 3 to 4 minutes, until thickened, then cool for 10 minutes.
+~ until the edges are set, the center jiggles only slightly and it reaches 200°F. => until the filling bubbles at the edges and the center jiggles only slightly.
+T Toast the pecans at 350°F for 6 minutes first for a deeper, nuttier flavor.
+T The filling sets as it cools; chill the pie for 2 hours for the neatest slices.
 S Bake up to 2 days ahead; keep covered in the fridge and bring to room temperature to serve.
 
 @ tres-leches-cake | Tres Leches Cake | 12 | 30 | 30 | eggs, milk, wheat | Latin America's beloved "three milks" cake: a light sponge soaked with evaporated milk, condensed milk and cream until it's cool, creamy and impossibly moist, then topped with whipped cream and cinnamon.
@@ -150,6 +276,32 @@ W 240 | soaking the cake in the fridge
 T It looks like too much liquid, but the sponge drinks it all; pour slowly and let it sink in.
 T Keep the cake refrigerated; it's a dairy-rich dessert.
 S Make up to 2 days ahead; add the whipped cream on the day you serve it.
+@@ vegetarian = same
+@@ vegan | Vegan Tres Leches Cake | 30 | 30 | soy, wheat | A light vegan sponge soaked with coconut, oat and sweetened condensed coconut milk until cool, creamy and moist, topped with whipped coconut cream and cinnamon.
+- 1 1/2 | cups | all-purpose flour
+- 1 | cup | sugar
+- 1 1/2 | tsp | baking powder
+- 1/2 | tsp | baking soda
+- 1/4 | tsp | kosher salt
+- 1 | cup | unsweetened soy milk
+- 1/3 | cup | vegetable oil
+- 1 | tbsp | white vinegar
+- 1 | tsp | vanilla extract
+- 1 | can | full-fat coconut milk (13.5 oz), for the soak
+- 1 | can | sweetened condensed coconut milk (11 oz)
+- 1/2 | cup | unsweetened oat milk
+- 1 | can | coconut cream (13.5 oz), chilled overnight, for the topping
+- 2 | tbsp | powdered sugar
+- 1/2 | tsp | ground cinnamon
+# Heat the oven to 350°F and oil a 9-by-13-inch baking dish. Whisk the flour, sugar, baking powder, baking soda and salt.
+# Whisk the soy milk, oil, vinegar and vanilla, then stir into the dry ingredients until just smooth. Spread in the dish.
+# Bake for 25 to 30 minutes, until golden and a toothpick comes out clean. Cool for 15 minutes.
+# Whisk the coconut milk, condensed coconut milk and oat milk. Poke holes all over the cake and slowly pour the mixture over it. Cover and refrigerate for at least 4 hours, until fully soaked.
+# Scoop the firm coconut cream from the chilled can and whip with the powdered sugar until fluffy. Spread over the cake and dust with cinnamon.
+W 240 | soaking the cake in the fridge
+T Pour the milks slowly and let them sink in; the sponge drinks it all.
+T Chill the coconut cream can overnight so the thick cream separates and whips.
+S Make up to 2 days ahead; add the coconut cream on the day you serve it.
 
 @ key-lime-pie | Key Lime Pie | 8 | 20 | 30 | eggs, milk, wheat | The Florida Keys' signature pie: a tart, creamy lime filling in a buttery graham cracker crust, topped with whipped cream.
 - 1 1/2 | cups | graham cracker crumbs
@@ -170,6 +322,28 @@ W 240 | cooling and chilling the pie
 T Key limes are small and floral; bottled Key lime juice works well. Regular (Persian) limes make a tarter pie.
 T Early Key lime pies weren't baked; baking the filling until 160°F cooks the yolks. Pasteurized eggs are an extra safeguard for vulnerable guests.
 S Make the pie up to 2 days ahead and refrigerate; top with whipped cream just before serving.
+@@ vegetarian = same
+@@ vegan | Vegan Key Lime Pie | 30 | 10 | tree nuts, wheat | A tart, creamy no-bake lime and cashew filling in a crisp graham crust, topped with whipped coconut cream.
+- 1 1/2 | cups | vegan graham cracker crumbs
+- 1/4 | cup | sugar
+- 6 | tbsp | vegan butter, melted
+- 1 1/2 | cups | raw cashews, soaked in hot water for 1 hour and drained
+- 1 | can | full-fat coconut milk (13.5 oz)
+- 1/2 | cup | maple syrup
+- 1/2 | cup | fresh Key lime juice
+- 1 | tbsp | lime zest
+- 2 | tbsp | cornstarch
+- 1 | can | coconut cream (13.5 oz), chilled overnight
+- 2 | tbsp | powdered sugar
+# Heat the oven to 350°F. Mix the graham cracker crumbs, sugar and vegan butter and press into a 9-inch pie plate. Bake for 10 minutes and cool.
+# Blend the cashews, coconut milk, maple syrup, Key lime juice and lime zest until completely smooth.
+# Pour into a saucepan, whisk in the cornstarch and cook over medium heat, whisking, for 4 to 5 minutes, until thick and glossy.
+# Pour into the crust, cool for 30 minutes, then refrigerate for at least 4 hours, until firm.
+# Scoop the firm coconut cream from the chilled can and whip with the powdered sugar until fluffy. Spread or pipe over the pie.
+W 240 | chilling the pie
+T Many graham crackers contain honey; choose ones labeled vegan.
+T Key limes are small and floral; bottled Key lime juice works well.
+S Make the pie up to 2 days ahead and refrigerate; top with coconut cream just before serving.
 
 @ banana-pudding | Southern Banana Pudding | 10 | 25 | 15 | eggs, milk, wheat | The potluck favorite of the American South: layers of homemade vanilla custard, ripe banana slices and vanilla wafers that soften into cake, topped with whipped cream.
 - 2/3 | cup | sugar
@@ -192,6 +366,29 @@ S Make the pie up to 2 days ahead and refrigerate; top with whipped cream just b
 W 240 | chilling so the wafers soften
 T Cover the bananas completely with custard so they don't brown.
 T For the old-fashioned version, top with meringue made from the 4 leftover egg whites beaten with 1/3 cup sugar and bake at 350°F for 15 minutes, until golden.
+S Best within 1 day; keep refrigerated for up to 2 days.
+@@ vegetarian = same
+@@ vegan | Vegan Banana Pudding | 25 | 15 | soy, wheat | Layers of creamy egg-free vanilla custard, ripe banana slices and vegan vanilla wafers that soften into cake, topped with whipped coconut cream.
+- 2/3 | cup | sugar
+- 1/3 | cup | cornstarch
+- 1/2 | tsp | kosher salt
+- 1/8 | tsp | ground turmeric, for color
+- 3 | cups | unsweetened soy milk
+- 2 | tbsp | vegan butter
+- 2 | tsp | vanilla extract
+- 11 | oz | vegan vanilla wafer cookies
+- 5 | | ripe bananas, sliced
+- 1 | can | coconut cream (13.5 oz), chilled overnight
+- 2 | tbsp | powdered sugar
+# Whisk the sugar, cornstarch, salt and turmeric in a saucepan, then gradually whisk in the soy milk.
+# Cook over medium heat, whisking constantly, for 8 to 10 minutes, until the custard boils for 1 minute and is thick.
+# Off the heat, whisk in the vegan butter and vanilla. Press plastic wrap onto the surface and cool for 20 minutes.
+# In a 2-quart dish, layer a third of the vanilla wafer cookies, a third of the bananas and a third of the custard. Repeat twice.
+# Scoop the firm coconut cream from the chilled can and whip with the powdered sugar to soft peaks. Spread over the top and crush a few wafers over it.
+# Refrigerate for at least 4 hours so the wafers soften.
+W 240 | chilling so the wafers soften
+T Cover the bananas completely with custard so they don't brown.
+T Most vanilla wafers contain egg and milk; look for a vegan brand or use vegan shortbread cookies.
 S Best within 1 day; keep refrigerated for up to 2 days.
 
 @ peach-cobbler | Peach Cobbler | 8 | 25 | 45 | milk, wheat | Juicy, cinnamon-scented summer peaches bubbling under a golden, tender buttermilk biscuit topping. Best warm with vanilla ice cream.
@@ -216,6 +413,14 @@ S Best within 1 day; keep refrigerated for up to 2 days.
 T To peel peaches, blanch them in boiling water for 30 seconds, then plunge into ice water; the skins slip off.
 T Frozen sliced peaches work out of season; don't thaw them, and add 10 minutes to the baking time.
 S Best on the day it's baked. Refrigerate leftovers for 3 days and rewarm at 350°F.
+@@ vegetarian = same
+@@ vegan | Vegan Peach Cobbler | 25 | 45 | soy, wheat | Juicy, cinnamon-scented summer peaches bubbling under a golden vegan biscuit topping.
+~ cold unsalted butter, cubed => cold vegan butter, cubed
+~ buttermilk => unsweetened soy milk mixed with 2 tsp lemon juice
+~ Rub in the butter => Rub in the vegan butter
+~ stir in the buttermilk => stir in the soy milk mixture
+T To peel peaches, blanch them in boiling water for 30 seconds, then plunge into ice water; the skins slip off.
+T Frozen sliced peaches work out of season; don't thaw them, and add 10 minutes to the baking time.
 
 @ boston-cream-pie | Boston Cream Pie | 10 | 45 | 35 | eggs, milk, wheat | Massachusetts' official dessert, which is really a cake: two layers of tender butter sponge filled with thick vanilla pastry cream and crowned with glossy chocolate glaze.
 - 2 | cups | whole milk, for the pastry cream
@@ -243,6 +448,34 @@ W 120 | chilling the pastry cream
 T Semisweet chocolate can contain milk and soy lecithin; check the label if those matter.
 T Keep the finished cake refrigerated because of the custard filling.
 S Make the pastry cream and cakes up to 1 day ahead. The assembled cake keeps in the fridge for 2 days.
+@@ vegetarian = same
+@@ vegan | Vegan Boston Cream Pie | 45 | 35 | soy, wheat | Two layers of tender vanilla sponge filled with thick egg-free vanilla custard and crowned with glossy dark chocolate glaze.
+- 2 | cups | unsweetened soy milk, for the filling
+- 1/2 | cup | sugar, for the filling
+- 1/3 | cup | cornstarch
+- 1/8 | tsp | ground turmeric, for color
+- 2 | tbsp | vegan butter, for the filling
+- 3 | tsp | vanilla extract, divided
+- 2 | cups | all-purpose flour
+- 1 | cup | sugar, for the cake
+- 1 | tsp | baking soda
+- 1/2 | tsp | baking powder
+- 1/2 | tsp | kosher salt
+- 1 1/2 | cups | unsweetened soy milk, for the cake
+- 1/3 | cup | vegetable oil
+- 1 | tbsp | white vinegar
+- 4 | oz | vegan dark chocolate, chopped
+- 1/2 | cup | full-fat coconut milk
+# For the filling, whisk the 1/2 cup sugar, cornstarch and turmeric, then whisk in the 2 cups soy milk. Cook over medium heat, whisking constantly, for 6 to 8 minutes, until it boils for 1 minute and is very thick. Whisk in the vegan butter and 1 tsp of the vanilla, cover the surface and chill for at least 2 hours.
+# Heat the oven to 350°F and grease and line two 9-inch cake pans. Whisk the flour, 1 cup sugar, baking soda, baking powder and salt.
+# Whisk the 1 1/2 cups soy milk, oil, vinegar and the remaining 2 tsp vanilla, then stir into the dry ingredients until just smooth.
+# Divide between the pans and bake for 22 to 26 minutes, until springy. Cool completely.
+# Set one cake on a plate, spread with the filling and top with the second cake.
+# Heat the coconut milk until steaming, pour over the chocolate, let it sit for 3 minutes and stir until glossy. Pour over the top of the cake, letting it drip down the sides. Refrigerate for 30 minutes to set.
+W 120 | chilling the filling
+T Many dark chocolates contain milk; choose one labeled vegan.
+T Keep the finished cake refrigerated because of the filling.
+S Make the filling and cakes up to 1 day ahead. The assembled cake keeps in the fridge for 2 days.
 
 @ red-velvet-cake | Red Velvet Cake | 12 | 30 | 30 | eggs, milk, wheat | The Southern showstopper: a tender, faintly chocolatey buttermilk cake in deep red, layered with tangy cream cheese frosting.
 - 2 1/2 | cups | all-purpose flour
@@ -268,6 +501,31 @@ S Make the pastry cream and cakes up to 1 day ahead. The assembled cake keeps in
 T Gel food coloring gives a deep red with less liquid; use 2 tsp. Beet powder gives a natural, browner red.
 T Keep the cake refrigerated because of the cream cheese frosting; bring it to room temperature for 30 minutes before serving.
 S Bake the layers up to 1 day ahead or freeze, well wrapped, for a month. The frosted cake keeps in the fridge for 4 days.
+@@ vegetarian = same
+@@ vegan | Vegan Red Velvet Cake | 30 | 30 | soy, wheat | A tender, faintly chocolatey vegan buttermilk-style cake in deep red, layered with tangy vegan cream cheese frosting.
+- 2 1/2 | cups | all-purpose flour
+- 2 | tbsp | unsweetened cocoa powder
+- 1 | tsp | baking soda
+- 1 | tsp | kosher salt
+- 1 1/2 | cups | sugar
+- 1 1/2 | cups | vegetable oil
+- 2 | tbsp | cornstarch, for the batter
+- 1 | cup | unsweetened soy milk
+- 2 | tbsp | red food coloring
+- 1 | tbsp | white vinegar
+- 2 | tsp | vanilla extract, divided
+- 16 | oz | vegan cream cheese (block style), softened
+- 1/2 | cup | vegan butter (block style), softened
+- 3 | cups | powdered sugar
+~ large eggs => tbsp cornstarch, for the batter
+~ buttermilk => unsweetened soy milk
+~ cream cheese, softened => vegan cream cheese (block style), softened
+~ unsalted butter, softened => vegan butter (block style), softened
+~ Whisk the sugar, oil and eggs until smooth, then the buttermilk => Whisk the sugar, oil and cornstarch until smooth, then the soy milk
+~ Beat the cream cheese and butter until smooth => Beat the vegan cream cheese and vegan butter until smooth
+T Gel food coloring gives a deep red with less liquid; use 2 tsp. Beet powder gives a natural, browner red.
+T Block-style vegan cream cheese and butter make a firmer frosting than tub styles; chill the frosting for 20 minutes if it's soft.
+S Bake the layers up to 1 day ahead or freeze, well wrapped, for a month. The frosted cake keeps in the fridge for 4 days.
 
 @ chocolate-lava-cake | Chocolate Lava Cakes | 4 | 15 | 14 | eggs, milk, wheat | Individual dark chocolate cakes baked just until the outside sets and the center flows like warm fudge when you cut in.
 - 4 | oz | bittersweet chocolate (60 to 70%), chopped
@@ -286,6 +544,24 @@ S Bake the layers up to 1 day ahead or freeze, well wrapped, for a month. The fr
 # Let them sit for 1 minute, run a knife around the edges and turn out onto plates. Serve at once.
 T The molten center isn't fully cooked; use pasteurized eggs for anyone pregnant, very young, elderly or immune-compromised, or bake 3 to 4 minutes longer for a set, fudgy center.
 T Bittersweet chocolate can contain milk and soy lecithin; check the label if those matter.
+S Fill the ramekins up to 1 day ahead and refrigerate; bake straight from the fridge for 2 minutes longer.
+@@ vegetarian = same
+@@ vegan | Vegan Chocolate Lava Cakes | 15 | 14 | soy, wheat | Individual dark chocolate cakes with a molten, fudgy center, made without eggs or butter.
+- 4 | oz | vegan dark chocolate (60 to 70%), chopped
+- 1/3 | cup | vegan butter, plus more for the ramekins
+- 1 | tbsp | unsweetened cocoa powder, plus more for the ramekins
+- 1/2 | cup | unsweetened soy milk
+- 1/3 | cup | sugar
+- 1/8 | tsp | kosher salt
+- 1/2 | cup | all-purpose flour
+- 1/2 | tsp | baking powder
+# Heat the oven to 425°F. Grease four 6-oz ramekins well, dust them with cocoa and set them on a sheet pan.
+# Melt the chocolate and vegan butter together in a bowl set over simmering water, stirring, then whisk in the soy milk, sugar and salt.
+# Whisk the flour, the 1 tbsp cocoa and baking powder, then fold into the chocolate mixture until just smooth.
+# Divide among the ramekins and bake for 11 to 13 minutes, until the tops are set but the centers still soft.
+# Let them sit for 2 minutes, run a knife around the edges and turn out onto plates. Serve at once.
+T Many dark chocolates contain milk; choose one labeled vegan.
+T Ovens vary; bake one test cake first to find the time that gives you a molten center.
 S Fill the ramekins up to 1 day ahead and refrigerate; bake straight from the fridge for 2 minutes longer.
 
 @ pavlova | Pavlova | 8 | 25 | 75 | eggs, milk | The Antipodean party dessert claimed by Australia and New Zealand: a crisp-shelled, marshmallow-soft meringue piled with whipped cream and tangy fruit.
@@ -308,6 +584,28 @@ W 60 | cooling the meringue in the oven
 T Make the meringue on a dry day; humidity makes it weep and soften.
 T Cracks are part of a pavlova's charm; the cream covers them.
 T Sliced kiwifruit and passion fruit pulp are the classic Australian and New Zealand toppings.
+S Bake the meringue up to 2 days ahead and keep it airtight at room temperature. Top only just before serving.
+@@ vegetarian = same
+@@ vegan | Vegan Aquafaba Pavlova | 25 | 90 | - | A crisp-shelled, marshmallowy meringue made from chickpea water, piled with whipped coconut cream and tangy fruit.
+- 3/4 | cup | aquafaba (the liquid from a 15-oz can of chickpeas), chilled
+- 1/4 | tsp | cream of tartar
+- 1 | cup | superfine sugar
+- 2 | tsp | cornstarch
+- 1 | tsp | white vinegar
+- 1 | tsp | vanilla extract
+- 1 | can | coconut cream (13.5 oz), chilled overnight
+- 2 | cups | strawberries, sliced
+- 1 | cup | raspberries
+- 1/2 | cup | blueberries
+# Heat the oven to 250°F. Draw an 8-inch circle on parchment and turn it over onto a sheet pan.
+# Beat the aquafaba and cream of tartar for 5 minutes, until it holds soft peaks. Add the sugar a spoonful at a time, beating until stiff, glossy and no longer gritty, about 10 minutes.
+# Beat in the cornstarch, vinegar and vanilla.
+# Pile the meringue into the circle and shape it into a round with slightly raised sides.
+# Bake for 90 minutes, until crisp outside and dry to the touch. Turn off the oven and let the meringue cool inside with the door closed for at least 2 hours.
+# Just before serving, whip the firm coconut cream to soft peaks, spread over the pavlova and top with the strawberries, raspberries and blueberries.
+W 120 | cooling the meringue in the oven
+T Aquafaba meringue is more fragile than egg white meringue: keep the oven low and the door shut while it cools.
+T Make it on a dry day; humidity makes meringue weep and soften.
 S Bake the meringue up to 2 days ahead and keep it airtight at room temperature. Top only just before serving.
 
 @ gulab-jamun | Gulab Jamun | 8 | 25 | 30 | milk, wheat | India's beloved festival sweet: soft milk-dough dumplings fried slowly to a deep golden brown, then soaked in warm cardamom and rose syrup.
@@ -332,6 +630,15 @@ W 120 | soaking in the syrup
 T Fry low and slow; if the oil is too hot, the outside browns before the center cooks.
 T Cracks in the balls make them split in the oil; knead gently until very smooth. Frying safety: never leave hot oil unattended.
 S Keep in their syrup in the fridge for up to 5 days. Warm gently before serving.
+@@ vegetarian = same
+@@ vegan | Vegan Gulab Jamun | 25 | 30 | soy, wheat | Soft dumplings made with soy milk powder and vegan butter, fried slowly to a deep golden brown and soaked in warm cardamom and rose syrup.
+~ nonfat dry milk powder => soy milk powder
+~ ghee, melted => vegan butter, melted
+~ whole milk, warmed => unsweetened soy milk, warmed
+~ Mix the dry milk powder => Mix the soy milk powder
+~ Rub in the ghee, then add the warm milk => Rub in the vegan butter, then add the warm soy milk
+T Fry low and slow; if the oil is too hot, the outside browns before the center cooks.
+T Soy milk powder is sold in Asian and health food shops; the dough is softer than the classic, so chill the balls for 15 minutes before frying. Frying safety: never leave hot oil unattended.
 
 @ kunafa | Kunafa | 12 | 30 | 45 | milk, tree nuts, wheat | The Levant's celebration dessert: crisp, buttery shredded pastry around a molten layer of mild cheese, drenched in orange blossom syrup and showered with pistachios.
 - 1 1/2 | cups | sugar
@@ -353,6 +660,17 @@ S Keep in their syrup in the fridge for up to 5 days. Warm gently before serving
 T In Nablus, kunafa is made with akkawi or nabulsi cheese soaked to remove salt; mozzarella and ricotta are a common substitute.
 T Pouring cool syrup onto the hot pastry keeps it crisp.
 S Best within an hour of baking. Assemble up to 1 day ahead, refrigerate unbaked and bake 5 to 10 minutes longer.
+@@ vegetarian = same
+@@ vegan | Vegan Kunafa | 30 | 45 | tree nuts, wheat | Crisp shredded pastry around a creamy, melty layer of vegan cheese and semolina pudding, drenched in orange blossom syrup and showered with pistachios.
+~ ghee or clarified butter, melted => vegan butter, melted
+~ sugar, for the cheese => sugar, for the filling
+~ fresh low-moisture mozzarella, shredded => shredded vegan cheese
+~ whole-milk ricotta => semolina pudding (1/4 cup fine semolina simmered in 1 cup oat milk until thick)
+~ toss well with the ghee => toss well with the vegan butter
+~ Mix the mozzarella, ricotta and 2 tbsp sugar => Mix the vegan cheese, semolina pudding and 2 tbsp sugar
+~ serve warm while the cheese is stretchy. => serve warm.
+T Choose a vegan cheese that melts well. Most kataifi is made without butter or egg; check the label.
+T Pouring cool syrup onto the hot pastry keeps it crisp.
 
 @ cannoli | Sicilian Cannoli | 12 | 60 | 20 | eggs, milk, wheat | Sicily's famous pastry: blistered, crackling fried shells filled at the last moment with sweet, creamy ricotta, orange zest and chocolate, the ends dipped in more chocolate.
 - 2 | lb | whole-milk ricotta
@@ -378,3 +696,27 @@ T Fill cannoli at the last minute; filled shells go soggy within an hour.
 T Chopped pistachios or candied orange peel are classic Sicilian alternatives for the ends; pistachios are tree nuts.
 T Frying safety: the tubes get very hot, so use tongs and a towel. Never leave hot oil unattended. Mini chocolate chips can contain milk and soy; check the label.
 S Fried shells keep in an airtight tin for 1 week. The filling keeps, refrigerated, for 2 days.
+@@ vegetarian = same
+@@ vegan | Vegan Cannoli | 60 | 20 | soy, wheat | Blistered, crackling fried shells filled at the last moment with sweet, creamy tofu and vegan cream cheese, orange zest and chocolate.
+- 14 | oz | firm tofu, pressed for 20 minutes
+- 8 | oz | vegan cream cheese, softened
+- 3/4 | cup | powdered sugar
+- 1 | tsp | orange zest
+- 1/2 | tsp | ground cinnamon, divided
+- 1/2 | cup | vegan mini chocolate chips, divided
+- 1 1/2 | cups | all-purpose flour
+- 2 | tbsp | sugar
+- 1/4 | tsp | kosher salt
+- 2 | tbsp | cold vegan butter
+- 1/4 | cup | water
+- 2 | tbsp | white wine vinegar
+- 6 | cups | vegetable oil, for frying
+# Blend the tofu, vegan cream cheese, powdered sugar, orange zest and 1/4 tsp of the cinnamon until very smooth. Fold in 1/3 cup of the chocolate chips and refrigerate for at least 1 hour.
+# Mix the flour, sugar, salt and remaining cinnamon. Rub in the vegan butter, then add the water and vinegar and knead into a firm, smooth dough. Wrap and rest for 30 minutes.
+# Roll the dough very thin and cut into 4-inch rounds. Wrap each loosely around a greased cannoli tube and seal the overlap with a dab of water.
+# Heat the oil in a heavy, deep pot to 350°F, no more than half full. Fry a few shells at a time for 2 to 3 minutes, until blistered and golden. Drain, cool for 1 minute and carefully slide off the tubes.
+# Just before serving, pipe the filling into the cooled shells and dip the ends in the remaining chocolate chips.
+W 30 | resting the dough
+T Fill cannoli at the last minute; filled shells go soggy within an hour.
+T Frying safety: the tubes get very hot, so use tongs and a towel. Never leave hot oil unattended.
+S Fried shells keep in an airtight tin for 1 week. The filling keeps, refrigerated, for 3 days.
