@@ -31724,5 +31724,330 @@
         "ketchup: sodium varies by brand; USDA's typical value is used"
       ]
     }
+  },
+  "1a7b05950d": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 1492,
+      "dish_g": 4486,
+      "share": 0.333,
+      "per_serving_g": 249,
+      "plants": 4,
+      "veg_per_serving_g": 249,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 607.2,
+        "protein_g": 30.0,
+        "carbs_g": 66.5,
+        "fat_g": 24.7,
+        "saturated_fat_g": 6.8,
+        "fiber_g": 7.1,
+        "sugar_g": 9.2,
+        "sodium_mg": 928.0
+      },
+      "at_least": [
+        "calories",
+        "fat_g",
+        "saturated_fat_g"
+      ],
+      "left_out": [
+        "baharat or seven-spice blend, divided (no USDA data)"
+      ],
+      "notes": [
+        "oil soaked up in frying isn't counted"
+      ]
+    }
+  },
+  "3748f20f0b": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 564,
+      "dish_g": 1260,
+      "share": 0.447,
+      "per_serving_g": 94,
+      "plants": 2,
+      "veg_per_serving_g": 18,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 534.7,
+        "protein_g": 26.4,
+        "carbs_g": 19.4,
+        "fat_g": 38.8,
+        "saturated_fat_g": 13.8,
+        "fiber_g": 4.1,
+        "sugar_g": null,
+        "sodium_mg": 1979.8
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'slab pancetta or salt pork, in one piece': worked out with the first option, pancetta",
+        "chorizo: sodium varies by brand; USDA's typical value is used",
+        "pancetta: one product's label in USDA's branded foods (Naturalissima)",
+        "sausage: sodium varies by brand; USDA's typical value is used",
+        "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
+      ]
+    }
+  },
+  "58861e290e": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 170,
+      "dish_g": 937,
+      "share": 0.181,
+      "per_serving_g": 42,
+      "plants": 2,
+      "veg_per_serving_g": 42,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 536.7,
+        "protein_g": 25.8,
+        "carbs_g": 38.6,
+        "fat_g": 30.5,
+        "saturated_fat_g": 9.7,
+        "fiber_g": 2.8,
+        "sugar_g": 2.5,
+        "sodium_mg": 867.2
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "pita: sodium varies by brand; USDA's typical value is used",
+        "sugar: USDA has no value for allspice, coriander seed (a few grams), so it isn't counted"
+      ]
+    }
+  },
+  "92fb28510f": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 220,
+      "dish_g": 2182,
+      "share": 0.101,
+      "per_serving_g": 28,
+      "plants": 1,
+      "veg_per_serving_g": 28,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 679.4,
+        "protein_g": 33.2,
+        "carbs_g": 29.8,
+        "fat_g": 47.8,
+        "saturated_fat_g": 15.5,
+        "fiber_g": 3.6,
+        "sugar_g": 9.0,
+        "sodium_mg": 653.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "sugar: USDA has no value for saffron (a few grams), so it isn't counted"
+      ]
+    }
+  },
+  "a5599ba50a": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 233,
+      "dish_g": 892,
+      "share": 0.261,
+      "per_serving_g": 58,
+      "plants": 2,
+      "veg_per_serving_g": 58,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 208.3,
+        "protein_g": 4.6,
+        "carbs_g": 14.7,
+        "fat_g": 14.9,
+        "saturated_fat_g": 2.3,
+        "fiber_g": 2.8,
+        "sugar_g": 3.9,
+        "sodium_mg": 479.4
+      },
+      "at_least": [],
+      "left_out": [
+        "berbere spice blend (no USDA data)",
+        "injera, to serve"
+      ],
+      "notes": []
+    }
+  },
+  "aa39835609": {
+    "servings": 2,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 546,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 451.3,
+        "protein_g": 4.8,
+        "carbs_g": 35.3,
+        "fat_g": 36.4,
+        "saturated_fat_g": 19.1,
+        "fiber_g": 6.3,
+        "sugar_g": 5.3,
+        "sodium_mg": 474.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "ab57ff130b": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 220,
+      "dish_g": 3076,
+      "share": 0.072,
+      "per_serving_g": 55,
+      "plants": 1,
+      "veg_per_serving_g": 55,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 466.2,
+        "protein_g": 34.2,
+        "carbs_g": 38.3,
+        "fat_g": 19.7,
+        "saturated_fat_g": 4.2,
+        "fiber_g": 3.8,
+        "sugar_g": 3.7,
+        "sodium_mg": 277.7
+      },
+      "at_least": [
+        "calories",
+        "fat_g",
+        "saturated_fat_g"
+      ],
+      "left_out": [],
+      "notes": [
+        "oil soaked up in frying isn't counted",
+        "olives: sodium varies by brand; USDA's typical value is used",
+        "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
+      ]
+    }
+  },
+  "ad9497660e": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 365,
+      "dish_g": 2731,
+      "share": 0.134,
+      "per_serving_g": 61,
+      "plants": 2,
+      "veg_per_serving_g": 18,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 792.6,
+        "protein_g": 35.2,
+        "carbs_g": 65.1,
+        "fat_g": 43.0,
+        "saturated_fat_g": 15.8,
+        "fiber_g": 5.8,
+        "sugar_g": null,
+        "sodium_mg": 681.5
+      },
+      "at_least": [],
+      "left_out": [
+        "dried limes (limoo amani), pierced (no USDA data)"
+      ],
+      "notes": [
+        "'finely chopped chives or green onion tops': worked out with the first option, chives"
+      ]
+    }
+  },
+  "aee2bc700b": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 1361,
+      "dish_g": 3034,
+      "share": 0.448,
+      "per_serving_g": 227,
+      "plants": 1,
+      "veg_per_serving_g": 227,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 943.7,
+        "protein_g": 38.7,
+        "carbs_g": 56.8,
+        "fat_g": 62.9,
+        "saturated_fat_g": 12.4,
+        "fiber_g": 5.8,
+        "sugar_g": 10.7,
+        "sodium_mg": 1097.6
+      },
+      "at_least": [],
+      "left_out": [
+        "ground sumac, divided (no USDA data)"
+      ],
+      "notes": [
+        "'large pocketless pita breads or taboon flatbreads': worked out with the first option, pita",
+        "pita: sodium varies by brand; USDA's typical value is used",
+        "sugar: USDA has no value for allspice, cardamom (a few grams), so it isn't counted"
+      ]
+    }
+  },
+  "d061e0820d": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 1501,
+      "dish_g": 3641,
+      "share": 0.412,
+      "per_serving_g": 250,
+      "plants": 4,
+      "veg_per_serving_g": 250,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 715.3,
+        "protein_g": 41.1,
+        "carbs_g": 60.6,
+        "fat_g": 34.1,
+        "saturated_fat_g": 14.5,
+        "fiber_g": 5.8,
+        "sugar_g": 4.3,
+        "sodium_mg": 1109.9
+      },
+      "at_least": [
+        "calories",
+        "carbs_g",
+        "fat_g",
+        "fiber_g",
+        "protein_g",
+        "saturated_fat_g",
+        "sodium_mg",
+        "sugar_g"
+      ],
+      "left_out": [
+        "Scotch bonnet chile (no USDA data)",
+        "ground crayfish (no USDA data)"
+      ],
+      "notes": [
+        "chicken bouillon: sodium varies by brand; USDA's typical value is used",
+        "shrimp paste isn't in USDA data, so every value is at least what's shown"
+      ]
+    }
   }
 }

@@ -495,6 +495,22 @@
   "phash": "be6071b08e59e179",
   "sha256": "d00be767e97b30484b3aaa29ebdea50047890a1b5249e2336436f86c246885dc"
  },
+ "bacalhau-a-bras.jpg": {
+  "crops": [
+   "4d70b53011abef55",
+   "60fc11f8c80137ff",
+   "bdd46160b50b8bb5",
+   "b3cb4abb1093ab51",
+   "30b700548fee6f55",
+   "4a32b1930a8fe56f",
+   "14e80ba074839fff",
+   "25948f8226ebbb35",
+   "dab30b4eb11a836b",
+   "480b2af597a47379"
+  ],
+  "phash": "da5f7bf090002bd5",
+  "sha256": "381ae236f4795cc1ee958e6caccc5f0e200ff7614a0e7ef82299880731a0ed4e"
+ },
  "bacardi-cocktail.jpg": {
   "crops": [
    "bc681ef80f01e1af",
@@ -2831,6 +2847,22 @@
   "phash": "00ad03067faeadaf",
   "sha256": "f4781093bdb8ccfc0633cd874306724747904fadb6a7a358b9b9fed46302b17e"
  },
+ "chicken-bastilla.jpg": {
+  "crops": [
+   "be3afec092080bb7",
+   "1eea0e78fae0a153",
+   "54fa341a728a8b6f",
+   "45fc37fc92020bb3",
+   "43dec10a296c3bb7",
+   "811f8bcc0b6c6d97",
+   "3c70b9f4f9c0d123",
+   "4a28aaf156383bcf",
+   "0d3de576a6126a93",
+   "801d2f3aadac9397"
+  ],
+  "phash": "6d162cfef2ca0323",
+  "sha256": "10ed729e1acee75f75106474b701365eb96a43e0c726b75329e1e5d5efb72a4b"
+ },
  "chicken-cacciatore.jpg": {
   "crops": [
    "c2a31345574fbb31",
@@ -4703,6 +4735,22 @@
   "phash": "e341121eac2de9f9",
   "sha256": "198c31d3fbd37c80b65da4c1211c369c514809a80dc7690e58790048b0e80a0e"
  },
+ "efo-riro.jpg": {
+  "crops": [
+   "962b6ca18195d56f",
+   "4691bf59d14311b7",
+   "3c4b882b6d2585df",
+   "49942e7a2895d56f",
+   "6954918217d7556f",
+   "c67321919757432f",
+   "924b5d2ca1e71957",
+   "ce2a3ba9cd252595",
+   "56528c7ea8b151af",
+   "8856136e6de8a1af"
+  ],
+  "phash": "03565f3a01b7155f",
+  "sha256": "ce76af362ceb5546c63010cbb108d296e550925ede41794ab451a7e1cede338f"
+ },
  "egg-fried-rice.jpg": {
   "crops": [
    "900253a713af4ff5",
@@ -4894,6 +4942,22 @@
   ],
   "phash": "a11e5ca0aa9741ff",
   "sha256": "c862d03d8024578c6459e53bf89c200326eaf23cacdcd6789e09d6382130508a"
+ },
+ "fabada-asturiana.jpg": {
+  "crops": [
+   "c9ad82d463e49b1b",
+   "2de5f21ea1f44b81",
+   "1a4d6e248b8cfa73",
+   "33d9a9924f609e1b",
+   "2653546d61bc9b39",
+   "9176d6d265201bbb",
+   "ad52fb8e507827a1",
+   "4b6c4e2639be4257",
+   "fc76a90d936402bb",
+   "9149442792dcdbf9"
+  ],
+  "phash": "1d49b28ee3ec9b11",
+  "sha256": "67281e286785921b8e6ded0689fdb085891fd36458de4781b82e3e6ffedd9633"
  },
  "fairy-belle-cocktail.jpg": {
   "crops": [
@@ -5598,6 +5662,22 @@
   ],
   "phash": "7a76bc34e8e90515",
   "sha256": "2eee60ba4665e630cc117c075aa7c0fe93c86e17e3122faa14920c80057aebfa"
+ },
+ "ghormeh-sabzi.jpg": {
+  "crops": [
+   "44b58edc5a81875f",
+   "20dfee1c88796387",
+   "95657c2110173fb7",
+   "ba693f0c7c00875f",
+   "390ee17b03830f5f",
+   "4c02fec9a183877f",
+   "343fe7908139b3c3",
+   "7015c0f103d7cf37",
+   "88b3e1217c70877f",
+   "1d06211e0b972f7f"
+  ],
+  "phash": "692efc2c18f58387",
+  "sha256": "5f8bd815f66c31bcad45ab704cdc8e9237af79689b6b0c464349558c80dfb91b"
  },
  "gimlet.jpg": {
   "crops": [
@@ -6398,6 +6478,22 @@
   ],
   "phash": "de1e2c3c282d0df3",
   "sha256": "e321056df503527116303eb8eef81850f4ff07ac4903b4f405443aad93a03e11"
+ },
+ "hawawshi.jpg": {
+  "crops": [
+   "13297eb3f0c18277",
+   "db85c6187cf1e093",
+   "a7f9fc42008317af",
+   "ee82091fbcf10337",
+   "29f6e3e05503077b",
+   "d4e5acc2c0438f77",
+   "5ec1861a1cf9f14b",
+   "a8a9906e462fd32f",
+   "478e423dbed00377",
+   "014621ac2faffc73"
+  ],
+  "phash": "c35c0f5e3de14133",
+  "sha256": "e6e5a60d5ab95793d2ef946cc8ae86f80540151ef66733f922b6e824f97e42eb"
  },
  "hemingway-daiquiri.jpg": {
   "crops": [
@@ -8383,6 +8479,22 @@
   "phash": "5407425e9bb8cb97",
   "sha256": "f729930144e4341801ed6c79bb75ab26321d0befbc2ba4241ef329ee49fbdc62"
  },
+ "maqluba.jpg": {
+  "crops": [
+   "19a17a41de470baf",
+   "81918e396ff3e107",
+   "fb4bc083148f931f",
+   "e601a431f95703bf",
+   "e05ec1de070389bf",
+   "b9c6e0cb8647099f",
+   "25831e9737737107",
+   "837cbcb3e03433d1",
+   "d9c60915b1c34f8f",
+   "995e01b6676089df"
+  ],
+  "phash": "e104213abfe7c11f",
+  "sha256": "d2287752fe4f478775788ee68762a8f4db92fbabb2391e17183536ca5cd3cbe8"
+ },
  "margarita.jpg": {
   "crops": [
    "bc81acecd0fcb509",
@@ -9758,6 +9870,22 @@
   ],
   "phash": "f451b9464f1e2547",
   "sha256": "5884c47ab8d4a58183053d29d95af2c1b141df10d21b792def66e8c202978186"
+ },
+ "palestinian-musakhan.jpg": {
+  "crops": [
+   "e128b10b9cbd4d57",
+   "3da0bbe1cc0521f7",
+   "035b435ba8a9bd55",
+   "16d654e202bd4bd7",
+   "0314835cfd4d5e57",
+   "d4d112175cd54f17",
+   "86b9ea21640f81ff",
+   "4ceb444be0a9f555",
+   "d45e5ec8231b990f",
+   "9ad4cb7c936f0207"
+  ],
+  "phash": "53dc7342ba8983d5",
+  "sha256": "1d3f588ffd36a9dab61b6d5fa31259d5ba3d203f79c560081e9a9495cc84dd5d"
  },
  "palmetto-cocktail.jpg": {
   "crops": [
@@ -12191,6 +12319,22 @@
   "phash": "bce4c42128eb697b",
   "sha256": "27a02dd78e1e95429419b75a6e6c564ae143c0c9b985a361683789676544536a"
  },
+ "shiro-wat.jpg": {
+  "crops": [
+   "8e2b39e57104ab3d",
+   "46898d3518f63f17",
+   "1cdb6b0ba1ac1b4d",
+   "11941b0fe910abff",
+   "69d484d310c6abfd",
+   "39f5f18461140ff5",
+   "4d4b4db2087e33c7",
+   "035b8b682fa4da5d",
+   "3555161aa9610fef",
+   "2b1627591c07abf5"
+  ],
+  "phash": "c453c92b30ed6b2d",
+  "sha256": "c0517be5fb6c2c75d42d9328540373d5503193fdfe8c677e42cbc1e67cbf260c"
+ },
  "shochu-lemon-highball.jpg": {
   "crops": [
    "70274e4b01afabe3",
@@ -12446,6 +12590,22 @@
   ],
   "phash": "2760e736e0765749",
   "sha256": "939f02889324ec382f6bbd0bcd90ecde663f30b71c5640e6c4040a6247acf789"
+ },
+ "sole-meuniere.jpg": {
+  "crops": [
+   "2d56a5eb442b4e4b",
+   "e51a753bf40502bb",
+   "59b529038d7b5617",
+   "f22b54a5d2853b47",
+   "f3a42b560d3f4a43",
+   "14f8d2294abdaa4f",
+   "328fba35d045037f",
+   "6c66ee5a340b9617",
+   "50f20d7c95459f2b",
+   "162cfbd4bdb2c043"
+  ],
+  "phash": "5394a9f6e90b4157",
+  "sha256": "634e0020f24dd0798d2b5b7b9519d62678843c55936c68e88747deddc876c7c7"
  },
  "som-tam.jpg": {
   "crops": [

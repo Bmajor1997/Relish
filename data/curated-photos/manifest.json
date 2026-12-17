@@ -6504,6 +6504,76 @@
       "names": [
         "Tartiflette"
       ]
+    },
+    {
+      "file": "sole-meuniere.jpg",
+      "kind": "meal",
+      "names": [
+        "Sole Meunière"
+      ]
+    },
+    {
+      "file": "fabada-asturiana.jpg",
+      "kind": "meal",
+      "names": [
+        "Fabada Asturiana"
+      ]
+    },
+    {
+      "file": "bacalhau-a-bras.jpg",
+      "kind": "meal",
+      "names": [
+        "Bacalhau à Brás"
+      ]
+    },
+    {
+      "file": "palestinian-musakhan.jpg",
+      "kind": "meal",
+      "names": [
+        "Palestinian Musakhan"
+      ]
+    },
+    {
+      "file": "maqluba.jpg",
+      "kind": "meal",
+      "names": [
+        "Maqluba"
+      ]
+    },
+    {
+      "file": "ghormeh-sabzi.jpg",
+      "kind": "meal",
+      "names": [
+        "Ghormeh Sabzi"
+      ]
+    },
+    {
+      "file": "hawawshi.jpg",
+      "kind": "meal",
+      "names": [
+        "Hawawshi"
+      ]
+    },
+    {
+      "file": "chicken-bastilla.jpg",
+      "kind": "meal",
+      "names": [
+        "Chicken Bastilla"
+      ]
+    },
+    {
+      "file": "shiro-wat.jpg",
+      "kind": "meal",
+      "names": [
+        "Shiro Wat"
+      ]
+    },
+    {
+      "file": "efo-riro.jpg",
+      "kind": "meal",
+      "names": [
+        "Efo Riro"
+      ]
     }
   ],
   "retired_ids": {

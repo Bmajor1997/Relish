@@ -28856,5 +28856,902 @@
     ],
     "make_ahead": "Refrigerate for up to 3 days and reheat, covered, at 350°F until 165°F.",
     "variations": []
+  },
+  "sole-meuniere": {
+    "title": "Sole Meunière",
+    "description": "The French bistro classic that famously converted Julia Child: delicate sole fillets dusted in flour, pan-fried in butter until golden, and finished with nutty brown butter, lemon and parsley.",
+    "servings": 2,
+    "prep_minutes": 10,
+    "cook_minutes": 10,
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "",
+        "item": "sole fillets (Dover or lemon sole, about 12 oz total)"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "ground black pepper"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "vegetable oil"
+      },
+      {
+        "amount": "5",
+        "unit": "tbsp",
+        "item": "unsalted butter, divided"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "lemon juice"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "chopped fresh parsley"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "lemon, cut into wedges"
+      }
+    ],
+    "steps": [
+      "Pat the sole dry and season with the salt and pepper. Dredge in the flour and shake off the excess.",
+      "Heat the oil and 1 tbsp of the butter in a large nonstick skillet over medium-high heat until foaming.",
+      "Cook the fillets for 2 minutes, then turn carefully and cook for 1 to 2 minutes more, until golden and just opaque, 145°F. Move to warm plates.",
+      "Wipe out the pan and add the remaining 4 tbsp butter. Cook over medium heat, swirling, for 2 to 3 minutes, until it smells nutty and turns light brown.",
+      "Off the heat, add the lemon juice (it will foam) and parsley. Spoon over the fish and serve at once with lemon wedges."
+    ],
+    "allergens": [
+      "fish",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Flour the fish at the last moment so the coating stays light.",
+      "Brown butter goes from golden to burnt quickly; take it off the heat as soon as it smells like toasted nuts."
+    ],
+    "make_ahead": "Best eaten straight away. Refrigerate leftovers within 2 hours for up to 1 day.",
+    "variations": []
+  },
+  "fabada-asturiana": {
+    "title": "Fabada Asturiana",
+    "description": "The famous bean stew of Asturias in northern Spain: large, creamy white beans simmered slowly with chorizo, morcilla and cured pork, colored with saffron and paprika.",
+    "servings": 6,
+    "prep_minutes": 20,
+    "cook_minutes": 165,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "lb",
+        "item": "dried large white beans (fabes or large cannellini), soaked overnight and drained"
+      },
+      {
+        "amount": "8",
+        "unit": "cups",
+        "item": "cold water"
+      },
+      {
+        "amount": "8",
+        "unit": "oz",
+        "item": "Spanish chorizo (cured), in 2 links"
+      },
+      {
+        "amount": "8",
+        "unit": "oz",
+        "item": "morcilla (Spanish blood sausage)"
+      },
+      {
+        "amount": "8",
+        "unit": "oz",
+        "item": "slab pancetta or salt pork, in one piece"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "yellow onion, halved"
+      },
+      {
+        "amount": "3",
+        "unit": "cloves",
+        "item": "garlic"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "bay leaf"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "saffron threads"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "sweet smoked paprika"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "kosher salt"
+      }
+    ],
+    "steps": [
+      "Put the beans in a heavy pot with the cold water, onion, garlic and bay leaf. Bring slowly to a boil and skim.",
+      "Add the chorizo, morcilla and pancetta, lower the heat and simmer very gently, partly covered, for 30 minutes.",
+      "Crumble in the saffron and add the paprika. Keep simmering gently for 2 hours, until the beans are creamy, adding cold water a splash at a time if they become exposed (\"scaring\" the beans keeps them whole).",
+      "Shake the pot rather than stirring, so the beans don't break.",
+      "Taste and add salt only at the end; the cured meats are salty. Remove the onion and bay leaf.",
+      "Lift out the meats, slice them and return them to the pot, or serve them on a platter beside the beans."
+    ],
+    "wait_minutes": 480,
+    "wait_for": "soaking the beans",
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Shake the pot instead of stirring: the skins of these big beans tear easily.",
+      "Chorizo and morcilla recipes vary; some contain milk, gluten or onion. Check the labels."
+    ],
+    "make_ahead": "Fabada is better the next day. Refrigerate for up to 4 days or freeze for 3 months; reheat gently until steaming, 165°F.",
+    "variations": []
+  },
+  "bacalhau-a-bras": {
+    "title": "Bacalhau à Brás",
+    "description": "A Lisbon tavern favorite: flaked salt cod tossed with sweet onions, garlic and crisp matchstick potatoes, bound with soft scrambled eggs and finished with black olives and parsley.",
+    "servings": 4,
+    "prep_minutes": 30,
+    "cook_minutes": 25,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "lb",
+        "item": "salt cod (bacalhau), thick pieces"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "lb",
+        "item": "russet potatoes, peeled and cut into thin matchsticks"
+      },
+      {
+        "amount": "6",
+        "unit": "cups",
+        "item": "vegetable oil, for frying"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "olive oil"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "yellow onions, thinly sliced"
+      },
+      {
+        "amount": "3",
+        "unit": "cloves",
+        "item": "garlic, minced"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "bay leaf"
+      },
+      {
+        "amount": "6",
+        "unit": "",
+        "item": "large eggs"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "ground black pepper"
+      },
+      {
+        "amount": "12",
+        "unit": "",
+        "item": "black olives"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "chopped fresh parsley"
+      }
+    ],
+    "steps": [
+      "Soak the salt cod in a large bowl of cold water in the fridge for 24 to 36 hours, changing the water 3 or 4 times, until a flake tastes pleasantly salty but not harsh.",
+      "Simmer the soaked cod in fresh water for 10 minutes, until it flakes and reaches 145°F. Drain, then flake finely, discarding the skin and bones.",
+      "Rinse the potato matchsticks and dry them very well. Heat the vegetable oil in a heavy, deep pot to 350°F, no more than half full, and fry in batches for 3 to 4 minutes, until golden and crisp. Drain on paper towels.",
+      "Heat the olive oil in a large skillet over medium-low heat. Cook the onions, garlic and bay leaf for 12 to 15 minutes, until soft and golden. Remove the bay leaf, add the cod and stir for 2 minutes.",
+      "Fold in the potatoes. Beat the eggs with the pepper, pour into the pan and stir gently over low heat for 2 to 3 minutes, until the eggs are just set and creamy.",
+      "Top with the olives and parsley and serve at once."
+    ],
+    "wait_minutes": 1440,
+    "wait_for": "soaking the salt cod",
+    "allergens": [
+      "eggs",
+      "fish"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Portuguese cooks keep the eggs softly set; use pasteurized eggs if cooking for anyone vulnerable, or cook them until firm.",
+      "Store-bought shoestring potato sticks are a common shortcut in Portugal.",
+      "Frying safety: dry the potatoes well, keep a lid nearby and never leave hot oil unattended."
+    ],
+    "make_ahead": "Best eaten at once. Refrigerate leftovers within 2 hours for up to 1 day and reheat until steaming, 165°F.",
+    "variations": []
+  },
+  "palestinian-musakhan": {
+    "title": "Palestinian Musakhan",
+    "description": "Palestine's national dish: roast chicken and a mountain of onions slowly cooked in olive oil with tangy sumac, piled on flatbread and showered with toasted pine nuts.",
+    "servings": 6,
+    "prep_minutes": 25,
+    "cook_minutes": 70,
+    "ingredients": [
+      {
+        "amount": "3",
+        "unit": "lb",
+        "item": "bone-in chicken thighs and drumsticks"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "ground sumac, divided"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "ground allspice"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "ground cinnamon"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "ground cardamom"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "kosher salt, divided"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "extra-virgin olive oil, divided"
+      },
+      {
+        "amount": "3",
+        "unit": "lb",
+        "item": "yellow onions, thinly sliced"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "pine nuts"
+      },
+      {
+        "amount": "6",
+        "unit": "",
+        "item": "large pocketless pita breads or taboon flatbreads"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "chopped fresh parsley"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 400°F. Rub the chicken with 1 tbsp of the sumac, the allspice, cinnamon, cardamom, 1 tsp of the salt and 2 tbsp of the olive oil.",
+      "Roast on a sheet pan for 40 to 45 minutes, until golden and the thickest pieces reach 165°F.",
+      "Meanwhile, heat 1/2 cup of the olive oil in a large pot over medium-low heat. Add the onions and remaining 1 tsp salt and cook, stirring often, for 35 to 40 minutes, until very soft and golden but not crisp. Stir in 1 1/2 tbsp of the sumac.",
+      "Toast the pine nuts in the remaining 2 tbsp olive oil in a small pan for 2 to 3 minutes, until golden.",
+      "Brush the pita breads with oil from the onions, spread thickly with the onions and set the chicken on top. Bake for 8 to 10 minutes, until the bread edges crisp.",
+      "Scatter with the pine nuts, remaining sumac and the parsley and serve."
+    ],
+    "allergens": [
+      "tree nuts",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Be generous with both sumac and olive oil; they're the soul of the dish. Good, fruity olive oil is traditional.",
+      "Watch the pine nuts closely; they burn in seconds."
+    ],
+    "make_ahead": "Refrigerate the chicken and onions for up to 3 days and reheat to 165°F; assemble on fresh bread.",
+    "variations": [
+      "Musakhan rolls: wrap shredded chicken and onions in thin flatbread, brush with oil and bake until crisp."
+    ]
+  },
+  "maqluba": {
+    "title": "Maqluba",
+    "description": "The Levant's \"upside-down\" rice: fried eggplant and cauliflower layered with spiced chicken and rice, cooked in one pot and turned out at the table into a golden dome. Served with toasted almonds and yogurt.",
+    "servings": 6,
+    "prep_minutes": 40,
+    "cook_minutes": 75,
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "lb",
+        "item": "bone-in chicken thighs"
+      },
+      {
+        "amount": "5",
+        "unit": "cups",
+        "item": "water"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "yellow onion, halved"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "baharat or seven-spice blend, divided"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "ground turmeric"
+      },
+      {
+        "amount": "2 1/2",
+        "unit": "tsp",
+        "item": "kosher salt, divided"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "large eggplant, sliced 1/2 inch thick"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "small head cauliflower, cut into florets"
+      },
+      {
+        "amount": "4",
+        "unit": "cups",
+        "item": "vegetable oil, for frying"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "tomatoes, sliced"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "basmati rice, rinsed and soaked for 20 minutes"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "sliced almonds, toasted"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "plain whole-milk yogurt"
+      }
+    ],
+    "steps": [
+      "Simmer the chicken with the water, onion, 1 tsp of the baharat, turmeric and 1 1/2 tsp of the salt for 30 minutes, until it reaches 165°F. Reserve the broth (about 4 cups) and pull the chicken from the bones in large pieces.",
+      "Heat the oil in a deep skillet to 350°F, no more than half full. Fry the eggplant slices and cauliflower in batches for 4 to 5 minutes, until golden. Drain on paper towels.",
+      "Layer the sliced tomatoes over the bottom of a large, heavy nonstick pot. Add the chicken, then the eggplant and cauliflower.",
+      "Drain the rice, toss it with the remaining baharat and salt, and spread over the vegetables. Pour in enough broth to cover the rice by 1/2 inch.",
+      "Bring to a boil, then cover tightly and cook on the lowest heat for 30 to 35 minutes, until the rice is tender. Rest off the heat, covered, for 10 minutes.",
+      "Set a large platter over the pot and, protecting your hands, flip it over in one confident move. Lift the pot away, scatter with the almonds and serve with the yogurt."
+    ],
+    "allergens": [
+      "milk",
+      "tree nuts"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Baharat blends vary; most contain allspice, black pepper, cinnamon and cumin.",
+      "Frying safety: keep a lid nearby and never leave hot oil unattended. For a lighter dish, roast the oiled vegetables at 425°F for 25 minutes instead."
+    ],
+    "make_ahead": "Refrigerate within 1 hour for up to 3 days and reheat until steaming, 165°F; the rice needs cooling quickly.",
+    "variations": []
+  },
+  "ghormeh-sabzi": {
+    "title": "Ghormeh Sabzi",
+    "description": "Iran's beloved herb stew: lamb slowly simmered with a mountain of sautéed parsley, cilantro, chives and fenugreek, red kidney beans and tangy dried limes. Served with fluffy saffron rice.",
+    "servings": 6,
+    "prep_minutes": 35,
+    "cook_minutes": 180,
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "lb",
+        "item": "boneless lamb shoulder, cut into 1-inch cubes"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "vegetable oil, divided"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "yellow onion, finely chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "ground turmeric"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "tsp",
+        "item": "kosher salt, divided"
+      },
+      {
+        "amount": "4",
+        "unit": "cups",
+        "item": "water"
+      },
+      {
+        "amount": "3",
+        "unit": "cups",
+        "item": "finely chopped fresh parsley"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "finely chopped cilantro"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "finely chopped chives or green onion tops"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "dried fenugreek leaves"
+      },
+      {
+        "amount": "4",
+        "unit": "",
+        "item": "dried limes (limoo amani), pierced"
+      },
+      {
+        "amount": "1",
+        "unit": "can",
+        "item": "red kidney beans (15 oz), drained and rinsed"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "basmati rice"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "saffron threads"
+      }
+    ],
+    "steps": [
+      "Heat 2 tbsp of the oil in a Dutch oven over medium heat. Cook the onion for 8 minutes, then add the lamb and turmeric and brown for 8 minutes.",
+      "Add the water and 1 tsp of the salt, bring to a boil, cover and simmer for 1 hour.",
+      "Meanwhile, heat the remaining 2 tbsp oil in a large skillet over medium heat. Cook the parsley, cilantro and chives, stirring often, for 15 to 20 minutes, until dark green and very fragrant. Stir in the fenugreek for 1 minute.",
+      "Add the herbs, dried limes and kidney beans to the stew. Simmer, partly covered, for 1 1/2 hours more, until the meat is very tender and the stew is thick and dark. Season with the remaining salt.",
+      "Grind the saffron with a pinch of sugar and steep in 2 tbsp hot water. Cook the basmati rice according to the package directions and drizzle with the saffron water.",
+      "Serve the stew with the rice. Press the softened limes against the plate to release their sourness."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Frying the herbs slowly until they darken is the secret to ghormeh sabzi's deep flavor; don't rush it.",
+      "Dried fenugreek is potent: too much tastes bitter.",
+      "Beef chuck is a popular alternative to lamb; cook it the same way."
+    ],
+    "make_ahead": "It's better the next day. Refrigerate for up to 4 days or freeze for 3 months; reheat until steaming, 165°F. Cool and refrigerate rice within 1 hour.",
+    "variations": []
+  },
+  "hawawshi": {
+    "title": "Hawawshi",
+    "description": "Egypt's spiced meat-stuffed bread: pita filled with ground beef, onion, peppers, chili and warm spices, then baked until the bread is crisp and the juices soak in.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 25,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "lb",
+        "item": "ground beef (80/20)"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "yellow onion, grated and squeezed"
+      },
+      {
+        "amount": "1/2",
+        "unit": "",
+        "item": "green bell pepper, finely chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "jalapeño, finely chopped"
+      },
+      {
+        "amount": "2",
+        "unit": "cloves",
+        "item": "garlic, minced"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "chopped fresh parsley"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "ground cumin"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "ground coriander"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "ground allspice"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "smoked paprika"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "ground black pepper"
+      },
+      {
+        "amount": "4",
+        "unit": "",
+        "item": "pita breads with pockets"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "olive oil"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 400°F.",
+      "Mix the ground beef, onion, green bell pepper, jalapeño, garlic, parsley, cumin, coriander, allspice, paprika, salt and black pepper.",
+      "Cut a small opening in each pita bread and spread a quarter of the meat inside in an even, thin layer, right to the edges.",
+      "Brush the outsides with olive oil and set on a sheet pan.",
+      "Bake for 20 to 25 minutes, turning once, until the bread is deep golden and crisp and the meat reaches 160°F.",
+      "Cut into wedges and serve hot with pickles and tahini sauce, if you like."
+    ],
+    "allergens": [
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Keep the meat layer thin so it cooks through before the bread burns.",
+      "Squeezing the grated onion keeps the bread from going soggy."
+    ],
+    "make_ahead": "Refrigerate cooked hawawshi for up to 3 days and recrisp at 400°F for 10 minutes, until 165°F.",
+    "variations": []
+  },
+  "chicken-bastilla": {
+    "title": "Chicken Bastilla",
+    "description": "Morocco's festive pie: saffron-braised chicken, lemony eggs and cinnamon-sugar almonds layered in buttery, crackling pastry and dusted with powdered sugar and cinnamon. Sweet, savory and spectacular.",
+    "servings": 8,
+    "prep_minutes": 60,
+    "cook_minutes": 90,
+    "ingredients": [
+      {
+        "amount": "3",
+        "unit": "lb",
+        "item": "bone-in chicken thighs"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "yellow onions, finely chopped"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "unsalted butter, divided"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "ground ginger"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "tsp",
+        "item": "ground cinnamon, divided"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "saffron threads"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "ground turmeric"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "chopped fresh parsley"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "chopped cilantro"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "water"
+      },
+      {
+        "amount": "6",
+        "unit": "",
+        "item": "large eggs, beaten"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "blanched almonds"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "powdered sugar, plus 2 tbsp for dusting"
+      },
+      {
+        "amount": "8",
+        "unit": "oz",
+        "item": "phyllo dough (about 12 sheets), thawed"
+      }
+    ],
+    "steps": [
+      "Put the chicken, onions, 2 tbsp of the butter, ginger, 1/2 tsp of the cinnamon, saffron, turmeric, salt, parsley, cilantro and water in a Dutch oven. Cover and simmer for 45 minutes, until the chicken is very tender and reaches 165°F.",
+      "Lift out the chicken and shred it, discarding the skin and bones. Boil the sauce for 10 minutes, until reduced to about 1 cup.",
+      "Lower the heat and stir in the eggs. Cook, stirring, for 4 to 5 minutes, until the eggs are fully set and the mixture is thick and dry. Cool.",
+      "Toast the almonds at 350°F for 8 minutes, cool, then pulse in a food processor with the 1/3 cup powdered sugar and 1/2 tsp of the cinnamon until coarse.",
+      "Heat the oven to 375°F. Melt the remaining butter. Brush a 10-inch round pan and layer in 8 sheets of phyllo, brushing each, letting them overhang. Add the egg mixture, then the chicken, then the almonds. Fold the overhang in and top with the remaining 4 sheets, buttered, tucking the edges under.",
+      "Bake for 30 to 35 minutes, until crisp and golden. Dust with the 2 tbsp powdered sugar and a lattice of the remaining cinnamon and serve warm."
+    ],
+    "allergens": [
+      "eggs",
+      "milk",
+      "tree nuts",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Traditional bastilla uses warqa, a paper-thin Moroccan pastry; phyllo is the common substitute.",
+      "Cook the egg layer until dry so the pastry stays crisp."
+    ],
+    "make_ahead": "Assemble up to 1 day ahead and refrigerate unbaked; bake 10 minutes longer. Refrigerate leftovers for 3 days and reheat at 350°F until 165°F.",
+    "variations": []
+  },
+  "shiro-wat": {
+    "title": "Shiro Wat",
+    "description": "A beloved Ethiopian and Eritrean everyday stew: spiced chickpea flour simmered with onion, garlic, tomato and berbere into a smooth, rich purée. Naturally vegan and eaten with injera.",
+    "servings": 4,
+    "prep_minutes": 10,
+    "cook_minutes": 30,
+    "ingredients": [
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "vegetable oil"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "red onion, very finely chopped"
+      },
+      {
+        "amount": "3",
+        "unit": "cloves",
+        "item": "garlic, minced"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "finely grated ginger"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "tomato, finely chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "berbere spice blend"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "chickpea flour (or shiro powder)"
+      },
+      {
+        "amount": "3",
+        "unit": "cups",
+        "item": "water"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "4",
+        "unit": "",
+        "item": "injera, to serve"
+      }
+    ],
+    "steps": [
+      "Cook the onion in a dry saucepan over medium heat for 5 minutes, stirring, until soft. Add the oil and cook for 5 minutes more.",
+      "Add the garlic, ginger and tomato and cook for 5 minutes, until the tomato breaks down. Stir in the berbere for 1 minute.",
+      "Whisk the chickpea flour into 2 cups of the water until smooth, then whisk into the pot.",
+      "Bring to a simmer, whisking constantly, then cook over low heat for 12 to 15 minutes, whisking often and adding the remaining water as it thickens, until smooth, glossy and no longer tastes raw.",
+      "Season with the salt and serve hot with injera."
+    ],
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Shiro powder, sold in Ethiopian shops, is chickpea flour already blended with spices; use it in place of the chickpea flour and berbere.",
+      "Injera is made from teff but many store-bought kinds also contain wheat or barley; check the label if you avoid gluten."
+    ],
+    "make_ahead": "Refrigerate for up to 4 days and reheat with a splash of water, whisking, until steaming.",
+    "variations": [
+      "Add 2 tbsp niter kibbeh (Ethiopian spiced butter) at the end for a richer, non-vegan version."
+    ]
+  },
+  "efo-riro": {
+    "title": "Efo Riro",
+    "description": "A rich Yoruba spinach stew from southwest Nigeria: beef simmered and then stewed with blended peppers, palm oil, smoked fish, ground crayfish and a mountain of greens.",
+    "servings": 6,
+    "prep_minutes": 30,
+    "cook_minutes": 75,
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "lb",
+        "item": "beef chuck, cut into 1-inch pieces"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "yellow onion, half chopped and half blended, divided"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "chicken bouillon cube"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "tsp",
+        "item": "kosher salt, divided"
+      },
+      {
+        "amount": "3",
+        "unit": "cups",
+        "item": "water"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "red bell peppers, roughly chopped"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "Roma tomatoes"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "Scotch bonnet chile"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "red palm oil"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "ground crayfish"
+      },
+      {
+        "amount": "8",
+        "unit": "oz",
+        "item": "smoked fish (such as smoked mackerel), flaked, bones removed"
+      },
+      {
+        "amount": "2",
+        "unit": "lb",
+        "item": "fresh spinach, chopped"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "long-grain white rice"
+      }
+    ],
+    "steps": [
+      "Simmer the beef with the chopped half of the onion, the bouillon cube, 1 tsp of the salt and the water for 45 minutes, until tender. Reserve the stock.",
+      "Blend the red bell peppers, tomatoes, Scotch bonnet chile and the other half of the onion until smooth. Simmer in a saucepan for 10 minutes to reduce.",
+      "Heat the palm oil in a large pot over medium heat for 2 minutes. Add the pepper purée and fry for 10 minutes, stirring, until the oil rises to the top.",
+      "Add the beef, 1/2 cup of the stock, the ground crayfish, smoked fish and remaining 1/2 tsp salt. Simmer for 5 minutes.",
+      "Stir in the spinach in handfuls and cook for 3 to 4 minutes, until just wilted but still bright green.",
+      "Cook the rice according to the package directions and serve with the stew, or with pounded yam or eba."
+    ],
+    "allergens": [
+      "fish",
+      "shellfish"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Squeeze excess water from the spinach after chopping if you prefer a thicker stew.",
+      "Many Lagos cooks fry 1 tbsp rinsed fermented locust beans (iru) in the palm oil before the peppers for a deep, funky savoriness.",
+      "Crayfish powder, locust beans and palm oil are sold in African groceries. Bouillon cubes can contain wheat or soy; check the label."
+    ],
+    "make_ahead": "Refrigerate for up to 3 days and reheat until steaming, 165°F. Cool and refrigerate rice within 1 hour.",
+    "variations": []
   }
 }

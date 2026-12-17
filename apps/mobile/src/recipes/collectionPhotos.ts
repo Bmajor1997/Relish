@@ -4666,6 +4666,16 @@ export const COLLECTION: CollectionDish[] = [
   { id: "moules-frites", name: "Moules-Frites", kind: "meal", aliases: [], source: require("../../assets/collection/moules-frites.jpg") },
   { id: "carbonnade-flamande", name: "Carbonnade Flamande (Flemish Beef and Beer Stew)", kind: "meal", aliases: [], source: require("../../assets/collection/carbonnade-flamande.jpg") },
   { id: "tartiflette", name: "Tartiflette", kind: "meal", aliases: [], source: require("../../assets/collection/tartiflette.jpg") },
+  { id: "sole-meuniere", name: "Sole Meuni\u00e8re", kind: "meal", aliases: [], source: require("../../assets/collection/sole-meuniere.jpg") },
+  { id: "fabada-asturiana", name: "Fabada Asturiana", kind: "meal", aliases: [], source: require("../../assets/collection/fabada-asturiana.jpg") },
+  { id: "bacalhau-a-bras", name: "Bacalhau \u00e0 Br\u00e1s", kind: "meal", aliases: [], source: require("../../assets/collection/bacalhau-a-bras.jpg") },
+  { id: "palestinian-musakhan", name: "Palestinian Musakhan", kind: "meal", aliases: [], source: require("../../assets/collection/palestinian-musakhan.jpg") },
+  { id: "maqluba", name: "Maqluba", kind: "meal", aliases: [], source: require("../../assets/collection/maqluba.jpg") },
+  { id: "ghormeh-sabzi", name: "Ghormeh Sabzi", kind: "meal", aliases: [], source: require("../../assets/collection/ghormeh-sabzi.jpg") },
+  { id: "hawawshi", name: "Hawawshi", kind: "meal", aliases: [], source: require("../../assets/collection/hawawshi.jpg") },
+  { id: "chicken-bastilla", name: "Chicken Bastilla", kind: "meal", aliases: [], source: require("../../assets/collection/chicken-bastilla.jpg") },
+  { id: "shiro-wat", name: "Shiro Wat", kind: "meal", aliases: [], source: require("../../assets/collection/shiro-wat.jpg") },
+  { id: "efo-riro", name: "Efo Riro", kind: "meal", aliases: [], source: require("../../assets/collection/efo-riro.jpg") },
 ];
 
 /** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */
