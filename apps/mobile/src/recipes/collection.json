@@ -35894,5 +35894,546 @@
     ],
     "make_ahead": "",
     "variations": []
+  },
+  "bronx-cocktail": {
+    "title": "Bronx Cocktail",
+    "description": "An early-20th-century New York classic: gin with both sweet and dry vermouth and fresh orange juice, shaken until frothy.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "oz",
+        "item": "gin"
+      },
+      {
+        "amount": "1/2",
+        "unit": "oz",
+        "item": "vegan sweet vermouth (such as Dolin Rouge)"
+      },
+      {
+        "amount": "1/2",
+        "unit": "oz",
+        "item": "dry vermouth"
+      },
+      {
+        "amount": "1",
+        "unit": "oz",
+        "item": "fresh orange juice"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "orange twist"
+      }
+    ],
+    "steps": [
+      "Fill a cocktail shaker with ice.",
+      "Add the gin, sweet vermouth, dry vermouth and orange juice.",
+      "Shake for 10 to 15 seconds, until very cold.",
+      "Strain into a chilled coupe and garnish with the orange twist."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "orange twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake 2 oz orange juice, 1/2 oz white grape juice and a dash of non-alcoholic bitters."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "Fresh orange juice makes all the difference here."
+    ],
+    "make_ahead": "",
+    "variations": []
+  },
+  "algonquin": {
+    "title": "Algonquin",
+    "description": "A crisp, gently tropical rye cocktail named for New York's literary Algonquin Hotel: rye whiskey, dry vermouth and pineapple juice.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "oz",
+        "item": "rye whiskey"
+      },
+      {
+        "amount": "3/4",
+        "unit": "oz",
+        "item": "dry vermouth"
+      },
+      {
+        "amount": "3/4",
+        "unit": "oz",
+        "item": "pineapple juice"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "pineapple wedge"
+      }
+    ],
+    "steps": [
+      "Fill a cocktail shaker with ice.",
+      "Add the rye whiskey, dry vermouth and pineapple juice.",
+      "Shake for 10 to 15 seconds, until frothy and very cold.",
+      "Strain into a chilled coupe and garnish with the pineapple wedge."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "pineapple wedge",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake 2 oz pineapple juice, 1 oz cold black tea and a squeeze of lemon."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "The pineapple froths when shaken, giving the drink a light, silky head."
+    ],
+    "make_ahead": "",
+    "variations": []
+  },
+  "charlie-chaplin": {
+    "title": "Charlie Chaplin",
+    "description": "A tart, fruity pre-Prohibition sour named for the silent-film star: equal parts sloe gin, apricot liqueur and fresh lime.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "oz",
+        "item": "sloe gin"
+      },
+      {
+        "amount": "1",
+        "unit": "oz",
+        "item": "apricot liqueur (apricot brandy)"
+      },
+      {
+        "amount": "1",
+        "unit": "oz",
+        "item": "fresh lime juice"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "lime wheel"
+      }
+    ],
+    "steps": [
+      "Fill a cocktail shaker with ice.",
+      "Add the sloe gin, apricot liqueur and lime juice.",
+      "Shake for 10 to 15 seconds, until very cold.",
+      "Strain into a chilled coupe and garnish with the lime wheel."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "lime wheel",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake 1 oz apricot nectar, 1 oz tart cherry juice and 3/4 oz lime juice."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "Use a true sloe gin made with sloe berries; it's sweeter and lower in alcohol than regular gin."
+    ],
+    "make_ahead": "",
+    "variations": []
+  },
+  "tom-and-jerry": {
+    "title": "Tom and Jerry",
+    "description": "A nineteenth-century American Christmas tradition: a fluffy, spiced egg batter spooned into mugs with brandy and rum and topped with steaming milk.",
+    "servings": 8,
+    "prep_minutes": 20,
+    "cook_minutes": 5,
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "",
+        "item": "large pasteurized eggs, separated"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "ground cinnamon"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "ground allspice"
+      },
+      {
+        "amount": "1/8",
+        "unit": "tsp",
+        "item": "ground cloves"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "8",
+        "unit": "oz",
+        "item": "brandy"
+      },
+      {
+        "amount": "8",
+        "unit": "oz",
+        "item": "dark rum"
+      },
+      {
+        "amount": "4",
+        "unit": "cups",
+        "item": "whole milk"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "grated nutmeg"
+      }
+    ],
+    "steps": [
+      "Beat the egg yolks with the sugar, cinnamon, allspice, cloves and vanilla until thick and pale.",
+      "Beat the egg whites to stiff peaks and gently fold them into the yolks to make a fluffy batter.",
+      "Heat the whole milk in a saucepan over medium heat for 4 to 5 minutes, until steaming but not boiling.",
+      "Spoon 3 tbsp of batter into each of 8 warmed mugs and add 1 oz brandy and 1 oz dark rum to each.",
+      "Top with the hot milk, stirring so the batter froths up.",
+      "Dust each mug with nutmeg and serve."
+    ],
+    "allergens": [
+      "eggs",
+      "milk"
+    ],
+    "cocktail": {
+      "glass": "mug",
+      "garnish": "grated nutmeg",
+      "alcoholic": true,
+      "non_alcoholic_version": "Top 3 tbsp of the batter with hot milk and a splash of vanilla and skip the spirits."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "The eggs aren't fully cooked by the hot milk, so use pasteurized eggs; they're especially important for anyone pregnant, very young, elderly or immune-compromised.",
+      "Some families make the drink with hot water instead of milk."
+    ],
+    "make_ahead": "Keep the batter covered in the fridge for up to 1 day; whisk gently before using.",
+    "variations": []
+  },
+  "sgroppino": {
+    "title": "Sgroppino",
+    "description": "A Venetian after-dinner treat: lemon sorbet whisked with a splash of vodka and chilled prosecco into a frothy, icy cream.",
+    "servings": 2,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "lemon sorbet, slightly softened"
+      },
+      {
+        "amount": "1",
+        "unit": "oz",
+        "item": "vodka"
+      },
+      {
+        "amount": "4",
+        "unit": "oz",
+        "item": "prosecco, chilled"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "lemon zest"
+      }
+    ],
+    "steps": [
+      "Chill two Champagne flutes.",
+      "Whisk the lemon sorbet and vodka in a chilled bowl until smooth and creamy.",
+      "Slowly whisk in the prosecco until frothy and pourable.",
+      "Pour into the flutes, top with a little lemon zest and serve at once with small spoons."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "Champagne flute",
+      "garnish": "lemon zest",
+      "alcoholic": true,
+      "non_alcoholic_version": "Whisk the lemon sorbet with chilled sparkling lemonade or alcohol-free sparkling wine."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "Some sorbets contain egg white or milk; check the label."
+    ],
+    "make_ahead": "",
+    "variations": []
+  },
+  "agua-de-valencia": {
+    "title": "Agua de Valencia",
+    "description": "Valencia's celebratory pitcher drink: freshly squeezed Valencian oranges topped with cava and fortified with a little vodka and gin.",
+    "servings": 6,
+    "prep_minutes": 10,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "fresh orange juice, chilled"
+      },
+      {
+        "amount": "1",
+        "unit": "bottle",
+        "item": "cava (750 ml), chilled"
+      },
+      {
+        "amount": "2",
+        "unit": "oz",
+        "item": "vodka"
+      },
+      {
+        "amount": "2",
+        "unit": "oz",
+        "item": "gin"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "orange, thinly sliced"
+      }
+    ],
+    "steps": [
+      "Stir the orange juice, vodka, gin and sugar in a large pitcher until the sugar dissolves.",
+      "Add a handful of ice and the orange slices.",
+      "Slowly pour in the cava and stir gently once.",
+      "Serve in chilled wine glasses or coupes."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "wine glass",
+      "garnish": "orange slice",
+      "alcoholic": true,
+      "non_alcoholic_version": "Mix the orange juice with sparkling water or alcohol-free sparkling wine and a little sugar."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "Squeeze the oranges just before serving for the brightest flavor."
+    ],
+    "make_ahead": "",
+    "variations": []
+  },
+  "canelazo": {
+    "title": "Canelazo",
+    "description": "A steaming Andean street drink from the highlands of Ecuador and Colombia: cinnamon-infused water sweetened with panela and fruit juice and spiked with cane spirit.",
+    "servings": 4,
+    "prep_minutes": 5,
+    "cook_minutes": 15,
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "cups",
+        "item": "water"
+      },
+      {
+        "amount": "4",
+        "unit": "",
+        "item": "cinnamon sticks"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "grated panela or dark brown sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "naranjilla or orange juice"
+      },
+      {
+        "amount": "6",
+        "unit": "oz",
+        "item": "aguardiente or other cane spirit"
+      }
+    ],
+    "steps": [
+      "Simmer the water, cinnamon sticks and panela for 10 to 15 minutes, until fragrant and lightly reduced.",
+      "Stir in the naranjilla juice and heat for 1 minute.",
+      "Remove from the heat and remove the cinnamon sticks.",
+      "Pour 1 1/2 oz aguardiente into each of 4 mugs and top with the hot cinnamon mixture."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "mug",
+      "garnish": "cinnamon stick",
+      "alcoholic": true,
+      "non_alcoholic_version": "Serve the hot cinnamon, panela and fruit base on its own."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "Naranjilla (lulo) is a tart Andean fruit sold frozen as pulp in Latin groceries.",
+      "Add the spirit off the heat so it keeps its strength and character."
+    ],
+    "make_ahead": "Make the cinnamon base up to 2 days ahead and reheat.",
+    "variations": []
+  },
+  "carajillo": {
+    "title": "Carajillo",
+    "description": "Mexico's favorite after-dinner drink: hot espresso shaken hard over ice with Licor 43, a Spanish vanilla-citrus liqueur, until silky and topped with crema.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "oz",
+        "item": "Licor 43"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "oz",
+        "item": "hot espresso"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "ice"
+      }
+    ],
+    "steps": [
+      "Fill a cocktail shaker with ice.",
+      "Add the Licor 43 and hot espresso.",
+      "Shake hard for 15 seconds, until frothy and cold.",
+      "Strain into a rocks glass over fresh ice."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "rocks glass",
+      "garnish": "",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake 1 1/2 oz espresso with 1/2 oz vanilla syrup and a little orange zest over ice."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "In Spain, a carajillo is usually hot coffee with a splash of brandy or rum.",
+      "Espresso contains caffeine; it's an after-dinner pick-me-up."
+    ],
+    "make_ahead": "",
+    "variations": []
+  },
+  "bombardino": {
+    "title": "Bombardino",
+    "description": "An Italian ski-resort favorite: warm egg liqueur with brandy, crowned with whipped cream and a dusting of cinnamon.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 3,
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "oz",
+        "item": "egg liqueur (such as VOV or advocaat)"
+      },
+      {
+        "amount": "1",
+        "unit": "oz",
+        "item": "brandy"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "heavy cream, whipped"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "item": "ground cinnamon"
+      }
+    ],
+    "steps": [
+      "Warm the egg liqueur and brandy in a small saucepan over low heat for 2 to 3 minutes, stirring, until hot but not simmering.",
+      "Pour into a warmed heatproof glass.",
+      "Top with the whipped heavy cream.",
+      "Dust with cinnamon and serve."
+    ],
+    "allergens": [
+      "eggs",
+      "milk"
+    ],
+    "cocktail": {
+      "glass": "heatproof glass",
+      "garnish": "whipped cream and cinnamon",
+      "alcoholic": true,
+      "non_alcoholic_version": "Warm 3 oz eggnog, top with whipped cream and cinnamon."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "Egg liqueur is sold bottled and already contains alcohol and sugar; heat it gently so it doesn't curdle.",
+      "Use a commercially bottled egg liqueur; if you make your own, use pasteurized eggs.",
+      "A \"Calimero\" adds a shot of espresso."
+    ],
+    "make_ahead": "",
+    "variations": []
+  },
+  "mauresque": {
+    "title": "Mauresque",
+    "description": "A southern French apéritif: anise-scented pastis turned cloudy and sweet with almond orgeat syrup and cold water.",
+    "servings": 1,
+    "prep_minutes": 2,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "oz",
+        "item": "pastis (such as Ricard)"
+      },
+      {
+        "amount": "1/2",
+        "unit": "oz",
+        "item": "orgeat syrup"
+      },
+      {
+        "amount": "5",
+        "unit": "oz",
+        "item": "cold water"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "ice"
+      }
+    ],
+    "steps": [
+      "Pour the pastis and orgeat into a tall glass.",
+      "Add the cold water slowly and watch the drink turn cloudy.",
+      "Add the ice and stir gently.",
+      "Serve at once."
+    ],
+    "allergens": [
+      "tree nuts"
+    ],
+    "cocktail": {
+      "glass": "highball glass",
+      "garnish": "",
+      "alcoholic": true,
+      "non_alcoholic_version": "Mix 1/2 oz orgeat syrup with cold water and a drop of anise extract."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "Add the water before the ice: ice added to neat pastis can make the anise oils crystallize.",
+      "Orgeat is made from almonds."
+    ],
+    "make_ahead": "",
+    "variations": []
   }
 }

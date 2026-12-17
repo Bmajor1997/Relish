@@ -800,6 +800,238 @@
   },
   "plant_packed": false
  },
+ "agua-de-valencia|regular": {
+  "title": "Agua de Valencia",
+  "fingerprint": "f89a351d06",
+  "ingredients": [
+   {
+    "line": "2 cups fresh orange juice, chilled",
+    "food": "orange juice",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "09206",
+     "description": "Orange juice, raw"
+    },
+    "grams": [
+     496.0,
+     496.0
+    ],
+    "how": "1 cup = 248 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 bottle cava (750 ml), chilled",
+    "food": "sparkling wine",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14106",
+     "description": "Alcoholic beverage, wine, table, white"
+    },
+    "grams": [
+     719.0,
+     719.0
+    ],
+    "how": "25.3605 oz container"
+   },
+   {
+    "line": "2 oz vodka",
+    "food": "spirit",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037",
+     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+    },
+    "grams": [
+     55.6,
+     55.6
+    ],
+    "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "2 oz gin",
+    "food": "spirit",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037",
+     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+    },
+    "grams": [
+     55.6,
+     55.6
+    ],
+    "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "2 tbsp sugar",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     25.0,
+     25.0
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1  orange, thinly sliced",
+    "food": "orange",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09200",
+     "description": "Oranges, raw, all commercial varieties"
+    },
+    "grams": [
+     131.0,
+     131.0
+    ],
+    "how": "1 medium = 131 g (USDA: 1 fruit (2-5/8\" dia))"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1227.9,
+    "protein_g": 5.2,
+    "carbs_g": 110.7,
+    "fat_g": 1.1,
+    "saturated_fat_g": 0.1,
+    "fiber_g": 4.1,
+    "sugar_g": 85.8,
+    "sodium_mg": 42.3
+   },
+   "per_serving": {
+    "calories": 204.7,
+    "protein_g": 0.9,
+    "carbs_g": 18.4,
+    "fat_g": 0.2,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.7,
+    "sugar_g": 14.3,
+    "sodium_mg": 7.0
+   },
+   "servings": 6,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 131,
+   "dish_g": 652,
+   "share": 0.201,
+   "per_serving_g": 22,
+   "plants": 1,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 22
+  },
+  "plant_packed": false
+ },
+ "agua-de-valencia|non-alcoholic": {
+  "title": "Agua de Valencia (non-alcoholic)",
+  "fingerprint": "ma021500102",
+  "ingredients": [
+   {
+    "line": "2 cups fresh orange juice, chilled",
+    "food": "orange juice",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "09206",
+     "description": "Orange juice, raw"
+    },
+    "grams": [
+     496.0,
+     496.0
+    ],
+    "how": "1 cup = 248 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tbsp sugar",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     25.0,
+     25.0
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1  orange, thinly sliced",
+    "food": "orange",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09200",
+     "description": "Oranges, raw, all commercial varieties"
+    },
+    "grams": [
+     131.0,
+     131.0
+    ],
+    "how": "1 medium = 131 g (USDA: 1 fruit (2-5/8\" dia))"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 381.5,
+    "protein_g": 4.7,
+    "carbs_g": 92.0,
+    "fat_g": 1.1,
+    "saturated_fat_g": 0.1,
+    "fiber_g": 4.1,
+    "sugar_g": 78.9,
+    "sodium_mg": 5.2
+   },
+   "per_serving": {
+    "calories": 63.6,
+    "protein_g": 0.8,
+    "carbs_g": 15.3,
+    "fat_g": 0.2,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.7,
+    "sugar_g": 13.1,
+    "sodium_mg": 0.9
+   },
+   "servings": 6,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 131,
+   "dish_g": 652,
+   "share": 0.201,
+   "per_serving_g": 22,
+   "plants": 1,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 22
+  },
+  "plant_packed": false
+ },
  "airmail|regular": {
   "title": "Airmail",
   "fingerprint": "b872b2e504",
@@ -2659,6 +2891,195 @@
   "plant": {
    "qualifying_g": 0,
    "dish_g": 916,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "algonquin|regular": {
+  "title": "Algonquin",
+  "fingerprint": "df08c58604",
+  "ingredients": [
+   {
+    "line": "1 1/2 oz rye whiskey",
+    "food": "spirit",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037",
+     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+    },
+    "grams": [
+     41.7,
+     41.7
+    ],
+    "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "3/4 oz dry vermouth",
+    "food": "dry wine",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14536",
+     "description": "Alcoholic beverage, wine, dessert, dry"
+    },
+    "grams": [
+     22.1,
+     22.1
+    ],
+    "how": "1 cup = 236 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "3/4 oz pineapple juice",
+    "food": "pineapple juice",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "09273",
+     "description": "Pineapple juice, canned or bottled, unsweetened, without added ascorbic acid"
+    },
+    "grams": [
+     23.4,
+     23.4
+    ],
+    "how": "1 cup = 250 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1  pineapple wedge",
+    "food": "pineapple",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09266",
+     "description": "Pineapple, raw, all varieties"
+    },
+    "grams": [
+     56.0,
+     56.0
+    ],
+    "how": "Relish portion estimate: 1 wedge of pineapple = 56 g"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 170.4,
+    "protein_g": 0.4,
+    "carbs_g": 12.9,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.8,
+    "sugar_g": 8.1,
+    "sodium_mg": 3.4
+   },
+   "per_serving": {
+    "calories": 170.4,
+    "protein_g": 0.4,
+    "carbs_g": 12.9,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.8,
+    "sugar_g": 8.1,
+    "sodium_mg": 3.4
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "Relish portion estimate: 1 wedge of pineapple = 56 g"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 56,
+   "dish_g": 79,
+   "share": 0.705,
+   "per_serving_g": 56,
+   "plants": 1,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 56
+  },
+  "plant_packed": false
+ },
+ "algonquin|non-alcoholic": {
+  "title": "Algonquin (non-alcoholic)",
+  "fingerprint": "m51e6175a01",
+  "ingredients": [
+   {
+    "line": "2 oz pineapple juice",
+    "food": "pineapple juice",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "09273",
+     "description": "Pineapple juice, canned or bottled, unsweetened, without added ascorbic acid"
+    },
+    "grams": [
+     56.7,
+     56.7
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "1 oz cold black tea",
+    "food": "black tea",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14355",
+     "description": "Beverages, tea, black, brewed, prepared with tap water"
+    },
+    "grams": [
+     28.3,
+     28.3
+    ],
+    "how": "1 oz = 28.3495 g"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 30.3,
+    "protein_g": 0.2,
+    "carbs_g": 7.4,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.1,
+    "sugar_g": 5.7,
+    "sodium_mg": 2.0
+   },
+   "per_serving": {
+    "calories": 30.3,
+    "protein_g": 0.2,
+    "carbs_g": 7.4,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.1,
+    "sugar_g": 5.7,
+    "sodium_mg": 2.0
+   },
+   "servings": 1,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 57,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0,
@@ -24374,6 +24795,164 @@
   },
   "plant_packed": false
  },
+ "bombardino|regular": {
+  "title": "Bombardino",
+  "fingerprint": "d7a9b57c04",
+  "ingredients": [
+   {
+    "line": "2 oz egg liqueur (such as VOV or advocaat)",
+    "food": "eggs",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01123",
+     "description": "Egg, whole, raw, fresh"
+    },
+    "alternatives": [
+     "eggs",
+     "liqueur"
+    ],
+    "grams": [
+     60.8,
+     60.8
+    ],
+    "how": "1 cup = 243 g (USDA: 1 cup (4.86 large eggs))"
+   },
+   {
+    "line": "1 oz brandy",
+    "food": "spirit",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037",
+     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+    },
+    "grams": [
+     27.8,
+     27.8
+    ],
+    "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "2 tbsp heavy cream, whipped",
+    "food": "heavy cream",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01053",
+     "description": "Cream, fluid, heavy whipping"
+    },
+    "grams": [
+     29.8,
+     29.8
+    ],
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
+   },
+   {
+    "line": "1 pinch ground cinnamon",
+    "food": "cinnamon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02010",
+     "description": "Spices, cinnamon, ground"
+    },
+    "grams": [
+     0.2,
+     0.2
+    ],
+    "how": "1 tsp = 2.6 g (USDA: 1 tsp)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 252.6,
+    "protein_g": 8.5,
+    "carbs_g": 1.4,
+    "fat_g": 16.5,
+    "saturated_fat_g": 8.8,
+    "fiber_g": 0.1,
+    "sugar_g": 1.1,
+    "sodium_mg": 94.6
+   },
+   "per_serving": {
+    "calories": 252.6,
+    "protein_g": 8.5,
+    "carbs_g": 1.4,
+    "fat_g": 16.5,
+    "saturated_fat_g": 8.8,
+    "fiber_g": 0.1,
+    "sugar_g": 1.1,
+    "sodium_mg": 94.6
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "'egg liqueur (such as VOV or advocaat)': worked out with the first option, eggs"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 91,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "bombardino|non-alcoholic": {
+  "title": "Bombardino (non-alcoholic)",
+  "fingerprint": "m616beb6e02",
+  "ingredients": [
+   {
+    "line": "2 tbsp heavy cream, whipped",
+    "food": "heavy cream",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01053",
+     "description": "Cream, fluid, heavy whipping"
+    },
+    "grams": [
+     29.8,
+     29.8
+    ],
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
+   },
+   {
+    "line": "1 pinch ground cinnamon",
+    "food": "cinnamon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02010",
+     "description": "Spices, cinnamon, ground"
+    },
+    "grams": [
+     0.2,
+     0.2
+    ],
+    "how": "1 tsp = 2.6 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "3 oz eggnog",
+    "food": null,
+    "problem": "no food mapping"
+   }
+  ],
+  "nutrition": null,
+  "unknown": [
+   "eggnog"
+  ],
+  "plant": {
+   "unknown": "no food mapping: eggnog"
+  },
+  "plant_packed": false
+ },
  "borscht|regular": {
   "title": "Ukrainian Borscht",
   "fingerprint": "af665d4310",
@@ -28132,6 +28711,150 @@
    "fruit_per_serving_g": 0
   },
   "plant_packed": true
+ },
+ "bronx-cocktail|regular": {
+  "title": "Bronx Cocktail",
+  "fingerprint": "9414a6c005",
+  "ingredients": [
+   {
+    "line": "1 1/2 oz gin",
+    "food": "spirit",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037",
+     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+    },
+    "grams": [
+     41.7,
+     41.7
+    ],
+    "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "1/2 oz vegan sweet vermouth (such as Dolin Rouge)",
+    "food": "sweet wine",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14057",
+     "description": "Alcoholic beverage, wine, dessert, sweet"
+    },
+    "grams": [
+     14.8,
+     14.8
+    ],
+    "how": "1 cup = 236 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "1/2 oz dry vermouth",
+    "food": "dry wine",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14536",
+     "description": "Alcoholic beverage, wine, dessert, dry"
+    },
+    "grams": [
+     14.8,
+     14.8
+    ],
+    "how": "1 cup = 236 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "1 oz fresh orange juice",
+    "food": "orange juice",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "09206",
+     "description": "Orange juice, raw"
+    },
+    "grams": [
+     31.0,
+     31.0
+    ],
+    "how": "1 cup = 248 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1  orange twist",
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 156.3,
+    "protein_g": 0.3,
+    "carbs_g": 7.0,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.1,
+    "sugar_g": 3.9,
+    "sodium_mg": 3.4
+   },
+   "per_serving": {
+    "calories": 156.3,
+    "protein_g": 0.3,
+    "carbs_g": 7.0,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.1,
+    "sugar_g": 3.9,
+    "sodium_mg": 3.4
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [
+    "orange twist"
+   ],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 31,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "bronx-cocktail|non-alcoholic": {
+  "title": "Bronx Cocktail (non-alcoholic)",
+  "fingerprint": "m40e0e88c01",
+  "ingredients": [
+   {
+    "line": "2 oz orange juice",
+    "food": "orange juice",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "09206",
+     "description": "Orange juice, raw"
+    },
+    "grams": [
+     56.7,
+     56.7
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "1/2 oz white grape juice",
+    "food": null,
+    "problem": "no food mapping"
+   }
+  ],
+  "nutrition": null,
+  "unknown": [
+   "white grape juice"
+  ],
+  "plant": {
+   "unknown": "no food mapping: white grape juice"
+  },
+  "plant_packed": false
  },
  "brooklyn|regular": {
   "title": "Brooklyn",
@@ -34488,6 +35211,237 @@
   },
   "plant_packed": false
  },
+ "canelazo|regular": {
+  "title": "Canelazo",
+  "fingerprint": "93462fc905",
+  "ingredients": [
+   {
+    "line": "4 cups water",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "4  cinnamon sticks",
+    "food": "cinnamon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02010",
+     "description": "Spices, cinnamon, ground"
+    },
+    "grams": [
+     10.4,
+     10.4
+    ],
+    "how": "1 stick = 2.6 g (Relish estimate)"
+   },
+   {
+    "line": "1/2 cup grated panela or dark brown sugar",
+    "food": "piloncillo",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "FDC 2147314",
+     "description": "Piloncillo Brown Sugar Cane (De Mi Pais), branded"
+    },
+    "alternatives": [
+     "piloncillo",
+     "brown sugar",
+     "sugar"
+    ],
+    "grams": [
+     100.0,
+     100.0
+    ],
+    "how": "1 cup = 200 g (Relish estimate)"
+   },
+   {
+    "line": "1 cup naranjilla or orange juice",
+    "food": "orange juice",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "09206",
+     "description": "Orange juice, raw"
+    },
+    "grams": [
+     248.0,
+     248.0
+    ],
+    "how": "1 cup = 248 g (USDA: 1 cup)"
+   },
+   {
+    "line": "6 oz aguardiente or other cane spirit",
+    "food": "spirit",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037",
+     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+    },
+    "grams": [
+     166.8,
+     166.8
+    ],
+    "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 889.6,
+    "protein_g": 2.2,
+    "carbs_g": 124.2,
+    "fat_g": 0.6,
+    "saturated_fat_g": 0.1,
+    "fiber_g": 6.0,
+    "sugar_g": 111.1,
+    "sodium_mg": 5.2
+   },
+   "per_serving": {
+    "calories": 222.4,
+    "protein_g": 0.5,
+    "carbs_g": 31.0,
+    "fat_g": 0.2,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 1.5,
+    "sugar_g": 27.8,
+    "sodium_mg": 1.3
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "'grated panela or dark brown sugar': worked out with the first option, piloncillo",
+    "piloncillo: one product's label in USDA's branded foods (De Mi Pais)"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 358,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "canelazo|non-alcoholic": {
+  "title": "Canelazo (non-alcoholic)",
+  "fingerprint": "m795e282002",
+  "ingredients": [
+   {
+    "line": "4 cups water",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "4  cinnamon sticks",
+    "food": "cinnamon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02010",
+     "description": "Spices, cinnamon, ground"
+    },
+    "grams": [
+     10.4,
+     10.4
+    ],
+    "how": "1 stick = 2.6 g (Relish estimate)"
+   },
+   {
+    "line": "1/2 cup grated panela or dark brown sugar",
+    "food": "piloncillo",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "FDC 2147314",
+     "description": "Piloncillo Brown Sugar Cane (De Mi Pais), branded"
+    },
+    "alternatives": [
+     "piloncillo",
+     "brown sugar",
+     "sugar"
+    ],
+    "grams": [
+     100.0,
+     100.0
+    ],
+    "how": "1 cup = 200 g (Relish estimate)"
+   },
+   {
+    "line": "1 cup naranjilla or orange juice",
+    "food": "orange juice",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "09206",
+     "description": "Orange juice, raw"
+    },
+    "grams": [
+     248.0,
+     248.0
+    ],
+    "how": "1 cup = 248 g (USDA: 1 cup)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 504.3,
+    "protein_g": 2.2,
+    "carbs_g": 124.2,
+    "fat_g": 0.6,
+    "saturated_fat_g": 0.1,
+    "fiber_g": 6.0,
+    "sugar_g": 111.1,
+    "sodium_mg": 3.5
+   },
+   "per_serving": {
+    "calories": 126.1,
+    "protein_g": 0.5,
+    "carbs_g": 31.0,
+    "fat_g": 0.2,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 1.5,
+    "sugar_g": 27.8,
+    "sodium_mg": 0.9
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "'grated panela or dark brown sugar': worked out with the first option, piloncillo",
+    "piloncillo: one product's label in USDA's branded foods (De Mi Pais)",
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 358,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "cannoli|regular": {
   "title": "Sicilian Cannoli",
   "fingerprint": "aaa92ed70c",
@@ -36779,6 +37733,170 @@
    "fruit_per_serving_g": 0
   },
   "plant_packed": true
+ },
+ "carajillo|regular": {
+  "title": "Carajillo",
+  "fingerprint": "adddd6c103",
+  "ingredients": [
+   {
+    "line": "1 1/2 oz Licor 43",
+    "food": "liqueur",
+    "group": "other",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037+19335",
+     "description": null
+    },
+    "grams": [
+     46.9,
+     46.9
+    ],
+    "how": "1 cup = 250 g (Relish estimate)"
+   },
+   {
+    "line": "1 1/2 oz hot espresso",
+    "food": "espresso",
+    "group": "liquid",
+    "state": "raw",
+    "sr": {
+     "ndb": "14210",
+     "description": "Beverages, coffee, brewed, espresso, restaurant-prepared"
+    },
+    "grams": [
+     44.4,
+     44.4
+    ],
+    "how": "1 cup = 236.8 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "1 cup ice",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 119.8,
+    "protein_g": 0.1,
+    "carbs_g": 13.9,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.0,
+    "sugar_g": 13.1,
+    "sodium_mg": 6.6
+   },
+   "per_serving": {
+    "calories": 119.8,
+    "protein_g": 0.1,
+    "carbs_g": 13.9,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.0,
+    "sugar_g": 13.1,
+    "sodium_mg": 6.6
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 47,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "carajillo|non-alcoholic": {
+  "title": "Carajillo (non-alcoholic)",
+  "fingerprint": "m8b121c8c01",
+  "ingredients": [
+   {
+    "line": "1 1/2 oz espresso",
+    "food": "espresso",
+    "group": "liquid",
+    "state": "raw",
+    "sr": {
+     "ndb": "14210",
+     "description": "Beverages, coffee, brewed, espresso, restaurant-prepared"
+    },
+    "grams": [
+     42.5,
+     42.5
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "1/2 oz vanilla syrup",
+    "food": "simple syrup",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": null
+    },
+    "grams": [
+     14.2,
+     14.2
+    ],
+    "how": "1 oz = 28.3495 g"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 29.1,
+    "protein_g": 0.1,
+    "carbs_g": 7.2,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.0,
+    "sugar_g": 6.5,
+    "sodium_mg": 6.0
+   },
+   "per_serving": {
+    "calories": 29.1,
+    "protein_g": 0.1,
+    "carbs_g": 7.2,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.0,
+    "sugar_g": 6.5,
+    "sodium_mg": 6.0
+   },
+   "servings": 1,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 14,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
  },
  "carbonnade-flamande|regular": {
   "title": "Carbonnade Flamande (Flemish Beef and Beer Stew)",
@@ -40254,6 +41372,160 @@
    "fruit_per_serving_g": 0
   },
   "plant_packed": true
+ },
+ "charlie-chaplin|regular": {
+  "title": "Charlie Chaplin",
+  "fingerprint": "5903888304",
+  "ingredients": [
+   {
+    "line": "1 oz sloe gin",
+    "food": "liqueur",
+    "group": "other",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037+19335",
+     "description": null
+    },
+    "grams": [
+     31.2,
+     31.2
+    ],
+    "how": "1 cup = 250 g (Relish estimate)"
+   },
+   {
+    "line": "1 oz apricot liqueur (apricot brandy)",
+    "food": "liqueur",
+    "group": "other",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037+19335",
+     "description": null
+    },
+    "grams": [
+     31.2,
+     31.2
+    ],
+    "how": "1 cup = 250 g (Relish estimate)"
+   },
+   {
+    "line": "1 oz fresh lime juice",
+    "food": "lime juice",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09160",
+     "description": "Lime juice, raw"
+    },
+    "grams": [
+     30.2,
+     30.2
+    ],
+    "how": "1 cup = 242 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1  lime wheel",
+    "food": "lime",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09159",
+     "description": "Limes, raw"
+    },
+    "grams": [
+     8.4,
+     8.4
+    ],
+    "how": "Relish portion estimate: 1 wheel of lime = 8.375 g"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 164.4,
+    "protein_g": 0.2,
+    "carbs_g": 20.9,
+    "fat_g": 0.0,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.4,
+    "sugar_g": 18.1,
+    "sodium_mg": 1.3
+   },
+   "per_serving": {
+    "calories": 164.4,
+    "protein_g": 0.2,
+    "carbs_g": 20.9,
+    "fat_g": 0.0,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.4,
+    "sugar_g": 18.1,
+    "sodium_mg": 1.3
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "Relish portion estimate: 1 wheel of lime = 8.375 g"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 101,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "charlie-chaplin|non-alcoholic": {
+  "title": "Charlie Chaplin (non-alcoholic)",
+  "fingerprint": "mcbdd8bc601",
+  "ingredients": [
+   {
+    "line": "1 oz apricot nectar",
+    "food": "apricot nectar",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "09036",
+     "description": "Apricot nectar, canned, without added ascorbic acid"
+    },
+    "grams": [
+     28.3,
+     28.3
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "1 oz tart cherry juice",
+    "food": null,
+    "problem": "no food mapping"
+   },
+   {
+    "line": "3/4 oz lime juice",
+    "food": "lime juice",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09160",
+     "description": "Lime juice, raw"
+    },
+    "grams": [
+     21.3,
+     21.3
+    ],
+    "how": "1 oz = 28.3495 g"
+   }
+  ],
+  "nutrition": null,
+  "unknown": [
+   "tart cherry juice"
+  ],
+  "plant": {
+   "unknown": "no food mapping: tart cherry juice"
+  },
+  "plant_packed": false
  },
  "chartreuse-swizzle|regular": {
   "title": "Chartreuse Swizzle",
@@ -130278,6 +131550,169 @@
   },
   "plant_packed": false
  },
+ "mauresque|regular": {
+  "title": "Mauresque",
+  "fingerprint": "741340ec04",
+  "ingredients": [
+   {
+    "line": "1 oz pastis (such as Ricard)",
+    "food": "liqueur",
+    "group": "other",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037+19335",
+     "description": null
+    },
+    "grams": [
+     31.2,
+     31.2
+    ],
+    "how": "1 cup = 250 g (Relish estimate)"
+   },
+   {
+    "line": "1/2 oz orgeat syrup",
+    "food": "simple syrup",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": null
+    },
+    "grams": [
+     19.4,
+     19.4
+    ],
+    "how": "1 cup = 310 g (Relish estimate)"
+   },
+   {
+    "line": "5 oz cold water",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "1 cup ice",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 111.7,
+    "protein_g": 0.0,
+    "carbs_g": 17.7,
+    "fat_g": 0.0,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.0,
+    "sugar_g": 17.6,
+    "sodium_mg": 0.4
+   },
+   "per_serving": {
+    "calories": 111.7,
+    "protein_g": 0.0,
+    "carbs_g": 17.7,
+    "fat_g": 0.0,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.0,
+    "sugar_g": 17.6,
+    "sodium_mg": 0.4
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 51,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "mauresque|non-alcoholic": {
+  "title": "Mauresque (non-alcoholic)",
+  "fingerprint": "mb33c725b02",
+  "ingredients": [
+   {
+    "line": "1 cup ice",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "1/2 oz orgeat syrup",
+    "food": "simple syrup",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": null
+    },
+    "grams": [
+     14.2,
+     14.2
+    ],
+    "how": "1 oz = 28.3495 g"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 25.2,
+    "protein_g": 0.0,
+    "carbs_g": 6.5,
+    "fat_g": 0.0,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.0,
+    "sugar_g": 6.5,
+    "sodium_mg": 0.1
+   },
+   "per_serving": {
+    "calories": 25.2,
+    "protein_g": 0.0,
+    "carbs_g": 6.5,
+    "fat_g": 0.0,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.0,
+    "sugar_g": 6.5,
+    "sodium_mg": 0.1
+   },
+   "servings": 1,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 14,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "meatloaf|regular": {
   "title": "Classic Meatloaf",
   "fingerprint": "caaabb0f0b",
@@ -184798,6 +186233,193 @@
   },
   "plant_packed": false
  },
+ "sgroppino|regular": {
+  "title": "Sgroppino",
+  "fingerprint": "ab42960804",
+  "ingredients": [
+   {
+    "line": "1 cup lemon sorbet, slightly softened",
+    "food": "lemon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09150",
+     "description": "Lemons, raw, without peel"
+    },
+    "grams": [
+     212.0,
+     212.0
+    ],
+    "how": "1 cup = 212 g (USDA: 1 cup, sections)"
+   },
+   {
+    "line": "1 oz vodka",
+    "food": "spirit",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037",
+     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+    },
+    "grams": [
+     27.8,
+     27.8
+    ],
+    "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "4 oz prosecco, chilled",
+    "food": "sparkling wine",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14106",
+     "description": "Alcoholic beverage, wine, table, white"
+    },
+    "grams": [
+     117.6,
+     117.6
+    ],
+    "how": "1 cup = 235.2 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "1 tsp lemon zest",
+    "food": "lemon zest",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09156",
+     "description": "Lemon peel, raw"
+    },
+    "grams": [
+     2.0,
+     2.0
+    ],
+    "how": "1 tsp = 2 g (USDA: 1 tsp)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 223.1,
+    "protein_g": 2.4,
+    "carbs_g": 23.1,
+    "fat_g": 0.6,
+    "saturated_fat_g": 0.1,
+    "fiber_g": 6.1,
+    "sugar_g": 6.5,
+    "sodium_mg": 10.5
+   },
+   "per_serving": {
+    "calories": 111.5,
+    "protein_g": 1.2,
+    "carbs_g": 11.6,
+    "fat_g": 0.3,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 3.1,
+    "sugar_g": 3.3,
+    "sodium_mg": 5.3
+   },
+   "servings": 2,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 214,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "sgroppino|non-alcoholic": {
+  "title": "Sgroppino (non-alcoholic)",
+  "fingerprint": "mcd393cf302",
+  "ingredients": [
+   {
+    "line": "1 cup lemon sorbet, slightly softened",
+    "food": "lemon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09150",
+     "description": "Lemons, raw, without peel"
+    },
+    "grams": [
+     212.0,
+     212.0
+    ],
+    "how": "1 cup = 212 g (USDA: 1 cup, sections)"
+   },
+   {
+    "line": "1 tsp lemon zest",
+    "food": "lemon zest",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09156",
+     "description": "Lemon peel, raw"
+    },
+    "grams": [
+     2.0,
+     2.0
+    ],
+    "how": "1 tsp = 2 g (USDA: 1 tsp)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 62.4,
+    "protein_g": 2.4,
+    "carbs_g": 20.1,
+    "fat_g": 0.6,
+    "saturated_fat_g": 0.1,
+    "fiber_g": 6.1,
+    "sugar_g": 5.4,
+    "sodium_mg": 4.4
+   },
+   "per_serving": {
+    "calories": 31.2,
+    "protein_g": 1.2,
+    "carbs_g": 10.0,
+    "fat_g": 0.3,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 3.1,
+    "sugar_g": 2.7,
+    "sodium_mg": 2.2
+   },
+   "servings": 2,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 214,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "shabu-shabu|regular": {
   "title": "Shabu-Shabu",
   "fingerprint": "83568b7f10",
@@ -206092,6 +207714,310 @@
    "plants": 1,
    "veg_per_serving_g": 55,
    "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "tom-and-jerry|regular": {
+  "title": "Tom and Jerry",
+  "fingerprint": "9194d2c10a",
+  "ingredients": [
+   {
+    "line": "4  large pasteurized eggs, separated",
+    "food": "eggs",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01123",
+     "description": "Egg, whole, raw, fresh"
+    },
+    "grams": [
+     200.0,
+     200.0
+    ],
+    "how": "1 large = 50 g (USDA: 1 large)"
+   },
+   {
+    "line": "1/2 cup sugar",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     100.0,
+     100.0
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/2 tsp ground cinnamon",
+    "food": "cinnamon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02010",
+     "description": "Spices, cinnamon, ground"
+    },
+    "grams": [
+     1.3,
+     1.3
+    ],
+    "how": "1 tsp = 2.6 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/4 tsp ground allspice",
+    "food": "allspice",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02001",
+     "description": "Spices, allspice, ground"
+    },
+    "grams": [
+     0.5,
+     0.5
+    ],
+    "how": "1 tsp = 1.9 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/8 tsp ground cloves",
+    "food": "cloves",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02011",
+     "description": "Spices, cloves, ground"
+    },
+    "grams": [
+     0.3,
+     0.3
+    ],
+    "how": "1 tsp = 2.1 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/2 tsp vanilla extract",
+    "food": "vanilla",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02050",
+     "description": "Vanilla extract"
+    },
+    "grams": [
+     2.1,
+     2.1
+    ],
+    "how": "1 tsp = 4.2 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "8 oz brandy",
+    "food": "spirit",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037",
+     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+    },
+    "grams": [
+     222.4,
+     222.4
+    ],
+    "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "8 oz dark rum",
+    "food": "spirit",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037",
+     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+    },
+    "grams": [
+     222.4,
+     222.4
+    ],
+    "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "4 cups whole milk",
+    "food": "milk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01077",
+     "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+    },
+    "grams": [
+     976.0,
+     976.0
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/2 tsp grated nutmeg",
+    "food": "nutmeg",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02025",
+     "description": "Spices, nutmeg, ground"
+    },
+    "grams": [
+     1.1,
+     1.1
+    ],
+    "how": "1 tsp = 2.2 g (USDA: 1 tsp)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2312.9,
+    "protein_g": 56.0,
+    "carbs_g": 150.6,
+    "fat_g": 51.2,
+    "saturated_fat_g": 24.8,
+    "fiber_g": 1.1,
+    "sugar_g": 150.2,
+    "sodium_mg": 710.7
+   },
+   "per_serving": {
+    "calories": 289.1,
+    "protein_g": 7.0,
+    "carbs_g": 18.8,
+    "fat_g": 6.4,
+    "saturated_fat_g": 3.1,
+    "fiber_g": 0.1,
+    "sugar_g": 18.8,
+    "sodium_mg": 88.8
+   },
+   "servings": 8,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "sugar: USDA has no value for allspice (a few grams), so it isn't counted"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 1281,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "tom-and-jerry|non-alcoholic": {
+  "title": "Tom and Jerry (non-alcoholic)",
+  "fingerprint": "m032ba58202",
+  "ingredients": [
+   {
+    "line": "4  large pasteurized eggs, separated",
+    "food": "eggs",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01123",
+     "description": "Egg, whole, raw, fresh"
+    },
+    "grams": [
+     200.0,
+     200.0
+    ],
+    "how": "1 large = 50 g (USDA: 1 large)"
+   },
+   {
+    "line": "1/2 cup sugar",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     100.0,
+     100.0
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/2 tsp ground cinnamon",
+    "food": "cinnamon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02010",
+     "description": "Spices, cinnamon, ground"
+    },
+    "grams": [
+     1.3,
+     1.3
+    ],
+    "how": "1 tsp = 2.6 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/4 tsp ground allspice",
+    "food": "allspice",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02001",
+     "description": "Spices, allspice, ground"
+    },
+    "grams": [
+     0.5,
+     0.5
+    ],
+    "how": "1 tsp = 1.9 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/8 tsp ground cloves",
+    "food": "cloves",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02011",
+     "description": "Spices, cloves, ground"
+    },
+    "grams": [
+     0.3,
+     0.3
+    ],
+    "how": "1 tsp = 2.1 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/2 tsp grated nutmeg",
+    "food": "nutmeg",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02025",
+     "description": "Spices, nutmeg, ground"
+    },
+    "grams": [
+     1.1,
+     1.1
+    ],
+    "how": "1 tsp = 2.2 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "3 tbsp of the batter",
+    "food": null,
+    "problem": "no food mapping"
+   }
+  ],
+  "nutrition": null,
+  "unknown": [
+   "of the batter"
+  ],
+  "plant": {
+   "unknown": "no food mapping: of the batter"
   },
   "plant_packed": false
  },

@@ -7134,6 +7134,76 @@
       "names": [
         "Corpse Reviver No. 1"
       ]
+    },
+    {
+      "file": "bronx-cocktail.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Bronx Cocktail"
+      ]
+    },
+    {
+      "file": "algonquin.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Algonquin"
+      ]
+    },
+    {
+      "file": "charlie-chaplin.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Charlie Chaplin"
+      ]
+    },
+    {
+      "file": "tom-and-jerry.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Tom and Jerry"
+      ]
+    },
+    {
+      "file": "sgroppino.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Sgroppino"
+      ]
+    },
+    {
+      "file": "agua-de-valencia.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Agua de Valencia"
+      ]
+    },
+    {
+      "file": "canelazo.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Canelazo"
+      ]
+    },
+    {
+      "file": "carajillo.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Carajillo"
+      ]
+    },
+    {
+      "file": "bombardino.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Bombardino"
+      ]
+    },
+    {
+      "file": "mauresque.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Mauresque"
+      ]
     }
   ],
   "retired_ids": {

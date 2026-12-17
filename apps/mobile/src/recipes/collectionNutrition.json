@@ -34627,5 +34627,542 @@
         "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
       ]
     }
+  },
+  "5903888304": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 101,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 164.4,
+        "protein_g": 0.2,
+        "carbs_g": 20.9,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.4,
+        "sugar_g": 18.1,
+        "sodium_mg": 1.3
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "Relish portion estimate: 1 wheel of lime = 8.375 g"
+      ]
+    }
+  },
+  "741340ec04": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 51,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 111.7,
+        "protein_g": 0.0,
+        "carbs_g": 17.7,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 17.6,
+        "sodium_mg": 0.4
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "9194d2c10a": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1281,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 289.1,
+        "protein_g": 7.0,
+        "carbs_g": 18.8,
+        "fat_g": 6.4,
+        "saturated_fat_g": 3.1,
+        "fiber_g": 0.1,
+        "sugar_g": 18.8,
+        "sodium_mg": 88.8
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "sugar: USDA has no value for allspice (a few grams), so it isn't counted"
+      ]
+    }
+  },
+  "93462fc905": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 358,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 222.4,
+        "protein_g": 0.5,
+        "carbs_g": 31.0,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 1.5,
+        "sugar_g": 27.8,
+        "sodium_mg": 1.3
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'grated panela or dark brown sugar': worked out with the first option, piloncillo",
+        "piloncillo: one product's label in USDA's branded foods (De Mi Pais)"
+      ]
+    }
+  },
+  "9414a6c005": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 31,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 156.3,
+        "protein_g": 0.3,
+        "carbs_g": 7.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 3.9,
+        "sodium_mg": 3.4
+      },
+      "at_least": [],
+      "left_out": [
+        "orange twist"
+      ],
+      "notes": []
+    }
+  },
+  "ab42960804": {
+    "servings": 2,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 214,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 111.5,
+        "protein_g": 1.2,
+        "carbs_g": 11.6,
+        "fat_g": 0.3,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 3.1,
+        "sugar_g": 3.3,
+        "sodium_mg": 5.3
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "adddd6c103": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 47,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 119.8,
+        "protein_g": 0.1,
+        "carbs_g": 13.9,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 13.1,
+        "sodium_mg": 6.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "d7a9b57c04": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 91,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 252.6,
+        "protein_g": 8.5,
+        "carbs_g": 1.4,
+        "fat_g": 16.5,
+        "saturated_fat_g": 8.8,
+        "fiber_g": 0.1,
+        "sugar_g": 1.1,
+        "sodium_mg": 94.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'egg liqueur (such as VOV or advocaat)': worked out with the first option, eggs"
+      ]
+    }
+  },
+  "df08c58604": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 56,
+      "dish_g": 79,
+      "share": 0.705,
+      "per_serving_g": 56,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 56
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 170.4,
+        "protein_g": 0.4,
+        "carbs_g": 12.9,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.8,
+        "sugar_g": 8.1,
+        "sodium_mg": 3.4
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "Relish portion estimate: 1 wedge of pineapple = 56 g"
+      ]
+    }
+  },
+  "f89a351d06": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 131,
+      "dish_g": 652,
+      "share": 0.201,
+      "per_serving_g": 22,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 22
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 204.7,
+        "protein_g": 0.9,
+        "carbs_g": 18.4,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.7,
+        "sugar_g": 14.3,
+        "sodium_mg": 7.0
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "m032ba58202": {
+    "servings": 8,
+    "plant": {
+      "unknown": "no food mapping: of the batter"
+    }
+  },
+  "m40e0e88c01": {
+    "servings": 1,
+    "plant": {
+      "unknown": "no food mapping: white grape juice"
+    }
+  },
+  "m51e6175a01": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 57,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 30.3,
+        "protein_g": 0.2,
+        "carbs_g": 7.4,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 5.7,
+        "sodium_mg": 2.0
+      },
+      "at_least": [
+        "calories",
+        "carbs_g",
+        "fat_g",
+        "fiber_g",
+        "protein_g",
+        "saturated_fat_g",
+        "sodium_mg",
+        "sugar_g"
+      ],
+      "left_out": [],
+      "notes": [
+        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+      ]
+    }
+  },
+  "m616beb6e02": {
+    "servings": 1,
+    "plant": {
+      "unknown": "no food mapping: eggnog"
+    }
+  },
+  "m795e282002": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 358,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 126.1,
+        "protein_g": 0.5,
+        "carbs_g": 31.0,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 1.5,
+        "sugar_g": 27.8,
+        "sodium_mg": 0.9
+      },
+      "at_least": [
+        "calories",
+        "carbs_g",
+        "fat_g",
+        "fiber_g",
+        "protein_g",
+        "saturated_fat_g",
+        "sodium_mg",
+        "sugar_g"
+      ],
+      "left_out": [],
+      "notes": [
+        "'grated panela or dark brown sugar': worked out with the first option, piloncillo",
+        "piloncillo: one product's label in USDA's branded foods (De Mi Pais)",
+        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+      ]
+    }
+  },
+  "m8b121c8c01": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 14,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 29.1,
+        "protein_g": 0.1,
+        "carbs_g": 7.2,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 6.5,
+        "sodium_mg": 6.0
+      },
+      "at_least": [
+        "calories",
+        "carbs_g",
+        "fat_g",
+        "fiber_g",
+        "protein_g",
+        "saturated_fat_g",
+        "sodium_mg",
+        "sugar_g"
+      ],
+      "left_out": [],
+      "notes": [
+        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+      ]
+    }
+  },
+  "ma021500102": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 131,
+      "dish_g": 652,
+      "share": 0.201,
+      "per_serving_g": 22,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 22
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 63.6,
+        "protein_g": 0.8,
+        "carbs_g": 15.3,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.7,
+        "sugar_g": 13.1,
+        "sodium_mg": 0.9
+      },
+      "at_least": [
+        "calories",
+        "carbs_g",
+        "fat_g",
+        "fiber_g",
+        "protein_g",
+        "saturated_fat_g",
+        "sodium_mg",
+        "sugar_g"
+      ],
+      "left_out": [],
+      "notes": [
+        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+      ]
+    }
+  },
+  "mb33c725b02": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 14,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 25.2,
+        "protein_g": 0.0,
+        "carbs_g": 6.5,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 6.5,
+        "sodium_mg": 0.1
+      },
+      "at_least": [
+        "calories",
+        "carbs_g",
+        "fat_g",
+        "fiber_g",
+        "protein_g",
+        "saturated_fat_g",
+        "sodium_mg",
+        "sugar_g"
+      ],
+      "left_out": [],
+      "notes": [
+        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+      ]
+    }
+  },
+  "mcbdd8bc601": {
+    "servings": 1,
+    "plant": {
+      "unknown": "no food mapping: tart cherry juice"
+    }
+  },
+  "mcd393cf302": {
+    "servings": 2,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 214,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 31.2,
+        "protein_g": 1.2,
+        "carbs_g": 10.0,
+        "fat_g": 0.3,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 3.1,
+        "sugar_g": 2.7,
+        "sodium_mg": 2.2
+      },
+      "at_least": [
+        "calories",
+        "carbs_g",
+        "fat_g",
+        "fiber_g",
+        "protein_g",
+        "saturated_fat_g",
+        "sodium_mg",
+        "sugar_g"
+      ],
+      "left_out": [],
+      "notes": [
+        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+      ]
+    }
   }
 }

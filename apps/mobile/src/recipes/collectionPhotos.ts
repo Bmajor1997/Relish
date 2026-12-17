@@ -4756,6 +4756,16 @@ export const COLLECTION: CollectionDish[] = [
   { id: "shandy", name: "Shandy", kind: "cocktail", aliases: [], source: require("../../assets/collection/shandy.jpg") },
   { id: "snakebite", name: "Snakebite", kind: "cocktail", aliases: [], source: require("../../assets/collection/snakebite.jpg") },
   { id: "corpse-reviver-no-1", name: "Corpse Reviver No. 1", kind: "cocktail", aliases: [], source: require("../../assets/collection/corpse-reviver-no-1.jpg") },
+  { id: "bronx-cocktail", name: "Bronx Cocktail", kind: "cocktail", aliases: [], source: require("../../assets/collection/bronx-cocktail.jpg") },
+  { id: "algonquin", name: "Algonquin", kind: "cocktail", aliases: [], source: require("../../assets/collection/algonquin.jpg") },
+  { id: "charlie-chaplin", name: "Charlie Chaplin", kind: "cocktail", aliases: [], source: require("../../assets/collection/charlie-chaplin.jpg") },
+  { id: "tom-and-jerry", name: "Tom and Jerry", kind: "cocktail", aliases: [], source: require("../../assets/collection/tom-and-jerry.jpg") },
+  { id: "sgroppino", name: "Sgroppino", kind: "cocktail", aliases: [], source: require("../../assets/collection/sgroppino.jpg") },
+  { id: "agua-de-valencia", name: "Agua de Valencia", kind: "cocktail", aliases: [], source: require("../../assets/collection/agua-de-valencia.jpg") },
+  { id: "canelazo", name: "Canelazo", kind: "cocktail", aliases: [], source: require("../../assets/collection/canelazo.jpg") },
+  { id: "carajillo", name: "Carajillo", kind: "cocktail", aliases: [], source: require("../../assets/collection/carajillo.jpg") },
+  { id: "bombardino", name: "Bombardino", kind: "cocktail", aliases: [], source: require("../../assets/collection/bombardino.jpg") },
+  { id: "mauresque", name: "Mauresque", kind: "cocktail", aliases: [], source: require("../../assets/collection/mauresque.jpg") },
 ];
 
 /** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */

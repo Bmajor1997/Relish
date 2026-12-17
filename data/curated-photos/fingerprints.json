@@ -63,6 +63,22 @@
   "phash": "75d41e9e11e1e433",
   "sha256": "cdcec02fe147436ac744d4108c662447bc81d2a975ce2ee4eb433af3c5d8d796"
  },
+ "agua-de-valencia.jpg": {
+  "crops": [
+   "7cded99a96202437",
+   "aece6948d2f89493",
+   "d8f833722e44ccc7",
+   "836e5ed8da982437",
+   "d3e5f32664246467",
+   "dab9938316a4b4a7",
+   "bdec3939227a4a0b",
+   "e243a7870c9d9c8f",
+   "9303667cd85aa4b7",
+   "daa47a5ca1b8d48b"
+  ],
+  "phash": "5e8e5b9a9a7c2423",
+  "sha256": "70474d9afe44440ea7e083cfb0b72c76f2f50641b0ef76230e1a68dadbe6f8a7"
+ },
  "airmail.jpg": {
   "crops": [
    "5e43911a6ec1b1bb",
@@ -174,6 +190,22 @@
   ],
   "phash": "f116674f0ddac123",
   "sha256": "2055fab688c0972a71e09794f85b22f219312ed482d7a4b402c32e28de338f61"
+ },
+ "algonquin.jpg": {
+  "crops": [
+   "625c5434af33e1b9",
+   "98ce4ede071934d9",
+   "cafcb4ec2ae30961",
+   "8fe24e568cb6e0a9",
+   "9d8621af2351e9b9",
+   "7331de51c5a3c1b1",
+   "492da6689309dcfd",
+   "2e89e54f4a8f51c3",
+   "539d63aa5e3ec091",
+   "766331ce33586c99"
+  ],
+  "phash": "6ac6149c2eb66cb9",
+  "sha256": "65d88a294336efeb13e191c396852b9a1e21f31afce9167a716a6ea465b318f2"
  },
  "aloo-paratha.jpg": {
   "crops": [
@@ -1839,6 +1871,22 @@
   "phash": "6e97f59403356c0b",
   "sha256": "0b2864b9809b80ef150b6de03bd980f70bf9f895e609382ab6644cd60b837dcc"
  },
+ "bombardino.jpg": {
+  "crops": [
+   "601c0d4f785eebe1",
+   "38dcc506bd0a3f39",
+   "81e8fdaec0d65703",
+   "8fc3980f0d1e4fe1",
+   "0e0fc3785acee1e1",
+   "b1f71f47e06a03c1",
+   "0cff67131e031b99",
+   "89ad483f0256177f",
+   "051f03981dfc3fc3",
+   "98e1f03c5f1ea1c3"
+  ],
+  "phash": "509881aebd165ff1",
+  "sha256": "ee3a1fc349dbf2e5d3699774d38bb62008cc0dfac3b71114dc3534f57f9bb1ad"
+ },
  "borscht.jpg": {
   "crops": [
    "bc7473f98484117b",
@@ -2158,6 +2206,22 @@
   ],
   "phash": "f8154156674a5757",
   "sha256": "27bd6453906cf13bd6ebc048b523c271cad81e2c4358b243ec6336f9a1f6467f"
+ },
+ "bronx-cocktail.jpg": {
+  "crops": [
+   "2bb8f4dc3f5f0081",
+   "e1409cec878ff871",
+   "cb2a0834f5f3a32b",
+   "fe4babe4847f0281",
+   "dc744f1b5b5b8181",
+   "5b5690eeff2b0301",
+   "81c2aede816f3939",
+   "662ea4349597aa6b",
+   "53868b0f44fefb01",
+   "db735fb3cb108441"
+  ],
+  "phash": "c32bfea4059fe0a1",
+  "sha256": "4703bf0e57ce5120980366a1d0496cf79603c9520639406b98e822077dcd5659"
  },
  "brooklyn.jpg": {
   "crops": [
@@ -2607,6 +2671,22 @@
   "phash": "4ff04fb45c46912b",
   "sha256": "f660fe193440a60ab1aea1db6ed83ab3f4c330cbc503ac5ae251fbf64a1171ea"
  },
+ "canelazo.jpg": {
+  "crops": [
+   "59a44b9e245a3be3",
+   "2d50a54ed48fdb31",
+   "bb6a9b3a4c726303",
+   "a253e14b854e9be3",
+   "be6a9a24495ab1e3",
+   "2e49265ab46bb3e1",
+   "431542f72a472fd9",
+   "1c629c62dc32c73f",
+   "6f63c343470e3b83",
+   "b64998256bdb9543"
+  ],
+  "phash": "b361cba2e91a1b63",
+  "sha256": "84e27f8c02aca23fc1cb0021659880c827fedf9496903df310f858f42b8ab2f8"
+ },
  "cannoli.jpg": {
   "crops": [
    "cd460e69eee1901f",
@@ -2718,6 +2798,22 @@
   ],
   "phash": "fcb7d28412278ab5",
   "sha256": "9b1ba86a8a24fe118250d39a61b6465043cc0a75f37a720f4edb2592f73e1f77"
+ },
+ "carajillo.jpg": {
+  "crops": [
+   "e11e261c36837b6d",
+   "71cfb48cd6790985",
+   "03fc4cf46c0393dd",
+   "1ec18bc11ca65b7d",
+   "1c368816a6d37b6d",
+   "24b43cf0be834bad",
+   "72ee46c8e6998987",
+   "a98a9454cc6b37b9",
+   "34d8414369bec3ed",
+   "278378b7016be83d"
+  ],
+  "phash": "fb97e9142e92520d",
+  "sha256": "5fee658bebe48d4ee5288611bef4f6cff60f509b80e5d7fecfef5c9818a98f73"
  },
  "carbonnade-flamande.jpg": {
   "crops": [
@@ -2926,6 +3022,22 @@
   ],
   "phash": "786ba9ad05d41f0d",
   "sha256": "1ee02f7bcc63b083db2c3644aaec68aa1cb1e8aefb9de612ec062d6f285c02ea"
+ },
+ "charlie-chaplin.jpg": {
+  "crops": [
+   "dbb5956b0991062f",
+   "291f56bbf950c605",
+   "11e06ddb93054eeb",
+   "044af4f46bd1a62f",
+   "a505cb4bd5a68e2d",
+   "f874340b2b54967d",
+   "cc6e6271f9f0c243",
+   "c66888739374dce9",
+   "78044bf0f42996bf",
+   "f2d8f01454163e7d"
+  ],
+  "phash": "5a343c7bf9714609",
+  "sha256": "d496d58236904229c197f54ce1841017460ea276c77fc5bf9a8a2e743101f5f3"
  },
  "chartreuse-swizzle.jpg": {
   "crops": [
@@ -9375,6 +9487,22 @@
   "phash": "dac188d8791fa4a7",
   "sha256": "04f772592b8f75bb7e8010553a42ba8ee1b22bc193c18aff67fe746e0833fd06"
  },
+ "mauresque.jpg": {
+  "crops": [
+   "c8fe1fb69c165051",
+   "681fe712c6d63839",
+   "50cebf44fcf49083",
+   "1f81e94bae1e7451",
+   "b71fa6b01f5059c1",
+   "5cf47e1e343ea0c1",
+   "708e67326a769c99",
+   "78dc28f4cca4b5a3",
+   "747f01e16354b6e1",
+   "11d8a4f96fa2e943"
+  ],
+  "phash": "712b5f700e3654f1",
+  "sha256": "b3a8da9a16481316e9285040b456a48e25e34a97f1efa215d22e34384c2e062a"
+ },
  "meatloaf.jpg": {
   "crops": [
    "f05948399f5163e3",
@@ -13215,6 +13343,22 @@
   "phash": "999acf790e0d3919",
   "sha256": "acc4b021e3e2b9973006fb2ba203a35cdef2b532138a4a9909fafbb97522a423"
  },
+ "sgroppino.jpg": {
+  "crops": [
+   "f05938d82fbfe081",
+   "58a99c0c8f5738f9",
+   "f0b3e0f0fa6f4103",
+   "27864b707c3ff0c1",
+   "4fb49e0fafc1e081",
+   "c3cbfdd62f870101",
+   "3db5c72653331839",
+   "a7b209cc1acb3747",
+   "cbef0661f0fce101",
+   "afc34bebd3c06019"
+  ],
+  "phash": "c651341c1e7f70f1",
+  "sha256": "7664e06ef1c2d5622a54d834cc30270b70af2a48ce2c03077fc3b565ce0f85ff"
+ },
  "shabu-shabu.jpg": {
   "crops": [
    "89e2b4431e15b3e7",
@@ -14814,6 +14958,22 @@
   ],
   "phash": "95b1722ba97c8f09",
   "sha256": "f99a1ac1f24b2bb3ace0b9be6af06e228add7e4bba7bc5ea65c261d1959e0b6e"
+ },
+ "tom-and-jerry.jpg": {
+  "crops": [
+   "ad6f1386861e0fc3",
+   "1525035646c6ef7b",
+   "4989a32c3c7e7b13",
+   "58b86979e6860fc3",
+   "569296a61e3acbc3",
+   "c4a6da96865e39c3",
+   "9a9aa02e32666fb9",
+   "bcdca6c4cc461337",
+   "f47a5869e1861e8b",
+   "45c5a5697b7189c3"
+  ],
+  "phash": "7c491b6486868ff3",
+  "sha256": "45da92eb331ffc2241bffef3f0881532ef567e90264c368652a18268928f564b"
  },
  "tom-collins.jpg": {
   "crops": [
