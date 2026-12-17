@@ -5944,6 +5944,76 @@
       "names": [
         "Pasta all'Amatriciana"
       ]
+    },
+    {
+      "file": "cioppino.jpg",
+      "kind": "meal",
+      "names": [
+        "Cioppino"
+      ]
+    },
+    {
+      "file": "minestrone.jpg",
+      "kind": "meal",
+      "names": [
+        "Minestrone"
+      ]
+    },
+    {
+      "file": "calzone.jpg",
+      "kind": "meal",
+      "names": [
+        "Calzone"
+      ]
+    },
+    {
+      "file": "pasta-alla-genovese.jpg",
+      "kind": "meal",
+      "names": [
+        "Pasta alla Genovese (Neapolitan Onion Ragù)"
+      ]
+    },
+    {
+      "file": "greek-gyros.jpg",
+      "kind": "meal",
+      "names": [
+        "Greek Pork Gyros"
+      ]
+    },
+    {
+      "file": "avgolemono.jpg",
+      "kind": "meal",
+      "names": [
+        "Avgolemono (Greek Lemon Chicken Soup)"
+      ]
+    },
+    {
+      "file": "saltimbocca-alla-romana.jpg",
+      "kind": "meal",
+      "names": [
+        "Saltimbocca alla Romana"
+      ]
+    },
+    {
+      "file": "spaghetti-aglio-e-olio.jpg",
+      "kind": "meal",
+      "names": [
+        "Spaghetti Aglio e Olio"
+      ]
+    },
+    {
+      "file": "orecchiette-con-cime-di-rapa.jpg",
+      "kind": "meal",
+      "names": [
+        "Orecchiette con Cime di Rapa"
+      ]
+    },
+    {
+      "file": "spinach-ricotta-cannelloni.jpg",
+      "kind": "meal",
+      "names": [
+        "Spinach and Ricotta Cannelloni"
+      ]
     }
   ],
   "retired_ids": {

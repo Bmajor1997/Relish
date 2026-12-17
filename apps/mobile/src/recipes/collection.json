@@ -25189,5 +25189,385 @@
     ],
     "make_ahead": "Best eaten right away. The sauce, without the pasta, keeps refrigerated for 4 days or frozen for 3 months.",
     "variations": []
+  },
+  "cioppino": {
+    "title": "Cioppino",
+    "description": "San Francisco's fisherman's stew: crab, clams, mussels, shrimp and firm white fish simmered in a garlicky tomato and white wine broth. Serve with sourdough to mop up every drop.",
+    "servings": 6,
+    "prep_minutes": 30,
+    "cook_minutes": 45,
+    "ingredients": [
+      { "amount": "3", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "yellow onion, chopped" },
+      { "amount": "1", "unit": "", "item": "fennel bulb, chopped" },
+      { "amount": "5", "unit": "cloves", "item": "garlic, minced" },
+      { "amount": "1/2", "unit": "tsp", "item": "red pepper flakes" },
+      { "amount": "2", "unit": "tbsp", "item": "tomato paste" },
+      { "amount": "1", "unit": "cup", "item": "dry white wine" },
+      { "amount": "1", "unit": "can", "item": "crushed tomatoes (28 oz)" },
+      { "amount": "2", "unit": "bottles (8 oz each)", "item": "clam juice" },
+      { "amount": "1", "unit": "cup", "item": "water" },
+      { "amount": "1", "unit": "", "item": "bay leaf" },
+      { "amount": "1", "unit": "tsp", "item": "dried oregano" },
+      { "amount": "1", "unit": "tsp", "item": "kosher salt" },
+      { "amount": "1", "unit": "lb", "item": "littleneck clams, scrubbed" },
+      { "amount": "1", "unit": "lb", "item": "mussels, scrubbed and debearded" },
+      { "amount": "1", "unit": "lb", "item": "cooked Dungeness crab legs, cracked" },
+      { "amount": "1", "unit": "lb", "item": "large shrimp, peeled and deveined" },
+      { "amount": "1", "unit": "lb", "item": "halibut or cod fillet, cut into 2-inch pieces" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh parsley" },
+      { "amount": "6", "unit": "slices", "item": "sourdough bread, toasted" }
+    ],
+    "steps": [
+      "Heat the oil in a large Dutch oven over medium heat. Cook the onion and fennel for 8 minutes, until soft. Add the garlic and red pepper flakes and cook for 1 minute.",
+      "Stir in the tomato paste for 1 minute, then add the white wine and simmer for 2 minutes.",
+      "Add the crushed tomatoes, clam juice, water, bay leaf, oregano and salt. Simmer, partly covered, for 25 minutes.",
+      "Add the clams, cover and cook for 4 minutes. Add the mussels and crab, cover and cook for 3 to 4 minutes more, until the shells open.",
+      "Nestle in the shrimp and halibut, cover and simmer gently for 4 to 5 minutes, until the shrimp are pink and the fish flakes and reaches 145°F.",
+      "Discard the bay leaf and any clams or mussels that haven't opened. Sprinkle with parsley and serve with the toasted sourdough."
+    ],
+    "allergens": ["fish", "shellfish", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Before cooking, throw away any clams or mussels with cracked shells, or open ones that don't close when tapped.",
+      "Keep all the seafood on ice in the fridge until it goes into the pot.",
+      "Clam juice is salty; taste before adding more salt."
+    ],
+    "make_ahead": "The broth can be made 2 days ahead and refrigerated; add the seafood when reheating. Eat cooked seafood within 1 day; reheat until steaming, 165°F.",
+    "variations": ["Swap the crab for 1 lb sea scallops, added with the shrimp."]
+  },
+  "minestrone": {
+    "title": "Minestrone",
+    "description": "A thick Italian vegetable soup of beans, greens, tomatoes and small pasta, finished with olive oil and Parmesan. Every Italian kitchen makes it with whatever the garden or market offers.",
+    "servings": 8,
+    "prep_minutes": 25,
+    "cook_minutes": 50,
+    "ingredients": [
+      { "amount": "3", "unit": "tbsp", "item": "olive oil, plus more to serve" },
+      { "amount": "1", "unit": "", "item": "yellow onion, diced" },
+      { "amount": "2", "unit": "", "item": "carrots, diced" },
+      { "amount": "2", "unit": "stalks", "item": "celery, diced" },
+      { "amount": "3", "unit": "cloves", "item": "garlic, minced" },
+      { "amount": "1", "unit": "", "item": "zucchini, diced" },
+      { "amount": "1", "unit": "", "item": "russet potato, peeled and diced" },
+      { "amount": "1", "unit": "cup", "item": "green beans, cut into 1-inch pieces" },
+      { "amount": "1", "unit": "can", "item": "diced tomatoes (14 oz)" },
+      { "amount": "8", "unit": "cups", "item": "low-sodium vegetable broth" },
+      { "amount": "1", "unit": "", "item": "Parmesan rind (optional)" },
+      { "amount": "2", "unit": "sprigs", "item": "fresh thyme" },
+      { "amount": "1", "unit": "tsp", "item": "kosher salt" },
+      { "amount": "1", "unit": "can", "item": "cannellini beans (15 oz), drained and rinsed" },
+      { "amount": "3/4", "unit": "cup", "item": "ditalini or other small pasta" },
+      { "amount": "3", "unit": "cups", "item": "chopped kale or Savoy cabbage" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh basil" },
+      { "amount": "1/2", "unit": "cup", "item": "grated Parmesan" }
+    ],
+    "steps": [
+      "Heat the oil in a large pot over medium heat. Cook the onion, carrots and celery for 10 minutes, until soft. Stir in the garlic for 1 minute.",
+      "Add the zucchini, potato and green beans and cook for 5 minutes.",
+      "Add the tomatoes, broth, Parmesan rind, if using, thyme and salt. Bring to a boil, then simmer for 20 minutes, until the vegetables are tender.",
+      "Add the cannellini beans and pasta and simmer for 8 to 10 minutes, until the pasta is tender. Add the kale for the last 5 minutes.",
+      "Remove the rind and thyme stems. Stir in the basil and season to taste.",
+      "Serve with a drizzle of olive oil and the grated Parmesan."
+    ],
+    "allergens": ["milk", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Parmesan is made with animal rennet; use a vegetarian hard cheese and skip the rind for a vegetarian soup.",
+      "The pasta keeps soaking up broth. If making ahead, cook it separately and add it to each bowl."
+    ],
+    "make_ahead": "Refrigerate for up to 4 days or freeze, without the pasta, for up to 3 months. Reheat until steaming, adding broth to loosen.",
+    "variations": ["Minestrone alla genovese: stir a spoonful of basil pesto into each bowl."]
+  },
+  "calzone": {
+    "title": "Calzone",
+    "description": "A folded pizza from Naples, stuffed with creamy ricotta, mozzarella, Parmesan and salami, baked until puffed and golden, with warm marinara for dipping.",
+    "servings": 4,
+    "prep_minutes": 25,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "1", "unit": "lb", "item": "pizza dough, at room temperature" },
+      { "amount": "1", "unit": "cup", "item": "whole-milk ricotta" },
+      { "amount": "1 1/2", "unit": "cups", "item": "shredded low-moisture mozzarella" },
+      { "amount": "1/4", "unit": "cup", "item": "grated Parmesan" },
+      { "amount": "3", "unit": "oz", "item": "thinly sliced salami, chopped" },
+      { "amount": "1/2", "unit": "tsp", "item": "dried oregano" },
+      { "amount": "1/4", "unit": "tsp", "item": "ground black pepper" },
+      { "amount": "1", "unit": "", "item": "large egg, beaten" },
+      { "amount": "2", "unit": "tbsp", "item": "all-purpose flour, for dusting" },
+      { "amount": "1", "unit": "cup", "item": "marinara sauce, warmed" }
+    ],
+    "steps": [
+      "Heat the oven to 475°F with a pizza stone or an upturned sheet pan on the middle rack for at least 30 minutes. Line a second sheet pan with parchment.",
+      "Mix the ricotta, mozzarella, Parmesan, salami, oregano and pepper.",
+      "Divide the dough into 4 pieces. On a counter dusted with the flour, stretch or roll each into an 8-inch round.",
+      "Spoon a quarter of the filling onto half of each round, leaving a 1-inch border. Brush the border with beaten egg, fold the dough over and crimp the edges firmly with a fork.",
+      "Move to the parchment-lined pan, brush the tops with egg and cut 2 small slits in each.",
+      "Slide the parchment onto the hot stone and bake for 15 to 18 minutes, until deep golden and puffed. Rest for 5 minutes and serve with the warm marinara sauce."
+    ],
+    "allergens": ["eggs", "milk", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Don't overfill, and seal well, or the cheese will leak and burn.",
+      "Never taste the unbaked dough or the egg-brushed filling; raw flour can carry bacteria until baked."
+    ],
+    "make_ahead": "Bake, cool and refrigerate for up to 3 days or freeze for up to 2 months. Reheat at 375°F for 15 minutes (25 from frozen), until 165°F inside.",
+    "variations": ["Spinach calzone: swap the salami for 1 cup cooked, squeezed-dry chopped spinach."]
+  },
+  "pasta-alla-genovese": {
+    "title": "Pasta alla Genovese (Neapolitan Onion Ragù)",
+    "description": "Not the basil pesto: Naples' Sunday ragù of beef braised for hours in a mountain of onions until they melt into a sweet, glossy, amber sauce, tossed with ziti and Parmesan.",
+    "servings": 6,
+    "prep_minutes": 30,
+    "cook_minutes": 210,
+    "ingredients": [
+      { "amount": "2", "unit": "lb", "item": "boneless beef chuck, in 2 or 3 large pieces" },
+      { "amount": "1 1/2", "unit": "tsp", "item": "kosher salt, divided" },
+      { "amount": "3", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "3 1/2", "unit": "lb", "item": "yellow onions, thinly sliced" },
+      { "amount": "1", "unit": "", "item": "carrot, finely chopped" },
+      { "amount": "1", "unit": "stalk", "item": "celery, finely chopped" },
+      { "amount": "2", "unit": "oz", "item": "pancetta, finely chopped" },
+      { "amount": "3/4", "unit": "cup", "item": "dry white wine" },
+      { "amount": "2", "unit": "", "item": "bay leaves" },
+      { "amount": "1", "unit": "lb", "item": "ziti, spezzati or rigatoni" },
+      { "amount": "3/4", "unit": "cup", "item": "grated Parmesan" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground black pepper" }
+    ],
+    "steps": [
+      "Season the beef with 1 tsp of the salt. Heat the oil in a heavy Dutch oven over medium heat and add the pancetta, carrot and celery; cook for 5 minutes.",
+      "Add the beef pieces and brown lightly on all sides for 8 minutes.",
+      "Pile in the onions and the remaining 1/2 tsp salt, add the bay leaves, cover and cook over low heat, stirring now and then, for 1 hour, until the onions have collapsed into their juices.",
+      "Uncover, add half the white wine and keep cooking over low heat, stirring often, for 2 hours more, adding the rest of the wine a splash at a time whenever the bottom looks dry, until the onions are deep golden and jammy and the beef is very tender.",
+      "Lift out the beef. Some cooks serve it as a second course; or shred it and stir it back into the sauce.",
+      "Cook the ziti in salted water until al dente, drain and toss with the sauce, the Parmesan and the pepper."
+    ],
+    "allergens": ["milk", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Slice the onions thinly and evenly so they melt at the same rate. A food processor's slicing disc saves your eyes.",
+      "Patience is the recipe: low heat, a lid at first and frequent stirring so nothing catches."
+    ],
+    "make_ahead": "The ragù tastes even better the next day. Refrigerate for up to 4 days or freeze for up to 3 months, and reheat until steaming, 165°F.",
+    "variations": []
+  },
+  "greek-gyros": {
+    "title": "Greek Pork Gyros",
+    "description": "Athens street food at home: thin slices of marinated pork stacked and roasted like a rotisserie cone, then shaved and crisped, wrapped in warm pita with tzatziki, tomato, onion and fries.",
+    "servings": 6,
+    "prep_minutes": 30,
+    "cook_minutes": 75,
+    "ingredients": [
+      { "amount": "2 1/2", "unit": "lb", "item": "boneless pork shoulder, sliced 1/4 inch thick" },
+      { "amount": "1/4", "unit": "cup", "item": "olive oil" },
+      { "amount": "3", "unit": "tbsp", "item": "lemon juice" },
+      { "amount": "4", "unit": "cloves", "item": "garlic, minced, divided" },
+      { "amount": "1", "unit": "tbsp", "item": "dried oregano" },
+      { "amount": "2", "unit": "tsp", "item": "smoked paprika" },
+      { "amount": "1", "unit": "tsp", "item": "ground cumin" },
+      { "amount": "2", "unit": "tsp", "item": "kosher salt, divided" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground black pepper" },
+      { "amount": "1", "unit": "cup", "item": "plain Greek yogurt" },
+      { "amount": "1/2", "unit": "", "item": "cucumber, grated and squeezed dry" },
+      { "amount": "1", "unit": "tbsp", "item": "chopped fresh dill" },
+      { "amount": "1", "unit": "tsp", "item": "red wine vinegar" },
+      { "amount": "6", "unit": "", "item": "pita breads (pocketless Greek-style)" },
+      { "amount": "2", "unit": "", "item": "tomatoes, sliced" },
+      { "amount": "1/2", "unit": "", "item": "red onion, thinly sliced" },
+      { "amount": "1", "unit": "lb", "item": "frozen french fries" }
+    ],
+    "steps": [
+      "Mix the olive oil, lemon juice, 3 cloves of the garlic, oregano, paprika, cumin, 1 1/2 tsp of the salt and the pepper. Toss with the pork slices, cover and refrigerate for at least 2 hours or overnight.",
+      "Heat the oven to 400°F. Stack the pork slices tightly in a loaf pan, pressing them down, and set the pan on a sheet pan.",
+      "Roast for 60 to 70 minutes, until the center of the stack reaches 160°F. Let rest for 10 minutes.",
+      "Meanwhile, bake the french fries according to the package directions. Mix the Greek yogurt, cucumber, dill, vinegar, remaining garlic and remaining 1/2 tsp salt to make the tzatziki.",
+      "Turn out the pork and slice the stack thinly across. Crisp the slices in a hot skillet for 1 to 2 minutes per side.",
+      "Warm the pita breads in a dry pan. Fill each with pork, tzatziki, tomatoes, red onion and a few fries, and roll up in paper or foil."
+    ],
+    "wait_minutes": 120,
+    "wait_for": "marinating the pork",
+    "allergens": ["milk", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Ask the butcher to slice the shoulder thinly, or partly freeze it for 30 minutes to slice it yourself.",
+      "Squeeze the grated cucumber hard in a towel so the tzatziki stays thick.",
+      "Wash anything that touched the raw pork before using it for the toppings."
+    ],
+    "make_ahead": "Refrigerate the sliced roasted pork for up to 4 days and recrisp in a skillet until 165°F. Tzatziki keeps for 3 days.",
+    "variations": ["Chicken gyros: use boneless thighs and roast until the stack reaches 165°F."]
+  },
+  "avgolemono": {
+    "title": "Avgolemono (Greek Lemon Chicken Soup)",
+    "description": "A silky Greek soup of chicken, rice and broth thickened with egg and lemon. Bright, soothing and a little tangy: what Greek grandmothers make for colds.",
+    "servings": 6,
+    "prep_minutes": 15,
+    "cook_minutes": 40,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "lb", "item": "chicken thighs, boneless and skinless" },
+      { "amount": "8", "unit": "cups", "item": "low-sodium chicken broth" },
+      { "amount": "1", "unit": "", "item": "yellow onion, halved" },
+      { "amount": "1", "unit": "", "item": "bay leaf" },
+      { "amount": "1", "unit": "tsp", "item": "kosher salt" },
+      { "amount": "2/3", "unit": "cup", "item": "long-grain white rice" },
+      { "amount": "3", "unit": "", "item": "large eggs" },
+      { "amount": "1/3", "unit": "cup", "item": "lemon juice" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh dill" },
+      { "amount": "1/4", "unit": "tsp", "item": "ground black pepper" }
+    ],
+    "steps": [
+      "Put the chicken, broth, onion, bay leaf and salt in a large pot. Bring to a boil, then simmer gently for 20 minutes, until the chicken reaches 165°F. Lift out the chicken and shred it. Discard the onion and bay leaf.",
+      "Add the rice to the broth and simmer for 15 minutes, until tender. Reduce the heat to the lowest setting.",
+      "Whisk the eggs and lemon juice in a bowl until frothy. Slowly ladle in 2 cups of the hot broth, whisking constantly, to warm the eggs.",
+      "Pour the egg mixture back into the pot in a thin stream, stirring. Heat gently, stirring, for 3 to 4 minutes, until the soup thickens slightly and reaches 160°F. Don't let it boil, or the eggs will curdle.",
+      "Return the chicken, season with the pepper and more lemon or salt to taste, and serve sprinkled with dill."
+    ],
+    "allergens": ["eggs"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Tempering, slowly whisking hot broth into the eggs, is what keeps the soup smooth instead of scrambled."],
+    "make_ahead": "Refrigerate for up to 3 days. Reheat gently over low heat, stirring, without boiling. It doesn't freeze well.",
+    "variations": ["Use 1/2 cup orzo instead of the rice, as many Greek-American cooks do."]
+  },
+  "saltimbocca-alla-romana": {
+    "title": "Saltimbocca alla Romana",
+    "description": "Rome's \"jump-in-the-mouth\": thin veal cutlets topped with sage and prosciutto, seared quickly and finished in a buttery white wine pan sauce.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 12,
+    "ingredients": [
+      { "amount": "1 1/4", "unit": "lb", "item": "veal scaloppine (8 thin cutlets)" },
+      { "amount": "8", "unit": "slices", "item": "prosciutto" },
+      { "amount": "8", "unit": "", "item": "large fresh sage leaves" },
+      { "amount": "1/4", "unit": "tsp", "item": "ground black pepper" },
+      { "amount": "1/4", "unit": "cup", "item": "all-purpose flour" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "3", "unit": "tbsp", "item": "unsalted butter, divided" },
+      { "amount": "1/2", "unit": "cup", "item": "dry white wine" },
+      { "amount": "1/4", "unit": "cup", "item": "low-sodium chicken broth" }
+    ],
+    "steps": [
+      "Pound the veal between plastic wrap to an even 1/8-inch thickness. Season with the pepper; the prosciutto adds the salt.",
+      "Lay a slice of prosciutto on each cutlet, top with a sage leaf and fix with a toothpick woven through.",
+      "Dust only the underside of each cutlet with flour and shake off the excess.",
+      "Heat the oil and 1 tbsp of the butter in a large skillet over medium-high heat. Cook the veal, floured side down, for 2 minutes, then flip and cook for 1 minute, until cooked through to 145°F. Move to a warm plate.",
+      "Add the white wine and broth to the pan, scraping up the browned bits, and boil for 2 to 3 minutes until reduced by half. Swirl in the remaining 2 tbsp butter.",
+      "Remove the toothpicks, spoon the sauce over the veal and serve at once."
+    ],
+    "allergens": ["milk", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Thin, even cutlets cook in a couple of minutes; overcooking makes veal tough.",
+      "Chicken or turkey cutlets work too; cook them until they reach 165°F."
+    ],
+    "make_ahead": "Best right off the stove. Refrigerate leftovers for up to 2 days and reheat gently, covered, until hot, to 165°F.",
+    "variations": []
+  },
+  "spaghetti-aglio-e-olio": {
+    "title": "Spaghetti Aglio e Olio",
+    "description": "Naples' midnight pasta: spaghetti tossed with olive oil, gently golden garlic, chili and parsley. Five ingredients, fifteen minutes and a lot of flavor.",
+    "servings": 4,
+    "prep_minutes": 5,
+    "cook_minutes": 15,
+    "ingredients": [
+      { "amount": "1", "unit": "lb", "item": "spaghetti" },
+      { "amount": "1/2", "unit": "cup", "item": "extra-virgin olive oil" },
+      { "amount": "8", "unit": "cloves", "item": "garlic, thinly sliced" },
+      { "amount": "1/2", "unit": "tsp", "item": "red pepper flakes" },
+      { "amount": "1/3", "unit": "cup", "item": "chopped fresh parsley" },
+      { "amount": "1", "unit": "tsp", "item": "kosher salt, for the pasta water" }
+    ],
+    "steps": [
+      "Bring a large pot of water to a boil with the salt. Cook the spaghetti until just short of al dente. Reserve 1 cup of the pasta water and drain.",
+      "Meanwhile, put the olive oil and garlic in a large cold skillet over medium-low heat. Cook gently for 4 to 6 minutes, until the garlic is pale golden.",
+      "Add the red pepper flakes and immediately ladle in 1/2 cup of the pasta water to stop the garlic browning.",
+      "Add the spaghetti and toss over medium heat for 1 to 2 minutes, adding more pasta water a splash at a time, until the oil and water form a light, glossy sauce.",
+      "Toss in the parsley and serve at once."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Take the garlic only to pale gold; brown garlic tastes bitter.",
+      "The starchy pasta water is what turns oil into a sauce, so don't skip it."
+    ],
+    "make_ahead": "Best eaten immediately. Refrigerate leftovers for up to 2 days and reheat in a skillet with a splash of water.",
+    "variations": ["Add 2 chopped anchovy fillets with the garlic for a deeper, savory flavor."]
+  },
+  "orecchiette-con-cime-di-rapa": {
+    "title": "Orecchiette con Cime di Rapa",
+    "description": "Puglia's signature pasta: ear-shaped orecchiette cooked with bitter broccoli rabe in the same pot, then tossed with garlic, anchovy, chili and toasted breadcrumbs.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "1", "unit": "lb", "item": "orecchiette pasta" },
+      { "amount": "1 1/2", "unit": "lb", "item": "broccoli rabe, tough ends trimmed, cut into 2-inch pieces" },
+      { "amount": "1/3", "unit": "cup", "item": "extra-virgin olive oil, divided" },
+      { "amount": "1/2", "unit": "cup", "item": "dried breadcrumbs" },
+      { "amount": "4", "unit": "cloves", "item": "garlic, thinly sliced" },
+      { "amount": "4", "unit": "", "item": "anchovy fillets in oil, chopped" },
+      { "amount": "1/2", "unit": "tsp", "item": "red pepper flakes" },
+      { "amount": "1", "unit": "tsp", "item": "kosher salt, for the pasta water" }
+    ],
+    "steps": [
+      "Toast the breadcrumbs in 1 tbsp of the olive oil in a large skillet over medium heat for 3 to 4 minutes, until golden. Tip into a bowl.",
+      "Bring a large pot of water to a boil with the salt. Add the orecchiette and cook for 5 minutes, then add the broccoli rabe and cook together for 5 to 7 minutes more, until the pasta is al dente. Reserve 1 cup of the cooking water and drain.",
+      "Meanwhile, heat the remaining olive oil in the skillet over medium-low heat. Add the garlic, anchovy fillets and red pepper flakes and cook for 2 to 3 minutes, mashing the anchovies, until they dissolve.",
+      "Add the pasta and broccoli rabe and toss over medium heat with a splash of the cooking water until glossy.",
+      "Serve topped with the toasted breadcrumbs."
+    ],
+    "allergens": ["fish", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Cooking the greens with the pasta is the Pugliese way; their bitterness softens and the pasta picks up their flavor.",
+      "For a vegan version, leave out the anchovies and add a pinch more chili."
+    ],
+    "make_ahead": "Best right away. Refrigerate leftovers for up to 2 days; reheat in a skillet with a splash of water and add fresh breadcrumbs.",
+    "variations": []
+  },
+  "spinach-ricotta-cannelloni": {
+    "title": "Spinach and Ricotta Cannelloni",
+    "description": "Pasta tubes filled with creamy ricotta, spinach and nutmeg, baked under a blanket of tomato sauce and melted mozzarella. An Italian Sunday favorite that's naturally meatless.",
+    "servings": 6,
+    "prep_minutes": 35,
+    "cook_minutes": 40,
+    "ingredients": [
+      { "amount": "8", "unit": "oz", "item": "dried cannelloni or manicotti pasta tubes (about 12)" },
+      { "amount": "1", "unit": "lb", "item": "frozen chopped spinach, thawed and squeezed dry" },
+      { "amount": "2", "unit": "cups", "item": "whole-milk ricotta" },
+      { "amount": "1", "unit": "", "item": "large egg" },
+      { "amount": "3/4", "unit": "cup", "item": "grated Parmesan, divided" },
+      { "amount": "1/4", "unit": "tsp", "item": "ground nutmeg" },
+      { "amount": "1/2", "unit": "tsp", "item": "kosher salt" },
+      { "amount": "1/4", "unit": "tsp", "item": "ground black pepper" },
+      { "amount": "3", "unit": "cups", "item": "marinara sauce" },
+      { "amount": "1 1/2", "unit": "cups", "item": "shredded low-moisture mozzarella" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh basil" }
+    ],
+    "steps": [
+      "Heat the oven to 375°F. Cook the pasta tubes in boiling salted water for 2 minutes less than the package directions, drain and lay on an oiled tray.",
+      "Mix the spinach, ricotta, egg, 1/2 cup of the Parmesan, nutmeg, salt and pepper.",
+      "Spread 1 cup of the marinara sauce over the bottom of a 9 by 13-inch baking dish.",
+      "Spoon or pipe the filling into the tubes and lay them in the dish in a single layer. Cover with the remaining marinara sauce.",
+      "Sprinkle with the mozzarella and the remaining 1/4 cup Parmesan. Cover with foil and bake for 25 minutes, then uncover and bake for 10 to 15 minutes more, until bubbling and golden and the filling reaches 160°F.",
+      "Rest for 10 minutes and sprinkle with basil before serving."
+    ],
+    "allergens": ["eggs", "milk", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Squeeze the spinach very dry, or the filling will be watery.",
+      "A zip-top bag with a corner snipped off makes filling the tubes quick and clean.",
+      "Parmesan is made with animal rennet; use a vegetarian hard cheese for a vegetarian dish."
+    ],
+    "make_ahead": "Assemble, cover and refrigerate for up to 1 day; bake 10 minutes longer. Refrigerate leftovers for up to 4 days or freeze for 3 months; reheat until 165°F.",
+    "variations": []
   }
 }

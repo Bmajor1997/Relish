@@ -2607,6 +2607,33 @@
       "notes": []
     }
   },
+  "183e2acb09": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 748,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 378.9,
+        "protein_g": 36.5,
+        "carbs_g": 7.1,
+        "fat_g": 19.6,
+        "saturated_fat_g": 7.6,
+        "fiber_g": 0.2,
+        "sugar_g": null,
+        "sodium_mg": 595.0
+      },
+      "at_least": [],
+      "left_out": ["large fresh sage leaves (no USDA data)"],
+      "notes": ["low-sodium chicken broth: sodium varies by brand; USDA's typical value is used"]
+    }
+  },
   "1852574107": {
     "servings": 1,
     "plant": {
@@ -6360,6 +6387,37 @@
       "notes": ["sugar: USDA has no value for dill (a few grams), so it isn't counted"]
     }
   },
+  "40021a480c": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 1689,
+      "dish_g": 3820,
+      "share": 0.442,
+      "per_serving_g": 281,
+      "plants": 3,
+      "veg_per_serving_g": 281,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 931.2,
+        "protein_g": 47.1,
+        "carbs_g": 85.0,
+        "fat_g": 41.9,
+        "saturated_fat_g": 15.2,
+        "fiber_g": 7.4,
+        "sugar_g": 14.1,
+        "sodium_mg": 980.5
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "pancetta: one product's label in USDA's branded foods (Naturalissima)",
+        "parmesan: sodium varies by brand; USDA's typical value is used",
+        "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
+      ]
+    }
+  },
   "40269a870e": {
     "servings": 4,
     "plant": {
@@ -6559,6 +6617,38 @@
       "notes": [
         "'Hungarian wax or bell pepper, chopped': worked out with the first option, hungarian wax",
         "vegetable broth: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "423b818b12": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 1308,
+      "dish_g": 1789,
+      "share": 0.731,
+      "per_serving_g": 164,
+      "plants": 8,
+      "veg_per_serving_g": 132,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 204.1,
+        "protein_g": 7.4,
+        "carbs_g": 29.2,
+        "fat_g": 7.4,
+        "saturated_fat_g": 1.8,
+        "fiber_g": 4.8,
+        "sugar_g": 6.4,
+        "sodium_mg": 661.9
+      },
+      "at_least": [],
+      "left_out": ["Parmesan rind (optional)"],
+      "notes": [
+        "'chopped kale or Savoy cabbage': worked out with the first option, kale",
+        "low-sodium vegetable broth: one product's label in USDA's branded foods (Pacific Foods)",
+        "parmesan: sodium varies by brand; USDA's typical value is used",
+        "white beans: drained, counted per gram with USDA's canned (solids and liquid) values"
       ]
     }
   },
@@ -8125,6 +8215,33 @@
       "notes": []
     }
   },
+  "5428a32006": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1201,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 670.8,
+        "protein_g": 15.3,
+        "carbs_g": 87.1,
+        "fat_g": 28.8,
+        "saturated_fat_g": 4.1,
+        "fiber_g": 4.0,
+        "sugar_g": 3.2,
+        "sodium_mg": 11.2
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": ["kosher salt, for the pasta water"],
+      "notes": ["kosher salt in cooking water that's drained isn't counted"]
+    }
+  },
   "546ea67204": {
     "servings": 1,
     "plant": {
@@ -8494,6 +8611,37 @@
       "at_least": [],
       "left_out": [],
       "notes": ["breadcrumbs: sodium varies by brand; USDA's typical value is used"]
+    }
+  },
+  "586a7c740b": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 454,
+      "dish_g": 2521,
+      "share": 0.18,
+      "per_serving_g": 76,
+      "plants": 1,
+      "veg_per_serving_g": 76,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 513.2,
+        "protein_g": 29.0,
+        "carbs_g": 45.3,
+        "fat_g": 24.2,
+        "saturated_fat_g": 13.2,
+        "fiber_g": 5.2,
+        "sugar_g": 8.0,
+        "sodium_mg": 1245.7
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "marinara: sodium varies by brand; USDA's typical value is used",
+        "mozzarella: sodium varies by brand; USDA's typical value is used",
+        "parmesan: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
   "5881f8a807": {
@@ -12450,6 +12598,36 @@
       "notes": ["'orange curaçao or triple sec': worked out with the first option, orange"]
     }
   },
+  "7ce833200a": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 110,
+      "dish_g": 1398,
+      "share": 0.079,
+      "per_serving_g": 18,
+      "plants": 1,
+      "veg_per_serving_g": 18,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 309.9,
+        "protein_g": 33.6,
+        "carbs_g": 23.2,
+        "fat_g": 9.2,
+        "saturated_fat_g": 2.7,
+        "fiber_g": 0.7,
+        "sugar_g": 1.7,
+        "sodium_mg": 551.3
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used",
+        "sugar: USDA has no value for bay leaf, dill (a few grams), so it isn't counted"
+      ]
+    }
+  },
   "7d2b286a17": {
     "servings": 6,
     "plant": {
@@ -15927,6 +16105,36 @@
       ]
     }
   },
+  "a1fcaa3108": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 680,
+      "dish_g": 1883,
+      "share": 0.361,
+      "per_serving_g": 170,
+      "plants": 1,
+      "veg_per_serving_g": 170,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 704.6,
+        "protein_g": 22.8,
+        "carbs_g": 106.8,
+        "fat_g": 21.5,
+        "saturated_fat_g": 3.1,
+        "fiber_g": 8.8,
+        "sugar_g": 6.8,
+        "sodium_mg": 309.4
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": ["kosher salt, for the pasta water"],
+      "notes": [
+        "breadcrumbs: sodium varies by brand; USDA's typical value is used",
+        "kosher salt in cooking water that's drained isn't counted"
+      ]
+    }
+  },
   "a2317df50a": {
     "servings": 4,
     "plant": {
@@ -17059,6 +17267,37 @@
       "at_least": [],
       "left_out": [],
       "notes": []
+    }
+  },
+  "ad991d8e11": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 402,
+      "dish_g": 2732,
+      "share": 0.147,
+      "per_serving_g": 67,
+      "plants": 3,
+      "veg_per_serving_g": 67,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 873.3,
+        "protein_g": 44.6,
+        "carbs_g": 59.7,
+        "fat_g": 50.2,
+        "saturated_fat_g": 14.8,
+        "fiber_g": 4.2,
+        "sugar_g": 4.8,
+        "sodium_mg": 1328.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "greek yogurt: sodium varies by brand; USDA's typical value is used",
+        "pita: sodium varies by brand; USDA's typical value is used",
+        "sugar: USDA has no value for dill (a few grams), so it isn't counted"
+      ]
     }
   },
   "adb6f54605": {
@@ -23798,6 +24037,39 @@
       ]
     }
   },
+  "f8f19fa40a": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1296,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 693.5,
+        "protein_g": 35.5,
+        "carbs_g": 59.6,
+        "fat_g": 31.3,
+        "saturated_fat_g": 14.9,
+        "fiber_g": 5.3,
+        "sugar_g": 4.0,
+        "sodium_mg": 1627.9
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "marinara: sodium varies by brand; USDA's typical value is used",
+        "mozzarella: sodium varies by brand; USDA's typical value is used",
+        "parmesan: sodium varies by brand; USDA's typical value is used",
+        "pizza dough: one product's label in USDA's branded foods (Martin's)",
+        "salami: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "f8fe8d1906": {
     "servings": 1,
     "plant": {
@@ -24453,6 +24725,37 @@
         "'Spanish short-grain rice (bomba or Calasparra)': worked out with the first option, short-grain rice",
         "'fish or chicken stock (or half of each)': worked out with the first option, chicken broth",
         "chicken broth: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "fe4214bf14": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 1170,
+      "dish_g": 3075,
+      "share": 0.38,
+      "per_serving_g": 195,
+      "plants": 3,
+      "veg_per_serving_g": 195,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 477.4,
+        "protein_g": 56.2,
+        "carbs_g": 32.4,
+        "fat_g": 11.0,
+        "saturated_fat_g": 1.8,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 1483.0
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'halibut or cod fillet, cut into 2-inch pieces': worked out with the first option, halibut",
+        "baguette: sodium varies by brand; USDA's typical value is used",
+        "clam juice: sodium varies by brand; USDA's typical value is used"
       ]
     }
   },

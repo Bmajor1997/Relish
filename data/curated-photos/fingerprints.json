@@ -431,6 +431,22 @@
   "phash": "8cc89a1e26c27f3b",
   "sha256": "8f3a3c88ca650ad43b02961fa6098b008337c0e99022be8d50f1332b2ffe3af0"
  },
+ "avgolemono.jpg": {
+  "crops": [
+   "db6f49ec1150eb21",
+   "4b07291cc9fcabb1",
+   "73dd9368a9a0ba51",
+   "27960febaf10f821",
+   "ecc1b49d10d4abad",
+   "e9ac6594b550ee61",
+   "0d16501ee0f8ffd1",
+   "a3d83948abac7a55",
+   "8d04967b6fb160e9",
+   "0b93bc6b42ccab65"
+  ],
+  "phash": "a653574f01bceb41",
+  "sha256": "c77a6e97d86f2774d95286754d2b7b3d361221eb35d69b49882a8729d006c40b"
+ },
  "aviation.jpg": {
   "crops": [
    "2d5a58f4be6a8b21",
@@ -2079,6 +2095,22 @@
   "phash": "a8f8d1a80385f6f5",
   "sha256": "62bfce27093a011cffbabc9509a6b9326092e2da970dcacd1fb5ead6dfe7f670"
  },
+ "calzone.jpg": {
+  "crops": [
+   "b11661dc0d47c6f9",
+   "d9dab10c81b72379",
+   "63a481785b9f9e51",
+   "6bbd32f1b801c6d1",
+   "5ce9b80e61c6d2d9",
+   "14ca69cdfe474e41",
+   "e2f19095c65307bd",
+   "28b63171507b7657",
+   "5eeb5c1201bd67c1",
+   "1413de4761d6db91"
+  ],
+  "phash": "3ea7f9a409e74251",
+  "sha256": "cf30d96b9633768e3098b614a59e2f430bd9023bc00b4b43ebe4ebb9f86242a5"
+ },
  "camerons-kick-cocktail.jpg": {
   "crops": [
    "f21f06947443eae9",
@@ -3214,6 +3246,22 @@
   ],
   "phash": "12872bf6bc0271dd",
   "sha256": "9e03096fabb7eb4e44622041ca07f4794a679d4e1480b241850f4cb48c16165d"
+ },
+ "cioppino.jpg": {
+  "crops": [
+   "3d70d873125f21b9",
+   "cc9b2c93db059cc9",
+   "fca688c7e2bb4151",
+   "cb8f05cd331f2139",
+   "62cd2b3789ada09b",
+   "1af24317b30de599",
+   "ace99d212b0558fd",
+   "668e325787e15955",
+   "120f0fdd43b34db1",
+   "1a3cf2cc4967e05b"
+  ],
+  "phash": "03ad8937930f7953",
+  "sha256": "ab5a1ca8a7f02de86731f16d8de4120d50fc65f455c81bb1404b90099b837d73"
  },
  "clam-chowder.jpg": {
   "crops": [
@@ -5566,6 +5614,22 @@
   ],
   "phash": "35fb12416b0bb947",
   "sha256": "fd189b5b0f3dc7f0f7cb4c09e078341c5e25abe75514b86431d2654105b8b534"
+ },
+ "greek-gyros.jpg": {
+  "crops": [
+   "e168c4e84d4b2d6f",
+   "70bc661ca5e185b7",
+   "0e942c4899b7e9dd",
+   "1bb31396e847296d",
+   "5c85b83d4b17292f",
+   "03ec4c91295fb13f",
+   "30c456ac65e1ed67",
+   "2e7831ca91e5d999",
+   "0b7f9393126859ad",
+   "1687ea4f47d4a02f"
+  ],
+  "phash": "7a95a238da95096f",
+  "sha256": "dabb6cb7134da0963f958250fe44de782f91028d1c69bcde3059fe076711c0ee"
  },
  "greek-pastitsio.jpg": {
   "crops": [
@@ -7967,6 +8031,22 @@
   "phash": "d2553e2df0f1b013",
   "sha256": "cf5b95cdfb667cbcb719a558fbc3a0ba2802226244ed8fc53a0c4f31a3209491"
  },
+ "minestrone.jpg": {
+  "crops": [
+   "63549b432bae215f",
+   "1b3a09a32707957f",
+   "87a433931a7ac9b5",
+   "8d25b41353af2d59",
+   "9c8b2a64aca77157",
+   "45ab992b249c75d9",
+   "173ba5c1520658ff",
+   "7bb3c39358580da5",
+   "059d24141babbdf9",
+   "4463269d9873e1db"
+  ],
+  "phash": "24b591d10a0f39ff",
+  "sha256": "de9995407b8b464065609a7108136dc8bb88d0cc5aae0fd38c76c979eb0613ab"
+ },
  "mint-julep.jpg": {
   "crops": [
    "83d78dcc18b8f299",
@@ -8767,6 +8847,22 @@
   "phash": "8307155e9b2257d7",
   "sha256": "e05f51d2f3faabe05915affc3ee326ab9b1f42183fb2632626c339558e96e082"
  },
+ "orecchiette-con-cime-di-rapa.jpg": {
+  "crops": [
+   "09fc79b060c1cb7d",
+   "e53c89f830616b9d",
+   "7998e16386a31bd5",
+   "5605cd3df061c379",
+   "f23700c24f8b8f3d",
+   "38417213e64f8b7d",
+   "6c58c8799ac1b747",
+   "007a2e8f9eb3d255",
+   "30ea9ffd71618129",
+   "3c0fc06c7b117a75"
+  ],
+  "phash": "ed0f39f820a14b5d",
+  "sha256": "ce1c1375f079935178e9c5a349e66ed7d3bc0ab7b450ddf953764bc947033161"
+ },
  "osso-buco.jpg": {
   "crops": [
    "c083036f9afb0f1d",
@@ -9038,6 +9134,22 @@
   ],
   "phash": "d40578f8f051d3d5",
   "sha256": "ca00e3d4500cd59e503b72e416a2ee823bf9f9079dadc24b9fd05bf6ed3a55a8"
+ },
+ "pasta-alla-genovese.jpg": {
+  "crops": [
+   "a196d71258bf1157",
+   "71c263c2ac1fd12f",
+   "0bb4b756d04be195",
+   "7ba99487122fa157",
+   "5e6b2a28e9af0157",
+   "0e1aba2ba8ed914f",
+   "326383134c5fa9d7",
+   "c8a4b4d7915b89b5",
+   "1efaa155067aa14f",
+   "941d1cdcd717094f"
+  ],
+  "phash": "e8aca2545e2ba1d7",
+  "sha256": "d3d7c647f540fc06ca921ac08bb3641853e1aa116ddd9b2eebfc950de2e7a46a"
  },
  "pasta-alla-norma.jpg": {
   "crops": [
@@ -10703,6 +10815,22 @@
   "phash": "c1b0231ea92f15f7",
   "sha256": "c72e6f60586b2182d05dd51d088375e9c23ae7ed6d46e6d62bf2a042eb933db8"
  },
+ "saltimbocca-alla-romana.jpg": {
+  "crops": [
+   "e1f4a1400fa9fb95",
+   "b51e51fa81010bff",
+   "8ba42b86fd4b2335",
+   "0f0f7ca55029f995",
+   "1087425e2fa91fdd",
+   "d62313037e2d5b1d",
+   "8279a0f147c10f7f",
+   "ec978d77345b0285",
+   "222beffc9060f155",
+   "fc67603d91829b95"
+  ],
+  "phash": "5e0df9f441200bfd",
+  "sha256": "370f343c107d257d5638942cb3e93a6abe1b49c8bd2525e4f6ec51e402664137"
+ },
  "salty-dog.jpg": {
   "crops": [
    "0abf8528f0257a7b",
@@ -11471,6 +11599,22 @@
   "phash": "ac5ad2698525b2f9",
   "sha256": "81aeba00d1da2e04c3390e0d65e0b1ca6466d80c46e92c710b514d029ab60561"
  },
+ "spaghetti-aglio-e-olio.jpg": {
+  "crops": [
+   "e9d4d55652aa4947",
+   "111e51e2aa88edfb",
+   "c1a42db4b75299ab",
+   "9e2afda5561a4945",
+   "d6830a5eabaaa947",
+   "f562162a7aa9a927",
+   "c2d8a2f06685f47b",
+   "4db46c96b65251ab",
+   "e68a3ce5157aa907",
+   "f6e1f8c591d40517"
+  ],
+  "phash": "5a2d21b4935ad9ab",
+  "sha256": "cf036a6d9303aa1f10344418a6d7a831c11e46b988c005671bddaeed1e58afaf"
+ },
  "spaghetti-bolognese.jpg": {
   "crops": [
    "0f16bff042089fd9",
@@ -11550,6 +11694,22 @@
   ],
   "phash": "84a102063ffef557",
   "sha256": "5663872d0aed709670a473a08964a552bac645a9a75680536a35542dbdaeb9c0"
+ },
+ "spinach-ricotta-cannelloni.jpg": {
+  "crops": [
+   "09f4e5f0720e2b75",
+   "891e357e1e86033f",
+   "f3244d84e4fc4bc5",
+   "c3099f0df01c0f77",
+   "f4ab407a0f0fa371",
+   "3e82c44b722f2f63",
+   "6f1f96fd0ec00319",
+   "94b46c77263a7a15",
+   "3a8b793d05507ea3",
+   "3c2b928f0d8fc3e1"
+  ],
+  "phash": "9009c5fdb48cab75",
+  "sha256": "400aa0fea15d26e4662645fc13c48b536e06542a5fbd3060af410f28a09ce6ec"
  },
  "spinach-ricotta-stuffed-portobello-mushrooms.jpg": {
   "crops": [

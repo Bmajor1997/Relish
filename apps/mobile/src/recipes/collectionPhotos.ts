@@ -4310,6 +4310,52 @@ export const COLLECTION: CollectionDish[] = [
     aliases: [],
     source: require("../../assets/collection/pasta-all-amatriciana.jpg"),
   },
+  { id: "cioppino", name: "Cioppino", kind: "meal", aliases: [], source: require("../../assets/collection/cioppino.jpg") },
+  { id: "minestrone", name: "Minestrone", kind: "meal", aliases: [], source: require("../../assets/collection/minestrone.jpg") },
+  { id: "calzone", name: "Calzone", kind: "meal", aliases: [], source: require("../../assets/collection/calzone.jpg") },
+  {
+    id: "pasta-alla-genovese",
+    name: "Pasta alla Genovese (Neapolitan Onion Rag\u00f9)",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/pasta-alla-genovese.jpg"),
+  },
+  { id: "greek-gyros", name: "Greek Pork Gyros", kind: "meal", aliases: [], source: require("../../assets/collection/greek-gyros.jpg") },
+  {
+    id: "avgolemono",
+    name: "Avgolemono (Greek Lemon Chicken Soup)",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/avgolemono.jpg"),
+  },
+  {
+    id: "saltimbocca-alla-romana",
+    name: "Saltimbocca alla Romana",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/saltimbocca-alla-romana.jpg"),
+  },
+  {
+    id: "spaghetti-aglio-e-olio",
+    name: "Spaghetti Aglio e Olio",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/spaghetti-aglio-e-olio.jpg"),
+  },
+  {
+    id: "orecchiette-con-cime-di-rapa",
+    name: "Orecchiette con Cime di Rapa",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/orecchiette-con-cime-di-rapa.jpg"),
+  },
+  {
+    id: "spinach-ricotta-cannelloni",
+    name: "Spinach and Ricotta Cannelloni",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/spinach-ricotta-cannelloni.jpg"),
+  },
 ];
 
 /** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */
