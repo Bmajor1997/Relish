@@ -6364,6 +6364,76 @@
       "names": [
         "Chiles Rellenos"
       ]
+    },
+    {
+      "file": "tlayudas.jpg",
+      "kind": "meal",
+      "names": [
+        "Tlayudas"
+      ]
+    },
+    {
+      "file": "tinga-de-pollo.jpg",
+      "kind": "meal",
+      "names": [
+        "Tinga de Pollo"
+      ]
+    },
+    {
+      "file": "guatemalan-pepian.jpg",
+      "kind": "meal",
+      "names": [
+        "Guatemalan Pepián"
+      ]
+    },
+    {
+      "file": "honduran-baleadas.jpg",
+      "kind": "meal",
+      "names": [
+        "Honduran Baleadas"
+      ]
+    },
+    {
+      "file": "pao-de-queijo.jpg",
+      "kind": "meal",
+      "names": [
+        "Pão de Queijo"
+      ]
+    },
+    {
+      "file": "duck-confit.jpg",
+      "kind": "meal",
+      "names": [
+        "Duck Confit"
+      ]
+    },
+    {
+      "file": "bouillabaisse.jpg",
+      "kind": "meal",
+      "names": [
+        "Bouillabaisse"
+      ]
+    },
+    {
+      "file": "cassoulet.jpg",
+      "kind": "meal",
+      "names": [
+        "Cassoulet"
+      ]
+    },
+    {
+      "file": "cornish-pasties.jpg",
+      "kind": "meal",
+      "names": [
+        "Cornish Pasties"
+      ]
+    },
+    {
+      "file": "scotch-eggs.jpg",
+      "kind": "meal",
+      "names": [
+        "Scotch Eggs"
+      ]
     }
   ],
   "retired_ids": {

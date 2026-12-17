@@ -27590,5 +27590,390 @@
     ],
     "make_ahead": "Best fresh. Roast and stuff the chiles up to 1 day ahead and refrigerate; batter and fry to serve. Reheat leftovers at 375°F until hot, to 165°F.",
     "variations": ["Picadillo-stuffed chiles: fill with Cuban or Mexican picadillo instead of cheese."]
+  },
+  "tlayudas": {
+    "title": "Tlayudas",
+    "description": "Oaxaca's giant crisp tortillas spread with pork lard and black beans, covered with stringy quesillo, then grilled and folded or served open with grilled steak, cabbage and avocado.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "4", "unit": "", "item": "very large corn tortillas (tlayudas, about 12 inches)" },
+      { "amount": "3", "unit": "tbsp", "item": "lard (asiento if you can find it)" },
+      { "amount": "1 1/2", "unit": "cups", "item": "refried black beans" },
+      { "amount": "8", "unit": "oz", "item": "Oaxaca cheese, pulled into strings" },
+      { "amount": "12", "unit": "oz", "item": "thin skirt steak" },
+      { "amount": "1/2", "unit": "tsp", "item": "kosher salt" },
+      { "amount": "1", "unit": "tsp", "item": "lime juice" },
+      { "amount": "2", "unit": "cups", "item": "finely shredded green cabbage" },
+      { "amount": "1", "unit": "", "item": "avocado, sliced" },
+      { "amount": "1/2", "unit": "cup", "item": "salsa roja" }
+    ],
+    "steps": [
+      "Season the skirt steak with the salt and lime juice. Grill or sear in a very hot cast-iron pan for 2 to 3 minutes per side, until it reaches 145°F. Rest 5 minutes and slice thinly.",
+      "Spread each tortilla with a thin layer of lard, then with the refried black beans.",
+      "Scatter the Oaxaca cheese over half of each tortilla.",
+      "Cook on a grill or large griddle over medium heat for 3 to 4 minutes, until the bottom is crisp and the cheese melts. Fold in half if you like, pressing gently, and toast 1 minute more per side.",
+      "Open or cut into wedges and top with the sliced steak, cabbage, avocado and salsa roja."
+    ],
+    "allergens": ["milk"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Real tlayudas are sold in Mexican markets; large thin corn tortillas or two overlapping regular ones work.",
+      "Asiento is the toasty, unrefined lard from making chicharrón; regular lard with a pinch of salt is a fine stand-in."
+    ],
+    "make_ahead": "Best eaten hot off the grill. Refrigerate leftover steak within 2 hours for up to 3 days.",
+    "variations": []
+  },
+  "tinga-de-pollo": {
+    "title": "Tinga de Pollo",
+    "description": "Puebla's smoky shredded chicken stewed with tomatoes, onions and chipotles in adobo, piled onto crisp tostadas with beans, lettuce, crema and cheese.",
+    "servings": 6,
+    "prep_minutes": 20,
+    "cook_minutes": 40,
+    "ingredients": [
+      { "amount": "2", "unit": "lb", "item": "chicken breasts, boneless and skinless" },
+      { "amount": "6", "unit": "cups", "item": "water" },
+      { "amount": "1 1/2", "unit": "tsp", "item": "kosher salt, divided" },
+      { "amount": "2", "unit": "tbsp", "item": "vegetable oil" },
+      { "amount": "2", "unit": "", "item": "white onions, thinly sliced" },
+      { "amount": "3", "unit": "cloves", "item": "garlic, minced" },
+      { "amount": "1 1/2", "unit": "lb", "item": "ripe tomatoes, chopped" },
+      { "amount": "3", "unit": "", "item": "chipotles in adobo, plus 1 tbsp adobo sauce" },
+      { "amount": "1", "unit": "tsp", "item": "dried Mexican oregano" },
+      { "amount": "12", "unit": "", "item": "corn tostadas" },
+      { "amount": "1 1/2", "unit": "cups", "item": "refried beans, warmed" },
+      { "amount": "2", "unit": "cups", "item": "shredded lettuce" },
+      { "amount": "1/2", "unit": "cup", "item": "Mexican crema" },
+      { "amount": "1/2", "unit": "cup", "item": "crumbled queso fresco" },
+      { "amount": "1", "unit": "", "item": "avocado, sliced" }
+    ],
+    "steps": [
+      "Simmer the chicken in the water with 1/2 tsp of the salt for 18 to 20 minutes, until it reaches 165°F. Reserve 1/2 cup of the broth and shred the chicken.",
+      "Blend the tomatoes, chipotles in adobo, adobo sauce, garlic and reserved broth until smooth.",
+      "Heat the oil in a large skillet over medium heat. Cook the onions for 10 minutes, until soft and lightly golden.",
+      "Pour in the tomato-chipotle sauce with the oregano and remaining 1 tsp salt and simmer for 8 minutes.",
+      "Add the chicken and simmer for 5 minutes more, until the sauce clings and the chicken is hot.",
+      "Spread the tostadas with beans and top with the tinga, lettuce, crema, queso fresco and avocado."
+    ],
+    "allergens": ["milk"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Chipotles vary in heat; start with 2 and add more to taste.", "Canned refried beans can contain lard; check the label."],
+    "make_ahead": "The tinga keeps, refrigerated, for 4 days or frozen for 3 months; reheat to 165°F. Assemble tostadas just before eating so they stay crisp.",
+    "variations": []
+  },
+  "guatemalan-pepian": {
+    "title": "Guatemalan Pepián",
+    "description": "Guatemala's national dish: chicken and vegetables stewed in a thick, smoky sauce of roasted tomatoes, tomatillos, dried chiles and toasted pumpkin and sesame seeds, scented with cinnamon.",
+    "servings": 6,
+    "prep_minutes": 35,
+    "cook_minutes": 60,
+    "ingredients": [
+      { "amount": "3", "unit": "lb", "item": "bone-in chicken thighs and drumsticks" },
+      { "amount": "8", "unit": "cups", "item": "water" },
+      { "amount": "2", "unit": "tsp", "item": "kosher salt, divided" },
+      { "amount": "4", "unit": "", "item": "Roma tomatoes" },
+      { "amount": "4", "unit": "", "item": "tomatillos, husked" },
+      { "amount": "1", "unit": "", "item": "yellow onion, quartered" },
+      { "amount": "4", "unit": "cloves", "item": "garlic, unpeeled" },
+      { "amount": "2", "unit": "", "item": "guajillo chiles, stemmed and seeded" },
+      { "amount": "1", "unit": "", "item": "pasilla chile, stemmed and seeded" },
+      { "amount": "1/4", "unit": "cup", "item": "hulled pumpkin seeds (pepitas)" },
+      { "amount": "2", "unit": "tbsp", "item": "sesame seeds" },
+      { "amount": "1", "unit": "", "item": "cinnamon stick" },
+      { "amount": "2", "unit": "", "item": "corn tortillas, torn" },
+      { "amount": "2", "unit": "", "item": "chayotes or zucchini, cut into chunks" },
+      { "amount": "2", "unit": "", "item": "potatoes, peeled and cut into chunks" },
+      { "amount": "1", "unit": "cup", "item": "green beans, cut into 2-inch pieces" },
+      { "amount": "2", "unit": "cups", "item": "long-grain white rice" }
+    ],
+    "steps": [
+      "Simmer the chicken in the water with 1 tsp of the salt for 20 minutes. Lift out the chicken and keep the broth.",
+      "Char the tomatoes, tomatillos, onion and garlic in a dry skillet over medium-high heat for 10 minutes, turning, until blackened in spots. Peel the garlic.",
+      "In the same skillet, toast the guajillo and pasilla chiles for 30 seconds, then the pumpkin seeds, sesame seeds and cinnamon stick for 2 to 3 minutes, until the seeds pop. Toast the tortillas until crisp.",
+      "Blend everything from the skillet with 2 cups of the broth until very smooth. Strain into the broth pot.",
+      "Add the chicken, chayotes, potatoes, green beans and remaining 1 tsp salt. Simmer for 30 minutes, until the vegetables are tender, the sauce thickens and the chicken reaches 165°F.",
+      "Meanwhile, cook the rice according to the package directions. Serve the pepián with rice and warm corn tortillas."
+    ],
+    "allergens": ["sesame"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Toast the seeds and chiles gently; scorched seeds or chiles make the sauce bitter.",
+      "The toasted tortilla thickens the sauce, as in many Guatemalan stews."
+    ],
+    "make_ahead": "Refrigerate for up to 3 days or freeze for 3 months. Reheat until steaming, 165°F. Cool and refrigerate rice within 1 hour.",
+    "variations": []
+  },
+  "honduran-baleadas": {
+    "title": "Honduran Baleadas",
+    "description": "Honduras' favorite street breakfast and snack: soft, thick homemade flour tortillas folded around refried red beans, tangy cream and crumbly cheese.",
+    "servings": 6,
+    "prep_minutes": 30,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "3", "unit": "cups", "item": "all-purpose flour" },
+      { "amount": "1 1/2", "unit": "tsp", "item": "baking powder" },
+      { "amount": "1", "unit": "tsp", "item": "kosher salt" },
+      { "amount": "1/3", "unit": "cup", "item": "vegetable shortening" },
+      { "amount": "1", "unit": "cup", "item": "warm water" },
+      { "amount": "2", "unit": "cups", "item": "refried red beans, warmed" },
+      { "amount": "3/4", "unit": "cup", "item": "sour cream or Honduran mantequilla" },
+      { "amount": "1", "unit": "cup", "item": "crumbled cotija or queso seco" },
+      { "amount": "1", "unit": "", "item": "avocado, sliced" }
+    ],
+    "steps": [
+      "Whisk the flour, baking powder and salt. Rub in the shortening until crumbly, then mix in the warm water and knead for 5 minutes until smooth.",
+      "Divide into 6 balls, cover and rest for 30 minutes.",
+      "Flatten each ball and stretch it with your fingers or a rolling pin into a thick round about 9 inches across.",
+      "Cook each tortilla on a dry griddle over medium-high heat for 1 to 2 minutes per side, until puffed and spotted with brown. Keep warm in a towel.",
+      "Spread each tortilla with beans, then sour cream and cotija. Add avocado, fold in half and serve."
+    ],
+    "wait_minutes": 30,
+    "wait_for": "resting the dough",
+    "allergens": ["milk", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Rest the dough fully; it relaxes the gluten so the tortillas stretch without springing back.",
+      "Canned refried beans can contain lard; check the label for a vegetarian dish."
+    ],
+    "make_ahead": "Store cooked tortillas wrapped for 2 days or freeze for 1 month. Warm on a griddle before filling.",
+    "variations": ["Baleada con todo: add scrambled eggs, cooked until set, and avocado or grilled steak."]
+  },
+  "pao-de-queijo": {
+    "title": "Pão de Queijo",
+    "description": "Brazilian cheese bread: crisp-shelled, chewy and hollow little rolls made from tapioca starch and cheese. Naturally gluten-free and impossible to stop eating.",
+    "servings": 24,
+    "prep_minutes": 20,
+    "cook_minutes": 25,
+    "ingredients": [
+      { "amount": "1", "unit": "cup", "item": "whole milk" },
+      { "amount": "1/2", "unit": "cup", "item": "vegetable oil" },
+      { "amount": "1", "unit": "tsp", "item": "kosher salt" },
+      { "amount": "2", "unit": "cups", "item": "tapioca starch (polvilho doce)" },
+      { "amount": "2", "unit": "", "item": "large eggs" },
+      { "amount": "1", "unit": "cup", "item": "grated Parmesan" },
+      { "amount": "1/2", "unit": "cup", "item": "shredded low-moisture mozzarella" }
+    ],
+    "steps": [
+      "Heat the oven to 400°F and line 2 sheet pans with parchment.",
+      "Bring the milk, oil and salt just to a boil in a saucepan. Pour over the tapioca starch in a bowl and stir until it forms a sticky, lumpy dough. Let it cool for 10 minutes.",
+      "Beat in the eggs one at a time until smooth and elastic.",
+      "Mix in the Parmesan and mozzarella.",
+      "With oiled hands or a small scoop, form 24 balls about 1 1/2 inches across and space them on the pans.",
+      "Bake for 20 to 25 minutes, until puffed and golden. Serve warm."
+    ],
+    "allergens": ["eggs", "milk"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Brazilians often mix sour tapioca starch (polvilho azedo) with the sweet kind for extra puff and tang.",
+      "Check that the tapioca starch and cheeses are labeled gluten-free if cooking for someone with celiac disease."
+    ],
+    "make_ahead": "Freeze unbaked balls on a tray, then bag them, for up to 3 months; bake from frozen for 25 to 30 minutes. Baked rolls are best the same day; rewarm at 350°F for 5 minutes.",
+    "variations": []
+  },
+  "duck-confit": {
+    "title": "Duck Confit",
+    "description": "The great preserve of Gascony: duck legs cured overnight with salt, garlic and thyme, slowly poached in their own fat until meltingly tender, then crisped until the skin crackles.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 195,
+    "ingredients": [
+      { "amount": "2 1/2", "unit": "lb", "item": "duck legs (4 legs)" },
+      { "amount": "1", "unit": "tbsp", "item": "kosher salt" },
+      { "amount": "1", "unit": "tsp", "item": "ground black pepper" },
+      { "amount": "4", "unit": "cloves", "item": "garlic, smashed" },
+      { "amount": "6", "unit": "sprigs", "item": "fresh thyme" },
+      { "amount": "2", "unit": "", "item": "bay leaves, crumbled" },
+      { "amount": "4", "unit": "cups", "item": "duck fat, for frying and confiting" }
+    ],
+    "steps": [
+      "Rub the duck legs all over with the salt and pepper. Put them in a dish with the garlic, thyme and bay leaves, cover and refrigerate for at least 8 hours or up to 24.",
+      "Heat the oven to 275°F. Rinse the cure off the duck and pat it very dry.",
+      "Put the legs snugly in a Dutch oven, skin side up, with the garlic and thyme from the cure. Melt the duck fat and pour it over to cover the legs.",
+      "Bring just to a bare simmer on the stove, then cover and transfer to the oven. Cook for 2 1/2 to 3 hours, until the meat is very tender and pulls easily from the bone (well above 165°F).",
+      "Lift out the legs. To serve now, heat a cast-iron skillet over medium heat with 1 tbsp of the fat and cook the legs skin side down for 8 to 10 minutes, until deep golden and crisp, then turn to warm through.",
+      "Strain the fat and keep it in the fridge for roasting potatoes or another batch of confit."
+    ],
+    "wait_minutes": 480,
+    "wait_for": "curing the duck",
+    "allergens": [],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Rinsing off the cure is important; otherwise the confit will be too salty.",
+      "Duck fat is sold in tubs at butchers and many supermarkets; lard can stretch it if you're short.",
+      "Keep the curing duck refrigerated in a covered dish on the bottom shelf, away from foods eaten raw."
+    ],
+    "make_ahead": "To preserve, cool the legs completely submerged in their strained fat, cover and refrigerate for up to 2 weeks. Crisp and heat until 165°F before serving.",
+    "variations": ["Serve with potatoes roasted in the duck fat and a sharp frisée salad."]
+  },
+  "bouillabaisse": {
+    "title": "Bouillabaisse",
+    "description": "Marseille's legendary fish stew: several kinds of fish and mussels poached in a saffron, fennel and orange-scented tomato broth, served with toasted baguette and a garlicky potato rouille.",
+    "servings": 6,
+    "prep_minutes": 45,
+    "cook_minutes": 60,
+    "ingredients": [
+      { "amount": "1/4", "unit": "cup", "item": "olive oil, plus 1/3 cup for the rouille" },
+      { "amount": "1", "unit": "", "item": "yellow onion, sliced" },
+      { "amount": "1", "unit": "", "item": "leek, white and light green parts, sliced" },
+      { "amount": "1", "unit": "", "item": "fennel bulb, sliced" },
+      { "amount": "6", "unit": "cloves", "item": "garlic, minced, plus 2 cloves for the rouille" },
+      { "amount": "3", "unit": "", "item": "tomatoes, chopped" },
+      { "amount": "1", "unit": "tbsp", "item": "tomato paste" },
+      { "amount": "1", "unit": "", "item": "strip orange zest" },
+      { "amount": "1/2", "unit": "tsp", "item": "saffron threads, divided" },
+      { "amount": "2", "unit": "sprigs", "item": "fresh thyme" },
+      { "amount": "1", "unit": "", "item": "bay leaf" },
+      { "amount": "8", "unit": "cups", "item": "fish stock" },
+      { "amount": "1 1/2", "unit": "tsp", "item": "kosher salt, divided" },
+      { "amount": "1", "unit": "", "item": "small russet potato, peeled and diced" },
+      { "amount": "1/4", "unit": "tsp", "item": "cayenne" },
+      { "amount": "3", "unit": "lb", "item": "mixed firm white fish fillets (monkfish, snapper, halibut), cut into 2-inch pieces" },
+      { "amount": "1", "unit": "lb", "item": "mussels, scrubbed and debearded" },
+      { "amount": "1", "unit": "", "item": "baguette, sliced and toasted" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh parsley" }
+    ],
+    "steps": [
+      "Heat 1/4 cup olive oil in a large, wide pot over medium heat. Cook the onion, leek and fennel for 10 minutes, until soft. Add the minced garlic for 1 minute.",
+      "Add the tomatoes, tomato paste, orange zest, 1/4 tsp of the saffron, thyme and bay leaf and cook for 5 minutes.",
+      "Pour in the fish stock with 1 tsp of the salt, bring to a boil and boil hard for 10 minutes; the rolling boil emulsifies the oil into the broth (bouillabaisse means \"boil and lower\"). Then simmer for 20 minutes.",
+      "For the rouille, boil the potato in a little of the broth for 10 minutes until soft. Mash it with the 2 garlic cloves, remaining saffron, cayenne and remaining 1/2 tsp salt, then whisk in the 1/3 cup olive oil in a thin stream to make a thick, glossy sauce.",
+      "Add the firmest fish first and simmer for 3 minutes, then the more delicate fish and the mussels. Cover and simmer for 4 to 5 minutes, until the mussels open and the fish flakes and reaches 145°F.",
+      "Discard any unopened mussels, the bay leaf, thyme stems and orange zest. Ladle the broth over toasted baguette in bowls, serve the fish and mussels alongside, and pass the rouille. Sprinkle with parsley."
+    ],
+    "allergens": ["fish", "shellfish", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Ask your fishmonger for a mix of firm and flaky fish, plus heads and bones to make the stock, as Marseille cooks do.",
+      "Throw away any mussels with cracked shells or that don't close when tapped before cooking.",
+      "Store-bought fish stock varies in salt; taste before seasoning."
+    ],
+    "make_ahead": "The broth can be made a day ahead and refrigerated; add the fish only when reheating. Eat cooked fish within 1 day. The rouille keeps refrigerated for 2 days.",
+    "variations": []
+  },
+  "cassoulet": {
+    "title": "Cassoulet",
+    "description": "The slow-baked bean casserole of Languedoc: creamy white beans layered with duck confit, Toulouse-style sausage and pork, under a golden crust that's broken and re-formed as it bakes.",
+    "servings": 8,
+    "prep_minutes": 40,
+    "cook_minutes": 210,
+    "ingredients": [
+      { "amount": "1", "unit": "lb", "item": "dried white beans (Tarbais or cannellini), soaked overnight and drained" },
+      { "amount": "8", "unit": "oz", "item": "pancetta or slab bacon, in one piece" },
+      { "amount": "1", "unit": "", "item": "yellow onion, halved" },
+      { "amount": "1", "unit": "", "item": "carrot, halved" },
+      { "amount": "1", "unit": "", "item": "head garlic, halved crosswise, plus 4 cloves minced" },
+      { "amount": "2", "unit": "", "item": "bay leaves" },
+      { "amount": "4", "unit": "sprigs", "item": "fresh thyme" },
+      { "amount": "2", "unit": "tsp", "item": "kosher salt, divided" },
+      { "amount": "1 1/2", "unit": "lb", "item": "boneless pork shoulder, cut into 2-inch pieces" },
+      { "amount": "1", "unit": "lb", "item": "garlicky pork sausages (Toulouse style)" },
+      { "amount": "1 1/2", "unit": "lb", "item": "duck confit legs (about 4), store-bought or homemade" },
+      { "amount": "2", "unit": "tbsp", "item": "tomato paste" },
+      { "amount": "4", "unit": "cups", "item": "low-sodium chicken broth" },
+      { "amount": "1", "unit": "cup", "item": "dried breadcrumbs" }
+    ],
+    "steps": [
+      "Put the beans in a pot with the pancetta, onion, carrot, halved garlic head, bay leaves and thyme, cover with water by 2 inches and simmer for 45 minutes, until almost tender. Add 1 tsp of the salt in the last 10 minutes. Drain, keeping the liquid; discard the vegetables and herbs. Cut the pancetta into chunks.",
+      "Season the pork shoulder with the remaining 1 tsp salt. Warm the duck confit legs in a large skillet to release 3 tbsp of their fat, then lift them out. Brown the pork shoulder in the duck fat for 8 minutes, then the sausages for 5 minutes. Cut the sausages into thirds.",
+      "Stir the minced garlic and tomato paste into the skillet for 1 minute, then add the chicken broth and scrape up the browned bits.",
+      "Heat the oven to 300°F. Layer half the beans in a large, deep earthenware dish or Dutch oven. Add the pork, sausages, pancetta and duck legs, then the rest of the beans. Pour over the broth mixture and enough bean liquid to just cover.",
+      "Scatter half the breadcrumbs over the top. Bake uncovered for 2 1/2 hours, breaking the crust and pushing it down every 45 minutes and adding bean liquid if it looks dry. Scatter the remaining breadcrumbs for the last 45 minutes, until the crust is deep golden.",
+      "Rest for 15 minutes before serving straight from the dish."
+    ],
+    "wait_minutes": 480,
+    "wait_for": "soaking the beans",
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Tradition says to break the crust seven times. Three or four times still gives a lovely, deep crust.",
+      "Sausages and store-bought confit vary; check labels for allergens."
+    ],
+    "make_ahead": "Cassoulet is even better reheated. Refrigerate for up to 4 days or freeze for 3 months; reheat covered at 325°F until 165°F in the center.",
+    "variations": []
+  },
+  "cornish-pasties": {
+    "title": "Cornish Pasties",
+    "description": "Cornwall's protected-name hand pie: sturdy shortcrust crimped around raw diced beef, potato, swede and onion with plenty of pepper, baked until the filling steams in its own juices.",
+    "servings": 6,
+    "prep_minutes": 50,
+    "cook_minutes": 55,
+    "ingredients": [
+      { "amount": "4", "unit": "cups", "item": "all-purpose flour" },
+      { "amount": "1 1/2", "unit": "tsp", "item": "kosher salt, divided" },
+      { "amount": "1/2", "unit": "cup", "item": "cold unsalted butter, cubed" },
+      { "amount": "1/2", "unit": "cup", "item": "cold lard" },
+      { "amount": "2/3", "unit": "cup", "item": "ice water" },
+      { "amount": "1", "unit": "lb", "item": "beef skirt steak or chuck, cut into 1/2-inch pieces" },
+      { "amount": "1", "unit": "lb", "item": "russet potatoes, peeled and thinly sliced" },
+      { "amount": "8", "unit": "oz", "item": "rutabaga (swede), peeled and thinly sliced" },
+      { "amount": "1", "unit": "", "item": "yellow onion, finely chopped" },
+      { "amount": "1 1/2", "unit": "tsp", "item": "ground black pepper" },
+      { "amount": "2", "unit": "tbsp", "item": "unsalted butter, for the filling" },
+      { "amount": "1", "unit": "", "item": "large egg, beaten" }
+    ],
+    "steps": [
+      "Whisk the flour and 1/2 tsp of the salt. Rub in the cold butter and lard until crumbly, then stir in the ice water until the dough holds together. Wrap and chill for 1 hour.",
+      "Heat the oven to 400°F and line a sheet pan with parchment.",
+      "Divide the dough into 6 pieces and roll each into an 8-inch round.",
+      "Layer a sixth of the potatoes, rutabaga, onion and beef across the middle of each round, seasoning each layer with the remaining salt and the pepper. Top each with a dot of the butter for the filling.",
+      "Fold the pastry over into a half-moon, press the edges to seal and crimp them over along the side. Brush with the beaten egg and cut a small steam hole in the top.",
+      "Bake for 20 minutes, then lower the oven to 350°F and bake for 30 to 35 minutes more, until deep golden and the filling is tender when tested through the hole."
+    ],
+    "wait_minutes": 60,
+    "wait_for": "chilling the pastry",
+    "allergens": ["eggs", "milk", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Slice the vegetables thinly and cut the beef small so everything cooks through inside the pastry.",
+      "The crimp along the side is the Cornish way, and is said to have given miners a handle to hold."
+    ],
+    "make_ahead": "Refrigerate for up to 3 days and reheat at 350°F for 20 minutes, until 165°F inside. Freeze baked pasties for 3 months.",
+    "variations": []
+  },
+  "scotch-eggs": {
+    "title": "Scotch Eggs",
+    "description": "The British picnic and pub classic: soft-boiled eggs wrapped in herby pork sausage meat, crumbed and fried until golden, with yolks that are still jammy in the middle.",
+    "servings": 6,
+    "prep_minutes": 40,
+    "cook_minutes": 25,
+    "ingredients": [
+      { "amount": "7", "unit": "", "item": "large eggs, divided" },
+      { "amount": "1 1/2", "unit": "lb", "item": "bulk pork sausage" },
+      { "amount": "2", "unit": "tbsp", "item": "chopped fresh parsley" },
+      { "amount": "1", "unit": "tbsp", "item": "chopped fresh sage" },
+      { "amount": "1", "unit": "tsp", "item": "dijon mustard" },
+      { "amount": "1/4", "unit": "tsp", "item": "ground nutmeg" },
+      { "amount": "1/2", "unit": "cup", "item": "all-purpose flour" },
+      { "amount": "1 1/2", "unit": "cups", "item": "panko breadcrumbs" },
+      { "amount": "6", "unit": "cups", "item": "vegetable oil, for frying" }
+    ],
+    "steps": [
+      "Lower 6 of the eggs into boiling water and cook for 6 1/2 minutes. Transfer to ice water for 10 minutes, then peel carefully.",
+      "Mix the sausage, parsley, sage, mustard and nutmeg. Divide into 6 portions and flatten each into a thin patty on plastic wrap.",
+      "Dust each egg with flour, set it on a patty and use the plastic to wrap the meat evenly around it, sealing the seams.",
+      "Beat the remaining egg. Roll each Scotch egg in flour, then the beaten egg, then the panko.",
+      "Heat the oil in a heavy, deep pot to 340°F, no more than half full. Fry 2 or 3 at a time for 7 to 8 minutes, turning, until deep golden and the sausage reaches 160°F.",
+      "Drain on a rack and rest for 3 minutes before cutting in half."
+    ],
+    "allergens": ["eggs", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Jammy yolks are traditional. For fully set yolks, boil the eggs for 9 minutes; use pasteurized eggs if serving anyone vulnerable soft yolks.",
+      "Wash hands, board and plastic wrap after handling raw sausage meat.",
+      "Frying safety: never fill the pot more than halfway, keep a lid nearby and never leave hot oil unattended. Sausage brands vary; check labels for allergens."
+    ],
+    "make_ahead": "Refrigerate within 2 hours for up to 2 days; Scotch eggs are traditionally eaten cold on picnics.",
+    "variations": []
   }
 }

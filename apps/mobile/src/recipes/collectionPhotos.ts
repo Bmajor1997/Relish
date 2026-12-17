@@ -4616,6 +4616,46 @@ export const COLLECTION: CollectionDish[] = [
     aliases: [],
     source: require("../../assets/collection/chiles-rellenos.jpg"),
   },
+  { id: "tlayudas", name: "Tlayudas", kind: "meal", aliases: [], source: require("../../assets/collection/tlayudas.jpg") },
+  {
+    id: "tinga-de-pollo",
+    name: "Tinga de Pollo",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/tinga-de-pollo.jpg"),
+  },
+  {
+    id: "guatemalan-pepian",
+    name: "Guatemalan Pepi\u00e1n",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/guatemalan-pepian.jpg"),
+  },
+  {
+    id: "honduran-baleadas",
+    name: "Honduran Baleadas",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/honduran-baleadas.jpg"),
+  },
+  {
+    id: "pao-de-queijo",
+    name: "P\u00e3o de Queijo",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/pao-de-queijo.jpg"),
+  },
+  { id: "duck-confit", name: "Duck Confit", kind: "meal", aliases: [], source: require("../../assets/collection/duck-confit.jpg") },
+  { id: "bouillabaisse", name: "Bouillabaisse", kind: "meal", aliases: [], source: require("../../assets/collection/bouillabaisse.jpg") },
+  { id: "cassoulet", name: "Cassoulet", kind: "meal", aliases: [], source: require("../../assets/collection/cassoulet.jpg") },
+  {
+    id: "cornish-pasties",
+    name: "Cornish Pasties",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/cornish-pasties.jpg"),
+  },
+  { id: "scotch-eggs", name: "Scotch Eggs", kind: "meal", aliases: [], source: require("../../assets/collection/scotch-eggs.jpg") },
 ];
 
 /** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */

@@ -1631,6 +1631,22 @@
   "phash": "51179386a1e54e77",
   "sha256": "8ec03402f2e7c4466966900ba11c0504282b36a95589be356878120b6ccdb54c"
  },
+ "bouillabaisse.jpg": {
+  "crops": [
+   "91cf8169c5f51347",
+   "7901e185315fcb67",
+   "210f2bcb892d7755",
+   "3e38c61969e51f07",
+   "7e017c43f49f1247",
+   "1c84ef70c4943bcf",
+   "708ae24d9a2e63f3",
+   "40b8785bbded0655",
+   "14e6788639651d6f",
+   "1e01a487943f6bed"
+  ],
+  "phash": "5cc1184be9add355",
+  "sha256": "bcdf2191f5c4eb363b87142f06cb9c148dc9323cf593d9cbc563b3ccfb199bcf"
+ },
  "boulevardier.jpg": {
   "crops": [
    "e574a2749c87f885",
@@ -2494,6 +2510,22 @@
   ],
   "phash": "f1299fae0e08437b",
   "sha256": "14e9d61b2687c6154cbb68a2f42f8f0f37ddaff1e718230c83fef930276c03d3"
+ },
+ "cassoulet.jpg": {
+  "crops": [
+   "2e09986f23fe01db",
+   "17c50807b11ee1ff",
+   "4c5b70cccbcc1b55",
+   "d1d581902bfaa9cb",
+   "58d07e43f8d401df",
+   "a9fc5964675049cb",
+   "3dc6c402510ef1ff",
+   "d35863383b246377",
+   "e552471399a5b1cb",
+   "89a43c0b98dd89df"
+  ],
+  "phash": "25d19c017b1e49df",
+  "sha256": "b596db45b7e9d46b8de5ed5bbdd1367d240d6cf43b67fca43844ef11147718c6"
  },
  "chakhchoukha.jpg": {
   "crops": [
@@ -3807,6 +3839,22 @@
   "phash": "54565256b95a7527",
   "sha256": "1e7ed87bbf019f350f7326e5c1c6fdf1aa5337687593d8e5290d7811a68125f6"
  },
+ "cornish-pasties.jpg": {
+  "crops": [
+   "cbec25d2435acb29",
+   "093cd57b23280ff9",
+   "1a0869a697b7db51",
+   "0512ecade252dfa9",
+   "e41752d648dceba1",
+   "728c35534a5cefa1",
+   "0c167be9d12087fd",
+   "16780da63635f3d1",
+   "723452acb5c2cfa9",
+   "728bc82d3dbca3a1"
+  ],
+  "phash": "d06d2defc2844b59",
+  "sha256": "7aa0f42bb0700fa1dc46875000236cbc82ec1d1d740e70a436afd624ef15c4a7"
+ },
  "corpse-reviver.jpg": {
   "crops": [
    "4ff0fc96a48f2289",
@@ -4542,6 +4590,22 @@
   ],
   "phash": "b534b1345901cebf",
   "sha256": "de81294581168081b6509b5fdd920a4d63e57fb95f143e564fc009cceb70b2a0"
+ },
+ "duck-confit.jpg": {
+  "crops": [
+   "015e9f3a2ca9097f",
+   "f10e430e9655c1bf",
+   "1b943b52ca4a5bd5",
+   "f40150937aaaab6f",
+   "fead2a64a1a1017f",
+   "de32de296405596d",
+   "e07886294e7161ff",
+   "e856ecda18cb4335",
+   "1fb00143dbaab9e9",
+   "5e0160d4931b1bff"
+  ],
+  "phash": "70f5931e2a2a495f",
+  "sha256": "34d2dab28b8e18563d64ed5692cb2805d103e76dc0929b9d480d47c54bf1460e"
  },
  "dumplings.jpg": {
   "crops": [
@@ -6095,6 +6159,22 @@
   "phash": "4e642e05545ce9f7",
   "sha256": "47435c00d6b9a479af07c6ec8608a5ba5494a3707c50d30a3fd70009794676b7"
  },
+ "guatemalan-pepian.jpg": {
+  "crops": [
+   "510941eddd5663b3",
+   "b9e1a12644a6b3db",
+   "955d0b1da9ac4755",
+   "bcf01149addc47a3",
+   "0cd5fcb5506723a3",
+   "adee4d5c941223b3",
+   "73d2d686063e4ba9",
+   "99b86868c8ae5757",
+   "ae5490a349dc4fb3",
+   "29a32ea34a6753b5"
+  ],
+  "phash": "14f3d0498caf5755",
+  "sha256": "68e205c085872fcf6a09f3f0a3cef44036836a0f2088ecb81eb1b2202781de18"
+ },
  "guava-ginger-vodka-collins.jpg": {
   "crops": [
    "4a92258d294f7a7b",
@@ -6302,6 +6382,22 @@
   ],
   "phash": "9c3cd702213f5657",
   "sha256": "c597a316b017fe1076fd295e7110f77865f0715d0681fcd6b0671ae80e878fcd"
+ },
+ "honduran-baleadas.jpg": {
+  "crops": [
+   "895b1f05d55e0f49",
+   "e50f07f41786a7a1",
+   "0913b92dad54de1b",
+   "b6a0f3b9d1d40e49",
+   "763ea0f47a2e0b49",
+   "db175e1484fe2e09",
+   "870307727ec273f1",
+   "e54d654cacd4523b",
+   "b716a2b35151fe09",
+   "d88583fafb3e0b01"
+  ],
+  "phash": "f03f11bdb91443c9",
+  "sha256": "90e18604441303c7a2677e61000ab4b0fa144937937ef13b76e3d6f9b3fe0376"
  },
  "honey-mustard-chicken-with-roasted-carrots.jpg": {
   "crops": [
@@ -9631,6 +9727,22 @@
   "phash": "7b7ef8e050056355",
   "sha256": "e7b67fd18cc2047bf76c741c74aaa12f5c353df052b1ff49cfb25f3d2cc0df93"
  },
+ "pao-de-queijo.jpg": {
+  "crops": [
+   "a5351db4415e3b99",
+   "15574d56698e8f49",
+   "4d65616c35d4eb31",
+   "4a6263b5a5543f99",
+   "1e5866434a7eab99",
+   "1d5318544b687fd9",
+   "650324fef15647a5",
+   "e16da16c76b01b63",
+   "5e5a6223b58378d9",
+   "0e43f70978b69399"
+  ],
+  "phash": "62733027f13e2b99",
+  "sha256": "496f3fd82e6e2f04583ff153fb07b84825f82a6736e5e2bb3bd25e7164feeb81"
+ },
  "paper-plane.jpg": {
   "crops": [
    "6b49fcbea429a0a3",
@@ -11663,6 +11775,22 @@
   "phash": "e1e9c1a103d5eb2d",
   "sha256": "8def174bfe534a8055bd5cf06c7a69da7d5f25986ba6572a5855e8fe13c77080"
  },
+ "scotch-eggs.jpg": {
+  "crops": [
+   "2780e53389fc2fc5",
+   "d7781293611e1f71",
+   "6f290cc739645e1d",
+   "582f882603bd3fc7",
+   "d05f2319cd7c0bc5",
+   "b487487389d4ae8f",
+   "0ebb1543b5064fb3",
+   "48af331fa34416f9",
+   "824b3b846393fc8f",
+   "f8b783cc40760f87"
+  ],
+  "phash": "52cc2273833e5fc5",
+  "sha256": "340af3d2eb118cd89c3e9e2ae410ebddada5272c3df56eea75aa4dbd7650f2f5"
+ },
  "scrambled-eggs.jpg": {
   "crops": [
    "f38afb7072a032e1",
@@ -13087,6 +13215,22 @@
   "phash": "a9d6ad1e5d91212d",
   "sha256": "7dcba72585a7daa69cbafa0f5c99e04a9af85ec3de4cb7668fc7f7e5466ff062"
  },
+ "tinga-de-pollo.jpg": {
+  "crops": [
+   "1f3c1d50f6963133",
+   "077ece981e0299db",
+   "2a54fdd04466e367",
+   "8943cf0d5936133f",
+   "a03542f2a7c62b3f",
+   "b20474d0e2d6637f",
+   "7a3e6e889a027967",
+   "ac548527d66e2b4b",
+   "8247ebaf2d303639",
+   "f28782361f58393d"
+  ],
+  "phash": "434f895d17163b17",
+  "sha256": "0e3be414b90f718aced802729b6f58f34ddae3b7d1c1d75b4eb360d0669f24bd"
+ },
  "tinto-de-verano.jpg": {
   "crops": [
    "6f5305dbe8f99005",
@@ -13134,6 +13278,22 @@
   ],
   "phash": "9f69c9ca32a6e815",
   "sha256": "79f729dfba5c4409c1c2e76080aad607ed5e5968f2adb930eabcf291eb336e6f"
+ },
+ "tlayudas.jpg": {
+  "crops": [
+   "a77dd5968d3824a1",
+   "d796535e7498d411",
+   "6fcda5240dc26cab",
+   "db8a6b97c60ab0a5",
+   "70d28a6c693aa1ef",
+   "b6265bd6a829f055",
+   "a83a4dbedc6ca851",
+   "8d9c27e4b1128f6b",
+   "9269cb2fd60e30d5",
+   "d697a0295396c557"
+  ],
+  "phash": "4a0bb386e95ae1ab",
+  "sha256": "691e6bc987fc83343555be4e6514c372b7e9fcbb10af548ce9ad456cb80f00e6"
  },
  "tom-collins.jpg": {
   "crops": [
