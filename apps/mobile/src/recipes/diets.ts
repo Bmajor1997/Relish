@@ -11,6 +11,14 @@
 // These are recipe checks, not allergy guarantees: removing an ingredient doesn't rule out cross-contact.
 import { DIETS, type Diet, type Kind, type Recipe } from "./types";
 
+const DIET_ALLERGENS = {
+  vegetarian: ["fish", "shellfish"],
+  vegan: ["milk", "eggs", "fish", "shellfish"],
+  "dairy-free": ["milk"],
+  "gluten-free": ["wheat"],
+  "nut-free": ["tree nuts", "peanuts"],
+};
+
 export type DietStatus = "fits" | "option" | "none" | "review";
 export type DietProfile = {
   /** Diets the standard recipe already meets: shown as labels. */
@@ -301,6 +309,12 @@ export function diet_profile(
   if (status.vegetarian?.status === "none" && status.vegan?.status === "option" && !hand_versions.includes("vegan"))
     status.vegan = { ...status.vegetarian };
   for (const [diet, o] of Object.entries(overrides) as [Diet, DietOverride][]) if (status[diet]) status[diet] = o;
+  // Declared allergens can include ingredients that the name-based rules cannot verify (such as wheat in a paste).
+  for (const [diet, allergens] of Object.entries(DIET_ALLERGENS) as [Diet, string[]][]) {
+    if (status[diet]?.status !== "fits") continue;
+    const allergen = allergens.find((a) => recipe.allergens.includes(a));
+    if (allergen) status[diet] = { status: "review", why: `the recipe lists ${allergen}` };
+  }
   // Nut-free is an allergy claim, so the description and method must agree with it too: a recipe whose words mention a
   // nut its ingredients don't list ("lime, grapefruit, almond and warm spice", often from an AI) isn't called nut-free
   // until a person checks. Flavor words ("almond-scented") describe a taste, not an ingredient.

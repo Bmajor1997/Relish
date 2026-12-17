@@ -34937,5 +34937,32 @@
         "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
       ]
     }
+  },
+  "md628533c01": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 0,
+      "share": 0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 0,
+        "protein_g": 0,
+        "carbs_g": 0,
+        "fat_g": 0,
+        "saturated_fat_g": 0,
+        "fiber_g": 0,
+        "sugar_g": 0,
+        "sodium_mg": 0
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": [],
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
+    }
   }
 }
