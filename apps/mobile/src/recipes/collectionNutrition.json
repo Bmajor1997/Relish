@@ -33529,5 +33529,294 @@
       "left_out": [],
       "notes": []
     }
+  },
+  "0ad9373b09": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 528,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 264.0,
+        "protein_g": 8.4,
+        "carbs_g": 26.7,
+        "fat_g": 13.8,
+        "saturated_fat_g": 7.3,
+        "fiber_g": 1.0,
+        "sugar_g": 9.7,
+        "sodium_mg": 189.0
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "6578da3408": {
+    "servings": 12,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1162,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 159.2,
+        "protein_g": 4.7,
+        "carbs_g": 34.6,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.3,
+        "sugar_g": 25.3,
+        "sodium_mg": 94.2
+      },
+      "at_least": [],
+      "left_out": [
+        "mixed berries, to serve"
+      ],
+      "notes": []
+    }
+  },
+  "66fbd40709": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 898,
+      "dish_g": 1946,
+      "share": 0.462,
+      "per_serving_g": 225,
+      "plants": 3,
+      "veg_per_serving_g": 118,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 911.7,
+        "protein_g": 41.4,
+        "carbs_g": 43.9,
+        "fat_g": 65.1,
+        "saturated_fat_g": 19.5,
+        "fiber_g": 6.3,
+        "sugar_g": 14.6,
+        "sodium_mg": 1841.8
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "bacon: sodium varies by brand; USDA's typical value is used",
+        "bread: sodium varies by brand; USDA's typical value is used",
+        "pork sausage: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "744b28fe09": {
+    "servings": 10,
+    "plant": {
+      "qualifying_g": 354,
+      "dish_g": 964,
+      "share": 0.367,
+      "per_serving_g": 35,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 35
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 271.0,
+        "protein_g": 4.0,
+        "carbs_g": 41.2,
+        "fat_g": 10.5,
+        "saturated_fat_g": 6.1,
+        "fiber_g": 1.6,
+        "sugar_g": 20.5,
+        "sodium_mg": 239.8
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "8042681e0d": {
+    "servings": 12,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1561,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 450.4,
+        "protein_g": 7.3,
+        "carbs_g": 65.7,
+        "fat_g": 18.0,
+        "saturated_fat_g": 10.6,
+        "fiber_g": 2.1,
+        "sugar_g": 30.3,
+        "sodium_mg": 212.5
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "a066bee507": {
+    "servings": 2,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 228,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 196.2,
+        "protein_g": 12.8,
+        "carbs_g": 8.6,
+        "fat_g": 11.8,
+        "saturated_fat_g": 3.5,
+        "fiber_g": 0.0,
+        "sugar_g": 7.5,
+        "sodium_mg": 420.9
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "fiber: USDA has no value for mirin (a few grams), so it isn't counted",
+        "mirin: one product's label in USDA's branded foods (Mizkan)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "bf8c12860b": {
+    "servings": 10,
+    "plant": {
+      "qualifying_g": 246,
+      "dish_g": 1482,
+      "share": 0.166,
+      "per_serving_g": 25,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 25
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 487.5,
+        "protein_g": 6.0,
+        "carbs_g": 51.7,
+        "fat_g": 29.4,
+        "saturated_fat_g": 17.7,
+        "fiber_g": 2.2,
+        "sugar_g": 32.9,
+        "sodium_mg": 137.2
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "de7633770c": {
+    "servings": 2,
+    "plant": {
+      "qualifying_g": 48,
+      "dish_g": 508,
+      "share": 0.094,
+      "per_serving_g": 24,
+      "plants": 2,
+      "veg_per_serving_g": 24,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 325.8,
+        "protein_g": 12.5,
+        "carbs_g": 42.3,
+        "fat_g": 11.3,
+        "saturated_fat_g": 2.5,
+        "fiber_g": 2.5,
+        "sugar_g": null,
+        "sodium_mg": 602.5
+      },
+      "at_least": [
+        "calories",
+        "fat_g",
+        "saturated_fat_g"
+      ],
+      "left_out": [],
+      "notes": [
+        "chili oil: one product's label in USDA's branded foods (Lee Kum Kee)",
+        "hoisin: sodium varies by brand; USDA's typical value is used",
+        "oil soaked up in frying isn't counted",
+        "pickled mustard greens: one product's label in USDA's branded foods (Akiyama)"
+      ]
+    }
+  },
+  "ea95ff650b": {
+    "servings": 12,
+    "plant": {
+      "qualifying_g": 222,
+      "dish_g": 1061,
+      "share": 0.209,
+      "per_serving_g": 18,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 18
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 233.3,
+        "protein_g": 3.9,
+        "carbs_g": 34.2,
+        "fat_g": 9.2,
+        "saturated_fat_g": 5.4,
+        "fiber_g": 1.0,
+        "sugar_g": 17.3,
+        "sodium_mg": 179.0
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "f52c9e8d0c": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 419,
+      "dish_g": 1112,
+      "share": 0.377,
+      "per_serving_g": 105,
+      "plants": 2,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 105
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 452.0,
+        "protein_g": 12.2,
+        "carbs_g": 67.3,
+        "fat_g": 15.9,
+        "saturated_fat_g": 8.2,
+        "fiber_g": 3.5,
+        "sugar_g": 37.4,
+        "sodium_mg": 159.8
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
   }
 }

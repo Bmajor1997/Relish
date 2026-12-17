@@ -239,6 +239,22 @@
   "phash": "43497b2c2cdc69f1",
   "sha256": "9e5198fa8e8205d5cec9476ba521eb84dc5c37a316e6a5d4a86abfc6512aea38"
  },
+ "angel-food-cake.jpg": {
+  "crops": [
+   "c44e85cecc6ee1c9",
+   "74e67426743e107d",
+   "2dbe2d1e1cd429a9",
+   "39231b138eece6c9",
+   "5eb1ec82e972f109",
+   "56bc34a4cce0f3c9",
+   "7826240e96de89fd",
+   "acd00558f8d5aee9",
+   "3039731b13cce6cd",
+   "67946edb39329909"
+  ],
+  "phash": "1b839982cd56ade9",
+  "sha256": "19c5eba3c546edb6e09bcc21f3313bc5075c461dc2427bf2c4bcbb63da1b2319"
+ },
  "aperol-spritz.jpg": {
   "crops": [
    "e32028ea7809fe3f",
@@ -702,6 +718,22 @@
   ],
   "phash": "ecb694343685e4d9",
   "sha256": "486362a7dd1b2fdd3bea3e2f5cb69917f35b29d1b93df617d0653fd7361c75f7"
+ },
+ "banana-bread.jpg": {
+  "crops": [
+   "035b8f9933143bab",
+   "e04b476d938c896f",
+   "0fb12f1362b5a353",
+   "fce050cd8b3519ab",
+   "59af603134512bef",
+   "3fabbc85b03429a3",
+   "628d27bbccc02d3b",
+   "0897a8db879d23d3",
+   "b7b0a4410df171bb",
+   "772778760c098b8f"
+  ],
+  "phash": "7021cdab15351b5f",
+  "sha256": "0548faa12bb70bc094e6b7d133a644c34dddae9bf1b56f3b5f3688dde449e34d"
  },
  "banana-pudding.jpg": {
   "crops": [
@@ -1662,6 +1694,22 @@
   ],
   "phash": "81b4d9b4ae4bb0c7",
   "sha256": "c4474a9fcb11f5c3cbbac202f3309cba708c63f244dcdf565a5eeabd5bbc5e29"
+ },
+ "blueberry-muffins.jpg": {
+  "crops": [
+   "d3d249723d4f0789",
+   "693a21988c67c3fd",
+   "331219c2e8bd6f59",
+   "2c36d6c1707d17a9",
+   "6c2d323f855783a9",
+   "c04b2db9b45d3f05",
+   "0cd15ec06e57633d",
+   "eb72199b88790f51",
+   "682cb646e3f07f11",
+   "d4db5a4d4deb8301"
+  ],
+  "phash": "96a55032a8afa37d",
+  "sha256": "1c876cdbccf55ef05a5695639ec78eca92fbc045281e6189f2d7f18a04e50791"
  },
  "blueberry-sage-whiskey-sour.jpg": {
   "crops": [
@@ -3711,6 +3759,22 @@
   "phash": "12872bf6bc0271dd",
   "sha256": "9e03096fabb7eb4e44622041ca07f4794a679d4e1480b241850f4cb48c16165d"
  },
+ "cinnamon-rolls.jpg": {
+  "crops": [
+   "317ff524419c9369",
+   "990f1d97a0447bb5",
+   "c3a229c89f7c278b",
+   "cd035bbd6f089361",
+   "dfc4204fc09ed16d",
+   "37714c246f5c93a5",
+   "684f177a50b4ab59",
+   "0e1d689d3264c7bb",
+   "264d0ffbb16d11a1",
+   "1f317a5b90b601ed"
+  ],
+  "phash": "13833d2fc88eb16b",
+  "sha256": "72a733aa8af0c937e270d2fa706e9cb2fa0cf67f270694cde7ef50f96a062ec6"
+ },
  "cioppino.jpg": {
   "crops": [
    "3d70d873125f21b9",
@@ -4943,6 +5007,22 @@
   "phash": "0d4aded47864b3d1",
   "sha256": "15557adaa27e36c9f24c49de7b39bb9f217afd0379d7a1e710ac5222d0e52541"
  },
+ "dutch-baby.jpg": {
+  "crops": [
+   "115439f6815ec5f9",
+   "db0eb912e52e6519",
+   "f1b4e30659561da9",
+   "21861d3bf72ac6e1",
+   "f601e687895ec1b9",
+   "6d52ed8247ba86b1",
+   "d519f11a92fe121d",
+   "31655b965952bc2b",
+   "0183073d33d7eec5",
+   "ec0356fdb9c60171"
+  ],
+  "phash": "a68d3b076956e529",
+  "sha256": "aa5c0979777b4b7f8eba99a6b17be4330bc6ad36e858d36e55152379fb1b6a79"
+ },
  "east-india-cocktail.jpg": {
   "crops": [
    "0c58343eb4b4eaeb",
@@ -5742,6 +5822,22 @@
   ],
   "phash": "d30f3f2ef0a14315",
   "sha256": "8dc92bc591c3cee923e5f3a31e97bbead01c4e7766c082f2d1f9db711c279992"
+ },
+ "full-english-breakfast.jpg": {
+  "crops": [
+   "d6e98dac018becd1",
+   "2ab9e534f1613671",
+   "960b5558e93b9ca9",
+   "055ef39eac01ce55",
+   "a91ccf6091daf4d1",
+   "3e833d9e219ba651",
+   "02bbf0a678a11ef9",
+   "145e49dc0ba7bc2d",
+   "86973e137c0d8f45",
+   "38d68370dfae6451"
+  ],
+  "phash": "83f2057ea1cbeca1",
+  "sha256": "a9fc3bbe46e9c1f0cfd0e8d2c0012ad3d8444f37da13d8a906ce80d3310025f9"
  },
  "fuzzy-navel.jpg": {
   "crops": [
@@ -7647,6 +7743,22 @@
   "phash": "63e99a8ec77d0c03",
   "sha256": "2a8360fda587dd04080a7d5a6bb030e56620295bd980977bdf63567e15acce23"
  },
+ "jianbing.jpg": {
+  "crops": [
+   "9ef82e8be8213d0b",
+   "0e3c066b7cb885af",
+   "7650ec2b50c1e9db",
+   "47975c3ecbe0210f",
+   "e96683d061703f4f",
+   "b0c9e59701b07d2f",
+   "8d95d8233cf8c167",
+   "c2e319eb518d2b93",
+   "914707debe8a212f",
+   "b09e49e425564f2f"
+  ],
+  "phash": "835403defaf0c94b",
+  "sha256": "a0c1f7fef81df0561f801280379a1b4f654518b51a726f3206718c3157766cc3"
+ },
  "john-collins.jpg": {
   "crops": [
    "6284c05ff5dfa069",
@@ -7742,6 +7854,22 @@
   ],
   "phash": "640e431e9e96e769",
   "sha256": "241ff5eca736b9494014c9dad9e913b5cabb960560823bb6010073360aeb3c1e"
+ },
+ "kaiserschmarrn.jpg": {
+  "crops": [
+   "b01e53eea954f981",
+   "5e4ebb17217609c9",
+   "e0fc93ea09ac8373",
+   "43251e52bbd5f489",
+   "8e43e5adc514eb0b",
+   "f91a6bc185c47c1b",
+   "8dbf519900be06f9",
+   "e746333bd9ed0043",
+   "d90f253e7b81d099",
+   "f9911c1b4a7a0b3b"
+  ],
+  "phash": "2c13fa2bf9b41991",
+  "sha256": "ac9ba9ae79073987aae7af49858f26b160fb07ab2bd68cb03a0f81928dcc3ba6"
  },
  "kalimotxo.jpg": {
   "crops": [
@@ -14015,6 +14143,22 @@
   "phash": "d1660b8ea6d683e3",
   "sha256": "6c0c76d0a80b43225b3487ddea4e61498e9afec8d759b07653089c5875731c85"
  },
+ "tamagoyaki.jpg": {
+  "crops": [
+   "52058bcedcecb0b9",
+   "0b506b02fe3efc0d",
+   "f78d3bd630982079",
+   "ad7a254b475e8499",
+   "85b87e34b86cb1a9",
+   "abd6055ab4f83499",
+   "19231307fefc542d",
+   "d3e47a56a9ea09c1",
+   "871c38f147decc19",
+   "edd2a7549b641329"
+  ],
+  "phash": "05a90345bfecfd09",
+  "sha256": "8b6bf41499368c856aca9c553cb6b43af59c9f7272b2c004fd823031f922e385"
+ },
  "tamales.jpg": {
   "crops": [
    "96db0ea754423a6d",
@@ -14910,6 +15054,22 @@
   ],
   "phash": "d3123e96cf2d442b",
   "sha256": "f5c790231cb15d7990e24dc78389bdfcb15bad93fb86cb9aa765d3b50b4c46b7"
+ },
+ "victoria-sponge.jpg": {
+  "crops": [
+   "d07c82fa170b83dd",
+   "789ee0ae52a9532d",
+   "14ec2ad2555b67a9",
+   "aff9b488760b0355",
+   "3f874937012b81fd",
+   "225cb749f78b1345",
+   "7de6c3158bb12915",
+   "5624ca73d553cb29",
+   "7a9f41941cfe8b11",
+   "a34a789609fa167d"
+  ],
+  "phash": "7c26e81ed50be1a9",
+  "sha256": "3e25d6a3bd0ff393b18b51fa2e877ab8451b479b1bd46f048fedfa72598633b2"
  },
  "vietnamese-banh-xeo.jpg": {
   "crops": [

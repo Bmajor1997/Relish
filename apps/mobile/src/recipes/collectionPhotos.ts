@@ -4726,6 +4726,16 @@ export const COLLECTION: CollectionDish[] = [
   { id: "mexican-wedding-cookies", name: "Mexican Wedding Cookies (Polvorones)", kind: "meal", aliases: [], source: require("../../assets/collection/mexican-wedding-cookies.jpg") },
   { id: "alfajores", name: "Alfajores de Maicena", kind: "meal", aliases: [], source: require("../../assets/collection/alfajores.jpg") },
   { id: "gajar-ka-halwa", name: "Gajar ka Halwa", kind: "meal", aliases: [], source: require("../../assets/collection/gajar-ka-halwa.jpg") },
+  { id: "angel-food-cake", name: "Angel Food Cake", kind: "meal", aliases: [], source: require("../../assets/collection/angel-food-cake.jpg") },
+  { id: "victoria-sponge", name: "Victoria Sponge", kind: "meal", aliases: [], source: require("../../assets/collection/victoria-sponge.jpg") },
+  { id: "full-english-breakfast", name: "Full English Breakfast", kind: "meal", aliases: [], source: require("../../assets/collection/full-english-breakfast.jpg") },
+  { id: "cinnamon-rolls", name: "Cinnamon Rolls", kind: "meal", aliases: [], source: require("../../assets/collection/cinnamon-rolls.jpg") },
+  { id: "banana-bread", name: "Banana Bread", kind: "meal", aliases: [], source: require("../../assets/collection/banana-bread.jpg") },
+  { id: "blueberry-muffins", name: "Blueberry Muffins", kind: "meal", aliases: [], source: require("../../assets/collection/blueberry-muffins.jpg") },
+  { id: "kaiserschmarrn", name: "Kaiserschmarrn", kind: "meal", aliases: [], source: require("../../assets/collection/kaiserschmarrn.jpg") },
+  { id: "dutch-baby", name: "Dutch Baby", kind: "meal", aliases: [], source: require("../../assets/collection/dutch-baby.jpg") },
+  { id: "tamagoyaki", name: "Tamagoyaki", kind: "meal", aliases: [], source: require("../../assets/collection/tamagoyaki.jpg") },
+  { id: "jianbing", name: "Jianbing", kind: "meal", aliases: [], source: require("../../assets/collection/jianbing.jpg") },
 ];
 
 /** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */
