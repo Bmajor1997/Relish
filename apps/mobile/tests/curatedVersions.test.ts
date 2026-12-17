@@ -27,6 +27,13 @@ describe("written non-alcoholic versions", () => {
     expect(left.length).toBeLessThan(10);
   });
 
+  it("recognizes both alcohol-free beers in a Black and Tan", () => {
+    const regular = parse_recipe(recipes["black-and-tan"]);
+    const version = curated_non_alcoholic(regular);
+    expect(version?.cocktail?.alcoholic).toBe(false);
+    expect(version?.allergens).toContain("wheat");
+  });
+
   it("covers the bundled cocktails that have one, including the Gimlet", () => {
     expect(written.length).toBeGreaterThan(100);
     expect(written.map((r) => r.title)).toContain("Gimlet");

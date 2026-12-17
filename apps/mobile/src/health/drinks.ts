@@ -20,6 +20,7 @@ const ABV: [RegExp, number][] = [
   [/\btriple sec\b/, 0.3],
   [/\bmaraschino\b/, 0.32],
   [/\b(?:irish cream|cream liqueur|baileys)\b/, 0.17],
+  [/\blicor\s*43\b/, 0.31],
   [/\b(?:coffee liqueur|kahl[uú]a)\b/, 0.2],
   [/\b(?:st[- ]germain|elderflower liqueur)\b/, 0.2],
   [/\baperol\b/, 0.11],
@@ -41,6 +42,7 @@ const ABV: [RegExp, number][] = [
   [/\bj[äa]germeister\b/, 0.35],
   [/\bsouthern comfort\b/, 0.35],
   [/\bshochu\b/, 0.25],
+  [/\baguardiente\b/, 0.3],
   [/\bsingle malt\b/, 0.4],
   [
     /\b(?:gin|genever|vodka|rum|rhum|cacha[cç]a|tequila|mezcal|whiske?y|bourbon|scotch|rye|brandy|cognac|armagnac|calvados|pisco|applejack|grappa|aquavit|akvavit|soju|baijiu|arak|ouzo|pastis|singani)\b(?! bread| flour| vinegar| cake)/,

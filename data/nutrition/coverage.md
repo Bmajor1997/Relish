@@ -4,10 +4,10 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
-- Meals: 798; recipes including vegetarian and vegan versions: 1194
-- With nutrition: 1008 (84%)
-- With Plant-packed quantities: 1077 (90%)
-- Meeting the quantity thresholds: 137
+- Meals: 1000; recipes including vegetarian and vegan versions: 1416
+- With nutrition: 1224 (86%)
+- With Plant-packed quantities: 1292 (91%)
+- Meeting the quantity thresholds: 142
 
 ## Lines that need a food mapping or an amount
 
@@ -135,6 +135,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no food mapping: 1  tangerine wheel, for garnish
 - 1 × no food mapping: 1 1/2 oz fresh tangerine juice
 - 1 × no food mapping: 1  tangerine half-wheel, for garnish
+- 1 × no food mapping: 1  Reblochon cheese (about 1 lb), or another washed-rind cheese
 - 1 × no exact USDA food yet: dashi: 1 cup dashi
 - 1 × no food mapping: 1  small watermelon wedge
 - 1 × no weight for a scoop of pineapple: 1 scoop dairy-free pineapple sorbet
