@@ -32978,5 +32978,281 @@
         "ube halaya: one product's label in USDA's branded foods (Tasty Joy)"
       ]
     }
+  },
+  "031a546f0c": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1292,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 565.7,
+        "protein_g": 8.6,
+        "carbs_g": 28.4,
+        "fat_g": 46.8,
+        "saturated_fat_g": 28.4,
+        "fiber_g": 2.1,
+        "sugar_g": 13.2,
+        "sodium_mg": 122.4
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "090f8f6207": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 672,
+      "dish_g": 1747,
+      "share": 0.385,
+      "per_serving_g": 168,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 168
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 625.9,
+        "protein_g": 8.4,
+        "carbs_g": 102.3,
+        "fat_g": 22.5,
+        "saturated_fat_g": 18.5,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 368.3
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "0ab818a30a": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1578,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 272.5,
+        "protein_g": 8.8,
+        "carbs_g": 41.6,
+        "fat_g": 7.7,
+        "saturated_fat_g": 4.5,
+        "fiber_g": 0.7,
+        "sugar_g": null,
+        "sodium_mg": 180.2
+      },
+      "at_least": [],
+      "left_out": [
+        "raisins (optional)"
+      ],
+      "notes": []
+    }
+  },
+  "1d6e9cab0a": {
+    "servings": 12,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1122,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 387.0,
+        "protein_g": 2.7,
+        "carbs_g": 19.9,
+        "fat_g": 33.8,
+        "saturated_fat_g": 20.7,
+        "fiber_g": 0.2,
+        "sugar_g": 18.0,
+        "sodium_mg": 258.3
+      },
+      "at_least": [],
+      "left_out": [
+        "ground cinnamon, to serve"
+      ],
+      "notes": []
+    }
+  },
+  "2883dfa005": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 273,
+      "dish_g": 693,
+      "share": 0.394,
+      "per_serving_g": 68,
+      "plants": 2,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 62
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 424.9,
+        "protein_g": 4.2,
+        "carbs_g": 27.3,
+        "fat_g": 33.0,
+        "saturated_fat_g": 20.6,
+        "fiber_g": 4.7,
+        "sugar_g": 18.3,
+        "sodium_mg": 25.8
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "a9ab9b820d": {
+    "servings": 10,
+    "plant": {
+      "qualifying_g": 82,
+      "dish_g": 2319,
+      "share": 0.036,
+      "per_serving_g": 8,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 8
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 529.5,
+        "protein_g": 11.2,
+        "carbs_g": 65.7,
+        "fat_g": 24.3,
+        "saturated_fat_g": 14.0,
+        "fiber_g": 1.5,
+        "sugar_g": 42.5,
+        "sodium_mg": 349.9
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "baguette: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "b70e748f0c": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1020,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 427.4,
+        "protein_g": 5.4,
+        "carbs_g": 64.9,
+        "fat_g": 17.0,
+        "saturated_fat_g": 9.8,
+        "fiber_g": 0.7,
+        "sugar_g": 44.2,
+        "sodium_mg": 97.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "bc7d5e520a": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 907,
+      "dish_g": 1988,
+      "share": 0.456,
+      "per_serving_g": 113,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 113
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 542.7,
+        "protein_g": 6.3,
+        "carbs_g": 47.7,
+        "fat_g": 37.5,
+        "saturated_fat_g": 23.4,
+        "fiber_g": 3.1,
+        "sugar_g": 20.5,
+        "sodium_mg": 323.3
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "cea5ba690a": {
+    "servings": 12,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1433,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 443.6,
+        "protein_g": 6.4,
+        "carbs_g": 48.4,
+        "fat_g": 25.5,
+        "saturated_fat_g": 14.7,
+        "fiber_g": 2.4,
+        "sugar_g": 32.0,
+        "sodium_mg": 51.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "d04e0c590a": {
+    "servings": 24,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 487,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 80.8,
+        "protein_g": 1.1,
+        "carbs_g": 9.6,
+        "fat_g": 4.3,
+        "saturated_fat_g": 2.5,
+        "fiber_g": 0.2,
+        "sugar_g": 5.6,
+        "sodium_mg": 36.7
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
   }
 }

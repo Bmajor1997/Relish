@@ -6784,6 +6784,76 @@
       "names": [
         "Brigadeiros"
       ]
+    },
+    {
+      "file": "pasteis-de-nata.jpg",
+      "kind": "meal",
+      "names": [
+        "Pastéis de Nata"
+      ]
+    },
+    {
+      "file": "sachertorte.jpg",
+      "kind": "meal",
+      "names": [
+        "Sachertorte"
+      ]
+    },
+    {
+      "file": "mango-sticky-rice.jpg",
+      "kind": "meal",
+      "names": [
+        "Mango Sticky Rice"
+      ]
+    },
+    {
+      "file": "lemon-meringue-pie.jpg",
+      "kind": "meal",
+      "names": [
+        "Lemon Meringue Pie"
+      ]
+    },
+    {
+      "file": "strawberry-shortcake.jpg",
+      "kind": "meal",
+      "names": [
+        "Strawberry Shortcake"
+      ]
+    },
+    {
+      "file": "new-orleans-bread-pudding.jpg",
+      "kind": "meal",
+      "names": [
+        "New Orleans Bread Pudding with Whiskey Sauce"
+      ]
+    },
+    {
+      "file": "arroz-con-leche.jpg",
+      "kind": "meal",
+      "names": [
+        "Arroz con Leche"
+      ]
+    },
+    {
+      "file": "profiteroles.jpg",
+      "kind": "meal",
+      "names": [
+        "Profiteroles"
+      ]
+    },
+    {
+      "file": "madeleines.jpg",
+      "kind": "meal",
+      "names": [
+        "Madeleines"
+      ]
+    },
+    {
+      "file": "cranachan.jpg",
+      "kind": "meal",
+      "names": [
+        "Cranachan"
+      ]
     }
   ],
   "retired_ids": {

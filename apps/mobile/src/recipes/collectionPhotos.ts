@@ -4706,6 +4706,16 @@ export const COLLECTION: CollectionDish[] = [
   { id: "mochi-ice-cream", name: "Mochi Ice Cream", kind: "meal", aliases: [], source: require("../../assets/collection/mochi-ice-cream.jpg") },
   { id: "halo-halo", name: "Halo-Halo", kind: "meal", aliases: [], source: require("../../assets/collection/halo-halo.jpg") },
   { id: "brigadeiros", name: "Brigadeiros", kind: "meal", aliases: [], source: require("../../assets/collection/brigadeiros.jpg") },
+  { id: "pasteis-de-nata", name: "Past\u00e9is de Nata", kind: "meal", aliases: [], source: require("../../assets/collection/pasteis-de-nata.jpg") },
+  { id: "sachertorte", name: "Sachertorte", kind: "meal", aliases: [], source: require("../../assets/collection/sachertorte.jpg") },
+  { id: "mango-sticky-rice", name: "Mango Sticky Rice", kind: "meal", aliases: [], source: require("../../assets/collection/mango-sticky-rice.jpg") },
+  { id: "lemon-meringue-pie", name: "Lemon Meringue Pie", kind: "meal", aliases: [], source: require("../../assets/collection/lemon-meringue-pie.jpg") },
+  { id: "strawberry-shortcake", name: "Strawberry Shortcake", kind: "meal", aliases: [], source: require("../../assets/collection/strawberry-shortcake.jpg") },
+  { id: "new-orleans-bread-pudding", name: "New Orleans Bread Pudding with Whiskey Sauce", kind: "meal", aliases: [], source: require("../../assets/collection/new-orleans-bread-pudding.jpg") },
+  { id: "arroz-con-leche", name: "Arroz con Leche", kind: "meal", aliases: [], source: require("../../assets/collection/arroz-con-leche.jpg") },
+  { id: "profiteroles", name: "Profiteroles", kind: "meal", aliases: [], source: require("../../assets/collection/profiteroles.jpg") },
+  { id: "madeleines", name: "Madeleines", kind: "meal", aliases: [], source: require("../../assets/collection/madeleines.jpg") },
+  { id: "cranachan", name: "Cranachan", kind: "meal", aliases: [], source: require("../../assets/collection/cranachan.jpg") },
 ];
 
 /** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */

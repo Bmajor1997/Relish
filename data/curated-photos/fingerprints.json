@@ -447,6 +447,22 @@
   "phash": "8cc89a1e26c27f3b",
   "sha256": "8f3a3c88ca650ad43b02961fa6098b008337c0e99022be8d50f1332b2ffe3af0"
  },
+ "arroz-con-leche.jpg": {
+  "crops": [
+   "f7cf84ac03501b9d",
+   "132f5e56f1ba0b05",
+   "8595747c8784b33d",
+   "097d49bcad707295",
+   "e892bc43505ecb9d",
+   "56cc1cb4a3625b5d",
+   "f2def42ee1d80305",
+   "4cd9c8c8bfa67261",
+   "dcad216994a432df",
+   "5643e84b505cd3dd"
+  ],
+  "phash": "09813c2df1fcd38d",
+  "sha256": "8e0ae7b4e1ec10d11f83707af2a32002a10e75b62adcc7392acc65f4fbb3f79a"
+ },
  "avgolemono.jpg": {
   "crops": [
    "db6f49ec1150eb21",
@@ -4110,6 +4126,22 @@
   ],
   "phash": "816d42c9a2f55fa5",
   "sha256": "ac6afe00de1447aa337002d123ec8af07b8f8bd12d0121f8f710ceae949877f4"
+ },
+ "cranachan.jpg": {
+  "crops": [
+   "067489c85c4ebfe3",
+   "c018f964e6a25fb3",
+   "cec4291abc9e6e83",
+   "f90e74a0dc4cbe23",
+   "f989ca1e4622b763",
+   "96e1990dde2e13a3",
+   "e20dbf3706520bd9",
+   "cc3bc1b2e4164e8f",
+   "d6e11e70916c3ea3",
+   "96aee0f2a113d5a3"
+  ],
+  "phash": "56357898cc46af63",
+  "sha256": "18e73d14f84618180ebb028c6696683da2555e53933899472e32b7b0b19eefc3"
  },
  "cranberry-ginger-gin-highball.jpg": {
   "crops": [
@@ -8175,6 +8207,22 @@
   "phash": "748452163bfa85b7",
   "sha256": "98e09069437fc283260d982607f80b006a70dbb66f14b093bcb6c4704d329967"
  },
+ "lemon-meringue-pie.jpg": {
+  "crops": [
+   "3d07712f629c8b71",
+   "c4e398c7b07c61d9",
+   "6d57a17d56281ba1",
+   "fafce25d66108951",
+   "c6d9bcca908dc371",
+   "3b07e03d62d88f71",
+   "6763882752bcb749",
+   "0355b70156e0fb2f",
+   "3bcac846b9269d63",
+   "3e3956cbd08d2371"
+  ],
+  "phash": "2e52bc4374ecc3b1",
+  "sha256": "ec1c20bffb36d0554de8a0457fbcc17212aee38676cecb3eabea05b0cd9e5f4e"
+ },
  "lemon-oregano-chicken-and-potatoes.jpg": {
   "crops": [
    "01125f724acded9b",
@@ -8479,6 +8527,22 @@
   "phash": "bede507e039a0b19",
   "sha256": "b902242ef2f7153eb51fbbc3341c736bd4d1bca44f4198a1e7243c711806b26c"
  },
+ "madeleines.jpg": {
+  "crops": [
+   "af1287c1dc6bab11",
+   "85f867610ea59f49",
+   "4b522e1330db6bf1",
+   "542d3a87d24e2bb9",
+   "50d541786f2bbb15",
+   "7a2b52c5782d31f1",
+   "46f13e114c574dcd",
+   "2e57e4a936191bc5",
+   "6a05753696ca2bf1",
+   "7a2d2b362723d1d1"
+  ],
+  "phash": "597ee3b09a4a2b15",
+  "sha256": "74e7a2a00e5759ef0a519006d1939d98a7ede2e845421eec64885d77fcf601d1"
+ },
  "madras.jpg": {
   "crops": [
    "3be2f94a070578e9",
@@ -8622,6 +8686,22 @@
   ],
   "phash": "c82781b4273ef0f3",
   "sha256": "a453c02baff4bfbf7ae597520b0e76da0123379d956319cf2117a4d1e45d9fb4"
+ },
+ "mango-sticky-rice.jpg": {
+  "crops": [
+   "5de31803fcf89d09",
+   "0ff9ece02e1c41e9",
+   "a05bb45f54a8555b",
+   "a677f31306fc9809",
+   "015e25fefcba0709",
+   "a2368e3ee4d88739",
+   "1df270e0de0cf1e1",
+   "b70cd40c5caadf13",
+   "e13677131bf89819",
+   "e17ee1c831226f2b"
+  ],
+  "phash": "2b3ea1567c3891d9",
+  "sha256": "03b493a9dcd8152e75187c6e8c0c86c3b8c97b3c2dc25ec083fb5284f38558bd"
  },
  "mango-tamarind-tequila-sour.jpg": {
   "crops": [
@@ -9775,6 +9855,22 @@
   "phash": "51b73bb62c4c7449",
   "sha256": "90398149d919e03a22208bdd29d34d89e8fd85d8d22d6b7ec0afd6656d04e647"
  },
+ "new-orleans-bread-pudding.jpg": {
+  "crops": [
+   "f64b5691f0a980f5",
+   "1e29eed93c01703f",
+   "e4d3f4f1446b2a85",
+   "0ab76a1f122aa9f5",
+   "0916a5a2efabc457",
+   "7ae98a95e0e58d07",
+   "4e9574a1d8d1b03f",
+   "24b1b0c95a7aeaad",
+   "f88d966e1af2c505",
+   "13f4e96a4f891c27"
+  ],
+  "phash": "2b568710770ae8f7",
+  "sha256": "55ade4389705edfe3cd78b5a14b886ca315aab182c7a352fd41edd175616a0bf"
+ },
  "new-york-sour.jpg": {
   "crops": [
    "19da7c34e1b49663",
@@ -10430,6 +10526,22 @@
   ],
   "phash": "5dfa7e809023471f",
   "sha256": "6884aa445a9ffa06fe66bdbc98e065286c8de779329c49871b6e3d6b5817067a"
+ },
+ "pasteis-de-nata.jpg": {
+  "crops": [
+   "d588fd82122fa769",
+   "5df82f60da871385",
+   "a112113ee6eb4ed9",
+   "263568ed92538b6b",
+   "8af687122b2ca76d",
+   "5b088ede3275a725",
+   "3d34b382694f530f",
+   "e302d6ec06bb5a1d",
+   "0aae7729cc1a6f23",
+   "5b5c2922edcc87a9"
+  ],
+  "phash": "a97c4dd093da035d",
+  "sha256": "6e1a7441d70f01a841a0e550733f96a6353ca7c759600b51492eb15409373085"
  },
  "patatas-bravas.jpg": {
   "crops": [
@@ -11455,6 +11567,22 @@
   "phash": "897ee0708f07dab1",
   "sha256": "79785720fa8323b9e3ba034366799bbaa7ef2462ecf8a2ac636110793c676b49"
  },
+ "profiteroles.jpg": {
+  "crops": [
+   "ad4150726ee5a54f",
+   "45e93e9ab6351187",
+   "6d8384c49e0badbd",
+   "1e3e89925ae8a15f",
+   "417e2e0fada1151f",
+   "005362b66d85b1ff",
+   "1ce91e0e531ba9c7",
+   "062f369c788b8b75",
+   "1272bc195a6a81ff",
+   "80964b4191b3fa7f"
+  ],
+  "phash": "83db9012ceeba18f",
+  "sha256": "5db3e27da9cbfba00a048e9afac25868483351f660b5c5e8de81800b58632054"
+ },
  "pulled-pork-sandwich.jpg": {
   "crops": [
    "a62a71a92ee531cd",
@@ -12094,6 +12222,22 @@
   ],
   "phash": "3232eab6d6169c4b",
   "sha256": "5e10f9cfd031eec00549e78695327c66bd6421ecc907f869693d2c4a1b38f84e"
+ },
+ "sachertorte.jpg": {
+  "crops": [
+   "4e1bc7d1a4361a2f",
+   "2ec97379b4028ea7",
+   "9cd327034c26f25f",
+   "a1fc1ed3c1e41a0f",
+   "b1e5e92c2e5a0a2f",
+   "4a3a83c1a4f63aaf",
+   "f440b99916ce6cd3",
+   "7017af6f982c82d9",
+   "4eb3c03e434572af",
+   "4a6c3836d35a29af"
+  ],
+  "phash": "1a16b39165b69a4f",
+  "sha256": "f11a269e28d10b16fbaa80df8926e2d802af8d4a9bf4d129edfbd3122fdbe338"
  },
  "saffron-cardamom-gin-tonic.jpg": {
   "crops": [
@@ -13470,6 +13614,22 @@
   ],
   "phash": "06354cf91a7ab85b",
   "sha256": "00819c5824266f190bed1bca02202d897cc55817dc1f76c142943674af9b1d56"
+ },
+ "strawberry-shortcake.jpg": {
+  "crops": [
+   "27f27b4c8e8309d3",
+   "813a0becf6f18173",
+   "cf0693b85e23d117",
+   "fa2ce27dcca601c3",
+   "d0be09ae03b14bd7",
+   "b687583d0693e9c3",
+   "0ab30f643ee9c1b3",
+   "8cdd2711548fa3d5",
+   "b74f3ce7e8060383",
+   "30b7039663f1a957"
+  ],
+  "phash": "e026b1ecd6a0c1f7",
+  "sha256": "dfdd081b650e59ce7400091f00f7b0e48f1cffcdb86eb8f2b42a75d5c799ec54"
  },
  "stuffed-bell-peppers.jpg": {
   "crops": [

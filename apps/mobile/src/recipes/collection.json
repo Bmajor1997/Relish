@@ -32190,5 +32190,798 @@
     ],
     "make_ahead": "Keep airtight at room temperature for 2 days or refrigerated for 1 week.",
     "variations": []
+  },
+  "pasteis-de-nata": {
+    "title": "Pastéis de Nata",
+    "description": "Portugal's famous custard tarts: crisp, flaky pastry cups filled with creamy, lemon-and-cinnamon-scented custard and baked in a very hot oven until blistered and caramelized on top.",
+    "servings": 12,
+    "prep_minutes": 40,
+    "cook_minutes": 20,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "lb",
+        "item": "all-butter puff pastry, thawed"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "water"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "cinnamon stick"
+      },
+      {
+        "amount": "1",
+        "unit": "strip",
+        "item": "lemon peel"
+      },
+      {
+        "amount": "1 1/4",
+        "unit": "cups",
+        "item": "whole milk, divided"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "6",
+        "unit": "",
+        "item": "large egg yolks"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "ground cinnamon, to serve"
+      }
+    ],
+    "steps": [
+      "Roll the puff pastry into a tight log and chill for 20 minutes. Cut into 12 rounds and press each into a cup of a 12-cup muffin tin with wet thumbs, thinning the pastry up the sides. Chill.",
+      "Simmer the sugar, water, cinnamon stick and lemon peel for 3 minutes, until syrupy.",
+      "Whisk the flour with 1/4 cup of the milk. Heat the remaining milk until steaming, whisk in the flour mixture and cook, whisking, for 2 minutes, until thickened.",
+      "Remove the cinnamon stick and lemon peel from the syrup and whisk the syrup into the milk. Cool for 10 minutes, then whisk in the egg yolks and vanilla and strain.",
+      "Heat the oven to 550°F, or as hot as it goes. Fill the pastry cups three-quarters full with the custard.",
+      "Bake for 12 to 15 minutes, until the pastry is crisp and the custard is set and blistered with dark spots. Cool for 10 minutes and dust with cinnamon."
+    ],
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "The scorched spots are part of the charm; Lisbon bakeries use ovens hotter than any home oven.",
+      "The custard sets fully in the hot oven; serve warm or at room temperature on the day they're baked."
+    ],
+    "make_ahead": "Best on the day they're made. Recrisp at 400°F for 5 minutes.",
+    "variations": []
+  },
+  "sachertorte": {
+    "title": "Sachertorte",
+    "description": "Vienna's legendary chocolate cake: a dense, fine-crumbed chocolate sponge layered with apricot jam under a smooth, shiny chocolate glaze. Traditionally served with unsweetened whipped cream.",
+    "servings": 12,
+    "prep_minutes": 40,
+    "cook_minutes": 55,
+    "ingredients": [
+      {
+        "amount": "5",
+        "unit": "oz",
+        "item": "bittersweet chocolate, chopped, for the cake"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "unsalted butter, softened"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "powdered sugar"
+      },
+      {
+        "amount": "6",
+        "unit": "",
+        "item": "large eggs, separated"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "apricot jam"
+      },
+      {
+        "amount": "6",
+        "unit": "oz",
+        "item": "bittersweet chocolate, chopped, for the glaze"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "heavy cream, divided"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 350°F and grease and line a 9-inch springform pan. Melt the 5 oz chocolate and cool slightly.",
+      "Beat the butter and powdered sugar until fluffy. Beat in the egg yolks one at a time, then the melted chocolate and vanilla.",
+      "Beat the egg whites to soft peaks, then gradually add the sugar and beat to stiff, glossy peaks. Fold a third into the chocolate mixture, then fold in the rest alternately with the flour.",
+      "Bake for 50 to 55 minutes, until a toothpick comes out clean. Cool completely in the pan.",
+      "Split the cake horizontally. Warm the apricot jam, strain it and spread some between the layers; brush the rest over the top and sides. Let it set for 20 minutes.",
+      "Bring 1/2 cup of the cream to a simmer, pour over the 6 oz chocolate and stir until glossy. Pour over the cake, smoothing the sides. Chill for 1 hour to set. Whip the remaining cream without sugar to serve."
+    ],
+    "wait_minutes": 60,
+    "wait_for": "setting the glaze",
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "The jam layer keeps the cake moist and lets the glaze set smoothly.",
+      "Bittersweet chocolate can contain milk and soy lecithin; check the label if those matter."
+    ],
+    "make_ahead": "Sachertorte keeps well; store covered at cool room temperature for 3 days or refrigerate for a week.",
+    "variations": []
+  },
+  "mango-sticky-rice": {
+    "title": "Mango Sticky Rice",
+    "description": "Thailand's beloved street dessert, khao niao mamuang: tender sticky rice soaked in sweet, salty coconut cream, served with ripe mango and a drizzle of thick coconut sauce.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 25,
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "Thai sticky rice (glutinous rice)"
+      },
+      {
+        "amount": "1",
+        "unit": "can",
+        "item": "coconut milk (13.5 oz), divided"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "3/4",
+        "unit": "tsp",
+        "item": "kosher salt, divided"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "cornstarch"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "ripe mangoes, peeled and sliced"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "toasted sesame seeds"
+      }
+    ],
+    "steps": [
+      "Rinse the sticky rice until the water runs clear, then soak in cold water for at least 4 hours or overnight. Drain.",
+      "Steam the rice in a cheesecloth-lined steamer over boiling water for 20 to 25 minutes, until translucent and chewy.",
+      "Meanwhile, heat 1 cup of the coconut milk with the sugar and 1/2 tsp of the salt until dissolved; don't boil. Pour over the hot rice, stir gently, cover and let it sit for 20 minutes to absorb.",
+      "Simmer the remaining coconut milk with the remaining salt and the cornstarch for 2 minutes, until slightly thick.",
+      "Serve the rice with the sliced mangoes, spooned with the thick coconut sauce and sprinkled with sesame seeds."
+    ],
+    "wait_minutes": 240,
+    "wait_for": "soaking the sticky rice",
+    "allergens": [
+      "sesame"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Thai vendors often top it with crisp yellow mung beans instead of sesame seeds.",
+      "Use regular jasmine rice and it won't work: you need glutinous (sticky) rice."
+    ],
+    "make_ahead": "Best the day it's made, at room temperature. Don't refrigerate the rice; it hardens.",
+    "variations": []
+  },
+  "lemon-meringue-pie": {
+    "title": "Lemon Meringue Pie",
+    "description": "A tall, tangy lemon custard in a buttery crust, crowned with billowing toasted meringue.",
+    "servings": 8,
+    "prep_minutes": 40,
+    "cook_minutes": 45,
+    "ingredients": [
+      {
+        "amount": "1 1/4",
+        "unit": "cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "cold unsalted butter, cubed"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "ice water"
+      },
+      {
+        "amount": "1 1/4",
+        "unit": "cups",
+        "item": "sugar, for the filling"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "cornstarch"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "water"
+      },
+      {
+        "amount": "4",
+        "unit": "",
+        "item": "large eggs, separated"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "lemon juice"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "lemon zest"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "unsalted butter, for the filling"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "sugar, for the meringue"
+      }
+    ],
+    "steps": [
+      "Rub the cold butter into the flour and salt, stir in the ice water and chill for 30 minutes. Roll out, fit into a 9-inch pie plate, prick, line with foil and weights and bake at 375°F for 15 minutes. Remove the weights and bake for 10 minutes more, until golden.",
+      "Whisk the 1 1/4 cups sugar, cornstarch and water in a saucepan and bring to a boil, whisking, for 1 minute, until thick.",
+      "Whisk a little of the hot mixture into the egg yolks, then whisk the yolks back into the pan. Boil gently for 2 minutes, whisking. Off the heat, whisk in the lemon juice, lemon zest and butter. Pour into the crust.",
+      "For the meringue, whisk the egg whites and 1/2 cup sugar in a heatproof bowl over simmering water for 3 to 4 minutes, until the sugar dissolves and the mixture reaches 160°F. Beat off the heat to stiff, glossy peaks.",
+      "Spread the meringue over the hot filling, sealing it to the crust, and swirl into peaks. Bake at 375°F for 10 minutes, until golden.",
+      "Cool for 1 hour, then refrigerate for at least 3 hours before slicing."
+    ],
+    "wait_minutes": 270,
+    "wait_for": "chilling the dough, then cooling and chilling the pie",
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Heating the whites with the sugar (Swiss meringue) cooks them to 160°F and makes a stable meringue that weeps less.",
+      "Sealing the meringue to the crust stops it shrinking."
+    ],
+    "make_ahead": "Best on the day it's made; keep refrigerated for up to 2 days.",
+    "variations": []
+  },
+  "strawberry-shortcake": {
+    "title": "Strawberry Shortcake",
+    "description": "The American early-summer favorite: tender, flaky cream biscuits split and piled high with juicy macerated strawberries and softly whipped cream.",
+    "servings": 8,
+    "prep_minutes": 25,
+    "cook_minutes": 18,
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "lb",
+        "item": "strawberries, hulled and sliced"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "sugar, for the berries"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "sugar, for the biscuits, plus 1 tbsp for sprinkling"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "baking powder"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "6",
+        "unit": "tbsp",
+        "item": "cold unsalted butter, cubed"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "heavy cream, for the biscuits, plus 2 tbsp for brushing"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "heavy cream, for whipping"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      }
+    ],
+    "steps": [
+      "Toss the strawberries with the 1/4 cup sugar and let them sit for 30 minutes, until juicy.",
+      "Heat the oven to 425°F. Whisk the flour, 3 tbsp sugar, baking powder and salt. Rub in the butter until it looks like coarse crumbs, then stir in 1 cup cream until a shaggy dough forms.",
+      "Pat the dough 1 inch thick and cut 8 rounds. Set on a lined sheet pan, brush with the 2 tbsp cream and sprinkle with the remaining sugar.",
+      "Bake for 15 to 18 minutes, until golden. Cool for 10 minutes.",
+      "Whip the 1 1/2 cups cream with the vanilla to soft peaks.",
+      "Split the biscuits, fill with strawberries, their juice and whipped cream and replace the tops."
+    ],
+    "wait_minutes": 30,
+    "wait_for": "macerating the strawberries",
+    "allergens": [
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Handle the biscuit dough as little as possible for tender, flaky shortcakes."
+    ],
+    "make_ahead": "Bake the biscuits up to 1 day ahead; warm briefly before assembling.",
+    "variations": []
+  },
+  "new-orleans-bread-pudding": {
+    "title": "New Orleans Bread Pudding with Whiskey Sauce",
+    "description": "A Crescent City classic: day-old French bread soaked in cinnamon custard with raisins, baked until puffed and golden and drenched in buttery bourbon sauce.",
+    "servings": 10,
+    "prep_minutes": 20,
+    "cook_minutes": 55,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "lb",
+        "item": "day-old French bread, torn into 1-inch pieces"
+      },
+      {
+        "amount": "4",
+        "unit": "cups",
+        "item": "whole milk"
+      },
+      {
+        "amount": "4",
+        "unit": "",
+        "item": "large eggs"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "tsp",
+        "item": "ground cinnamon"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "ground nutmeg"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "raisins"
+      },
+      {
+        "amount": "4",
+        "unit": "tbsp",
+        "item": "unsalted butter, melted, for the pudding"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "unsalted butter, for the sauce"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "sugar, for the sauce"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "heavy cream"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "bourbon"
+      }
+    ],
+    "steps": [
+      "Whisk the milk, eggs, 1 cup sugar, vanilla, cinnamon and nutmeg. Add the French bread and raisins, press down and let it soak for 30 minutes.",
+      "Heat the oven to 350°F. Pour the melted butter into a 9-by-13-inch baking dish, swirl and add the bread mixture.",
+      "Bake for 45 to 55 minutes, until puffed, golden and the center reaches 160°F.",
+      "For the sauce, simmer the butter, sugar and cream for 5 minutes, stirring, until slightly thick. Off the heat, stir in the bourbon.",
+      "Serve the pudding warm with the sauce spooned over."
+    ],
+    "wait_minutes": 30,
+    "wait_for": "soaking the bread",
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "The sauce's bourbon is added off the heat, so most of its alcohol remains; use 1 tsp vanilla instead for children."
+    ],
+    "make_ahead": "Assemble the pudding up to 1 day ahead and refrigerate; bake 10 minutes longer. Refrigerate leftovers for 3 days and reheat until hot.",
+    "variations": []
+  },
+  "arroz-con-leche": {
+    "title": "Arroz con Leche",
+    "description": "Latin America's comforting rice pudding: rice slowly simmered with cinnamon and citrus peel, then cooked in milk until creamy and finished with a dusting of cinnamon.",
+    "servings": 6,
+    "prep_minutes": 5,
+    "cook_minutes": 45,
+    "ingredients": [
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "medium-grain white rice, rinsed"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "water"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "cinnamon stick"
+      },
+      {
+        "amount": "1",
+        "unit": "strip",
+        "item": "lemon peel"
+      },
+      {
+        "amount": "4",
+        "unit": "cups",
+        "item": "whole milk"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "sweetened condensed milk"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "raisins (optional)"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "ground cinnamon"
+      }
+    ],
+    "steps": [
+      "Simmer the rice, water, cinnamon stick and lemon peel in a heavy saucepan for 15 minutes, until the water is mostly absorbed.",
+      "Stir in the whole milk and salt and simmer gently, stirring often, for 20 to 25 minutes, until the rice is very tender and creamy.",
+      "Stir in the condensed milk and raisins and cook for 5 minutes more.",
+      "Remove the cinnamon stick and peel and stir in the vanilla.",
+      "Serve warm or chilled, dusted with ground cinnamon."
+    ],
+    "allergens": [
+      "milk"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Many cooks use orange peel instead of lemon.",
+      "The pudding thickens as it cools; stir in a splash of milk to loosen it."
+    ],
+    "make_ahead": "Refrigerate for up to 4 days.",
+    "variations": []
+  },
+  "profiteroles": {
+    "title": "Profiteroles",
+    "description": "The French bistro classic: crisp, airy choux puffs filled with sweet vanilla Chantilly cream and drowned in warm chocolate sauce.",
+    "servings": 8,
+    "prep_minutes": 30,
+    "cook_minutes": 30,
+    "ingredients": [
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "water"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "whole milk"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "unsalted butter, cubed"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "sugar"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "4",
+        "unit": "",
+        "item": "large eggs"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "heavy cream, for the filling"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "powdered sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "6",
+        "unit": "oz",
+        "item": "semisweet chocolate, chopped"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "heavy cream, for the sauce"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 400°F and line two sheet pans. Bring the water, milk, butter, sugar and salt to a boil.",
+      "Add the flour all at once and stir hard for 2 minutes over medium heat, until a smooth ball forms. Cool for 5 minutes, then beat in the eggs one at a time until glossy.",
+      "Pipe 24 mounds about 1 1/2 inches across and bake for 25 to 30 minutes, until puffed, deep golden and dry. Poke a hole in each and cool.",
+      "Whip the cream for the filling with the powdered sugar and vanilla to firm peaks and pipe into the puffs.",
+      "Heat the cream for the sauce until steaming, pour over the chocolate and stir until smooth.",
+      "Pile the profiteroles in bowls and pour the warm chocolate sauce over them."
+    ],
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "In Paris they're often filled with vanilla ice cream instead; freeze the filled puffs briefly before saucing.",
+      "Semisweet chocolate can contain milk and soy lecithin; check the label if those matter."
+    ],
+    "make_ahead": "Baked, unfilled puffs freeze for a month; recrisp at 350°F for 5 minutes. Fill just before serving.",
+    "variations": []
+  },
+  "madeleines": {
+    "title": "Madeleines",
+    "description": "Little shell-shaped French sponge cakes with crisp, golden edges, a tender, buttery crumb, a hint of lemon and their signature hump.",
+    "servings": 24,
+    "prep_minutes": 20,
+    "cook_minutes": 12,
+    "ingredients": [
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "unsalted butter, plus more for the pans"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "large eggs, at room temperature"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "honey"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "lemon zest"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "all-purpose flour, plus more for the pans"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "baking powder"
+      },
+      {
+        "amount": "1/8",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "powdered sugar, for dusting"
+      }
+    ],
+    "steps": [
+      "Melt the butter and cook over medium heat for 3 to 4 minutes, until nutty and golden brown. Cool.",
+      "Beat the eggs, sugar, honey, lemon zest and vanilla for 5 minutes, until thick and pale.",
+      "Fold in the flour, baking powder and salt, then the browned butter. Cover and refrigerate for at least 1 hour.",
+      "Heat the oven to 400°F. Butter and flour the madeleine pans. Spoon a heaped tablespoon of batter into each shell.",
+      "Bake for 9 to 11 minutes, until golden at the edges and domed in the center.",
+      "Turn out at once and dust with powdered sugar. Eat warm."
+    ],
+    "wait_minutes": 60,
+    "wait_for": "chilling the batter",
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "The temperature shock of cold batter in a hot oven creates the hump."
+    ],
+    "make_ahead": "Best within hours of baking. The batter keeps, refrigerated, for 2 days.",
+    "variations": []
+  },
+  "cranachan": {
+    "title": "Cranachan",
+    "description": "Scotland's harvest dessert: toasted oats, whisky-and-honey-laced whipped cream and fresh raspberries, layered in glasses.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 8,
+    "ingredients": [
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "steel-cut or pinhead oats"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "heavy cream"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "honey, plus more to drizzle"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "Scotch whisky"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "raspberries"
+      }
+    ],
+    "steps": [
+      "Toast the oats in a dry skillet over medium heat for 5 to 8 minutes, stirring, until golden and nutty. Cool.",
+      "Crush half the raspberries lightly with a fork.",
+      "Whip the cream to soft peaks, then fold in the honey and whisky.",
+      "Fold most of the toasted oats into the cream.",
+      "Layer the cream with the crushed and whole raspberries in four glasses, finishing with whole berries, the remaining oats and a drizzle of honey."
+    ],
+    "allergens": [
+      "milk"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Oats are often processed alongside wheat; choose oats labeled gluten-free if that matters.",
+      "The whisky isn't cooked; leave it out for children or anyone avoiding alcohol."
+    ],
+    "make_ahead": "Toast the oats up to 3 days ahead. Assemble no more than 2 hours before serving and refrigerate.",
+    "variations": []
   }
 }
