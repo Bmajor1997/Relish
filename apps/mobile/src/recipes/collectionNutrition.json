@@ -31439,13 +31439,8 @@
         "sugar_g": 4.5,
         "sodium_mg": 474.4
       },
-      "at_least": [
-        "sodium_mg"
-      ],
-      "left_out": [
-        "kosher salt",
-        "kosher salt"
-      ],
+      "at_least": ["sodium_mg"],
+      "left_out": ["kosher salt", "kosher salt"],
       "notes": [
         "gruyere: sodium varies by brand; USDA's typical value is used",
         "kosher salt in cooking water that's drained isn't counted"
@@ -31480,11 +31475,7 @@
         "sugar_g": 2.7,
         "sodium_mg": 762.3
       },
-      "at_least": [
-        "calories",
-        "fat_g",
-        "saturated_fat_g"
-      ],
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
       "left_out": [],
       "notes": [
         "breadcrumbs: sodium varies by brand; USDA's typical value is used",
@@ -31545,12 +31536,8 @@
         "sugar_g": null,
         "sodium_mg": 804.8
       },
-      "at_least": [
-        "sodium_mg"
-      ],
-      "left_out": [
-        "dijon mustard (no USDA data)"
-      ],
+      "at_least": ["sodium_mg"],
+      "left_out": ["dijon mustard (no USDA data)"],
       "notes": [
         "breadcrumbs: sodium varies by brand; USDA's typical value is used",
         "lingonberry jam: one product's label in USDA's branded foods (Kedainiu Konservai)",
@@ -31580,19 +31567,8 @@
         "sugar_g": 7.5,
         "sodium_mg": 746.2
       },
-      "at_least": [
-        "calories",
-        "carbs_g",
-        "fat_g",
-        "fiber_g",
-        "protein_g",
-        "saturated_fat_g",
-        "sodium_mg",
-        "sugar_g"
-      ],
-      "left_out": [
-        "dijon mustard (no USDA data)"
-      ],
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["dijon mustard (no USDA data)"],
       "notes": [
         "low-sodium beef broth: sodium varies by brand; USDA's typical value is used",
         "other mustards isn't in USDA data, so every value is at least what's shown",
@@ -31623,17 +31599,9 @@
         "sugar_g": 4.2,
         "sodium_mg": 1007.6
       },
-      "at_least": [
-        "calories",
-        "fat_g",
-        "saturated_fat_g"
-      ],
-      "left_out": [
-        "heavy cream (optional)"
-      ],
-      "notes": [
-        "oil soaked up in frying isn't counted"
-      ]
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": ["heavy cream (optional)"],
+      "notes": ["oil soaked up in frying isn't counted"]
     }
   },
   "b7abd9c60b": {
@@ -31690,9 +31658,7 @@
       },
       "at_least": [],
       "left_out": [],
-      "notes": [
-        "sugar: USDA has no value for bay leaf, white pepper (a few grams), so it isn't counted"
-      ]
+      "notes": ["sugar: USDA has no value for bay leaf, white pepper (a few grams), so it isn't counted"]
     }
   },
   "ee3037540b": {
@@ -31747,17 +31713,9 @@
         "sugar_g": 9.2,
         "sodium_mg": 928.0
       },
-      "at_least": [
-        "calories",
-        "fat_g",
-        "saturated_fat_g"
-      ],
-      "left_out": [
-        "baharat or seven-spice blend, divided (no USDA data)"
-      ],
-      "notes": [
-        "oil soaked up in frying isn't counted"
-      ]
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": ["baharat or seven-spice blend, divided (no USDA data)"],
+      "notes": ["oil soaked up in frying isn't counted"]
     }
   },
   "3748f20f0b": {
@@ -31847,9 +31805,7 @@
       },
       "at_least": [],
       "left_out": [],
-      "notes": [
-        "sugar: USDA has no value for saffron (a few grams), so it isn't counted"
-      ]
+      "notes": ["sugar: USDA has no value for saffron (a few grams), so it isn't counted"]
     }
   },
   "a5599ba50a": {
@@ -31875,10 +31831,7 @@
         "sodium_mg": 479.4
       },
       "at_least": [],
-      "left_out": [
-        "berbere spice blend (no USDA data)",
-        "injera, to serve"
-      ],
+      "left_out": ["berbere spice blend (no USDA data)", "injera, to serve"],
       "notes": []
     }
   },
@@ -31931,11 +31884,7 @@
         "sugar_g": 3.7,
         "sodium_mg": 277.7
       },
-      "at_least": [
-        "calories",
-        "fat_g",
-        "saturated_fat_g"
-      ],
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
       "left_out": [],
       "notes": [
         "oil soaked up in frying isn't counted",
@@ -31967,12 +31916,8 @@
         "sodium_mg": 681.5
       },
       "at_least": [],
-      "left_out": [
-        "dried limes (limoo amani), pierced (no USDA data)"
-      ],
-      "notes": [
-        "'finely chopped chives or green onion tops': worked out with the first option, chives"
-      ]
+      "left_out": ["dried limes (limoo amani), pierced (no USDA data)"],
+      "notes": ["'finely chopped chives or green onion tops': worked out with the first option, chives"]
     }
   },
   "aee2bc700b": {
@@ -31998,9 +31943,7 @@
         "sodium_mg": 1097.6
       },
       "at_least": [],
-      "left_out": [
-        "ground sumac, divided (no USDA data)"
-      ],
+      "left_out": ["ground sumac, divided (no USDA data)"],
       "notes": [
         "'large pocketless pita breads or taboon flatbreads': worked out with the first option, pita",
         "pita: sodium varies by brand; USDA's typical value is used",
@@ -32030,20 +31973,8 @@
         "sugar_g": 4.3,
         "sodium_mg": 1109.9
       },
-      "at_least": [
-        "calories",
-        "carbs_g",
-        "fat_g",
-        "fiber_g",
-        "protein_g",
-        "saturated_fat_g",
-        "sodium_mg",
-        "sugar_g"
-      ],
-      "left_out": [
-        "Scotch bonnet chile (no USDA data)",
-        "ground crayfish (no USDA data)"
-      ],
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["Scotch bonnet chile (no USDA data)", "ground crayfish (no USDA data)"],
       "notes": [
         "chicken bouillon: sodium varies by brand; USDA's typical value is used",
         "shrimp paste isn't in USDA data, so every value is at least what's shown"
@@ -32073,9 +32004,7 @@
         "sodium_mg": 240.4
       },
       "at_least": [],
-      "left_out": [
-        "pomegranate seeds (optional)"
-      ],
+      "left_out": ["pomegranate seeds (optional)"],
       "notes": []
     }
   },
@@ -32101,17 +32030,9 @@
         "sugar_g": 4.8,
         "sodium_mg": 664.6
       },
-      "at_least": [
-        "calories",
-        "fat_g",
-        "saturated_fat_g"
-      ],
-      "left_out": [
-        "hot sauce, to serve"
-      ],
-      "notes": [
-        "oil soaked up in frying isn't counted"
-      ]
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": ["hot sauce, to serve"],
+      "notes": ["oil soaked up in frying isn't counted"]
     }
   },
   "496a3e3c0e": {
@@ -32137,12 +32058,8 @@
         "sodium_mg": 612.3
       },
       "at_least": [],
-      "left_out": [
-        "Scotch bonnet chile, left whole (no USDA data)"
-      ],
-      "notes": [
-        "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
-      ]
+      "left_out": ["Scotch bonnet chile, left whole (no USDA data)"],
+      "notes": ["sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"]
     }
   },
   "522b59e509": {
@@ -32167,14 +32084,8 @@
         "sugar_g": 1.6,
         "sodium_mg": 495.7
       },
-      "at_least": [
-        "calories",
-        "fat_g",
-        "saturated_fat_g"
-      ],
-      "left_out": [
-        "sherry vinegar (no USDA data)"
-      ],
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": ["sherry vinegar (no USDA data)"],
       "notes": [
         "'hot paprika or cayenne': worked out with the first option, smoked paprika",
         "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used",
@@ -32205,9 +32116,7 @@
         "sodium_mg": 282.6
       },
       "at_least": [],
-      "left_out": [
-        "Aleppo pepper or 1 tsp red pepper flakes (no USDA data)"
-      ],
+      "left_out": ["Aleppo pepper or 1 tsp red pepper flakes (no USDA data)"],
       "notes": [
         "'Aleppo pepper or 1 tsp red pepper flakes': worked out with the first option, small herbs",
         "breadcrumbs: sodium varies by brand; USDA's typical value is used"
@@ -32237,9 +32146,7 @@
         "sodium_mg": 453.9
       },
       "at_least": [],
-      "left_out": [
-        "tortilla chips, to serve"
-      ],
+      "left_out": ["tortilla chips, to serve"],
       "notes": [
         "mayonnaise: sodium varies by brand; USDA's typical value is used",
         "mozzarella: sodium varies by brand; USDA's typical value is used",
@@ -32270,9 +32177,7 @@
         "sodium_mg": 513.6
       },
       "at_least": [],
-      "left_out": [
-        "green chile, minced (optional)"
-      ],
+      "left_out": ["green chile, minced (optional)"],
       "notes": []
     }
   },
@@ -32298,15 +32203,9 @@
         "sugar_g": 0.3,
         "sodium_mg": 168.1
       },
-      "at_least": [
-        "sodium_mg"
-      ],
-      "left_out": [
-        "dijon mustard (no USDA data)"
-      ],
-      "notes": [
-        "mayonnaise: sodium varies by brand; USDA's typical value is used"
-      ]
+      "at_least": ["sodium_mg"],
+      "left_out": ["dijon mustard (no USDA data)"],
+      "notes": ["mayonnaise: sodium varies by brand; USDA's typical value is used"]
     }
   },
   "c1b275a108": {
@@ -32331,17 +32230,9 @@
         "sugar_g": 2.0,
         "sodium_mg": 499.1
       },
-      "at_least": [
-        "calories",
-        "fat_g",
-        "saturated_fat_g"
-      ],
-      "left_out": [
-        "sour cream, to serve"
-      ],
-      "notes": [
-        "oil soaked up in frying isn't counted"
-      ]
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": ["sour cream, to serve"],
+      "notes": ["oil soaked up in frying isn't counted"]
     }
   },
   "ef0911a209": {
@@ -32366,20 +32257,8 @@
         "sugar_g": 6.0,
         "sodium_mg": 523.0
       },
-      "at_least": [
-        "calories",
-        "carbs_g",
-        "fat_g",
-        "fiber_g",
-        "protein_g",
-        "saturated_fat_g",
-        "sodium_mg",
-        "sugar_g"
-      ],
-      "left_out": [
-        "cucumber, peeled and chopped, plus a little diced to garnish",
-        "sherry vinegar (no USDA data)"
-      ],
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["cucumber, peeled and chopped, plus a little diced to garnish", "sherry vinegar (no USDA data)"],
       "notes": [
         "bread: sodium varies by brand; USDA's typical value is used",
         "other vinegars isn't in USDA data, so every value is at least what's shown"
@@ -32409,12 +32288,8 @@
         "sodium_mg": 588.3
       },
       "at_least": [],
-      "left_out": [
-        "sugar (optional)"
-      ],
-      "notes": [
-        "'unsalted butter or bacon drippings': worked out with the first option, unsalted butter"
-      ]
+      "left_out": ["sugar (optional)"],
+      "notes": ["'unsalted butter or bacon drippings': worked out with the first option, unsalted butter"]
     }
   },
   "2bc2dea10d": {
@@ -32467,12 +32342,8 @@
         "sodium_mg": 40.8
       },
       "at_least": [],
-      "left_out": [
-        "vanilla bean, split, or 2 tsp vanilla extract (no USDA data)"
-      ],
-      "notes": [
-        "'vanilla bean, split, or 2 tsp vanilla extract': worked out with the first option, small herbs"
-      ]
+      "left_out": ["vanilla bean, split, or 2 tsp vanilla extract (no USDA data)"],
+      "notes": ["'vanilla bean, split, or 2 tsp vanilla extract': worked out with the first option, small herbs"]
     }
   },
   "3f2638170b": {
@@ -32524,15 +32395,9 @@
         "sugar_g": 4.4,
         "sodium_mg": 573.1
       },
-      "at_least": [
-        "calories",
-        "fat_g",
-        "saturated_fat_g"
-      ],
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
       "left_out": [],
-      "notes": [
-        "oil soaked up in frying isn't counted"
-      ]
+      "notes": ["oil soaked up in frying isn't counted"]
     }
   },
   "5995f4bc09": {
@@ -32558,9 +32423,7 @@
         "sodium_mg": 149.0
       },
       "at_least": [],
-      "left_out": [
-        "lime zest (no USDA data)"
-      ],
+      "left_out": ["lime zest (no USDA data)"],
       "notes": []
     }
   },
@@ -32694,11 +32557,7 @@
         "sugar_g": 39.5,
         "sodium_mg": 57.4
       },
-      "at_least": [
-        "calories",
-        "fat_g",
-        "saturated_fat_g"
-      ],
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
       "left_out": [],
       "notes": [
         "oil soaked up in frying isn't counted",
@@ -32809,22 +32668,9 @@
         "sugar_g": 56.9,
         "sodium_mg": 431.9
       },
-      "at_least": [
-        "calories",
-        "carbs_g",
-        "fat_g",
-        "fiber_g",
-        "protein_g",
-        "saturated_fat_g",
-        "sodium_mg",
-        "sugar_g"
-      ],
-      "left_out": [
-        "red food coloring (no USDA data)"
-      ],
-      "notes": [
-        "trace seasonings isn't in USDA data, so every value is at least what's shown"
-      ]
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
+      "left_out": ["red food coloring (no USDA data)"],
+      "notes": ["trace seasonings isn't in USDA data, so every value is at least what's shown"]
     }
   },
   "5b3a57880a": {
@@ -32933,16 +32779,9 @@
         "sugar_g": 12.4,
         "sodium_mg": 110.2
       },
-      "at_least": [
-        "calories",
-        "fat_g",
-        "saturated_fat_g"
-      ],
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
       "left_out": [],
-      "notes": [
-        "oil soaked up in frying isn't counted",
-        "sugar: USDA has no value for orange zest (a few grams), so it isn't counted"
-      ]
+      "notes": ["oil soaked up in frying isn't counted", "sugar: USDA has no value for orange zest (a few grams), so it isn't counted"]
     }
   },
   "f831d9620b": {
@@ -33056,9 +32895,7 @@
         "sodium_mg": 180.2
       },
       "at_least": [],
-      "left_out": [
-        "raisins (optional)"
-      ],
+      "left_out": ["raisins (optional)"],
       "notes": []
     }
   },
@@ -33085,9 +32922,7 @@
         "sodium_mg": 258.3
       },
       "at_least": [],
-      "left_out": [
-        "ground cinnamon, to serve"
-      ],
+      "left_out": ["ground cinnamon, to serve"],
       "notes": []
     }
   },
@@ -33142,9 +32977,7 @@
       },
       "at_least": [],
       "left_out": [],
-      "notes": [
-        "baguette: sodium varies by brand; USDA's typical value is used"
-      ]
+      "notes": ["baguette: sodium varies by brand; USDA's typical value is used"]
     }
   },
   "b70e748f0c": {
@@ -33279,9 +33112,7 @@
       },
       "at_least": [],
       "left_out": [],
-      "notes": [
-        "sugar: USDA has no value for cardamom (a few grams), so it isn't counted"
-      ]
+      "notes": ["sugar: USDA has no value for cardamom (a few grams), so it isn't counted"]
     }
   },
   "27f10f2908": {
@@ -33580,9 +33411,7 @@
         "sodium_mg": 94.2
       },
       "at_least": [],
-      "left_out": [
-        "mixed berries, to serve"
-      ],
+      "left_out": ["mixed berries, to serve"],
       "notes": []
     }
   },
@@ -33751,11 +33580,7 @@
         "sugar_g": null,
         "sodium_mg": 602.5
       },
-      "at_least": [
-        "calories",
-        "fat_g",
-        "saturated_fat_g"
-      ],
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
       "left_out": [],
       "notes": [
         "chili oil: one product's label in USDA's branded foods (Lee Kum Kee)",
@@ -33842,13 +33667,8 @@
         "sodium_mg": 478.2
       },
       "at_least": [],
-      "left_out": [
-        "garam masala (no USDA data)",
-        "plain whole-milk yogurt, to serve"
-      ],
-      "notes": [
-        "'amchur (dried mango powder) or 1 tsp lemon juice': worked out with the first option, mango"
-      ]
+      "left_out": ["garam masala (no USDA data)", "plain whole-milk yogurt, to serve"],
+      "notes": ["'amchur (dried mango powder) or 1 tsp lemon juice': worked out with the first option, mango"]
     }
   },
   "28f6723c0b": {
@@ -33928,9 +33748,7 @@
         "sodium_mg": 365.9
       },
       "at_least": [],
-      "left_out": [
-        "fresh curry leaves (no USDA data)"
-      ],
+      "left_out": ["fresh curry leaves (no USDA data)"],
       "notes": []
     }
   },
@@ -33991,9 +33809,7 @@
       },
       "at_least": [],
       "left_out": [],
-      "notes": [
-        "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
-      ]
+      "notes": ["sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"]
     }
   },
   "92d8f14b08": {
@@ -34045,15 +33861,9 @@
         "sugar_g": 22.7,
         "sodium_mg": 202.4
       },
-      "at_least": [
-        "calories",
-        "fat_g",
-        "saturated_fat_g"
-      ],
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
       "left_out": [],
-      "notes": [
-        "oil soaked up in frying isn't counted"
-      ]
+      "notes": ["oil soaked up in frying isn't counted"]
     }
   },
   "e13077430a": {
@@ -34112,9 +33922,7 @@
         "sodium_mg": 358.3
       },
       "at_least": [],
-      "left_out": [
-        "fresh curry leaves (no USDA data)"
-      ],
+      "left_out": ["fresh curry leaves (no USDA data)"],
       "notes": []
     }
   },
@@ -34304,9 +34112,7 @@
       },
       "at_least": [],
       "left_out": [],
-      "notes": [
-        "Relish portion estimate: 1 slice of apple = 22.75 g"
-      ]
+      "notes": ["Relish portion estimate: 1 slice of apple = 22.75 g"]
     }
   },
   "a2f6172005": {
@@ -34359,12 +34165,8 @@
         "sodium_mg": 2.6
       },
       "at_least": [],
-      "left_out": [
-        "orange twist"
-      ],
-      "notes": [
-        "'calvados or apple brandy': worked out with the first option, spirit"
-      ]
+      "left_out": ["orange twist"],
+      "notes": ["'calvados or apple brandy': worked out with the first option, spirit"]
     }
   },
   "c3c0855104": {
@@ -34422,20 +34224,9 @@
         "sugar_g": 37.4,
         "sodium_mg": 58.6
       },
-      "at_least": [
-        "calories",
-        "carbs_g",
-        "fat_g",
-        "fiber_g",
-        "protein_g",
-        "saturated_fat_g",
-        "sodium_mg",
-        "sugar_g"
-      ],
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
       "left_out": [],
-      "notes": [
-        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-      ]
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
     }
   },
   "m6a23c75902": {
@@ -34460,20 +34251,9 @@
         "sugar_g": 23.7,
         "sodium_mg": 22.8
       },
-      "at_least": [
-        "calories",
-        "carbs_g",
-        "fat_g",
-        "fiber_g",
-        "protein_g",
-        "saturated_fat_g",
-        "sodium_mg",
-        "sugar_g"
-      ],
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
       "left_out": [],
-      "notes": [
-        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-      ]
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
     }
   },
   "m7bbb02f602": {
@@ -34498,20 +34278,9 @@
         "sugar_g": 21.8,
         "sodium_mg": 9.1
       },
-      "at_least": [
-        "calories",
-        "carbs_g",
-        "fat_g",
-        "fiber_g",
-        "protein_g",
-        "saturated_fat_g",
-        "sodium_mg",
-        "sugar_g"
-      ],
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
       "left_out": [],
-      "notes": [
-        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-      ]
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
     }
   },
   "m98e8f7d602": {
@@ -34536,20 +34305,9 @@
         "sugar_g": 17.7,
         "sodium_mg": 3.1
       },
-      "at_least": [
-        "calories",
-        "carbs_g",
-        "fat_g",
-        "fiber_g",
-        "protein_g",
-        "saturated_fat_g",
-        "sodium_mg",
-        "sugar_g"
-      ],
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
       "left_out": [],
-      "notes": [
-        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-      ]
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
     }
   },
   "mbda2e1e601": {
@@ -34574,20 +34332,9 @@
         "sugar_g": 10.5,
         "sodium_mg": 3.1
       },
-      "at_least": [
-        "calories",
-        "carbs_g",
-        "fat_g",
-        "fiber_g",
-        "protein_g",
-        "saturated_fat_g",
-        "sodium_mg",
-        "sugar_g"
-      ],
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
       "left_out": [],
-      "notes": [
-        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-      ]
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
     }
   },
   "mdb4510ef02": {
@@ -34612,20 +34359,9 @@
         "sugar_g": 32.0,
         "sodium_mg": 40.3
       },
-      "at_least": [
-        "calories",
-        "carbs_g",
-        "fat_g",
-        "fiber_g",
-        "protein_g",
-        "saturated_fat_g",
-        "sodium_mg",
-        "sugar_g"
-      ],
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
       "left_out": [],
-      "notes": [
-        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-      ]
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
     }
   },
   "5903888304": {
@@ -34652,9 +34388,7 @@
       },
       "at_least": [],
       "left_out": [],
-      "notes": [
-        "Relish portion estimate: 1 wheel of lime = 8.375 g"
-      ]
+      "notes": ["Relish portion estimate: 1 wheel of lime = 8.375 g"]
     }
   },
   "741340ec04": {
@@ -34708,9 +34442,7 @@
       },
       "at_least": [],
       "left_out": [],
-      "notes": [
-        "sugar: USDA has no value for allspice (a few grams), so it isn't counted"
-      ]
+      "notes": ["sugar: USDA has no value for allspice (a few grams), so it isn't counted"]
     }
   },
   "93462fc905": {
@@ -34766,9 +34498,7 @@
         "sodium_mg": 3.4
       },
       "at_least": [],
-      "left_out": [
-        "orange twist"
-      ],
+      "left_out": ["orange twist"],
       "notes": []
     }
   },
@@ -34850,9 +34580,7 @@
       },
       "at_least": [],
       "left_out": [],
-      "notes": [
-        "'egg liqueur (such as VOV or advocaat)': worked out with the first option, eggs"
-      ]
+      "notes": ["'egg liqueur (such as VOV or advocaat)': worked out with the first option, eggs"]
     }
   },
   "df08c58604": {
@@ -34879,9 +34607,7 @@
       },
       "at_least": [],
       "left_out": [],
-      "notes": [
-        "Relish portion estimate: 1 wedge of pineapple = 56 g"
-      ]
+      "notes": ["Relish portion estimate: 1 wedge of pineapple = 56 g"]
     }
   },
   "f89a351d06": {
@@ -34945,20 +34671,9 @@
         "sugar_g": 5.7,
         "sodium_mg": 2.0
       },
-      "at_least": [
-        "calories",
-        "carbs_g",
-        "fat_g",
-        "fiber_g",
-        "protein_g",
-        "saturated_fat_g",
-        "sodium_mg",
-        "sugar_g"
-      ],
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
       "left_out": [],
-      "notes": [
-        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-      ]
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
     }
   },
   "m616beb6e02": {
@@ -34989,16 +34704,7 @@
         "sugar_g": 27.8,
         "sodium_mg": 0.9
       },
-      "at_least": [
-        "calories",
-        "carbs_g",
-        "fat_g",
-        "fiber_g",
-        "protein_g",
-        "saturated_fat_g",
-        "sodium_mg",
-        "sugar_g"
-      ],
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
       "left_out": [],
       "notes": [
         "'grated panela or dark brown sugar': worked out with the first option, piloncillo",
@@ -35029,20 +34735,9 @@
         "sugar_g": 6.5,
         "sodium_mg": 6.0
       },
-      "at_least": [
-        "calories",
-        "carbs_g",
-        "fat_g",
-        "fiber_g",
-        "protein_g",
-        "saturated_fat_g",
-        "sodium_mg",
-        "sugar_g"
-      ],
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
       "left_out": [],
-      "notes": [
-        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-      ]
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
     }
   },
   "ma021500102": {
@@ -35067,20 +34762,9 @@
         "sugar_g": 13.1,
         "sodium_mg": 0.9
       },
-      "at_least": [
-        "calories",
-        "carbs_g",
-        "fat_g",
-        "fiber_g",
-        "protein_g",
-        "saturated_fat_g",
-        "sodium_mg",
-        "sugar_g"
-      ],
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
       "left_out": [],
-      "notes": [
-        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-      ]
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
     }
   },
   "mb33c725b02": {
@@ -35105,20 +34789,9 @@
         "sugar_g": 6.5,
         "sodium_mg": 0.1
       },
-      "at_least": [
-        "calories",
-        "carbs_g",
-        "fat_g",
-        "fiber_g",
-        "protein_g",
-        "saturated_fat_g",
-        "sodium_mg",
-        "sugar_g"
-      ],
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
       "left_out": [],
-      "notes": [
-        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-      ]
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
     }
   },
   "mcbdd8bc601": {
@@ -35149,20 +34822,9 @@
         "sugar_g": 2.7,
         "sodium_mg": 2.2
       },
-      "at_least": [
-        "calories",
-        "carbs_g",
-        "fat_g",
-        "fiber_g",
-        "protein_g",
-        "saturated_fat_g",
-        "sodium_mg",
-        "sugar_g"
-      ],
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
       "left_out": [],
-      "notes": [
-        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-      ]
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
     }
   },
   "0fbb1af804": {
@@ -35216,9 +34878,7 @@
       },
       "at_least": [],
       "left_out": [],
-      "notes": [
-        "sugar: USDA has no value for allspice (a few grams), so it isn't counted"
-      ]
+      "notes": ["sugar: USDA has no value for allspice (a few grams), so it isn't counted"]
     }
   },
   "m0f59a3a301": {
@@ -35243,18 +34903,9 @@
         "sugar_g": null,
         "sodium_mg": 47.1
       },
-      "at_least": [
-        "calories",
-        "carbs_g",
-        "fat_g",
-        "protein_g",
-        "saturated_fat_g",
-        "sodium_mg"
-      ],
+      "at_least": ["calories", "carbs_g", "fat_g", "protein_g", "saturated_fat_g", "sodium_mg"],
       "left_out": [],
-      "notes": [
-        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-      ]
+      "notes": ["Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."]
     }
   },
   "m8a72a0f302": {
@@ -35279,16 +34930,7 @@
         "sugar_g": 37.3,
         "sodium_mg": 12.1
       },
-      "at_least": [
-        "calories",
-        "carbs_g",
-        "fat_g",
-        "fiber_g",
-        "protein_g",
-        "saturated_fat_g",
-        "sodium_mg",
-        "sugar_g"
-      ],
+      "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
       "left_out": [],
       "notes": [
         "sugar: USDA has no value for allspice (a few grams), so it isn't counted",
