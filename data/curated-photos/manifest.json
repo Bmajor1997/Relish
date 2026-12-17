@@ -6154,6 +6154,76 @@
       "names": [
         "Chinese Tomato and Egg Stir-Fry"
       ]
+    },
+    {
+      "file": "cantonese-steamed-fish.jpg",
+      "kind": "meal",
+      "names": [
+        "Cantonese Steamed Fish with Ginger and Scallion"
+      ]
+    },
+    {
+      "file": "nikujaga.jpg",
+      "kind": "meal",
+      "names": [
+        "Nikujaga (Japanese Meat and Potato Stew)"
+      ]
+    },
+    {
+      "file": "dakgalbi.jpg",
+      "kind": "meal",
+      "names": [
+        "Dakgalbi (Korean Spicy Stir-Fried Chicken)"
+      ]
+    },
+    {
+      "file": "doenjang-jjigae.jpg",
+      "kind": "meal",
+      "names": [
+        "Doenjang Jjigae (Korean Soybean Paste Stew)"
+      ]
+    },
+    {
+      "file": "sisig.jpg",
+      "kind": "meal",
+      "names": [
+        "Sisig"
+      ]
+    },
+    {
+      "file": "bistek-tagalog.jpg",
+      "kind": "meal",
+      "names": [
+        "Bistek Tagalog (Filipino Beef Steak)"
+      ]
+    },
+    {
+      "file": "soto-ayam.jpg",
+      "kind": "meal",
+      "names": [
+        "Soto Ayam (Indonesian Chicken Soup)"
+      ]
+    },
+    {
+      "file": "buddhas-delight.jpg",
+      "kind": "meal",
+      "names": [
+        "Buddha's Delight (Lo Han Jai)"
+      ]
+    },
+    {
+      "file": "hot-and-sour-soup.jpg",
+      "kind": "meal",
+      "names": [
+        "Hot and Sour Soup"
+      ]
+    },
+    {
+      "file": "salt-and-pepper-squid.jpg",
+      "kind": "meal",
+      "names": [
+        "Salt and Pepper Squid"
+      ]
     }
   ],
   "retired_ids": {

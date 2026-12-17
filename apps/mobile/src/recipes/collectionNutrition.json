@@ -483,6 +483,39 @@
       "notes": []
     }
   },
+  "061a598b0f": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 340,
+      "dish_g": 722,
+      "share": 0.471,
+      "per_serving_g": 57,
+      "plants": 4,
+      "veg_per_serving_g": 19,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 179.6,
+        "protein_g": 15.7,
+        "carbs_g": 13.3,
+        "fat_g": 7.9,
+        "saturated_fat_g": 2.2,
+        "fiber_g": 1.5,
+        "sugar_g": 2.0,
+        "sodium_mg": 691.0
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "black vinegar: one product's label in USDA's branded foods (Emperor)",
+        "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used",
+        "saturated fat: USDA has no value for cloud ears (a few grams), so it isn't counted",
+        "soy sauce: sodium varies by brand; USDA's typical value is used",
+        "sugar: USDA has no value for cloud ears, white pepper (a few grams), so it isn't counted"
+      ]
+    }
+  },
   "06843a1609": {
     "servings": 4,
     "plant": {
@@ -2746,6 +2779,33 @@
     }
   },
   "185c82c806": { "servings": 1, "plant": { "unknown": "no food mapping: fresh clementine juice" } },
+  "187d558a0b": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 30,
+      "dish_g": 2245,
+      "share": 0.013,
+      "per_serving_g": 8,
+      "plants": 1,
+      "veg_per_serving_g": 8,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 270.9,
+        "protein_g": 27.9,
+        "carbs_g": 32.1,
+        "fat_g": 2.6,
+        "saturated_fat_g": 0.7,
+        "fiber_g": 1.4,
+        "sugar_g": 1.2,
+        "sodium_mg": 544.4
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": ["five-spice powder (no USDA data)"],
+      "notes": ["oil soaked up in frying isn't counted", "sugar: USDA has no value for white pepper (a few grams), so it isn't counted"]
+    }
+  },
   "18beb79806": {
     "servings": 1,
     "plant": {
@@ -2837,6 +2897,36 @@
       "at_least": [],
       "left_out": ["lemongrass stalk for garnish"],
       "notes": []
+    }
+  },
+  "1a376daa0d": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 713,
+      "dish_g": 1775,
+      "share": 0.402,
+      "per_serving_g": 178,
+      "plants": 5,
+      "veg_per_serving_g": 79,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 431.9,
+        "protein_g": 18.2,
+        "carbs_g": 78.8,
+        "fat_g": 5.4,
+        "saturated_fat_g": null,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 540.5
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": ["kombu (about 4 by 4 inches) (no USDA data)"],
+      "notes": [
+        "'shiitake or white mushrooms, sliced': worked out with the first option, shiitake",
+        "doenjang: one product's label in USDA's branded foods (Chung Jung One)"
+      ]
     }
   },
   "1a7277890a": {
@@ -8096,6 +8186,38 @@
       "notes": []
     }
   },
+  "50688cac14": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 388,
+      "dish_g": 1996,
+      "share": 0.194,
+      "per_serving_g": 65,
+      "plants": 3,
+      "veg_per_serving_g": 65,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 528.9,
+        "protein_g": 31.1,
+        "carbs_g": 28.1,
+        "fat_g": 32.4,
+        "saturated_fat_g": 8.4,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 823.3
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "protein_g", "saturated_fat_g", "sodium_mg"],
+      "left_out": [
+        "galangal, sliced (no USDA data)",
+        "makrut lime leaves (no USDA data)",
+        "fried shallots (no USDA data)",
+        "sambal, to serve"
+      ],
+      "notes": ["fried shallots isn't in USDA data, so every value is at least what's shown"]
+    }
+  },
   "5196f41f0c": {
     "servings": 8,
     "plant": {
@@ -11082,6 +11204,37 @@
       "at_least": [],
       "left_out": ["Angostura bitters (optional)", "orange twist, to garnish"],
       "notes": []
+    }
+  },
+  "6a578c5710": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 754,
+      "dish_g": 1821,
+      "share": 0.414,
+      "per_serving_g": 188,
+      "plants": 4,
+      "veg_per_serving_g": 188,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 532.9,
+        "protein_g": 40.8,
+        "carbs_g": 59.3,
+        "fat_g": 15.1,
+        "saturated_fat_g": 3.0,
+        "fiber_g": 6.9,
+        "sugar_g": 12.2,
+        "sodium_mg": 1015.7
+      },
+      "at_least": [],
+      "left_out": ["perilla leaves, sliced (optional)"],
+      "notes": [
+        "gochujang: one product's label in USDA's branded foods (Chung Jung One)",
+        "rice cakes (tteok): one product's label in USDA's branded foods (Hanasia)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
   "6a6c6c6004": {
@@ -14655,6 +14808,39 @@
       "fruit_per_serving_g": 0
     }
   },
+  "8e5a0e4d0d": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 220,
+      "dish_g": 2036,
+      "share": 0.108,
+      "per_serving_g": 55,
+      "plants": 3,
+      "veg_per_serving_g": 55,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 635.4,
+        "protein_g": 21.8,
+        "carbs_g": 106.8,
+        "fat_g": 11.3,
+        "saturated_fat_g": 3.6,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 866.4
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'thinly sliced beef sirloin or ribeye, cut into 2-inch pieces': worked out with the first option, sirloin",
+        "dashi granules: one product's label in USDA's branded foods (Muso)",
+        "mirin: one product's label in USDA's branded foods (Mizkan)",
+        "saturated fat: USDA has no value for dashi granules (a few grams), so it isn't counted",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "8ecb2ad90c": {
     "servings": 4,
     "plant": {
@@ -15033,6 +15219,36 @@
       "at_least": [],
       "left_out": ["thin apricot slice, for garnish"],
       "notes": ["sugar: USDA has no value for rosemary (a few grams), so it isn't counted"]
+    }
+  },
+  "92c6acdf0a": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 220,
+      "dish_g": 1937,
+      "share": 0.114,
+      "per_serving_g": 55,
+      "plants": 1,
+      "veg_per_serving_g": 55,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 731.2,
+        "protein_g": 42.1,
+        "carbs_g": 64.9,
+        "fat_g": 32.5,
+        "saturated_fat_g": 10.5,
+        "fiber_g": 2.2,
+        "sugar_g": 4.0,
+        "sodium_mg": 1262.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'calamansi or lemon juice': worked out with the first option, lemon juice",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
   "92c86b3c07": {
@@ -15545,6 +15761,38 @@
       "notes": [
         "corn tortillas: sodium varies by brand; USDA's typical value is used",
         "salsa verde: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "970823a60f": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 150,
+      "dish_g": 1404,
+      "share": 0.107,
+      "per_serving_g": 25,
+      "plants": 1,
+      "veg_per_serving_g": 25,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 860.3,
+        "protein_g": 20.4,
+        "carbs_g": 5.5,
+        "fat_g": 83.8,
+        "saturated_fat_g": 30.0,
+        "fiber_g": 1.0,
+        "sugar_g": 1.5,
+        "sodium_mg": 673.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'calamansi or lime juice': worked out with the first option, lime juice",
+        "'pork belly, in one or two pieces': worked out with the first option, pork belly",
+        "soy sauce: sodium varies by brand; USDA's typical value is used",
+        "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
       ]
     }
   },
@@ -17686,6 +17934,33 @@
       "notes": []
     }
   },
+  "ac68bb6b0a": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 90,
+      "dish_g": 1974,
+      "share": 0.046,
+      "per_serving_g": 22,
+      "plants": 1,
+      "veg_per_serving_g": 22,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 590.2,
+        "protein_g": 48.4,
+        "carbs_g": 60.8,
+        "fat_g": 15.4,
+        "saturated_fat_g": 2.9,
+        "fiber_g": 1.8,
+        "sugar_g": 1.9,
+        "sodium_mg": 1054.9
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": ["soy sauce: sodium varies by brand; USDA's typical value is used"]
+    }
+  },
   "ac96a99106": {
     "servings": 1,
     "plant": {
@@ -19212,6 +19487,39 @@
       "at_least": [],
       "left_out": ["Angostura bitters (no USDA data)"],
       "notes": []
+    }
+  },
+  "be521d5f11": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 985,
+      "dish_g": 2078,
+      "share": 0.474,
+      "per_serving_g": 246,
+      "plants": 6,
+      "veg_per_serving_g": 218,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 545.9,
+        "protein_g": 14.9,
+        "carbs_g": 90.0,
+        "fat_g": 14.6,
+        "saturated_fat_g": 2.3,
+        "fiber_g": 7.4,
+        "sugar_g": 7.2,
+        "sodium_mg": 603.0
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "baby corn: drained, counted per gram with USDA's canned (solids and liquid) values",
+        "baby corn: one product's label in USDA's branded foods (MW Polar)",
+        "saturated fat: USDA has no value for cloud ears (a few grams), so it isn't counted",
+        "soy sauce: sodium varies by brand; USDA's typical value is used",
+        "sugar: USDA has no value for cloud ears (a few grams), so it isn't counted"
+      ]
     }
   },
   "bf00418008": {

@@ -26348,5 +26348,410 @@
     ],
     "make_ahead": "Best fresh. Refrigerate within 2 hours for up to 2 days and reheat until steaming, 165°F.",
     "variations": []
+  },
+  "cantonese-steamed-fish": {
+    "title": "Cantonese Steamed Fish with Ginger and Scallion",
+    "description": "A centerpiece of Cantonese banquets and family dinners: a whole fish steamed until just tender, then showered with ginger, scallions and cilantro, sizzled with hot oil and dressed with seasoned soy.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 15,
+    "ingredients": [
+      { "amount": "1", "unit": "", "item": "whole sea bass or branzino (about 2 lb), cleaned and scaled" },
+      { "amount": "3", "unit": "inch", "item": "ginger, half sliced and half cut into fine matchsticks" },
+      { "amount": "4", "unit": "", "item": "green onions, 2 whole and 2 cut into fine shreds" },
+      { "amount": "1/2", "unit": "tsp", "item": "kosher salt" },
+      { "amount": "3", "unit": "tbsp", "item": "light soy sauce" },
+      { "amount": "1", "unit": "tbsp", "item": "water" },
+      { "amount": "1", "unit": "tsp", "item": "sugar" },
+      { "amount": "3", "unit": "tbsp", "item": "vegetable oil" },
+      { "amount": "1/4", "unit": "cup", "item": "cilantro sprigs" },
+      { "amount": "1 1/2", "unit": "cups", "item": "jasmine rice" }
+    ],
+    "steps": [
+      "Cook the rice according to the package directions.",
+      "Pat the fish dry and make 2 or 3 diagonal slashes on each side. Rub lightly with the salt and put the ginger slices and whole green onions inside and under the fish on a heatproof plate.",
+      "Steam the fish over boiling water in a covered wok or steamer for 10 to 12 minutes, until the flesh at the thickest part is opaque, flakes from the bone and reaches 145°F.",
+      "Meanwhile, warm the light soy sauce, water and sugar in a small pan until the sugar dissolves.",
+      "Carefully lift out the plate, pour off the steaming liquid and discard the cooked ginger and green onions. Top the fish with the ginger matchsticks and green onion shreds.",
+      "Heat the oil until shimmering and very hot and pour it over the ginger and green onions so they sizzle. Pour the warm soy around the fish, scatter with cilantro and serve with rice."
+    ],
+    "allergens": ["fish", "soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Use the freshest fish you can find: clear eyes, red gills and a clean sea smell.",
+      "Hot oil splatters; pour it slowly from a ladle and keep your face back. Soy sauce contains wheat."
+    ],
+    "make_ahead": "Best eaten straight away. Refrigerate leftovers within 2 hours for up to 1 day and eat cold or warm gently.",
+    "variations": ["Use 1 1/2 lb thick white fish fillets and steam for 7 to 8 minutes."]
+  },
+  "nikujaga": {
+    "title": "Nikujaga (Japanese Meat and Potato Stew)",
+    "description": "Japan's ultimate home-cooked comfort food: thin slices of beef simmered with potatoes, onion and carrot in a sweet-savory dashi, soy and mirin broth until the potatoes soak up the flavor.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 35,
+    "ingredients": [
+      { "amount": "8", "unit": "oz", "item": "thinly sliced beef sirloin or ribeye, cut into 2-inch pieces" },
+      { "amount": "1", "unit": "tbsp", "item": "vegetable oil" },
+      { "amount": "1", "unit": "", "item": "yellow onion, cut into thick wedges" },
+      { "amount": "1 1/2", "unit": "lb", "item": "Yukon Gold potatoes, peeled and cut into large chunks" },
+      { "amount": "1", "unit": "", "item": "carrot, cut into chunks" },
+      { "amount": "2", "unit": "cups", "item": "water" },
+      { "amount": "1", "unit": "tsp", "item": "instant dashi granules (hondashi)" },
+      { "amount": "3", "unit": "tbsp", "item": "soy sauce" },
+      { "amount": "3", "unit": "tbsp", "item": "mirin" },
+      { "amount": "2", "unit": "tbsp", "item": "sake" },
+      { "amount": "1 1/2", "unit": "tbsp", "item": "sugar" },
+      { "amount": "1/2", "unit": "cup", "item": "snow peas, trimmed" },
+      { "amount": "1 1/2", "unit": "cups", "item": "short-grain white rice" }
+    ],
+    "steps": [
+      "Cook the rice according to the package directions.",
+      "Heat the oil in a wide pot over medium-high heat. Stir-fry the beef for 1 to 2 minutes, until it just loses its pink color, then add the onion and stir for 1 minute.",
+      "Add the potatoes and carrot and stir to coat in the fat.",
+      "Pour in the water, dashi granules, sake, mirin and sugar and bring to a boil, skimming off any foam. Add the soy sauce.",
+      "Cover with a drop lid or a round of parchment resting on the stew and simmer gently for 20 to 25 minutes, until the potatoes are tender and the liquid has reduced by about half.",
+      "Blanch the snow peas in boiling water for 1 minute and scatter them over. Serve in bowls with a little broth and the rice."
+    ],
+    "allergens": ["fish", "soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "A drop lid (otoshibuta) keeps the ingredients submerged in a little liquid so they cook evenly without breaking apart.",
+      "Instant dashi granules are what most Japanese home cooks use; 2 cups of homemade kombu and bonito dashi in place of the water and granules tastes even better. The granules often contain fish and sometimes wheat; check the label. Soy sauce contains wheat.",
+      "Nikujaga tastes even better the next day, once the potatoes have absorbed more of the broth."
+    ],
+    "make_ahead": "Refrigerate for up to 3 days and reheat until steaming, 165°F. The potatoes turn grainy if frozen. Cool and refrigerate rice within 1 hour.",
+    "variations": ["Add a handful of shirataki noodles with the water, as many Japanese families do."]
+  },
+  "dakgalbi": {
+    "title": "Dakgalbi (Korean Spicy Stir-Fried Chicken)",
+    "description": "Chuncheon's famous dish: chicken marinated in a fiery gochujang sauce, stir-fried with cabbage, sweet potato and chewy rice cakes on a big skillet at the table.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "lb", "item": "chicken thighs, boneless and skinless, cut into bite-size pieces" },
+      { "amount": "3", "unit": "tbsp", "item": "gochujang" },
+      { "amount": "2", "unit": "tbsp", "item": "gochugaru (Korean red pepper flakes)" },
+      { "amount": "2", "unit": "tbsp", "item": "soy sauce" },
+      { "amount": "1", "unit": "tbsp", "item": "sugar" },
+      { "amount": "4", "unit": "cloves", "item": "garlic, minced" },
+      { "amount": "1", "unit": "tbsp", "item": "finely grated ginger" },
+      { "amount": "1", "unit": "tbsp", "item": "toasted sesame oil" },
+      { "amount": "1", "unit": "tbsp", "item": "vegetable oil" },
+      { "amount": "1/2", "unit": "head", "item": "green cabbage, cut into 2-inch pieces" },
+      { "amount": "1", "unit": "", "item": "sweet potato, peeled, halved and thinly sliced" },
+      { "amount": "1", "unit": "", "item": "yellow onion, sliced" },
+      { "amount": "8", "unit": "oz", "item": "Korean rice cakes (tteok), soaked in warm water if hard" },
+      { "amount": "4", "unit": "", "item": "green onions, cut into 2-inch pieces" },
+      { "amount": "10", "unit": "", "item": "perilla leaves, sliced (optional)" },
+      { "amount": "1/4", "unit": "cup", "item": "water" }
+    ],
+    "steps": [
+      "Mix the gochujang, gochugaru, soy sauce, sugar, garlic, ginger and sesame oil. Toss the chicken in half the sauce and marinate for 15 minutes.",
+      "Heat the vegetable oil in a large, wide skillet or electric griddle over medium-high heat.",
+      "Spread the cabbage, sweet potato and onion in the pan, put the chicken on top and add the rice cakes, the remaining sauce and the water.",
+      "Cook, stirring and turning often with a spatula, for 12 to 15 minutes, until the sweet potato is tender, the rice cakes are soft and the chicken reaches 165°F.",
+      "Add the green onions and perilla leaves and stir for 1 minute more. Serve straight from the pan."
+    ],
+    "allergens": ["sesame", "soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Most gochujang contains wheat and soy; check the label if you need to avoid them.",
+      "When the pan is nearly empty, many Korean restaurants stir in rice, chopped kimchi and seaweed to fry at the bottom: bokkeumbap."
+    ],
+    "make_ahead": "Refrigerate within 2 hours for up to 3 days and reheat until steaming, 165°F. The rice cakes firm up when cold but soften on reheating.",
+    "variations": ["Cheese dakgalbi: scatter 1 cup shredded mozzarella over the top for the last 3 minutes and cover until melted."]
+  },
+  "doenjang-jjigae": {
+    "title": "Doenjang Jjigae (Korean Soybean Paste Stew)",
+    "description": "The everyday Korean stew: earthy fermented soybean paste simmered with tofu, zucchini, potato, mushrooms and chili in a light kelp broth. Bubbling hot, savory and deeply comforting.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 25,
+    "ingredients": [
+      { "amount": "1", "unit": "piece", "item": "kombu (about 4 by 4 inches)" },
+      { "amount": "3", "unit": "cups", "item": "water" },
+      { "amount": "3", "unit": "tbsp", "item": "doenjang (Korean soybean paste)" },
+      { "amount": "1", "unit": "tsp", "item": "gochugaru (Korean red pepper flakes)" },
+      { "amount": "2", "unit": "cloves", "item": "garlic, minced" },
+      { "amount": "1", "unit": "", "item": "small potato, peeled and diced" },
+      { "amount": "1/2", "unit": "", "item": "yellow onion, diced" },
+      { "amount": "1", "unit": "", "item": "small zucchini, diced" },
+      { "amount": "4", "unit": "oz", "item": "shiitake or white mushrooms, sliced" },
+      { "amount": "14", "unit": "oz", "item": "firm tofu, cut into 1-inch cubes" },
+      { "amount": "1", "unit": "", "item": "green chile, sliced" },
+      { "amount": "2", "unit": "", "item": "green onions, sliced" },
+      { "amount": "1 1/2", "unit": "cups", "item": "short-grain white rice" }
+    ],
+    "steps": [
+      "Cook the rice according to the package directions.",
+      "Soak the kombu in the water in an earthenware pot or saucepan for 10 minutes, then bring to a simmer for 5 minutes and remove the kombu.",
+      "Whisk in the doenjang through a small sieve so it dissolves without lumps. Add the gochugaru, garlic, potato and onion and simmer for 8 minutes.",
+      "Add the zucchini and mushrooms and simmer for 5 minutes.",
+      "Add the tofu and green chile and simmer for 3 to 4 minutes, until everything is tender.",
+      "Scatter the green onions on top and serve bubbling hot with the rice."
+    ],
+    "allergens": ["soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Doenjang brands vary in saltiness and many contain wheat; start with less and add more to taste, and check the label.",
+      "For a traditional seafood flavor, simmer 6 dried anchovies with the kombu, or add a few clams with the tofu."
+    ],
+    "make_ahead": "Refrigerate for up to 3 days and reheat until boiling. Cool and refrigerate rice within 1 hour.",
+    "variations": []
+  },
+  "sisig": {
+    "title": "Sisig",
+    "description": "Pampanga's sizzling pork dish, a Filipino bar-food legend: tender pork belly boiled, broiled until crackly, chopped with chicken liver, onion and chiles and dressed with calamansi and soy, served sizzling with an egg.",
+    "servings": 6,
+    "prep_minutes": 20,
+    "cook_minutes": 80,
+    "ingredients": [
+      { "amount": "2", "unit": "lb", "item": "pork belly, in one or two pieces" },
+      { "amount": "1", "unit": "tsp", "item": "kosher salt" },
+      { "amount": "2", "unit": "", "item": "bay leaves" },
+      { "amount": "1", "unit": "tsp", "item": "black peppercorns" },
+      { "amount": "6", "unit": "quarts", "item": "water" },
+      { "amount": "4", "unit": "oz", "item": "chicken livers, trimmed" },
+      { "amount": "1", "unit": "tbsp", "item": "vegetable oil" },
+      { "amount": "1", "unit": "", "item": "large red onion, finely chopped, divided" },
+      { "amount": "4", "unit": "", "item": "Thai chiles, finely chopped" },
+      { "amount": "3", "unit": "cloves", "item": "garlic, minced" },
+      { "amount": "3", "unit": "tbsp", "item": "calamansi or lime juice" },
+      { "amount": "2", "unit": "tbsp", "item": "soy sauce" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground black pepper" },
+      { "amount": "1", "unit": "", "item": "large egg" },
+      { "amount": "1", "unit": "", "item": "lime, cut into wedges" }
+    ],
+    "steps": [
+      "Put the pork belly, salt, bay leaves and peppercorns in a pot with the water, bring to a boil and simmer for 45 minutes, until tender. Drain and pat dry.",
+      "Broil the pork 4 inches from the heat for 8 to 10 minutes per side, until the skin is crisp and blistered. Let it cool slightly, then chop into small pieces.",
+      "Heat the oil in a cast-iron skillet over medium-high heat. Cook the chicken livers for 4 to 5 minutes, turning, until browned and they reach 165°F. Chop finely.",
+      "Add the chopped pork, most of the red onion, the chiles and garlic to the skillet and stir-fry for 4 to 5 minutes, until sizzling and crisp at the edges. Stir in the chopped liver.",
+      "Add the calamansi juice, soy sauce and pepper and toss well.",
+      "Crack in the egg and stir it through the hot pork right away until it is fully cooked, about 1 minute. Scatter with the remaining red onion and serve sizzling with the lime wedges."
+    ],
+    "allergens": ["eggs", "soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Serving on a preheated cast-iron sizzling plate is traditional; a hot skillet brought to the table works the same way.",
+      "Stir the egg into the pork until no runny parts remain; use a pasteurized egg if you like it creamier.",
+      "Soy sauce contains wheat. Wash anything that touched the raw liver before reusing it."
+    ],
+    "make_ahead": "Refrigerate within 2 hours for up to 3 days and recrisp in a hot skillet until 165°F; add a fresh egg when reheating.",
+    "variations": []
+  },
+  "bistek-tagalog": {
+    "title": "Bistek Tagalog (Filipino Beef Steak)",
+    "description": "Thin slices of beef marinated in soy sauce and calamansi, seared and simmered into a tangy, savory sauce and topped with soft onion rings. A Filipino weeknight staple served with plenty of rice.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "lb", "item": "beef sirloin, very thinly sliced" },
+      { "amount": "1/3", "unit": "cup", "item": "soy sauce" },
+      { "amount": "1/4", "unit": "cup", "item": "calamansi or lemon juice" },
+      { "amount": "4", "unit": "cloves", "item": "garlic, minced" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground black pepper" },
+      { "amount": "3", "unit": "tbsp", "item": "vegetable oil, divided" },
+      { "amount": "2", "unit": "", "item": "yellow onions, sliced into rings" },
+      { "amount": "1/2", "unit": "cup", "item": "water" },
+      { "amount": "1", "unit": "tsp", "item": "sugar" },
+      { "amount": "1 1/2", "unit": "cups", "item": "long-grain white rice" }
+    ],
+    "steps": [
+      "Mix the soy sauce, calamansi juice, garlic and pepper. Add the beef, toss and marinate for at least 30 minutes, or up to 4 hours in the fridge.",
+      "Cook the rice according to the package directions.",
+      "Heat 1 tbsp of the oil in a large skillet over medium-high heat. Cook the onion rings for 2 to 3 minutes, until just softened. Set aside.",
+      "Lift the beef from the marinade, reserving the marinade. Add the remaining 2 tbsp oil and sear the beef in batches for 1 minute per side.",
+      "Return all the beef with the reserved marinade, water and sugar. Bring to a boil and simmer for 8 to 10 minutes, until the beef is tender and the sauce reduces slightly.",
+      "Top with the onion rings, heat for 1 minute and serve with the rice."
+    ],
+    "wait_minutes": 30,
+    "wait_for": "marinating the beef",
+    "allergens": ["soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Partly freezing the beef for 30 minutes makes it easy to slice paper-thin.",
+      "Bring the reserved marinade to a full boil with the beef; it has touched raw meat. Soy sauce contains wheat."
+    ],
+    "make_ahead": "Refrigerate for up to 3 days and reheat until steaming, 165°F. Cool and refrigerate rice within 1 hour.",
+    "variations": []
+  },
+  "soto-ayam": {
+    "title": "Soto Ayam (Indonesian Chicken Soup)",
+    "description": "Indonesia's golden chicken soup, fragrant with turmeric, lemongrass, galangal and lime leaves, ladled over glass noodles with shredded chicken, bean sprouts, egg and crispy fried shallots.",
+    "servings": 6,
+    "prep_minutes": 30,
+    "cook_minutes": 60,
+    "ingredients": [
+      { "amount": "2 1/2", "unit": "lb", "item": "bone-in chicken thighs and drumsticks" },
+      { "amount": "4", "unit": "", "item": "shallots, peeled" },
+      { "amount": "4", "unit": "cloves", "item": "garlic" },
+      { "amount": "1", "unit": "inch", "item": "ginger, peeled" },
+      { "amount": "1", "unit": "inch", "item": "galangal, sliced" },
+      { "amount": "1", "unit": "tbsp", "item": "ground turmeric" },
+      { "amount": "1", "unit": "tsp", "item": "ground coriander" },
+      { "amount": "2", "unit": "tbsp", "item": "vegetable oil" },
+      { "amount": "2", "unit": "stalks", "item": "lemongrass, bruised and knotted" },
+      { "amount": "4", "unit": "", "item": "makrut lime leaves" },
+      { "amount": "10", "unit": "cups", "item": "water" },
+      { "amount": "2", "unit": "tsp", "item": "kosher salt" },
+      { "amount": "1", "unit": "tsp", "item": "sugar" },
+      { "amount": "4", "unit": "oz", "item": "thin rice vermicelli (bihun)" },
+      { "amount": "2", "unit": "cups", "item": "bean sprouts" },
+      { "amount": "3", "unit": "", "item": "hard-boiled eggs, halved" },
+      { "amount": "1/4", "unit": "cup", "item": "fried shallots" },
+      { "amount": "2", "unit": "", "item": "celery stalks with leaves, thinly sliced" },
+      { "amount": "2", "unit": "", "item": "limes, cut into wedges" },
+      { "amount": "", "unit": "", "item": "sambal, to serve" }
+    ],
+    "steps": [
+      "Blend the shallots, garlic, ginger, turmeric and coriander with 2 tbsp water to a smooth paste.",
+      "Heat the oil in a large pot over medium heat and fry the paste for 4 to 5 minutes, stirring, until fragrant and darker. Add the galangal, lemongrass and lime leaves for 1 minute.",
+      "Add the chicken, water, salt and sugar. Bring to a boil, then simmer gently, partly covered, for 40 minutes, until the chicken is tender and reaches 165°F.",
+      "Lift out the chicken, shred the meat and discard the skin and bones. Remove the lemongrass, galangal and lime leaves from the broth.",
+      "Soak the rice vermicelli in hot water for 8 minutes and drain. Blanch the bean sprouts in the simmering broth for 30 seconds.",
+      "Divide the noodles, chicken, bean sprouts and eggs among bowls and ladle over the hot broth. Top with fried shallots and celery and serve with lime wedges and sambal."
+    ],
+    "allergens": ["eggs"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Turmeric stains; wear gloves or wash your hands and board quickly.",
+      "Sambal and fried shallots vary by brand; check the labels for allergens."
+    ],
+    "make_ahead": "Refrigerate broth and toppings separately for up to 3 days, or freeze the broth for 3 months. Bring to a boil to serve.",
+    "variations": ["Serve with rice or compressed rice cakes (lontong) instead of noodles."]
+  },
+  "buddhas-delight": {
+    "title": "Buddha's Delight (Lo Han Jai)",
+    "description": "A Chinese vegetarian stir-braise traditionally eaten on Lunar New Year, when many families go meat-free: tofu puffs, shiitake, wood ear, cabbage, carrots, snow peas and glass noodles in a glossy savory sauce.",
+    "servings": 4,
+    "prep_minutes": 30,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "6", "unit": "", "item": "dried shiitake mushrooms" },
+      { "amount": "1/4", "unit": "cup", "item": "dried wood ear mushrooms" },
+      { "amount": "2", "unit": "oz", "item": "glass noodles" },
+      { "amount": "2", "unit": "tbsp", "item": "vegetable oil" },
+      { "amount": "3", "unit": "slices", "item": "ginger" },
+      { "amount": "2", "unit": "cloves", "item": "garlic, minced" },
+      { "amount": "1", "unit": "", "item": "carrot, sliced on the diagonal" },
+      { "amount": "1/2", "unit": "head", "item": "napa cabbage, cut into 2-inch pieces" },
+      { "amount": "4", "unit": "oz", "item": "fried tofu puffs, halved" },
+      { "amount": "1", "unit": "cup", "item": "snow peas, trimmed" },
+      { "amount": "1", "unit": "can", "item": "baby corn (15 oz), drained" },
+      { "amount": "2", "unit": "tbsp", "item": "soy sauce" },
+      { "amount": "1", "unit": "tbsp", "item": "Shaoxing wine" },
+      { "amount": "1", "unit": "tsp", "item": "sugar" },
+      { "amount": "1", "unit": "tbsp", "item": "cornstarch" },
+      { "amount": "1", "unit": "tsp", "item": "toasted sesame oil" },
+      { "amount": "1 1/2", "unit": "cups", "item": "jasmine rice" }
+    ],
+    "steps": [
+      "Soak the dried shiitake and wood ear mushrooms in separate bowls of hot water for 30 minutes. Squeeze the shiitake, reserving 1 cup of the soaking water, and slice. Trim and tear the wood ear into bite-size pieces. Soak the glass noodles in warm water for 10 minutes and drain.",
+      "Cook the rice according to the package directions.",
+      "Heat the vegetable oil in a wok over medium-high heat. Stir-fry the ginger and garlic for 30 seconds, then add the carrot and shiitake and stir-fry for 2 minutes.",
+      "Add the napa cabbage, wood ear and tofu puffs and stir-fry for 2 minutes. Add 3/4 cup of the shiitake soaking water, the soy sauce, Shaoxing wine and sugar, cover and simmer for 5 minutes, until the cabbage is tender.",
+      "Add the snow peas, baby corn and glass noodles and toss for 2 minutes.",
+      "Mix the cornstarch with the remaining 1/4 cup soaking water, stir it in and cook for 1 minute until glossy. Drizzle with the sesame oil and serve with rice."
+    ],
+    "wait_minutes": 30,
+    "wait_for": "soaking the dried mushrooms",
+    "allergens": ["sesame", "soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Pour the shiitake soaking water off slowly, leaving any grit behind in the bowl.",
+      "Soy sauce and Shaoxing wine contain wheat. Many families add fermented red bean curd (nam yu) for a deeper flavor."
+    ],
+    "make_ahead": "Refrigerate for up to 3 days and reheat until steaming. Cool and refrigerate rice within 1 hour.",
+    "variations": []
+  },
+  "hot-and-sour-soup": {
+    "title": "Hot and Sour Soup",
+    "description": "The Chinese restaurant favorite done right: a peppery, tangy broth thickened to silkiness and filled with pork, tofu, shiitake, wood ear and bamboo shoots, swirled with ribbons of egg.",
+    "servings": 6,
+    "prep_minutes": 25,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "4", "unit": "oz", "item": "boneless pork loin, cut into thin strips" },
+      { "amount": "1", "unit": "tbsp", "item": "soy sauce, plus 2 tbsp for the soup" },
+      { "amount": "2", "unit": "tsp", "item": "cornstarch, plus 3 tbsp for the soup" },
+      { "amount": "4", "unit": "", "item": "dried shiitake mushrooms" },
+      { "amount": "2", "unit": "tbsp", "item": "dried wood ear mushrooms" },
+      { "amount": "6", "unit": "cups", "item": "low-sodium chicken broth" },
+      { "amount": "1/2", "unit": "cup", "item": "canned bamboo shoots, cut into thin strips" },
+      { "amount": "8", "unit": "oz", "item": "firm tofu, cut into thin strips" },
+      { "amount": "1/3", "unit": "cup", "item": "Chinese black vinegar" },
+      { "amount": "1", "unit": "tsp", "item": "ground white pepper" },
+      { "amount": "1", "unit": "tsp", "item": "sugar" },
+      { "amount": "1/3", "unit": "cup", "item": "water" },
+      { "amount": "2", "unit": "", "item": "large eggs, beaten" },
+      { "amount": "1", "unit": "tsp", "item": "toasted sesame oil" },
+      { "amount": "2", "unit": "", "item": "green onions, sliced" }
+    ],
+    "steps": [
+      "Soak the shiitake and wood ear in hot water for 20 minutes. Drain, slice the shiitake and cut the wood ear into thin strips.",
+      "Toss the pork with the 1 tbsp soy sauce and 2 tsp cornstarch.",
+      "Bring the broth to a boil in a large pot. Add the shiitake, wood ear and bamboo shoots and simmer for 5 minutes.",
+      "Stir in the pork, separating the strips, and simmer for 2 minutes until it reaches 145°F. Add the tofu, the 2 tbsp soy sauce, black vinegar, white pepper and sugar.",
+      "Mix the 3 tbsp cornstarch with the water and stir into the simmering soup for 1 minute until slightly thick.",
+      "Turn off the heat and pour in the eggs in a thin stream while slowly stirring, so they set into ribbons in the hot soup (above 160°F). Drizzle with the sesame oil, scatter with green onions and serve."
+    ],
+    "allergens": ["eggs", "sesame", "soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Add the vinegar and pepper toward the end; long boiling dulls their punch. Taste and add more of either.",
+      "Chinese black vinegar and soy sauce contain wheat."
+    ],
+    "make_ahead": "Refrigerate for up to 3 days and reheat until steaming, 165°F, without boiling hard. It doesn't freeze well.",
+    "variations": ["Vegetarian: skip the pork and use vegetable broth."]
+  },
+  "salt-and-pepper-squid": {
+    "title": "Salt and Pepper Squid",
+    "description": "The Cantonese seafood-house favorite: tender squid in a feather-light, crunchy coating, tossed with fried garlic, chili, green onion and a punchy salt and white pepper mix.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 10,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "lb", "item": "cleaned squid, tubes and tentacles" },
+      { "amount": "1/2", "unit": "cup", "item": "cornstarch" },
+      { "amount": "1/4", "unit": "cup", "item": "rice flour" },
+      { "amount": "1", "unit": "tsp", "item": "kosher salt, divided" },
+      { "amount": "1", "unit": "tsp", "item": "ground white pepper" },
+      { "amount": "1/4", "unit": "tsp", "item": "five-spice powder" },
+      { "amount": "6", "unit": "cups", "item": "vegetable oil, for frying" },
+      { "amount": "4", "unit": "cloves", "item": "garlic, minced" },
+      { "amount": "1", "unit": "", "item": "red chile, thinly sliced" },
+      { "amount": "2", "unit": "", "item": "green onions, thinly sliced" },
+      { "amount": "1", "unit": "", "item": "lemon, cut into wedges" }
+    ],
+    "steps": [
+      "Cut the squid tubes open, score the insides in a crosshatch and cut into 2-inch pieces. Pat the squid very dry.",
+      "Heat the oil in a heavy, deep pot to 375°F; it should come no more than halfway up the sides.",
+      "Mix the cornstarch, rice flour, 1/2 tsp of the salt, the white pepper and five-spice. Toss the squid in the mixture and shake off the excess.",
+      "Fry the squid in small batches for 60 to 90 seconds, until pale golden and crisp. Drain on a rack.",
+      "Pour off all but 1 tbsp of the oil into a heatproof container. Stir-fry the garlic, red chile and green onions in the wok for 30 seconds.",
+      "Add the squid and the remaining 1/2 tsp salt and toss quickly. Serve at once with lemon wedges."
+    ],
+    "allergens": ["shellfish"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Squid turns rubbery between 2 minutes and 30 minutes of cooking; fry it fast and hot.",
+      "Pat the squid completely dry so the oil doesn't spit, and fry in small batches with a lid nearby. Never leave hot oil unattended."
+    ],
+    "make_ahead": "Best eaten immediately. Refrigerate leftovers within 2 hours for up to 1 day and recrisp in a 400°F oven for 5 minutes.",
+    "variations": []
   }
 }

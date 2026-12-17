@@ -1119,6 +1119,22 @@
   "phash": "85ad853e96ce3623",
   "sha256": "b1cd8c7485414aa70287972044b4daeec23bd644f9622a7fafe0bb2c4b878e06"
  },
+ "bistek-tagalog.jpg": {
+  "crops": [
+   "ab6de4c4505f8175",
+   "8d1f16763003e1fd",
+   "5bc9ecac84d70b85",
+   "501b6badc4768975",
+   "54d4d0527a1f897d",
+   "f62c468ee2bb8925",
+   "8e765af0b801317f",
+   "6c582cecb6d66b09",
+   "064a9b3b55e2db45",
+   "f60de827f11d0175"
+  ],
+  "phash": "5b0b2dad7007c1bd",
+  "sha256": "9834dedbb0b3de65aa71e63f9343c03886f8c3acd0297a97aa9626b522355431"
+ },
  "bitter-giuseppe.jpg": {
   "crops": [
    "69521654d4add8af",
@@ -1887,6 +1903,22 @@
   "phash": "b1037fbdb9115055",
   "sha256": "a5c62bfdd9bd9b3e9073efd4af6bfc3c5ea4bae5d67fdd6087d91bada6b5bd38"
  },
+ "buddhas-delight.jpg": {
+  "crops": [
+   "0b7fa1b45054a9db",
+   "67839d5ce846a12f",
+   "17d549e0b1bc4b55",
+   "f08e4ba511547dd9",
+   "bca19c424aa6abcf",
+   "b62a31d44acea78b",
+   "c20f4dfeb0d2031f",
+   "9c1609e8a6fc5a57",
+   "2270ce4fb558f589",
+   "86ef1a2731b5318b"
+  ],
+  "phash": "96432dadf9843955",
+  "sha256": "c0e65651d175bf9d9e04c881b0c1374d7f4ead7549152334b0bae22ff1026515"
+ },
  "buffalo-wings.jpg": {
   "crops": [
    "97815209a3e9775d",
@@ -2238,6 +2270,22 @@
   ],
   "phash": "503a2ab6f397c14b",
   "sha256": "7394a1a6a6177fc9a3862e2463139ef4ef1070e2c874afe026136d39783e2ac0"
+ },
+ "cantonese-steamed-fish.jpg": {
+  "crops": [
+   "4917ae783a542f1d",
+   "e1c2061eff020fcf",
+   "1b374840f2a47bf5",
+   "b56083eca054df1f",
+   "b7ac781253d42b1d",
+   "ac1b74a812cadb3d",
+   "86e50e0effc08367",
+   "d8a34c9287aefb11",
+   "fcf1a003e402f63f",
+   "a4891b56ef442b5d"
+  ],
+  "phash": "f1a0007cfeb44b9d",
+  "sha256": "e21ea5b65546067d8cec4e8dae7b8373a3eed8a3cfde5794fedb8787eacdc76d"
  },
  "cape-codder.jpg": {
   "crops": [
@@ -4127,6 +4175,22 @@
   "phash": "ebd21a96864f6a51",
   "sha256": "15eea56112961bbb28e2ce6b8498a6852d21b61034c528f7b6113473a335d925"
  },
+ "dakgalbi.jpg": {
+  "crops": [
+   "290d337e5b74451b",
+   "b1e799068dbe21c9",
+   "4bbd43a4f1d41533",
+   "d2a089a37f78649b",
+   "5e3356dd48e4819b",
+   "75debaf25c00849b",
+   "71f6ee0e067c30a9",
+   "5bf48494b4d4f583",
+   "fcda0205377f2499",
+   "75e14c9d22d41b9b"
+  ],
+  "phash": "e4ebe3270b744199",
+  "sha256": "87c8d2455daa46398c627a3629dc0cd4e240d8eb72b94b0b26195744a2c2e37f"
+ },
  "dal-makhani.jpg": {
   "crops": [
    "88801136c7ceff37",
@@ -4286,6 +4350,22 @@
   ],
   "phash": "e3c33206c7c5cf13",
   "sha256": "23a828fa036a3e66703702447e5275a11ca310f530ba151a2513a8839bf33c54"
+ },
+ "doenjang-jjigae.jpg": {
+  "crops": [
+   "9b7961c5c154a1f9",
+   "0989b9376186d17f",
+   "33d3c70d1fe4a911",
+   "269e5a32cb5715e1",
+   "5486c48f5a34a1ff",
+   "b12d2786cdfe3501",
+   "59173a12b5e6603f",
+   "0bb91dfcf1a40953",
+   "252cdefa234f3701",
+   "f8cde83b3236014f"
+  ],
+  "phash": "9a1a3ac3d304a1ff",
+  "sha256": "c97884db855ab9028f3d1a18d7f6430485f09a6d79dca5c5887b9ea9abd62d66"
  },
  "dominican-inspired-chicken-sancocho.jpg": {
   "crops": [
@@ -6190,6 +6270,22 @@
   ],
   "phash": "21d6045adec569f9",
   "sha256": "3cecf3dfe2555c5e175df03d9795542aa1905cb04638a7a3f7ce256c6f9e7350"
+ },
+ "hot-and-sour-soup.jpg": {
+  "crops": [
+   "93034bc7a3ee091f",
+   "69e32b235106e0ff",
+   "3337930e434a9b37",
+   "6cbd115b83bb091b",
+   "26ebeea1ba4c011f",
+   "8b5e64e495f8681b",
+   "b1e24a823a0ef47f",
+   "d3ec9e784d4a3905",
+   "9474b5394b934b1b",
+   "83db1633fa6e011b"
+  ],
+  "phash": "9d919bc1330ac1df",
+  "sha256": "1b7f82cd55f83b597321d47793a5f44d67b3d3cf16abf150f09622321755b74a"
  },
  "hot-buttered-rum.jpg": {
   "crops": [
@@ -8911,6 +9007,22 @@
   "phash": "a1cfd366f840231f",
   "sha256": "8fb24eefa00601f7dc90c37231afc741f0a029251336b05377ff67b5c169ffdf"
  },
+ "nikujaga.jpg": {
+  "crops": [
+   "037c5db4f5c00b5d",
+   "e1060d5e7ff0e305",
+   "5facb96405047fb1",
+   "f8016d2db464a57d",
+   "fca9b2e641822b5d",
+   "7de8f812e2c13b29",
+   "e70e8e3c1af8eb01",
+   "79b4e086cc7ad233",
+   "78a003edbdb4c43d",
+   "4d0be6ed49183b39"
+  ],
+  "phash": "f209493d75f46705",
+  "sha256": "129d729f873b185c972d6a158b034d3a5cf3238b272c98052440de4e52a75f5b"
+ },
  "oatmeal.jpg": {
   "crops": [
    "ce061a7ae3925567",
@@ -11055,6 +11167,22 @@
   "phash": "c1b0231ea92f15f7",
   "sha256": "c72e6f60586b2182d05dd51d088375e9c23ae7ed6d46e6d62bf2a042eb933db8"
  },
+ "salt-and-pepper-squid.jpg": {
+  "crops": [
+   "2519d5507afa8f15",
+   "85dd29f88b080fdd",
+   "4de921a0d2565bf5",
+   "d2a7ad85115acb1d",
+   "50f6423a7aee0f15",
+   "a43dc2867aea0f35",
+   "1a7f8ef04d80076f",
+   "9c4ab6bc16d65345",
+   "a6c2a71d8d398b1d",
+   "e427387dc28c3f15"
+  ],
+  "phash": "e10da9ad91d48b9d",
+  "sha256": "14a4a964ec115a8b45b91d6904dd16b85a9f3a3be568605e4ff8ab0d7544d8c5"
+ },
  "saltimbocca-alla-romana.jpg": {
   "crops": [
    "e1f4a1400fa9fb95",
@@ -11695,6 +11823,22 @@
   "phash": "a50e5f51d6b1a531",
   "sha256": "5615637410131e084101529b92efa14f678e70d9b21f6654a1e4ac4b0e1659d6"
  },
+ "sisig.jpg": {
+  "crops": [
+   "a1f983860f9ecd43",
+   "1928f3f283066deb",
+   "4101274f5e7c29bf",
+   "5e3cf8a1a32ecd03",
+   "5607065e5efc5153",
+   "91061f265e7e496b",
+   "8b1a2372c3063dfb",
+   "4f5e2e1c10b4a9af",
+   "967efcf0812e1c0b",
+   "d7a0c8dbd681c363"
+  ],
+  "phash": "5c39f0e9020cabef",
+  "sha256": "f6cf4736309406640285d4057ba7339486074fb1da430ef0569e6ae1aa7e860f"
+ },
  "sloe-gin-fizz.jpg": {
   "crops": [
    "9027e28b8b15c3bf",
@@ -11790,6 +11934,22 @@
   ],
   "phash": "1953f9c3254c378d",
   "sha256": "d2b3acc8d066628c8a944e9afe5b7b74c5a5d94d1d4c0a358f3b8b430bd36a2a"
+ },
+ "soto-ayam.jpg": {
+  "crops": [
+   "79d06116d1fa258f",
+   "296cb1c6491e94f7",
+   "9231c7f425e2e92b",
+   "876ac96b45f2348d",
+   "14275e94f93e218f",
+   "211697f6d670348f",
+   "5938f2c2a20e5cf7",
+   "9b2dcd9ce44209eb",
+   "41176e492fda70cd",
+   "2de958956136a58f"
+  ],
+  "phash": "1acb5bc4911629ef",
+  "sha256": "b6498846c95cfecaecb3fc6c3c2dc5057e865eabbf253dca7192b58fb4f7b608"
  },
  "south-african-bobotie.jpg": {
   "crops": [
