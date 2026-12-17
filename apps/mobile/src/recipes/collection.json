@@ -25569,5 +25569,389 @@
     ],
     "make_ahead": "Assemble, cover and refrigerate for up to 1 day; bake 10 minutes longer. Refrigerate leftovers for up to 4 days or freeze for 3 months; reheat until 165°F.",
     "variations": []
+  },
+  "focaccia": {
+    "title": "Focaccia",
+    "description": "Ligurian-style olive-oil bread with a crisp golden bottom, an open, airy crumb and dimpled top glistening with oil, flaky salt and rosemary. An easy no-knead dough.",
+    "servings": 12,
+    "prep_minutes": 20,
+    "cook_minutes": 25,
+    "ingredients": [
+      { "amount": "4", "unit": "cups", "item": "all-purpose flour" },
+      { "amount": "2 1/4", "unit": "tsp", "item": "instant yeast" },
+      { "amount": "2", "unit": "tsp", "item": "fine salt" },
+      { "amount": "2", "unit": "cups", "item": "lukewarm water" },
+      { "amount": "1/2", "unit": "cup", "item": "extra-virgin olive oil, divided" },
+      { "amount": "1", "unit": "tbsp", "item": "fresh rosemary leaves" },
+      { "amount": "1", "unit": "tsp", "item": "flaky sea salt" }
+    ],
+    "steps": [
+      "Whisk the flour, yeast and fine salt in a large bowl. Add the water and stir until no dry flour remains; the dough will be wet and sticky.",
+      "Pour 2 tbsp of the olive oil over the dough, turn to coat, cover and let rise at room temperature for 2 hours, folding the dough over itself 4 times in the first hour.",
+      "Pour 1/4 cup of the olive oil into a 9 by 13-inch metal pan. Tip in the dough and gently stretch it toward the corners. Cover and let rise for 1 hour, until puffy and doubled.",
+      "Heat the oven to 450°F. Oil your fingertips and press deep dimples all over the dough.",
+      "Drizzle with the remaining 2 tbsp olive oil and scatter with the rosemary and flaky sea salt.",
+      "Bake for 22 to 25 minutes, until deep golden on top and crisp underneath. Cool in the pan for 5 minutes, then move to a rack."
+    ],
+    "wait_minutes": 180,
+    "wait_for": "rising the dough",
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Bread flour gives a chewier crumb if you have it. For a deeper flavor, let the covered dough rise in the fridge for up to 24 hours instead of the first 2-hour rise.",
+      "A metal pan gives a crisper bottom than glass.",
+      "Don't taste the raw dough."
+    ],
+    "make_ahead": "Keep wrapped at room temperature for 1 day, or freeze for up to 1 month. Refresh in a 375°F oven for 5 minutes.",
+    "variations": ["Top with halved cherry tomatoes and olives before baking."]
+  },
+  "fattoush": {
+    "title": "Fattoush",
+    "description": "The Levantine bread salad: crunchy toasted pita tossed with crisp lettuce, cucumber, tomatoes, radishes and herbs in a tangy sumac and pomegranate molasses dressing.",
+    "servings": 6,
+    "prep_minutes": 25,
+    "cook_minutes": 10,
+    "ingredients": [
+      { "amount": "2", "unit": "", "item": "pita breads, split and torn into bite-size pieces" },
+      { "amount": "1/2", "unit": "cup", "item": "extra-virgin olive oil, divided" },
+      { "amount": "1 1/2", "unit": "tsp", "item": "ground sumac, divided" },
+      { "amount": "1", "unit": "head", "item": "romaine lettuce, chopped" },
+      { "amount": "2", "unit": "", "item": "Persian cucumbers, chopped" },
+      { "amount": "3", "unit": "", "item": "tomatoes, chopped" },
+      { "amount": "6", "unit": "", "item": "radishes, thinly sliced" },
+      { "amount": "4", "unit": "", "item": "green onions, sliced" },
+      { "amount": "1", "unit": "cup", "item": "fresh parsley leaves" },
+      { "amount": "1/2", "unit": "cup", "item": "fresh mint leaves" },
+      { "amount": "3", "unit": "tbsp", "item": "lemon juice" },
+      { "amount": "1", "unit": "tbsp", "item": "pomegranate molasses" },
+      { "amount": "1", "unit": "clove", "item": "garlic, finely grated" },
+      { "amount": "3/4", "unit": "tsp", "item": "kosher salt" }
+    ],
+    "steps": [
+      "Heat the oven to 375°F. Toss the pita pieces with 2 tbsp of the olive oil and 1/2 tsp of the sumac, spread on a sheet pan and bake for 8 to 10 minutes, until crisp and golden.",
+      "Whisk the remaining olive oil with the lemon juice, pomegranate molasses, garlic, remaining 1 tsp sumac and the salt.",
+      "In a large bowl, combine the romaine, cucumbers, tomatoes, radishes, green onions, parsley and mint.",
+      "Just before serving, toss the salad with the dressing, then fold in the toasted pita."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Add the pita at the last moment so it stays crunchy; some cooks like a few pieces to soak up the dressing.",
+      "Sumac gives a lemony tang and deep red color; find it in Middle Eastern shops."
+    ],
+    "make_ahead": "Toast the pita and make the dressing up to 2 days ahead; store separately. Once dressed, eat within an hour.",
+    "variations": []
+  },
+  "spanakopita": {
+    "title": "Spanakopita",
+    "description": "Greek spinach and feta pie: a herby, cheesy filling between buttery layers of crisp, flaky phyllo.",
+    "servings": 12,
+    "prep_minutes": 40,
+    "cook_minutes": 50,
+    "ingredients": [
+      { "amount": "2", "unit": "lb", "item": "fresh spinach, washed, or 1 1/2 lb frozen chopped spinach, thawed and squeezed dry" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil" },
+      { "amount": "1", "unit": "", "item": "yellow onion, finely chopped" },
+      { "amount": "6", "unit": "", "item": "green onions, sliced" },
+      { "amount": "1/2", "unit": "cup", "item": "chopped fresh dill" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh parsley" },
+      { "amount": "12", "unit": "oz", "item": "feta, crumbled" },
+      { "amount": "3", "unit": "", "item": "large eggs, beaten" },
+      { "amount": "1/4", "unit": "tsp", "item": "ground nutmeg" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground black pepper" },
+      { "amount": "1", "unit": "lb", "item": "phyllo dough, thawed" },
+      { "amount": "1/2", "unit": "cup", "item": "unsalted butter, melted" }
+    ],
+    "steps": [
+      "If using fresh spinach, wilt it in batches in a large pot over medium heat, then cool, squeeze very dry and chop.",
+      "Heat the olive oil in a skillet over medium heat and cook the onion and green onions for 6 minutes, until soft. Cool slightly.",
+      "Mix the spinach, onions, dill, parsley, feta, eggs, nutmeg and pepper.",
+      "Heat the oven to 350°F. Brush a 9 by 13-inch baking dish with butter. Lay in 8 sheets of phyllo, brushing each with butter and letting the edges hang over.",
+      "Spread the filling evenly, fold the overhanging edges in, then top with 8 more sheets, brushing each with butter. Tuck in the edges and score the top into 12 squares.",
+      "Bake for 45 to 50 minutes, until deep golden and crisp. Rest for 15 minutes before cutting."
+    ],
+    "allergens": ["eggs", "milk", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Keep the phyllo you're not using covered with a damp towel so it doesn't dry out and crack.",
+      "The drier the spinach, the crisper the pastry."
+    ],
+    "make_ahead": "Refrigerate for up to 3 days; reheat at 350°F for 15 minutes to recrisp. Freeze unbaked, well wrapped, for up to 2 months and bake from frozen for about 70 minutes.",
+    "variations": ["Spanakopitakia: fold the filling in buttered phyllo strips into triangles and bake for 20 to 25 minutes."]
+  },
+  "bruschetta": {
+    "title": "Bruschetta al Pomodoro",
+    "description": "Grilled Italian bread rubbed with garlic and topped with juicy chopped tomatoes, basil and good olive oil. Simple, summery and best with ripe, in-season tomatoes.",
+    "servings": 6,
+    "prep_minutes": 15,
+    "cook_minutes": 5,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "lb", "item": "ripe tomatoes, seeded and diced" },
+      { "amount": "1/4", "unit": "cup", "item": "chopped fresh basil" },
+      { "amount": "1/4", "unit": "cup", "item": "extra-virgin olive oil, plus more for brushing" },
+      { "amount": "1/2", "unit": "tsp", "item": "flaky sea salt" },
+      { "amount": "1/4", "unit": "tsp", "item": "ground black pepper" },
+      { "amount": "12", "unit": "slices", "item": "crusty Italian bread, 1/2 inch thick" },
+      { "amount": "2", "unit": "cloves", "item": "garlic, peeled and halved" }
+    ],
+    "steps": [
+      "Mix the tomatoes, basil, olive oil, flaky sea salt and pepper. Let stand for 10 minutes so the juices start to run.",
+      "Heat a grill pan or broiler. Brush the bread lightly with oil and grill or broil for 1 to 2 minutes per side, until charred at the edges.",
+      "Rub each warm slice of bread with the cut side of a garlic clove.",
+      "Spoon the tomatoes onto the bread just before serving."
+    ],
+    "allergens": ["wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Top at the last moment so the toast stays crisp.", "Seeding the tomatoes keeps the topping from turning soupy."],
+    "make_ahead": "The topping keeps for a few hours at room temperature; refrigerating dulls the tomatoes' flavor. Toast the bread up to 2 hours ahead.",
+    "variations": []
+  },
+  "omurice": {
+    "title": "Omurice",
+    "description": "Japanese yoshoku comfort food: ketchup-seasoned chicken fried rice wrapped in a soft, glossy omelet and finished with a ribbon of ketchup. A favorite of Tokyo diners and home cooks alike.",
+    "servings": 2,
+    "prep_minutes": 15,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "6", "unit": "oz", "item": "chicken thighs, boneless and skinless, cut into 1/2-inch pieces" },
+      { "amount": "1/4", "unit": "tsp", "item": "kosher salt, divided" },
+      { "amount": "1/8", "unit": "tsp", "item": "ground black pepper" },
+      { "amount": "2", "unit": "tbsp", "item": "unsalted butter, divided" },
+      { "amount": "1/2", "unit": "", "item": "yellow onion, finely chopped" },
+      { "amount": "1/4", "unit": "cup", "item": "frozen peas" },
+      { "amount": "2", "unit": "cups", "item": "cooked short-grain rice, preferably day-old" },
+      { "amount": "3", "unit": "tbsp", "item": "ketchup, plus more to finish" },
+      { "amount": "4", "unit": "", "item": "large eggs" },
+      { "amount": "2", "unit": "tbsp", "item": "whole milk" },
+      { "amount": "1", "unit": "tsp", "item": "vegetable oil" }
+    ],
+    "steps": [
+      "Season the chicken with half the salt and the pepper. Melt 1 tbsp of the butter in a skillet over medium heat and cook the onion for 3 minutes.",
+      "Add the chicken and cook for 5 to 6 minutes, until it reaches 165°F. Stir in the peas, then the rice, breaking up clumps, and cook for 3 minutes until hot.",
+      "Stir in the 3 tbsp ketchup and cook for 1 minute more. Divide between 2 plates and shape each portion into an oval mound.",
+      "Beat 2 of the eggs with 1 tbsp of the milk and a pinch of the remaining salt. Heat half the oil and 1/2 tbsp of the remaining butter in a nonstick 8-inch pan over medium-high heat.",
+      "Pour in the eggs and stir quickly with chopsticks for about 1 minute until mostly set but still creamy on top. Tilt the pan and slide the omelet over a rice mound, or drape it on top.",
+      "Repeat with the remaining eggs, milk, salt, oil and butter. Finish each omurice with a line of ketchup."
+    ],
+    "allergens": ["eggs", "milk"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Cold, day-old rice fries up without going mushy.",
+      "A soft, barely set omelet is traditional. Use pasteurized eggs if serving young children, pregnant people, older adults or anyone with a weakened immune system, or cook the omelet until fully set."
+    ],
+    "make_ahead": "The ketchup rice keeps, refrigerated, for up to 3 days; reheat until steaming, 165°F. Make the omelets fresh. Cool and refrigerate cooked rice within 1 hour.",
+    "variations": ["Demi-glace omurice: replace the ketchup on top with a quick brown gravy."]
+  },
+  "hainanese-chicken-rice": {
+    "title": "Hainanese Chicken Rice",
+    "description": "Singapore and Malaysia's beloved hawker dish: silky poached chicken, fragrant rice cooked in chicken fat and broth, a punchy chili-lime sauce, ginger-scallion oil and sweet dark soy.",
+    "servings": 6,
+    "prep_minutes": 30,
+    "cook_minutes": 75,
+    "ingredients": [
+      { "amount": "1", "unit": "", "item": "whole chicken (about 3 1/2 lb)" },
+      { "amount": "1 1/2", "unit": "tbsp", "item": "kosher salt, divided" },
+      { "amount": "3", "unit": "inch", "item": "ginger, sliced, plus 2 tbsp finely grated ginger, divided" },
+      { "amount": "6", "unit": "", "item": "green onions, 3 whole and 3 finely chopped, divided" },
+      { "amount": "4", "unit": "quarts", "item": "water" },
+      { "amount": "2", "unit": "tbsp", "item": "vegetable oil" },
+      { "amount": "6", "unit": "cloves", "item": "garlic, minced, divided" },
+      { "amount": "2 1/4", "unit": "cups", "item": "jasmine rice, rinsed and drained" },
+      { "amount": "2", "unit": "", "item": "pandan leaves, knotted (optional)" },
+      { "amount": "4", "unit": "", "item": "fresh red chiles, chopped" },
+      { "amount": "2", "unit": "tbsp", "item": "lime juice" },
+      { "amount": "1", "unit": "tsp", "item": "sugar" },
+      { "amount": "1", "unit": "tbsp", "item": "toasted sesame oil" },
+      { "amount": "3", "unit": "tbsp", "item": "dark soy sauce" },
+      { "amount": "1", "unit": "", "item": "cucumber, sliced" },
+      { "amount": "1/4", "unit": "cup", "item": "cilantro sprigs" }
+    ],
+    "steps": [
+      "Rub the chicken all over with 1 tbsp of the salt, then rinse. Put the sliced ginger and 3 whole green onions inside the cavity.",
+      "Bring the water to a boil in a large pot. Lower in the chicken breast side down, return to a boil, then cover, reduce to the lowest simmer and cook for 40 to 45 minutes, until the thickest part of the thigh reaches 165°F.",
+      "Lift the chicken into a large bowl of ice water for 10 minutes to firm the skin. Drain, rub with the sesame oil and let it rest. Keep the poaching broth hot.",
+      "Heat the vegetable oil in a saucepan over medium heat. Fry half the garlic and 1 tbsp of the grated ginger for 1 minute, add the rice and stir for 2 minutes. Add 3 cups of the hot broth, the pandan leaves and 1 tsp of the salt. Cover and cook on low for 18 minutes, then rest for 10 minutes off the heat.",
+      "For the chili sauce, blend the red chiles, remaining garlic, 1 tsp of the grated ginger, the lime juice, sugar, 2 tbsp of the broth and a pinch of salt until smooth.",
+      "For the ginger-scallion oil, mix the remaining grated ginger and chopped green onions with the remaining 1/2 tsp salt in a heatproof bowl and pour 3 tbsp of very hot oil from the rice pan or fresh oil over them.",
+      "Carve the chicken into pieces. Serve with the rice, cucumber, cilantro, the chili sauce, ginger-scallion oil and dark soy sauce, plus a bowl of the hot broth."
+    ],
+    "allergens": ["sesame", "soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "The ice bath gives the famous smooth, gelatinous skin.",
+      "Check the thigh near the bone with a thermometer; a pink tinge near the bone is normal once the meat reads 165°F.",
+      "Dark soy sauce contains wheat."
+    ],
+    "make_ahead": "Refrigerate chicken and rice separately within 1 hour of cooking, for up to 3 days. Reheat the rice until steaming, 165°F. Freeze the leftover broth for up to 3 months.",
+    "variations": []
+  },
+  "korean-gimbap": {
+    "title": "Korean Gimbap",
+    "description": "Korean seaweed rice rolls packed with seasoned beef, egg ribbons, spinach, carrot and crunchy yellow pickled radish, brushed with sesame oil. The picnic and lunchbox classic.",
+    "servings": 4,
+    "prep_minutes": 50,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "3", "unit": "cups", "item": "cooked short-grain rice, warm" },
+      { "amount": "2", "unit": "tbsp", "item": "toasted sesame oil, divided" },
+      { "amount": "1", "unit": "tsp", "item": "kosher salt, divided" },
+      { "amount": "8", "unit": "oz", "item": "lean ground beef" },
+      { "amount": "1", "unit": "tbsp", "item": "soy sauce" },
+      { "amount": "1", "unit": "tsp", "item": "sugar" },
+      { "amount": "1", "unit": "clove", "item": "garlic, minced" },
+      { "amount": "3", "unit": "", "item": "large eggs, beaten" },
+      { "amount": "6", "unit": "oz", "item": "spinach" },
+      { "amount": "1", "unit": "", "item": "carrot, cut into matchsticks" },
+      { "amount": "1", "unit": "tsp", "item": "vegetable oil" },
+      { "amount": "4", "unit": "oz", "item": "pickled yellow radish (danmuji), in 4 long strips" },
+      { "amount": "4", "unit": "sheets", "item": "nori (gim)" },
+      { "amount": "1", "unit": "tbsp", "item": "toasted sesame seeds" }
+    ],
+    "steps": [
+      "Toss the warm rice with 1 tbsp of the sesame oil and 1/2 tsp of the salt. Cover and let it cool to room temperature.",
+      "Cook the ground beef with the soy sauce, sugar and garlic in a skillet over medium-high heat, breaking it up, for 5 minutes, until it reaches 160°F. Set aside.",
+      "Heat the vegetable oil in a nonstick pan over medium-low heat. Pour in the eggs and cook without stirring for 3 to 4 minutes, until fully set. Flip, cook 30 seconds, then cut into long strips.",
+      "Blanch the spinach in boiling water for 30 seconds, rinse in cold water, squeeze dry and toss with 1 tsp of the sesame oil and a pinch of the salt. Stir-fry the carrot for 2 minutes with a pinch of salt.",
+      "Lay a nori sheet shiny side down on a bamboo mat. Spread a quarter of the rice thinly over it, leaving a 1-inch strip bare at the far edge.",
+      "Line up a quarter of the beef, egg strips, spinach, carrot and a strip of pickled radish across the middle. Roll up firmly with the mat, pressing as you go, and seal the edge with a few grains of rice.",
+      "Repeat to make 4 rolls. Brush with the remaining sesame oil, sprinkle with the sesame seeds and slice each roll into 8 pieces with a wet, sharp knife."
+    ],
+    "allergens": ["eggs", "sesame", "soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Spread the rice thinly; too much makes rolls that burst.",
+      "Pickled radish is sold in Korean markets, already cut into long strips.",
+      "Soy sauce contains wheat."
+    ],
+    "make_ahead": "Gimbap is best the day it's made; keep it cool and eat within 4 hours, or refrigerate within 2 hours. Chilled rice hardens: dip leftover slices in beaten egg and pan-fry until hot, to 165°F.",
+    "variations": ["Tuna gimbap: replace the beef with 1 can tuna mixed with 2 tbsp mayonnaise and add a perilla leaf."]
+  },
+  "shabu-shabu": {
+    "title": "Shabu-Shabu",
+    "description": "The Japanese tabletop hot pot: paper-thin beef and vegetables swished through simmering kombu broth, then dipped in tangy ponzu and creamy sesame sauce. The name echoes the swish-swish sound.",
+    "servings": 4,
+    "prep_minutes": 30,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "1", "unit": "piece", "item": "kombu (about 4 by 6 inches)" },
+      { "amount": "8", "unit": "cups", "item": "water" },
+      { "amount": "1 1/4", "unit": "lb", "item": "very thinly sliced beef ribeye (shabu-shabu cut)" },
+      { "amount": "1/2", "unit": "head", "item": "napa cabbage, cut into 2-inch pieces" },
+      { "amount": "14", "unit": "oz", "item": "firm tofu, cubed" },
+      { "amount": "6", "unit": "", "item": "shiitake mushrooms, stems removed" },
+      { "amount": "3 1/2", "unit": "oz", "item": "enoki mushrooms, trimmed" },
+      { "amount": "4", "unit": "", "item": "green onions, cut into 2-inch lengths" },
+      { "amount": "1", "unit": "", "item": "carrot, thinly sliced" },
+      { "amount": "1/3", "unit": "cup", "item": "soy sauce, divided" },
+      { "amount": "3", "unit": "tbsp", "item": "lemon juice" },
+      { "amount": "2", "unit": "tbsp", "item": "rice vinegar, divided" },
+      { "amount": "1", "unit": "tbsp", "item": "mirin, divided" },
+      { "amount": "3", "unit": "tbsp", "item": "tahini or Japanese sesame paste" },
+      { "amount": "1", "unit": "tbsp", "item": "sugar" },
+      { "amount": "14", "unit": "oz", "item": "fresh udon noodles" }
+    ],
+    "steps": [
+      "Soak the kombu in the water in a donabe or wide pot for 30 minutes, then heat slowly and remove the kombu just before it boils.",
+      "For the ponzu, mix 1/4 cup of the soy sauce, the lemon juice, 1 tbsp of the rice vinegar and 1/2 tbsp of the mirin. For the sesame sauce, whisk the tahini, remaining soy sauce, remaining rice vinegar, remaining mirin, the sugar and 2 tbsp of the broth until smooth.",
+      "Bring the broth to a gentle simmer at the table on a portable burner, or on the stove. Add the cabbage stems, carrot, shiitake and tofu first, then the cabbage leaves, enoki and green onions as space allows.",
+      "Using serving chopsticks, swish a slice of beef through the simmering broth for 10 to 20 seconds, until no pink remains, then dip it in either sauce and eat.",
+      "Cook the vegetables and tofu in the broth as you go, skimming any foam.",
+      "When the meat is gone, cook the udon in the flavorful broth for 2 to 3 minutes and serve in bowls."
+    ],
+    "wait_minutes": 30,
+    "wait_for": "soaking the kombu",
+    "allergens": ["sesame", "soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Keep separate chopsticks for raw meat and for eating, and keep the raw beef cold until it goes into the pot.",
+      "Asian groceries sell beef pre-sliced for shabu-shabu; or freeze ribeye for 1 hour and slice it paper-thin.",
+      "Run portable burners in a ventilated room and keep the pot steady and away from the table's edge."
+    ],
+    "make_ahead": "Hot pot is meant to be eaten at once. Refrigerate leftover broth within 2 hours for up to 2 days and bring to a boil before using as soup.",
+    "variations": []
+  },
+  "lions-head-meatballs": {
+    "title": "Lion's Head Meatballs",
+    "description": "Shanghai's tender, oversized pork meatballs braised on a bed of napa cabbage, which frames each one like a lion's mane. Light, savory and soothing.",
+    "servings": 4,
+    "prep_minutes": 25,
+    "cook_minutes": 50,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "lb", "item": "ground pork (not lean)" },
+      { "amount": "3", "unit": "", "item": "green onions, finely chopped" },
+      { "amount": "1", "unit": "tbsp", "item": "finely grated ginger" },
+      { "amount": "2", "unit": "tbsp", "item": "Shaoxing wine" },
+      { "amount": "3", "unit": "tbsp", "item": "soy sauce, divided" },
+      { "amount": "1", "unit": "tsp", "item": "sugar" },
+      { "amount": "1", "unit": "", "item": "large egg" },
+      { "amount": "2", "unit": "tbsp", "item": "cornstarch" },
+      { "amount": "1/4", "unit": "tsp", "item": "ground white pepper" },
+      { "amount": "1", "unit": "tsp", "item": "toasted sesame oil" },
+      { "amount": "2", "unit": "tbsp", "item": "vegetable oil" },
+      { "amount": "1 1/2", "unit": "lb", "item": "napa cabbage, cut into 2-inch pieces" },
+      { "amount": "2", "unit": "cups", "item": "low-sodium chicken broth" }
+    ],
+    "steps": [
+      "Mix the ground pork with the green onions, ginger, Shaoxing wine, 2 tbsp of the soy sauce, sugar, egg, cornstarch, white pepper and sesame oil. Stir vigorously in one direction for 2 to 3 minutes, until sticky.",
+      "With wet hands, shape 8 large meatballs.",
+      "Heat the vegetable oil in a Dutch oven over medium-high heat. Brown the meatballs gently in batches, about 2 minutes per side. Lift out.",
+      "Put the cabbage in the pot and lay the meatballs on top. Pour in the broth and the remaining 1 tbsp soy sauce.",
+      "Bring to a boil, then cover and simmer gently for 40 minutes, until the meatballs are very tender and reach 160°F and the cabbage is silky.",
+      "Serve the meatballs on the cabbage with plenty of the broth."
+    ],
+    "allergens": ["eggs", "sesame", "soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Stirring the meat in one direction builds the springy, tender texture.", "Shaoxing wine and soy sauce contain wheat."],
+    "make_ahead": "Refrigerate for up to 3 days or freeze the meatballs in their broth for up to 3 months. Reheat covered until steaming, 165°F.",
+    "variations": ["Add 1/2 cup finely chopped water chestnuts to the meat for crunch."]
+  },
+  "taiwanese-popcorn-chicken": {
+    "title": "Taiwanese Popcorn Chicken",
+    "description": "Night-market yan su ji: bite-size chicken marinated with soy, garlic and five-spice, coated in coarse starch, double-fried until shatteringly crisp and tossed with spiced salt and fried basil.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "lb", "item": "chicken thighs, boneless and skinless, cut into 1-inch pieces" },
+      { "amount": "2", "unit": "tbsp", "item": "soy sauce" },
+      { "amount": "1", "unit": "tbsp", "item": "Shaoxing wine" },
+      { "amount": "3", "unit": "cloves", "item": "garlic, finely grated" },
+      { "amount": "1", "unit": "tsp", "item": "sugar" },
+      { "amount": "1", "unit": "tsp", "item": "five-spice powder, divided" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground white pepper, divided" },
+      { "amount": "1", "unit": "cup", "item": "potato starch" },
+      { "amount": "6", "unit": "cups", "item": "vegetable oil, for frying" },
+      { "amount": "1", "unit": "cup", "item": "fresh basil leaves, patted dry" },
+      { "amount": "1/2", "unit": "tsp", "item": "kosher salt" },
+      { "amount": "1/4", "unit": "tsp", "item": "cayenne" }
+    ],
+    "steps": [
+      "Mix the chicken with the soy sauce, Shaoxing wine, garlic, sugar, 1/2 tsp of the five-spice and 1/4 tsp of the white pepper. Marinate for 20 minutes.",
+      "Mix the salt with the remaining 1/2 tsp five-spice, remaining 1/4 tsp white pepper and the cayenne for the seasoning salt.",
+      "Heat the oil in a heavy, deep pot to 325°F; it should come no more than halfway up the sides.",
+      "Toss the chicken pieces in the potato starch, pressing so it clings in a rough coat. Let them sit for 5 minutes until the coating looks damp.",
+      "Fry in batches for 4 minutes, until pale golden and the chicken reaches 165°F. Drain on a rack.",
+      "Raise the oil to 375°F and fry the chicken again for 1 minute, until deep golden and very crisp. Fry the basil leaves for 10 seconds, standing back as they spit.",
+      "Toss the chicken and basil with the seasoning salt and serve hot."
+    ],
+    "allergens": ["soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Taiwanese sweet potato starch, with its coarse pearls, is the most traditional coating; potato starch works well.",
+      "Pat the basil leaves completely dry; any water makes the hot oil spatter.",
+      "Frying safety: never fill the pot more than halfway, keep a lid nearby and never leave hot oil unattended. Soy sauce and Shaoxing wine contain wheat."
+    ],
+    "make_ahead": "Best right away. Refrigerate leftovers for up to 3 days and recrisp at 400°F for 8 to 10 minutes, until 165°F.",
+    "variations": []
   }
 }

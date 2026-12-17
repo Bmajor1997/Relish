@@ -1855,6 +1855,22 @@
   "phash": "5c7978f8a0a83755",
   "sha256": "7daf3faaad404cb16e38cb2db2ada45310a876d741bed4e7e7bd34ceac352a1a"
  },
+ "bruschetta.jpg": {
+  "crops": [
+   "0bfeff5800586a65",
+   "e1163ffee028a037",
+   "5b4c57b0b991d255",
+   "5001a7ffd0595b65",
+   "f44958856b4beaa5",
+   "bdf0f00850a9eaf5",
+   "831e0e7cf0e180ff",
+   "cd542c2229b3f65d",
+   "b55019d75311e9e5",
+   "bc89f487ea2ae215"
+  ],
+  "phash": "b1037fbdb9115055",
+  "sha256": "a5c62bfdd9bd9b3e9073efd4af6bfc3c5ea4bae5d67fdd6087d91bada6b5bd38"
+ },
  "buffalo-wings.jpg": {
   "crops": [
    "97815209a3e9775d",
@@ -4607,6 +4623,22 @@
   "phash": "69afa956d42b4155",
   "sha256": "a86f533613d5f801ca6b7236101ee61fc3566bb6be818c587958b3887cd84ff6"
  },
+ "fattoush.jpg": {
+  "crops": [
+   "2620f7033bb1dde1",
+   "b5b513e999190d35",
+   "cfca2757c363a111",
+   "df0f2c8703a399e1",
+   "90930b09bd9ddd4d",
+   "3133d21b39d159e5",
+   "4b698fa1650f25d5",
+   "1e0f6fc7134ba151",
+   "b1d20fe4472b51cd",
+   "a925a174d45dd5a5"
+  ],
+  "phash": "4a2fa7d32391a955",
+  "sha256": "3ee167fd830ca2e92d30e91e53079e5d4715f2455dfdacad8d92199630084131"
+ },
  "fernandito.jpg": {
   "crops": [
    "0b05f05b055179ff",
@@ -4862,6 +4894,22 @@
   ],
   "phash": "21108f854ffe1a3f",
   "sha256": "198e4cdc4ba19cc463a93c8dfaef21874cd80a62131fd1ca81a8baee0bfa949a"
+ },
+ "focaccia.jpg": {
+  "crops": [
+   "cb6b2cd6a45405af",
+   "258df502707a61f7",
+   "1adb59140fb4ad4b",
+   "34d32929dba255a7",
+   "3495d6d7a05681af",
+   "4a69344692b4dfa7",
+   "1655e890087ef1fb",
+   "34310d75ad8ca5db",
+   "48f552a9790397a7",
+   "5e09e935a85e05af"
+  ],
+  "phash": "1a2b5b036a97c16f",
+  "sha256": "25df1d176cbdd4b35c40365ee35efb1d1411e9165697675567c628e02f730a33"
  },
  "fog-cutter.jpg": {
   "crops": [
@@ -5822,6 +5870,22 @@
   ],
   "phash": "6d0673ee8c2e5193",
   "sha256": "5f603287d84de028d252e60fe4d71e2015d7cf57c5700a223ca3c472045fc17f"
+ },
+ "hainanese-chicken-rice.jpg": {
+  "crops": [
+   "0276abf4fd5a022b",
+   "f01ac15e1feea291",
+   "17865ba4a9345ecb",
+   "fd00f383f49c522b",
+   "fd8dd47c990a2329",
+   "ff2afd8c744a2221",
+   "f357873e0ef46041",
+   "de3a499829f2561b",
+   "6e5d944b93d45a23",
+   "f62f607dcb062135"
+  ],
+  "phash": "f002532ebdde522b",
+  "sha256": "fa109c9b0e7a0930719ef4eda5b9708056bc29ea3cc9648be3dc7321fef7f675"
  },
  "haitian-griot.jpg": {
   "crops": [
@@ -6879,6 +6943,22 @@
   "phash": "1fa86422670db5e7",
   "sha256": "4a924abf608d067b46450d624240e5c6478125be5f53c483807b8a0b4adc1cca"
  },
+ "korean-gimbap.jpg": {
+  "crops": [
+   "ba64c50d9bb50d93",
+   "88b265c5035fc57b",
+   "608d1f7d2365e923",
+   "41b862c40ffb2dab",
+   "448d9b3ff23409b3",
+   "c8a54f1d73902dd3",
+   "8e1b13258f0c76bb",
+   "e595b04187cf09cf",
+   "810b58a24effbd07",
+   "dcd1a2e6c22c4bc7"
+  ],
+  "phash": "3872d04d130d2bff",
+  "sha256": "00418d6401d70ff16aef452c1911059fe0a6dc8d83a05260d71b6bee88498300"
+ },
  "korean-sundubu-jjigae.jpg": {
   "crops": [
    "b30703166dfe9389",
@@ -7246,6 +7326,22 @@
   ],
   "phash": "86041e3e2f25eabb",
   "sha256": "07dc150ce58b6825012e904679c99e4afadcc93cb8a5c874fdf12eeed81dca7a"
+ },
+ "lions-head-meatballs.jpg": {
+  "crops": [
+   "e38e0bbea5aa0167",
+   "3366e10615d6f0b7",
+   "871c9b744b6a498f",
+   "1871454bbfab0967",
+   "1e1bbaa5e10e6167",
+   "4cdc1cf8a501f567",
+   "d0a6648c9a7cf0db",
+   "70e012c6c95afd3d",
+   "dc18e3074b970de5",
+   "c4c1d40f0b5ee16f"
+  ],
+  "phash": "37e753076b4a4147",
+  "sha256": "01e02917c36a7183145531f5d7d2c16de46db4a06d12759b1ef50cdd48579378"
  },
  "lo-mein.jpg": {
   "crops": [
@@ -8814,6 +8910,22 @@
   ],
   "phash": "6d9e11120722fef5",
   "sha256": "8f59e69e7d9bb641f6d86537c47a4a5a195dda13850a4469cc81ec0f05443457"
+ },
+ "omurice.jpg": {
+  "crops": [
+   "abbcad5033068f35",
+   "2b5e25fc9b40471d",
+   "536c59a0c7347b65",
+   "4552f68df8409f35",
+   "b44d507643962bf5",
+   "969d456832865ef5",
+   "03fe567c6880a7cd",
+   "dce969210eb4e85d",
+   "9f6d628e4d3006f5",
+   "968b90978f5ca955"
+  ],
+  "phash": "d247c9bd71840bb5",
+  "sha256": "96deab00560676072fc0525cb77b8d3f7c77b16c2f1fda191db449a264552b23"
  },
  "orange-blossom-rum-sour.jpg": {
   "crops": [
@@ -11135,6 +11247,22 @@
   "phash": "999acf790e0d3919",
   "sha256": "acc4b021e3e2b9973006fb2ba203a35cdef2b532138a4a9909fafbb97522a423"
  },
+ "shabu-shabu.jpg": {
+  "crops": [
+   "89e2b4431e15b3e7",
+   "c933de218bc4933b",
+   "53026487f6ad638f",
+   "7c09aab0d31c15f7",
+   "d736414e1c85b1e7",
+   "86cb7609ae3cc5c3",
+   "8bb90e218366d99f",
+   "cc670ca590894bff",
+   "871d2ddc431b35c3",
+   "86a34bb654c3e3c3"
+  ],
+  "phash": "493eb953178431e7",
+  "sha256": "ba5e18ccff7d09e966191cb86607697fe8d7c2dd09d52950945cbe51619ce7d0"
+ },
  "shaft.jpg": {
   "crops": [
    "16389bd89ec2d3a9",
@@ -11647,6 +11775,22 @@
   "phash": "41c6294cb5162fbf",
   "sha256": "803009e733da3c389d2d8f6998c928182f14f2283e3091740d58966c8ee33697"
  },
+ "spanakopita.jpg": {
+  "crops": [
+   "78bcf1e14abe2151",
+   "881c3d31ea46b1fb",
+   "f2688583d66c4bb5",
+   "c70f3cf4719ea141",
+   "a547b70b9ead0147",
+   "b39147231b1ea56b",
+   "090d3b19e12771fd",
+   "56037dbf52404bb5",
+   "a387affce03a0523",
+   "a629d80c54a5e1ff"
+  ],
+  "phash": "0a1cbc61922ff0f7",
+  "sha256": "97206e1ea1ce61b5c82149adddfd108d2e9c3b0fe82d1bd1c5f9d3a740cf2088"
+ },
  "spiced-lamb-and-chickpea-skillet.jpg": {
   "crops": [
    "d101534e0afed51f",
@@ -12046,6 +12190,22 @@
   ],
   "phash": "fbd24b00af6ae115",
   "sha256": "8fc8dd03959dbb46ba76687ab0f3bf6c6a3ba44516caba7a6215e5306fb62a09"
+ },
+ "taiwanese-popcorn-chicken.jpg": {
+  "crops": [
+   "d51151cb11e9e13f",
+   "7ad9f821883131df",
+   "25f5c153f30b09e5",
+   "2ace14551b53e177",
+   "2868eaab68e7213f",
+   "4e9da8096be50577",
+   "f3e26801c11f11ff",
+   "6cc19352da7b194d",
+   "deac46560b9ba135",
+   "4ad79d35a085307f"
+  ],
+  "phash": "86b5d5d55041617f",
+  "sha256": "bf6a8b7a957e118f186407a15907a9e7d29de276a1bb5eace1f44c45ca026805"
  },
  "takoyaki.jpg": {
   "crops": [

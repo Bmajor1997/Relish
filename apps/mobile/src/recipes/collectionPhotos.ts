@@ -4356,6 +4356,40 @@ export const COLLECTION: CollectionDish[] = [
     aliases: [],
     source: require("../../assets/collection/spinach-ricotta-cannelloni.jpg"),
   },
+  { id: "focaccia", name: "Focaccia", kind: "meal", aliases: [], source: require("../../assets/collection/focaccia.jpg") },
+  { id: "fattoush", name: "Fattoush", kind: "meal", aliases: [], source: require("../../assets/collection/fattoush.jpg") },
+  { id: "spanakopita", name: "Spanakopita", kind: "meal", aliases: [], source: require("../../assets/collection/spanakopita.jpg") },
+  {
+    id: "bruschetta",
+    name: "Bruschetta al Pomodoro",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/bruschetta.jpg"),
+  },
+  { id: "omurice", name: "Omurice", kind: "meal", aliases: [], source: require("../../assets/collection/omurice.jpg") },
+  {
+    id: "hainanese-chicken-rice",
+    name: "Hainanese Chicken Rice",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/hainanese-chicken-rice.jpg"),
+  },
+  { id: "korean-gimbap", name: "Korean Gimbap", kind: "meal", aliases: [], source: require("../../assets/collection/korean-gimbap.jpg") },
+  { id: "shabu-shabu", name: "Shabu-Shabu", kind: "meal", aliases: [], source: require("../../assets/collection/shabu-shabu.jpg") },
+  {
+    id: "lions-head-meatballs",
+    name: "Lion's Head Meatballs",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/lions-head-meatballs.jpg"),
+  },
+  {
+    id: "taiwanese-popcorn-chicken",
+    name: "Taiwanese Popcorn Chicken",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/taiwanese-popcorn-chicken.jpg"),
+  },
 ];
 
 /** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */

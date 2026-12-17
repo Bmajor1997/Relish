@@ -6014,6 +6014,76 @@
       "names": [
         "Spinach and Ricotta Cannelloni"
       ]
+    },
+    {
+      "file": "focaccia.jpg",
+      "kind": "meal",
+      "names": [
+        "Focaccia"
+      ]
+    },
+    {
+      "file": "fattoush.jpg",
+      "kind": "meal",
+      "names": [
+        "Fattoush"
+      ]
+    },
+    {
+      "file": "spanakopita.jpg",
+      "kind": "meal",
+      "names": [
+        "Spanakopita"
+      ]
+    },
+    {
+      "file": "bruschetta.jpg",
+      "kind": "meal",
+      "names": [
+        "Bruschetta al Pomodoro"
+      ]
+    },
+    {
+      "file": "omurice.jpg",
+      "kind": "meal",
+      "names": [
+        "Omurice"
+      ]
+    },
+    {
+      "file": "hainanese-chicken-rice.jpg",
+      "kind": "meal",
+      "names": [
+        "Hainanese Chicken Rice"
+      ]
+    },
+    {
+      "file": "korean-gimbap.jpg",
+      "kind": "meal",
+      "names": [
+        "Korean Gimbap"
+      ]
+    },
+    {
+      "file": "shabu-shabu.jpg",
+      "kind": "meal",
+      "names": [
+        "Shabu-Shabu"
+      ]
+    },
+    {
+      "file": "lions-head-meatballs.jpg",
+      "kind": "meal",
+      "names": [
+        "Lion's Head Meatballs"
+      ]
+    },
+    {
+      "file": "taiwanese-popcorn-chicken.jpg",
+      "kind": "meal",
+      "names": [
+        "Taiwanese Popcorn Chicken"
+      ]
     }
   ],
   "retired_ids": {
