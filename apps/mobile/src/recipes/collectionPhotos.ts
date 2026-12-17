@@ -4736,6 +4736,16 @@ export const COLLECTION: CollectionDish[] = [
   { id: "dutch-baby", name: "Dutch Baby", kind: "meal", aliases: [], source: require("../../assets/collection/dutch-baby.jpg") },
   { id: "tamagoyaki", name: "Tamagoyaki", kind: "meal", aliases: [], source: require("../../assets/collection/tamagoyaki.jpg") },
   { id: "jianbing", name: "Jianbing", kind: "meal", aliases: [], source: require("../../assets/collection/jianbing.jpg") },
+  { id: "poha", name: "Kanda Poha", kind: "meal", aliases: [], source: require("../../assets/collection/poha.jpg") },
+  { id: "aloo-paratha", name: "Aloo Paratha", kind: "meal", aliases: [], source: require("../../assets/collection/aloo-paratha.jpg") },
+  { id: "upma", name: "Rava Upma", kind: "meal", aliases: [], source: require("../../assets/collection/upma.jpg") },
+  { id: "molletes", name: "Molletes", kind: "meal", aliases: [], source: require("../../assets/collection/molletes.jpg") },
+  { id: "conchas", name: "Conchas", kind: "meal", aliases: [], source: require("../../assets/collection/conchas.jpg") },
+  { id: "homemade-granola", name: "Maple Nut Granola", kind: "meal", aliases: [], source: require("../../assets/collection/homemade-granola.jpg") },
+  { id: "kedgeree", name: "Kedgeree", kind: "meal", aliases: [], source: require("../../assets/collection/kedgeree.jpg") },
+  { id: "welsh-rarebit", name: "Welsh Rarebit", kind: "meal", aliases: [], source: require("../../assets/collection/welsh-rarebit.jpg") },
+  { id: "new-york-bagels", name: "New York Bagels", kind: "meal", aliases: [], source: require("../../assets/collection/new-york-bagels.jpg") },
+  { id: "beignets", name: "New Orleans Beignets", kind: "meal", aliases: [], source: require("../../assets/collection/beignets.jpg") },
 ];
 
 /** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */

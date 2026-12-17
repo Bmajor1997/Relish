@@ -33818,5 +33818,304 @@
       "left_out": [],
       "notes": []
     }
+  },
+  "184ac8390c": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 240,
+      "dish_g": 1327,
+      "share": 0.181,
+      "per_serving_g": 60,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 463.3,
+        "protein_g": 12.2,
+        "carbs_g": 76.6,
+        "fat_g": 14.6,
+        "saturated_fat_g": 8.3,
+        "fiber_g": 9.1,
+        "sugar_g": 2.6,
+        "sodium_mg": 478.2
+      },
+      "at_least": [],
+      "left_out": [
+        "garam masala (no USDA data)",
+        "plain whole-milk yogurt, to serve"
+      ],
+      "notes": [
+        "'amchur (dried mango powder) or 1 tsp lemon juice': worked out with the first option, mango"
+      ]
+    }
+  },
+  "28f6723c0b": {
+    "servings": 12,
+    "plant": {
+      "qualifying_g": 243,
+      "dish_g": 835,
+      "share": 0.291,
+      "per_serving_g": 20,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 322.5,
+        "protein_g": 5.7,
+        "carbs_g": 33.8,
+        "fat_g": 19.9,
+        "saturated_fat_g": 3.8,
+        "fiber_g": 4.9,
+        "sugar_g": 15.5,
+        "sodium_mg": 121.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "4a35383f0c": {
+    "servings": 12,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1020,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 316.0,
+        "protein_g": 5.7,
+        "carbs_g": 41.3,
+        "fat_g": 14.4,
+        "saturated_fat_g": 8.5,
+        "fiber_g": 1.4,
+        "sugar_g": 12.8,
+        "sodium_mg": 174.4
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "6462c9670d": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 189,
+      "dish_g": 460,
+      "share": 0.41,
+      "per_serving_g": 47,
+      "plants": 3,
+      "veg_per_serving_g": 45,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 238.8,
+        "protein_g": 6.8,
+        "carbs_g": 37.2,
+        "fat_g": 7.2,
+        "saturated_fat_g": 4.1,
+        "fiber_g": 3.1,
+        "sugar_g": null,
+        "sodium_mg": 365.9
+      },
+      "at_least": [],
+      "left_out": [
+        "fresh curry leaves (no USDA data)"
+      ],
+      "notes": []
+    }
+  },
+  "7f04f69d09": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 410,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 392.6,
+        "protein_g": 17.0,
+        "carbs_g": 19.6,
+        "fat_g": 26.5,
+        "saturated_fat_g": 14.8,
+        "fiber_g": 0.8,
+        "sugar_g": 1.8,
+        "sodium_mg": 580.5
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'English mustard or dijon mustard': worked out with the first option, dijon mustard",
+        "baguette: sodium varies by brand; USDA's typical value is used",
+        "cheddar: sodium varies by brand; USDA's typical value is used",
+        "dijon mustard: sodium varies by brand; USDA's typical value is used",
+        "worcestershire: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "8cf5fac90c": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 110,
+      "dish_g": 1988,
+      "share": 0.055,
+      "per_serving_g": 28,
+      "plants": 1,
+      "veg_per_serving_g": 28,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 595.0,
+        "protein_g": 43.3,
+        "carbs_g": 48.7,
+        "fat_g": 24.4,
+        "saturated_fat_g": 13.0,
+        "fiber_g": 2.4,
+        "sugar_g": 8.4,
+        "sodium_mg": 1000.5
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
+      ]
+    }
+  },
+  "92d8f14b08": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 610,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 271.0,
+        "protein_g": 7.3,
+        "carbs_g": 54.7,
+        "fat_g": 2.3,
+        "saturated_fat_g": 0.3,
+        "fiber_g": 2.2,
+        "sugar_g": 6.2,
+        "sodium_mg": 939.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "9f3f34a60a": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 2132,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 340.8,
+        "protein_g": 8.0,
+        "carbs_g": 65.0,
+        "fat_g": 5.3,
+        "saturated_fat_g": 2.8,
+        "fiber_g": 1.8,
+        "sugar_g": 22.7,
+        "sodium_mg": 202.4
+      },
+      "at_least": [
+        "calories",
+        "fat_g",
+        "saturated_fat_g"
+      ],
+      "left_out": [],
+      "notes": [
+        "oil soaked up in frying isn't counted"
+      ]
+    }
+  },
+  "e13077430a": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 274,
+      "dish_g": 1069,
+      "share": 0.256,
+      "per_serving_g": 68,
+      "plants": 2,
+      "veg_per_serving_g": 68,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 413.7,
+        "protein_g": 19.8,
+        "carbs_g": 33.8,
+        "fat_g": 22.8,
+        "saturated_fat_g": 12.8,
+        "fiber_g": 5.7,
+        "sugar_g": 4.5,
+        "sodium_mg": 925.4
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'bolillo rolls or crusty French bread rolls': worked out with the first option, dinner rolls",
+        "'shredded Monterey Jack or Oaxaca cheese': worked out with the first option, monterey jack",
+        "dinner rolls: sodium varies by brand; USDA's typical value is used",
+        "monterey jack: sodium varies by brand; USDA's typical value is used",
+        "refried beans: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "eb229ca40e": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 110,
+      "dish_g": 894,
+      "share": 0.123,
+      "per_serving_g": 28,
+      "plants": 1,
+      "veg_per_serving_g": 28,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 303.6,
+        "protein_g": 6.7,
+        "carbs_g": 43.8,
+        "fat_g": 11.9,
+        "saturated_fat_g": 1.8,
+        "fiber_g": 3.1,
+        "sugar_g": 4.3,
+        "sodium_mg": 358.3
+      },
+      "at_least": [],
+      "left_out": [
+        "fresh curry leaves (no USDA data)"
+      ],
+      "notes": []
+    }
   }
 }

@@ -6994,6 +6994,76 @@
       "names": [
         "Jianbing"
       ]
+    },
+    {
+      "file": "poha.jpg",
+      "kind": "meal",
+      "names": [
+        "Kanda Poha"
+      ]
+    },
+    {
+      "file": "aloo-paratha.jpg",
+      "kind": "meal",
+      "names": [
+        "Aloo Paratha"
+      ]
+    },
+    {
+      "file": "upma.jpg",
+      "kind": "meal",
+      "names": [
+        "Rava Upma"
+      ]
+    },
+    {
+      "file": "molletes.jpg",
+      "kind": "meal",
+      "names": [
+        "Molletes"
+      ]
+    },
+    {
+      "file": "conchas.jpg",
+      "kind": "meal",
+      "names": [
+        "Conchas"
+      ]
+    },
+    {
+      "file": "homemade-granola.jpg",
+      "kind": "meal",
+      "names": [
+        "Maple Nut Granola"
+      ]
+    },
+    {
+      "file": "kedgeree.jpg",
+      "kind": "meal",
+      "names": [
+        "Kedgeree"
+      ]
+    },
+    {
+      "file": "welsh-rarebit.jpg",
+      "kind": "meal",
+      "names": [
+        "Welsh Rarebit"
+      ]
+    },
+    {
+      "file": "new-york-bagels.jpg",
+      "kind": "meal",
+      "names": [
+        "New York Bagels"
+      ]
+    },
+    {
+      "file": "beignets.jpg",
+      "kind": "meal",
+      "names": [
+        "New Orleans Beignets"
+      ]
     }
   ],
   "retired_ids": {

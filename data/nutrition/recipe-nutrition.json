@@ -2667,6 +2667,229 @@
   },
   "plant_packed": false
  },
+ "aloo-paratha|regular": {
+  "title": "Aloo Paratha",
+  "fingerprint": "184ac8390c",
+  "ingredients": [
+   {
+    "line": "2 cups whole wheat flour (atta), plus more for rolling",
+    "food": "whole-wheat flour",
+    "group": "whole_grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20080",
+     "description": "Wheat flour, whole-grain"
+    },
+    "grams": [
+     240.0,
+     240.0
+    ],
+    "how": "1 cup = 120 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 tsp kosher salt, divided",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     4.8,
+     4.8
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "3/4 cup water",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "1 1/2 lb russet potatoes",
+    "food": "russet potatoes",
+    "group": "potato",
+    "state": "raw",
+    "sr": {
+     "ndb": "11353",
+     "description": "Potatoes, russet, flesh and skin, raw"
+    },
+    "grams": [
+     680.4,
+     680.4
+    ],
+    "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "2  green chiles, finely chopped",
+    "food": "chiles",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11670",
+     "description": "Peppers, hot chili, green, raw"
+    },
+    "grams": [
+     90.0,
+     90.0
+    ],
+    "how": "1 medium = 45 g (USDA: 1 pepper)"
+   },
+   {
+    "line": "1 tbsp finely grated ginger",
+    "food": "ginger",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11216",
+     "description": "Ginger root, raw"
+    },
+    "grams": [
+     6.0,
+     6.0
+    ],
+    "how": "1 cup = 96 g (USDA: 0.25 cup slices (1\" dia))"
+   },
+   {
+    "line": "1/4 cup chopped cilantro",
+    "food": "cilantro",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11165",
+     "description": "Coriander (cilantro) leaves, raw"
+    },
+    "grams": [
+     4.0,
+     4.0
+    ],
+    "how": "1 cup = 16 g (USDA: 0.25 cup)"
+   },
+   {
+    "line": "1 tsp cumin seeds, toasted",
+    "food": "cumin",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02014",
+     "description": "Spices, cumin seed"
+    },
+    "grams": [
+     2.1,
+     2.1
+    ],
+    "how": "1 tsp = 2.1 g (USDA: 1 tsp, whole)"
+   },
+   {
+    "line": "1/2 tsp garam masala",
+    "food": "spice blend",
+    "group": "seasoning",
+    "state": "raw",
+    "grams": [
+     1.2,
+     1.2
+    ],
+    "how": "1 tsp = 2.5 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
+   },
+   {
+    "line": "1/2 tsp amchur (dried mango powder) or 1 tsp lemon juice",
+    "food": "mango",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09176",
+     "description": "Mangos, raw"
+    },
+    "alternatives": [
+     "mango",
+     "lemon juice",
+     "lemon"
+    ],
+    "grams": [
+     1.7,
+     1.7
+    ],
+    "how": "1 cup = 165 g (USDA: 1 cup pieces)"
+   },
+   {
+    "line": "1/4 cup ghee, melted",
+    "food": "ghee",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01003",
+     "description": "Butter oil, anhydrous"
+    },
+    "grams": [
+     51.2,
+     51.2
+    ],
+    "how": "1 cup = 205 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 cup plain whole-milk yogurt, to serve",
+    "food": "yogurt",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01116",
+     "description": "Yogurt, plain, whole milk, 8 grams protein per 8 ounce"
+    },
+    "grams": [
+     245.0,
+     245.0
+    ],
+    "how": "1 cup = 245 g (USDA: 1 cup (8 fl oz))",
+    "nutrition": "left out (garnish, optional or for serving)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1853.1,
+    "protein_g": 48.8,
+    "carbs_g": 306.6,
+    "fat_g": 58.2,
+    "saturated_fat_g": 33.0,
+    "fiber_g": 36.4,
+    "sugar_g": 10.2,
+    "sodium_mg": 1912.7
+   },
+   "per_serving": {
+    "calories": 463.3,
+    "protein_g": 12.2,
+    "carbs_g": 76.6,
+    "fat_g": 14.6,
+    "saturated_fat_g": 8.3,
+    "fiber_g": 9.1,
+    "sugar_g": 2.6,
+    "sodium_mg": 478.2
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [
+    "garam masala (no USDA data)",
+    "plain whole-milk yogurt, to serve"
+   ],
+   "notes": [
+    "'amchur (dried mango powder) or 1 tsp lemon juice': worked out with the first option, mango"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 240,
+   "dish_g": 1327,
+   "share": 0.181,
+   "per_serving_g": 60,
+   "plants": 1,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "amaretto-sour|regular": {
   "title": "Amaretto Sour",
   "fingerprint": "768d600106",
@@ -15782,6 +16005,198 @@
    "per_serving_g": 28,
    "plants": 1,
    "veg_per_serving_g": 28,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "beignets|regular": {
+  "title": "New Orleans Beignets",
+  "fingerprint": "9f3f34a60a",
+  "ingredients": [
+   {
+    "line": "3/4 cup lukewarm water",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "2 1/4 tsp instant yeast",
+    "food": "yeast",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "18375",
+     "description": "Leavening agents, yeast, baker's, active dry"
+    },
+    "grams": [
+     9.0,
+     9.0
+    ],
+    "how": "1 tsp = 4 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/4 cup sugar",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     50.0,
+     50.0
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/2 cup evaporated milk",
+    "food": "evaporated milk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01096",
+     "description": "Milk, canned, evaporated, with added vitamin D and without added vitamin A"
+    },
+    "grams": [
+     126.0,
+     126.0
+    ],
+    "how": "1 cup = 252 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1  large egg",
+    "food": "eggs",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01123",
+     "description": "Egg, whole, raw, fresh"
+    },
+    "grams": [
+     50.0,
+     50.0
+    ],
+    "how": "1 large = 50 g (USDA: 1 large)"
+   },
+   {
+    "line": "3 1/2 cups all-purpose flour",
+    "food": "flour",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     437.5,
+     437.5
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "3/4 tsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     3.6,
+     3.6
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "2 tbsp unsalted butter, softened",
+    "food": "unsalted butter",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01145",
+     "description": "Butter, without salt"
+    },
+    "grams": [
+     28.4,
+     28.4
+    ],
+    "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "6 cups vegetable oil, for frying",
+    "food": "vegetable oil",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04044",
+     "description": "Oil, soybean, salad or cooking"
+    },
+    "grams": [
+     1308.0,
+     1308.0
+    ],
+    "how": "1 cup = 218 g (USDA: 1 cup)",
+    "nutrition": "frying oil: left out; the amount soaked up isn't known"
+   },
+   {
+    "line": "1 cup powdered sugar",
+    "food": "powdered sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19336",
+     "description": "Sugars, powdered"
+    },
+    "grams": [
+     120.0,
+     120.0
+    ],
+    "how": "1 cup = 120 g (USDA: 1 cup unsifted)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2726.0,
+    "protein_g": 63.9,
+    "carbs_g": 520.3,
+    "fat_g": 42.3,
+    "saturated_fat_g": 22.5,
+    "fiber_g": 14.2,
+    "sugar_g": 181.3,
+    "sodium_mg": 1619.2
+   },
+   "per_serving": {
+    "calories": 340.8,
+    "protein_g": 8.0,
+    "carbs_g": 65.0,
+    "fat_g": 5.3,
+    "saturated_fat_g": 2.8,
+    "fiber_g": 1.8,
+    "sugar_g": 22.7,
+    "sodium_mg": 202.4
+   },
+   "servings": 8,
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "oil soaked up in frying isn't counted"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 2132,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
    "fruit_per_serving_g": 0
   },
   "plant_packed": false
@@ -58055,6 +58470,229 @@
   },
   "plant_packed": false
  },
+ "conchas|regular": {
+  "title": "Conchas",
+  "fingerprint": "4a35383f0c",
+  "ingredients": [
+   {
+    "line": "1/2 cup whole milk, warmed to 110°F",
+    "food": "milk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01077",
+     "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+    },
+    "grams": [
+     122.0,
+     122.0
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 1/4 tsp instant yeast",
+    "food": "yeast",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "18375",
+     "description": "Leavening agents, yeast, baker's, active dry"
+    },
+    "grams": [
+     9.0,
+     9.0
+    ],
+    "how": "1 tsp = 4 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/3 cup sugar",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     66.7,
+     66.7
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2  large eggs",
+    "food": "eggs",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01123",
+     "description": "Egg, whole, raw, fresh"
+    },
+    "grams": [
+     100.0,
+     100.0
+    ],
+    "how": "1 large = 50 g (USDA: 1 large)"
+   },
+   {
+    "line": "3 1/2 cups all-purpose flour, divided",
+    "food": "flour",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     437.5,
+     437.5
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 tsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     4.8,
+     4.8
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "1/2 tsp ground cinnamon",
+    "food": "cinnamon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02010",
+     "description": "Spices, cinnamon, ground"
+    },
+    "grams": [
+     1.3,
+     1.3
+    ],
+    "how": "1 tsp = 2.6 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/2 cup unsalted butter, softened, for the dough",
+    "food": "unsalted butter",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01145",
+     "description": "Butter, without salt"
+    },
+    "grams": [
+     113.5,
+     113.5
+    ],
+    "how": "1 cup = 227 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2/3 cup powdered sugar",
+    "food": "powdered sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19336",
+     "description": "Sugars, powdered"
+    },
+    "grams": [
+     80.0,
+     80.0
+    ],
+    "how": "1 cup = 120 g (USDA: 1 cup unsifted)"
+   },
+   {
+    "line": "1/3 cup unsalted butter, softened, for the topping",
+    "food": "unsalted butter",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01145",
+     "description": "Butter, without salt"
+    },
+    "grams": [
+     75.7,
+     75.7
+    ],
+    "how": "1 cup = 227 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 tsp vanilla extract",
+    "food": "vanilla",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02050",
+     "description": "Vanilla extract"
+    },
+    "grams": [
+     4.2,
+     4.2
+    ],
+    "how": "1 tsp = 4.2 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1 tbsp unsweetened cocoa powder",
+    "food": "cocoa",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19165",
+     "description": "Cocoa, dry powder, unsweetened"
+    },
+    "grams": [
+     5.4,
+     5.4
+    ],
+    "how": "1 tbsp = 5.4 g (USDA: 1 tbsp)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 3792.3,
+    "protein_g": 68.0,
+    "carbs_g": 495.4,
+    "fat_g": 172.6,
+    "saturated_fat_g": 102.1,
+    "fiber_g": 16.9,
+    "sugar_g": 153.3,
+    "sodium_mg": 2092.9
+   },
+   "per_serving": {
+    "calories": 316.0,
+    "protein_g": 5.7,
+    "carbs_g": 41.3,
+    "fat_g": 14.4,
+    "saturated_fat_g": 8.5,
+    "fiber_g": 1.4,
+    "sugar_g": 12.8,
+    "sodium_mg": 174.4
+   },
+   "servings": 12,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 1020,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "continental-sour|regular": {
   "title": "Continental Sour",
   "fingerprint": "641fda7c05",
@@ -98282,6 +98920,214 @@
   },
   "plant_packed": false
  },
+ "homemade-granola|regular": {
+  "title": "Maple Nut Granola",
+  "fingerprint": "28f6723c0b",
+  "ingredients": [
+   {
+    "line": "3 cups old-fashioned rolled oats",
+    "food": "oats",
+    "group": "whole_grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "08120",
+     "description": "Cereals, oats, regular and quick, not fortified, dry"
+    },
+    "grams": [
+     243.0,
+     243.0
+    ],
+    "how": "1 cup = 81 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 cup raw almonds, roughly chopped",
+    "food": "almonds",
+    "group": "nut",
+    "state": "raw",
+    "sr": {
+     "ndb": "12061",
+     "description": "Nuts, almonds"
+    },
+    "grams": [
+     92.0,
+     92.0
+    ],
+    "how": "1 cup = 92 g (USDA: 1 cup, sliced)"
+   },
+   {
+    "line": "1/2 cup pecans, roughly chopped",
+    "food": "pecans",
+    "group": "nut",
+    "state": "raw",
+    "sr": {
+     "ndb": "12142",
+     "description": "Nuts, pecans"
+    },
+    "grams": [
+     54.5,
+     54.5
+    ],
+    "how": "1 cup = 109 g (USDA: 1 cup, chopped)"
+   },
+   {
+    "line": "1/2 cup unsweetened shredded coconut",
+    "food": "coconut (dried)",
+    "group": "nut",
+    "state": "raw",
+    "sr": {
+     "ndb": "12108",
+     "description": "Nuts, coconut meat, dried (desiccated), not sweetened"
+    },
+    "grams": [
+     40.0,
+     40.0
+    ],
+    "how": "1 cup = 80 g (Relish estimate)"
+   },
+   {
+    "line": "1/2 cup walnuts, roughly chopped",
+    "food": "walnuts",
+    "group": "nut",
+    "state": "raw",
+    "sr": {
+     "ndb": "12155",
+     "description": "Nuts, walnuts, english"
+    },
+    "grams": [
+     58.5,
+     58.5
+    ],
+    "how": "1 cup = 117 g (USDA: 1 cup, chopped)"
+   },
+   {
+    "line": "1 tsp ground cinnamon",
+    "food": "cinnamon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02010",
+     "description": "Spices, cinnamon, ground"
+    },
+    "grams": [
+     2.6,
+     2.6
+    ],
+    "how": "1 tsp = 2.6 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "3/4 tsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     3.6,
+     3.6
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "1/2 cup maple syrup",
+    "food": "maple syrup",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19353",
+     "description": "Syrups, maple"
+    },
+    "grams": [
+     157.5,
+     157.5
+    ],
+    "how": "1 cup = 315 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/3 cup extra-virgin olive oil",
+    "food": "olive oil",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04053",
+     "description": "Oil, olive, salad or cooking"
+    },
+    "grams": [
+     72.0,
+     72.0
+    ],
+    "how": "1 cup = 216 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 tsp vanilla extract",
+    "food": "vanilla",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02050",
+     "description": "Vanilla extract"
+    },
+    "grams": [
+     4.2,
+     4.2
+    ],
+    "how": "1 tsp = 4.2 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "2/3 cup dried cranberries",
+    "food": "cranberries (dried)",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "09079",
+     "description": "Cranberries, dried, sweetened"
+    },
+    "grams": [
+     106.7,
+     106.7
+    ],
+    "how": "1 cup = 160 g (USDA: 0.25 cup)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 3869.9,
+    "protein_g": 68.4,
+    "carbs_g": 405.9,
+    "fat_g": 238.3,
+    "saturated_fat_g": 46.1,
+    "fiber_g": 58.7,
+    "sugar_g": 186.2,
+    "sodium_mg": 1453.1
+   },
+   "per_serving": {
+    "calories": 322.5,
+    "protein_g": 5.7,
+    "carbs_g": 33.8,
+    "fat_g": 19.9,
+    "saturated_fat_g": 3.8,
+    "fiber_g": 4.9,
+    "sugar_g": 15.5,
+    "sodium_mg": 121.1
+   },
+   "servings": 12,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 243,
+   "dish_g": 835,
+   "share": 0.291,
+   "per_serving_g": 20,
+   "plants": 1,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "honduran-baleadas|regular": {
   "title": "Honduran Baleadas",
   "fingerprint": "9937808709",
@@ -111595,6 +112441,223 @@
    "per_serving_g": 276,
    "plants": 3,
    "veg_per_serving_g": 35,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "kedgeree|regular": {
+  "title": "Kedgeree",
+  "fingerprint": "8cf5fac90c",
+  "ingredients": [
+   {
+    "line": "1 lb smoked haddock fillets",
+    "food": "smoked haddock",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "15035",
+     "description": "Fish, haddock, smoked"
+    },
+    "grams": [
+     453.6,
+     453.6
+    ],
+    "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "2 cups whole milk",
+    "food": "milk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01077",
+     "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+    },
+    "grams": [
+     488.0,
+     488.0
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1  bay leaf",
+    "food": "bay leaf",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02004",
+     "description": "Spices, bay leaf"
+    },
+    "grams": [
+     0.2,
+     0.2
+    ],
+    "how": "1 medium = 0.2 g (Relish estimate)"
+   },
+   {
+    "line": "4  large eggs",
+    "food": "eggs",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01123",
+     "description": "Egg, whole, raw, fresh"
+    },
+    "grams": [
+     200.0,
+     200.0
+    ],
+    "how": "1 large = 50 g (USDA: 1 large)"
+   },
+   {
+    "line": "3 tbsp unsalted butter",
+    "food": "unsalted butter",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01145",
+     "description": "Butter, without salt"
+    },
+    "grams": [
+     42.6,
+     42.6
+    ],
+    "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1  yellow onion, finely chopped",
+    "food": "onion",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11282",
+     "description": "Onions, raw"
+    },
+    "grams": [
+     110.0,
+     110.0
+    ],
+    "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
+   },
+   {
+    "line": "1 tbsp mild curry powder",
+    "food": "curry powder",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02015",
+     "description": "Spices, curry powder"
+    },
+    "grams": [
+     6.3,
+     6.3
+    ],
+    "how": "1 tbsp = 6.3 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1 cup basmati rice, rinsed",
+    "food": "basmati rice",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20044",
+     "description": "Rice, white, long-grain, regular, raw, enriched"
+    },
+    "grams": [
+     185.0,
+     185.0
+    ],
+    "how": "1 cup = 185 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 1/2 cups water",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "1/4 cup heavy cream",
+    "food": "heavy cream",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01053",
+     "description": "Cream, fluid, heavy whipping"
+    },
+    "grams": [
+     59.5,
+     59.5
+    ],
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
+   },
+   {
+    "line": "1/4 cup chopped fresh parsley",
+    "food": "parsley",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11297",
+     "description": "Parsley, fresh"
+    },
+    "grams": [
+     15.0,
+     15.0
+    ],
+    "how": "1 cup = 60 g (USDA: 1 cup chopped)"
+   },
+   {
+    "line": "1  lemon, cut into wedges",
+    "food": "lemon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09150",
+     "description": "Lemons, raw, without peel"
+    },
+    "grams": [
+     58.0,
+     58.0
+    ],
+    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2380.2,
+    "protein_g": 173.4,
+    "carbs_g": 194.7,
+    "fat_g": 97.8,
+    "saturated_fat_g": 51.9,
+    "fiber_g": 9.8,
+    "sugar_g": 33.8,
+    "sodium_mg": 4002.0
+   },
+   "per_serving": {
+    "calories": 595.0,
+    "protein_g": 43.3,
+    "carbs_g": 48.7,
+    "fat_g": 24.4,
+    "saturated_fat_g": 13.0,
+    "fiber_g": 2.4,
+    "sugar_g": 8.4,
+    "sodium_mg": 1000.5
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 110,
+   "dish_g": 1988,
+   "share": 0.055,
+   "per_serving_g": 28,
+   "plants": 1,
+   "veg_per_serving_g": 28,
    "fruit_per_serving_g": 0
   },
   "plant_packed": false
@@ -135355,6 +136418,214 @@
   },
   "plant_packed": false
  },
+ "molletes|regular": {
+  "title": "Molletes",
+  "fingerprint": "e13077430a",
+  "ingredients": [
+   {
+    "line": "4  bolillo rolls or crusty French bread rolls",
+    "food": "dinner rolls",
+    "group": "grain",
+    "state": "raw",
+    "sr": {
+     "ndb": "18342",
+     "description": "Rolls, dinner, plain, commercially prepared (includes brown-and-serve)"
+    },
+    "alternatives": [
+     "dinner rolls",
+     "baguette",
+     "bread"
+    ],
+    "grams": [
+     112.0,
+     112.0
+    ],
+    "how": "1 medium = 28 g (USDA: 1 roll (1 oz))"
+   },
+   {
+    "line": "2 tbsp unsalted butter, softened",
+    "food": "unsalted butter",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01145",
+     "description": "Butter, without salt"
+    },
+    "grams": [
+     28.4,
+     28.4
+    ],
+    "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1 can refried beans (16 oz)",
+    "food": "refried beans",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "16103",
+     "description": "Refried beans, canned, traditional style (includes USDA commodity)"
+    },
+    "grams": [
+     453.6,
+     453.6
+    ],
+    "how": "16 oz container"
+   },
+   {
+    "line": "1 1/2 cups shredded Monterey Jack or Oaxaca cheese",
+    "food": "monterey jack",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01025",
+     "description": "Cheese, monterey"
+    },
+    "alternatives": [
+     "monterey jack",
+     "oaxaca cheese"
+    ],
+    "grams": [
+     169.5,
+     169.5
+    ],
+    "how": "1 cup = 113 g (USDA: 1 cup, shredded)"
+   },
+   {
+    "line": "2  Roma tomatoes, finely diced",
+    "food": "tomatoes",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11529",
+     "description": "Tomatoes, red, ripe, raw, year round average"
+    },
+    "grams": [
+     246.0,
+     246.0
+    ],
+    "how": "1 medium = 123 g (USDA: 1 medium whole (2-3/5\" dia))"
+   },
+   {
+    "line": "1/4  white onion, finely diced",
+    "food": "onion",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11282",
+     "description": "Onions, raw"
+    },
+    "grams": [
+     27.5,
+     27.5
+    ],
+    "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
+   },
+   {
+    "line": "1  jalapeño, finely chopped",
+    "food": "jalapeno",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11979",
+     "description": "Peppers, jalapeno, raw"
+    },
+    "grams": [
+     14.0,
+     14.0
+    ],
+    "how": "1 medium = 14 g (USDA: 1 pepper)"
+   },
+   {
+    "line": "2 tbsp chopped cilantro",
+    "food": "cilantro",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11165",
+     "description": "Coriander (cilantro) leaves, raw"
+    },
+    "grams": [
+     2.0,
+     2.0
+    ],
+    "how": "1 cup = 16 g (USDA: 0.25 cup)"
+   },
+   {
+    "line": "1 tbsp lime juice",
+    "food": "lime juice",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09160",
+     "description": "Lime juice, raw"
+    },
+    "grams": [
+     15.1,
+     15.1
+    ],
+    "how": "1 cup = 242 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/4 tsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     1.2,
+     1.2
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1654.9,
+    "protein_g": 79.2,
+    "carbs_g": 135.3,
+    "fat_g": 91.3,
+    "saturated_fat_g": 51.2,
+    "fiber_g": 23.0,
+    "sugar_g": 18.0,
+    "sodium_mg": 3701.6
+   },
+   "per_serving": {
+    "calories": 413.7,
+    "protein_g": 19.8,
+    "carbs_g": 33.8,
+    "fat_g": 22.8,
+    "saturated_fat_g": 12.8,
+    "fiber_g": 5.7,
+    "sugar_g": 4.5,
+    "sodium_mg": 925.4
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "'bolillo rolls or crusty French bread rolls': worked out with the first option, dinner rolls",
+    "'shredded Monterey Jack or Oaxaca cheese': worked out with the first option, monterey jack",
+    "dinner rolls: sodium varies by brand; USDA's typical value is used",
+    "monterey jack: sodium varies by brand; USDA's typical value is used",
+    "refried beans: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 274,
+   "dish_g": 1069,
+   "share": 0.256,
+   "per_serving_g": 68,
+   "plants": 2,
+   "veg_per_serving_g": 68,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "momos|regular": {
   "title": "Momos (Himalayan Dumplings)",
   "fingerprint": "1859f62a12",
@@ -143590,6 +144861,161 @@
    "plants": 1,
    "veg_per_serving_g": 0,
    "fruit_per_serving_g": 8
+  },
+  "plant_packed": false
+ },
+ "new-york-bagels|regular": {
+  "title": "New York Bagels",
+  "fingerprint": "92d8f14b08",
+  "ingredients": [
+   {
+    "line": "4 cups all-purpose flour",
+    "food": "flour",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     500.0,
+     500.0
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     9.6,
+     9.6
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "1 tsp instant yeast",
+    "food": "yeast",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "18375",
+     "description": "Leavening agents, yeast, baker's, active dry"
+    },
+    "grams": [
+     4.0,
+     4.0
+    ],
+    "how": "1 tsp = 4 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1 tbsp brown sugar",
+    "food": "brown sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19334",
+     "description": "Sugars, brown"
+    },
+    "grams": [
+     13.8,
+     13.8
+    ],
+    "how": "1 cup = 220 g (USDA: 1 cup packed)"
+   },
+   {
+    "line": "1 1/4 cups lukewarm water",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "2 tbsp honey, for the boiling water",
+    "food": "honey",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19296",
+     "description": "Honey"
+    },
+    "grams": [
+     42.0,
+     42.0
+    ],
+    "how": "1 tbsp = 21 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1 tbsp baking soda",
+    "food": "baking soda",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "18372",
+     "description": "Leavening agents, baking soda"
+    },
+    "grams": [
+     13.8,
+     13.8
+    ],
+    "how": "1 cup = 220.8 g (USDA: 1 tsp x 48)"
+   },
+   {
+    "line": "3 tbsp sesame seeds",
+    "food": "sesame seeds",
+    "group": "nut",
+    "state": "raw",
+    "sr": {
+     "ndb": "12023",
+     "description": "Seeds, sesame seeds, whole, dried"
+    },
+    "grams": [
+     27.0,
+     27.0
+    ],
+    "how": "1 tbsp = 9 g (USDA: 1 tbsp)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2167.6,
+    "protein_g": 58.2,
+    "carbs_g": 437.6,
+    "fat_g": 18.6,
+    "saturated_fat_g": 2.7,
+    "fiber_g": 17.8,
+    "sugar_g": 49.3,
+    "sodium_mg": 7517.0
+   },
+   "per_serving": {
+    "calories": 271.0,
+    "protein_g": 7.3,
+    "carbs_g": 54.7,
+    "fat_g": 2.3,
+    "saturated_fat_g": 0.3,
+    "fiber_g": 2.2,
+    "sugar_g": 6.2,
+    "sodium_mg": 939.6
+   },
+   "servings": 8,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 610,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
   },
   "plant_packed": false
  },
@@ -161388,6 +162814,258 @@
    "plants": 1,
    "veg_per_serving_g": 0,
    "fruit_per_serving_g": 1
+  },
+  "plant_packed": false
+ },
+ "poha|regular": {
+  "title": "Kanda Poha",
+  "fingerprint": "eb229ca40e",
+  "ingredients": [
+   {
+    "line": "5 oz thick poha (flattened rice), about 2 cups",
+    "food": "basmati rice",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20044",
+     "description": "Rice, white, long-grain, regular, raw, enriched"
+    },
+    "grams": [
+     141.7,
+     141.7
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "2 tbsp vegetable oil",
+    "food": "vegetable oil",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04044",
+     "description": "Oil, soybean, salad or cooking"
+    },
+    "grams": [
+     27.2,
+     27.2
+    ],
+    "how": "1 tbsp = 13.6 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1/4 cup raw peanuts",
+    "food": "raw peanuts",
+    "group": "nut",
+    "state": "raw",
+    "sr": {
+     "ndb": "16087",
+     "description": "Peanuts, all types, raw"
+    },
+    "grams": [
+     36.5,
+     36.5
+    ],
+    "how": "1 cup = 146 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 tsp black mustard seeds",
+    "food": "mustard seed",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02024",
+     "description": "Spices, mustard seed, ground"
+    },
+    "grams": [
+     2.0,
+     2.0
+    ],
+    "how": "1 tsp = 2 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/2 tsp cumin seeds",
+    "food": "cumin",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02014",
+     "description": "Spices, cumin seed"
+    },
+    "grams": [
+     1.0,
+     1.0
+    ],
+    "how": "1 tsp = 2.1 g (USDA: 1 tsp, whole)"
+   },
+   {
+    "line": "10  fresh curry leaves",
+    "food": "small herbs",
+    "group": "seasoning",
+    "state": "raw",
+    "grams": [
+     5.0,
+     5.0
+    ],
+    "how": "1 leaf = 0.5 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
+   },
+   {
+    "line": "2  green chiles, slit",
+    "food": "chiles",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11670",
+     "description": "Peppers, hot chili, green, raw"
+    },
+    "grams": [
+     90.0,
+     90.0
+    ],
+    "how": "1 medium = 45 g (USDA: 1 pepper)"
+   },
+   {
+    "line": "1  yellow onion, finely chopped",
+    "food": "onion",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11282",
+     "description": "Onions, raw"
+    },
+    "grams": [
+     110.0,
+     110.0
+    ],
+    "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
+   },
+   {
+    "line": "1  small potato, peeled and finely diced",
+    "food": "potatoes",
+    "group": "potato",
+    "state": "raw",
+    "sr": {
+     "ndb": "11352",
+     "description": "Potatoes, flesh and skin, raw"
+    },
+    "grams": [
+     170.0,
+     170.0
+    ],
+    "how": "1 small = 170 g (USDA: 1 Potato small (1-3/4\" to 2-1/2\" dia))"
+   },
+   {
+    "line": "1/2 tsp ground turmeric",
+    "food": "turmeric",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02043",
+     "description": "Spices, turmeric, ground"
+    },
+    "grams": [
+     1.5,
+     1.5
+    ],
+    "how": "1 tsp = 3 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1 tsp sugar",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     4.2,
+     4.2
+    ],
+    "how": "1 tsp = 4.2 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "3/4 tsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     3.6,
+     3.6
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "1 tbsp lemon juice",
+    "food": "lemon juice",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09152",
+     "description": "Lemon juice, raw"
+    },
+    "grams": [
+     15.2,
+     15.2
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tbsp chopped cilantro",
+    "food": "cilantro",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11165",
+     "description": "Coriander (cilantro) leaves, raw"
+    },
+    "grams": [
+     2.0,
+     2.0
+    ],
+    "how": "1 cup = 16 g (USDA: 0.25 cup)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1214.5,
+    "protein_g": 27.0,
+    "carbs_g": 175.1,
+    "fat_g": 47.6,
+    "saturated_fat_g": 7.0,
+    "fiber_g": 12.5,
+    "sugar_g": 17.3,
+    "sodium_mg": 1433.4
+   },
+   "per_serving": {
+    "calories": 303.6,
+    "protein_g": 6.7,
+    "carbs_g": 43.8,
+    "fat_g": 11.9,
+    "saturated_fat_g": 1.8,
+    "fiber_g": 3.1,
+    "sugar_g": 4.3,
+    "sodium_mg": 358.3
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [
+    "fresh curry leaves (no USDA data)"
+   ],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 110,
+   "dish_g": 894,
+   "share": 0.123,
+   "per_serving_g": 28,
+   "plants": 1,
+   "veg_per_serving_g": 28,
+   "fruit_per_serving_g": 0
   },
   "plant_packed": false
  },
@@ -208890,6 +210568,235 @@
   },
   "plant_packed": false
  },
+ "upma|regular": {
+  "title": "Rava Upma",
+  "fingerprint": "6462c9670d",
+  "ingredients": [
+   {
+    "line": "1 cup fine semolina (rava or sooji)",
+    "food": "semolina",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20066",
+     "description": "Semolina, enriched"
+    },
+    "grams": [
+     167.0,
+     167.0
+    ],
+    "how": "1 cup = 167 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tbsp ghee",
+    "food": "ghee",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01003",
+     "description": "Butter oil, anhydrous"
+    },
+    "grams": [
+     25.6,
+     25.6
+    ],
+    "how": "1 tbsp = 12.8 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1 tsp black mustard seeds",
+    "food": "mustard seed",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02024",
+     "description": "Spices, mustard seed, ground"
+    },
+    "grams": [
+     2.0,
+     2.0
+    ],
+    "how": "1 tsp = 2 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1 tsp urad dal",
+    "food": "urad dal",
+    "group": "legume",
+    "state": "dry",
+    "sr": {
+     "ndb": "16083",
+     "description": "Mungo beans, mature seeds, raw"
+    },
+    "grams": [
+     3.5,
+     3.5
+    ],
+    "how": "1 tsp = 3.5 g (Relish estimate)"
+   },
+   {
+    "line": "10  fresh curry leaves",
+    "food": "small herbs",
+    "group": "seasoning",
+    "state": "raw",
+    "grams": [
+     5.0,
+     5.0
+    ],
+    "how": "1 leaf = 0.5 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
+   },
+   {
+    "line": "1  green chile, slit",
+    "food": "chiles",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11670",
+     "description": "Peppers, hot chili, green, raw"
+    },
+    "grams": [
+     45.0,
+     45.0
+    ],
+    "how": "1 medium = 45 g (USDA: 1 pepper)"
+   },
+   {
+    "line": "1 tbsp finely grated ginger",
+    "food": "ginger",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11216",
+     "description": "Ginger root, raw"
+    },
+    "grams": [
+     6.0,
+     6.0
+    ],
+    "how": "1 cup = 96 g (USDA: 0.25 cup slices (1\" dia))"
+   },
+   {
+    "line": "1  yellow onion, finely chopped",
+    "food": "onion",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11282",
+     "description": "Onions, raw"
+    },
+    "grams": [
+     110.0,
+     110.0
+    ],
+    "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
+   },
+   {
+    "line": "1/2 cup frozen peas and carrots",
+    "food": "peas and carrots",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11322",
+     "description": "Peas and carrots, frozen, unprepared"
+    },
+    "grams": [
+     70.0,
+     70.0
+    ],
+    "how": "1 cup = 140 g (USDA: 0.5 cup)"
+   },
+   {
+    "line": "2 1/2 cups water",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "3/4 tsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     3.6,
+     3.6
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "1 tbsp lemon juice",
+    "food": "lemon juice",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09152",
+     "description": "Lemon juice, raw"
+    },
+    "grams": [
+     15.2,
+     15.2
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tbsp chopped cilantro",
+    "food": "cilantro",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11165",
+     "description": "Coriander (cilantro) leaves, raw"
+    },
+    "grams": [
+     2.0,
+     2.0
+    ],
+    "how": "1 cup = 16 g (USDA: 0.25 cup)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 955.3,
+    "protein_g": 27.3,
+    "carbs_g": 148.8,
+    "fat_g": 28.6,
+    "saturated_fat_g": 16.3,
+    "fiber_g": 12.5,
+    "sugar_g": null,
+    "sodium_mg": 1463.8
+   },
+   "per_serving": {
+    "calories": 238.8,
+    "protein_g": 6.8,
+    "carbs_g": 37.2,
+    "fat_g": 7.2,
+    "saturated_fat_g": 4.1,
+    "fiber_g": 3.1,
+    "sugar_g": null,
+    "sodium_mg": 365.9
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [
+    "fresh curry leaves (no USDA data)"
+   ],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 189,
+   "dish_g": 460,
+   "share": 0.41,
+   "per_serving_g": 47,
+   "plants": 3,
+   "veg_per_serving_g": 45,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "uzbek-plov|regular": {
   "title": "Uzbek Plov",
   "fingerprint": "e56530330e",
@@ -212268,6 +214175,194 @@
   ],
   "plant": {
    "unknown": "no food mapping: strained fresh watermelon juice"
+  },
+  "plant_packed": false
+ },
+ "welsh-rarebit|regular": {
+  "title": "Welsh Rarebit",
+  "fingerprint": "7f04f69d09",
+  "ingredients": [
+   {
+    "line": "2 tbsp unsalted butter",
+    "food": "unsalted butter",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01145",
+     "description": "Butter, without salt"
+    },
+    "grams": [
+     28.4,
+     28.4
+    ],
+    "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "2 tbsp all-purpose flour",
+    "food": "flour",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     15.6,
+     15.6
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/2 cup ale or stout",
+    "food": "beer",
+    "group": "liquid",
+    "state": "raw",
+    "sr": {
+     "ndb": "14003",
+     "description": "Alcoholic beverage, beer, regular, all"
+    },
+    "grams": [
+     118.8,
+     118.8
+    ],
+    "how": "1 cup = 237.6 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "2 tsp English mustard or dijon mustard",
+    "food": "dijon mustard",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "02046",
+     "description": "Mustard, prepared, yellow"
+    },
+    "alternatives": [
+     "dijon mustard",
+     "other mustards"
+    ],
+    "grams": [
+     10.0,
+     10.0
+    ],
+    "how": "1 tsp = 5 g (USDA: 1 tsp or 1 packet)"
+   },
+   {
+    "line": "2 tsp Worcestershire sauce",
+    "food": "worcestershire",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "06971",
+     "description": "Sauce, worcestershire"
+    },
+    "grams": [
+     11.5,
+     11.5
+    ],
+    "how": "1 cup = 275 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/8 tsp cayenne pepper",
+    "food": "cayenne",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02031",
+     "description": "Spices, pepper, red or cayenne"
+    },
+    "grams": [
+     0.2,
+     0.2
+    ],
+    "how": "1 tsp = 1.8 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "8 oz sharp cheddar, grated",
+    "food": "cheddar",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01009",
+     "description": "Cheese, cheddar"
+    },
+    "grams": [
+     226.8,
+     226.8
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "1  large egg yolk",
+    "food": "egg yolks",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01125",
+     "description": "Egg, yolk, raw, fresh"
+    },
+    "grams": [
+     17.0,
+     17.0
+    ],
+    "how": "1 large = 17 g (USDA: 1 large)"
+   },
+   {
+    "line": "4 slices sourdough bread, cut thick",
+    "food": "baguette",
+    "group": "grain",
+    "state": "raw",
+    "sr": {
+     "ndb": "18029",
+     "description": "Bread, french or vienna (includes sourdough)"
+    },
+    "grams": [
+     100.0,
+     100.0
+    ],
+    "how": "1 slice = 25 g (Relish estimate)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1570.2,
+    "protein_g": 68.1,
+    "carbs_g": 78.6,
+    "fat_g": 106.0,
+    "saturated_fat_g": 59.3,
+    "fiber_g": 3.1,
+    "sugar_g": 7.1,
+    "sodium_mg": 2322.1
+   },
+   "per_serving": {
+    "calories": 392.6,
+    "protein_g": 17.0,
+    "carbs_g": 19.6,
+    "fat_g": 26.5,
+    "saturated_fat_g": 14.8,
+    "fiber_g": 0.8,
+    "sugar_g": 1.8,
+    "sodium_mg": 580.5
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "'English mustard or dijon mustard': worked out with the first option, dijon mustard",
+    "baguette: sodium varies by brand; USDA's typical value is used",
+    "cheddar: sodium varies by brand; USDA's typical value is used",
+    "dijon mustard: sodium varies by brand; USDA's typical value is used",
+    "worcestershire: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 410,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
   },
   "plant_packed": false
  },

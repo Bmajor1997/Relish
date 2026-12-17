@@ -34526,5 +34526,858 @@
     ],
     "make_ahead": "Best eaten immediately.",
     "variations": []
+  },
+  "poha": {
+    "title": "Kanda Poha",
+    "description": "Maharashtra's favorite breakfast: flattened rice gently steamed with mustard seeds, curry leaves, onion, potato and turmeric, finished with crunchy peanuts, lemon and cilantro.",
+    "servings": 4,
+    "prep_minutes": 10,
+    "cook_minutes": 15,
+    "ingredients": [
+      {
+        "amount": "5",
+        "unit": "oz",
+        "item": "thick poha (flattened rice), about 2 cups"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "vegetable oil"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "raw peanuts"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "black mustard seeds"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "cumin seeds"
+      },
+      {
+        "amount": "10",
+        "unit": "",
+        "item": "fresh curry leaves"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "green chiles, slit"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "yellow onion, finely chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "small potato, peeled and finely diced"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "ground turmeric"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "sugar"
+      },
+      {
+        "amount": "3/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "lemon juice"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "chopped cilantro"
+      }
+    ],
+    "steps": [
+      "Rinse the poha in a sieve under running water for 30 seconds, tossing, until just softened. Drain and let it sit for 5 minutes.",
+      "Heat the oil in a wide pan over medium heat. Fry the peanuts for 2 to 3 minutes, until golden, and lift out.",
+      "Add the mustard seeds to the oil; when they pop, add the cumin seeds, curry leaves and green chiles for 30 seconds.",
+      "Add the onion and potato and cook, covered, for 6 to 8 minutes, stirring now and then, until the potato is tender. Stir in the turmeric.",
+      "Fluff the poha with the sugar and salt, add to the pan and toss over low heat for 2 to 3 minutes, until hot and yellow.",
+      "Stir in the lemon juice and peanuts and serve scattered with cilantro."
+    ],
+    "allergens": [
+      "peanuts"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Use thick poha; thin poha turns to mush when rinsed.",
+      "Leave out the peanuts for a peanut-free poha."
+    ],
+    "make_ahead": "Best eaten fresh.",
+    "variations": []
+  },
+  "aloo-paratha": {
+    "title": "Aloo Paratha",
+    "description": "Punjab's beloved breakfast flatbread: whole wheat dough stuffed with spiced mashed potato, griddled with ghee until blistered and golden and served with yogurt and pickle.",
+    "servings": 4,
+    "prep_minutes": 30,
+    "cook_minutes": 25,
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "whole wheat flour (atta), plus more for rolling"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "kosher salt, divided"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "water"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "lb",
+        "item": "russet potatoes"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "green chiles, finely chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "finely grated ginger"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "chopped cilantro"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "cumin seeds, toasted"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "garam masala"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "amchur (dried mango powder) or 1 tsp lemon juice"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "ghee, melted"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "plain whole-milk yogurt, to serve"
+      }
+    ],
+    "steps": [
+      "Mix the whole wheat flour and 1/2 tsp of the salt with the water and knead for 5 minutes into a soft dough. Cover and rest for 20 minutes.",
+      "Boil the potatoes for 20 to 25 minutes, until tender. Peel, cool for 10 minutes and mash well. Mix with the green chiles, ginger, cilantro, cumin seeds, garam masala, amchur and remaining salt.",
+      "Divide the dough and filling into 8 portions each. Roll a dough ball into a 4-inch round, set the filling in the center, gather the edges over it and pinch to seal.",
+      "Flatten, dust with flour and gently roll into a 7-inch round.",
+      "Cook on a hot cast-iron griddle over medium heat for 1 minute per side, then brush with ghee and cook for 1 to 2 minutes more per side, pressing with a spatula, until golden and blistered.",
+      "Serve hot with the yogurt and pickle."
+    ],
+    "allergens": [
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Make sure the potato filling is cool and dry, or it will tear the dough.",
+      "Use vegetable oil instead of ghee and skip the yogurt for a vegan paratha."
+    ],
+    "make_ahead": "Cooked parathas keep, refrigerated, for 3 days or frozen for 1 month. Reheat on a hot griddle.",
+    "variations": []
+  },
+  "upma": {
+    "title": "Rava Upma",
+    "description": "South India's quick, savory breakfast porridge: toasted semolina cooked with mustard seeds, curry leaves, ginger, green chile and vegetables into a soft, fluffy pilaf.",
+    "servings": 4,
+    "prep_minutes": 10,
+    "cook_minutes": 20,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "fine semolina (rava or sooji)"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "ghee"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "black mustard seeds"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "urad dal"
+      },
+      {
+        "amount": "10",
+        "unit": "",
+        "item": "fresh curry leaves"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "green chile, slit"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "finely grated ginger"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "yellow onion, finely chopped"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "frozen peas and carrots"
+      },
+      {
+        "amount": "2 1/2",
+        "unit": "cups",
+        "item": "water"
+      },
+      {
+        "amount": "3/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "lemon juice"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "chopped cilantro"
+      }
+    ],
+    "steps": [
+      "Toast the semolina in a dry pan over medium-low heat for 5 to 6 minutes, stirring, until fragrant but not browned. Transfer to a plate.",
+      "Heat the ghee in the same pan. Add the mustard seeds; when they pop, add the urad dal and fry for 1 minute, until golden. Add the curry leaves, green chile and ginger for 30 seconds.",
+      "Add the onion and cook for 4 minutes, then the peas and carrots for 2 minutes.",
+      "Pour in the water with the salt and bring to a rolling boil.",
+      "Lower the heat and pour in the semolina in a thin stream, stirring constantly to prevent lumps. Cover and cook on low for 3 minutes, until thick and fluffy.",
+      "Stir in the lemon juice and cilantro and serve hot."
+    ],
+    "allergens": [
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Semolina is made from durum wheat.",
+      "Use coconut oil instead of ghee for a vegan upma."
+    ],
+    "make_ahead": "Best eaten fresh; it firms as it cools. Reheat with a splash of water.",
+    "variations": []
+  },
+  "molletes": {
+    "title": "Molletes",
+    "description": "A Mexican breakfast and snack favorite: split, buttered bolillo rolls spread with refried beans and melted cheese, topped with fresh pico de gallo.",
+    "servings": 4,
+    "prep_minutes": 10,
+    "cook_minutes": 10,
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "",
+        "item": "bolillo rolls or crusty French bread rolls"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "unsalted butter, softened"
+      },
+      {
+        "amount": "1",
+        "unit": "can",
+        "item": "refried beans (16 oz)"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "shredded Monterey Jack or Oaxaca cheese"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "Roma tomatoes, finely diced"
+      },
+      {
+        "amount": "1/4",
+        "unit": "",
+        "item": "white onion, finely diced"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "jalapeño, finely chopped"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "chopped cilantro"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "lime juice"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      }
+    ],
+    "steps": [
+      "For the pico de gallo, mix the tomatoes, onion, jalapeño, cilantro, lime juice and salt.",
+      "Heat the broiler. Split the bolillo rolls lengthwise and spread the cut sides with butter.",
+      "Toast cut-side up under the broiler for 2 to 3 minutes, until golden.",
+      "Warm the refried beans in a small pan, then spread them thickly over the toasted rolls.",
+      "Top with the cheese and broil for 3 to 4 minutes, until melted and bubbling.",
+      "Spoon the pico de gallo over and serve hot."
+    ],
+    "allergens": [
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Canned refried beans can contain lard; check the label for a vegetarian version.",
+      "A spoonful of salsa verde or a few slices of chorizo make them heartier."
+    ],
+    "make_ahead": "Make the pico up to 1 day ahead. Assemble and broil just before serving.",
+    "variations": []
+  },
+  "conchas": {
+    "title": "Conchas",
+    "description": "Mexico's iconic pan dulce: soft, lightly sweet brioche-like buns crowned with a crumbly sugar topping scored to look like a seashell.",
+    "servings": 12,
+    "prep_minutes": 40,
+    "cook_minutes": 22,
+    "ingredients": [
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "whole milk, warmed to 110°F"
+      },
+      {
+        "amount": "2 1/4",
+        "unit": "tsp",
+        "item": "instant yeast"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "large eggs"
+      },
+      {
+        "amount": "3 1/2",
+        "unit": "cups",
+        "item": "all-purpose flour, divided"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "ground cinnamon"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "unsalted butter, softened, for the dough"
+      },
+      {
+        "amount": "2/3",
+        "unit": "cup",
+        "item": "powdered sugar"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "unsalted butter, softened, for the topping"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "unsweetened cocoa powder"
+      }
+    ],
+    "steps": [
+      "Mix the warm milk, yeast, sugar and eggs. Add 3 cups of the flour, the salt and cinnamon and knead for 5 minutes, then knead in the 1/2 cup butter a little at a time for 5 minutes more, until smooth and elastic. Cover and let rise for 1 1/2 hours, until doubled.",
+      "For the topping, mix the remaining 1/2 cup flour, powdered sugar, 1/3 cup butter and vanilla into a smooth paste. Divide in half and knead the cocoa into one half.",
+      "Divide the dough into 12 balls and set them on two lined sheet pans.",
+      "Roll a walnut-size piece of topping between plastic wrap into a thin round, press onto each bun and score in a shell pattern with a knife or concha cutter.",
+      "Let rise for 1 hour, until puffy. Heat the oven to 375°F.",
+      "Bake for 18 to 22 minutes, until the buns are golden underneath and sound hollow. Cool on a rack."
+    ],
+    "wait_minutes": 150,
+    "wait_for": "rising twice",
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Don't cut too deeply into the topping or it will slide off."
+    ],
+    "make_ahead": "Best on the day they're baked. Keep airtight for 2 days or freeze for 1 month.",
+    "variations": []
+  },
+  "homemade-granola": {
+    "title": "Maple Nut Granola",
+    "description": "Big, crunchy clusters of oats, almonds, pecans, walnuts and coconut, baked with maple syrup and olive oil until golden, with dried cranberries stirred in.",
+    "servings": 12,
+    "prep_minutes": 10,
+    "cook_minutes": 30,
+    "ingredients": [
+      {
+        "amount": "3",
+        "unit": "cups",
+        "item": "old-fashioned rolled oats"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "raw almonds, roughly chopped"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "pecans, roughly chopped"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "unsweetened shredded coconut"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "walnuts, roughly chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "ground cinnamon"
+      },
+      {
+        "amount": "3/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "maple syrup"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "extra-virgin olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "2/3",
+        "unit": "cup",
+        "item": "dried cranberries"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 325°F and line a sheet pan with parchment.",
+      "Mix the oats, almonds, pecans, walnuts, shredded coconut, cinnamon and salt.",
+      "Whisk the maple syrup, olive oil and vanilla and stir into the oats until evenly coated.",
+      "Spread in an even layer, pressing it down firmly.",
+      "Bake for 25 to 30 minutes, rotating the pan halfway, until golden. Don't stir.",
+      "Cool completely on the pan, then break into clusters and stir in the dried cranberries."
+    ],
+    "allergens": [
+      "tree nuts"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Oats are often processed alongside wheat; choose oats labeled gluten-free if that matters.",
+      "Pressing the granola flat and not stirring it during baking makes big clusters. It's naturally vegan."
+    ],
+    "make_ahead": "Keep airtight at room temperature for 3 weeks.",
+    "variations": []
+  },
+  "kedgeree": {
+    "title": "Kedgeree",
+    "description": "A Victorian British breakfast with Anglo-Indian roots: flaky smoked haddock and curried buttery rice, folded with soft-boiled eggs, parsley and lemon.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 30,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "lb",
+        "item": "smoked haddock fillets"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "whole milk"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "bay leaf"
+      },
+      {
+        "amount": "4",
+        "unit": "",
+        "item": "large eggs"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "unsalted butter"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "yellow onion, finely chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "mild curry powder"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "basmati rice, rinsed"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "water"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "heavy cream"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "chopped fresh parsley"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "lemon, cut into wedges"
+      }
+    ],
+    "steps": [
+      "Put the smoked haddock in a wide pan with the milk and bay leaf. Simmer gently for 5 to 6 minutes, until it flakes and reaches 145°F. Lift out, flake, discarding skin and bones.",
+      "Boil the eggs for 8 minutes, cool in cold water, peel and quarter.",
+      "Melt the butter in a saucepan and cook the onion for 6 to 8 minutes, until soft. Stir in the curry powder for 1 minute, then the basmati rice.",
+      "Add the water and 1/2 cup of the haddock-poaching milk. Cover and simmer for 12 minutes, then let it stand off the heat for 5 minutes.",
+      "Fold in the haddock and cream and warm through for 2 minutes.",
+      "Top with the eggs and parsley and serve with lemon wedges."
+    ],
+    "allergens": [
+      "eggs",
+      "fish",
+      "milk"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Look for undyed smoked haddock; smoked cod or hot-smoked salmon also work.",
+      "Smoked fish is salty, so taste before adding any salt."
+    ],
+    "make_ahead": "Best eaten fresh. Cool and refrigerate leftovers within 1 hour and reheat until steaming, 165°F.",
+    "variations": []
+  },
+  "welsh-rarebit": {
+    "title": "Welsh Rarebit",
+    "description": "Britain's savory cheese toast: a rich sauce of sharp cheddar, ale, mustard and Worcestershire spread thickly on toast and broiled until bubbling and blistered.",
+    "servings": 4,
+    "prep_minutes": 10,
+    "cook_minutes": 10,
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "unsalted butter"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "ale or stout"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "English mustard or dijon mustard"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "Worcestershire sauce"
+      },
+      {
+        "amount": "1/8",
+        "unit": "tsp",
+        "item": "cayenne pepper"
+      },
+      {
+        "amount": "8",
+        "unit": "oz",
+        "item": "sharp cheddar, grated"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "large egg yolk"
+      },
+      {
+        "amount": "4",
+        "unit": "slices",
+        "item": "sourdough bread, cut thick"
+      }
+    ],
+    "steps": [
+      "Heat the broiler. Melt the butter in a saucepan over medium heat, stir in the flour and cook for 1 minute.",
+      "Whisk in the ale, mustard, Worcestershire sauce and cayenne and simmer for 2 minutes, until thick.",
+      "Off the heat, stir in the cheddar until melted, then the egg yolk. Cool for 5 minutes until spreadable.",
+      "Toast the sourdough on both sides.",
+      "Spread the cheese mixture thickly over the toast, right to the edges.",
+      "Broil for 3 to 4 minutes, until bubbling, golden and blistered and the sauce is piping hot, 160°F. Serve at once."
+    ],
+    "allergens": [
+      "eggs",
+      "fish",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Beer contains gluten; use milk instead of ale for a beer-free version. Worcestershire sauce contains anchovies.",
+      "Top with a fried egg to make a \"buck rarebit.\""
+    ],
+    "make_ahead": "Make the cheese mixture up to 3 days ahead and refrigerate; spread and broil to serve.",
+    "variations": []
+  },
+  "new-york-bagels": {
+    "title": "New York Bagels",
+    "description": "Chewy, glossy, deeply flavored bagels made the New York way: cold-fermented overnight, boiled, then baked hot and topped with seeds.",
+    "servings": 8,
+    "prep_minutes": 45,
+    "cook_minutes": 25,
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "instant yeast"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "brown sugar"
+      },
+      {
+        "amount": "1 1/4",
+        "unit": "cups",
+        "item": "lukewarm water"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "honey, for the boiling water"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "baking soda"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "sesame seeds"
+      }
+    ],
+    "steps": [
+      "Mix the flour, salt, yeast, brown sugar and water and knead for 10 minutes into a firm, smooth dough. Cover and rest for 1 hour.",
+      "Divide into 8 pieces. Roll each into a 10-inch rope, wrap it around your hand, overlap the ends and roll them together to seal.",
+      "Set on a lightly oiled, parchment-lined sheet pan, cover well and refrigerate for 12 to 24 hours.",
+      "Heat the oven to 450°F. Bring a large pot of water to a boil with the honey and baking soda.",
+      "Boil the bagels 2 or 3 at a time for 1 minute per side. Drain, dip the tops in sesame seeds and return to the sheet pan.",
+      "Bake for 18 to 22 minutes, until deep golden brown. Cool for 20 minutes before slicing."
+    ],
+    "wait_minutes": 780,
+    "wait_for": "resting the dough and the overnight cold rise",
+    "allergens": [
+      "sesame",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "High-protein bread flour gives an even chewier bagel; use the same amount.",
+      "Bagels are ready to boil when one floats within 10 seconds in a bowl of cold water."
+    ],
+    "make_ahead": "Best on the day they're baked. Slice and freeze for up to 3 months; toast from frozen.",
+    "variations": []
+  },
+  "beignets": {
+    "title": "New Orleans Beignets",
+    "description": "The French Quarter's famous breakfast: pillowy, square yeast doughnuts fried until puffed and golden and buried under powdered sugar.",
+    "servings": 8,
+    "prep_minutes": 30,
+    "cook_minutes": 20,
+    "ingredients": [
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "lukewarm water"
+      },
+      {
+        "amount": "2 1/4",
+        "unit": "tsp",
+        "item": "instant yeast"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "evaporated milk"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "large egg"
+      },
+      {
+        "amount": "3 1/2",
+        "unit": "cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "3/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "unsalted butter, softened"
+      },
+      {
+        "amount": "6",
+        "unit": "cups",
+        "item": "vegetable oil, for frying"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "powdered sugar"
+      }
+    ],
+    "steps": [
+      "Mix the water, yeast, sugar, evaporated milk and egg. Add the flour, salt and butter and knead for 5 minutes into a soft dough. Cover and let rise for 1 1/2 hours, until doubled.",
+      "Roll the dough 1/4 inch thick and cut into 2 1/2-inch squares.",
+      "Heat the oil in a heavy, deep pot to 360°F, no more than half full.",
+      "Fry a few beignets at a time for 1 to 2 minutes per side, until puffed and golden brown.",
+      "Drain on paper towels.",
+      "Pile onto plates and dust very generously with powdered sugar. Serve hot, with café au lait."
+    ],
+    "wait_minutes": 90,
+    "wait_for": "rising the dough",
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Frying safety: keep a lid nearby and never leave hot oil unattended.",
+      "The dough can rise slowly in the fridge overnight instead."
+    ],
+    "make_ahead": "Best eaten within minutes of frying. Refrigerate the dough for up to 2 days.",
+    "variations": []
   }
 }

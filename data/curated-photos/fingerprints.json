@@ -175,6 +175,22 @@
   "phash": "f116674f0ddac123",
   "sha256": "2055fab688c0972a71e09794f85b22f219312ed482d7a4b402c32e28de338f61"
  },
+ "aloo-paratha.jpg": {
+  "crops": [
+   "a21cf2e1a9953b53",
+   "528e1e30fd544f2b",
+   "46b8448b69adab97",
+   "6d831af2e2b83953",
+   "55eba5a8151c5b53",
+   "087c6985addd6b43",
+   "bc460d9975e4c70b",
+   "e228a1998bc5abb7",
+   "aded837a4280d8eb",
+   "01ba7d7857686b43"
+  ],
+  "phash": "c11a14eaf1a8abf3",
+  "sha256": "037141afc417a12d137d33b9747c66740f96c127b1b608dc73e8a3e6dcbdbd87"
+ },
  "amaretto-sour.jpg": {
   "crops": [
    "c9c9e8ccfc54b889",
@@ -1118,6 +1134,22 @@
   ],
   "phash": "7317a6b026697aa5",
   "sha256": "a51e39f44d2b7fde3973cbd8816fbe99d5e6e4adfa9c328b59ee645d4240e78d"
+ },
+ "beignets.jpg": {
+  "crops": [
+   "5760f699612cf1c3",
+   "3bb01ecdb9841973",
+   "a5ca24bad35da127",
+   "8c5a62fe5868f1c3",
+   "a8de194927bcd1c3",
+   "67e6b41a2ba6d143",
+   "9b9216277152cd3b",
+   "3fbc5820139d6d27",
+   "a6ac19e6d4aaf143",
+   "6366a7e296dc4343"
+  ],
+  "phash": "83762eba415c31f3",
+  "sha256": "f1ba77f71f1c3ee0558e626ed37b0a5171429117150ef0615983155b0e7197e1"
  },
  "belgian-waffles.jpg": {
   "crops": [
@@ -4079,6 +4111,22 @@
   "phash": "f92011be360e61fb",
   "sha256": "f40d28e24977935125ab034e4f85e14b4591f5e228b492a48e353f4fe3601e37"
  },
+ "conchas.jpg": {
+  "crops": [
+   "aef01be1a1171b39",
+   "467acfb11547cb09",
+   "6e24f34a49adb351",
+   "496ed61ae8a55b29",
+   "512f69e515165b69",
+   "141321adc55f5be9",
+   "2f387dd19843e1c5",
+   "4c46239bd96d2753",
+   "1129ec5a2aa55fe9",
+   "7c9e50525b1aaba9"
+  ],
+  "phash": "c096da7a69a78359",
+  "sha256": "5e410c38ebfd1ee63dbfabe47233582a40e2dceffc4c8fb43fb95cf252f0cf36"
+ },
  "continental-sour.jpg": {
   "crops": [
    "c3401b3f84dd48fb",
@@ -6959,6 +7007,22 @@
   "phash": "9c3cd702213f5657",
   "sha256": "c597a316b017fe1076fd295e7110f77865f0715d0681fcd6b0671ae80e878fcd"
  },
+ "homemade-granola.jpg": {
+  "crops": [
+   "916805c55715cbfd",
+   "5b9df27103412b1f",
+   "61d18d2db7e51705",
+   "6ab93b25c10783dd",
+   "6042855a37a9eafd",
+   "9eca6e055a3783c9",
+   "a791d2b183211f9f",
+   "e0743c695685d2f5",
+   "de463131e55707c9",
+   "bd1be16a2781cad1"
+  ],
+  "phash": "391ae9e9058147fd",
+  "sha256": "06af645aefda3adeca8bb3aa6f36199c1b51bdab2e291749b7804126f6cd6ae8"
+ },
  "honduran-baleadas.jpg": {
   "crops": [
    "895b1f05d55e0f49",
@@ -7934,6 +7998,22 @@
   ],
   "phash": "290c3f3ed9f205c3",
   "sha256": "2b47f422aec83189f04d92055ae61cdda6627c013bfdcf0aa45cba7755f234c0"
+ },
+ "kedgeree.jpg": {
+  "crops": [
+   "b7a0d44336c9c5ad",
+   "d7fc74f1d2016107",
+   "6e422d8ae40bbbe9",
+   "5e1fbadc2290c91d",
+   "c056033e99dac53f",
+   "d015486f32d949fd",
+   "8df894f3688115e7",
+   "e64af52a16e33389",
+   "965e7eb0443249bd",
+   "da1fa190c14e05ff"
+  ],
+  "phash": "7b54e9f67100e10f",
+  "sha256": "fea4085d9326332b0c17f9f0ead70ec9e26f517c4f26127dba4ea736445f4585"
  },
  "kentucky-hot-brown.jpg": {
   "crops": [
@@ -9631,6 +9711,22 @@
   "phash": "256157b262d803ff",
   "sha256": "8b70854814296bbd5f29bacad29d8283ab5b1433e664552423b46440480d440f"
  },
+ "molletes.jpg": {
+  "crops": [
+   "46ea1d7c7ca418d9",
+   "e22dc63eacfc6809",
+   "1e527da8d869b331",
+   "3146e3076eacc4dd",
+   "b91ce57aa18053db",
+   "2e81b954e89553db",
+   "821aed7e9cf8a981",
+   "125ac12cb2c9a7f7",
+   "2ab103875eec7cc9",
+   "3806e1bb15164bdf"
+  ],
+  "phash": "e342a50e6deca98d",
+  "sha256": "8d0f5b2067cc96eecc746ab27d8f639f229e42755cac40b27f31672b91899aed"
+ },
  "momos.jpg": {
   "crops": [
    "d170a95ea1b81f47",
@@ -10126,6 +10222,22 @@
   ],
   "phash": "2b568710770ae8f7",
   "sha256": "55ade4389705edfe3cd78b5a14b886ca315aab182c7a352fd41edd175616a0bf"
+ },
+ "new-york-bagels.jpg": {
+  "crops": [
+   "4cf91fc0982761cf",
+   "b419ca78ec93b163",
+   "dcc3f50130edc11f",
+   "9f84bf15c81425cf",
+   "b916c0e81727e1cf",
+   "1c1bdb0649b7a18f",
+   "6065a5f09ce399b3",
+   "0062c7e4728d1ff7",
+   "1fdfc43d18083787",
+   "310e41fbb723498f"
+  ],
+  "phash": "e80f05f89c2575c7",
+  "sha256": "8e93f61d504323b3d13abce2fcc47c36efeeab49c7b4782e756b3a23dee70630"
  },
  "new-york-sour.jpg": {
   "crops": [
@@ -11502,6 +11614,22 @@
   ],
   "phash": "534ad6d66725348b",
   "sha256": "1aaddcf9d132aa312778d3a9d2804577b6a5d595f928234d5fe3c2f62df792de"
+ },
+ "poha.jpg": {
+  "crops": [
+   "6da09d06be2a27cb",
+   "a57c4d820fa8d72d",
+   "9d54282e7652af8b",
+   "9347e141ae3a23cf",
+   "b29f433e4b2065cd",
+   "4882da2e7aab27cd",
+   "1c98ad030fa97bd5",
+   "b5d2e62a06532b6b",
+   "40d32721cdaaab6f",
+   "782da0dcc9265dcd"
+  ],
+  "phash": "717dc1a613522f8b",
+  "sha256": "594c02ba387c42c129ccd9c4030f380997753917599a99907863042a37a04233"
  },
  "pomegranate-black-tea-vodka-collins.jpg": {
   "crops": [
@@ -14927,6 +15055,22 @@
   "phash": "fd523cacea41f0a1",
   "sha256": "4df5916f16f9f736ca175ff6eac48815fca5cf760f8da51dab12e51f2985817a"
  },
+ "upma.jpg": {
+  "crops": [
+   "4f1eb5d456422bc9",
+   "0dce54f88682ef69",
+   "d5f46504fcd65a11",
+   "b5e11db5955606c9",
+   "16f4c0564b6eabc9",
+   "a25f16c06eaaeb49",
+   "0ae16ad87a80bfb5",
+   "9e624c6e2cb6da43",
+   "d057c11d9556be49",
+   "a08f5f3e8b945b41"
+  ],
+  "phash": "c90d91bc9584ebd9",
+  "sha256": "116b7cf4f1f40220afed5bed5e41c20e91cda20b3930e947299c3df958f21ab6"
+ },
  "uzbek-plov.jpg": {
   "crops": [
    "8cfcd86bc9053917",
@@ -15166,6 +15310,22 @@
   ],
   "phash": "da9d1adadc057849",
   "sha256": "d9595d7934c40dafa743758744ce3735662aed3e3c24593644e4b4c3e95be650"
+ },
+ "welsh-rarebit.jpg": {
+  "crops": [
+   "07305e86ed90b5f3",
+   "d3fc02e23dd0d41b",
+   "af50961e99aaad83",
+   "fa853106afce8473",
+   "f8ce83e8f1143173",
+   "ee12eace6150b4e3",
+   "fe6886a31d28ec8b",
+   "b40c52ea5baa8977",
+   "e2dac9318e4d14f3",
+   "681731689b1ee3e3"
+  ],
+  "phash": "b97c02465bacad53",
+  "sha256": "2c2db51616aa973a1b08447a517e69fa3b26256d908dc4a9c4dfdade4c2d9391"
  },
  "west-african-egusi-soup.jpg": {
   "crops": [
