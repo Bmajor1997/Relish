@@ -1247,6 +1247,22 @@
   "phash": "a55a44494d3fa3b5",
   "sha256": "3564603ea33a9a4c7b27e11663a2592861576cc647ad873ea24ad13a726d7745"
  },
+ "black-forest-cake.jpg": {
+  "crops": [
+   "1c17c3a33a896f35",
+   "8e833319da2da799",
+   "f0e70703545b8ee5",
+   "c21c1ec3725a8f75",
+   "a3c2a93a1ccd2775",
+   "ebc503813acdcf31",
+   "c591191d6eb71369",
+   "33c9574314f1fa0d",
+   "e505a8fcc33a0f33",
+   "6bfc354685c13671"
+  ],
+  "phash": "0c14a37256dbef31",
+  "sha256": "ed031f69d1879dd2e3d5f3a28b1e084533e12fa532cda4d660653e44a8e2dfd5"
+ },
  "black-russian.jpg": {
   "crops": [
    "81f8ee68542bd3a5",
@@ -1919,6 +1935,22 @@
   "phash": "289ca6c4476cfed1",
   "sha256": "89a934fbd8abe4f59fb87c29ae00740b9b28e3cc1094c19ff1a138b0b7dd0caa"
  },
+ "brigadeiros.jpg": {
+  "crops": [
+   "0bd01f2b6ca9e85d",
+   "c17acfd184013cbf",
+   "5ba4fd43d82b0a95",
+   "d4a3d097122de95d",
+   "e02fa96a05abd45d",
+   "f5a1fcade00d806d",
+   "0bf9dec1d8011e57",
+   "5c93245b542bfa35",
+   "e545561296b38d6d",
+   "f42f005e1d8b647d"
+  ],
+  "phash": "e0b6b756042b7c55",
+  "sha256": "f2f95cb053cfbef9a8ae906ca563a85db83dd1ab7f914f3f2b4b49e95b0d9163"
+ },
  "broccoli-cheddar-quinoa-bake.jpg": {
   "crops": [
    "c39a2f6a678a0967",
@@ -2366,6 +2398,22 @@
   ],
   "phash": "4ff04fb45c46912b",
   "sha256": "f660fe193440a60ab1aea1db6ed83ab3f4c330cbc503ac5ae251fbf64a1171ea"
+ },
+ "cannoli.jpg": {
+  "crops": [
+   "cd460e69eee1901f",
+   "2de2868d3e7950c7",
+   "990efc4b1c0324ff",
+   "33f1c60c6eeac117",
+   "063cf9f2d1d0151f",
+   "e805beb903d1931f",
+   "de33628d1bb9a823",
+   "d449dcc34e6f8705",
+   "1537d1467e4cc317",
+   "c8450716bda23d3f"
+  ],
+  "phash": "b1c4094eeff2b107",
+  "sha256": "1eec4ef2d4d2f25cea2d5a7d714729bf713b7e06e25cfa3a7742356a29dee6ba"
  },
  "cantaloupe-lime-gin-cooler.jpg": {
   "crops": [
@@ -3486,6 +3534,22 @@
   ],
   "phash": "014d257c517233ff",
   "sha256": "7d359fae1a0d443f6bdfb7e3ffa98b7c89fe1a9ab6c4f7943ce7bae551d5dfc2"
+ },
+ "chocolate-lava-cake.jpg": {
+  "crops": [
+   "a99c25b4d401ab7f",
+   "e54c019e5ee9311f",
+   "6b78ade074330be1",
+   "564a8e2dfc10a1fd",
+   "725472d60301eb7f",
+   "5c91f2605a0be3f5",
+   "c6398a583e711b8f",
+   "28cf2c1f64a3bb0d",
+   "d6e22e8df51009f5",
+   "1e859adc8925e575"
+  ],
+  "phash": "da8d292c94a0eb3f",
+  "sha256": "e6a4f1bae4e219564b3cffd74b855326500093c10f62cc1744fda5b1525ed3c8"
  },
  "choripan.jpg": {
   "crops": [
@@ -6447,6 +6511,22 @@
   "phash": "82a4941e6f4d78db",
   "sha256": "253a0348b7e80fdbb5c72361dbfb7ddb70e521d75d9a496c107c37d5cab1784c"
  },
+ "gulab-jamun.jpg": {
+  "crops": [
+   "f36ca4b041555b9d",
+   "3ba6f45ca0100bff",
+   "064c6d6095adbb5d",
+   "19534fb4a0455f9d",
+   "ad11904b555f1bad",
+   "560594d06b47fb1d",
+   "fa3af0ec41d00737",
+   "6c59894fb7ada211",
+   "56195a6f9405579d",
+   "4e422c2fd4bc9b95"
+  ],
+  "phash": "1b4bbe38e1a403ed",
+  "sha256": "48795ada5b99aba3d45ac57af41b9ab78655c04c0f0e859770b0d05ecc2211fd"
+ },
  "gumbo.jpg": {
   "crops": [
    "75e9b3489cac5153",
@@ -6494,6 +6574,22 @@
   ],
   "phash": "1ee016a1bed16f07",
   "sha256": "0def247876bd5074f9e45735364fa93bb92d5c056e9213b9532f8c17720a70b2"
+ },
+ "halo-halo.jpg": {
+  "crops": [
+   "5269694d6e47152f",
+   "7ab9a5edb6330007",
+   "16838b994e07ad5f",
+   "a596b21948e2d72f",
+   "290d5e24a695b72f",
+   "8ce92d0c0646d7bf",
+   "b7ddd1f632530103",
+   "f0b31bb1187c8d59",
+   "9c2596d29988c7af",
+   "9e0ae2256359bd2d"
+  ],
+  "phash": "1632dbd94ee1070f",
+  "sha256": "9675c8a95ef49999b921f684f2eb7745ec31805b8c701a0d4f2582d9d1703000"
  },
  "hanky-panky.jpg": {
   "crops": [
@@ -7807,6 +7903,22 @@
   "phash": "51cb83199ef58595",
   "sha256": "381c40594dde325ceed7f18922939611e5aca2d5ae2fcd4ad0f33270bb847ac7"
  },
+ "kunafa.jpg": {
+  "crops": [
+   "5aaf57499b92092b",
+   "ae570bbd4b4281a7",
+   "d05505997336d9cb",
+   "8568bef4ed93012b",
+   "a5d548af9216692f",
+   "699597491fd2252d",
+   "4d8b395d71e87113",
+   "13cdcd214bc6999b",
+   "2d954896c15bd3ad",
+   "6879b49782ad292f"
+  ],
+  "phash": "6a07346dbb97414b",
+  "sha256": "86e9563a4307d9c9cb687f23bed4a3aab3f4261492a30f7fa82e80b2515d129d"
+ },
  "kung-pao-chicken.jpg": {
   "crops": [
    "fcc87810ca636b75",
@@ -9119,6 +9231,22 @@
   "phash": "ebd8563c0caae951",
   "sha256": "a2739275b566ed1e9f47d6d49520382c8ed7f147d29414d3ce124370e1cc2fb8"
  },
+ "mochi-ice-cream.jpg": {
+  "crops": [
+   "89387bb270caa9f1",
+   "c19c0bfaf866c159",
+   "7bd0f352811e69e1",
+   "e6852d7f7060a971",
+   "72f780f4c08e91f5",
+   "f9397812508e9df1",
+   "2d6c0d38fcb265c9",
+   "4302374e65f8cbad",
+   "3962c6aff36081f1",
+   "9c19286d8f3e7171"
+  ],
+  "phash": "ec0d033ff05ea931",
+  "sha256": "ec7659d819248ed5cfbc915f2bade1e2743106f7583d012e7b95d94603159373"
+ },
  "mohinga.jpg": {
   "crops": [
    "bde0d9322589256f",
@@ -10318,6 +10446,22 @@
   ],
   "phash": "4381d2bc87743de3",
   "sha256": "d035dd72ca9d81c4c7f6bda20fb2331b910e4d0811b67cc2714f77cfab757bfd"
+ },
+ "pavlova.jpg": {
+  "crops": [
+   "7ac49f31a1287477",
+   "b87047f9fde00613",
+   "d20c3d63436a54ef",
+   "1d78c8cef1291477",
+   "813f31f8095c5577",
+   "55425d71a13c34f7",
+   "fe18774d7f640203",
+   "6965690b8b92a4bf",
+   "445db8885f213cf7",
+   "2152810c5f5e57f7"
+  ],
+  "phash": "50dc01fee9fa0527",
+  "sha256": "914b9946efced92dea6f0b9afcd77ab1bf3e9331e1447ff743f2dc85957f3a5c"
  },
  "peach-black-pepper-rum-smash.jpg": {
   "crops": [
@@ -11550,6 +11694,22 @@
   ],
   "phash": "0907c0ffed825679",
   "sha256": "ba4fbde43d122c0efe11b289269d9b80a6e1879366b3286a89c2cf0b828c24f9"
+ },
+ "red-velvet-cake.jpg": {
+  "crops": [
+   "93649b3592dc0fc9",
+   "4bbe6197d80ce721",
+   "73c43bcd22b01d9b",
+   "f8b5508f31d00fcb",
+   "649be532d8a44fc9",
+   "9d4c4cb1f0582f4f",
+   "a41ed48fecb45315",
+   "c1b270cb67663873",
+   "9c48918aa5f1de4f",
+   "bd9b645a4c342f49"
+  ],
+  "phash": "75d44d27b034c7c9",
+  "sha256": "d33bf055f88d8641bb24f19f0ad1a5feeab114fe39bf943902e557a25267e7d2"
  },
  "remember-the-maine.jpg": {
   "crops": [

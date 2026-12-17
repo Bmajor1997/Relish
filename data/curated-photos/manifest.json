@@ -6714,6 +6714,76 @@
       "names": [
         "Boston Cream Pie"
       ]
+    },
+    {
+      "file": "red-velvet-cake.jpg",
+      "kind": "meal",
+      "names": [
+        "Red Velvet Cake"
+      ]
+    },
+    {
+      "file": "chocolate-lava-cake.jpg",
+      "kind": "meal",
+      "names": [
+        "Chocolate Lava Cakes"
+      ]
+    },
+    {
+      "file": "pavlova.jpg",
+      "kind": "meal",
+      "names": [
+        "Pavlova"
+      ]
+    },
+    {
+      "file": "gulab-jamun.jpg",
+      "kind": "meal",
+      "names": [
+        "Gulab Jamun"
+      ]
+    },
+    {
+      "file": "kunafa.jpg",
+      "kind": "meal",
+      "names": [
+        "Kunafa"
+      ]
+    },
+    {
+      "file": "cannoli.jpg",
+      "kind": "meal",
+      "names": [
+        "Sicilian Cannoli"
+      ]
+    },
+    {
+      "file": "black-forest-cake.jpg",
+      "kind": "meal",
+      "names": [
+        "Black Forest Cake"
+      ]
+    },
+    {
+      "file": "mochi-ice-cream.jpg",
+      "kind": "meal",
+      "names": [
+        "Mochi Ice Cream"
+      ]
+    },
+    {
+      "file": "halo-halo.jpg",
+      "kind": "meal",
+      "names": [
+        "Halo-Halo"
+      ]
+    },
+    {
+      "file": "brigadeiros.jpg",
+      "kind": "meal",
+      "names": [
+        "Brigadeiros"
+      ]
     }
   ],
   "retired_ids": {

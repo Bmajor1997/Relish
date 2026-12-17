@@ -4696,6 +4696,16 @@ export const COLLECTION: CollectionDish[] = [
   { id: "banana-pudding", name: "Southern Banana Pudding", kind: "meal", aliases: [], source: require("../../assets/collection/banana-pudding.jpg") },
   { id: "peach-cobbler", name: "Peach Cobbler", kind: "meal", aliases: [], source: require("../../assets/collection/peach-cobbler.jpg") },
   { id: "boston-cream-pie", name: "Boston Cream Pie", kind: "meal", aliases: [], source: require("../../assets/collection/boston-cream-pie.jpg") },
+  { id: "red-velvet-cake", name: "Red Velvet Cake", kind: "meal", aliases: [], source: require("../../assets/collection/red-velvet-cake.jpg") },
+  { id: "chocolate-lava-cake", name: "Chocolate Lava Cakes", kind: "meal", aliases: [], source: require("../../assets/collection/chocolate-lava-cake.jpg") },
+  { id: "pavlova", name: "Pavlova", kind: "meal", aliases: [], source: require("../../assets/collection/pavlova.jpg") },
+  { id: "gulab-jamun", name: "Gulab Jamun", kind: "meal", aliases: [], source: require("../../assets/collection/gulab-jamun.jpg") },
+  { id: "kunafa", name: "Kunafa", kind: "meal", aliases: [], source: require("../../assets/collection/kunafa.jpg") },
+  { id: "cannoli", name: "Sicilian Cannoli", kind: "meal", aliases: [], source: require("../../assets/collection/cannoli.jpg") },
+  { id: "black-forest-cake", name: "Black Forest Cake", kind: "meal", aliases: [], source: require("../../assets/collection/black-forest-cake.jpg") },
+  { id: "mochi-ice-cream", name: "Mochi Ice Cream", kind: "meal", aliases: [], source: require("../../assets/collection/mochi-ice-cream.jpg") },
+  { id: "halo-halo", name: "Halo-Halo", kind: "meal", aliases: [], source: require("../../assets/collection/halo-halo.jpg") },
+  { id: "brigadeiros", name: "Brigadeiros", kind: "meal", aliases: [], source: require("../../assets/collection/brigadeiros.jpg") },
 ];
 
 /** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */

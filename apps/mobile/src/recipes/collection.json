@@ -31389,5 +31389,806 @@
     ],
     "make_ahead": "Make the pastry cream and cakes up to 1 day ahead. The assembled cake keeps in the fridge for 2 days.",
     "variations": []
+  },
+  "red-velvet-cake": {
+    "title": "Red Velvet Cake",
+    "description": "The Southern showstopper: a tender, faintly chocolatey buttermilk cake in deep red, layered with tangy cream cheese frosting.",
+    "servings": 12,
+    "prep_minutes": 30,
+    "cook_minutes": 30,
+    "ingredients": [
+      {
+        "amount": "2 1/2",
+        "unit": "cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "unsweetened cocoa powder"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "baking soda"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "sugar"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "vegetable oil"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "large eggs"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "buttermilk"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "red food coloring"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "white vinegar"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "vanilla extract, divided"
+      },
+      {
+        "amount": "16",
+        "unit": "oz",
+        "item": "cream cheese, softened"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "unsalted butter, softened"
+      },
+      {
+        "amount": "3",
+        "unit": "cups",
+        "item": "powdered sugar"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 350°F and grease and line two 9-inch cake pans. Whisk the flour, cocoa, baking soda and salt.",
+      "Whisk the sugar, oil and eggs until smooth, then the buttermilk, red food coloring, vinegar and 1 tsp of the vanilla.",
+      "Stir the dry ingredients into the wet until just combined and divide between the pans.",
+      "Bake for 25 to 30 minutes, until a toothpick comes out clean. Cool for 10 minutes in the pans, then completely on a rack.",
+      "Beat the cream cheese and butter until smooth, then beat in the powdered sugar and remaining vanilla until fluffy.",
+      "Spread frosting between the layers and over the top and sides of the cake. Refrigerate for 30 minutes before slicing."
+    ],
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Gel food coloring gives a deep red with less liquid; use 2 tsp. Beet powder gives a natural, browner red.",
+      "Keep the cake refrigerated because of the cream cheese frosting; bring it to room temperature for 30 minutes before serving."
+    ],
+    "make_ahead": "Bake the layers up to 1 day ahead or freeze, well wrapped, for a month. The frosted cake keeps in the fridge for 4 days.",
+    "variations": []
+  },
+  "chocolate-lava-cake": {
+    "title": "Chocolate Lava Cakes",
+    "description": "Individual dark chocolate cakes baked just until the outside sets and the center flows like warm fudge when you cut in.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 14,
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "oz",
+        "item": "bittersweet chocolate (60 to 70%), chopped"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "unsalted butter, plus more for the ramekins"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "unsweetened cocoa powder, for the ramekins"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "large eggs"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "large egg yolks"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "1/8",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "all-purpose flour"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 425°F. Butter four 6-oz ramekins well, dust them with cocoa and set them on a sheet pan.",
+      "Melt the chocolate and butter together in a bowl set over simmering water, stirring, then cool for 5 minutes.",
+      "Beat the eggs, egg yolks, sugar and salt for 3 to 4 minutes, until thick and pale.",
+      "Fold the chocolate mixture into the eggs, then fold in the flour.",
+      "Divide among the ramekins and bake for 12 to 14 minutes, until the sides are firm but the centers still soft.",
+      "Let them sit for 1 minute, run a knife around the edges and turn out onto plates. Serve at once."
+    ],
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "The molten center isn't fully cooked; use pasteurized eggs for anyone pregnant, very young, elderly or immune-compromised, or bake 3 to 4 minutes longer for a set, fudgy center.",
+      "Bittersweet chocolate can contain milk and soy lecithin; check the label if those matter."
+    ],
+    "make_ahead": "Fill the ramekins up to 1 day ahead and refrigerate; bake straight from the fridge for 2 minutes longer.",
+    "variations": []
+  },
+  "pavlova": {
+    "title": "Pavlova",
+    "description": "The Antipodean party dessert claimed by Australia and New Zealand: a crisp-shelled, marshmallow-soft meringue piled with whipped cream and tangy fruit.",
+    "servings": 8,
+    "prep_minutes": 25,
+    "cook_minutes": 75,
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "",
+        "item": "large egg whites, at room temperature"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "superfine sugar"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "cornstarch"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "white vinegar"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "heavy cream"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "strawberries, sliced"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "raspberries"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "blueberries"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 300°F. Draw an 8-inch circle on parchment and turn it over onto a sheet pan.",
+      "Beat the egg whites to soft peaks. Add the sugar a spoonful at a time, beating until stiff, glossy and no longer gritty, about 8 minutes.",
+      "Beat in the cornstarch, vinegar and vanilla.",
+      "Pile the meringue into the circle and shape it into a round with slightly raised sides.",
+      "Put it in the oven, immediately reduce to 250°F and bake for 75 minutes, until crisp outside and dry to the touch. Turn off the oven and let the meringue cool inside with the door ajar for at least 1 hour.",
+      "Just before serving, whip the cream to soft peaks, spread over the pavlova and top with the strawberries, raspberries and blueberries."
+    ],
+    "wait_minutes": 60,
+    "wait_for": "cooling the meringue in the oven",
+    "allergens": [
+      "eggs",
+      "milk"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Make the meringue on a dry day; humidity makes it weep and soften.",
+      "Cracks are part of a pavlova's charm; the cream covers them.",
+      "Sliced kiwifruit and passion fruit pulp are the classic Australian and New Zealand toppings."
+    ],
+    "make_ahead": "Bake the meringue up to 2 days ahead and keep it airtight at room temperature. Top only just before serving.",
+    "variations": []
+  },
+  "gulab-jamun": {
+    "title": "Gulab Jamun",
+    "description": "India's beloved festival sweet: soft milk-dough dumplings fried slowly to a deep golden brown, then soaked in warm cardamom and rose syrup.",
+    "servings": 8,
+    "prep_minutes": 25,
+    "cook_minutes": 30,
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "sugar"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "water"
+      },
+      {
+        "amount": "4",
+        "unit": "",
+        "item": "green cardamom pods, crushed"
+      },
+      {
+        "amount": "1/8",
+        "unit": "tsp",
+        "item": "saffron threads"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "rose water"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "nonfat dry milk powder"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "baking soda"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "ghee, melted"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "whole milk, warmed"
+      },
+      {
+        "amount": "4",
+        "unit": "cups",
+        "item": "vegetable oil, for frying"
+      }
+    ],
+    "steps": [
+      "For the syrup, simmer the sugar, water, cardamom and saffron for 8 minutes, until slightly sticky. Stir in the rose water and keep warm.",
+      "Mix the dry milk powder, flour and baking soda. Rub in the ghee, then add the warm milk a little at a time, mixing gently into a soft, smooth dough. Rest for 10 minutes.",
+      "Roll into 20 smooth, crack-free balls.",
+      "Heat the oil in a wide, heavy pot over low heat to 300°F, no more than half full. Fry the balls in batches for 7 to 9 minutes, stirring the oil gently so they turn evenly, until deep golden brown.",
+      "Drain and drop them straight into the warm syrup. Let them soak for at least 2 hours, until swollen and soft.",
+      "Serve warm or at room temperature with a spoonful of syrup."
+    ],
+    "wait_minutes": 120,
+    "wait_for": "soaking in the syrup",
+    "allergens": [
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Fry low and slow; if the oil is too hot, the outside browns before the center cooks.",
+      "Cracks in the balls make them split in the oil; knead gently until very smooth. Frying safety: never leave hot oil unattended."
+    ],
+    "make_ahead": "Keep in their syrup in the fridge for up to 5 days. Warm gently before serving.",
+    "variations": []
+  },
+  "kunafa": {
+    "title": "Kunafa",
+    "description": "The Levant's celebration dessert: crisp, buttery shredded pastry around a molten layer of mild cheese, drenched in orange blossom syrup and showered with pistachios.",
+    "servings": 12,
+    "prep_minutes": 30,
+    "cook_minutes": 45,
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "sugar"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "water"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "lemon juice"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "orange blossom water"
+      },
+      {
+        "amount": "1",
+        "unit": "lb",
+        "item": "shredded phyllo (kataifi), thawed"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "ghee or clarified butter, melted"
+      },
+      {
+        "amount": "1",
+        "unit": "lb",
+        "item": "fresh low-moisture mozzarella, shredded"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "whole-milk ricotta"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "sugar, for the cheese"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "chopped pistachios"
+      }
+    ],
+    "steps": [
+      "For the syrup, simmer the sugar, water and lemon juice for 10 minutes. Stir in the orange blossom water and cool completely.",
+      "Heat the oven to 375°F. Pull apart the shredded phyllo with your fingers into short strands and toss well with the ghee.",
+      "Press half the phyllo firmly into a 12-inch round pan or 9-by-13-inch dish.",
+      "Mix the mozzarella, ricotta and 2 tbsp sugar and spread over the pastry, leaving a 1/2-inch border. Cover with the remaining phyllo and press down.",
+      "Bake for 40 to 45 minutes, until deep golden and crisp.",
+      "Immediately pour the cool syrup over the hot kunafa. Let it sit for 5 minutes, turn out onto a platter, scatter with pistachios and serve warm while the cheese is stretchy."
+    ],
+    "allergens": [
+      "milk",
+      "tree nuts",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "In Nablus, kunafa is made with akkawi or nabulsi cheese soaked to remove salt; mozzarella and ricotta are a common substitute.",
+      "Pouring cool syrup onto the hot pastry keeps it crisp."
+    ],
+    "make_ahead": "Best within an hour of baking. Assemble up to 1 day ahead, refrigerate unbaked and bake 5 to 10 minutes longer.",
+    "variations": []
+  },
+  "cannoli": {
+    "title": "Sicilian Cannoli",
+    "description": "Sicily's famous pastry: blistered, crackling fried shells filled at the last moment with sweet, creamy ricotta, orange zest and chocolate, the ends dipped in more chocolate.",
+    "servings": 12,
+    "prep_minutes": 60,
+    "cook_minutes": 20,
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "lb",
+        "item": "whole-milk ricotta"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "powdered sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "orange zest"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "ground cinnamon, divided"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "mini chocolate chips, divided"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "sugar"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "cold unsalted butter"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "large egg, separated"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "dry Marsala wine"
+      },
+      {
+        "amount": "6",
+        "unit": "cups",
+        "item": "vegetable oil, for frying"
+      }
+    ],
+    "steps": [
+      "Drain the ricotta in a cheesecloth-lined sieve over a bowl in the fridge overnight.",
+      "Beat the drained ricotta with the powdered sugar, orange zest and 1/4 tsp of the cinnamon until smooth. Fold in 1/3 cup of the chocolate chips and refrigerate.",
+      "Mix the flour, sugar, salt and remaining cinnamon. Rub in the butter, then add the egg yolk and Marsala and knead into a firm, smooth dough. Wrap and rest for 30 minutes.",
+      "Roll the dough very thin and cut into 4-inch rounds. Wrap each loosely around a greased cannoli tube and seal the overlap with egg white.",
+      "Heat the oil in a heavy, deep pot to 350°F, no more than half full. Fry a few shells at a time for 2 to 3 minutes, until blistered and golden. Drain, cool for 1 minute and carefully slide off the tubes.",
+      "Just before serving, pipe the filling into the cooled shells and dip the ends in the remaining chocolate chips."
+    ],
+    "wait_minutes": 510,
+    "wait_for": "draining the ricotta overnight and resting the dough",
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Fill cannoli at the last minute; filled shells go soggy within an hour.",
+      "Chopped pistachios or candied orange peel are classic Sicilian alternatives for the ends; pistachios are tree nuts.",
+      "Frying safety: the tubes get very hot, so use tongs and a towel. Never leave hot oil unattended. Mini chocolate chips can contain milk and soy; check the label."
+    ],
+    "make_ahead": "Fried shells keep in an airtight tin for 1 week. The filling keeps, refrigerated, for 2 days.",
+    "variations": []
+  },
+  "black-forest-cake": {
+    "title": "Black Forest Cake",
+    "description": "Germany's Schwarzwälder Kirschtorte: light chocolate sponge soaked with kirsch, layered with tart sour cherries and clouds of whipped cream, finished with chocolate shavings.",
+    "servings": 12,
+    "prep_minutes": 50,
+    "cook_minutes": 35,
+    "ingredients": [
+      {
+        "amount": "6",
+        "unit": "",
+        "item": "large eggs, at room temperature"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "unsweetened cocoa powder"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "baking powder"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "4",
+        "unit": "tbsp",
+        "item": "unsalted butter, melted and cooled"
+      },
+      {
+        "amount": "1",
+        "unit": "jar",
+        "item": "Morello cherries in juice (24 oz), drained, juice reserved"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "cornstarch"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "sugar, for the cherries"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "kirsch (cherry brandy)"
+      },
+      {
+        "amount": "3",
+        "unit": "cups",
+        "item": "heavy cream"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "powdered sugar"
+      },
+      {
+        "amount": "2",
+        "unit": "oz",
+        "item": "dark chocolate, for shaving"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 350°F and grease and line two 9-inch cake pans. Beat the eggs and 1 cup sugar for 8 minutes, until very thick, pale and tripled in volume.",
+      "Sift the flour, cocoa, baking powder and salt over the eggs and fold in gently, then fold in the melted butter. Divide between the pans.",
+      "Bake for 25 to 30 minutes, until springy. Cool completely, then split each cake in half horizontally to make 4 layers (use 3; snack on the fourth or make trifle).",
+      "Whisk 1 cup of the reserved cherry juice with the cornstarch and 1/4 cup sugar and simmer for 2 minutes, until thick. Stir in the Morello cherries and cool. Mix the remaining juice with the kirsch.",
+      "Whip the cream with the powdered sugar to firm peaks. Brush a cake layer with kirsch syrup, spread with whipped cream and half the cherries. Repeat with a second layer, then top with the third layer, brushed with syrup.",
+      "Cover the top and sides with the remaining cream, scatter with shaved dark chocolate and refrigerate for at least 2 hours before slicing."
+    ],
+    "wait_minutes": 120,
+    "wait_for": "chilling the assembled cake",
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "The cake contains uncooked kirsch; for children or anyone avoiding alcohol, use only cherry juice in the syrup.",
+      "Dark chocolate can contain milk and soy lecithin; check the label if those matter."
+    ],
+    "make_ahead": "Bake the sponges up to 1 day ahead. The assembled cake keeps, refrigerated, for 2 days.",
+    "variations": []
+  },
+  "mochi-ice-cream": {
+    "title": "Mochi Ice Cream",
+    "description": "Japanese-American treats: balls of cold ice cream wrapped in soft, chewy sweet rice dough. Fun to make and endlessly customizable with flavors like matcha, strawberry and mango.",
+    "servings": 12,
+    "prep_minutes": 45,
+    "cook_minutes": 20,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "pint",
+        "item": "ice cream, any flavor"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "glutinous rice flour (mochiko)"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "water"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "cornstarch, for dusting"
+      }
+    ],
+    "steps": [
+      "Scoop the ice cream into 12 small balls, set them on a parchment-lined tray and freeze for at least 1 hour, until very firm.",
+      "Whisk the glutinous rice flour, sugar and water until smooth in a heatproof bowl. Cover and steam over boiling water for 15 to 20 minutes, stirring once halfway, until translucent and very sticky.",
+      "Turn the hot dough onto a surface dusted with cornstarch, dust the top and let it cool for 10 minutes.",
+      "Roll the dough 1/8 inch thick and cut 12 rounds, about 3 1/2 inches across. Brush off excess cornstarch and chill the rounds for 10 minutes.",
+      "Working quickly, set an ice cream ball in the center of each round, pull the dough up around it and pinch to seal. Set seam-side down on the tray.",
+      "Freeze for at least 2 hours until firm. Let them sit for 5 minutes at room temperature before eating."
+    ],
+    "wait_minutes": 135,
+    "wait_for": "freezing the ice cream balls, then the filled mochi",
+    "allergens": [
+      "milk"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Glutinous rice flour (mochiko or shiratamako) is gluten-free despite its name; regular rice flour won't give a stretchy dough.",
+      "Ice cream can contain eggs, nuts or soy; check the label for your chosen flavor."
+    ],
+    "make_ahead": "Wrap each mochi in plastic and freeze for up to 2 weeks.",
+    "variations": []
+  },
+  "halo-halo": {
+    "title": "Halo-Halo",
+    "description": "The Philippines' famous \"mix-mix\" summer dessert: layers of sweetened beans, jellies and fruit buried under shaved ice and evaporated milk, crowned with purple ube jam, leche flan and ice cream.",
+    "servings": 4,
+    "prep_minutes": 25,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "sweetened red mung beans or adzuki beans"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "sweetened jackfruit strips in syrup, drained"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "nata de coco (coconut gel), drained"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "sweetened kaong (palm fruit), drained"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "ripe banana, sliced"
+      },
+      {
+        "amount": "6",
+        "unit": "cups",
+        "item": "finely shaved ice"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "evaporated milk"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "ube halaya (purple yam jam)"
+      },
+      {
+        "amount": "4",
+        "unit": "slices",
+        "item": "leche flan, cut into cubes"
+      },
+      {
+        "amount": "4",
+        "unit": "scoops",
+        "item": "ice cream (ube or vanilla)"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "pinipig (toasted pounded rice) or crisp rice cereal"
+      }
+    ],
+    "steps": [
+      "Chill four tall glasses.",
+      "Divide the red mung beans, jackfruit, nata de coco, kaong and banana among the glasses.",
+      "Pack the shaved ice on top, mounding it high.",
+      "Pour the evaporated milk over the ice.",
+      "Top each glass with a spoonful of ube halaya, the leche flan cubes, a scoop of ice cream and a sprinkle of pinipig.",
+      "Serve at once with long spoons, and mix everything together before eating."
+    ],
+    "allergens": [
+      "eggs",
+      "milk"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Most toppings are sold ready-made in jars at Filipino and Asian groceries; try the Flan recipe in this collection for homemade leche flan.",
+      "Shave the ice in a blender or with a shaved-ice machine; it should be fluffy, not chunky. Check labels on jarred toppings and ice cream for other allergens."
+    ],
+    "make_ahead": "Assemble just before serving.",
+    "variations": []
+  },
+  "brigadeiros": {
+    "title": "Brigadeiros",
+    "description": "Brazil's beloved party sweets: condensed milk, cocoa and butter cooked into a glossy fudge, rolled into balls and coated in chocolate sprinkles.",
+    "servings": 24,
+    "prep_minutes": 10,
+    "cook_minutes": 15,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "can",
+        "item": "sweetened condensed milk (14 oz)"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "unsweetened cocoa powder"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "unsalted butter, plus more for your hands"
+      },
+      {
+        "amount": "1/8",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "chocolate sprinkles"
+      }
+    ],
+    "steps": [
+      "Put the condensed milk, cocoa powder, butter and salt in a nonstick saucepan over medium-low heat.",
+      "Cook, stirring constantly with a spatula, for 10 to 15 minutes, until thick and glossy and the mixture pulls away from the pan as one mass when tilted.",
+      "Scrape onto a buttered plate and let it cool for 1 hour, until firm enough to roll.",
+      "With buttered hands, roll teaspoonfuls into small balls.",
+      "Roll each ball in the chocolate sprinkles and set in small paper candy cups."
+    ],
+    "wait_minutes": 60,
+    "wait_for": "cooling before rolling",
+    "allergens": [
+      "milk"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Don't stop stirring; condensed milk scorches easily.",
+      "Chocolate sprinkles can contain soy; check the label if that matters."
+    ],
+    "make_ahead": "Keep airtight at room temperature for 2 days or refrigerated for 1 week.",
+    "variations": []
   }
 }

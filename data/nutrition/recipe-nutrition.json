@@ -17646,6 +17646,259 @@
   },
   "plant_packed": true
  },
+ "black-forest-cake|regular": {
+  "title": "Black Forest Cake",
+  "fingerprint": "1b67cf970e",
+  "ingredients": [
+   {
+    "line": "6  large eggs, at room temperature",
+    "food": "eggs",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01123",
+     "description": "Egg, whole, raw, fresh"
+    },
+    "grams": [
+     300.0,
+     300.0
+    ],
+    "how": "1 large = 50 g (USDA: 1 large)"
+   },
+   {
+    "line": "1 cup sugar",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     200.0,
+     200.0
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 cup all-purpose flour",
+    "food": "flour",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     125.0,
+     125.0
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/2 cup unsweetened cocoa powder",
+    "food": "cocoa",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19165",
+     "description": "Cocoa, dry powder, unsweetened"
+    },
+    "grams": [
+     43.0,
+     43.0
+    ],
+    "how": "1 cup = 86 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 tsp baking powder",
+    "food": "baking powder",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "18369",
+     "description": "Leavening agents, baking powder, double-acting, sodium aluminum sulfate"
+    },
+    "grams": [
+     4.6,
+     4.6
+    ],
+    "how": "1 tsp = 4.6 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/4 tsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     1.2,
+     1.2
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "4 tbsp unsalted butter, melted and cooled",
+    "food": "unsalted butter",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01145",
+     "description": "Butter, without salt"
+    },
+    "grams": [
+     56.8,
+     56.8
+    ],
+    "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1 jar Morello cherries in juice (24 oz), drained, juice reserved",
+    "food": "sour cherries",
+    "group": "fruit",
+    "state": "canned",
+    "sr": {
+     "ndb": "09064",
+     "description": "Cherries, sour, red, canned, water pack, solids and liquids (includes USDA commodity red tart cherries, canned)"
+    },
+    "grams": [
+     680.4,
+     680.4
+    ],
+    "how": "24 oz container"
+   },
+   {
+    "line": "2 tbsp cornstarch",
+    "food": "cornstarch",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20027",
+     "description": "Cornstarch"
+    },
+    "grams": [
+     16.0,
+     16.0
+    ],
+    "how": "1 cup = 128 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/4 cup sugar, for the cherries",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     50.0,
+     50.0
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/4 cup kirsch (cherry brandy)",
+    "food": "spirit",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037",
+     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+    },
+    "grams": [
+     55.6,
+     55.6
+    ],
+    "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "3 cups heavy cream",
+    "food": "heavy cream",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01053",
+     "description": "Cream, fluid, heavy whipping"
+    },
+    "grams": [
+     714.0,
+     714.0
+    ],
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
+   },
+   {
+    "line": "1/3 cup powdered sugar",
+    "food": "powdered sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19336",
+     "description": "Sugars, powdered"
+    },
+    "grams": [
+     40.0,
+     40.0
+    ],
+    "how": "1 cup = 120 g (USDA: 1 cup unsifted)"
+   },
+   {
+    "line": "2 oz dark chocolate, for shaving",
+    "food": "chocolate",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19903",
+     "description": "Chocolate, dark, 60-69% cacao solids"
+    },
+    "grams": [
+     56.7,
+     56.7
+    ],
+    "how": "1 oz = 28.3495 g"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 5705.1,
+    "protein_g": 88.5,
+    "carbs_g": 538.3,
+    "fat_g": 361.7,
+    "saturated_fat_g": 218.8,
+    "fiber_g": 31.5,
+    "sugar_g": 384.2,
+    "sodium_mg": 1647.8
+   },
+   "per_serving": {
+    "calories": 475.4,
+    "protein_g": 7.4,
+    "carbs_g": 44.9,
+    "fat_g": 30.1,
+    "saturated_fat_g": 18.2,
+    "fiber_g": 2.6,
+    "sugar_g": 32.0,
+    "sodium_mg": 137.3
+   },
+   "servings": 12,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 680,
+   "dish_g": 2288,
+   "share": 0.297,
+   "per_serving_g": 57,
+   "plants": 1,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 57
+  },
+  "plant_packed": false
+ },
  "black-russian|regular": {
   "title": "Black Russian",
   "fingerprint": "2b5b0b9902",
@@ -25349,6 +25602,124 @@
   },
   "plant_packed": false
  },
+ "brigadeiros|regular": {
+  "title": "Brigadeiros",
+  "fingerprint": "1bfa721805",
+  "ingredients": [
+   {
+    "line": "1 can sweetened condensed milk (14 oz)",
+    "food": "condensed milk",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "01095",
+     "description": "Milk, canned, condensed, sweetened"
+    },
+    "grams": [
+     396.9,
+     396.9
+    ],
+    "how": "14 oz container"
+   },
+   {
+    "line": "2 tbsp unsweetened cocoa powder",
+    "food": "cocoa",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19165",
+     "description": "Cocoa, dry powder, unsweetened"
+    },
+    "grams": [
+     10.8,
+     10.8
+    ],
+    "how": "1 tbsp = 5.4 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1 tbsp unsalted butter, plus more for your hands",
+    "food": "unsalted butter",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01145",
+     "description": "Butter, without salt"
+    },
+    "grams": [
+     14.2,
+     14.2
+    ],
+    "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1/8 tsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     0.6,
+     0.6
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "1/2 cup chocolate sprinkles",
+    "food": "chocolate",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19903",
+     "description": "Chocolate, dark, 60-69% cacao solids"
+    },
+    "grams": [
+     85.0,
+     85.0
+    ],
+    "how": "1 cup = 170 g (Relish estimate)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1892.6,
+    "protein_g": 38.8,
+    "carbs_g": 266.7,
+    "fat_g": 80.1,
+    "saturated_fat_g": 48.5,
+    "fiber_g": 10.8,
+    "sugar_g": 247.3,
+    "sodium_mg": 748.9
+   },
+   "per_serving": {
+    "calories": 78.9,
+    "protein_g": 1.6,
+    "carbs_g": 11.1,
+    "fat_g": 3.3,
+    "saturated_fat_g": 2.0,
+    "fiber_g": 0.4,
+    "sugar_g": 10.3,
+    "sodium_mg": 31.2
+   },
+   "servings": 24,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 507,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "broccoli-cheddar-quinoa-bake|regular": {
   "title": "Broccoli Cheddar Quinoa Bake",
   "fingerprint": "217a9b6d09",
@@ -31599,6 +31970,237 @@
   "plant": {
    "qualifying_g": 0,
    "dish_g": 28,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "cannoli|regular": {
+  "title": "Sicilian Cannoli",
+  "fingerprint": "aaa92ed70c",
+  "ingredients": [
+   {
+    "line": "2 lb whole-milk ricotta",
+    "food": "ricotta",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01036",
+     "description": "Cheese, ricotta, whole milk"
+    },
+    "grams": [
+     907.2,
+     907.2
+    ],
+    "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "3/4 cup powdered sugar",
+    "food": "powdered sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19336",
+     "description": "Sugars, powdered"
+    },
+    "grams": [
+     90.0,
+     90.0
+    ],
+    "how": "1 cup = 120 g (USDA: 1 cup unsifted)"
+   },
+   {
+    "line": "1 tsp orange zest",
+    "food": "orange zest",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09216",
+     "description": "Orange peel, raw"
+    },
+    "grams": [
+     2.0,
+     2.0
+    ],
+    "how": "1 tsp = 2 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/2 tsp ground cinnamon, divided",
+    "food": "cinnamon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02010",
+     "description": "Spices, cinnamon, ground"
+    },
+    "grams": [
+     1.3,
+     1.3
+    ],
+    "how": "1 tsp = 2.6 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/2 cup mini chocolate chips, divided",
+    "food": "chocolate",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19903",
+     "description": "Chocolate, dark, 60-69% cacao solids"
+    },
+    "grams": [
+     85.0,
+     85.0
+    ],
+    "how": "1 cup = 170 g (Relish estimate)"
+   },
+   {
+    "line": "1 1/2 cups all-purpose flour",
+    "food": "flour",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     187.5,
+     187.5
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tbsp sugar",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     25.0,
+     25.0
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/4 tsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     1.2,
+     1.2
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "2 tbsp cold unsalted butter",
+    "food": "unsalted butter",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01145",
+     "description": "Butter, without salt"
+    },
+    "grams": [
+     28.4,
+     28.4
+    ],
+    "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1  large egg, separated",
+    "food": "eggs",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01123",
+     "description": "Egg, whole, raw, fresh"
+    },
+    "grams": [
+     50.0,
+     50.0
+    ],
+    "how": "1 large = 50 g (USDA: 1 large)"
+   },
+   {
+    "line": "1/3 cup dry Marsala wine",
+    "food": "marsala",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14536",
+     "description": "Alcoholic beverage, wine, dessert, dry"
+    },
+    "grams": [
+     78.7,
+     78.7
+    ],
+    "how": "1 cup = 236 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "6 cups vegetable oil, for frying",
+    "food": "vegetable oil",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04044",
+     "description": "Oil, soybean, salad or cooking"
+    },
+    "grams": [
+     1308.0,
+     1308.0
+    ],
+    "how": "1 cup = 218 g (USDA: 1 cup)",
+    "nutrition": "frying oil: left out; the amount soaked up isn't known"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 3599.9,
+    "protein_g": 133.5,
+    "carbs_g": 341.1,
+    "fat_g": 180.0,
+    "saturated_fat_g": 110.2,
+    "fiber_g": 12.8,
+    "sugar_g": 148.2,
+    "sodium_mg": 1322.8
+   },
+   "per_serving": {
+    "calories": 300.0,
+    "protein_g": 11.1,
+    "carbs_g": 28.4,
+    "fat_g": 15.0,
+    "saturated_fat_g": 9.2,
+    "fiber_g": 1.1,
+    "sugar_g": 12.4,
+    "sodium_mg": 110.2
+   },
+   "servings": 12,
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "oil soaked up in frying isn't counted",
+    "sugar: USDA has no value for orange zest (a few grams), so it isn't counted"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 2686,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0,
@@ -50125,6 +50727,169 @@
   "plant": {
    "qualifying_g": 0,
    "dish_g": 1282,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "chocolate-lava-cake|regular": {
+  "title": "Chocolate Lava Cakes",
+  "fingerprint": "93b4642808",
+  "ingredients": [
+   {
+    "line": "4 oz bittersweet chocolate (60 to 70%), chopped",
+    "food": "chocolate",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19903",
+     "description": "Chocolate, dark, 60-69% cacao solids"
+    },
+    "grams": [
+     113.4,
+     113.4
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "1/2 cup unsalted butter, plus more for the ramekins",
+    "food": "unsalted butter",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01145",
+     "description": "Butter, without salt"
+    },
+    "grams": [
+     113.5,
+     113.5
+    ],
+    "how": "1 cup = 227 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 tbsp unsweetened cocoa powder, for the ramekins",
+    "food": "cocoa",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19165",
+     "description": "Cocoa, dry powder, unsweetened"
+    },
+    "grams": [
+     5.4,
+     5.4
+    ],
+    "how": "1 tbsp = 5.4 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "2  large eggs",
+    "food": "eggs",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01123",
+     "description": "Egg, whole, raw, fresh"
+    },
+    "grams": [
+     100.0,
+     100.0
+    ],
+    "how": "1 large = 50 g (USDA: 1 large)"
+   },
+   {
+    "line": "2  large egg yolks",
+    "food": "egg yolks",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01125",
+     "description": "Egg, yolk, raw, fresh"
+    },
+    "grams": [
+     34.0,
+     34.0
+    ],
+    "how": "1 large = 17 g (USDA: 1 large)"
+   },
+   {
+    "line": "1/4 cup sugar",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     50.0,
+     50.0
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/8 tsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     0.6,
+     0.6
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "2 tbsp all-purpose flour",
+    "food": "flour",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     15.6,
+     15.6
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1985.5,
+    "protein_g": 28.5,
+    "carbs_g": 126.5,
+    "fat_g": 154.9,
+    "saturated_fat_g": 89.1,
+    "fiber_g": 11.5,
+    "sugar_g": 92.3,
+    "sodium_mg": 416.6
+   },
+   "per_serving": {
+    "calories": 496.4,
+    "protein_g": 7.1,
+    "carbs_g": 31.6,
+    "fat_g": 38.7,
+    "saturated_fat_g": 22.3,
+    "fiber_g": 2.9,
+    "sugar_g": 23.1,
+    "sodium_mg": 104.2
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 433,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0,
@@ -91599,6 +92364,206 @@
   },
   "plant_packed": false
  },
+ "gulab-jamun|regular": {
+  "title": "Gulab Jamun",
+  "fingerprint": "02e73d3a0b",
+  "ingredients": [
+   {
+    "line": "1 1/2 cups sugar",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     300.0,
+     300.0
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 1/2 cups water",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "4  green cardamom pods, crushed",
+    "food": "cardamom",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02006",
+     "description": "Spices, cardamom"
+    },
+    "grams": [
+     0.4,
+     0.4
+    ],
+    "how": "1 medium = 0.1 g (Relish estimate)"
+   },
+   {
+    "line": "1/8 tsp saffron threads",
+    "food": "saffron",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02037",
+     "description": "Spices, saffron"
+    },
+    "grams": [
+     0.1,
+     0.1
+    ],
+    "how": "1 tsp = 0.7 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1 tbsp rose water",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "1 cup nonfat dry milk powder",
+    "food": "milk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01077",
+     "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+    },
+    "grams": [
+     244.0,
+     244.0
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/4 cup all-purpose flour",
+    "food": "flour",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     31.2,
+     31.2
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/4 tsp baking soda",
+    "food": "baking soda",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "18372",
+     "description": "Leavening agents, baking soda"
+    },
+    "grams": [
+     1.1,
+     1.1
+    ],
+    "how": "1 tsp = 4.6 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "2 tbsp ghee, melted",
+    "food": "ghee",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01003",
+     "description": "Butter oil, anhydrous"
+    },
+    "grams": [
+     25.6,
+     25.6
+    ],
+    "how": "1 tbsp = 12.8 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1/3 cup whole milk, warmed",
+    "food": "milk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01077",
+     "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+    },
+    "grams": [
+     81.3,
+     81.3
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
+   },
+   {
+    "line": "4 cups vegetable oil, for frying",
+    "food": "vegetable oil",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04044",
+     "description": "Oil, soybean, salad or cooking"
+    },
+    "grams": [
+     872.0,
+     872.0
+    ],
+    "how": "1 cup = 218 g (USDA: 1 cup)",
+    "nutrition": "frying oil: left out; the amount soaked up isn't known"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1699.0,
+    "protein_g": 13.6,
+    "carbs_g": 339.7,
+    "fat_g": 36.4,
+    "saturated_fat_g": 22.0,
+    "fiber_g": 1.0,
+    "sugar_g": 315.9,
+    "sodium_mg": 458.9
+   },
+   "per_serving": {
+    "calories": 212.4,
+    "protein_g": 1.7,
+    "carbs_g": 42.5,
+    "fat_g": 4.5,
+    "saturated_fat_g": 2.7,
+    "fiber_g": 0.1,
+    "sugar_g": 39.5,
+    "sodium_mg": 57.4
+   },
+   "servings": 8,
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "oil soaked up in frying isn't counted",
+    "sugar: USDA has no value for cardamom, saffron (a few grams), so it isn't counted"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 1556,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "gumbo|regular": {
   "title": "Chicken and Sausage Gumbo",
   "fingerprint": "f6cbef1f0e",
@@ -92883,6 +93848,222 @@
    "plants": 2,
    "veg_per_serving_g": 67,
    "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "halo-halo|regular": {
+  "title": "Halo-Halo",
+  "fingerprint": "f831d9620b",
+  "ingredients": [
+   {
+    "line": "1/2 cup sweetened red mung beans or adzuki beans",
+    "food": "sweetened adzuki beans",
+    "group": "legume",
+    "state": "canned",
+    "sr": {
+     "ndb": "16003",
+     "description": "Beans, adzuki, mature seeds, canned, sweetened"
+    },
+    "alternatives": [
+     "sweetened adzuki beans",
+     "mung dal"
+    ],
+    "grams": [
+     148.0,
+     148.0
+    ],
+    "how": "1 cup = 296 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/2 cup sweetened jackfruit strips in syrup, drained",
+    "food": "jackfruit in syrup",
+    "group": "fruit",
+    "state": "canned",
+    "sr": {
+     "ndb": "FDC 465384",
+     "description": "Jackfruit In Syrup (Lucia), branded"
+    },
+    "grams": [
+     140.0,
+     140.0
+    ],
+    "how": "1 cup = 280 g (Relish estimate)"
+   },
+   {
+    "line": "1/2 cup nata de coco (coconut gel), drained",
+    "food": "nata de coco",
+    "group": "sweetener",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 397807",
+     "description": "Coconut Gel In Syrup (Buenas), branded"
+    },
+    "grams": [
+     136.0,
+     136.0
+    ],
+    "how": "1 cup = 272 g (Relish estimate)"
+   },
+   {
+    "line": "1/2 cup sweetened kaong (palm fruit), drained",
+    "food": "kaong",
+    "group": "sweetener",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 393732",
+     "description": "Sugar Palm Fruit, Sweet (Tasty Joy), branded"
+    },
+    "grams": [
+     136.0,
+     136.0
+    ],
+    "how": "1 cup = 272 g (Relish estimate)"
+   },
+   {
+    "line": "1  ripe banana, sliced",
+    "food": "banana",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09040",
+     "description": "Bananas, raw"
+    },
+    "grams": [
+     118.0,
+     118.0
+    ],
+    "how": "1 medium = 118 g (USDA: 1 medium (7\" to 7-7/8\" long))"
+   },
+   {
+    "line": "6 cups finely shaved ice",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "1 cup evaporated milk",
+    "food": "evaporated milk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01096",
+     "description": "Milk, canned, evaporated, with added vitamin D and without added vitamin A"
+    },
+    "grams": [
+     252.0,
+     252.0
+    ],
+    "how": "1 cup = 252 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/2 cup ube halaya (purple yam jam)",
+    "food": "ube halaya",
+    "group": "sweetener",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 393687",
+     "description": "Sweet Purple Yam Jam (Tasty Joy), branded"
+    },
+    "grams": [
+     136.0,
+     136.0
+    ],
+    "how": "1 cup = 272 g (Relish estimate)"
+   },
+   {
+    "line": "4 slices leche flan, cut into cubes",
+    "food": "flan",
+    "group": "other",
+    "state": "as sold",
+    "sr": {
+     "ndb": "FDC 2705683",
+     "description": "Flan"
+    },
+    "grams": [
+     200.0,
+     200.0
+    ],
+    "how": "1 slice = 50 g (Relish estimate)"
+   },
+   {
+    "line": "4 scoops ice cream (ube or vanilla)",
+    "food": "ice cream",
+    "group": "dairy",
+    "state": "as sold",
+    "sr": {
+     "ndb": "19095",
+     "description": "Ice creams, vanilla"
+    },
+    "alternatives": [
+     "ice cream",
+     "water",
+     "vanilla"
+    ],
+    "grams": [
+     264.0,
+     264.0
+    ],
+    "how": "1 scoop = 66 g (Relish estimate)"
+   },
+   {
+    "line": "1/4 cup pinipig (toasted pounded rice) or crisp rice cereal",
+    "food": "basmati rice",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20044",
+     "description": "Rice, white, long-grain, regular, raw, enriched"
+    },
+    "grams": [
+     46.2,
+     46.2
+    ],
+    "how": "1 cup = 185 g (USDA: 1 cup)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2706.0,
+    "protein_g": 51.1,
+    "carbs_g": 497.3,
+    "fat_g": 58.7,
+    "saturated_fat_g": 34.2,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 1178.3
+   },
+   "per_serving": {
+    "calories": 676.5,
+    "protein_g": 12.8,
+    "carbs_g": 124.3,
+    "fat_g": 14.7,
+    "saturated_fat_g": 8.6,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 294.6
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "'ice cream (ube or vanilla)': worked out with the first option, ice cream",
+    "'sweetened red mung beans or adzuki beans': worked out with the first option, sweetened adzuki beans",
+    "jackfruit in syrup: one product's label in USDA's branded foods (Lucia)",
+    "kaong: one product's label in USDA's branded foods (Tasty Joy)",
+    "nata de coco: one product's label in USDA's branded foods (Buenas)",
+    "ube halaya: one product's label in USDA's branded foods (Tasty Joy)"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 406,
+   "dish_g": 1891,
+   "share": 0.215,
+   "per_serving_g": 102,
+   "plants": 3,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 64
   },
   "plant_packed": false
  },
@@ -110202,6 +111383,190 @@
    "per_serving_g": 73,
    "plants": 2,
    "veg_per_serving_g": 73,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "kunafa|regular": {
+  "title": "Kunafa",
+  "fingerprint": "5b3a57880a",
+  "ingredients": [
+   {
+    "line": "1 1/2 cups sugar",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     300.0,
+     300.0
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "3/4 cup water",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "1 tsp lemon juice",
+    "food": "lemon juice",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09152",
+     "description": "Lemon juice, raw"
+    },
+    "grams": [
+     5.1,
+     5.1
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 tbsp orange blossom water",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "1 lb shredded phyllo (kataifi), thawed",
+    "food": "phyllo",
+    "group": "grain",
+    "state": "raw",
+    "sr": {
+     "ndb": "18338",
+     "description": "Phyllo dough"
+    },
+    "grams": [
+     453.6,
+     453.6
+    ],
+    "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "3/4 cup ghee or clarified butter, melted",
+    "food": "ghee",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01003",
+     "description": "Butter oil, anhydrous"
+    },
+    "alternatives": [
+     "ghee",
+     "butter"
+    ],
+    "grams": [
+     153.8,
+     153.8
+    ],
+    "how": "1 cup = 205 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 lb fresh low-moisture mozzarella, shredded",
+    "food": "mozzarella",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01026",
+     "description": "Cheese, mozzarella, whole milk"
+    },
+    "grams": [
+     453.6,
+     453.6
+    ],
+    "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "1 cup whole-milk ricotta",
+    "food": "ricotta",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01036",
+     "description": "Cheese, ricotta, whole milk"
+    },
+    "grams": [
+     248.0,
+     248.0
+    ],
+    "how": "1 cup = 248 g (USDA: 0.5 cup)"
+   },
+   {
+    "line": "2 tbsp sugar, for the cheese",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     25.0,
+     25.0
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/3 cup chopped pistachios",
+    "food": "pistachios",
+    "group": "nut",
+    "state": "raw",
+    "sr": {
+     "ndb": "12151",
+     "description": "Nuts, pistachio nuts, raw"
+    },
+    "grams": [
+     41.0,
+     41.0
+    ],
+    "how": "1 cup = 123 g (USDA: 1 cup)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 5983.9,
+    "protein_g": 169.4,
+    "carbs_g": 592.5,
+    "fat_g": 332.3,
+    "saturated_fat_g": 184.5,
+    "fiber_g": 13.0,
+    "sugar_g": 333.8,
+    "sodium_mg": 5250.0
+   },
+   "per_serving": {
+    "calories": 498.7,
+    "protein_g": 14.1,
+    "carbs_g": 49.4,
+    "fat_g": 27.7,
+    "saturated_fat_g": 15.4,
+    "fiber_g": 1.1,
+    "sugar_g": 27.8,
+    "sodium_mg": 437.5
+   },
+   "servings": 12,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "'ghee or clarified butter, melted': worked out with the first option, ghee",
+    "mozzarella: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 1680,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
    "fruit_per_serving_g": 0
   },
   "plant_packed": false
@@ -128279,6 +129644,116 @@
    "plants": 1,
    "veg_per_serving_g": 0,
    "fruit_per_serving_g": 28
+  },
+  "plant_packed": false
+ },
+ "mochi-ice-cream|regular": {
+  "title": "Mochi Ice Cream",
+  "fingerprint": "90c7523905",
+  "ingredients": [
+   {
+    "line": "1 pint ice cream, any flavor",
+    "food": "ice cream",
+    "group": "dairy",
+    "state": "as sold",
+    "sr": {
+     "ndb": "19095",
+     "description": "Ice creams, vanilla"
+    },
+    "grams": [
+     264.0,
+     264.0
+    ],
+    "how": "1 cup = 132 g (Relish estimate)"
+   },
+   {
+    "line": "1 cup glutinous rice flour (mochiko)",
+    "food": "rice flour",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20061",
+     "description": "Rice flour, white, unenriched"
+    },
+    "grams": [
+     158.0,
+     158.0
+    ],
+    "how": "1 cup = 158 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/4 cup sugar",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     50.0,
+     50.0
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "3/4 cup water",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "1/2 cup cornstarch, for dusting",
+    "food": "cornstarch",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20027",
+     "description": "Cornstarch"
+    },
+    "grams": [
+     64.0,
+     64.0
+    ],
+    "how": "1 cup = 128 g (USDA: 1 cup)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1562.1,
+    "protein_g": 18.8,
+    "carbs_g": 297.3,
+    "fat_g": 31.3,
+    "saturated_fat_g": 18.5,
+    "fiber_g": 6.2,
+    "sugar_g": 106.1,
+    "sodium_mg": 217.5
+   },
+   "per_serving": {
+    "calories": 130.2,
+    "protein_g": 1.6,
+    "carbs_g": 24.8,
+    "fat_g": 2.6,
+    "saturated_fat_g": 1.5,
+    "fiber_g": 0.5,
+    "sugar_g": 8.8,
+    "sodium_mg": 18.1
+   },
+   "servings": 12,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 536,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
   },
   "plant_packed": false
  },
@@ -146617,6 +148092,184 @@
   },
   "plant_packed": false
  },
+ "pavlova|regular": {
+  "title": "Pavlova",
+  "fingerprint": "4677291c09",
+  "ingredients": [
+   {
+    "line": "4  large egg whites, at room temperature",
+    "food": "egg whites",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01124",
+     "description": "Egg, white, raw, fresh"
+    },
+    "grams": [
+     132.0,
+     132.0
+    ],
+    "how": "1 large = 33 g (USDA: 1 large)"
+   },
+   {
+    "line": "1 cup superfine sugar",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     200.0,
+     200.0
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tsp cornstarch",
+    "food": "cornstarch",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20027",
+     "description": "Cornstarch"
+    },
+    "grams": [
+     5.3,
+     5.3
+    ],
+    "how": "1 cup = 128 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 tsp white vinegar",
+    "food": "white vinegar",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02053",
+     "description": "Vinegar, distilled"
+    },
+    "grams": [
+     5.0,
+     5.0
+    ],
+    "how": "1 cup = 238 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 tsp vanilla extract",
+    "food": "vanilla",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02050",
+     "description": "Vanilla extract"
+    },
+    "grams": [
+     4.2,
+     4.2
+    ],
+    "how": "1 tsp = 4.2 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1 1/2 cups heavy cream",
+    "food": "heavy cream",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01053",
+     "description": "Cream, fluid, heavy whipping"
+    },
+    "grams": [
+     357.0,
+     357.0
+    ],
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
+   },
+   {
+    "line": "2 cups strawberries, sliced",
+    "food": "strawberries",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09316",
+     "description": "Strawberries, raw"
+    },
+    "grams": [
+     304.0,
+     304.0
+    ],
+    "how": "1 cup = 152 g (USDA: 1 cup, halves)"
+   },
+   {
+    "line": "1 cup raspberries",
+    "food": "raspberries",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09302",
+     "description": "Raspberries, raw"
+    },
+    "grams": [
+     123.0,
+     123.0
+    ],
+    "how": "1 cup = 123 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/2 cup blueberries",
+    "food": "blueberries",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09050",
+     "description": "Blueberries, raw"
+    },
+    "grams": [
+     74.0,
+     74.0
+    ],
+    "how": "1 cup = 148 g (USDA: 1 cup)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2293.2,
+    "protein_g": 28.6,
+    "carbs_g": 264.9,
+    "fat_g": 131.0,
+    "saturated_fat_g": 82.3,
+    "fiber_g": 15.9,
+    "sugar_g": 239.2,
+    "sodium_mg": 323.5
+   },
+   "per_serving": {
+    "calories": 286.6,
+    "protein_g": 3.6,
+    "carbs_g": 33.1,
+    "fat_g": 16.4,
+    "saturated_fat_g": 10.3,
+    "fiber_g": 2.0,
+    "sugar_g": 29.9,
+    "sodium_mg": 40.4
+   },
+   "servings": 8,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 501,
+   "dish_g": 1204,
+   "share": 0.416,
+   "per_serving_g": 63,
+   "plants": 1,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 63
+  },
+  "plant_packed": false
+ },
  "peach-black-pepper-rum-smash|regular": {
   "title": "Peach Black Pepper Rum Smash",
   "fingerprint": "c67324e106",
@@ -162691,6 +164344,269 @@
    "plants": 1,
    "veg_per_serving_g": 0,
    "fruit_per_serving_g": 131
+  },
+  "plant_packed": false
+ },
+ "red-velvet-cake|regular": {
+  "title": "Red Velvet Cake",
+  "fingerprint": "5765c0fd0e",
+  "ingredients": [
+   {
+    "line": "2 1/2 cups all-purpose flour",
+    "food": "flour",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     312.5,
+     312.5
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tbsp unsweetened cocoa powder",
+    "food": "cocoa",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19165",
+     "description": "Cocoa, dry powder, unsweetened"
+    },
+    "grams": [
+     10.8,
+     10.8
+    ],
+    "how": "1 tbsp = 5.4 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1 tsp baking soda",
+    "food": "baking soda",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "18372",
+     "description": "Leavening agents, baking soda"
+    },
+    "grams": [
+     4.6,
+     4.6
+    ],
+    "how": "1 tsp = 4.6 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1 tsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     4.8,
+     4.8
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "1 1/2 cups sugar",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     300.0,
+     300.0
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 1/2 cups vegetable oil",
+    "food": "vegetable oil",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04044",
+     "description": "Oil, soybean, salad or cooking"
+    },
+    "grams": [
+     327.0,
+     327.0
+    ],
+    "how": "1 cup = 218 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2  large eggs",
+    "food": "eggs",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01123",
+     "description": "Egg, whole, raw, fresh"
+    },
+    "grams": [
+     100.0,
+     100.0
+    ],
+    "how": "1 large = 50 g (USDA: 1 large)"
+   },
+   {
+    "line": "1 cup buttermilk",
+    "food": "buttermilk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01088",
+     "description": "Milk, buttermilk, fluid, cultured, lowfat"
+    },
+    "grams": [
+     245.0,
+     245.0
+    ],
+    "how": "1 cup = 245 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tbsp red food coloring",
+    "food": "trace seasonings",
+    "group": "seasoning",
+    "state": "raw",
+    "grams": [
+     18.0,
+     18.0
+    ],
+    "how": "1 tbsp = 9 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
+   },
+   {
+    "line": "1 tbsp white vinegar",
+    "food": "white vinegar",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02053",
+     "description": "Vinegar, distilled"
+    },
+    "grams": [
+     14.9,
+     14.9
+    ],
+    "how": "1 tbsp = 14.9 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "2 tsp vanilla extract, divided",
+    "food": "vanilla",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02050",
+     "description": "Vanilla extract"
+    },
+    "grams": [
+     8.4,
+     8.4
+    ],
+    "how": "1 tsp = 4.2 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "16 oz cream cheese, softened",
+    "food": "cream cheese",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01017",
+     "description": "Cheese, cream"
+    },
+    "grams": [
+     453.6,
+     453.6
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "1/2 cup unsalted butter, softened",
+    "food": "unsalted butter",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01145",
+     "description": "Butter, without salt"
+    },
+    "grams": [
+     113.5,
+     113.5
+    ],
+    "how": "1 cup = 227 g (USDA: 1 cup)"
+   },
+   {
+    "line": "3 cups powdered sugar",
+    "food": "powdered sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19336",
+     "description": "Sugars, powdered"
+    },
+    "grams": [
+     360.0,
+     360.0
+    ],
+    "how": "1 cup = 120 g (USDA: 1 cup unsifted)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 9283.4,
+    "protein_g": 83.9,
+    "carbs_g": 942.5,
+    "fat_g": 591.5,
+    "saturated_fat_g": 206.0,
+    "fiber_g": 12.4,
+    "sugar_g": 682.8,
+    "sodium_mg": 5183.0
+   },
+   "per_serving": {
+    "calories": 773.6,
+    "protein_g": 7.0,
+    "carbs_g": 78.5,
+    "fat_g": 49.3,
+    "saturated_fat_g": 17.2,
+    "fiber_g": 1.0,
+    "sugar_g": 56.9,
+    "sodium_mg": 431.9
+   },
+   "servings": 12,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [
+    "red food coloring (no USDA data)"
+   ],
+   "notes": [
+    "trace seasonings isn't in USDA data, so every value is at least what's shown"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 2273,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
   },
   "plant_packed": false
  },

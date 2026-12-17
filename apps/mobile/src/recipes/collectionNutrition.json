@@ -32671,5 +32671,312 @@
       "left_out": [],
       "notes": []
     }
+  },
+  "02e73d3a0b": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1556,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 212.4,
+        "protein_g": 1.7,
+        "carbs_g": 42.5,
+        "fat_g": 4.5,
+        "saturated_fat_g": 2.7,
+        "fiber_g": 0.1,
+        "sugar_g": 39.5,
+        "sodium_mg": 57.4
+      },
+      "at_least": [
+        "calories",
+        "fat_g",
+        "saturated_fat_g"
+      ],
+      "left_out": [],
+      "notes": [
+        "oil soaked up in frying isn't counted",
+        "sugar: USDA has no value for cardamom, saffron (a few grams), so it isn't counted"
+      ]
+    }
+  },
+  "1b67cf970e": {
+    "servings": 12,
+    "plant": {
+      "qualifying_g": 680,
+      "dish_g": 2288,
+      "share": 0.297,
+      "per_serving_g": 57,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 57
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 475.4,
+        "protein_g": 7.4,
+        "carbs_g": 44.9,
+        "fat_g": 30.1,
+        "saturated_fat_g": 18.2,
+        "fiber_g": 2.6,
+        "sugar_g": 32.0,
+        "sodium_mg": 137.3
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "1bfa721805": {
+    "servings": 24,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 507,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 78.9,
+        "protein_g": 1.6,
+        "carbs_g": 11.1,
+        "fat_g": 3.3,
+        "saturated_fat_g": 2.0,
+        "fiber_g": 0.4,
+        "sugar_g": 10.3,
+        "sodium_mg": 31.2
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "4677291c09": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 501,
+      "dish_g": 1204,
+      "share": 0.416,
+      "per_serving_g": 63,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 63
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 286.6,
+        "protein_g": 3.6,
+        "carbs_g": 33.1,
+        "fat_g": 16.4,
+        "saturated_fat_g": 10.3,
+        "fiber_g": 2.0,
+        "sugar_g": 29.9,
+        "sodium_mg": 40.4
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "5765c0fd0e": {
+    "servings": 12,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 2273,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 773.6,
+        "protein_g": 7.0,
+        "carbs_g": 78.5,
+        "fat_g": 49.3,
+        "saturated_fat_g": 17.2,
+        "fiber_g": 1.0,
+        "sugar_g": 56.9,
+        "sodium_mg": 431.9
+      },
+      "at_least": [
+        "calories",
+        "carbs_g",
+        "fat_g",
+        "fiber_g",
+        "protein_g",
+        "saturated_fat_g",
+        "sodium_mg",
+        "sugar_g"
+      ],
+      "left_out": [
+        "red food coloring (no USDA data)"
+      ],
+      "notes": [
+        "trace seasonings isn't in USDA data, so every value is at least what's shown"
+      ]
+    }
+  },
+  "5b3a57880a": {
+    "servings": 12,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1680,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 498.7,
+        "protein_g": 14.1,
+        "carbs_g": 49.4,
+        "fat_g": 27.7,
+        "saturated_fat_g": 15.4,
+        "fiber_g": 1.1,
+        "sugar_g": 27.8,
+        "sodium_mg": 437.5
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'ghee or clarified butter, melted': worked out with the first option, ghee",
+        "mozzarella: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "90c7523905": {
+    "servings": 12,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 536,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 130.2,
+        "protein_g": 1.6,
+        "carbs_g": 24.8,
+        "fat_g": 2.6,
+        "saturated_fat_g": 1.5,
+        "fiber_g": 0.5,
+        "sugar_g": 8.8,
+        "sodium_mg": 18.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "93b4642808": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 433,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 496.4,
+        "protein_g": 7.1,
+        "carbs_g": 31.6,
+        "fat_g": 38.7,
+        "saturated_fat_g": 22.3,
+        "fiber_g": 2.9,
+        "sugar_g": 23.1,
+        "sodium_mg": 104.2
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "aaa92ed70c": {
+    "servings": 12,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 2686,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 300.0,
+        "protein_g": 11.1,
+        "carbs_g": 28.4,
+        "fat_g": 15.0,
+        "saturated_fat_g": 9.2,
+        "fiber_g": 1.1,
+        "sugar_g": 12.4,
+        "sodium_mg": 110.2
+      },
+      "at_least": [
+        "calories",
+        "fat_g",
+        "saturated_fat_g"
+      ],
+      "left_out": [],
+      "notes": [
+        "oil soaked up in frying isn't counted",
+        "sugar: USDA has no value for orange zest (a few grams), so it isn't counted"
+      ]
+    }
+  },
+  "f831d9620b": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 406,
+      "dish_g": 1891,
+      "share": 0.215,
+      "per_serving_g": 102,
+      "plants": 3,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 64
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 676.5,
+        "protein_g": 12.8,
+        "carbs_g": 124.3,
+        "fat_g": 14.7,
+        "saturated_fat_g": 8.6,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 294.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'ice cream (ube or vanilla)': worked out with the first option, ice cream",
+        "'sweetened red mung beans or adzuki beans': worked out with the first option, sweetened adzuki beans",
+        "jackfruit in syrup: one product's label in USDA's branded foods (Lucia)",
+        "kaong: one product's label in USDA's branded foods (Tasty Joy)",
+        "nata de coco: one product's label in USDA's branded foods (Buenas)",
+        "ube halaya: one product's label in USDA's branded foods (Tasty Joy)"
+      ]
+    }
   }
 }
