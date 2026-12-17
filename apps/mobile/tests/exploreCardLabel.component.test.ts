@@ -6,6 +6,8 @@ import { motion_mock } from "./motionControl";
 import { createRequire } from "node:module";
 import { createElement, useEffect, type ReactElement, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import recipes from "../src/recipes/collection.json";
+import type { Recipe } from "../src/recipes/types";
 import { COLLECTION } from "../src/recipes/collectionPhotos";
 import type { SavedRecipes } from "../src/saved/savedRecipes";
 
@@ -338,7 +340,11 @@ it("distinguishes alcohol-free originals from adaptations and provides recovery"
   await tap("Show 0 recipes");
   expect(row_ids()).toHaveLength(0);
   await tap("Show drinks with alcohol-free versions");
-  expect(row_ids()).toHaveLength(281);
+  const expected = COLLECTION.filter(({ id, kind }) => {
+    const cocktail = (recipes as Record<string, Pick<Recipe, "cocktail">>)[id]?.cocktail;
+    return kind === "cocktail" && cocktail?.alcoholic && cocktail.non_alcoholic_version?.trim();
+  }).map(({ id }) => id);
+  expect(row_ids().sort()).toEqual(expected.sort());
   expect(texts()).toContain("Open a drink and choose its alcohol-free version.");
 });
 it("offers spelling recovery and collection cards on no results", async () => {
