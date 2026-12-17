@@ -6854,6 +6854,76 @@
       "names": [
         "Cranachan"
       ]
+    },
+    {
+      "file": "chocolate-souffle.jpg",
+      "kind": "meal",
+      "names": [
+        "Chocolate Soufflé"
+      ]
+    },
+    {
+      "file": "snickerdoodles.jpg",
+      "kind": "meal",
+      "names": [
+        "Snickerdoodles"
+      ]
+    },
+    {
+      "file": "scottish-shortbread.jpg",
+      "kind": "meal",
+      "names": [
+        "Scottish Shortbread"
+      ]
+    },
+    {
+      "file": "lemon-bars.jpg",
+      "kind": "meal",
+      "names": [
+        "Lemon Bars"
+      ]
+    },
+    {
+      "file": "dorayaki.jpg",
+      "kind": "meal",
+      "names": [
+        "Dorayaki"
+      ]
+    },
+    {
+      "file": "basbousa.jpg",
+      "kind": "meal",
+      "names": [
+        "Basbousa"
+      ]
+    },
+    {
+      "file": "apple-strudel.jpg",
+      "kind": "meal",
+      "names": [
+        "Apple Strudel"
+      ]
+    },
+    {
+      "file": "mexican-wedding-cookies.jpg",
+      "kind": "meal",
+      "names": [
+        "Mexican Wedding Cookies (Polvorones)"
+      ]
+    },
+    {
+      "file": "alfajores.jpg",
+      "kind": "meal",
+      "names": [
+        "Alfajores de Maicena"
+      ]
+    },
+    {
+      "file": "gajar-ka-halwa.jpg",
+      "kind": "meal",
+      "names": [
+        "Gajar ka Halwa"
+      ]
     }
   ],
   "retired_ids": {

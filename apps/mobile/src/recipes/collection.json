@@ -32983,5 +32983,744 @@
     ],
     "make_ahead": "Toast the oats up to 3 days ahead. Assemble no more than 2 hours before serving and refrigerate.",
     "variations": []
+  },
+  "chocolate-souffle": {
+    "title": "Chocolate Soufflé",
+    "description": "A towering, airy French chocolate soufflé with a crisp sugared crust and a deep, molten-soft heart. Bring it straight to the table.",
+    "servings": 6,
+    "prep_minutes": 20,
+    "cook_minutes": 18,
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "unsalted butter, softened, for the dishes"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "sugar, plus 2 tbsp for the dishes"
+      },
+      {
+        "amount": "6",
+        "unit": "oz",
+        "item": "bittersweet chocolate, chopped"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "unsalted butter, for the base"
+      },
+      {
+        "amount": "4",
+        "unit": "",
+        "item": "large egg yolks"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "6",
+        "unit": "",
+        "item": "large egg whites"
+      },
+      {
+        "amount": "1/8",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "powdered sugar, for dusting"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 400°F with a sheet pan inside. Brush six 8-oz ramekins with the softened butter, using upward strokes, and coat with the 2 tbsp sugar.",
+      "Melt the chocolate and 3 tbsp butter together over simmering water. Off the heat, whisk in the egg yolks and vanilla.",
+      "Beat the egg whites and salt to soft peaks, then gradually add the 1/3 cup sugar and beat to firm, glossy peaks.",
+      "Stir a quarter of the whites into the chocolate, then gently fold in the rest.",
+      "Fill the ramekins, level the tops and run a thumb around the rims. Bake on the hot sheet pan for 14 to 18 minutes, until well risen with a slight wobble.",
+      "Dust with powdered sugar and serve immediately."
+    ],
+    "allergens": [
+      "eggs",
+      "milk"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "A soft center is classic; use pasteurized eggs for anyone pregnant, very young, elderly or immune-compromised, or bake 3 minutes longer for a set center.",
+      "Bittersweet chocolate can contain milk and soy lecithin; check the label if those matter."
+    ],
+    "make_ahead": "Fill the ramekins, cover and refrigerate for up to 2 hours; bake 2 minutes longer.",
+    "variations": []
+  },
+  "snickerdoodles": {
+    "title": "Snickerdoodles",
+    "description": "Soft, chewy American butter cookies with crackly tops, rolled in cinnamon sugar. Cream of tartar gives their signature tang.",
+    "servings": 30,
+    "prep_minutes": 20,
+    "cook_minutes": 11,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "unsalted butter, softened"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "sugar, divided"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "large eggs"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "2 3/4",
+        "unit": "cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "cream of tartar"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "baking soda"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "ground cinnamon"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 375°F and line two sheet pans.",
+      "Beat the butter and 1 1/4 cups of the sugar until fluffy, then beat in the eggs and vanilla.",
+      "Whisk the flour, cream of tartar, baking soda and salt and mix into the butter until just combined.",
+      "Mix the remaining 1/4 cup sugar with the cinnamon. Roll the dough into 1 1/2-inch balls and roll each in cinnamon sugar.",
+      "Bake 2 inches apart for 9 to 11 minutes, until set at the edges and still soft in the center. Cool on the pans for 5 minutes."
+    ],
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Pull them from the oven while the centers look underdone; they firm as they cool."
+    ],
+    "make_ahead": "Keep airtight for 5 days. Freeze rolled dough balls for 3 months and bake from frozen for 2 minutes longer.",
+    "variations": []
+  },
+  "scottish-shortbread": {
+    "title": "Scottish Shortbread",
+    "description": "Scotland's classic three-ingredient biscuit: rich, sandy, buttery shortbread baked low and slow until pale gold.",
+    "servings": 16,
+    "prep_minutes": 15,
+    "cook_minutes": 40,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "salted butter, softened"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "sugar, plus 1 tbsp for sprinkling"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "cornstarch"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 325°F.",
+      "Beat the butter and 1/2 cup sugar until smooth and creamy, about 2 minutes.",
+      "Mix in the flour and cornstarch until the dough just comes together.",
+      "Press into an 8-inch square pan, prick all over with a fork and mark into 16 fingers.",
+      "Bake for 35 to 40 minutes, until pale golden and firm at the edges.",
+      "Sprinkle with the remaining sugar and cut along the marks while warm. Cool in the pan."
+    ],
+    "allergens": [
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Good butter is everything here; it's the main flavor.",
+      "Rice flour or cornstarch gives a classic sandy texture."
+    ],
+    "make_ahead": "Keeps airtight for 2 weeks.",
+    "variations": []
+  },
+  "lemon-bars": {
+    "title": "Lemon Bars",
+    "description": "Bake-sale royalty: a crisp, buttery shortbread base under a bright, tangy lemon curd layer, dusted with powdered sugar.",
+    "servings": 16,
+    "prep_minutes": 20,
+    "cook_minutes": 45,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "unsalted butter, softened"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "powdered sugar, plus 2 tbsp for dusting"
+      },
+      {
+        "amount": "2 1/4",
+        "unit": "cups",
+        "item": "all-purpose flour, divided"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "4",
+        "unit": "",
+        "item": "large eggs"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "sugar"
+      },
+      {
+        "amount": "2/3",
+        "unit": "cup",
+        "item": "lemon juice"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "lemon zest"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 350°F and line a 9-by-13-inch pan with parchment, leaving an overhang.",
+      "Beat the butter, 1/2 cup powdered sugar, 2 cups of the flour and the salt until a soft dough forms. Press evenly into the pan and bake for 18 to 20 minutes, until lightly golden.",
+      "Whisk the eggs and sugar until smooth, then whisk in the remaining 1/4 cup flour, lemon juice and lemon zest.",
+      "Pour over the hot crust and bake for 20 to 25 minutes, until the filling is set and no longer wobbles in the center.",
+      "Cool completely, then refrigerate for at least 2 hours.",
+      "Lift out, dust with the remaining powdered sugar and cut into squares with a hot, clean knife."
+    ],
+    "wait_minutes": 120,
+    "wait_for": "chilling before cutting",
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Pouring the filling onto the hot crust seals it and keeps the base crisp."
+    ],
+    "make_ahead": "Keep refrigerated for up to 4 days. Dust with sugar just before serving.",
+    "variations": []
+  },
+  "dorayaki": {
+    "title": "Dorayaki",
+    "description": "A beloved Japanese sweet: two fluffy, honey-sweetened pancakes sandwiched around a thick layer of sweet red bean paste.",
+    "servings": 8,
+    "prep_minutes": 20,
+    "cook_minutes": 20,
+    "ingredients": [
+      {
+        "amount": "3",
+        "unit": "",
+        "item": "large eggs"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "honey"
+      },
+      {
+        "amount": "1 1/4",
+        "unit": "cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "baking powder"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "water"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "vegetable oil"
+      },
+      {
+        "amount": "1 1/4",
+        "unit": "cups",
+        "item": "sweet red bean paste (anko)"
+      }
+    ],
+    "steps": [
+      "Whisk the eggs, sugar and honey for 2 minutes, until pale and slightly thick.",
+      "Sift in the flour and baking powder and whisk until smooth. Rest for 15 minutes, then whisk in the water to make a thick but pourable batter.",
+      "Heat a nonstick skillet over medium-low heat and wipe it with a little oil.",
+      "Pour in 2 tbsp batter to make a 3 1/2-inch pancake. Cook for 1 to 2 minutes, until bubbles appear, then flip and cook for 30 seconds. Repeat to make 16 pancakes, keeping them covered with a towel.",
+      "Spread a heaped tablespoon of the sweet red bean paste on half of the pancakes, mounding it in the center.",
+      "Top with the remaining pancakes, pressing the edges gently, and wrap each in plastic to keep soft until serving."
+    ],
+    "allergens": [
+      "eggs",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Sweet red bean paste (anko) is sold in cans and tubs at Japanese and Asian groceries; tsubuan is chunky and koshian is smooth.",
+      "Keep the heat low for evenly golden pancakes."
+    ],
+    "make_ahead": "Wrapped dorayaki keep at room temperature for 1 day or frozen for 1 month.",
+    "variations": []
+  },
+  "basbousa": {
+    "title": "Basbousa",
+    "description": "Egypt's beloved semolina cake: golden, coconut-scented and soaked in lemon syrup, each diamond topped with an almond.",
+    "servings": 16,
+    "prep_minutes": 15,
+    "cook_minutes": 35,
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "sugar, for the syrup"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "water"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "lemon juice"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "rose water or orange blossom water"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "coarse semolina"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "unsweetened shredded coconut"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "sugar, for the cake"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "tsp",
+        "item": "baking powder"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "unsalted butter, melted"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "plain whole-milk yogurt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "whole blanched almonds (16)"
+      }
+    ],
+    "steps": [
+      "For the syrup, simmer the sugar, water and lemon juice for 10 minutes. Stir in the rose water and cool completely.",
+      "Heat the oven to 350°F and butter a 9-by-13-inch pan.",
+      "Mix the semolina, shredded coconut, sugar, baking powder and salt. Stir in the butter, then the yogurt and vanilla, to make a thick, sandy batter.",
+      "Press evenly into the pan, score into diamonds and press an almond into the center of each.",
+      "Bake for 30 to 35 minutes, until deep golden.",
+      "Pour the cool syrup over the hot cake and let it soak for at least 1 hour before cutting along the scores."
+    ],
+    "wait_minutes": 60,
+    "wait_for": "soaking the cake in syrup",
+    "allergens": [
+      "milk",
+      "tree nuts",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Semolina is made from durum wheat.",
+      "Cool syrup on hot cake keeps it moist but not soggy."
+    ],
+    "make_ahead": "Keep covered at room temperature for 3 days.",
+    "variations": []
+  },
+  "apple-strudel": {
+    "title": "Apple Strudel",
+    "description": "Vienna's Apfelstrudel: tissue-thin, hand-stretched pastry rolled around cinnamon apples, rum-soaked raisins and buttery toasted breadcrumbs, baked until crackling.",
+    "servings": 10,
+    "prep_minutes": 60,
+    "cook_minutes": 40,
+    "ingredients": [
+      {
+        "amount": "1 1/3",
+        "unit": "cups",
+        "item": "all-purpose flour, plus more for dusting"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "lukewarm water"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "vegetable oil, plus more for brushing"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "raisins"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "dark rum or warm water"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "unsalted butter, divided"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "breadcrumbs"
+      },
+      {
+        "amount": "2 1/2",
+        "unit": "lb",
+        "item": "tart apples (such as Granny Smith), peeled and thinly sliced"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "ground cinnamon"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "lemon juice"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "powdered sugar, for dusting"
+      }
+    ],
+    "steps": [
+      "Mix the flour, salt, water and oil and knead for 8 to 10 minutes, until silky and elastic. Brush with oil, cover and rest at room temperature for 1 hour. Soak the raisins in the rum.",
+      "Melt 1/4 cup of the butter and toast the breadcrumbs in it for 4 to 5 minutes, until golden. Toss the apples with the sugar, cinnamon, lemon juice and raisins.",
+      "Heat the oven to 375°F. Melt the remaining butter. Spread a floured tablecloth on a large table, roll the dough out, then stretch it with the backs of your hands until paper-thin, about 30 by 24 inches. Trim the thick edges.",
+      "Brush the dough with butter. Scatter the breadcrumbs over a third of it along a short side, top with the apples, fold in the sides and use the cloth to roll it up.",
+      "Slide onto a lined sheet pan seam-side down, curving it if needed, and brush with butter. Bake for 35 to 40 minutes, brushing once more, until deep golden and crisp.",
+      "Cool for 15 minutes, dust with powdered sugar and serve warm, with whipped cream or vanilla sauce."
+    ],
+    "wait_minutes": 60,
+    "wait_for": "resting the strudel dough",
+    "allergens": [
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Small tears are fine once the strudel is rolled. Ten sheets of phyllo, buttered and stacked, is a quicker substitute.",
+      "Use apple juice instead of rum for an alcohol-free strudel."
+    ],
+    "make_ahead": "Best on the day it's baked. Recrisp at 350°F for 10 minutes.",
+    "variations": []
+  },
+  "mexican-wedding-cookies": {
+    "title": "Mexican Wedding Cookies (Polvorones)",
+    "description": "Melt-in-your-mouth butter cookies packed with toasted pecans and rolled twice in powdered sugar, a fixture at Mexican weddings and holidays.",
+    "servings": 36,
+    "prep_minutes": 20,
+    "cook_minutes": 15,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "unsalted butter, softened"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "powdered sugar, for the dough"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "pecans, toasted and finely chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "powdered sugar, for rolling"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 350°F and line two sheet pans.",
+      "Beat the butter, 1/2 cup powdered sugar and vanilla until fluffy.",
+      "Mix in the flour and salt, then the pecans.",
+      "Roll into 1-inch balls and set 1 inch apart on the pans. Bake for 12 to 15 minutes, until set and just golden underneath.",
+      "Cool for 5 minutes, then roll the warm cookies in powdered sugar. Cool completely and roll again."
+    ],
+    "allergens": [
+      "milk",
+      "tree nuts",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Rolling once warm and once cool gives the thick snowy coat.",
+      "Walnuts or almonds are common alternatives to pecans."
+    ],
+    "make_ahead": "Keep airtight for 1 week or freeze for 3 months.",
+    "variations": []
+  },
+  "alfajores": {
+    "title": "Alfajores de Maicena",
+    "description": "Argentina's favorite cookie sandwich: crumbly, melt-away cornstarch cookies filled with thick, homemade dulce de leche and rolled in coconut.",
+    "servings": 20,
+    "prep_minutes": 30,
+    "cook_minutes": 85,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "can",
+        "item": "sweetened condensed milk (14 oz)"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "unsalted butter, softened"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "large egg yolks"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "lemon zest"
+      },
+      {
+        "amount": "1 1/4",
+        "unit": "cups",
+        "item": "cornstarch"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "baking powder"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "unsweetened shredded coconut"
+      }
+    ],
+    "steps": [
+      "For the dulce de leche, heat the oven to 425°F. Pour the condensed milk into a pie plate, cover tightly with foil and set it in a roasting pan. Add hot water halfway up the plate and bake for 60 to 75 minutes, topping up the water, until thick and caramel-colored. Whisk smooth and cool.",
+      "Beat the butter and sugar until fluffy, then beat in the egg yolks, vanilla and lemon zest.",
+      "Whisk the cornstarch, flour and baking powder and mix in to form a soft dough. Wrap and chill for 30 minutes.",
+      "Heat the oven to 350°F. Roll the dough 1/4 inch thick, cut 40 rounds of 2 inches and set on lined sheet pans.",
+      "Bake for 8 to 10 minutes, until set but still pale. Cool completely; they are fragile.",
+      "Sandwich pairs with a teaspoon of dulce de leche and roll the edges in shredded coconut."
+    ],
+    "wait_minutes": 30,
+    "wait_for": "chilling the dough",
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Never heat an unopened can of condensed milk; it can burst.",
+      "Store-bought dulce de leche saves over an hour."
+    ],
+    "make_ahead": "Unfilled cookies keep airtight for 1 week. Filled alfajores soften and improve overnight.",
+    "variations": []
+  },
+  "gajar-ka-halwa": {
+    "title": "Gajar ka Halwa",
+    "description": "North India's winter dessert: grated carrots slowly simmered in milk until it's absorbed, then cooked in ghee with sugar and cardamom and topped with nuts and raisins.",
+    "servings": 6,
+    "prep_minutes": 20,
+    "cook_minutes": 60,
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "lb",
+        "item": "carrots, peeled and finely grated"
+      },
+      {
+        "amount": "4",
+        "unit": "cups",
+        "item": "whole milk"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "ghee"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "ground cardamom"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "raisins"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "sliced almonds"
+      }
+    ],
+    "steps": [
+      "Put the carrots and milk in a wide, heavy pot and bring to a boil.",
+      "Simmer over medium heat, stirring often, for 40 to 45 minutes, until the milk is almost fully absorbed.",
+      "Add the ghee and cook, stirring, for 8 minutes, until the carrots glisten.",
+      "Stir in the sugar and cook for 6 to 8 minutes, until thick again and the ghee begins to separate.",
+      "Stir in the cardamom, raisins and most of the almonds.",
+      "Serve warm, scattered with the remaining almonds."
+    ],
+    "allergens": [
+      "milk",
+      "tree nuts"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Red Delhi carrots are traditional in winter; any sweet carrot works.",
+      "A wide pot speeds the evaporation."
+    ],
+    "make_ahead": "Refrigerate for up to 5 days; reheat with a splash of milk.",
+    "variations": []
   }
 }

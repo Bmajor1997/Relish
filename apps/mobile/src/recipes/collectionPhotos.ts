@@ -4716,6 +4716,16 @@ export const COLLECTION: CollectionDish[] = [
   { id: "profiteroles", name: "Profiteroles", kind: "meal", aliases: [], source: require("../../assets/collection/profiteroles.jpg") },
   { id: "madeleines", name: "Madeleines", kind: "meal", aliases: [], source: require("../../assets/collection/madeleines.jpg") },
   { id: "cranachan", name: "Cranachan", kind: "meal", aliases: [], source: require("../../assets/collection/cranachan.jpg") },
+  { id: "chocolate-souffle", name: "Chocolate Souffl\u00e9", kind: "meal", aliases: [], source: require("../../assets/collection/chocolate-souffle.jpg") },
+  { id: "snickerdoodles", name: "Snickerdoodles", kind: "meal", aliases: [], source: require("../../assets/collection/snickerdoodles.jpg") },
+  { id: "scottish-shortbread", name: "Scottish Shortbread", kind: "meal", aliases: [], source: require("../../assets/collection/scottish-shortbread.jpg") },
+  { id: "lemon-bars", name: "Lemon Bars", kind: "meal", aliases: [], source: require("../../assets/collection/lemon-bars.jpg") },
+  { id: "dorayaki", name: "Dorayaki", kind: "meal", aliases: [], source: require("../../assets/collection/dorayaki.jpg") },
+  { id: "basbousa", name: "Basbousa", kind: "meal", aliases: [], source: require("../../assets/collection/basbousa.jpg") },
+  { id: "apple-strudel", name: "Apple Strudel", kind: "meal", aliases: [], source: require("../../assets/collection/apple-strudel.jpg") },
+  { id: "mexican-wedding-cookies", name: "Mexican Wedding Cookies (Polvorones)", kind: "meal", aliases: [], source: require("../../assets/collection/mexican-wedding-cookies.jpg") },
+  { id: "alfajores", name: "Alfajores de Maicena", kind: "meal", aliases: [], source: require("../../assets/collection/alfajores.jpg") },
+  { id: "gajar-ka-halwa", name: "Gajar ka Halwa", kind: "meal", aliases: [], source: require("../../assets/collection/gajar-ka-halwa.jpg") },
 ];
 
 /** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */

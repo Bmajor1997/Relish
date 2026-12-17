@@ -159,6 +159,22 @@
   "phash": "691e9db4a44263f9",
   "sha256": "fd40c4d1749d35ce842bf2e8a435f8c6c3e69125a42a3e6083511e96a35150b6"
  },
+ "alfajores.jpg": {
+  "crops": [
+   "03d90ee97d919167",
+   "e34986b58df8f091",
+   "07315c89f93315cf",
+   "fce396066d989127",
+   "f86e61f891924567",
+   "2bd9ec2539924367",
+   "71e5c6592da8f843",
+   "37d3501b83c6653d",
+   "0b8826d2eea99b67",
+   "6203d9de93466567"
+  ],
+  "phash": "f116674f0ddac123",
+  "sha256": "2055fab688c0972a71e09794f85b22f219312ed482d7a4b402c32e28de338f61"
+ },
  "amaretto-sour.jpg": {
   "crops": [
    "c9c9e8ccfc54b889",
@@ -318,6 +334,22 @@
   ],
   "phash": "7e343ae698326999",
   "sha256": "48f7cc5b145453621dc482b92d2df500cee7b8b3c150065cb8e73e320fcde8ab"
+ },
+ "apple-strudel.jpg": {
+  "crops": [
+   "bfb46dc2846bc311",
+   "03dcbd30e4a12bf9",
+   "7ba8e9863cd383a1",
+   "6cfbbc7cc4ac4211",
+   "506cc3942b7bfb11",
+   "d8173cc21ea9eb19",
+   "ac687c90b005dbfd",
+   "c42fa8f6a413f685",
+   "9a20eebde494e153",
+   "d8db133c39e25711"
+  ],
+  "phash": "03bc3bf4ac40f3b1",
+  "sha256": "1dc0bfceedb041b5dd4a01b74ae525b2ae8a00c503794534acec295d0e28b001"
  },
  "appletini.jpg": {
   "crops": [
@@ -750,6 +782,22 @@
   ],
   "phash": "b69f87d6c6416191",
   "sha256": "7bca021a35ec4f8dc03f8e409da1236f4dcf09c5a9b1ff0f1d3b0c8182e97da6"
+ },
+ "basbousa.jpg": {
+  "crops": [
+   "7af72a50fe30c113",
+   "8e018efc1e80f9db",
+   "f4c5da95a0d411e7",
+   "8109f72efd3e4113",
+   "d7a840f52ef18953",
+   "e94aa508d3fe017b",
+   "0d16b87c1fc071f9",
+   "5b258a70edd2312f",
+   "010b0dff2ddeac13",
+   "e97a46b1ae010df3"
+  ],
+  "phash": "872b4abd2e14c9b3",
+  "sha256": "3390ad8c726b108870fb747d68cc0b5baa83539e77a4a0b9657ee82ec04ec64a"
  },
  "batanga-tequila-cola.jpg": {
   "crops": [
@@ -3567,6 +3615,22 @@
   "phash": "da8d292c94a0eb3f",
   "sha256": "e6a4f1bae4e219564b3cffd74b855326500093c10f62cc1744fda5b1525ed3c8"
  },
+ "chocolate-souffle.jpg": {
+  "crops": [
+   "55059e950943bef5",
+   "06f00ec7e1eb161f",
+   "ad85747d1b932c25",
+   "aa8f61360d01b7f5",
+   "01be83294372bef5",
+   "d91190dfa94bd651",
+   "ade12ca7f1190e0f",
+   "9585d642bb366c4d",
+   "7b11ad21b48d4bd5",
+   "a17c23a05af6f4d1"
+  ],
+  "phash": "e368162dc9d12f35",
+  "sha256": "766b22421a9e79cdbb4748e037c9d559b9b0c2234dd59b0bdc6d4cb1ca9ae4fd"
+ },
  "choripan.jpg": {
   "crops": [
    "d2a6c74e2ce9f901",
@@ -4783,6 +4847,22 @@
   "phash": "f89200fb1235e3f3",
   "sha256": "54ac266055d01fc78a5f2ea7d9c739ae8d725196dcdeea7ee929b804969e8e7f"
  },
+ "dorayaki.jpg": {
+  "crops": [
+   "2592de4a762951dd",
+   "955a46ab16a9e947",
+   "ed563492848bb5ad",
+   "ca69b09f46761355",
+   "925c4976ad0985bf",
+   "acd75a6b22b1099d",
+   "aea386555e05f907",
+   "95ca54331eab87a9",
+   "a15129955e6629df",
+   "a0b593d41d4a179f"
+  ],
+  "phash": "eb3481562e1a95af",
+  "sha256": "8e885e679b412220f56899bba41cac12060e60bf2fd2c70f2a6ed907759de353"
+ },
  "doro-wat.jpg": {
   "crops": [
    "8543682f16f1f31d",
@@ -5678,6 +5758,22 @@
   ],
   "phash": "8c885ecea5ac7a69",
   "sha256": "cf670b09f81c4e7155662f9ea6e27121125c2c1a185ce50ceab678ceb7cc6ec5"
+ },
+ "gajar-ka-halwa.jpg": {
+  "crops": [
+   "034e3f1efc1e1133",
+   "773687c63f06418b",
+   "531cff7608bca123",
+   "7591c00f26fe1373",
+   "7c351fe0f9047133",
+   "9c687c7bc09851f3",
+   "b75ec6e51c0461cb",
+   "c056ac46e9a32f4f",
+   "d870d1807ea61f73",
+   "9d810c80bb1e71ff"
+  ],
+  "phash": "e06007f67f86b133",
+  "sha256": "2189daf1352c8aa4ae19aa383b046a51b04b8ecd95af55e346de51c0adeb48f4"
  },
  "gallo-pinto-avocado.jpg": {
   "crops": [
@@ -8127,6 +8223,22 @@
   "phash": "72fc75101920aefb",
   "sha256": "bc97a8ecae02ba0d36d00b30e01a5c1e10a5d9cff333d23799b39b0e4ef78cad"
  },
+ "lemon-bars.jpg": {
+  "crops": [
+   "4b8c61bc0c767bc9",
+   "694ebddc641a096d",
+   "977cc9f8bcc4c211",
+   "a453d7618c64f2e9",
+   "b421148f5273fbc9",
+   "af82a430de62f3c9",
+   "43be5e6ca25a09b5",
+   "9b965808e8be0ef3",
+   "af365b0b218ce2e9",
+   "6f0bde072231a9cd"
+  ],
+  "phash": "96437d09cc747a59",
+  "sha256": "9a1a83328bc21cc5a55e8739dc04e2c07b90641387c9761306ae8b21c82abe25"
+ },
  "lemon-caper-chickpea-pasta.jpg": {
   "crops": [
    "a1f885e0d403c7fd",
@@ -9070,6 +9182,22 @@
   ],
   "phash": "43870b17a1be09ef",
   "sha256": "03e339eee20198fbb8f543db5fabb90163a4f4db6b66971c25aea7488105765a"
+ },
+ "mexican-wedding-cookies.jpg": {
+  "crops": [
+   "b77a76928740155b",
+   "57be367267e0410b",
+   "6dc2ae261d186db3",
+   "088d7a7ef6cc005f",
+   "6ac6819e69043f5f",
+   "986366978d2c137b",
+   "2edd5eb0b070e1c5",
+   "c42b3cedd190cda3",
+   "9a6a9d3872c606d7",
+   "9c95292c2956f35b"
+  ],
+  "phash": "591e7bb64bc40197",
+  "sha256": "41e2a1619e1409f16c89df96df2c5b3f982045889d38abdda6910834d0ddc386"
  },
  "mezcal-grapefruit-cooler.jpg": {
   "crops": [
@@ -12559,6 +12687,22 @@
   "phash": "52cc2273833e5fc5",
   "sha256": "340af3d2eb118cd89c3e9e2ae410ebddada5272c3df56eea75aa4dbd7650f2f5"
  },
+ "scottish-shortbread.jpg": {
+  "crops": [
+   "01f69d48e6f21ba9",
+   "811e47ec320acbfd",
+   "abd475580452fb69",
+   "d841f71d44f65a25",
+   "fe844866f31a0bad",
+   "3e17de88c6d23b05",
+   "067b86f41a09677d",
+   "941fc4f2dc4622eb",
+   "0e1249775dc4fa2d",
+   "fe2f23165b380d85"
+  ],
+  "phash": "e92799cc75109ba9",
+  "sha256": "20a4e5e080f88dbde949e4295c1dc90c765f3922159f6fec01c936f2bbd27301"
+ },
  "scrambled-eggs.jpg": {
   "crops": [
    "f38afb7072a032e1",
@@ -13118,6 +13262,22 @@
   ],
   "phash": "daac79b4b80163e5",
   "sha256": "ec77d8118736bca53a35671c2a8e46ee436b3a78c299286b693a772bc45f7195"
+ },
+ "snickerdoodles.jpg": {
+  "crops": [
+   "56f9b0c826b3cd31",
+   "c63d582cd27b2599",
+   "f4d164d856629be1",
+   "e70f65f04cb2cb21",
+   "f9b6086633cb0d71",
+   "0e4bd11e2f93cd31",
+   "f2058d60f3a995e9",
+   "d42347621acefb89",
+   "4fc32fa5d026c3a9",
+   "ae0669c791c87db1"
+  ],
+  "phash": "4d77b85454f24971",
+  "sha256": "cdbcb043f8d680fef89e1b4ee8b84c2d8a7715c3f912281979c43cc7bf71222b"
  },
  "snowball-cocktail.jpg": {
   "crops": [

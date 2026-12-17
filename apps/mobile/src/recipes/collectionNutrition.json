@@ -33254,5 +33254,280 @@
       "left_out": [],
       "notes": []
     }
+  },
+  "2439273d07": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 928,
+      "dish_g": 2079,
+      "share": 0.446,
+      "per_serving_g": 155,
+      "plants": 2,
+      "veg_per_serving_g": 151,
+      "fruit_per_serving_g": 3
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 333.5,
+        "protein_g": 7.5,
+        "carbs_g": 42.6,
+        "fat_g": 16.1,
+        "saturated_fat_g": 8.5,
+        "fiber_g": 4.9,
+        "sugar_g": 34.2,
+        "sodium_mg": 175.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "sugar: USDA has no value for cardamom (a few grams), so it isn't counted"
+      ]
+    }
+  },
+  "27f10f2908": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 857,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 280.6,
+        "protein_g": 7.5,
+        "carbs_g": 57.0,
+        "fat_g": 2.8,
+        "saturated_fat_g": 0.7,
+        "fiber_g": 3.2,
+        "sugar_g": 33.9,
+        "sodium_mg": 150.3
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "2b05a9bd0d": {
+    "servings": 16,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1183,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 258.1,
+        "protein_g": 3.7,
+        "carbs_g": 42.0,
+        "fat_g": 8.8,
+        "saturated_fat_g": 5.4,
+        "fiber_g": 1.4,
+        "sugar_g": null,
+        "sodium_mg": 84.0
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "30cd4c8d08": {
+    "servings": 16,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1254,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 277.0,
+        "protein_g": 3.5,
+        "carbs_g": 37.8,
+        "fat_g": 12.9,
+        "saturated_fat_g": 7.6,
+        "fiber_g": 0.5,
+        "sugar_g": 23.7,
+        "sodium_mg": 49.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "6585251204": {
+    "servings": 16,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 622,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 193.4,
+        "protein_g": 1.7,
+        "carbs_g": 20.8,
+        "fat_g": 11.7,
+        "saturated_fat_g": 7.3,
+        "fiber_g": 0.4,
+        "sugar_g": 7.1,
+        "sodium_mg": 91.8
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "cef0d1800a": {
+    "servings": 20,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 916,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 184.3,
+        "protein_g": 2.5,
+        "carbs_g": 25.7,
+        "fat_g": 8.1,
+        "saturated_fat_g": 5.3,
+        "fiber_g": 0.5,
+        "sugar_g": 14.3,
+        "sodium_mg": 52.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "d3a0ee2907": {
+    "servings": 36,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 771,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 111.2,
+        "protein_g": 1.0,
+        "carbs_g": 10.7,
+        "fat_g": 7.4,
+        "saturated_fat_g": 3.4,
+        "fiber_g": 0.5,
+        "sugar_g": 5.0,
+        "sodium_mg": 13.9
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "d63a36080d": {
+    "servings": 10,
+    "plant": {
+      "qualifying_g": 1189,
+      "dish_g": 1796,
+      "share": 0.662,
+      "per_serving_g": 119,
+      "plants": 2,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 119
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 377.2,
+        "protein_g": 3.8,
+        "carbs_g": 52.4,
+        "fat_g": 17.5,
+        "saturated_fat_g": 9.2,
+        "fiber_g": 4.0,
+        "sugar_g": 27.4,
+        "sodium_mg": 129.7
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'dark rum or warm water': worked out with the first option, spirit",
+        "breadcrumbs: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "e575be2b09": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 612,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 369.0,
+        "protein_g": 7.2,
+        "carbs_g": 32.2,
+        "fat_g": 23.5,
+        "saturated_fat_g": 13.3,
+        "fiber_g": 2.3,
+        "sugar_g": 27.4,
+        "sodium_mg": 103.4
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "e7e498f209": {
+    "servings": 30,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 996,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 141.0,
+        "protein_g": 1.7,
+        "carbs_g": 19.1,
+        "fat_g": 6.6,
+        "saturated_fat_g": 3.9,
+        "fiber_g": 0.4,
+        "sugar_g": 10.1,
+        "sodium_mg": 79.0
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
   }
 }
