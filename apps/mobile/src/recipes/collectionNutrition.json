@@ -1522,6 +1522,37 @@
       "notes": []
     }
   },
+  "120c52cd0d": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 85,
+      "dish_g": 1717,
+      "share": 0.049,
+      "per_serving_g": 21,
+      "plants": 2,
+      "veg_per_serving_g": 21,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 813.6,
+        "protein_g": 37.8,
+        "carbs_g": 65.4,
+        "fat_g": 42.8,
+        "saturated_fat_g": 16.6,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 1113.2
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "low-sodium beef broth: sodium varies by brand; USDA's typical value is used",
+        "soy sauce: sodium varies by brand; USDA's typical value is used",
+        "worcestershire: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "122b9dcb07": {
     "servings": 1,
     "plant": {
@@ -1577,6 +1608,36 @@
         "bacon: sodium varies by brand; USDA's typical value is used",
         "bread: sodium varies by brand; USDA's typical value is used",
         "mayonnaise: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "1236e59408": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 794,
+      "dish_g": 2090,
+      "share": 0.38,
+      "per_serving_g": 198,
+      "plants": 1,
+      "veg_per_serving_g": 198,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 809.8,
+        "protein_g": 27.1,
+        "carbs_g": 93.6,
+        "fat_g": 35.7,
+        "saturated_fat_g": 12.9,
+        "fiber_g": 6.1,
+        "sugar_g": 8.5,
+        "sodium_mg": 1035.0
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "guanciale: one product's label in USDA's branded foods (Maestri)",
+        "pecorino: sodium varies by brand; USDA's typical value is used"
       ]
     }
   },
@@ -6439,6 +6500,38 @@
       ]
     }
   },
+  "41d255360d": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 18,
+      "dish_g": 3099,
+      "share": 0.006,
+      "per_serving_g": 4,
+      "plants": 1,
+      "veg_per_serving_g": 4,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 592.9,
+        "protein_g": 32.0,
+        "carbs_g": 41.8,
+        "fat_g": 32.1,
+        "saturated_fat_g": 5.9,
+        "fiber_g": 2.2,
+        "sugar_g": 4.2,
+        "sodium_mg": 777.5
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": ["Cajun seasoning (no USDA data)"],
+      "notes": [
+        "hot sauce: sodium varies by brand; USDA's typical value is used",
+        "mayonnaise: sodium varies by brand; USDA's typical value is used",
+        "oil soaked up in frying isn't counted",
+        "pickles: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "41e3464e0f": {
     "servings": 4,
     "plant": {
@@ -7303,6 +7396,37 @@
       "notes": []
     }
   },
+  "4c7aae4e0d": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 471,
+      "dish_g": 2369,
+      "share": 0.199,
+      "per_serving_g": 78,
+      "plants": 3,
+      "veg_per_serving_g": 78,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 612.9,
+        "protein_g": 34.1,
+        "carbs_g": 65.9,
+        "fat_g": 23.6,
+        "saturated_fat_g": 12.6,
+        "fiber_g": 4.2,
+        "sugar_g": 8.8,
+        "sodium_mg": 701.8
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "breadcrumbs: sodium varies by brand; USDA's typical value is used",
+        "cheddar: sodium varies by brand; USDA's typical value is used",
+        "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "4cb4dc440b": {
     "servings": 4,
     "plant": {
@@ -7562,6 +7686,38 @@
       "at_least": ["sodium_mg"],
       "left_out": ["garam masala (no USDA data)"],
       "notes": ["sugar: USDA has no value for coriander seed (a few grams), so it isn't counted"]
+    }
+  },
+  "4fe765d514": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 535,
+      "dish_g": 2910,
+      "share": 0.184,
+      "per_serving_g": 89,
+      "plants": 2,
+      "veg_per_serving_g": 89,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 880.4,
+        "protein_g": 52.9,
+        "carbs_g": 68.2,
+        "fat_g": 43.7,
+        "saturated_fat_g": 19.7,
+        "fiber_g": 6.0,
+        "sugar_g": 6.2,
+        "sodium_mg": 1419.1
+      },
+      "at_least": [],
+      "left_out": ["red kidney beans (15 oz), drained and warmed (optional)", "white onion, finely chopped (optional)"],
+      "notes": [
+        "cheddar: sodium varies by brand; USDA's typical value is used",
+        "sugar: USDA has no value for allspice, bay leaf (a few grams), so it isn't counted",
+        "tomato sauce: sodium varies by brand; USDA's typical value is used",
+        "worcestershire: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
   "500bc62f0a": {
@@ -9069,6 +9225,36 @@
       "notes": [
         "'vegetable or canola oil, for frying': worked out with the first option, vegetable oil",
         "oil soaked up in frying isn't counted"
+      ]
+    }
+  },
+  "60fb1bb312": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 312,
+      "dish_g": 1924,
+      "share": 0.162,
+      "per_serving_g": 52,
+      "plants": 3,
+      "veg_per_serving_g": 52,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 601.8,
+        "protein_g": 41.6,
+        "carbs_g": 46.0,
+        "fat_g": 27.9,
+        "saturated_fat_g": 14.5,
+        "fiber_g": 2.5,
+        "sugar_g": 4.5,
+        "sodium_mg": 971.9
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used",
+        "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
       ]
     }
   },
@@ -14163,6 +14349,36 @@
       "notes": ["parmesan: sodium varies by brand; USDA's typical value is used"]
     }
   },
+  "919a235f10": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 863,
+      "dish_g": 2349,
+      "share": 0.367,
+      "per_serving_g": 108,
+      "plants": 5,
+      "veg_per_serving_g": 51,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 370.0,
+        "protein_g": 14.6,
+        "carbs_g": 53.6,
+        "fat_g": 10.7,
+        "saturated_fat_g": 3.2,
+        "fiber_g": 5.0,
+        "sugar_g": 3.9,
+        "sodium_mg": 799.1
+      },
+      "at_least": [],
+      "left_out": ["hot sauce, to serve"],
+      "notes": [
+        "andouille: one product's label in USDA's branded foods (Aidells)",
+        "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
+      ]
+    }
+  },
   "9244159f05": {
     "servings": 1,
     "plant": {
@@ -14621,6 +14837,38 @@
       "at_least": [],
       "left_out": [],
       "notes": []
+    }
+  },
+  "95ca28bb0d": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 246,
+      "dish_g": 1607,
+      "share": 0.153,
+      "per_serving_g": 62,
+      "plants": 1,
+      "veg_per_serving_g": 62,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 953.1,
+        "protein_g": 37.0,
+        "carbs_g": 28.6,
+        "fat_g": 77.2,
+        "saturated_fat_g": 42.2,
+        "fiber_g": 1.8,
+        "sugar_g": 11.1,
+        "sodium_mg": 1887.8
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "bacon: sodium varies by brand; USDA's typical value is used",
+        "bread: sodium varies by brand; USDA's typical value is used",
+        "pecorino: sodium varies by brand; USDA's typical value is used",
+        "sliced turkey: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
   "963aa19205": {
@@ -15763,6 +16011,33 @@
       "at_least": [],
       "left_out": [],
       "notes": []
+    }
+  },
+  "a2f6aa3610": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 385,
+      "dish_g": 2561,
+      "share": 0.15,
+      "per_serving_g": 64,
+      "plants": 5,
+      "veg_per_serving_g": 64,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 519.2,
+        "protein_g": 38.6,
+        "carbs_g": 60.9,
+        "fat_g": 13.5,
+        "saturated_fat_g": 7.7,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 386.0
+      },
+      "at_least": [],
+      "left_out": ["Cajun seasoning (no USDA data)"],
+      "notes": ["low-sodium chicken broth: sodium varies by brand; USDA's typical value is used"]
     }
   },
   "a37019990a": {
@@ -17759,6 +18034,42 @@
       "at_least": [],
       "left_out": [],
       "notes": []
+    }
+  },
+  "b88a11a00f": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 145,
+      "dish_g": 1355,
+      "share": 0.107,
+      "per_serving_g": 24,
+      "plants": 3,
+      "veg_per_serving_g": 24,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 613.1,
+        "protein_g": 24.7,
+        "carbs_g": 42.1,
+        "fat_g": 38.5,
+        "saturated_fat_g": 12.3,
+        "fiber_g": 3.8,
+        "sugar_g": null,
+        "sodium_mg": 1967.2
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "bread: sodium varies by brand; USDA's typical value is used",
+        "giardiniera: one product's label in USDA's branded foods (Bell-Carter)",
+        "green olives: sodium varies by brand; USDA's typical value is used",
+        "ham: sodium varies by brand; USDA's typical value is used",
+        "mortadella: sodium varies by brand; USDA's typical value is used",
+        "olives: sodium varies by brand; USDA's typical value is used",
+        "provolone: sodium varies by brand; USDA's typical value is used",
+        "salami: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
   "b8f39b600b": {

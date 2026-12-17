@@ -2527,6 +2527,22 @@
   "phash": "32ae5ef4b878c621",
   "sha256": "b9b1b7c39d4e7fbea5769a03eba153cb1493f0f6ff1c52377143aa3d21776fe4"
  },
+ "chicken-and-dumplings.jpg": {
+  "crops": [
+   "d05443de19fa217b",
+   "79d2a10ac91ef1e9",
+   "93a45f547b4289ab",
+   "23b975631f7a600b",
+   "1e8b9a9da1f6013b",
+   "eca86f5a19e0e529",
+   "d66c4304651ed8fd",
+   "f8945b56614aa9ab",
+   "ac21d5e16f3ae229",
+   "ec89b0a5e1e60d3b"
+  ],
+  "phash": "3ca143161b3ee1bb",
+  "sha256": "b1e887833b0177198f0b0ffefbb671e0aca8889f9139499edb84c7d9d9659c5e"
+ },
  "chicken-and-ginger-rice-congee.jpg": {
   "crops": [
    "657a1efcd12804f5",
@@ -3182,6 +3198,22 @@
   ],
   "phash": "7954835e59683d8d",
   "sha256": "0ee348842b6ddf3645b70ee004e2e033144add585f98361b96a23a3b78a11b87"
+ },
+ "cincinnati-chili.jpg": {
+  "crops": [
+   "0bbead7a542a01dd",
+   "8106f5baf400f97d",
+   "5b5c2bd2bc4a5391",
+   "655306ab76a423dd",
+   "7cc17256a90b61dd",
+   "8a5455a3745da3cd",
+   "077e5eb8ce41093d",
+   "a44c69a7a46b97b1",
+   "a455a357a3f4e1a1",
+   "be83785c69aba10d"
+  ],
+  "phash": "12872bf6bc0271dd",
+  "sha256": "9e03096fabb7eb4e44622041ca07f4794a679d4e1480b241850f4cb48c16165d"
  },
  "clam-chowder.jpg": {
   "crops": [
@@ -4894,6 +4926,22 @@
   ],
   "phash": "2346dd6430a4ef79",
   "sha256": "4216e8b73f09f6d59b22dae45ba55af23b8ae9b3fd2ab499f17240969917d4ab"
+ },
+ "fried-catfish.jpg": {
+  "crops": [
+   "05f4961256ebad95",
+   "e17e42f803013fdd",
+   "8f842e369e5b29a5",
+   "3a0bec9454c2ebd5",
+   "f01f037c2ba8bd15",
+   "0e03d20baaabf9d5",
+   "42f90ee10701dfed",
+   "b45f8643965b4b85",
+   "2eb3a9e45602cbd5",
+   "fe27a0f4d3545511"
+  ],
+  "phash": "593ea0f48342afb5",
+  "sha256": "da9deddfd98c170ba1e4fef8d4c6d858384836a8af3d8ce43ea8dc0ccb593ec9"
  },
  "ful-medames-fava-beans.jpg": {
   "crops": [
@@ -6623,6 +6671,22 @@
   "phash": "290c3f3ed9f205c3",
   "sha256": "2b47f422aec83189f04d92055ae61cdda6627c013bfdcf0aa45cba7755f234c0"
  },
+ "kentucky-hot-brown.jpg": {
+  "crops": [
+   "b443f483030b3efd",
+   "14f93e416981c6df",
+   "2813a47353cbee55",
+   "163c42f492433efd",
+   "037ca902693e3ef5",
+   "5ccb429d0b6d3e15",
+   "b4915f04e147663f",
+   "e5d77449563b0c85",
+   "9f4e3c22508b3f17",
+   "58dcab666556d681"
+  ],
+  "phash": "03f6bd90d3030ef5",
+  "sha256": "39e027f82454c1d026d640c987970f831ba2a744e56586daf80690c48dc876bf"
+ },
  "kentucky-mule.jpg": {
   "crops": [
    "9cac6e5cbc989163",
@@ -7166,6 +7230,22 @@
   ],
   "phash": "a4f09199d43df345",
   "sha256": "e090c4d72ccf3fed9d2756930f83a1071bca9d59673a5eb41f4a5f8ec5da8692"
+ },
+ "loco-moco.jpg": {
+  "crops": [
+   "53e4a9f814136b9d",
+   "bb366d3ce2000b7d",
+   "934c4ba03c27d37d",
+   "0f5b07e9fc006b8d",
+   "ac89501613eb7bad",
+   "c6e095d85653eb0d",
+   "d2dca0ec62e10f37",
+   "7cecc9a32c4793c1",
+   "c6971a6fa91443ad",
+   "d6c37687a3e0a915"
+  ],
+  "phash": "b64779fc840053ed",
+  "sha256": "043385bf7512e17a379e567a7f2a98e4bbb8d4ae0b0268b5525fc14c8e615d7f"
  },
  "lomo-saltado.jpg": {
   "crops": [
@@ -8223,6 +8303,22 @@
   "phash": "b11cfa3e0e942b69",
   "sha256": "3928a523292e84a169a2cc1537b51ccf2fe167f60cb3201471b523acb5577367"
  },
+ "muffuletta.jpg": {
+  "crops": [
+   "7649e1e19a39bcc1",
+   "9aa93d216e891f71",
+   "c4d389ab30f3ea15",
+   "8d171765c599b9c1",
+   "89ac839c0b3deec5",
+   "22a9cd951a39fd85",
+   "6e05b40f266dcf31",
+   "96d34bcbc0035af5",
+   "3e9d163bc5097985",
+   "12362b7c63f5c685"
+  ],
+  "phash": "83d461adc1392bf5",
+  "sha256": "7f1beada430cd014030da37388faf4397dd484ae4264170bc5b1a407c40b6bec"
+ },
  "mujaddara-rice-lentils.jpg": {
   "crops": [
    "57434a0b8e03ef75",
@@ -8926,6 +9022,22 @@
   ],
   "phash": "00c0afde4f4f92f1",
   "sha256": "9bb89e980ddcdb581654f0e1b0f617e507423ed107954eb1cfa60485f3afcffa"
+ },
+ "pasta-all-amatriciana.jpg": {
+  "crops": [
+   "0bde20f05213cbfd",
+   "610e9df8fa81231f",
+   "5b70caa0b6d71355",
+   "f501df2dd0005bdd",
+   "fc21d012430fcbfd",
+   "fc49348112ef8f4d",
+   "f61fce7920c18317",
+   "48230cafa457f375",
+   "cd75c75de010eb09",
+   "fe0b585fe5ad0015"
+  ],
+  "phash": "d40578f8f051d3d5",
+  "sha256": "ca00e3d4500cd59e503b72e416a2ee823bf9f9079dadc24b9fd05bf6ed3a55a8"
  },
  "pasta-alla-norma.jpg": {
   "crops": [
@@ -10111,6 +10223,22 @@
   "phash": "8da934c7541195df",
   "sha256": "064727ba8f556a60b80974d2599cd9088de2fffd651a4a1c7553f66e5eb11582"
  },
+ "red-beans-and-rice.jpg": {
+  "crops": [
+   "f1d4a152a10be3bd",
+   "3906f9fad1013357",
+   "01ac4b566b5b0f6d",
+   "0f7abd491409abad",
+   "0e237a0639cff985",
+   "c3423f2236ab0fd5",
+   "f93ce0f8028113ff",
+   "5f26d9168cd35c49",
+   "432fb6ddb010ab55",
+   "afc15e8579465155"
+  ],
+  "phash": "1ead38f438023bed",
+  "sha256": "a13464af65a66230da66c0d614b1ee9268ec6b3501209a37065f012dea77ecb6"
+ },
  "red-lion-cocktail.jpg": {
   "crops": [
    "304f8270f543bef1",
@@ -11054,6 +11182,22 @@
   ],
   "phash": "e1b601fa0589e5dd",
   "sha256": "f4289339417cd9914c0dac35c99f727706a6a79c85652d117c9cb95bca58b76a"
+ },
+ "shrimp-etouffee.jpg": {
+  "crops": [
+   "83560bea6dc8c177",
+   "f90ae338bd687113",
+   "53b45b52cbaa21c7",
+   "2d29561e7a28d877",
+   "fe2de83c41d00577",
+   "f18afca17049d1a7",
+   "e9bc86384e75b04b",
+   "4fd68852292be59d",
+   "3cad355eba2849a3",
+   "f403427e419aa7b7"
+  ],
+  "phash": "108713563baaf177",
+  "sha256": "8cf246aa585f788f824532bd85d04acfb9404ddc9fcf47120e71f39aeff9138d"
  },
  "shrimp-po-boy.jpg": {
   "crops": [
@@ -12286,6 +12430,22 @@
   ],
   "phash": "eda2b0e3309e9d0d",
   "sha256": "9cd238af5f49de854e5e58504aa65504f508b9987c3e3344fafec3567854334e"
+ },
+ "tuna-noodle-casserole.jpg": {
+  "crops": [
+   "a2e85805bb2c2dbf",
+   "fe2c88c409f6855f",
+   "425850695afce977",
+   "57a4fa5009982dbf",
+   "481304afd225b3ff",
+   "c5b4493509b635db",
+   "9d7c00f8052f4baf",
+   "79c9330d6b8c89c7",
+   "8492c6caf8183dfd",
+   "c5378c0bd23541df"
+  ],
+  "phash": "fe5bd409980d099f",
+  "sha256": "b218ed37a3feaa22ed06f0e1c36480b52dd68ce35a3395fe66f16fce75398bf7"
  },
  "tunisian-couscous.jpg": {
   "crops": [

@@ -5874,6 +5874,76 @@
       "names": [
         "Brunswick Stew"
       ]
+    },
+    {
+      "file": "chicken-and-dumplings.jpg",
+      "kind": "meal",
+      "names": [
+        "Chicken and Dumplings"
+      ]
+    },
+    {
+      "file": "red-beans-and-rice.jpg",
+      "kind": "meal",
+      "names": [
+        "Red Beans and Rice"
+      ]
+    },
+    {
+      "file": "shrimp-etouffee.jpg",
+      "kind": "meal",
+      "names": [
+        "Shrimp Étouffée"
+      ]
+    },
+    {
+      "file": "fried-catfish.jpg",
+      "kind": "meal",
+      "names": [
+        "Southern Fried Catfish"
+      ]
+    },
+    {
+      "file": "tuna-noodle-casserole.jpg",
+      "kind": "meal",
+      "names": [
+        "Tuna Noodle Casserole"
+      ]
+    },
+    {
+      "file": "cincinnati-chili.jpg",
+      "kind": "meal",
+      "names": [
+        "Cincinnati Chili"
+      ]
+    },
+    {
+      "file": "kentucky-hot-brown.jpg",
+      "kind": "meal",
+      "names": [
+        "Kentucky Hot Brown"
+      ]
+    },
+    {
+      "file": "muffuletta.jpg",
+      "kind": "meal",
+      "names": [
+        "Muffuletta"
+      ]
+    },
+    {
+      "file": "loco-moco.jpg",
+      "kind": "meal",
+      "names": [
+        "Loco Moco"
+      ]
+    },
+    {
+      "file": "pasta-all-amatriciana.jpg",
+      "kind": "meal",
+      "names": [
+        "Pasta all'Amatriciana"
+      ]
     }
   ],
   "retired_ids": {
