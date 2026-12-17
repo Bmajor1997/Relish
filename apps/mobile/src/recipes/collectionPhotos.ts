@@ -4200,6 +4200,58 @@ export const COLLECTION: CollectionDish[] = [
     aliases: [],
     source: require("../../assets/collection/grilled-pineapple-rosemary-mezcal.jpg"),
   },
+  {
+    id: "chicken-and-waffles",
+    name: "Chicken and Waffles",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/chicken-and-waffles.jpg"),
+  },
+  { id: "sloppy-joes", name: "Sloppy Joes", kind: "meal", aliases: [], source: require("../../assets/collection/sloppy-joes.jpg") },
+  {
+    id: "nashville-hot-chicken",
+    name: "Nashville Hot Chicken",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/nashville-hot-chicken.jpg"),
+  },
+  {
+    id: "chicken-fried-steak",
+    name: "Chicken-Fried Steak with Cream Gravy",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/chicken-fried-steak.jpg"),
+  },
+  {
+    id: "salisbury-steak",
+    name: "Salisbury Steak with Mushroom Gravy",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/salisbury-steak.jpg"),
+  },
+  { id: "shrimp-po-boy", name: "Shrimp Po'boy", kind: "meal", aliases: [], source: require("../../assets/collection/shrimp-po-boy.jpg") },
+  {
+    id: "reuben-sandwich",
+    name: "Reuben Sandwich",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/reuben-sandwich.jpg"),
+  },
+  { id: "corn-dogs", name: "Corn Dogs", kind: "meal", aliases: [], source: require("../../assets/collection/corn-dogs.jpg") },
+  {
+    id: "lowcountry-boil",
+    name: "Lowcountry Boil",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/lowcountry-boil.jpg"),
+  },
+  {
+    id: "brunswick-stew",
+    name: "Brunswick Stew",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/brunswick-stew.jpg"),
+  },
 ];
 
 /** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */

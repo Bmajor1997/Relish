@@ -949,6 +949,39 @@
       "notes": []
     }
   },
+  "0b2710ee10": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 506,
+      "dish_g": 1583,
+      "share": 0.32,
+      "per_serving_g": 84,
+      "plants": 3,
+      "veg_per_serving_g": 84,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 420.4,
+        "protein_g": 26.8,
+        "carbs_g": 35.0,
+        "fat_g": 19.1,
+        "saturated_fat_g": 6.9,
+        "fiber_g": 2.6,
+        "sugar_g": 12.0,
+        "sodium_mg": 826.1
+      },
+      "at_least": [],
+      "left_out": ["dill pickle slices, to serve"],
+      "notes": [
+        "buns: sodium varies by brand; USDA's typical value is used",
+        "dijon mustard: sodium varies by brand; USDA's typical value is used",
+        "ketchup: sodium varies by brand; USDA's typical value is used",
+        "tomato sauce: sodium varies by brand; USDA's typical value is used",
+        "worcestershire: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "0bca2c3f07": {
     "servings": 1,
     "plant": {
@@ -5265,6 +5298,37 @@
       ]
     }
   },
+  "34d2072312": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 1658,
+      "dish_g": 3396,
+      "share": 0.488,
+      "per_serving_g": 207,
+      "plants": 4,
+      "veg_per_serving_g": 147,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 508.1,
+        "protein_g": 38.5,
+        "carbs_g": 48.0,
+        "fat_g": 18.8,
+        "saturated_fat_g": 6.0,
+        "fiber_g": 6.5,
+        "sugar_g": null,
+        "sodium_mg": 1178.6
+      },
+      "at_least": [],
+      "left_out": ["hot sauce, to serve"],
+      "notes": [
+        "barbecue sauce: sodium varies by brand; USDA's typical value is used",
+        "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used",
+        "worcestershire: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "350fa4d80b": {
     "servings": 4,
     "plant": {
@@ -5344,6 +5408,33 @@
       "at_least": [],
       "left_out": [],
       "notes": []
+    }
+  },
+  "35a768730c": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 2942,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 340.9,
+        "protein_g": 10.5,
+        "carbs_g": 37.2,
+        "fat_g": 16.3,
+        "saturated_fat_g": 6.3,
+        "fiber_g": 1.2,
+        "sugar_g": 7.3,
+        "sodium_mg": 757.9
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": ["yellow mustard, to serve", "ketchup, to serve"],
+      "notes": ["hot dogs: sodium varies by brand; USDA's typical value is used", "oil soaked up in frying isn't counted"]
     }
   },
   "35b5769d0c": {
@@ -7350,6 +7441,36 @@
       "notes": []
     }
   },
+  "4e00c9170d": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 518,
+      "dish_g": 3316,
+      "share": 0.156,
+      "per_serving_g": 86,
+      "plants": 2,
+      "veg_per_serving_g": 86,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 795.2,
+        "protein_g": 49.8,
+        "carbs_g": 42.1,
+        "fat_g": 49.4,
+        "saturated_fat_g": 20.6,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 2089.6
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "protein_g", "saturated_fat_g", "sodium_mg"],
+      "left_out": ["Old Bay seasoning (no USDA data)"],
+      "notes": [
+        "smoked sausage: sodium varies by brand; USDA's typical value is used",
+        "spice blend isn't in USDA data, so every value is at least what's shown"
+      ]
+    }
+  },
   "4e21e88607": {
     "servings": 1,
     "plant": {
@@ -7530,6 +7651,33 @@
         "corn tortillas: sodium varies by brand; USDA's typical value is used",
         "salsa: sodium varies by brand; USDA's typical value is used"
       ]
+    }
+  },
+  "520006c411": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 3329,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 1136.8,
+        "protein_g": 47.8,
+        "carbs_g": 118.5,
+        "fat_g": 51.6,
+        "saturated_fat_g": 20.5,
+        "fiber_g": 3.2,
+        "sugar_g": 36.4,
+        "sodium_mg": 2049.5
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": [],
+      "notes": ["hot sauce: sodium varies by brand; USDA's typical value is used", "oil soaked up in frying isn't counted"]
     }
   },
   "5251500d05": {
@@ -13053,6 +13201,40 @@
       ]
     }
   },
+  "869be6490a": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 151,
+      "dish_g": 1250,
+      "share": 0.121,
+      "per_serving_g": 38,
+      "plants": 2,
+      "veg_per_serving_g": 38,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 889.3,
+        "protein_g": 41.9,
+        "carbs_g": 36.8,
+        "fat_g": 63.5,
+        "saturated_fat_g": 25.3,
+        "fiber_g": 5.0,
+        "sugar_g": 5.4,
+        "sodium_mg": 2057.3
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "corned beef: sodium varies by brand; USDA's typical value is used",
+        "ketchup: sodium varies by brand; USDA's typical value is used",
+        "mayonnaise: sodium varies by brand; USDA's typical value is used",
+        "pickles: sodium varies by brand; USDA's typical value is used",
+        "rye bread: sodium varies by brand; USDA's typical value is used",
+        "swiss: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "86c8f0fb12": {
     "servings": 8,
     "plant": {
@@ -14555,6 +14737,39 @@
       "notes": []
     }
   },
+  "9776132a12": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 420,
+      "dish_g": 3308,
+      "share": 0.127,
+      "per_serving_g": 105,
+      "plants": 3,
+      "veg_per_serving_g": 105,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 587.7,
+        "protein_g": 43.1,
+        "carbs_g": 47.7,
+        "fat_g": 24.9,
+        "saturated_fat_g": 4.6,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 684.6
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g", "sodium_mg"],
+      "left_out": ["whole-grain mustard (no USDA data)", "Cajun seasoning (no USDA data)"],
+      "notes": [
+        "baguette: sodium varies by brand; USDA's typical value is used",
+        "hot sauce: sodium varies by brand; USDA's typical value is used",
+        "mayonnaise: sodium varies by brand; USDA's typical value is used",
+        "oil soaked up in frying isn't counted",
+        "pickles: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "97858e610c": {
     "servings": 4,
     "plant": {
@@ -15430,6 +15645,38 @@
       "at_least": ["sodium_mg"],
       "left_out": [],
       "notes": ["wheat bread: sodium varies by brand; USDA's typical value is used"]
+    }
+  },
+  "a0e74a7910": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 337,
+      "dish_g": 1206,
+      "share": 0.279,
+      "per_serving_g": 84,
+      "plants": 2,
+      "veg_per_serving_g": 84,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 553.2,
+        "protein_g": 38.0,
+        "carbs_g": 17.0,
+        "fat_g": 36.6,
+        "saturated_fat_g": 14.4,
+        "fiber_g": 1.5,
+        "sugar_g": 4.2,
+        "sodium_mg": 980.2
+      },
+      "at_least": ["sodium_mg"],
+      "left_out": ["dijon mustard (no USDA data)"],
+      "notes": [
+        "breadcrumbs: sodium varies by brand; USDA's typical value is used",
+        "ketchup: sodium varies by brand; USDA's typical value is used",
+        "low-sodium beef broth: sodium varies by brand; USDA's typical value is used",
+        "worcestershire: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
   "a2317df50a": {
@@ -18700,6 +18947,33 @@
       "notes": ["Relish portion estimate: 1 wedge of lime = 8.375 g"]
     }
   },
+  "c715771c09": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1527,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 567.2,
+        "protein_g": 41.9,
+        "carbs_g": 43.7,
+        "fat_g": 23.7,
+        "saturated_fat_g": 9.9,
+        "fiber_g": 1.7,
+        "sugar_g": 7.2,
+        "sodium_mg": 873.1
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": [],
+      "notes": ["oil soaked up in frying isn't counted"]
+    }
+  },
   "c76a759c04": {
     "servings": 1,
     "plant": {
@@ -21138,6 +21412,38 @@
         "mozzarella: sodium varies by brand; USDA's typical value is used",
         "parmesan: sodium varies by brand; USDA's typical value is used",
         "sausage: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "e46e5eae10": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 214,
+      "dish_g": 3439,
+      "share": 0.062,
+      "per_serving_g": 54,
+      "plants": 1,
+      "veg_per_serving_g": 54,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 1057.6,
+        "protein_g": 60.7,
+        "carbs_g": 88.6,
+        "fat_g": 49.9,
+        "saturated_fat_g": 13.6,
+        "fiber_g": 5.3,
+        "sugar_g": 10.9,
+        "sodium_mg": 2110.4
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": [],
+      "notes": [
+        "bread: sodium varies by brand; USDA's typical value is used",
+        "hot sauce: sodium varies by brand; USDA's typical value is used",
+        "oil soaked up in frying isn't counted",
+        "pickles: sodium varies by brand; USDA's typical value is used"
       ]
     }
   },

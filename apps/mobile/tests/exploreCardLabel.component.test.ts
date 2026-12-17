@@ -6,6 +6,7 @@ import { motion_mock } from "./motionControl";
 import { createRequire } from "node:module";
 import { createElement, useEffect, type ReactElement, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { COLLECTION } from "../src/recipes/collectionPhotos";
 import type { SavedRecipes } from "../src/saved/savedRecipes";
 
 type Instance = {
@@ -288,7 +289,7 @@ it("labels and saves the Premium vegan version that opens; free accounts keep th
 it("keeps meal/drink counts, recipe opening and combined filters, resetting incompatible filters on kind changes", async () => {
   await render();
   await tap("Meals");
-  expect(row_ids()).toHaveLength(393);
+  expect(row_ids()).toHaveLength(COLLECTION.filter((dish) => dish.kind === "meal").length);
   await filters();
   await tap("30 min or less");
   await tap("Veggie-packed");
@@ -301,15 +302,15 @@ it("keeps meal/drink counts, recipe opening and combined filters, resetting inco
   await tap("Meals");
   expect(row_ids()).toHaveLength(count);
   await tap("Drinks");
-  expect(row_ids()).toHaveLength(405);
+  expect(row_ids()).toHaveLength(COLLECTION.filter((dish) => dish.kind === "cocktail").length);
   await filters();
   await tap("Gin");
   expect(row_ids()).toContain("negroni");
   expect(row_ids()).not.toContain("margarita");
   await tap("Clear all");
   expect(headers()).toContain("Meals");
-  await tap("Show 798 recipes");
-  expect(row_ids()).toHaveLength(798);
+  await tap(`Show ${COLLECTION.length} recipes`);
+  expect(row_ids()).toHaveLength(COLLECTION.length);
 });
 it("groups search by names and ingredients, hides empty headings and preserves the query when clearing filters", async () => {
   await render();

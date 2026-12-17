@@ -23512,6 +23512,322 @@
   },
   "plant_packed": false
  },
+ "brunswick-stew|regular": {
+  "title": "Brunswick Stew",
+  "fingerprint": "34d2072312",
+  "ingredients": [
+   {
+    "line": "1 1/2 lb chicken thighs, boneless and skinless",
+    "food": "chicken thighs",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "05096",
+     "description": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw"
+    },
+    "grams": [
+     680.4,
+     680.4
+    ],
+    "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "1 tbsp vegetable oil",
+    "food": "vegetable oil",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04044",
+     "description": "Oil, soybean, salad or cooking"
+    },
+    "grams": [
+     13.6,
+     13.6
+    ],
+    "how": "1 tbsp = 13.6 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1  yellow onion, chopped",
+    "food": "onion",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11282",
+     "description": "Onions, raw"
+    },
+    "grams": [
+     110.0,
+     110.0
+    ],
+    "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
+   },
+   {
+    "line": "2 cloves garlic, minced",
+    "food": "garlic",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11215",
+     "description": "Garlic, raw"
+    },
+    "grams": [
+     6.0,
+     6.0
+    ],
+    "how": "1 clove = 3 g (USDA: 1 clove)"
+   },
+   {
+    "line": "1 can crushed tomatoes (28 oz)",
+    "food": "crushed tomatoes",
+    "group": "vegetable",
+    "state": "canned",
+    "sr": {
+     "ndb": "11693",
+     "description": "Tomatoes, crushed, canned"
+    },
+    "grams": [
+     793.8,
+     793.8
+    ],
+    "how": "28 oz container"
+   },
+   {
+    "line": "3 cups low-sodium chicken broth",
+    "food": "low-sodium chicken broth",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "06970",
+     "description": "Soup, chicken broth, low sodium, canned"
+    },
+    "grams": [
+     720.0,
+     720.0
+    ],
+    "how": "1 cup = 240 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 cup barbecue sauce",
+    "food": "barbecue sauce",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "06150",
+     "description": "Sauce, barbecue"
+    },
+    "grams": [
+     286.0,
+     286.0
+    ],
+    "how": "1 cup = 286 g (USDA: 0.5 cup)"
+   },
+   {
+    "line": "2 tbsp Worcestershire sauce",
+    "food": "worcestershire",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "06971",
+     "description": "Sauce, worcestershire"
+    },
+    "grams": [
+     34.0,
+     34.0
+    ],
+    "how": "1 tbsp = 17 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "2 tbsp cider vinegar",
+    "food": "cider vinegar",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02048",
+     "description": "Vinegar, cider"
+    },
+    "grams": [
+     29.8,
+     29.8
+    ],
+    "how": "1 tbsp = 14.9 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1 tbsp brown sugar",
+    "food": "brown sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19334",
+     "description": "Sugars, brown"
+    },
+    "grams": [
+     13.8,
+     13.8
+    ],
+    "how": "1 cup = 220 g (USDA: 1 cup packed)"
+   },
+   {
+    "line": "1 tsp smoked paprika",
+    "food": "smoked paprika",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02028",
+     "description": "Spices, paprika"
+    },
+    "grams": [
+     2.3,
+     2.3
+    ],
+    "how": "1 tsp = 2.3 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/2 tsp cayenne",
+    "food": "cayenne",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02031",
+     "description": "Spices, pepper, red or cayenne"
+    },
+    "grams": [
+     0.9,
+     0.9
+    ],
+    "how": "1 tsp = 1.8 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1 tsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     4.8,
+     4.8
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "1 lb pulled pork (cooked smoked pork shoulder)",
+    "food": "cooked pork",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "10071",
+     "description": "Pork, fresh, shoulder, whole, separable lean and fat, cooked, roasted"
+    },
+    "grams": [
+     453.6,
+     453.6
+    ],
+    "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "2 cups frozen lima beans",
+    "food": "lima beans",
+    "group": "legume",
+    "state": "raw",
+    "sr": {
+     "ndb": "16073",
+     "description": "Lima beans, large, mature seeds, canned"
+    },
+    "grams": [
+     482.0,
+     482.0
+    ],
+    "how": "1 cup = 241 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 cups frozen corn kernels",
+    "food": "frozen corn",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11178",
+     "description": "Corn, sweet, yellow, frozen, kernels cut off cob, unprepared"
+    },
+    "grams": [
+     272.0,
+     272.0
+    ],
+    "how": "1 cup = 136 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1  russet potato, peeled and diced",
+    "food": "russet potatoes",
+    "group": "potato",
+    "state": "raw",
+    "sr": {
+     "ndb": "11353",
+     "description": "Potatoes, russet, flesh and skin, raw"
+    },
+    "grams": [
+     213.0,
+     213.0
+    ],
+    "how": "1 medium = 213 g (USDA: 1 Potato medium (2-1/4\" to 3-1/4\" dia))"
+   },
+   {
+    "line": "hot sauce, to serve",
+    "food": "hot sauce",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "06168",
+     "description": "Sauce, ready-to-serve, pepper or hot"
+    },
+    "problem": "no amount",
+    "nutrition": "left out (garnish, optional or for serving)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 4064.8,
+    "protein_g": 307.7,
+    "carbs_g": 384.2,
+    "fat_g": 150.7,
+    "saturated_fat_g": 47.7,
+    "fiber_g": 52.3,
+    "sugar_g": null,
+    "sodium_mg": 9429.0
+   },
+   "per_serving": {
+    "calories": 508.1,
+    "protein_g": 38.5,
+    "carbs_g": 48.0,
+    "fat_g": 18.8,
+    "saturated_fat_g": 6.0,
+    "fiber_g": 6.5,
+    "sugar_g": null,
+    "sodium_mg": 1178.6
+   },
+   "servings": 8,
+   "at_least": [],
+   "left_out": [
+    "hot sauce, to serve"
+   ],
+   "notes": [
+    "barbecue sauce: sodium varies by brand; USDA's typical value is used",
+    "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used",
+    "worcestershire: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 1658,
+   "dish_g": 3396,
+   "share": 0.488,
+   "per_serving_g": 207,
+   "plants": 4,
+   "veg_per_serving_g": 147,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "buffalo-wings|regular": {
   "title": "Buffalo Wings",
   "fingerprint": "42c8e6590b",
@@ -34207,6 +34523,312 @@
   },
   "plant_packed": false
  },
+ "chicken-and-waffles|regular": {
+  "title": "Chicken and Waffles",
+  "fingerprint": "520006c411",
+  "ingredients": [
+   {
+    "line": "2 lb bone-in chicken thighs and drumsticks",
+    "food": "chicken thighs (bone-in)",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "05091",
+     "description": "Chicken, broilers or fryers, thigh, meat and skin, raw"
+    },
+    "grams": [
+     716.7,
+     716.7
+    ],
+    "how": "1 lb = 453.592 g, 79% edible (bones)"
+   },
+   {
+    "line": "2 cups buttermilk, divided",
+    "food": "buttermilk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01088",
+     "description": "Milk, buttermilk, fluid, cultured, lowfat"
+    },
+    "grams": [
+     490.0,
+     490.0
+    ],
+    "how": "1 cup = 245 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tsp hot sauce, plus more to serve",
+    "food": "hot sauce",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "06168",
+     "description": "Sauce, ready-to-serve, pepper or hot"
+    },
+    "grams": [
+     9.4,
+     9.4
+    ],
+    "how": "1 tsp = 4.7 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "2 1/2 tsp kosher salt, divided",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     12.0,
+     12.0
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "1 1/2 cups all-purpose flour, for dredging",
+    "food": "flour",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     187.5,
+     187.5
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 tsp smoked paprika",
+    "food": "smoked paprika",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02028",
+     "description": "Spices, paprika"
+    },
+    "grams": [
+     2.3,
+     2.3
+    ],
+    "how": "1 tsp = 2.3 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1 tsp garlic powder",
+    "food": "garlic powder",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02020",
+     "description": "Spices, garlic powder"
+    },
+    "grams": [
+     3.1,
+     3.1
+    ],
+    "how": "1 tsp = 3.1 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/2 tsp cayenne",
+    "food": "cayenne",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02031",
+     "description": "Spices, pepper, red or cayenne"
+    },
+    "grams": [
+     0.9,
+     0.9
+    ],
+    "how": "1 tsp = 1.8 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/2 tsp ground black pepper",
+    "food": "black pepper",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02030",
+     "description": "Spices, pepper, black"
+    },
+    "grams": [
+     1.1,
+     1.1
+    ],
+    "how": "1 tsp = 2.3 g (USDA: 1 tsp, ground)"
+   },
+   {
+    "line": "6 cups vegetable oil, for frying",
+    "food": "vegetable oil",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04044",
+     "description": "Oil, soybean, salad or cooking"
+    },
+    "grams": [
+     1308.0,
+     1308.0
+    ],
+    "how": "1 cup = 218 g (USDA: 1 cup)",
+    "nutrition": "frying oil: left out; the amount soaked up isn't known"
+   },
+   {
+    "line": "1 3/4 cups all-purpose flour, for the waffles",
+    "food": "flour",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     218.8,
+     218.8
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tbsp sugar",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     25.0,
+     25.0
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tsp baking powder",
+    "food": "baking powder",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "18369",
+     "description": "Leavening agents, baking powder, double-acting, sodium aluminum sulfate"
+    },
+    "grams": [
+     9.2,
+     9.2
+    ],
+    "how": "1 tsp = 4.6 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/2 tsp baking soda",
+    "food": "baking soda",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "18372",
+     "description": "Leavening agents, baking soda"
+    },
+    "grams": [
+     2.3,
+     2.3
+    ],
+    "how": "1 tsp = 4.6 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "2  large eggs",
+    "food": "eggs",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01123",
+     "description": "Egg, whole, raw, fresh"
+    },
+    "grams": [
+     100.0,
+     100.0
+    ],
+    "how": "1 large = 50 g (USDA: 1 large)"
+   },
+   {
+    "line": "6 tbsp unsalted butter, melted",
+    "food": "unsalted butter",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01145",
+     "description": "Butter, without salt"
+    },
+    "grams": [
+     85.2,
+     85.2
+    ],
+    "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1/2 cup maple syrup, warmed",
+    "food": "maple syrup",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19353",
+     "description": "Syrups, maple"
+    },
+    "grams": [
+     157.5,
+     157.5
+    ],
+    "how": "1 cup = 315 g (USDA: 1 cup)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 4547.1,
+    "protein_g": 191.0,
+    "carbs_g": 474.1,
+    "fat_g": 206.6,
+    "saturated_fat_g": 82.0,
+    "fiber_g": 12.6,
+    "sugar_g": 145.7,
+    "sodium_mg": 8198.0
+   },
+   "per_serving": {
+    "calories": 1136.8,
+    "protein_g": 47.8,
+    "carbs_g": 118.5,
+    "fat_g": 51.6,
+    "saturated_fat_g": 20.5,
+    "fiber_g": 3.2,
+    "sugar_g": 36.4,
+    "sodium_mg": 2049.5
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "hot sauce: sodium varies by brand; USDA's typical value is used",
+    "oil soaked up in frying isn't counted"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 3329,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "chicken-artichoke-sun-dried-tomato-rice|regular": {
   "title": "Chicken Artichoke Sun-Dried Tomato Rice",
   "fingerprint": "de2f52c30c",
@@ -35368,6 +35990,191 @@
    "per_serving_g": 127,
    "plants": 2,
    "veg_per_serving_g": 127,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "chicken-fried-steak|regular": {
+  "title": "Chicken-Fried Steak with Cream Gravy",
+  "fingerprint": "c715771c09",
+  "ingredients": [
+   {
+    "line": "1 1/4 lb cube steak (tenderized beef bottom round), cut into 4 pieces",
+    "food": "bottom round",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "13868",
+     "description": "Beef, round, bottom round, steak, separable lean and fat, trimmed to 1/8\" fat, all grades, raw"
+    },
+    "grams": [
+     567.0,
+     567.0
+    ],
+    "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "1 1/2 cups all-purpose flour, divided",
+    "food": "flour",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     187.5,
+     187.5
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 1/2 tsp kosher salt, divided",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     7.2,
+     7.2
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "2 tsp ground black pepper, divided",
+    "food": "black pepper",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02030",
+     "description": "Spices, pepper, black"
+    },
+    "grams": [
+     4.6,
+     4.6
+    ],
+    "how": "1 tsp = 2.3 g (USDA: 1 tsp, ground)"
+   },
+   {
+    "line": "1/2 tsp garlic powder",
+    "food": "garlic powder",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02020",
+     "description": "Spices, garlic powder"
+    },
+    "grams": [
+     1.5,
+     1.5
+    ],
+    "how": "1 tsp = 3.1 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/2 tsp smoked paprika",
+    "food": "smoked paprika",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02028",
+     "description": "Spices, paprika"
+    },
+    "grams": [
+     1.1,
+     1.1
+    ],
+    "how": "1 tsp = 2.3 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "2  large eggs",
+    "food": "eggs",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01123",
+     "description": "Egg, whole, raw, fresh"
+    },
+    "grams": [
+     100.0,
+     100.0
+    ],
+    "how": "1 large = 50 g (USDA: 1 large)"
+   },
+   {
+    "line": "2 1/4 cups whole milk, divided",
+    "food": "milk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01077",
+     "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+    },
+    "grams": [
+     549.0,
+     549.0
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/2 cup vegetable oil, for frying",
+    "food": "vegetable oil",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04044",
+     "description": "Oil, soybean, salad or cooking"
+    },
+    "grams": [
+     109.0,
+     109.0
+    ],
+    "how": "1 cup = 218 g (USDA: 1 cup)",
+    "nutrition": "frying oil: left out; the amount soaked up isn't known"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2268.9,
+    "protein_g": 167.5,
+    "carbs_g": 174.8,
+    "fat_g": 94.9,
+    "saturated_fat_g": 39.5,
+    "fiber_g": 6.8,
+    "sugar_g": 28.8,
+    "sodium_mg": 3492.5
+   },
+   "per_serving": {
+    "calories": 567.2,
+    "protein_g": 41.9,
+    "carbs_g": 43.7,
+    "fat_g": 23.7,
+    "saturated_fat_g": 9.9,
+    "fiber_g": 1.7,
+    "sugar_g": 7.2,
+    "sodium_mg": 873.1
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "oil soaked up in frying isn't counted"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 1527,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
    "fruit_per_serving_g": 0
   },
   "plant_packed": false
@@ -48262,6 +49069,251 @@
    "per_serving_g": 100,
    "plants": 3,
    "veg_per_serving_g": 100,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "corn-dogs|regular": {
+  "title": "Corn Dogs",
+  "fingerprint": "35a768730c",
+  "ingredients": [
+   {
+    "line": "8  all-beef hot dogs",
+    "food": "hot dogs",
+    "group": "protein",
+    "state": "as sold",
+    "sr": {
+     "ndb": "07022",
+     "description": "Frankfurter, beef, unheated"
+    },
+    "grams": [
+     400.0,
+     400.0
+    ],
+    "how": "1 medium = 50 g (USDA: 1 frankfurter)"
+   },
+   {
+    "line": "8  wooden skewers or chopsticks",
+    "food": "equipment",
+    "group": "equipment",
+    "state": "raw",
+    "nutrition": "not food"
+   },
+   {
+    "line": "1 cup yellow cornmeal",
+    "food": "cornmeal",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20022",
+     "description": "Cornmeal, degermed, enriched, yellow"
+    },
+    "grams": [
+     157.0,
+     157.0
+    ],
+    "how": "1 cup = 157 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 cup all-purpose flour",
+    "food": "flour",
+    "part_of": "1 cup all-purpose flour, plus 2 tbsp for dusting",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     125.0,
+     125.0
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tbsp all-purpose flour",
+    "food": "flour",
+    "part_of": "1 cup all-purpose flour, plus 2 tbsp for dusting",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     15.6,
+     15.6
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "3 tbsp sugar",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     37.5,
+     37.5
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tsp baking powder",
+    "food": "baking powder",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "18369",
+     "description": "Leavening agents, baking powder, double-acting, sodium aluminum sulfate"
+    },
+    "grams": [
+     9.2,
+     9.2
+    ],
+    "how": "1 tsp = 4.6 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/2 tsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     2.4,
+     2.4
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "1  large egg",
+    "food": "eggs",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01123",
+     "description": "Egg, whole, raw, fresh"
+    },
+    "grams": [
+     50.0,
+     50.0
+    ],
+    "how": "1 large = 50 g (USDA: 1 large)"
+   },
+   {
+    "line": "1 cup whole milk",
+    "food": "milk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01077",
+     "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+    },
+    "grams": [
+     244.0,
+     244.0
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
+   },
+   {
+    "line": "6 cups vegetable oil, for frying",
+    "food": "vegetable oil",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04044",
+     "description": "Oil, soybean, salad or cooking"
+    },
+    "grams": [
+     1308.0,
+     1308.0
+    ],
+    "how": "1 cup = 218 g (USDA: 1 cup)",
+    "nutrition": "frying oil: left out; the amount soaked up isn't known"
+   },
+   {
+    "line": "1/4 cup yellow mustard, to serve",
+    "food": "dijon mustard",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "02046",
+     "description": "Mustard, prepared, yellow"
+    },
+    "grams": [
+     62.2,
+     62.2
+    ],
+    "how": "1 cup = 249 g (USDA: 1 cup)",
+    "nutrition": "left out (garnish, optional or for serving)"
+   },
+   {
+    "line": "1/4 cup ketchup, to serve",
+    "food": "ketchup",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "11935",
+     "description": "Catsup"
+    },
+    "grams": [
+     60.0,
+     60.0
+    ],
+    "how": "1 cup = 240 g (USDA: 1 cup)",
+    "nutrition": "left out (garnish, optional or for serving)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2727.1,
+    "protein_g": 84.3,
+    "carbs_g": 297.6,
+    "fat_g": 130.0,
+    "saturated_fat_g": 50.6,
+    "fiber_g": 9.9,
+    "sugar_g": 58.1,
+    "sodium_mg": 6063.5
+   },
+   "per_serving": {
+    "calories": 340.9,
+    "protein_g": 10.5,
+    "carbs_g": 37.2,
+    "fat_g": 16.3,
+    "saturated_fat_g": 6.3,
+    "fiber_g": 1.2,
+    "sugar_g": 7.3,
+    "sodium_mg": 757.9
+   },
+   "servings": 8,
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
+   "left_out": [
+    "yellow mustard, to serve",
+    "ketchup, to serve"
+   ],
+   "notes": [
+    "hot dogs: sodium varies by brand; USDA's typical value is used",
+    "oil soaked up in frying isn't counted"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 2942,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
    "fruit_per_serving_g": 0
   },
   "plant_packed": false
@@ -99075,6 +100127,245 @@
   },
   "plant_packed": false
  },
+ "lowcountry-boil|regular": {
+  "title": "Lowcountry Boil",
+  "fingerprint": "4e00c9170d",
+  "ingredients": [
+   {
+    "line": "1/3 cup Old Bay seasoning",
+    "food": "spice blend",
+    "group": "seasoning",
+    "state": "raw",
+    "grams": [
+     40.0,
+     40.0
+    ],
+    "how": "1 cup = 120 g (Relish estimate x 16)",
+    "nutrition": "not in USDA data: listed as not counted"
+   },
+   {
+    "line": "1 tbsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     14.4,
+     14.4
+    ],
+    "how": "1 tbsp = 14.4 g (Relish estimate)"
+   },
+   {
+    "line": "1  lemon, halved",
+    "food": "lemon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09150",
+     "description": "Lemons, raw, without peel"
+    },
+    "grams": [
+     58.0,
+     58.0
+    ],
+    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))"
+   },
+   {
+    "line": "1  yellow onion, quartered",
+    "food": "onion",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11282",
+     "description": "Onions, raw"
+    },
+    "grams": [
+     110.0,
+     110.0
+    ],
+    "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
+   },
+   {
+    "line": "4 cloves garlic, smashed",
+    "food": "garlic",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11215",
+     "description": "Garlic, raw"
+    },
+    "grams": [
+     12.0,
+     12.0
+    ],
+    "how": "1 clove = 3 g (USDA: 1 clove)"
+   },
+   {
+    "line": "4 quarts water",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "2 lb small red potatoes",
+    "food": "red potatoes",
+    "group": "potato",
+    "state": "raw",
+    "sr": {
+     "ndb": "11355",
+     "description": "Potatoes, red, flesh and skin, raw"
+    },
+    "grams": [
+     907.2,
+     907.2
+    ],
+    "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "1 1/2 lb smoked sausage (kielbasa), cut into 2-inch pieces",
+    "food": "smoked sausage",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "07074",
+     "description": "Smoked link sausage, pork"
+    },
+    "grams": [
+     680.4,
+     680.4
+    ],
+    "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "4  ears of corn, husked and halved",
+    "food": "corn",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11167",
+     "description": "Corn, sweet, yellow, raw"
+    },
+    "grams": [
+     408.0,
+     408.0
+    ],
+    "how": "1 ear = 102 g (USDA: 1 ear, medium (6-3/4\" to 7-1/2\" long) yields)"
+   },
+   {
+    "line": "2 lb large shell-on shrimp",
+    "food": "shrimp",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "15270",
+     "description": "Crustaceans, shrimp, raw (not previously frozen)"
+    },
+    "grams": [
+     907.2,
+     907.2
+    ],
+    "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "1/2 cup unsalted butter, melted",
+    "food": "unsalted butter",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01145",
+     "description": "Butter, without salt"
+    },
+    "grams": [
+     113.5,
+     113.5
+    ],
+    "how": "1 cup = 227 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1  lemon, cut into wedges",
+    "food": "lemon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09150",
+     "description": "Lemons, raw, without peel"
+    },
+    "grams": [
+     58.0,
+     58.0
+    ],
+    "how": "1 medium = 58 g (USDA: 1 fruit (2-1/8\" dia))"
+   },
+   {
+    "line": "2 tbsp chopped fresh parsley",
+    "food": "parsley",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11297",
+     "description": "Parsley, fresh"
+    },
+    "grams": [
+     7.5,
+     7.5
+    ],
+    "how": "1 cup = 60 g (USDA: 1 cup chopped)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 4771.4,
+    "protein_g": 298.8,
+    "carbs_g": 252.5,
+    "fat_g": 296.1,
+    "saturated_fat_g": 123.3,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 12537.4
+   },
+   "per_serving": {
+    "calories": 795.2,
+    "protein_g": 49.8,
+    "carbs_g": 42.1,
+    "fat_g": 49.4,
+    "saturated_fat_g": 20.6,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 2089.6
+   },
+   "servings": 6,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg"
+   ],
+   "left_out": [
+    "Old Bay seasoning (no USDA data)"
+   ],
+   "notes": [
+    "smoked sausage: sodium varies by brand; USDA's typical value is used",
+    "spice blend isn't in USDA data, so every value is at least what's shown"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 518,
+   "dish_g": 3316,
+   "share": 0.156,
+   "per_serving_g": 86,
+   "plants": 2,
+   "veg_per_serving_g": 86,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "lucien-gaudin-cocktail|regular": {
   "title": "Lucien Gaudin",
   "fingerprint": "4a8cdfb504",
@@ -116758,6 +118049,299 @@
    "per_serving_g": 0,
    "plants": 0,
    "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "nashville-hot-chicken|regular": {
+  "title": "Nashville Hot Chicken",
+  "fingerprint": "e46e5eae10",
+  "ingredients": [
+   {
+    "line": "3 lb bone-in chicken thighs and drumsticks",
+    "food": "chicken thighs (bone-in)",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "05091",
+     "description": "Chicken, broilers or fryers, thigh, meat and skin, raw"
+    },
+    "grams": [
+     1075.0,
+     1075.0
+    ],
+    "how": "1 lb = 453.592 g, 79% edible (bones)"
+   },
+   {
+    "line": "1 cup dill pickle brine",
+    "food": "pickles",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11937",
+     "description": "Pickles, cucumber, dill or kosher dill"
+    },
+    "grams": [
+     143.0,
+     143.0
+    ],
+    "how": "1 cup = 143 g (USDA: 1 cup, chopped or diced)"
+   },
+   {
+    "line": "1 cup buttermilk",
+    "food": "buttermilk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01088",
+     "description": "Milk, buttermilk, fluid, cultured, lowfat"
+    },
+    "grams": [
+     245.0,
+     245.0
+    ],
+    "how": "1 cup = 245 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1  large egg",
+    "food": "eggs",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01123",
+     "description": "Egg, whole, raw, fresh"
+    },
+    "grams": [
+     50.0,
+     50.0
+    ],
+    "how": "1 large = 50 g (USDA: 1 large)"
+   },
+   {
+    "line": "1 tbsp hot sauce",
+    "food": "hot sauce",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "06168",
+     "description": "Sauce, ready-to-serve, pepper or hot"
+    },
+    "grams": [
+     16.0,
+     16.0
+    ],
+    "how": "1 tbsp = 16 g (Relish estimate)"
+   },
+   {
+    "line": "2 cups all-purpose flour",
+    "food": "flour",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     250.0,
+     250.0
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     9.6,
+     9.6
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "1 tsp ground black pepper",
+    "food": "black pepper",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02030",
+     "description": "Spices, pepper, black"
+    },
+    "grams": [
+     2.3,
+     2.3
+    ],
+    "how": "1 tsp = 2.3 g (USDA: 1 tsp, ground)"
+   },
+   {
+    "line": "1 tsp garlic powder",
+    "food": "garlic powder",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02020",
+     "description": "Spices, garlic powder"
+    },
+    "grams": [
+     3.1,
+     3.1
+    ],
+    "how": "1 tsp = 3.1 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "6 cups vegetable oil, for frying",
+    "food": "vegetable oil",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04044",
+     "description": "Oil, soybean, salad or cooking"
+    },
+    "grams": [
+     1308.0,
+     1308.0
+    ],
+    "how": "1 cup = 218 g (USDA: 1 cup)",
+    "nutrition": "frying oil: left out; the amount soaked up isn't known"
+   },
+   {
+    "line": "3 tbsp cayenne",
+    "food": "cayenne",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02031",
+     "description": "Spices, pepper, red or cayenne"
+    },
+    "grams": [
+     15.9,
+     15.9
+    ],
+    "how": "1 tbsp = 5.3 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1 tbsp brown sugar",
+    "food": "brown sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19334",
+     "description": "Sugars, brown"
+    },
+    "grams": [
+     13.8,
+     13.8
+    ],
+    "how": "1 cup = 220 g (USDA: 1 cup packed)"
+   },
+   {
+    "line": "1 tsp smoked paprika",
+    "food": "smoked paprika",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02028",
+     "description": "Spices, paprika"
+    },
+    "grams": [
+     2.3,
+     2.3
+    ],
+    "how": "1 tsp = 2.3 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/2 tsp garlic powder, for the hot oil",
+    "food": "garlic powder",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02020",
+     "description": "Spices, garlic powder"
+    },
+    "grams": [
+     1.5,
+     1.5
+    ],
+    "how": "1 tsp = 3.1 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "8 slices white sandwich bread",
+    "food": "bread",
+    "group": "grain",
+    "state": "as sold",
+    "sr": {
+     "ndb": "18069",
+     "description": "Bread, white, commercially prepared (includes soft bread crumbs)"
+    },
+    "grams": [
+     232.0,
+     232.0
+    ],
+    "how": "1 slice = 29 g (USDA: 1 slice)"
+   },
+   {
+    "line": "1/2 cup dill pickle chips",
+    "food": "pickles",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11937",
+     "description": "Pickles, cucumber, dill or kosher dill"
+    },
+    "grams": [
+     71.5,
+     71.5
+    ],
+    "how": "1 cup = 143 g (USDA: 1 cup, chopped or diced)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 4230.4,
+    "protein_g": 242.8,
+    "carbs_g": 354.2,
+    "fat_g": 199.5,
+    "saturated_fat_g": 54.3,
+    "fiber_g": 21.3,
+    "sugar_g": 43.6,
+    "sodium_mg": 8441.4
+   },
+   "per_serving": {
+    "calories": 1057.6,
+    "protein_g": 60.7,
+    "carbs_g": 88.6,
+    "fat_g": 49.9,
+    "saturated_fat_g": 13.6,
+    "fiber_g": 5.3,
+    "sugar_g": 10.9,
+    "sodium_mg": 2110.4
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "bread: sodium varies by brand; USDA's typical value is used",
+    "hot sauce: sodium varies by brand; USDA's typical value is used",
+    "oil soaked up in frying isn't counted",
+    "pickles: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 214,
+   "dish_g": 3439,
+   "share": 0.062,
+   "per_serving_g": 54,
+   "plants": 1,
+   "veg_per_serving_g": 54,
    "fruit_per_serving_g": 0
   },
   "plant_packed": false
@@ -139728,6 +141312,206 @@
   },
   "plant_packed": false
  },
+ "reuben-sandwich|regular": {
+  "title": "Reuben Sandwich",
+  "fingerprint": "869be6490a",
+  "ingredients": [
+   {
+    "line": "1/3 cup mayonnaise",
+    "food": "mayonnaise",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04025",
+     "description": "Salad dressing, mayonnaise, regular"
+    },
+    "grams": [
+     73.3,
+     73.3
+    ],
+    "how": "1 cup = 220 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tbsp ketchup",
+    "food": "ketchup",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "11935",
+     "description": "Catsup"
+    },
+    "grams": [
+     34.0,
+     34.0
+    ],
+    "how": "1 tbsp = 17 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1 tbsp prepared horseradish",
+    "food": "horseradish",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02055",
+     "description": "Horseradish, prepared"
+    },
+    "grams": [
+     15.0,
+     15.0
+    ],
+    "how": "1 tbsp = 15 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1 tbsp dill pickle relish",
+    "food": "pickles",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11937",
+     "description": "Pickles, cucumber, dill or kosher dill"
+    },
+    "grams": [
+     8.9,
+     8.9
+    ],
+    "how": "1 cup = 143 g (USDA: 1 cup, chopped or diced)"
+   },
+   {
+    "line": "1/4 tsp smoked paprika",
+    "food": "smoked paprika",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02028",
+     "description": "Spices, paprika"
+    },
+    "grams": [
+     0.6,
+     0.6
+    ],
+    "how": "1 tsp = 2.3 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "8 slices rye bread",
+    "food": "rye bread",
+    "group": "grain",
+    "state": "raw",
+    "sr": {
+     "ndb": "18060",
+     "description": "Bread, rye"
+    },
+    "grams": [
+     256.0,
+     256.0
+    ],
+    "how": "1 slice = 32 g (USDA: 1 slice, regular)"
+   },
+   {
+    "line": "1 lb thinly sliced corned beef",
+    "food": "corned beef",
+    "group": "protein",
+    "state": "cooked",
+    "sr": {
+     "ndb": "13347",
+     "description": "Beef, cured, corned beef, brisket, cooked"
+    },
+    "grams": [
+     453.6,
+     453.6
+    ],
+    "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "8 slices Swiss cheese",
+    "food": "swiss",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01040",
+     "description": "Cheese, swiss"
+    },
+    "grams": [
+     224.0,
+     224.0
+    ],
+    "how": "1 slice = 28 g (Relish estimate)"
+   },
+   {
+    "line": "1 cup sauerkraut, well drained and squeezed dry",
+    "food": "sauerkraut",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11439",
+     "description": "Sauerkraut, canned, solids and liquids"
+    },
+    "grams": [
+     142.0,
+     142.0
+    ],
+    "how": "1 cup = 142 g (USDA: 1 cup)"
+   },
+   {
+    "line": "3 tbsp unsalted butter, softened",
+    "food": "unsalted butter",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01145",
+     "description": "Butter, without salt"
+    },
+    "grams": [
+     42.6,
+     42.6
+    ],
+    "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 3557.2,
+    "protein_g": 167.6,
+    "carbs_g": 147.1,
+    "fat_g": 253.8,
+    "saturated_fat_g": 101.4,
+    "fiber_g": 19.9,
+    "sugar_g": 21.4,
+    "sodium_mg": 8229.1
+   },
+   "per_serving": {
+    "calories": 889.3,
+    "protein_g": 41.9,
+    "carbs_g": 36.8,
+    "fat_g": 63.5,
+    "saturated_fat_g": 25.3,
+    "fiber_g": 5.0,
+    "sugar_g": 5.4,
+    "sodium_mg": 2057.3
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "corned beef: sodium varies by brand; USDA's typical value is used",
+    "ketchup: sodium varies by brand; USDA's typical value is used",
+    "mayonnaise: sodium varies by brand; USDA's typical value is used",
+    "pickles: sodium varies by brand; USDA's typical value is used",
+    "rye bread: sodium varies by brand; USDA's typical value is used",
+    "swiss: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 151,
+   "dish_g": 1250,
+   "share": 0.121,
+   "per_serving_g": 38,
+   "plants": 2,
+   "veg_per_serving_g": 38,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "revolver-cocktail|regular": {
   "title": "Revolver",
   "fingerprint": "c81a5c6303",
@@ -145199,6 +146983,295 @@
   ],
   "plant": {
    "unknown": "no food mapping: unsweetened plum juice"
+  },
+  "plant_packed": false
+ },
+ "salisbury-steak|regular": {
+  "title": "Salisbury Steak with Mushroom Gravy",
+  "fingerprint": "a0e74a7910",
+  "ingredients": [
+   {
+    "line": "1 1/2 lb ground beef (85% lean)",
+    "food": "ground beef",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "23567",
+     "description": "Beef, ground, 85% lean meat / 15% fat, raw"
+    },
+    "grams": [
+     680.4,
+     680.4
+    ],
+    "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "1/3 cup dried breadcrumbs",
+    "food": "breadcrumbs",
+    "group": "grain",
+    "state": "raw",
+    "sr": {
+     "ndb": "18079",
+     "description": "Bread crumbs, dry, grated, plain"
+    },
+    "grams": [
+     36.0,
+     36.0
+    ],
+    "how": "1 cup = 108 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1  large egg",
+    "food": "eggs",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01123",
+     "description": "Egg, whole, raw, fresh"
+    },
+    "grams": [
+     50.0,
+     50.0
+    ],
+    "how": "1 large = 50 g (USDA: 1 large)"
+   },
+   {
+    "line": "1 tbsp ketchup",
+    "food": "ketchup",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "11935",
+     "description": "Catsup"
+    },
+    "grams": [
+     17.0,
+     17.0
+    ],
+    "how": "1 tbsp = 17 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "2 tsp Worcestershire sauce, divided",
+    "food": "worcestershire",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "06971",
+     "description": "Sauce, worcestershire"
+    },
+    "grams": [
+     11.5,
+     11.5
+    ],
+    "how": "1 cup = 275 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 tsp dijon mustard",
+    "food": "other mustards",
+    "group": "seasoning",
+    "state": "raw",
+    "grams": [
+     5.0,
+     5.0
+    ],
+    "how": "1 tsp = 5 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
+   },
+   {
+    "line": "1/2 tsp garlic powder",
+    "food": "garlic powder",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02020",
+     "description": "Spices, garlic powder"
+    },
+    "grams": [
+     1.5,
+     1.5
+    ],
+    "how": "1 tsp = 3.1 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1 tsp kosher salt, divided",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     4.8,
+     4.8
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "1/2 tsp ground black pepper",
+    "food": "black pepper",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02030",
+     "description": "Spices, pepper, black"
+    },
+    "grams": [
+     1.1,
+     1.1
+    ],
+    "how": "1 tsp = 2.3 g (USDA: 1 tsp, ground)"
+   },
+   {
+    "line": "1 tbsp vegetable oil",
+    "food": "vegetable oil",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04044",
+     "description": "Oil, soybean, salad or cooking"
+    },
+    "grams": [
+     13.6,
+     13.6
+    ],
+    "how": "1 tbsp = 13.6 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "2 tbsp unsalted butter",
+    "food": "unsalted butter",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01145",
+     "description": "Butter, without salt"
+    },
+    "grams": [
+     28.4,
+     28.4
+    ],
+    "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1  yellow onion, thinly sliced",
+    "food": "onion",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11282",
+     "description": "Onions, raw"
+    },
+    "grams": [
+     110.0,
+     110.0
+    ],
+    "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
+   },
+   {
+    "line": "8 oz cremini mushrooms, sliced",
+    "food": "cremini",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11266",
+     "description": "Mushrooms, brown, italian, or crimini, raw"
+    },
+    "grams": [
+     226.8,
+     226.8
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "2 tbsp all-purpose flour",
+    "food": "flour",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     15.6,
+     15.6
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 cups low-sodium beef broth",
+    "food": "low-sodium beef broth",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "06188",
+     "description": "Soup, beef broth, less/reduced sodium, ready to serve"
+    },
+    "grams": [
+     438.0,
+     438.0
+    ],
+    "how": "1 cup = 219 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 tbsp chopped fresh parsley",
+    "food": "parsley",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11297",
+     "description": "Parsley, fresh"
+    },
+    "grams": [
+     3.8,
+     3.8
+    ],
+    "how": "1 cup = 60 g (USDA: 1 cup chopped)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2212.9,
+    "protein_g": 152.0,
+    "carbs_g": 68.1,
+    "fat_g": 146.2,
+    "saturated_fat_g": 57.7,
+    "fiber_g": 5.9,
+    "sugar_g": 16.8,
+    "sodium_mg": 3920.6
+   },
+   "per_serving": {
+    "calories": 553.2,
+    "protein_g": 38.0,
+    "carbs_g": 17.0,
+    "fat_g": 36.6,
+    "saturated_fat_g": 14.4,
+    "fiber_g": 1.5,
+    "sugar_g": 4.2,
+    "sodium_mg": 980.2
+   },
+   "servings": 4,
+   "at_least": [
+    "sodium_mg"
+   ],
+   "left_out": [
+    "dijon mustard (no USDA data)"
+   ],
+   "notes": [
+    "breadcrumbs: sodium varies by brand; USDA's typical value is used",
+    "ketchup: sodium varies by brand; USDA's typical value is used",
+    "low-sodium beef broth: sodium varies by brand; USDA's typical value is used",
+    "worcestershire: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 337,
+   "dish_g": 1206,
+   "share": 0.279,
+   "per_serving_g": 84,
+   "plants": 2,
+   "veg_per_serving_g": 84,
+   "fruit_per_serving_g": 0
   },
   "plant_packed": false
  },
@@ -152119,6 +154192,328 @@
   },
   "plant_packed": false
  },
+ "shrimp-po-boy|regular": {
+  "title": "Shrimp Po'boy",
+  "fingerprint": "9776132a12",
+  "ingredients": [
+   {
+    "line": "1 1/2 lb large shrimp, peeled and deveined",
+    "food": "shrimp",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "15270",
+     "description": "Crustaceans, shrimp, raw (not previously frozen)"
+    },
+    "grams": [
+     680.4,
+     680.4
+    ],
+    "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "1/2 cup mayonnaise",
+    "food": "mayonnaise",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04025",
+     "description": "Salad dressing, mayonnaise, regular"
+    },
+    "grams": [
+     110.0,
+     110.0
+    ],
+    "how": "1 cup = 220 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 tbsp whole-grain mustard",
+    "food": "other mustards",
+    "group": "seasoning",
+    "state": "raw",
+    "grams": [
+     15.0,
+     15.0
+    ],
+    "how": "1 tbsp = 15 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
+   },
+   {
+    "line": "1 tbsp finely chopped dill pickles",
+    "food": "pickles",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11937",
+     "description": "Pickles, cucumber, dill or kosher dill"
+    },
+    "grams": [
+     8.9,
+     8.9
+    ],
+    "how": "1 cup = 143 g (USDA: 1 cup, chopped or diced)"
+   },
+   {
+    "line": "1 tsp lemon juice",
+    "food": "lemon juice",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09152",
+     "description": "Lemon juice, raw"
+    },
+    "grams": [
+     5.1,
+     5.1
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 tsp hot sauce",
+    "food": "hot sauce",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "06168",
+     "description": "Sauce, ready-to-serve, pepper or hot"
+    },
+    "grams": [
+     4.7,
+     4.7
+    ],
+    "how": "1 tsp = 4.7 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/2 tsp smoked paprika, divided",
+    "food": "smoked paprika",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02028",
+     "description": "Spices, paprika"
+    },
+    "grams": [
+     1.1,
+     1.1
+    ],
+    "how": "1 tsp = 2.3 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1 clove garlic, finely grated",
+    "food": "garlic",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11215",
+     "description": "Garlic, raw"
+    },
+    "grams": [
+     3.0,
+     3.0
+    ],
+    "how": "1 clove = 3 g (USDA: 1 clove)"
+   },
+   {
+    "line": "1  large egg",
+    "food": "eggs",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01123",
+     "description": "Egg, whole, raw, fresh"
+    },
+    "grams": [
+     50.0,
+     50.0
+    ],
+    "how": "1 large = 50 g (USDA: 1 large)"
+   },
+   {
+    "line": "1/2 cup whole milk",
+    "food": "milk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01077",
+     "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+    },
+    "grams": [
+     122.0,
+     122.0
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
+   },
+   {
+    "line": "3/4 cup cornmeal",
+    "food": "cornmeal",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20022",
+     "description": "Cornmeal, degermed, enriched, yellow"
+    },
+    "grams": [
+     117.8,
+     117.8
+    ],
+    "how": "1 cup = 157 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/2 cup all-purpose flour",
+    "food": "flour",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     62.5,
+     62.5
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tsp Cajun seasoning",
+    "food": "spice blend",
+    "group": "seasoning",
+    "state": "raw",
+    "grams": [
+     5.0,
+     5.0
+    ],
+    "how": "1 tsp = 2.5 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
+   },
+   {
+    "line": "6 cups vegetable oil, for frying",
+    "food": "vegetable oil",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04044",
+     "description": "Oil, soybean, salad or cooking"
+    },
+    "grams": [
+     1308.0,
+     1308.0
+    ],
+    "how": "1 cup = 218 g (USDA: 1 cup)",
+    "nutrition": "frying oil: left out; the amount soaked up isn't known"
+   },
+   {
+    "line": "2  French bread loaves (about 12 inches each), halved crosswise and split",
+    "food": "baguette",
+    "group": "grain",
+    "state": "raw",
+    "sr": {
+     "ndb": "18029",
+     "description": "Bread, french or vienna (includes sourdough)"
+    },
+    "grams": [
+     50.0,
+     50.0
+    ],
+    "how": "1 medium = 25 g (Relish estimate)"
+   },
+   {
+    "line": "2 cups shredded iceberg lettuce",
+    "food": "lettuce",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11251",
+     "description": "Lettuce, cos or romaine, raw"
+    },
+    "grams": [
+     94.0,
+     94.0
+    ],
+    "how": "1 cup = 47 g (USDA: 1 cup shredded)"
+   },
+   {
+    "line": "2  tomatoes, thinly sliced",
+    "food": "tomatoes",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11529",
+     "description": "Tomatoes, red, ripe, raw, year round average"
+    },
+    "grams": [
+     246.0,
+     246.0
+    ],
+    "how": "1 medium = 123 g (USDA: 1 medium whole (2-3/5\" dia))"
+   },
+   {
+    "line": "1/2 cup dill pickle slices",
+    "food": "pickles",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11937",
+     "description": "Pickles, cucumber, dill or kosher dill"
+    },
+    "grams": [
+     71.5,
+     71.5
+    ],
+    "how": "1 cup = 143 g (USDA: 1 cup, chopped or diced)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2350.7,
+    "protein_g": 172.3,
+    "carbs_g": 190.7,
+    "fat_g": 99.6,
+    "saturated_fat_g": 18.2,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 2738.2
+   },
+   "per_serving": {
+    "calories": 587.7,
+    "protein_g": 43.1,
+    "carbs_g": 47.7,
+    "fat_g": 24.9,
+    "saturated_fat_g": 4.6,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 684.6
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g",
+    "sodium_mg"
+   ],
+   "left_out": [
+    "whole-grain mustard (no USDA data)",
+    "Cajun seasoning (no USDA data)"
+   ],
+   "notes": [
+    "baguette: sodium varies by brand; USDA's typical value is used",
+    "hot sauce: sodium varies by brand; USDA's typical value is used",
+    "mayonnaise: sodium varies by brand; USDA's typical value is used",
+    "oil soaked up in frying isn't counted",
+    "pickles: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 420,
+   "dish_g": 3308,
+   "share": 0.127,
+   "per_serving_g": 105,
+   "plants": 3,
+   "veg_per_serving_g": 105,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "shrimp-scampi-pasta|regular": {
   "title": "Shrimp Scampi",
   "fingerprint": "840df4130c",
@@ -153332,6 +155727,286 @@
   ],
   "plant": {
    "unknown": "no food mapping: plum"
+  },
+  "plant_packed": false
+ },
+ "sloppy-joes|regular": {
+  "title": "Sloppy Joes",
+  "fingerprint": "0b2710ee10",
+  "ingredients": [
+   {
+    "line": "1 1/2 lb ground beef (85% lean)",
+    "food": "ground beef",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "23567",
+     "description": "Beef, ground, 85% lean meat / 15% fat, raw"
+    },
+    "grams": [
+     680.4,
+     680.4
+    ],
+    "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "1  yellow onion, finely chopped",
+    "food": "onion",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11282",
+     "description": "Onions, raw"
+    },
+    "grams": [
+     110.0,
+     110.0
+    ],
+    "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
+   },
+   {
+    "line": "1  green bell pepper, finely chopped",
+    "food": "green pepper",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11333",
+     "description": "Peppers, sweet, green, raw"
+    },
+    "grams": [
+     119.0,
+     119.0
+    ],
+    "how": "1 medium = 119 g (USDA: 1 medium (approx 2-3/4\" long, 2-1/2\" dia))"
+   },
+   {
+    "line": "2 cloves garlic, minced",
+    "food": "garlic",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11215",
+     "description": "Garlic, raw"
+    },
+    "grams": [
+     6.0,
+     6.0
+    ],
+    "how": "1 clove = 3 g (USDA: 1 clove)"
+   },
+   {
+    "line": "1 cup tomato sauce",
+    "food": "tomato sauce",
+    "group": "vegetable",
+    "state": "canned",
+    "sr": {
+     "ndb": "11549",
+     "description": "Tomato products, canned, sauce"
+    },
+    "grams": [
+     245.0,
+     245.0
+    ],
+    "how": "1 cup = 245 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/3 cup ketchup",
+    "food": "ketchup",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "11935",
+     "description": "Catsup"
+    },
+    "grams": [
+     80.0,
+     80.0
+    ],
+    "how": "1 cup = 240 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 tbsp tomato paste",
+    "food": "tomato paste",
+    "group": "vegetable",
+    "state": "canned",
+    "sr": {
+     "ndb": "11546",
+     "description": "Tomato products, canned, paste, without salt added"
+    },
+    "grams": [
+     32.0,
+     32.0
+    ],
+    "how": "1 tbsp = 16 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "1 tbsp brown sugar",
+    "food": "brown sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19334",
+     "description": "Sugars, brown"
+    },
+    "grams": [
+     13.8,
+     13.8
+    ],
+    "how": "1 cup = 220 g (USDA: 1 cup packed)"
+   },
+   {
+    "line": "1 tbsp Worcestershire sauce",
+    "food": "worcestershire",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "06971",
+     "description": "Sauce, worcestershire"
+    },
+    "grams": [
+     17.0,
+     17.0
+    ],
+    "how": "1 tbsp = 17 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "2 tsp yellow mustard",
+    "food": "dijon mustard",
+    "group": "sauce",
+    "state": "raw",
+    "sr": {
+     "ndb": "02046",
+     "description": "Mustard, prepared, yellow"
+    },
+    "grams": [
+     10.0,
+     10.0
+    ],
+    "how": "1 tsp = 5 g (USDA: 1 tsp or 1 packet)"
+   },
+   {
+    "line": "1 tsp chili powder",
+    "food": "chili powder",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02009",
+     "description": "Spices, chili powder"
+    },
+    "grams": [
+     2.7,
+     2.7
+    ],
+    "how": "1 tsp = 2.7 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "1/2 tsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     2.4,
+     2.4
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "1/4 tsp ground black pepper",
+    "food": "black pepper",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02030",
+     "description": "Spices, pepper, black"
+    },
+    "grams": [
+     0.6,
+     0.6
+    ],
+    "how": "1 tsp = 2.3 g (USDA: 1 tsp, ground)"
+   },
+   {
+    "line": "1/4 cup water",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "6  hamburger buns, split and toasted",
+    "food": "buns",
+    "group": "grain",
+    "state": "raw",
+    "sr": {
+     "ndb": "18350",
+     "description": "Rolls, hamburger or hotdog, plain"
+    },
+    "grams": [
+     264.0,
+     264.0
+    ],
+    "how": "1 medium = 44 g (USDA: 1 roll 1 serving)"
+   },
+   {
+    "line": "dill pickle slices, to serve",
+    "food": "pickles",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11937",
+     "description": "Pickles, cucumber, dill or kosher dill"
+    },
+    "problem": "no amount",
+    "nutrition": "left out (garnish, optional or for serving)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2522.5,
+    "protein_g": 160.9,
+    "carbs_g": 210.2,
+    "fat_g": 114.4,
+    "saturated_fat_g": 41.5,
+    "fiber_g": 15.5,
+    "sugar_g": 71.8,
+    "sodium_mg": 4956.6
+   },
+   "per_serving": {
+    "calories": 420.4,
+    "protein_g": 26.8,
+    "carbs_g": 35.0,
+    "fat_g": 19.1,
+    "saturated_fat_g": 6.9,
+    "fiber_g": 2.6,
+    "sugar_g": 12.0,
+    "sodium_mg": 826.1
+   },
+   "servings": 6,
+   "at_least": [],
+   "left_out": [
+    "dill pickle slices, to serve"
+   ],
+   "notes": [
+    "buns: sodium varies by brand; USDA's typical value is used",
+    "dijon mustard: sodium varies by brand; USDA's typical value is used",
+    "ketchup: sodium varies by brand; USDA's typical value is used",
+    "tomato sauce: sodium varies by brand; USDA's typical value is used",
+    "worcestershire: sodium varies by brand; USDA's typical value is used"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 506,
+   "dish_g": 1583,
+   "share": 0.32,
+   "per_serving_g": 84,
+   "plants": 3,
+   "veg_per_serving_g": 84,
+   "fruit_per_serving_g": 0
   },
   "plant_packed": false
  },

@@ -5804,6 +5804,76 @@
       "names": [
         "Grilled Pineapple Rosemary Mezcal"
       ]
+    },
+    {
+      "file": "chicken-and-waffles.jpg",
+      "kind": "meal",
+      "names": [
+        "Chicken and Waffles"
+      ]
+    },
+    {
+      "file": "sloppy-joes.jpg",
+      "kind": "meal",
+      "names": [
+        "Sloppy Joes"
+      ]
+    },
+    {
+      "file": "nashville-hot-chicken.jpg",
+      "kind": "meal",
+      "names": [
+        "Nashville Hot Chicken"
+      ]
+    },
+    {
+      "file": "chicken-fried-steak.jpg",
+      "kind": "meal",
+      "names": [
+        "Chicken-Fried Steak with Cream Gravy"
+      ]
+    },
+    {
+      "file": "salisbury-steak.jpg",
+      "kind": "meal",
+      "names": [
+        "Salisbury Steak with Mushroom Gravy"
+      ]
+    },
+    {
+      "file": "shrimp-po-boy.jpg",
+      "kind": "meal",
+      "names": [
+        "Shrimp Po'boy"
+      ]
+    },
+    {
+      "file": "reuben-sandwich.jpg",
+      "kind": "meal",
+      "names": [
+        "Reuben Sandwich"
+      ]
+    },
+    {
+      "file": "corn-dogs.jpg",
+      "kind": "meal",
+      "names": [
+        "Corn Dogs"
+      ]
+    },
+    {
+      "file": "lowcountry-boil.jpg",
+      "kind": "meal",
+      "names": [
+        "Lowcountry Boil"
+      ]
+    },
+    {
+      "file": "brunswick-stew.jpg",
+      "kind": "meal",
+      "names": [
+        "Brunswick Stew"
+      ]
     }
   ],
   "retired_ids": {

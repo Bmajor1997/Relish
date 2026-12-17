@@ -1,4 +1,5 @@
 import { expect, it, vi } from "vitest";
+import { COLLECTION } from "../src/recipes/collectionPhotos";
 import {
   DEFAULT_EXPLORE_FILTERS,
   explore_entries,
@@ -50,9 +51,11 @@ const fixture = (id: string, name: string, ingredients: string, minutes: number 
 });
 
 it("preserves catalog records and filters by kind", () => {
-  expect(regular).toHaveLength(798);
-  expect(filter({ kind: "meal" })).toHaveLength(393);
-  expect(filter({ kind: "cocktail" })).toHaveLength(405);
+  expect(ids(regular).sort()).toEqual(COLLECTION.map((dish) => dish.id).sort());
+  for (const kind of ["meal", "cocktail"] as const) {
+    const expected = COLLECTION.filter((dish) => dish.kind === kind).map((dish) => dish.id);
+    expect(ids(filter({ kind })).sort()).toEqual(expected.sort());
+  }
 });
 
 it("uses total elapsed time, includes 30 minutes, and sorts unknown times last", () => {
