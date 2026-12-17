@@ -6294,6 +6294,76 @@
       "names": [
         "Cuban Sandwich"
       ]
+    },
+    {
+      "file": "jamaican-jerk-chicken.jpg",
+      "kind": "meal",
+      "names": [
+        "Jamaican Jerk Chicken"
+      ]
+    },
+    {
+      "file": "jamaican-beef-patties.jpg",
+      "kind": "meal",
+      "names": [
+        "Jamaican Beef Patties"
+      ]
+    },
+    {
+      "file": "mexican-menudo.jpg",
+      "kind": "meal",
+      "names": [
+        "Menudo Rojo"
+      ]
+    },
+    {
+      "file": "mexican-sopes.jpg",
+      "kind": "meal",
+      "names": [
+        "Sopes"
+      ]
+    },
+    {
+      "file": "bandeja-paisa.jpg",
+      "kind": "meal",
+      "names": [
+        "Bandeja Paisa"
+      ]
+    },
+    {
+      "file": "aji-de-gallina.jpg",
+      "kind": "meal",
+      "names": [
+        "Ají de Gallina"
+      ]
+    },
+    {
+      "file": "brazilian-coxinha.jpg",
+      "kind": "meal",
+      "names": [
+        "Brazilian Coxinha"
+      ]
+    },
+    {
+      "file": "salvadoran-yuca-frita.jpg",
+      "kind": "meal",
+      "names": [
+        "Salvadoran Yuca Frita con Chicharrón"
+      ]
+    },
+    {
+      "file": "cuban-picadillo.jpg",
+      "kind": "meal",
+      "names": [
+        "Cuban Picadillo"
+      ]
+    },
+    {
+      "file": "chiles-rellenos.jpg",
+      "kind": "meal",
+      "names": [
+        "Chiles Rellenos"
+      ]
     }
   ],
   "retired_ids": {

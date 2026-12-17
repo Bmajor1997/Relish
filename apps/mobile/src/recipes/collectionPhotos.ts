@@ -4564,6 +4564,58 @@ export const COLLECTION: CollectionDish[] = [
     aliases: [],
     source: require("../../assets/collection/cuban-sandwich.jpg"),
   },
+  {
+    id: "jamaican-jerk-chicken",
+    name: "Jamaican Jerk Chicken",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/jamaican-jerk-chicken.jpg"),
+  },
+  {
+    id: "jamaican-beef-patties",
+    name: "Jamaican Beef Patties",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/jamaican-beef-patties.jpg"),
+  },
+  { id: "mexican-menudo", name: "Menudo Rojo", kind: "meal", aliases: [], source: require("../../assets/collection/mexican-menudo.jpg") },
+  { id: "mexican-sopes", name: "Sopes", kind: "meal", aliases: [], source: require("../../assets/collection/mexican-sopes.jpg") },
+  { id: "bandeja-paisa", name: "Bandeja Paisa", kind: "meal", aliases: [], source: require("../../assets/collection/bandeja-paisa.jpg") },
+  {
+    id: "aji-de-gallina",
+    name: "Aj\u00ed de Gallina",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/aji-de-gallina.jpg"),
+  },
+  {
+    id: "brazilian-coxinha",
+    name: "Brazilian Coxinha",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/brazilian-coxinha.jpg"),
+  },
+  {
+    id: "salvadoran-yuca-frita",
+    name: "Salvadoran Yuca Frita con Chicharr\u00f3n",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/salvadoran-yuca-frita.jpg"),
+  },
+  {
+    id: "cuban-picadillo",
+    name: "Cuban Picadillo",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/cuban-picadillo.jpg"),
+  },
+  {
+    id: "chiles-rellenos",
+    name: "Chiles Rellenos",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/chiles-rellenos.jpg"),
+  },
 ];
 
 /** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */

@@ -79,6 +79,22 @@
   "phash": "c6c1c1decec1d11b",
   "sha256": "3e4374df517175c3242a07eec8ddf4bac814494eddb83168806705e1dfe97bc6"
  },
+ "aji-de-gallina.jpg": {
+  "crops": [
+   "99b6335c5c5a2b29",
+   "ed56d9eec80a83c1",
+   "f164e3b4b0d4d349",
+   "e349b7b355507229",
+   "764b5c4c5a7aa329",
+   "1e36f608cc6ae725",
+   "667ac8f4b448d371",
+   "084cfeb0f0565e9b",
+   "16e60937b3d87239",
+   "1c09367773e68725"
+  ],
+  "phash": "ff2333bf90141329",
+  "sha256": "d85976e899c1fee9297c80d3e1498ae43984ab6cda656fb2a6896c56d217476b"
+ },
  "ajiaco.jpg": {
   "crops": [
    "ba74c8d8dbd021ab",
@@ -606,6 +622,22 @@
   ],
   "phash": "ecb694343685e4d9",
   "sha256": "486362a7dd1b2fdd3bea3e2f5cb69917f35b29d1b93df617d0653fd7361c75f7"
+ },
+ "bandeja-paisa.jpg": {
+  "crops": [
+   "0f6e7cb2868c293b",
+   "87961c5a76e68999",
+   "dfd4c8522caac3c3",
+   "d081477992ce2b7b",
+   "f2d182868d2d7973",
+   "a8b6c0d8960de9f3",
+   "1c6a9cbcb236c9c9",
+   "bb566e42eca89307",
+   "a042932fe986adf3",
+   "c80d2e6469a9f1f3"
+  ],
+  "phash": "c1055956eeae193b",
+  "sha256": "eb68caf6e5cc6a14f61247aeb72675b0b11d755063c47dfc94881226036cd58d"
  },
  "bangers-and-mash.jpg": {
   "crops": [
@@ -1742,6 +1774,22 @@
   ],
   "phash": "7df4f1081ba2856d",
   "sha256": "594868d2e950529279799ab2b41c84f7ce771411d159664fccb2fce524d6572b"
+ },
+ "brazilian-coxinha.jpg": {
+  "crops": [
+   "6b3c975258e68399",
+   "239e43daa83663e9",
+   "dae465b6d00c2f35",
+   "906b69a77a6e8619",
+   "b4874269e8e69b99",
+   "7e3296ca68c4d719",
+   "73e8aaf0dc90b325",
+   "2ca78da633f8ea21",
+   "2a916de5376a861b",
+   "6c6b70b596961b19"
+  ],
+  "phash": "6a6f26375064e395",
+  "sha256": "67148b44a926fcf610690ec244cda76d7a123d688502a2a55223b0db4d987665"
  },
  "brazilian-feijoada.jpg": {
   "crops": [
@@ -3183,6 +3231,22 @@
   "phash": "66f285058f3741db",
   "sha256": "dc4734949e06ad214b272a6ecf6e6daf776038fd52b755b44ceacbf6d6337d07"
  },
+ "chiles-rellenos.jpg": {
+  "crops": [
+   "1bedfda103544b49",
+   "810f0ffdeb8003ed",
+   "bb58396a33a45a55",
+   "8001efbda9147f4b",
+   "ecf600425676cbcd",
+   "f1cfd0034216ebcb",
+   "0fb71e78f98003b5",
+   "d772542a76a45655",
+   "d14032fdb54136eb",
+   "a45be4dec4344b8d"
+  ],
+  "phash": "600f2d7bf9244b55",
+  "sha256": "238861a783013eb55ea06b73bf2185d3d0fb6896595ea1485a6800f1fa3c783d"
+ },
  "chili-con-carne.jpg": {
   "crops": [
    "8d27051eae9e3b31",
@@ -4062,6 +4126,22 @@
   ],
   "phash": "c08934e97fa1c3a7",
   "sha256": "91587ff1dda558723293c8950c7cc92c396b23f872564f9b72da66fba640aae3"
+ },
+ "cuban-picadillo.jpg": {
+  "crops": [
+   "233fdddc885403b5",
+   "b99f6c6c6420935b",
+   "d3c6b9383894a765",
+   "c403335fcccc53b5",
+   "dc8dc8a960772337",
+   "5c81dccc842373f7",
+   "c6b886b4b4484bfb",
+   "68abe8e8c9350f4d",
+   "4a8c4b33dccc63d3",
+   "7603a237427f83d5"
+  ],
+  "phash": "721317afc80da3b5",
+  "sha256": "a07b31856067074816e50ce988b04fbf58311af6e9d8b6f7bdd04468d6a0fbb7"
  },
  "cuban-sandwich.jpg": {
   "crops": [
@@ -6783,6 +6863,38 @@
   "phash": "75b29f684e849719",
   "sha256": "311dc60fbfb77dfd08744ab6c97efb86bd8a00bee023b69bb1f02fbe5af56d13"
  },
+ "jamaican-beef-patties.jpg": {
+  "crops": [
+   "89c48d52468bfbe3",
+   "6576e4a82302bbf9",
+   "5b1cada296564b47",
+   "323bac8d540e6be3",
+   "561553728bb8f3a1",
+   "5e641673621bb3a3",
+   "62c2e2c91b23cdf9",
+   "42582c27b6d25b5f",
+   "7e34318c5d4e0be3",
+   "5a2f668c1df4e381"
+  ],
+  "phash": "5b4d89acc7060bf3",
+  "sha256": "432bb4ed7834a7bdb8ed05790154338f45326aaccce402df465ec7e1ecec032f"
+ },
+ "jamaican-jerk-chicken.jpg": {
+  "crops": [
+   "0635d612892f27fd",
+   "b2154aea6903937f",
+   "0ea9243719d7cf15",
+   "b90aad56918923fd",
+   "398a0229ed2fa2fd",
+   "5a31580be96f2755",
+   "e4490df945434b5f",
+   "62ad81b653511b7d",
+   "7e390be512892f35",
+   "5c07a5f5e237805d"
+  ],
+  "phash": "612d32b359032bfd",
+  "sha256": "b14fd90438ac9d5a6d6174244293a5ee338ea5c633d16b82cfdac685792a3751"
+ },
  "jambalaya.jpg": {
   "crops": [
    "d676c14666d24ba3",
@@ -8302,6 +8414,38 @@
   ],
   "phash": "a189c3d03e3cabe9",
   "sha256": "6554c93a6050f824eb13a033250e74ca6be97c0ed63ffc2575ede64bbc450ae4"
+ },
+ "mexican-menudo.jpg": {
+  "crops": [
+   "71f173038b0e01ff",
+   "1811b9f301c6f53f",
+   "81038357577e6957",
+   "0e1cfc71610f07eb",
+   "060b06851e1ef9ff",
+   "63870f2e8f5e24a3",
+   "8911737380e67e1f",
+   "3795d714d54089bb",
+   "4b0e7c9061a37fa3",
+   "f2b186d17a26a1e3"
+  ],
+  "phash": "2c39fb710106697f",
+  "sha256": "7967117cc46194178f993f2f8d53cdc53a94bac951c4c6975c009989cfbeafb7"
+ },
+ "mexican-sopes.jpg": {
+  "crops": [
+   "a7dd9df0b0242d83",
+   "952f0e1852fe8573",
+   "4fb5ad4024ece92b",
+   "0a034f1ff3962c8f",
+   "d8b6a2f2076c49cb",
+   "4dd858b0823eed8f",
+   "14943e6c38f655b3",
+   "61f4604e96a8b1fb",
+   "881a2b0f59d27ccf",
+   "008f8b5c5df8c9cb"
+  ],
+  "phash": "43870b17a1be09ef",
+  "sha256": "03e339eee20198fbb8f543db5fabb90163a4f4db6b66971c25aea7488105765a"
  },
  "mezcal-grapefruit-cooler.jpg": {
   "crops": [
@@ -11342,6 +11486,22 @@
   ],
   "phash": "6ecec14e4c643a79",
   "sha256": "6a1243aa7559cb2b9c2c32bd9369eacee2c1d7d913bc3b57624537192ce8b7b0"
+ },
+ "salvadoran-yuca-frita.jpg": {
+  "crops": [
+   "8475b0b412c46ffb",
+   "74977c56ca68a709",
+   "2ccd04ec7634db53",
+   "0bc967a534906dbb",
+   "3c8a181fc14d2bfb",
+   "827c92583b8b6d9b",
+   "38f63d7461b45781",
+   "c669866026f13bd7",
+   "525b0be7f41604f9",
+   "920a7ca7816cf3d9"
+  ],
+  "phash": "0967fc2eb0ec6b11",
+  "sha256": "d904eeef1da3713e0fef4b70222a30a077ea8c98658307c5aadaa1ed4896bba6"
  },
  "samgyetang.jpg": {
   "crops": [
