@@ -32385,5 +32385,291 @@
         "other vinegars isn't in USDA data, so every value is at least what's shown"
       ]
     }
+  },
+  "0d6366d208": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1903,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 226.1,
+        "protein_g": 6.4,
+        "carbs_g": 34.4,
+        "fat_g": 6.7,
+        "saturated_fat_g": 3.5,
+        "fiber_g": 1.5,
+        "sugar_g": 3.6,
+        "sodium_mg": 588.3
+      },
+      "at_least": [],
+      "left_out": [
+        "sugar (optional)"
+      ],
+      "notes": [
+        "'unsalted butter or bacon drippings': worked out with the first option, unsalted butter"
+      ]
+    }
+  },
+  "2bc2dea10d": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 220,
+      "dish_g": 1230,
+      "share": 0.179,
+      "per_serving_g": 28,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 28
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 577.6,
+        "protein_g": 5.2,
+        "carbs_g": 77.2,
+        "fat_g": 29.4,
+        "saturated_fat_g": null,
+        "fiber_g": 2.4,
+        "sugar_g": 59.4,
+        "sodium_mg": 316.8
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "393b360809": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 300,
+      "dish_g": 1133,
+      "share": 0.265,
+      "per_serving_g": 50,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 50
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 379.2,
+        "protein_g": 4.6,
+        "carbs_g": 24.5,
+        "fat_g": 30.1,
+        "saturated_fat_g": 19.0,
+        "fiber_g": 1.0,
+        "sugar_g": 22.8,
+        "sodium_mg": 40.8
+      },
+      "at_least": [],
+      "left_out": [
+        "vanilla bean, split, or 2 tsp vanilla extract (no USDA data)"
+      ],
+      "notes": [
+        "'vanilla bean, split, or 2 tsp vanilla extract': worked out with the first option, small herbs"
+      ]
+    }
+  },
+  "3f2638170b": {
+    "servings": 10,
+    "plant": {
+      "qualifying_g": 590,
+      "dish_g": 2279,
+      "share": 0.259,
+      "per_serving_g": 59,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 59
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 423.0,
+        "protein_g": 5.1,
+        "carbs_g": 40.1,
+        "fat_g": 19.6,
+        "saturated_fat_g": 11.7,
+        "fiber_g": 1.6,
+        "sugar_g": 30.9,
+        "sodium_mg": 141.6
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "4c8819160c": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 65,
+      "dish_g": 2325,
+      "share": 0.028,
+      "per_serving_g": 11,
+      "plants": 2,
+      "veg_per_serving_g": 11,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 171.9,
+        "protein_g": 5.2,
+        "carbs_g": 33.7,
+        "fat_g": 1.7,
+        "saturated_fat_g": 0.5,
+        "fiber_g": 1.6,
+        "sugar_g": 4.4,
+        "sodium_mg": 573.1
+      },
+      "at_least": [
+        "calories",
+        "fat_g",
+        "saturated_fat_g"
+      ],
+      "left_out": [],
+      "notes": [
+        "oil soaked up in frying isn't counted"
+      ]
+    }
+  },
+  "5995f4bc09": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1107,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 467.6,
+        "protein_g": 7.3,
+        "carbs_g": 49.9,
+        "fat_g": 27.6,
+        "saturated_fat_g": 16.0,
+        "fiber_g": 0.6,
+        "sugar_g": 40.3,
+        "sodium_mg": 149.0
+      },
+      "at_least": [],
+      "left_out": [
+        "lime zest (no USDA data)"
+      ],
+      "notes": []
+    }
+  },
+  "984069700d": {
+    "servings": 12,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1899,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 422.1,
+        "protein_g": 9.6,
+        "carbs_g": 48.6,
+        "fat_g": 21.6,
+        "saturated_fat_g": 13.0,
+        "fiber_g": 0.3,
+        "sugar_g": 40.4,
+        "sodium_mg": 215.4
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "ad0e2fc10c": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 1361,
+      "dish_g": 2026,
+      "share": 0.672,
+      "per_serving_g": 170,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 170
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 325.6,
+        "protein_g": 4.8,
+        "carbs_g": 58.1,
+        "fat_g": 9.5,
+        "saturated_fat_g": 5.6,
+        "fiber_g": 3.4,
+        "sugar_g": 35.8,
+        "sodium_mg": 283.9
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "d12baee60f": {
+    "servings": 10,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1760,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 456.3,
+        "protein_g": 8.4,
+        "carbs_g": 57.4,
+        "fat_g": 21.6,
+        "saturated_fat_g": 12.1,
+        "fiber_g": 1.4,
+        "sugar_g": 38.1,
+        "sodium_mg": 180.2
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "fb7e8f670a": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1156,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 614.7,
+        "protein_g": 7.1,
+        "carbs_g": 65.2,
+        "fat_g": 38.9,
+        "saturated_fat_g": 13.0,
+        "fiber_g": 3.1,
+        "sugar_g": 47.4,
+        "sodium_mg": 176.0
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
   }
 }

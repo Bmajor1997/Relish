@@ -30524,5 +30524,870 @@
     "variations": [
       "Serve topped with a spoonful of rémoulade or pimento cheese."
     ]
+  },
+  "hush-puppies": {
+    "title": "Hush Puppies",
+    "description": "Crisp, golden cornmeal fritters flecked with onion: the essential side at Southern fish fries and barbecue joints.",
+    "servings": 6,
+    "prep_minutes": 15,
+    "cook_minutes": 15,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "fine yellow cornmeal"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "sugar"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "baking powder"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "baking soda"
+      },
+      {
+        "amount": "3/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "cayenne pepper"
+      },
+      {
+        "amount": "1/2",
+        "unit": "",
+        "item": "small yellow onion, grated"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "green onions, thinly sliced"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "buttermilk"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "large egg"
+      },
+      {
+        "amount": "6",
+        "unit": "cups",
+        "item": "vegetable oil, for frying"
+      }
+    ],
+    "steps": [
+      "Whisk the cornmeal, flour, sugar, baking powder, baking soda, salt and cayenne in a bowl.",
+      "Whisk the grated onion, green onions, buttermilk and egg together, then stir into the dry ingredients just until combined. Let the batter rest for 10 minutes.",
+      "Heat the oil in a heavy, deep pot to 350°F, no more than half full.",
+      "Drop the batter in by heaped tablespoons, a few at a time, and fry for 3 to 4 minutes, turning, until deep golden and cooked through.",
+      "Drain on a rack and serve hot."
+    ],
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "A small cookie scoop makes even, round hush puppies.",
+      "Frying safety: keep a lid nearby and never leave hot oil unattended."
+    ],
+    "make_ahead": "Best freshly fried. Recrisp at 375°F for 5 minutes.",
+    "variations": []
+  },
+  "southern-cornbread": {
+    "title": "Southern Skillet Cornbread",
+    "description": "Old-fashioned Southern cornbread: all cornmeal, no flour and little or no sugar, poured into a smoking-hot greased cast-iron skillet for a crackling crust.",
+    "servings": 8,
+    "prep_minutes": 10,
+    "cook_minutes": 25,
+    "ingredients": [
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "unsalted butter or bacon drippings"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "stone-ground yellow cornmeal"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "baking powder"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "baking soda"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "sugar (optional)"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "buttermilk"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "large eggs"
+      }
+    ],
+    "steps": [
+      "Put the butter in a 10-inch cast-iron skillet and set it in the oven. Heat the oven to 450°F.",
+      "Whisk the cornmeal, baking powder, baking soda, salt and sugar in a bowl.",
+      "Whisk the buttermilk and eggs together and stir into the dry ingredients just until combined.",
+      "Carefully take out the hot skillet, swirl the fat to coat, and pour most of it into the batter. Stir, then pour the batter into the sizzling skillet.",
+      "Bake for 20 to 25 minutes, until golden and a toothpick comes out clean. Turn out and serve hot."
+    ],
+    "allergens": [
+      "eggs",
+      "milk"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "The sizzle as the batter hits the skillet is what makes the crisp crust; get the pan really hot.",
+      "Bacon drippings are the traditional fat and give a savory, smoky edge; butter keeps it vegetarian. All-cornmeal cornbread is naturally wheat-free; check that your baking powder is labeled gluten-free if that matters."
+    ],
+    "make_ahead": "Best warm. Keep wrapped at room temperature for 1 day; leftovers make excellent cornbread dressing.",
+    "variations": []
+  },
+  "panna-cotta": {
+    "title": "Vanilla Panna Cotta",
+    "description": "Piedmont's \"cooked cream\": a silky, just-set vanilla cream that trembles on the plate, served with a bright, quick berry sauce.",
+    "servings": 6,
+    "prep_minutes": 15,
+    "cook_minutes": 10,
+    "ingredients": [
+      {
+        "amount": "2 1/4",
+        "unit": "tsp",
+        "item": "powdered gelatin (one 1/4-oz envelope)"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "cold water"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "heavy cream"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "whole milk"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "vanilla bean, split, or 2 tsp vanilla extract"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "mixed berries"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "sugar, for the berries"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "lemon juice"
+      }
+    ],
+    "steps": [
+      "Sprinkle the gelatin over the cold water and let it soften for 5 minutes.",
+      "Heat the cream, milk, 1/3 cup sugar and vanilla bean in a saucepan over medium heat for 4 to 5 minutes, until steaming and the sugar dissolves. Do not boil.",
+      "Off the heat, stir in the gelatin until completely dissolved. Remove the vanilla bean, scraping its seeds into the cream.",
+      "Divide among six lightly oiled ramekins or glasses and refrigerate for at least 4 hours, until set.",
+      "For the sauce, cook the berries with the 2 tbsp sugar and lemon juice for 5 minutes, until juicy. Cool.",
+      "To unmold, dip each ramekin in hot water for 5 seconds and turn out onto a plate. Spoon the berry sauce around."
+    ],
+    "wait_minutes": 240,
+    "wait_for": "setting the panna cotta",
+    "allergens": [
+      "milk"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Gelatin is made from animal collagen; use 1 tsp agar powder, boiled with the cream for 2 minutes, for a vegetarian version.",
+      "The right panna cotta just holds its shape and wobbles; too much gelatin makes it rubbery."
+    ],
+    "make_ahead": "Make up to 3 days ahead and keep covered in the fridge.",
+    "variations": []
+  },
+  "sticky-toffee-pudding": {
+    "title": "Sticky Toffee Pudding",
+    "description": "Britain's favorite pudding: a moist, dark date sponge drenched in hot butterscotch-toffee sauce. Serve with cream or vanilla ice cream.",
+    "servings": 8,
+    "prep_minutes": 25,
+    "cook_minutes": 35,
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "pitted Medjool dates, chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "boiling water"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "baking soda"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "unsalted butter, softened, for the cake"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "dark brown sugar, for the cake"
+      },
+      {
+        "amount": "2",
+        "unit": "",
+        "item": "large eggs"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "1 1/4",
+        "unit": "cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "baking powder"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "unsalted butter, for the sauce"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "dark brown sugar, for the sauce"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "heavy cream"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 350°F and butter an 8-inch square pan. Pour the boiling water over the dates, stir in the baking soda and let them sit for 10 minutes. Mash roughly.",
+      "Beat the butter and brown sugar for the cake until fluffy, then beat in the eggs one at a time and the vanilla.",
+      "Fold in the flour, baking powder and salt, then the dates and their liquid. Pour into the pan.",
+      "Bake for 30 to 35 minutes, until springy and a toothpick comes out clean.",
+      "Meanwhile, simmer the butter, brown sugar and cream for the sauce for 5 minutes, until glossy and slightly thick.",
+      "Poke holes all over the warm cake, pour over half the sauce and let it soak in for 10 minutes. Cut into squares and serve with the remaining hot sauce."
+    ],
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "The baking soda softens the date skins and darkens the sponge."
+    ],
+    "make_ahead": "Bake and sauce the pudding up to 2 days ahead; refrigerate and warm, covered, at 325°F for 15 minutes. The sauce keeps a week.",
+    "variations": []
+  },
+  "pecan-pie": {
+    "title": "Southern Pecan Pie",
+    "description": "The Thanksgiving centerpiece of the American South: a buttery, flaky crust filled with a rich, gooey caramel custard and a crown of toasted pecans.",
+    "servings": 8,
+    "prep_minutes": 30,
+    "cook_minutes": 60,
+    "ingredients": [
+      {
+        "amount": "1 1/4",
+        "unit": "cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "kosher salt, divided"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "cold unsalted butter, cubed, for the crust"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "ice water"
+      },
+      {
+        "amount": "3",
+        "unit": "",
+        "item": "large eggs"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "dark corn syrup"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "light brown sugar"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "unsalted butter, melted, for the filling"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "pecan halves"
+      }
+    ],
+    "steps": [
+      "Mix the flour and 1/4 tsp of the salt, rub in the cold butter until pea-size bits remain, then stir in the ice water until the dough holds together. Flatten into a disk and chill for 30 minutes.",
+      "Heat the oven to 350°F. Roll the dough to a 12-inch round, fit it into a 9-inch pie plate and crimp the edge. Chill while you make the filling.",
+      "Whisk the eggs, corn syrup, brown sugar, melted butter, vanilla and remaining salt until smooth. Stir in the pecans.",
+      "Pour into the crust and set the pie on a sheet pan.",
+      "Bake for 55 to 60 minutes, until the edges are set, the center jiggles only slightly and it reaches 200°F. Shield the crust with foil if it browns too fast.",
+      "Cool completely on a rack, at least 3 hours, before slicing."
+    ],
+    "wait_minutes": 210,
+    "wait_for": "chilling the dough and cooling the pie so it sets",
+    "allergens": [
+      "eggs",
+      "milk",
+      "tree nuts",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Toast the pecans at 350°F for 6 minutes first for a deeper, nuttier flavor.",
+      "Pecan pie keeps setting as it cools; cutting it warm gives a runny filling."
+    ],
+    "make_ahead": "Bake up to 2 days ahead; keep covered in the fridge and bring to room temperature to serve.",
+    "variations": []
+  },
+  "tres-leches-cake": {
+    "title": "Tres Leches Cake",
+    "description": "Latin America's beloved \"three milks\" cake: a light sponge soaked with evaporated milk, condensed milk and cream until it's cool, creamy and impossibly moist, then topped with whipped cream and cinnamon.",
+    "servings": 12,
+    "prep_minutes": 30,
+    "cook_minutes": 30,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "tsp",
+        "item": "baking powder"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "5",
+        "unit": "",
+        "item": "large eggs, separated"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "sugar, divided"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "whole milk"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "1",
+        "unit": "can",
+        "item": "evaporated milk (12 oz)"
+      },
+      {
+        "amount": "1",
+        "unit": "can",
+        "item": "sweetened condensed milk (14 oz)"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "heavy cream, for the soak"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "heavy cream, for the topping"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "powdered sugar"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "ground cinnamon"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 350°F and butter a 9-by-13-inch baking dish. Whisk the flour, baking powder and salt together.",
+      "Beat the egg yolks with 3/4 cup of the sugar until pale, then beat in the milk and vanilla. Fold in the flour mixture.",
+      "Beat the egg whites to soft peaks, add the remaining 1/4 cup sugar and beat to stiff peaks. Fold gently into the batter and spread in the dish.",
+      "Bake for 25 to 30 minutes, until golden and a toothpick comes out clean. Cool for 15 minutes.",
+      "Whisk the evaporated milk, condensed milk and 1/2 cup cream. Poke holes all over the cake and slowly pour the milks over it. Cover and refrigerate for at least 4 hours, until fully soaked.",
+      "Whip the 1 1/2 cups cream with the powdered sugar to soft peaks, spread over the cake and dust with cinnamon."
+    ],
+    "wait_minutes": 240,
+    "wait_for": "soaking the cake in the fridge",
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "It looks like too much liquid, but the sponge drinks it all; pour slowly and let it sink in.",
+      "Keep the cake refrigerated; it's a dairy-rich dessert."
+    ],
+    "make_ahead": "Make up to 2 days ahead; add the whipped cream on the day you serve it.",
+    "variations": []
+  },
+  "key-lime-pie": {
+    "title": "Key Lime Pie",
+    "description": "The Florida Keys' signature pie: a tart, creamy lime filling in a buttery graham cracker crust, topped with whipped cream.",
+    "servings": 8,
+    "prep_minutes": 20,
+    "cook_minutes": 30,
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "graham cracker crumbs"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "6",
+        "unit": "tbsp",
+        "item": "unsalted butter, melted"
+      },
+      {
+        "amount": "4",
+        "unit": "",
+        "item": "large egg yolks"
+      },
+      {
+        "amount": "1",
+        "unit": "can",
+        "item": "sweetened condensed milk (14 oz)"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "fresh Key lime juice"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "lime zest"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "heavy cream"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "powdered sugar"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 350°F. Mix the graham cracker crumbs, sugar and butter and press into a 9-inch pie plate. Bake for 10 minutes and cool for 10 minutes.",
+      "Whisk the egg yolks and lime zest for 1 minute, then whisk in the condensed milk and then the Key lime juice until smooth and slightly thick.",
+      "Pour into the crust and bake for 15 to 17 minutes, until set at the edges with a slight wobble in the center, which should reach 160°F.",
+      "Cool for 1 hour, then refrigerate for at least 3 hours, until cold and firm.",
+      "Whip the cream with the powdered sugar to soft peaks and spread or pipe over the pie."
+    ],
+    "wait_minutes": 240,
+    "wait_for": "cooling and chilling the pie",
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Key limes are small and floral; bottled Key lime juice works well. Regular (Persian) limes make a tarter pie.",
+      "Early Key lime pies weren't baked; baking the filling until 160°F cooks the yolks. Pasteurized eggs are an extra safeguard for vulnerable guests."
+    ],
+    "make_ahead": "Make the pie up to 2 days ahead and refrigerate; top with whipped cream just before serving.",
+    "variations": []
+  },
+  "banana-pudding": {
+    "title": "Southern Banana Pudding",
+    "description": "The potluck favorite of the American South: layers of homemade vanilla custard, ripe banana slices and vanilla wafers that soften into cake, topped with whipped cream.",
+    "servings": 10,
+    "prep_minutes": 25,
+    "cook_minutes": 15,
+    "ingredients": [
+      {
+        "amount": "2/3",
+        "unit": "cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "cornstarch"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "4",
+        "unit": "",
+        "item": "large egg yolks"
+      },
+      {
+        "amount": "3",
+        "unit": "cups",
+        "item": "whole milk"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "unsalted butter"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "vanilla extract"
+      },
+      {
+        "amount": "11",
+        "unit": "oz",
+        "item": "vanilla wafer cookies"
+      },
+      {
+        "amount": "5",
+        "unit": "",
+        "item": "ripe bananas, sliced"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "heavy cream"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "powdered sugar"
+      }
+    ],
+    "steps": [
+      "Whisk the sugar, cornstarch, salt and egg yolks in a saucepan, then gradually whisk in the milk.",
+      "Cook over medium heat, whisking constantly, for 8 to 10 minutes, until the custard boils for 1 minute and is thick, well above 160°F.",
+      "Off the heat, whisk in the butter and vanilla. Press plastic wrap onto the surface and cool for 20 minutes.",
+      "In a 2-quart dish, layer a third of the vanilla wafer cookies, a third of the bananas and a third of the custard. Repeat twice.",
+      "Whip the cream with the powdered sugar to soft peaks and spread over the top. Crush a few wafers over it.",
+      "Refrigerate for at least 4 hours so the wafers soften."
+    ],
+    "wait_minutes": 240,
+    "wait_for": "chilling so the wafers soften",
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Cover the bananas completely with custard so they don't brown.",
+      "For the old-fashioned version, top with meringue made from the 4 leftover egg whites beaten with 1/3 cup sugar and bake at 350°F for 15 minutes, until golden."
+    ],
+    "make_ahead": "Best within 1 day; keep refrigerated for up to 2 days.",
+    "variations": []
+  },
+  "peach-cobbler": {
+    "title": "Peach Cobbler",
+    "description": "Juicy, cinnamon-scented summer peaches bubbling under a golden, tender buttermilk biscuit topping. Best warm with vanilla ice cream.",
+    "servings": 8,
+    "prep_minutes": 25,
+    "cook_minutes": 45,
+    "ingredients": [
+      {
+        "amount": "3",
+        "unit": "lb",
+        "item": "ripe peaches, peeled and sliced"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "sugar, for the fruit"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "cornstarch"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "lemon juice"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "ground cinnamon"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "ground nutmeg"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "sugar, for the topping, plus 1 tbsp for sprinkling"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "baking powder"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "6",
+        "unit": "tbsp",
+        "item": "cold unsalted butter, cubed"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "buttermilk"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 375°F. Toss the peaches with the 1/2 cup sugar, cornstarch, lemon juice, cinnamon and nutmeg and spread in a 9-by-13-inch baking dish.",
+      "Bake the fruit alone for 10 minutes, until it starts to bubble.",
+      "Meanwhile, whisk the flour, 1/4 cup sugar, baking powder and salt. Rub in the butter until it looks like coarse crumbs, then stir in the buttermilk until just combined.",
+      "Drop spoonfuls of the biscuit dough over the hot peaches, leaving gaps, and sprinkle with the remaining 1 tbsp sugar.",
+      "Bake for 30 to 35 minutes, until the topping is golden and cooked through and the fruit bubbles thickly around it.",
+      "Cool for 15 minutes before serving."
+    ],
+    "allergens": [
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "To peel peaches, blanch them in boiling water for 30 seconds, then plunge into ice water; the skins slip off.",
+      "Frozen sliced peaches work out of season; don't thaw them, and add 10 minutes to the baking time."
+    ],
+    "make_ahead": "Best on the day it's baked. Refrigerate leftovers for 3 days and rewarm at 350°F.",
+    "variations": []
+  },
+  "boston-cream-pie": {
+    "title": "Boston Cream Pie",
+    "description": "Massachusetts' official dessert, which is really a cake: two layers of tender butter sponge filled with thick vanilla pastry cream and crowned with glossy chocolate glaze.",
+    "servings": 10,
+    "prep_minutes": 45,
+    "cook_minutes": 35,
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "whole milk, for the pastry cream"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "sugar, for the pastry cream"
+      },
+      {
+        "amount": "5",
+        "unit": "",
+        "item": "large egg yolks"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "cornstarch"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "unsalted butter, for the pastry cream"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "vanilla extract, divided"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "tsp",
+        "item": "baking powder"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "3",
+        "unit": "",
+        "item": "large eggs"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "sugar, for the cake"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "whole milk, for the cake"
+      },
+      {
+        "amount": "4",
+        "unit": "tbsp",
+        "item": "unsalted butter, for the cake"
+      },
+      {
+        "amount": "4",
+        "unit": "oz",
+        "item": "semisweet chocolate, chopped"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "heavy cream"
+      }
+    ],
+    "steps": [
+      "For the pastry cream, whisk the 1/2 cup sugar, egg yolks and cornstarch, then whisk in the 2 cups milk. Cook over medium heat, whisking constantly, for 6 to 8 minutes, until it boils for 1 minute and is very thick. Whisk in the 2 tbsp butter and 1 tsp of the vanilla, cover the surface and chill for at least 2 hours.",
+      "Heat the oven to 350°F and grease and line two 9-inch cake pans. Whisk the flour, baking powder and salt.",
+      "Beat the eggs and 1 cup sugar for 5 minutes, until thick and pale. Heat the 3/4 cup milk and 4 tbsp butter until the butter melts. Fold the flour into the eggs, then the hot milk mixture and remaining vanilla.",
+      "Divide between the pans and bake for 20 to 25 minutes, until springy. Cool completely.",
+      "Set one cake on a plate, spread with the pastry cream and top with the second cake.",
+      "Heat the cream until steaming, pour over the chocolate, let it sit for 3 minutes and stir until glossy. Pour over the top of the cake, letting it drip down the sides. Refrigerate for 30 minutes to set."
+    ],
+    "wait_minutes": 120,
+    "wait_for": "chilling the pastry cream",
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Semisweet chocolate can contain milk and soy lecithin; check the label if those matter.",
+      "Keep the finished cake refrigerated because of the custard filling."
+    ],
+    "make_ahead": "Make the pastry cream and cakes up to 1 day ahead. The assembled cake keeps in the fridge for 2 days.",
+    "variations": []
   }
 }

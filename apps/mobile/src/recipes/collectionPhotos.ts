@@ -4686,6 +4686,16 @@ export const COLLECTION: CollectionDish[] = [
   { id: "spinach-artichoke-dip", name: "Hot Spinach Artichoke Dip", kind: "meal", aliases: [], source: require("../../assets/collection/spinach-artichoke-dip.jpg") },
   { id: "potato-latkes", name: "Potato Latkes", kind: "meal", aliases: [], source: require("../../assets/collection/potato-latkes.jpg") },
   { id: "fried-green-tomatoes", name: "Fried Green Tomatoes", kind: "meal", aliases: [], source: require("../../assets/collection/fried-green-tomatoes.jpg") },
+  { id: "hush-puppies", name: "Hush Puppies", kind: "meal", aliases: [], source: require("../../assets/collection/hush-puppies.jpg") },
+  { id: "southern-cornbread", name: "Southern Skillet Cornbread", kind: "meal", aliases: [], source: require("../../assets/collection/southern-cornbread.jpg") },
+  { id: "panna-cotta", name: "Vanilla Panna Cotta", kind: "meal", aliases: [], source: require("../../assets/collection/panna-cotta.jpg") },
+  { id: "sticky-toffee-pudding", name: "Sticky Toffee Pudding", kind: "meal", aliases: [], source: require("../../assets/collection/sticky-toffee-pudding.jpg") },
+  { id: "pecan-pie", name: "Southern Pecan Pie", kind: "meal", aliases: [], source: require("../../assets/collection/pecan-pie.jpg") },
+  { id: "tres-leches-cake", name: "Tres Leches Cake", kind: "meal", aliases: [], source: require("../../assets/collection/tres-leches-cake.jpg") },
+  { id: "key-lime-pie", name: "Key Lime Pie", kind: "meal", aliases: [], source: require("../../assets/collection/key-lime-pie.jpg") },
+  { id: "banana-pudding", name: "Southern Banana Pudding", kind: "meal", aliases: [], source: require("../../assets/collection/banana-pudding.jpg") },
+  { id: "peach-cobbler", name: "Peach Cobbler", kind: "meal", aliases: [], source: require("../../assets/collection/peach-cobbler.jpg") },
+  { id: "boston-cream-pie", name: "Boston Cream Pie", kind: "meal", aliases: [], source: require("../../assets/collection/boston-cream-pie.jpg") },
 ];
 
 /** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */
