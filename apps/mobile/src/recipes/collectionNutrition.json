@@ -32049,5 +32049,341 @@
         "shrimp paste isn't in USDA data, so every value is at least what's shown"
       ]
     }
+  },
+  "15c8b7ce08": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 1134,
+      "dish_g": 1277,
+      "share": 0.888,
+      "per_serving_g": 189,
+      "plants": 1,
+      "veg_per_serving_g": 189,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 148.9,
+        "protein_g": 3.7,
+        "carbs_g": 14.0,
+        "fat_g": 10.2,
+        "saturated_fat_g": 1.4,
+        "fiber_g": 6.2,
+        "sugar_g": null,
+        "sodium_mg": 240.4
+      },
+      "at_least": [],
+      "left_out": [
+        "pomegranate seeds (optional)"
+      ],
+      "notes": []
+    }
+  },
+  "366faee40b": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 369,
+      "dish_g": 1581,
+      "share": 0.233,
+      "per_serving_g": 92,
+      "plants": 1,
+      "veg_per_serving_g": 92,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 217.4,
+        "protein_g": 7.3,
+        "carbs_g": 42.0,
+        "fat_g": 2.4,
+        "saturated_fat_g": 0.7,
+        "fiber_g": 3.1,
+        "sugar_g": 4.8,
+        "sodium_mg": 664.6
+      },
+      "at_least": [
+        "calories",
+        "fat_g",
+        "saturated_fat_g"
+      ],
+      "left_out": [
+        "hot sauce, to serve"
+      ],
+      "notes": [
+        "oil soaked up in frying isn't counted"
+      ]
+    }
+  },
+  "496a3e3c0e": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 705,
+      "dish_g": 2971,
+      "share": 0.237,
+      "per_serving_g": 118,
+      "plants": 5,
+      "veg_per_serving_g": 118,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 890.0,
+        "protein_g": 42.6,
+        "carbs_g": 71.2,
+        "fat_g": 48.9,
+        "saturated_fat_g": 15.2,
+        "fiber_g": 5.6,
+        "sugar_g": 9.0,
+        "sodium_mg": 612.3
+      },
+      "at_least": [],
+      "left_out": [
+        "Scotch bonnet chile, left whole (no USDA data)"
+      ],
+      "notes": [
+        "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
+      ]
+    }
+  },
+  "522b59e509": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 2279,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 289.4,
+        "protein_g": 6.5,
+        "carbs_g": 44.0,
+        "fat_g": 10.9,
+        "saturated_fat_g": 1.6,
+        "fiber_g": 3.5,
+        "sugar_g": 1.6,
+        "sodium_mg": 495.7
+      },
+      "at_least": [
+        "calories",
+        "fat_g",
+        "saturated_fat_g"
+      ],
+      "left_out": [
+        "sherry vinegar (no USDA data)"
+      ],
+      "notes": [
+        "'hot paprika or cayenne': worked out with the first option, smoked paprika",
+        "low-sodium chicken broth: sodium varies by brand; USDA's typical value is used",
+        "oil soaked up in frying isn't counted"
+      ]
+    }
+  },
+  "7c32bc140a": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 357,
+      "dish_g": 630,
+      "share": 0.567,
+      "per_serving_g": 60,
+      "plants": 1,
+      "veg_per_serving_g": 60,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 271.2,
+        "protein_g": 4.5,
+        "carbs_g": 16.1,
+        "fat_g": 22.3,
+        "saturated_fat_g": 2.5,
+        "fiber_g": 2.9,
+        "sugar_g": 8.4,
+        "sodium_mg": 282.6
+      },
+      "at_least": [],
+      "left_out": [
+        "Aleppo pepper or 1 tsp red pepper flakes (no USDA data)"
+      ],
+      "notes": [
+        "'Aleppo pepper or 1 tsp red pepper flakes': worked out with the first option, small herbs",
+        "breadcrumbs: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "914d64300a": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 522,
+      "dish_g": 1314,
+      "share": 0.397,
+      "per_serving_g": 65,
+      "plants": 2,
+      "veg_per_serving_g": 65,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 267.3,
+        "protein_g": 9.0,
+        "carbs_g": 8.4,
+        "fat_g": 22.8,
+        "saturated_fat_g": 10.8,
+        "fiber_g": 2.5,
+        "sugar_g": 2.2,
+        "sodium_mg": 453.9
+      },
+      "at_least": [],
+      "left_out": [
+        "tortilla chips, to serve"
+      ],
+      "notes": [
+        "mayonnaise: sodium varies by brand; USDA's typical value is used",
+        "mozzarella: sodium varies by brand; USDA's typical value is used",
+        "parmesan: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "97064c2c0a": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 1263,
+      "dish_g": 2609,
+      "share": 0.484,
+      "per_serving_g": 316,
+      "plants": 3,
+      "veg_per_serving_g": 316,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 449.4,
+        "protein_g": 13.4,
+        "carbs_g": 81.0,
+        "fat_g": 9.8,
+        "saturated_fat_g": 1.4,
+        "fiber_g": 13.7,
+        "sugar_g": 5.5,
+        "sodium_mg": 513.6
+      },
+      "at_least": [],
+      "left_out": [
+        "green chile, minced (optional)"
+      ],
+      "notes": []
+    }
+  },
+  "aac8ab9f08": {
+    "servings": 12,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 731,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 134.3,
+        "protein_g": 6.4,
+        "carbs_g": 0.5,
+        "fat_g": 11.6,
+        "saturated_fat_g": 2.6,
+        "fiber_g": 0.0,
+        "sugar_g": 0.3,
+        "sodium_mg": 168.1
+      },
+      "at_least": [
+        "sodium_mg"
+      ],
+      "left_out": [
+        "dijon mustard (no USDA data)"
+      ],
+      "notes": [
+        "mayonnaise: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "c1b275a108": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 110,
+      "dish_g": 1727,
+      "share": 0.064,
+      "per_serving_g": 18,
+      "plants": 1,
+      "veg_per_serving_g": 18,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 206.2,
+        "protein_g": 7.1,
+        "carbs_g": 41.4,
+        "fat_g": 1.8,
+        "saturated_fat_g": 0.6,
+        "fiber_g": 3.0,
+        "sugar_g": 2.0,
+        "sodium_mg": 499.1
+      },
+      "at_least": [
+        "calories",
+        "fat_g",
+        "saturated_fat_g"
+      ],
+      "left_out": [
+        "sour cream, to serve"
+      ],
+      "notes": [
+        "oil soaked up in frying isn't counted"
+      ]
+    }
+  },
+  "ef0911a209": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 1253,
+      "dish_g": 1459,
+      "share": 0.859,
+      "per_serving_g": 209,
+      "plants": 2,
+      "veg_per_serving_g": 209,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 223.6,
+        "protein_g": 2.7,
+        "carbs_g": 13.2,
+        "fat_g": 18.7,
+        "saturated_fat_g": 2.6,
+        "fiber_g": 2.9,
+        "sugar_g": 6.0,
+        "sodium_mg": 523.0
+      },
+      "at_least": [
+        "calories",
+        "carbs_g",
+        "fat_g",
+        "fiber_g",
+        "protein_g",
+        "saturated_fat_g",
+        "sodium_mg",
+        "sugar_g"
+      ],
+      "left_out": [
+        "cucumber, peeled and chopped, plus a little diced to garnish",
+        "sherry vinegar (no USDA data)"
+      ],
+      "notes": [
+        "bread: sodium varies by brand; USDA's typical value is used",
+        "other vinegars isn't in USDA data, so every value is at least what's shown"
+      ]
+    }
   }
 }

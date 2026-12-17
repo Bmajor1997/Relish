@@ -495,6 +495,22 @@
   "phash": "be6071b08e59e179",
   "sha256": "d00be767e97b30484b3aaa29ebdea50047890a1b5249e2336436f86c246885dc"
  },
+ "baba-ganoush.jpg": {
+  "crops": [
+   "e9bc01f0e9407eb5",
+   "f95cf1fa21300ed1",
+   "d350dbe49980d6e5",
+   "1f5fbb09b9415831",
+   "b40350fe41dc3bb5",
+   "761c2d82d0c8fe37",
+   "f27e70f88090ce6b",
+   "7d4409ae6db0de0d",
+   "1e1eda593969e831",
+   "644f507d09be3b15"
+  ],
+  "phash": "1e1fd93ed1981135",
+  "sha256": "b6b8042ea218f70a539cab17dcb53dc854617b62565e55bfc96333236ae443a4"
+ },
  "bacalhau-a-bras.jpg": {
   "crops": [
    "4d70b53011abef55",
@@ -4527,6 +4543,22 @@
   "phash": "bb23b1232f41e353",
   "sha256": "9025764b942f2d11bb7b1afd4bef4ace2ad5e824304799b02ffc3cd2efe351d5"
  },
+ "deviled-eggs.jpg": {
+  "crops": [
+   "7285d40bd26e79a5",
+   "b86152c17bb48d75",
+   "822ba4ff17c8d12b",
+   "9e2a8d2483f26fa5",
+   "85d609dae17e0da5",
+   "53e9142a8be0edd5",
+   "d8c1360fa50ec5bb",
+   "2f522c96d59e3169",
+   "e31c3bdd1612e0d5",
+   "41f2edc265685d17"
+  ],
+  "phash": "49aea09aa37e09af",
+  "sha256": "048f20c0dc9d3749324ef3283a0d3e0f498ba45acd25c4c92a91e92c6c0bf177"
+ },
  "diamondback-cocktail.jpg": {
   "crops": [
    "4059be3685e1e9ab",
@@ -5471,6 +5503,22 @@
   "phash": "593ea0f48342afb5",
   "sha256": "da9deddfd98c170ba1e4fef8d4c6d858384836a8af3d8ce43ea8dc0ccb593ec9"
  },
+ "fried-green-tomatoes.jpg": {
+  "crops": [
+   "fe4d3c4ae40b0f15",
+   "06efdce85001a7f5",
+   "fcd5f0500433bb2d",
+   "a1eee71a0e960f15",
+   "41b04be6e31b6b95",
+   "2e721118c7f32f55",
+   "ff4efc009081617f",
+   "94244302feeb3bad",
+   "62508af638d63f1d",
+   "0b766b54b9382d55"
+  ],
+  "phash": "43f65fd4d6028b85",
+  "sha256": "31998c4dd27145cfbbcb8f0aabdd899d4dcb315fbf03cb8e6a87b115afff582f"
+ },
  "ful-medames-fava-beans.jpg": {
   "crops": [
    "37fe7df44001033d",
@@ -5582,6 +5630,22 @@
   ],
   "phash": "a4a756465a7e60a7",
   "sha256": "a5d9be4ff044305056e2a72e4a665f6def612e1230d982545e5e260d439ed862"
+ },
+ "gazpacho.jpg": {
+  "crops": [
+   "8e1fdbec89808bc5",
+   "46077f3e79702165",
+   "7e7e33581b280b1d",
+   "6104177efe90a9cd",
+   "f8e1e0a941a4ebd5",
+   "9ff8e9c08110afcd",
+   "378fbd1c30f80317",
+   "4242935a5badaaf5",
+   "5c61747f7e38110d",
+   "0d187e0b525eab5d"
+  ],
+  "phash": "a407175f5da84b8d",
+  "sha256": "5edbc85fa3af0a648531ff98d8202cc1e3e264302ac1bd44417d890c220671a8"
  },
  "general-tsos-chicken.jpg": {
   "crops": [
@@ -9247,6 +9311,22 @@
   "phash": "83d461adc1392bf5",
   "sha256": "7f1beada430cd014030da37388faf4397dd484ae4264170bc5b1a407c40b6bec"
  },
+ "muhammara.jpg": {
+  "crops": [
+   "8f127707a58f1535",
+   "c5ca1381772744df",
+   "3e7603aa291b25ed",
+   "e1e988ca03ef8d1d",
+   "52e56b85e9847137",
+   "697be1e5850514f5",
+   "05e58bc1bf0720ef",
+   "23426faba9b9854d",
+   "78f18018cb8f8dbd",
+   "48ad1a14695af1f7"
+  ],
+  "phash": "c8555ac0ebc3cd87",
+  "sha256": "9c954cff1db9e86c213643710e3f23f6ef36b8c0c80e8f0a95e65f398a646bde"
+ },
  "mujaddara-rice-lentils.jpg": {
   "crops": [
    "57434a0b8e03ef75",
@@ -10143,6 +10223,22 @@
   "phash": "5dfa7e809023471f",
   "sha256": "6884aa445a9ffa06fe66bdbc98e065286c8de779329c49871b6e3d6b5817067a"
  },
+ "patatas-bravas.jpg": {
+  "crops": [
+   "762498f49d627987",
+   "9290ec1e47b29d73",
+   "c4c534e42dc7f10f",
+   "89e30752dc17788f",
+   "8c98e6bd8770ad83",
+   "726c18c0dde7a8c7",
+   "42d2b41fc7d14cb3",
+   "047960e269ff916b",
+   "6ccd8b2f1856f055",
+   "3266677d0f305d07"
+  ],
+  "phash": "4381d2bc87743de3",
+  "sha256": "d035dd72ca9d81c4c7f6bda20fb2331b910e4d0811b67cc2714f77cfab757bfd"
+ },
  "peach-black-pepper-rum-smash.jpg": {
   "crops": [
    "c8dc7c5cf45a824b",
@@ -11022,6 +11118,22 @@
   ],
   "phash": "ee2819fa8149a5b7",
   "sha256": "7dcdcef8746c2c3a2363aaebd524beedd1892bc2bba8aad7cc5a355b8772bf87"
+ },
+ "potato-latkes.jpg": {
+  "crops": [
+   "6683d4192ba7339d",
+   "92f17e00a5179b6d",
+   "867a34615b0fe335",
+   "dd7c82d4082f371d",
+   "81447d2be737311d",
+   "8b1b5970a9677319",
+   "e1a1f504c11b8f3f",
+   "d2626525537d4fa1",
+   "9b59e80650adf719",
+   "ab2ebb0ed6521919"
+  ],
+  "phash": "2bfeb4104923379d",
+  "sha256": "f040e8e1539ad000a8f2c162c46754daf8217d8c5ccddda0328ba31136a7d51b"
  },
  "potato-salad.jpg": {
   "crops": [
@@ -12111,6 +12223,22 @@
   "phash": "fd87b13495054d35",
   "sha256": "92a1586de467d133ec7694d49941d6a09ddf96dcc09a57cc6194010819f14396"
  },
+ "senegalese-mafe.jpg": {
+  "crops": [
+   "e9f46d00168aeecd",
+   "253e95e0c2e36765",
+   "5944c176f4725e39",
+   "578bf4693410caed",
+   "540d0b961b4aefcd",
+   "a443729bd60bce8d",
+   "1cd84ae1a2a79797",
+   "58732ca36c237ae9",
+   "894b9de130f0aecd",
+   "b4cdc2642b6ce785"
+  ],
+  "phash": "cb7d597401504fcd",
+  "sha256": "24476779b552786fe8af9cdd386ba9c6152182a5bcfcff2b1823d73fc96b2507"
+ },
  "senegalese-thieboudienne.jpg": {
   "crops": [
    "2b71af4a0b0b4d37",
@@ -12831,6 +12959,22 @@
   "phash": "84a102063ffef557",
   "sha256": "5663872d0aed709670a473a08964a552bac645a9a75680536a35542dbdaeb9c0"
  },
+ "spinach-artichoke-dip.jpg": {
+  "crops": [
+   "8bd30346bdbe4531",
+   "294bf1a605de25b9",
+   "5335cb9c6d6a1523",
+   "356a9343473ece61",
+   "152d4cbcb9ae413b",
+   "05dea72ed43c05f1",
+   "30a2fb52062e1dfd",
+   "19e4ab386d4a356b",
+   "0df32453a3de2cc9",
+   "2529d8b1a12ee1fb"
+  ],
+  "phash": "1c11f3c62b0e55bb",
+  "sha256": "c64e3986234ac3472d0c95c01438e8dde7c2f49c19100463b7dd32a915c20fdc"
+ },
  "spinach-ricotta-cannelloni.jpg": {
   "crops": [
    "09f4e5f0720e2b75",
@@ -13070,6 +13214,22 @@
   ],
   "phash": "871753fc147603c7",
   "sha256": "bd75e3af8e5353324677569d7d06a48a742b05d7707f8a70109f1e6a23121593"
+ },
+ "sukuma-wiki-and-ugali.jpg": {
+  "crops": [
+   "fc90dc4a26a31b6d",
+   "0ef87ee0d2038bb5",
+   "dc523cd26e02f3c9",
+   "057f34dc4ca21b6d",
+   "03944b32a75b2f6d",
+   "04889e6f33a35be5",
+   "3ef0fec16803e155",
+   "d0d2ca7a0eab23b9",
+   "01976794ccb68b6d",
+   "005c2b90cfdb6dad"
+  ],
+  "phash": "03bdddd46692036d",
+  "sha256": "03bb1f47ff5c692e95c832867ec11bdad28eba3631b823dfd74dd39bf556089f"
  },
  "swedish-meatballs.jpg": {
   "crops": [

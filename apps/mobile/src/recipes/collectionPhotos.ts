@@ -4676,6 +4676,16 @@ export const COLLECTION: CollectionDish[] = [
   { id: "chicken-bastilla", name: "Chicken Bastilla", kind: "meal", aliases: [], source: require("../../assets/collection/chicken-bastilla.jpg") },
   { id: "shiro-wat", name: "Shiro Wat", kind: "meal", aliases: [], source: require("../../assets/collection/shiro-wat.jpg") },
   { id: "efo-riro", name: "Efo Riro", kind: "meal", aliases: [], source: require("../../assets/collection/efo-riro.jpg") },
+  { id: "senegalese-mafe", name: "Senegalese Maf\u00e9", kind: "meal", aliases: [], source: require("../../assets/collection/senegalese-mafe.jpg") },
+  { id: "sukuma-wiki-and-ugali", name: "Sukuma Wiki and Ugali", kind: "meal", aliases: [], source: require("../../assets/collection/sukuma-wiki-and-ugali.jpg") },
+  { id: "gazpacho", name: "Gazpacho Andaluz", kind: "meal", aliases: [], source: require("../../assets/collection/gazpacho.jpg") },
+  { id: "patatas-bravas", name: "Patatas Bravas", kind: "meal", aliases: [], source: require("../../assets/collection/patatas-bravas.jpg") },
+  { id: "baba-ganoush", name: "Baba Ganoush", kind: "meal", aliases: [], source: require("../../assets/collection/baba-ganoush.jpg") },
+  { id: "muhammara", name: "Muhammara", kind: "meal", aliases: [], source: require("../../assets/collection/muhammara.jpg") },
+  { id: "deviled-eggs", name: "Deviled Eggs", kind: "meal", aliases: [], source: require("../../assets/collection/deviled-eggs.jpg") },
+  { id: "spinach-artichoke-dip", name: "Hot Spinach Artichoke Dip", kind: "meal", aliases: [], source: require("../../assets/collection/spinach-artichoke-dip.jpg") },
+  { id: "potato-latkes", name: "Potato Latkes", kind: "meal", aliases: [], source: require("../../assets/collection/potato-latkes.jpg") },
+  { id: "fried-green-tomatoes", name: "Fried Green Tomatoes", kind: "meal", aliases: [], source: require("../../assets/collection/fried-green-tomatoes.jpg") },
 ];
 
 /** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */

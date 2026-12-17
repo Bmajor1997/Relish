@@ -6574,6 +6574,76 @@
       "names": [
         "Efo Riro"
       ]
+    },
+    {
+      "file": "senegalese-mafe.jpg",
+      "kind": "meal",
+      "names": [
+        "Senegalese Mafé"
+      ]
+    },
+    {
+      "file": "sukuma-wiki-and-ugali.jpg",
+      "kind": "meal",
+      "names": [
+        "Sukuma Wiki and Ugali"
+      ]
+    },
+    {
+      "file": "gazpacho.jpg",
+      "kind": "meal",
+      "names": [
+        "Gazpacho Andaluz"
+      ]
+    },
+    {
+      "file": "patatas-bravas.jpg",
+      "kind": "meal",
+      "names": [
+        "Patatas Bravas"
+      ]
+    },
+    {
+      "file": "baba-ganoush.jpg",
+      "kind": "meal",
+      "names": [
+        "Baba Ganoush"
+      ]
+    },
+    {
+      "file": "muhammara.jpg",
+      "kind": "meal",
+      "names": [
+        "Muhammara"
+      ]
+    },
+    {
+      "file": "deviled-eggs.jpg",
+      "kind": "meal",
+      "names": [
+        "Deviled Eggs"
+      ]
+    },
+    {
+      "file": "spinach-artichoke-dip.jpg",
+      "kind": "meal",
+      "names": [
+        "Hot Spinach Artichoke Dip"
+      ]
+    },
+    {
+      "file": "potato-latkes.jpg",
+      "kind": "meal",
+      "names": [
+        "Potato Latkes"
+      ]
+    },
+    {
+      "file": "fried-green-tomatoes.jpg",
+      "kind": "meal",
+      "names": [
+        "Fried Green Tomatoes"
+      ]
     }
   ],
   "retired_ids": {
