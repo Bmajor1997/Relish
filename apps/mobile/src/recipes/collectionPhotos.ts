@@ -4656,6 +4656,16 @@ export const COLLECTION: CollectionDish[] = [
     source: require("../../assets/collection/cornish-pasties.jpg"),
   },
   { id: "scotch-eggs", name: "Scotch Eggs", kind: "meal", aliases: [], source: require("../../assets/collection/scotch-eggs.jpg") },
+  { id: "swedish-meatballs", name: "Swedish Meatballs (K\u00f6ttbullar)", kind: "meal", aliases: [], source: require("../../assets/collection/swedish-meatballs.jpg") },
+  { id: "german-currywurst", name: "Currywurst", kind: "meal", aliases: [], source: require("../../assets/collection/german-currywurst.jpg") },
+  { id: "chicken-kiev", name: "Chicken Kiev", kind: "meal", aliases: [], source: require("../../assets/collection/chicken-kiev.jpg") },
+  { id: "kasespatzle", name: "K\u00e4sesp\u00e4tzle", kind: "meal", aliases: [], source: require("../../assets/collection/kasespatzle.jpg") },
+  { id: "toad-in-the-hole", name: "Toad in the Hole", kind: "meal", aliases: [], source: require("../../assets/collection/toad-in-the-hole.jpg") },
+  { id: "irish-stew", name: "Irish Stew", kind: "meal", aliases: [], source: require("../../assets/collection/irish-stew.jpg") },
+  { id: "cullen-skink", name: "Cullen Skink", kind: "meal", aliases: [], source: require("../../assets/collection/cullen-skink.jpg") },
+  { id: "moules-frites", name: "Moules-Frites", kind: "meal", aliases: [], source: require("../../assets/collection/moules-frites.jpg") },
+  { id: "carbonnade-flamande", name: "Carbonnade Flamande (Flemish Beef and Beer Stew)", kind: "meal", aliases: [], source: require("../../assets/collection/carbonnade-flamande.jpg") },
+  { id: "tartiflette", name: "Tartiflette", kind: "meal", aliases: [], source: require("../../assets/collection/tartiflette.jpg") },
 ];
 
 /** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */

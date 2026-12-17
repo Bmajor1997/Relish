@@ -31416,5 +31416,313 @@
       "fruit_per_serving_g": 0
     }
   },
-  "mfc91496101": { "servings": 1, "plant": { "unknown": "no food mapping: white grape juice" } }
+  "mfc91496101": { "servings": 1, "plant": { "unknown": "no food mapping: white grape juice" } },
+  "017a305909": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 220,
+      "dish_g": 1076,
+      "share": 0.204,
+      "per_serving_g": 55,
+      "plants": 1,
+      "veg_per_serving_g": 55,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 640.2,
+        "protein_g": 30.5,
+        "carbs_g": 55.0,
+        "fat_g": 32.6,
+        "saturated_fat_g": 17.9,
+        "fiber_g": 2.7,
+        "sugar_g": 4.5,
+        "sodium_mg": 474.4
+      },
+      "at_least": [
+        "sodium_mg"
+      ],
+      "left_out": [
+        "kosher salt",
+        "kosher salt"
+      ],
+      "notes": [
+        "gruyere: sodium varies by brand; USDA's typical value is used",
+        "kosher salt in cooking water that's drained isn't counted"
+      ]
+    }
+  },
+  "05309c9e08": {
+    "servings": 6,
+    "plant": {
+      "unknown": "no food mapping: Reblochon cheese (about 1 lb), or another washed-rind cheese"
+    }
+  },
+  "1ce4f7c60c": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1796,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 664.8,
+        "protein_g": 48.9,
+        "carbs_g": 42.3,
+        "fat_g": 32.2,
+        "saturated_fat_g": 16.6,
+        "fiber_g": 2.4,
+        "sugar_g": 2.7,
+        "sodium_mg": 762.3
+      },
+      "at_least": [
+        "calories",
+        "fat_g",
+        "saturated_fat_g"
+      ],
+      "left_out": [],
+      "notes": [
+        "breadcrumbs: sodium varies by brand; USDA's typical value is used",
+        "oil soaked up in frying isn't counted",
+        "sugar: USDA has no value for dill (a few grams), so it isn't counted"
+      ]
+    }
+  },
+  "1f13ab580a": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 220,
+      "dish_g": 1274,
+      "share": 0.173,
+      "per_serving_g": 55,
+      "plants": 1,
+      "veg_per_serving_g": 55,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 672.6,
+        "protein_g": 30.1,
+        "carbs_g": 35.7,
+        "fat_g": 45.4,
+        "saturated_fat_g": 14.4,
+        "fiber_g": 1.8,
+        "sugar_g": 7.7,
+        "sodium_mg": 1387.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "low-sodium beef broth: sodium varies by brand; USDA's typical value is used",
+        "pork sausage: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "49460bab14": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 271,
+      "dish_g": 2471,
+      "share": 0.11,
+      "per_serving_g": 45,
+      "plants": 2,
+      "veg_per_serving_g": 45,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 664.7,
+        "protein_g": 28.3,
+        "carbs_g": 59.7,
+        "fat_g": 34.5,
+        "saturated_fat_g": 16.3,
+        "fiber_g": 4.5,
+        "sugar_g": null,
+        "sodium_mg": 804.8
+      },
+      "at_least": [
+        "sodium_mg"
+      ],
+      "left_out": [
+        "dijon mustard (no USDA data)"
+      ],
+      "notes": [
+        "breadcrumbs: sodium varies by brand; USDA's typical value is used",
+        "lingonberry jam: one product's label in USDA's branded foods (Kedainiu Konservai)",
+        "low-sodium beef broth: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "530ad3290f": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 330,
+      "dish_g": 1904,
+      "share": 0.173,
+      "per_serving_g": 55,
+      "plants": 1,
+      "veg_per_serving_g": 55,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 752.1,
+        "protein_g": 46.6,
+        "carbs_g": 20.8,
+        "fat_g": 49.3,
+        "saturated_fat_g": 20.5,
+        "fiber_g": 1.6,
+        "sugar_g": 7.5,
+        "sodium_mg": 746.2
+      },
+      "at_least": [
+        "calories",
+        "carbs_g",
+        "fat_g",
+        "fiber_g",
+        "protein_g",
+        "saturated_fat_g",
+        "sodium_mg",
+        "sugar_g"
+      ],
+      "left_out": [
+        "dijon mustard (no USDA data)"
+      ],
+      "notes": [
+        "low-sodium beef broth: sodium varies by brand; USDA's typical value is used",
+        "other mustards isn't in USDA data, so every value is at least what's shown",
+        "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted",
+        "wheat bread: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "872bac600c": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 75,
+      "dish_g": 3810,
+      "share": 0.02,
+      "per_serving_g": 19,
+      "plants": 1,
+      "veg_per_serving_g": 19,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 528.4,
+        "protein_g": 28.7,
+        "carbs_g": 65.3,
+        "fat_g": 13.1,
+        "saturated_fat_g": 6.3,
+        "fiber_g": 5.0,
+        "sugar_g": 4.2,
+        "sodium_mg": 1007.6
+      },
+      "at_least": [
+        "calories",
+        "fat_g",
+        "saturated_fat_g"
+      ],
+      "left_out": [
+        "heavy cream (optional)"
+      ],
+      "notes": [
+        "oil soaked up in frying isn't counted"
+      ]
+    }
+  },
+  "b7abd9c60b": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 464,
+      "dish_g": 2784,
+      "share": 0.167,
+      "per_serving_g": 77,
+      "plants": 2,
+      "veg_per_serving_g": 77,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 584.2,
+        "protein_g": 32.4,
+        "carbs_g": 47.6,
+        "fat_g": 30.3,
+        "saturated_fat_g": 12.0,
+        "fiber_g": 6.7,
+        "sugar_g": 5.4,
+        "sodium_mg": 776.8
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'lamb neck or shoulder chops, bone-in': worked out with the first option, lamb chops",
+        "sugar: USDA has no value for bay leaf (a few grams), so it isn't counted"
+      ]
+    }
+  },
+  "c06f1f9c0a": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 199,
+      "dish_g": 1631,
+      "share": 0.122,
+      "per_serving_g": 50,
+      "plants": 2,
+      "veg_per_serving_g": 50,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 372.3,
+        "protein_g": 35.7,
+        "carbs_g": 32.3,
+        "fat_g": 11.0,
+        "saturated_fat_g": 6.1,
+        "fiber_g": 2.5,
+        "sugar_g": 8.9,
+        "sodium_mg": 930.8
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "sugar: USDA has no value for bay leaf, white pepper (a few grams), so it isn't counted"
+      ]
+    }
+  },
+  "ee3037540b": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 87,
+      "dish_g": 1284,
+      "share": 0.068,
+      "per_serving_g": 22,
+      "plants": 2,
+      "veg_per_serving_g": 22,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 679.1,
+        "protein_g": 20.1,
+        "carbs_g": 55.8,
+        "fat_g": 43.1,
+        "saturated_fat_g": 12.9,
+        "fiber_g": 4.0,
+        "sugar_g": 18.0,
+        "sodium_mg": 1877.7
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "bratwurst: sodium varies by brand; USDA's typical value is used",
+        "ketchup: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  }
 }

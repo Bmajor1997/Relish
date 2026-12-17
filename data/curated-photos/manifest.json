@@ -6434,6 +6434,76 @@
       "names": [
         "Scotch Eggs"
       ]
+    },
+    {
+      "file": "swedish-meatballs.jpg",
+      "kind": "meal",
+      "names": [
+        "Swedish Meatballs (Köttbullar)"
+      ]
+    },
+    {
+      "file": "german-currywurst.jpg",
+      "kind": "meal",
+      "names": [
+        "Currywurst"
+      ]
+    },
+    {
+      "file": "chicken-kiev.jpg",
+      "kind": "meal",
+      "names": [
+        "Chicken Kiev"
+      ]
+    },
+    {
+      "file": "kasespatzle.jpg",
+      "kind": "meal",
+      "names": [
+        "Käsespätzle"
+      ]
+    },
+    {
+      "file": "toad-in-the-hole.jpg",
+      "kind": "meal",
+      "names": [
+        "Toad in the Hole"
+      ]
+    },
+    {
+      "file": "irish-stew.jpg",
+      "kind": "meal",
+      "names": [
+        "Irish Stew"
+      ]
+    },
+    {
+      "file": "cullen-skink.jpg",
+      "kind": "meal",
+      "names": [
+        "Cullen Skink"
+      ]
+    },
+    {
+      "file": "moules-frites.jpg",
+      "kind": "meal",
+      "names": [
+        "Moules-Frites"
+      ]
+    },
+    {
+      "file": "carbonnade-flamande.jpg",
+      "kind": "meal",
+      "names": [
+        "Carbonnade Flamande (Flemish Beef and Beer Stew)"
+      ]
+    },
+    {
+      "file": "tartiflette.jpg",
+      "kind": "meal",
+      "names": [
+        "Tartiflette"
+      ]
     }
   ],
   "retired_ids": {

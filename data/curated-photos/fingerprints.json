@@ -2399,6 +2399,22 @@
   "phash": "fcb7d28412278ab5",
   "sha256": "9b1ba86a8a24fe118250d39a61b6465043cc0a75f37a720f4edb2592f73e1f77"
  },
+ "carbonnade-flamande.jpg": {
+  "crops": [
+   "9be064032b17df65",
+   "55fcb041010b6ff7",
+   "63088c07d3f73b4d",
+   "5c9e9c04001f9fef",
+   "4066139a3bdf8b65",
+   "130560179bff9b25",
+   "7970588105c7b73f",
+   "8f493d85d265e319",
+   "154c9e1c641edf0f",
+   "939f196475d60b25"
+  ],
+  "phash": "9bfea48008878bef",
+  "sha256": "95f0287d929ae50d69ae46690df8e839584b564af19906b71f86006b7c946e6c"
+ },
  "cardinale.jpg": {
   "crops": [
    "666674434725a0ff",
@@ -2894,6 +2910,22 @@
   ],
   "phash": "21be83550eaea9cb",
   "sha256": "831dcc5f363c3ff778c653e9c9b40ef55150ec1058c360af4042fabdbfbc7c2e"
+ },
+ "chicken-kiev.jpg": {
+  "crops": [
+   "b4b17c89a61b1bd1",
+   "5e109c8176cbcb79",
+   "2461c5ab5cf3f303",
+   "cecee474a4261bd1",
+   "234e8b829f1bdbc1",
+   "30d3644fc67b7b01",
+   "28cb58d730676d39",
+   "8daf15b3422723c7",
+   "526e4ea6a4867b93",
+   "32d653f07b78c381"
+  ],
+  "phash": "ab746560651a9bf1",
+  "sha256": "47e13a78f2f5ca8c89322aa6655222288af3963dd3e80ca40cd6a4f4539df98c"
  },
  "chicken-marsala.jpg": {
   "crops": [
@@ -4271,6 +4303,22 @@
   "phash": "acd49f34c8b87869",
   "sha256": "83607ad50bd367740dcd3e5f37fd5e978bfe010e6aa073b16a5200ce13bb5219"
  },
+ "cullen-skink.jpg": {
+  "crops": [
+   "cf566dca1528f40b",
+   "271e27eadf085e81",
+   "1ff48c12e5aa54ab",
+   "3183376e5e26b80f",
+   "326d8bb423e8972d",
+   "6e5e300b32b1d8af",
+   "56876eb06d40bce3",
+   "b06a0df2850ad7bb",
+   "4bf18b676c06688f",
+   "824d9a746bc8d72d"
+  ],
+  "phash": "537543dc07e815cb",
+  "sha256": "b4038bcbb38aa02626c3d93a8415eb07e24de8a3d81f9091bf2361dabf0931c9"
+ },
  "cynar-julep.jpg": {
   "crops": [
    "471d571bd293b449",
@@ -5534,6 +5582,22 @@
   ],
   "phash": "596d49ad41d54b55",
   "sha256": "ab162739b0f05172c5fb2c5f4f7705f0598cb67d4da8459183ac6975cf0c0eb1"
+ },
+ "german-currywurst.jpg": {
+  "crops": [
+   "a4d064d98349ff99",
+   "d4f8b44971ad01dd",
+   "4831ad310fbbc575",
+   "4fae7274d0417995",
+   "5b058b830977bf91",
+   "158dcd8d0b6d5995",
+   "6fb1f5813157052d",
+   "2971a1f8c33b65c5",
+   "dfcf627274816191",
+   "33149b367d719591"
+  ],
+  "phash": "7a76bc34e8e90515",
+  "sha256": "2eee60ba4665e630cc117c075aa7c0fe93c86e17e3122faa14920c80057aebfa"
  },
  "gimlet.jpg": {
   "crops": [
@@ -6863,6 +6927,22 @@
   "phash": "f7c1b11e0cc9c959",
   "sha256": "a62a5685c9f8c46a772f6679053e8bb985d91cf759db98aa80f1666c71d22b10"
  },
+ "irish-stew.jpg": {
+  "crops": [
+   "6fc374bc84715d05",
+   "83e3865c76980ee7",
+   "de0baca865a195b5",
+   "b1ba037f88355955",
+   "d174b982237a5d0f",
+   "ec4b54d891f3490f",
+   "9635de8cb9c90533",
+   "f0636da0c7973195",
+   "cc51b92b7c91f119",
+   "ec8a0bc667784d0f"
+  ],
+  "phash": "5b4309bee53815d5",
+  "sha256": "0e774a9fc97fab0104514671a66b847c740f5b55525b624262096146671280b8"
+ },
  "iskender-kebab.jpg": {
   "crops": [
    "c809f3a3645d691f",
@@ -7262,6 +7342,22 @@
   ],
   "phash": "589e9e86e6613879",
   "sha256": "4f98b26bad2bddd3a4c998bcda6098b72abd2798343cae6dc69763b91014a958"
+ },
+ "kasespatzle.jpg": {
+  "crops": [
+   "bb3aed48690034ef",
+   "098e3dbc0df89627",
+   "63ea0b98e9a1e50f",
+   "c6923ec278a914ef",
+   "6cc5413c81b617ef",
+   "9175c541fd8136c7",
+   "1d5b9670e5386a93",
+   "491b7939918d1c7d",
+   "f4669ab24ae910e7",
+   "901573f401167fcf"
+  ],
+  "phash": "1216f25e49f8456f",
+  "sha256": "2caa6a564b6aa08212ee56216915425525fcb0db409cef22891a4f8cfc6a5f04"
  },
  "katsudon.jpg": {
   "crops": [
@@ -8974,6 +9070,22 @@
   ],
   "phash": "94869e5c5a3cf88b",
   "sha256": "1bd0ae664348f9a3bf1a77077c42d76ec55319178cea27d805a597d05277415d"
+ },
+ "moules-frites.jpg": {
+  "crops": [
+   "4dcf1e8ba56c1315",
+   "2563caed312c4bd5",
+   "1d37ba3a0d9037a5",
+   "3220f71b83ed9b15",
+   "d233e8e3745a1635",
+   "096d522987e4db75",
+   "1c576d7c190ccd69",
+   "a1392a0add9c67ad",
+   "2474b0e71b879b55",
+   "8825ce537c5b5335"
+  ],
+  "phash": "74039a8ba35997b5",
+  "sha256": "0af8cdcea9f4d04e716850a6fe8c72109fc330b7c28ce215be7819697ff384f8"
  },
  "moussaka.jpg": {
   "crops": [
@@ -12799,6 +12911,22 @@
   "phash": "871753fc147603c7",
   "sha256": "bd75e3af8e5353324677569d7d06a48a742b05d7707f8a70109f1e6a23121593"
  },
+ "swedish-meatballs.jpg": {
+  "crops": [
+   "f44364695a0597eb",
+   "3623b681aad54b2f",
+   "a487cccb926d3713",
+   "28bcc2646a2997fb",
+   "033c39da819597f9",
+   "e6436cbd8a951789",
+   "9299544ea1bf231f",
+   "dc2f5a01e2c9e553",
+   "ec75bc0664e8358b",
+   "abd4c34235756a69"
+  ],
+  "phash": "8bf66d406aa5a359",
+  "sha256": "d81aca2aacc4f20cab5f30b4d98661c142b3f8a759420d60a75e1c4fae9778d1"
+ },
  "sweet-and-sour-pork.jpg": {
   "crops": [
    "2257a8c52fd15ba5",
@@ -13006,6 +13134,22 @@
   ],
   "phash": "374c25655c7e5b11",
   "sha256": "696dd613fbe0364a57511915997b30b4ee5458d108de50475c5b8b8dcfb10584"
+ },
+ "tartiflette.jpg": {
+  "crops": [
+   "a0ceb5da5e70c389",
+   "7066477ea69a2969",
+   "4a5c6d92dcc4137b",
+   "1f230797de16528b",
+   "5e3d704e2572cb89",
+   "9c427fa06ef24b89",
+   "3678e7bc56c81931",
+   "e076a5a2b48e73c3",
+   "4a53bb571716960b",
+   "9cc14e5ff3424999"
+  ],
+  "phash": "4207a3fe07b683cb",
+  "sha256": "404c3a5f90f43a57bc7426b2bc0beeb8ce095aadc1a02e267945ed8d8d174fef"
  },
  "tempura.jpg": {
   "crops": [
@@ -13294,6 +13438,22 @@
   ],
   "phash": "4a0bb386e95ae1ab",
   "sha256": "691e6bc987fc83343555be4e6514c372b7e9fcbb10af548ce9ad456cb80f00e6"
+ },
+ "toad-in-the-hole.jpg": {
+  "crops": [
+   "1a19636f8d1c4f47",
+   "cbc9912745fc2f81",
+   "72f3821b29549ab7",
+   "e4869123adbcac5d",
+   "71e6ce9d94780b51",
+   "317921eedd106a4f",
+   "2dc51896867ed7c1",
+   "8b232df8e904762f",
+   "b9c08611a3dd14ff",
+   "35fa195122aacfe1"
+  ],
+  "phash": "95b1722ba97c8f09",
+  "sha256": "f99a1ac1f24b2bb3ace0b9be6af06e228add7e4bba7bc5ea65c261d1959e0b6e"
  },
  "tom-collins.jpg": {
   "crops": [
