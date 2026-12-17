@@ -7204,6 +7204,20 @@
       "names": [
         "Mauresque"
       ]
+    },
+    {
+      "file": "batida-de-coco.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Batida de Coco"
+      ]
+    },
+    {
+      "file": "wassail.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Wassail"
+      ]
     }
   ],
   "retired_ids": {

@@ -12677,6 +12677,183 @@
   },
   "plant_packed": false
  },
+ "batida-de-coco|regular": {
+  "title": "Batida de Coco",
+  "fingerprint": "0fbb1af804",
+  "ingredients": [
+   {
+    "line": "2 oz cachaça",
+    "food": "spirit",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037",
+     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+    },
+    "grams": [
+     55.6,
+     55.6
+    ],
+    "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "2 oz coconut milk",
+    "food": "coconut milk",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "12118",
+     "description": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)"
+    },
+    "grams": [
+     56.5,
+     56.5
+    ],
+    "how": "1 cup = 226 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 oz sweetened condensed milk",
+    "food": "condensed milk",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "01095",
+     "description": "Milk, canned, condensed, sweetened"
+    },
+    "grams": [
+     38.2,
+     38.2
+    ],
+    "how": "1 cup = 306 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 cup ice",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 362.5,
+    "protein_g": 4.2,
+    "carbs_g": 22.4,
+    "fat_g": 15.4,
+    "saturated_fat_g": 12.8,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 56.5
+   },
+   "per_serving": {
+    "calories": 362.5,
+    "protein_g": 4.2,
+    "carbs_g": 22.4,
+    "fat_g": 15.4,
+    "saturated_fat_g": 12.8,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 56.5
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 95,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "batida-de-coco|non-alcoholic": {
+  "title": "Batida de Coco (non-alcoholic)",
+  "fingerprint": "m0f59a3a301",
+  "ingredients": [
+   {
+    "line": "3 oz coconut milk",
+    "food": "coconut milk",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "12118",
+     "description": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)"
+    },
+    "grams": [
+     85.0,
+     85.0
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "1 oz condensed milk",
+    "food": "condensed milk",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "01095",
+     "description": "Milk, canned, condensed, sweetened"
+    },
+    "grams": [
+     28.3,
+     28.3
+    ],
+    "how": "1 oz = 28.3495 g"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 258.5,
+    "protein_g": 4.0,
+    "carbs_g": 17.8,
+    "fat_g": 20.6,
+    "saturated_fat_g": 17.6,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 47.1
+   },
+   "per_serving": {
+    "calories": 258.5,
+    "protein_g": 4.0,
+    "carbs_g": 17.8,
+    "fat_g": 20.6,
+    "saturated_fat_g": 17.6,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sodium_mg": 47.1
+   },
+   "servings": 1,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg"
+   ],
+   "left_out": [],
+   "notes": [
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 113,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "bay-breeze|regular": {
   "title": "Bay Breeze",
   "fingerprint": "a9812add05",
@@ -217526,6 +217703,421 @@
    "plants": 0,
    "veg_per_serving_g": 0,
    "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "wassail|regular": {
+  "title": "Wassail",
+  "fingerprint": "879d97820b",
+  "ingredients": [
+   {
+    "line": "4  small apples",
+    "food": "apple",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09003",
+     "description": "Apples, raw, with skin"
+    },
+    "grams": [
+     596.0,
+     596.0
+    ],
+    "how": "1 small = 149 g (USDA: 1 small (2-3/4\" dia))"
+   },
+   {
+    "line": "2 tbsp light brown sugar, for the apples",
+    "food": "brown sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19334",
+     "description": "Sugars, brown"
+    },
+    "grams": [
+     27.5,
+     27.5
+    ],
+    "how": "1 cup = 220 g (USDA: 1 cup packed)"
+   },
+   {
+    "line": "8 cups apple cider",
+    "food": "apple juice",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "09016",
+     "description": "Apple juice, canned or bottled, unsweetened, without added ascorbic acid"
+    },
+    "grams": [
+     1984.0,
+     1984.0
+    ],
+    "how": "1 cup = 248 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 cup fresh orange juice",
+    "food": "orange juice",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "09206",
+     "description": "Orange juice, raw"
+    },
+    "grams": [
+     248.0,
+     248.0
+    ],
+    "how": "1 cup = 248 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/4 cup lemon juice",
+    "food": "lemon juice",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09152",
+     "description": "Lemon juice, raw"
+    },
+    "grams": [
+     61.0,
+     61.0
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/3 cup light brown sugar, for the punch",
+    "food": "brown sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19334",
+     "description": "Sugars, brown"
+    },
+    "grams": [
+     73.3,
+     73.3
+    ],
+    "how": "1 cup = 220 g (USDA: 1 cup packed)"
+   },
+   {
+    "line": "3  cinnamon sticks",
+    "food": "cinnamon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02010",
+     "description": "Spices, cinnamon, ground"
+    },
+    "grams": [
+     7.8,
+     7.8
+    ],
+    "how": "1 stick = 2.6 g (Relish estimate)"
+   },
+   {
+    "line": "8  whole cloves",
+    "food": "cloves",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02011",
+     "description": "Spices, cloves, ground"
+    },
+    "grams": [
+     0.8,
+     0.8
+    ],
+    "how": "1 medium = 0.1 g (Relish estimate)"
+   },
+   {
+    "line": "6  allspice berries",
+    "food": "allspice",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02001",
+     "description": "Spices, allspice, ground"
+    },
+    "grams": [
+     0.6,
+     0.6
+    ],
+    "how": "1 medium = 0.1 g (Relish estimate)"
+   },
+   {
+    "line": "1 tbsp thinly sliced fresh ginger",
+    "food": "ginger",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11216",
+     "description": "Ginger root, raw"
+    },
+    "grams": [
+     6.0,
+     6.0
+    ],
+    "how": "1 cup = 96 g (USDA: 0.25 cup slices (1\" dia))"
+   },
+   {
+    "line": "10 oz brandy",
+    "food": "spirit",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037",
+     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+    },
+    "grams": [
+     278.0,
+     278.0
+    ],
+    "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 2400.8,
+    "protein_g": 6.1,
+    "carbs_g": 443.7,
+    "fat_g": 4.5,
+    "saturated_fat_g": 0.8,
+    "fiber_g": 23.6,
+    "sugar_g": 373.3,
+    "sodium_mg": 123.7
+   },
+   "per_serving": {
+    "calories": 240.1,
+    "protein_g": 0.6,
+    "carbs_g": 44.4,
+    "fat_g": 0.5,
+    "saturated_fat_g": 0.1,
+    "fiber_g": 2.4,
+    "sugar_g": 37.3,
+    "sodium_mg": 12.4
+   },
+   "servings": 10,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "sugar: USDA has no value for allspice (a few grams), so it isn't counted"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 596,
+   "dish_g": 3005,
+   "share": 0.198,
+   "per_serving_g": 60,
+   "plants": 1,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 60
+  },
+  "plant_packed": false
+ },
+ "wassail|non-alcoholic": {
+  "title": "Wassail (non-alcoholic)",
+  "fingerprint": "m8a72a0f302",
+  "ingredients": [
+   {
+    "line": "4  small apples",
+    "food": "apple",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09003",
+     "description": "Apples, raw, with skin"
+    },
+    "grams": [
+     596.0,
+     596.0
+    ],
+    "how": "1 small = 149 g (USDA: 1 small (2-3/4\" dia))"
+   },
+   {
+    "line": "2 tbsp light brown sugar, for the apples",
+    "food": "brown sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19334",
+     "description": "Sugars, brown"
+    },
+    "grams": [
+     27.5,
+     27.5
+    ],
+    "how": "1 cup = 220 g (USDA: 1 cup packed)"
+   },
+   {
+    "line": "8 cups apple cider",
+    "food": "apple juice",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "09016",
+     "description": "Apple juice, canned or bottled, unsweetened, without added ascorbic acid"
+    },
+    "grams": [
+     1984.0,
+     1984.0
+    ],
+    "how": "1 cup = 248 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 cup fresh orange juice",
+    "food": "orange juice",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "09206",
+     "description": "Orange juice, raw"
+    },
+    "grams": [
+     248.0,
+     248.0
+    ],
+    "how": "1 cup = 248 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/4 cup lemon juice",
+    "food": "lemon juice",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09152",
+     "description": "Lemon juice, raw"
+    },
+    "grams": [
+     61.0,
+     61.0
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/3 cup light brown sugar, for the punch",
+    "food": "brown sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19334",
+     "description": "Sugars, brown"
+    },
+    "grams": [
+     73.3,
+     73.3
+    ],
+    "how": "1 cup = 220 g (USDA: 1 cup packed)"
+   },
+   {
+    "line": "3  cinnamon sticks",
+    "food": "cinnamon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02010",
+     "description": "Spices, cinnamon, ground"
+    },
+    "grams": [
+     7.8,
+     7.8
+    ],
+    "how": "1 stick = 2.6 g (Relish estimate)"
+   },
+   {
+    "line": "8  whole cloves",
+    "food": "cloves",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02011",
+     "description": "Spices, cloves, ground"
+    },
+    "grams": [
+     0.8,
+     0.8
+    ],
+    "how": "1 medium = 0.1 g (Relish estimate)"
+   },
+   {
+    "line": "6  allspice berries",
+    "food": "allspice",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02001",
+     "description": "Spices, allspice, ground"
+    },
+    "grams": [
+     0.6,
+     0.6
+    ],
+    "how": "1 medium = 0.1 g (Relish estimate)"
+   },
+   {
+    "line": "1 tbsp thinly sliced fresh ginger",
+    "food": "ginger",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11216",
+     "description": "Ginger root, raw"
+    },
+    "grams": [
+     6.0,
+     6.0
+    ],
+    "how": "1 cup = 96 g (USDA: 0.25 cup slices (1\" dia))"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1758.6,
+    "protein_g": 6.1,
+    "carbs_g": 443.7,
+    "fat_g": 4.5,
+    "saturated_fat_g": 0.8,
+    "fiber_g": 23.6,
+    "sugar_g": 373.3,
+    "sodium_mg": 120.9
+   },
+   "per_serving": {
+    "calories": 175.9,
+    "protein_g": 0.6,
+    "carbs_g": 44.4,
+    "fat_g": 0.5,
+    "saturated_fat_g": 0.1,
+    "fiber_g": 2.4,
+    "sugar_g": 37.3,
+    "sodium_mg": 12.1
+   },
+   "servings": 10,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "sugar: USDA has no value for allspice (a few grams), so it isn't counted",
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 596,
+   "dish_g": 3005,
+   "share": 0.198,
+   "per_serving_g": 60,
+   "plants": 1,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 60
   },
   "plant_packed": false
  },

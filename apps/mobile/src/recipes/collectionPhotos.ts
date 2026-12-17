@@ -4766,6 +4766,8 @@ export const COLLECTION: CollectionDish[] = [
   { id: "carajillo", name: "Carajillo", kind: "cocktail", aliases: [], source: require("../../assets/collection/carajillo.jpg") },
   { id: "bombardino", name: "Bombardino", kind: "cocktail", aliases: [], source: require("../../assets/collection/bombardino.jpg") },
   { id: "mauresque", name: "Mauresque", kind: "cocktail", aliases: [], source: require("../../assets/collection/mauresque.jpg") },
+  { id: "batida-de-coco", name: "Batida de Coco", kind: "cocktail", aliases: [], source: require("../../assets/collection/batida-de-coco.jpg") },
+  { id: "wassail", name: "Wassail", kind: "cocktail", aliases: [], source: require("../../assets/collection/wassail.jpg") },
 ];
 
 /** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */

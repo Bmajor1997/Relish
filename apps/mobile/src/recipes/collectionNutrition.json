@@ -35164,5 +35164,136 @@
         "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
       ]
     }
+  },
+  "0fbb1af804": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 95,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 362.5,
+        "protein_g": 4.2,
+        "carbs_g": 22.4,
+        "fat_g": 15.4,
+        "saturated_fat_g": 12.8,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 56.5
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
+    }
+  },
+  "879d97820b": {
+    "servings": 10,
+    "plant": {
+      "qualifying_g": 596,
+      "dish_g": 3005,
+      "share": 0.198,
+      "per_serving_g": 60,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 60
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 240.1,
+        "protein_g": 0.6,
+        "carbs_g": 44.4,
+        "fat_g": 0.5,
+        "saturated_fat_g": 0.1,
+        "fiber_g": 2.4,
+        "sugar_g": 37.3,
+        "sodium_mg": 12.4
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "sugar: USDA has no value for allspice (a few grams), so it isn't counted"
+      ]
+    }
+  },
+  "m0f59a3a301": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 113,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 258.5,
+        "protein_g": 4.0,
+        "carbs_g": 17.8,
+        "fat_g": 20.6,
+        "saturated_fat_g": 17.6,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 47.1
+      },
+      "at_least": [
+        "calories",
+        "carbs_g",
+        "fat_g",
+        "protein_g",
+        "saturated_fat_g",
+        "sodium_mg"
+      ],
+      "left_out": [],
+      "notes": [
+        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+      ]
+    }
+  },
+  "m8a72a0f302": {
+    "servings": 10,
+    "plant": {
+      "qualifying_g": 596,
+      "dish_g": 3005,
+      "share": 0.198,
+      "per_serving_g": 60,
+      "plants": 1,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 60
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 175.9,
+        "protein_g": 0.6,
+        "carbs_g": 44.4,
+        "fat_g": 0.5,
+        "saturated_fat_g": 0.1,
+        "fiber_g": 2.4,
+        "sugar_g": 37.3,
+        "sodium_mg": 12.1
+      },
+      "at_least": [
+        "calories",
+        "carbs_g",
+        "fat_g",
+        "fiber_g",
+        "protein_g",
+        "saturated_fat_g",
+        "sodium_mg",
+        "sugar_g"
+      ],
+      "left_out": [],
+      "notes": [
+        "sugar: USDA has no value for allspice (a few grams), so it isn't counted",
+        "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+      ]
+    }
   }
 }

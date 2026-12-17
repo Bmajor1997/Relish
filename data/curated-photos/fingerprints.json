@@ -895,6 +895,22 @@
   "phash": "25336ad16f09b0ed",
   "sha256": "674fb21df115234ceabadd513c57badc9e6f974d23cbca198b9163865c68dd03"
  },
+ "batida-de-coco.jpg": {
+  "crops": [
+   "418e4f8e2c7e69c3",
+   "80e4f7e6a00e9d79",
+   "915c4c7e4ef4d113",
+   "bfb1a196841e3cc3",
+   "8e371a24397ea9c3",
+   "5d0a3c7ea4f8f103",
+   "603e7f4640cf8d39",
+   "515458a6da3595b7",
+   "08b8f1d1963efc83",
+   "fd7148a5d9f68103"
+  ],
+  "phash": "9061bfe6881e59d3",
+  "sha256": "0e643126573fe25dd892bf1bf2a10e2a7e7230105d2fa34898ac5851a1e1360a"
+ },
  "bay-breeze.jpg": {
   "crops": [
    "f58a1dfe404141bf",
@@ -15598,6 +15614,22 @@
   ],
   "phash": "dee2863e194b6c29",
   "sha256": "71f5f5e5c950c18fb45a9657dda0b8a72267a0061440080826fb00021b096810"
+ },
+ "wassail.jpg": {
+  "crops": [
+   "99be50da62049cf7",
+   "4d06f8fabfe00613",
+   "2b6ca0b2de9c3c2b",
+   "638ba7907a409cf7",
+   "62415a2f4484fdf7",
+   "5c70e4ea2e0cdcc7",
+   "364cd8bc7f70860b",
+   "5a463cb69e38e06b",
+   "76628f97d1224cd5",
+   "8f11763554d8f1c3"
+  ],
+  "phash": "9725b07bfac48c23",
+  "sha256": "2defcf4d8e18b7cc2aecf66d01a67a050343c9d5bb1f85c77178c5e29f2ef691"
  },
  "water-lily-cocktail.jpg": {
   "crops": [
