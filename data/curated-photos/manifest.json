@@ -6224,6 +6224,76 @@
       "names": [
         "Salt and Pepper Squid"
       ]
+    },
+    {
+      "file": "smashed-cucumber-salad.jpg",
+      "kind": "meal",
+      "names": [
+        "Smashed Cucumber Salad (Pai Huang Gua)"
+      ]
+    },
+    {
+      "file": "vada-pav.jpg",
+      "kind": "meal",
+      "names": [
+        "Vada Pav"
+      ]
+    },
+    {
+      "file": "hyderabadi-haleem.jpg",
+      "kind": "meal",
+      "names": [
+        "Hyderabadi Haleem"
+      ]
+    },
+    {
+      "file": "rogan-josh.jpg",
+      "kind": "meal",
+      "names": [
+        "Kashmiri Rogan Josh"
+      ]
+    },
+    {
+      "file": "malai-kofta.jpg",
+      "kind": "meal",
+      "names": [
+        "Malai Kofta"
+      ]
+    },
+    {
+      "file": "goan-fish-curry.jpg",
+      "kind": "meal",
+      "names": [
+        "Goan Fish Curry"
+      ]
+    },
+    {
+      "file": "pork-vindaloo.jpg",
+      "kind": "meal",
+      "names": [
+        "Goan Pork Vindaloo"
+      ]
+    },
+    {
+      "file": "kadhi-pakora.jpg",
+      "kind": "meal",
+      "names": [
+        "Punjabi Kadhi Pakora"
+      ]
+    },
+    {
+      "file": "pambazos.jpg",
+      "kind": "meal",
+      "names": [
+        "Pambazos"
+      ]
+    },
+    {
+      "file": "cuban-sandwich.jpg",
+      "kind": "meal",
+      "names": [
+        "Cuban Sandwich"
+      ]
     }
   ],
   "retired_ids": {

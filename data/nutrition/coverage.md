@@ -4,9 +4,9 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
-- Meals: 858; recipes including vegetarian and vegan versions: 1254
-- With nutrition: 1068 (85%)
-- With Plant-packed quantities: 1137 (91%)
+- Meals: 868; recipes including vegetarian and vegan versions: 1264
+- With nutrition: 1078 (85%)
+- With Plant-packed quantities: 1147 (91%)
 - Meeting the quantity thresholds: 139
 
 ## Lines that need a food mapping or an amount

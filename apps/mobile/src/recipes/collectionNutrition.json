@@ -173,6 +173,33 @@
       "notes": []
     }
   },
+  "011bf99512": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 943,
+      "dish_g": 2439,
+      "share": 0.387,
+      "per_serving_g": 118,
+      "plants": 5,
+      "veg_per_serving_g": 41,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 568.2,
+        "protein_g": 26.0,
+        "carbs_g": 30.3,
+        "fat_g": 39.1,
+        "saturated_fat_g": 19.3,
+        "fiber_g": 6.0,
+        "sugar_g": null,
+        "sodium_mg": 560.2
+      },
+      "at_least": [],
+      "left_out": ["garam masala, divided (no USDA data)"],
+      "notes": []
+    }
+  },
   "01ca4b900f": {
     "servings": 4,
     "plant": {
@@ -1265,6 +1292,38 @@
       "plants": 5,
       "veg_per_serving_g": 109,
       "fruit_per_serving_g": 0
+    }
+  },
+  "0f73cade0d": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 176,
+      "dish_g": 1624,
+      "share": 0.109,
+      "per_serving_g": 29,
+      "plants": 2,
+      "veg_per_serving_g": 29,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 465.1,
+        "protein_g": 19.0,
+        "carbs_g": 38.7,
+        "fat_g": 26.0,
+        "saturated_fat_g": 9.3,
+        "fiber_g": 3.7,
+        "sugar_g": 4.5,
+        "sodium_mg": 674.8
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'bolillo or soft white rolls (pambazo bread if you can find it)': worked out with the first option, dinner rolls",
+        "crema: one product's label in USDA's branded foods (Lakeview Farms)",
+        "dinner rolls: sodium varies by brand; USDA's typical value is used",
+        "queso fresco: sodium varies by brand; USDA's typical value is used"
+      ]
     }
   },
   "0fb8274d05": {
@@ -2957,6 +3016,33 @@
         "chicken broth: sodium varies by brand; USDA's typical value is used",
         "spice blend isn't in USDA data, so every value is at least what's shown"
       ]
+    }
+  },
+  "1a7c702114": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 2109,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 319.6,
+        "protein_g": 10.2,
+        "carbs_g": 49.2,
+        "fat_g": 10.0,
+        "saturated_fat_g": 3.2,
+        "fiber_g": 5.5,
+        "sugar_g": null,
+        "sodium_mg": 516.0
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": ["curry leaves (no USDA data)"],
+      "notes": ["dinner rolls: sodium varies by brand; USDA's typical value is used", "oil soaked up in frying isn't counted"]
     }
   },
   "1ac4a3ae04": {
@@ -5651,6 +5737,38 @@
       ]
     }
   },
+  "34d72f150a": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 907,
+      "dish_g": 993,
+      "share": 0.914,
+      "per_serving_g": 227,
+      "plants": 1,
+      "veg_per_serving_g": 227,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 102.2,
+        "protein_g": 2.1,
+        "carbs_g": 10.6,
+        "fat_g": 6.4,
+        "saturated_fat_g": 1.0,
+        "fiber_g": 1.3,
+        "sugar_g": 5.0,
+        "sodium_mg": 746.3
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'chili oil, or to taste': worked out with the first option, chili oil",
+        "black vinegar: one product's label in USDA's branded foods (Emperor)",
+        "chili oil: one product's label in USDA's branded foods (Lee Kum Kee)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "350fa4d80b": {
     "servings": 4,
     "plant": {
@@ -6540,6 +6658,33 @@
         "'beef bones or beef shank': worked out with the first option, beef shank",
         "other vinegars isn't in USDA data, so every value is at least what's shown"
       ]
+    }
+  },
+  "3e0356f611": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 220,
+      "dish_g": 2701,
+      "share": 0.081,
+      "per_serving_g": 37,
+      "plants": 1,
+      "veg_per_serving_g": 37,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 775.7,
+        "protein_g": 37.9,
+        "carbs_g": 58.6,
+        "fat_g": 41.6,
+        "saturated_fat_g": 13.0,
+        "fiber_g": 2.4,
+        "sugar_g": 4.3,
+        "sodium_mg": 596.4
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": []
     }
   },
   "3e1393d60d": {
@@ -8617,6 +8762,33 @@
       "at_least": ["calories", "carbs_g", "fat_g", "fiber_g", "protein_g", "saturated_fat_g", "sodium_mg", "sugar_g"],
       "left_out": ["Angostura bitters (no USDA data)"],
       "notes": ["bitters isn't in USDA data, so every value is at least what's shown"]
+    }
+  },
+  "54b8bf9610": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 2570,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 834.4,
+        "protein_g": 37.6,
+        "carbs_g": 53.3,
+        "fat_g": 51.2,
+        "saturated_fat_g": 23.9,
+        "fiber_g": 1.9,
+        "sugar_g": 2.2,
+        "sodium_mg": 603.9
+      },
+      "at_least": [],
+      "left_out": ["black cardamom pods (optional)", "asafoetida (hing) (no USDA data)", "garam masala (no USDA data)"],
+      "notes": ["sugar: USDA has no value for bay leaf, cardamom, fennel seed (a few grams), so it isn't counted"]
     }
   },
   "54d9c93d12": {
@@ -11764,6 +11936,37 @@
       "notes": []
     }
   },
+  "711a95fa13": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 479,
+      "dish_g": 3079,
+      "share": 0.156,
+      "per_serving_g": 120,
+      "plants": 2,
+      "veg_per_serving_g": 120,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 797.8,
+        "protein_g": 26.0,
+        "carbs_g": 94.1,
+        "fat_g": 37.3,
+        "saturated_fat_g": 22.1,
+        "fiber_g": 5.0,
+        "sugar_g": 9.1,
+        "sodium_mg": 501.3
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": ["garam masala (no USDA data)", "garam masala (no USDA data)"],
+      "notes": [
+        "oil soaked up in frying isn't counted",
+        "paneer: one product's label in USDA's branded foods (Karoun)",
+        "sugar: USDA has no value for coriander seed, fenugreek (a few grams), so it isn't counted"
+      ]
+    }
+  },
   "716ab3eb06": {
     "servings": 1,
     "plant": {
@@ -12526,6 +12729,35 @@
       "at_least": [],
       "left_out": ["lemon wheel, for garnish"],
       "notes": []
+    }
+  },
+  "7818b11e10": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 110,
+      "dish_g": 2229,
+      "share": 0.049,
+      "per_serving_g": 28,
+      "plants": 1,
+      "veg_per_serving_g": 28,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 777.1,
+        "protein_g": 38.4,
+        "carbs_g": 70.1,
+        "fat_g": 39.4,
+        "saturated_fat_g": 26.7,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 632.7
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'firm white fish fillets such as snapper or halibut, cut into 2-inch pieces': worked out with the first option, white fish"
+      ]
     }
   },
   "782cbb5609": {
@@ -18678,6 +18910,40 @@
         "ketchup: sodium varies by brand; USDA's typical value is used",
         "mayonnaise: sodium varies by brand; USDA's typical value is used",
         "oil soaked up in frying isn't counted"
+      ]
+    }
+  },
+  "b4b44b2307": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 112,
+      "dish_g": 1444,
+      "share": 0.078,
+      "per_serving_g": 28,
+      "plants": 1,
+      "veg_per_serving_g": 28,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 949.0,
+        "protein_g": 55.0,
+        "carbs_g": 60.4,
+        "fat_g": 53.3,
+        "saturated_fat_g": 24.8,
+        "fiber_g": 4.5,
+        "sugar_g": 6.8,
+        "sodium_mg": 1718.2
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'Cuban bread or soft French bread, cut into four 8-inch lengths': worked out with the first option, bread",
+        "bread: sodium varies by brand; USDA's typical value is used",
+        "dijon mustard: sodium varies by brand; USDA's typical value is used",
+        "ham: sodium varies by brand; USDA's typical value is used",
+        "pickles: sodium varies by brand; USDA's typical value is used",
+        "swiss: sodium varies by brand; USDA's typical value is used"
       ]
     }
   },
@@ -25367,6 +25633,33 @@
       "at_least": [],
       "left_out": [],
       "notes": ["vegetable broth: sodium varies by brand; USDA's typical value is used"]
+    }
+  },
+  "fc8dc51a10": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 110,
+      "dish_g": 2476,
+      "share": 0.044,
+      "per_serving_g": 28,
+      "plants": 1,
+      "veg_per_serving_g": 28,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 522.7,
+        "protein_g": 16.8,
+        "carbs_g": 82.9,
+        "fat_g": 13.2,
+        "saturated_fat_g": 6.9,
+        "fiber_g": 5.2,
+        "sugar_g": 10.5,
+        "sodium_mg": 780.1
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": ["ajwain (carom seeds) (no USDA data)", "curry leaves (no USDA data)"],
+      "notes": ["oil soaked up in frying isn't counted", "sugar: USDA has no value for fenugreek (a few grams), so it isn't counted"]
     }
   },
   "fca9ef7704": {

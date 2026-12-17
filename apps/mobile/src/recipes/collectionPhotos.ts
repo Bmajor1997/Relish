@@ -4518,6 +4518,52 @@ export const COLLECTION: CollectionDish[] = [
     aliases: [],
     source: require("../../assets/collection/salt-and-pepper-squid.jpg"),
   },
+  {
+    id: "smashed-cucumber-salad",
+    name: "Smashed Cucumber Salad (Pai Huang Gua)",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/smashed-cucumber-salad.jpg"),
+  },
+  { id: "vada-pav", name: "Vada Pav", kind: "meal", aliases: [], source: require("../../assets/collection/vada-pav.jpg") },
+  {
+    id: "hyderabadi-haleem",
+    name: "Hyderabadi Haleem",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/hyderabadi-haleem.jpg"),
+  },
+  { id: "rogan-josh", name: "Kashmiri Rogan Josh", kind: "meal", aliases: [], source: require("../../assets/collection/rogan-josh.jpg") },
+  { id: "malai-kofta", name: "Malai Kofta", kind: "meal", aliases: [], source: require("../../assets/collection/malai-kofta.jpg") },
+  {
+    id: "goan-fish-curry",
+    name: "Goan Fish Curry",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/goan-fish-curry.jpg"),
+  },
+  {
+    id: "pork-vindaloo",
+    name: "Goan Pork Vindaloo",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/pork-vindaloo.jpg"),
+  },
+  {
+    id: "kadhi-pakora",
+    name: "Punjabi Kadhi Pakora",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/kadhi-pakora.jpg"),
+  },
+  { id: "pambazos", name: "Pambazos", kind: "meal", aliases: [], source: require("../../assets/collection/pambazos.jpg") },
+  {
+    id: "cuban-sandwich",
+    name: "Cuban Sandwich",
+    kind: "meal",
+    aliases: [],
+    source: require("../../assets/collection/cuban-sandwich.jpg"),
+  },
 ];
 
 /** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */

@@ -4063,6 +4063,22 @@
   "phash": "c08934e97fa1c3a7",
   "sha256": "91587ff1dda558723293c8950c7cc92c396b23f872564f9b72da66fba640aae3"
  },
+ "cuban-sandwich.jpg": {
+  "crops": [
+   "2983ade05741e9f3",
+   "a5715d7c03293f13",
+   "596768a9ae138b47",
+   "5e4c03a8a447e9f7",
+   "927c41564348ebf7",
+   "2d175e64d24b61d3",
+   "662b2edcc3037d83",
+   "914f6c29a65713c7",
+   "3f566a1b0cd629c3",
+   "2cad139e0968f5d3"
+  ],
+  "phash": "5106c9ac03fcfb17",
+  "sha256": "a8d74c0c7d6fcdef5bc12537ffdffd96bcc36a15ef06c399dc79a7650b73f0c8"
+ },
  "cucumber-green-tea-tequila-highball.jpg": {
   "crops": [
    "1ff8e082175e625b",
@@ -5583,6 +5599,22 @@
   "phash": "d101db8cfa3eca51",
   "sha256": "a218881f175c12778ebe035a5362911945250539b6b23ac98f19aee22313b7bf"
  },
+ "goan-fish-curry.jpg": {
+  "crops": [
+   "dbc38b4ee8bc8143",
+   "69e1e186241cf1fb",
+   "139b5bdcd8482397",
+   "34fdd1834feca103",
+   "242e3eecf8b60157",
+   "bd647ebc64301353",
+   "a6d6d206440ee9fb",
+   "d17d78c0384acf27",
+   "fc749043df6d1503",
+   "bda96041b097437f"
+  ],
+  "phash": "bdf19381492ea1e3",
+  "sha256": "ee7617e6a211c1dbc609381124effec096269967dd34e6610b7fab084ba5ca79"
+ },
  "gochujang-beef-lettuce-wraps.jpg": {
   "crops": [
    "2bda6fbae0a18991",
@@ -6415,6 +6447,22 @@
   "phash": "854c8b5e4e35ab55",
   "sha256": "181c21611fae2ef2d0e97d963b2143edd3679c0d72a815b280ee2f58622c7f1b"
  },
+ "hyderabadi-haleem.jpg": {
+  "crops": [
+   "5505a7964fd605a7",
+   "21f5f346610ec1d7",
+   "950d557c95a42d6d",
+   "bafa293b0f5e0505",
+   "a67a9e09d83c21af",
+   "25f4155e49e895b5",
+   "72e262c6550ce0ff",
+   "9dec556462a2c95d",
+   "745878a9355e3c35",
+   "71e8d4a1f0b49537"
+  ],
+  "phash": "2a693f059f04a1ef",
+  "sha256": "233925bbdc90894c0e99a65e2a4176546b630f91fe958353d7c468766cfc4bdb"
+ },
  "iba-tiki.jpg": {
   "crops": [
    "e1ff8151fb01a349",
@@ -6942,6 +6990,22 @@
   ],
   "phash": "eb428b1605b3f743",
   "sha256": "a16a1492e2616a3c52525a8adb68653dfb2f5fc12403a6920bddf7dfb9902741"
+ },
+ "kadhi-pakora.jpg": {
+  "crops": [
+   "83f444f01672bbcd",
+   "f11e303ac28a7b6d",
+   "0f248ca4fed67319",
+   "3b23bde1d402f28d",
+   "f803631e2b3ac9cd",
+   "4ec478633a2bd98d",
+   "839e84f923e18d37",
+   "60fca6b6065653f1",
+   "cee93995c112f28d",
+   "fe0fc01ce3d0c58d"
+  ],
+  "phash": "710d69bca11273dd",
+  "sha256": "14c27b10b6d2fd7b747657d937be82b5f8e6c7a7ffda58b134cf4fc4fe3538d1"
  },
  "kahlua-and-cream.jpg": {
   "crops": [
@@ -7806,6 +7870,22 @@
   ],
   "phash": "79d9a70aaa5c0ea9",
   "sha256": "c0994f882d3bcf72b1ac90d4bd788b684fae9a40484344ddddf3bf155bd9ac7a"
+ },
+ "malai-kofta.jpg": {
+  "crops": [
+   "f3a1c957033ea1c9",
+   "1bf121c1a100fdff",
+   "624b1bb75fe02919",
+   "0c56beda073b35c1",
+   "054d5625beb4e9c5",
+   "83c10d5ba7b0f4cd",
+   "099931c1e30cfcbf",
+   "c74fb92595922971",
+   "c14c7e964b97b185",
+   "8ad3d685a854c9cf"
+  ],
+  "phash": "366e9aa50301a9ff",
+  "sha256": "2824707db01683bf140e250f23bffd2312051efbfd2b86140b9a687b0e36ce26"
  },
  "malaysian-char-kway-teow.jpg": {
   "crops": [
@@ -9359,6 +9439,22 @@
   "phash": "ca7ea52aa425f06b",
   "sha256": "8531faa336e04687ba412fc1e57366132587f3c2267739edf5f9b6e07b82768f"
  },
+ "pambazos.jpg": {
+  "crops": [
+   "811c173b3f7c058f",
+   "750ed30f8f1e410f",
+   "29aca561d9a82d5f",
+   "4ae08845f97cf587",
+   "7e43f92a38c681c7",
+   "dd587aa3b84c818f",
+   "874f460904feb1f3",
+   "e1293497522a6bd7",
+   "d92a830497f974c7",
+   "9c81785e50c791ef"
+  ],
+  "phash": "78e4f4051cbea157",
+  "sha256": "845c4bdb530858dad002b9ad43811a0cfad43ae982e3089cf221dfcad86b0f7e"
+ },
  "pandan-coconut-rum.jpg": {
   "crops": [
    "3e2c687cfc7e9003",
@@ -10335,6 +10431,22 @@
   "phash": "d1ca159887535ba7",
   "sha256": "f75101ea47d93c7b44d105fc161ae7b09dcecd7174f3437616117f3cf47738c8"
  },
+ "pork-vindaloo.jpg": {
+  "crops": [
+   "23130dac667a39bd",
+   "91c9a514360af9fd",
+   "47b5b9548cd2e1a9",
+   "cea65381c54679b9",
+   "5cacae46421ba9bd",
+   "d69b4ca4462ab95d",
+   "aaa506121a0fadff",
+   "ede5a0d82c5ac3a9",
+   "d60ca6538d46ebb1",
+   "56931a5b9999915d"
+  ],
+  "phash": "32830105e656f9ff",
+  "sha256": "2ba2a6794f1ac4c262208457550794a4cae3c374eb939feaf859b090a5360336"
+ },
  "pornstar-martini.jpg": {
   "crops": [
    "6fc64454f333b223",
@@ -10958,6 +11070,22 @@
   ],
   "phash": "f2e21e1e17c1c81f",
   "sha256": "94f9ca1369736e01f39e7d78c04706f3a030994f792fadcf19376e6b61086cfa"
+ },
+ "rogan-josh.jpg": {
+  "crops": [
+   "d1b3438d5c74c393",
+   "79593367061c3b53",
+   "a363975df4a00357",
+   "2e0d31618f74f393",
+   "ae4e8c3c70f18397",
+   "2da56e0cfc708397",
+   "37325232e60c39fb",
+   "b1d97478502cced5",
+   "2c74dcb187fc1193",
+   "3829b5f3628583d7"
+  ],
+  "phash": "283be14314bd7375",
+  "sha256": "c2d9a7e45441d30fc03b7b6aff837a9ec2f272d5b376393d1400dab431ab86fb"
  },
  "romanian-tripe-soup.jpg": {
   "crops": [
@@ -11870,6 +11998,22 @@
   ],
   "phash": "50c2b966b203ebbd",
   "sha256": "911ed78ad652d124d40d650217bb905c7bce7f0c22edd5d676fe430190a10fd4"
+ },
+ "smashed-cucumber-salad.jpg": {
+  "crops": [
+   "c3174b9e2aea8917",
+   "61c22b4a8f0e61ff",
+   "17bd1334da5a09ab",
+   "38a015c51e7eb91f",
+   "1e6bfa2c6aac8117",
+   "860a7ea83ee4855f",
+   "1237468c661e31ff",
+   "5ca65ad68a5ac92b",
+   "0628b015d3baf9dd",
+   "548b1e7f4185195f"
+  ],
+  "phash": "b0a1f1951a5e09bf",
+  "sha256": "029a42ab56a229265fb71e9e475a4307e1e15b33534c1803300efcceb4e89b38"
  },
  "smoky-black-bean-and-quinoa-stuffed-peppers.jpg": {
   "crops": [
@@ -13214,6 +13358,22 @@
   ],
   "phash": "03bc2efaeae01993",
   "sha256": "34af590d5ddc129ab7d325554470b277873b4e641f40f0838e695e3fd4150cd4"
+ },
+ "vada-pav.jpg": {
+  "crops": [
+   "606207fecdc8895f",
+   "b8b2a306247c69ef",
+   "43d6cfd49818395b",
+   "9f9811037ecc895f",
+   "5e87f8ddc880311f",
+   "25a5af9cc88c91bb",
+   "59d48306963cade7",
+   "1b59bc40f1e9c1c7",
+   "25dd9153374c0dd9",
+   "2461e82f2137337f"
+  ],
+  "phash": "18a12217ccdcd9df",
+  "sha256": "2e35465417db54df8880022a24c50714017ec04039199e7518242eaaeac1e092"
  },
  "vampiro.jpg": {
   "crops": [
