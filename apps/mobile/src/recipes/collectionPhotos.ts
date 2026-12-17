@@ -4746,6 +4746,16 @@ export const COLLECTION: CollectionDish[] = [
   { id: "welsh-rarebit", name: "Welsh Rarebit", kind: "meal", aliases: [], source: require("../../assets/collection/welsh-rarebit.jpg") },
   { id: "new-york-bagels", name: "New York Bagels", kind: "meal", aliases: [], source: require("../../assets/collection/new-york-bagels.jpg") },
   { id: "beignets", name: "New Orleans Beignets", kind: "meal", aliases: [], source: require("../../assets/collection/beignets.jpg") },
+  { id: "british-scones", name: "British Scones", kind: "meal", aliases: [], source: require("../../assets/collection/british-scones.jpg") },
+  { id: "diner-hash-browns", name: "Diner-Style Hash Browns", kind: "meal", aliases: [], source: require("../../assets/collection/diner-hash-browns.jpg") },
+  { id: "bushwacker", name: "Bushwacker", kind: "cocktail", aliases: [], source: require("../../assets/collection/bushwacker.jpg") },
+  { id: "bbc-cocktail", name: "BBC (Baileys, Banana and Coconut)", kind: "cocktail", aliases: [], source: require("../../assets/collection/bbc-cocktail.jpg") },
+  { id: "washington-apple", name: "Washington Apple", kind: "cocktail", aliases: [], source: require("../../assets/collection/washington-apple.jpg") },
+  { id: "nuts-and-berries", name: "Nuts and Berries", kind: "cocktail", aliases: [], source: require("../../assets/collection/nuts-and-berries.jpg") },
+  { id: "black-and-tan", name: "Black and Tan", kind: "cocktail", aliases: [], source: require("../../assets/collection/black-and-tan.jpg") },
+  { id: "shandy", name: "Shandy", kind: "cocktail", aliases: [], source: require("../../assets/collection/shandy.jpg") },
+  { id: "snakebite", name: "Snakebite", kind: "cocktail", aliases: [], source: require("../../assets/collection/snakebite.jpg") },
+  { id: "corpse-reviver-no-1", name: "Corpse Reviver No. 1", kind: "cocktail", aliases: [], source: require("../../assets/collection/corpse-reviver-no-1.jpg") },
 ];
 
 /** Ids of dishes removed as duplicates of another (retired_ids in the photo manifest), and the dish they became. */

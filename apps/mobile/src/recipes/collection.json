@@ -35379,5 +35379,520 @@
     ],
     "make_ahead": "Best eaten within minutes of frying. Refrigerate the dough for up to 2 days.",
     "variations": []
+  },
+  "british-scones": {
+    "title": "British Scones",
+    "description": "Tall, light, tender teatime scones with golden tops, made for splitting and spreading with clotted cream and strawberry jam.",
+    "servings": 8,
+    "prep_minutes": 15,
+    "cook_minutes": 15,
+    "ingredients": [
+      {
+        "amount": "2 1/4",
+        "unit": "cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "baking powder"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "sugar"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "6",
+        "unit": "tbsp",
+        "item": "cold unsalted butter, cubed"
+      },
+      {
+        "amount": "2/3",
+        "unit": "cup",
+        "item": "whole milk"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "large egg, divided"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 425°F and line a sheet pan.",
+      "Whisk the flour, baking powder, sugar and salt and rub in the butter until it looks like fine crumbs.",
+      "Beat the egg; set aside 1 tbsp for glazing. Mix the rest with the milk and stir into the flour with a knife until a soft dough forms.",
+      "Pat out 1 inch thick on a floured surface and cut 2 1/2-inch rounds straight down without twisting.",
+      "Set on the pan, brush the tops with the reserved egg and bake for 12 to 15 minutes, until risen and golden.",
+      "Cool on a rack for 10 minutes and serve warm."
+    ],
+    "allergens": [
+      "eggs",
+      "milk",
+      "wheat"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Serve split with clotted cream and strawberry jam: jam first in Cornwall, cream first in Devon.",
+      "Add 1/2 cup raisins or sultanas to the dough for fruit scones."
+    ],
+    "make_ahead": "Best on the day they're baked. Freeze for 1 month and warm at 350°F for 8 minutes.",
+    "variations": []
+  },
+  "diner-hash-browns": {
+    "title": "Diner-Style Hash Browns",
+    "description": "Crisp, lacy, golden shredded potatoes, the way American diners cook them on the flat-top: crunchy outside and tender within.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 15,
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "lb",
+        "item": "russet potatoes, peeled"
+      },
+      {
+        "amount": "3/4",
+        "unit": "tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "ground black pepper"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "vegetable oil"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "unsalted butter"
+      }
+    ],
+    "steps": [
+      "Coarsely grate the potatoes into a bowl of cold water and swish to rinse off the starch.",
+      "Drain and squeeze very dry in a clean towel. Toss with the salt and pepper.",
+      "Heat the oil and butter in a large cast-iron or nonstick skillet over medium-high heat until shimmering.",
+      "Spread the potatoes in a thin, even layer and press down. Cook without moving for 6 to 8 minutes, until deep golden and crisp underneath.",
+      "Flip in sections and cook for 5 to 6 minutes more, until crisp and cooked through.",
+      "Serve hot."
+    ],
+    "allergens": [
+      "milk"
+    ],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Squeezing out the water is the secret to crisp hash browns.",
+      "Use all oil for a dairy-free version."
+    ],
+    "make_ahead": "Grated, rinsed potatoes can be squeezed dry and refrigerated, covered, for up to 1 day.",
+    "variations": []
+  },
+  "bushwacker": {
+    "title": "Bushwacker",
+    "description": "A frozen, creamy blend of dark rum, coffee liqueur, crème de cacao and cream of coconut, born in the U.S. Virgin Islands and beloved on beach-bar menus.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "oz",
+        "item": "dark rum"
+      },
+      {
+        "amount": "1",
+        "unit": "oz",
+        "item": "coffee liqueur"
+      },
+      {
+        "amount": "1",
+        "unit": "oz",
+        "item": "dark crème de cacao"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "oz",
+        "item": "cream of coconut"
+      },
+      {
+        "amount": "2",
+        "unit": "oz",
+        "item": "whole milk"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "ice"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "item": "grated nutmeg"
+      }
+    ],
+    "steps": [
+      "Put the dark rum, coffee liqueur, crème de cacao, cream of coconut, whole milk and ice in a blender.",
+      "Blend until smooth and thick.",
+      "Pour into a chilled hurricane or highball glass.",
+      "Grate a little nutmeg over the top."
+    ],
+    "allergens": [
+      "milk"
+    ],
+    "cocktail": {
+      "glass": "hurricane glass",
+      "garnish": "grated nutmeg",
+      "alcoholic": true,
+      "non_alcoholic_version": "Blend 2 oz cream of coconut, 3 oz whole milk, 1 tbsp chocolate syrup, 1 oz cold brew coffee and ice."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "Use a spoonful of coconut milk ice cream in place of some of the ice for a richer, thicker drink.",
+      "It goes down easily but contains three alcoholic ingredients; enjoy it slowly."
+    ],
+    "make_ahead": "",
+    "variations": []
+  },
+  "bbc-cocktail": {
+    "title": "BBC (Baileys, Banana and Coconut)",
+    "description": "A blended dessert drink named for its three key ingredients: Irish cream, ripe banana and cream of coconut, with a splash of dark rum.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "oz",
+        "item": "Irish cream liqueur"
+      },
+      {
+        "amount": "1",
+        "unit": "oz",
+        "item": "dark rum"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "oz",
+        "item": "cream of coconut"
+      },
+      {
+        "amount": "1/2",
+        "unit": "",
+        "item": "ripe banana"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "ice"
+      }
+    ],
+    "steps": [
+      "Put the Irish cream liqueur, dark rum, cream of coconut, banana and ice in a blender.",
+      "Blend until smooth and thick.",
+      "Pour into a chilled hurricane or highball glass.",
+      "Garnish the rim with a slice of banana."
+    ],
+    "allergens": [
+      "milk"
+    ],
+    "cocktail": {
+      "glass": "hurricane glass",
+      "garnish": "banana slice",
+      "alcoholic": true,
+      "non_alcoholic_version": "Blend 1/2 banana, 1 1/2 oz cream of coconut, 2 oz whole milk, a dash of vanilla and ice."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "A frozen banana makes the drink thicker and colder.",
+      "Irish cream contains milk; check the label for other allergens."
+    ],
+    "make_ahead": "",
+    "variations": []
+  },
+  "washington-apple": {
+    "title": "Washington Apple",
+    "description": "A tart, fruity 1980s bar favorite: Canadian whisky, sour apple schnapps and cranberry juice, shaken and served up.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "oz",
+        "item": "Canadian whisky"
+      },
+      {
+        "amount": "1",
+        "unit": "oz",
+        "item": "sour apple schnapps"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "oz",
+        "item": "cranberry juice cocktail"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "thin green apple slice"
+      }
+    ],
+    "steps": [
+      "Fill a cocktail shaker with ice.",
+      "Add the Canadian whisky, sour apple schnapps and cranberry juice cocktail.",
+      "Shake for 10 to 15 seconds, until very cold.",
+      "Strain into a chilled coupe or martini glass and garnish with the apple slice."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "green apple slice",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake 2 oz tart apple juice and 1 1/2 oz cranberry juice with a squeeze of lime."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "It's often served as a shot; this cocktail version is longer and better balanced."
+    ],
+    "make_ahead": "",
+    "variations": []
+  },
+  "nuts-and-berries": {
+    "title": "Nuts and Berries",
+    "description": "A rich, creamy after-dinner drink of hazelnut liqueur and black raspberry liqueur, shaken with cream.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "oz",
+        "item": "hazelnut liqueur (such as Frangelico)"
+      },
+      {
+        "amount": "1",
+        "unit": "oz",
+        "item": "black raspberry liqueur (such as Chambord)"
+      },
+      {
+        "amount": "1",
+        "unit": "oz",
+        "item": "heavy cream"
+      },
+      {
+        "amount": "1",
+        "unit": "oz",
+        "item": "whole milk"
+      }
+    ],
+    "steps": [
+      "Fill a cocktail shaker with ice.",
+      "Add the hazelnut liqueur, black raspberry liqueur, heavy cream and whole milk.",
+      "Shake for 10 to 15 seconds, until frothy and very cold.",
+      "Strain into a rocks glass over fresh ice and garnish with two fresh raspberries."
+    ],
+    "allergens": [
+      "milk",
+      "tree nuts"
+    ],
+    "cocktail": {
+      "glass": "rocks glass",
+      "garnish": "fresh raspberries",
+      "alcoholic": true,
+      "non_alcoholic_version": "Shake 1 oz raspberry syrup and 1/2 oz hazelnut syrup with 1 oz heavy cream and 1 oz whole milk."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "Hazelnut liqueurs are flavored with hazelnuts; avoid this drink with a tree nut allergy."
+    ],
+    "make_ahead": "",
+    "variations": []
+  },
+  "black-and-tan": {
+    "title": "Black and Tan",
+    "description": "A layered pub pour: pale ale on the bottom and dark, creamy stout floated on top, so the glass shows two distinct bands.",
+    "servings": 1,
+    "prep_minutes": 2,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "amount": "8",
+        "unit": "oz",
+        "item": "pale ale beer, chilled"
+      },
+      {
+        "amount": "8",
+        "unit": "oz",
+        "item": "Guinness or other dry stout, chilled"
+      }
+    ],
+    "steps": [
+      "Tilt a pint glass and pour in the pale ale beer until the glass is half full.",
+      "Set the glass upright and hold a large spoon upside down just above the surface of the ale.",
+      "Pour the stout slowly over the back of the spoon so it spreads gently and floats on the ale.",
+      "Serve at once, before the layers mingle."
+    ],
+    "allergens": [
+      "wheat"
+    ],
+    "cocktail": {
+      "glass": "pint glass",
+      "garnish": "",
+      "alcoholic": true,
+      "non_alcoholic_version": "Layer a non-alcoholic stout over a non-alcoholic pale ale the same way."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "Nitrogenated stouts like Guinness are less dense than most pale ales, which is why the layers hold.",
+      "In Ireland the name is associated with a paramilitary force, so many Irish pubs call this a \"half and half\".",
+      "Beer is brewed from barley and isn't gluten-free."
+    ],
+    "make_ahead": "",
+    "variations": []
+  },
+  "shandy": {
+    "title": "Shandy",
+    "description": "The light, refreshing British pub classic: equal parts cold lager and lemonade, perfect for a long summer afternoon.",
+    "servings": 1,
+    "prep_minutes": 2,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "amount": "8",
+        "unit": "oz",
+        "item": "lager, chilled"
+      },
+      {
+        "amount": "8",
+        "unit": "oz",
+        "item": "sparkling lemonade, chilled"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "lemon wedge"
+      }
+    ],
+    "steps": [
+      "Pour the lager into a chilled pint glass.",
+      "Top slowly with the sparkling lemonade.",
+      "Stir once gently.",
+      "Garnish with the lemon wedge."
+    ],
+    "allergens": [
+      "wheat"
+    ],
+    "cocktail": {
+      "glass": "pint glass",
+      "garnish": "lemon wedge",
+      "alcoholic": true,
+      "non_alcoholic_version": "Mix non-alcoholic lager with sparkling lemonade."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "In Britain \"lemonade\" means a clear, fizzy lemon soda; American still lemonade makes a flatter, tarter shandy.",
+      "Ginger beer in place of the lemonade makes a shandygaff."
+    ],
+    "make_ahead": "",
+    "variations": []
+  },
+  "snakebite": {
+    "title": "Snakebite",
+    "description": "A British student-bar staple: equal parts lager and hard apple cider, crisp, dry and dangerously easy to drink.",
+    "servings": 1,
+    "prep_minutes": 2,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "amount": "8",
+        "unit": "oz",
+        "item": "lager, chilled"
+      },
+      {
+        "amount": "8",
+        "unit": "oz",
+        "item": "dry hard apple cider, chilled"
+      }
+    ],
+    "steps": [
+      "Pour the lager into a chilled pint glass.",
+      "Top with the hard apple cider.",
+      "Stir once gently and serve."
+    ],
+    "allergens": [
+      "wheat"
+    ],
+    "cocktail": {
+      "glass": "pint glass",
+      "garnish": "",
+      "alcoholic": true,
+      "non_alcoholic_version": "Mix non-alcoholic lager with sparkling apple juice."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "A splash of blackcurrant cordial makes a \"snakebite and black\".",
+      "It's a full pint of beer and cider; drink it slowly."
+    ],
+    "make_ahead": "",
+    "variations": []
+  },
+  "corpse-reviver-no-1": {
+    "title": "Corpse Reviver No. 1",
+    "description": "The rich, brandy-based original \"reviver\" from The Savoy Cocktail Book: cognac, apple brandy and sweet vermouth, stirred and served up.",
+    "servings": 1,
+    "prep_minutes": 3,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "oz",
+        "item": "cognac"
+      },
+      {
+        "amount": "3/4",
+        "unit": "oz",
+        "item": "calvados or apple brandy"
+      },
+      {
+        "amount": "3/4",
+        "unit": "oz",
+        "item": "vegan sweet vermouth (such as Dolin Rouge)"
+      },
+      {
+        "amount": "1",
+        "unit": "",
+        "item": "orange twist"
+      }
+    ],
+    "steps": [
+      "Fill a mixing glass with ice.",
+      "Add the cognac, calvados and sweet vermouth.",
+      "Stir for 20 to 30 seconds, until very cold.",
+      "Strain into a chilled coupe and express the orange twist over the top."
+    ],
+    "allergens": [],
+    "cocktail": {
+      "glass": "coupe",
+      "garnish": "orange twist",
+      "alcoholic": true,
+      "non_alcoholic_version": "Stir 2 oz apple juice, 1 oz cold black tea and 2 dashes non-alcoholic bitters with ice."
+    },
+    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "tips": [
+      "It's stronger and darker than the better-known gin-based Corpse Reviver No. 2."
+    ],
+    "make_ahead": "",
+    "variations": []
   }
 }

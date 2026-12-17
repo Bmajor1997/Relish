@@ -7064,6 +7064,76 @@
       "names": [
         "New Orleans Beignets"
       ]
+    },
+    {
+      "file": "british-scones.jpg",
+      "kind": "meal",
+      "names": [
+        "British Scones"
+      ]
+    },
+    {
+      "file": "diner-hash-browns.jpg",
+      "kind": "meal",
+      "names": [
+        "Diner-Style Hash Browns"
+      ]
+    },
+    {
+      "file": "bushwacker.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Bushwacker"
+      ]
+    },
+    {
+      "file": "bbc-cocktail.jpg",
+      "kind": "cocktail",
+      "names": [
+        "BBC (Baileys, Banana and Coconut)"
+      ]
+    },
+    {
+      "file": "washington-apple.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Washington Apple"
+      ]
+    },
+    {
+      "file": "nuts-and-berries.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Nuts and Berries"
+      ]
+    },
+    {
+      "file": "black-and-tan.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Black and Tan"
+      ]
+    },
+    {
+      "file": "shandy.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Shandy"
+      ]
+    },
+    {
+      "file": "snakebite.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Snakebite"
+      ]
+    },
+    {
+      "file": "corpse-reviver-no-1.jpg",
+      "kind": "cocktail",
+      "names": [
+        "Corpse Reviver No. 1"
+      ]
     }
   ],
   "retired_ids": {

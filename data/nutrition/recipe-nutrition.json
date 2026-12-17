@@ -12455,6 +12455,222 @@
   },
   "plant_packed": false
  },
+ "bbc-cocktail|regular": {
+  "title": "BBC (Baileys, Banana and Coconut)",
+  "fingerprint": "3fa895af05",
+  "ingredients": [
+   {
+    "line": "1 1/2 oz Irish cream liqueur",
+    "food": "cream liqueur",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14415",
+     "description": "Alcoholic beverage, liqueur, coffee with cream, 34 proof"
+    },
+    "grams": [
+     46.7,
+     46.7
+    ],
+    "how": "1 cup = 248.8 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "1 oz dark rum",
+    "food": "spirit",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037",
+     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+    },
+    "grams": [
+     27.8,
+     27.8
+    ],
+    "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "1 1/2 oz cream of coconut",
+    "food": "cream of coconut",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "12116",
+     "description": "Nuts, coconut cream, canned, sweetened"
+    },
+    "grams": [
+     55.5,
+     55.5
+    ],
+    "how": "1 cup = 296 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/2  ripe banana",
+    "food": "banana",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09040",
+     "description": "Bananas, raw"
+    },
+    "grams": [
+     59.0,
+     59.0
+    ],
+    "how": "1 medium = 118 g (USDA: 1 medium (7\" to 7-7/8\" long))"
+   },
+   {
+    "line": "1 cup ice",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 467.4,
+    "protein_g": 2.6,
+    "carbs_g": 52.8,
+    "fat_g": 16.6,
+    "saturated_fat_g": 13.2,
+    "fiber_g": 1.6,
+    "sugar_g": 45.0,
+    "sodium_mg": 63.8
+   },
+   "per_serving": {
+    "calories": 467.4,
+    "protein_g": 2.6,
+    "carbs_g": 52.8,
+    "fat_g": 16.6,
+    "saturated_fat_g": 13.2,
+    "fiber_g": 1.6,
+    "sugar_g": 45.0,
+    "sodium_mg": 63.8
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 59,
+   "dish_g": 114,
+   "share": 0.515,
+   "per_serving_g": 59,
+   "plants": 1,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 59
+  },
+  "plant_packed": false
+ },
+ "bbc-cocktail|non-alcoholic": {
+  "title": "BBC (Baileys, Banana and Coconut) (non-alcoholic)",
+  "fingerprint": "mdb4510ef02",
+  "ingredients": [
+   {
+    "line": "1/2  ripe banana",
+    "food": "banana",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09040",
+     "description": "Bananas, raw"
+    },
+    "grams": [
+     59.0,
+     59.0
+    ],
+    "how": "1 medium = 118 g (USDA: 1 medium (7\" to 7-7/8\" long))"
+   },
+   {
+    "line": "1 cup ice",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "1 1/2 oz cream of coconut",
+    "food": "cream of coconut",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "12116",
+     "description": "Nuts, coconut cream, canned, sweetened"
+    },
+    "grams": [
+     42.5,
+     42.5
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "2 oz whole milk",
+    "food": "milk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01077",
+     "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+    },
+    "grams": [
+     56.7,
+     56.7
+    ],
+    "how": "1 oz = 28.3495 g"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 238.9,
+    "protein_g": 2.9,
+    "carbs_g": 38.8,
+    "fat_g": 9.0,
+    "saturated_fat_g": 7.7,
+    "fiber_g": 1.6,
+    "sugar_g": 32.0,
+    "sodium_mg": 40.3
+   },
+   "per_serving": {
+    "calories": 238.9,
+    "protein_g": 2.9,
+    "carbs_g": 38.8,
+    "fat_g": 9.0,
+    "saturated_fat_g": 7.7,
+    "fiber_g": 1.6,
+    "sugar_g": 32.0,
+    "sodium_mg": 40.3
+   },
+   "servings": 1,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 59,
+   "dish_g": 158,
+   "share": 0.373,
+   "per_serving_g": 59,
+   "plants": 1,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 59
+  },
+  "plant_packed": false
+ },
  "bbq-ribs|regular": {
   "title": "Oven-Baked BBQ Ribs",
   "fingerprint": "2fdb54950a",
@@ -19051,6 +19267,79 @@
    "plants": 1,
    "veg_per_serving_g": 0,
    "fruit_per_serving_g": 3
+  },
+  "plant_packed": false
+ },
+ "black-and-tan|regular": {
+  "title": "Black and Tan",
+  "fingerprint": "574e7d9702",
+  "ingredients": [
+   {
+    "line": "8 oz pale ale beer, chilled",
+    "food": "beer",
+    "group": "liquid",
+    "state": "raw",
+    "sr": {
+     "ndb": "14003",
+     "description": "Alcoholic beverage, beer, regular, all"
+    },
+    "grams": [
+     237.6,
+     237.6
+    ],
+    "how": "1 cup = 237.6 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "8 oz Guinness or other dry stout, chilled",
+    "food": "beer",
+    "group": "liquid",
+    "state": "raw",
+    "sr": {
+     "ndb": "14003",
+     "description": "Alcoholic beverage, beer, regular, all"
+    },
+    "grams": [
+     237.6,
+     237.6
+    ],
+    "how": "1 cup = 237.6 g (USDA: 1 fl oz x 8)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 204.3,
+    "protein_g": 2.2,
+    "carbs_g": 16.9,
+    "fat_g": 0.0,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.0,
+    "sugar_g": 0.0,
+    "sodium_mg": 19.0
+   },
+   "per_serving": {
+    "calories": 204.3,
+    "protein_g": 2.2,
+    "carbs_g": 16.9,
+    "fat_g": 0.0,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.0,
+    "sugar_g": 0.0,
+    "sodium_mg": 19.0
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 0,
+   "share": 0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
   },
   "plant_packed": false
  },
@@ -27524,6 +27813,154 @@
   },
   "plant_packed": false
  },
+ "british-scones|regular": {
+  "title": "British Scones",
+  "fingerprint": "0a2e3ef207",
+  "ingredients": [
+   {
+    "line": "2 1/4 cups all-purpose flour",
+    "food": "flour",
+    "group": "grain",
+    "state": "dry",
+    "sr": {
+     "ndb": "20081",
+     "description": "Wheat flour, white, all-purpose, enriched, bleached"
+    },
+    "grams": [
+     281.2,
+     281.2
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 tbsp baking powder",
+    "food": "baking powder",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "18369",
+     "description": "Leavening agents, baking powder, double-acting, sodium aluminum sulfate"
+    },
+    "grams": [
+     13.8,
+     13.8
+    ],
+    "how": "1 cup = 220.8 g (USDA: 1 tsp x 48)"
+   },
+   {
+    "line": "3 tbsp sugar",
+    "food": "sugar",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": "Sugars, granulated"
+    },
+    "grams": [
+     37.5,
+     37.5
+    ],
+    "how": "1 cup = 200 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1/4 tsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     1.2,
+     1.2
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "6 tbsp cold unsalted butter, cubed",
+    "food": "unsalted butter",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01145",
+     "description": "Butter, without salt"
+    },
+    "grams": [
+     85.2,
+     85.2
+    ],
+    "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "2/3 cup whole milk",
+    "food": "milk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01077",
+     "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+    },
+    "grams": [
+     162.7,
+     162.7
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1  large egg, divided",
+    "food": "eggs",
+    "group": "protein",
+    "state": "raw",
+    "sr": {
+     "ndb": "01123",
+     "description": "Egg, whole, raw, fresh"
+    },
+    "grams": [
+     50.0,
+     50.0
+    ],
+    "how": "1 large = 50 g (USDA: 1 large)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1957.8,
+    "protein_g": 41.2,
+    "carbs_g": 264.2,
+    "fat_g": 81.9,
+    "saturated_fat_g": 48.0,
+    "fiber_g": 7.6,
+    "sugar_g": 46.6,
+    "sodium_mg": 2084.2
+   },
+   "per_serving": {
+    "calories": 244.7,
+    "protein_g": 5.1,
+    "carbs_g": 33.0,
+    "fat_g": 10.2,
+    "saturated_fat_g": 6.0,
+    "fiber_g": 1.0,
+    "sugar_g": 5.8,
+    "sodium_mg": 260.5
+   },
+   "servings": 8,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 632,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "broccoli-cheddar-quinoa-bake|regular": {
   "title": "Broccoli Cheddar Quinoa Bake",
   "fingerprint": "217a9b6d09",
@@ -29947,6 +30384,275 @@
    "per_serving_g": 186,
    "plants": 3,
    "veg_per_serving_g": 186,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "bushwacker|regular": {
+  "title": "Bushwacker",
+  "fingerprint": "0f8a6a0107",
+  "ingredients": [
+   {
+    "line": "1 oz dark rum",
+    "food": "spirit",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037",
+     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+    },
+    "grams": [
+     27.8,
+     27.8
+    ],
+    "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "1 oz coffee liqueur",
+    "food": "coffee liqueur",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14414",
+     "description": "Alcoholic beverage, liqueur, coffee, 53 proof"
+    },
+    "grams": [
+     34.8,
+     34.8
+    ],
+    "how": "1 cup = 278.4 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "1 oz dark crème de cacao",
+    "food": "creme de menthe",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14034",
+     "description": "Alcoholic beverage, creme de menthe, 72 proof"
+    },
+    "grams": [
+     33.6,
+     33.6
+    ],
+    "how": "1 cup = 268.8 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "1 1/2 oz cream of coconut",
+    "food": "cream of coconut",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "12116",
+     "description": "Nuts, coconut cream, canned, sweetened"
+    },
+    "grams": [
+     55.5,
+     55.5
+    ],
+    "how": "1 cup = 296 g (USDA: 1 cup)"
+   },
+   {
+    "line": "2 oz whole milk",
+    "food": "milk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01077",
+     "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+    },
+    "grams": [
+     61.0,
+     61.0
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1 cup ice",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "1 pinch grated nutmeg",
+    "food": "nutmeg",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02025",
+     "description": "Spices, nutmeg, ground"
+    },
+    "grams": [
+     0.1,
+     0.1
+    ],
+    "how": "1 tsp = 2.2 g (USDA: 1 tsp)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 541.9,
+    "protein_g": 2.6,
+    "carbs_g": 62.8,
+    "fat_g": 11.3,
+    "saturated_fat_g": 9.8,
+    "fiber_g": 0.1,
+    "sugar_g": 59.0,
+    "sodium_mg": 51.0
+   },
+   "per_serving": {
+    "calories": 541.9,
+    "protein_g": 2.6,
+    "carbs_g": 62.8,
+    "fat_g": 11.3,
+    "saturated_fat_g": 9.8,
+    "fiber_g": 0.1,
+    "sugar_g": 59.0,
+    "sodium_mg": 51.0
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 117,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "bushwacker|non-alcoholic": {
+  "title": "Bushwacker (non-alcoholic)",
+  "fingerprint": "m4fe780c202",
+  "ingredients": [
+   {
+    "line": "1 pinch grated nutmeg",
+    "food": "nutmeg",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02025",
+     "description": "Spices, nutmeg, ground"
+    },
+    "grams": [
+     0.1,
+     0.1
+    ],
+    "how": "1 tsp = 2.2 g (USDA: 1 tsp)"
+   },
+   {
+    "line": "2 oz cream of coconut",
+    "food": "cream of coconut",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "12116",
+     "description": "Nuts, coconut cream, canned, sweetened"
+    },
+    "grams": [
+     56.7,
+     56.7
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "3 oz whole milk",
+    "food": "milk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01077",
+     "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+    },
+    "grams": [
+     85.0,
+     85.0
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "1 tbsp chocolate syrup",
+    "food": "chocolate",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19903",
+     "description": "Chocolate, dark, 60-69% cacao solids"
+    },
+    "grams": [
+     10.6,
+     10.6
+    ],
+    "how": "1 cup = 170 g (Relish estimate)"
+   },
+   {
+    "line": "1 oz cold brew coffee",
+    "food": "coffee",
+    "group": "liquid",
+    "state": "raw",
+    "sr": {
+     "ndb": "14209",
+     "description": "Beverages, coffee, brewed, prepared with tap water"
+    },
+    "grams": [
+     28.3,
+     28.3
+    ],
+    "how": "1 oz = 28.3495 g"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 316.8,
+    "protein_g": 4.0,
+    "carbs_g": 39.9,
+    "fat_g": 16.1,
+    "saturated_fat_g": 12.7,
+    "fiber_g": 1.0,
+    "sugar_g": 37.4,
+    "sodium_mg": 58.6
+   },
+   "per_serving": {
+    "calories": 316.8,
+    "protein_g": 4.0,
+    "carbs_g": 39.9,
+    "fat_g": 16.1,
+    "saturated_fat_g": 12.7,
+    "fiber_g": 1.0,
+    "sugar_g": 37.4,
+    "sodium_mg": 58.6
+   },
+   "servings": 1,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 153,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
    "fruit_per_serving_g": 0
   },
   "plant_packed": false
@@ -59940,6 +60646,206 @@
   },
   "plant_packed": false
  },
+ "corpse-reviver-no-1|regular": {
+  "title": "Corpse Reviver No. 1",
+  "fingerprint": "bde4ef5004",
+  "ingredients": [
+   {
+    "line": "1 1/2 oz cognac",
+    "food": "spirit",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037",
+     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+    },
+    "grams": [
+     41.7,
+     41.7
+    ],
+    "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "3/4 oz calvados or apple brandy",
+    "food": "spirit",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037",
+     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+    },
+    "alternatives": [
+     "spirit",
+     "apple"
+    ],
+    "grams": [
+     20.9,
+     20.9
+    ],
+    "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "3/4 oz vegan sweet vermouth (such as Dolin Rouge)",
+    "food": "sweet wine",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14057",
+     "description": "Alcoholic beverage, wine, dessert, sweet"
+    },
+    "grams": [
+     22.1,
+     22.1
+    ],
+    "how": "1 cup = 236 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "1  orange twist",
+    "food": null,
+    "nutrition": "left out (citrus peel or twist garnish)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 179.9,
+    "protein_g": 0.0,
+    "carbs_g": 3.0,
+    "fat_g": 0.0,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.0,
+    "sugar_g": 1.7,
+    "sodium_mg": 2.6
+   },
+   "per_serving": {
+    "calories": 179.9,
+    "protein_g": 0.0,
+    "carbs_g": 3.0,
+    "fat_g": 0.0,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.0,
+    "sugar_g": 1.7,
+    "sodium_mg": 2.6
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [
+    "orange twist"
+   ],
+   "notes": [
+    "'calvados or apple brandy': worked out with the first option, spirit"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 0,
+   "share": 0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "corpse-reviver-no-1|non-alcoholic": {
+  "title": "Corpse Reviver No. 1 (non-alcoholic)",
+  "fingerprint": "m98e8f7d602",
+  "ingredients": [
+   {
+    "line": "1  orange twist",
+    "food": "orange",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09200",
+     "description": "Oranges, raw, all commercial varieties"
+    },
+    "grams": [
+     131.0,
+     131.0
+    ],
+    "how": "1 medium = 131 g (USDA: 1 fruit (2-5/8\" dia))"
+   },
+   {
+    "line": "2 oz apple juice",
+    "food": "apple juice",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "09016",
+     "description": "Apple juice, canned or bottled, unsweetened, without added ascorbic acid"
+    },
+    "grams": [
+     56.7,
+     56.7
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "1 oz cold black tea",
+    "food": "black tea",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14355",
+     "description": "Beverages, tea, black, brewed, prepared with tap water"
+    },
+    "grams": [
+     28.3,
+     28.3
+    ],
+    "how": "1 oz = 28.3495 g"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 87.9,
+    "protein_g": 1.3,
+    "carbs_g": 21.9,
+    "fat_g": 0.2,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 3.3,
+    "sugar_g": 17.7,
+    "sodium_mg": 3.1
+   },
+   "per_serving": {
+    "calories": 87.9,
+    "protein_g": 1.3,
+    "carbs_g": 21.9,
+    "fat_g": 0.2,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 3.3,
+    "sugar_g": 17.7,
+    "sodium_mg": 3.1
+   },
+   "servings": 1,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 131,
+   "dish_g": 188,
+   "share": 0.698,
+   "per_serving_g": 131,
+   "plants": 1,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 131
+  },
+  "plant_packed": false
+ },
  "cosmopolitan|regular": {
   "title": "Cosmopolitan",
   "fingerprint": "35d24d2805",
@@ -69984,6 +70890,124 @@
   "plant": {
    "qualifying_g": 0,
    "dish_g": 23,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "diner-hash-browns|regular": {
+  "title": "Diner-Style Hash Browns",
+  "fingerprint": "a2f6172005",
+  "ingredients": [
+   {
+    "line": "1 1/2 lb russet potatoes, peeled",
+    "food": "russet potatoes",
+    "group": "potato",
+    "state": "raw",
+    "sr": {
+     "ndb": "11353",
+     "description": "Potatoes, russet, flesh and skin, raw"
+    },
+    "grams": [
+     680.4,
+     680.4
+    ],
+    "how": "1 lb = 453.592 g"
+   },
+   {
+    "line": "3/4 tsp kosher salt",
+    "food": "kosher salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "grams": [
+     3.6,
+     3.6
+    ],
+    "how": "1 tsp = 4.8 g (Relish estimate)"
+   },
+   {
+    "line": "1/4 tsp ground black pepper",
+    "food": "black pepper",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02030",
+     "description": "Spices, pepper, black"
+    },
+    "grams": [
+     0.6,
+     0.6
+    ],
+    "how": "1 tsp = 2.3 g (USDA: 1 tsp, ground)"
+   },
+   {
+    "line": "3 tbsp vegetable oil",
+    "food": "vegetable oil",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04044",
+     "description": "Oil, soybean, salad or cooking"
+    },
+    "grams": [
+     40.8,
+     40.8
+    ],
+    "how": "1 tbsp = 13.6 g (USDA: 1 tbsp)"
+   },
+   {
+    "line": "2 tbsp unsalted butter",
+    "food": "unsalted butter",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "01145",
+     "description": "Butter, without salt"
+    },
+    "grams": [
+     28.4,
+     28.4
+    ],
+    "how": "1 tbsp = 14.2 g (USDA: 1 tbsp)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1103.2,
+    "protein_g": 14.9,
+    "carbs_g": 123.3,
+    "fat_g": 64.4,
+    "saturated_fat_g": 20.9,
+    "fiber_g": 9.0,
+    "sugar_g": 4.2,
+    "sodium_mg": 1432.5
+   },
+   "per_serving": {
+    "calories": 275.8,
+    "protein_g": 3.7,
+    "carbs_g": 30.8,
+    "fat_g": 16.1,
+    "saturated_fat_g": 5.2,
+    "fiber_g": 2.2,
+    "sugar_g": 1.1,
+    "sodium_mg": 358.1
+   },
+   "servings": 4,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 754,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0,
@@ -146230,6 +147254,173 @@
   },
   "plant_packed": false
  },
+ "nuts-and-berries|regular": {
+  "title": "Nuts and Berries",
+  "fingerprint": "c3c0855104",
+  "ingredients": [
+   {
+    "line": "1 oz hazelnut liqueur (such as Frangelico)",
+    "food": "liqueur",
+    "group": "other",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037+19335",
+     "description": null
+    },
+    "grams": [
+     31.2,
+     31.2
+    ],
+    "how": "1 cup = 250 g (Relish estimate)"
+   },
+   {
+    "line": "1 oz black raspberry liqueur (such as Chambord)",
+    "food": "liqueur",
+    "group": "other",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037+19335",
+     "description": null
+    },
+    "grams": [
+     31.2,
+     31.2
+    ],
+    "how": "1 cup = 250 g (Relish estimate)"
+   },
+   {
+    "line": "1 oz heavy cream",
+    "food": "heavy cream",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01053",
+     "description": "Cream, fluid, heavy whipping"
+    },
+    "grams": [
+     29.8,
+     29.8
+    ],
+    "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
+   },
+   {
+    "line": "1 oz whole milk",
+    "food": "milk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01077",
+     "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+    },
+    "grams": [
+     30.5,
+     30.5
+    ],
+    "how": "1 cup = 244 g (USDA: 1 cup)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 274.1,
+    "protein_g": 1.8,
+    "carbs_g": 19.8,
+    "fat_g": 11.7,
+    "saturated_fat_g": 7.4,
+    "fiber_g": 0.0,
+    "sugar_g": 19.9,
+    "sodium_mg": 21.7
+   },
+   "per_serving": {
+    "calories": 274.1,
+    "protein_g": 1.8,
+    "carbs_g": 19.8,
+    "fat_g": 11.7,
+    "saturated_fat_g": 7.4,
+    "fiber_g": 0.0,
+    "sugar_g": 19.9,
+    "sodium_mg": 21.7
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 123,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "nuts-and-berries|non-alcoholic": {
+  "title": "Nuts and Berries (non-alcoholic)",
+  "fingerprint": "m0a294e9d01",
+  "ingredients": [
+   {
+    "line": "1 oz raspberry syrup",
+    "food": "simple syrup",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19335",
+     "description": null
+    },
+    "grams": [
+     28.3,
+     28.3
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "1/2 oz hazelnut syrup",
+    "food": null,
+    "problem": "no food mapping"
+   },
+   {
+    "line": "1 oz heavy cream",
+    "food": "heavy cream",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01053",
+     "description": "Cream, fluid, heavy whipping"
+    },
+    "grams": [
+     28.3,
+     28.3
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "1 oz whole milk",
+    "food": "milk",
+    "group": "dairy",
+    "state": "raw",
+    "sr": {
+     "ndb": "01077",
+     "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+    },
+    "grams": [
+     28.3,
+     28.3
+    ],
+    "how": "1 oz = 28.3495 g"
+   }
+  ],
+  "nutrition": null,
+  "unknown": [
+   "hazelnut syrup"
+  ],
+  "plant": {
+   "unknown": "no food mapping: hazelnut syrup"
+  },
+  "plant_packed": false
+ },
  "oatmeal|regular": {
   "title": "Oatmeal with Fruit",
   "fingerprint": "8fcf073707",
@@ -184385,6 +185576,178 @@
   },
   "plant_packed": false
  },
+ "shandy|regular": {
+  "title": "Shandy",
+  "fingerprint": "238bdd3903",
+  "ingredients": [
+   {
+    "line": "8 oz lager, chilled",
+    "food": "beer",
+    "group": "liquid",
+    "state": "raw",
+    "sr": {
+     "ndb": "14003",
+     "description": "Alcoholic beverage, beer, regular, all"
+    },
+    "grams": [
+     237.6,
+     237.6
+    ],
+    "how": "1 cup = 237.6 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "8 oz sparkling lemonade, chilled",
+    "food": "lemon-lime soda",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14144",
+     "description": "Beverages, carbonated, lemon-lime soda, no caffeine"
+    },
+    "grams": [
+     246.4,
+     246.4
+    ],
+    "how": "1 cup = 246.4 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "1  lemon wedge",
+    "food": "lemon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09150",
+     "description": "Lemons, raw, without peel"
+    },
+    "grams": [
+     7.0,
+     7.0
+    ],
+    "how": "USDA household portion: 1 wedge of lemon = 7 g"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 205.2,
+    "protein_g": 1.4,
+    "carbs_g": 34.8,
+    "fat_g": 0.0,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.2,
+    "sugar_g": 25.8,
+    "sodium_mg": 34.3
+   },
+   "per_serving": {
+    "calories": 205.2,
+    "protein_g": 1.4,
+    "carbs_g": 34.8,
+    "fat_g": 0.0,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.2,
+    "sugar_g": 25.8,
+    "sodium_mg": 34.3
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 7,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "shandy|non-alcoholic": {
+  "title": "Shandy (non-alcoholic)",
+  "fingerprint": "m6a23c75902",
+  "ingredients": [
+   {
+    "line": "8 oz sparkling lemonade, chilled",
+    "food": "lemon-lime soda",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14144",
+     "description": "Beverages, carbonated, lemon-lime soda, no caffeine"
+    },
+    "grams": [
+     226.8,
+     226.8
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "1  lemon wedge",
+    "food": "lemon",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09150",
+     "description": "Lemons, raw, without peel"
+    },
+    "grams": [
+     7.0,
+     7.0
+    ],
+    "how": "1 wedge = 7 g (USDA: 1 wedge or slice (1/8 of one 2-1/8\" dia lemon))"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 95.0,
+    "protein_g": 0.3,
+    "carbs_g": 24.3,
+    "fat_g": 0.0,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.2,
+    "sugar_g": 23.7,
+    "sodium_mg": 22.8
+   },
+   "per_serving": {
+    "calories": 95.0,
+    "protein_g": 0.3,
+    "carbs_g": 24.3,
+    "fat_g": 0.0,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.2,
+    "sugar_g": 23.7,
+    "sodium_mg": 22.8
+   },
+   "servings": 1,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 7,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "shawarma-spiced-chickpea-pitas|regular": {
   "title": "Shawarma-Spiced Chickpea Pitas",
   "fingerprint": "c84ef6330f",
@@ -188760,6 +190123,148 @@
    "fruit_per_serving_g": 0
   },
   "plant_packed": true
+ },
+ "snakebite|regular": {
+  "title": "Snakebite",
+  "fingerprint": "0d03fbaa02",
+  "ingredients": [
+   {
+    "line": "8 oz lager, chilled",
+    "food": "beer",
+    "group": "liquid",
+    "state": "raw",
+    "sr": {
+     "ndb": "14003",
+     "description": "Alcoholic beverage, beer, regular, all"
+    },
+    "grams": [
+     237.6,
+     237.6
+    ],
+    "how": "1 cup = 237.6 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "8 oz dry hard apple cider, chilled",
+    "food": "apple juice",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "09016",
+     "description": "Apple juice, canned or bottled, unsweetened, without added ascorbic acid"
+    },
+    "grams": [
+     248.0,
+     248.0
+    ],
+    "how": "1 cup = 248 g (USDA: 1 cup)"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 216.2,
+    "protein_g": 1.3,
+    "carbs_g": 36.5,
+    "fat_g": 0.3,
+    "saturated_fat_g": 0.1,
+    "fiber_g": 0.5,
+    "sugar_g": 23.9,
+    "sodium_mg": 19.4
+   },
+   "per_serving": {
+    "calories": 216.2,
+    "protein_g": 1.3,
+    "carbs_g": 36.5,
+    "fat_g": 0.3,
+    "saturated_fat_g": 0.1,
+    "fiber_g": 0.5,
+    "sugar_g": 23.9,
+    "sodium_mg": 19.4
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 248,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
+ "snakebite|non-alcoholic": {
+  "title": "Snakebite (non-alcoholic)",
+  "fingerprint": "m7bbb02f602",
+  "ingredients": [
+   {
+    "line": "8 oz dry hard apple cider, chilled",
+    "food": "apple juice",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "09016",
+     "description": "Apple juice, canned or bottled, unsweetened, without added ascorbic acid"
+    },
+    "grams": [
+     226.8,
+     226.8
+    ],
+    "how": "1 oz = 28.3495 g"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 104.3,
+    "protein_g": 0.2,
+    "carbs_g": 25.6,
+    "fat_g": 0.3,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.5,
+    "sugar_g": 21.8,
+    "sodium_mg": 9.1
+   },
+   "per_serving": {
+    "calories": 104.3,
+    "protein_g": 0.2,
+    "carbs_g": 25.6,
+    "fat_g": 0.3,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.5,
+    "sugar_g": 21.8,
+    "sodium_mg": 9.1
+   },
+   "servings": 1,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 227,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
  },
  "snickerdoodles|regular": {
   "title": "Snickerdoodles",
@@ -213908,6 +215413,195 @@
    "fruit_per_serving_g": 0
   },
   "plant_packed": true
+ },
+ "washington-apple|regular": {
+  "title": "Washington Apple",
+  "fingerprint": "648e020e04",
+  "ingredients": [
+   {
+    "line": "1 1/2 oz Canadian whisky",
+    "food": "spirit",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037",
+     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+    },
+    "grams": [
+     41.7,
+     41.7
+    ],
+    "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "1 oz sour apple schnapps",
+    "food": "apple",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09003",
+     "description": "Apples, raw, with skin"
+    },
+    "grams": [
+     15.6,
+     15.6
+    ],
+    "how": "1 cup = 125 g (USDA: 1 cup, quartered or chopped)"
+   },
+   {
+    "line": "1 1/2 oz cranberry juice cocktail",
+    "food": "cranberry juice cocktail",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "14242",
+     "description": "Cranberry juice cocktail, bottled"
+    },
+    "grams": [
+     47.4,
+     47.4
+    ],
+    "how": "1 cup = 253 g (USDA: 1 cup (8 fl oz))"
+   },
+   {
+    "line": "1  thin green apple slice",
+    "food": "apple",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09003",
+     "description": "Apples, raw, with skin"
+    },
+    "grams": [
+     22.8,
+     22.8
+    ],
+    "how": "Relish portion estimate: 1 slice of apple = 22.75 g"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 141.9,
+    "protein_g": 0.1,
+    "carbs_g": 11.7,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.9,
+    "sugar_g": 9.6,
+    "sodium_mg": 1.7
+   },
+   "per_serving": {
+    "calories": 141.9,
+    "protein_g": 0.1,
+    "carbs_g": 11.7,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.9,
+    "sugar_g": 9.6,
+    "sodium_mg": 1.7
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [],
+   "notes": [
+    "Relish portion estimate: 1 slice of apple = 22.75 g"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 38,
+   "dish_g": 86,
+   "share": 0.447,
+   "per_serving_g": 38,
+   "plants": 1,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 38
+  },
+  "plant_packed": false
+ },
+ "washington-apple|non-alcoholic": {
+  "title": "Washington Apple (non-alcoholic)",
+  "fingerprint": "mbda2e1e601",
+  "ingredients": [
+   {
+    "line": "2 oz tart apple juice",
+    "food": "apple juice",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "09016",
+     "description": "Apple juice, canned or bottled, unsweetened, without added ascorbic acid"
+    },
+    "grams": [
+     56.7,
+     56.7
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "1 1/2 oz cranberry juice",
+    "food": "cranberry juice cocktail",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "14242",
+     "description": "Cranberry juice cocktail, bottled"
+    },
+    "grams": [
+     42.5,
+     42.5
+    ],
+    "how": "1 oz = 28.3495 g"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 49.0,
+    "protein_g": 0.1,
+    "carbs_g": 12.2,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.1,
+    "sugar_g": 10.5,
+    "sodium_mg": 3.1
+   },
+   "per_serving": {
+    "calories": 49.0,
+    "protein_g": 0.1,
+    "carbs_g": 12.2,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.1,
+    "sugar_g": 10.5,
+    "sodium_mg": 3.1
+   },
+   "servings": 1,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 99,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
  },
  "water-lily-cocktail|regular": {
   "title": "Water Lily",
