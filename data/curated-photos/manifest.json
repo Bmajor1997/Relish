@@ -6084,6 +6084,76 @@
       "names": [
         "Taiwanese Popcorn Chicken"
       ]
+    },
+    {
+      "file": "jajangmyeon.jpg",
+      "kind": "meal",
+      "names": [
+        "Jajangmyeon"
+      ]
+    },
+    {
+      "file": "bun-bo-hue.jpg",
+      "kind": "meal",
+      "names": [
+        "Bún Bò Huế"
+      ]
+    },
+    {
+      "file": "filipino-lumpia.jpg",
+      "kind": "meal",
+      "names": [
+        "Filipino Lumpia Shanghai"
+      ]
+    },
+    {
+      "file": "pad-kra-pao.jpg",
+      "kind": "meal",
+      "names": [
+        "Pad Kra Pao (Thai Holy Basil Stir-Fry)"
+      ]
+    },
+    {
+      "file": "bo-luc-lac.jpg",
+      "kind": "meal",
+      "names": [
+        "Bò Lúc Lắc (Vietnamese Shaking Beef)"
+      ]
+    },
+    {
+      "file": "com-tam.jpg",
+      "kind": "meal",
+      "names": [
+        "Cơm Tấm Sườn Nướng"
+      ]
+    },
+    {
+      "file": "ca-kho-to.jpg",
+      "kind": "meal",
+      "names": [
+        "Cá Kho Tộ (Vietnamese Caramelized Clay Pot Fish)"
+      ]
+    },
+    {
+      "file": "hong-shao-rou.jpg",
+      "kind": "meal",
+      "names": [
+        "Hong Shao Rou (Red-Braised Pork Belly)"
+      ]
+    },
+    {
+      "file": "xinjiang-cumin-lamb.jpg",
+      "kind": "meal",
+      "names": [
+        "Xinjiang Cumin Lamb"
+      ]
+    },
+    {
+      "file": "tomato-and-egg-stir-fry.jpg",
+      "kind": "meal",
+      "names": [
+        "Chinese Tomato and Egg Stir-Fry"
+      ]
     }
   ],
   "retired_ids": {

@@ -1519,6 +1519,22 @@
   "phash": "0b2459353ef3b0a7",
   "sha256": "9740a78c2af4c545ca0d48fe13a3030c46ed9580d7b66fae7a5c52ba6b362d58"
  },
+ "bo-luc-lac.jpg": {
+  "crops": [
+   "2fc9fc4036534f45",
+   "846d0ef8de01ab75",
+   "ec19ac91e487d715",
+   "d023a9fd08754b5d",
+   "d1d60312f7434bd5",
+   "3218ca32aaf72bcd",
+   "03241d78fb8171bf",
+   "2d01a50596cfb7d5",
+   "124237fd4930eb6d",
+   "633689dccf480f55"
+  ],
+  "phash": "432e29fc7d015b55",
+  "sha256": "82fc79b4b7aa9960de9f0610c4b8dba3b47c97e21870444431666f5165f65f8c"
+ },
  "bobby-burns.jpg": {
   "crops": [
    "16761114bf21eceb",
@@ -1887,6 +1903,22 @@
   "phash": "a9a0f59aa1fb1515",
   "sha256": "a7bba8d8a81413a31c8ca5df76a4ff13dfc4845edb0a933131880288349f2f62"
  },
+ "bun-bo-hue.jpg": {
+  "crops": [
+   "b1d4dd26138e0d4f",
+   "116e41924b07e5ff",
+   "013431d7375a5d97",
+   "6a2adce5509e0f0f",
+   "562b23069bae217f",
+   "130a8ba39acf2dab",
+   "093b21cb2387727f",
+   "47a4859fa65219b7",
+   "93abe154211a8faf",
+   "d1f35a5cc92421bb"
+  ],
+  "phash": "28ac3974910ec9ff",
+  "sha256": "d424481eab4b0944ed0f56a1e629b2a1f9f839f631c12da350933ea2fce69f6f"
+ },
  "bun-cha.jpg": {
   "crops": [
    "13730246e09c6ff7",
@@ -1966,6 +1998,22 @@
   ],
   "phash": "03ee2de8ac3c518f",
   "sha256": "f79fafff145bec948f45664da2974cdc0cce0fbe2e2727a7c1b085809189c32a"
+ },
+ "ca-kho-to.jpg": {
+  "crops": [
+   "a0bc51f965819f55",
+   "f90c192db1f14357",
+   "537091918d697f95",
+   "47423e78f9219d55",
+   "dd47e10f01969b55",
+   "f551450105d7de57",
+   "c30d531d53f0a357",
+   "d92729b339c94635",
+   "f343ae36b821951d",
+   "ee835056f3da0a65"
+  ],
+  "phash": "3a06b81fe9a983d5",
+  "sha256": "dadcf4a65563722288dc5779a92c51af4af594c156c0fdfb0d362b1090192900"
  },
  "cabbage-rolls.jpg": {
   "crops": [
@@ -3535,6 +3583,22 @@
   "phash": "2b1c0434d4761ffd",
   "sha256": "41872422d562baedc9f486627069e47be2973377142e949045e4311cefc9e54a"
  },
+ "com-tam.jpg": {
+  "crops": [
+   "69eca5b4065a0bbd",
+   "a904f75ed2aa815d",
+   "db484f682e925b55",
+   "965a6fe9a4620ba5",
+   "f417d006535adb95",
+   "46b4d65256eba915",
+   "d30e0afee2e18535",
+   "7c496c4c6cb79345",
+   "56d65aa93514ab1d",
+   "4e09a86fe3bc1555"
+  ],
+  "phash": "d841f9ace5d24955",
+  "sha256": "2b709112bde42d0e1d21714523f58d8c084a0095d4766ea9237e4868cc8755f2"
+ },
  "commodore-cocktail.jpg": {
   "crops": [
    "2c683e1c36cd21fb",
@@ -4718,6 +4782,22 @@
   ],
   "phash": "996c196c84967b79",
   "sha256": "90330a6203babd273886db01b313c2756c82ee016919d1940c48378c7da61a0a"
+ },
+ "filipino-lumpia.jpg": {
+  "crops": [
+   "17809865277d5f55",
+   "8b784cb4938f076d",
+   "b610208dcfe59f95",
+   "e9730a9825350f5f",
+   "a0ad6727335d4b51",
+   "5aa484652779cf4b",
+   "4cba9c42430f97f5",
+   "2698e9291f07f335",
+   "3285630ad827fb4f",
+   "7a7ba298d8cc8b49"
+  ],
+  "phash": "53dad8ec201d0fd5",
+  "sha256": "bf4ddbdab6e6358a9c8c9054c80622c38b932f672bbf1f78d9167aee4f4c5b63"
  },
  "filipino-pancit.jpg": {
   "crops": [
@@ -6063,6 +6143,22 @@
   "phash": "fa72073424c63adb",
   "sha256": "f6b00e3033977d89647f9fc657087d7fc817fa39c3a4632b59fb3aa56e13078c"
  },
+ "hong-shao-rou.jpg": {
+  "crops": [
+   "a301bd55d5aba195",
+   "55c11d714901f1ff",
+   "4b6b6185355b0be5",
+   "786a0a3d54dfa195",
+   "18fc4c42fbaba117",
+   "951b55cf0aeb4117",
+   "b2714c913087797f",
+   "c9272db5a4d31b0d",
+   "074ae23a74dbd915",
+   "948b1b1bfd671017"
+  ],
+  "phash": "522a29b5950ba9bf",
+  "sha256": "107253799fa0a2d3d5122bfbfe05cce8a908380c6c6332eaa8d4bedb4de8c4f2"
+ },
  "hoppin-john-black-eyed-peas.jpg": {
   "crops": [
    "b495454ae56636ab",
@@ -6510,6 +6606,22 @@
   ],
   "phash": "5c101716bceb60fb",
   "sha256": "5548efa45e88f41adab36f242a6173c1e99fbbcef0f43bbddb1eff6b8910d625"
+ },
+ "jajangmyeon.jpg": {
+  "crops": [
+   "a910935a5e8bb957",
+   "35dc5b2826611d5f",
+   "4bf527909c5b61a3",
+   "5eea2c815a0f295f",
+   "10d7ea4e0fa1b917",
+   "16d35ac2ee07b153",
+   "2ae9e19186338dcf",
+   "0c8725f6b05b49af",
+   "36daaca511ea09f9",
+   "1685f81e13f1f153"
+  ],
+  "phash": "48aea154574b19bf",
+  "sha256": "e3e15f391616e2571e43829fdfab86ec7d40e37b817d65787dac6bc828743763"
  },
  "jamaican-ackee-and-saltfish.jpg": {
   "crops": [
@@ -8990,6 +9102,22 @@
   ],
   "phash": "fce06440b23babd5",
   "sha256": "9af9917cb20899ee0d303e82452eb3848f469b08db10246399859f4789fab4c1"
+ },
+ "pad-kra-pao.jpg": {
+  "crops": [
+   "771317ee86d21929",
+   "9bdbc324663a09d5",
+   "a777a7185e82b149",
+   "8dfc11718ec6d929",
+   "8acfe8ce0358393d",
+   "06f49f4c8e2279b5",
+   "3a6ea316127a2de9",
+   "2e4cf17858aea3c9",
+   "24bc0c33f9c64bb9",
+   "0276b0b63378b9b5"
+  ],
+  "phash": "78b5b10e46f6912b",
+  "sha256": "ecd3bcd041e4a5477f7cf6542fd45519b9edeac46a15cf632b169127c7897546"
  },
  "pad-see-ew.jpg": {
   "crops": [
@@ -12591,6 +12719,22 @@
   "phash": "7868ebaa835e1d13",
   "sha256": "f8318022da67ff7348d9661ffef2b6c5f7592ee022a44f44f259f5abceeb365f"
  },
+ "tomato-and-egg-stir-fry.jpg": {
+  "crops": [
+   "0554d9763dba21cb",
+   "d31e3dbecd489121",
+   "a7a491d47952a9ab",
+   "a90f954454bc3dcd",
+   "7cab2a2ca9aa45c7",
+   "532af8aabd99210f",
+   "cb1b8df9a7a54111",
+   "07b47396cb5229ab",
+   "2ba99d1564bcbc25",
+   "5603625dc96647cf"
+  ],
+  "phash": "a4add5740d1c2dab",
+  "sha256": "2c32d6356cd30ba96c27dbd67fa8e9d803804ad3e4e192cc42d8c5cee8ae0ab7"
+ },
  "tomato-basil-baked-chicken-meatballs.jpg": {
   "crops": [
    "c919b98145cde54f",
@@ -13294,6 +13438,22 @@
   ],
   "phash": "a90f138896d47e73",
   "sha256": "33501d4fa73f54617a506679a85556e314e90dffcd62c6c106be0dc75db87045"
+ },
+ "xinjiang-cumin-lamb.jpg": {
+  "crops": [
+   "65b494520aabbb6d",
+   "b4de52f8a22109fd",
+   "c9e42c96d2532bd9",
+   "cf4badb55023832d",
+   "120f4a4bab8bad6d",
+   "125e124bab8f59ad",
+   "c8f22af1d1011df7",
+   "2e66a4b6d2536399",
+   "069fabb554a243ad",
+   "b06fe0d5155155ad"
+  ],
+  "phash": "592da5b44243ab7d",
+  "sha256": "8b58a09d879cf524a2c3fa9f3b9c3a02df0182d506baa79ebbd4d4e03b0b330d"
  },
  "yaki-onigiri-sesame.jpg": {
   "crops": [

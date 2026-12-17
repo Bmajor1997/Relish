@@ -1103,6 +1103,33 @@
       "notes": ["Relish portion estimate: 1 slice of orange = 16.375 g"]
     }
   },
+  "0cf234490c": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 120,
+      "dish_g": 1764,
+      "share": 0.068,
+      "per_serving_g": 30,
+      "plants": 2,
+      "veg_per_serving_g": 30,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 572.3,
+        "protein_g": 32.9,
+        "carbs_g": 75.8,
+        "fat_g": 14.2,
+        "saturated_fat_g": 3.0,
+        "fiber_g": 2.7,
+        "sugar_g": 16.4,
+        "sodium_mg": 1297.8
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": ["fish sauce: sodium varies by brand; USDA's typical value is used"]
+    }
+  },
   "0d0718d104": {
     "servings": 1,
     "plant": {
@@ -4148,6 +4175,37 @@
       ]
     }
   },
+  "26c9d0b40c": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 446,
+      "dish_g": 1647,
+      "share": 0.271,
+      "per_serving_g": 112,
+      "plants": 3,
+      "veg_per_serving_g": 112,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 859.6,
+        "protein_g": 18.0,
+        "carbs_g": 101.2,
+        "fat_g": 42.9,
+        "saturated_fat_g": 12.6,
+        "fiber_g": 3.2,
+        "sugar_g": 9.0,
+        "sodium_mg": 1110.8
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "'fresh wheat noodles (jajangmyeon or udon-style)': worked out with the first option, fresh wheat noodles",
+        "black bean paste: one product's label in USDA's branded foods (Assi)",
+        "fresh wheat noodles: one product's label in USDA's branded foods (Hanasia)"
+      ]
+    }
+  },
   "26e9063708": {
     "servings": 1,
     "plant": {
@@ -6331,6 +6389,36 @@
       "notes": ["Relish portion estimate: 1 slice of cucumber = 9.12121 g"]
     }
   },
+  "3cf6fb580c": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 2115,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 1067.1,
+        "protein_g": 19.2,
+        "carbs_g": 55.7,
+        "fat_g": 82.9,
+        "saturated_fat_g": 29.7,
+        "fiber_g": 1.1,
+        "sugar_g": 4.5,
+        "sodium_mg": 519.9
+      },
+      "at_least": [],
+      "left_out": ["green onions, cut into 2-inch lengths", "green onions, cut into 2-inch lengths", "star anise (no USDA data)"],
+      "notes": [
+        "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "3cffcd5407": { "servings": 1, "plant": { "unknown": "no food mapping: strained fresh watermelon juice" } },
   "3d13066107": { "servings": 1, "plant": { "unknown": "no food mapping: ripe honeydew melon cubes" } },
   "3d8c6aee0e": {
@@ -8500,6 +8588,39 @@
         "ham: sodium varies by brand; USDA's typical value is used",
         "other mustards isn't in USDA data, so every value is at least what's shown",
         "sugar: USDA has no value for white pepper (a few grams), so it isn't counted"
+      ]
+    }
+  },
+  "556a21350d": {
+    "servings": 8,
+    "plant": {
+      "qualifying_g": 176,
+      "dish_g": 2434,
+      "share": 0.072,
+      "per_serving_g": 22,
+      "plants": 3,
+      "veg_per_serving_g": 22,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 465.7,
+        "protein_g": 20.3,
+        "carbs_g": 51.8,
+        "fat_g": 19.1,
+        "saturated_fat_g": 7.1,
+        "fiber_g": 2.0,
+        "sugar_g": null,
+        "sodium_mg": 1462.2
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g"],
+      "left_out": [],
+      "notes": [
+        "'lumpia wrappers or thin spring roll wrappers, thawed': worked out with the first option, lumpia wrappers",
+        "lumpia wrappers: one product's label in USDA's branded foods (Panda Brand)",
+        "oil soaked up in frying isn't counted",
+        "soy sauce: sodium varies by brand; USDA's typical value is used",
+        "sweet chili sauce: one product's label in USDA's branded foods (Sun Luck)"
       ]
     }
   },
@@ -10754,6 +10875,38 @@
         "low-sodium vegetable broth: one product's label in USDA's branded foods (Pacific Foods)",
         "palm sugar: one product's label in USDA's branded foods (Dragonfly)",
         "small herbs isn't in USDA data, so every value is at least what's shown",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
+  "6972c8ab0d": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 1656,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 735.0,
+        "protein_g": 31.7,
+        "carbs_g": 60.1,
+        "fat_g": 39.6,
+        "saturated_fat_g": 12.2,
+        "fiber_g": 1.3,
+        "sugar_g": null,
+        "sodium_mg": 805.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "dark soy sauce: one product's label in USDA's branded foods (Lee Kum Kee)",
+        "fish sauce: sodium varies by brand; USDA's typical value is used",
+        "oyster sauce: sodium varies by brand; USDA's typical value is used",
         "soy sauce: sodium varies by brand; USDA's typical value is used"
       ]
     }
@@ -13501,6 +13654,36 @@
       "notes": []
     }
   },
+  "83c1114112": {
+    "servings": 6,
+    "plant": {
+      "qualifying_g": 373,
+      "dish_g": 3205,
+      "share": 0.116,
+      "per_serving_g": 62,
+      "plants": 2,
+      "veg_per_serving_g": 62,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 800.1,
+        "protein_g": 46.9,
+        "carbs_g": 79.8,
+        "fat_g": 31.7,
+        "saturated_fat_g": 9.5,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 1295.6
+      },
+      "at_least": ["calories", "carbs_g", "fat_g", "protein_g", "saturated_fat_g", "sodium_mg"],
+      "left_out": ["fermented shrimp paste (mắm ruốc), divided (no USDA data)"],
+      "notes": [
+        "fish sauce: sodium varies by brand; USDA's typical value is used",
+        "shrimp paste isn't in USDA data, so every value is at least what's shown"
+      ]
+    }
+  },
   "8405d05c03": {
     "servings": 1,
     "plant": {
@@ -15642,6 +15825,38 @@
       "notes": []
     }
   },
+  "99d4f0a80f": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 436,
+      "dish_g": 1379,
+      "share": 0.316,
+      "per_serving_g": 109,
+      "plants": 3,
+      "veg_per_serving_g": 109,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 515.4,
+        "protein_g": 37.1,
+        "carbs_g": 13.0,
+        "fat_g": 35.1,
+        "saturated_fat_g": 12.2,
+        "fiber_g": 2.0,
+        "sugar_g": 5.9,
+        "sodium_mg": 1383.9
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "fish sauce: sodium varies by brand; USDA's typical value is used",
+        "oyster sauce: sodium varies by brand; USDA's typical value is used",
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)",
+        "soy sauce: sodium varies by brand; USDA's typical value is used"
+      ]
+    }
+  },
   "9a1130890e": {
     "servings": 4,
     "plant": {
@@ -16934,6 +17149,33 @@
         "mirin: one product's label in USDA's branded foods (Mizkan)",
         "soy sauce: sodium varies by brand; USDA's typical value is used"
       ]
+    }
+  },
+  "a7c4a78c0a": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 522,
+      "dish_g": 1709,
+      "share": 0.305,
+      "per_serving_g": 130,
+      "plants": 2,
+      "veg_per_serving_g": 130,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 485.8,
+        "protein_g": 15.6,
+        "carbs_g": 64.0,
+        "fat_g": 18.1,
+        "saturated_fat_g": 4.1,
+        "fiber_g": 2.6,
+        "sugar_g": 5.9,
+        "sodium_mg": 349.9
+      },
+      "at_least": [],
+      "left_out": ["Shaoxing wine (optional)"],
+      "notes": []
     }
   },
   "a861810e07": {
@@ -19943,6 +20185,36 @@
       "at_least": [],
       "left_out": [],
       "notes": ["pita: sodium varies by brand; USDA's typical value is used"]
+    }
+  },
+  "c8929d5112": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 527,
+      "dish_g": 2325,
+      "share": 0.227,
+      "per_serving_g": 132,
+      "plants": 5,
+      "veg_per_serving_g": 132,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 718.5,
+        "protein_g": 37.2,
+        "carbs_g": 85.9,
+        "fat_g": 25.7,
+        "saturated_fat_g": 7.4,
+        "fiber_g": null,
+        "sugar_g": null,
+        "sodium_mg": 1557.1
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": [
+        "fish sauce: sodium varies by brand; USDA's typical value is used",
+        "rice vinegar: one product's label in USDA's branded foods (Patchun)"
+      ]
     }
   },
   "c940bc3004": {
@@ -25075,6 +25347,33 @@
         "soy sauce: sodium varies by brand; USDA's typical value is used",
         "sugar: USDA has no value for orange zest (a few grams), so it isn't counted"
       ]
+    }
+  },
+  "ff91cece0c": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 110,
+      "dish_g": 1609,
+      "share": 0.068,
+      "per_serving_g": 28,
+      "plants": 1,
+      "veg_per_serving_g": 28,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 759.2,
+        "protein_g": 29.9,
+        "carbs_g": 62.4,
+        "fat_g": 41.9,
+        "saturated_fat_g": 15.0,
+        "fiber_g": 2.0,
+        "sugar_g": 1.4,
+        "sodium_mg": 550.2
+      },
+      "at_least": [],
+      "left_out": [],
+      "notes": ["soy sauce: sodium varies by brand; USDA's typical value is used"]
     }
   },
   "ffc384e505": {

@@ -25953,5 +25953,400 @@
     ],
     "make_ahead": "Best right away. Refrigerate leftovers for up to 3 days and recrisp at 400°F for 8 to 10 minutes, until 165°F.",
     "variations": []
+  },
+  "jajangmyeon": {
+    "title": "Jajangmyeon",
+    "description": "Korean-Chinese black bean noodles: chewy wheat noodles under a glossy, savory-sweet sauce of fried black bean paste, pork, onion and zucchini. A Korean takeout icon.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 25,
+    "ingredients": [
+      { "amount": "8", "unit": "oz", "item": "pork belly, cut into 1/2-inch cubes" },
+      { "amount": "3", "unit": "tbsp", "item": "vegetable oil, divided" },
+      { "amount": "1/3", "unit": "cup", "item": "Korean black bean paste (chunjang)" },
+      { "amount": "1", "unit": "", "item": "large yellow onion, diced" },
+      { "amount": "1", "unit": "", "item": "zucchini, diced" },
+      { "amount": "1", "unit": "", "item": "russet potato, peeled and diced" },
+      { "amount": "1", "unit": "tbsp", "item": "finely grated ginger" },
+      { "amount": "1", "unit": "tbsp", "item": "sugar" },
+      { "amount": "1 1/2", "unit": "cups", "item": "water, divided" },
+      { "amount": "2", "unit": "tbsp", "item": "cornstarch" },
+      { "amount": "1", "unit": "lb", "item": "fresh wheat noodles (jajangmyeon or udon-style)" },
+      { "amount": "1/2", "unit": "", "item": "cucumber, cut into matchsticks" }
+    ],
+    "steps": [
+      "Fry the black bean paste in 2 tbsp of the oil in a small pan over medium-low heat for 3 minutes, stirring, until fragrant. Set aside.",
+      "Heat the remaining 1 tbsp oil in a wok over medium-high heat. Cook the pork belly for 5 to 6 minutes until browned and the fat has rendered.",
+      "Add the potato and ginger and stir-fry for 3 minutes, then add the onion and zucchini and stir-fry for 3 minutes more.",
+      "Stir in the fried black bean paste and sugar, then add 1 1/4 cups of the water. Simmer for 8 to 10 minutes, until the potato is tender and the pork reaches 145°F or higher.",
+      "Mix the cornstarch with the remaining 1/4 cup water, stir it in and simmer for 1 minute until glossy and thick.",
+      "Meanwhile, cook the noodles according to the package directions and drain. Divide among bowls, ladle over the sauce and top with cucumber."
+    ],
+    "allergens": ["soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Frying the black bean paste first removes its raw bitterness; don't skip it.",
+      "Chunjang is sold in Korean markets and usually contains wheat and soy."
+    ],
+    "make_ahead": "The sauce keeps, refrigerated, for up to 4 days; reheat until steaming, 165°F, and cook noodles fresh.",
+    "variations": ["Ganjjajang: leave out the water and cornstarch for a drier, more intensely flavored sauce."]
+  },
+  "bun-bo-hue": {
+    "title": "Bún Bò Huế",
+    "description": "The spicy, lemongrass-scented beef noodle soup of Huế, Vietnam's old imperial city: rich beef and pork broth tinted red with chili oil and funky with fermented shrimp paste, over thick round rice noodles.",
+    "servings": 6,
+    "prep_minutes": 40,
+    "cook_minutes": 180,
+    "ingredients": [
+      { "amount": "2", "unit": "lb", "item": "beef shank" },
+      { "amount": "1 1/2", "unit": "lb", "item": "bone-in pork shoulder, cut into large pieces" },
+      { "amount": "4", "unit": "quarts", "item": "water" },
+      { "amount": "6", "unit": "stalks", "item": "lemongrass, divided" },
+      { "amount": "1", "unit": "", "item": "yellow onion, halved" },
+      { "amount": "3", "unit": "tbsp", "item": "fish sauce" },
+      { "amount": "2", "unit": "tbsp", "item": "fermented shrimp paste (mắm ruốc), divided" },
+      { "amount": "2", "unit": "tbsp", "item": "sugar" },
+      { "amount": "1", "unit": "tsp", "item": "kosher salt" },
+      { "amount": "3", "unit": "tbsp", "item": "vegetable oil" },
+      { "amount": "3", "unit": "cloves", "item": "garlic, minced" },
+      { "amount": "1", "unit": "tbsp", "item": "red pepper flakes" },
+      { "amount": "2", "unit": "tsp", "item": "smoked paprika" },
+      { "amount": "1", "unit": "lb", "item": "thick round dried rice noodles" },
+      { "amount": "2", "unit": "cups", "item": "bean sprouts" },
+      { "amount": "1", "unit": "cup", "item": "mixed herbs (mint, cilantro, Thai basil)" },
+      { "amount": "2", "unit": "", "item": "limes, cut into wedges" },
+      { "amount": "1/2", "unit": "", "item": "red onion, thinly sliced" }
+    ],
+    "steps": [
+      "Put the beef shank and pork in a large pot, cover with water, boil for 5 minutes, then drain and rinse. This keeps the broth clear.",
+      "Return the meat to the clean pot with the 4 quarts water, 4 stalks of the lemongrass, bruised with the back of a knife, and the onion. Bring to a boil and skim.",
+      "Dissolve 1 tbsp of the shrimp paste in 1/2 cup of water, let it settle, and pour the liquid into the pot, leaving the grit behind. Add the fish sauce, sugar and salt.",
+      "Simmer, partly covered, for 2 1/2 hours, until the beef is tender. Lift out the meat; slice the beef and cut the pork from the bone. Discard the lemongrass and onion.",
+      "For the chili oil, heat the vegetable oil in a small pan over medium-low heat. Finely mince the remaining 2 stalks of lemongrass and fry with the garlic for 2 minutes, then take off the heat and stir in the red pepper flakes, paprika and remaining 1 tbsp shrimp paste. Stir half into the broth.",
+      "Cook the rice noodles according to the package directions and drain. Divide among bowls with the sliced meat, and ladle over the boiling broth.",
+      "Serve with bean sprouts, herbs, lime wedges, red onion and the rest of the chili oil."
+    ],
+    "allergens": ["fish", "shellfish"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Fermented shrimp paste is pungent; dissolve and settle it so only its flavor, not its grit, goes into the broth.",
+      "Pork hock and cubes of pig's blood are traditional additions in Huế; add the hock with the shank if you like."
+    ],
+    "make_ahead": "Refrigerate the broth and meat separately for up to 4 days, or freeze the broth for 3 months. Bring the broth to a rolling boil before serving.",
+    "variations": []
+  },
+  "filipino-lumpia": {
+    "title": "Filipino Lumpia Shanghai",
+    "description": "Crisp, cigar-thin Filipino egg rolls filled with seasoned ground pork and vegetables, fried until golden and dunked in sweet chili sauce. The must-have dish at every Filipino party.",
+    "servings": 8,
+    "prep_minutes": 45,
+    "cook_minutes": 25,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "lb", "item": "ground pork" },
+      { "amount": "1", "unit": "", "item": "carrot, finely grated" },
+      { "amount": "1", "unit": "", "item": "small yellow onion, finely chopped" },
+      { "amount": "4", "unit": "cloves", "item": "garlic, minced" },
+      { "amount": "3", "unit": "", "item": "green onions, finely chopped" },
+      { "amount": "1", "unit": "", "item": "large egg" },
+      { "amount": "2", "unit": "tbsp", "item": "soy sauce" },
+      { "amount": "1", "unit": "tsp", "item": "kosher salt" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground black pepper" },
+      { "amount": "30", "unit": "", "item": "lumpia wrappers or thin spring roll wrappers, thawed" },
+      { "amount": "2", "unit": "tbsp", "item": "water, for sealing" },
+      { "amount": "4", "unit": "cups", "item": "vegetable oil, for frying" },
+      { "amount": "1/2", "unit": "cup", "item": "sweet chili sauce" }
+    ],
+    "steps": [
+      "Mix the ground pork, carrot, onion, garlic, green onions, egg, soy sauce, salt and pepper until well combined.",
+      "Lay a wrapper on the counter with a corner pointing toward you. Spread a heaped tablespoon of filling in a thin log near the bottom corner.",
+      "Fold the corner over the filling, fold in the sides and roll up tightly. Seal the end with a little of the water. Keep the rolls covered with a damp towel.",
+      "Heat the oil in a heavy, deep skillet to 350°F; it should come no more than halfway up the sides.",
+      "Fry the lumpia in batches for 5 to 6 minutes, turning, until deep golden and the filling reaches 160°F.",
+      "Drain on a rack and serve hot with the sweet chili sauce."
+    ],
+    "allergens": ["eggs", "soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Keep the rolls thin, about the width of a finger, so the filling cooks through before the wrapper over-browns.",
+      "Wash your hands and the counter after handling the raw pork.",
+      "Frying safety: never fill the pan more than halfway, keep a lid nearby and never leave hot oil unattended."
+    ],
+    "make_ahead": "Freeze uncooked lumpia in a single layer, then bag them, for up to 3 months. Fry from frozen for 7 to 8 minutes, until the filling reaches 160°F.",
+    "variations": []
+  },
+  "pad-kra-pao": {
+    "title": "Pad Kra Pao (Thai Holy Basil Stir-Fry)",
+    "description": "Thailand's favorite quick lunch: ground pork stir-fried with fiery chiles, garlic and peppery holy basil, served over jasmine rice with a crispy-edged fried egg.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 15,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "cups", "item": "jasmine rice" },
+      { "amount": "1", "unit": "lb", "item": "ground pork" },
+      { "amount": "6", "unit": "cloves", "item": "garlic" },
+      { "amount": "4", "unit": "", "item": "Thai chiles, or to taste" },
+      { "amount": "3", "unit": "tbsp", "item": "vegetable oil, divided" },
+      { "amount": "1", "unit": "tbsp", "item": "oyster sauce" },
+      { "amount": "1", "unit": "tbsp", "item": "soy sauce" },
+      { "amount": "2", "unit": "tsp", "item": "fish sauce" },
+      { "amount": "1", "unit": "tsp", "item": "dark soy sauce" },
+      { "amount": "1", "unit": "tsp", "item": "sugar" },
+      { "amount": "2", "unit": "tbsp", "item": "water" },
+      { "amount": "2", "unit": "cups", "item": "holy basil leaves (or Thai basil)" },
+      { "amount": "4", "unit": "", "item": "large eggs" }
+    ],
+    "steps": [
+      "Cook the rice according to the package directions and keep warm.",
+      "Pound the garlic and Thai chiles to a coarse paste in a mortar, or chop them finely together.",
+      "Heat 1 tbsp of the oil in a wok over high heat. Stir-fry the garlic and chile paste for 20 seconds, then add the ground pork and stir-fry for 4 to 5 minutes, breaking it up, until it reaches 160°F.",
+      "Add the oyster sauce, soy sauce, fish sauce, dark soy sauce, sugar and water and toss for 1 minute. Off the heat, stir in the holy basil until it wilts.",
+      "In a separate pan, heat the remaining 2 tbsp oil over high heat and fry the eggs one at a time, spooning hot oil over them, for 1 to 2 minutes, until the edges are crisp and brown.",
+      "Serve the pork over rice, topped with a fried egg."
+    ],
+    "allergens": ["eggs", "fish", "shellfish", "soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Thai cooks like the yolk runny; for a fully set yolk, cook it longer or flip it. Use pasteurized eggs for anyone vulnerable if leaving it runny.",
+      "Holy basil (kra pao) tastes peppery and clove-like; Thai basil is the easier-to-find substitute.",
+      "Oyster sauce contains shellfish; soy sauces contain wheat."
+    ],
+    "make_ahead": "Refrigerate the pork within 2 hours for up to 3 days and reheat until steaming, 165°F. Cool and refrigerate rice within 1 hour.",
+    "variations": ["Pad kra pao gai: use ground chicken and cook until it reaches 165°F."]
+  },
+  "bo-luc-lac": {
+    "title": "Bò Lúc Lắc (Vietnamese Shaking Beef)",
+    "description": "Cubes of tender beef seared in a smoking-hot wok and \"shaken\" with garlic and a savory glaze, served on watercress and tomatoes with a lime, salt and pepper dip.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 10,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "lb", "item": "beef sirloin, cut into 1-inch cubes" },
+      { "amount": "2", "unit": "tbsp", "item": "oyster sauce" },
+      { "amount": "1", "unit": "tbsp", "item": "soy sauce" },
+      { "amount": "1", "unit": "tbsp", "item": "fish sauce" },
+      { "amount": "2", "unit": "tsp", "item": "sugar" },
+      { "amount": "6", "unit": "cloves", "item": "garlic, minced" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground black pepper, plus 1 tsp for the dip" },
+      { "amount": "3", "unit": "tbsp", "item": "vegetable oil, divided" },
+      { "amount": "1", "unit": "", "item": "red onion, cut into wedges" },
+      { "amount": "1", "unit": "tbsp", "item": "unsalted butter" },
+      { "amount": "4", "unit": "cups", "item": "watercress, thick stems removed" },
+      { "amount": "2", "unit": "", "item": "tomatoes, sliced" },
+      { "amount": "1", "unit": "tbsp", "item": "rice vinegar" },
+      { "amount": "1", "unit": "tsp", "item": "kosher salt" },
+      { "amount": "2", "unit": "", "item": "limes, juiced" }
+    ],
+    "steps": [
+      "Toss the beef with the oyster sauce, soy sauce, fish sauce, sugar, half the garlic and 1/2 tsp of the pepper. Marinate for 15 minutes.",
+      "Toss the watercress and tomatoes with the rice vinegar and 1 tsp of the oil and arrange on a platter.",
+      "Heat 1 tbsp of the oil in a wok or cast-iron skillet over high heat until smoking. Add half the beef in a single layer and sear for 1 minute without moving, then shake the pan and sear for 1 to 2 minutes more until browned. Repeat with the rest.",
+      "Return all the beef to the pan with the red onion, butter and remaining garlic and toss for 1 minute, until glossy and the beef reaches 145°F for medium.",
+      "Spoon the beef and pan juices over the watercress and tomatoes.",
+      "Mix the salt and the 1 tsp pepper in small dishes and squeeze in the lime juice for dipping."
+    ],
+    "allergens": ["fish", "milk", "shellfish", "soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Sear in batches; a crowded pan steams the beef instead of browning it.",
+      "Oyster sauce contains shellfish, soy sauce contains wheat and fish sauce contains fish."
+    ],
+    "make_ahead": "Best eaten straight from the wok. Refrigerate leftovers within 2 hours for up to 2 days and reheat briefly in a hot pan.",
+    "variations": []
+  },
+  "com-tam": {
+    "title": "Cơm Tấm Sườn Nướng",
+    "description": "Saigon's broken rice plate: thin pork chops marinated in lemongrass, garlic and fish sauce and grilled until caramelized, with fluffy broken rice, scallion oil, pickles and nước chấm.",
+    "servings": 4,
+    "prep_minutes": 30,
+    "cook_minutes": 20,
+    "ingredients": [
+      { "amount": "4", "unit": "", "item": "thin bone-in pork chops (about 1/2 inch thick)" },
+      { "amount": "2", "unit": "stalks", "item": "lemongrass, finely minced" },
+      { "amount": "4", "unit": "cloves", "item": "garlic, minced, divided" },
+      { "amount": "2", "unit": "", "item": "shallots, minced" },
+      { "amount": "1/4", "unit": "cup", "item": "fish sauce, divided" },
+      { "amount": "1/4", "unit": "cup", "item": "sugar, divided" },
+      { "amount": "1", "unit": "tbsp", "item": "honey" },
+      { "amount": "2", "unit": "tbsp", "item": "vegetable oil, divided" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground black pepper" },
+      { "amount": "1 1/2", "unit": "cups", "item": "broken rice" },
+      { "amount": "3", "unit": "", "item": "green onions, sliced" },
+      { "amount": "1/4", "unit": "cup", "item": "lime juice" },
+      { "amount": "1/2", "unit": "cup", "item": "warm water" },
+      { "amount": "1", "unit": "", "item": "Thai chile, thinly sliced" },
+      { "amount": "1", "unit": "", "item": "carrot, cut into matchsticks" },
+      { "amount": "6", "unit": "oz", "item": "daikon, cut into matchsticks" },
+      { "amount": "1/2", "unit": "cup", "item": "rice vinegar" },
+      { "amount": "1", "unit": "", "item": "cucumber, sliced" }
+    ],
+    "steps": [
+      "For the đồ chua pickles, toss the carrot and daikon with a pinch of salt, rinse after 10 minutes, and cover with the rice vinegar mixed with 1 tbsp of the sugar. Refrigerate while the pork marinates.",
+      "Mix the lemongrass, half the garlic, the shallots, 2 tbsp of the fish sauce, 1 tbsp of the sugar, the honey, 1 tbsp of the oil and the pepper. Coat the pork chops and marinate in the fridge for at least 1 hour.",
+      "Rinse the broken rice until the water runs clear and cook it according to the package directions or in a rice cooker.",
+      "For the scallion oil, heat the remaining 1 tbsp oil until hot and pour it over the green onions in a heatproof bowl.",
+      "For the nước chấm, stir the remaining 2 tbsp sugar into the warm water until dissolved, then add the remaining 2 tbsp fish sauce, lime juice, remaining garlic and the Thai chile.",
+      "Grill the pork chops over medium-high heat, or broil, for 4 to 5 minutes per side, until charred at the edges and the pork reaches 145°F. Rest for 3 minutes.",
+      "Serve each chop over broken rice with scallion oil, the drained pickles, cucumber and a bowl of nước chấm for spooning over."
+    ],
+    "wait_minutes": 60,
+    "wait_for": "marinating the pork",
+    "allergens": ["fish"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Broken rice (cơm tấm) is sold in Asian markets; jasmine rice is the next best thing.",
+      "The honey and sugar char quickly; keep the heat at medium-high and move the chops if they flare up."
+    ],
+    "make_ahead": "Refrigerate cooked pork for up to 3 days and reheat until steaming, 165°F. Cool and refrigerate rice within 1 hour. Nước chấm and the pickles keep for 1 week refrigerated.",
+    "variations": ["Add a fried egg and a slice of steamed egg meatloaf (chả trứng) for the full \"cơm tấm đặc biệt.\""]
+  },
+  "ca-kho-to": {
+    "title": "Cá Kho Tộ (Vietnamese Caramelized Clay Pot Fish)",
+    "description": "Catfish braised in a clay pot with dark caramel, fish sauce, coconut water and black pepper until sticky, salty-sweet and peppery. A homestyle Mekong Delta dish eaten with plenty of rice.",
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 45,
+    "ingredients": [
+      { "amount": "1 1/2", "unit": "lb", "item": "catfish steaks or thick fillets, cut into 2-inch pieces" },
+      { "amount": "3", "unit": "tbsp", "item": "fish sauce, divided" },
+      { "amount": "1", "unit": "tsp", "item": "ground black pepper, divided" },
+      { "amount": "1/4", "unit": "cup", "item": "sugar" },
+      { "amount": "2", "unit": "tbsp", "item": "water" },
+      { "amount": "1", "unit": "tbsp", "item": "vegetable oil" },
+      { "amount": "3", "unit": "", "item": "shallots, sliced" },
+      { "amount": "3", "unit": "cloves", "item": "garlic, minced" },
+      { "amount": "1", "unit": "cup", "item": "coconut water" },
+      { "amount": "1", "unit": "", "item": "Thai chile, sliced" },
+      { "amount": "3", "unit": "", "item": "green onions, sliced" },
+      { "amount": "1 1/2", "unit": "cups", "item": "jasmine rice" }
+    ],
+    "steps": [
+      "Toss the catfish with 1 tbsp of the fish sauce and 1/2 tsp of the pepper. Leave for 15 minutes while you make the caramel.",
+      "Cook the rice according to the package directions.",
+      "Put the sugar and water in a clay pot or heavy saucepan over medium heat. Cook without stirring, swirling the pan, for 6 to 8 minutes, until the caramel is the color of dark amber.",
+      "Carefully add the oil, shallots and garlic (it will spit) and stir for 30 seconds. Add the coconut water and remaining 2 tbsp fish sauce and stir to dissolve the caramel.",
+      "Lay in the fish in a single layer with the Thai chile. Simmer gently, uncovered, for 30 minutes, basting and turning once, until the sauce is thick and syrupy and the fish reaches 145°F.",
+      "Sprinkle with the green onions and remaining 1/2 tsp pepper and serve with the rice."
+    ],
+    "allergens": ["fish"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Take the caramel dark, but not black; burnt caramel tastes bitter.",
+      "Hot caramel causes serious burns. Keep children away and add the liquids slowly, standing back."
+    ],
+    "make_ahead": "Refrigerate within 2 hours for up to 2 days; reheat gently until steaming, 165°F.",
+    "variations": ["Thịt kho: use 1 1/2 lb pork belly and simmer for 1 hour, adding hard-boiled eggs for the last 20 minutes."]
+  },
+  "hong-shao-rou": {
+    "title": "Hong Shao Rou (Red-Braised Pork Belly)",
+    "description": "Chairman Mao's favorite from Hunan, beloved across China: pork belly blanched, caramelized with rock sugar and braised with soy, Shaoxing wine and spices until glossy, mahogany and meltingly tender.",
+    "servings": 6,
+    "prep_minutes": 15,
+    "cook_minutes": 100,
+    "ingredients": [
+      { "amount": "2", "unit": "lb", "item": "skin-on pork belly, cut into 1 1/2-inch cubes" },
+      { "amount": "1", "unit": "tbsp", "item": "vegetable oil" },
+      { "amount": "2", "unit": "tbsp", "item": "sugar (rock sugar if you have it)" },
+      { "amount": "3", "unit": "slices", "item": "ginger" },
+      { "amount": "3", "unit": "", "item": "green onions, cut into 2-inch lengths, plus 1 sliced for garnish" },
+      { "amount": "2", "unit": "", "item": "star anise" },
+      { "amount": "1", "unit": "", "item": "cinnamon stick" },
+      { "amount": "1/4", "unit": "cup", "item": "Shaoxing wine" },
+      { "amount": "2", "unit": "tbsp", "item": "light soy sauce" },
+      { "amount": "1", "unit": "tbsp", "item": "dark soy sauce" },
+      { "amount": "2", "unit": "cups", "item": "hot water" },
+      { "amount": "2", "unit": "cups", "item": "jasmine rice" }
+    ],
+    "steps": [
+      "Put the pork belly in a pot of cold water, bring to a boil and boil for 3 minutes. Drain, rinse and pat dry.",
+      "Heat the oil and sugar in a wok over low heat, stirring, until the sugar melts and turns amber, 3 to 4 minutes.",
+      "Add the pork belly and stir over medium heat for 3 to 4 minutes, until coated in caramel. Add the ginger, the 2-inch green onions, star anise and cinnamon stick and stir for 1 minute.",
+      "Pour in the Shaoxing wine, light soy sauce, dark soy sauce and hot water. Bring to a boil, cover and simmer gently for 75 minutes, until the pork is very tender.",
+      "Meanwhile, cook the rice according to the package directions.",
+      "Uncover, discard the aromatics and boil, stirring, for 5 to 10 minutes, until the sauce reduces to a sticky glaze. Sprinkle with the sliced green onion and serve with rice."
+    ],
+    "allergens": ["soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Blanching removes impurities so the sauce stays clean and glossy.", "Soy sauce and Shaoxing wine contain wheat."],
+    "make_ahead": "Refrigerate for up to 4 days or freeze for up to 2 months. Reheat until steaming, 165°F.",
+    "variations": ["Add 4 peeled hard-boiled eggs for the last 20 minutes of braising."]
+  },
+  "xinjiang-cumin-lamb": {
+    "title": "Xinjiang Cumin Lamb",
+    "description": "The Silk Road stir-fry from China's far west: thin slices of lamb seared with toasted cumin, chili, garlic and onion. Smoky, spicy and fragrant like the lamb skewers of Ürümqi's night markets.",
+    "servings": 4,
+    "prep_minutes": 20,
+    "cook_minutes": 10,
+    "ingredients": [
+      { "amount": "1 1/4", "unit": "lb", "item": "boneless lamb leg or shoulder, thinly sliced" },
+      { "amount": "1", "unit": "tbsp", "item": "soy sauce" },
+      { "amount": "1", "unit": "tbsp", "item": "Shaoxing wine" },
+      { "amount": "2", "unit": "tsp", "item": "cornstarch" },
+      { "amount": "2", "unit": "tbsp", "item": "cumin seeds" },
+      { "amount": "1 1/2", "unit": "tsp", "item": "red pepper flakes" },
+      { "amount": "3", "unit": "tbsp", "item": "vegetable oil, divided" },
+      { "amount": "1", "unit": "", "item": "yellow onion, sliced" },
+      { "amount": "4", "unit": "cloves", "item": "garlic, minced" },
+      { "amount": "1/2", "unit": "tsp", "item": "kosher salt" },
+      { "amount": "1/2", "unit": "cup", "item": "cilantro, chopped" },
+      { "amount": "1 1/2", "unit": "cups", "item": "jasmine rice" }
+    ],
+    "steps": [
+      "Toss the lamb with the soy sauce, Shaoxing wine and cornstarch. Marinate for 15 minutes.",
+      "Cook the rice according to the package directions.",
+      "Toast the cumin seeds in a dry wok over medium heat for 1 minute, until fragrant. Coarsely crush them in a mortar or with the side of a knife.",
+      "Heat 2 tbsp of the oil in the wok over high heat. Sear the lamb in 2 batches for 2 minutes each, until browned and it reaches 145°F. Set aside.",
+      "Add the remaining 1 tbsp oil and the onion and stir-fry for 2 minutes. Add the garlic, crushed cumin and red pepper flakes for 30 seconds.",
+      "Return the lamb with the salt and toss for 1 minute. Toss in the cilantro and serve with rice."
+    ],
+    "allergens": ["soy", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": ["Partly freeze the lamb for 30 minutes to make thin slicing easy.", "Soy sauce and Shaoxing wine contain wheat."],
+    "make_ahead": "Refrigerate within 2 hours for up to 3 days and reheat quickly in a hot wok until steaming. Cool and refrigerate rice within 1 hour.",
+    "variations": ["Cumin beef: use flank steak sliced against the grain."]
+  },
+  "tomato-and-egg-stir-fry": {
+    "title": "Chinese Tomato and Egg Stir-Fry",
+    "description": "Fanqie chao dan, the first dish many Chinese home cooks learn: fluffy scrambled eggs folded into juicy, sweet-sour tomatoes. Ten minutes from start to rice bowl.",
+    "servings": 4,
+    "prep_minutes": 10,
+    "cook_minutes": 10,
+    "ingredients": [
+      { "amount": "6", "unit": "", "item": "large eggs" },
+      { "amount": "1/2", "unit": "tsp", "item": "kosher salt, divided" },
+      { "amount": "1", "unit": "tsp", "item": "Shaoxing wine (optional)" },
+      { "amount": "3", "unit": "tbsp", "item": "vegetable oil, divided" },
+      { "amount": "4", "unit": "", "item": "ripe tomatoes, cut into wedges" },
+      { "amount": "2", "unit": "", "item": "green onions, sliced, whites and greens separated" },
+      { "amount": "2", "unit": "tsp", "item": "sugar" },
+      { "amount": "1/4", "unit": "cup", "item": "water" },
+      { "amount": "1", "unit": "tsp", "item": "cornstarch" },
+      { "amount": "1 1/2", "unit": "cups", "item": "jasmine rice" }
+    ],
+    "steps": [
+      "Cook the rice according to the package directions.",
+      "Beat the eggs with 1/4 tsp of the salt and the Shaoxing wine, if using, until frothy.",
+      "Heat 2 tbsp of the oil in a wok over medium-high heat. Pour in the eggs, let them puff for a few seconds, then push gently into large curds. Take them out after about 1 minute, while still a little soft.",
+      "Add the remaining 1 tbsp oil and the green onion whites. Add the tomatoes and stir-fry for 3 to 4 minutes, until soft and juicy.",
+      "Mix the water, cornstarch, sugar and remaining 1/4 tsp salt and stir in until the sauce turns glossy.",
+      "Return the eggs and fold gently for 1 minute, until they are fully set and hot. Scatter with the green onion greens and serve with rice."
+    ],
+    "allergens": ["eggs", "wheat"],
+    "cocktail": null,
+    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+    "tips": [
+      "Use the ripest tomatoes you can find; a spoonful of ketchup helps pale winter tomatoes.",
+      "Shaoxing wine contains wheat; leave it out for a wheat-free dish."
+    ],
+    "make_ahead": "Best fresh. Refrigerate within 2 hours for up to 2 days and reheat until steaming, 165°F.",
+    "variations": []
   }
 }
