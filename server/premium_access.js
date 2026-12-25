@@ -16,13 +16,17 @@ export function has_premium_entitlement(customer, entitlement_id, now = Date.now
   if (typeof entitlement.purchase_date !== "string" || !Number.isFinite(Date.parse(entitlement.purchase_date)))
     throw new PremiumVerificationError();
   if (Date.parse(entitlement.purchase_date) > now) return false;
-  if (entitlement.expires_date === null) return true;
+  return access_end(entitlement) > now;
+}
+
+/** When access ends, in milliseconds. Cancellation does not remove paid-through access; trials and billing grace count too. */
+function access_end(entitlement) {
+  if (entitlement.expires_date === null) return Infinity;
   const expiry = Date.parse(entitlement.expires_date);
   if (!Number.isFinite(expiry)) throw new PremiumVerificationError();
   const grace = entitlement.grace_period_expires_date == null ? 0 : Date.parse(entitlement.grace_period_expires_date);
   if (!Number.isFinite(grace)) throw new PremiumVerificationError();
-  // Cancellation does not remove paid-through access; trials and billing grace count too.
-  return Math.max(expiry, grace) > now;
+  return Math.max(expiry, grace);
 }
 
 // A confirmed subscriber is remembered briefly, so a burst of AI, scan and import requests makes one RevenueCat
@@ -43,25 +47,27 @@ export function create_premium_authorizer(env, { fetch_impl = fetch, timeoutMs =
     const cached = confirmed.get(uid);
     if (cached?.until > now()) return cached.profile;
     confirmed.delete(uid);
-    let pending = in_flight.get(uid);
-    if (!pending) {
-      pending = { read: verify(uid), invalidated: false };
-      in_flight.set(uid, pending);
-    }
-    try {
-      const profile = await pending.read;
-      // A webhook may revoke access while the older subscriber read is in flight.
-      // That response must neither authorize this request nor repopulate the cache.
-      if (pending.invalidated) throw new PremiumVerificationError();
-      if (profile.allowed && cacheMs > 0) {
-        if (confirmed.size >= PREMIUM_CACHE_LIMIT) confirmed.clear();
-        const expiry = profile.periodEnd === null ? Infinity : Date.parse(profile.periodEnd);
-        confirmed.set(uid, { until: Math.min(now() + cacheMs, expiry), profile });
+    // An event that arrives during a check (a purchase, renewal or refund) may have changed the answer, so the older
+    // one must neither authorize this request nor be remembered. Ask once more rather than fail someone who just paid.
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      let pending = in_flight.get(uid);
+      if (!pending) {
+        pending = { read: verify(uid), invalidated: false };
+        in_flight.set(uid, pending);
       }
-      return profile;
-    } finally {
-      if (in_flight.get(uid) === pending) in_flight.delete(uid);
+      try {
+        const { profile, ends } = await pending.read;
+        if (pending.invalidated) continue;
+        if (profile.allowed && cacheMs > 0) {
+          if (confirmed.size >= PREMIUM_CACHE_LIMIT) confirmed.clear();
+          confirmed.set(uid, { until: Math.min(now() + cacheMs, ends), profile });
+        }
+        return profile;
+      } finally {
+        if (in_flight.get(uid) === pending) in_flight.delete(uid);
+      }
     }
+    throw new PremiumVerificationError();
   };
   const authorize = async (uid) => (await subscription(uid)).allowed;
   authorize.subscription = subscription;
@@ -91,7 +97,8 @@ export function create_premium_authorizer(env, { fetch_impl = fetch, timeoutMs =
         const customer = await response.json();
         const allowed = has_premium_entitlement(customer, entitlementId, now());
         const entitlement = allowed ? customer.subscriber.entitlements[entitlementId] : null;
-        return { allowed, ...subscription_product(customer, entitlement), ...(entitlement ? { periodStart: entitlement.purchase_date, periodEnd: entitlement.expires_date } : {}) };
+        const profile = { allowed, ...subscription_product(customer, entitlement), ...(entitlement ? { periodStart: entitlement.purchase_date, periodEnd: entitlement.expires_date } : {}) };
+        return { profile, ends: entitlement ? access_end(entitlement) : 0 };
       };
       // The deadline covers headers AND body, including a transport that ignores AbortSignal.
       return await Promise.race([read(), deadline]);

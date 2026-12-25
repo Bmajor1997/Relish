@@ -102,3 +102,39 @@ test("the plan is identified by its store product, with Google Play's base plan"
   assert.deepEqual(await profile(undefined), { allowed: true, productId: "plus", store: null, ...period });
   assert.deepEqual(await profile({}, { ...plus, product_identifier: undefined }), { allowed: true, productId: null, store: null, ...period });
 });
+
+test("an event during a check is answered from a fresh one, whichever way it changed", async () => {
+  const paid = customer(plus), unpaid = customer(null);
+  for (const [first, second, expected] of [[paid, unpaid, false], [unpaid, paid, true], [paid, paid, true]]) {
+    const held = Promise.withResolvers();
+    let calls = 0;
+    const authorize = create_premium_authorizer(env, { now: () => NOW, fetch_impl: async () => { calls += 1; return calls === 1 ? { ok: true, json: () => held.promise } : reply(second)(); } });
+    const waiting = Promise.all([authorize("alice"), authorize("alice")]);
+    authorize.forget("alice");
+    held.resolve(first);
+    assert.deepEqual(await waiting, [expected, expected]);
+    assert.equal(calls, 2, "both requests share the second check");
+    assert.equal(await authorize("alice"), expected);
+    assert.equal(calls, expected ? 2 : 3, "only the fresh answer is remembered");
+  }
+});
+
+test("a check that keeps being interrupted stops after the second try", async () => {
+  let calls = 0;
+  const authorize = create_premium_authorizer(env, { now: () => NOW, fetch_impl: async () => { calls += 1; return { ok: true, json: async () => { authorize.forget("alice"); return customer(plus); } }; } });
+  await assert.rejects(authorize("alice"), PremiumVerificationError);
+  assert.equal(calls, 2);
+});
+
+test("someone in billing grace is remembered like any other subscriber, until grace ends", async () => {
+  let now = NOW, calls = 0;
+  const grace = { ...plus, expires_date: "2026-05-31T00:00:00Z", grace_period_expires_date: "2026-06-01T00:00:30Z" };
+  const authorize = create_premium_authorizer(env, { now: () => now, fetch_impl: async () => { calls += 1; return reply(customer(grace))(); } });
+  assert.equal(await authorize("alice"), true);
+  now += 29_999;
+  assert.equal(await authorize("alice"), true);
+  assert.equal(calls, 1);
+  now += 1;
+  assert.equal(await authorize("alice"), false);
+  assert.equal(calls, 2);
+});
