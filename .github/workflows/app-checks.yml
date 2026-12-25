@@ -35,6 +35,13 @@ jobs:
       # Includes security_edges.test.js: no real accounts, purchases, or paid AI calls are used.
       - name: Run backend and security tooling tests
         run: npm run test:coverage
+      - name: Run the tests as if it were 45 days from now
+        # Catches a test with a fixed date before that date passes and blocks every pull request.
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          AHEAD_DAYS: "45"
+          NODE_OPTIONS: --import ${{ github.workspace }}/scripts/days-ahead.mjs
+        run: npm test
 
   # Check generated recipes and publish possible allergen mismatches for human review.
   recipe-data:
@@ -162,6 +169,13 @@ jobs:
       # Includes checks that AI recipe ingredients do not automatically inherit a diet label.
       - name: Run mobile behavior tests with coverage
         run: npm run test:coverage
+      - name: Run the tests as if it were 45 days from now
+        # Catches a test with a fixed date before that date passes and blocks every pull request.
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          AHEAD_DAYS: "45"
+          NODE_OPTIONS: --import ${{ github.workspace }}/scripts/days-ahead.mjs
+        run: npm test
       - name: Build the Android JavaScript bundle
         env:
           CI: "1"

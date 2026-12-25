@@ -6,3 +6,6 @@
 /.gitleaks.toml      @Bmajor1997
 /.gitleaksignore     @Bmajor1997
 /osv-scanner.toml    @Bmajor1997
+/AGENTS.md           @Bmajor1997
+/mutation/           @Bmajor1997
+/scripts/check-safeguards.mjs @Bmajor1997

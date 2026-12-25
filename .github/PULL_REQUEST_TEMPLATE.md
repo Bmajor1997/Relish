@@ -1,12 +1,25 @@
 ## What changes for the user?
 
+## Requirements
+
+For a change of any size, list each requirement with where it is built and what proves it. Mark anything unfinished.
+
+| Requirement | Where | Proof |
+| --- | --- | --- |
+|  |  |  |
+
+## Risk
+
+What could break, what it means for security and saved data, and how to undo it.
+
 ## Validation
 
-List the affected behavior, failure/recovery tests and check results. Explain any skipped checks or environment limitations.
+Which checks ran and what they showed. Name any that did not run, and why.
 
 ## Review before merge
 
-- [ ] Required assurance passed for this revision.
-- [ ] Codex reviewed the current PR head.
-- [ ] Findings were fixed or accepted with a written reason; conversations are resolved.
-- [ ] Recipe/allergen changes, when applicable, were regenerated and reviewed.
+- [ ] Required assurance passed for this commit.
+- [ ] An independent reviewer approved this commit.
+- [ ] Findings were fixed or accepted with a written reason, and conversations are resolved.
+- [ ] Any change to a test, threshold or workflow has a `Safeguard-Change:` reason.
+- [ ] Recipe and allergen changes, when there are any, were regenerated and reviewed.
