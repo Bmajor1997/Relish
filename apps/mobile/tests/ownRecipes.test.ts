@@ -257,9 +257,11 @@ describe("the meal plan store", () => {
   it("remembers that a planned recipe is the person's own", async () => {
     const { create_meal_plan } = await import("../src/planner/mealPlan");
     const storage = memory();
-    const plan = create_meal_plan(storage, "u1");
+    // The plan only accepts days near today, so the test brings its own today.
+    const now = () => new Date(2026, 11, 7, 12);
+    const plan = create_meal_plan(storage, "u1", { now });
     await plan.add({ day: "2026-12-07", meal: "dinner" }, { kind: "meal", recipe: soup, saved_id: "own1", mine: true });
-    const again = create_meal_plan(storage, "u1");
+    const again = create_meal_plan(storage, "u1", { now });
     expect((await again.list())[0].mine).toBe(true);
   });
 });
