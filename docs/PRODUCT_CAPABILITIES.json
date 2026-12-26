@@ -1,0 +1,420 @@
+[
+  {
+    "id": "RELISH-ACCESS-001",
+    "area": "ACCESS",
+    "name": "Sign in and finish onboarding",
+    "requirement_source": "README.md",
+    "criticality": "P0",
+    "user": "Cook",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
+    "acceptance": [
+      "Refuse unsigned requests and restore diet choices"
+    ],
+    "implementation": [
+      "apps/mobile/src/app/sign-in.tsx",
+      "server/firebase_auth.js"
+    ],
+    "verification": [
+      {
+        "path": "code_checks/server.test.js",
+        "case": "requests without a signed-in account are refused before any work",
+        "runner": "node"
+      },
+      {
+        "path": "apps/mobile/tests/onboarding.test.ts",
+        "case": "saves and reads back the answers",
+        "runner": "separate"
+      }
+    ],
+    "dimensions": [
+      "contract",
+      "persistence"
+    ],
+    "status": "implemented, runtime unverified",
+    "limitations": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
+    "recovery": "Interrupt before confirmation, reopen and retry. Check for loss, false success or duplicates.",
+    "accessibility": "Complete with named controls and check focus and failure feedback using large text and screen reader"
+  },
+  {
+    "id": "RELISH-PHOTO-001",
+    "area": "PHOTO",
+    "name": "Choose a meal or cocktail from photo guesses",
+    "requirement_source": "README.md",
+    "criticality": "P0",
+    "user": "Cook",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
+    "acceptance": [
+      "Show candidates before requesting a recipe and restore free usage on unusable photos"
+    ],
+    "implementation": [
+      "apps/mobile/src/app/(tabs)/camera.tsx",
+      "server/recipe_ai.js"
+    ],
+    "verification": [
+      {
+        "path": "code_checks/server.test.js",
+        "case": "a photo returns only guesses (no recipe until the person asks), and uses one free photo",
+        "runner": "node"
+      },
+      {
+        "path": "code_checks/server.test.js",
+        "case": "a blank or black photo is reported as unusable, works for older apps, and gives the free photo back",
+        "runner": "node"
+      }
+    ],
+    "dimensions": [
+      "controls",
+      "recovery",
+      "contract"
+    ],
+    "status": "implemented, runtime unverified",
+    "limitations": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
+    "recovery": "Interrupt before confirmation, reopen and retry. Check for loss, false success or duplicates.",
+    "accessibility": "Complete with named controls and check focus and failure feedback using large text and screen reader"
+  },
+  {
+    "id": "RELISH-EXPLORE-001",
+    "area": "EXPLORE",
+    "name": "Search meals and cocktails and open recipe details",
+    "requirement_source": "README.md",
+    "criticality": "P1",
+    "user": "Cook",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
+    "acceptance": [
+      "Keep dietary selections and expose the allergen notice with focus return"
+    ],
+    "implementation": [
+      "apps/mobile/src/app/(tabs)/explore.tsx",
+      "apps/mobile/src/app/recipe.tsx"
+    ],
+    "verification": [
+      {
+        "path": "apps/mobile/tests/onboarding.test.ts",
+        "case": "opens bundled dishes in vegan before vegetarian, and leaves other diets to a tap",
+        "runner": "separate"
+      },
+      {
+        "path": "apps/mobile/tests/recipeJourney.component.test.ts",
+        "case": "announces the allergen sheet title and returns focus to its opener",
+        "runner": "separate"
+      },
+      {
+        "path": "apps/mobile/tests/textSearch.test.ts",
+        "case": "\"tea\" finds tea, never steak",
+        "runner": "separate"
+      }
+    ],
+    "dimensions": [
+      "controls",
+      "accessibility",
+      "integration"
+    ],
+    "status": "implemented, runtime unverified",
+    "limitations": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
+    "recovery": "Interrupt before confirmation, reopen and retry. Check for loss, false success or duplicates.",
+    "accessibility": "Complete with named controls and check focus and failure feedback using large text and screen reader"
+  },
+  {
+    "id": "RELISH-SAVE-001",
+    "area": "SAVE",
+    "name": "Save and organize a discovered recipe",
+    "requirement_source": "README.md",
+    "criticality": "P1",
+    "user": "Cook",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
+    "acceptance": [
+      "Reopen the saved card and move it to a folder"
+    ],
+    "implementation": [
+      "apps/mobile/src/saved/savedRecipes.ts",
+      "apps/mobile/src/saved/savedSync.ts"
+    ],
+    "verification": [
+      {
+        "path": "apps/mobile/tests/kitchenSaved.component.test.ts",
+        "case": "shows a folder button on every card that opens Move to folder, as holding the card does",
+        "runner": "separate"
+      }
+    ],
+    "dimensions": [
+      "controls",
+      "persistence"
+    ],
+    "status": "implemented, runtime unverified",
+    "limitations": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
+    "recovery": "Interrupt before confirmation, reopen and retry. Check for loss, false success or duplicates.",
+    "accessibility": "Complete with named controls and check focus and failure feedback using large text and screen reader"
+  },
+  {
+    "id": "RELISH-OWN-001",
+    "area": "OWN",
+    "name": "Enter and reopen a personal recipe",
+    "requirement_source": "README.md",
+    "criticality": "P1",
+    "user": "Cook",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
+    "acceptance": [
+      "Reject missing fields then open the saved recipe in My Recipes"
+    ],
+    "implementation": [
+      "apps/mobile/src/app/my-recipe.tsx",
+      "apps/mobile/src/saved/ownRecipe.ts"
+    ],
+    "verification": [
+      {
+        "path": "apps/mobile/tests/myRecipeScreen.component.test.ts",
+        "case": "says what's missing, then saves a typed recipe to My Recipes and opens it",
+        "runner": "separate"
+      }
+    ],
+    "dimensions": [
+      "controls",
+      "persistence",
+      "recovery"
+    ],
+    "status": "implemented, runtime unverified",
+    "limitations": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
+    "recovery": "Interrupt before confirmation, reopen and retry. Check for loss, false success or duplicates.",
+    "accessibility": "Complete with named controls and check focus and failure feedback using large text and screen reader"
+  },
+  {
+    "id": "RELISH-PANTRY-001",
+    "area": "PANTRY",
+    "name": "Enter pantry ingredients and open Explore",
+    "requirement_source": "README.md",
+    "criticality": "P1",
+    "user": "Cook",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
+    "acceptance": [
+      "Open pantry mode and add only missing ingredients once"
+    ],
+    "implementation": [
+      "apps/mobile/src/app/pantry.tsx",
+      "apps/mobile/src/app/(tabs)/explore.tsx"
+    ],
+    "verification": [
+      {
+        "path": "apps/mobile/tests/kitchenPantry.component.test.ts",
+        "case": "opens Explore in pantry mode from a free account's pantry",
+        "runner": "separate"
+      },
+      {
+        "path": "apps/mobile/tests/kitchenPantry.component.test.ts",
+        "case": "adds missing ingredients once, says so on the card, and offers View shopping list",
+        "runner": "separate"
+      }
+    ],
+    "dimensions": [
+      "integration",
+      "controls"
+    ],
+    "status": "implemented, runtime unverified",
+    "limitations": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
+    "recovery": "Interrupt before confirmation, reopen and retry. Check for loss, false success or duplicates.",
+    "accessibility": "Complete with named controls and check focus and failure feedback using large text and screen reader"
+  },
+  {
+    "id": "RELISH-PLAN-001",
+    "area": "PLAN",
+    "name": "Plan meals and update shopping",
+    "requirement_source": "README.md",
+    "criticality": "P1",
+    "user": "Cook",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
+    "acceptance": [
+      "Preserve quantities and restore exactly one removed item on Undo"
+    ],
+    "implementation": [
+      "apps/mobile/src/app/plan.tsx",
+      "apps/mobile/src/app/shopping.tsx"
+    ],
+    "verification": [
+      {
+        "path": "apps/mobile/tests/kitchenListPlan.component.test.ts",
+        "case": "offers Undo after removing an item, and Undo puts back that exact item once",
+        "runner": "separate"
+      },
+      {
+        "path": "apps/mobile/tests/recipeJourney.component.test.ts",
+        "case": "preserves the list if Pantry storage can't be read and lets the shopper retry",
+        "runner": "separate"
+      },
+      {
+        "path": "apps/mobile/tests/planFindings.test.ts",
+        "case": "are kept with the plan and used for its shopping list",
+        "runner": "separate"
+      }
+    ],
+    "dimensions": [
+      "integration",
+      "controls",
+      "recovery"
+    ],
+    "status": "implemented, runtime unverified",
+    "limitations": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
+    "recovery": "Interrupt before confirmation, reopen and retry. Check for loss, false success or duplicates.",
+    "accessibility": "Complete with named controls and check focus and failure feedback using large text and screen reader"
+  },
+  {
+    "id": "RELISH-LOG-001",
+    "area": "LOG",
+    "name": "Log food then change portions or remove an entry and restart",
+    "requirement_source": "README.md",
+    "criticality": "P0",
+    "user": "Cook",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
+    "acceptance": [
+      "Recalculate daily calories and macros and restore saved portions without inventing unknown amounts"
+    ],
+    "implementation": [
+      "apps/mobile/src/log/LogView.tsx",
+      "apps/mobile/src/log/portionLog.ts",
+      "server/calorie_estimate.js"
+    ],
+    "verification": [
+      {
+        "path": "code_checks/calorie_estimate.test.js",
+        "case": "estimates carry carbs, fat, sugar, saturated fat and sodium, validated, capped and null when unknown",
+        "runner": "node"
+      },
+      {
+        "path": "apps/mobile/tests/portionLog.test.ts",
+        "case": "keeps built drink nutrition across storage reloads, scales portions, and honors overrides",
+        "runner": "separate"
+      },
+      {
+        "path": "apps/mobile/tests/logHealth.component.test.ts",
+        "case": "shows today's macros as bars, water as its own row with + and Undo, and the rest under Details",
+        "runner": "separate"
+      }
+    ],
+    "dimensions": [
+      "controls",
+      "persistence",
+      "integration",
+      "contract"
+    ],
+    "status": "implemented, runtime unverified",
+    "limitations": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
+    "recovery": "Interrupt before confirmation, reopen and retry. Check for loss, false success or duplicates.",
+    "accessibility": "Complete with named controls and check focus and failure feedback using large text and screen reader"
+  },
+  {
+    "id": "RELISH-WRAP-001",
+    "area": "WRAP",
+    "name": "Set a daily goal then open Weekly Wrap",
+    "requirement_source": "README.md",
+    "criticality": "P1",
+    "user": "Cook",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
+    "acceptance": [
+      "Keep weekly summaries out of daily Log and show prior complete dates with missing days empty"
+    ],
+    "implementation": [
+      "apps/mobile/src/log/GoalEditor.tsx",
+      "apps/mobile/src/log/sundayWrap.ts"
+    ],
+    "verification": [
+      {
+        "path": "apps/mobile/tests/dailyGoal.test.ts",
+        "case": "keeps the daily goal with the log and refuses one out of range",
+        "runner": "separate"
+      },
+      {
+        "path": "apps/mobile/tests/sundayWrap.test.ts",
+        "case": "leaves unlogged dates empty and excludes incomplete days, without losing known amounts",
+        "runner": "separate"
+      },
+      {
+        "path": "apps/mobile/tests/sundayWrap.test.ts",
+        "case": "opens at 6 a.m. Sunday local time and covers seven complete prior dates",
+        "runner": "separate"
+      }
+    ],
+    "dimensions": [
+      "integration",
+      "persistence"
+    ],
+    "status": "implemented, runtime unverified",
+    "limitations": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
+    "recovery": "Interrupt before confirmation, reopen and retry. Check for loss, false success or duplicates.",
+    "accessibility": "Complete with named controls and check focus and failure feedback using large text and screen reader"
+  },
+  {
+    "id": "RELISH-PLUS-001",
+    "area": "PLUS",
+    "name": "Verify Premium before AI and saved sync",
+    "requirement_source": "README.md",
+    "criticality": "P1",
+    "user": "Cook",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
+    "acceptance": [
+      "Refuse free access and distinguish unavailable verification from denial"
+    ],
+    "implementation": [
+      "server/premium_access.js",
+      "server/premium_tools.js",
+      "apps/mobile/src/app/upgrade.tsx"
+    ],
+    "verification": [
+      {
+        "path": "code_checks/premium_tools.test.js",
+        "case": "a free account is sent to Premium before any AI request, for nutrition, pantry ideas and saving to sync",
+        "runner": "node"
+      },
+      {
+        "path": "code_checks/premium_tools.test.js",
+        "case": "Premium that can't be checked is a 503, not a free pass",
+        "runner": "node"
+      }
+    ],
+    "dimensions": [
+      "contract",
+      "recovery"
+    ],
+    "status": "implemented, runtime unverified",
+    "limitations": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
+    "recovery": "Interrupt before confirmation, reopen and retry. Check for loss, false success or duplicates.",
+    "accessibility": "Complete with named controls and check focus and failure feedback using large text and screen reader"
+  }
+]
