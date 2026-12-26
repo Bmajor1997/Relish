@@ -1,6 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Tabs, usePathname } from "expo-router";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useCamera } from "../../camera/CameraProvider";
 import { kitchen_dot, kitchen_tab_label } from "../../home/kitchenStatus";
 import { useUntickedCount } from "../../planner/useUntickedCount";
@@ -40,6 +41,10 @@ function SnapTabButton() {
   );
 }
 
+/** The tab bar's height. On Android phones with Back, Home and Recents buttons the bar grows, because those buttons
+ * cover its lower part and would take the taps meant for Snap. */
+export const tab_bar_height = (bottom_inset: number) => (Platform.OS === "android" ? Math.max(78, 54 + bottom_inset) : 78);
+
 /** The Kitchen tab's icon, with a small accent dot while the shopping list has unticked items. Decorative: the tab's
  * label says the count ("Kitchen, 12 items to buy"). */
 export function KitchenIcon({ color, dot }: { color: string; dot: boolean }) {
@@ -71,12 +76,13 @@ export default function TabsLayout() {
   const { colors } = useTheme();
   // The shopping list's unticked items, on the Kitchen tab: kept current as items are added, ticked or removed.
   const unticked = useUntickedCount() ?? 0;
+  const height = tab_bar_height(useSafeAreaInsets().bottom);
   return (
     <View style={{ flex: 1 }}>
       <Tabs
         screenOptions={{
           headerShown: false,
-          tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border, height: 78, paddingTop: 8 },
+          tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border, height, paddingTop: 8 },
           tabBarActiveTintColor: colors.accentInk,
           tabBarInactiveTintColor: colors.muted,
           tabBarLabelStyle: { fontSize: 12, fontWeight: "600" },
@@ -105,18 +111,18 @@ export default function TabsLayout() {
           options={{ title: "Settings", tabBarIcon: ({ color }) => <Ionicons name="settings-outline" size={26} color={color as string} /> }}
         />
       </Tabs>
-      <SnapTip />
+      <SnapTip bottom={height} />
     </View>
   );
 }
 
 /** Teach the camera on Home without covering content while someone is exploring or using Kitchen. */
-function SnapTip() {
+function SnapTip({ bottom }: { bottom: number }) {
   const tips = useTips();
   const path = usePathname();
   if (path !== "/" || !tips.is_due("snap")) return null;
   return (
-    <View style={{ position: "absolute", left: 16, right: 16, bottom: 78 }} pointerEvents="box-none">
+    <View style={{ position: "absolute", left: 16, right: 16, bottom }} pointerEvents="box-none">
       <TipBubble text="Snap a meal or drink to get its recipe." arrow="down" on_dismiss={() => tips.mark_seen("snap")} />
     </View>
   );

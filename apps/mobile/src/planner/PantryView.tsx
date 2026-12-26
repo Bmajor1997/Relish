@@ -223,7 +223,13 @@ export function PantryView() {
             <Text style={[type.body, { color: colors.accentInk }]}>See all</Text>
           </Pressable>
         </View>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12 }}>
+        {/* "handled": with the keyboard still open after adding an ingredient, the first tap on a card must work. */}
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ gap: 12 }}
+          keyboardShouldPersistTaps="handled"
+        >
           {matches.slice(0, 8).map(match_card)}
         </ScrollView>
       </View>

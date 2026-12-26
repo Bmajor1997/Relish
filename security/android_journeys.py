@@ -248,7 +248,7 @@ def open_recipe(name):
     tab("Explore")
     fill("Search meals, drinks and ingredients", name)
     shell("input keyevent 66")
-    tap(re.compile(rf"^{name}\. "))
+    tap(re.compile(rf"^{name}, (Meal|Drink), "))
     wait_for(re.compile("^(Save recipe|Saved\\.)"))
 
 
@@ -310,11 +310,11 @@ def diet_filter():
     fill("Search meals, drinks and ingredients", "French Toast")
     shell("input keyevent 66")
     time.sleep(2)
-    absent(re.compile(r"^French Toast\. "))
+    absent(re.compile(r"^French Toast, "))
     tap("Filters, 1 on")
     tap("Clear all")
     tap(re.compile(r"^Show \d+ recipes?$"))
-    tap(re.compile(r"^French Toast\. "))
+    open_recipe("French Toast")
     scroll_to("Contains eggs")
     scroll_to("Contains milk")
     scroll_tap("About allergens")
@@ -537,7 +537,9 @@ def main(wanted):
             crash = adb("logcat", "-b", "crash", "-d", "-t", "60")
             print("Crashes:", crash) if PACKAGE in crash else None
             try:
-                print("On screen:", json.dumps(shown(screen()), ensure_ascii=False))
+                print(shell("dumpsys input_method | grep -m1 mInputShown; dumpsys window | grep -m3 -i navigationBars"))
+                print("On screen:", json.dumps([[text, bounds(node)] for node in screen().iter("node") if bounds(node)
+                                                for text in words(node)], ensure_ascii=False))
                 Path(f"device-failure-{index}.png").write_bytes(
                     subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=30).stdout)
             except (AssertionError, subprocess.SubprocessError) as other:

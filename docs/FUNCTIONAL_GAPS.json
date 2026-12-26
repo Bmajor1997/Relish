@@ -9,9 +9,9 @@
     "impact": "Full outcome unconfirmed",
     "reproduce": "Refuse unsigned requests and restore diet choices",
     "correction": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
-    "status": "open",
+    "status": "resolved",
     "issue": null,
-    "resolution": null
+    "resolution": "security/android_journeys.py, \"diet choices from the first tour still decide which version opens after a restart\", runs in the Android app on an emulator in the app checks of Assurance."
   },
   {
     "id": "EVIDENCE-RELISH-PHOTO-001",
@@ -21,8 +21,8 @@
     "evidence": "code_checks/server.test.js",
     "journey": "Choose a meal or cocktail from photo guesses",
     "impact": "Full outcome unconfirmed",
-    "reproduce": "Show candidates before requesting a recipe and restore free usage on unusable photos",
-    "correction": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
+    "reproduce": "Photograph something that is not food on a phone, with the real photo service, and see that no free scan is used",
+    "correction": "Choosing from the dishes found is covered in the Android app with a stand-in photo service. Giving back a free scan is covered on the server. The real service needs a paid key.",
     "status": "open",
     "issue": null,
     "resolution": null
@@ -35,8 +35,8 @@
     "evidence": "apps/mobile/tests/onboarding.test.ts",
     "journey": "Search meals and cocktails and open recipe details",
     "impact": "Full outcome unconfirmed",
-    "reproduce": "Keep dietary selections and expose the allergen notice with focus return",
-    "correction": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
+    "reproduce": "With TalkBack or VoiceOver on, open a recipe from Explore, go back and hear the same recipe",
+    "correction": "Filters, allergens and the allergen notice are covered in the Android app. Where a screen reader returns to needs manual evidence.",
     "status": "open",
     "issue": null,
     "resolution": null
@@ -51,9 +51,9 @@
     "impact": "Full outcome unconfirmed",
     "reproduce": "Reopen the saved card and move it to a folder",
     "correction": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
-    "status": "open",
+    "status": "resolved",
     "issue": null,
-    "resolution": null
+    "resolution": "security/android_journeys.py, \"a saved recipe keeps its folder after a restart and returns on a new phone\", runs in the Android app on an emulator in the app checks of Assurance."
   },
   {
     "id": "EVIDENCE-RELISH-OWN-001",
@@ -65,9 +65,9 @@
     "impact": "Full outcome unconfirmed",
     "reproduce": "Reject missing fields then open the saved recipe in My Recipes",
     "correction": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
-    "status": "open",
+    "status": "resolved",
     "issue": null,
-    "resolution": null
+    "resolution": "security/android_journeys.py, \"a personal recipe with something missing is refused, then saves and reopens after a restart\", runs in the Android app on an emulator in the app checks of Assurance."
   },
   {
     "id": "EVIDENCE-RELISH-PANTRY-001",
@@ -79,9 +79,9 @@
     "impact": "Full outcome unconfirmed",
     "reproduce": "Open pantry mode and add only missing ingredients once",
     "correction": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
-    "status": "open",
+    "status": "resolved",
     "issue": null,
-    "resolution": null
+    "resolution": "security/android_journeys.py, \"the pantry finds recipes and adds only the ingredients that are missing, once\", runs in the Android app on an emulator in the app checks of Assurance."
   },
   {
     "id": "EVIDENCE-RELISH-PLAN-001",
@@ -93,9 +93,9 @@
     "impact": "Full outcome unconfirmed",
     "reproduce": "Preserve quantities and restore exactly one removed item on Undo",
     "correction": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
-    "status": "open",
+    "status": "resolved",
     "issue": null,
-    "resolution": null
+    "resolution": "security/android_journeys.py, \"a planned dinner fills the shopping list with its amounts, and Undo returns the one item removed\", runs in the Android app on an emulator in the app checks of Assurance."
   },
   {
     "id": "EVIDENCE-RELISH-LOG-001",
@@ -107,9 +107,9 @@
     "impact": "Full outcome unconfirmed",
     "reproduce": "Recalculate daily calories and macros and restore saved portions without inventing unknown amounts",
     "correction": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
-    "status": "open",
+    "status": "resolved",
     "issue": null,
-    "resolution": null
+    "resolution": "security/android_journeys.py, \"logged portions change the day's calories and macros, unknown amounts stay unknown, and a restart keeps both\", runs in the Android app on an emulator in the app checks of Assurance."
   },
   {
     "id": "EVIDENCE-RELISH-WRAP-001",
@@ -121,9 +121,9 @@
     "impact": "Full outcome unconfirmed",
     "reproduce": "Keep weekly summaries out of daily Log and show prior complete dates with missing days empty",
     "correction": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
-    "status": "open",
+    "status": "resolved",
     "issue": null,
-    "resolution": null
+    "resolution": "security/android_journeys.py, \"the weekly recap opens on Sunday outside the daily log and leaves days without records empty\", runs in the Android app on an emulator in the app checks of Assurance."
   },
   {
     "id": "EVIDENCE-RELISH-PLUS-001",
@@ -135,6 +135,48 @@
     "impact": "Full outcome unconfirmed",
     "reproduce": "Refuse free access and distinguish unavailable verification from denial",
     "correction": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
+    "status": "resolved",
+    "issue": null,
+    "resolution": "security/android_journeys.py, \"a free account is offered Premium, and a plan that can't be checked is never treated as a refusal\", runs in the Android app on an emulator in the app checks of Assurance."
+  },
+  {
+    "id": "EVIDENCE-RELISH-ACCESS-002",
+    "capability": "RELISH-ACCESS-001",
+    "classification": "verification blocker",
+    "severity": null,
+    "evidence": "security/android_journeys.py",
+    "journey": "Sign in with Google, Apple and email, then switch accounts",
+    "impact": "The journeys use the test account, so real sign-in and keeping two accounts apart on one phone are unconfirmed",
+    "reproduce": "On an installed build with a test project, sign in as two people in turn and check that neither sees the other's recipes, log or plan",
+    "correction": "Manual evidence with test accounts. CI holds no Firebase credentials.",
+    "status": "open",
+    "issue": null,
+    "resolution": null
+  },
+  {
+    "id": "EVIDENCE-RELISH-SAVE-002",
+    "capability": "RELISH-SAVE-001",
+    "classification": "verification blocker",
+    "severity": null,
+    "evidence": "security/android_journeys.py",
+    "journey": "Complete the journeys in the iPhone app",
+    "impact": "The iPhone app is only built and started in CI",
+    "reproduce": "Follow the ten journeys of security/android_journeys.py by hand on an iPhone",
+    "correction": "Manual evidence on an iPhone.",
+    "status": "open",
+    "issue": null,
+    "resolution": null
+  },
+  {
+    "id": "EVIDENCE-RELISH-PLUS-002",
+    "capability": "RELISH-PLUS-001",
+    "classification": "verification blocker",
+    "severity": null,
+    "evidence": "security/android_journeys.py",
+    "journey": "Buy, restore and cancel Premium in a store test account",
+    "impact": "A stand-in answers the subscription check, so a store purchase reaching the server is unconfirmed",
+    "reproduce": "With a store test account, buy Premium, restore it on a second phone and let it expire",
+    "correction": "Manual evidence with the owner's store test accounts.",
     "status": "open",
     "issue": null,
     "resolution": null
