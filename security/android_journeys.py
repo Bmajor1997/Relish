@@ -397,7 +397,7 @@ def pantry_missing():
     kitchen("Shopping list")
     wait_for("1 item to buy")
     kitchen("Pantry")
-    scroll_tap(re.compile("^(Find recipes in Explore|Explore recipes)$"), up=True)
+    scroll_tap(re.compile("^(Find recipes in Explore|Explore recipes)$"))
     wait_for("Use my pantry")
 
 
@@ -443,7 +443,7 @@ def daily_log():
     tap(ENTRY)
     for _ in range(4):
         tap("More servings")
-    tap("Save changes")
+    scroll_tap("Save changes")
     wait_for(re.compile(r"^French Toast\. 2 servings"))
     two = number(text_of(TOTAL))
     assert abs(two - 2 * one) <= 1, (one, two)
@@ -463,7 +463,7 @@ def daily_log():
     wait_for(unknown)
     assert number(text_of(TOTAL)) == two
     tap(ENTRY)
-    tap(re.compile("^Delete entry"))
+    scroll_tap("Delete entry")
     wait_gone(ENTRY)
     absent(TOTAL)
     restart()
@@ -494,7 +494,11 @@ def weekly_wrap():
     absent(re.compile("wrap|this week|last week", re.I))
     tab("Home")
     tap("Open your Weekly Wrap")
-    tap("Pause story")
+    # A held finger keeps the story still. Android can't describe a screen that never stops moving.
+    with subprocess.Popen(["adb", "shell", "input swipe 540 1200 540 1200 15000"]):
+        pause = wait_for("Pause story", 12)
+    tap_node(pause)
+    wait_for("Resume story")
     seen = []
     for _ in range(8):
         seen += shown(screen())
