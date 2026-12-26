@@ -683,7 +683,14 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         set_original(null);
         set_diet(nextDiet);
         if (nextDiet !== "non-alcoholic") set_notice(`Relish's own ${nextDiet} version of this recipe.`);
-        set_current({ ...current, recipe: written, savedId: null, ai: standard_now?.ai });
+        // It is written from the standard recipe, so it is no more checked than that one.
+        set_current({
+          ...current,
+          recipe: written,
+          savedId: null,
+          ai: standard_now?.ai,
+          uncheckedRecipe: standard_now?.unchecked ? written : undefined,
+        });
         return;
       }
       // Another guess that Recipeak already has opens its own checked recipe, with no AI request.
@@ -852,6 +859,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         const entry = await saved.save(kind, recipe, preferences.ready && preferences.values.saveCoverPhotos ? coverUri : null, {
           limit,
           ai: current.ai,
+          unchecked: current.uncheckedRecipe === recipe,
           // The bundled photo, or the library photo's path, so the cover can always be found again.
           bundled_id: bundled_cover_id,
           image_url: current.image.status === "ready" ? current.image.url : cover.path,

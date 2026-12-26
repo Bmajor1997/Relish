@@ -87,7 +87,7 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
     const is_premium = await premium(user.uid);
     // Checked before anything is spent, so a free account is never charged a version it can't see.
     if (request.diet && PREMIUM_DIETS.includes(request.diet) && !is_premium) throw premium_versions();
-    if (!request.diet) return photo_recipe(user, request, is_premium);
+    if (!request.diet) return photo_recipe(user, request, is_premium, signal);
     // A diet version of a dish already in the library is shared: made once, then reused for everyone with no AI request.
     const key = image_key(request.kind, request.name);
     const diet_key = request.diet && key ? `diet:${key}:${request.diet}` : null;
@@ -109,23 +109,26 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
 
   /**
    * Writes a recipe, then checks it with a second careful read and the allergen word list. `checked` is false when the
-   * second read didn't finish, so the app can say so.
+   * second read didn't finish, so the app can say so. `signal` stops both reads when nobody is waiting for them.
    */
-  async function checked_recipe(user, request, is_premium, feature) {
+  async function checked_recipe(user, request, is_premium, feature, signal) {
     const first = await call_openai({ fetch_impl, store, env, user_id: user.uid, feature, premium: is_premium,
-      payload: recipe_payload(request, model) });
+      payload: recipe_payload(request, model), signal });
     let draft;
     try { draft = validate_recipe(JSON.parse(first.text)); } catch (error) { store.release_photo(first.request_id); throw error; }
     // The check is part of the same request for the person: it doesn't use another free follow-up.
     try {
       const second = await call_openai({ fetch_impl, store, env, user_id: user.uid, feature: "review", premium: is_premium,
-        payload: review_payload({ name: request.name, kind: request.kind, recipe: draft }, model) });
+        payload: review_payload({ name: request.name, kind: request.kind, recipe: draft }, model), signal });
       return { recipe: with_detected_allergens(validate_recipe(JSON.parse(second.text))), checked: true };
     } catch (error) {
       // A failed check still shows the draft (with the allergen word list applied), but it is never kept, so the next
       // person gets a properly checked recipe.
       log.warn?.("recipe check failed", error?.name ?? "error");
       return { recipe: with_detected_allergens(draft), checked: false };
+    } finally {
+      // The person left before their recipe arrived, so it doesn't use up their free photo.
+      if (signal?.aborted) store.release_photo(first.request_id);
     }
   }
 
@@ -134,14 +137,15 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
    * kept: the next person who photographs the same dish gets it (and its photo) straight away, without another AI
    * request.
    */
-  async function photo_recipe(user, request, is_premium) {
+  async function photo_recipe(user, request, is_premium, signal) {
     const key = image_key(request.kind, request.name);
     const cache_key = key ? `photo:${key}` : null;
     let found;
     if (request.correction) {
       // A name typed after a photo couldn't be read stands in for that photo, so it always uses a free photo (the
-      // unread photo didn't). Other recipe requests are follow-ups to a photo that worked.
-      found = await checked_recipe(user, request, is_premium, "correction");
+      // unread photo didn't). Other recipe requests are follow-ups to a photo that worked. It isn't kept for anyone
+      // else, so it stops when the person leaves.
+      found = await checked_recipe(user, request, is_premium, "correction", signal);
     } else if (cache_key && (found = store.get_recipe(cache_key))) {
       found = { recipe: with_detected_allergens(found), checked: true };
     } else {

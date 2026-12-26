@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { setTimeout as wait } from "node:timers/promises";
 import { create_app } from "../server/app.js";
 import { curated_keys, image_key } from "../server/dish_images.js";
 import { configure } from "../server/main.js";
@@ -26,7 +27,8 @@ function provider(reply, { status = 200, delay = 0 } = {}) {
   const calls = [];
   const fetch_impl = async (url, options) => {
     calls.push({ url, body: JSON.parse(options.body), headers: options.headers });
-    if (delay) await new Promise((r) => setTimeout(r, delay));
+    // Like fetch, it stops as soon as the caller gives up.
+    if (delay) await wait(delay, undefined, { signal: options.signal });
     const body = typeof reply === "function" ? reply(calls.length) : reply;
     return {
       ok: status < 400, status, headers: { get: () => "req_test" },
@@ -266,6 +268,23 @@ test("a correction whose reply can't be used doesn't use up a free photo", async
   const s = await start({ reply: "{not a recipe" }); t.after(s.close);
   assert.notEqual((await s.call("/api/recipe", { user: "erin", body: { name: "Pho", kind: "meal", correction: true } })).status, 200);
   assert.equal(s.store.free_photos_left("erin"), 3);
+});
+
+test("leaving while a typed-name recipe is written or checked stops the work and gives the free photo back", async (t) => {
+  for (const leave_at of [1, 2]) {
+    const s = await start({ reply: RECIPE, delay: 100 }); t.after(s.close);
+    const leaving = new AbortController();
+    const request = fetch(`${s.base}/api/recipe`, { method: "POST", signal: leaving.signal,
+      headers: { Authorization: "Bearer erin", "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "Pho", kind: "meal", correction: true }) });
+    while (s.calls.length < leave_at) await new Promise((r) => setTimeout(r, 5));
+    assert.equal(s.store.free_photos_left("erin"), 2, "counted while it is being made");
+    leaving.abort();
+    await assert.rejects(request, { name: "AbortError" });
+    for (let i = 0; i < 100 && s.store.free_photos_left("erin") !== 3; i++) await new Promise((r) => setTimeout(r, 10));
+    assert.equal(s.store.free_photos_left("erin"), 3);
+    assert.equal(s.calls.length, leave_at, "nothing more is paid for");
+  }
 });
 
 test("reply and request validation", () => {

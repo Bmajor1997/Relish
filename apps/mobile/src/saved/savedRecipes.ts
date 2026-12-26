@@ -125,7 +125,13 @@ export function create_saved_recipes(
       kind: Kind,
       recipe: Recipe,
       photoUri?: string | null,
-      { limit, ai, bundled_id, image_url }: { limit?: number; ai?: boolean; bundled_id?: string; image_url?: string | null } = {},
+      {
+        limit,
+        ai,
+        unchecked,
+        bundled_id,
+        image_url,
+      }: { limit?: number; ai?: boolean; unchecked?: boolean; bundled_id?: string; image_url?: string | null } = {},
     ): Promise<SavedRecipe> {
       return one_at_a_time(async () => {
         const list = await read();
@@ -157,6 +163,7 @@ export function create_saved_recipes(
           recipe,
           photo_uri,
           ...(ai ? { ai: true } : {}),
+          ...(unchecked ? { unchecked: true } : {}),
           ...(bundled_id ? { bundled_id } : {}),
           ...(image_url ? { image_url } : {}),
           ...(folder ? { folder } : {}),
