@@ -454,22 +454,25 @@ def daily_log():
     wait_for(re.compile("^Couldn't estimate"), 60)
     tap("Save entry")
     unknown = re.compile(r"^Leftover stew\. .*Calories (pending|unknown)\.", re.I)
-    wait_for(unknown)
+    # The day's total is at the top of the page and its entries are further down.
     wait_for("1 entry missing calories")
     assert number(text_of(TOTAL)) == two
+    scroll_to(unknown)
     restart()
     kitchen("Portion log")
-    wait_for(re.compile(r"^French Toast\. 2 servings"))
-    wait_for(unknown)
+    wait_for("1 entry missing calories")
     assert number(text_of(TOTAL)) == two
-    tap(ENTRY)
+    scroll_to(unknown)
+    scroll_to(re.compile(r"^French Toast\. 2 servings"))
+    scroll_tap(ENTRY)
     scroll_tap("Delete entry")
     wait_gone(ENTRY)
-    absent(TOTAL)
     restart()
     kitchen("Portion log")
-    wait_for(unknown)
-    absent(ENTRY, TOTAL)
+    wait_for("1 entry missing calories")
+    absent(TOTAL)
+    scroll_to(unknown)
+    absent(ENTRY)
 
 
 @journey("the weekly recap opens on Sunday outside the daily log and leaves days without records empty")
@@ -495,6 +498,7 @@ def weekly_wrap():
     tab("Home")
     tap("Open your Weekly Wrap")
     # A held finger keeps the story still. Android can't describe a screen that never stops moving.
+    time.sleep(3)
     with subprocess.Popen(["adb", "shell", "input swipe 540 1200 540 1200 15000"]):
         pause = wait_for("Pause story", 12)
     tap_node(pause)
