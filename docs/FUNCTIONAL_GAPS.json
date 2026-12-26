@@ -180,5 +180,19 @@
     "status": "open",
     "issue": null,
     "resolution": null
+  },
+  {
+    "id": "DEFECT-RELISH-PHOTO-001",
+    "capability": "RELISH-PHOTO-001",
+    "classification": "confirmed defect",
+    "severity": "P1",
+    "evidence": "apps/mobile/src/app/(tabs)/_layout.tsx",
+    "journey": "Choose a meal or cocktail from photo guesses",
+    "impact": "On Android phones with Back, Home and Recents buttons, the Home button covered part of Snap, so a tap on Snap could close Relish instead of opening the camera",
+    "reproduce": "On an Android phone set to three-button navigation, open Relish and tap the middle of Snap",
+    "correction": "Make the tab bar taller by the height of Android's own buttons",
+    "status": "resolved",
+    "issue": null,
+    "resolution": "The tab bar grows with Android's buttons. apps/mobile/tests/smallerTouches.component.test.ts and the photo journey of security/android_journeys.py check it."
   }
 ]
