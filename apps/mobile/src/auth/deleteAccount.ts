@@ -8,6 +8,7 @@ import { plan_storage_name } from "../planner/mealPlan";
 import { shopping_storage_name } from "../planner/shoppingList";
 import { pantry_storage_name } from "../planner/pantryInventory";
 import { wrap_seen_storage_name } from "../log/sundayWrap";
+import { log_archive_storage_names } from "../log/logArchive";
 import { calorie_goal_storage_name, log_storage_name, weekly_goal_storage_name } from "../log/portionLog";
 import { preferences_storage_name } from "../settings/preferences";
 
@@ -49,6 +50,7 @@ export async function clear_account_device_data(storage: KeyValueStorage, uid: s
     shopping_storage_name(uid),
     pantry_storage_name(uid),
     log_storage_name(uid),
+    ...(await log_archive_storage_names(storage, uid)),
     calorie_goal_storage_name(uid),
     weekly_goal_storage_name(uid),
     wrap_seen_storage_name(uid),

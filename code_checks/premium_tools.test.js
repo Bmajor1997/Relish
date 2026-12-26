@@ -147,10 +147,12 @@ test("on the free plan a recipe card uses one of the free photos, given back whe
 
 test("Saved sync keeps a person's own recipe marked as theirs", async (t) => {
   const s = await start(); t.after(s.close);
-  await s.call("/api/saved-sync", { body: { base_version: 0, items: [item("a", "Nana's Stew", { mine: true }), item("b", "Soup", { mine: "yes" })], removed: [] } });
+  await s.call("/api/saved-sync", { body: { base_version: 0, items: [item("a", "Nana's Stew", { mine: true }), item("b", "Soup", { mine: "yes", ai: true, unchecked: true })], removed: [] } });
   const got = (await s.call("/api/saved-sync")).json;
   assert.equal(got.items.find((x) => x.id === "a").mine, true);
   assert.equal(got.items.find((x) => x.id === "b").mine, undefined);
+  // A recipe that wasn't double-checked still says so on another phone.
+  assert.equal(got.items.find((x) => x.id === "b").unchecked, true);
 });
 
 const item = (id, title, extra = {}) => ({ id, saved_at: "2026-11-27T10:00:00.000Z", kind: "meal", recipe: { title, ingredients: [] }, photo_uri: "file:///phone/only.jpg", ...extra });

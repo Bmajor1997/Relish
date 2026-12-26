@@ -180,6 +180,7 @@ function AiOffer({ current }: { current: Extract<CurrentRecipe, { status: "ai-of
         localPhoto: null,
         savedId: null,
         ai: true,
+        ...(made.checked !== false ? {} : { uncheckedRecipe: made.recipe }),
       });
     } catch (error) {
       if (!active()) return;
@@ -488,7 +489,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   const [original_ai, set_original_ai] = useState<boolean | undefined>(undefined);
   const base = addition && original ? original : recipe;
   // The standard recipe that was on screen before a diet version, so switching back never asks the server again.
-  const [standard, set_standard] = useState<{ recipe: Recipe; ai?: boolean } | null>(null);
+  const [standard, set_standard] = useState<{ recipe: Recipe; ai?: boolean; unchecked?: boolean } | null>(null);
   // The recipe the Lighter version replaced, while it shows; tapping Lighter again goes straight back to it.
   const [lighter_from, set_lighter_from] = useState<Recipe | null>(null);
 
@@ -640,7 +641,11 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
       const regular = current.bundledId ? bundled_version(current.bundledId, null)?.recipe : undefined;
       const standard_now =
         standard ??
-        (diet === null ? { recipe: base, ai: addition ? original_ai : current.ai } : regular ? { recipe: regular, ai: current.ai } : null);
+        (diet === null
+          ? { recipe: base, ai: addition ? original_ai : current.ai, unchecked: current.uncheckedRecipe === base }
+          : regular
+            ? { recipe: regular, ai: current.ai }
+            : null);
       // Remembers the standard recipe the first time a diet version replaces it.
       const keep_standard = () => {
         if (same && !standard && standard_now) set_standard(standard_now);
@@ -651,7 +656,13 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         set_original(null);
         set_diet(null);
         set_standard(null);
-        set_current({ ...current, recipe: standard.recipe, ai: standard.ai, savedId: null });
+        set_current({
+          ...current,
+          recipe: standard.recipe,
+          uncheckedRecipe: standard.unchecked ? standard.recipe : undefined,
+          ai: standard.ai,
+          savedId: null,
+        });
         return;
       }
       // A dish from the bundled collection has hand-written vegetarian and vegan versions: shown at once, offline.
@@ -672,7 +683,14 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         set_original(null);
         set_diet(nextDiet);
         if (nextDiet !== "non-alcoholic") set_notice(`Relish's own ${nextDiet} version of this recipe.`);
-        set_current({ ...current, recipe: written, savedId: null, ai: standard_now?.ai });
+        // It is written from the standard recipe, so it is no more checked than that one.
+        set_current({
+          ...current,
+          recipe: written,
+          savedId: null,
+          ai: standard_now?.ai,
+          uncheckedRecipe: standard_now?.unchecked ? written : undefined,
+        });
         return;
       }
       // Another guess that Recipeak already has opens its own checked recipe, with no AI request.
@@ -712,6 +730,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         set_current({
           ...current,
           recipe: next.recipe,
+          uncheckedRecipe: next.checked !== false ? undefined : next.recipe,
           selected: index,
           image: next.image,
           localPhoto: null,
@@ -840,6 +859,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         const entry = await saved.save(kind, recipe, preferences.ready && preferences.values.saveCoverPhotos ? coverUri : null, {
           limit,
           ai: current.ai,
+          unchecked: current.uncheckedRecipe === recipe,
           // The bundled photo, or the library photo's path, so the cover can always be found again.
           bundled_id: bundled_cover_id,
           image_url: current.image.status === "ready" ? current.image.url : cover.path,
@@ -1349,6 +1369,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           {current.ai && (
             <View style={{ marginTop: 16 }}>
               <Notice>
+                {current.uncheckedRecipe === recipe ? "The second check didn't finish, so this recipe was not double-checked. " : ""}
                 Made with AI. Check every ingredient and allergen before you cook or serve it. Something wrong? Use &quot;Report this
                 recipe&quot; below.
               </Notice>

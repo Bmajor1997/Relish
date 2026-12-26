@@ -705,6 +705,46 @@ it("gives each earlier day one header line with its total, and folds days after 
   await act(async () => screen.unmount());
 });
 
+it("opens a long history a few weeks at a time", async () => {
+  const log = create_portion_log(memory_storage(), "long-history");
+  mocks.app = { log, set_current: vi.fn() };
+  const now = new Date();
+  for (let back = 1; back <= 40; back += 1) {
+    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back, 12);
+    await log.add_manual({ kind: "meal", name: `Meal ${back}.`, at: local_at(day), calories: 100 });
+  }
+  const screen = await render(with_settings(true));
+  await settle();
+  await press(screen, "See earlier days, 33 more");
+  expect(text(screen)).toContain("Meal 35.");
+  expect(text(screen)).not.toContain("Meal 36.");
+  await press(screen, "See earlier days, 5 more");
+  expect(text(screen)).toContain("Meal 40.");
+  await act(async () => screen.unmount());
+});
+
+it("says a change didn't save, not that the log couldn't open, when the phone refuses to store it", async () => {
+  const storage = memory_storage();
+  const log = create_portion_log(storage, "no-space");
+  mocks.app = { log, set_current: vi.fn() };
+  const now = new Date();
+  for (const back of [1, 2]) {
+    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back, 12);
+    await log.add_manual({ kind: "cocktail", name: "Coffee", at: local_at(day), calories: 5 });
+  }
+  const screen = await render(with_settings(true));
+  await settle();
+  storage.setItem = async () => {
+    throw new Error("database or disk is full");
+  };
+  await press(screen, "Log Coffee again");
+  await settle();
+  expect(text(screen)).toContain("Couldn't save your log. Your phone may be out of space.");
+  expect(text(screen)).not.toContain("Couldn't open your log");
+  expect(await log.list()).toHaveLength(2);
+  await act(async () => screen.unmount());
+});
+
 it("shows estimate privacy once, then keeps the same notice behind the field's info button", async () => {
   const log = create_portion_log(memory_storage(), "privacy");
   mocks.app = { log, api: {}, user: { uid: "privacy" } };

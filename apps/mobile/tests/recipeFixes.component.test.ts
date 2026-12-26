@@ -171,8 +171,8 @@ const ready = (recipe: Recipe, kind: "meal" | "cocktail", extra: Partial<Current
 // Saved for the screen: an in-memory list the tests set up and read back.
 const fake_saved = {
   list: async () => mocks.saved_list,
-  save: async (kind: string, recipe: Recipe) => {
-    const entry = { id: `s${mocks.saved_list.length + 1}`, kind, recipe, photo_uri: null };
+  save: async (kind: string, recipe: Recipe, _photo?: string | null, options: { unchecked?: boolean } = {}) => {
+    const entry = { id: `s${mocks.saved_list.length + 1}`, kind, recipe, photo_uri: null, unchecked: options.unchecked };
     mocks.saved_list = [entry, ...mocks.saved_list.filter((s) => s.recipe.title !== recipe.title)];
     return entry;
   },
@@ -589,6 +589,47 @@ describe("a typed dish name Recipeak doesn't have", () => {
     await press("Make AI recipe and photo");
     expect(mocks.recipe).toHaveBeenCalledWith("Ube cheesecake", "meal", undefined, { correction: true });
     expect(mocks.refresh_allowance).toHaveBeenCalled();
+    expect(text()).not.toContain("not double-checked");
+  });
+
+  it("says when the second check didn't finish", async () => {
+    mocks.camera.photosLeft = null; // a subscriber, who can open the vegan version
+    await open(ready(PASTA, "meal"));
+    await type_name("Ube cheesecake");
+    mocks.recipe.mockResolvedValueOnce({
+      recipe: { ...PASTA, title: "Ube cheesecake" },
+      image: { status: "unavailable", url: null },
+      checked: false,
+    });
+    await press("Make AI recipe and photo");
+    expect(text()).toContain("Ube cheesecake");
+    expect(text()).toContain("this recipe was not double-checked");
+    // A checked diet version doesn't carry the warning, and going back to this recipe brings it back.
+    mocks.recipe.mockResolvedValueOnce({
+      recipe: { ...PASTA, title: "Vegan ube cheesecake" },
+      image: { status: "unavailable", url: null },
+      checked: true,
+    });
+    await press("vegan");
+    expect(text()).toContain("Vegan ube cheesecake");
+    expect(text()).not.toContain("not double-checked");
+    await press("vegan");
+    expect(text()).toContain("this recipe was not double-checked");
+  });
+
+  it("keeps the unchecked warning on the alcohol-free version, and when either is saved", async () => {
+    await open(ready(GIMLET, "cocktail", { ai: true, uncheckedRecipe: GIMLET }));
+    await act(async () => {
+      await (tree!.root.findByProps({ accessibilityLabel: "Save recipe" }).props.onPress as () => Promise<void>)();
+    });
+    expect(mocks.saved_list[0]).toMatchObject({ unchecked: true });
+    await press("non-alcoholic");
+    expect(text()).toContain("Gimlet (non-alcoholic)");
+    expect(text()).toContain("this recipe was not double-checked");
+    // A checked cocktail's own alcohol-free version doesn't gain the warning.
+    await open(ready({ ...GIMLET }, "cocktail", { ai: true }));
+    await press("non-alcoholic");
+    expect(text()).not.toContain("not double-checked");
   });
 });
 
