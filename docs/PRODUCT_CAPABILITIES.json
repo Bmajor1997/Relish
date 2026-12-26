@@ -150,6 +150,21 @@
         "path": "apps/mobile/tests/kitchenSaved.component.test.ts",
         "case": "shows a folder button on every card that opens Move to folder, as holding the card does",
         "runner": "separate"
+      },
+      {
+        "path": "apps/mobile/tests/logic.test.ts",
+        "case": "keeps each account's saved recipes separate, and gives the old phone-wide list to one account only",
+        "runner": "separate"
+      },
+      {
+        "path": "apps/mobile/tests/logic.test.ts",
+        "case": "saves newest first, de-duplicates by title, removes, and survives damaged storage",
+        "runner": "separate"
+      },
+      {
+        "path": "apps/mobile/tests/kitchenSaved.component.test.ts",
+        "case": "keeps the recipes on screen when a later refresh fails, with Try again",
+        "runner": "separate"
       }
     ],
     "dimensions": [
@@ -318,6 +333,26 @@
         "path": "apps/mobile/tests/logHealth.component.test.ts",
         "case": "shows today's macros as bars, water as its own row with + and Undo, and the rest under Details",
         "runner": "separate"
+      },
+      {
+        "path": "apps/mobile/tests/portionLogRoute.component.test.ts",
+        "case": "goes from a recipe into the log and from Kitchen back to the entry and its recipe",
+        "runner": "separate"
+      },
+      {
+        "path": "apps/mobile/tests/portionLogRoute.component.test.ts",
+        "case": "recalculates the affected day after an entry is edited and moved",
+        "runner": "separate"
+      },
+      {
+        "path": "apps/mobile/tests/portionLogRoute.component.test.ts",
+        "case": "scales a cocktail estimate, holds a manual override, and can reset or undo the logged entry",
+        "runner": "separate"
+      },
+      {
+        "path": "apps/mobile/tests/portionLogRoute.component.test.ts",
+        "case": "asks a signed-out person to sign in instead of logging",
+        "runner": "separate"
       }
     ],
     "dimensions": [
@@ -364,6 +399,11 @@
       {
         "path": "apps/mobile/tests/sundayWrap.test.ts",
         "case": "opens at 6 a.m. Sunday local time and covers seven complete prior dates",
+        "runner": "separate"
+      },
+      {
+        "path": "apps/mobile/tests/logHealth.component.test.ts",
+        "case": "edits one daily goal from the Today card, with no Daily | Weekly choice (D1)",
         "runner": "separate"
       }
     ],
