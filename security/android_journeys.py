@@ -69,15 +69,6 @@ def answer_android(root):
     return False
 
 
-def close_developer_menu(root):
-    """Development builds open their own menu on the first start. It isn't part of Relish."""
-    if find(root, re.compile("^Runtime version: ")) is None:
-        return False
-    tap_node(find(root, "Close"))
-    time.sleep(1)
-    return True
-
-
 def screen():
     """What is on the screen now. An old copy is never read again when Android can't make a new one."""
     for _ in range(20):
@@ -87,7 +78,7 @@ def screen():
         except (subprocess.SubprocessError, ET.ParseError):
             time.sleep(0.5)
             continue
-        if not answer_android(root) and not close_developer_menu(root):
+        if not answer_android(root):
             return root
     raise AssertionError("Android could not describe the screen")
 
@@ -203,8 +194,15 @@ def fresh(plan):
     clear()
 
 
+# A development build shows its own menu at first, and a floating button that would cover Relish's Skip.
+MENU = "".join(f'<boolean name="{name}" value="{value}" />' for name, value in
+               (("showFab", "false"), ("showsAtLaunch", "false"), ("isOnboardingFinished", "true")))
+
+
 def clear():
     shell(f"am force-stop {PACKAGE}; pm clear {PACKAGE}")
+    shell(f"echo '<map>{MENU}</map>' | run-as {PACKAGE} sh -c "
+          "'mkdir -p shared_prefs && cat > shared_prefs/expo.modules.devmenu.sharedpreferences.xml'")
     shell(f"pm grant {PACKAGE} android.permission.CAMERA")
     launch()
     wait_for("Get started", 240)
@@ -227,7 +225,8 @@ def set_clock(when):
 
 
 def tab(name):
-    tap(re.compile(rf"^{name}(,|$)"))
+    # Android puts a tab's icon before its name.
+    tap(re.compile(rf"^(\W, )?{name}(,|$)"))
 
 
 def kitchen(section):

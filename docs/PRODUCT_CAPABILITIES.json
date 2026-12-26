@@ -28,6 +28,11 @@
         "path": "apps/mobile/tests/onboarding.test.ts",
         "case": "saves and reads back the answers",
         "runner": "separate"
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "diet choices from the first tour still decide which version opens after a restart",
+        "runner": "device"
       }
     ],
     "dimensions": [
@@ -68,6 +73,11 @@
         "path": "code_checks/server.test.js",
         "case": "a blank or black photo is reported as unusable, works for older apps, and gives the free photo back",
         "runner": "node"
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "a photo offers dishes to choose from before any recipe opens",
+        "runner": "device"
       }
     ],
     "dimensions": [
@@ -114,6 +124,11 @@
         "path": "apps/mobile/tests/textSearch.test.ts",
         "case": "\"tea\" finds tea, never steak",
         "runner": "separate"
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "a diet filter keeps to recipes that fit, and a recipe shows its allergens and the allergen notice",
+        "runner": "device"
       }
     ],
     "dimensions": [
@@ -165,6 +180,11 @@
         "path": "apps/mobile/tests/kitchenSaved.component.test.ts",
         "case": "keeps the recipes on screen when a later refresh fails, with Try again",
         "runner": "separate"
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "a saved recipe keeps its folder after a restart and returns on a new phone",
+        "runner": "device"
       }
     ],
     "dimensions": [
@@ -200,6 +220,11 @@
         "path": "apps/mobile/tests/myRecipeScreen.component.test.ts",
         "case": "says what's missing, then saves a typed recipe to My Recipes and opens it",
         "runner": "separate"
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "a personal recipe with something missing is refused, then saves and reopens after a restart",
+        "runner": "device"
       }
     ],
     "dimensions": [
@@ -241,6 +266,11 @@
         "path": "apps/mobile/tests/kitchenPantry.component.test.ts",
         "case": "adds missing ingredients once, says so on the card, and offers View shopping list",
         "runner": "separate"
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "the pantry finds recipes and adds only the ingredients that are missing, once",
+        "runner": "device"
       }
     ],
     "dimensions": [
@@ -286,6 +316,11 @@
         "path": "apps/mobile/tests/planFindings.test.ts",
         "case": "are kept with the plan and used for its shopping list",
         "runner": "separate"
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "a planned dinner fills the shopping list with its amounts, and Undo returns the one item removed",
+        "runner": "device"
       }
     ],
     "dimensions": [
@@ -353,6 +388,11 @@
         "path": "apps/mobile/tests/portionLogRoute.component.test.ts",
         "case": "asks a signed-out person to sign in instead of logging",
         "runner": "separate"
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "logged portions change the day's calories and macros, unknown amounts stay unknown, and a restart keeps both",
+        "runner": "device"
       }
     ],
     "dimensions": [
@@ -405,6 +445,11 @@
         "path": "apps/mobile/tests/logHealth.component.test.ts",
         "case": "edits one daily goal from the Today card, with no Daily | Weekly choice (D1)",
         "runner": "separate"
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "the weekly recap opens on Sunday outside the daily log and leaves days without records empty",
+        "runner": "device"
       }
     ],
     "dimensions": [
@@ -446,6 +491,11 @@
         "path": "code_checks/premium_tools.test.js",
         "case": "Premium that can't be checked is a 503, not a free pass",
         "runner": "node"
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "a free account is offered Premium, and a plan that can't be checked is never treated as a refusal",
+        "runner": "device"
       }
     ],
     "dimensions": [

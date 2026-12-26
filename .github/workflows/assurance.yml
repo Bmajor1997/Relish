@@ -51,7 +51,7 @@ jobs:
           tr '\0' '\n' < "$RUNNER_TEMP/changed-paths-zero" > "$RUNNER_TEMP/changed-paths"
           for scope in mobile web motion; do
             case "$scope" in
-              mobile) pattern='^(apps/mobile/|security/|code_checks/|package|\.github/)' ;;
+              mobile) pattern='^(apps/mobile/|server/|scripts/|docs/(PRODUCT_CAPABILITIES|FUNCTIONAL_GAPS)|security/|code_checks/|package|\.github/)' ;;
               web) pattern='^(admin/|app_parts/|browser_checks/|votic_|browser_check_settings|package|security/|code_checks/|[^/]+\.(css|html)|\.github/)' ;;
               motion) pattern='^(apps/motion-studio/|apps/mobile/src/motion/|\.github/)' ;;
             esac
@@ -71,6 +71,8 @@ jobs:
   app:
     needs: changes
     uses: ./.github/workflows/app-checks.yml # zizmor: ignore[self-repository] -- compatible with pinned actionlint
+    with:
+      journeys: ${{ needs.changes.outputs.mobile == 'true' }}
   native:
     needs: changes
     if: needs.changes.outputs.native_platform != 'none'

@@ -9,6 +9,7 @@ import subprocess
 
 INVENTORY = "docs/PRODUCT_CAPABILITIES.json"
 REGISTER = "docs/FUNCTIONAL_GAPS.json"
+DEVICE = "security/android_journeys.py"
 DIMENSIONS = "controls integration persistence accessibility recovery contract".split()
 FLAGS = re.compile(r"\b(?:unimplemented!|todo!)\(|throw new Error\(['\"](?:not implemented|placeholder)|on(?:Click|Press|Submit)=\{\(\) => \{\}\}|catch\s*(?:\([^)]*\))?\s*\{\s*\}", re.I)
 
@@ -62,7 +63,8 @@ def validate(caps, gaps):
         unique(cap["verification"], "case")
         for test in cap["verification"]:
             path, name = test["path"], test["case"]
-            expected = "node" if path.endswith(".test.js") else "cargo" if path.endswith(".rs") else "separate"
+            expected = ("node" if path.endswith(".test.js") else "cargo" if path.endswith(".rs")
+                        else "device" if path == DEVICE else "separate")
             require(test["runner"] == expected, path)
             source = read(path)
             if expected == "node":
@@ -79,6 +81,12 @@ def validate(caps, gaps):
             require(gap["severity"] in ("P0", "P1"), gap["id"])
         if gap["status"] == "resolved":
             require(gap["resolution"], gap["id"])
+
+
+def device_results(log):
+    """Results of the journeys on the installed Android app, from the file android_journeys.py writes."""
+    return [(DEVICE, item["name"], "passed" if item["ok"] is True else "failed")
+            for item in (json.loads(log) if log else [])]
 
 
 def ui_results(log):
@@ -105,7 +113,7 @@ def ui_results(log):
 
 def outcome(test, log, suite, ui):
     case = re.escape(test["case"])
-    if suite == "ui" and test["runner"] == "separate":
+    if (suite, test["runner"]) in (("ui", "separate"), ("device", "device")):
         hits = [status for file, title, status in ui
                 if file in (test["path"], test["path"].removeprefix("browser/")) or file.endswith("/" + test["path"])
                 if title == test["case"]]
@@ -134,8 +142,9 @@ def inspect_sources(paths):
 def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("--log", type=Path)
-    cli.add_argument("--suite", choices=["node", "cargo", "ui"], default="node")
-    cli.add_argument("--companion", type=Path, help="UI report for the same checkout")
+    cli.add_argument("--suite", choices=["node", "cargo", "ui", "device"], default="node")
+    cli.add_argument("--companion", type=Path, action="append", default=[],
+                     help="Report of another suite for the same checkout. Repeat for each suite")
     cli.add_argument("--manual", type=Path, help="Independent manual observations for this checkout")
     cli.add_argument("--previous", type=Path)
     args = cli.parse_args()
@@ -147,7 +156,7 @@ def main():
     require(all(cap["id"].startswith(repo.upper() + "-") for cap in caps), "Wrong product")
     log = args.log.read_text() if args.log and args.log.exists() else ""
     log = re.sub(r"\x1b\[[0-9;]*m","",log)
-    ui = ui_results(log) if args.suite == "ui" else []
+    ui = ui_results(log) if args.suite == "ui" else device_results(log) if args.suite == "device" else []
     base = os.getenv("COMPARISON_SHA") or git("rev-parse","HEAD^")
     require(re.fullmatch("[0-9a-f]{40}", base), "Invalid comparison SHA")
     changes = set(git("diff","--name-only","--no-renames",base,sha).splitlines())
@@ -157,13 +166,14 @@ def main():
         require(prior["suite"] == args.suite and prior["repository"] == repo and prior["regression"] == "passed"
                 and prior["sha"] == base, "Expected successful report for comparison commit")
         previous = prior["journeys"]
-    companion = {}
-    if args.companion:
-        other = json.loads(args.companion.read_text())
-        require(args.suite != "ui" and other["suite"] == "ui" and other["sha"] == sha
+    companions = {}
+    for path in args.companion:
+        other = json.loads(path.read_text())
+        runner = {"ui": "separate", "device": "device"}.get(other["suite"])
+        require(runner and other["suite"] != args.suite and runner not in companions and other["sha"] == sha
                 and other["repository"] == repo and other["regression"] == "passed",
-                "Expected successful UI report for this commit")
-        companion = other["journeys"]
+                "Expected one successful UI or device report for this commit")
+        companions[runner] = other["journeys"]
     errors, journeys, sources = [], {}, set()
     for path in changes:
         if (path.endswith((".js", ".tsx", ".ts", ".rs")) and Path(path).is_file()
@@ -174,13 +184,12 @@ def main():
         key = cap["id"]
         sources.update(cap["implementation"])
         tests = [dict(t, result=outcome(t, log, args.suite, ui)) for t in cap["verification"]]
-        if companion:
-            for test in tests:
-                if test["runner"] == "separate":
-                    matches = [t for t in companion[key]["tests"]
-                               if t["path"] == test["path"] and t["case"] == test["case"]]
-                    require(len(matches) == 1, f"Missing or ambiguous UI result for {key}")
-                    test["result"] = matches[0]["result"]
+        for test in tests:
+            if test["runner"] in companions:
+                matches = [t for t in companions[test["runner"]][key]["tests"]
+                           if t["path"] == test["path"] and t["case"] == test["case"]]
+                require(len(matches) == 1, f"Missing or ambiguous companion result for {key}")
+                test["result"] = matches[0]["result"]
         passed = [t["case"] for t in tests if t["result"] == "passed"]
         for test in tests:
             if test["result"] not in ("separate suite, result uncollected", "passed"):

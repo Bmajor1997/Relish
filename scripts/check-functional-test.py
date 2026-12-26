@@ -1,9 +1,12 @@
 """Negative controls for evidence collection. No application or provider access."""
 import copy
 import json
+import os
 from pathlib import Path
 import runpy
+import tempfile
 import unittest
+from unittest import mock
 
 audit = runpy.run_path("scripts/check-functional.py")
 
@@ -28,6 +31,16 @@ class FunctionalEvidence(unittest.TestCase):
             for output in ("",line+"\n"+line,"test saves ... ignored","﹣ saves (2ms)"):
                 self.assertNotEqual(audit["outcome"](test,output,runner,{}),"passed")
 
+    def test_device_results_must_name_one_passed_journey(self):
+        test = {"path":audit["DEVICE"], "case":"opens", "runner":"device"}
+        def result(*items):
+            log = json.dumps([{"name":name, "ok":ok} for name, ok in items])
+            return audit["outcome"](test, log, "device", audit["device_results"](log))
+        self.assertEqual(result(("opens",True)), "passed")
+        for items in ((), (("opens",False),), (("opens",True),("opens",True)), (("other",True),)):
+            self.assertNotEqual(result(*items), "passed")
+        self.assertEqual(audit["outcome"](test, "", "node", []), "separate suite, result uncollected")
+
     def test_skips_do_not_disappear(self):
         test = {"case":"saves","runner":"node"}
         for skipped in ("﹣ saves (1ms) # SKIP", "✔ saves (1ms) # TODO"):
@@ -51,6 +64,47 @@ class FunctionalEvidence(unittest.TestCase):
         test = {"path":"tests/editor.ts", "case":"saves", "runner":"separate"}
         result = audit["outcome"](test,"","ui",[("tests/list.ts","saves","passed")])
         self.assertNotEqual(result,"passed")
+
+    def test_every_suite_and_platform_is_needed_to_verify(self):
+        caps = json.loads(Path(audit["INVENTORY"]).read_text())
+        cap = next(c for c in caps if {t["runner"] for t in c["verification"]} == {"node", "separate", "device"})
+        sha = audit["git"]("rev-parse", "HEAD")
+        report = Path("functional-report.json")
+        before = report.read_bytes() if report.exists() else None
+        with tempfile.TemporaryDirectory() as folder:
+            def write(name, data):
+                path = Path(folder, name)
+                path.write_text(data if isinstance(data, str) else json.dumps(data))
+                return str(path)
+            def companion(suite, runner):
+                journeys = {c["id"]: {"tests": [dict(t, result="passed") for t in c["verification"]
+                                                 if t["runner"] == runner]} for c in caps}
+                return write(suite, {"suite":suite, "sha":sha, "repository":"Relish",
+                                     "regression":"passed", "journeys":journeys})
+            log = write("node", "\n".join(sorted({f'✔ {t["case"]} (1ms)' for c in caps
+                                                    for t in c["verification"] if t["runner"] == "node"})))
+            manual = write("manual", [dict(capability=cap["id"], sha=sha, criteria=cap["acceptance"], result="passed",
+                                           platform=platform, version="1", procedure="p", observed="o",
+                                           reviewer="r", evidence="e") for platform in cap["platforms"]])
+            ui, device = companion("ui", "separate"), companion("device", "device")
+            def status(*companions):
+                args = ["check", "--suite", "node", "--log", log, "--manual", manual]
+                for path in companions:
+                    args += ["--companion", path]
+                quiet = {k: v for k, v in os.environ.items() if k != "GITHUB_STEP_SUMMARY"}
+                with mock.patch("sys.argv", args), mock.patch("builtins.print"), mock.patch.dict(os.environ, quiet, clear=True):
+                    audit["main"]()
+                return json.loads(report.read_text())["journeys"][cap["id"]]["status"]
+            try:
+                self.assertEqual(status(ui, device), "verified operational")
+                self.assertEqual(status(ui), "implemented, runtime unverified")
+                self.assertEqual(status(device), "implemented, runtime unverified")
+                with self.assertRaises(ValueError):
+                    status(ui, ui)
+            finally:
+                report.unlink(missing_ok=True)
+                if before is not None:
+                    report.write_bytes(before)
 
 
 if __name__ == "__main__":
