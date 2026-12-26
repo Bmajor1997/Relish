@@ -344,3 +344,15 @@ test("a trusted Claude approval counts only while Codex is out of usage and has 
   ])
     assert.equal(policy.evaluate_review({ ...data, ...change }).ready, false, JSON.stringify(change));
 });
+
+test("a finished Claude review refreshes every open pull request, and other runs only their own", async () => {
+  const { workflow } = await workflow_harness();
+  const script = workflow.split("          script: |\n")[1].split("\n  review:\n")[0].split("\n").map(line => line.slice(12)).join("\n");
+  const run = new Function("github", "context", `return (async () => {${script}\n})();`);
+  const [first, second, main] = ["a", "b", "c"].map(letter => letter.repeat(40));
+  const github = { rest: { pulls: { list: {} } }, paginate: async () => [{ number: 1, head: { sha: first } }, { number: 2, head: { sha: second } }] };
+  const select = (name, head_sha) => run(github, { repo: {}, eventName: "workflow_run", payload: { workflow_run: { name, head_sha } } });
+  assert.deepEqual(await select("Claude fallback review", main), [1, 2]);
+  assert.deepEqual(await select("Assurance", second), [2]);
+  assert.deepEqual(await select("Assurance", main), [0]);
+});
