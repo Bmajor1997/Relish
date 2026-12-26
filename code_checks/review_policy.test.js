@@ -69,7 +69,7 @@ test("owner-authored Claude receipts cannot prove independent fallback approval"
 
 test("the trusted workflow runs the same policy covered by these tests", async () => {
   const { readFileSync } = await import("node:fs");
-  const source = readFileSync(new URL("../security/review-policy.cjs", import.meta.url), "utf8").replaceAll("\r\n", "\n").replace("module.exports = { evaluate_review };", "").trim();
+  const source = readFileSync(new URL("../security/review-policy.cjs", import.meta.url), "utf8").replaceAll("\r\n", "\n").replace(/module\.exports = .*/, "").trim();
   const workflow = readFileSync(new URL("../.github/workflows/review-readiness.yml", import.meta.url), "utf8").replaceAll("\r\n", "\n");
   const inline = workflow.split("          script: |\n").at(-1).split("\n").map(line => line.slice(12)).join("\n");
   assert.ok(inline.includes(source));
@@ -137,7 +137,7 @@ test("workflow publishes a commit status only from trusted refs and fails closed
   assert.match(workflow, /github.ref == format\('refs\/heads\/\{0\}', github.event.repository.default_branch\)/);
   assert.doesNotMatch(workflow, /^  pull_request(?:_review)?:/m);
   assert.doesNotMatch(workflow, /^  pull_request_target:/m);
-  assert.match(workflow, /workflows: \[Assurance\]/);
+  assert.match(workflow, /workflows: \[Assurance, Claude fallback review\]/);
   assert.doesNotMatch(workflow, /github\.rest\.checks\.(create|update)/);
   await execute();
   assert.deepEqual(statuses.map((status) => status.state), ["pending", "success"]);
@@ -323,4 +323,24 @@ test("scheduled and event checks serialize per PR without a shared pending slot"
   assert.deepEqual(await select(github, event), [0], "stale and main runs do not recheck unrelated PRs");
   delete event.payload.workflow_run.head_sha;
   await assert.rejects(select(github, event), /Missing or invalid triggering revision/);
+});
+
+test("a trusted Claude approval counts only while Codex is out of usage and has no findings here", () => {
+  const head = "a".repeat(40);
+  const notice = { user: bot, body: "You have reached your Codex usage limits for code reviews. See the dashboard." };
+  const data = { head, comments: [notice], reviews: [], threads: [], claude_approved: true };
+  const result = policy.evaluate_review(data);
+  assert.equal(result.ready, true);
+  assert.equal(result.reviewer, "Claude Code");
+  assert.equal(result.reviewed, head);
+  for (const change of [
+    { claude_approved: false },
+    { claude_approved: undefined },
+    { comments: [] },
+    { comments: [{ ...notice, user: { id: 5, type: "User" } }] },
+    { threads: [{ isResolved: false }] },
+    { comments: [notice, summary(head, true)] },
+    { reviews: [{ user: bot, commit_id: head, state: "CHANGES_REQUESTED" }] },
+  ])
+    assert.equal(policy.evaluate_review({ ...data, ...change }).ready, false, JSON.stringify(change));
 });

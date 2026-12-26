@@ -41,7 +41,7 @@ all of them.
 
 - Every requirement is met and has evidence: a test, a check or a described manual run.
 - **Required assurance** passes on the final commit, and an independent reviewer has approved that commit. Codex reviews
-  first. The agent that wrote a change never counts as its reviewer.
+  first, or the [Claude fallback](docs/REVIEW_FALLBACK.md) when Codex is out of usage. The agent that wrote a change never counts as its reviewer.
 - After the merge, the workflows on `main` pass for the merged commit. If one fails, fix it through a new pull request.
 
 ## The checks themselves
