@@ -117,7 +117,11 @@ export function create_log_archive(storage: KeyValueStorage, uid: string, recent
       for (const entry of next) (months.get(home.get(entry.id) ?? "") ?? recent).push(entry);
 
       if (recent.length > RECENT_MAX) {
-        const oldest = [...recent].sort((a, b) => a.at.localeCompare(b.at)).slice(0, recent.length - RECENT_KEPT);
+        // An entry being added stays recent: in its month first, it would show even when the save then failed.
+        const oldest = recent
+          .filter((entry) => recent_ids.has(entry.id))
+          .sort((a, b) => a.at.localeCompare(b.at))
+          .slice(0, recent.length - RECENT_KEPT);
         const moved = new Set<LogEntry>();
         for (const entry of oldest) {
           const month = month_of(entry);

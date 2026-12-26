@@ -227,10 +227,14 @@ describe("a log of any length", () => {
     d.setDate(d.getDate() - (Math.floor((count - 1) / 3) - Math.floor(i / 3)));
     return local_at(d);
   };
+  // The first entries are put in storage as saved, since adding hundreds one by one is slow on CI. The last few are added.
   async function filled(storage: ReturnType<typeof memory_storage>, uid: string, count: number) {
+    const entry = (i: number) =>
+      ({ kind: "meal", recipe: CHANA, version: "Regular", amount: 1, at: day_of(i, count), calories: i + 1 }) as const;
+    const stored = Array.from({ length: Math.min(count - 5, RECENT_MAX - 2) }, (_, i) => ({ ...entry(i), id: ids() }));
+    storage.data.set(log_storage_name(uid), JSON.stringify(stored));
     const log = create_portion_log(storage, uid, { new_id: ids });
-    for (let i = 0; i < count; i++)
-      await log.add({ kind: "meal", recipe: CHANA, version: "Regular", amount: 1, at: day_of(i, count), calories: i + 1 });
+    for (let i = stored.length; i < count; i++) await log.add(entry(i));
     return log;
   }
 
@@ -276,7 +280,8 @@ describe("a log of any length", () => {
     expect(await small.get_sunday_wrap(sunday)).not.toBeNull();
   });
 
-  it("loses and repeats nothing when saving stops at any point of a move, and says the phone couldn't save", async () => {
+  // The second date is older than every entry already there, so the added entry is itself among the oldest.
+  it.each([AT, "2001-01-01T12:00"])("loses and repeats nothing when saving stops at any point of a move, adding %s", async (at) => {
     for (let fail_at = 1; ; fail_at++) {
       const storage = memory_storage();
       const start = Array.from({ length: RECENT_MAX }, (_, i) => ({
@@ -294,7 +299,7 @@ describe("a log of any length", () => {
         await save(key, value);
       };
       const log = create_portion_log(storage, "u1", { new_id: ids });
-      const adding = log.add_manual({ kind: "meal", name: "One more", at: AT });
+      const adding = log.add_manual({ kind: "meal", name: "One more", at });
       if (
         writes < fail_at &&
         (await adding.then(
@@ -310,7 +315,7 @@ describe("a log of any length", () => {
       await expect(adding).rejects.toThrow("Couldn't save your log");
       expect((await log.list()).map((e) => e.id).sort()).toEqual(start.map((e) => e.id).sort());
       storage.setItem = save;
-      await log.add_manual({ kind: "meal", name: "One more", at: AT });
+      await log.add_manual({ kind: "meal", name: "One more", at });
       expect(await log.list()).toHaveLength(RECENT_MAX + 1);
     }
   });
@@ -321,7 +326,11 @@ describe("a log of any length", () => {
     await create_portion_log(storage, "bob", { new_id: ids }).add_manual({ kind: "meal", name: "Rice", at: AT });
     const month = [...storage.data.keys()].find((key) => key.includes("log-archive"))!.slice(-7);
     storage.data.set(log_archive_storage_name("u1", month), "{damaged");
-    for (let i = 0; i < RECENT_MAX; i++) await log.add_manual({ kind: "meal", name: "Old", at: `${month}-02T08:00` });
+    const old = { kind: "meal", name: "Old", at: `${month}-02T08:00` } as const;
+    const recent = JSON.parse(storage.data.get(log_storage_name("u1"))!) as unknown[];
+    recent.push(...Array.from({ length: RECENT_MAX }, () => ({ ...old, manual: true, id: ids() })));
+    storage.data.set(log_storage_name("u1"), JSON.stringify(recent));
+    await log.add_manual(old);
     expect(storage.data.get(log_archive_storage_name("u1", month))).toBe("{damaged");
     await clear_account_device_data(storage, "u1", () => {});
     expect([...storage.data.keys()].filter((key) => key.includes("u1"))).toEqual([]);

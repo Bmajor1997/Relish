@@ -489,7 +489,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   const [original_ai, set_original_ai] = useState<boolean | undefined>(undefined);
   const base = addition && original ? original : recipe;
   // The standard recipe that was on screen before a diet version, so switching back never asks the server again.
-  const [standard, set_standard] = useState<{ recipe: Recipe; ai?: boolean } | null>(null);
+  const [standard, set_standard] = useState<{ recipe: Recipe; ai?: boolean; unchecked?: boolean } | null>(null);
   // The recipe the Lighter version replaced, while it shows; tapping Lighter again goes straight back to it.
   const [lighter_from, set_lighter_from] = useState<Recipe | null>(null);
 
@@ -641,7 +641,11 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
       const regular = current.bundledId ? bundled_version(current.bundledId, null)?.recipe : undefined;
       const standard_now =
         standard ??
-        (diet === null ? { recipe: base, ai: addition ? original_ai : current.ai } : regular ? { recipe: regular, ai: current.ai } : null);
+        (diet === null
+          ? { recipe: base, ai: addition ? original_ai : current.ai, unchecked: current.uncheckedRecipe === base }
+          : regular
+            ? { recipe: regular, ai: current.ai }
+            : null);
       // Remembers the standard recipe the first time a diet version replaces it.
       const keep_standard = () => {
         if (same && !standard && standard_now) set_standard(standard_now);
@@ -652,7 +656,13 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         set_original(null);
         set_diet(null);
         set_standard(null);
-        set_current({ ...current, recipe: standard.recipe, ai: standard.ai, savedId: null });
+        set_current({
+          ...current,
+          recipe: standard.recipe,
+          uncheckedRecipe: standard.unchecked ? standard.recipe : undefined,
+          ai: standard.ai,
+          savedId: null,
+        });
         return;
       }
       // A dish from the bundled collection has hand-written vegetarian and vegan versions: shown at once, offline.

@@ -593,6 +593,7 @@ describe("a typed dish name Recipeak doesn't have", () => {
   });
 
   it("says when the second check didn't finish", async () => {
+    mocks.camera.photosLeft = null; // a subscriber, who can open the vegan version
     await open(ready(PASTA, "meal"));
     await type_name("Ube cheesecake");
     mocks.recipe.mockResolvedValueOnce({
@@ -602,6 +603,17 @@ describe("a typed dish name Recipeak doesn't have", () => {
     });
     await press("Make AI recipe and photo");
     expect(text()).toContain("Ube cheesecake");
+    expect(text()).toContain("this recipe was not double-checked");
+    // A checked diet version doesn't carry the warning, and going back to this recipe brings it back.
+    mocks.recipe.mockResolvedValueOnce({
+      recipe: { ...PASTA, title: "Vegan ube cheesecake" },
+      image: { status: "unavailable", url: null },
+      checked: true,
+    });
+    await press("vegan");
+    expect(text()).toContain("Vegan ube cheesecake");
+    expect(text()).not.toContain("not double-checked");
+    await press("vegan");
     expect(text()).toContain("this recipe was not double-checked");
   });
 });
