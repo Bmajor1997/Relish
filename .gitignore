@@ -32,3 +32,7 @@ apps/mobile/expo-env.d.ts
 # Generated coverage reports and Python caches
 coverage/
 **/__pycache__/
+
+# Mutation test output
+.mutation-tmp/
+mutation/reports/

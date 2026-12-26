@@ -5,7 +5,7 @@ const nodeGlobals = {
 };
 
 export default [
-  { ignores: ["node_modules/**", "apps/mobile/**", "coverage/**"] },
+  { ignores: ["node_modules/**", ".mutation-tmp/**", "apps/mobile/**", "coverage/**"] },
   {
     files: ["**/*.js"],
     languageOptions: { ecmaVersion: "latest", sourceType: "module", globals: nodeGlobals },

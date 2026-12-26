@@ -17,7 +17,10 @@ updates:
 
   # Backend dependencies.
   - package-ecosystem: npm
-    directory: /
+    directories:
+      - /
+      # Runs beside the review token, so the safeguard check stops its updates until someone gives a reason.
+      - /.github/reviewer
     schedule:
       interval: weekly
       day: monday

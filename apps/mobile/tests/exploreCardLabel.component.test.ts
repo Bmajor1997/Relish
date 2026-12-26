@@ -182,6 +182,9 @@ const show = () =>
     tree!.update(createElement(ExploreScreen));
   });
 beforeEach(() => {
+  // Explore adds a "Dry January" row in January, so the date is fixed for tests that list the rows.
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date(2026, 11, 5, 12));
   mocks.params = {};
   mocks.photos_left = 3;
   mocks.diets = [];
@@ -207,6 +210,14 @@ beforeEach(() => {
 afterEach(async () => {
   await act(async () => tree?.unmount());
   tree = undefined;
+  vi.useRealTimers();
+});
+
+it("adds the Dry January row in January", async () => {
+  vi.setSystemTime(new Date(2027, 0, 5, 12));
+  await render();
+  expect(see_alls()).toContain("Dry January");
+  expect(new Set(see_alls()).size).toBe(see_alls().length);
 });
 
 it("opens with Meals and Drinks rows, each collection once, with accessible See all and bounded horizontal lists", async () => {

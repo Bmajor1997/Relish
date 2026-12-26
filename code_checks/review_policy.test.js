@@ -69,7 +69,7 @@ test("owner-authored Claude receipts cannot prove independent fallback approval"
 
 test("the trusted workflow runs the same policy covered by these tests", async () => {
   const { readFileSync } = await import("node:fs");
-  const source = readFileSync(new URL("../security/review-policy.cjs", import.meta.url), "utf8").replaceAll("\r\n", "\n").replace("module.exports = { evaluate_review };", "").trim();
+  const source = readFileSync(new URL("../security/review-policy.cjs", import.meta.url), "utf8").replaceAll("\r\n", "\n").replace(/module\.exports = .*/, "").trim();
   const workflow = readFileSync(new URL("../.github/workflows/review-readiness.yml", import.meta.url), "utf8").replaceAll("\r\n", "\n");
   const inline = workflow.split("          script: |\n").at(-1).split("\n").map(line => line.slice(12)).join("\n");
   assert.ok(inline.includes(source));
@@ -100,7 +100,7 @@ async function workflow_harness() {
   const run = new AsyncFunction("github", "context", "core", "process", script);
   const head = "abc123";
   const statuses = [], messages = [], lookups = [];
-  const pr = { number: 7, state: "open", draft: false, head: { sha: head } };
+  const pr = { number: 7, state: "open", draft: false, head: { sha: head }, base: { ref: "main", repo: { default_branch: "main" } } };
   const evidence = { current_pr: pr, comments: [summary(head)], threads: [], legacy_checks: [], commit_statuses: [] };
   const rest = {
     pulls: { get: async () => ({ data: evidence.current_pr }), listReviews: async () => [], listCommentsForReview: async () => [] },
@@ -137,7 +137,7 @@ test("workflow publishes a commit status only from trusted refs and fails closed
   assert.match(workflow, /github.ref == format\('refs\/heads\/\{0\}', github.event.repository.default_branch\)/);
   assert.doesNotMatch(workflow, /^  pull_request(?:_review)?:/m);
   assert.doesNotMatch(workflow, /^  pull_request_target:/m);
-  assert.match(workflow, /workflows: \[Assurance\]/);
+  assert.match(workflow, /workflows: \[Assurance, Claude fallback review\]/);
   assert.doesNotMatch(workflow, /github\.rest\.checks\.(create|update)/);
   await execute();
   assert.deepEqual(statuses.map((status) => status.state), ["pending", "success"]);
@@ -323,4 +323,78 @@ test("scheduled and event checks serialize per PR without a shared pending slot"
   assert.deepEqual(await select(github, event), [0], "stale and main runs do not recheck unrelated PRs");
   delete event.payload.workflow_run.head_sha;
   await assert.rejects(select(github, event), /Missing or invalid triggering revision/);
+});
+
+test("a trusted Claude approval counts only while Codex is out of usage and has no findings here", () => {
+  const head = "a".repeat(40);
+  const notice = { user: bot, body: "You have reached your Codex usage limits for code reviews. See the dashboard." };
+  const data = { head, comments: [notice], reviews: [], threads: [], claude_approved: true };
+  const result = policy.evaluate_review(data);
+  assert.equal(result.ready, true);
+  assert.equal(result.reviewer, "Claude Code");
+  assert.equal(result.reviewed, head);
+  for (const change of [
+    { claude_approved: false },
+    { claude_approved: undefined },
+    { comments: [] },
+    { comments: [{ ...notice, user: { id: 5, type: "User" } }] },
+    { threads: [{ isResolved: false }] },
+    { comments: [notice, summary(head, true)] },
+    { reviews: [{ user: bot, commit_id: head, state: "CHANGES_REQUESTED" }] },
+  ])
+    assert.equal(policy.evaluate_review({ ...data, ...change }).ready, false, JSON.stringify(change));
+});
+
+test("a finished Claude review refreshes every open pull request, and other runs only their own", async () => {
+  const { workflow } = await workflow_harness();
+  const script = workflow.split("          script: |\n")[1].split("\n  review:\n")[0].split("\n").map(line => line.slice(12)).join("\n");
+  const run = new Function("github", "context", `return (async () => {${script}\n})();`);
+  const [first, second, main] = ["a", "b", "c"].map(letter => letter.repeat(40));
+  const github = { rest: { pulls: { list: {} } }, paginate: async () => [{ number: 1, head: { sha: first } }, { number: 2, head: { sha: second } }] };
+  const select = (name, head_sha) => run(github, { repo: {}, eventName: "workflow_run", payload: { workflow_run: { name, head_sha } } });
+  assert.deepEqual(await select("Claude fallback review", main), [1, 2]);
+  assert.deepEqual(await select("Assurance", second), [2]);
+  assert.deepEqual(await select("Assurance", main), [0]);
+});
+
+test("a Codex approval from before the base branch changed does not count", () => {
+  const head = "a".repeat(40);
+  const approval = { id: 1, user: bot, commit_id: head, state: "APPROVED", submitted_at: "2026-11-22T12:00:00Z" };
+  const base_change = (created_at, event = "base_ref_changed") => ({ event, created_at });
+  const ready = (events, evidence) => policy.evaluate_review({ head, threads: [], ...policy.current_evidence({ comments: [], reviews: [], ...evidence, events }) }).ready;
+  for (const evidence of [{ comments: [summary(head)] }, { comments: [summary(head)], reviews: [approval] }]) {
+    assert.equal(ready([], evidence), true);
+    assert.equal(ready([base_change("2026-11-22T13:00:00Z", "renamed")], evidence), true);
+    assert.equal(ready([base_change("2026-11-22T11:00:00Z")], evidence), true);
+    assert.equal(ready([base_change("2026-11-22T13:00:00Z")], evidence), false);
+    assert.equal(ready([base_change("2026-11-22T13:00:00Z", "automatic_base_change_succeeded")], evidence), false);
+    assert.equal(ready([base_change("unreadable")], evidence), false);
+  }
+  const objection = { ...approval, state: "CHANGES_REQUESTED" };
+  assert.deepEqual(policy.current_evidence({ comments: [], reviews: [objection], events: [base_change("2026-11-22T13:00:00Z")] }).reviews, [objection]);
+  assert.deepEqual(policy.current_evidence({ comments: [], reviews: [approval], events: [base_change("2026-11-22T13:00:00Z")] }).reviews, []);
+});
+
+test("a pull request onto another branch gets no approval that could outlive a retarget", async () => {
+  for (const moved of ["before", "during"]) {
+    const { statuses, evidence, github, execute } = await workflow_harness();
+    const other = { ...evidence.current_pr, base: { ...evidence.current_pr.base, ref: "feature" } };
+    if (moved === "before") evidence.current_pr = other;
+    else {
+      const read = github.graphql;
+      github.graphql = async () => { evidence.current_pr = other; return read(); };
+    }
+    await execute();
+    assert.equal(statuses.at(-1).state, "failure", moved);
+  }
+});
+
+test("changing the base branch and back does not discard what Codex found", () => {
+  const head = "a".repeat(40);
+  const notice = { id: 2, user: bot, authentic: true, created_at: "2026-11-22T09:00:00Z", updated_at: "2026-11-22T09:00:00Z", body: "You have reached your Codex usage limits for code reviews. See the dashboard." };
+  const events = ["2026-11-22T13:00:00Z", "2026-11-22T14:00:00Z"].map(created_at => ({ event: "base_ref_changed", created_at }));
+  const ready = (found, happened) => policy.evaluate_review({ head, threads: [], claude_approved: true, ...policy.current_evidence({ comments: [notice, summary(head, found)], reviews: [], events: happened }) }).ready;
+  assert.equal(ready(true, []), false);
+  assert.equal(ready(true, events), false);
+  assert.equal(ready(false, events), true, "Claude's own approval of this commit still counts");
 });

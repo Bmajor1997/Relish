@@ -107,13 +107,12 @@ test("an invalidation during a shared subscription read cannot restore revoked a
     },
   });
   const first = authorize("alice"), second = authorize("alice");
-  const rejected = [assert.rejects(first, PremiumVerificationError), assert.rejects(second, PremiumVerificationError)];
   assert.equal(calls, 1, "concurrent requests share one verification");
   authorize.forget("alice");
   release(active);
-  await Promise.all(rejected);
+  assert.deepEqual(await Promise.all([first, second]), [false, false], "answered from a fresh check");
   assert.equal(await authorize("alice"), false, "the stale response did not repopulate the cache");
-  assert.equal(calls, 2);
+  assert.equal(calls, 3);
 });
 
 test("subscription caching cannot extend paid access past its expiry", async () => {
