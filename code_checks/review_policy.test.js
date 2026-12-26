@@ -388,3 +388,13 @@ test("a pull request onto another branch gets no approval that could outlive a r
     assert.equal(statuses.at(-1).state, "failure", moved);
   }
 });
+
+test("changing the base branch and back does not discard what Codex found", () => {
+  const head = "a".repeat(40);
+  const notice = { id: 2, user: bot, authentic: true, created_at: "2026-11-22T09:00:00Z", updated_at: "2026-11-22T09:00:00Z", body: "You have reached your Codex usage limits for code reviews. See the dashboard." };
+  const events = ["2026-11-22T13:00:00Z", "2026-11-22T14:00:00Z"].map(created_at => ({ event: "base_ref_changed", created_at }));
+  const ready = (found, happened) => policy.evaluate_review({ head, threads: [], claude_approved: true, ...policy.current_evidence({ comments: [notice, summary(head, found)], reviews: [], events: happened }) }).ready;
+  assert.equal(ready(true, []), false);
+  assert.equal(ready(true, events), false);
+  assert.equal(ready(false, events), true, "Claude's own approval of this commit still counts");
+});
