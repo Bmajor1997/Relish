@@ -93,13 +93,13 @@ def find(root, label):
     return found[-1] if found else None
 
 
-def next_below(label, node):
-    """The first matching control under another one, such as a card's own button."""
+def next_below(label, above):
+    """The first matching control under another one, such as a card's own button beside other cards'."""
     root = screen()
-    top = bounds(find(root, node))[1]
-    below = [node for node in root.iter("node") if (box := bounds(node)) and box[1] > top
+    left, top, right, _ = bounds(find(root, above))
+    below = [node for node in root.iter("node") if (box := bounds(node)) and box[1] > top and left <= box[0] < right
              and any(fits(text, label) for text in words(node))]
-    assert below, f"Expected {label!r} under {node!r}"
+    assert below, f"Expected {label!r} under {above!r}"
     return min(below, key=lambda node: bounds(node)[1])
 
 
@@ -294,6 +294,10 @@ def diet_choices():
 def photo_guesses():
     begin()
     tap("Snap")
+    # The button waits for the camera to start.
+    end = time.monotonic() + 60
+    while wait_for("Take photo").get("enabled") != "true":
+        assert time.monotonic() < end, "The camera did not start"
     tap("Take photo")
     tap(re.compile("^(Use photo|Find recipe|Get recipe)$"))
     wait_for(re.compile("French Toast"), 60)
@@ -379,7 +383,8 @@ def pantry_missing():
         fill("Ingredient", item)
         tap("Add to pantry")
         wait_for(f"Remove {item}")
-    card = re.compile(r"^Open Soft Scrambled Eggs\. Meal\. ")
+    scroll_to(re.compile(r"^Open Soft Scrambled Eggs\. Meal\. .*1 missing"))
+    card = "Show ingredients for Soft Scrambled Eggs"
     scroll_to(card)
     tap_node(next_below(re.compile("^Add missing ingredients"), card))
     scroll_tap(re.compile("^View shopping list"))
@@ -427,7 +432,7 @@ def plan_to_shopping():
 def daily_log():
     begin()
     open_recipe("French Toast")
-    scroll_tap(re.compile("^Add to log"))
+    scroll_tap("Log it")
     tap("Log 1 serving")
     scroll_tap("View log")
     one = number(text_of(ENTRY))
@@ -472,7 +477,7 @@ def weekly_wrap():
     set_clock(SATURDAY)
     begin()
     open_recipe("French Toast")
-    scroll_tap(re.compile("^Add to log"))
+    scroll_tap("Log it")
     tap("Log 1 serving")
     scroll_tap("View log")
     calories = number(text_of(ENTRY))
