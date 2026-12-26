@@ -24,6 +24,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          fetch-depth: 2
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -34,7 +35,23 @@ jobs:
         run: npm run lint
       # Includes security_edges.test.js: no real accounts, purchases, or paid AI calls are used.
       - name: Run backend and security tooling tests
-        run: npm run test:coverage
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run test:coverage | tee backend-results.log
+      - name: Check product journeys (node)
+        if: always()
+        working-directory: .
+        run: |
+          python3 scripts/check-functional-test.py
+          python3 scripts/check-functional.py --suite node --log backend-results.log
+      - name: Keep functional evidence (node)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: functional-node
+          path: functional-report.json
+          if-no-files-found: error
       - name: Run the tests as if it were 45 days from now
         # Catches a test with a fixed date before that date passes and blocks every pull request.
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -154,6 +171,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          fetch-depth: 2
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -168,7 +186,18 @@ jobs:
         run: npm run format:check
       # Includes checks that AI recipe ingredients do not automatically inherit a diet label.
       - name: Run mobile behavior tests with coverage
-        run: npm run test:coverage
+        run: npm run test:coverage -- --reporter=default --reporter=json --outputFile.json=ui-results.json
+      - name: Check product journeys (ui)
+        if: always()
+        working-directory: .
+        run: python3 scripts/check-functional.py --suite ui --log apps/mobile/ui-results.json
+      - name: Keep functional evidence (ui)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: functional-ui
+          path: functional-report.json
+          if-no-files-found: error
       - name: Run the tests as if it were 45 days from now
         # Catches a test with a fixed date before that date passes and blocks every pull request.
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
