@@ -32,7 +32,7 @@ jobs:
       # The native part changes only with these files. Screens come from the bundler, so most changes reuse it.
       - name: Reuse the development app when its native part is unchanged
         id: app
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: device-app.apk
           key: device-app-${{ hashFiles('apps/mobile/package-lock.json', 'apps/mobile/app.json', 'apps/mobile/app.config.*', 'apps/mobile/plugins/**', 'apps/mobile/assets/**', 'security/install-android-ndk.sh') }}
@@ -51,6 +51,12 @@ jobs:
           cd android
           ./gradlew :app:assembleDebug --no-daemon --max-workers=2 -PreactNativeArchitectures=x86_64
           cp app/build/outputs/apk/debug/app-debug.apk ../../../device-app.apk
+      - name: Keep the development app for the next run
+        if: steps.app.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: device-app.apk
+          key: ${{ steps.app.outputs.cache-primary-key }}
       - name: Enable emulator acceleration
         run: sudo chmod 666 /dev/kvm
       - name: Complete the journeys

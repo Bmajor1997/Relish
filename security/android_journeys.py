@@ -88,7 +88,9 @@ def shown(root):
 
 
 def find(root, label):
-    return next((node for node in root.iter("node") if bounds(node) and any(fits(text, label) for text in words(node))), None)
+    """The matching control in front: Android lists a screen that is covered before the one that covers it."""
+    found = [node for node in root.iter("node") if bounds(node) and any(fits(text, label) for text in words(node))]
+    return found[-1] if found else None
 
 
 def wait_for(label, seconds=30):
