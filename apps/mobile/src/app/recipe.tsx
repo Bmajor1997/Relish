@@ -487,6 +487,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   const [addition, set_addition] = useState<Addition | null>(null);
   const [original, set_original] = useState<Recipe | null>(null);
   const [original_ai, set_original_ai] = useState<boolean | undefined>(undefined);
+  const [original_unchecked, set_original_unchecked] = useState(false);
   const base = addition && original ? original : recipe;
   // The standard recipe that was on screen before a diet version, so switching back never asks the server again.
   const [standard, set_standard] = useState<{ recipe: Recipe; ai?: boolean; unchecked?: boolean } | null>(null);
@@ -642,7 +643,11 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
       const standard_now =
         standard ??
         (diet === null
-          ? { recipe: base, ai: addition ? original_ai : current.ai, unchecked: current.uncheckedRecipe === base }
+          ? {
+              recipe: base,
+              ai: addition ? original_ai : current.ai,
+              unchecked: addition ? original_unchecked : current.uncheckedRecipe === base,
+            }
           : regular
             ? { recipe: regular, ai: current.ai }
             : null);
@@ -776,7 +781,13 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
       if (next === addition && original) {
         set_addition(null);
         set_original(null);
-        set_current({ ...current, recipe: original, savedId: null, ai: original_ai });
+        set_current({
+          ...current,
+          recipe: original,
+          uncheckedRecipe: original_unchecked ? original : undefined,
+          savedId: null,
+          ai: original_ai,
+        });
         return;
       }
       const active = recipe_requests.begin();
@@ -788,8 +799,11 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         if (!active()) return;
         set_original(from);
         set_original_ai(current.ai);
+        const unchecked = original ? original_unchecked : current.uncheckedRecipe === recipe;
+        set_original_unchecked(unchecked);
         set_addition(next);
-        set_current({ ...current, recipe: made, savedId: null, ai: true });
+        // Rewritten from that recipe with no second check, so it is no more checked than it.
+        set_current({ ...current, recipe: made, uncheckedRecipe: unchecked ? made : undefined, savedId: null, ai: true });
       } catch (error) {
         if (!active()) return;
         if (error instanceof ApiError && error.needsUpgrade) router.push({ pathname: "/upgrade", params: { reason: error.upgradeReason } });
@@ -949,6 +963,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     saved_id: current.savedId,
     bundled_id: bundled_cover_id,
     ai: current.ai,
+    unchecked: current.uncheckedRecipe === recipe,
     mine,
   });
   // The bottom bar holds the stepper, Save and Start cooking. On phone widths Save puts its word under its icon and the

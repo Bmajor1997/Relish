@@ -37,11 +37,13 @@ export function first_working(addresses: (string | null)[], failed: string[]): s
 /** The recipe screen's state for reopening a recipe made with AI from Recently viewed. */
 export function generated_as_current(entry: Generated): Extract<CurrentRecipe, { status: "ready" }> {
   const image = entry.image_url ? ({ status: "ready", url: entry.image_url } as const) : NO_IMAGE;
+  // Kept on the phone, maybe before the server added allergens from the ingredients: checked again here.
+  const recipe = with_ingredient_allergens(entry.recipe);
   return {
     status: "ready",
     kind: entry.kind,
-    // Kept on the phone, maybe before the server added allergens from the ingredients: checked again here.
-    recipe: with_ingredient_allergens(entry.recipe),
+    recipe,
+    ...(entry.unchecked ? { uncheckedRecipe: recipe } : {}),
     guesses: [{ name: entry.name, confidence: "high", image }],
     selected: 0,
     image,
@@ -73,6 +75,7 @@ export function record_viewed(
           name,
           recipe: current.recipe,
           image_url: current.image.status === "ready" ? current.image.url : ready_path,
+          ...(current.uncheckedRecipe === current.recipe ? { unchecked: true } : {}),
         }
       : null;
   if (entry) void recent.add(entry).catch(() => {});

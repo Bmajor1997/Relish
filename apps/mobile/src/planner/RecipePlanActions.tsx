@@ -24,6 +24,8 @@ type Props = {
   bundled_id?: string;
   /** Made with AI: kept with the planned copy, so it reopens with its reminder to check it. */
   ai?: boolean;
+  /** Its second check didn't finish: kept with the planned copy too. */
+  unchecked?: boolean;
   /** The person's own recipe, so the planned copy stays theirs. */
   mine?: boolean;
 };
@@ -31,7 +33,7 @@ type Props = {
 type Where = "row" | "ingredients";
 
 /** Returns the meal-plan and shopping controls for their places on the recipe screen. */
-export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled_id, ai, mine }: Props): {
+export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled_id, ai, unchecked, mine }: Props): {
   /** "Plan" for the action row. */
   plan_action: ReactNode;
   /** "Shop" for the action row: adds the missing ingredients. */
@@ -67,7 +69,7 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
     set_busy(true);
     set_problem(null);
     try {
-      await plan?.add(target, { kind, recipe, saved_id, bundled_id, servings, ai, mine });
+      await plan?.add(target, { kind, recipe, saved_id, bundled_id, servings, ai, unchecked, mine });
       set_planning(false);
       set_note("Added to your meal plan.");
     } catch (error) {

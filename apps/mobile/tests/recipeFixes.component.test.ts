@@ -631,6 +631,24 @@ describe("a typed dish name Recipeak doesn't have", () => {
     await press("non-alcoholic");
     expect(text()).not.toContain("not double-checked");
   });
+
+  it("keeps the unchecked warning on a version with meat added, and back on the original", async () => {
+    const green = { ...PASTA, title: "Green salad", ingredients: [{ amount: "1", unit: "cup", item: "lettuce" }], allergens: [] };
+    mocks.camera.photosLeft = null;
+    mocks.addition.mockResolvedValue({ ...green, title: "Chicken salad" });
+    await open(ready(green, "meal", { ai: true, uncheckedRecipe: green }));
+    await press("Add meat or seafood");
+    expect(text()).toContain("Chicken salad");
+    expect(text()).toContain("this recipe was not double-checked");
+    await press("Add meat or seafood");
+    expect(text()).not.toContain("Chicken salad");
+    expect(text()).toContain("this recipe was not double-checked");
+    // A checked recipe's own version doesn't gain the warning.
+    await open(ready({ ...green }, "meal", { ai: true }));
+    await press("Add meat or seafood");
+    expect(text()).toContain("Chicken salad");
+    expect(text()).not.toContain("not double-checked");
+  });
 });
 
 describe("typing another name on the question screen", () => {

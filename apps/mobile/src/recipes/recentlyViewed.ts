@@ -15,7 +15,9 @@ export const recent_storage_name = (uid: string) => `mealsandmixers.recent.v2.${
 export const recent_storage_names = (uid: string) => [recent_storage_name(uid), old_storage_name(uid)];
 
 export type RecentEntry =
-  { type: "bundled"; id: string } | { type: "generated"; kind: Kind; name: string; recipe: Recipe; image_url: string | null };
+  | { type: "bundled"; id: string }
+  /** `unchecked`: its second check didn't finish, so it reopens with that warning. */
+  | { type: "generated"; kind: Kind; name: string; recipe: Recipe; image_url: string | null; unchecked?: boolean };
 
 // A bundled dish is keyed by its id now, so a duplicate consolidated into another dish (RETIRED_IDS) and the dish it
 // became are one entry, never two.
@@ -31,7 +33,14 @@ function parse_entry(raw: unknown): RecentEntry | null {
   if (typeof v.name !== "string" || !v.name.trim() || v.name.length > 120) return null;
   try {
     const image_url = typeof v.image_url === "string" && LIBRARY_IMAGE.test(v.image_url) ? v.image_url : null;
-    return { type: "generated", kind: v.kind, name: v.name, recipe: parse_recipe(v.recipe), image_url };
+    return {
+      type: "generated",
+      kind: v.kind,
+      name: v.name,
+      recipe: parse_recipe(v.recipe),
+      image_url,
+      ...(v.unchecked === true ? { unchecked: true } : {}),
+    };
   } catch {
     return null;
   }
