@@ -2,7 +2,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { type Api, create_api } from "./api/client";
-import { type AppUser, firebase, firebaseConfigured } from "./auth/firebase";
+import { type AppUser, firebase, firebaseConfigured, test_server_url } from "./auth/firebase";
 import type { Diet, DishImage, Guess, Kind, Recipe } from "./recipes/types";
 import { create_ratings, type Ratings } from "./recipes/ratings";
 import { create_recently_viewed, type RecentlyViewed } from "./recipes/recentlyViewed";
@@ -109,8 +109,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   );
 
   const api = useMemo(
-    // Without Firebase there is no signed-in account the server could accept, so the build is treated as not connected.
-    () => create_api({ baseUrl: firebaseConfigured ? process.env.EXPO_PUBLIC_API_BASE_URL : undefined, id_token: firebase.id_token }),
+    // Without Firebase there is no signed-in account the server could accept, so the build is treated as not connected
+    // (test mode may name a server on this computer).
+    () => create_api({ baseUrl: firebaseConfigured ? process.env.EXPO_PUBLIC_API_BASE_URL : test_server_url, id_token: firebase.id_token }),
     [],
   );
   // Each account has its own Saved list, so a new list is opened whenever a different account signs in, and the

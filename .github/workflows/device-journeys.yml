@@ -1,0 +1,78 @@
+name: Device journeys
+
+# Completes whole journeys in the app on an Android emulator: real screens, storage on the phone and the real recipe
+# server, with stand-ins for sign-in, the subscription check and AI (security/device_server.mjs).
+on:
+  push:
+    branches: [claude/device-journeys]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Android journeys
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      EXPO_NO_TELEMETRY: '1'
+      RECIPEAK_LOCAL_DEBUG_SIGNING: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+        working-directory: apps/mobile
+      # The native part changes only with these files. Screens come from the bundler, so most changes reuse it.
+      - name: Reuse the development app when its native part is unchanged
+        id: app
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: device-app.apk
+          key: device-app-${{ hashFiles('apps/mobile/package-lock.json', 'apps/mobile/app.json', 'apps/mobile/app.config.*', 'apps/mobile/plugins/**', 'apps/mobile/assets/**', 'security/install-android-ndk.sh') }}
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: steps.app.outputs.cache-hit != 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build the development app
+        if: steps.app.outputs.cache-hit != 'true'
+        working-directory: apps/mobile
+        run: |
+          bash ../../security/install-android-ndk.sh
+          install -Dm644 ../../security/maven-central-mirror.init.gradle "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d/recipeak-maven-central.gradle"
+          npx expo prebuild --platform android --no-install
+          cd android
+          ./gradlew :app:assembleDebug --no-daemon --max-workers=2 -PreactNativeArchitectures=x86_64
+          cp app/build/outputs/apk/debug/app-debug.apk ../../../device-app.apk
+      - name: Enable emulator acceleration
+        run: sudo chmod 666 /dev/kvm
+      - name: Complete the journeys
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          enable-hw-keyboard: true
+          script: bash security/android-journeys.sh device-app.apk
+      - name: Show what the server and bundler said
+        if: failure()
+        run: tail -n 40 device-server.log device-metro.log
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: device-journeys
+          path: |
+            device-results.json
+            device-failure-*.png
+            device-*.log
+            device-logcat.txt
+          retention-days: 30
