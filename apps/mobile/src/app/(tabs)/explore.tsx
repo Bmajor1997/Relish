@@ -462,7 +462,8 @@ export default function ExploreScreen() {
           onChangeText={set_query}
           onFocus={() => set_focused(true)}
           onBlur={() => set_focused(false)}
-          onSubmitEditing={() => run_search(query)}
+          // The text in the box, not `query`: on a slow phone the last letters may not have reached the screen's state yet.
+          onSubmitEditing={({ nativeEvent }) => run_search(nativeEvent.text)}
           maxLength={120}
           returnKeyType="search"
           autoCorrect={false}

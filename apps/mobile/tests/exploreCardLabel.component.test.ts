@@ -389,6 +389,15 @@ it("offers suggestions while typing and recent/popular searches without writing 
   await tap("Clear recent searches");
   expect(nodes((node) => node.type === "Chip" && node.props.label === "Chana masala")).toHaveLength(0);
 });
+it("searches for everything in the box, even letters typed too fast for the screen to have drawn yet", async () => {
+  await render();
+  await search("Fr");
+  const box = nodes((node) => node.props.accessibilityLabel === "Search meals, drinks and ingredients")[0];
+  await act(async () =>
+    (box.props.onSubmitEditing as (event: { nativeEvent: { text: string } }) => void)({ nativeEvent: { text: "French Toast" } }),
+  );
+  expect(nodes((node) => node.props.accessibilityLabel === "Search meals, drinks and ingredients")[0].props.value).toBe("French Toast");
+});
 it("exposes pantry matching from Explore without opening a sheet or focusing search", async () => {
   mocks.pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
   await render();

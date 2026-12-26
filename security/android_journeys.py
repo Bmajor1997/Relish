@@ -93,6 +93,16 @@ def find(root, label):
     return found[-1] if found else None
 
 
+def next_below(label, node):
+    """The first matching control under another one, such as a card's own button."""
+    root = screen()
+    top = bounds(find(root, node))[1]
+    below = [node for node in root.iter("node") if (box := bounds(node)) and box[1] > top
+             and any(fits(text, label) for text in words(node))]
+    assert below, f"Expected {label!r} under {node!r}"
+    return min(below, key=lambda node: bounds(node)[1])
+
+
 def wait_for(label, seconds=30):
     end = time.monotonic() + seconds
     while True:
@@ -185,7 +195,7 @@ def restart():
     """Ends the app's process and opens it again. Test mode asks for its user each time; a real sign-in is kept."""
     launch()
     tap("Continue in test mode", 120)
-    wait_for("Kitchen")
+    wait_for(re.compile("^Kitchen(,|$)"))
 
 
 def fresh(plan):
@@ -371,14 +381,14 @@ def pantry_missing():
         wait_for(f"Remove {item}")
     card = re.compile(r"^Open Soft Scrambled Eggs\. Meal\. ")
     scroll_to(card)
-    scroll_tap(re.compile("^Add missing ingredients"))
+    tap_node(next_below(re.compile("^Add missing ingredients"), card))
     scroll_tap(re.compile("^View shopping list"))
     wait_for("1 item to buy")
     wait_for(re.compile("^Edit .*milk", re.I))
     absent(re.compile("^Edit .*(egg|butter)", re.I))
     kitchen("Pantry")
     scroll_to(card)
-    scroll_tap(re.compile("^Add missing ingredients"))
+    tap_node(next_below(re.compile("^Add missing ingredients"), card))
     kitchen("Shopping list")
     wait_for("1 item to buy")
     kitchen("Pantry")
@@ -498,7 +508,7 @@ def weekly_wrap():
 def premium_checks():
     begin("free")
     kitchen("Meal plan")
-    wait_for("Restore purchase")
+    scroll_to("Restore purchase")
     back()
     wait_for(re.compile("^This is part of Premium"))
     server("unavailable")
@@ -519,10 +529,13 @@ def main(wanted):
         started = time.monotonic()
         error = None
         try:
+            adb("logcat", "-b", "crash", "-c")
             run()
         except (AssertionError, subprocess.SubprocessError, StopIteration) as problem:
             error = f"{type(problem).__name__}: {problem}"
             traceback.print_exc()
+            crash = adb("logcat", "-b", "crash", "-d", "-t", "60")
+            print("Crashes:", crash) if PACKAGE in crash else None
             try:
                 print("On screen:", json.dumps(shown(screen()), ensure_ascii=False))
                 Path(f"device-failure-{index}.png").write_bytes(
