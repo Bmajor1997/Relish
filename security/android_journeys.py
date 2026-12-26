@@ -261,7 +261,7 @@ def text_of(label):
 
 
 ENTRY = re.compile(r"^French Toast\. .*Open to change or delete\.$")
-TOTAL = re.compile(r"^(About |At least )?[\d,]+( of [\d,]+)? cal$")
+TOTAL = re.compile(r"^(About |At least )[\d,]+( of [\d,]+)? cal$")
 
 
 @journey("diet choices from the first tour still decide which version opens after a restart")

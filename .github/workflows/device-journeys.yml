@@ -3,8 +3,6 @@ name: Device journeys
 # Completes whole journeys in the app on an Android emulator: real screens, storage on the phone and the real recipe
 # server, with stand-ins for sign-in, the subscription check and AI (security/device_server.mjs).
 on:
-  push:
-    branches: [claude/device-journeys]
   workflow_call:
   workflow_dispatch:
 
