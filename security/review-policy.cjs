@@ -35,6 +35,18 @@ function evaluate_review({ head, comments, reviews, threads, claude_approved }) 
   return { completed, ready: completed && unresolved.length === 0, reasons, reviewed: codex_completed ? state.commit_sha : claude_receipt ? head : state?.commit_sha || null, reviewer, unresolved: unresolved.length };
 }
 
+// A Codex review covers the difference from the base branch. After the base changes, its earlier results describe
+// another change, so only later ones count. Requests for changes always count. Claude reviews only against main.
+function current_evidence({ comments, reviews, events }) {
+  const changes = events.filter(item => ["base_ref_changed", "automatic_base_change_succeeded"].includes(item.event));
+  // An unreadable date counts as a change after every review.
+  const changed = Math.max(0, ...changes.map(item => Date.parse(item.created_at) || Infinity));
+  const outdated = (item, date) => changed > 0 && item.user?.id === BOT_ID && !(Date.parse(date) > changed);
+  return {
+    comments: comments.filter(item => !(/^<!-- codex-(pull-request-review-summary|review-receipt:v1) -->/.test(item.body || "") && outdated(item, item.updated_at))),
+    reviews: reviews.filter(item => !(item.state === "APPROVED" && outdated(item, item.submitted_at))),
+  };
+}
 // Any workflow in this repository can comment as github-actions[bot], so the review text only
 // points to a run. GitHub's own record of that run is the evidence: this workflow file, on the
 // default branch, with an approval job named for this exact commit.
@@ -49,4 +61,4 @@ async function find_claude_approval({ head, reviews, repository, default_branch,
     run.status !== "completed" || run.conclusion !== "success") return false;
   return (await list_jobs(run_id)).some(job => job.name === `Claude approval ${head}` && job.conclusion === "success");
 }
-module.exports = { evaluate_review, find_claude_approval };
+module.exports = { evaluate_review, current_evidence, find_claude_approval };

@@ -100,7 +100,7 @@ async function workflow_harness() {
   const run = new AsyncFunction("github", "context", "core", "process", script);
   const head = "abc123";
   const statuses = [], messages = [], lookups = [];
-  const pr = { number: 7, state: "open", draft: false, head: { sha: head } };
+  const pr = { number: 7, state: "open", draft: false, head: { sha: head }, base: { ref: "main", repo: { default_branch: "main" } } };
   const evidence = { current_pr: pr, comments: [summary(head)], threads: [], legacy_checks: [], commit_statuses: [] };
   const rest = {
     pulls: { get: async () => ({ data: evidence.current_pr }), listReviews: async () => [], listCommentsForReview: async () => [] },
@@ -355,4 +355,36 @@ test("a finished Claude review refreshes every open pull request, and other runs
   assert.deepEqual(await select("Claude fallback review", main), [1, 2]);
   assert.deepEqual(await select("Assurance", second), [2]);
   assert.deepEqual(await select("Assurance", main), [0]);
+});
+
+test("a Codex approval from before the base branch changed does not count", () => {
+  const head = "a".repeat(40);
+  const approval = { id: 1, user: bot, commit_id: head, state: "APPROVED", submitted_at: "2026-11-22T12:00:00Z" };
+  const base_change = (created_at, event = "base_ref_changed") => ({ event, created_at });
+  const ready = (events, evidence) => policy.evaluate_review({ head, threads: [], ...policy.current_evidence({ comments: [], reviews: [], ...evidence, events }) }).ready;
+  for (const evidence of [{ comments: [summary(head)] }, { comments: [summary(head)], reviews: [approval] }]) {
+    assert.equal(ready([], evidence), true);
+    assert.equal(ready([base_change("2026-11-22T13:00:00Z", "renamed")], evidence), true);
+    assert.equal(ready([base_change("2026-11-22T11:00:00Z")], evidence), true);
+    assert.equal(ready([base_change("2026-11-22T13:00:00Z")], evidence), false);
+    assert.equal(ready([base_change("2026-11-22T13:00:00Z", "automatic_base_change_succeeded")], evidence), false);
+    assert.equal(ready([base_change("unreadable")], evidence), false);
+  }
+  const objection = { ...approval, state: "CHANGES_REQUESTED" };
+  assert.deepEqual(policy.current_evidence({ comments: [], reviews: [objection], events: [base_change("2026-11-22T13:00:00Z")] }).reviews, [objection]);
+  assert.deepEqual(policy.current_evidence({ comments: [], reviews: [approval], events: [base_change("2026-11-22T13:00:00Z")] }).reviews, []);
+});
+
+test("a pull request onto another branch gets no approval that could outlive a retarget", async () => {
+  for (const moved of ["before", "during"]) {
+    const { statuses, evidence, github, execute } = await workflow_harness();
+    const other = { ...evidence.current_pr, base: { ...evidence.current_pr.base, ref: "feature" } };
+    if (moved === "before") evidence.current_pr = other;
+    else {
+      const read = github.graphql;
+      github.graphql = async () => { evidence.current_pr = other; return read(); };
+    }
+    await execute();
+    assert.equal(statuses.at(-1).state, "failure", moved);
+  }
 });
