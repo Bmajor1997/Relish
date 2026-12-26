@@ -248,6 +248,20 @@ test("a name typed after an unreadable photo uses a free photo, so it works for 
   assert.equal((await s.call("/api/recipe", { user: "dan", body: { ...fix, correction: "yes" } })).status, 400);
 });
 
+test("a name typed after an unreadable photo gets the second check, and an unfinished check is reported", async (t) => {
+  const fix = { name: "Chicken parmesan", kind: "meal", correction: true };
+  const s = await start({ reply: (n) => ({ ...RECIPE, title: n === 1 ? "First draft" : "Checked recipe" }) }); t.after(s.close);
+  const checked = await s.call("/api/recipe", { user: "carol", body: fix });
+  assert.equal(s.calls.length, 2, "written, then checked");
+  assert.equal(checked.json.recipe.title, "Checked recipe");
+  assert.equal(checked.json.checked, true);
+  assert.equal(s.store.free_photos_left("carol"), 2, "the check doesn't use another free photo");
+  const f = await start({ reply: (n) => (n % 2 ? RECIPE : "{not a recipe") }); t.after(f.close);
+  const unfinished = await f.call("/api/recipe", { user: "carol", body: fix });
+  assert.equal(unfinished.status, 200);
+  assert.equal(unfinished.json.checked, false);
+});
+
 test("a correction whose reply can't be used doesn't use up a free photo", async (t) => {
   const s = await start({ reply: "{not a recipe" }); t.after(s.close);
   assert.notEqual((await s.call("/api/recipe", { user: "erin", body: { name: "Pho", kind: "meal", correction: true } })).status, 200);

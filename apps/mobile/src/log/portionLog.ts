@@ -4,6 +4,7 @@ import { NUTRIENT_KEYS, type NutrientKey, type NutrientValues } from "../recipes
 import type { Diet, Kind, Recipe } from "../recipes/types";
 import type { KeyValueStorage } from "../saved/savedRecipes";
 import { valid_calories } from "./calories";
+import { all_entries, create_log_archive } from "./logArchive";
 import { sunday_wrap, wrap_available, wrap_dates, wrap_seen_storage_name } from "./sundayWrap";
 import { one_at_a_time_for } from "../saved/keyQueue";
 import { daily_from_weekly, EXTRA_KEYS, type CalorieGoals, type DayExtras, type ExtraKey } from "../health/logFacts";
@@ -67,7 +68,6 @@ export type LogEntry = PortionEntry | ManualEntry;
 
 export const MIN_AMOUNT = 0.25;
 export const MAX_AMOUNT = 20;
-const MAX_ENTRIES = 500;
 const AT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 
 export const log_storage_name = (uid: string) => `mealsandmixers.log.v1.${encodeURIComponent(uid)}`;
@@ -242,7 +242,12 @@ export function parse_entries(v: unknown): LogEntry[] {
 /** Newest first. */
 export const sort_log = (entries: LogEntry[]) => [...entries].sort((a, b) => b.at.localeCompare(a.at) || b.id.localeCompare(a.id));
 
-export class LogFullError extends Error {}
+/** The phone refused to save, most often because it is out of space. The log is as it was. */
+export class LogSaveError extends Error {
+  constructor(options?: ErrorOptions) {
+    super("Couldn't save your log. Your phone may be out of space. Free some up and try again.", options);
+  }
+}
 
 export type NewEntry = Omit<PortionEntry, "id">;
 type NewManualEntry = Omit<ManualEntry, "id" | "manual">;
@@ -270,28 +275,21 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
   const listeners = new Set<() => void>();
   // Shared with every other store object for this account's list (see keyQueue.ts).
   const one_at_a_time = one_at_a_time_for(storage, name);
-  async function read(): Promise<LogEntry[]> {
-    // A failed read is passed on, so a change stops instead of saving over the stored data.
-    const raw = await storage.getItem(name);
-    try {
-      return sort_log(parse_entries(JSON.parse(raw ?? "[]")));
-    } catch {
-      return [];
-    }
-  }
+  const archive = create_log_archive(storage, uid, name, parse_entries);
+  const read = async () => sort_log(all_entries(await archive.read()));
   const change = (fn: (entries: LogEntry[]) => LogEntry[]) =>
     one_at_a_time(async () => {
-      const next = sort_log(fn(await read()));
-      await storage.setItem(name, JSON.stringify(next));
+      const before = await archive.read();
+      const next = sort_log(fn(sort_log(all_entries(before))));
+      try {
+        await archive.write(before, next);
+      } catch (error) {
+        throw new LogSaveError({ cause: error });
+      }
       for (const listener of listeners) listener();
       return next;
     });
-  function append<T extends LogEntry>(entry: T): Promise<T> {
-    return change((entries) => {
-      if (entries.length >= MAX_ENTRIES) throw new LogFullError(`The log holds up to ${MAX_ENTRIES} entries. Delete some first.`);
-      return [...entries, entry];
-    }).then(() => entry);
-  }
+  const append = <T extends LogEntry>(entry: T): Promise<T> => change((entries) => [...entries, entry]).then(() => entry);
   const goal_key = calorie_goal_storage_name(uid);
   const week_goal_key = weekly_goal_storage_name(uid);
   const daily_in_range = (goal: number | null) =>
@@ -482,7 +480,6 @@ export function create_portion_log(storage: KeyValueStorage, uid: string, { new_
     restore(entry: LogEntry) {
       return change((entries) => {
         if (entries.some((e) => e.id === entry.id)) return entries;
-        if (entries.length >= MAX_ENTRIES) throw new LogFullError("Your log is full. Remove an entry first.");
         return [...entries, entry];
       });
     },

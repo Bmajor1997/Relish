@@ -589,6 +589,20 @@ describe("a typed dish name Recipeak doesn't have", () => {
     await press("Make AI recipe and photo");
     expect(mocks.recipe).toHaveBeenCalledWith("Ube cheesecake", "meal", undefined, { correction: true });
     expect(mocks.refresh_allowance).toHaveBeenCalled();
+    expect(text()).not.toContain("not double-checked");
+  });
+
+  it("says when the second check didn't finish", async () => {
+    await open(ready(PASTA, "meal"));
+    await type_name("Ube cheesecake");
+    mocks.recipe.mockResolvedValueOnce({
+      recipe: { ...PASTA, title: "Ube cheesecake" },
+      image: { status: "unavailable", url: null },
+      checked: false,
+    });
+    await press("Make AI recipe and photo");
+    expect(text()).toContain("Ube cheesecake");
+    expect(text()).toContain("this recipe was not double-checked");
   });
 });
 

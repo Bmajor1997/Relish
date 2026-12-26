@@ -180,6 +180,7 @@ function AiOffer({ current }: { current: Extract<CurrentRecipe, { status: "ai-of
         localPhoto: null,
         savedId: null,
         ai: true,
+        ...(made.checked !== false ? {} : { uncheckedRecipe: made.recipe }),
       });
     } catch (error) {
       if (!active()) return;
@@ -712,6 +713,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
         set_current({
           ...current,
           recipe: next.recipe,
+          uncheckedRecipe: next.checked !== false ? undefined : next.recipe,
           selected: index,
           image: next.image,
           localPhoto: null,
@@ -1349,6 +1351,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           {current.ai && (
             <View style={{ marginTop: 16 }}>
               <Notice>
+                {current.uncheckedRecipe === recipe ? "The second check didn't finish, so this recipe was not double-checked. " : ""}
                 Made with AI. Check every ingredient and allergen before you cook or serve it. Something wrong? Use &quot;Report this
                 recipe&quot; below.
               </Notice>

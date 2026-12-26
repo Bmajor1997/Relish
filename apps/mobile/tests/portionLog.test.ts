@@ -22,6 +22,7 @@ import {
   version_label,
 } from "../src/log/portionLog";
 
+import { log_archive_storage_name, RECENT_KEPT, RECENT_MAX } from "../src/log/logArchive";
 import { log_entry_for } from "../src/log/logEntry";
 
 function memory_storage() {
@@ -217,4 +218,113 @@ it("keeps built drink nutrition across storage reloads, scales portions, and hon
   expect(calorie_summary(await reloaded.list()).total).toBe(99);
   const unknown = { ...mule, ingredients: [{ amount: "1", unit: "cup", item: "unknown mixer" }] };
   expect(log_entry_for("cocktail", unknown, { diet: null, amount: 1, at: AT }).nutrition).toBeUndefined();
+});
+
+describe("a log of any length", () => {
+  // A day per three entries, oldest first, ending on Saturday 2026-12-05.
+  const day_of = (i: number, count: number) => {
+    const d = new Date(2026, 11, 5, 8 + (i % 3) * 4);
+    d.setDate(d.getDate() - (Math.floor((count - 1) / 3) - Math.floor(i / 3)));
+    return local_at(d);
+  };
+  async function filled(storage: ReturnType<typeof memory_storage>, uid: string, count: number) {
+    const log = create_portion_log(storage, uid, { new_id: ids });
+    for (let i = 0; i < count; i++)
+      await log.add({ kind: "meal", recipe: CHANA, version: "Regular", amount: 1, at: day_of(i, count), calories: i + 1 });
+    return log;
+  }
+
+  it("keeps saving past 500, with every earlier entry readable, editable and removable after a restart", async () => {
+    const storage = memory_storage();
+    const count = RECENT_MAX + 5;
+    await filled(storage, "u1", count);
+    const log = create_portion_log(storage, "u1");
+    const entries = await log.list();
+    expect(entries).toHaveLength(count);
+    expect(entries.map((e) => e.calories)).toEqual(Array.from({ length: count }, (_, i) => count - i));
+    expect(JSON.parse(storage.data.get(log_storage_name("u1"))!).length).toBeLessThanOrEqual(RECENT_MAX);
+    const oldest = entries[count - 1];
+    expect(storage.data.get(log_storage_name("u1"))).not.toContain(oldest.id);
+    expect(oldest).toMatchObject({ recipe: CHANA });
+    await log.update(oldest.id, { calories: 777 });
+    expect(await create_portion_log(storage, "u1").get(oldest.id)).toMatchObject({ calories: 777, at: oldest.at });
+    await log.remove(oldest.id);
+    expect(await log.list()).toHaveLength(count - 1);
+    await log.restore(oldest);
+    expect(await create_portion_log(storage, "u1").list()).toHaveLength(count);
+  });
+
+  it("stores a recipe logged many times in a month once, so no stored value nears Android's 2 MB", async () => {
+    const storage = memory_storage();
+    await filled(storage, "u1", RECENT_MAX + 1);
+    const archives = [...storage.data].filter(([key]) => key.includes("log-archive"));
+    expect(archives.length).toBeGreaterThan(1);
+    for (const [, value] of archives) expect(value.split(CHANA.description).length - 1).toBe(1);
+    for (const value of storage.data.values()) expect(value.length).toBeLessThan(1_000_000);
+  });
+
+  it("gives Weekly Wrap the same totals as before entries were archived", async () => {
+    const sunday = new Date(2026, 11, 6, 12);
+    const small = await filled(memory_storage(), "small", 60);
+    const storage = memory_storage();
+    const big = create_portion_log(storage, "big", { new_id: ids });
+    // This week first, then enough backdated entries that part of the log is archived.
+    for (const e of [...(await small.list())].reverse()) await big.restore(e);
+    for (let i = 0; i < RECENT_MAX; i++) await big.add_manual({ kind: "meal", name: "Old", at: "2026-01-02T08:00", calories: 1 });
+    expect(storage.data.has(log_archive_storage_name("big", "2026-01"))).toBe(true);
+    expect(await big.get_sunday_wrap(sunday)).toEqual(await small.get_sunday_wrap(sunday));
+    expect(await small.get_sunday_wrap(sunday)).not.toBeNull();
+  });
+
+  it("loses and repeats nothing when saving stops at any point of a move, and says the phone couldn't save", async () => {
+    for (let fail_at = 1; ; fail_at++) {
+      const storage = memory_storage();
+      const start = Array.from({ length: RECENT_MAX }, (_, i) => ({
+        id: `s${i}`,
+        kind: "meal",
+        manual: true,
+        name: "Rice",
+        at: day_of(i, RECENT_MAX),
+      }));
+      storage.data.set(log_storage_name("u1"), JSON.stringify(start));
+      const save = storage.setItem;
+      let writes = 0;
+      storage.setItem = async (key, value) => {
+        if (++writes === fail_at) throw new Error("disk full");
+        await save(key, value);
+      };
+      const log = create_portion_log(storage, "u1", { new_id: ids });
+      const adding = log.add_manual({ kind: "meal", name: "One more", at: AT });
+      if (
+        writes < fail_at &&
+        (await adding.then(
+          () => true,
+          () => false,
+        ))
+      ) {
+        expect(await log.list()).toHaveLength(RECENT_MAX + 1);
+        expect(JSON.parse(storage.data.get(log_storage_name("u1"))!)).toHaveLength(RECENT_KEPT);
+        expect(fail_at).toBeGreaterThan(3);
+        return;
+      }
+      await expect(adding).rejects.toThrow("Couldn't save your log");
+      expect((await log.list()).map((e) => e.id).sort()).toEqual(start.map((e) => e.id).sort());
+      storage.setItem = save;
+      await log.add_manual({ kind: "meal", name: "One more", at: AT });
+      expect(await log.list()).toHaveLength(RECENT_MAX + 1);
+    }
+  });
+
+  it("never writes over an archived month it can't read, and deletes every month with the account", async () => {
+    const storage = memory_storage();
+    const log = await filled(storage, "u1", RECENT_MAX + 1);
+    await create_portion_log(storage, "bob", { new_id: ids }).add_manual({ kind: "meal", name: "Rice", at: AT });
+    const month = [...storage.data.keys()].find((key) => key.includes("log-archive"))!.slice(-7);
+    storage.data.set(log_archive_storage_name("u1", month), "{damaged");
+    for (let i = 0; i < RECENT_MAX; i++) await log.add_manual({ kind: "meal", name: "Old", at: `${month}-02T08:00` });
+    expect(storage.data.get(log_archive_storage_name("u1", month))).toBe("{damaged");
+    await clear_account_device_data(storage, "u1", () => {});
+    expect([...storage.data.keys()].filter((key) => key.includes("u1"))).toEqual([]);
+    expect(await create_portion_log(storage, "bob").list()).toHaveLength(1);
+  });
 });

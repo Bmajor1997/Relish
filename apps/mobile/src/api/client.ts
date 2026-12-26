@@ -125,15 +125,17 @@ export function create_api({ baseUrl, id_token, fetch_impl = fetch, timeoutMs = 
       kind: Kind,
       diet?: Diet,
       { correction = false }: { correction?: boolean } = {},
-    ): Promise<{ recipe: Recipe; image: DishImage }> {
+    ): Promise<{ recipe: Recipe; image: DishImage; checked: boolean }> {
       const body = { name, kind, ...(diet ? { diet } : {}), ...(correction ? { correction: true } : {}) };
       // A new recipe for a dish Recipeak doesn't have is written and then checked by a second AI request, each with
       // the server's own 60-second limit, so this waits long enough for both.
       const json = (await request("/api/recipe", { method: "POST", body, timeout_ms: RECIPE_TIMEOUT_MS })) as {
         recipe?: unknown;
         image?: unknown;
+        checked?: unknown;
       };
-      return { recipe: parse_recipe(json?.recipe), image: parse_dish_image(json?.image) };
+      // `checked` is false only when the server says its second check didn't finish.
+      return { recipe: parse_recipe(json?.recipe), image: parse_dish_image(json?.image), checked: json?.checked !== false };
     },
     /**
      * A meat or seafood ("non-vegetarian") or dairy or egg ("non-vegan") version of a vegetarian or vegan meal, made
