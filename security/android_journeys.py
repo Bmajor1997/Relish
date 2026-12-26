@@ -69,6 +69,15 @@ def answer_android(root):
     return False
 
 
+def close_developer_menu(root):
+    """Development builds open their own menu on the first start. It isn't part of Relish."""
+    if find(root, re.compile("^Runtime version: ")) is None:
+        return False
+    tap_node(find(root, "Close"))
+    time.sleep(1)
+    return True
+
+
 def screen():
     """What is on the screen now. An old copy is never read again when Android can't make a new one."""
     for _ in range(20):
@@ -78,7 +87,7 @@ def screen():
         except (subprocess.SubprocessError, ET.ParseError):
             time.sleep(0.5)
             continue
-        if not answer_android(root):
+        if not answer_android(root) and not close_developer_menu(root):
             return root
     raise AssertionError("Android could not describe the screen")
 
