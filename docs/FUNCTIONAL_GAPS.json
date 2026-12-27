@@ -165,7 +165,21 @@
     "correction": "Manual evidence on an iPhone.",
     "status": "open",
     "issue": null,
-    "resolution": null
+    "resolution": null,
+    "platforms": [
+      "iOS"
+    ],
+    "also": [
+      "RELISH-ACCESS-001",
+      "RELISH-PHOTO-001",
+      "RELISH-EXPLORE-001",
+      "RELISH-OWN-001",
+      "RELISH-PANTRY-001",
+      "RELISH-PLAN-001",
+      "RELISH-LOG-001",
+      "RELISH-WRAP-001",
+      "RELISH-PLUS-001"
+    ]
   },
   {
     "id": "EVIDENCE-RELISH-PLUS-002",
