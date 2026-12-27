@@ -61,6 +61,11 @@ function auth(): Auth {
  * screens, the camera and Saved all work, but anything that needs the recipe server says it isn't connected.
  */
 export const test_mode_available = __DEV__ && !firebaseConfigured;
+/**
+ * A recipe server on this computer that test mode may use, for the journeys run on an emulator (security/device_server.mjs).
+ * Without the setting, and in every released build, test mode reaches no server. The real server refuses the test user.
+ */
+export const test_server_url = test_mode_available ? process.env.EXPO_PUBLIC_TEST_SERVER_URL || undefined : undefined;
 const TEST_USER: AppUser = { uid: "test-mode", email: null, providers: [] };
 let test_user: AppUser | null = null;
 const test_listeners = new Set<(user: AppUser | null) => void>();
@@ -196,7 +201,10 @@ export const firebase = {
     await google.sign_out();
   },
   async id_token(expected_uid?: string): Promise<string | null> {
-    if (!firebaseConfigured) return null;
+    if (!firebaseConfigured) {
+      const user = test_server_url ? test_user : null;
+      return account_token(user && { uid: user.uid, get_token: async () => user.uid }, expected_uid);
+    }
     const user = auth().currentUser;
     return account_token(user ? { uid: user.uid, get_token: () => user.getIdToken() } : null, expected_uid);
   },

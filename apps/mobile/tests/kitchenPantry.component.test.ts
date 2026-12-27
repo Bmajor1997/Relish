@@ -209,6 +209,13 @@ it("adds missing ingredients once, says so on the card, and offers View shopping
   expect(mocks.navigate).toHaveBeenCalledWith(expect.objectContaining({ params: expect.objectContaining({ section: "list" }) }));
 });
 
+it("lets the first tap on a recipe card work while the keyboard is open", async () => {
+  await render();
+  const lists = tree.root.findAllByProps({ horizontal: true });
+  expect(lists.length).toBeGreaterThan(0);
+  for (const list of lists) expect(list.props.keyboardShouldPersistTaps).toBe("handled");
+});
+
 it("gives an empty pantry its explanation and a first step, without an empty matches section", async () => {
   pantry_items = [];
   await render();

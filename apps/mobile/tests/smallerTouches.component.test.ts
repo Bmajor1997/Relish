@@ -29,6 +29,7 @@ vi.mock("expo-router", () => ({
 }));
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("react-native", () => ({
+  Platform: { OS: "android" },
   View: "View",
   Text: "Text",
   Pressable: "Pressable",
@@ -64,7 +65,7 @@ vi.mock("../src/saved/savedCover", () => ({
 }));
 vi.mock("../src/health/useHealth", () => ({ useHealthSettings: () => ({ goals: [], show_calories: true }) }));
 
-const { KitchenIcon } = await import("../src/app/(tabs)/_layout");
+const { KitchenIcon, tab_bar_height } = await import("../src/app/(tabs)/_layout");
 const { default: KitchenScreen } = await import("../src/app/(tabs)/saved");
 const { kitchen_tab_label } = await import("../src/home/kitchenStatus");
 const { RecipeCover } = await import("../src/ui/RecipeCover");
@@ -83,6 +84,12 @@ const texts = (tree: Rendered) =>
     .findAllByType("Text")
     .flatMap((i) => i.children)
     .filter((c): c is string => typeof c === "string");
+
+it("keeps the tab bar's 54 points of controls above Android's own buttons, and its usual height elsewhere", () => {
+  expect(tab_bar_height(48) - 48).toBe(54);
+  expect(tab_bar_height(24)).toBe(78);
+  expect(tab_bar_height(0)).toBe(78);
+});
 
 describe("G1: the Kitchen tab's dot", () => {
   it("shows a small accent dot, not a count, while the list has unticked items", async () => {

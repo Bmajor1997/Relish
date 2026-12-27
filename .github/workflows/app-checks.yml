@@ -2,6 +2,11 @@ name: Relish App and Server Checks
 
 on:
   workflow_call:
+    inputs:
+      journeys:
+        description: Complete the Android journeys too
+        type: boolean
+        default: true
   workflow_dispatch:
 
 permissions:
@@ -227,3 +232,9 @@ jobs:
           name: mobile-coverage
           path: apps/mobile/coverage/
           retention-days: 30
+
+  # Whole journeys in the app on an emulator. Left out only when nothing the app or its server uses has changed.
+  journeys:
+    name: Android
+    if: github.event_name == 'workflow_dispatch' || inputs.journeys
+    uses: ./.github/workflows/device-journeys.yml # zizmor: ignore[self-repository] -- compatible with pinned actionlint
