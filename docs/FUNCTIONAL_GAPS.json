@@ -25,7 +25,11 @@
     "correction": "Choosing from the dishes found is covered in the Android app with a stand-in photo service. Giving back a free scan is covered on the server. The real service needs a paid key.",
     "status": "open",
     "issue": null,
-    "resolution": null
+    "resolution": null,
+    "unavailable": "An answer from the real photo service. Each call needs the owner's paid key.",
+    "tried": "The app and the real server run with a stand-in service in the Android journeys, and the server test gives back a scan for a photo with no food. A stand-in can't show what the real service says about a photo.",
+    "owner_action": "On an installed release, photograph something that is not food and check that the number of free scans stays the same.",
+    "cost": "One photo request, normally under one US cent"
   },
   {
     "id": "EVIDENCE-RELISH-EXPLORE-001",
@@ -39,7 +43,11 @@
     "correction": "Filters, allergens and the allergen notice are covered in the Android app. Where a screen reader returns to needs manual evidence.",
     "status": "open",
     "issue": null,
-    "resolution": null
+    "resolution": null,
+    "unavailable": "A person listening to a screen reader. What is spoken, and where its focus is, can't be read by a program on the runner.",
+    "tried": "Names, roles, order and state of every control are read from Android in each run, and component tests check them on each screen. Neither shows speech or focus.",
+    "cost": "None",
+    "owner_action": "Turn on TalkBack or VoiceOver, open a recipe from Explore, go back and check that the same recipe is read."
   },
   {
     "id": "EVIDENCE-RELISH-SAVE-001",
@@ -145,13 +153,17 @@
     "classification": "verification blocker",
     "severity": null,
     "evidence": "security/android_journeys.py",
-    "journey": "Sign in with Google, Apple and email, then switch accounts",
-    "impact": "The journeys use the test account, so real sign-in and keeping two accounts apart on one phone are unconfirmed",
-    "reproduce": "On an installed build with a test project, sign in as two people in turn and check that neither sees the other's recipes, log or plan",
-    "correction": "Manual evidence with test accounts. CI holds no Firebase credentials.",
+    "journey": "Sign in with Google and with Apple on a phone",
+    "impact": "Email sign-in and keeping two accounts apart run in the Android app. Google's and Apple's own sign-in screens are unconfirmed",
+    "reproduce": "On an installed release, sign in with Google and then with Apple, sign out each time and check that the same account opens again",
+    "correction": "Manual evidence with test accounts. The provider's own screens refuse automated sign-in.",
     "status": "open",
     "issue": null,
-    "resolution": null
+    "resolution": null,
+    "unavailable": "A Google and an Apple test account. Both companies refuse automated sign-in on their screens.",
+    "tried": "Email sign-in runs through Firebase's own code against a stand-in service in the Android app. Google's messages are covered by component tests.",
+    "owner_action": "On an installed release, sign in with Google and then with Apple, sign out each time and check that the same account opens again.",
+    "cost": "None"
   },
   {
     "id": "EVIDENCE-RELISH-SAVE-002",
@@ -180,7 +192,11 @@
       "RELISH-WRAP-001",
       "RELISH-PLUS-001",
       "RELISH-DELETE-001"
-    ]
+    ],
+    "unavailable": "A driver for the app on an iPhone. The runner's simulator only shows that the app builds and starts.",
+    "tried": "The same code runs in the Android journeys and in component tests with iPhone settings. An XCUITest suite on a Mac runner is possible, but one iPhone build already takes 45 to 60 minutes and waits for scarce Mac runners.",
+    "owner_action": "Follow the journeys of security/android_journeys.py by hand on an iPhone, and record them as docs/FUNCTIONAL_ASSURANCE.md describes.",
+    "cost": "None by hand"
   },
   {
     "id": "EVIDENCE-RELISH-PLUS-002",
@@ -194,7 +210,11 @@
     "correction": "Manual evidence with the owner's store test accounts.",
     "status": "open",
     "issue": null,
-    "resolution": null
+    "resolution": null,
+    "unavailable": "Store test accounts and a build installed from the store. The stores sell nothing to an app installed any other way.",
+    "tried": "Every plan state runs on the real server and in the app with a stand-in subscription service. The purchase sheet belongs to the store and can't be replaced.",
+    "owner_action": "With a store test account, buy Premium, restore it on a second phone, cancel it and let it expire.",
+    "cost": "None: store test purchases are free"
   },
   {
     "id": "DEFECT-RELISH-PHOTO-001",

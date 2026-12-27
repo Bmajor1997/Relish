@@ -10,6 +10,7 @@ import { createServer } from "node:http";
 import { create_app } from "../server/app.js";
 import { PremiumVerificationError } from "../server/premium_access.js";
 import { create_usage_store } from "../server/usage_store.js";
+import { create_sign_in_service } from "./sign_in_service.mjs";
 
 const state = () => JSON.parse(readFileSync(process.argv[2], "utf8"));
 const GUESSES = {
@@ -20,9 +21,11 @@ const GUESSES = {
   ],
 };
 
-/** The app's test user. Each journey names its own account, so no journey sees another's records. */
-async function authorize(request) {
-  if (request.headers.authorization !== "Bearer test-mode") return false;
+const sign_in = create_sign_in_service();
+
+/** The app's test user, or one that signed in. Each journey names its own account, so none sees another's records. */
+async function authorize(request, path) {
+  if (request.headers.authorization !== "Bearer test-mode") return sign_in.authorize(request, path);
   return { uid: state().account, auth_time: Math.floor(Date.now() / 1000) };
 }
 
@@ -50,5 +53,6 @@ async function provider(_url, options) {
 const app = create_app({ env: { OPENAI_API_KEY: "stand-in" }, store: create_usage_store({}), authorize, premium, fetch_impl: provider });
 createServer((request, response) => {
   response.on("close", () => console.log(request.method, String(request.url).split("?")[0], response.statusCode));
-  return app(request, response);
+  const path = String(request.url).split("?")[0];
+  return sign_in.answers(path) ? sign_in.handle(request, response, path) : app(request, response);
 }).listen(8787, "127.0.0.1", () => console.log("ready"));

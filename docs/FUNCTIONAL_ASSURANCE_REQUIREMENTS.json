@@ -198,7 +198,7 @@
       "journey:RELISH-DELETE-001",
       "capability:RELISH-DELETE-001"
     ],
-    "remaining": "Added with the coverage and platform change: a journey for RELISH-DELETE-001"
+    "remaining": ""
   },
   {
     "id": "RELISH-REQ-09-01",
@@ -344,7 +344,7 @@
     "verification": [
       "criterion:RELISH-EXPLORE-001-A4"
     ],
-    "remaining": "Added with the coverage and platform change: spoken output and other systems, for every open accessibility gap"
+    "remaining": "Waits for the owner: what a screen reader says, which the open accessibility gaps describe"
   },
   {
     "id": "RELISH-REQ-13-02",
@@ -574,7 +574,7 @@
       "capability:RELISH-ACCESS-001",
       "capability:RELISH-DELETE-001"
     ],
-    "remaining": "Added with the coverage and platform change: EVIDENCE-RELISH-ACCESS-002"
+    "remaining": "Waits for the owner: EVIDENCE-RELISH-ACCESS-002"
   },
   {
     "id": "RELISH-REQ-20-02",
@@ -596,7 +596,7 @@
       "capability:RELISH-PHOTO-001",
       "capability:RELISH-EXPLORE-001"
     ],
-    "remaining": "Added with the coverage and platform change: EVIDENCE-RELISH-PHOTO-001, EVIDENCE-RELISH-EXPLORE-001"
+    "remaining": "Waits for the owner: EVIDENCE-RELISH-PHOTO-001, EVIDENCE-RELISH-EXPLORE-001"
   },
   {
     "id": "RELISH-REQ-20-03",
@@ -614,7 +614,7 @@
     "verification": [
       "capability:RELISH-EXPLORE-001"
     ],
-    "remaining": "Added with the coverage and platform change: EVIDENCE-RELISH-EXPLORE-001"
+    "remaining": "Waits for the owner: EVIDENCE-RELISH-EXPLORE-001"
   },
   {
     "id": "RELISH-REQ-20-04",
@@ -632,7 +632,7 @@
     "verification": [
       "capability:RELISH-SAVE-001"
     ],
-    "remaining": "Added with the coverage and platform change: EVIDENCE-RELISH-SAVE-002"
+    "remaining": "Waits for the owner: EVIDENCE-RELISH-SAVE-002"
   },
   {
     "id": "RELISH-REQ-20-05",
@@ -742,7 +742,7 @@
     "verification": [
       "capability:RELISH-PLUS-001"
     ],
-    "remaining": "Added with the coverage and platform change: EVIDENCE-RELISH-PLUS-002"
+    "remaining": "Waits for the owner: EVIDENCE-RELISH-PLUS-002"
   },
   {
     "id": "RELISH-REQ-21-01",

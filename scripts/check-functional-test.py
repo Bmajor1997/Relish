@@ -24,6 +24,16 @@ class FunctionalEvidence(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 audit["validate"](changed, gaps)
 
+    def test_an_open_blocker_says_what_the_owner_can_do(self):
+        caps = json.loads(Path(audit["INVENTORY"]).read_text())
+        gaps = json.loads(Path(audit["REGISTER"]).read_text())
+        blocked = next(i for i, gap in enumerate(gaps) if gap["status"] == "open" and gap["classification"] == "verification blocker")
+        for field in ("unavailable", "tried", "owner_action", "cost"):
+            changed = copy.deepcopy(gaps)
+            changed[blocked][field] = ""
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                audit["validate"](caps, changed)
+
     def test_incomplete_results(self):
         for runner, line in (("node","✔ saves (12.4ms)"), ("cargo","test store::saves ... ok")):
             test = {"runner":runner, "case":"saves"}
@@ -32,9 +42,9 @@ class FunctionalEvidence(unittest.TestCase):
                 self.assertNotEqual(audit["outcome"](test,output,runner,{}),"passed")
 
     def test_device_results_must_name_one_passed_journey(self):
-        test = {"path":audit["DEVICE"], "case":"opens", "runner":"device"}
+        test = {"path":audit["DEVICE"][0], "case":"opens", "runner":"device"}
         def result(*items):
-            log = json.dumps([{"name":name, "ok":ok} for name, ok in items])
+            log = json.dumps([{"path":audit["DEVICE"][0], "name":name, "ok":ok} for name, ok in items])
             return audit["outcome"](test, log, "device", audit["device_results"](log))
         self.assertEqual(result(("opens",True)), "passed")
         for items in ((), (("opens",False),), (("opens",True),("opens",True)), (("other",True),)):
