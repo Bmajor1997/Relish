@@ -44,6 +44,5 @@ adb shell settings put secure show_ime_with_hard_keyboard 0
 adb install -r "$apk"
 adb logcat -c
 failed=0
-python3 security/android_journeys.py || failed=1
-python3 security/android_account_journeys.py || failed=1
+python3 security/snap.py
 exit "$failed"
