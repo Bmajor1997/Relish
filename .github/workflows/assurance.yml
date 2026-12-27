@@ -89,6 +89,8 @@ jobs:
     permissions:
       contents: read
       actions: read # the last successful report of main
+      pull-requests: read # which pull request that commit came from
+      statuses: read # whether its review was accepted
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
