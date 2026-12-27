@@ -1,0 +1,26 @@
+[
+  {
+    "name": "The server starts and answers",
+    "capability": "RELISH-PHOTO-001",
+    "revision": "c128b86b43c9d29ea25d825dd4a9cf7f0681b0b4",
+    "date": "2026-12-27",
+    "platform": "Linux 6.18.44-fc-v5796, Node v24.24.0",
+    "runner": "Intel(R) Xeon(R) Processor @ 2.80GHz, 4 threads, 16 GB",
+    "method": "Start server/main.js and wait for /healthz",
+    "data": "empty database",
+    "unit": "ms",
+    "samples": [204.77, 129.4, 127.42, 123.9, 123.66, 120.82, 135.71, 128.67, 128.2, 122.67, 119.54, 131.38]
+  },
+  {
+    "name": "Explore answers a search",
+    "capability": "RELISH-EXPLORE-001",
+    "revision": "c128b86b43c9d29ea25d825dd4a9cf7f0681b0b4",
+    "date": "2026-12-27",
+    "platform": "Linux 6.18.44-fc-v5796, Node v24.24.0",
+    "runner": "Intel(R) Xeon(R) Processor @ 2.80GHz, 4 threads, 16 GB",
+    "method": "filter_by_words over the name and ingredients of each recipe, all searches added up",
+    "data": "1,000 bundled recipes, 6 searches",
+    "unit": "ms",
+    "samples": [89.61, 89.76, 86.8, 108.39, 157.22, 165.52, 191.45, 140.16, 93.03, 89.99, 85.86, 85.72, 86.41, 86.93, 88.92, 94.32, 105.83, 86.08, 83.17, 86.74]
+  }
+]
