@@ -5,5 +5,5 @@ export type ConfirmMethod = "password" | "google" | "apple";
 export function confirm_method(user: { providers?: string[] } | null): ConfirmMethod {
   const providers = user?.providers ?? [];
   if (providers.length === 0 || providers.includes("password")) return "password";
-  return providers.includes("google.com") ? "google" : "apple";
+  return providers.some((id) => id === "google.com") ? "google" : "apple";
 }
