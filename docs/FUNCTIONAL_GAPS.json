@@ -229,5 +229,44 @@
     "status": "resolved",
     "issue": null,
     "resolution": "The tab bar grows with Android's buttons. apps/mobile/tests/smallerTouches.component.test.ts and the photo journey of security/android_journeys.py check it."
+  },
+  {
+    "id": "DEFECT-RELISH-DELETE-001",
+    "capability": "RELISH-DELETE-001",
+    "classification": "confirmed defect",
+    "severity": "P1",
+    "evidence": "apps/mobile/src/auth/deleteAccount.ts",
+    "journey": "Delete the account and its data",
+    "impact": "The water log of a deleted account stays on the phone, although Relish says that everything was erased",
+    "reproduce": "Add water to the log, delete the account, and look in the phone's storage for mealsandmixers.water.v1 with that account's ID",
+    "correction": "Add water_storage_name(uid) to the names that clear_account_device_data removes, and have its test fill every store of an account",
+    "status": "open",
+    "issue": null
+  },
+  {
+    "id": "DEFECT-RELISH-LOG-001",
+    "capability": "RELISH-LOG-001",
+    "classification": "confirmed defect",
+    "severity": "P1",
+    "evidence": "server/calorie_estimate.js",
+    "journey": "Log a portion",
+    "impact": "An amount that the AI doesn't know can appear as a known number in the day's totals and Weekly Wrap, because the reply may not leave a nutrient empty",
+    "reproduce": "Read calorie_payload: every nutrient is required and must be a number, while the validator below it treats null as unknown",
+    "correction": "Allow null for the nutrients in the reply's schema, tell the model to use it when it doesn't know, and give the estimate cache a new version",
+    "status": "open",
+    "issue": null
+  },
+  {
+    "id": "DEFECT-RELISH-PHOTO-002",
+    "capability": "RELISH-PHOTO-001",
+    "classification": "confirmed defect",
+    "severity": "P1",
+    "evidence": "apps/mobile/src/recipes/recipeRequests.ts",
+    "journey": "Choose a meal or cocktail from photo guesses",
+    "impact": "Closing the sheet while Relish is still reading a photo or writing a recipe uses up a free scan and shows nothing for it",
+    "reproduce": "On a free account take a photo, close the sheet before the answer arrives, and look at the scans left. The app drops the answer but never ends the request, which is what the server waits for to give the scan back",
+    "correction": "End the request when the sheet closes: let recipe_requests hold an AbortController and pass its signal to fetch",
+    "status": "open",
+    "issue": null
   }
 ]
