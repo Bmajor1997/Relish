@@ -20,7 +20,7 @@ phone.OPEN = phone.OPEN.replace("8081", "8082")
 phone.JOURNEYS.clear()
 
 
-def sign_in(name, password=PASSWORD):
+def sign_in(name, password):
     """Fills in the form that is open."""
     wait_for("Password")
     fields = [node for node in screen().iter("node") if node.get("class") == "android.widget.EditText"]
@@ -55,7 +55,7 @@ def two_accounts():
     sign_in("ada", "Wrong-password-1")
     wait_for(re.compile("^That email and password don.t match"))
     absent(KITCHEN)
-    sign_in("ada")
+    sign_in("ada", PASSWORD)
     wait_for(KITCHEN, 60)
     open_recipe("French Toast")
     tap("Save recipe")
@@ -73,7 +73,7 @@ def two_accounts():
     sign_out("ada")
     launch()
     tap("Log in with email", 120)
-    sign_in("ben")
+    sign_in("ben", PASSWORD)
     wait_for(KITCHEN, 60)
     kitchen("Saved")
     wait_for("No saved recipes yet")
@@ -81,7 +81,7 @@ def two_accounts():
     wait_for("Add food or drink")
     absent(phone.ENTRY, phone.TOTAL)
     sign_out("ben")
-    sign_in("ada")
+    sign_in("ada", PASSWORD)
     wait_for(KITCHEN, 60)
     kitchen("Portion log")
     phone.scroll_to(phone.ENTRY)
@@ -92,7 +92,7 @@ def two_accounts():
     tap("Get started")
     tap("Skip the intro")
     tap("Log in")
-    sign_in("ada")
+    sign_in("ada", PASSWORD)
     wait_for(KITCHEN, 60)
     kitchen("Saved")
     wait_for(re.compile(r"^French Toast\. "))
@@ -104,7 +104,7 @@ def delete_account():
     tap("Get started")
     tap("Skip the intro")
     tap("Log in")
-    sign_in("cam")
+    sign_in("cam", PASSWORD)
     wait_for(KITCHEN, 60)
     open_recipe("French Toast")
     tap("Save recipe")
@@ -124,7 +124,7 @@ def delete_account():
     phone.back()
     scroll_tap("Delete account forever")
     tap(re.compile("^Log in( with email)?$"), 60)
-    sign_in("cam")
+    sign_in("cam", PASSWORD)
     wait_for(re.compile("^That email and password don.t match"))
     absent(KITCHEN)
 
