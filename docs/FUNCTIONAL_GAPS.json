@@ -240,8 +240,9 @@
     "impact": "The water log of a deleted account stays on the phone, although Relish says that everything was erased",
     "reproduce": "Add water to the log, delete the account, and look in the phone's storage for mealsandmixers.water.v1 with that account's ID",
     "correction": "Add water_storage_name(uid) to the names that clear_account_device_data removes, and have its test fill every store of an account",
-    "status": "open",
-    "issue": null
+    "status": "resolved",
+    "issue": null,
+    "resolution": "The water log is removed with the rest. apps/mobile/tests/deleteAccount.test.ts fills every name that Relish keeps under an account and checks that none is left."
   },
   {
     "id": "DEFECT-RELISH-LOG-001",
@@ -253,8 +254,9 @@
     "impact": "An amount that the AI doesn't know can appear as a known number in the day's totals and Weekly Wrap, because the reply may not leave a nutrient empty",
     "reproduce": "Read calorie_payload: every nutrient is required and must be a number, while the validator below it treats null as unknown",
     "correction": "Allow null for the nutrients in the reply's schema, tell the model to use it when it doesn't know, and give the estimate cache a new version",
-    "status": "open",
-    "issue": null
+    "status": "resolved",
+    "issue": null,
+    "resolution": "The AI may answer null for a nutrient and is told to when it doesn't know. code_checks/calorie_estimate.test.js checks the reply's schema, and older cached answers are not used."
   },
   {
     "id": "DEFECT-RELISH-PHOTO-002",
@@ -266,7 +268,8 @@
     "impact": "Closing the sheet while Relish is still reading a photo or writing a recipe uses up a free scan and shows nothing for it",
     "reproduce": "On a free account take a photo, close the sheet before the answer arrives, and look at the scans left. The app drops the answer but never ends the request, which is what the server waits for to give the scan back",
     "correction": "End the request when the sheet closes: let recipe_requests hold an AbortController and pass its signal to fetch",
-    "status": "open",
-    "issue": null
+    "status": "resolved",
+    "issue": null,
+    "resolution": "Closing the sheet ends the request, which is what makes the server give the scan back. apps/mobile/tests/recipeRequests.test.ts and cameraAccountSwitch.component.test.ts check it."
   }
 ]

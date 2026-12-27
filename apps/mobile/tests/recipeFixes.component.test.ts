@@ -386,7 +386,7 @@ describe("diet versions on a new free account with no photos", () => {
       await open(ready(plain, "cocktail", { picked: true, bundledId: "gimlet" }));
       await press(diet);
       expect(mocks.push).not.toHaveBeenCalled();
-      expect(mocks.recipe).toHaveBeenCalledWith("Gimlet", "cocktail", diet);
+      expect(mocks.recipe).toHaveBeenCalledWith("Gimlet", "cocktail", diet, { signal: expect.any(AbortSignal) });
       expect(text()).toContain("Gimlet (from the server)");
       await act(async () => tree?.unmount());
     }
@@ -578,7 +578,7 @@ describe("a typed dish name Recipeak doesn't have", () => {
       await Promise.all([make(), make(), make()]);
     });
     expect(mocks.recipe).toHaveBeenCalledTimes(1);
-    expect(mocks.recipe).toHaveBeenCalledWith("Ube cheesecake", "meal", undefined, { correction: false });
+    expect(mocks.recipe).toHaveBeenCalledWith("Ube cheesecake", "meal", undefined, { correction: false, signal: expect.any(AbortSignal) });
     expect(text()).toContain("Ube cheesecake (from the server)");
   });
 
@@ -587,7 +587,7 @@ describe("a typed dish name Recipeak doesn't have", () => {
     await type_name("Ube cheesecake");
     expect(text()).toContain("It uses 1 of your free recipe scans (3 left).");
     await press("Make AI recipe and photo");
-    expect(mocks.recipe).toHaveBeenCalledWith("Ube cheesecake", "meal", undefined, { correction: true });
+    expect(mocks.recipe).toHaveBeenCalledWith("Ube cheesecake", "meal", undefined, { correction: true, signal: expect.any(AbortSignal) });
     expect(mocks.refresh_allowance).toHaveBeenCalled();
     expect(text()).not.toContain("not double-checked");
   });
@@ -674,7 +674,7 @@ describe("typing another name on the question screen", () => {
     await retype("Ube tart");
     expect(text()).toContain("It uses 1 of your free recipe scans (3 left).");
     await press("Make AI recipe and photo");
-    expect(mocks.recipe).toHaveBeenCalledWith("Ube tart", "meal", undefined, { correction: true });
+    expect(mocks.recipe).toHaveBeenCalledWith("Ube tart", "meal", undefined, { correction: true, signal: expect.any(AbortSignal) });
   });
 });
 

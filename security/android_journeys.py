@@ -131,7 +131,9 @@ def absent(*labels):
 
 def tap_node(node):
     x1, y1, x2, y2 = bounds(node)
-    shell(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}")
+    # A finger rests on the glass for a moment. `input tap` lifts at once, and a busy emulator can miss that.
+    x, y = (x1 + x2) // 2, (y1 + y2) // 2
+    shell(f"input swipe {x} {y} {x} {y} 100")
 
 
 def tap(label, seconds=30):

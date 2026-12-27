@@ -62,7 +62,7 @@ export function CameraProvider({ children }: { children: ReactNode }) {
       try {
         const { dataUrl } = await prepare_photo(photo.uri, photo.width, photo.height);
         if (!still_theirs()) return;
-        const result = await api.identify(dataUrl);
+        const result = await api.identify(dataUrl, still_theirs.signal);
         if (!still_theirs()) return;
         set_photos_left(result.premium ? null : result.free_photos_left);
         if (result.kind === "not_food") {

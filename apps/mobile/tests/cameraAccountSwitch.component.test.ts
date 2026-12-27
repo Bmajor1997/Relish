@@ -164,6 +164,8 @@ it.each(["clear", "leave", "account returns"])("ignores an answer after %s", asy
     mocks.user = { uid: "alice" };
     await act(async () => tree!.update(app()));
   }
+  // Nobody waits for the answer any more, so the request ends and the server gives the free scan back.
+  expect(mocks.identify.mock.lastCall![1].aborted).toBe(true);
   mocks.set_current.mockClear();
   await act(async () => {
     answer({ kind: "not_food", guesses: [], premium: false, free_photos_left: 0 });

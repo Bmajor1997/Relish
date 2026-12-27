@@ -167,7 +167,7 @@ function AiOffer({ current }: { current: Extract<CurrentRecipe, { status: "ai-of
     set_problem(null);
     const active = recipe_requests.begin();
     try {
-      const made = await api.recipe(name, current.kind, undefined, { correction: Boolean(current.correction) });
+      const made = await api.recipe(name, current.kind, undefined, { correction: Boolean(current.correction), signal: active.signal });
       if (!active()) return;
       if (current.correction) refresh_allowance();
       set_current({
@@ -723,7 +723,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
       }
       set_busy(true);
       try {
-        const next = await api.recipe(guess?.name ?? recipe.title, kind, nextDiet ?? undefined);
+        const next = await api.recipe(guess?.name ?? recipe.title, kind, nextDiet ?? undefined, { signal: active.signal });
         if (!active()) return;
         // Keep the original and its undo action until the replacement has actually arrived.
         if (same && nextDiet) keep_standard();
@@ -795,7 +795,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
       set_busy(true);
       try {
         const from = original ?? recipe;
-        const made = await api.recipe_addition(dishName, next, from);
+        const made = await api.recipe_addition(dishName, next, from, active.signal);
         if (!active()) return;
         set_original(from);
         set_original_ai(current.ai);
