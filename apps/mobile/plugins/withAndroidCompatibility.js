@@ -1,4 +1,4 @@
-const { withAndroidManifest, withAndroidStyles, XML } = require("expo/config-plugins");
+const { withAndroidManifest, withAndroidStyles, withGradleProperties, XML } = require("expo/config-plugins");
 const { mkdir } = require("node:fs/promises");
 const path = require("node:path");
 
@@ -12,6 +12,14 @@ module.exports = (config) => {
       if (!feature) features.push((feature = { $: { "android:name": name } }));
       feature.$["android:required"] = "false";
     }
+    return config;
+  });
+  config = withGradleProperties(config, (config) => {
+    // Everything the app keeps on the phone, the log's archive included, shares one database that Android limits to
+    // 6 MB unless a size is set.
+    const key = "AsyncStorage_db_size_in_MB";
+    config.modResults = config.modResults.filter((item) => item.type !== "property" || item.key !== key);
+    config.modResults.push({ type: "property", key, value: "64" });
     return config;
   });
   return withAndroidStyles(config, async (config) => {

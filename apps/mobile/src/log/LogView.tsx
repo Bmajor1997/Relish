@@ -19,7 +19,7 @@ import { quick_picks, relog } from "./quickRelog";
 import { resume_pending } from "./pendingEstimates";
 import { take_removal } from "./removalUndo";
 import { LogSheet } from "./LogSheet";
-import { amount_label, at_date, sort_log, type LogEntry, type PortionLogStore, type WaterDay } from "./portionLog";
+import { amount_label, at_date, LogSaveError, sort_log, type LogEntry, type PortionLogStore, type WaterDay } from "./portionLog";
 import { day_extras, entry_alcohol_calories, entry_extras } from "./extras";
 import { macro_bars, TodaySummary } from "./TodaySummary";
 import { bar_summary, macro_legend, macro_sections, with_shares } from "../health/macros";
@@ -49,8 +49,13 @@ export function entry_summary(e: LogEntry): string {
 
 // Relish never sends the log anywhere, but Android's own backup (and iCloud on iPhone), when it's on, copies app data,
 // so the note doesn't promise that nothing ever backs it up (2026-12-07 audit F5).
+const LOAD_PROBLEM = "Couldn't open your log. Please try again.";
+/** What to say when a change (add, remove, undo, water) didn't save. */
+const change_problem = (error: unknown) => (error instanceof LogSaveError ? error.message : "Couldn't save that change. Please try again.");
 /** Days shown before "See earlier days": this week. */
 export const RECENT_DAYS = 7;
+/** Days added each time "See earlier days" is tapped, so a log of any length opens quickly. */
+export const EARLIER_DAYS = 28;
 
 /** "150 cal", "About 943 cal", "≥ 400 cal", "No calories yet" for a day's header line. */
 export function day_total(entries: LogEntry[]): string {
@@ -91,9 +96,9 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
   const [water, set_water] = useState<Record<string, WaterDay>>({});
   const undoing = useRef(false);
   const expire_undo = useCallback(() => set_history(null), []);
-  const [failed, set_failed] = useState(false);
+  const [problem, set_problem] = useState<string | null>(null);
   // Days older than a week stay folded until "See earlier days".
-  const [earlier, set_earlier] = useState(false);
+  const [days_shown, set_days_shown] = useState(RECENT_DAYS);
   // "Today" moves on at midnight and when the app comes back to the front, even if this screen stays open.
   const { now, refresh: refresh_clock } = useLocalClock();
   const today = day_key(now);
@@ -103,9 +108,9 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
       const [list, glasses] = await Promise.all([log.list(), log.water_days([today])]);
       set_entries(list);
       set_water(glasses);
-      set_failed(false);
+      set_problem(null);
     } catch {
-      set_failed(true);
+      set_problem(LOAD_PROBLEM);
     }
   }, [log, today]);
   useEffect(
@@ -130,7 +135,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
           if (focused) set_goals(next);
         },
         () => {
-          if (focused) set_failed(true);
+          if (focused) set_problem(LOAD_PROBLEM);
         },
       );
       return () => {
@@ -153,10 +158,10 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
       if (log) {
         set_entries(await log.remove(entry.id));
         set_history({ action: "remove", entry });
-        set_failed(false);
+        set_problem(null);
       }
-    } catch {
-      set_failed(true);
+    } catch (error) {
+      set_problem(change_problem(error));
     }
   }
   async function undo() {
@@ -173,9 +178,9 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
       const next = history.action === "add" ? await log.remove(history.entry.id) : await log.restore(history.entry);
       set_entries(next);
       set_history((current) => (current === history ? null : current));
-      set_failed(false);
-    } catch {
-      set_failed(true);
+      set_problem(null);
+    } catch (error) {
+      set_problem(change_problem(error));
     } finally {
       undoing.current = false;
     }
@@ -216,8 +221,8 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
       const added = await log.water_days([today]);
       set_water((current) => ({ ...current, ...added }));
       set_history({ action: "water", day: today, token: ++glasses_added.current });
-    } catch {
-      set_failed(true);
+    } catch (error) {
+      set_problem(change_problem(error));
     }
   }
   const picks = quick_picks(entries ?? [], now);
@@ -229,9 +234,9 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
       set_entries((current) => sort_log([...(current ?? []), added]));
       set_history({ action: "add", entry: added, message: `Logged ${entry_title(added)}` });
       done_haptic();
-      set_failed(false);
-    } catch {
-      set_failed(true);
+      set_problem(null);
+    } catch (error) {
+      set_problem(change_problem(error));
     } finally {
       relogging.current = false;
     }
@@ -310,7 +315,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={styles.pad} keyboardShouldPersistTaps="handled">
-        {failed && <Notice tone="error">{"Couldn't open your log. Please try again."}</Notice>}
+        {problem && <Notice tone="error">{problem}</Notice>}
         {/* 1. How today is going: one card. */}
         {entries !== null && (
           <TodaySummary
@@ -362,7 +367,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
         {/* 3. Earlier days: one header line each ("Yesterday · 150 cal"); after a week, behind "See earlier days". */}
         {(() => {
           const past = group_by_day(entries ?? []).filter((group) => group.day !== today);
-          const shown = earlier ? past : past.slice(0, RECENT_DAYS);
+          const shown = past.slice(0, days_shown);
           return (
             <>
               {shown.map((group) => (
@@ -380,11 +385,11 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
                   {group.entries.map(row)}
                 </View>
               ))}
-              {!earlier && past.length > RECENT_DAYS && (
+              {past.length > days_shown && (
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={`See earlier days, ${past.length - RECENT_DAYS} more`}
-                  onPress={() => set_earlier(true)}
+                  accessibilityLabel={`See earlier days, ${past.length - days_shown} more`}
+                  onPress={() => set_days_shown((days) => days + EARLIER_DAYS)}
                   style={({ pressed }) => [styles.earlier, pressed_style(pressed)]}
                 >
                   <Text style={[type.body, { fontWeight: "600" }]}>See earlier days</Text>

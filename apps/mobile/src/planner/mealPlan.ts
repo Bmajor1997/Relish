@@ -30,6 +30,8 @@ export type PlannedRecipe = {
   servings?: number;
   /** Made with AI, so it reopens with the reminder to check ingredients and allergens. */
   ai?: boolean;
+  /** Its second check didn't finish, so it reopens with that warning. */
+  unchecked?: boolean;
   /** The person's own recipe (My Recipes), so it reopens as theirs even after it leaves Saved. */
   mine?: boolean;
 };
@@ -40,6 +42,7 @@ export type PlanInput = {
   bundled_id?: string | null;
   servings?: number;
   ai?: boolean;
+  unchecked?: boolean;
   mine?: boolean;
 };
 export type PlanTarget = { day: string; meal: Meal };
@@ -109,6 +112,7 @@ function parse_entries(v: unknown, oldest: string): PlannedRecipe[] {
             ? { servings: x.servings as number }
             : {}),
           ...(x.ai === true ? { ai: true } : {}),
+          ...(x.unchecked === true ? { unchecked: true } : {}),
           ...(x.mine === true ? { mine: true } : {}),
         },
       ];
@@ -187,6 +191,7 @@ export function create_meal_plan(
           ? { servings: Math.min(50, Math.max(1, item.servings)) }
           : {}),
         ...(item.ai ? { ai: true } : {}),
+        ...(item.unchecked ? { unchecked: true } : {}),
         ...(item.mine ? { mine: true } : {}),
       },
     ];

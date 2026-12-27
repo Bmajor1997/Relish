@@ -33,18 +33,20 @@ export async function saved_as_current(item: SavedRecipe): Promise<Extract<Curre
   const library = dish ? bundled_recipe(dish) : null;
   const standard = library != null && library.title === item.recipe.title;
   const authored = dish && library && (!item.ai || standard) ? current_bundled_copy(dish, library, item.recipe.title) : null;
+  // A saved bundled dish opens as the library has it now, so a later correction (wording, an allergen) reaches it.
+  // A saved AI recipe also gets the allergens its ingredients name, in case it was saved before that check existed.
+  const recipe = authored ?? (item.ai ? with_ingredient_allergens(item.recipe) : item.recipe);
   return {
     status: "ready",
     kind: item.kind,
-    // A saved bundled dish opens as the library has it now, so a later correction (wording, an allergen) reaches it.
-    // A saved AI recipe also gets the allergens its ingredients name, in case it was saved before that check existed.
-    recipe: authored ?? (item.ai ? with_ingredient_allergens(item.recipe) : item.recipe),
+    recipe,
     guesses: [],
     selected: 0,
     image: item.image_url ? { status: "ready", url: item.image_url } : NO_IMAGE,
     localPhoto: dish ? await bundled_photo_uri(dish) : item.photo_uri,
     savedId: item.id,
     ai: item.ai,
+    ...(item.unchecked ? { uncheckedRecipe: recipe } : {}),
     ...(item.mine ? { mine: true, ownCoverId: item.id } : {}),
     ...(dish ? (standard ? { bundledId: dish.id } : { coverDishId: dish.id }) : {}),
   };

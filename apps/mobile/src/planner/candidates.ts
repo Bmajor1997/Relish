@@ -26,6 +26,7 @@ export const saved_candidates = (items: SavedRecipe[]): Candidate[] =>
     saved_id: s.id,
     bundled_id: saved_bundled_dish(s)?.id,
     ...(s.ai ? { ai: true } : {}),
+    ...(s.unchecked ? { unchecked: true } : {}),
     ...(s.mine ? { mine: true } : {}),
   }));
 
@@ -78,6 +79,7 @@ export async function open_candidate(
       ...(alcohol_free ? { diet: "non-alcoholic" as const } : {}),
       // A copy of a recipe made with AI keeps its reminder to check ingredients and allergens, and Report.
       ...(candidate.ai ? { ai: true } : {}),
+      ...(candidate.unchecked && !authored ? { uncheckedRecipe: candidate.recipe } : {}),
       // Someone's own recipe that has left Saved still opens as theirs.
       ...(candidate.mine ? { mine: true, ownCoverId: candidate.saved_id ?? candidate.recipe.title } : {}),
       ...planned,

@@ -208,6 +208,7 @@ export function parse_saved_list(v: unknown): SavedRecipe[] {
           recipe: parse_recipe(item.recipe),
           photo_uri: photo,
           ...(item.ai === true ? { ai: true } : {}),
+          ...(item.unchecked === true ? { unchecked: true } : {}),
           ...(item.mine === true ? { mine: true } : {}),
           ...(typeof item.bundled_id === "string" && /^[a-z0-9-]{1,80}$/.test(item.bundled_id) ? { bundled_id: item.bundled_id } : {}),
           ...(typeof item.image_url === "string" && LIBRARY_IMAGE.test(item.image_url) ? { image_url: item.image_url } : {}),

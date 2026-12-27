@@ -21,6 +21,8 @@ export type Candidate = {
   saved_id?: string;
   bundled_id?: string;
   ai?: boolean;
+  /** Its second check didn't finish, so it keeps that warning too. */
+  unchecked?: boolean;
   /** The person's own recipe (My Recipes). */
   mine?: boolean;
   servings?: number;

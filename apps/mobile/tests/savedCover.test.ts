@@ -52,6 +52,19 @@ describe("saved recipe covers", () => {
     expect(reopened).toMatchObject({ localPhoto: "file:///cache/gimlet.jpg", bundledId: "gimlet", savedId: item.id });
   });
 
+  it("a recipe whose second check didn't finish still says so after the app opens again", async () => {
+    const storage = memory();
+    const saved = create_saved_recipes(storage, "alice");
+    await saved.save("meal", ai_recipe, null, { ai: true, unchecked: true });
+    const [item] = await create_saved_recipes(storage, "alice").list();
+    const reopened = await saved_as_current(item);
+    expect(reopened.uncheckedRecipe).toBe(reopened.recipe);
+    // Saved again from a checked copy, the warning goes.
+    await saved.save("meal", ai_recipe, null, { ai: true });
+    const [checked] = await saved.list();
+    expect((await saved_as_current(checked)).uncheckedRecipe).toBeUndefined();
+  });
+
   it("a bundled dish saved before the dish id was kept (no photo) gets its photo back by name", async () => {
     const storage = memory();
     await storage.setItem(

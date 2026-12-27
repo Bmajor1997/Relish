@@ -60,6 +60,8 @@ export type SavedRecipe = {
   photo_uri: string | null;
   /** Made with AI, so reopening it still shows the reminder to check ingredients and allergens. */
   ai?: boolean;
+  /** Its second check didn't finish, so reopening it still says so. */
+  unchecked?: boolean;
   /** The person's own recipe, typed in or read from a recipe card: edited from its page, never matched to a bundled dish. */
   mine?: boolean;
   /** The bundled collection dish it came from: its photo ships with the app, so it never needs a copy. */
