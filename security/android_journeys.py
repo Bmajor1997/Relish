@@ -167,7 +167,7 @@ def keyboard(text):
         if index:
             shell("input keyevent 66")
         safe = line.replace(" ", "%s")
-        assert re.fullmatch(r"[\w%.,/-]+", safe), line
+        assert re.fullmatch(r"[\w%.,/@-]+", safe), line
         shell(f"input text '{safe}'")
 
 
@@ -537,8 +537,8 @@ def premium_checks():
 def main(wanted):
     chosen = [(name, run) for name, run in JOURNEYS if not wanted or any(part in name for part in wanted)]
     assert chosen, "No journey has that name"
-    results = []
-    for index, (name, run) in enumerate(chosen, 1):
+    results = json.loads(RESULTS.read_text()) if RESULTS.exists() else []
+    for index, (name, run) in enumerate(chosen, len(results) + 1):
         started = time.monotonic()
         error = None
         try:
@@ -558,9 +558,9 @@ def main(wanted):
             except (AssertionError, subprocess.SubprocessError) as other:
                 print("The screen could not be read:", other)
         print(f"{'FAILED' if error else 'passed'} {name} ({time.monotonic() - started:.0f} s)", flush=True)
-        results.append({"name": name, "ok": error is None, "error": error})
+        results.append({"path": f"security/{Path(sys.argv[0]).name}", "name": name, "ok": error is None, "error": error})
         RESULTS.write_text(json.dumps(results, indent=2) + "\n")
-    if any(not result["ok"] for result in results):
+    if any(not result["ok"] for result in results[-len(chosen):]):
         raise SystemExit(1)
 
 

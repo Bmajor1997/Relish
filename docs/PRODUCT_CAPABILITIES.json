@@ -335,6 +335,15 @@
         "criteria": [
           "RELISH-SAVE-001-A1"
         ]
+      },
+      {
+        "path": "security/android_account_journeys.py",
+        "case": "one account's recipes and log never reach the next person on the phone, and are back when their owner returns",
+        "runner": "device",
+        "criteria": [
+          "RELISH-SAVE-001-A3",
+          "RELISH-SAVE-001-A1"
+        ]
       }
     ],
     "dimensions": [
@@ -987,6 +996,15 @@
         "runner": "separate",
         "criteria": [
           "RELISH-DELETE-001-A3"
+        ]
+      },
+      {
+        "path": "security/android_account_journeys.py",
+        "case": "an account is deleted only with its password, and can't be used afterwards",
+        "runner": "device",
+        "criteria": [
+          "RELISH-DELETE-001-A2",
+          "RELISH-DELETE-001-A1"
         ]
       }
     ],

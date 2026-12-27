@@ -44,6 +44,13 @@ reviewer, not defects. A reviewed one goes under `reviewed` with its reason, and
 `scripts/check_breaks_test.py` changes one line of the product in a temporary copy, for each entry of
 scripts/check_breaks.json, and expects the check of that criterion to fail and to pass again afterwards.
 
+## Journeys on Android
+
+The device suite completes journeys in the Android app on an emulator, against the real server. Journeys with an account
+use a development build, because only that build can be told to sign in through `security/sign_in_service.mjs`. It stands
+in for Google's sign-in and knows made-up people only. They show what Relish does with an account, and nothing about
+signing in with Google or Apple.
+
 ## Performance
 
 `node scripts/check_performance.mjs` measures the workloads in scripts/check_performance_workloads.mjs at least ten times

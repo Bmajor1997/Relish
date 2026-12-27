@@ -7,6 +7,8 @@ vi.mock("@firebase/auth", () => ({
   initializeAuth: vi.fn(() => ({ currentUser: null })),
   getAuth: vi.fn(() => ({ currentUser: null })),
   getReactNativePersistence: undefined,
+  connectAuthEmulator: vi.fn(),
+  signInWithEmailAndPassword: vi.fn(),
 }));
 
 const SERVER = "http://10.0.2.2:8787";
@@ -54,5 +56,31 @@ describe("the recipe server test mode may use", () => {
     firebase.start_test_mode();
     expect(test_server_url).toBeUndefined();
     expect(await firebase.id_token()).toBeNull();
+  });
+});
+
+describe("the stand-in for the sign-in service", () => {
+  const sign_in = async (dev: boolean, address: string) => {
+    vi.resetModules();
+    vi.clearAllMocks();
+    vi.stubGlobal("__DEV__", dev);
+    vi.stubEnv("EXPO_PUBLIC_TEST_AUTH_URL", address);
+    for (const name of ["API_KEY", "PROJECT_ID", "APP_ID"]) vi.stubEnv(`EXPO_PUBLIC_FIREBASE_${name}`, "set");
+    const { firebase } = await load();
+    await firebase.sign_in("ada@example.com", "password");
+    return vi.mocked((await import("@firebase/auth")).connectAuthEmulator).mock.calls.map((call) => call[1]);
+  };
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  it("is never used by a released build, whatever the setting says", async () => {
+    expect(await sign_in(false, SERVER)).toEqual([]);
+  });
+
+  it("is used by a development build only when it is asked for", async () => {
+    expect(await sign_in(true, "")).toEqual([]);
+    expect(await sign_in(true, SERVER)).toEqual([SERVER]);
   });
 });

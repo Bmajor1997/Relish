@@ -34,6 +34,11 @@ const firebaseConfig = {
   projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
   appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
 };
+/**
+ * A stand-in for Firebase's sign-in service, for the account journey run on an emulator (security/sign_in_service.mjs).
+ * Only development builds read it, so no released build can be pointed at one. The real server refuses its accounts.
+ */
+const test_auth_url = __DEV__ ? process.env.EXPO_PUBLIC_TEST_AUTH_URL : undefined;
 export const firebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId);
 
 let cachedAuth: Auth | null = null;
@@ -52,6 +57,7 @@ function auth(): Auth {
   } catch {
     cachedAuth = getAuth(app);
   }
+  if (test_auth_url) FirebaseAuth.connectAuthEmulator(cachedAuth, test_auth_url, { disableWarnings: true });
   return cachedAuth;
 }
 

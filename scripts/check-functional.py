@@ -11,7 +11,7 @@ import check_evidence
 
 INVENTORY = "docs/PRODUCT_CAPABILITIES.json"
 REGISTER = "docs/FUNCTIONAL_GAPS.json"
-DEVICE = "security/android_journeys.py"
+DEVICE = ("security/android_journeys.py", "security/android_account_journeys.py")
 UNCOLLECTED = "separate suite, result uncollected"
 DIMENSIONS = "controls integration persistence accessibility recovery contract".split()
 FLAGS = re.compile(r"\b(?:unimplemented!|todo!)\(|throw new Error\(['\"](?:not implemented|placeholder)|on(?:Click|Press|Submit)=\{\(\) => \{\}\}|catch\s*(?:\([^)]*\))?\s*\{\s*\}", re.I)
@@ -67,7 +67,7 @@ def validate(caps, gaps):
         for test in cap["verification"]:
             path, name = test["path"], test["case"]
             expected = ("node" if path.endswith(".test.js") else "cargo" if path.endswith(".rs")
-                        else "device" if path == DEVICE else "separate")
+                        else "device" if path in DEVICE else "separate")
             require(test["runner"] == expected, path)
             source = read(path)
             if expected == "node":
@@ -85,11 +85,15 @@ def validate(caps, gaps):
             require(gap["severity"] in ("P0", "P1"), gap["id"])
         if gap["status"] == "resolved":
             require(gap["resolution"], gap["id"])
+        elif gap["classification"] == "verification blocker":
+            # What is missing, why nothing else will do, and what the owner can do about it at what cost.
+            for field in ("unavailable", "tried", "owner_action", "cost"):
+                require(gap.get(field), f"{gap['id']} needs {field}")
 
 
 def device_results(log):
-    """Results of the journeys on the installed Android app, from the file android_journeys.py writes."""
-    return [(DEVICE, item["name"], "passed" if item["ok"] is True else "failed")
+    """Results of the journeys on the installed Android app, from the file that both scripts write."""
+    return [(item["path"], item["name"], "passed" if item["ok"] is True else "failed")
             for item in (json.loads(log) if log else [])]
 
 
