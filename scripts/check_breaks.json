@@ -1,0 +1,56 @@
+[
+  {
+    "kind": "entitlement",
+    "criterion": "RELISH-PLUS-001-A1",
+    "file": "server/app.js",
+    "find": "if (!request) throw new HttpError(400, \"Send a recipe with its servings and ingredients.\");\n    if (!(await premium(user.uid))) throw premium_tools_error();",
+    "replace": "if (!request) throw new HttpError(400, \"Send a recipe with its servings and ingredients.\");",
+    "path": "code_checks/premium_tools.test.js",
+    "case": "a free account is sent to Premium before any AI request, for nutrition, pantry ideas and saving to sync"
+  },
+  {
+    "kind": "persistence",
+    "criterion": "RELISH-ACCESS-001-A2",
+    "file": "apps/mobile/src/onboarding/onboarding.ts",
+    "find": "await storage.setItem(KEY, JSON.stringify(value));",
+    "replace": "void value;",
+    "path": "apps/mobile/tests/onboarding.test.ts",
+    "case": "saves and reads back the answers"
+  },
+  {
+    "kind": "calculation",
+    "criterion": "RELISH-LOG-001-A2",
+    "file": "apps/mobile/src/log/calories.ts",
+    "find": "Math.round(per_serving * amount)",
+    "replace": "Math.round(per_serving)",
+    "path": "apps/mobile/tests/portionLog.test.ts",
+    "case": "keeps built drink nutrition across storage reloads, scales portions, and honors overrides"
+  },
+  {
+    "kind": "success report",
+    "criterion": "RELISH-DELETE-001-A2",
+    "file": "apps/mobile/src/auth/deleteAccount.ts",
+    "find": "  await steps.confirm();",
+    "replace": "  await steps.confirm().catch(() => {});",
+    "path": "apps/mobile/tests/deleteAccount.test.ts",
+    "case": "stops before deleting anything when the password is wrong"
+  },
+  {
+    "kind": "recovery",
+    "criterion": "RELISH-SAVE-001-A4",
+    "file": "apps/mobile/src/saved/SavedView.tsx",
+    "find": "<Button label=\"Try again\" variant=\"secondary\" onPress={() => void reload()} />",
+    "replace": "<Button label=\"Try again\" variant=\"secondary\" onPress={() => {}} />",
+    "path": "apps/mobile/tests/kitchenSaved.component.test.ts",
+    "case": "keeps the recipes on screen when a later refresh fails, with Try again"
+  },
+  {
+    "kind": "accessibility",
+    "criterion": "RELISH-EXPLORE-001-A4",
+    "file": "apps/mobile/src/recipes/DietAllergens.tsx",
+    "find": "      if (opener.current) AccessibilityInfo.sendAccessibilityEvent(opener.current, \"focus\");",
+    "replace": "",
+    "path": "apps/mobile/tests/recipeJourney.component.test.ts",
+    "case": "announces the allergen sheet title and returns focus to its opener"
+  }
+]

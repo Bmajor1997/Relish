@@ -1,0 +1,243 @@
+{
+  "read": {
+    "parser": [
+      "apps/mobile"
+    ],
+    "screens": "apps/mobile/src/app",
+    "endpoints": [
+      "server"
+    ],
+    "requests": {
+      "files": [
+        "apps/mobile/src",
+        "admin"
+      ]
+    },
+    "source": [
+      "apps/mobile/src",
+      "server"
+    ],
+    "tables": [
+      "server"
+    ]
+  },
+  "groups": [
+    {
+      "class": "established critical capability",
+      "capability": "RELISH-ACCESS-001",
+      "surfaces": [
+        "screen:/",
+        "screen:/sign-in"
+      ]
+    },
+    {
+      "class": "established critical capability",
+      "capability": "RELISH-PHOTO-001",
+      "surfaces": [
+        "endpoint:/api/allowance",
+        "endpoint:/api/identify",
+        "screen:/camera",
+        "table:ai_usage"
+      ]
+    },
+    {
+      "class": "established critical capability",
+      "capability": "RELISH-EXPLORE-001",
+      "surfaces": [
+        "endpoint:/api/explore",
+        "endpoint:/api/recipe",
+        "screen:/explore",
+        "screen:/recipe"
+      ]
+    },
+    {
+      "class": "sub-capability",
+      "capability": "RELISH-EXPLORE-001",
+      "surfaces": [
+        "endpoint:/api/dish-image",
+        "endpoint:/api/featured-recipe",
+        "endpoint:/api/nutrition",
+        "endpoint:/api/recipe-addition",
+        "endpoint:/api/recipe-card",
+        "table:dish_images",
+        "table:dish_recipes"
+      ]
+    },
+    {
+      "class": "established critical capability",
+      "capability": "RELISH-SAVE-001",
+      "surfaces": [
+        "endpoint:/api/saved-sync",
+        "screen:/saved",
+        "table:saved_sync"
+      ]
+    },
+    {
+      "class": "established critical capability",
+      "capability": "RELISH-OWN-001",
+      "surfaces": [
+        "screen:/my-recipe"
+      ]
+    },
+    {
+      "class": "established critical capability",
+      "capability": "RELISH-PANTRY-001",
+      "surfaces": [
+        "endpoint:/api/pantry"
+      ]
+    },
+    {
+      "class": "established critical capability",
+      "capability": "RELISH-PLAN-001",
+      "surfaces": [
+        "screen:/plan",
+        "screen:/shopping"
+      ]
+    },
+    {
+      "class": "established critical capability",
+      "capability": "RELISH-LOG-001",
+      "surfaces": [
+        "screen:/log-entry"
+      ]
+    },
+    {
+      "class": "sub-capability",
+      "capability": "RELISH-LOG-001",
+      "surfaces": [
+        "endpoint:/api/calorie-estimate",
+        "table:calorie_cache",
+        "table:calorie_usage"
+      ]
+    },
+    {
+      "class": "established critical capability",
+      "capability": "RELISH-PLUS-001",
+      "surfaces": [
+        "screen:/upgrade"
+      ]
+    },
+    {
+      "class": "established critical capability",
+      "capability": "RELISH-DELETE-001",
+      "surfaces": [
+        "endpoint:/api/account/delete",
+        "table:deleted_accounts"
+      ]
+    },
+    {
+      "class": "sub-capability",
+      "capability": "RELISH-DELETE-001",
+      "surfaces": [
+        "screen:/settings",
+        "screen:/settings/[category]"
+      ]
+    },
+    {
+      "class": "existing verification coverage",
+      "reason": "Cooking from a recipe step by step. cookAllergens and plannedVersions tests check allergens and opening. No document states it as an established function of its own.",
+      "surfaces": [
+        "screen:/cook"
+      ]
+    },
+    {
+      "class": "existing verification coverage",
+      "reason": "Feedback, recipe reports and ratings. code_checks/feedback.test.js and recipe_ratings.test.js check them. Losing them would not stop a cook.",
+      "surfaces": [
+        "endpoint:/api/feedback",
+        "endpoint:/api/recipe-rating",
+        "screen:/feedback/[kind]",
+        "screen:/report",
+        "table:feedback_groups",
+        "table:feedback_rates",
+        "table:feedback_submissions",
+        "table:recipe_rating_rates",
+        "table:recipe_ratings"
+      ]
+    },
+    {
+      "class": "noncritical",
+      "reason": "Tools for the administrator, not part of the app a cook uses. code_checks tests check who may use them.",
+      "surfaces": [
+        "endpoint:/api/admin/feedback/details",
+        "endpoint:/api/admin/feedback/list",
+        "endpoint:/api/admin/feedback/mutate",
+        "endpoint:/api/admin/images/retire",
+        "endpoint:/api/admin/recipe-ratings"
+      ]
+    },
+    {
+      "class": "noncritical",
+      "reason": "The address of the pantry page. The app shows the same page inside Kitchen, and no button opens this address.",
+      "surfaces": [
+        "screen:/pantry"
+      ]
+    }
+  ],
+  "reviewed": [
+    {
+      "rule": "screen nothing opens",
+      "text": "/pantry",
+      "reason": "The same page is reachable as the Pantry section of Kitchen.",
+      "path": "apps/mobile/src/app/pantry.tsx"
+    },
+    {
+      "rule": "endpoint the app never asks",
+      "text": "/api/admin/recipe-ratings",
+      "reason": "For the administrator's own use. The app never asks for it on purpose."
+    },
+    {
+      "rule": "endpoint the app never asks",
+      "text": "/api/admin/images/retire",
+      "reason": "For the administrator's own use. The app never asks for it on purpose."
+    },
+    {
+      "rule": "failure is hidden",
+      "text": "saved_sync?.sync().catch(() => {})",
+      "reason": "The recipe is already saved on the phone. The sync runs again later, and the Saved page shows when it is behind.",
+      "path": "apps/mobile/src/app/my-recipe.tsx"
+    },
+    {
+      "rule": "failure is hidden",
+      "text": "saved_sync?.sync().catch(() => {})",
+      "reason": "The recipe is already saved on the phone. The sync runs again later, and the Saved page shows when it is behind.",
+      "path": "apps/mobile/src/app/recipe.tsx"
+    },
+    {
+      "rule": "failure is hidden",
+      "text": "saved_sync?.sync().catch(() => {})",
+      "reason": "The recipe is already saved on the phone. The sync runs again later, and the Saved page shows when it is behind.",
+      "path": "apps/mobile/src/explore/useBookmarks.ts"
+    },
+    {
+      "rule": "failure is hidden",
+      "text": "saved.restore_cover(current.savedId, cover.path).catch(() => {})",
+      "reason": "Only the picture of a recipe that is already saved. It is tried again when the recipe opens.",
+      "path": "apps/mobile/src/app/recipe.tsx"
+    },
+    {
+      "rule": "handler does nothing",
+      "text": "onLongPress={() => {}}",
+      "reason": "Deliberate: a long press only pauses the page, so that letting go does not turn it.",
+      "path": "apps/mobile/src/home/SundayWrapButton.tsx"
+    },
+    {
+      "rule": "failure is hidden",
+      "text": "device_look.save(look_of(next)).catch(() => {})",
+      "reason": "A copy that lets the first frame use the right colours. The preference itself is saved separately, and a failure there is shown.",
+      "path": "apps/mobile/src/settings/PreferencesProvider.tsx"
+    },
+    {
+      "rule": "failure is hidden",
+      "text": "store.save(next).catch(() => {})",
+      "reason": "Remembers which tips or first steps were seen. If it fails the tip appears again, and nothing is lost.",
+      "path": "apps/mobile/src/onboarding/OnboardingProvider.tsx"
+    },
+    {
+      "rule": "failure is hidden",
+      "text": "store.save(next).catch(() => {})",
+      "reason": "Remembers which tips or first steps were seen. If it fails the tip appears again, and nothing is lost.",
+      "path": "apps/mobile/src/tips/TipsProvider.tsx"
+    }
+  ]
+}
