@@ -909,5 +909,95 @@
     "limitations": "Needs installed app, restart and account sync. Service fixtures cannot establish live availability.",
     "recovery": "Interrupt before confirmation, reopen and retry. Check for loss, false success or duplicates.",
     "accessibility": "Complete with named controls and check focus and failure feedback using large text and screen reader"
+  },
+  {
+    "id": "RELISH-DELETE-001",
+    "area": "DELETE",
+    "name": "Delete the account and its data",
+    "requirement_source": "docs/SETTINGS.md",
+    "criticality": "P0",
+    "user": "Cook",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
+    "acceptance": [
+      {
+        "id": "RELISH-DELETE-001-A1",
+        "text": "Deleting needs a fresh sign-in, removes the account's data and refuses the account afterwards",
+        "covers": [
+          "server",
+          "access",
+          "storage"
+        ],
+        "method": "contract"
+      },
+      {
+        "id": "RELISH-DELETE-001-A2",
+        "text": "A wrong password deletes nothing and can be corrected",
+        "covers": [
+          "screen",
+          "access",
+          "recovery"
+        ],
+        "method": "component"
+      },
+      {
+        "id": "RELISH-DELETE-001-A3",
+        "text": "The phone keeps nothing of the deleted account and everything of other accounts",
+        "covers": [
+          "storage"
+        ],
+        "method": "component"
+      }
+    ],
+    "implementation": [
+      "apps/mobile/src/auth/deleteAccount.ts",
+      "server/app.js"
+    ],
+    "verification": [
+      {
+        "path": "code_checks/server.test.js",
+        "case": "deleting an account needs a fresh sign-in, removes its data, and refuses the account afterwards",
+        "runner": "node",
+        "criteria": [
+          "RELISH-DELETE-001-A1"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/deleteAccount.test.ts",
+        "case": "stops before deleting anything when the password is wrong",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-DELETE-001-A2"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/settings.component.test.ts",
+        "case": "deletes the account only after the password is confirmed, and keeps a wrong password retryable",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-DELETE-001-A2"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/deleteAccount.test.ts",
+        "case": "clears only the deleted account's data from the phone, photos included",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-DELETE-001-A3"
+        ]
+      }
+    ],
+    "dimensions": [
+      "contract",
+      "persistence",
+      "controls"
+    ],
+    "status": "implemented, runtime unverified",
+    "limitations": "Checked in the server and the app's own code. No journey deletes an account in an installed app, because builds for checks have no sign-in.",
+    "recovery": "Interrupt before confirmation, reopen and retry. Check for loss, false success or duplicates.",
+    "accessibility": "Complete with named controls and check focus and failure feedback using large text and screen reader"
   }
 ]

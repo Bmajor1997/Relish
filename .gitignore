@@ -36,3 +36,8 @@ coverage/
 # Mutation test output
 .mutation-tmp/
 mutation/reports/
+
+# Reports of the functional checks
+functional-report.json
+functional-surfaces.json
+/controls.json

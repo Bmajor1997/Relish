@@ -78,9 +78,10 @@
       "scripts/check-functional.py"
     ],
     "verification": [
-      "job:app"
+      "job:app",
+      "surfaces:listed"
     ],
-    "remaining": "Added with the discovery and detection change: comparing the inventory with every route, endpoint and control"
+    "remaining": ""
   },
   {
     "id": "RELISH-REQ-06-01",
@@ -167,7 +168,8 @@
       "RELISH-PLAN-001",
       "RELISH-LOG-001",
       "RELISH-WRAP-001",
-      "RELISH-PLUS-001"
+      "RELISH-PLUS-001",
+      "RELISH-DELETE-001"
     ],
     "implementation": [
       "security/android_journeys.py"
@@ -192,9 +194,11 @@
       "journey:RELISH-WRAP-001",
       "capability:RELISH-WRAP-001",
       "journey:RELISH-PLUS-001",
-      "capability:RELISH-PLUS-001"
+      "capability:RELISH-PLUS-001",
+      "journey:RELISH-DELETE-001",
+      "capability:RELISH-DELETE-001"
     ],
-    "remaining": ""
+    "remaining": "Added with the coverage and platform change: a journey for RELISH-DELETE-001"
   },
   {
     "id": "RELISH-REQ-09-01",
@@ -204,10 +208,14 @@
     "evidence": "Fixture results and the list of candidates",
     "capabilities": [],
     "implementation": [
-      "scripts/check-functional.py"
+      "scripts/check-surfaces.mjs"
     ],
-    "verification": [],
-    "remaining": "Added with the discovery and detection change"
+    "verification": [
+      "control:test_unfinished_code_is_found_by_its_structure",
+      "control:test_finished_code_gives_no_false_alarm",
+      "control:test_a_check_that_proves_little_is_a_hint"
+    ],
+    "remaining": ""
   },
   {
     "id": "RELISH-REQ-10-01",
@@ -225,7 +233,8 @@
       "RELISH-PLAN-001",
       "RELISH-LOG-001",
       "RELISH-WRAP-001",
-      "RELISH-PLUS-001"
+      "RELISH-PLUS-001",
+      "RELISH-DELETE-001"
     ],
     "implementation": [
       "security/android_journeys.py"
@@ -254,7 +263,8 @@
       "criterion:RELISH-WRAP-001-A1",
       "criterion:RELISH-WRAP-001-A2",
       "criterion:RELISH-WRAP-001-A3",
-      "criterion:RELISH-PLUS-001-A1"
+      "criterion:RELISH-PLUS-001-A1",
+      "criterion:RELISH-DELETE-001-A2"
     ],
     "remaining": ""
   },
@@ -296,7 +306,8 @@
       "RELISH-PANTRY-001",
       "RELISH-PLAN-001",
       "RELISH-LOG-001",
-      "RELISH-WRAP-001"
+      "RELISH-WRAP-001",
+      "RELISH-DELETE-001"
     ],
     "implementation": [
       "security/android_journeys.py"
@@ -312,7 +323,9 @@
       "criterion:RELISH-LOG-001-A1",
       "criterion:RELISH-LOG-001-A2",
       "criterion:RELISH-WRAP-001-A2",
-      "criterion:RELISH-WRAP-001-A3"
+      "criterion:RELISH-WRAP-001-A3",
+      "criterion:RELISH-DELETE-001-A1",
+      "criterion:RELISH-DELETE-001-A3"
     ],
     "remaining": ""
   },
@@ -362,7 +375,8 @@
       "RELISH-OWN-001",
       "RELISH-PLAN-001",
       "RELISH-LOG-001",
-      "RELISH-PLUS-001"
+      "RELISH-PLUS-001",
+      "RELISH-DELETE-001"
     ],
     "implementation": [
       "security/android_journeys.py"
@@ -377,7 +391,8 @@
       "criterion:RELISH-PLAN-001-A3",
       "criterion:RELISH-LOG-001-A2",
       "criterion:RELISH-LOG-001-A6",
-      "criterion:RELISH-PLUS-001-A2"
+      "criterion:RELISH-PLUS-001-A2",
+      "criterion:RELISH-DELETE-001-A2"
     ],
     "remaining": ""
   },
@@ -392,10 +407,12 @@
       "RELISH-PHOTO-001",
       "RELISH-SAVE-001",
       "RELISH-LOG-001",
-      "RELISH-PLUS-001"
+      "RELISH-PLUS-001",
+      "RELISH-DELETE-001"
     ],
     "implementation": [
-      "scripts/check-functional.py"
+      "scripts/check-functional.py",
+      "scripts/check-surfaces.mjs"
     ],
     "verification": [
       "criterion:RELISH-ACCESS-001-A1",
@@ -406,9 +423,12 @@
       "criterion:RELISH-LOG-001-A3",
       "criterion:RELISH-LOG-001-A7",
       "criterion:RELISH-PLUS-001-A1",
-      "criterion:RELISH-PLUS-001-A2"
+      "criterion:RELISH-PLUS-001-A2",
+      "criterion:RELISH-DELETE-001-A1",
+      "criterion:RELISH-DELETE-001-A2",
+      "surfaces:connected"
     ],
-    "remaining": "Added with the discovery and detection change: comparing every client request with the endpoints that exist"
+    "remaining": ""
   },
   {
     "id": "RELISH-REQ-16-01",
@@ -474,10 +494,14 @@
     "evidence": "Negative controls",
     "capabilities": [],
     "implementation": [
-      "scripts/check_evidence.py"
+      "scripts/check_evidence.py",
+      "scripts/check-surfaces.mjs"
     ],
-    "verification": [],
-    "remaining": "Added with the discovery and detection change"
+    "verification": [
+      "control:test_a_surface_that_leads_nowhere_stops_a_merge",
+      "surfaces:connected"
+    ],
+    "remaining": ""
   },
   {
     "id": "RELISH-REQ-17-01",
@@ -528,18 +552,22 @@
   {
     "id": "RELISH-REQ-20-01",
     "section": 20,
-    "obligation": "Sign in and onboarding",
+    "obligation": "Sign in, onboarding and account deletion",
     "done_when": "Every criterion of these capabilities passed",
     "evidence": "Criteria in the combined report",
     "capabilities": [
-      "RELISH-ACCESS-001"
+      "RELISH-ACCESS-001",
+      "RELISH-DELETE-001"
     ],
     "implementation": [
       "apps/mobile/src/app/sign-in.tsx",
-      "server/firebase_auth.js"
+      "server/firebase_auth.js",
+      "apps/mobile/src/auth/deleteAccount.ts",
+      "server/app.js"
     ],
     "verification": [
-      "capability:RELISH-ACCESS-001"
+      "capability:RELISH-ACCESS-001",
+      "capability:RELISH-DELETE-001"
     ],
     "remaining": "Added with the coverage and platform change: EVIDENCE-RELISH-ACCESS-002"
   },
@@ -908,9 +936,16 @@
       "control:test_a_weakened_criterion_needs_a_reason",
       "control:test_passed_to_failed_or_skipped_is_a_regression",
       "control:test_losing_a_platform_is_a_regression",
-      "control:test_a_damaged_or_foreign_report_is_refused"
+      "control:test_a_damaged_or_foreign_report_is_refused",
+      "control:test_a_surface_that_leads_nowhere_stops_a_merge",
+      "control:test_broken_entitlement",
+      "control:test_broken_persistence",
+      "control:test_broken_calculation",
+      "control:test_broken_success_report",
+      "control:test_broken_recovery",
+      "control:test_broken_accessibility"
     ],
-    "remaining": "Added with the discovery and detection change: breaking the product itself in a temporary copy"
+    "remaining": ""
   },
   {
     "id": "RELISH-REQ-34-01",
