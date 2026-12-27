@@ -83,9 +83,9 @@ class FunctionalEvidence(unittest.TestCase):
                                      "regression":"passed", "journeys":journeys})
             log = write("node", "\n".join(sorted({f'✔ {t["case"]} (1ms)' for c in caps
                                                     for t in c["verification"] if t["runner"] == "node"})))
-            manual = write("manual", [dict(capability=cap["id"], sha=sha, criteria=cap["acceptance"], result="passed",
-                                           platform=platform, version="1", procedure="p", observed="o",
-                                           reviewer="r", evidence="e") for platform in cap["platforms"]])
+            observed = {field: "x" for field in audit["check_evidence"].MANUAL if field != "platform"}
+            manual = write("manual", [dict(capability=cap["id"], sha=sha, criteria=[a["id"] for a in cap["acceptance"]], result="passed",
+                                           platform=platform, **observed) for platform in cap["platforms"]])
             ui, device = companion("ui", "separate"), companion("device", "device")
             def status(*companions):
                 args = ["check", "--suite", "node", "--log", log, "--manual", manual]
@@ -132,6 +132,11 @@ class FunctionalEvidence(unittest.TestCase):
             for wrong in ([], [node, node]):
                 with self.assertRaises(ValueError):
                     audit["combine"](wrong)
+            # Reports that disagree about a result, or about which checks exist, are refused in either order.
+            for lie in (report("ui", "✖", "passed", away), report("ui", away, "passed")):
+                for order in ([node, lie], [lie, node]):
+                    with self.assertRaises(ValueError):
+                        audit["combine"](order)
             other = json.loads(ui.read_text())
             ui.write_text(json.dumps(dict(other, sha="2")))
             with self.assertRaises(ValueError):

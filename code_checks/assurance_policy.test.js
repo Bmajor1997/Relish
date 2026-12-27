@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { assurance_passed } from "../security/assurance-policy.cjs";
 
-const results = () => Object.fromEntries(["changes", "security", "app", "native"].map(name => [name, { result: "success" }]));
+const results = () => Object.fromEntries(["changes", "security", "app", "native", "functional-report"].map(name => [name, { result: "success" }]));
 
 test("assurance requires every applicable suite and accepts only an intentional native skip", () => {
   for (const platform of ["android", "ios", "both"]) {

@@ -12,7 +12,25 @@
     ],
     "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
     "acceptance": [
-      "Refuse unsigned requests and restore diet choices"
+      {
+        "id": "RELISH-ACCESS-001-A1",
+        "text": "A request without a signed-in account is refused before any work is done",
+        "covers": [
+          "server",
+          "access"
+        ],
+        "method": "contract"
+      },
+      {
+        "id": "RELISH-ACCESS-001-A2",
+        "text": "Diet choices made while onboarding are still in effect after a restart",
+        "covers": [
+          "screen",
+          "storage",
+          "recovery"
+        ],
+        "method": "journey"
+      }
     ],
     "implementation": [
       "apps/mobile/src/app/sign-in.tsx",
@@ -22,17 +40,26 @@
       {
         "path": "code_checks/server.test.js",
         "case": "requests without a signed-in account are refused before any work",
-        "runner": "node"
+        "runner": "node",
+        "criteria": [
+          "RELISH-ACCESS-001-A1"
+        ]
       },
       {
         "path": "apps/mobile/tests/onboarding.test.ts",
         "case": "saves and reads back the answers",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-ACCESS-001-A2"
+        ]
       },
       {
         "path": "security/android_journeys.py",
         "case": "diet choices from the first tour still decide which version opens after a restart",
-        "runner": "device"
+        "runner": "device",
+        "criteria": [
+          "RELISH-ACCESS-001-A2"
+        ]
       }
     ],
     "dimensions": [
@@ -57,7 +84,25 @@
     ],
     "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
     "acceptance": [
-      "Show candidates before requesting a recipe and restore free usage on unusable photos"
+      {
+        "id": "RELISH-PHOTO-001-A1",
+        "text": "A photo shows dishes to choose from, and no recipe is requested until one is chosen",
+        "covers": [
+          "screen",
+          "server",
+          "service"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-PHOTO-001-A2",
+        "text": "A photo that cannot be used says so and gives the free photo back",
+        "covers": [
+          "server",
+          "recovery"
+        ],
+        "method": "contract"
+      }
     ],
     "implementation": [
       "apps/mobile/src/app/(tabs)/camera.tsx",
@@ -67,17 +112,26 @@
       {
         "path": "code_checks/server.test.js",
         "case": "a photo returns only guesses (no recipe until the person asks), and uses one free photo",
-        "runner": "node"
+        "runner": "node",
+        "criteria": [
+          "RELISH-PHOTO-001-A1"
+        ]
       },
       {
         "path": "code_checks/server.test.js",
         "case": "a blank or black photo is reported as unusable, works for older apps, and gives the free photo back",
-        "runner": "node"
+        "runner": "node",
+        "criteria": [
+          "RELISH-PHOTO-001-A2"
+        ]
       },
       {
         "path": "security/android_journeys.py",
         "case": "a photo offers dishes to choose from before any recipe opens",
-        "runner": "device"
+        "runner": "device",
+        "criteria": [
+          "RELISH-PHOTO-001-A1"
+        ]
       }
     ],
     "dimensions": [
@@ -103,7 +157,39 @@
     ],
     "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
     "acceptance": [
-      "Keep dietary selections and expose the allergen notice with focus return"
+      {
+        "id": "RELISH-EXPLORE-001-A1",
+        "text": "Search returns dishes that match the words, not dishes that merely contain the letters",
+        "covers": [
+          "screen"
+        ],
+        "method": "component"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A2",
+        "text": "Diet choices decide which recipes are shown and which version opens",
+        "covers": [
+          "screen",
+          "integration"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A3",
+        "text": "A recipe shows its allergens and the allergen notice",
+        "covers": [
+          "screen"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A4",
+        "text": "Closing the allergen notice returns focus to the control that opened it",
+        "covers": [
+          "accessibility"
+        ],
+        "method": "component"
+      }
     ],
     "implementation": [
       "apps/mobile/src/app/(tabs)/explore.tsx",
@@ -113,22 +199,35 @@
       {
         "path": "apps/mobile/tests/onboarding.test.ts",
         "case": "opens bundled dishes in vegan before vegetarian, and leaves other diets to a tap",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A2"
+        ]
       },
       {
         "path": "apps/mobile/tests/recipeJourney.component.test.ts",
         "case": "announces the allergen sheet title and returns focus to its opener",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A4"
+        ]
       },
       {
         "path": "apps/mobile/tests/textSearch.test.ts",
         "case": "\"tea\" finds tea, never steak",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A1"
+        ]
       },
       {
         "path": "security/android_journeys.py",
         "case": "a diet filter keeps to recipes that fit, and a recipe shows its allergens and the allergen notice",
-        "runner": "device"
+        "runner": "device",
+        "criteria": [
+          "RELISH-EXPLORE-001-A2",
+          "RELISH-EXPLORE-001-A3"
+        ]
       }
     ],
     "dimensions": [
@@ -154,7 +253,43 @@
     ],
     "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
     "acceptance": [
-      "Reopen the saved card and move it to a folder"
+      {
+        "id": "RELISH-SAVE-001-A1",
+        "text": "A saved recipe keeps its folder after a restart and returns on a new phone",
+        "covers": [
+          "screen",
+          "storage",
+          "server",
+          "recovery"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-SAVE-001-A2",
+        "text": "A saved recipe can be moved to a folder from its card",
+        "covers": [
+          "screen"
+        ],
+        "method": "component"
+      },
+      {
+        "id": "RELISH-SAVE-001-A3",
+        "text": "Each account sees only its own saved recipes",
+        "covers": [
+          "storage",
+          "access"
+        ],
+        "method": "component"
+      },
+      {
+        "id": "RELISH-SAVE-001-A4",
+        "text": "Recipes stay on screen when a refresh fails, with a way to try again",
+        "covers": [
+          "screen",
+          "recovery"
+        ],
+        "method": "component"
+      }
     ],
     "implementation": [
       "apps/mobile/src/saved/savedRecipes.ts",
@@ -164,27 +299,42 @@
       {
         "path": "apps/mobile/tests/kitchenSaved.component.test.ts",
         "case": "shows a folder button on every card that opens Move to folder, as holding the card does",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-SAVE-001-A2"
+        ]
       },
       {
         "path": "apps/mobile/tests/logic.test.ts",
         "case": "keeps each account's saved recipes separate, and gives the old phone-wide list to one account only",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-SAVE-001-A3"
+        ]
       },
       {
         "path": "apps/mobile/tests/logic.test.ts",
         "case": "saves newest first, de-duplicates by title, removes, and survives damaged storage",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-SAVE-001-A1"
+        ]
       },
       {
         "path": "apps/mobile/tests/kitchenSaved.component.test.ts",
         "case": "keeps the recipes on screen when a later refresh fails, with Try again",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-SAVE-001-A4"
+        ]
       },
       {
         "path": "security/android_journeys.py",
         "case": "a saved recipe keeps its folder after a restart and returns on a new phone",
-        "runner": "device"
+        "runner": "device",
+        "criteria": [
+          "RELISH-SAVE-001-A1"
+        ]
       }
     ],
     "dimensions": [
@@ -209,7 +359,24 @@
     ],
     "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
     "acceptance": [
-      "Reject missing fields then open the saved recipe in My Recipes"
+      {
+        "id": "RELISH-OWN-001-A1",
+        "text": "A personal recipe with something missing is refused and says what is missing",
+        "covers": [
+          "screen",
+          "recovery"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-OWN-001-A2",
+        "text": "A saved personal recipe opens from My Recipes, also after a restart",
+        "covers": [
+          "screen",
+          "storage"
+        ],
+        "method": "journey"
+      }
     ],
     "implementation": [
       "apps/mobile/src/app/my-recipe.tsx",
@@ -219,12 +386,20 @@
       {
         "path": "apps/mobile/tests/myRecipeScreen.component.test.ts",
         "case": "says what's missing, then saves a typed recipe to My Recipes and opens it",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-OWN-001-A1",
+          "RELISH-OWN-001-A2"
+        ]
       },
       {
         "path": "security/android_journeys.py",
         "case": "a personal recipe with something missing is refused, then saves and reopens after a restart",
-        "runner": "device"
+        "runner": "device",
+        "criteria": [
+          "RELISH-OWN-001-A1",
+          "RELISH-OWN-001-A2"
+        ]
       }
     ],
     "dimensions": [
@@ -250,7 +425,25 @@
     ],
     "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
     "acceptance": [
-      "Open pantry mode and add only missing ingredients once"
+      {
+        "id": "RELISH-PANTRY-001-A1",
+        "text": "Pantry ingredients open Explore with recipes that use them",
+        "covers": [
+          "screen",
+          "integration"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-PANTRY-001-A2",
+        "text": "Only missing ingredients are added to the shopping list, and only once",
+        "covers": [
+          "screen",
+          "storage",
+          "integration"
+        ],
+        "method": "journey"
+      }
     ],
     "implementation": [
       "apps/mobile/src/app/pantry.tsx",
@@ -260,17 +453,27 @@
       {
         "path": "apps/mobile/tests/kitchenPantry.component.test.ts",
         "case": "opens Explore in pantry mode from a free account's pantry",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PANTRY-001-A1"
+        ]
       },
       {
         "path": "apps/mobile/tests/kitchenPantry.component.test.ts",
         "case": "adds missing ingredients once, says so on the card, and offers View shopping list",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PANTRY-001-A2"
+        ]
       },
       {
         "path": "security/android_journeys.py",
         "case": "the pantry finds recipes and adds only the ingredients that are missing, once",
-        "runner": "device"
+        "runner": "device",
+        "criteria": [
+          "RELISH-PANTRY-001-A1",
+          "RELISH-PANTRY-001-A2"
+        ]
       }
     ],
     "dimensions": [
@@ -295,7 +498,34 @@
     ],
     "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
     "acceptance": [
-      "Preserve quantities and restore exactly one removed item on Undo"
+      {
+        "id": "RELISH-PLAN-001-A1",
+        "text": "A planned meal fills the shopping list with its amounts",
+        "covers": [
+          "screen",
+          "storage",
+          "integration"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-PLAN-001-A2",
+        "text": "Undo returns exactly the one item that was removed",
+        "covers": [
+          "screen",
+          "recovery"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-PLAN-001-A3",
+        "text": "The shopping list is kept when the pantry cannot be read, with a way to try again",
+        "covers": [
+          "storage",
+          "recovery"
+        ],
+        "method": "component"
+      }
     ],
     "implementation": [
       "apps/mobile/src/app/plan.tsx",
@@ -305,22 +535,35 @@
       {
         "path": "apps/mobile/tests/kitchenListPlan.component.test.ts",
         "case": "offers Undo after removing an item, and Undo puts back that exact item once",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PLAN-001-A2"
+        ]
       },
       {
         "path": "apps/mobile/tests/recipeJourney.component.test.ts",
         "case": "preserves the list if Pantry storage can't be read and lets the shopper retry",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PLAN-001-A3"
+        ]
       },
       {
         "path": "apps/mobile/tests/planFindings.test.ts",
         "case": "are kept with the plan and used for its shopping list",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PLAN-001-A1"
+        ]
       },
       {
         "path": "security/android_journeys.py",
         "case": "a planned dinner fills the shopping list with its amounts, and Undo returns the one item removed",
-        "runner": "device"
+        "runner": "device",
+        "criteria": [
+          "RELISH-PLAN-001-A1",
+          "RELISH-PLAN-001-A2"
+        ]
       }
     ],
     "dimensions": [
@@ -346,7 +589,69 @@
     ],
     "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
     "acceptance": [
-      "Recalculate daily calories and macros and restore saved portions without inventing unknown amounts"
+      {
+        "id": "RELISH-LOG-001-A1",
+        "text": "Changing or moving a logged portion recalculates calories and macros for the affected day",
+        "covers": [
+          "screen",
+          "storage",
+          "integration"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-LOG-001-A2",
+        "text": "Logged portions are still there after a restart",
+        "covers": [
+          "storage",
+          "recovery"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-LOG-001-A3",
+        "text": "An amount that is not known stays unknown instead of becoming a number",
+        "covers": [
+          "server",
+          "screen"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-LOG-001-A4",
+        "text": "The daily log shows the day's calories, macros and water",
+        "covers": [
+          "screen"
+        ],
+        "method": "component"
+      },
+      {
+        "id": "RELISH-LOG-001-A5",
+        "text": "A recipe can be logged from its page and opened again from its log entry",
+        "covers": [
+          "screen",
+          "integration"
+        ],
+        "method": "component"
+      },
+      {
+        "id": "RELISH-LOG-001-A6",
+        "text": "A removed or overridden entry can be undone",
+        "covers": [
+          "screen",
+          "recovery"
+        ],
+        "method": "component"
+      },
+      {
+        "id": "RELISH-LOG-001-A7",
+        "text": "A signed-out person is asked to sign in instead of logging",
+        "covers": [
+          "access",
+          "screen"
+        ],
+        "method": "component"
+      }
     ],
     "implementation": [
       "apps/mobile/src/log/LogView.tsx",
@@ -357,42 +662,69 @@
       {
         "path": "code_checks/calorie_estimate.test.js",
         "case": "estimates carry carbs, fat, sugar, saturated fat and sodium, validated, capped and null when unknown",
-        "runner": "node"
+        "runner": "node",
+        "criteria": [
+          "RELISH-LOG-001-A3"
+        ]
       },
       {
         "path": "apps/mobile/tests/portionLog.test.ts",
         "case": "keeps built drink nutrition across storage reloads, scales portions, and honors overrides",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-LOG-001-A2"
+        ]
       },
       {
         "path": "apps/mobile/tests/logHealth.component.test.ts",
         "case": "shows today's macros as bars, water as its own row with + and Undo, and the rest under Details",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-LOG-001-A4"
+        ]
       },
       {
         "path": "apps/mobile/tests/portionLogRoute.component.test.ts",
         "case": "goes from a recipe into the log and from Kitchen back to the entry and its recipe",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-LOG-001-A5"
+        ]
       },
       {
         "path": "apps/mobile/tests/portionLogRoute.component.test.ts",
         "case": "recalculates the affected day after an entry is edited and moved",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-LOG-001-A1"
+        ]
       },
       {
         "path": "apps/mobile/tests/portionLogRoute.component.test.ts",
         "case": "scales a cocktail estimate, holds a manual override, and can reset or undo the logged entry",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-LOG-001-A1",
+          "RELISH-LOG-001-A6"
+        ]
       },
       {
         "path": "apps/mobile/tests/portionLogRoute.component.test.ts",
         "case": "asks a signed-out person to sign in instead of logging",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-LOG-001-A7"
+        ]
       },
       {
         "path": "security/android_journeys.py",
         "case": "logged portions change the day's calories and macros, unknown amounts stay unknown, and a restart keeps both",
-        "runner": "device"
+        "runner": "device",
+        "criteria": [
+          "RELISH-LOG-001-A1",
+          "RELISH-LOG-001-A2",
+          "RELISH-LOG-001-A3"
+        ]
       }
     ],
     "dimensions": [
@@ -419,7 +751,32 @@
     ],
     "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
     "acceptance": [
-      "Keep weekly summaries out of daily Log and show prior complete dates with missing days empty"
+      {
+        "id": "RELISH-WRAP-001-A1",
+        "text": "Weekly summaries appear in Weekly Wrap and never in the daily log",
+        "covers": [
+          "screen"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-WRAP-001-A2",
+        "text": "Weekly Wrap covers seven complete earlier days and leaves days without records empty",
+        "covers": [
+          "storage",
+          "screen"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-WRAP-001-A3",
+        "text": "A daily goal is kept, and one out of range is refused",
+        "covers": [
+          "storage",
+          "screen"
+        ],
+        "method": "component"
+      }
     ],
     "implementation": [
       "apps/mobile/src/log/GoalEditor.tsx",
@@ -429,27 +786,44 @@
       {
         "path": "apps/mobile/tests/dailyGoal.test.ts",
         "case": "keeps the daily goal with the log and refuses one out of range",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-WRAP-001-A3"
+        ]
       },
       {
         "path": "apps/mobile/tests/sundayWrap.test.ts",
         "case": "leaves unlogged dates empty and excludes incomplete days, without losing known amounts",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-WRAP-001-A2"
+        ]
       },
       {
         "path": "apps/mobile/tests/sundayWrap.test.ts",
         "case": "opens at 6 a.m. Sunday local time and covers seven complete prior dates",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-WRAP-001-A2"
+        ]
       },
       {
         "path": "apps/mobile/tests/logHealth.component.test.ts",
         "case": "edits one daily goal from the Today card, with no Daily | Weekly choice (D1)",
-        "runner": "separate"
+        "runner": "separate",
+        "criteria": [
+          "RELISH-WRAP-001-A1",
+          "RELISH-WRAP-001-A3"
+        ]
       },
       {
         "path": "security/android_journeys.py",
         "case": "the weekly recap opens on Sunday outside the daily log and leaves days without records empty",
-        "runner": "device"
+        "runner": "device",
+        "criteria": [
+          "RELISH-WRAP-001-A1",
+          "RELISH-WRAP-001-A2"
+        ]
       }
     ],
     "dimensions": [
@@ -474,7 +848,26 @@
     ],
     "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
     "acceptance": [
-      "Refuse free access and distinguish unavailable verification from denial"
+      {
+        "id": "RELISH-PLUS-001-A1",
+        "text": "A free account is offered Premium before any paid work starts",
+        "covers": [
+          "server",
+          "access",
+          "screen"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-PLUS-001-A2",
+        "text": "A plan that cannot be checked is reported as such, neither granted nor refused",
+        "covers": [
+          "server",
+          "access",
+          "recovery"
+        ],
+        "method": "journey"
+      }
     ],
     "implementation": [
       "server/premium_access.js",
@@ -485,17 +878,27 @@
       {
         "path": "code_checks/premium_tools.test.js",
         "case": "a free account is sent to Premium before any AI request, for nutrition, pantry ideas and saving to sync",
-        "runner": "node"
+        "runner": "node",
+        "criteria": [
+          "RELISH-PLUS-001-A1"
+        ]
       },
       {
         "path": "code_checks/premium_tools.test.js",
         "case": "Premium that can't be checked is a 503, not a free pass",
-        "runner": "node"
+        "runner": "node",
+        "criteria": [
+          "RELISH-PLUS-001-A2"
+        ]
       },
       {
         "path": "security/android_journeys.py",
         "case": "a free account is offered Premium, and a plan that can't be checked is never treated as a refusal",
-        "runner": "device"
+        "runner": "device",
+        "criteria": [
+          "RELISH-PLUS-001-A1",
+          "RELISH-PLUS-001-A2"
+        ]
       }
     ],
     "dimensions": [
