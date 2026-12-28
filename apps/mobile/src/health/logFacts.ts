@@ -74,7 +74,6 @@ export function extra_totals(items: readonly DayExtras[]): ExtraTotals {
   }
   if (out.known.juice_servings > 0) {
     out.fruit_servings += Math.min(JUICE_SERVINGS_PER_DAY, out.juice_servings);
-    out.known.fruit_servings = Math.max(out.known.fruit_servings, out.known.juice_servings);
   }
   return out;
 }
@@ -113,7 +112,9 @@ export const NOT_KNOWN_MARK = "—";
  */
 export function extra_part(totals: ExtraTotals, key: ExtraKey): ExtraPart {
   const { label, unit, spoken } = EXTRA_LABELS[key];
-  if (totals.known[key] === 0) return { key, label, value: NOT_KNOWN_MARK, spoken: "not known" };
+  // Juice contributes a minimum but cannot establish how much whole fruit was present.
+  if (totals.known[key] === 0 && !(key === "fruit_servings" && totals.juice_servings > 0))
+    return { key, label, value: NOT_KNOWN_MARK, spoken: "not known" };
   const amount = SERVING_KEYS.includes(key) ? Math.round(totals[key] * 2) / 2 : Math.round(totals[key]);
   const under_a_gram = unit === "g" && grams_text(totals[key]) === "<1";
   const plural = unit === "serving" && amount !== 1 ? "s" : "";
