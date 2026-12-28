@@ -82,11 +82,12 @@ describe("delete_account", () => {
       .filter((file) => /\.tsx?$/.test(file))
       .flatMap((file) => [
         ...readFileSync(new URL(file, source), "utf8").matchAll(
-          /`(mealsandmixers\.[^`]*\$\{encodeURIComponent\(uid\)\})(?:\.\$\{month\})?`/g,
+          /`((?:mealsandmixers|relish)\.[^`]*\$\{encodeURIComponent\(uid\)\})(?:\.\$\{month\})?`/g,
         ),
       ])
       .map(([whole]) => whole.slice(1, -1).replace("${encodeURIComponent(uid)}", "gone").replace("${month}", "2026-01"));
     expect(names.length).toBeGreaterThan(10);
+    expect(names).toContain("relish.wrap-seen.v1.gone");
     const storage = memory_storage(Object.fromEntries(names.map((name) => [name, name.includes("log-months") ? '["2026-01"]' : "[]"])));
     await clear_account_device_data(storage, "gone", () => {});
     expect([...storage.data.keys()]).toEqual([]);
