@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import verifier from "../security/verify-gitleaks-log.cjs";
 import audit_gate from "../security/check-npm-audit.cjs";
+import codeql from "../security/check-codeql.cjs";
 import report_tool from "../security/update-vulnerability-report.cjs";
 
 test("secret scan verifier accepts real colored output and rejects empty or broken scans", () => {
@@ -60,4 +61,24 @@ test("vulnerability report block is replaced in place and escapes table pipes", 
   assert.ok(!updated.includes("old"));
   assert.ok(updated.endsWith("\n\nfooter\n"));
   assert.match(report_tool.update_report("# Report", {}), /No npm dependency vulnerabilities detected/);
+});
+
+test("CodeQL gate blocks unsuppressed security severity 7 and higher", () => {
+  const rules = [
+    { id: "medium", properties: { "security-severity": "6.9" } },
+    { id: "high", properties: { "security-severity": "7.0" } },
+    { id: "critical", properties: { "security-severity": "9.0" } },
+    { id: "quality" },
+  ];
+  const tool = { driver: { name: "CodeQL", rules } };
+  const results = [
+    { ruleId: "medium" },
+    { ruleId: "high" },
+    { ruleId: "critical", suppressions: [{ status: "accepted" }] },
+    { ruleId: "quality" },
+  ];
+  const report = { version: "2.1.0", runs: [{ tool, results }] };
+  assert.deepEqual(codeql.high_findings(report), [{ rule: "high", score: 7 }]);
+  assert.throws(() => codeql.high_findings({ ...report, runs: [] }), /Missing CodeQL/);
+  assert.throws(() => codeql.high_findings({ ...report, runs: [{ tool }] }), /Incomplete CodeQL/);
 });

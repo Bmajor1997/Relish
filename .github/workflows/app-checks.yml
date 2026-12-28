@@ -93,6 +93,8 @@ jobs:
         run: python3 scripts/check_recipe_consistency.py
       - name: Test recipe data checks
         run: python3 -m unittest discover -s code_checks -p 'recipe_ci_test.py'
+      - name: Test the checks of a Google Play bundle
+        run: python3 -m unittest code_checks.play_bundle_test
       - name: Check nutrition and Plant-packed data are up to date
         run: python3 scripts/build_nutrition.py --check
       - name: Test nutrition and Plant-packed quantities
