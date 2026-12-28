@@ -13,11 +13,12 @@ import { create_usage_store } from "../server/usage_store.js";
 import { create_sign_in_service } from "./sign_in_service.mjs";
 
 const state = () => JSON.parse(readFileSync(process.argv[2], "utf8"));
+// Not in Relish's own library, because a dish from it opens at once and leaves nothing to choose.
 const GUESSES = {
   kind: "meal",
   guesses: [
-    { name: "French Toast", confidence: "high" },
-    { name: "Egg Fried Rice", confidence: "low" },
+    { name: "Smoked Eel Gratin", confidence: "high" },
+    { name: "Nettle Pie", confidence: "low" },
   ],
 };
 

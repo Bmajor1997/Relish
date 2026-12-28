@@ -131,7 +131,9 @@ def absent(*labels):
 
 def tap_node(node):
     x1, y1, x2, y2 = bounds(node)
-    shell(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}")
+    # A finger rests on the glass for a moment. `input tap` lifts at once, and a busy emulator can miss that.
+    x, y = (x1 + x2) // 2, (y1 + y2) // 2
+    shell(f"input swipe {x} {y} {x} {y} 100")
 
 
 def tap(label, seconds=30):
@@ -300,7 +302,22 @@ def photo_guesses():
         assert time.monotonic() < end, "The camera did not start"
     tap("Take photo")
     tap(re.compile("^(Use photo|Find recipe|Get recipe)$"))
-    wait_for(re.compile("French Toast"), 60)
+    wait_for("Which one should Relish make?", 60)
+    wait_for("Smoked Eel Gratin")
+    tap("Nettle Pie")
+    wait_for(re.compile("make a recipe and a photo for Nettle Pie"))
+
+    def recipe_requests():
+        return Path("device-server.log").read_text().count("POST /api/recipe ")
+
+    earlier = recipe_requests()
+    # The stand-in writes no recipes, so the app says that none was made.
+    scroll_tap("Make AI recipe and photo")
+    end = time.monotonic() + 30
+    while recipe_requests() == earlier:
+        assert time.monotonic() < end, "Choosing a dish asked for no recipe"
+        time.sleep(0.5)
+    assert earlier == 0, "A recipe was requested before a dish was chosen"
 
 
 @journey("a diet filter keeps to recipes that fit, and a recipe shows its allergens and the allergen notice")

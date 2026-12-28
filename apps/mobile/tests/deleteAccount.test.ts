@@ -1,5 +1,7 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { clear_account_device_data, delete_account, delete_account_problem } from "../src/auth/deleteAccount";
+import { water_storage_name } from "../src/log/portionLog";
 import { saved_storage_name } from "../src/saved/savedRecipes";
 
 function memory_storage(initial: Record<string, string> = {}) {
@@ -65,11 +67,28 @@ describe("delete_account", () => {
       "mealsandmixers.ratings.v1.gone": "{}",
       "mealsandmixers.recent.v1.gone": "[]",
       "mealsandmixers.preferences.v1.gone": "{}",
+      [water_storage_name("gone")]: "{}",
       [saved_storage_name("other")]: "[]",
     });
     const removed: string[] = [];
     await clear_account_device_data(storage, "gone", (uri) => removed.push(uri));
     expect([...storage.data.keys()]).toEqual([saved_storage_name("other")]);
     expect(removed).toEqual(["file:///photos/a.jpg"]);
+  });
+
+  it("clears every kind of data that Relish keeps under an account's name", async () => {
+    const source = new URL("../src/", import.meta.url);
+    const names = readdirSync(source, { recursive: true, encoding: "utf8" })
+      .filter((file) => /\.tsx?$/.test(file))
+      .flatMap((file) => [
+        ...readFileSync(new URL(file, source), "utf8").matchAll(
+          /`(mealsandmixers\.[^`]*\$\{encodeURIComponent\(uid\)\})(?:\.\$\{month\})?`/g,
+        ),
+      ])
+      .map(([whole]) => whole.slice(1, -1).replace("${encodeURIComponent(uid)}", "gone").replace("${month}", "2026-01"));
+    expect(names.length).toBeGreaterThan(10);
+    const storage = memory_storage(Object.fromEntries(names.map((name) => [name, name.includes("log-months") ? '["2026-01"]' : "[]"])));
+    await clear_account_device_data(storage, "gone", () => {});
+    expect([...storage.data.keys()]).toEqual([]);
   });
 });

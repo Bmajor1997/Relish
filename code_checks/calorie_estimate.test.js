@@ -73,7 +73,7 @@ test("estimates carry protein, fiber, fruit and vegetable servings per item, val
 test("the AI is asked for the new fields, and the route returns them from the mocked AI",async(t)=>{
  const {calorie_payload} = await import("../server/calorie_estimate.js");
  const schema = calorie_payload("a sandwich","food","m").text.format.schema.properties.items.items;
- for (const key of ["protein_g","fiber_g","fruit_servings","veg_servings","juice_servings"]) { assert.ok(schema.required.includes(key)); assert.equal(schema.properties[key].type,"number"); }
+ for (const key of ["protein_g","fiber_g","fruit_servings","veg_servings","juice_servings"]) { assert.ok(schema.required.includes(key)); assert.deepEqual(schema.properties[key].type,["number","null"]); }
  const s=await start(t);
  const reply=await s.post({text:"20 oz gatorade"});
  assert.equal(reply.status,200);assert.equal(reply.body.items[0].protein_g,0);assert.equal(reply.body.total_fruit_servings,0);assert.equal(s.calls(),1);
@@ -106,7 +106,7 @@ test("the AI is asked for the five new fields, the cache key moved to v3, and th
  const {calorie_payload} = await import("../server/calorie_estimate.js");
  const payload = calorie_payload("a sandwich","food","m");
  const schema = payload.text.format.schema.properties.items.items;
- for (const key of ["carbs_g","fat_g","sugar_g","saturated_fat_g","sodium_mg"]) { assert.ok(schema.required.includes(key)); assert.equal(schema.properties[key].type,"number"); }
+ for (const key of ["carbs_g","fat_g","sugar_g","saturated_fat_g","sodium_mg"]) { assert.ok(schema.required.includes(key)); assert.deepEqual(schema.properties[key].type,["number","null"]); }
  assert.match(payload.input[0].content,/sodium \(mg\)/);
  const s=await start(t);
  // An older v2 answer in the cache isn't reused: it has no carbs or fat.
@@ -114,11 +114,11 @@ test("the AI is asked for the five new fields, the cache key moved to v3, and th
  const reply=await s.post({text:"20 oz gatorade"});
  assert.equal(reply.status,200);assert.equal(reply.body.total_calories,130);assert.equal(s.calls(),1);
  assert.equal(reply.body.items[0].carbs_g,null);assert.equal(reply.body.total_fat_g,null);
- assert.ok(s.store.get_calorie_cache("v5:auto:20 oz gatorade"));
+ assert.ok(s.store.get_calorie_cache("v6:auto:20 oz gatorade"));
 });
 
 
-test("mixed food and drinks carry capped alcohol grams through the mocked AI route and v5 cache", async (t) => {
+test("mixed food and drinks carry capped alcohol grams through the mocked AI route and v6 cache", async (t) => {
  const item={quantity:1,unit:"portion",grams_or_ml:100,calories:300,protein_g:20,fiber_g:1,fruit_servings:0,veg_servings:0,juice_servings:0,confidence:"medium"};
  const mixed={items:[{...item,name:"Turkey sandwich",kind:"food",alcohol_g:40},{...item,name:"Beer",kind:"drink",calories:97,protein_g:0,alcohol_g:10}]};
  const s=await start(t,{reply_answer:mixed});
@@ -127,7 +127,7 @@ test("mixed food and drinks carry capped alcohol grams through the mocked AI rou
  assert.deepEqual(response.body.items.map((i)=>[i.kind,i.alcohol_g]),[["food",0],["drink",10]]);
  assert.equal(response.body.total_alcohol_g,10);
  assert.equal(s.calls(),1);
- assert.ok(s.store.get_calorie_cache("v5:auto:turkey sandwich and a beer"));
+ assert.ok(s.store.get_calorie_cache("v6:auto:turkey sandwich and a beer"));
  const capped=validate_calorie_estimate({items:[{...item,name:"Beer",kind:"drink",calories:97,alcohol_g:9999}]}).items[0];
  assert.ok(capped.alcohol_g*7<=capped.calories);
  assert.equal(validate_calorie_estimate({items:[{...item,name:"Alcohol-free beer",kind:"drink",alcohol_g:20}]}).items[0].alcohol_g,0);

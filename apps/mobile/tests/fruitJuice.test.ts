@@ -37,3 +37,23 @@ it("caps juice per day in the Weekly Wrap, not per week", async () => {
   // Monday's two glasses count once, plus Tuesday's glass.
   expect(wrap?.fruit).toBe(2);
 });
+
+it("keeps unknown fruit unknown with zero juice, and marks positive juice alone as a minimum", async () => {
+  const item = { ...glass, fruit_servings: null, juice_servings: 0 };
+  const fruit = (juice_servings: number) =>
+    more_parts(extra_totals([{ ...item, juice_servings }]), 0).find((part) => part.key === "fruit_servings");
+  expect(fruit(0)?.spoken).toBe("not known");
+  expect(fruit(1)?.spoken).toBe("at least 1 serving, partial");
+  const values = new Map<string, string>();
+  const log = create_portion_log(
+    {
+      getItem: async (key) => values.get(key) ?? null,
+      setItem: async (key, value) => void values.set(key, value),
+      removeItem: async (key) => void values.delete(key),
+    },
+    "ben",
+    { new_id: () => "a" },
+  );
+  await log.add_manual({ kind: "meal", at: "2026-12-14T08:00", name: "Fruit dessert", calories: 110, extras: item });
+  expect(await log.get_sunday_wrap(new Date(2026, 11, 20, 6))).toMatchObject({ fruit: null, fruit_partial: true });
+});
