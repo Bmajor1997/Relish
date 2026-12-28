@@ -36,8 +36,8 @@ import { AiUsageScreen } from "./AiUsageScreen";
 
 /** How this account signs in, for the account card. */
 export function signed_in_with(providers: string[] | undefined): string {
-  if (providers?.includes("google.com")) return "Signed in with Google";
-  if (providers?.includes("apple.com")) return "Signed in with Apple";
+  if (providers?.some((id) => id === "google.com")) return "Signed in with Google";
+  if (providers?.some((id) => id === "apple.com")) return "Signed in with Apple";
   return "Signed in with email";
 }
 
