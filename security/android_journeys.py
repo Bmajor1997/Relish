@@ -56,14 +56,17 @@ def bounds(node):
 
 
 def answer_android(root):
-    """Lets one of Android's own apps carry on when a busy emulator says it isn't responding. Relish itself fails."""
+    """Closes one of Android's own apps that isn't responding, or its message keeps coming back over Relish and takes
+    the touches meant for it. The system's own screen can only be waited for. Relish itself fails."""
     title = next((text for node in root.iter("node") for text in words(node) if re.search(r"isn.t responding", text)), None)
     if not title:
         return False
     if "Relish" in title:
         raise AssertionError("Relish stopped responding")
+    print("Android:", title, flush=True)
+    answer = "aerr_wait" if "System UI" in title else "aerr_close"
     for node in root.iter("node"):
-        if node.get("resource-id") == "android:id/aerr_wait" and bounds(node):
+        if node.get("resource-id") == f"android:id/{answer}" and bounds(node):
             tap_node(node)
             return True
     return False

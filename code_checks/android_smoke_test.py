@@ -2,10 +2,18 @@ import importlib.util
 from pathlib import Path
 import unittest
 from unittest.mock import patch
+import xml.etree.ElementTree as ET
 
-spec = importlib.util.spec_from_file_location("smoke_ui", Path(__file__).resolve().parents[1] / "security/android-smoke-ui.py")
-smoke = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(smoke)
+
+def load(name, file):
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).resolve().parents[1] / "security" / file)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+smoke = load("smoke_ui", "android-smoke-ui.py")
+journeys = load("android_journeys", "android_journeys.py")
 
 
 class SmokeControlsTest(unittest.TestCase):
@@ -47,6 +55,20 @@ class SmokeControlsTest(unittest.TestCase):
         with patch.object(smoke, "adb", return_value=welcome), patch.object(smoke.Path, "write_text"), patch.object(smoke.time, "sleep"):
             with self.assertRaises(RuntimeError):
                 smoke.wait_for("See it work", "samples", retry_control="Get started")
+
+    def test_journeys_close_a_stuck_android_app_but_never_relish(self):
+        def answer(app):
+            root = ET.fromstring(f"""<hierarchy><node text="{app} isn't responding" bounds="[0,0][9,9]"/>
+                <node resource-id="android:id/aerr_close" bounds="[0,10][20,30]"/>
+                <node resource-id="android:id/aerr_wait" bounds="[0,50][20,70]"/></hierarchy>""")
+            with patch.object(journeys, "shell") as shell, patch("builtins.print"):
+                self.assertTrue(journeys.answer_android(root))
+            return shell.call_args.args[0]
+
+        self.assertEqual(answer("Quickstep"), "input swipe 10 20 10 20 100")
+        self.assertEqual(answer("System UI"), "input swipe 10 60 10 60 100")
+        with self.assertRaises(AssertionError):
+            answer("Relish")
 
 
 if __name__ == "__main__":

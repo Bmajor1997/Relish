@@ -41,6 +41,9 @@ for scale in window_animation_scale transition_animation_scale animator_duration
 done
 adb shell settings put global auto_time 0
 adb shell settings put secure show_ime_with_hard_keyboard 0
+# The key that unlocked the emulator can find its home screen still starting. It then never answers, and Android says so
+# over Relish every few seconds. Starting it afresh drops that key.
+adb shell am force-stop com.android.launcher3
 adb install -r "$apk"
 adb logcat -c
 failed=0
