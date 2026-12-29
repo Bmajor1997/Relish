@@ -51,6 +51,7 @@ vi.mock("react-native", () => ({
   Modal: "Modal",
   AccessibilityInfo: { announceForAccessibility: mocks.announce },
   Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
+  Platform: { OS: "ios" },
   ActivityIndicator: "Spinner",
   Share: { share: mocks.share },
   StyleSheet: { create: (v: unknown) => v, hairlineWidth: 1 },

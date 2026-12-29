@@ -5,7 +5,6 @@ import { useFocusEffect, useLocalSearchParams } from "expo-router";
 import { type ComponentRef, useCallback, useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, BackHandler, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from "react-native";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { usePremium } from "../paywall/usePremium";
 import { useApp } from "../AppContext";
 import { open_kitchen } from "../planner/kitchen";
@@ -37,6 +36,7 @@ import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/t
 import { EmptyState } from "../ui/EmptyState";
 import { ListPlaceholder } from "../ui/ListPlaceholder";
 import { SheetModal } from "../ui/SheetModal";
+import { useSheetBottom } from "../ui/useKeyboardHeight";
 
 /** `initial_note`: a message from where the person came from (the planner's "Added this week's ingredients..."). */
 export function ShoppingView({ initial_note }: { initial_note?: string | null } = {}) {
@@ -611,7 +611,7 @@ function EditItem({
 }) {
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
-  const insets = useSafeAreaInsets();
+  const bottom = useSheetBottom();
   const [name, set_name] = useState(item.label ?? item.name);
   const [amount, set_amount] = useState(
     item.quantity === null
@@ -624,7 +624,7 @@ function EditItem({
   return (
     <SheetModal on_close={on_close}>
       <Pressable style={styles.backdrop} accessibilityRole="button" accessibilityLabel="Close" onPress={on_close} />
-      <View style={[styles.sheet, { paddingBottom: insets.bottom + 16 }]} accessibilityViewIsModal>
+      <View style={[styles.sheet, { paddingBottom: bottom }]} accessibilityViewIsModal>
         <Text style={type.heading} accessibilityRole="header">
           Change item
         </Text>
