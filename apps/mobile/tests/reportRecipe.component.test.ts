@@ -27,6 +27,8 @@ vi.mock("../src/AppContext", async () => {
   return { AppProvider: Context.Provider, useApp: () => useContext(Context) };
 });
 const TestProvider = AppProvider as unknown as ComponentType<{ value: unknown; children?: ReactNode }>;
+vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
+vi.mock("expo-constants", () => ({ default: { expoConfig: { version: "1.2.3" } } }));
 vi.mock("@expo/vector-icons", () => ({ Ionicons: "Icon" }));
 vi.mock("expo-router", async () => {
   const { useEffect } = await import("react");
@@ -36,6 +38,8 @@ vi.mock("expo-router", async () => {
   };
 });
 vi.mock("react-native", () => ({
+  findNodeHandle: vi.fn().mockReturnValue(null),
+  AccessibilityInfo: { announceForAccessibility: vi.fn() },
   View: "View",
   Text: "Text",
   Pressable: "Pressable",
@@ -94,7 +98,7 @@ it("checks for a reason, sends once with the serving size seen, goes back, and t
   expect(tree!.root.findAllByType("Text").map((t) => t.props.children)).toContain("Gimlet");
   // No reason yet is explained, and nothing is sent.
   await tap({ label: "Send report" });
-  expect(JSON.stringify(tree!.toJSON())).toContain("Choose why you're reporting this recipe.");
+  expect(JSON.stringify(tree!.toJSON())).toContain("Choose why you're reporting this.");
   expect(send).not.toHaveBeenCalled();
   const reason = tree!.root.findAllByType("Pressable").find((p) => p.props.accessibilityRole === "radio")!;
   await act(async () => (reason.props.onPress as () => void)());
@@ -146,4 +150,44 @@ it("doesn't go back from another screen when a report finishes after the person 
   });
   expect(back).not.toHaveBeenCalled();
   expect(report_was_sent({ kind: "meal", dish: "Gumbo" })).toBe(true);
+});
+
+it("reports only the selected pantry result and still allows another result", async () => {
+  const first = { kind: "meal" as const, dish: "Pantry identification", result: "Bread, rice" };
+  await render(createElement(ReportRecipe, first));
+  await tap({ accessibilityLabel: "Report pantry identification" });
+  await act(async () => tree?.unmount());
+  send.mockResolvedValue("pantry-id");
+  await render(createElement(ReportScreen));
+  const reason = tree!.root.findAllByType("Pressable").find((p) => p.props.accessibilityRole === "radio")!;
+  await act(async () => (reason.props.onPress as () => void)());
+  await tap({ label: "Send report" });
+  expect(send.mock.calls[0][0].description).toContain("Reported result: Bread, rice");
+  expect(report_was_sent(first)).toBe(true);
+  expect(report_was_sent({ ...first, result: "Apples" })).toBe(false);
+});
+
+it("names the recipe, its drink or meal kind and the numbers when a nutrition estimate is reported", async () => {
+  const recipe = {
+    title: "Gimlet",
+    servings: 1,
+    ingredients: [{ amount: "2", unit: "oz", item: "gin" }],
+    steps: ["Shake."],
+    allergens: [],
+  } as unknown as import("../src/recipes/types").Recipe;
+  await render(
+    createElement(ReportRecipe, { kind: "cocktail", dish: "Nutrition estimate", recipe, servings: 1, result: '{"calories":190}' }),
+  );
+  await tap({ accessibilityLabel: "Report nutrition estimate" });
+  await act(async () => tree?.unmount());
+  send.mockResolvedValue("nutrition-id");
+  await render(createElement(ReportScreen));
+  const reason = tree!.root.findAllByType("Pressable").find((p) => p.props.accessibilityRole === "radio")!;
+  await act(async () => (reason.props.onPress as () => void)());
+  await tap({ label: "Send report" });
+  const { title, description } = send.mock.calls.at(-1)![0];
+  expect(title).toBe("AI content report: Nutrition estimate for Gimlet");
+  expect(description).toContain("(drink)");
+  expect(description).toContain("2 oz gin");
+  expect(description).toContain('Reported result: {"calories":190}');
 });

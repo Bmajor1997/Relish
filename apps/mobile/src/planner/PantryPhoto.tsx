@@ -1,3 +1,4 @@
+import { ReportRecipe } from "../recipes/ReportRecipe";
 // "Add from a photo" on the Pantry screen (Premium, checked again by the server): a photo of the fridge, pantry or
 // shopping. The ingredients seen can be added to the pantry (each ticked by the person, since a photo can be misread),
 // and the dish ideas open like any recipe. The photo isn't kept.
@@ -152,6 +153,7 @@ export function PantryPhoto({
             disabled={!ticked.length}
             onPress={() => void on_add_ingredients(ticked).then(() => set_ticked([]))}
           />
+          {found.ingredients.length > 0 && <ReportRecipe dish="Pantry ingredients" kind="meal" result={found.ingredients.join(", ")} />}
           <Text style={type.heading} accessibilityRole="header">
             Ideas from the photo
           </Text>
@@ -171,6 +173,7 @@ export function PantryPhoto({
               )}
             </View>
           ))}
+          {found.ideas.length > 0 && <ReportRecipe dish="Pantry ideas" kind="meal" result={JSON.stringify(found.ideas)} />}
         </View>
       )}
       <CameraSheet

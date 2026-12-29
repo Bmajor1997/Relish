@@ -35,6 +35,7 @@ const mocks = vi.hoisted(() => ({
   allowance: vi.fn(),
 }));
 vi.mock("expo-router", () => ({
+  useFocusEffect: () => undefined,
   router: { push: mocks.push, replace: mocks.replace, back: mocks.back, navigate: mocks.navigate },
   useLocalSearchParams: () => mocks.params,
   Stack: { Screen: () => null },

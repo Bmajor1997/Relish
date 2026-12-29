@@ -14,7 +14,7 @@ describe("Report this recipe", () => {
   it("writes a title and description the dashboard can read at a glance", () => {
     expect(report_text({ reason: "unsafe", dish: "Fugu", kind: "meal", diet: null, details: "  Raw pufferfish!  " })).toEqual({
       title: "Recipe report: Fugu",
-      description: "Reason: Unsafe to follow\nRecipe: Fugu (meal)\nDetails: Raw pufferfish!",
+      description: "Reason: Unsafe advice\nRecipe: Fugu (meal)\nDetails: Raw pufferfish!",
     });
     expect(report_text({ reason: "other", dish: "Mojito", kind: "cocktail", diet: "vegan", details: "" }).description).toBe(
       "Reason: Something else\nRecipe: Mojito (drink, vegan version)\nDetails: None given",

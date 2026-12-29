@@ -1,9 +1,10 @@
+import Constants from "expo-constants";
 // "Report this recipe": pick a reason, add details if you like, and send. Opened from the recipe screen
 // (recipes/ReportRecipe.tsx), which hands over the recipe as the person saw it (recipes/reportDraft.ts).
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
+import { findNodeHandle, AccessibilityInfo, KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { useApp } from "../AppContext";
 import { ApiError } from "../api/client";
 import { new_request_id } from "../feedback/feedback";
@@ -28,6 +29,15 @@ export default function ReportScreen() {
   // Someone can leave (the back control, Android's back) while a report is still sending. When it finishes, only a
   // report screen that is still open goes back, so it never closes the recipe or a screen opened since.
   const open = useRef(true);
+  const heading = useRef<React.ComponentRef<typeof Text>>(null);
+  useEffect(() => {
+    const id = findNodeHandle(heading.current);
+    if (id) AccessibilityInfo.setAccessibilityFocus(id);
+    else AccessibilityInfo.announceForAccessibility("Report this. Choose a reason.");
+  }, []);
+  useEffect(() => {
+    if (problem) AccessibilityInfo.announceForAccessibility(problem);
+  }, [problem]);
   useEffect(
     () => () => {
       open.current = false;
@@ -42,6 +52,9 @@ export default function ReportScreen() {
       </SettingsScreen>
     );
   const reported = subject;
+  const recipe_title = reported.recipe?.title;
+  // A result about a recipe (its nutrition) names both, so the team can check it.
+  const name = recipe_title && reported.result ? `${reported.dish} for ${recipe_title}` : (recipe_title ?? reported.dish);
 
   function change(update: () => void) {
     update();
@@ -53,15 +66,23 @@ export default function ReportScreen() {
   async function send() {
     if (busy) return;
     if (!reason) {
-      set_problem("Choose why you're reporting this recipe.");
+      set_problem("Choose why you're reporting this.");
       return;
     }
     set_busy(true);
     set_problem(null);
     try {
-      const { title, description } = report_text({ reason, details, ...reported });
-      await api.send_feedback({ kind: "bug", title, description, request_id: request_id.current, report: reason });
+      const { description } = report_text({ reason, details, ...reported, dish: name });
+      const snapshot = reported.result ? `Reported result: ${reported.result}\n${description}` : description;
+      await api.send_feedback({
+        kind: "bug",
+        title: ("AI content report: " + name).slice(0, 120),
+        description: (`App ${Constants.expoConfig?.version ?? "unknown"}\n` + snapshot).slice(0, 5000),
+        request_id: request_id.current,
+        report: reason,
+      });
       mark_report_sent(reported);
+      AccessibilityInfo.announceForAccessibility("Thank you. Report received.");
       if (open.current) back_to_recipe();
     } catch (failure) {
       // Their answers stay, so they can try again without starting over.
@@ -73,12 +94,22 @@ export default function ReportScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
-      <SettingsScreen title="Report this recipe" back back_label="Recipe" on_back={back_to_recipe}>
+      <SettingsScreen
+        title={reported.result ? "Report this" : "Report this recipe"}
+        back
+        back_label={reported.result ? "Back" : "Recipe"}
+        on_back={back_to_recipe}
+      >
         <View style={{ gap: 12 }}>
           {/* The title on the recipe screen (its version, e.g. "Vegetarian Larb"), not the lowercase dish key. */}
-          <Text style={type.body}>{reported.recipe?.title ?? reported.dish}</Text>
-          <Text style={type.muted}>Your report is private and goes only to the Relish team.</Text>
-          <View accessibilityRole="radiogroup" accessibilityLabel="Why are you reporting this recipe?" style={{ gap: 4 }}>
+          <Text ref={heading} accessibilityRole="header" style={type.body}>
+            {name}
+          </Text>
+          <Text style={type.muted}>
+            The team receives up to 5,000 characters including the displayed result or shared image reference, reason, note, app version,
+            account ID and time. Your original photo and question are not attached.
+          </Text>
+          <View accessibilityRole="radiogroup" accessibilityLabel="Why are you reporting this?" style={{ gap: 4 }}>
             {REPORT_REASONS.map((option) => {
               const checked = reason === option.value;
               return (
