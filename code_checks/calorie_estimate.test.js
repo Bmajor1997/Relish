@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { createServer } from "node:http";
 import { create_app } from "../server/app.js";
 import { create_usage_store } from "../server/usage_store.js";
-import { local_calorie_estimate, normalize_calorie_text, validate_calorie_estimate } from "../server/calorie_estimate.js";
+import { create_calorie_estimator, local_calorie_estimate, normalize_calorie_text, validate_calorie_estimate } from "../server/calorie_estimate.js";
 const answer = {items:[{name:"Gatorade Thirst Quencher",quantity:20,unit:"fl oz",grams_or_ml:591,calories:130,protein_g:0,fiber_g:0,fruit_servings:0,veg_servings:0,juice_servings:0,confidence:"medium"}]};
 test("normalization keeps portions; estimates validate and clamp without trusting model totals", () => {
  assert.equal(normalize_calorie_text("  20 OZ  Gatorade  "),"20 oz gatorade");
@@ -132,4 +132,37 @@ test("mixed food and drinks carry capped alcohol grams through the mocked AI rou
  assert.ok(capped.alcohol_g*7<=capped.calories);
  assert.equal(validate_calorie_estimate({items:[{...item,name:"Alcohol-free beer",kind:"drink",alcohol_g:20}]}).items[0].alcohol_g,0);
  for(const value of [-1,"10",NaN,Infinity]) assert.throws(()=>validate_calorie_estimate({items:[{...item,name:"Beer",alcohol_g:value}]}));
+});
+
+test("disconnecting one account does not fail another account's matching estimate", async () => {
+ const store = create_usage_store();
+ const first = new AbortController();
+ let calls = 0;
+ const { promise: started, resolve: start } = Promise.withResolvers();
+ const { promise: second_checked, resolve: check_second } = Promise.withResolvers();
+ const estimate = create_calorie_estimator({
+  store, env: {}, model: "gpt-6-luna",
+  premium: async (uid) => { if (uid === "second") check_second(); return false; },
+  fetch_impl: async (_url, { signal }) => {
+   calls++;
+   if (calls === 1) {
+    start();
+    await new Promise((resolve, reject) => signal.addEventListener("abort", () => reject(signal.reason), { once: true }));
+   }
+   return Response.json({ output: [{ type: "message", role: "assistant", content: [{ type: "output_text", text: JSON.stringify(answer) }] }] });
+  },
+ });
+ try {
+  const body = { text: "20 oz gatorade" };
+  const canceled = assert.rejects(estimate({ uid: "first" }, body, first.signal));
+  await started;
+  const waiting = estimate({ uid: "second" }, body, new AbortController().signal);
+  await second_checked;
+  first.abort();
+  await canceled;
+  assert.equal((await waiting).total_calories, 130);
+  assert.equal(calls, 2);
+  assert.equal((await estimate({ uid: "third" }, body)).total_calories, 130);
+  assert.equal(calls, 2);
+ } finally { store.close(); }
 });
