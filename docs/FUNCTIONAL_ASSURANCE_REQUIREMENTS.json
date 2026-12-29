@@ -632,7 +632,7 @@
     "verification": [
       "capability:RELISH-SAVE-001"
     ],
-    "remaining": "Waits for the owner: EVIDENCE-RELISH-SAVE-002"
+    "remaining": ""
   },
   {
     "id": "RELISH-REQ-20-05",

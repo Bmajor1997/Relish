@@ -13,7 +13,7 @@ def load(name, file):
 
 
 smoke = load("smoke_ui", "android-smoke-ui.py")
-journeys = load("android_journeys", "android_journeys.py")
+device = load("android_device", "android_device.py")
 
 
 class SmokeControlsTest(unittest.TestCase):
@@ -61,8 +61,8 @@ class SmokeControlsTest(unittest.TestCase):
             root = ET.fromstring(f"""<hierarchy><node text="{app} isn't responding" bounds="[0,0][9,9]"/>
                 <node resource-id="android:id/aerr_close" bounds="[0,10][20,30]"/>
                 <node resource-id="android:id/aerr_wait" bounds="[0,50][20,70]"/></hierarchy>""")
-            with patch.object(journeys, "shell") as shell, patch("builtins.print"):
-                self.assertTrue(journeys.answer_android(root))
+            with patch.object(device, "shell") as shell, patch("builtins.print"):
+                self.assertTrue(device.answer_android(root))
             return shell.call_args.args[0]
 
         self.assertEqual(answer("Quickstep"), "input swipe 10 20 10 20 100")

@@ -60,6 +60,14 @@
         "criteria": [
           "RELISH-ACCESS-001-A2"
         ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "diet choices from the first tour still decide which version opens after a restart",
+        "runner": "iphone",
+        "criteria": [
+          "RELISH-ACCESS-001-A2"
+        ]
       }
     ],
     "dimensions": [
@@ -129,6 +137,14 @@
         "path": "security/android_journeys.py",
         "case": "a photo offers dishes to choose from before any recipe opens",
         "runner": "device",
+        "criteria": [
+          "RELISH-PHOTO-001-A1"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "a photo offers dishes to choose from before any recipe opens",
+        "runner": "iphone",
         "criteria": [
           "RELISH-PHOTO-001-A1"
         ]
@@ -224,6 +240,15 @@
         "path": "security/android_journeys.py",
         "case": "a diet filter keeps to recipes that fit, and a recipe shows its allergens and the allergen notice",
         "runner": "device",
+        "criteria": [
+          "RELISH-EXPLORE-001-A2",
+          "RELISH-EXPLORE-001-A3"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "a diet filter keeps to recipes that fit, and a recipe shows its allergens and the allergen notice",
+        "runner": "iphone",
         "criteria": [
           "RELISH-EXPLORE-001-A2",
           "RELISH-EXPLORE-001-A3"
@@ -344,6 +369,23 @@
           "RELISH-SAVE-001-A3",
           "RELISH-SAVE-001-A1"
         ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "a saved recipe keeps its folder after a restart and returns on a new phone",
+        "runner": "iphone",
+        "criteria": [
+          "RELISH-SAVE-001-A1"
+        ]
+      },
+      {
+        "path": "security/android_account_journeys.py",
+        "case": "one account's recipes and log never reach the next person on the phone, and are back when their owner returns",
+        "runner": "iphone",
+        "criteria": [
+          "RELISH-SAVE-001-A3",
+          "RELISH-SAVE-001-A1"
+        ]
       }
     ],
     "dimensions": [
@@ -405,6 +447,15 @@
         "path": "security/android_journeys.py",
         "case": "a personal recipe with something missing is refused, then saves and reopens after a restart",
         "runner": "device",
+        "criteria": [
+          "RELISH-OWN-001-A1",
+          "RELISH-OWN-001-A2"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "a personal recipe with something missing is refused, then saves and reopens after a restart",
+        "runner": "iphone",
         "criteria": [
           "RELISH-OWN-001-A1",
           "RELISH-OWN-001-A2"
@@ -479,6 +530,15 @@
         "path": "security/android_journeys.py",
         "case": "the pantry finds recipes and adds only the ingredients that are missing, once",
         "runner": "device",
+        "criteria": [
+          "RELISH-PANTRY-001-A1",
+          "RELISH-PANTRY-001-A2"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "the pantry finds recipes and adds only the ingredients that are missing, once",
+        "runner": "iphone",
         "criteria": [
           "RELISH-PANTRY-001-A1",
           "RELISH-PANTRY-001-A2"
@@ -569,6 +629,15 @@
         "path": "security/android_journeys.py",
         "case": "a planned dinner fills the shopping list with its amounts, and Undo returns the one item removed",
         "runner": "device",
+        "criteria": [
+          "RELISH-PLAN-001-A1",
+          "RELISH-PLAN-001-A2"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "a planned dinner fills the shopping list with its amounts, and Undo returns the one item removed",
+        "runner": "iphone",
         "criteria": [
           "RELISH-PLAN-001-A1",
           "RELISH-PLAN-001-A2"
@@ -734,6 +803,16 @@
           "RELISH-LOG-001-A2",
           "RELISH-LOG-001-A3"
         ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "logged portions change the day's calories and macros, unknown amounts stay unknown, and a restart keeps both",
+        "runner": "iphone",
+        "criteria": [
+          "RELISH-LOG-001-A1",
+          "RELISH-LOG-001-A2",
+          "RELISH-LOG-001-A3"
+        ]
       }
     ],
     "dimensions": [
@@ -833,6 +912,15 @@
           "RELISH-WRAP-001-A1",
           "RELISH-WRAP-001-A2"
         ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "the weekly recap opens on Sunday outside the daily log and leaves days without records empty",
+        "runner": "iphone",
+        "criteria": [
+          "RELISH-WRAP-001-A1",
+          "RELISH-WRAP-001-A2"
+        ]
       }
     ],
     "dimensions": [
@@ -904,6 +992,15 @@
         "path": "security/android_journeys.py",
         "case": "a free account is offered Premium, and a plan that can't be checked is never treated as a refusal",
         "runner": "device",
+        "criteria": [
+          "RELISH-PLUS-001-A1",
+          "RELISH-PLUS-001-A2"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "a free account is offered Premium, and a plan that can't be checked is never treated as a refusal",
+        "runner": "iphone",
         "criteria": [
           "RELISH-PLUS-001-A1",
           "RELISH-PLUS-001-A2"
@@ -1002,6 +1099,15 @@
         "path": "security/android_account_journeys.py",
         "case": "an account is deleted only with its password, and can't be used afterwards",
         "runner": "device",
+        "criteria": [
+          "RELISH-DELETE-001-A2",
+          "RELISH-DELETE-001-A1"
+        ]
+      },
+      {
+        "path": "security/android_account_journeys.py",
+        "case": "an account is deleted only with its password, and can't be used afterwards",
+        "runner": "iphone",
         "criteria": [
           "RELISH-DELETE-001-A2",
           "RELISH-DELETE-001-A1"

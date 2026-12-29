@@ -10,7 +10,6 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect } from "expo-router";
 import { type ComponentRef, useCallback, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { usePremium } from "../paywall/usePremium";
 import { useApp } from "../AppContext";
 import { all_candidates, open_candidate } from "../planner/candidates";
@@ -26,6 +25,7 @@ import { SegmentedTabs } from "../ui/SegmentedTabs";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { ListPlaceholder } from "../ui/ListPlaceholder";
 import { SheetModal } from "../ui/SheetModal";
+import { useSheetBottom } from "../ui/useKeyboardHeight";
 
 const ingredient_line = (m: RecipeMatch["have"][number]) => m.ingredient.item;
 // The best matches shown at once; the summary counts every match, so its number is never just the ones shown.
@@ -437,14 +437,14 @@ function EditPantryItem({
 }) {
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
-  const insets = useSafeAreaInsets();
+  const bottom = useSheetBottom();
   const [name, set_name] = useState(item.name);
   const [quantity, set_quantity] = useState(item.quantity);
   const [unit, set_unit] = useState(item.unit);
   return (
     <SheetModal on_close={on_close}>
       <Pressable style={styles.backdrop} accessibilityRole="button" accessibilityLabel="Close" onPress={on_close} />
-      <View style={[styles.sheet, { paddingBottom: insets.bottom + 16 }]} accessibilityViewIsModal>
+      <View style={[styles.sheet, { paddingBottom: bottom }]} accessibilityViewIsModal>
         <Text style={type.heading} accessibilityRole="header">
           Change ingredient
         </Text>

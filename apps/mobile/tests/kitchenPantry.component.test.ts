@@ -18,6 +18,7 @@ const { act, create } = createRequire(import.meta.url)("react-test-renderer") as
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
 const mocks = vi.hoisted(() => ({
+  keyboard: new Map<string, (event: unknown) => void>(),
   resume: null as null | ((state: string) => void),
   focus_epoch: 0,
   navigate: vi.fn(),
@@ -53,7 +54,14 @@ vi.mock("react-native", () => ({
   ScrollView: "ScrollView",
   TextInput: "TextInput",
   Modal: "Modal",
-  Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
+  Keyboard: {
+    dismiss: () => undefined,
+    addListener: (name: string, listener: (event: unknown) => void) => {
+      mocks.keyboard.set(name, listener);
+      return { remove: () => mocks.keyboard.delete(name) };
+    },
+  },
+  Platform: { OS: "ios" },
   ActivityIndicator: "Spinner",
   StyleSheet: { create: (v: unknown) => v, hairlineWidth: 1 },
   // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method name
@@ -351,4 +359,13 @@ it("refreshes Use soon on app resume and tab focus without remounting Pantry", a
   } finally {
     vi.useRealTimers();
   }
+});
+
+it("lifts Change ingredient above the keyboard while it is open", async () => {
+  await render();
+  await press({ accessibilityLabel: "Edit rice" });
+  await act(async () => mocks.keyboard.get("keyboardWillShow")?.({ endCoordinates: { height: 291 } }));
+  const [sheet] = tree.root.findAllByProps({ accessibilityViewIsModal: true });
+  const { paddingBottom } = Object.assign({}, ...(sheet.props.style as object[])) as { paddingBottom: number };
+  expect(paddingBottom).toBeGreaterThanOrEqual(291);
 });

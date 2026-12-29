@@ -231,6 +231,32 @@ class Controls(unittest.TestCase):
         stop, _, _ = run(caps, reasons=["agreed for X-SAVE-001-A1"])
         self.assertEqual([e["detail"] for e in stop], ["no longer verified on Android"])
 
+    def test_the_iphone_keeps_its_own_checks_and_its_last_result(self):
+        def both():
+            caps = product()
+            caps[0]["platforms"] = ["Android", "iOS"]
+            caps[0]["verification"].append(dict(caps[0]["verification"][0], runner="iphone"))
+            return caps
+        prior = combined(both(), OLD, suites=("node", "device", "iphone"))
+        source = dict(run=1, sha=OLD, date="2026-01-01", refused=[])
+
+        def later(report, before=None, caps=None, expected=("node", "device")):
+            caps = caps or both()
+            stop, _ = ev.evaluate(report, caps, [], matrix(), before=before or both(), baseline=json.loads(json.dumps(prior)), source=source,
+                                  reasons=[], expected=list(expected), jobs={}, controls={})
+            return stop, report
+        # A run without a Mac keeps the last result, and one that should have had it doesn't.
+        stop, report = later(combined(both()))
+        self.assertEqual(stop, [])
+        self.assertEqual({t["runner"]: t["proof"]["sha"] for t in report["journeys"]["X-SAVE-001"]["tests"]}["iphone"], OLD)
+        self.assertNotIn(("no evidence on a platform", "X-SAVE-001 iOS"), kinds(report["analysis"]))
+        stop, _ = later(combined(both()), expected=("node", "device", "iphone"))
+        self.assertIn("missing evidence", {e["kind"] for e in stop})
+        # Android's check with the same name doesn't stand in for one that was taken out.
+        stop, _ = later(combined(product()), caps=[dict(product()[0], platforms=["Android", "iOS"]), product()[1]])
+        self.assertIn(("unauthorized change", "X-SAVE-001-A1"), kinds(stop))
+        self.assertIn("no longer verified on iOS", {e["detail"] for e in stop})
+
     def test_prior_success_cannot_prove_a_new_criterion_on_a_skipped_suite(self):
         old = product()
         _, prior, _ = run(old, baseline=False)

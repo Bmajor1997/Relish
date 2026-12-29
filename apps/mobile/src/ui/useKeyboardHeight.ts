@@ -3,6 +3,7 @@
 // by this much instead.
 import { useEffect, useState } from "react";
 import { Keyboard, Platform } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export function useKeyboardHeight(): number {
   const [height, set_height] = useState(0);
@@ -18,4 +19,11 @@ export function useKeyboardHeight(): number {
     };
   }, []);
   return height;
+}
+
+/** The space under a bottom sheet's last button: clear of the keyboard while it is open, else of the phone's own bar. */
+export function useSheetBottom(): number {
+  const keyboard_height = useKeyboardHeight();
+  const insets = useSafeAreaInsets();
+  return keyboard_height > 0 ? keyboard_height + 8 : insets.bottom + 16;
 }
