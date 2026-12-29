@@ -7,14 +7,13 @@ without a name can't be used here either.
 import atexit
 import contextlib
 import datetime
+import http.client
 import json
 import os
 import pathlib
 import re
 import subprocess
 import time
-import urllib.error
-import urllib.request
 import xml.etree.ElementTree as ET
 
 PACKAGE = "com.mealsandmixers.app"
@@ -28,7 +27,6 @@ FIELD = "TextField"
 DEVICE = os.environ["DEVICE_ID"]
 # A development build shows its own menu at first, and a floating button that would cover Relish's Skip.
 MENU = ("-EXDevMenuShowFloatingActionButton", "NO", "-EXDevMenuShowsAtLaunch", "NO", "-EXDevMenuIsOnboardingFinished", "YES")
-DRIVER = "http://127.0.0.1:8100"
 # Nothing here needs these, and reading them takes time.
 UNUSED = "visible,frame,nativeFrame,traits,customActions,minValue,maxValue,placeholderValue"
 # Questions iOS itself may ask over the app, with the answer that changes nothing.
@@ -49,14 +47,16 @@ def simctl(action, *args, timeout=240):
 
 def ask(path, body=None):
     """One request to WebDriverAgent."""
-    data = None if body is None else json.dumps(body).encode()
-    request = urllib.request.Request(DRIVER + path, data, {"Content-Type": "application/json"})
-    try:
-        with urllib.request.urlopen(request, timeout=180) as answer:
-            return json.load(answer)["value"]
-    except urllib.error.HTTPError as error:
-        print("Refused:", path, error.read().decode(errors="replace")[:1500], flush=True)
-        raise
+    connection = http.client.HTTPConnection(HOST, 8100, timeout=180)
+    with contextlib.closing(connection):
+        connection.request("GET" if body is None else "POST", path, None if body is None else json.dumps(body),
+                           {"Content-Type": "application/json"})
+        answer = connection.getresponse()
+        text = answer.read().decode(errors="replace")
+    if answer.status >= 400:
+        print("Refused:", path, text[:1500], flush=True)
+        raise OSError(f"WebDriverAgent answered {answer.status}")
+    return json.loads(text)["value"]
 
 
 sessions = []
