@@ -16,6 +16,17 @@ export function create_ai_controls(db, { now, daily_budget = null, log = console
   const spent_today = () => spent_since(day() + "T00:00:00.000Z");
   // Never set means on. Anything other than "on" means off, so a damaged value stops spending instead of allowing it.
   const is_on = () => (read("switch") ?? "on") === "on";
+  /** One server warning at 50%, 80% and 100% of the day's limit. `full` is a call the limit refused. */
+  const warn_owner = (full) => {
+    if (!daily_budget) return;
+    const percent = full ? 100 : (spent_today() / daily_budget) * 100;
+    const reached = ALERT_STEPS.filter((step) => percent >= step).at(-1);
+    // Warned already today, against this same limit? A changed limit starts its own warnings.
+    const [warned_day, warned_limit, warned_step] = (read("alert") ?? "").split(":");
+    if (!reached || (warned_day === day() && Number(warned_limit) === daily_budget && Number(warned_step) >= reached)) return;
+    log.warn?.(`ALERT Relish AI spending reached ${reached}% of today's $${daily_budget.toFixed(2)} limit`);
+    write("alert", `${day()}:${daily_budget}:${reached}`);
+  };
   return {
     /** Runs inside the reservation's transaction, before any paid call. `cost` is the most the call can cost. */
     require_open(cost) {
@@ -23,15 +34,9 @@ export function create_ai_controls(db, { now, daily_budget = null, log = console
       if (daily_budget !== null && spent_today() + cost > daily_budget)
         throw new AiLimitError("AI features have reached today's limit. Everything else still works. Please try again tomorrow.", "AI_PAUSED");
     },
-    /** One server warning at 50%, 80% and 100% of the day's limit. `full` is a call the limit refused. */
+    /** Best effort: a warning that can't be saved or logged never changes what happened to the call. */
     note_spending(full = false) {
-      if (!daily_budget) return;
-      const percent = full ? 100 : (spent_today() / daily_budget) * 100;
-      const reached = ALERT_STEPS.filter((step) => percent >= step).at(-1);
-      const [warned_day, warned_step] = (read("alert") ?? "").split(":");
-      if (!reached || (warned_day === day() && Number(warned_step) >= reached)) return;
-      write("alert", `${day()}:${reached}`);
-      log.warn?.(`ALERT Relish AI spending reached ${reached}% of today's $${daily_budget.toFixed(2)} limit`);
+      try { warn_owner(full); } catch { /* The next call tries again. */ }
     },
     over_daily_budget: (cost) => daily_budget !== null && is_on() && spent_today() + cost > daily_budget,
     set_on(on) { write("switch", on ? "on" : "off"); },
