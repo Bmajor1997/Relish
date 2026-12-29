@@ -53,6 +53,7 @@ jobs:
     env:
       EXPO_NO_TELEMETRY: "1"
       # Turns on the release settings check in app.config.js and the private-signing guard.
+      EXPO_PUBLIC_CRASH_DSN: ${{ vars.EXPO_PUBLIC_CRASH_DSN }}
       EAS_BUILD_PROFILE: production
       EXPO_PUBLIC_API_BASE_URL: ${{ vars.EXPO_PUBLIC_API_BASE_URL }}
       EXPO_PUBLIC_FIREBASE_API_KEY: ${{ vars.EXPO_PUBLIC_FIREBASE_API_KEY }}
@@ -168,6 +169,27 @@ jobs:
               raise SystemExit("Unexpected versionCode in the Play bundle.")
           PYTHON
           java security/VerifyPlayBundle.java "$aab" "$EXPECTED_CERT"
+      - name: Prepare release source map tooling
+        if: vars.EXPO_PUBLIC_CRASH_DSN != ''
+        run: npm install --prefix "$RUNNER_TEMP/crash-tools" --no-audit --no-fund @sentry/cli@2.58.4
+      - name: Upload release maps and available native symbols
+        if: vars.EXPO_PUBLIC_CRASH_DSN != ''
+        working-directory: apps/mobile/android/app/build
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
+          RELEASE_NAME: Relish@${{ inputs.version_name }}+${{ inputs.version_code }}
+        run: |
+          set -eu
+          test -n "$SENTRY_AUTH_TOKEN"
+          cli="$RUNNER_TEMP/crash-tools/node_modules/.bin/sentry-cli"
+          maps="$RUNNER_TEMP/crash-maps"
+          mkdir -p "$maps"
+          cp generated/sourcemaps/react/release/index.android.bundle.map "$maps/"
+          cp generated/assets/react/release/index.android.bundle "$maps/"
+          "$cli" releases files "$RELEASE_NAME" upload-sourcemaps "$maps" --url-prefix 'app:///' --rewrite
+          "$cli" debug-files upload intermediates/merged_native_libs/release
       - name: Remove the keystore from the runner
         if: always()
         working-directory: .

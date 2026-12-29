@@ -2,6 +2,7 @@ import { create_calorie_estimator } from "./calorie_estimate.js";
 // HTTP handler for the Recipeak backend. Plain Node http, like Votic: no framework to keep patched.
 import { AiLimitError, HttpError } from "./errors.js";
 import { ai_failure_reason, call_openai } from "./openai_gateway.js";
+import { watch_failures } from "./crash_events.js";
 import { curated_catalog, image_key } from "./dish_images.js";
 import { FeedbackError } from "./feedback.js";
 import { readFileSync } from "node:fs";
@@ -59,6 +60,7 @@ const BODY_TIMEOUT_MS = 20_000;
  * premium(uid) → boolean                       (RevenueCat, server-side; throws PremiumVerificationError if unsure)
  */
 export function create_app({ env = {}, store, authorize, premium, images = null, featured = new Set(), fetch_impl = fetch, log = console }) {
+  const observe_status = watch_failures(env);
   const model = env.OPENAI_MODEL || DEFAULT_MODEL;
   const calorie_estimate = create_calorie_estimator({store,env,model,premium,fetch_impl});
   // Shared cover photos. Without a library (tests, or images turned off) every photo is "unavailable" and the app shows its own art.
@@ -361,6 +363,7 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
   };
 
   return async function handle(request, response) {
+    response.once("finish", () => observe_status(response.statusCode));
     const url = new URL(request.url, "http://localhost");
     const path = url.pathname;
     try {

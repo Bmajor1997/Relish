@@ -2,11 +2,12 @@
 import { Fraunces_500Medium } from "@expo-google-fonts/fraunces/500Medium";
 import { Fraunces_600SemiBold } from "@expo-google-fonts/fraunces/600SemiBold";
 import { useFonts } from "expo-font";
+import { report_crash } from "../crashReporting";
 import { Stack, usePathname } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
 import { type ReactNode, useEffect, useLayoutEffect, useRef } from "react";
-import { ActivityIndicator, useColorScheme, View } from "react-native";
+import { findNodeHandle, AccessibilityInfo, Pressable, ScrollView, Text, ActivityIndicator, useColorScheme, View } from "react-native";
 import { AppProvider, useApp } from "../AppContext";
 import { CameraProvider } from "../camera/CameraProvider";
 import { OnboardingTour } from "../onboarding/OnboardingTour";
@@ -119,5 +120,33 @@ export default function RootLayout() {
         </PreferencesProvider>
       </OnboardingProvider>
     </AppProvider>
+  );
+}
+
+export function ErrorBoundary({ error, retry }: { error: Error; retry: () => Promise<void> }) {
+  const { colors } = theme_for(useColorScheme() === "dark" ? "dark" : "light");
+  const heading = useRef<React.ComponentRef<typeof Text>>(null);
+  useEffect(() => {
+    const id = findNodeHandle(heading.current);
+    if (id) AccessibilityInfo.setAccessibilityFocus(id);
+  }, []);
+  useEffect(() => {
+    void report_crash(error, "screen");
+    AccessibilityInfo.announceForAccessibility("This screen could not open. Try again.");
+  }, [error]);
+  return (
+    <ScrollView contentContainerStyle={{ flexGrow: 1, padding: 28, justifyContent: "center", gap: 20, backgroundColor: colors.background }}>
+      <Text ref={heading} accessibilityRole="header" style={{ fontSize: 24, color: colors.text }}>
+        This screen could not open
+      </Text>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Try again"
+        style={{ minHeight: 48, justifyContent: "center" }}
+        onPress={() => void retry().catch(() => AccessibilityInfo.announceForAccessibility("Please restart the app."))}
+      >
+        <Text style={{ fontSize: 18, color: colors.text }}>Try again</Text>
+      </Pressable>
+    </ScrollView>
   );
 }
