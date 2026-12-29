@@ -1,9 +1,9 @@
 // "Move to folder" for a saved recipe (Premium): one of the account's folders, a new one, or no folder.
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button, Chip, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { SheetModal } from "../ui/SheetModal";
+import { useSheetBottom } from "../ui/useKeyboardHeight";
 
 export function FolderSheet({
   title,
@@ -21,13 +21,13 @@ export function FolderSheet({
 }) {
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
-  const insets = useSafeAreaInsets();
+  const bottom = useSheetBottom();
   const [name, set_name] = useState("");
   const typed = name.trim().slice(0, 40);
   return (
     <SheetModal on_close={on_close}>
       <Pressable style={styles.backdrop} accessibilityRole="button" accessibilityLabel="Close" onPress={on_close} />
-      <View style={[styles.sheet, { paddingBottom: insets.bottom + 16 }]} accessibilityViewIsModal>
+      <View style={[styles.sheet, { paddingBottom: bottom }]} accessibilityViewIsModal>
         <Text style={type.heading} accessibilityRole="header">
           Move to folder
         </Text>
