@@ -668,6 +668,15 @@
     "preconditions": "Use an isolated test profile and synthetic records. Exercise allowed and denied access.",
     "acceptance": [
       {
+        "id": "RELISH-LOG-001-A8",
+        "text": "A disconnected account does not interrupt another account's matching nutrition estimate",
+        "covers": [
+          "server",
+          "recovery"
+        ],
+        "method": "contract"
+      },
+      {
         "id": "RELISH-LOG-001-A1",
         "text": "Changing or moving a logged portion recalculates calories and macros for the affected day",
         "covers": [
@@ -737,6 +746,14 @@
       "server/calorie_estimate.js"
     ],
     "verification": [
+      {
+        "path": "code_checks/calorie_estimate.test.js",
+        "case": "disconnecting one account does not fail another account's matching estimate",
+        "runner": "node",
+        "criteria": [
+          "RELISH-LOG-001-A8"
+        ]
+      },
       {
         "path": "code_checks/calorie_estimate.test.js",
         "case": "estimates carry carbs, fat, sugar, saturated fat and sodium, validated, capped and null when unknown",

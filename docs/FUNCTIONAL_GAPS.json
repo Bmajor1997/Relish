@@ -267,5 +267,19 @@
     "status": "resolved",
     "issue": null,
     "resolution": "Closing the sheet ends the request, which is what makes the server give the scan back. apps/mobile/tests/recipeRequests.test.ts and cameraAccountSwitch.component.test.ts check it."
+  },
+  {
+    "id": "RELISH-01",
+    "capability": "RELISH-LOG-001",
+    "classification": "confirmed defect",
+    "severity": "P1",
+    "evidence": "code_checks/calorie_estimate.test.js",
+    "journey": "Estimate nutrition for a meal",
+    "impact": "A disconnect failed another account’s request after consuming an estimate.",
+    "reproduce": "Start matching uncached estimates from two accounts and disconnect the first.",
+    "correction": "Run each active estimate under its own request and share the completed cache.",
+    "status": "resolved",
+    "issue": null,
+    "resolution": "Each account's estimate runs under its own request, and only finished answers are shared. The test disconnects one of two accounts that wait for the same estimate, and fails without the correction."
   }
 ]
