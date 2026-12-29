@@ -4,14 +4,15 @@
 
 import { scale_amount } from "../recipes/scale";
 
-export type ReportReason = "offensive" | "unsafe" | "wrong_dish" | "inaccurate" | "other";
+export type ReportReason = "offensive" | "unsafe" | "allergen" | "wrong_dish" | "inaccurate" | "other";
 
 /** Same values and order the server accepts (server/feedback.js REPORT_REASONS). */
 export const REPORT_REASONS: { value: ReportReason; label: string }[] = [
-  { value: "offensive", label: "Offensive or inappropriate" },
-  { value: "unsafe", label: "Unsafe to follow" },
+  { value: "offensive", label: "Offensive or harmful" },
+  { value: "unsafe", label: "Unsafe advice" },
+  { value: "allergen", label: "Allergen or food safety problem" },
   { value: "wrong_dish", label: "Not the dish or drink in my photo" },
-  { value: "inaccurate", label: "Wrong ingredients, steps or allergens" },
+  { value: "inaccurate", label: "Wrong or misleading" },
   { value: "other", label: "Something else" },
 ];
 

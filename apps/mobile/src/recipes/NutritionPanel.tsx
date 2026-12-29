@@ -1,3 +1,4 @@
+import { ReportRecipe } from "../recipes/ReportRecipe";
 // Nutrition for one serving of the recipe on screen. A bundled meal or drink shows the catalog build's numbers (USDA data for
 // its ingredients as written; see nutrition.ts) straight away, for everyone. Any other recipe can ask for the Premium
 // AI estimate, which is labelled as one and never used for the Healthy choice or Veggie-packed badges. Never medical or allergy advice.
@@ -213,6 +214,7 @@ function EstimatedNutrition({
       {nutrition ? (
         <>
           <Text style={type.muted}>{`AI estimate for one serving (of ${recipe.servings || 1}), not checked against a food database.`}</Text>
+          <ReportRecipe dish="Nutrition estimate" kind="meal" result={JSON.stringify(nutrition)} />
           <NutrientGrid rows={nutrition_rows(nutrition)} />
           <Text style={[type.muted, { marginTop: 8 }]}>
             {[

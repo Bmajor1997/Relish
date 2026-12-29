@@ -235,6 +235,7 @@ function AiOffer({ current }: { current: Extract<CurrentRecipe, { status: "ai-of
             ? `Relish doesn't have a recipe for ${current.guesses[0].name} yet.`
             : `It looks like ${current.guesses[0].name}, but Relish doesn't have a recipe for it.`}
         </Text>
+        {!current.typed && <ReportRecipe dish="Photo matches" kind={current.kind} result={current.guesses.map((g) => g.name).join(", ")} />}
         {in_library.some(Boolean) && (
           <>
             <Text style={type.body}>Could it be one of these? Relish has them:</Text>
@@ -1146,6 +1147,9 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           )}
           <Text style={[type.body, { marginTop: 8 }]}>{recipe.description}</Text>
 
+          {!mine && coverUri && /^https?:/.test(coverUri) && (
+            <ReportRecipe kind={kind} dish="Generated cover image" result={coverUri.split(/[?#]/)[0].split("/").pop()} />
+          )}
           {guesses.length > 1 && (
             <>
               <Text style={type.heading} accessibilityRole="header">
