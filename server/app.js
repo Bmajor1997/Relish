@@ -1,3 +1,4 @@
+import { build_policy } from "./build_policy.js";
 import { create_calorie_estimator } from "./calorie_estimate.js";
 // HTTP handler for the Recipeak backend. Plain Node http, like Votic: no framework to keep patched.
 import { AiLimitError, HttpError } from "./errors.js";
@@ -364,6 +365,10 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
     const url = new URL(request.url, "http://localhost");
     const path = url.pathname;
     try {
+      if (path === "/mobile-builds" && request.method === "GET") {
+        response.setHeader("Cache-Control", "no-store");
+        return send_json(response, 200, build_policy(env.MOBILE_BUILD_POLICY));
+      }
       if (path === "/healthz" && request.method === "GET") return send_json(response, 200, { ok: true });
       // Cover photos are generic pictures of dishes, shared by everyone, so they are public and cached for a long time.
       if (path.startsWith("/images/") && request.method === "GET") {
