@@ -51,6 +51,28 @@ class FunctionalEvidence(unittest.TestCase):
             self.assertNotEqual(result(*items), "passed")
         self.assertEqual(audit["outcome"](test, "", "node", []), "separate suite, result uncollected")
 
+    def test_a_journey_counts_only_for_the_phone_it_ran_on(self):
+        path = audit["DEVICE"][0]
+        log = json.dumps([{"path":path, "name":"opens", "ok":True}])
+        def result(suite, runner):
+            return audit["outcome"]({"path":path, "case":"opens", "runner":runner}, log, suite, audit["device_results"](log))
+        self.assertEqual(result("iphone", "iphone"), "passed")
+        for suite, runner in (("device","iphone"), ("iphone","device")):
+            self.assertEqual(result(suite, runner), "separate suite, result uncollected")
+
+        def report(suite, outcomes):
+            tests = [dict(path=path, case="opens", runner=runner, result=outcome) for runner, outcome in outcomes.items()]
+            return dict(repository="X", suite=suite, sha="1", date="d", comparison="0", gaps=[], executed=True,
+                        journeys={"X-A-001": dict(name="Open it", tests=tests, passed=[])})
+        missing = "separate suite, result uncollected"
+        with tempfile.TemporaryDirectory() as folder:
+            files = []
+            for suite, outcomes in (("device", {"device":"passed", "iphone":missing}), ("iphone", {"device":missing, "iphone":"failed"})):
+                files.append(Path(folder, suite))
+                files[-1].write_text(json.dumps(report(suite, outcomes)))
+            both, _ = audit["combine"](files)
+        self.assertEqual({t["runner"]: t["result"] for t in both["journeys"]["X-A-001"]["tests"]}, {"device":"passed", "iphone":"failed"})
+
     def test_skips_do_not_disappear(self):
         test = {"case":"saves","runner":"node"}
         for skipped in ("﹣ saves (1ms) # SKIP", "✔ saves (1ms) # TODO"):
@@ -77,7 +99,7 @@ class FunctionalEvidence(unittest.TestCase):
 
     def test_every_suite_and_platform_is_needed_to_verify(self):
         caps = json.loads(Path(audit["INVENTORY"]).read_text())
-        cap = next(c for c in caps if {t["runner"] for t in c["verification"]} == {"node", "separate", "device"})
+        cap = next(c for c in caps if {t["runner"] for t in c["verification"]} == {"node", "separate", "device", "iphone"})
         sha = audit["git"]("rev-parse", "HEAD")
         report = Path("functional-report.json")
         before = report.read_bytes() if report.exists() else None
@@ -96,7 +118,7 @@ class FunctionalEvidence(unittest.TestCase):
             observed = {field: "x" for field in audit["check_evidence"].MANUAL if field != "platform"}
             manual = write("manual", [dict(capability=cap["id"], sha=sha, criteria=[a["id"] for a in cap["acceptance"]], result="passed",
                                            platform=platform, **observed) for platform in cap["platforms"]])
-            ui, device = companion("ui", "separate"), companion("device", "device")
+            ui, device, iphone = companion("ui", "separate"), companion("device", "device"), companion("iphone", "iphone")
             def status(*companions):
                 args = ["check", "--suite", "node", "--log", log, "--manual", manual]
                 for path in companions:
@@ -106,7 +128,8 @@ class FunctionalEvidence(unittest.TestCase):
                     audit["main"]()
                 return json.loads(report.read_text())["journeys"][cap["id"]]["status"]
             try:
-                self.assertEqual(status(ui, device), "verified operational")
+                self.assertEqual(status(ui, device, iphone), "verified operational")
+                self.assertEqual(status(ui, device), "implemented, runtime unverified")
                 self.assertEqual(status(ui), "implemented, runtime unverified")
                 self.assertEqual(status(device), "implemented, runtime unverified")
                 with self.assertRaises(ValueError):

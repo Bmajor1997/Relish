@@ -63,12 +63,14 @@ def validate(caps, gaps):
         read(cap["requirement_source"])
         for path in cap["implementation"]:
             read(path)
-        unique(cap["verification"], "case")
+        named = [(test["case"].strip().casefold(), test["runner"]) for test in cap["verification"]]
+        require(named and all(case for case, _ in named) and len(named) == len(set(named)), f"{key}: empty or repeated check")
         for test in cap["verification"]:
             path, name = test["path"], test["case"]
             expected = ("node" if path.endswith(".test.js") else "cargo" if path.endswith(".rs")
                         else "device" if path in DEVICE else "separate")
-            require(test["runner"] == expected, path)
+            # The same journeys run on an Android phone and on an iPhone, and each run counts for its own phone.
+            require(test["runner"] == expected or expected == "device" and test["runner"] == "iphone", path)
             source = read(path)
             if expected == "node":
                 found = re.search(r'(?m)^\s*test\(["\']' + re.escape(name) + r'["\'],', source)
@@ -92,7 +94,7 @@ def validate(caps, gaps):
 
 
 def device_results(log):
-    """Results of the journeys on the installed Android app, from the file that both scripts write."""
+    """Results of the journeys in the installed app on one phone, from the file that both scripts write."""
     return [(item["path"], item["name"], "passed" if item["ok"] is True else "failed")
             for item in (json.loads(log) if log else [])]
 
@@ -136,7 +138,7 @@ def combine(files):
         tests = []
         for test in row["tests"]:
             found = [t["result"] for r in reports if r["executed"] for t in r["journeys"][key]["tests"]
-                     if (t["path"], t["case"]) == (test["path"], test["case"]) and t["result"] != UNCOLLECTED]
+                     if (t["path"], t["case"], t["runner"]) == (test["path"], test["case"], test["runner"]) and t["result"] != UNCOLLECTED]
             require(len(set(found)) <= 1, f"Reports disagree about {test['case']}")
             tests.append(dict(test, result=found[0] if found else "not run"))
         counts = {name: sum(t["result"] == name for t in tests) for name in ("passed", "not run")}
@@ -166,7 +168,7 @@ def combine(files):
 
 def outcome(test, log, suite, ui):
     case = re.escape(test["case"])
-    if (suite, test["runner"]) in (("ui", "separate"), ("device", "device")):
+    if (suite, test["runner"]) in (("ui", "separate"), ("device", "device"), ("iphone", "iphone")):
         hits = [status for file, title, status in ui
                 if file in (test["path"], test["path"].removeprefix("browser/")) or file.endswith("/" + test["path"])
                 if title == test["case"]]
@@ -202,7 +204,7 @@ def inspect_sources(paths):
 def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("--log", type=Path)
-    cli.add_argument("--suite", choices=["node", "cargo", "ui", "device"], default="node")
+    cli.add_argument("--suite", choices=["node", "cargo", "ui", "device", "iphone"], default="node")
     cli.add_argument("--companion", type=Path, action="append", default=[],
                      help="Report of another suite for the same checkout. Repeat for each suite")
     cli.add_argument("--manual", type=Path, help="Independent manual observations for this checkout")
@@ -222,7 +224,7 @@ def main():
     require(all(cap["id"].startswith(repo.upper() + "-") for cap in caps), "Wrong product")
     log = args.log.read_text() if args.log and args.log.exists() else ""
     log = re.sub(r"\x1b\[[0-9;]*m","",log)
-    ui = ui_results(log) if args.suite == "ui" else device_results(log) if args.suite == "device" else []
+    ui = ui_results(log) if args.suite == "ui" else device_results(log) if args.suite in ("device", "iphone") else []
     base = os.getenv("COMPARISON_SHA") or git("rev-parse","HEAD^")
     require(re.fullmatch("[0-9a-f]{40}", base), "Invalid comparison SHA")
     changes = set(git("diff","--name-only","--no-renames",base,sha).splitlines())
@@ -235,7 +237,7 @@ def main():
     companions = {}
     for path in args.companion:
         other = json.loads(path.read_text())
-        runner = {"ui": "separate", "device": "device"}.get(other["suite"])
+        runner = {"ui": "separate", "device": "device", "iphone": "iphone"}.get(other["suite"])
         require(runner and other["suite"] != args.suite and runner not in companions and other["sha"] == sha
                 and other["repository"] == repo and other["regression"] == "passed",
                 "Expected one successful UI or device report for this commit")
@@ -253,7 +255,7 @@ def main():
         for test in tests:
             if test["runner"] in companions:
                 matches = [t for t in companions[test["runner"]][key]["tests"]
-                           if t["path"] == test["path"] and t["case"] == test["case"]]
+                           if (t["path"], t["case"], t["runner"]) == (test["path"], test["case"], test["runner"])]
                 require(len(matches) == 1, f"Missing or ambiguous companion result for {key}")
                 test["result"] = matches[0]["result"]
         passed = [t["case"] for t in tests if t["result"] == "passed"]
