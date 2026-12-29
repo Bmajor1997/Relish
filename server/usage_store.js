@@ -139,6 +139,10 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
       const changed = db.prepare("INSERT INTO calorie_usage VALUES (?,?,1) ON CONFLICT(user_id,day) DO UPDATE SET count=count+1 WHERE count<? RETURNING count").get(user_id,day,limit);
       if (!changed || limit === 0) throw new AiLimitError("Today's calorie estimate limit has been reached. You can still enter calories yourself.");
     },
+    /** Give one of today's estimates back: the AI call was refused before it was sent. */
+    return_calorie_estimate(user_id) {
+      db.prepare("UPDATE calorie_usage SET count=count-1 WHERE user_id=? AND day=? AND count>0").run(user_id, now().toISOString().slice(0, 10));
+    },
     ai_allowance(user_id, premium) {
       const date = now();
       const timestamp = date.toISOString();

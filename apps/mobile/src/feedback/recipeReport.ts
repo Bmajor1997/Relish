@@ -36,10 +36,13 @@ export type RecipeReportInput = {
   };
   /** The serving count the person had chosen, so the snapshot shows the amounts they saw. */
   servings?: number;
+  /** Another AI result being reported (a scan, pantry or nutrition result, or a photo's name). */
+  result?: string;
+  app_version?: string;
 };
 
 /** The title and description the dashboard shows for one report. */
-export function report_text({ reason, dish, kind, diet, details, recipe, servings }: RecipeReportInput): {
+export function report_text({ reason, dish, kind, diet, details, recipe, servings, result, app_version }: RecipeReportInput): {
   title: string;
   description: string;
 } {
@@ -47,11 +50,14 @@ export function report_text({ reason, dish, kind, diet, details, recipe, serving
   const name = dish.trim() || "Untitled recipe";
   const title = (prefix + name).length > MAX_TITLE ? `${(prefix + name).slice(0, MAX_TITLE - 1)}…` : prefix + name;
   const label = REPORT_REASONS.find((r) => r.value === reason)?.label ?? reason;
+  // What the person said comes first: only the result or recipe at the end is ever cut to fit.
   const lines = [
+    ...(app_version ? [`App ${app_version}`] : []),
     `Reason: ${label}`,
     `Recipe: ${name} (${kind === "cocktail" ? "drink" : "meal"}${diet ? `, ${diet} version` : ""})`,
     `Details: ${details.trim().slice(0, MAX_REPORT_DETAILS) || "None given"}`,
   ];
+  if (result) lines.push(`Reported result: ${result}`);
   if (recipe) {
     const written = recipe.servings || 1;
     const shown = servings && servings > 0 ? servings : written;

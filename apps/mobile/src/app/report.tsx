@@ -72,12 +72,12 @@ export default function ReportScreen() {
     set_busy(true);
     set_problem(null);
     try {
-      const { description } = report_text({ reason, details, ...reported, dish: name });
-      const snapshot = reported.result ? `Reported result: ${reported.result}\n${description}` : description;
+      const app_version = Constants.expoConfig?.version ?? "unknown";
+      const { description } = report_text({ reason, details, ...reported, dish: name, app_version });
       await api.send_feedback({
         kind: "bug",
         title: ("AI content report: " + name).slice(0, 120),
-        description: (`App ${Constants.expoConfig?.version ?? "unknown"}\n` + snapshot).slice(0, 5000),
+        description,
         request_id: request_id.current,
         report: reason,
       });

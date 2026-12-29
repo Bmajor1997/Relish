@@ -684,6 +684,10 @@ test("only an administrator can turn AI off, and what doesn't need AI keeps work
   assert.equal(s.store.free_photos_left("alice"), 3);
   assert.equal((await s.call("/api/explore")).status, 200);
   assert.equal((await s.call("/api/calorie-estimate", { body: { text: "2 eggs", kind: "food" } })).status, 200, "built-in food facts need no AI");
+  const left = () => s.store.ai_allowance("alice", false).nutrition_estimates.remaining;
+  const before = left();
+  assert.equal((await s.call("/api/calorie-estimate", { body: { text: "imaginary casserole", kind: "food" } })).json.code, "AI_PAUSED");
+  assert.equal(left(), before, "a refused estimate isn't used up");
   assert.equal((await s.call(path, { user: "boss", body: { on: true } })).json.on, true);
   assert.equal((await s.call("/api/identify", { body: { image: JPEG } })).status, 200);
 });
