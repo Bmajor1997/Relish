@@ -80,7 +80,11 @@ def held(x, y, seconds):
 def type_line(text):
     safe = text.replace(" ", "%s")
     assert re.fullmatch(r"[\w%.,/@-]+", safe), text
-    shell(f"input text '{safe}'")
+    # Two R's within 0.2 seconds reload a development build. In a pop-up, React Native doesn't notice they were typed in
+    # a box.
+    for part in re.findall(r"[^Rr]*[Rr]|[^Rr]+", safe):
+        shell(f"input text '{part}'")
+        time.sleep(0.3)
 
 
 def enter():

@@ -70,6 +70,17 @@ class SmokeControlsTest(unittest.TestCase):
         with self.assertRaises(AssertionError):
             answer("Relish")
 
+    def test_typing_never_sends_two_letters_r_together(self):
+        """Two in quick succession reload a development build, even while a person types in a pop-up."""
+        for text in ("Wrong-password-1", "Harry RR, 2 pears"):
+            with self.subTest(text=text), patch.object(device, "shell") as shell, patch.object(device.time, "sleep") as sleep:
+                device.type_line(text)
+                parts = [call.args[0].removeprefix("input text '").removesuffix("'") for call in shell.call_args_list]
+                self.assertEqual("".join(parts).replace("%s", " "), text)
+                self.assertLessEqual(max(part.lower().count("r") for part in parts), 1)
+                self.assertEqual(sleep.call_count, len(parts))
+                self.assertGreater(min(call.args[0] for call in sleep.call_args_list), 0.2)
+
 
 if __name__ == "__main__":
     unittest.main()
