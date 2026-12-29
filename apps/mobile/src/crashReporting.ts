@@ -2,9 +2,6 @@ import Constants from "expo-constants";
 import { Platform, Dimensions } from "react-native";
 import { crash_event } from "./crashEvent";
 
-type Handler = (error: Error, fatal?: boolean) => void;
-type Hooks = { getGlobalHandler: () => Handler; setGlobalHandler: (handler: Handler) => void };
-
 export async function report_crash(error: unknown, kind: "screen" | "fatal" | "unhandled") {
   try {
     const dsn = process.env.EXPO_PUBLIC_CRASH_DSN;
@@ -45,7 +42,7 @@ export async function report_crash(error: unknown, kind: "screen" | "fatal" | "u
     return;
   }
 }
-const hooks = (globalThis as typeof globalThis & { ErrorUtils?: Hooks }).ErrorUtils;
+const hooks = typeof ErrorUtils === "undefined" ? undefined : ErrorUtils;
 if (hooks && process.env.EXPO_PUBLIC_CRASH_DSN) {
   const original = hooks.getGlobalHandler();
   hooks.setGlobalHandler((error, fatal) => {

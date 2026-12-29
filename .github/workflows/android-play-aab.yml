@@ -171,7 +171,8 @@ jobs:
           java security/VerifyPlayBundle.java "$aab" "$EXPECTED_CERT"
       - name: Prepare release source map tooling
         if: vars.EXPO_PUBLIC_CRASH_DSN != ''
-        run: npm install --prefix "$RUNNER_TEMP/crash-tools" --no-audit --no-fund @sentry/cli@2.58.4
+        working-directory: scripts/crash-tools
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Upload release maps and available native symbols
         if: vars.EXPO_PUBLIC_CRASH_DSN != ''
         working-directory: apps/mobile/android/app/build
@@ -183,7 +184,8 @@ jobs:
         run: |
           set -eu
           test -n "$SENTRY_AUTH_TOKEN"
-          cli="$RUNNER_TEMP/crash-tools/node_modules/.bin/sentry-cli"
+          cli="$GITHUB_WORKSPACE/scripts/crash-tools/node_modules/@sentry/cli-linux-x64/bin/sentry-cli"
+          chmod +x "$cli"
           maps="$RUNNER_TEMP/crash-maps"
           mkdir -p "$maps"
           cp generated/sourcemaps/react/release/index.android.bundle.map "$maps/"
