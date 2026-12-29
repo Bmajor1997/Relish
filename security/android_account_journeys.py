@@ -11,8 +11,8 @@ import sys
 import time
 
 import android_journeys as phone
-from android_journeys import (absent, clear, fresh, journey, kitchen, launch, open_recipe, screen, scroll_tap, shell,
-                              shown, tab, tap, tap_node, wait_for)
+from android_journeys import (absent, clear, fresh, journey, kitchen, launch, open_recipe, screen, scroll_tap, shown,
+                              tab, tap, tap_node, wait_for)
 
 PASSWORD = "Journey-password-1"
 KITCHEN = re.compile("^Kitchen(,|$)")
@@ -23,16 +23,15 @@ phone.JOURNEYS.clear()
 def sign_in(name, password):
     """Fills in the form that is open."""
     wait_for("Password")
-    fields = [node for node in screen().iter("node") if node.get("class") == "android.widget.EditText"]
+    fields = [node for node in screen().iter("node") if node.get("class") == phone.device.FIELD]
     assert len(fields) == 2, shown(screen())
     for node, text in zip(fields, (f"{name}@example.com", password)):
         tap_node(node)
         time.sleep(0.5)
-        # To the end of the box, then back over what a refused attempt left there.
-        shell("input keyevent 123")
-        shell("input keyevent " + " ".join(["67"] * 40))
+        # What a refused attempt left there goes first.
+        phone.device.erase()
         phone.keyboard(text)
-    phone.back()
+    phone.device.hide_keyboard()
     time.sleep(0.5)
     scroll_tap("Log in")
 
@@ -114,14 +113,13 @@ def delete_account():
     tap(re.compile("^Account, cam@example.com"))
     scroll_tap(re.compile("^Delete account"))
     phone.fill("Password", "Wrong-password-1")
-    phone.back()
+    phone.device.hide_keyboard()
     scroll_tap("Delete account forever")
     wait_for(re.compile("^That password isn.t right"))
     tap("Password")
-    shell("input keyevent 123")
-    shell("input keyevent " + " ".join(["67"] * 40))
+    phone.device.erase()
     phone.keyboard(PASSWORD)
-    phone.back()
+    phone.device.hide_keyboard()
     scroll_tap("Delete account forever")
     tap(re.compile("^Log in( with email)?$"), 60)
     sign_in("cam", PASSWORD)

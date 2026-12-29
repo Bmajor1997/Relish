@@ -172,12 +172,12 @@
     "severity": null,
     "evidence": "security/android_journeys.py",
     "journey": "Complete the journeys in the iPhone app",
-    "impact": "The iPhone app is only built and started in CI",
+    "impact": "The iPhone app was only built and started in CI",
     "reproduce": "Follow the ten journeys of security/android_journeys.py by hand on an iPhone",
-    "correction": "Manual evidence on an iPhone.",
-    "status": "open",
+    "correction": "Run the journeys in the iPhone app.",
+    "status": "resolved",
     "issue": null,
-    "resolution": null,
+    "resolution": "The journeys of security/android_journeys.py and security/android_account_journeys.py also run in the iPhone app on a simulator (security/ios-journeys.sh), in Assurance's weekly run and whenever they change. The simulator has no camera, so the photo comes from its library.",
     "platforms": [
       "iOS"
     ],
@@ -192,11 +192,7 @@
       "RELISH-WRAP-001",
       "RELISH-PLUS-001",
       "RELISH-DELETE-001"
-    ],
-    "unavailable": "A driver for the app on an iPhone. The runner's simulator only shows that the app builds and starts.",
-    "tried": "The same code runs in the Android journeys and in component tests with iPhone settings. An XCUITest suite on a Mac runner is possible, but one iPhone build already takes 45 to 60 minutes and waits for scarce Mac runners.",
-    "owner_action": "Follow the journeys of security/android_journeys.py by hand on an iPhone, and record them as docs/FUNCTIONAL_ASSURANCE.md describes.",
-    "cost": "None by hand"
+    ]
   },
   {
     "id": "EVIDENCE-RELISH-PLUS-002",
