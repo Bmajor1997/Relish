@@ -92,7 +92,12 @@ export default function ReportScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
-      <SettingsScreen title={reported.result ? "Report this" : "Report this recipe"} back back_label="Recipe" on_back={back_to_recipe}>
+      <SettingsScreen
+        title={reported.result ? "Report this" : "Report this recipe"}
+        back
+        back_label={reported.result ? "Back" : "Recipe"}
+        on_back={back_to_recipe}
+      >
         <View style={{ gap: 12 }}>
           {/* The title on the recipe screen (its version, e.g. "Vegetarian Larb"), not the lowercase dish key. */}
           <Text ref={heading} accessibilityRole="header" style={type.body}>

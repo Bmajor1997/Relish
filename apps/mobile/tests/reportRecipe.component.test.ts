@@ -155,7 +155,7 @@ it("doesn't go back from another screen when a report finishes after the person 
 it("reports only the selected pantry result and still allows another result", async () => {
   const first = { kind: "meal" as const, dish: "Pantry identification", result: "Bread, rice" };
   await render(createElement(ReportRecipe, first));
-  await tap({ accessibilityLabel: "Report this: Pantry identification" });
+  await tap({ accessibilityLabel: "Report pantry identification" });
   await act(async () => tree?.unmount());
   send.mockResolvedValue("pantry-id");
   await render(createElement(ReportScreen));

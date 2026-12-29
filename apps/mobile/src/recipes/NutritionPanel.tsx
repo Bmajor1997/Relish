@@ -214,7 +214,6 @@ function EstimatedNutrition({
       {nutrition ? (
         <>
           <Text style={type.muted}>{`AI estimate for one serving (of ${recipe.servings || 1}), not checked against a food database.`}</Text>
-          <ReportRecipe dish="Nutrition estimate" kind="meal" result={JSON.stringify(nutrition)} />
           <NutrientGrid rows={nutrition_rows(nutrition)} />
           <Text style={[type.muted, { marginTop: 8 }]}>
             {[
@@ -225,6 +224,7 @@ function EstimatedNutrition({
               .filter(Boolean)
               .join(" ")}
           </Text>
+          <ReportRecipe dish="Nutrition estimate" kind="meal" result={JSON.stringify(nutrition)} />
         </>
       ) : (
         <>

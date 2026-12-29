@@ -26,6 +26,8 @@ export function ReportRecipe({
   result?: string;
 }) {
   const { colors, type } = useTheme();
+  // Each link names what it reports, so two on one screen (the recipe and its photo) are never confused.
+  const label = result ? `Report ${dish.toLowerCase()}` : "Report this recipe";
   const [sent, set_sent] = useState(() => report_was_sent({ kind, dish, diet, result }));
   // Coming back from the report screen after sending shows the thank-you here.
   useFocusEffect(
@@ -39,8 +41,8 @@ export function ReportRecipe({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={result ? `Report this: ${dish}` : "Report this recipe"}
-      accessibilityHint="Tell the Relish team if this recipe is offensive, unsafe or wrong"
+      accessibilityLabel={label}
+      accessibilityHint="Tell the Relish team if this is offensive, unsafe or wrong"
       onPress={() => {
         start_report({ kind, dish, diet, recipe, servings, result });
         router.push("/report");
@@ -49,9 +51,7 @@ export function ReportRecipe({
       style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 48, alignSelf: "flex-start" }}
     >
       <Ionicons name="flag-outline" size={20} color={colors.muted} accessible={false} />
-      <Text style={[type.body, { color: colors.muted, textDecorationLine: "underline" }]}>
-        {result ? "Report this" : "Report this recipe"}
-      </Text>
+      <Text style={[type.body, { color: colors.muted, textDecorationLine: "underline" }]}>{label}</Text>
     </Pressable>
   );
 }

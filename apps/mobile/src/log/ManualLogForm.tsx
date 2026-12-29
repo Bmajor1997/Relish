@@ -1,4 +1,3 @@
-import { ReportRecipe } from "../recipes/ReportRecipe";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AccessibilityInfo, Pressable, Text, View } from "react-native";
@@ -369,14 +368,6 @@ export function ManualLogForm({
               ))}
             <Text style={type.label}>How much</Text>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-              <ReportRecipe
-                dish="Food or drink estimate"
-                kind="meal"
-                result={
-                  JSON.stringify(estimate_extras(answer, multiplier)) +
-                  (show_calories ? " Calories: " + scale_estimate(answer, multiplier) : "")
-                }
-              />
               {/* The chosen portion shows as selected; the estimate's own amount is selected when it arrives. */}
               {portion_choices(answer).map((portion, index, choices) => (
                 <Chip

@@ -125,7 +125,6 @@ export function PantryPhoto({
       {found && (
         <View style={styles.box}>
           <Text style={type.body}>{"Tick what's really there, then add it. A photo can miss or misread things."}</Text>
-          <ReportRecipe dish="Pantry identification" kind="meal" result={found.ingredients.join(", ")} />
           <View style={styles.wrap}>
             {found.ingredients.map((name) => {
               const on = ticked.includes(name);
@@ -154,10 +153,10 @@ export function PantryPhoto({
             disabled={!ticked.length}
             onPress={() => void on_add_ingredients(ticked).then(() => set_ticked([]))}
           />
+          {found.ingredients.length > 0 && <ReportRecipe dish="Pantry ingredients" kind="meal" result={found.ingredients.join(", ")} />}
           <Text style={type.heading} accessibilityRole="header">
             Ideas from the photo
           </Text>
-          {found.ideas.length > 0 && <ReportRecipe dish="Pantry ideas" kind="meal" result={JSON.stringify(found.ideas)} />}
           {found.ideas.map((idea) => (
             <View key={`${idea.kind}|${idea.name}`} style={styles.idea}>
               <Pressable accessibilityRole="button" accessibilityLabel={`Open ${idea.name}`} onPress={() => void open(idea)}>
@@ -174,6 +173,7 @@ export function PantryPhoto({
               )}
             </View>
           ))}
+          {found.ideas.length > 0 && <ReportRecipe dish="Pantry ideas" kind="meal" result={JSON.stringify(found.ideas)} />}
         </View>
       )}
       <CameraSheet
