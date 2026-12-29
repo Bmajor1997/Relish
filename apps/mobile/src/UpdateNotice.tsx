@@ -1,12 +1,19 @@
 import { useEffect, useRef, useState } from "react";
-import { AccessibilityInfo, AppState, findNodeHandle, Linking, Modal, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { AccessibilityInfo, AppState, findNodeHandle, Image, Linking, Modal, Platform, ScrollView, Text, View } from "react-native";
 import { usePathname } from "expo-router";
 import { nativeBuildVersion } from "expo-application";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { update_offer, reminder_due, fetch_offer } from "./buildPolicy";
-import { useTheme } from "./ui/theme";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Button, Notice, useTheme } from "./ui/theme";
+
+// The outline place setting from the Premium page.
+const art = require("../assets/paywall-art.png");
+
+/** Required updates cover the app; optional ones are a weekly reminder on the Settings tab. See docs/MOBILE_BUILDS.md. */
 export function UpdateNotice() {
-  const colors = useTheme().colors;
+  const { colors, type } = useTheme();
+  const insets = useSafeAreaInsets();
   const path = usePathname();
   const heading = useRef<React.ComponentRef<typeof Text>>(null);
   const [offer, set_offer] = useState<ReturnType<typeof update_offer>>(null);
@@ -27,8 +34,8 @@ export function UpdateNotice() {
         const next = await fetch_offer(base, Platform.OS, nativeBuildVersion, controller.signal);
         if (current === generation) {
           set_failed(false);
-          set_remind(false);
-          set_offer(next);
+          // The same offer again keeps the notice on screen: coming back to the app must not hide this week's reminder.
+          set_offer((shown) => (shown && next && shown.required === next.required && shown.version === next.version ? shown : next));
         }
       } catch {
         if (current === generation) set_offer(null);
@@ -69,56 +76,50 @@ export function UpdateNotice() {
     };
   }, [offer, path]);
   if (!offer || (!offer.required && (!remind || path !== "/settings"))) return null;
-  const text = { color: colors.text, fontSize: 18 };
   function focus_heading() {
     const id = findNodeHandle(heading.current);
     if (id) AccessibilityInfo.setAccessibilityFocus(id);
   }
-  const content = (
-    <ScrollView contentContainerStyle={{ padding: 24, gap: 16, flexGrow: 1, justifyContent: "center", backgroundColor: colors.background }}>
-      <Text ref={heading} accessibilityRole="header" accessibilityLiveRegion="polite" style={[text, { fontWeight: "bold" }]}>
-        {offer.required ? "Please update to continue" : "An update is available"}
-      </Text>
-      <Text style={text}>
-        {offer.required
-          ? "This build is no longer supported. Install the latest version from the store."
-          : "You can update now or keep using this version."}
-      </Text>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Update"
-        style={{ minHeight: 48, justifyContent: "center" }}
-        onPress={() =>
-          void Linking.openURL(offer.store).catch(() => {
-            set_failed(true);
-            AccessibilityInfo.announceForAccessibility("Could not open the store. Please try again.");
-          })
-        }
-      >
-        <Text style={[text, { textDecorationLine: "underline" }]}>Update</Text>
-      </Pressable>
-      {failed && (
-        <Text accessibilityRole="alert" style={text}>
-          Could not open the store. Please try again.
-        </Text>
-      )}
-      {!offer.required && (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Later"
-          onPress={() => set_remind(false)}
-          style={{ minHeight: 48, justifyContent: "center" }}
+  function open_store(store: string) {
+    set_failed(false);
+    void Linking.openURL(store).catch(() => {
+      set_failed(true);
+      AccessibilityInfo.announceForAccessibility("Could not open the store. Please try again.");
+    });
+  }
+  const problem = failed && <Notice tone="error">Could not open the store. Please try again.</Notice>;
+  if (offer.required)
+    return (
+      <Modal visible onShow={focus_heading} onRequestClose={focus_heading}>
+        <ScrollView
+          style={{ backgroundColor: colors.background }}
+          contentContainerStyle={{ flexGrow: 1, padding: 24, paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24 }}
         >
-          <Text style={text}>Later</Text>
-        </Pressable>
-      )}
-    </ScrollView>
-  );
-  return offer.required ? (
-    <Modal visible onShow={focus_heading} onRequestClose={focus_heading}>
-      {content}
-    </Modal>
-  ) : (
-    <View style={{ maxHeight: "45%" }}>{content}</View>
+          <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 12 }}>
+            <Image source={art} style={{ width: 260, height: 150 }} resizeMode="contain" accessible={false} />
+            <Text ref={heading} accessibilityRole="header" style={[type.display, { textAlign: "center" }]}>
+              Time for an update
+            </Text>
+            <Text style={[type.body, { color: colors.muted, textAlign: "center" }]}>
+              This version of Relish is no longer supported. Update to keep finding recipes.
+            </Text>
+            {problem}
+          </View>
+          <Button label="Update Relish" hint="Opens Relish in the app store" onPress={() => open_store(offer.store)} />
+        </ScrollView>
+      </Modal>
+    );
+  return (
+    <View style={{ maxHeight: "50%", backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.border }}>
+      <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 20, gap: 4 }}>
+        <Text accessibilityRole="header" accessibilityLiveRegion="polite" style={type.title}>
+          An update is available
+        </Text>
+        <Text style={type.muted}>You can update now or keep using this version.</Text>
+        {problem}
+        <Button label="Update Relish" hint="Opens Relish in the app store" onPress={() => open_store(offer.store)} />
+        <Button label="Later" variant="secondary" onPress={() => set_remind(false)} />
+      </ScrollView>
+    </View>
   );
 }
