@@ -53,6 +53,7 @@ jobs:
     env:
       EXPO_NO_TELEMETRY: "1"
       # Turns on the release settings check in app.config.js and the private-signing guard.
+      EXPO_PUBLIC_CRASH_DSN: ${{ vars.EXPO_PUBLIC_CRASH_DSN }}
       EAS_BUILD_PROFILE: production
       EXPO_PUBLIC_API_BASE_URL: ${{ vars.EXPO_PUBLIC_API_BASE_URL }}
       EXPO_PUBLIC_FIREBASE_API_KEY: ${{ vars.EXPO_PUBLIC_FIREBASE_API_KEY }}
@@ -179,3 +180,29 @@ jobs:
           path: apps/mobile/android/app/build/outputs/bundle/release/app-release.aab
           retention-days: 14
           if-no-files-found: error
+      - name: Prepare release source map tooling
+        if: vars.EXPO_PUBLIC_CRASH_DSN != ''
+        working-directory: scripts/crash-tools
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Upload release maps and available native symbols
+        if: vars.EXPO_PUBLIC_CRASH_DSN != ''
+        working-directory: apps/mobile/android/app/build
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
+          RELEASE_NAME: Relish@${{ inputs.version_name }}+${{ inputs.version_code }}
+        run: |
+          set -eu
+          test -n "$SENTRY_AUTH_TOKEN"
+          cli="$GITHUB_WORKSPACE/scripts/crash-tools/node_modules/@sentry/cli-linux-x64/bin/sentry-cli"
+          chmod +x "$cli"
+          maps="$RUNNER_TEMP/crash-maps"
+          mkdir -p "$maps"
+          cp generated/sourcemaps/react/release/index.android.bundle.map "$maps/"
+          # Gradle names the bundle's folder after its task, so find it, and stop unless there is exactly one.
+          bundles="$(find generated/assets -name index.android.bundle)"
+          test "$(printf '%s\n' "$bundles" | grep -c .)" = 1
+          cp "$bundles" "$maps/"
+          "$cli" releases files "$RELEASE_NAME" upload-sourcemaps "$maps" --url-prefix 'app:///' --rewrite
+          "$cli" debug-files upload intermediates/merged_native_libs/release

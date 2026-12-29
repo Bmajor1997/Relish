@@ -3,6 +3,7 @@ import { UpdateNotice } from "../UpdateNotice";
 import { Fraunces_500Medium } from "@expo-google-fonts/fraunces/500Medium";
 import { Fraunces_600SemiBold } from "@expo-google-fonts/fraunces/600SemiBold";
 import { useFonts } from "expo-font";
+import { report_crash } from "../crashReporting";
 import { Stack, usePathname } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
@@ -14,6 +15,7 @@ import { OnboardingTour } from "../onboarding/OnboardingTour";
 import { OnboardingProvider, useOnboarding } from "../onboarding/OnboardingProvider";
 import { PreferencesProvider, usePreferences } from "../settings/PreferencesProvider";
 import { TipsProvider } from "../tips/TipsProvider";
+import { AppErrorScreen } from "../ui/AppErrorScreen";
 import { close_all_sheets } from "../ui/sheetStack";
 import { theme_for, ThemeProvider, useTheme } from "../ui/theme";
 
@@ -122,4 +124,11 @@ export default function RootLayout() {
       </OnboardingProvider>
     </AppProvider>
   );
+}
+
+export function ErrorBoundary({ error, retry }: { error: Error; retry: () => Promise<void> }) {
+  useEffect(() => {
+    void report_crash(error, "screen");
+  }, [error]);
+  return <AppErrorScreen retry={retry} />;
 }
