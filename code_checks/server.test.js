@@ -686,6 +686,7 @@ test("only an administrator can turn AI off, and what doesn't need AI keeps work
   assert.equal((await s.call("/api/calorie-estimate", { body: { text: "2 eggs", kind: "food" } })).status, 200, "built-in food facts need no AI");
   assert.equal((await s.call(path, { user: "boss", body: { on: true } })).json.on, true);
   assert.equal((await s.call("/api/identify", { body: { image: JPEG } })).status, 200);
+});
 
 test("the app reads the update policy without signing in", async (t) => {
   const s = await start(); t.after(s.close);
