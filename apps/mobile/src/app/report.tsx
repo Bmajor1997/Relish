@@ -73,7 +73,14 @@ export default function ReportScreen() {
     set_problem(null);
     try {
       const app_version = Constants.expoConfig?.version ?? "unknown";
-      const { description } = report_text({ reason, details, ...reported, dish: name, app_version });
+      const { description } = report_text({
+        reason,
+        details,
+        ...reported,
+        dish: name,
+        app_version,
+        matched_dish: reported.recipe && !reported.result ? reported.dish : undefined,
+      });
       await api.send_feedback({
         kind: "bug",
         title: ("AI content report: " + name).slice(0, 120),

@@ -191,3 +191,25 @@ it("names the recipe, its drink or meal kind and the numbers when a nutrition es
   expect(description).toContain("2 oz gin");
   expect(description).toContain('Reported result: {"calories":190}');
 });
+
+it("says which dish a photo was matched to when the recipe has another title", async () => {
+  const recipe = { title: "Thai Pork Larb Salad", servings: 2, ingredients: [], steps: [], allergens: [] };
+  await render(
+    createElement(ReportRecipe, {
+      kind: "meal",
+      dish: "larb",
+      recipe: recipe as unknown as import("../src/recipes/types").Recipe,
+      servings: 2,
+    }),
+  );
+  await tap({ accessibilityLabel: "Report this recipe" });
+  await act(async () => tree?.unmount());
+  send.mockResolvedValue("larb-id");
+  await render(createElement(ReportScreen));
+  const reason = tree!.root.findAllByType("Pressable").find((p) => p.props.accessibilityRole === "radio")!;
+  await act(async () => (reason.props.onPress as () => void)());
+  await tap({ label: "Send report" });
+  const { title, description } = send.mock.calls.at(-1)![0];
+  expect(title).toBe("AI content report: Thai Pork Larb Salad");
+  expect(description).toContain("Matched dish: larb");
+});
