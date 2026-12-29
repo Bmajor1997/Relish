@@ -20,10 +20,20 @@ export function update_offer(raw: unknown, platform: string, installed: string |
     return null;
   return { required: Number(installed) < minimum, store, version: recommended };
 }
+/**
+ * What to show after a check. The same offer keeps its place, and a failed check keeps an optional reminder already on
+ * screen, so returning to the app never hides it. A failed check never keeps a required update: nobody is locked out.
+ */
+export function next_offer(shown: Offer | null, checked: Offer | null | undefined): Offer | null {
+  if (checked === undefined) return shown?.required ? null : shown;
+  if (shown && checked && shown.required === checked.required && shown.version === checked.version) return shown;
+  return checked;
+}
 export function reminder_due(last: string | null, now: number) {
   return !last || now - Number(last) >= 7 * 86400000;
 }
 
+/** The offer for this build, null when there is none, or undefined when it could not be checked. */
 export async function fetch_offer(base: string, platform: string, build: string | null, signal: AbortSignal, request = fetch) {
   try {
     const response = await request(base.replace(/\/$/, "") + "/mobile-builds", {
@@ -32,9 +42,9 @@ export async function fetch_offer(base: string, platform: string, build: string 
       cache: "no-store",
       credentials: "omit",
     });
-    return response.ok ? update_offer(await response.json(), platform, build) : null;
+    return response.ok ? update_offer(await response.json(), platform, build) : undefined;
   } catch {
     // Network and parse failures must never lock a person out.
-    return null;
+    return undefined;
   }
 }

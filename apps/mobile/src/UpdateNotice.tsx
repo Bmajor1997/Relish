@@ -3,7 +3,7 @@ import { AccessibilityInfo, AppState, findNodeHandle, Image, Linking, Modal, Pla
 import { usePathname } from "expo-router";
 import { nativeBuildVersion } from "expo-application";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { update_offer, reminder_due, fetch_offer } from "./buildPolicy";
+import { fetch_offer, next_offer, reminder_due, type update_offer } from "./buildPolicy";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button, Notice, useTheme } from "./ui/theme";
 
@@ -34,8 +34,7 @@ export function UpdateNotice() {
         const next = await fetch_offer(base, Platform.OS, nativeBuildVersion, controller.signal);
         if (current === generation) {
           set_failed(false);
-          // The same offer again keeps the notice on screen: coming back to the app must not hide this week's reminder.
-          set_offer((shown) => (shown && next && shown.required === next.required && shown.version === next.version ? shown : next));
+          set_offer((shown) => next_offer(shown, next));
         }
       } catch {
         if (current === generation) set_offer(null);
