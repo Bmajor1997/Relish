@@ -1,3 +1,4 @@
+import { UpdateNotice } from "../UpdateNotice";
 // Import only the two weights used, so the other 16 font files stay out of the app.
 import { Fraunces_500Medium } from "@expo-google-fonts/fraunces/500Medium";
 import { Fraunces_600SemiBold } from "@expo-google-fonts/fraunces/600SemiBold";
@@ -31,6 +32,7 @@ function Themed({ children }: { children: ReactNode }) {
     <ThemeProvider scheme={scheme} accent={values.accent}>
       <StatusBar style={scheme === "light" ? "dark" : "light"} />
       {children}
+      <UpdateNotice />
     </ThemeProvider>
   );
 }
