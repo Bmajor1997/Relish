@@ -37,6 +37,7 @@
         "endpoint:/api/allowance",
         "endpoint:/api/identify",
         "screen:/camera",
+        "table:ai_controls",
         "table:ai_usage"
       ]
     },
@@ -160,6 +161,7 @@
       "reason": "Tools for the administrator, not part of the app a cook uses. code_checks tests check who may use them.",
       "surfaces": [
         "endpoint:/api/admin/feedback/details",
+        "endpoint:/api/admin/feedback/ai",
         "endpoint:/api/admin/feedback/list",
         "endpoint:/api/admin/feedback/mutate",
         "endpoint:/api/admin/images/retire",
