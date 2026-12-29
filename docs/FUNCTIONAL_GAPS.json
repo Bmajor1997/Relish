@@ -284,6 +284,6 @@
     "correction": "Run each active estimate under its own request and share the completed cache.",
     "status": "resolved",
     "issue": null,
-    "resolution": "Covered by the corresponding regression test."
+    "resolution": "Each account's estimate runs under its own request, and only finished answers are shared. The test disconnects one of two accounts that wait for the same estimate, and fails without the correction."
   }
 ]

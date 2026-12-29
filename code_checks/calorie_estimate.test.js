@@ -149,7 +149,7 @@ test("disconnecting one account does not fail another account's matching estimat
     start();
     await new Promise((resolve, reject) => signal.addEventListener("abort", () => reject(signal.reason), { once: true }));
    }
-   return Response.json({ output: [{ type: "message", role: "assistant", content: [{ type: "output_text", text: JSON.stringify(answer) }] }] });
+   return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ output: [{ type: "message", role: "assistant", content: [{ type: "output_text", text: JSON.stringify(answer) }] }] }) };
   },
  });
  try {
