@@ -99,9 +99,10 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
     // follow-ups to a photo, so a diet request can't stand in for photo recognition or a new recipe.
     const in_library = Boolean(key && (featured.has(key) || store.get_recipe(`photo:${key}`)));
     const feature = in_library ? "diet" : "recipe";
-    const { text } = await call_openai({ fetch_impl, store, env, user_id: user.uid, feature, premium: is_premium,
+    const { text, request_id } = await call_openai({ fetch_impl, store, env, user_id: user.uid, feature, premium: is_premium,
       payload: recipe_payload(request, model), signal });
-    const recipe_reply = with_detected_allergens(validate_recipe(JSON.parse(text)));
+    let recipe_reply;
+    try { recipe_reply = with_detected_allergens(validate_recipe(JSON.parse(text))); } catch (error) { store.release_followup(request_id); throw error; }
     if (diet_key && in_library) store.set_recipe({ key: diet_key, kind: request.kind, name: request.name, recipe: recipe_reply });
     // A diet version shares the original dish's photo, so only the standard recipe may describe it.
     return { recipe: recipe_reply, image: photo(request.kind, request.name, user, null) };
@@ -115,7 +116,11 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
     const first = await call_openai({ fetch_impl, store, env, user_id: user.uid, feature, premium: is_premium,
       payload: recipe_payload(request, model), signal });
     let draft;
-    try { draft = validate_recipe(JSON.parse(first.text)); } catch (error) { store.release_photo(first.request_id); throw error; }
+    try { draft = validate_recipe(JSON.parse(first.text)); } catch (error) {
+      store.release_photo(first.request_id);
+      store.release_followup(first.request_id);
+      throw error;
+    }
     // The check is part of the same request for the person: it doesn't use another free follow-up.
     try {
       const second = await call_openai({ fetch_impl, store, env, user_id: user.uid, feature: "review", premium: is_premium,
@@ -343,6 +348,15 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
         return store.feedback.details(body.id, body.page ?? 0);
       }),
       max_body: FEEDBACK_BODY,
+    },
+    // The AI switch and today's spending, on the same private dashboard. `on` changes the switch; leaving it out only reads.
+    "POST /api/admin/feedback/ai": {
+      handler: admin_only((body) => {
+        if (body?.on !== undefined && typeof body.on !== "boolean") throw new HttpError(400, "Choose on or off.");
+        if (typeof body?.on === "boolean") store.controls.set_on(body.on);
+        return store.controls.status(store.limits.global_cost);
+      }),
+      max_body: 256,
     },
     "POST /api/recipe-rating": { handler: async (user, body) => store.ratings.rate(user.uid, body), max_body: 4096 },
     "POST /api/admin/recipe-ratings": {
