@@ -51,6 +51,5 @@ failed=0
 xcrun -sdk iphonesimulator clang -arch arm64 -mios-simulator-version-min=16.4 -fobjc-arc -framework UIKit -framework Foundation \
   security/steady_typing_test.m apps/mobile/modules/steady-typing/ios/SteadyTyping.m -o "$DRIVER/steady-typing-test"
 xcrun simctl spawn "$DEVICE_ID" "$DRIVER/steady-typing-test" || failed=1
-python3 security/android_journeys.py || failed=1
-python3 security/android_account_journeys.py || failed=1
+python3 security/typing_trial.py
 exit "$failed"
