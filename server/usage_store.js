@@ -43,11 +43,6 @@ export function estimate_cost(usage, rates) {
     + usage.output_tokens * rates.output) / 1e6;
 }
 
-/** A dollar limit that is off until it is set. */
-function optional_setting(env, name) {
-  return env[name] == null || env[name] === "" ? null : number_setting(env, name, 0);
-}
-
 function number_setting(env, name, fallback) {
   const n = env[name] == null || env[name] === "" ? fallback : Number(env[name]);
   if (!Number.isFinite(n) || n < 0) throw new Error(`${name} must be a nonnegative number.`);
@@ -91,7 +86,7 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
     image_global_daily: number_setting(env, "MM_IMAGE_DAILY_LIMIT", 300),
   };
 
-  const controls = create_ai_controls(db, { now, daily_budget: optional_setting(env, "MM_AI_DAILY_BUDGET_USD"), log });
+  const controls = create_ai_controls(db, { now, daily_budget: number_setting(env, "MM_AI_DAILY_BUDGET_USD", 10), log });
 
   // A free photo is held from the moment it is reserved, so two parallel uploads can't both use the last one.
   // It is released if the call fails, crashes, or the photo turns out not to be food or drink.

@@ -64,12 +64,16 @@ test("a limit that refuses a call warns the owner even when spending had not rea
   } finally { store.close(); }
 });
 
-test("without a daily limit nothing changes, and an invalid one refuses to start", () => {
-  const store = create_usage_store(open_env);
+test("the limit is $10 a day unless the server sets another, and an invalid one refuses to start", () => {
+  const store = create_usage_store(open_env, { log: { warn() {} } });
   try {
-    assert.ok(store.reserve(call()));
-    assert.equal(store.controls.status(100).daily_budget, null);
+    assert.equal(store.controls.status(100).daily_budget, 10);
+    for (let i = 0; i < 10; i++) assert.ok(store.reserve(call()));
+    assert.throws(() => store.reserve(call()), paused);
   } finally { store.close(); }
+  const other = create_usage_store({ MM_AI_DAILY_BUDGET_USD: "25" });
+  assert.equal(other.controls.status(100).daily_budget, 25);
+  other.close();
   assert.throws(() => create_usage_store({ MM_AI_DAILY_BUDGET_USD: "-1" }), /nonnegative/);
 });
 
