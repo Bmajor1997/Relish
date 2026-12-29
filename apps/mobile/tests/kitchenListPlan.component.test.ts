@@ -18,6 +18,7 @@ const { act, create } = createRequire(import.meta.url)("react-test-renderer") as
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
 const mocks = vi.hoisted(() => ({
+  keyboard: new Map<string, (event: unknown) => void>(),
   shopping: null as unknown,
   plan: null as unknown,
   saved: { list: async () => [] },
@@ -43,7 +44,14 @@ vi.mock("react-native", () => ({
   TextInput: "TextInput",
   Modal: "Modal",
   AccessibilityInfo: { announceForAccessibility: vi.fn() },
-  Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
+  Keyboard: {
+    dismiss: () => undefined,
+    addListener: (name: string, listener: (event: unknown) => void) => {
+      mocks.keyboard.set(name, listener);
+      return { remove: () => mocks.keyboard.delete(name) };
+    },
+  },
+  Platform: { OS: "ios" },
   ActivityIndicator: "Spinner",
   Share: { share: vi.fn() },
   StyleSheet: { create: (v: unknown) => v, hairlineWidth: 1 },
@@ -460,4 +468,16 @@ it("a failed swap cannot replace the old target when Add is used afterward", asy
   const entries = await plan.list();
   expect(entries.filter((e) => e.meal === "dinner").map((e) => e.recipe.title)).toEqual(["Curry", "Soup"]);
   expect(entries.find((e) => e.meal === "lunch")?.recipe.title).toBe("Salad");
+});
+
+it("lifts Change item above the keyboard while it is open", async () => {
+  await shopping.add_item("rice");
+  await act(async () => {
+    tree = create(createElement(ShoppingView));
+  });
+  await press("Edit rice");
+  await act(async () => mocks.keyboard.get("keyboardWillShow")?.({ endCoordinates: { height: 291 } }));
+  const [sheet] = tree.root.findAllByProps({ accessibilityViewIsModal: true });
+  const { paddingBottom } = Object.assign({}, ...(sheet.props.style as object[])) as { paddingBottom: number };
+  expect(paddingBottom).toBeGreaterThanOrEqual(291);
 });

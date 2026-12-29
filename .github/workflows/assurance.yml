@@ -19,6 +19,7 @@ jobs:
       mobile: ${{ steps.paths.outputs.mobile }}
       web: ${{ steps.paths.outputs.web }}
       motion: ${{ steps.paths.outputs.motion }}
+      iphone: ${{ steps.paths.outputs.iphone }}
       native_platform: ${{ steps.paths.outputs.native_platform }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -34,12 +35,12 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$EVENT" == schedule || "$EVENT" == workflow_dispatch || -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
-            printf 'mobile=true\nweb=true\nmotion=true\nnative_platform=both\n' >> "$GITHUB_OUTPUT"
+            printf 'mobile=true\nweb=true\nmotion=true\niphone=true\nnative_platform=both\n' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           if ! git diff --name-only --no-renames -z "$BASE" "$HEAD" > "$RUNNER_TEMP/changed-paths-zero"; then
             echo 'Could not determine changed paths; running every suite.'
-            printf 'mobile=true\nweb=true\nmotion=true\nnative_platform=both\n' >> "$GITHUB_OUTPUT"
+            printf 'mobile=true\nweb=true\nmotion=true\niphone=true\nnative_platform=both\n' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           python3 -m unittest code_checks.native_build_scope_test
@@ -49,11 +50,13 @@ jobs:
           platform=$(python3 scripts/native_build_scope.py "${scope_args[@]}" < "$RUNNER_TEMP/changed-paths-zero")
           echo "native_platform=$platform" >> "$GITHUB_OUTPUT"
           tr '\0' '\n' < "$RUNNER_TEMP/changed-paths-zero" > "$RUNNER_TEMP/changed-paths"
-          for scope in mobile web motion; do
+          for scope in mobile web motion iphone; do
             case "$scope" in
               mobile) pattern='^(apps/mobile/|server/|scripts/|docs/(PRODUCT_CAPABILITIES|FUNCTIONAL_GAPS)|security/|code_checks/|package|\.github/)' ;;
               web) pattern='^(admin/|app_parts/|browser_checks/|votic_|browser_check_settings|package|security/|code_checks/|[^/]+\.(css|html)|\.github/)' ;;
               motion) pattern='^(apps/motion-studio/|apps/mobile/src/motion/|\.github/)' ;;
+              # Macs are scarce and one pass takes an hour. Other changes wait for the weekly run on main.
+              iphone) pattern='^(security/(ios|android_(account_)?journeys|journey-servers|device_server|sign_in_service)|\.github/workflows/(device-journeys|app-checks|assurance)\.yml)' ;;
             esac
             if grep -Eq "$pattern" "$RUNNER_TEMP/changed-paths"; then
               echo "$scope=true" >> "$GITHUB_OUTPUT"
@@ -73,6 +76,7 @@ jobs:
     uses: ./.github/workflows/app-checks.yml # zizmor: ignore[self-repository] -- compatible with pinned actionlint
     with:
       journeys: ${{ needs.changes.outputs.mobile == 'true' }}
+      iphone: ${{ needs.changes.outputs.iphone == 'true' }}
   native:
     needs: changes
     if: needs.changes.outputs.native_platform != 'none'
@@ -124,7 +128,7 @@ jobs:
           COMPARISON_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           GITHUB_TOKEN: ${{ github.token }}
           RESULTS: ${{ toJSON(needs) }}
-          NEEDED: node ui ${{ needs.changes.outputs.mobile == 'true' && 'device' || '' }}
+          NEEDED: node ui ${{ needs.changes.outputs.mobile == 'true' && 'device' || '' }} ${{ needs.changes.outputs.iphone == 'true' && 'iphone' || '' }}
         run: |
           read -ra suites <<< "$NEEDED"
           python3 scripts/check_evidence.py --workflow .github/workflows/assurance.yml --controls controls.json --surfaces functional-surfaces.json --performance functional-performance.json --jobs "$RESULTS" --expect "${suites[@]}"

@@ -30,7 +30,7 @@ REVIEW = "Review readiness"
 SCHEMA = 2
 COVERS = {"screen", "server", "storage", "access", "recovery", "service", "accessibility", "integration"}
 # Which system each kind of check really runs on. Checks of one component or one server function prove no platform.
-PLATFORM = {"device": "Android", "desktop": "Linux", "browser": "Web"}
+PLATFORM = {"device": "Android", "iphone": "iOS", "desktop": "Linux", "browser": "Web"}
 CLASSES = ("IMPLEMENTED_VERIFIED", "IMPLEMENTED_RUNTIME_UNVERIFIED", "PARTIALLY_IMPLEMENTED", "MISSING",
            "BLOCKED_EXTERNAL", "NOT_APPLICABLE")
 BLOCKING = {"regression", "missing evidence", "unauthorized change", "disconnected"}
@@ -54,7 +54,7 @@ LEVELS = [None, "contract", "component", "journey"]
 
 def method(test):
     """How strong a check is: a journey in the built product, a component of it, or the logic on its own."""
-    if test["runner"] in ("device", "desktop") or test["path"].startswith("browser/"):
+    if test["runner"] in ("device", "iphone", "desktop") or test["path"].startswith("browser/"):
         return "journey"
     return "component" if test["runner"] == "separate" else "contract"
 
@@ -98,7 +98,7 @@ def validate_criteria(caps, gaps):
                 require(item["method"] in {method(t) for t in tests}, f"{key}: no {item['method']} check")
         for test in cap["verification"]:
             require(test["criteria"] and set(test["criteria"]) <= own, f"{cap['id']}: check without a criterion: {test['case']}")
-            if test["runner"] not in ("device", "desktop"):
+            if test["runner"] not in ("device", "iphone", "desktop"):
                 text = body(Path(test["path"]).read_text(encoding="utf8"), test["case"])
                 require(not text or ASSERTION.search(text), f"{test['case']}: asserts nothing")
 
@@ -266,7 +266,7 @@ def explained(key, reasons):
 
 
 def tests_of(cap):
-    return {(t["path"], t["case"]) for t in cap["verification"]}
+    return {(t["path"], t["case"], t["runner"]) for t in cap["verification"]}
 
 
 def compare_contracts(before, now, reasons):
@@ -289,7 +289,7 @@ def compare_contracts(before, now, reasons):
                 changed(key, f"{field} no longer covered: {', '.join(lost)}")
         gone = tests_of(old) - tests_of(new)
         for test in old["verification"]:
-            if (test["path"], test["case"]) in gone:
+            if (test["path"], test["case"], test["runner"]) in gone:
                 for name in test.get("criteria", [key]):
                     changed(name, f"check removed or renamed: {test['case']} ({test['path']})")
         # Reports and inventories from before criteria had IDs hold plain sentences.
@@ -306,7 +306,7 @@ def compare_contracts(before, now, reasons):
             if kept[name].get("blocker") and not item.get("blocker"):
                 changed(name, "criterion no longer verified")
             for test in old["verification"]:
-                match = [t for t in new["verification"] if (t["path"], t["case"]) == (test["path"], test["case"])]
+                match = [t for t in new["verification"] if (t["path"], t["case"], t["runner"]) == (test["path"], test["case"], test["runner"])]
                 if match and name in test["criteria"] and name not in match[0]["criteria"]:
                     changed(name, f"check no longer counts for it: {test['case']}")
         if old["status"] != new["status"]:
@@ -537,9 +537,9 @@ def evaluate(report, caps, gaps, rows, *, before, baseline, source, reasons, exp
     same_checks(report, caps)
     for cap in caps:
         row = report["journeys"][cap["id"]]
-        by_name = {(t["path"], t["case"]): t["criteria"] for t in cap["verification"]}
+        by_name = {(t["path"], t["case"], t["runner"]): t["criteria"] for t in cap["verification"]}
         for test in row["tests"]:
-            test["criteria"] = by_name[test["path"], test["case"]]
+            test["criteria"] = by_name[test["path"], test["case"], test["runner"]]
         row["criteria"] = judge(cap, row["tests"])
         row["failed"] = [t["case"] for t in row["tests"] if t["result"] not in ("passed", "not run")]
         row["not_run"] = [t["case"] for t in row["tests"] if t["result"] == "not run"]
