@@ -189,3 +189,18 @@ test("the feedback route accepts a recipe report", async () => {
     await app.close();
   }
 });
+
+test("a resolved safety report opens again when someone else reports the same thing", () => {
+  const store = create_usage_store();
+  try {
+    const f = store.feedback;
+    const send = (uid) => f.create(uid, { category: "bug", requestId: randomUUID(), title: "AI content report: Mojito", description: "Reason: Unsafe", report: "unsafe" });
+    send("a");
+    const [{ id }] = f.dashboard().bugs;
+    f.mutate({ action: "update", id, status: "Resolved" });
+    assert.equal(f.dashboard().urgent.length, 0);
+    send("b");
+    assert.equal(f.dashboard().bugs.length, 1);
+    assert.equal(f.dashboard().urgent[0].status, "Under Review");
+  } finally { store.close(); }
+});

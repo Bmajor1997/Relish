@@ -368,9 +368,11 @@ export function create_feedback_store(
           matches.length === 1
             ? matches[0].group_id
             : new_group(body.category, timestamp);
+        // Someone reporting it again reopens a safety concern that was marked resolved.
         if (SAFETY_REASONS.has(body.report))
           db.prepare(
             `UPDATE feedback_groups SET safety_flag=1,
+            status=CASE status WHEN 'Resolved' THEN 'Under Review' ELSE status END,
             severity=CASE WHEN severity IN ('Unassessed','Low','Medium') THEN 'High' ELSE severity END WHERE id=?`,
           ).run(group_id);
         const id = randomUUID();

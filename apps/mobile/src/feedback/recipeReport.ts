@@ -39,10 +39,23 @@ export type RecipeReportInput = {
   /** Another AI result being reported (a scan, pantry or nutrition result, or a photo's name). */
   result?: string;
   app_version?: string;
+  /** The dish the photo was matched to, when the recipe's own title is different. Photos are stored under it. */
+  matched_dish?: string;
 };
 
 /** The title and description the dashboard shows for one report. */
-export function report_text({ reason, dish, kind, diet, details, recipe, servings, result, app_version }: RecipeReportInput): {
+export function report_text({
+  reason,
+  dish,
+  kind,
+  diet,
+  details,
+  recipe,
+  servings,
+  result,
+  app_version,
+  matched_dish,
+}: RecipeReportInput): {
   title: string;
   description: string;
 } {
@@ -55,6 +68,7 @@ export function report_text({ reason, dish, kind, diet, details, recipe, serving
     ...(app_version ? [`App ${app_version}`] : []),
     `Reason: ${label}`,
     `Recipe: ${name} (${kind === "cocktail" ? "drink" : "meal"}${diet ? `, ${diet} version` : ""})`,
+    ...(matched_dish && matched_dish !== recipe?.title ? [`Matched dish: ${matched_dish}`] : []),
     `Details: ${details.trim().slice(0, MAX_REPORT_DETAILS) || "None given"}`,
   ];
   if (result) lines.push(`Reported result: ${result}`);
