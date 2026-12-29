@@ -38,7 +38,7 @@ vi.mock("expo-router", async () => {
   };
 });
 vi.mock("react-native", () => ({
-  findNodeHandle: () => null,
+  findNodeHandle: vi.fn().mockReturnValue(null),
   AccessibilityInfo: { announceForAccessibility: vi.fn() },
   View: "View",
   Text: "Text",

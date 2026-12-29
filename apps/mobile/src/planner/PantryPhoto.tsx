@@ -157,6 +157,7 @@ export function PantryPhoto({
           <Text style={type.heading} accessibilityRole="header">
             Ideas from the photo
           </Text>
+          {found.ideas.length > 0 && <ReportRecipe dish="Pantry ideas" kind="meal" result={JSON.stringify(found.ideas)} />}
           {found.ideas.map((idea) => (
             <View key={`${idea.kind}|${idea.name}`} style={styles.idea}>
               <Pressable accessibilityRole="button" accessibilityLabel={`Open ${idea.name}`} onPress={() => void open(idea)}>
