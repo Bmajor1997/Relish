@@ -122,7 +122,32 @@ async function refresh() {
   by_id("previous").disabled = currentPage === 0;
   by_id("next").disabled = !result.hasMore;
   by_id("page").textContent = `Page ${currentPage + 1}`;
+  show_ai(await api("ai", {}));
 }
+const dollars = (amount) => `$${amount.toFixed(2)}`;
+let ai_on = null;
+function show_ai(status) {
+  ai_on = status.on;
+  by_id("ai-state").textContent = status.on
+    ? "AI is on."
+    : "AI is off for everyone. The rest of the app still works.";
+  by_id("ai-spending").textContent =
+    `Spent today: ${dollars(status.spent_today)}${status.daily_budget === null ? " (no daily limit set)" : ` of ${dollars(status.daily_budget)}`}. ` +
+    `Spent this month: ${dollars(status.spent_month)} of ${dollars(status.monthly_budget)}.`;
+  by_id("ai-switch").textContent = status.on ? "Turn AI off" : "Turn AI on";
+}
+by_id("ai-switch").addEventListener("click", () => {
+  if (ai_on === null) return;
+  const next = !ai_on;
+  const question = next
+    ? "Turn AI back on for everyone?"
+    : "Turn AI off for everyone? People can keep using everything else.";
+  if (!window.confirm(question)) return;
+  run(async () => {
+    show_ai(await api("ai", { on: next }));
+    message(next ? "AI is on." : "AI is off.");
+  });
+});
 function select(label, values, current) {
   const wrapper = node("label", label),
     input = node("select");

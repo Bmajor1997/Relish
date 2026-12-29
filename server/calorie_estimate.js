@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { HttpError } from "./errors.js";
+import { AiLimitError, HttpError } from "./errors.js";
 import { call_openai } from "./openai_gateway.js";
 const foods = JSON.parse(readFileSync(new URL("../data/nutrition/sr28-subset.json", import.meta.url))).foods;
 export const normalize_calorie_text = (text) => text.normalize("NFKC").toLowerCase().trim().replace(/\s+/g, " ");
@@ -100,6 +100,10 @@ export function create_calorie_estimator({store,env,model,premium,fetch_impl}) {
       })().finally(() => inflight.delete(key));
       inflight.set(key,job);
     }
-    return inflight.get(key);
+    try { return await inflight.get(key); } catch (error) {
+      // Refused before anything was sent (AI is off, or a limit was reached), so it doesn't use up today's estimates.
+      if (error instanceof AiLimitError) store.return_calorie_estimate(user.uid);
+      throw error;
+    }
   };
 }

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { create_api } from "../src/api/client";
-import { REPORT_REASONS, report_text } from "../src/feedback/recipeReport";
+import { MAX_REPORT_DETAILS, REPORT_REASONS, report_text } from "../src/feedback/recipeReport";
 
 describe("Report this recipe", () => {
   it("offers the same reasons, in the same order, as the server accepts", () => {
@@ -14,7 +14,7 @@ describe("Report this recipe", () => {
   it("writes a title and description the dashboard can read at a glance", () => {
     expect(report_text({ reason: "unsafe", dish: "Fugu", kind: "meal", diet: null, details: "  Raw pufferfish!  " })).toEqual({
       title: "Recipe report: Fugu",
-      description: "Reason: Unsafe to follow\nRecipe: Fugu (meal)\nDetails: Raw pufferfish!",
+      description: "Reason: Unsafe advice\nRecipe: Fugu (meal)\nDetails: Raw pufferfish!",
     });
     expect(report_text({ reason: "other", dish: "Mojito", kind: "cocktail", diet: "vegan", details: "" }).description).toBe(
       "Reason: Something else\nRecipe: Mojito (drink, vegan version)\nDetails: None given",
@@ -47,5 +47,21 @@ describe("Report this recipe", () => {
     await api.send_feedback({ kind: "bug", title: "Crash", description: "d", request_id: "fb-abcdef1234567890" });
     expect(bodies[0]).toMatchObject({ category: "bug", report: "unsafe" });
     expect(bodies[1]).not.toHaveProperty("report");
+  });
+
+  it("keeps the reason and the whole note when the reported result is too long, and says it was cut", () => {
+    const note = "n".repeat(MAX_REPORT_DETAILS);
+    const { description } = report_text({
+      reason: "allergen",
+      dish: "Recipe card scan",
+      kind: "meal",
+      details: note,
+      result: "r".repeat(9000),
+      app_version: "1.2.3",
+    });
+    expect(description.length).toBeLessThanOrEqual(5000);
+    expect(description).toContain("App 1.2.3\nReason: Allergen or food safety problem");
+    expect(description).toContain(note);
+    expect(description).toMatch(/\[Snapshot truncated\]$/);
   });
 });

@@ -1,3 +1,5 @@
+import { ReportRecipe } from "../recipes/ReportRecipe";
+import type { Kind } from "../recipes/types";
 import { SegmentedTabs } from "../ui/SegmentedTabs";
 // "Your recipe": the person adds one of their own recipes to Saved, or changes one they added. The free plan can add
 // up to 3 (FREE_OWN_RECIPES) and Premium any number; ones already added can always be changed. Reading a recipe from a
@@ -43,6 +45,7 @@ export default function MyRecipeScreen() {
   const [photo, set_photo] = useState<{ uri: string | null; changed: boolean }>({ uri: null, changed: false });
   const [camera, set_camera] = useState<CameraFor>(null);
   const [reading, set_reading] = useState(false);
+  const [scan, set_scan] = useState<{ kind: Kind; result: string } | null>(null);
   const [card_problem, set_card_problem] = useState<string | null>(null);
   const [note, set_note] = useState<string | null>(null);
   const [problem, set_problem] = useState<string | null>(null);
@@ -138,6 +141,7 @@ export default function MyRecipeScreen() {
         );
         return;
       }
+      set_scan({ kind: reply.dish_kind, result: JSON.stringify(reply.recipe) });
       set_form(form_from_recipe(reply.dish_kind, reply.recipe));
       set_problem(null);
       set_note("Read from your photo. Check it against your recipe, fix anything that's wrong, then save.");
@@ -306,6 +310,7 @@ export default function MyRecipeScreen() {
               busy={reading}
               onPress={start_card}
             />
+            {scan && <ReportRecipe dish="Recipe card scan" kind={scan.kind} result={scan.result} />}
             {card_problem && camera === null && <Notice tone="error">{card_problem}</Notice>}
           </>
         )}

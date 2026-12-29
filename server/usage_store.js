@@ -5,6 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import { chmodSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { randomUUID } from "node:crypto";
+import { create_ai_controls } from "./ai_controls.js";
 import { AiLimitError } from "./errors.js";
 import { create_feedback_store } from "./feedback.js";
 import { create_rating_store } from "./recipe_ratings.js";
@@ -48,7 +49,7 @@ function number_setting(env, name, fallback) {
   return n;
 }
 
-export function create_usage_store(env = {}, { now = () => new Date(), path = env.MM_AI_USAGE_DB || ":memory:" } = {}) {
+export function create_usage_store(env = {}, { now = () => new Date(), path = env.MM_AI_USAGE_DB || ":memory:", log = console } = {}) {
   if (path !== ":memory:") mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
   const db = new DatabaseSync(path);
   if (path !== ":memory:") chmodSync(path, 0o600);
@@ -85,6 +86,8 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
     image_global_daily: number_setting(env, "MM_IMAGE_DAILY_LIMIT", 300),
   };
 
+  const controls = create_ai_controls(db, { now, daily_budget: number_setting(env, "MM_AI_DAILY_BUDGET_USD", 10), log });
+
   // A free photo is held from the moment it is reserved, so two parallel uploads can't both use the last one.
   // It is released if the call fails, crashes, or the photo turns out not to be food or drink.
   const photos_used = (user_id) => db.prepare(
@@ -92,8 +95,9 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
   // Diet versions and other matches come with dish photos only, not with recipe cards.
   const counted_photos = (user_id) => db.prepare(
     "SELECT COUNT(*) AS n FROM ai_usage WHERE user_id=? AND free_photo=1 AND photo_counted=1 AND status='completed' AND feature<>'recipe_card'").get(user_id).n;
+  // Held while it runs and used only when a recipe came back: a timeout or an unusable answer gives it back.
   const followups_used = (user_id) => db.prepare(
-    "SELECT COUNT(*) AS n FROM ai_usage WHERE user_id=? AND feature='recipe' AND status<>'rejected'").get(user_id).n;
+    "SELECT COUNT(*) AS n FROM ai_usage WHERE user_id=? AND feature='recipe' AND status IN ('pending','completed')").get(user_id).n;
   const free_followup_limit = (user_id) => Math.ceil(counted_photos(user_id) * limits.followups_per_photo);
   const calorie_limit = (premium) =>
     number_setting(env, premium ? "MM_CALORIE_PREMIUM_DAILY" : "MM_CALORIE_FREE_DAILY", premium ? 180 : 60);
@@ -115,6 +119,13 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
   // A Premium account's Saved list, kept with the account (premium_tools.js).
   const saved_sync = create_saved_sync_store(db, { now });
 
+  /** Undoes a reservation that was refused, and warns the owner if the daily limit was what refused it. */
+  const give_up = (error, cost) => {
+    if (db.isTransaction) db.exec("ROLLBACK");
+    if (error?.code === "AI_PAUSED" && controls.over_daily_budget(cost)) controls.note_spending(true);
+    throw error;
+  };
+
   db.exec(`CREATE TABLE IF NOT EXISTS calorie_cache (key TEXT PRIMARY KEY, answer TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS calorie_usage (user_id TEXT NOT NULL, day TEXT NOT NULL, count INTEGER NOT NULL, PRIMARY KEY(user_id,day));`);
   return {
@@ -127,6 +138,10 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
       if (limit === 0) throw new AiLimitError("Calorie estimates are currently unavailable.");
       const changed = db.prepare("INSERT INTO calorie_usage VALUES (?,?,1) ON CONFLICT(user_id,day) DO UPDATE SET count=count+1 WHERE count<? RETURNING count").get(user_id,day,limit);
       if (!changed || limit === 0) throw new AiLimitError("Today's calorie estimate limit has been reached. You can still enter calories yourself.");
+    },
+    /** Give one of today's estimates back: the AI call was refused before it was sent. */
+    return_calorie_estimate(user_id) {
+      db.prepare("UPDATE calorie_usage SET count=count-1 WHERE user_id=? AND day=? AND count>0").run(user_id, now().toISOString().slice(0, 10));
     },
     ai_allowance(user_id, premium) {
       const date = now();
@@ -150,6 +165,7 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
       };
     },
     limits,
+    controls,
     feedback,
     ratings,
     saved_sync,
@@ -193,6 +209,7 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
         // A crashed call stops holding capacity (and a free photo) but keeps its cost reservation.
         const expired = new Date(Date.parse(started_at) - AI_EXECUTION_LEASE_MS).toISOString();
         db.prepare("UPDATE ai_usage SET status='unknown',completed_at=?,photo_counted=0 WHERE status='pending' AND started_at<=?").run(started_at, expired);
+        controls.require_open(reserved_cost);
         if (!premium) {
           if (free_photo && photos_used(user_id) >= limits.free_photos)
             throw new AiLimitError("You've used your free photos. Upgrade to keep finding recipes.", "FREE_PHOTOS_USED");
@@ -211,8 +228,9 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
         db.prepare(`INSERT INTO ai_usage (request_id,user_id,feature,model,started_at,status,reserved_tokens,reserved_cost,estimated_cost_usd,pricing_json,free_photo,photo_counted)
           VALUES (?,?,?,?,?,'pending',?,?,?,?,?,?)`).run(request_id, user_id, feature, model, started_at, reserved_tokens, reserved_cost, reserved_cost, JSON.stringify(rates), free_photo, free_photo);
         db.exec("COMMIT");
+        controls.note_spending();
         return request_id;
-      } catch (error) { db.exec("ROLLBACK"); throw error; }
+      } catch (error) { give_up(error, reserved_cost); }
     },
 
     /** Settle a reservation against the provider's reported usage. Unknown usage keeps the full reservation. */
@@ -234,6 +252,11 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
       db.prepare("UPDATE ai_usage SET photo_counted=0 WHERE request_id=?").run(request_id);
     },
 
+    /** Give a free follow-up back: the reply arrived but no recipe could be read from it. */
+    release_followup(request_id) {
+      db.prepare("UPDATE ai_usage SET status='unusable' WHERE request_id=? AND feature='recipe'").run(request_id);
+    },
+
     /**
      * Cover photos are shared by everyone, so they have their own limits: they never use a free photo
      * and don't count towards a person's per-minute or daily recipe limits. They still count towards
@@ -247,6 +270,7 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
         const global = db.prepare("SELECT COALESCE(SUM(estimated_cost_usd),0) AS cost FROM ai_usage WHERE started_at>=?").get(month);
         const user_month = monthly_cost(user_id, month);
         const images = db.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(user_id=?),0) AS mine FROM ai_usage WHERE feature='image' AND started_at>=?").get(user_id, day);
+        controls.require_open(cost);
         if (global.cost + cost > limits.global_cost) throw new AiLimitError("Cover photos are paused for the rest of the month.");
         if (images.n >= limits.image_global_daily || images.mine >= limits.image_user_daily) throw new AiLimitError("Cover photos are paused for today.");
         if (user_month + cost > limits.user_cost) throw new AiLimitError("This account's monthly limit has been reached.");
@@ -254,8 +278,9 @@ export function create_usage_store(env = {}, { now = () => new Date(), path = en
         db.prepare(`INSERT INTO ai_usage (request_id,user_id,feature,model,started_at,status,reserved_tokens,reserved_cost,estimated_cost_usd,pricing_json)
           VALUES (?,?,'image',?,?,'pending',0,?,?,?)`).run(request_id, user_id, model, started_at, cost, cost, JSON.stringify({ per_image: cost }));
         db.exec("COMMIT");
+        controls.note_spending();
         return request_id;
-      } catch (error) { db.exec("ROLLBACK"); throw error; }
+      } catch (error) { give_up(error, cost); }
     },
 
     /** Settles an image reservation. A provider rejection (4xx) costs nothing; anything else keeps the estimate. */

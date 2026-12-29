@@ -30,11 +30,12 @@ export class FeedbackError extends Error {
 export const REPORT_REASONS = [
   "offensive",
   "unsafe",
+  "allergen",
   "wrong_dish",
   "inaccurate",
   "other",
 ];
-const SAFETY_REASONS = new Set(["offensive", "unsafe"]);
+const SAFETY_REASONS = new Set(["offensive", "unsafe", "allergen"]);
 const fail = (message) => {
   throw new FeedbackError(400, message);
 };
@@ -199,7 +200,7 @@ export function create_feedback_store(
         `SELECT g.*, COUNT(DISTINCT s.user_id) AS unique_users, COUNT(s.id) AS submission_count,
       (SELECT title FROM feedback_submissions t WHERE t.group_id=g.id ORDER BY created_at,id LIMIT 1) AS title
       FROM feedback_groups g JOIN feedback_submissions s ON s.group_id=g.id GROUP BY g.id
-      ORDER BY unique_users DESC,g.created_at ASC,g.id ASC`,
+      ORDER BY (g.safety_flag=1 AND g.status<>'Resolved') DESC,unique_users DESC,g.created_at ASC,g.id ASC`,
       )
       .all();
   }
