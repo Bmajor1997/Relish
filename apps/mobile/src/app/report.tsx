@@ -52,6 +52,9 @@ export default function ReportScreen() {
       </SettingsScreen>
     );
   const reported = subject;
+  const recipe_title = reported.recipe?.title;
+  // A result about a recipe (its nutrition) names both, so the team can check it.
+  const name = recipe_title && reported.result ? `${reported.dish} for ${recipe_title}` : (recipe_title ?? reported.dish);
 
   function change(update: () => void) {
     update();
@@ -69,9 +72,8 @@ export default function ReportScreen() {
     set_busy(true);
     set_problem(null);
     try {
-      const name = reported.recipe?.title ?? reported.dish;
       const { description } = report_text({ reason, details, ...reported, dish: name });
-      const snapshot = reported.result ? `${description}\nReported result: ${reported.result}` : description;
+      const snapshot = reported.result ? `Reported result: ${reported.result}\n${description}` : description;
       await api.send_feedback({
         kind: "bug",
         title: ("AI content report: " + name).slice(0, 120),
@@ -101,7 +103,7 @@ export default function ReportScreen() {
         <View style={{ gap: 12 }}>
           {/* The title on the recipe screen (its version, e.g. "Vegetarian Larb"), not the lowercase dish key. */}
           <Text ref={heading} accessibilityRole="header" style={type.body}>
-            {reported.recipe?.title ?? reported.dish}
+            {name}
           </Text>
           <Text style={type.muted}>
             The team receives up to 5,000 characters including the displayed result or shared image reference, reason, note, app version,

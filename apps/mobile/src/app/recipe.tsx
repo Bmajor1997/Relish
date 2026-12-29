@@ -1410,7 +1410,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
                   servings={servings}
                 />
                 {coverUri && /^https?:/.test(coverUri) && (
-                  <ReportRecipe kind={kind} dish="Cover photo" result={coverUri.split(/[?#]/)[0].split("/").pop()} />
+                  <ReportRecipe kind={kind} dish="Cover photo" result={`${dishName} · ${coverUri.split(/[?#]/)[0].split("/").pop()}`} />
                 )}
               </View>
             </>

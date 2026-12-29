@@ -96,6 +96,7 @@ type HeadingRef = RefObject<ComponentRef<typeof Text> | null>;
 
 export function NutritionPanel({
   recipe,
+  kind = "meal",
   on_estimate,
   summary,
   heading_ref,
@@ -111,7 +112,7 @@ export function NutritionPanel({
 }) {
   const facts = built_facts(recipe);
   if (facts?.nutrition) return <BuiltNutrition facts={facts} summary={summary} heading_ref={heading_ref} />;
-  return <EstimatedNutrition recipe={recipe} on_estimate={on_estimate} summary={summary} heading_ref={heading_ref} />;
+  return <EstimatedNutrition kind={kind} recipe={recipe} on_estimate={on_estimate} summary={summary} heading_ref={heading_ref} />;
 }
 
 function BuiltNutrition({ facts, summary, heading_ref }: { facts: BuiltFacts; summary?: ReactNode; heading_ref?: HeadingRef }) {
@@ -159,11 +160,13 @@ function BuiltNutrition({ facts, summary, heading_ref }: { facts: BuiltFacts; su
 }
 
 function EstimatedNutrition({
+  kind,
   recipe,
   on_estimate,
   summary,
   heading_ref,
 }: {
+  kind: Kind;
   recipe: Recipe;
   on_estimate?: (calories: number) => void;
   summary?: ReactNode;
@@ -224,7 +227,13 @@ function EstimatedNutrition({
               .filter(Boolean)
               .join(" ")}
           </Text>
-          <ReportRecipe dish="Nutrition estimate" kind="meal" result={JSON.stringify(nutrition)} />
+          <ReportRecipe
+            dish="Nutrition estimate"
+            kind={kind}
+            recipe={recipe}
+            servings={recipe.servings || 1}
+            result={JSON.stringify(nutrition)}
+          />
         </>
       ) : (
         <>

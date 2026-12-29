@@ -686,19 +686,3 @@ it("logs a bundled drink's displayed build calories without AI and shows them in
   expect(JSON.stringify(kitchen.toJSON())).toContain(`About ${Math.round(calories)} calories`);
   await act(async () => kitchen.unmount());
 });
-
-it("reports an AI estimate from its saved entry, and offers none for typed calories", async () => {
-  const log = create_portion_log(memory_storage(), "report-user");
-  const estimated = await log.add_manual({ name: "Soup", kind: "meal", at: local_at(new Date()), calories: 200, estimated: true });
-  const typed = await log.add_manual({ name: "Toast", kind: "meal", at: local_at(new Date()), calories: 90 });
-  mocks.app = { ...mocks.app, log };
-  mocks.params = { id: typed.id };
-  expect((await render(createElement(LogEntryScreen))).root.findAllByProps({ accessibilityLabel: "Report estimate" })).toHaveLength(0);
-  mocks.params = { id: estimated.id };
-  const screen = await render(createElement(LogEntryScreen));
-  const [link] = screen.root.findAllByProps({ accessibilityLabel: "Report estimate" });
-  await act(async () => (link.props.onPress as () => void)());
-  expect(mocks.push).toHaveBeenCalledWith("/report");
-  const { report_subject } = await import("../src/recipes/reportDraft");
-  expect(report_subject()?.result).toBe("Soup · 200 calories");
-});

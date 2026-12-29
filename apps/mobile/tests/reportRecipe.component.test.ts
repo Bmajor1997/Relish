@@ -166,3 +166,28 @@ it("reports only the selected pantry result and still allows another result", as
   expect(report_was_sent(first)).toBe(true);
   expect(report_was_sent({ ...first, result: "Apples" })).toBe(false);
 });
+
+it("names the recipe, its drink or meal kind and the numbers when a nutrition estimate is reported", async () => {
+  const recipe = {
+    title: "Gimlet",
+    servings: 1,
+    ingredients: [{ amount: "2", unit: "oz", item: "gin" }],
+    steps: ["Shake."],
+    allergens: [],
+  } as unknown as import("../src/recipes/types").Recipe;
+  await render(
+    createElement(ReportRecipe, { kind: "cocktail", dish: "Nutrition estimate", recipe, servings: 1, result: '{"calories":190}' }),
+  );
+  await tap({ accessibilityLabel: "Report nutrition estimate" });
+  await act(async () => tree?.unmount());
+  send.mockResolvedValue("nutrition-id");
+  await render(createElement(ReportScreen));
+  const reason = tree!.root.findAllByType("Pressable").find((p) => p.props.accessibilityRole === "radio")!;
+  await act(async () => (reason.props.onPress as () => void)());
+  await tap({ label: "Send report" });
+  const { title, description } = send.mock.calls.at(-1)![0];
+  expect(title).toBe("AI content report: Nutrition estimate for Gimlet");
+  expect(description).toContain("(drink)");
+  expect(description).toContain("2 oz gin");
+  expect(description).toContain('Reported result: {"calories":190}');
+});

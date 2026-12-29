@@ -170,6 +170,11 @@ test("recipe reports are bug reports; offensive or unsafe ones are flagged for s
     const ordered = f.dashboard().bugs;
     assert.equal(ordered.find((g) => g.title.endsWith("Pesto")).safety_flag, 1);
     assert.equal(ordered.at(-1).safety_flag, 0);
+    // Once resolved, a safety report no longer sits above an open problem more people have.
+    f.create("e", report("inaccurate"));
+    for (const flagged of ordered.filter((g) => g.safety_flag)) f.mutate({ action: "update", id: flagged.id, status: "Resolved" });
+    assert.equal(f.dashboard().bugs[0].title, "Recipe report: Mojito");
+    assert.equal(f.dashboard().bugs[0].safety_flag, 0);
   }));
 
 test("the feedback route accepts a recipe report", async () => {

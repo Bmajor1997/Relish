@@ -10,7 +10,6 @@ import { AmountControl, LogInput, PortionCaloriesInput, WhenControl } from "../l
 import { calorie_input, estimate_for_portion } from "../log/calories";
 import { amount_label, type LogEntry } from "../log/portionLog";
 import { entry_source } from "../log/logDisplay";
-import { ReportRecipe } from "../recipes/ReportRecipe";
 import { NutrientGrid } from "../recipes/NutritionPanel";
 import { useHealthSettings } from "../health/useHealth";
 import { entry_extras, extras_summary } from "../log/extras";
@@ -172,17 +171,6 @@ export default function LogEntryScreen() {
             onPress={() => {
               if (!busy) void open_logged_recipe(entry, set_current);
             }}
-          />
-        )}
-        {/* Reported here, not on the form that adds it: that form is a sheet, which closes (and loses what was typed)
-            when another screen opens. */}
-        {entry.manual && entry.estimated && !changed && (
-          <ReportRecipe
-            dish="Estimate"
-            kind={entry.kind ?? "meal"}
-            result={[entry.name, entry.calories === undefined ? "" : `${entry.calories} calories`, extras_summary(entry_extras(entry))]
-              .filter(Boolean)
-              .join(" · ")}
           />
         )}
         <ActionRow icon="trash-outline" title="Delete entry" disabled={busy} onPress={() => void remove()} />
