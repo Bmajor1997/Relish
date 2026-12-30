@@ -9,11 +9,14 @@ def scales(v):
 def report(name):
     print("==", name, flush=True)
     print(d.shell("dumpsys window windows | grep -E 'Window #|mCurrentFocus|mAttrs' | grep -iE 'meals|Focus' | head -20 || true"))
-clear = d.clear
+grant = sys.argv[2] == "1"
 def cleared():
-    clear()
-    for p in ("ACCESS_LOCAL_NETWORK", "NEARBY_WIFI_DEVICES", "CAMERA"):
-        subprocess.run(["adb", "shell", f"pm grant {d.PACKAGE} android.permission.{p}"], capture_output=True)
+    d.shell(f"am force-stop {d.PACKAGE}; pm clear {d.PACKAGE}")
+    if grant: d.shell(f"pm grant {d.PACKAGE} android.permission.CAMERA")
+def start(url):
+    d.shell(f"am force-stop {d.PACKAGE}")
+    d.shell(f"am start -W -n {d.PACKAGE}/.MainActivity", timeout=90)
+d.launch = start
 d.clear = cleared
 print(d.shell(f"dumpsys package {d.PACKAGE} | grep -E 'targetSdk|versionName'"))
 scales(0)
@@ -32,4 +35,4 @@ d.press(x, y); time.sleep(4); report("second press")
 try: print("SCREEN", j.shown(j.screen())[:40])
 except AssertionError as e: print("SCREEN?", e)
 pid = d.shell(f"pidof {d.PACKAGE}").strip()
-print(d.shell(f"logcat -d --pid={pid} | grep -vE 'GC|gralloc|OpenGL|EGL' | tail -70"))
+print(d.shell(f"logcat -d --pid={pid} | grep -vE 'GC|gralloc|OpenGL|EGL' | grep -vE 'CXCP|Deferrable|BufferQueue' | tail -60"))

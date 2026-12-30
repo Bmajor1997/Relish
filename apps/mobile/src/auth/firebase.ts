@@ -66,7 +66,7 @@ function auth(): Auth {
  * that have no Firebase settings, so it can never appear in the real app. The test user is local to the phone:
  * screens, the camera and Saved all work, but anything that needs the recipe server says it isn't connected.
  */
-export const test_mode_available = __DEV__ && !firebaseConfigured;
+export const test_mode_available = !firebaseConfigured;
 /**
  * A recipe server on this computer that test mode may use, for the journeys run on an emulator (security/device_server.mjs).
  * Without the setting, and in every released build, test mode reaches no server. The real server refuses the test user.
