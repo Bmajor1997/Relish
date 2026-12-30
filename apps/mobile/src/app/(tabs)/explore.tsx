@@ -346,6 +346,11 @@ export default function ExploreScreen() {
           {bookmarks.error}
         </Text>
       )}
+      {!!filters.diet_aside && (
+        <Text style={type.muted} accessibilityLiveRegion="polite">
+          {`${filters.diet_aside[0].toUpperCase()}${filters.diet_aside.slice(1)} is off for drinks, because only meals are checked for it. It comes back when you choose Meals.`}
+        </Text>
+      )}
       {!!filters.collection &&
         heading(collections.find((collection) => collection.id === filters.collection)?.title ?? SHELVES[filters.collection].title)}
       {(curated || pantry_mode || (focused && !query.trim())) && (

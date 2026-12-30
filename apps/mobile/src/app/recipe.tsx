@@ -37,6 +37,7 @@ import { bundled_diet_profile } from "../recipes/dietProfile";
 import { diet_profile } from "../recipes/diets";
 import { format_ingredient, format_minutes, recipe_as_text, serve_line, total_time_line } from "../recipes/format";
 import { scale_amount } from "../recipes/scale";
+import { step_amounts_note } from "../recipes/stepAmounts";
 import { ingredients_heading, METHOD_HAS_AMOUNTS } from "../recipes/servingInfo";
 import { ReportRecipe } from "../recipes/ReportRecipe";
 import { curated_version } from "../recipes/curatedVersions";
@@ -560,6 +561,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     if (record && !mine) record_viewed(recent, current, dishName, cover.path);
   }, [recent, current, dishName, record, cover.path, mine]);
   const factor = servings / (recipe.servings || 1);
+  const steps_note = step_amounts_note(recipe.steps, recipe.servings, servings);
   const coverHeight = Math.min(Math.round(height * 0.42), 400);
   const cover_scrolled = cover_offset >= coverHeight - caption_height - 108 - insets.top;
 
@@ -1277,6 +1279,11 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           <Text style={type.heading} accessibilityRole="header">
             Steps
           </Text>
+          {!!steps_note && (
+            <Text style={type.muted} accessibilityLiveRegion="polite">
+              {steps_note}
+            </Text>
+          )}
           <FadeOnChange change_key={recipe.title}>
             {recipe.steps.map((step, i) => (
               <View key={i} style={styles.step} accessible accessibilityLabel={`Step ${i + 1}. ${step}`}>

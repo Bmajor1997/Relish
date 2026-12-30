@@ -47,7 +47,7 @@ vi.mock("react-native", () => ({
   Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   Platform: { OS: "android" },
   View: "View",
-  AccessibilityInfo: { announceForAccessibility: vi.fn() },
+  AccessibilityInfo: { isScreenReaderEnabled: vi.fn(async () => false), announceForAccessibility: vi.fn() },
   Text: "Text",
   TextInput: "TextInput",
   Pressable: "Pressable",
@@ -183,7 +183,9 @@ it("shows today's macros as bars, water as its own row with + and Undo, and the 
   expect(labels[1]).toMatch(/^Fiber \d+ grams/);
   const glass = tree.root.findAllByProps({ accessibilityLabel: "Add a glass of water" })[0];
   expect(glass.props.accessibilityRole).toBe("button");
-  expect(glass.props.accessibilityHint).toBe("Adds 8 fl oz to today. You can undo it.");
+  expect(glass.props.accessibilityHint).toBe("Adds 8 fl oz to today");
+  // Nothing to take back yet.
+  expect(tree.root.findAllByProps({ accessibilityLabel: "Remove a glass of water" })).toHaveLength(0);
   await press(tree, "Add a glass of water");
   await press(tree, "Add a glass of water");
   const today = local_at(new Date()).slice(0, 10);
@@ -193,6 +195,14 @@ it("shows today's macros as bars, water as its own row with + and Undo, and the 
   await press(tree, "Undo adding a glass of water");
   expect(await log.water([today])).toEqual({ [today]: 1 });
   expect(text(tree)).toContain("Water 1 glass");
+  // After Undo is gone, − still takes a glass out, and a glass taken out can't be undone a second time.
+  await press(tree, "Add a glass of water");
+  await press(tree, "Remove a glass of water");
+  expect(await log.water([today])).toEqual({ [today]: 1 });
+  expect(tree.root.findAllByProps({ accessibilityLabel: "Undo adding a glass of water" })).toHaveLength(0);
+  await press(tree, "Remove a glass of water");
+  expect(text(tree)).toContain("Water 0 glasses");
+  expect(tree.root.findAllByProps({ accessibilityLabel: "Remove a glass of water" })).toHaveLength(0);
   expect(text(tree)).not.toMatch(/Weekly summary|Monday to Sunday|This week/);
 });
 
@@ -227,7 +237,7 @@ it("puts today in one card (numbers, macros, water, Details), then Today's meals
     card.findAll((i) => i.props.accessibilityLabel === "Edit goal" || i.props.accessibilityLabel === "Show all nutrition"),
   ).toHaveLength(0);
   expect(tree.root.findAllByProps({ accessibilityLabel: "Add a glass of water" })[0].props.accessibilityHint).toBe(
-    "Adds 12 fl oz to today. You can undo it.",
+    "Adds 12 fl oz to today",
   );
   // One Add button on the screen, on the Today's meals header (no big bar between the card and the list).
   expect(

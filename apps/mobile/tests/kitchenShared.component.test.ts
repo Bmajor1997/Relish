@@ -10,7 +10,9 @@ const { act, create } = createRequire(import.meta.url)("react-test-renderer") as
   create: (node: ReactElement) => Rendered;
 };
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+const mocks = vi.hoisted(() => ({ screen_reader: vi.fn(async () => false) }));
 vi.mock("react-native", () => ({
+  AccessibilityInfo: { isScreenReaderEnabled: mocks.screen_reader, announceForAccessibility: vi.fn() },
   View: "View",
   Text: "Text",
   Image: "Image",
@@ -22,7 +24,7 @@ vi.mock("../src/ui/theme", () => ({
   useTheme: () => ({ colors: { surface: "surface", raised: "raised", accentTint: "tint" }, type: {} }),
 }));
 const { RecipeCover, cover_color } = await import("../src/ui/RecipeCover");
-const { UndoBar } = await import("../src/ui/UndoBar");
+const { UndoBar, UNDO_MS } = await import("../src/ui/UndoBar");
 const { SwipeRow } = await import("../src/ui/SwipeRow");
 let tree: Rendered | undefined;
 afterEach(async () => {
@@ -44,7 +46,7 @@ it("uses the same id color in each theme and accent, with the icon and no repeat
   expect(JSON.stringify(tree!.toJSON())).not.toContain("My stew");
   expect(tree!.root.findAllByProps({ testID: "recipe-cover-icon" }).length).toBeGreaterThan(0);
 });
-it("shows an announced Undo for five seconds, cancels its timer on unmount", async () => {
+it("shows an announced Undo long enough to reach it, cancels its timer on unmount", async () => {
   vi.useFakeTimers();
   const expire = vi.fn();
   const undo = vi.fn();
@@ -55,7 +57,7 @@ it("shows an announced Undo for five seconds, cancels its timer on unmount", asy
   const button = tree!.root.findAllByProps({ accessibilityLabel: "Undo removing milk" })[0];
   await act(async () => {
     (button.props.onPress as () => void)();
-    vi.advanceTimersByTime(4999);
+    vi.advanceTimersByTime(UNDO_MS - 1);
   });
   expect(undo).toHaveBeenCalledOnce();
   expect(expire).not.toHaveBeenCalled();
@@ -66,6 +68,20 @@ it("shows an announced Undo for five seconds, cancels its timer on unmount", asy
   await act(async () => tree!.unmount());
   tree = undefined;
   expect(vi.getTimerCount()).toBe(0);
+});
+it("gives at least ten seconds to undo, and waits for someone using a screen reader", async () => {
+  expect(UNDO_MS).toBeGreaterThanOrEqual(10_000);
+  mocks.screen_reader.mockResolvedValueOnce(true);
+  vi.useFakeTimers();
+  const expire = vi.fn();
+  await act(async () => {
+    tree = create(createElement(UndoBar, { name: "milk", on_undo: vi.fn(), on_expire: expire }));
+  });
+  await act(async () => {
+    vi.advanceTimersByTime(10 * 60_000);
+  });
+  expect(expire).not.toHaveBeenCalled();
+  expect(tree!.root.findAllByProps({ accessibilityLabel: "Undo removing milk" }).length).toBeGreaterThan(0);
 });
 it("accepts only deliberate left swipes, leaving vertical scrolling to the list", async () => {
   const remove = vi.fn();

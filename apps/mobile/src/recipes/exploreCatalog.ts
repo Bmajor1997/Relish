@@ -18,6 +18,8 @@ export type ExploreFilters = {
   /** The "Veggie-packed" filter (the badge: mostly plants, or about a cup of vegetables a serving). */
   plant: boolean;
   diet: "vegetarian" | "vegan" | "gluten-free" | "dairy-free" | "nut-free" | null;
+  /** The diet chosen for meals, kept while drinks are shown. */
+  diet_aside?: ExploreFilters["diet"];
   max_minutes?: number | null;
   spirit: Spirit | null;
   alcohol: AlcoholFilter | null;
@@ -256,6 +258,9 @@ export const filters_for_kind = (filters: ExploreFilters, kind: ExploreFilters["
   ...DEFAULT_EXPLORE_FILTERS,
   sort: filters.sort,
   kind,
+  // Diets are checked on meals only. Leaving Meals sets one aside, and coming back puts it on again.
+  diet: kind === "meal" ? (filters.diet ?? filters.diet_aside ?? null) : null,
+  diet_aside: kind === "meal" ? undefined : (filters.diet ?? filters.diet_aside),
 });
 
 export function filters_for_collection(filters: ExploreFilters, collection: ShelfId): ExploreFilters {
