@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import recipes from "../src/recipes/collection.json";
 import { COLLECTION } from "../src/recipes/collectionPhotos";
-import { allergens_in, curated_non_alcoholic, curated_version } from "../src/recipes/curatedVersions";
+import { alcohol_free_measure, allergens_in, curated_non_alcoholic, curated_version } from "../src/recipes/curatedVersions";
 import { diet_profile } from "../src/recipes/diets";
 import { parse_recipe } from "../src/recipes/parse";
 import { camera_area } from "../src/camera/cameraOptions";
@@ -32,6 +32,24 @@ describe("written non-alcoholic versions", () => {
     const version = curated_non_alcoholic(regular);
     expect(version?.cocktail?.alcoholic).toBe(false);
     expect(version?.allergens).toContain("wheat");
+  });
+
+  it("uses sparkling apple juice in both the displayed and measured Snakebite versions", () => {
+    const regular = parse_recipe(recipes.snakebite);
+    expect(regular.ingredients.some(({ item }) => item.includes("hard apple cider"))).toBe(true);
+
+    const measured = alcohol_free_measure(regular)!;
+    expect(measured.version.cocktail?.alcoholic).toBe(false);
+    expect(measured.version.steps.join(" ")).toContain("8 oz sparkling apple juice");
+    expect(measured.version.steps.join(" ")).toContain("0.0% ABV");
+    expect(measured.version.steps.join(" ")).not.toMatch(/hard (?:apple )?cider/i);
+    expect(measured.ingredients).toEqual([
+      { amount: "8", unit: "oz", item: "chilled alcohol-free lager" },
+      { amount: "8", unit: "oz", item: "sparkling apple juice" },
+    ]);
+
+    regular.cocktail!.non_alcoholic_version = "Mix non-alcoholic lager with sparkling apple juice.";
+    expect(curated_non_alcoholic(regular)?.steps.join(" ")).not.toMatch(/hard (?:apple )?cider/i);
   });
 
   it("covers the bundled cocktails that have one, including the Gimlet", () => {
