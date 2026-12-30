@@ -2433,19 +2433,19 @@
  },
  "buttermilk-pancakes.jpg": {
   "crops": [
-   "b8d72266600a9fdd",
-   "5e6bb8b2b08047dd",
-   "60b742d54a563fa9",
-   "649c9c9a64229fdd",
-   "47206785aa9b9d5d",
-   "94a427a6e59a1f1d",
-   "f4d0d8dad0e0272f",
-   "d0bc1f1c7952e1a9",
-   "ce27dc9870e09a9d",
-   "5b9c5f183a1f1561"
+   "26330379697b195d",
+   "f6019909098fdfcd",
+   "8c63c31353d3abb1",
+   "c4c68607e36b3b1d",
+   "9b40dceb5ca39455",
+   "b4d9b94948ae9c59",
+   "86a5050d04bfefe5",
+   "d943c33351b2eaa5",
+   "bc8b0486876bbb59",
+   "b584dda3b4935459"
   ],
-  "phash": "9db85ef460400fbd",
-  "sha256": "4273ebe123f95842b57de951fa380f9cb09860e4f40e00982320787214012e16"
+  "phash": "ee62b603004bbf9d",
+  "sha256": "b062787a2fe5d399b6a1fbdca89f6fc54037cfca32d22d4c7cd7a0fdf60d0ec7"
  },
  "butternut-sage-risotto.jpg": {
   "crops": [
@@ -3073,19 +3073,19 @@
  },
  "cheeseburger.jpg": {
   "crops": [
-   "51f05642ab43abaf",
-   "e9fc1ee8f3a10107",
-   "a3d0b412570bab7d",
-   "be05bcd41ac282bf",
-   "ae5e032a27402fbf",
-   "0b09c60baf0707ff",
-   "fd708ef1f3418107",
-   "b31ad473d32b2a49",
-   "2bae573450aa02ff",
-   "4a0929b64142fffd"
+   "5f73025a03317bad",
+   "073bc2aef3010df5",
+   "9da756104be1ab4d",
+   "20dde1164aa37bad",
+   "300a5ce9a5797cad",
+   "ae129658a5b57995",
+   "360f78843f018d7f",
+   "d02cd6706bc92bd9",
+   "ac126db30a03bb7d",
+   "ad8ee1a794785c85"
   ],
-  "phash": "a93cb4d655f2030f",
-  "sha256": "7eac2b9248fa072d4c5cf1d609e5b67e5cdcf8cd036ea1096a4a8674d4272faf"
+  "phash": "bd2354d247031bed",
+  "sha256": "6f9804d9b66b8216ce2d2c3ab228ad02715642f9e5799528cf6ce0b3da87f61d"
  },
  "cheesecake.jpg": {
   "crops": [
@@ -4081,19 +4081,19 @@
  },
  "club-sandwich.jpg": {
   "crops": [
-   "a79a1b0a1e6ec725",
-   "53688f88ce8637f1",
-   "0732f5d2764a1f0d",
-   "0de7d45c1a3e6e05",
-   "1807239ea5eec7a5",
-   "5329397f96a5c305",
-   "6f016d40be839b79",
-   "46930338cad9ff0d",
-   "712dc5843abeae07",
-   "52d7899c25ea4b35"
+   "03afd10764c556eb",
+   "f00709e33475fe29",
+   "675ea15e0c2db615",
+   "f810f81922e5d6f3",
+   "6f540324fdd45a71",
+   "87a66467e4c55ae1",
+   "f8c216535295ff09",
+   "4e9c391e5ca9a617",
+   "c66c30993ba5c5cb",
+   "8396b794515a7ae1"
   ],
-  "phash": "a0fe019a8f4e47e5",
-  "sha256": "94977668698680640abaa9c245deafec0b8055004886824e8308231e36144a9f"
+  "phash": "1bb81b5241a5ff51",
+  "sha256": "82fb5918ed99138e40a044fe8d1e26753fa371e8b5ea4e7d3304998dcbae5e9f"
  },
  "cobb-salad.jpg": {
   "crops": [
@@ -5793,19 +5793,19 @@
  },
  "fish-and-chips.jpg": {
   "crops": [
-   "106efae684a44e7d",
-   "d8a28e3256b06e9f",
-   "e4de50062ccebea9",
-   "ef950d7986a4461d",
-   "6b98a586254a5f79",
-   "1666ce5446b4ce79",
-   "26ca97da3220f70f",
-   "ac5cf46c688af22b",
-   "14ed5139f8540e7d",
-   "1b30678cb9ea5971"
+   "863942e42ca79f97",
+   "770daa3484536f47",
+   "5ee15608e8473b3d",
+   "03871dc36c278f97",
+   "7942e53c07c39f15",
+   "4d6863263d071d5f",
+   "04dcc87a46e337e3",
+   "532937bc09d6236d",
+   "596307d941e58f1d",
+   "09cefd78c3405cd5"
   ],
-  "phash": "a91c19d6a4e08ebf",
-  "sha256": "e22cb908c675e8abf3e41a78c106df87bae8d36d77e5060257cfe0d363c3b1de"
+  "phash": "ad19537805778f85",
+  "sha256": "145fa5c5c7ad3f09cafa930ad6da946a1c26e6ed6aa3c4fa78fc4b54fddf4c8c"
  },
  "fish-house-punch.jpg": {
   "crops": [
@@ -6657,19 +6657,19 @@
  },
  "goulash.jpg": {
   "crops": [
-   "f0c6762490c1f3d7",
-   "7c209e94f841537f",
-   "209cd4eca8a9abb7",
-   "0bf9ce6e6c406353",
-   "023a3980cbb7e3d7",
-   "61463e31d5cb079b",
-   "dc12622ff0a143bf",
-   "5b3c1689aae32ba5",
-   "612fb94f2e646323",
-   "61454f46ab2723bd"
+   "0e85764d3a9bca35",
+   "06b01605de4b6f9f",
+   "bc0d84bd76551ac5",
+   "b11981c5251fcf75",
+   "a1701fb8bac1ea35",
+   "238532bdbb1b0b71",
+   "41020b076d2fb77f",
+   "96a91fa182d5ea1d",
+   "2191194565bf1f75",
+   "633c8f5046cd6675"
   ],
-  "phash": "4956566cd8a0abf5",
-  "sha256": "f940c73614e344cb5a09e3542afb6adff633e59a4221190db835fe29a7623ff8"
+  "phash": "c1f005851795df75",
+  "sha256": "9c61ce091242e3a545843596f3104e7b2e5f9efdc137710de7fd7257118ef50f"
  },
  "grand-margarita.jpg": {
   "crops": [
@@ -9521,19 +9521,19 @@
  },
  "meatloaf.jpg": {
   "crops": [
-   "f05948399f5163e3",
-   "1e0ce49d4fc8b933",
-   "e0b9d8e17ab5c303",
-   "07f6de443c1c71a3",
-   "0926b59bd76063e3",
-   "f3b80f351b02a3e3",
-   "c92c704b27ba89db",
-   "4f81721d42a49f5f",
-   "f10f86ceec1c22e3",
-   "e3f2d90a66a1a365"
+   "3bd7ec0da07c2155",
+   "c952bf81f906b03d",
+   "53a7489d4afc8995",
+   "861b925b033f0d7d",
+   "c5e80f817e4de0d5",
+   "39f384a987fc4551",
+   "e5e912c570c6d07d",
+   "13a7b891dad4a955",
+   "7b862d5219abed41",
+   "2df95640fec55055"
   ],
-  "phash": "35cae42c8cbc7363",
-  "sha256": "b19c398b4cd56235e79050318b8945e353139c793fb0341b4d82bc5c82b489ac"
+  "phash": "17a21f817f0da85d",
+  "sha256": "3bfc13568338d183fccfa94332d24801804ce9f19c59e2dd9cc634a2e73b88b3"
  },
  "mediterranean-baked-feta-beans.jpg": {
   "crops": [
@@ -12001,19 +12001,19 @@
  },
  "pork-schnitzel.jpg": {
   "crops": [
-   "94dbd2f44246533b",
-   "5e4b3294b2a26bd9",
-   "242206cad69eb7f3",
-   "6b0c8d94ac46df1b",
-   "eb622d0e455e1b39",
-   "3ad063642d0efbb1",
-   "248f095e4732a7ed",
-   "05ed573c92b4a387",
-   "fd672d1d50040ebb",
-   "3ad4d98243d2f3b1"
+   "bc8a762bda0529ad",
+   "46e91aa14fa13db5",
+   "6c52a64bb2abc959",
+   "42348a76aa5e29fd",
+   "4b562dd85524a5af",
+   "53b9427509fd2535",
+   "0fe119c37d07704f",
+   "275a362bb3a91955",
+   "556a949e42da6d2d",
+   "53fca95a676041e3"
   ],
-  "phash": "add6a13e44c6931b",
-  "sha256": "58bf2fa45b5c1d8d0cd352a4e835218e78b1210393507311ce81804d5f9a83f6"
+  "phash": "095427529faa497f",
+  "sha256": "aa8348864ff24d6920b7f375d1eea7b2a677e65c96d1606e006ddb95d48fb1c5"
  },
  "pork-souvlaki.jpg": {
   "crops": [
@@ -12545,35 +12545,35 @@
  },
  "ribeye-steak.jpg": {
   "crops": [
-   "666872aeec568f21",
-   "b2a81e473cd247b9",
-   "8ed3e25a89a67e41",
-   "9987417aad549ea9",
-   "19bc8f8d57168f21",
-   "54ba51964d561fe1",
-   "8aa80c3714fab7d9",
-   "6dd2434a612ec2df",
-   "df194d2b884c1e9d",
-   "4596ab68f29e99a1"
+   "9f0779af001f541d",
+   "4b830d03f90f3ccf",
+   "324da04baabea1f5",
+   "60d300fba30f5f55",
+   "26f9be011e477855",
+   "ca1f61d306fe803d",
+   "1123580778ef18ff",
+   "b6481b63bea4a595",
+   "423183bfe1174f1d",
+   "ca593e61fcc57015"
   ],
-  "phash": "c1d172c87d868f71",
-  "sha256": "844b1c3a5e6b659668a4ff1c6cc13991b238958dcd2eb1a46a7d49904734d2a3"
+  "phash": "86e11f410e87bdd5",
+  "sha256": "9f3476c2f1e0d3c7892cd92758e44158ecf029282aef4f1331d24d280426da7b"
  },
  "roast-chicken.jpg": {
   "crops": [
-   "2748f55bc0c768e9",
-   "f7ad128b3003adb5",
-   "8dd2249394afd85d",
-   "94b508b578c76b69",
-   "5ab49348c71f29e5",
-   "676bd0d30847b9a5",
-   "f2c98c817403e7dd",
-   "4a376e27b26c9391",
-   "e2d2942cf143e7a9",
-   "b6262bec57b8a905"
+   "0cd705707f95e90d",
+   "d401c7180f47fdc7",
+   "582fed84c33501fd",
+   "532acb057337b12d",
+   "533c32fb1fc1a80d",
+   "84b127b0f35f413d",
+   "2a8803cc0fe77d67",
+   "88cdad94d6457399",
+   "81a3294f25f3553d",
+   "0bb4d34d1f01acbd"
   ],
-  "phash": "5b7c2318e3035b75",
-  "sha256": "25eca6d1b58deb7005997b50d312a905b9f31fe7920c5b90eaa8c3cefa847562"
+  "phash": "528b853107b57f4d",
+  "sha256": "43e50b65d3499d944bfb2e01add1815e451e899e156dea3eaaba1c721f393452"
  },
  "roasted-beet-lentil-goat-cheese-salad.jpg": {
   "crops": [
@@ -13105,19 +13105,19 @@
  },
  "sauerbraten.jpg": {
   "crops": [
-   "4ce2748be0359f39",
-   "eea09e4170954f9d",
-   "bc0ad43b44ed71d1",
-   "b3dde05c4a251d39",
-   "23349fa2351d1d79",
-   "8a87321f83f519b9",
-   "be038827114f25ff",
-   "f4da06a1db0d6395",
-   "8f535c644a06f5b9",
-   "a8fc8fe2755a0aa1"
+   "fe23468db8654197",
+   "0eb1b64558b5255f",
+   "844bd4ab62ad9975",
+   "14de7246abf04597",
+   "011e9db875455797",
+   "8527375d99344d93",
+   "1a7272c6ad1e50af",
+   "d8285da8c3ad7955",
+   "8636d8226eb9659b",
+   "811683a2276ddf9b"
   ],
-  "phash": "cb7cdfc260058d59",
-  "sha256": "7ff95587c6032656d7d94b55fe3a843087e38202e7a622836a073b706ceda345"
+  "phash": "8952c78a3aa9cd57",
+  "sha256": "09b452b4a589beb3016b4ef398e4ddf70da5a85861fb5e7092e9fb783ef56e17"
  },
  "sazerac.jpg": {
   "crops": [
