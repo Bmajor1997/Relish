@@ -232,5 +232,14 @@
   "reason": "Same photo with a different crop (found by eye; too far apart for the check). Kept until a replacement photo is added (recipe and image audit, 2026-11-29).",
   "reviewed_by": "Claude, recipe and image audit",
   "expires": "2027-02-28"
+ },
+ {
+  "photos": [
+   "cuban-picadillo.jpg",
+   "osso-buco.jpg"
+  ],
+  "reason": "Different dishes and photographs. Reviewed side by side: minced beef, green olives and white rice versus an intact bone-in veal shank and yellow risotto.",
+  "reviewed_by": "Codex, cover replacement review",
+  "expires": "2027-03-30"
  }
 ]
