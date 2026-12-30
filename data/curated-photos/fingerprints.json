@@ -8545,19 +8545,19 @@
  },
  "lamb-shish-kebab.jpg": {
   "crops": [
-   "5aa2fca28c89f953",
-   "aaf80cb0ece1b933",
-   "b252a84ad8abd397",
-   "ad4732d6a61ca953",
-   "a2dc074c0df16b57",
-   "3856bc0dad1de1c3",
-   "7cc0ae12f625d98b",
-   "2a5ca86891a9d3f7",
-   "05940e7af2bc99e3",
-   "295c237853e1e3c7"
+   "5aa27ca2cc09f9d3",
+   "2af80cf0ece1b933",
+   "be42a84ad8ebc317",
+   "0d477a76a61c31d3",
+   "a15c07cc0d716bd7",
+   "a855bc0e8d1de3c3",
+   "7ce0a612b625d99b",
+   "0a5ea928d1a157f7",
+   "05940e7af69cb9c3",
+   "295c23783372e3c7"
   ],
-  "phash": "471e027e0ea85b77",
-  "sha256": "b341b34f7de5ac8277abb7491d09a1851f073b3ac7bcd661e38e54eed46eb760"
+  "phash": "571c027e0ea81bf7",
+  "sha256": "c0242b1aa5a6646b5ef9274f4416e1370fb13f2d6bf9d60d11d197b422f55705"
  },
  "lamb-tagine.jpg": {
   "crops": [
