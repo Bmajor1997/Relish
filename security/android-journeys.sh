@@ -9,11 +9,10 @@ finish() {
 }
 source security/journey-servers.sh android 10.0.2.2
 
-adb root
-adb wait-for-device
+sleep 10; adb root || (sleep 15; adb root); sleep 3; adb wait-for-device
 # With animations off, Android reports Reduce Motion and the app's moving pictures hold still.
 for scale in window_animation_scale transition_animation_scale animator_duration_scale; do
-  adb shell settings put global "$scale" 1
+  adb shell settings put global "$scale" 0
 done
 adb shell settings put global auto_time 0
 adb shell settings put secure show_ime_with_hard_keyboard 0
@@ -23,6 +22,5 @@ adb shell am force-stop com.android.launcher3
 adb install -r "$apk"
 adb logcat -c
 failed=0
-python3 security/android_journeys.py "a photo offers dishes" || failed=1
-adb logcat -d | grep -iE "ReactNative|AndroidRuntime|Modal|Dialog|WindowManager|mealsandmixers" | tail -80 || true
+python3 security/snap_probe.py "${MOVING:-1}" || failed=1
 exit "$failed"

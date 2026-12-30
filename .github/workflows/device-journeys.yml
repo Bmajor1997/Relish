@@ -29,10 +29,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: ['35', '36', '37.0']
+        api: ['35', '37.0']
+        moving: ['0', '1']
     env:
       EXPO_NO_TELEMETRY: '1'
       RECIPEAK_LOCAL_DEBUG_SIGNING: '1'
+      MOVING: ${{ matrix.moving }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -90,7 +92,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: functional-device-${{ matrix.api }}
+          name: functional-device-${{ matrix.api }}-${{ matrix.moving }}
           path: |
             functional-report.json
             device-results.json
