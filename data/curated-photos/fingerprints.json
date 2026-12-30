@@ -3073,19 +3073,19 @@
  },
  "cheeseburger.jpg": {
   "crops": [
-   "5f73025a03317bad",
-   "073bc2aef3010df5",
-   "9da756104be1ab4d",
-   "20dde1164aa37bad",
-   "300a5ce9a5797cad",
-   "ae129658a5b57995",
-   "360f78843f018d7f",
-   "d02cd6706bc92bd9",
-   "ac126db30a03bb7d",
-   "ad8ee1a794785c85"
+   "51f05642ab43abaf",
+   "e9fc1ee8f3a10107",
+   "a3d0b412570bab7d",
+   "be05bcd41ac282bf",
+   "ae5e032a27402fbf",
+   "0b09c60baf0707ff",
+   "fd708ef1f3418107",
+   "b31ad473d32b2a49",
+   "2bae573450aa02ff",
+   "4a0929b64142fffd"
   ],
-  "phash": "bd2354d247031bed",
-  "sha256": "6f9804d9b66b8216ce2d2c3ab228ad02715642f9e5799528cf6ce0b3da87f61d"
+  "phash": "a93cb4d655f2030f",
+  "sha256": "7eac2b9248fa072d4c5cf1d609e5b67e5cdcf8cd036ea1096a4a8674d4272faf"
  },
  "cheesecake.jpg": {
   "crops": [
@@ -4081,19 +4081,19 @@
  },
  "club-sandwich.jpg": {
   "crops": [
-   "03afd10764c556eb",
-   "f00709e33475fe29",
-   "675ea15e0c2db615",
-   "f810f81922e5d6f3",
-   "6f540324fdd45a71",
-   "87a66467e4c55ae1",
-   "f8c216535295ff09",
-   "4e9c391e5ca9a617",
-   "c66c30993ba5c5cb",
-   "8396b794515a7ae1"
+   "a79a1b0a1e6ec725",
+   "53688f88ce8637f1",
+   "0732f5d2764a1f0d",
+   "0de7d45c1a3e6e05",
+   "1807239ea5eec7a5",
+   "5329397f96a5c305",
+   "6f016d40be839b79",
+   "46930338cad9ff0d",
+   "712dc5843abeae07",
+   "52d7899c25ea4b35"
   ],
-  "phash": "1bb81b5241a5ff51",
-  "sha256": "82fb5918ed99138e40a044fe8d1e26753fa371e8b5ea4e7d3304998dcbae5e9f"
+  "phash": "a0fe019a8f4e47e5",
+  "sha256": "94977668698680640abaa9c245deafec0b8055004886824e8308231e36144a9f"
  },
  "cobb-salad.jpg": {
   "crops": [
@@ -4769,19 +4769,19 @@
  },
  "cuban-picadillo.jpg": {
   "crops": [
-   "c62332a7527ba955",
-   "3a81da030b2f6df5",
-   "04c7566f921b0bbd",
-   "b8dc60a4275bab55",
-   "2b988f515aa9ad55",
-   "4317bb1d5b098d55",
-   "d903a907c11f257f",
-   "7f2d82616323cba5",
-   "71b85c60b653ab55",
-   "635067aabcad9455"
+   "233fdddc885403b5",
+   "b99f6c6c6420935b",
+   "d3c6b9383894a765",
+   "c403335fcccc53b5",
+   "dc8dc8a960772337",
+   "5c81dccc842373f7",
+   "c6b886b4b4484bfb",
+   "68abe8e8c9350f4d",
+   "4a8c4b33dccc63d3",
+   "7603a237427f83d5"
   ],
-  "phash": "adf02400965babfd",
-  "sha256": "33fc22a966abc89d25dc8636515b5374a5cdd66157f8372930ef56af5222c4ef"
+  "phash": "721317afc80da3b5",
+  "sha256": "a07b31856067074816e50ce988b04fbf58311af6e9d8b6f7bdd04468d6a0fbb7"
  },
  "cuban-sandwich.jpg": {
   "crops": [
@@ -5793,19 +5793,19 @@
  },
  "fish-and-chips.jpg": {
   "crops": [
-   "863942e42ca79f97",
-   "770daa3484536f47",
-   "5ee15608e8473b3d",
-   "03871dc36c278f97",
-   "7942e53c07c39f15",
-   "4d6863263d071d5f",
-   "04dcc87a46e337e3",
-   "532937bc09d6236d",
-   "596307d941e58f1d",
-   "09cefd78c3405cd5"
+   "106efae684a44e7d",
+   "d8a28e3256b06e9f",
+   "e4de50062ccebea9",
+   "ef950d7986a4461d",
+   "6b98a586254a5f79",
+   "1666ce5446b4ce79",
+   "26ca97da3220f70f",
+   "ac5cf46c688af22b",
+   "14ed5139f8540e7d",
+   "1b30678cb9ea5971"
   ],
-  "phash": "ad19537805778f85",
-  "sha256": "145fa5c5c7ad3f09cafa930ad6da946a1c26e6ed6aa3c4fa78fc4b54fddf4c8c"
+  "phash": "a91c19d6a4e08ebf",
+  "sha256": "e22cb908c675e8abf3e41a78c106df87bae8d36d77e5060257cfe0d363c3b1de"
  },
  "fish-house-punch.jpg": {
   "crops": [
@@ -7841,19 +7841,19 @@
  },
  "jamaican-ackee-and-saltfish.jpg": {
   "crops": [
-   "c29d416f8635e327",
-   "b2c5a1a5c69931b7",
-   "0e39998d7ce5015f",
-   "3de298498d15f527",
-   "1d49768b3471ca2f",
-   "43dff9239431c127",
-   "78e1e51ba249897b",
-   "3f42819dc00db75f",
-   "63fd2058499d71a7",
-   "4143d49972e9ce2f"
+   "e0135a49aa5dd739",
+   "b8c0e825e44f7b99",
+   "4235b2995ab537e1",
+   "0fe4b658e8acd439",
+   "1f0a65a41fd51739",
+   "526b9f25145e9731",
+   "0009a71f7267abed",
+   "7637e0b95c24a51b",
+   "652fa472e8645eb1",
+   "5760771a5b89ab61"
   ],
-  "phash": "348afdcb94215567",
-  "sha256": "d48fa1a430e4788212e0d3a450a929ab6a73ad4ac0242413fbe60f4057b3e7fe"
+  "phash": "75b29f684e849719",
+  "sha256": "311dc60fbfb77dfd08744ab6c97efb86bd8a00bee023b69bb1f02fbe5af56d13"
  },
  "jamaican-beef-patties.jpg": {
   "crops": [
@@ -8545,19 +8545,19 @@
  },
  "lamb-shish-kebab.jpg": {
   "crops": [
-   "7db94c59d08113d7",
-   "0f9daccd7801135f",
-   "f5a999b125ab0635",
-   "c2bea66c58a183d7",
-   "a9401d92a52b76df",
-   "68e9087953c76357",
-   "54cd5c45e8d1433f",
-   "303b31234f6b5e55",
-   "6a669ea4ac994357",
-   "2df2f5026d2b360d"
+   "378da209fa9dd249",
+   "d26dd0e119416bed",
+   "a739477942393655",
+   "f877ed2129a91b09",
+   "49a214fbde955649",
+   "826da93368d74e65",
+   "1a733ce00d83375f",
+   "dc38521f52eda255",
+   "466de0eda9a99b09",
+   "92c75ca3de096e61"
   ],
-  "phash": "0f624d58bd89139f",
-  "sha256": "855f155c7b04e6fa477a9cc04a83adc97529c27ee8bb6b9f0bac885cde341f23"
+  "phash": "057b45695189d7d9",
+  "sha256": "47d03bb4853fd50693d346fdb0b0ec8c0f57045b04bb362ccb8ec5bc796c0958"
  },
  "lamb-tagine.jpg": {
   "crops": [
@@ -11217,19 +11217,19 @@
  },
  "peach-cobbler.jpg": {
   "crops": [
-   "3b788be2cb8d6151",
-   "099c0f367f67b109",
-   "dbc0534e175d8ba1",
-   "9487301bf28fc7d1",
-   "6487e7e09f447351",
-   "d9e186cf461d6551",
-   "b51c32939a77588d",
-   "e33b44fa6c612a27",
-   "c126d770fac60f51",
-   "d9c960183f64f3d1"
+   "bd7055b2c618b9c9",
+   "5df8d61a32c8c969",
+   "79e5ed5414ba6119",
+   "6fab5135f2d038c1",
+   "62eeaae2c938a9c9",
+   "563066fe02d8b9cd",
+   "7be8d28638e4a995",
+   "3e143c5276ea83f1",
+   "3eadcd91f5427881",
+   "461d3324fdb805cf"
   ],
-  "phash": "a1b4177057c4ebb1",
-  "sha256": "f368d09728e34b0cadabbdc78d166b8ea2bf9874c503ad82dd83d8e901e62d15"
+  "phash": "2bad2b74e0b831d9",
+  "sha256": "8a44e5c545d69bc5ee4e14dc4e189fa9833bc51ac85c31029a3aac7560db6fee"
  },
  "peach-oolong-bourbon-tea.jpg": {
   "crops": [
@@ -12545,19 +12545,19 @@
  },
  "ribeye-steak.jpg": {
   "crops": [
-   "9f0779af001f541d",
-   "4b830d03f90f3ccf",
-   "324da04baabea1f5",
-   "60d300fba30f5f55",
-   "26f9be011e477855",
-   "ca1f61d306fe803d",
-   "1123580778ef18ff",
-   "b6481b63bea4a595",
-   "423183bfe1174f1d",
-   "ca593e61fcc57015"
+   "666872aeec568f21",
+   "b2a81e473cd247b9",
+   "8ed3e25a89a67e41",
+   "9987417aad549ea9",
+   "19bc8f8d57168f21",
+   "54ba51964d561fe1",
+   "8aa80c3714fab7d9",
+   "6dd2434a612ec2df",
+   "df194d2b884c1e9d",
+   "4596ab68f29e99a1"
   ],
-  "phash": "86e11f410e87bdd5",
-  "sha256": "9f3476c2f1e0d3c7892cd92758e44158ecf029282aef4f1331d24d280426da7b"
+  "phash": "c1d172c87d868f71",
+  "sha256": "844b1c3a5e6b659668a4ff1c6cc13991b238958dcd2eb1a46a7d49904734d2a3"
  },
  "roast-chicken.jpg": {
   "crops": [
@@ -12913,19 +12913,19 @@
  },
  "salisbury-steak.jpg": {
   "crops": [
-   "cf159093231d89fd",
-   "6501f859ab456d1f",
-   "1fa91023537d39b5",
-   "322764d0630f8dfd",
-   "354017231e0ddd7f",
-   "1b1a7093a31d1ded",
-   "2961ec290b6785df",
-   "072506d79b81a9fd",
-   "3372a764c2a39dc9",
-   "350b7d695c19c0f3"
+   "a1cac66a62ab89f9",
+   "d07a26baba41c91f",
+   "6954bc52c62b39f1",
+   "5fb5345462a68979",
+   "4e56ab228d89197f",
+   "404fce27629d19f9",
+   "d8f19243e92125ef",
+   "785ab45a56eb03c5",
+   "455f31d4666291f9",
+   "f005c9d6cd0b68f3"
   ],
-  "phash": "276ab4725689893f",
-  "sha256": "e58d692db8edeb62e13fd5a07f4e9ac7ebac6cd509dd66a94e6b2f9aee149b36"
+  "phash": "39b58c5676a2891f",
+  "sha256": "d4a9d2c59734089bc31a0c7c4b150d12c30427456e82425a43bb23770b485c22"
  },
  "salmon-farro-citrus-salad.jpg": {
   "crops": [
@@ -14225,19 +14225,19 @@
  },
  "sticky-toffee-pudding.jpg": {
   "crops": [
-   "18af361f52570e35",
-   "0e031e030a07ffff",
-   "106b74afa2ad3a55",
-   "c049a1a323f78fb5",
-   "b7505588d4cd8eb5",
-   "ba72527a468d0f55",
-   "020b4a07403f7fff",
-   "96ae64a56aa99a55",
-   "78402981f3f38f75",
-   "af881742d62b7a71"
+   "a1fe4512828b6afd",
+   "011e05fae06b3ebd",
+   "4b64ad667e129ac9",
+   "5e01fc75b4025a7d",
+   "3605028a6bdb6cfd",
+   "37817e12da4b2ae5",
+   "023d07f8f0211fdf",
+   "8cc3ac865673b2b9",
+   "a259fecd34920ae5",
+   "b689b0cd651ae4b5"
   ],
-  "phash": "e960750306a3ef75",
-  "sha256": "de98ef88ec10d601b01321d1eeb9a624725471c99f13d86fbcad69edf20d135f"
+  "phash": "3a0d2db460927e7d",
+  "sha256": "41b3a59f580b857700dcbfb71b37c2db688e4583a7fda086f6b11bcee6760360"
  },
  "stinger.jpg": {
   "crops": [
@@ -14769,19 +14769,19 @@
  },
  "texas-brisket.jpg": {
   "crops": [
-   "c9b14b576c7c2e41",
-   "e5d8e302a4fe80f9",
-   "19a1dbb6dcd45891",
-   "37ebb1cb17485849",
-   "326f56bc48f40bd1",
-   "e50b760ef4a8b389",
-   "5ab5ca13cefc8071",
-   "59b20ef4ccd0cf91",
-   "87fbb3c9137c2809",
-   "e48d52ad2b572b51"
+   "9a7188ec5cb6aa53",
+   "eab8ec34ae56482b",
+   "76817a48b4ac7a97",
+   "658757a96814ae5b",
+   "7508b64e56ae9b43",
+   "bac96884665eab4b",
+   "eeb54cb64ee20139",
+   "86f129d8346c5ab7",
+   "9a4d975ba12456ab",
+   "f69ac348d3ad8923"
   ],
-  "phash": "b1a9d387d8fc00d9",
-  "sha256": "d8b296b77e71ea85f4fdb13bd903c6981826dc6af706e2235d7e849db4a36cc9"
+  "phash": "37dba34894ae1a53",
+  "sha256": "f02798db1e0edd1546fe9037ccc23a5a3595cb928e147a33208a627544c32419"
  },
  "thai-green-curry.jpg": {
   "crops": [
