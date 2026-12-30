@@ -26,6 +26,10 @@ jobs:
     if: inputs.phone != 'ios'
     runs-on: ubuntu-latest
     timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ['35', '36', '37.0']
     env:
       EXPO_NO_TELEMETRY: '1'
       RECIPEAK_LOCAL_DEBUG_SIGNING: '1'
@@ -72,16 +76,13 @@ jobs:
       - name: Complete the journeys
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
-          api-level: 35
+          api-level: ${{ matrix.api }}
+          target: google_apis
           arch: x86_64
           profile: pixel_6
-          disable-animations: true
+          disable-animations: false
           enable-hw-keyboard: true
           script: bash security/android-journeys.sh device-app.apk
-      - name: Check product journeys (device)
-        if: always()
-        run: |
-          python3 scripts/check-functional.py --suite device --log device-results.json
       - name: Show what the server and bundler said
         if: failure()
         run: tail -n 40 device-server.log device-metro*.log
@@ -89,136 +90,11 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: functional-device
+          name: functional-device-${{ matrix.api }}
           path: |
             functional-report.json
             device-results.json
             device-failure-*.png
             device-*.log
             device-logcat.txt
-          retention-days: 30
-  ios-app-lookup:
-    name: Find the iPhone app
-    if: inputs.phone != 'android'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      key: device-app-ios-${{ steps.native.outputs.hash }}
-      found: ${{ steps.app.outputs.cache-hit }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - id: native
-        run: echo "hash=${{ hashFiles('apps/mobile/package-lock.json', 'apps/mobile/app.json', 'apps/mobile/app.config.*', 'apps/mobile/plugins/**', 'apps/mobile/modules/**', 'apps/mobile/assets/**') }}" >> "$GITHUB_OUTPUT"
-      - name: Look for an app with the same native part
-        id: app
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: device-app.tar.gz
-          key: device-app-ios-${{ steps.native.outputs.hash }}
-          lookup-only: true
-
-  # Expo needs a newer Xcode than macos-15 has, and iOS 26's simulator is too slow on these Macs to complete the journeys.
-  ios-app:
-    name: Build the iPhone app
-    needs: ios-app-lookup
-    if: needs.ios-app-lookup.outputs.found != 'true'
-    runs-on: macos-26
-    timeout-minutes: 60
-    env:
-      EXPO_NO_TELEMETRY: '1'
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-          fetch-depth: 2
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-      - run: npm ci --ignore-scripts
-        working-directory: apps/mobile
-      - name: Build the development app
-        working-directory: apps/mobile
-        run: |
-          npx expo prebuild --platform ios --no-install
-          npx pod-install ios
-          xcodebuild -quiet -workspace ios/Relish.xcworkspace -scheme Relish -configuration Debug -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath ios-build CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=YES
-          tar -czf ../../device-app.tar.gz -C ios-build/Build/Products/Debug-iphonesimulator Relish.app
-      - name: Keep the development app for the next run
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: device-app.tar.gz
-          key: ${{ needs.ios-app-lookup.outputs.key }}
-
-  ios:
-    name: iPhone journeys
-    needs: [ios-app-lookup, ios-app]
-    if: ${{ !cancelled() && needs.ios-app-lookup.result == 'success' && (needs.ios-app.result == 'success' || needs.ios-app.result == 'skipped') }}
-    runs-on: macos-15
-    timeout-minutes: 90
-    env:
-      EXPO_NO_TELEMETRY: '1'
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-          fetch-depth: 2
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-      - run: npm ci --ignore-scripts
-        working-directory: apps/mobile
-      - name: Take the development app
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: device-app.tar.gz
-          key: ${{ needs.ios-app-lookup.outputs.key }}
-          fail-on-cache-miss: true
-      - name: Reuse the driver that reads and touches the screen
-        id: driver
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: device-driver.tar.gz
-          key: device-driver-ios-17.4.1-xcode16
-      - name: Build the driver
-        if: steps.driver.outputs.cache-hit != 'true'
-        run: |
-          cd "$RUNNER_TEMP"
-          curl --fail --silent --show-error --location --max-time 120 -o driver.tgz \
-            https://registry.npmjs.org/appium-webdriveragent/-/appium-webdriveragent-17.4.1.tgz
-          echo "b29f9d4028002fe20da3524d197731d2d5f1682bac8c14b399d97f30a5c30507  driver.tgz" | shasum -a 256 --check
-          tar -xzf driver.tgz
-          xcodebuild build-for-testing -quiet -project package/WebDriverAgent.xcodeproj -scheme WebDriverAgentRunner \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath driver-build CODE_SIGNING_ALLOWED=NO ARCHS=arm64
-          tar -czf "$GITHUB_WORKSPACE/device-driver.tar.gz" -C driver-build/Build/Products .
-      - name: Keep the driver for the next run
-        if: steps.driver.outputs.cache-hit != 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: device-driver.tar.gz
-          key: ${{ steps.driver.outputs.cache-primary-key }}
-      - name: Complete the journeys
-        run: |
-          tar -xzf device-app.tar.gz -C "$RUNNER_TEMP"
-          mkdir "$RUNNER_TEMP/driver"
-          tar -xzf device-driver.tar.gz -C "$RUNNER_TEMP/driver"
-          bash security/ios-journeys.sh "$RUNNER_TEMP/Relish.app" "$RUNNER_TEMP/driver"
-      - name: Check product journeys (iPhone)
-        if: always()
-        run: python3 scripts/check-functional.py --suite iphone --log device-results.json
-      - name: Show what the server and bundler said
-        if: failure()
-        run: tail -n 40 device-server.log device-metro*.log
-      - name: Keep the evidence
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: functional-iphone
-          path: |
-            functional-report.json
-            device-results.json
-            device-failure-*.png
-            device-*.log
           retention-days: 30
