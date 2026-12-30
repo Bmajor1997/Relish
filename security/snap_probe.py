@@ -30,11 +30,11 @@ for wait in (20, 4):
     d.shell(f"am start -W -n {d.PACKAGE}/.MainActivity", timeout=90)
     time.sleep(wait)
     subprocess.run(["adb", "logcat", "-c"])
-    d.picture(f"{wait}-before.png")
+    d.picture(__import__("pathlib").Path(f"{wait}-before.png"))
     for n in range(3):
         d.press(x, y)
         for t in (0.3, 4):
             time.sleep(t); report(f"wait {wait} press {n} after {t}")
-        d.picture(f"{wait}-press{n}.png")
+        d.picture(__import__("pathlib").Path(f"{wait}-press{n}.png"))
     pid = d.shell(f"pidof {d.PACKAGE}").strip()
     print(d.shell(f"logcat -d --pid={pid} | grep -iE 'ReactNative|modal|window|error|exception' | tail -40"))
