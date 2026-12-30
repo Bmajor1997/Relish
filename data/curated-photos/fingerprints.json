@@ -3873,19 +3873,19 @@
  },
  "chocolate-lava-cake.jpg": {
   "crops": [
-   "a99c25b4d401ab7f",
-   "e54c019e5ee9311f",
-   "6b78ade074330be1",
-   "564a8e2dfc10a1fd",
-   "725472d60301eb7f",
-   "5c91f2605a0be3f5",
-   "c6398a583e711b8f",
-   "28cf2c1f64a3bb0d",
-   "d6e22e8df51009f5",
-   "1e859adc8925e575"
+   "9c0f1c175827b2f5",
+   "44078e4328177f7f",
+   "681ff46f12af2215",
+   "61b1c8350b4da7f5",
+   "475897c944a7f0d5",
+   "989d2a978ba74355",
+   "24a75c23b1031bff",
+   "84e8368f72a94f55",
+   "9829a1cd7589a757",
+   "3398c728b67750d5"
   ],
-  "phash": "da8d292c94a0eb3f",
-  "sha256": "e6a4f1bae4e219564b3cffd74b855326500093c10f62cc1744fda5b1525ed3c8"
+  "phash": "e7582509082bfef5",
+  "sha256": "006afe72ed315d0efb5f4cc260aa2b422871b1a0483b6190500d576c66561fe1"
  },
  "chocolate-souffle.jpg": {
   "crops": [
@@ -8129,19 +8129,19 @@
  },
  "kahlua-and-cream.jpg": {
   "crops": [
-   "26f83bd01cc6a7a9",
-   "961e4b5a4e6273e1",
-   "ec40f330fc360f4b",
-   "4b066e273c1ec7a9",
-   "d91ed31c0fc6a1a9",
-   "399b091adc0f47ad",
-   "2dad2d30a6739971",
-   "03632364e0747fdb",
-   "9b0b6e66243e4e8d",
-   "f83ec1fc0342f1a9"
+   "217f842cde96eb09",
+   "900f649e0e7279ed",
+   "cfd83cc8b42c12db",
+   "d8237fa07ed6a209",
+   "de90247fd483eb09",
+   "96f9dc827a568329",
+   "aa879438cf323975",
+   "ccf3608c64ecd393",
+   "b3582367a176c6a9",
+   "b3237d5b04a3a92d"
   ],
-  "phash": "640e431e9e96e769",
-  "sha256": "241ff5eca736b9494014c9dad9e913b5cabb960560823bb6010073360aeb3c1e"
+  "phash": "6b9b603b94a6f249",
+  "sha256": "762d00ccfe592a3f565436d32941ae27b7a10e09d855c0d40c65676051086e99"
  },
  "kaiserschmarrn.jpg": {
   "crops": [
@@ -9105,19 +9105,19 @@
  },
  "mai-tai.jpg": {
   "crops": [
-   "f33a07366870bce1",
-   "399ee3d6b8bc0611",
-   "02d2feead2c57c09",
-   "0de9d9170b593ca9",
-   "040ea568d1fcbfe1",
-   "7af67eb6a8801c85",
-   "ecfee36a6c1c0611",
-   "a2be6caa93b54869",
-   "f05c89495ffb3805",
-   "e8aae02c577c5f81"
+   "39a169c6fcd6d301",
+   "9d353d323e620be1",
+   "c94dc98e84b6a35b",
+   "da1e3929ec56d609",
+   "c25c96fe5a963b01",
+   "a5a48286dedadb89",
+   "5a1a1aba96a2e3f1",
+   "9d98b4ace4a46753",
+   "86da5a7925a4d2d9",
+   "c6f807f84b16f905"
   ],
-  "phash": "79d9a70aaa5c0ea9",
-  "sha256": "c0994f882d3bcf72b1ac90d4bd788b684fae9a40484344ddddf3bf155bd9ac7a"
+  "phash": "8319696c7cf61bc1",
+  "sha256": "afeba807237d02225074cd54d0dd42c037d7bc8fa50f0bb1fba6f36997e4f4ef"
  },
  "malai-kofta.jpg": {
   "crops": [
@@ -10433,19 +10433,19 @@
  },
  "negroni.jpg": {
   "crops": [
-   "7b7c7cd664694029",
-   "899e9c0ad6a5b8ad",
-   "93aca0aeccd990db",
-   "8683beb3b62c6869",
-   "fcc7cb0669695229",
-   "b66874c3462d6ba9",
-   "4a44de915251ddf5",
-   "1c3a6c735c1137d3",
-   "64c593bdd2166ca9",
-   "b7216c74a94b52ad"
+   "4bf22eccde06f901",
+   "e19ab6ac5ec21dc1",
+   "9bc0cc98347e41fb",
+   "bccbb323f806b909",
+   "b48ccbdc9607f903",
+   "86e3a48e58d7a179",
+   "b29926b68ee30de1",
+   "f4ef98f0646c034b",
+   "d39449532c4ed679",
+   "cb4353b4a721a15f"
   ],
-  "phash": "51b73bb62c4c7449",
-  "sha256": "90398149d919e03a22208bdd29d34d89e8fd85d8d22d6b7ec0afd6656d04e647"
+  "phash": "d336635cd6867981",
+  "sha256": "4eb7c724b0c22828cbf1d39cc3e13aec7998c5862e322a50316b0f49fccf5dd9"
  },
  "new-orleans-bread-pudding.jpg": {
   "crops": [
@@ -11185,19 +11185,19 @@
  },
  "pavlova.jpg": {
   "crops": [
-   "7ac49f31a1287477",
-   "b87047f9fde00613",
-   "d20c3d63436a54ef",
-   "1d78c8cef1291477",
-   "813f31f8095c5577",
-   "55425d71a13c34f7",
-   "fe18774d7f640203",
-   "6965690b8b92a4bf",
-   "445db8885f213cf7",
-   "2152810c5f5e57f7"
+   "0664cdc9ad2e5e55",
+   "e6b624252586be9d",
+   "de8c8c1949dab4b5",
+   "911332d2c1af7e55",
+   "f489892b3e3e5651",
+   "2cc4c189adbe7a71",
+   "42d694b5216e6e6d",
+   "987c6973db82a4a5",
+   "2cd19bb24385ae79",
+   "342fb6765a5a5251"
   ],
-  "phash": "50dc01fee9fa0527",
-  "sha256": "914b9946efced92dea6f0b9afcd77ab1bf3e9331e1447ff743f2dc85957f3a5c"
+  "phash": "b3b6b4e1414a5e95",
+  "sha256": "f97507dc02311e74a3a07920050460546a4477f1ce135d6b4eb938195250aeb2"
  },
  "peach-black-pepper-rum-smash.jpg": {
   "crops": [
@@ -11217,19 +11217,19 @@
  },
  "peach-cobbler.jpg": {
   "crops": [
-   "bd7055b2c618b9c9",
-   "5df8d61a32c8c969",
-   "79e5ed5414ba6119",
-   "6fab5135f2d038c1",
-   "62eeaae2c938a9c9",
-   "563066fe02d8b9cd",
-   "7be8d28638e4a995",
-   "3e143c5276ea83f1",
-   "3eadcd91f5427881",
-   "461d3324fdb805cf"
+   "3b788be2cb8d6151",
+   "099c0f367f67b109",
+   "dbc0534e175d8ba1",
+   "9487301bf28fc7d1",
+   "6487e7e09f447351",
+   "d9e186cf461d6551",
+   "b51c32939a77588d",
+   "e33b44fa6c612a27",
+   "c126d770fac60f51",
+   "d9c960183f64f3d1"
   ],
-  "phash": "2bad2b74e0b831d9",
-  "sha256": "8a44e5c545d69bc5ee4e14dc4e189fa9833bc51ac85c31029a3aac7560db6fee"
+  "phash": "a1b4177057c4ebb1",
+  "sha256": "f368d09728e34b0cadabbdc78d166b8ea2bf9874c503ad82dd83d8e901e62d15"
  },
  "peach-oolong-bourbon-tea.jpg": {
   "crops": [
@@ -12689,19 +12689,19 @@
  },
  "rob-roy.jpg": {
   "crops": [
-   "16f61134bb6948eb",
-   "4632c1981fb5ec3b",
-   "fc0663e4eac918d3",
-   "091cc614b6b76ceb",
-   "611928fa6b49c8fb",
-   "07a681b4abed8cab",
-   "028bb9e81fd5f40b",
-   "88dc838dd2bbf093",
-   "27e3584754766d0b",
-   "2c1ee60bef548a33"
+   "ec4bf058b30da48f",
+   "26ab18485ba5d4ef",
+   "fc9702b06799487b",
+   "b32c5748d2e324af",
+   "43b28db7af08a68b",
+   "2d4f0394b785a4af",
+   "53d3a9e0abd160a7",
+   "197107c88fd998db",
+   "6f93b40e0053e4bf",
+   "2df44fa34d08b68b"
   ],
-  "phash": "56a625342f25cc7b",
-  "sha256": "c1de2bc61bec9cebf17e0d4c589af7e9c934cd446b5e3d6ebd65b509378c9527"
+  "phash": "cd76c8b037812ecb",
+  "sha256": "3417db02e78a9d34e35b6b09e242b30e625aa69803c6f14a3263a2e0505c71ba"
  },
  "roffignac-cocktail.jpg": {
   "crops": [
@@ -14225,19 +14225,19 @@
  },
  "sticky-toffee-pudding.jpg": {
   "crops": [
-   "a1fe4512828b6afd",
-   "011e05fae06b3ebd",
-   "4b64ad667e129ac9",
-   "5e01fc75b4025a7d",
-   "3605028a6bdb6cfd",
-   "37817e12da4b2ae5",
-   "023d07f8f0211fdf",
-   "8cc3ac865673b2b9",
-   "a259fecd34920ae5",
-   "b689b0cd651ae4b5"
+   "18af361f52570e35",
+   "0e031e030a07ffff",
+   "106b74afa2ad3a55",
+   "c049a1a323f78fb5",
+   "b7505588d4cd8eb5",
+   "ba72527a468d0f55",
+   "020b4a07403f7fff",
+   "96ae64a56aa99a55",
+   "78402981f3f38f75",
+   "af881742d62b7a71"
   ],
-  "phash": "3a0d2db460927e7d",
-  "sha256": "41b3a59f580b857700dcbfb71b37c2db688e4583a7fda086f6b11bcee6760360"
+  "phash": "e960750306a3ef75",
+  "sha256": "de98ef88ec10d601b01321d1eeb9a624725471c99f13d86fbcad69edf20d135f"
  },
  "stinger.jpg": {
   "crops": [
@@ -14577,19 +14577,19 @@
  },
  "tamagoyaki.jpg": {
   "crops": [
-   "52058bcedcecb0b9",
-   "0b506b02fe3efc0d",
-   "f78d3bd630982079",
-   "ad7a254b475e8499",
-   "85b87e34b86cb1a9",
-   "abd6055ab4f83499",
-   "19231307fefc542d",
-   "d3e47a56a9ea09c1",
-   "871c38f147decc19",
-   "edd2a7549b641329"
+   "609eb44a56a8e79d",
+   "bc425cacf2a033ed",
+   "c476405a855a9fbb",
+   "9f4097b85ea04e97",
+   "9bf44956250a7799",
+   "a770d56803a5cf55",
+   "f84e815cb32083ff",
+   "9f084b3a24abf6a9",
+   "a5d52b96d440a65f",
+   "a3249b96956a5759"
   ],
-  "phash": "05a90345bfecfd09",
-  "sha256": "8b6bf41499368c856aca9c553cb6b43af59c9f7272b2c004fd823031f922e385"
+  "phash": "9bb42956f140e799",
+  "sha256": "7275d5aa252343d62fcbbf76221edd13c0f6ced87fc6d3d524b0ea3e5c8991c7"
  },
  "tamales.jpg": {
   "crops": [
@@ -15665,19 +15665,19 @@
  },
  "welsh-rarebit.jpg": {
   "crops": [
-   "07305e86ed90b5f3",
-   "d3fc02e23dd0d41b",
-   "af50961e99aaad83",
-   "fa853106afce8473",
-   "f8ce83e8f1143173",
-   "ee12eace6150b4e3",
-   "fe6886a31d28ec8b",
-   "b40c52ea5baa8977",
-   "e2dac9318e4d14f3",
-   "681731689b1ee3e3"
+   "cc53308bc26f2f55",
+   "ec19dc417007a7f5",
+   "18a3647b07cb5e2d",
+   "76ecf03c98e06b45",
+   "13248fc2756b5f45",
+   "97a3728d03657f05",
+   "2809c8f7015f477f",
+   "cca70ed396391a1d",
+   "b2f26c60d883e31f",
+   "070ccb7274fb5e11"
   ],
-  "phash": "b97c02465bacad53",
-  "sha256": "2c2db51616aa973a1b08447a517e69fa3b26256d908dc4a9c4dfdade4c2d9391"
+  "phash": "4ff0bdd0f00a47e1",
+  "sha256": "cd213f32160aff5d5e2bb0f36a11f219183c5312998d43847777f50f8c8ecb10"
  },
  "west-african-egusi-soup.jpg": {
   "crops": [
