@@ -232,5 +232,23 @@
   "reason": "Same photo with a different crop (found by eye; too far apart for the check). Kept until a replacement photo is added (recipe and image audit, 2026-11-29).",
   "reviewed_by": "Claude, recipe and image audit",
   "expires": "2027-02-28"
+ },
+ {
+  "photos": [
+   "brunswick-stew.jpg",
+   "peach-cobbler.jpg"
+  ],
+  "reason": "Different photos reviewed side by side. Brunswick stew has pulled meat, corn and beans in red broth on a striped cloth. Peach cobbler has biscuit topping and peach slices in a handled bowl on a plain counter.",
+  "reviewed_by": "Codex, Relish cover audit",
+  "expires": "2027-03-30"
+ },
+ {
+  "photos": [
+   "coconut-curry-tofu-rice-noodles.jpg",
+   "ribeye-steak.jpg"
+  ],
+  "reason": "Different photos reviewed side by side. The curry is a bowl of noodles, tofu and greens with lime. The ribeye is a sliced steak with garlic and thyme on a plate.",
+  "reviewed_by": "Codex, Relish cover audit",
+  "expires": "2027-03-30"
  }
 ]
