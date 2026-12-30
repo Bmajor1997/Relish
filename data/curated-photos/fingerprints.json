@@ -2561,19 +2561,19 @@
  },
  "cafe-brulot.jpg": {
   "crops": [
-   "2c0f5fabc1d184b5",
-   "d4c78b392139f417",
-   "68dfb7420b034d6d",
-   "57b01c1e2ed1d1b5",
-   "5bd3a1c191d324f5",
-   "b12f5bc30143b4f5",
-   "7973433938993ac3",
-   "0391274b8b27ddcd",
-   "b21bf0fcfe090195",
-   "09b40e0d734bbcf5"
+   "a66093e78b5384e7",
+   "d6324b376329c0b7",
+   "4c84330f77936c8f",
+   "192c7cbca45b628f",
+   "429f670e5350a4ef",
+   "9d425b0f8feb040f",
+   "a1d0a5f3b3c93073",
+   "c1366353b3378879",
+   "0948bcf054efeb07",
+   "9cbee2987344944f"
   ],
-  "phash": "3c1c1e5aa9f3a525",
-  "sha256": "292da0baab0559bcae6d072373e70e0d4cfdce502fb368b180f49c873cb8e395"
+  "phash": "6c1c3c2e1f5304ef",
+  "sha256": "64f29f63b28f3310f3786d4324d002cc4920d4c933bdfeeb14009a7b65fc6f3b"
  },
  "caipirinha.jpg": {
   "crops": [
@@ -3729,19 +3729,19 @@
  },
  "chilaquiles.jpg": {
   "crops": [
-   "9e36eade80d05927",
-   "4a923e3ef058ad93",
-   "77e6d40a2af091cb",
-   "6d9d376ee6905023",
-   "67e8dd9011586f27",
-   "c5f6a4c811b829f7",
-   "d1ce5eb620ec07c3",
-   "5b4e1af08ac531db",
-   "d9ac0976e612e0e7",
-   "01dc3324e1e86df7"
+   "25d4cc401e36eff1",
+   "f53e64f8c6c22319",
+   "4fa43c93fce60b41",
+   "dba3f9e04816d3a1",
+   "581c233e37b2e3e1",
+   "fc27d8373a36c301",
+   "c67bc4f926629d09",
+   "681de09f848cf753",
+   "fe7ab100c93c9ec1",
+   "fc2703dcd3c1c961"
   ],
-  "phash": "83247feea2b07923",
-  "sha256": "527820ef380a2ee82bc74660de71d8147ba28c0e30c021fbe8942377468d8f0b"
+  "phash": "732cf9fc04a4c371",
+  "sha256": "ded901d623f1b5f2803f290eba5610619624242a4d3d43201635b06c70ed7a8d"
  },
  "chilcano.jpg": {
   "crops": [
@@ -7009,19 +7009,19 @@
  },
  "gulab-jamun.jpg": {
   "crops": [
-   "f36ca4b041555b9d",
-   "3ba6f45ca0100bff",
-   "064c6d6095adbb5d",
-   "19534fb4a0455f9d",
-   "ad11904b555f1bad",
-   "560594d06b47fb1d",
-   "fa3af0ec41d00737",
-   "6c59894fb7ada211",
-   "56195a6f9405579d",
-   "4e422c2fd4bc9b95"
+   "47021b0e8fef053f",
+   "a1eb0b224707b1df",
+   "9fb652542b0a8de5",
+   "b0e4511a0abf653f",
+   "bab0e484f9f4013f",
+   "cf0ff0a494c16537",
+   "f2730c922e0f586f",
+   "f8b246d8e86a3d85",
+   "0c90e0597a8fc73f",
+   "6c0f0e59716e213f"
   ],
-  "phash": "1b4bbe38e1a403ed",
-  "sha256": "48795ada5b99aba3d45ac57af41b9ab78655c04c0f0e859770b0d05ecc2211fd"
+  "phash": "ecb952c48b0e613f",
+  "sha256": "86d125081de5e079e65749f35ac2c5324866847665a6dc55b6ffc5d200d113a0"
  },
  "gumbo.jpg": {
   "crops": [
@@ -7777,19 +7777,19 @@
  },
  "italian-arancini.jpg": {
   "crops": [
-   "78f7826030b4f35b",
-   "9c1372bd80505bef",
-   "d4c726c7e2a423b3",
-   "070d4fc70b24f35b",
-   "e7800d3814f5db5b",
-   "92a2577039d4d35b",
-   "aa9831fc40a89fe7",
-   "c6966a048bece733",
-   "92475dcf0730d25b",
-   "9fb0a192c6c34b5b"
+   "4c79f3804d96966b",
+   "e6191bf0a54a52af",
+   "bcf3620a1d3624db",
+   "b20619ba61cf966b",
+   "b1e60045cf96976b",
+   "017ab3860f9e16af",
+   "39ec09fa71a22a57",
+   "a925cfacf1e48493",
+   "19f20e7c706592af",
+   "016e797afb1225a9"
   ],
-  "phash": "1d07c75f003613df",
-  "sha256": "8b67bc3a7d40268d71cb11b84571f94539c6363f3245131563dc1ad28c1f37a9"
+  "phash": "cc1e3a744996a74b",
+  "sha256": "efedcbcdb28ad10fc004f9b5b4537dda614531dedcd27b1833d207dc0cd3ce9c"
  },
  "jabberwock-cocktail.jpg": {
   "crops": [
@@ -8321,19 +8321,19 @@
  },
  "kir.jpg": {
   "crops": [
-   "1026ed6bebe1c4c3",
-   "c8d675a9a93d3431",
-   "f45e4dd352a98c15",
-   "ff5916242a2be543",
-   "efc96b1a83c5c443",
-   "f8b7cde9ab054403",
-   "fc929f8d093d1239",
-   "42d87b3312a9bd95",
-   "38e77936fcab0103",
-   "f838be1685c4e62b"
+   "6648bb94a66760db",
+   "b62c5b58d6373829",
+   "cc99e7744c8f8293",
+   "93a64c9bb4a7605b",
+   "d9b28664674970db",
+   "6c48d396a667694b",
+   "5254adaa9ad3d88d",
+   "387047cc9c3f3363",
+   "4c9b966919b6e349",
+   "4d664d616b4970db"
   ],
-  "phash": "12b4e55a5af9e055",
-  "sha256": "6413535814515b15a511ca8395205d4021d4daffba8bacc0458d46a47c1d7860"
+  "phash": "cc589b98266770db",
+  "sha256": "cc4531a149fb0eaa366d2cf670112d8ffef98af40c4b8235b7d0b3e92534d0af"
  },
  "kiwi-cucumber-tequila-cooler.jpg": {
   "crops": [
@@ -9265,19 +9265,19 @@
  },
  "mangu.jpg": {
   "crops": [
-   "ebd2620e1eec5147",
-   "297bb3e2463c80b7",
-   "1356431ebe98a91f",
-   "151db5e30eec4d45",
-   "16274c1cfc7d21c7",
-   "670ea62c9c6479a7",
-   "11367a72a6dec0b3",
-   "7a509eb8a82929bf",
-   "4d9cfdd1038e682d",
-   "684d58b3615fa30f"
+   "b1a3c5b8d32216f3",
+   "5c13354d39f38633",
+   "21578d7aa3a2dc8b",
+   "4e187a2cb9d12677",
+   "4b44b952632e0efb",
+   "d4f16f9803623e63",
+   "ec8953eca9d96213",
+   "8d5b384aa62e943f",
+   "d16fb8203cd136a7",
+   "92d0936665be2dc3"
   ],
-  "phash": "1d3571074edd08d7",
-  "sha256": "79014e8a5f6a38eeda9ac8d422934b1ca8340b9c8806b5f4d6b8b38740600b25"
+  "phash": "1b54295cf9f20673",
+  "sha256": "eb7953dda6bdd4e19bcdd81d7e5297033268d569247482102de507ac01903090"
  },
  "manhattan.jpg": {
   "crops": [
@@ -10657,19 +10657,19 @@
  },
  "omelet.jpg": {
   "crops": [
-   "d88d1263c766fc45",
-   "684d4a016336fef5",
-   "107977871f8a949d",
-   "36e4ac1293b77645",
-   "2b5267aeaf681c45",
-   "db6d13e207e6e405",
-   "a546291813dede75",
-   "671946be18bc98b5",
-   "2d76a6fc9207b225",
-   "1bec2d58fbf01d01"
+   "c3bc4b74a192df81",
+   "795eedfed0c00701",
+   "132cdb844f52bf29",
+   "7f63bc4c7420d685",
+   "3c2b52a483de9f85",
+   "9f887c63940b5f45",
+   "f33ce6f9e0e10701",
+   "d9a60837cd526d69",
+   "8f7c679c6ca05255",
+   "9e8b909d0b5e5d85"
   ],
-  "phash": "6d9e11120722fef5",
-  "sha256": "8f59e69e7d9bb641f6d86537c47a4a5a195dda13850a4469cc81ec0f05443457"
+  "phash": "b40dfefce05087a1",
+  "sha256": "a0863d24feb6058503e6e6c906959f6b7d7f0b5b95ec874df6bfca47a8c86e3b"
  },
  "omurice.jpg": {
   "crops": [
@@ -11473,19 +11473,19 @@
  },
  "persian-tahdig.jpg": {
   "crops": [
-   "51d8d1d34136ce3d",
-   "983c7a69b1d2269d",
-   "8511b533a9ee94e9",
-   "2e2e2cf25934563d",
-   "9956136a3586de39",
-   "ed99581b25368e35",
-   "85ad3fa1506ab64d",
-   "d9c365a71b8cf409",
-   "991b26a4ca61b67d",
-   "6df2bd44368a4971"
+   "96ca4fa294426abf",
+   "462827f95e22a8df",
+   "2c52bd4aac96d2ab",
+   "25b4de48a0d64abf",
+   "6b342174174a69bf",
+   "c06e6935905e2b77",
+   "9dc255e8ae82d84f",
+   "e57a31aaaca4932b",
+   "c82cb45e2cd64ab7",
+   "d0560b5e4f2a2577"
   ],
-  "phash": "6b6cb75039b25529",
-  "sha256": "d0780fe397fbac6912f423b8625a46d6496e2d0d7df7ca83e307c01dbca0ee77"
+  "phash": "3254497aaf5252af",
+  "sha256": "a1bab2efabb14fa977535e063ab1c0a91e6eb456c21b65f0ac4e7dabccb96a20"
  },
  "peruvian-ceviche.jpg": {
   "crops": [
@@ -13153,19 +13153,19 @@
  },
  "scorpion-bowl.jpg": {
   "crops": [
-   "85ae86d3b982bca3",
-   "5406e6fbc8f044f3",
-   "2d0c7657f1066c6b",
-   "5b61ed86d9d084ab",
-   "7b1ad3798086ada3",
-   "949e3a0b79c6a4a7",
-   "3c26ef7dccf00223",
-   "cdd41617037ed88b",
-   "547a61e48f998697",
-   "f194c4fc868ebd03"
+   "46672774dc5e1389",
+   "3617911e4e8ecbc9",
+   "8e0e4fa4bcd4b329",
+   "9958ab23f45e5a89",
+   "bd995cdc5a4a0b89",
+   "beda91d05c3a1b19",
+   "e2ada5ae4624e9e1",
+   "dc66cba46496634b",
+   "da194827a7d4ba59",
+   "bc5a762fa3231315"
   ],
-  "phash": "610cc75ff9e005e3",
-  "sha256": "2feaa4ae8f378b1aa30406decbec1e9941d5b4306da044789cbb18e5458e8eb4"
+  "phash": "7c4363ae3c5692a9",
+  "sha256": "bef7b9b99e6017ec1da1c27d65cc4bb49443bc08632b57129818c41f46a2c81c"
  },
  "scotch-broth-lamb-barley.jpg": {
   "crops": [
@@ -13393,19 +13393,19 @@
  },
  "shaft.jpg": {
   "crops": [
-   "16389bd89ec2d3a9",
-   "d61f4b0a6e323371",
-   "6ce273b0bc96a709",
-   "6b0627271e4ec7a9",
-   "f9cec10ec762a1a9",
-   "d9c9e9cacc07e305",
-   "a59d85b0b633d931",
-   "832333b4b0be2f4b",
-   "c9c926b6be9e8605",
-   "b806f13e83f2f905"
+   "9e5616438be3cb61",
+   "ce26ceb3e13161b1",
+   "f4bc74871b0b1b43",
+   "a9b83c3616d3cb61",
+   "638be3c9e9e1aa21",
+   "4e4e4f6389a9ada1",
+   "72d2737971191179",
+   "7878381313d3db93",
+   "4ea5b0fc765a8b21",
+   "c69ce38ce3e41e31"
   ],
-  "phash": "2426231e4ed6e7e9",
-  "sha256": "4204c034614a96bf23207ef891f2dcf02acdd98c4aa877f3a8deddf9f22c7b18"
+  "phash": "3c1c369697e1cb61",
+  "sha256": "3882cf6b95219172b8bfee3d4739678cbe946da9df4683b4cff52e011bee2c71"
  },
  "shakshuka.jpg": {
   "crops": [
