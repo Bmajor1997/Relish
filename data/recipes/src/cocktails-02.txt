@@ -322,9 +322,11 @@ G sugar-rimmed coupe | orange twist | y | -
 - 2 | oz | bourbon
 - 1/4 | oz | grenadine
 - 2 | dashes | Peychaud's bitters
-# Stir everything with ice.
-# Strain over ice in a rocks glass.
-G rocks glass | flamed lemon peel | y | -
+- 1 | | lemon twist, for garnish
+# Stir the bourbon, grenadine and bitters with ice until cold.
+# Strain over fresh ice in a rocks glass. Squeeze the lemon twist over the glass to release its oils, then add it.
+G rocks glass | lemon twist | y | -
+! Relish's house proportions and lemon garnish. Cocktail reference: Great Bartender, Black Rose (https://www.greatbartender.com/cocktail-recipe/black-rose/). Please drink responsibly.
 
 @ fitzgerald | Fitzgerald | 1 | 3 | 0 | - | A gin sour with Angostura bitters.
 - 1 1/2 | oz | gin

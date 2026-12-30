@@ -7632,20 +7632,25 @@
      "amount": "2",
      "unit": "dashes",
      "item": "Peychaud's bitters"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "lemon twist, for garnish"
     }
    ],
    "steps": [
-    "Stir everything with ice.",
-    "Strain over ice in a rocks glass."
+    "Stir the bourbon, grenadine and bitters with ice until cold.",
+    "Strain over fresh ice in a rocks glass. Squeeze the lemon twist over the glass to release its oils, then add it."
    ],
    "allergens": [],
    "cocktail": {
     "glass": "rocks glass",
-    "garnish": "flamed lemon peel",
+    "garnish": "lemon twist",
     "alcoholic": true,
     "non_alcoholic_version": null
    },
-   "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+   "note": "Relish's house proportions and lemon garnish. Cocktail reference: Great Bartender, Black Rose (https://www.greatbartender.com/cocktail-recipe/black-rose/). Please drink responsibly.",
    "tips": [],
    "make_ahead": "",
    "variations": []
@@ -33470,7 +33475,7 @@
     {
      "amount": "2",
      "unit": "cans (15 oz)",
-     "item": "black-eyed peas, drained"
+     "item": "plain black-eyed peas, drained and rinsed"
     },
     {
      "amount": "1/3",
@@ -33495,7 +33500,7 @@
     {
      "amount": "1",
      "unit": "",
-     "item": "scotch bonnet, minced"
+     "item": "Scotch bonnet chile, minced, or less to taste"
     },
     {
      "amount": "1",
@@ -33503,25 +33508,35 @@
      "item": "crushed tomatoes"
     },
     {
+     "amount": "1/2",
+     "unit": "cup",
+     "item": "water"
+    },
+    {
      "amount": "2",
      "unit": "",
-     "item": "ripe plantains, sliced"
+     "item": "ripe plantains, peeled and sliced diagonally"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "neutral oil, for frying the plantains"
     },
     {
      "amount": "",
      "unit": "",
-     "item": "salt and oil for frying"
+     "item": "salt, to taste"
     }
    ],
    "steps": [
-    "Heat the palm oil and cook the onion, garlic, ginger and pepper until soft.",
-    "Add the tomatoes and simmer 15 minutes.",
-    "Add the black-eyed peas and 1/2 cup water and simmer 15 minutes, mashing a few. Season.",
-    "Fry the plantains until caramelized and serve alongside."
+    "Heat the palm oil over medium heat and cook the onion, garlic, ginger and chile until soft.",
+    "Add the tomatoes and simmer for 15 minutes.",
+    "Add the black-eyed peas and water. Simmer for 15 minutes, mash a few beans to thicken the stew and season with salt.",
+    "Heat the neutral oil over medium heat in a skillet. Fry the plantains in a single layer, turning once, until golden on both sides. Serve alongside the stew."
    ],
    "allergens": [],
    "cocktail": null,
-   "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
+   "note": "Relish's plant-based version. Recipe reference: The Vegan Physicist, Ghana: Red Red (https://veganphysicist.com/ghana-red-red-vegan/).",
    "tips": [],
    "make_ahead": "",
    "variations": []

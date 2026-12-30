@@ -1,6 +1,7 @@
 // Fixes for the 2026-12-07 main-branch audit: lost writes across store objects (F2), "6 to 8" ranges on the
 // shopping list (F3), the two wrong covers (F4), the Portion log's backup wording (F5), the Premium nutrition line (F6)
 // and Shaft's description (F7).
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import recipes from "../src/recipes/collection.json";
@@ -149,8 +150,17 @@ describe('F3: "to" ranges add up on the shopping list', () => {
 });
 
 describe("F4 and F7: recipe covers and text", () => {
-  it("hides the Ghanaian Red Red and Black Rose covers until correct photos replace them", () => {
-    for (const id of ["ghanaian-red-red", "black-rose"]) expect(COLLECTION.some((d) => d.id === id)).toBe(false);
+  it("bundles Ghanaian Red Red and Black Rose with recipe references and replacement covers", () => {
+    const old_covers = {
+      "ghanaian-red-red": "256ac7d5ccb158c83f2cf45f1e3ff0c9ec50f8264aa3ff200f0dcb189d3017ea",
+      "black-rose": "64d53ef99cc26a51fca5838c6acdffd7f2adf64d7a8438fbc68cb89407301220",
+    };
+    for (const [id, old_hash] of Object.entries(old_covers)) {
+      expect(COLLECTION.some((dish) => dish.id === id)).toBe(true);
+      expect(parse_recipe(R[id]).note).toMatch(/reference:.*https:\/\//i);
+      const cover = readFileSync(new URL(`../../../data/curated-photos/${id}.jpg`, import.meta.url));
+      expect(createHash("sha256").update(cover).digest("hex")).not.toBe(old_hash);
+    }
   });
   it("Shaft's description matches its dairy-free ingredients", () => {
     const shaft = parse_recipe(R["shaft"]);

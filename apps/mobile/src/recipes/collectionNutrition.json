@@ -398,6 +398,37 @@
       "notes": []
     }
   },
+  "03c4b92b0b": {
+    "servings": 4,
+    "plant": {
+      "qualifying_g": 1375,
+      "dish_g": 1501,
+      "share": 0.916,
+      "per_serving_g": 344,
+      "plants": 4,
+      "veg_per_serving_g": 216,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 493.1,
+        "protein_g": 15.7,
+        "carbs_g": 71.0,
+        "fat_g": 19.3,
+        "saturated_fat_g": 9.2,
+        "fiber_g": 10.1,
+        "sugar_g": 22.7,
+        "sodium_mg": 198.2
+      },
+      "at_least": ["calories", "fat_g", "saturated_fat_g", "sodium_mg"],
+      "left_out": ["Scotch bonnet chile, minced, or less to taste (no USDA data)"],
+      "notes": [
+        "'Scotch bonnet chile, minced, or less to taste': worked out with the first option, scotch bonnet",
+        "black-eyed peas: canned or cooked, worked out from USDA's dry food at its cooked weight",
+        "oil soaked up in frying isn't counted"
+      ]
+    }
+  },
   "041629f70e": {
     "servings": 4,
     "plant": {
@@ -9151,6 +9182,33 @@
         "green olives: sodium varies by brand; USDA's typical value is used",
         "lima beans: drained, counted per gram with USDA's canned (solids and liquid) values"
       ]
+    }
+  },
+  "56c6281804": {
+    "servings": 1,
+    "plant": {
+      "qualifying_g": 0,
+      "dish_g": 11,
+      "share": 0.0,
+      "per_serving_g": 0,
+      "plants": 0,
+      "veg_per_serving_g": 0,
+      "fruit_per_serving_g": 0
+    },
+    "nutrition": {
+      "per_serving": {
+        "calories": 155.2,
+        "protein_g": 0.0,
+        "carbs_g": 6.7,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 4.7,
+        "sodium_mg": 3.3
+      },
+      "at_least": [],
+      "left_out": ["Peychaud's bitters (no USDA data)", "lemon twist, for garnish"],
+      "notes": []
     }
   },
   "57127a9709": {
