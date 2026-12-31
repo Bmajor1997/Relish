@@ -34,6 +34,8 @@ scales(1)
 for wait in (20, 4):
     d.shell(f"am force-stop {d.PACKAGE}")
     d.shell(f"am start -W -n {d.PACKAGE}/.MainActivity", timeout=90)
+    time.sleep(8)
+    d.press(540, 1629)  # Continue in test mode
     time.sleep(wait)
     subprocess.run(["adb", "logcat", "-c"])
     small(f"{wait}-before.png")
