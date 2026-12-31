@@ -123,15 +123,17 @@ beforeEach(() => {
 
 it("says what's missing, then saves a typed recipe to My Recipes and opens it", async () => {
   await render();
-  expect(tree.root.findAllByProps({ testID: "own-recipe-cover-initial" })).toHaveLength(0);
+  const engraved = () =>
+    tree.root.findAllByProps({ testID: "own-recipe-cover-name" }).map((node) => String(node.props.children).replace(/\n/g, " "));
+  expect(engraved()).toEqual(["My Recipe"]);
   await press("Save to My Recipes");
   expect(shown()).toContain("Add a name, at least one ingredient and at least one step.");
   expect(mocks.save_own).not.toHaveBeenCalled();
 
   await type_in("Name", "Test Hake Stew");
-  expect(tree.root.findAllByProps({ testID: "own-recipe-cover-initial" })[0].props.children).toBe("T");
+  expect(engraved()).toEqual(["Test Hake Stew"]);
   await type_in("Name", "Nana's Stew");
-  expect(tree.root.findAllByProps({ testID: "own-recipe-cover-initial" })[0].props.children).toBe("N");
+  expect(engraved()).toEqual(["Nana's Stew"]);
   await type_in("Ingredients", "2 lb beef chuck\n1 cup milk");
   await type_in("Steps", "Brown the beef.\nSimmer for 2 hours.");
   await type_in("Serves", "6x");

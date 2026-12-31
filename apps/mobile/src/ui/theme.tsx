@@ -6,7 +6,7 @@ import { pressed_style } from "./pressed";
 import { type AccentColor, DARK_COLORS, LIGHT_COLORS, palette_for, type Palette, type Scheme } from "./palette";
 
 /** Serif display font for titles (Fraunces, loaded in the root layout). Body text stays in the phone's own font. */
-export const fonts = { display: "Fraunces_600SemiBold", displayMedium: "Fraunces_500Medium" };
+export const fonts = { display: "Fraunces_600SemiBold", displayMedium: "Fraunces_500Medium", script: "DancingScript_600SemiBold" };
 
 export { type AccentColor, DARK_COLORS, LIGHT_COLORS, type Palette, type Scheme };
 

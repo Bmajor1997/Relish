@@ -954,11 +954,11 @@ it("shows a dash for times someone's own recipe leaves out, and no total", async
   expect(shown).toContain("—");
 });
 
-it("puts the recipe initial on the default cover when opening a personal recipe without a photo", async () => {
+it("engraves the recipe name on the default cover when opening a personal recipe without a photo", async () => {
   const own = { ...PASTA, title: "Test Hake Stew" };
   await open(ready(own, "meal", { guesses: [], savedId: "own1", mine: true }));
-  const initials = tree!.root.findAllByProps({ testID: "own-recipe-cover-initial" });
-  expect(initials.map((item) => item.props.children)).toEqual(["T"]);
+  const names = tree!.root.findAllByProps({ testID: "own-recipe-cover-name" });
+  expect(names.map((item) => String(item.props.children).replace(/\n/g, " "))).toEqual(["Test Hake Stew"]);
 });
 
 describe("the Lighter version", () => {
