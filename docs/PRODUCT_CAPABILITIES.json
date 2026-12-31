@@ -509,20 +509,47 @@
           "screen"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-OWN-001-A4",
+        "text": "A personal recipe without a photo shows its own name on the recipe journal cover while typing, in Kitchen and when opened",
+        "covers": [
+          "screen"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
       "apps/mobile/src/app/my-recipe.tsx",
-      "apps/mobile/src/saved/ownRecipe.ts"
+      "apps/mobile/src/saved/ownRecipe.ts",
+      "apps/mobile/src/saved/OwnRecipeCover.tsx",
+      "apps/mobile/src/saved/ownRecipeCoverLayout.ts"
     ],
     "verification": [
+      {
+        "path": "apps/mobile/tests/kitchenSaved.component.test.ts",
+        "case": "uses the personal cover as a fallback after trying the user's own photo",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-OWN-001-A4"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/recipeFixes.component.test.ts",
+        "case": "engraves the recipe name on the default cover when opening a personal recipe without a photo",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-OWN-001-A4"
+        ]
+      },
       {
         "path": "apps/mobile/tests/myRecipeScreen.component.test.ts",
         "case": "says what's missing, then saves a typed recipe to My Recipes and opens it",
         "runner": "separate",
         "criteria": [
           "RELISH-OWN-001-A1",
-          "RELISH-OWN-001-A2"
+          "RELISH-OWN-001-A2",
+          "RELISH-OWN-001-A4"
         ]
       },
       {

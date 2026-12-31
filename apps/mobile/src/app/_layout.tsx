@@ -1,5 +1,6 @@
 import { UpdateNotice } from "../UpdateNotice";
 // Import only the two weights used, so the other 16 font files stay out of the app.
+import { DancingScript_600SemiBold } from "@expo-google-fonts/dancing-script/600SemiBold";
 import { Fraunces_500Medium } from "@expo-google-fonts/fraunces/500Medium";
 import { Fraunces_600SemiBold } from "@expo-google-fonts/fraunces/600SemiBold";
 import { useFonts } from "expo-font";
@@ -61,7 +62,7 @@ function Screens() {
   const toured = onboarding.values.done;
   const { colors } = useTheme();
   // If the fonts fail to load, the app still works with the phone's own font.
-  const [fontsLoaded, fontError] = useFonts({ Fraunces_500Medium, Fraunces_600SemiBold });
+  const [fontsLoaded, fontError] = useFonts({ DancingScript_600SemiBold, Fraunces_500Medium, Fraunces_600SemiBold });
   if (!ready || !onboarding.loaded || (!fontsLoaded && !fontError)) {
     return (
       <View style={{ flex: 1, backgroundColor: colors.background, justifyContent: "center" }}>

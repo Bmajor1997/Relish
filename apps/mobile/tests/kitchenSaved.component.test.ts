@@ -231,13 +231,14 @@ it("uses the personal cover as a fallback after trying the user's own photo", as
     { ...recipe("Test Hake Stew"), mine: true, photo_uri: uri },
   ]);
   await render();
-  const initials = () => tree.root.findAllByProps({ testID: "own-recipe-cover-initial" }).map((node) => node.props.children);
-  expect(initials()).toEqual(["M"]);
+  const names = () =>
+    tree.root.findAllByProps({ testID: "own-recipe-cover-name" }).map((node) => String(node.props.children).replace(/\n/g, " "));
+  expect(names()).toEqual(["My Stew"]);
   expect(tree.root.findAllByProps({ testID: "recipe-cover-icon" }).length).toBeGreaterThan(0);
 
   const photo = tree.root.findAllByProps({ resizeMode: "cover" }).find((node) => (node.props.source as { uri?: string })?.uri === uri);
   expect(photo).toBeTruthy();
   await act(async () => (photo!.props.onError as () => void)());
-  expect(initials()).toEqual(["M", "T"]);
+  expect(names()).toEqual(["My Stew", "Test Hake Stew"]);
   expect(tree.root.findAllByProps({ testID: "recipe-cover-icon" }).length).toBeGreaterThan(0);
 });

@@ -1,41 +1,39 @@
 import { Image, StyleSheet, Text, View } from "react-native";
 import { fonts } from "../ui/theme";
+import { ENGRAVING, engraving_layout } from "./ownRecipeCoverLayout";
 
 const cover_source: number = require("../../assets/own-recipe-cover.jpg");
 
-function recipe_initial(title: string): string {
-  const first = title.normalize("NFC").match(/\p{L}\p{M}*/u)?.[0] ?? "";
-  const uppercase = first.toUpperCase().normalize("NFC");
-  return /^\p{L}\p{M}*$/u.test(uppercase) ? uppercase : first;
-}
-
+/** The cover of someone's own recipe without a photo: a leather recipe journal with the recipe's name engraved on it. */
 export function OwnRecipeCover({ title, width, height }: { title: string; width: number; height: number }) {
-  const initial = recipe_initial(title);
-  const font_size = Math.round(Math.min(width, height) * 0.3);
+  const name = engraving_layout(title, width, height);
   return (
     <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[styles.cover, { width, height }]}>
       <Image source={cover_source} resizeMode="cover" style={[StyleSheet.absoluteFill, { width, height }]} accessible={false} />
-      {!!initial && (
-        <Text
-          allowFontScaling={false}
-          testID="own-recipe-cover-initial"
-          style={[styles.initial, { fontSize: font_size, lineHeight: Math.ceil(font_size * 1.18) }]}
-        >
-          {initial}
-        </Text>
-      )}
+      <Text
+        allowFontScaling={false}
+        numberOfLines={name.lines}
+        testID="own-recipe-cover-name"
+        style={[styles.name, { left: name.left, top: name.top, width: name.width, fontSize: name.font_size, lineHeight: name.line_height }]}
+      >
+        {name.text}
+      </Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  cover: { alignItems: "center", justifyContent: "center" },
-  initial: {
-    color: "#FFF4D6",
-    fontFamily: fonts.display,
+  cover: { overflow: "hidden" },
+  // Gold foil pressed into the leather: the dark edge above it reads as depth.
+  name: {
+    position: "absolute",
+    textAlign: "center",
+    transform: [{ rotate: `${ENGRAVING.tilt}deg` }],
+    color: "#E3B262",
+    fontFamily: fonts.script,
     includeFontPadding: false,
-    textShadowColor: "#6F281D",
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 2,
+    textShadowColor: "#1E0B06",
+    textShadowOffset: { width: 0, height: -1 },
+    textShadowRadius: 1,
   },
 });
