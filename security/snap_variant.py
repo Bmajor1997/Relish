@@ -2,7 +2,7 @@ import sys
 p='apps/mobile/src/camera/CameraSheet.tsx'; s=open(p).read()
 def r(a,b):
     global s; assert a in s,a; s=s.replace(a,b,1)
-r("  if (!mounted) return null;\n", "  console.log(`SNAP render visible=${visible} mounted=${mounted}`);\n  if (!mounted) return null;\n")
+r("  if (!visible && !mounted) return null;\n", "  console.log(`SNAP render visible=${visible} mounted=${mounted}`);\n  if (!visible && !mounted) return null;\n")
 r("    if (visible) {\n      slide.setValue(", "    console.log(`SNAP effect visible=${visible} reduce=${reduceMotion}`);\n    if (visible) {\n      slide.setValue(")
 r("    ]).start(({ finished }) => {\n", "    ]).start(({ finished }) => {\n      console.log(`SNAP close ended finished=${finished}`);\n")
 if sys.argv[1]=='fix':
