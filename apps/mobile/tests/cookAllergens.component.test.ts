@@ -13,9 +13,9 @@ const { act, create } = createRequire(import.meta.url)("react-test-renderer") as
 };
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
-const mocks = vi.hoisted(() => ({ current: null as unknown }));
+const mocks = vi.hoisted(() => ({ current: null as unknown, params: {} as { servings?: string } }));
 vi.mock("../src/AppContext", () => ({ useApp: () => ({ current: mocks.current }) }));
-vi.mock("expo-router", () => ({ router: { back: vi.fn() }, useLocalSearchParams: () => ({}) }));
+vi.mock("expo-router", () => ({ router: { back: vi.fn() }, useLocalSearchParams: () => mocks.params }));
 vi.mock("expo-keep-awake", () => ({ useKeepAwake: () => {} }));
 vi.mock("react-native", () => ({
   View: "View",
@@ -54,6 +54,17 @@ async function cook(recipe: Recipe) {
 afterEach(async () => {
   await act(async () => tree?.unmount());
   tree = undefined;
+  mocks.params = {};
+});
+
+it("says which servings a step's amounts are for, only when the servings changed and the step names one", async () => {
+  const recipe = { ...drink([], ["butter"]), servings: 4, steps: ["Brown in 1 tbsp butter.", "Rest."] };
+  mocks.params = { servings: "5" };
+  expect(await cook(recipe)).toContain("Amounts named in the steps are for 4 servings. For 5, go by the ingredients list.");
+  mocks.params = {};
+  expect(await cook(recipe)).not.toContain("Amounts named in the steps");
+  mocks.params = { servings: "5" };
+  expect(await cook({ ...recipe, steps: ["Heat to 165°F for 5 minutes."] })).not.toContain("Amounts named in the steps");
 });
 
 it("shows the May-contain line that the recipe screen and shared text show", async () => {

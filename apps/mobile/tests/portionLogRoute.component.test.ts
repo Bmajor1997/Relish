@@ -42,6 +42,7 @@ vi.mock("react-native", () => ({
   AppState: { addEventListener: () => ({ remove: () => undefined }) },
   Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   Platform: { OS: "android" },
+  AccessibilityInfo: { isScreenReaderEnabled: vi.fn(async () => false), announceForAccessibility: vi.fn() },
   View: "View",
   Text: "Text",
   TextInput: "TextInput",
@@ -74,6 +75,7 @@ const { parse_recipe } = await import("../src/recipes/parse");
 const { create_portion_log, local_at } = await import("../src/log/portionLog");
 type LogEntry = import("../src/log/portionLog").LogEntry;
 const { AddToLog } = await import("../src/log/AddToLog");
+const { UNDO_MS } = await import("../src/ui/UndoBar");
 const { LogView } = await import("../src/log/LogView");
 const { default: LogEntryScreen } = await import("../src/app/log-entry");
 const { NutritionPanel, per_serving_basis } = await import("../src/recipes/NutritionPanel");
@@ -366,7 +368,7 @@ it("Undo expiry cannot close a recipe opened above the deleted log entry", async
     expect(mocks.back).toHaveBeenCalledTimes(1);
     mocks.back.mockClear();
     await act(async () => {
-      vi.advanceTimersByTime(5000);
+      vi.advanceTimersByTime(UNDO_MS);
     });
     expect(mocks.back).not.toHaveBeenCalled();
     expect(JSON.stringify(screen.toJSON())).not.toContain("isn't in your log any more");

@@ -35,6 +35,7 @@ vi.mock("expo-router", () => ({
 vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
 vi.mock("expo-linear-gradient", () => ({ LinearGradient: "Gradient" }));
 vi.mock("react-native", () => ({
+  AccessibilityInfo: { isScreenReaderEnabled: vi.fn(async () => false), announceForAccessibility: vi.fn() },
   View: "View",
   Text: "Text",
   Pressable: "Pressable",

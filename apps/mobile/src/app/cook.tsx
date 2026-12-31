@@ -6,6 +6,7 @@ import { useApp } from "../AppContext";
 import { possible_allergen_line } from "../recipes/allergenRisk";
 import { format_ingredient } from "../recipes/format";
 import { scale_amount } from "../recipes/scale";
+import { step_amounts_note } from "../recipes/stepAmounts";
 import { Button, useTheme } from "../ui/theme";
 
 function KeepScreenAwake() {
@@ -41,6 +42,7 @@ export default function CookScreen() {
   const maybeAllergens = possible_allergen_line(recipe);
   const servings = Math.max(1, Math.min(50, Number(selectedServings) || recipe.servings || 1));
   const factor = servings / (recipe.servings || 1);
+  const steps_note = step_amounts_note(recipe.steps.slice(step, step + 1), recipe.servings, servings);
   // Whole minutes only: "0" or "0.5" would finish the moment it starts.
   const timer_minutes = Math.floor(Number(minutes));
   const timer_ready = timer_minutes >= 1 && timer_minutes <= 999;
@@ -71,6 +73,7 @@ export default function CookScreen() {
       <Text style={{ color: colors.text, fontSize: 24, lineHeight: 36 }} accessibilityLiveRegion="polite">
         {recipe.steps[step] ?? "No steps available."}
       </Text>
+      {!!steps_note && <Text style={type.muted}>{steps_note}</Text>}
       <View style={{ flexDirection: "row", gap: 12 }}>
         <View style={{ flex: 1 }}>
           <Button label="Back" variant="secondary" disabled={step === 0} onPress={() => set_step(Math.max(0, step - 1))} />

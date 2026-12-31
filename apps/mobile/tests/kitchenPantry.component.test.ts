@@ -48,6 +48,7 @@ vi.mock("react-native", () => ({
     },
   },
   Image: "Image",
+  AccessibilityInfo: { isScreenReaderEnabled: vi.fn(async () => false), announceForAccessibility: vi.fn() },
   View: "View",
   Text: "Text",
   Pressable: "Pressable",

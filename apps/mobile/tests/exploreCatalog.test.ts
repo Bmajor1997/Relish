@@ -141,7 +141,17 @@ it("exposes collections and resets incompatible filters on kind/collection chang
     collection: "quick" as const,
     sort: "quickest" as const,
   };
-  expect(filters_for_kind(narrowed, "cocktail")).toEqual({ ...DEFAULT_EXPLORE_FILTERS, kind: "cocktail", sort: "quickest" });
+  expect(filters_for_kind(narrowed, "cocktail")).toEqual({
+    ...DEFAULT_EXPLORE_FILTERS,
+    kind: "cocktail",
+    sort: "quickest",
+    diet_aside: "vegan",
+  });
+  // The diet is not claimed for drinks, and comes back with Meals.
+  const back = filters_for_kind(filters_for_kind(narrowed, "cocktail"), "meal");
+  expect(back).toMatchObject({ kind: "meal", diet: "vegan" });
+  expect(back.diet_aside).toBeUndefined();
+  expect(filters_for_kind(DEFAULT_EXPLORE_FILTERS, "meal").diet).toBeNull();
   expect(filters_for_collection(narrowed, "classics")).toEqual({
     ...DEFAULT_EXPLORE_FILTERS,
     kind: "cocktail",

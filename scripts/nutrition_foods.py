@@ -100,14 +100,16 @@ FOODS = [
     F("cream liqueur", r"\birish cream\b|\bcream liqueur\b|\bbaileys\b", "Alcoholic beverage, liqueur, coffee with cream, 34 proof", "liquid", state="as sold",
       cup="fl oz"),
     F("creme de menthe", r"\bcr[eè]me de menthe\b|\bcr[eè]me de cacao\b", "Alcoholic beverage, creme de menthe, 72 proof", "liquid", state="as sold", cup="fl oz"),
-    F("liqueur", r"\bliqueurs?\b|\bcointreau\b|\btriple sec\b|\bcura[cç]ao\b|\bgrand marnier\b|\bcampari\b|\baperol\b|\bcynar\b|\bamaro\b|"
+    # A flavor belongs to the drink's name: "orange liqueur" and "apple schnapps" are never the fruit.
+    F("liqueur", r"\b(?:(?:sour |green )?apple|orange|pear|banana|peach|melon|ginger|egg|elderflower|hazelnut|caraway)[- ](?:liqueurs?|schnapps|cura[cç]ao)\b|"
+      r"\bk[uü]mmel\b|\bliqueurs?\b|\bcointreau\b|\btriple sec\b|\bcura[cç]ao\b|\bgrand marnier\b|\bcampari\b|\baperol\b|\bcynar\b|\bamaro\b|"
       r"\bfernet(?:-branca)?\b|\bchartreuse\b|\bb[ée]n[ée]dictine\b|\bgalliano\b|\bst[- ]germain\b|\bchambord\b|\bcr[eè]me de (?:cassis|violette|m[uû]re|"
       r"peche|pêche|banane|noyaux)\b|\bamaretto\b|\bschnapps\b|\bvelvet falernum\b|\bfalernum\b(?! syrup)|\bdrambuie\b|\ballspice dram\b|\bj[äa]germeister\b|\bsloe gin\b|"
       r"\bapricot brandy\b|\bmaraschino\b(?! cherr)|\bsouthern comfort\b|\bfrangelico\b|\bdisaronno\b|\blicor 43\b|\bheering\b|\bpimm'?s\b|"
       r"\bpastis\b|\bsambuca\b|\blimoncello\b|\bamer picon\b|\bpunt e mes\b|\baperitivo\b|\bsuze\b|\bstrega\b|\baverna\b|\bmontenegro\b|\bramazzotti\b",
       None, "other", state="as sold", cup=250, tbsp=15.6, parts=[("Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof", 0.6),
                                                 ("Sugars, granulated", 0.28)]),
-    F("sweet wine", r"\bsweet vermouth\b|\b(?:vegan )?(?:sweet |red |rosso |ruby |tawny )?(?:vermouth rosso|port)\b(?! wine vinegar)|\bcream sherry\b|"
+    F("sweet wine", r"\bginger wine\b|\bsweet vermouth\b|\b(?:vegan )?(?:sweet |red |rosso |ruby |tawny )?(?:vermouth rosso|port)\b(?! wine vinegar)|\bcream sherry\b|"
       r"\boloroso\b|\blillet\b|\bcocchi\b|\bdubonnet\b|\b(?:vegan )?sweet vermouth\b|\bblanc vermouth\b|\bbianco vermouth\b|\bvermouth\b(?=.*\b(?:sweet|rosso|red)\b)",
       "Alcoholic beverage, wine, dessert, sweet", "liquid", state="as sold", cup="fl oz"),
     F("dry wine", r"\bdry vermouth\b|\bvermouth\b|\b(?:fino|manzanilla|amontillado|dry) sherry\b|\bsherry\b(?! vinegar)",
@@ -116,7 +118,7 @@ FOODS = [
       "Alcoholic beverage, wine, table, white", "liquid", state="as sold", cup="fl oz"),
     F("overproof spirit", r"\boverproof\b|\bcask[- ]strength\b|\bbottled[- ]in[- ]bond\b|\b100[- ]proof\b",
       "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 100 proof", "liquid", state="as sold", cup="fl oz"),
-    F("spirit", r"\b(?:gin|genever|jenever|vodka|rum|rhum|cacha[cç]a|tequila|mezcal|whiske?y|bourbon|rye|scotch|brandy|cognac|armagnac|calvados|"
+    F("spirit", r"\b(?:(?:apple|pear|plum) brandy|(?:100% )?(?:blue )?agave tequila|(?:vanilla|citrus|pepper|cucumber) vodka|bacon-(?:washed|infused) (?:bourbon|whiske?y)|gin|genever|jenever|vodka|rum|rhum|cacha[cç]a|tequila|mezcal|whiske?y|bourbon|rye|scotch|brandy|cognac|armagnac|calvados|"
       r"applejack|pisco|aquavit|akvavit|absinthe|shochu|soju|grappa|aguardiente|sotol|baijiu|eau de vie|kirsch(?:wasser)?|slivovitz)\b(?! bread| flour| vinegar| extract| flavou?ring)",
       "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof", "liquid", state="as sold", cup="fl oz"),
     F("ginger beer", r"\bginger (?:beer|ale)\b", "Beverages, carbonated, ginger ale", "liquid", state="as sold", cup="fl oz"),
@@ -907,7 +909,7 @@ FOODS = [
     F("yeast", r"\byeast\b(?! extract)", "Leavening agents, yeast, baker's, active dry", "seasoning", tsp="tsp"),
     F("espresso", r"\bespresso\b", "Beverages, coffee, brewed, espresso, restaurant-prepared", "liquid", cup="fl oz"),
     F("coffee", r"\bcoffee\b", "Beverages, coffee, brewed, prepared with tap water", "liquid", cup="cup"),
-    F("beer", r"\bbeer\b|\bguinness\b|\blager\b|\bstout\b|\bpilsner\b", "Alcoholic beverage, beer, regular, all", "liquid", cup="fl oz", can_oz=12),
+    F("beer", r"\bhard (?:apple )?cider\b|\bbeer\b|\bguinness\b|\blager\b|\bstout\b|\bpilsner\b", "Alcoholic beverage, beer, regular, all", "liquid", cup="fl oz", can_oz=12),
     F("dashi", r"\b(?:kombu )?dashi\b", None, "liquid", cup=240, pending="dashi"),
     F("pomegranate molasses", r"\bpomegranate molasses\b|\bmolasses\b", "Molasses", "sweetener", cup="cup", tbsp="serving 1 tbsp"),
     F("small herbs", r"\bginseng\b|\bvanilla bean\b|\bcurry leaves\b|\bpandan\b|\bgalangal\b|\bguascas\b|\bkaffir lime|\bmakrut\b|\bdried limes?\b|\bloomi\b|\bkaffir\b|\blime leaf|\blime leaves\b|\bherbes de provence\b|\bsichuan pepper|\bsansho\b|\bajwain\b|\bstar anise\b|\bjuniper\b|\bsumac\b|\bza'atar\b|\baleppo\b|\bshichimi\b|\bwasabi\b|\buziza\b|\bepazote\b",

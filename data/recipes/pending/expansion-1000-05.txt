@@ -261,7 +261,7 @@ T Frozen peeled yuca saves time and is already cleaned.
 T Frying safety: pat the yuca dry before frying, keep a lid nearby and never leave hot oil unattended.
 S Curtido keeps, refrigerated, for 1 week and gets better. Boiled yuca keeps 2 days; fry just before serving.
 
-@ cuban-picadillo | Cuban Picadillo | 6 | 15 | 30 | - | Cuba's savory-sweet ground beef hash simmered with sofrito, tomato, cumin, green olives and raisins. Served with white rice, black beans and fried plantains.
+@ cuban-picadillo | Cuban Picadillo | 6 | 15 | 30 | - | Cuba's savory-sweet ground beef hash simmered with sofrito, tomato, cumin, green olives and raisins. Served with white rice.
 - 2 | lb | ground beef
 - 2 | tbsp | olive oil
 - 1 | | yellow onion, finely chopped

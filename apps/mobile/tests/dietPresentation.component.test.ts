@@ -18,7 +18,11 @@ vi.mock("react-native", () => ({
   Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   ActivityIndicator: "Spinner",
   StyleSheet: { create: (s: unknown) => s },
-  AccessibilityInfo: { announceForAccessibility: vi.fn(), sendAccessibilityEvent: vi.fn() },
+  AccessibilityInfo: {
+    isScreenReaderEnabled: vi.fn(async () => false),
+    announceForAccessibility: vi.fn(),
+    sendAccessibilityEvent: vi.fn(),
+  },
 }));
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ bottom: 0 }) }));
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
