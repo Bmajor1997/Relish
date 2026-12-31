@@ -4,9 +4,9 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
-- Meals: 1002; recipes including vegetarian and vegan versions: 1419
-- With nutrition: 1225 (86%)
-- With Plant-packed quantities: 1295 (91%)
+- Meals: 1002; recipes including vegetarian and vegan versions: 1420
+- With nutrition: 1219 (86%)
+- With Plant-packed quantities: 1296 (91%)
 - Meeting the quantity thresholds: 143
 
 ## Lines that need a food mapping or an amount
@@ -105,15 +105,12 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no weight for a slice of pear: 1  thin pear slice
 - 1 × no food mapping: 1/4 oz Islay single malt, to float
 - 1 × no exact USDA food yet: bones simmered for stock (what they give the broth isn't known): 4 lb beef bones (knuckle and marrow)
-- 1 × no exact USDA food yet: oxtail: 1 lb oxtail if you can find it
 - 1 × no weight for one strawberries: 2  strawberries, sliced
 - 1 × no food mapping: 1  thin red-plum fan, for garnish
 - 1 × no food mapping: 1 oz passion fruit puree
 - 1 × no food mapping: 1 tsp fresh passionfruit pulp
 - 1 × no food mapping: coleslaw, to serve
-- 1 × no weight for one raspberries: 5  raspberries
 - 1 × no food mapping: raspberry garnish
-- 1 × no weight for one raspberries: 6  raspberries
 - 1 × no food mapping: 1 drop food-grade rosewater
 - 1 × no food mapping: 2  blackberries, to garnish
 - 1 × no food mapping: 2 oz unsweetened plum juice

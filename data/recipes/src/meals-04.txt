@@ -170,7 +170,8 @@ T Sunny-side-up eggs have runny yolks. For anyone pregnant, older or with a weak
 - 2 | cups | beef broth
 - 2 | tbsp | tomato paste
 - 3 | cloves | garlic
-- 2 | sprigs | thyme and 1 bay leaf
+- 2 | sprigs | thyme
+- 1 | | bay leaf
 - 2 | | carrots, sliced
 - 12 | oz | pearl onions, peeled
 - 12 | oz | mushrooms, quartered
@@ -208,7 +209,8 @@ T Sunny-side-up eggs have runny yolks. For anyone pregnant, older or with a weak
 - 1 | cup | chicken broth
 - 2 | tbsp | tomato paste
 - 3 | cloves | garlic
-- 2 | sprigs | thyme and 1 bay leaf
+- 2 | sprigs | thyme
+- 1 | | bay leaf
 - 10 | oz | mushrooms, quartered
 - 10 | oz | pearl onions
 - 2 | tbsp | butter
@@ -320,6 +322,7 @@ W 60 | marinating
 - 1 | tbsp | berbere spice (optional)
 - 2 | sprigs | rosemary
 - | | salt and injera
+T Injera is made from teff but many store-bought kinds also contain wheat or barley; check the label if you avoid gluten.
 # Sear the beef in a very hot skillet with half the butter until browned. Remove.
 # Cook the onion, jalapeños, garlic and ginger in the remaining butter.
 # Return the beef with the berbere and rosemary and toss 2 to 3 minutes.
@@ -773,7 +776,8 @@ T The egg cooks only briefly in the stew. For anyone pregnant, older or with a w
 - 2 1/2 | lb | beef chuck, cubed
 - 8 | | shallots
 - 6 | cloves | garlic
-- 2 | inch | ginger and 2 inch galangal
+- 2 | inch | ginger
+- 2 | inch | galangal
 - 10 | | dried red chiles, soaked
 - 3 | stalks | lemongrass
 - 1 | tsp | turmeric
@@ -991,7 +995,8 @@ W 60 | rising
 - 2 | | tomatoes, quartered
 - 1/3 | cup | soy sauce
 - 2 | tbsp | Shaoxing wine
-- 3 | | star anise and 1 cinnamon stick
+- 3 | | star anise
+- 1 | | cinnamon stick
 - 1 1/2 | lb | fresh thick wheat noodles
 - 4 | | baby bok choy
 # Blanch the beef 5 minutes and rinse.
@@ -1076,7 +1081,8 @@ W 30 | resting the batter
 - 6 | | poblano chiles
 - 1 | lb | ground pork and beef
 - 1 | | onion, chopped
-- 1 | | apple and 1 pear, diced
+- 1 | | apple, diced
+- 1 | | pear, diced
 - 1 | | peach or plantain, diced
 - 1/4 | cup | raisins
 - 1/4 | cup | slivered almonds
@@ -1145,6 +1151,7 @@ W 30 | resting the batter
 - 1 | cup | chicken broth
 - 6 | | hard-boiled eggs, peeled and scored
 - | | salt and injera
+T Injera is made from teff but many store-bought kinds also contain wheat or barley; check the label if you avoid gluten.
 # Rub the chicken with lemon juice and salt.
 # Cook the onions in a dry pot over low heat 20 minutes, stirring, until soft and reduced.
 # Add the niter kibbeh, berbere, garlic and ginger and cook 10 minutes.

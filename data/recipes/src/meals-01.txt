@@ -1,4 +1,4 @@
-@ fish-and-chips | Fish and Chips | 4 | 25 | 30 | fish, wheat | Crisp beer-battered white fish with thick-cut fries, British style.
+@ fish-and-chips | Fish and Chips | 4 | 25 | 30 | eggs, fish, wheat | Crisp beer-battered white fish with thick-cut fries, British style.
 - 2 | lb | russet potatoes, cut into thick fries
 - 1 1/2 | lb | cod or haddock fillets, cut into 4 pieces
 - 1 | cup | all-purpose flour, plus extra for dusting

@@ -1497,7 +1497,12 @@
     {
      "amount": "1 1/2",
      "unit": "cups",
-     "item": "coconut milk, plus 1/4 cup thick coconut cream for topping"
+     "item": "coconut milk"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "thick coconut cream, for topping"
     },
     {
      "amount": "1",
@@ -1620,7 +1625,12 @@
      {
       "amount": "1 1/2",
       "unit": "cups",
-      "item": "coconut milk, plus 1/4 cup thick coconut cream for topping"
+      "item": "coconut milk"
+     },
+     {
+      "amount": "1/4",
+      "unit": "cup",
+      "item": "thick coconut cream, for topping"
      },
      {
       "amount": "1",
@@ -1740,7 +1750,12 @@
      {
       "amount": "1 1/2",
       "unit": "cups",
-      "item": "coconut milk, plus 1/4 cup thick coconut cream for topping"
+      "item": "coconut milk"
+     },
+     {
+      "amount": "1/4",
+      "unit": "cup",
+      "item": "thick coconut cream, for topping"
      },
      {
       "amount": "1",
@@ -2137,7 +2152,7 @@
     "glass": "highball glass",
     "garnish": "apple slice",
     "alcoholic": true,
-    "non_alcoholic_version": "replace whiskey with 1 1/2 oz additional non-alcoholic apple cider."
+    "non_alcoholic_version": "Replace whiskey with 1 1/2 oz additional non-alcoholic apple cider."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -4935,7 +4950,12 @@
     {
      "amount": "2",
      "unit": "sprigs",
-     "item": "thyme and 1 bay leaf"
+     "item": "thyme"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "bay leaf"
     },
     {
      "amount": "2",
@@ -7969,7 +7989,7 @@
     "glass": "rocks glass",
     "garnish": "blackberry and sage",
     "alcoholic": true,
-    "non_alcoholic_version": "use 2 oz alcohol-free whiskey alternative."
+    "non_alcoholic_version": "Use 2 oz alcohol-free whiskey alternative."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -8303,7 +8323,7 @@
     "glass": "highball glass",
     "garnish": "",
     "alcoholic": true,
-    "non_alcoholic_version": "use alcohol-free tequila alternative."
+    "non_alcoholic_version": "Use alcohol-free tequila alternative."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -8752,7 +8772,7 @@
     "glass": "highball glass",
     "garnish": "",
     "alcoholic": true,
-    "non_alcoholic_version": "use an alcohol-free gin alternative."
+    "non_alcoholic_version": "Use an alcohol-free gin alternative."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -9067,7 +9087,12 @@
     {
      "amount": "1/2",
      "unit": "tsp",
-     "item": "ground black pepper, plus 1 tsp for the dip"
+     "item": "ground black pepper"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "ground black pepper, for the dip"
     },
     {
      "amount": "3",
@@ -9517,7 +9542,12 @@
     {
      "amount": "1/4",
      "unit": "cup",
-     "item": "olive oil, plus 1/3 cup for the rouille"
+     "item": "olive oil"
+    },
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "olive oil, for the rouille"
     },
     {
      "amount": "1",
@@ -9537,7 +9567,12 @@
     {
      "amount": "6",
      "unit": "cloves",
-     "item": "garlic, minced, plus 2 cloves for the rouille"
+     "item": "garlic, minced"
+    },
+    {
+     "amount": "2",
+     "unit": "cloves",
+     "item": "garlic, for the rouille"
     },
     {
      "amount": "3",
@@ -13332,9 +13367,14 @@
      "item": "ginger, half sliced and half cut into fine matchsticks"
     },
     {
-     "amount": "4",
+     "amount": "2",
      "unit": "",
-     "item": "green onions, 2 whole and 2 cut into fine shreds"
+     "item": "green onions, left whole"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "green onions, cut into fine shreds"
     },
     {
      "amount": "1/2",
@@ -14596,7 +14636,12 @@
     {
      "amount": "1",
      "unit": "",
-     "item": "head garlic, halved crosswise, plus 4 cloves minced"
+     "item": "head garlic, halved crosswise"
+    },
+    {
+     "amount": "4",
+     "unit": "cloves",
+     "item": "garlic, minced"
     },
     {
      "amount": "2",
@@ -16535,7 +16580,12 @@
     {
      "amount": "1/3",
      "unit": "cup",
-     "item": "powdered sugar, plus 2 tbsp for dusting"
+     "item": "powdered sugar"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "powdered sugar, for dusting"
     },
     {
      "amount": "8",
@@ -20590,7 +20640,12 @@
     {
      "amount": "1/3",
      "unit": "cup",
-     "item": "sugar, plus 2 tbsp for the dishes"
+     "item": "sugar"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "sugar, for the dishes"
     },
     {
      "amount": "6",
@@ -22271,7 +22326,7 @@
     "glass": "highball glass",
     "garnish": "",
     "alcoholic": true,
-    "non_alcoholic_version": "replace rum with 1 1/2 oz coconut water."
+    "non_alcoholic_version": "Replace rum with 1 1/2 oz coconut water."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -22958,7 +23013,12 @@
     {
      "amount": "2",
      "unit": "sprigs",
-     "item": "thyme and 1 bay leaf"
+     "item": "thyme"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "bay leaf"
     },
     {
      "amount": "10",
@@ -23021,7 +23081,12 @@
     {
      "amount": "1",
      "unit": "cup",
-     "item": "all-purpose flour, plus 2 tbsp for dusting"
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "all-purpose flour, for dusting"
     },
     {
      "amount": "3",
@@ -24437,7 +24502,7 @@
     "glass": "rocks glass",
     "garnish": "orange peel",
     "alcoholic": true,
-    "non_alcoholic_version": "use alcohol-free whiskey alternative."
+    "non_alcoholic_version": "Use alcohol-free whiskey alternative."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -25720,7 +25785,7 @@
     "glass": "highball glass",
     "garnish": "cucumber",
     "alcoholic": true,
-    "non_alcoholic_version": "replace vodka with cold water or alcohol-free vodka alternative."
+    "non_alcoholic_version": "Replace vodka with cold water or alcohol-free vodka alternative."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -27836,7 +27901,9 @@
    ],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-   "tips": [],
+   "tips": [
+    "Injera is made from teff but many store-bought kinds also contain wheat or barley; check the label if you avoid gluten."
+   ],
    "make_ahead": "",
    "variations": []
   }
@@ -29646,7 +29713,9 @@
    ],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-   "tips": [],
+   "tips": [
+    "Injera is made from teff but many store-bought kinds also contain wheat or barley; check the label if you avoid gluten."
+   ],
    "make_ahead": "",
    "variations": []
   }
@@ -31134,6 +31203,7 @@
     "Serve with malt vinegar, lemon and tartar sauce."
    ],
    "allergens": [
+    "eggs",
     "fish",
     "wheat"
    ],
@@ -31348,7 +31418,12 @@
     {
      "amount": "1",
      "unit": "cup",
-     "item": "all-purpose flour, plus 1/4 cup for dusting"
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "all-purpose flour, for dusting"
     },
     {
      "amount": "1",
@@ -35331,7 +35406,7 @@
     "glass": "wine glass",
     "garnish": "rosemary sprig",
     "alcoholic": true,
-    "non_alcoholic_version": "replace gin with alcohol-free gin alternative."
+    "non_alcoholic_version": "Replace gin with alcohol-free gin alternative."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [
@@ -37013,12 +37088,22 @@
     {
      "amount": "3",
      "unit": "inch",
-     "item": "ginger, sliced, plus 2 tbsp finely grated ginger, divided"
+     "item": "ginger, sliced"
     },
     {
-     "amount": "6",
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "finely grated ginger, divided"
+    },
+    {
+     "amount": "3",
      "unit": "",
-     "item": "green onions, 3 whole and 3 finely chopped, divided"
+     "item": "green onions, left whole"
+    },
+    {
+     "amount": "3",
+     "unit": "",
+     "item": "green onions, finely chopped, divided"
     },
     {
      "amount": "4",
@@ -37993,7 +38078,7 @@
     "glass": "highball glass",
     "garnish": "",
     "alcoholic": true,
-    "non_alcoholic_version": "omit rum and add 1 1/2 oz chilled hibiscus tea."
+    "non_alcoholic_version": "Omit rum and add 1 1/2 oz chilled hibiscus tea."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -38400,7 +38485,12 @@
     {
      "amount": "3",
      "unit": "",
-     "item": "green onions, cut into 2-inch lengths, plus 1 sliced for garnish"
+     "item": "green onions, cut into 2-inch lengths"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "green onion, sliced, for garnish"
     },
     {
      "amount": "2",
@@ -38617,12 +38707,22 @@
     {
      "amount": "1",
      "unit": "tbsp",
-     "item": "soy sauce, plus 2 tbsp for the soup"
+     "item": "soy sauce"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "soy sauce, for the soup"
     },
     {
      "amount": "2",
      "unit": "tsp",
-     "item": "cornstarch, plus 3 tbsp for the soup"
+     "item": "cornstarch"
+    },
+    {
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "cornstarch, for the soup"
     },
     {
      "amount": "4",
@@ -40381,7 +40481,12 @@
     {
      "amount": "2",
      "unit": "inch",
-     "item": "ginger and 2 inch galangal"
+     "item": "ginger"
+    },
+    {
+     "amount": "2",
+     "unit": "inch",
+     "item": "galangal"
     },
     {
      "amount": "10",
@@ -42481,7 +42586,12 @@
     {
      "amount": "1/3",
      "unit": "cup",
-     "item": "chickpea flour (besan), plus 1 cup for the pakoras"
+     "item": "chickpea flour (besan)"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "chickpea flour (besan), for the pakoras"
     },
     {
      "amount": "1",
@@ -42835,7 +42945,12 @@
     {
      "amount": "1",
      "unit": "tsp",
-     "item": "kosher salt, plus 1 tbsp for the cooking water"
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "kosher salt, for the cooking water"
     },
     {
      "amount": "1/4",
@@ -45630,7 +45745,12 @@
     {
      "amount": "1/2",
      "unit": "cup",
-     "item": "powdered sugar, plus 2 tbsp for dusting"
+     "item": "powdered sugar"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "powdered sugar, for dusting"
     },
     {
      "amount": "2 1/4",
@@ -47747,7 +47867,12 @@
     {
      "amount": "1/2",
      "unit": "tsp",
-     "item": "garam masala, plus 1 tsp for the gravy"
+     "item": "garam masala"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "garam masala, for the gravy"
     },
     {
      "amount": "1",
@@ -48092,7 +48217,7 @@
     "glass": "rocks glass",
     "garnish": "",
     "alcoholic": true,
-    "non_alcoholic_version": "substitute alcohol-free tequila and orange alternatives, or use orange juice for the liqueur."
+    "non_alcoholic_version": "Shake 1 oz mango purée, 1 oz orange juice, 3/4 oz lime juice and 1/4 oz agave syrup with ice. Strain over ice, top with 2 oz soda water and dust lightly with chile powder."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -49398,6 +49523,8 @@
     "Stretch half the dough into a 12-inch round, spread with tomato and top with mozzarella.",
     "Bake 6 to 8 minutes until blistered. Drizzle with oil and top with basil. Repeat with the rest."
    ],
+   "wait_minutes": 45,
+   "wait_for": "heating the pizza stone",
    "allergens": [
     "milk",
     "wheat"
@@ -50142,7 +50269,12 @@
     {
      "amount": "1",
      "unit": "",
-     "item": "apple and 1 pear, diced"
+     "item": "apple, diced"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "pear, diced"
     },
     {
      "amount": "1",
@@ -50302,7 +50434,12 @@
     {
      "amount": "1",
      "unit": "",
-     "item": "white onion, halved, plus 1 finely chopped for serving"
+     "item": "white onion, halved"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "white onion, finely chopped, for serving"
     },
     {
      "amount": "6",
@@ -52478,7 +52615,12 @@
     {
      "amount": "1/2",
      "unit": "",
-     "item": "onion and 3 garlic cloves, roasted"
+     "item": "onion, roasted"
+    },
+    {
+     "amount": "3",
+     "unit": "cloves",
+     "item": "garlic, roasted"
     },
     {
      "amount": "1/2",
@@ -54642,7 +54784,8 @@
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
    "tips": [
-    "Use quick-cooking barley for the stated timing; regular pearl barley needs longer cooking."
+    "Use quick-cooking barley for the stated timing; regular pearl barley needs longer cooking.",
+    "Barley contains gluten, so this dish isn't gluten-free even though it has no wheat."
    ],
    "make_ahead": "Refrigerate leftovers in a covered container for up to 3 days and reheat until steaming hot.",
    "variations": []
@@ -55684,7 +55827,12 @@
     {
      "amount": "",
      "unit": "",
-     "item": "ice, plus 1 large cube for serving"
+     "item": "ice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "large ice cube, for serving"
     }
    ],
    "steps": [
@@ -56728,7 +56876,12 @@
     {
      "amount": "",
      "unit": "",
-     "item": "ice, plus 1 large cube for serving"
+     "item": "ice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "large ice cube, for serving"
     }
    ],
    "steps": [
@@ -58123,7 +58276,12 @@
     {
      "amount": "1/4",
      "unit": "",
-     "item": "white onion, plus 1/2 onion finely chopped, divided"
+     "item": "white onion"
+    },
+    {
+     "amount": "1/2",
+     "unit": "",
+     "item": "white onion, finely chopped, divided"
     },
     {
      "amount": "1/2",
@@ -58148,7 +58306,12 @@
     {
      "amount": "1",
      "unit": "tbsp",
-     "item": "vegetable oil, plus 2 tbsp for griddling"
+     "item": "vegetable oil"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "vegetable oil, for griddling"
     },
     {
      "amount": "6",
@@ -58947,7 +59110,12 @@
     {
      "amount": "1/2",
      "unit": "cup",
-     "item": "olive oil, for frying, plus 2 tbsp"
+     "item": "olive oil, for frying"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "olive oil, for the sauce"
     },
     {
      "amount": "4",
@@ -59026,7 +59194,12 @@
      {
       "amount": "1/2",
       "unit": "cup",
-      "item": "olive oil, for frying, plus 2 tbsp"
+      "item": "olive oil, for frying"
+     },
+     {
+      "amount": "2",
+      "unit": "tbsp",
+      "item": "olive oil, for the sauce"
      },
      {
       "amount": "4",
@@ -59585,7 +59758,12 @@
     {
      "amount": "1/4",
      "unit": "cup",
-     "item": "sugar, for the topping, plus 1 tbsp for sprinkling"
+     "item": "sugar, for the topping"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "sugar, for sprinkling"
     },
     {
      "amount": "2",
@@ -59737,7 +59915,7 @@
     "glass": "highball glass",
     "garnish": "thyme sprig",
     "alcoholic": true,
-    "non_alcoholic_version": "omit vodka and add 1 1/2 oz soda water."
+    "non_alcoholic_version": "Omit vodka and add 1 1/2 oz soda water."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -59884,7 +60062,7 @@
     "glass": "highball glass",
     "garnish": "",
     "alcoholic": true,
-    "non_alcoholic_version": "use alcohol-free whiskey alternative."
+    "non_alcoholic_version": "Use alcohol-free whiskey alternative."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -60459,6 +60637,8 @@
     "Slide the pizza onto the steel and bake 7 to 10 minutes, until the rim is puffed and charred in spots and the cheese is bubbling and browned. If your oven has a broiler, switch it on for the last minute.",
     "Rest 1 minute on a rack so the bottom stays crisp. Finish with olive oil, Parmesan, pepper flakes and basil, then repeat with the second pizza."
    ],
+   "wait_minutes": 45,
+   "wait_for": "heating the pizza stone",
    "allergens": [
     "milk",
     "wheat"
@@ -60875,7 +61055,12 @@
     {
      "amount": "4",
      "unit": "lb",
-     "item": "beef bones (knuckle and marrow), plus 1 lb oxtail if you can find it"
+     "item": "beef bones (knuckle and marrow)"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "oxtail (optional)"
     },
     {
      "amount": "1 1/2",
@@ -61431,7 +61616,7 @@
     "glass": "highball glass",
     "garnish": "lime wedge",
     "alcoholic": true,
-    "non_alcoholic_version": "replace rum with alcohol-free rum alternative."
+    "non_alcoholic_version": "Replace rum with alcohol-free rum alternative."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -64380,7 +64565,12 @@
     {
      "amount": "1/2",
      "unit": "tsp",
-     "item": "kosher salt, plus 1/2 tsp for the custard"
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "kosher salt, for the custard"
     },
     {
      "amount": "1/2",
@@ -64556,12 +64746,22 @@
     {
      "amount": "1/4",
      "unit": "cup",
-     "item": "soy sauce, plus 2 tbsp for the eggs"
+     "item": "soy sauce"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "soy sauce, for the eggs"
     },
     {
      "amount": "3",
      "unit": "tbsp",
-     "item": "mirin, plus 1 tbsp for the eggs"
+     "item": "mirin"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "mirin, for the eggs"
     },
     {
      "amount": "1",
@@ -64781,7 +64981,12 @@
     {
      "amount": "6",
      "unit": "",
-     "item": "fresh raspberries, plus 2 to garnish"
+     "item": "fresh raspberries"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "fresh raspberries, to garnish"
     },
     {
      "amount": "1 1/2",
@@ -64846,7 +65051,12 @@
      {
       "amount": "6",
       "unit": "",
-      "item": "fresh raspberries, plus 2 to garnish"
+      "item": "fresh raspberries"
+     },
+     {
+      "amount": "2",
+      "unit": "",
+      "item": "fresh raspberries, to garnish"
      },
      {
       "amount": "1 1/2",
@@ -65688,6 +65898,8 @@
     "Add the butter, garlic and thyme and baste for 1 to 2 minutes, until 130°F inside for medium-rare.",
     "Rest 8 minutes before slicing."
    ],
+   "wait_minutes": 30,
+   "wait_for": "bringing the steaks to room temperature",
    "allergens": [
     "milk"
    ],
@@ -69639,7 +69851,12 @@
     {
      "amount": "1/2",
      "unit": "cup",
-     "item": "sugar, plus 1 tbsp for sprinkling"
+     "item": "sugar"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "sugar, for sprinkling"
     },
     {
      "amount": "2",
@@ -73361,7 +73578,12 @@
     {
      "amount": "1",
      "unit": "tbsp",
-     "item": "kosher salt, plus 2 tsp for the flour"
+     "item": "kosher salt"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "kosher salt, for the flour"
     },
     {
      "amount": "2",
@@ -74927,7 +75149,7 @@
     "glass": "rocks glass",
     "garnish": "",
     "alcoholic": true,
-    "non_alcoholic_version": "use an alcohol-free tequila alternative."
+    "non_alcoholic_version": "Use an alcohol-free tequila alternative."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -75089,7 +75311,12 @@
     {
      "amount": "3",
      "unit": "tbsp",
-     "item": "sugar, for the biscuits, plus 1 tbsp for sprinkling"
+     "item": "sugar, for the biscuits"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "sugar, for sprinkling"
     },
     {
      "amount": "1",
@@ -75109,7 +75336,12 @@
     {
      "amount": "1",
      "unit": "cup",
-     "item": "heavy cream, for the biscuits, plus 2 tbsp for brushing"
+     "item": "heavy cream, for the biscuits"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "heavy cream, for brushing"
     },
     {
      "amount": "1 1/2",
@@ -76216,7 +76448,12 @@
     {
      "amount": "1",
      "unit": "cup",
-     "item": "fresh or canned pineapple chunks, plus 6 thin rounds of fresh pineapple for grilling"
+     "item": "fresh or canned pineapple chunks"
+    },
+    {
+     "amount": "6",
+     "unit": "",
+     "item": "fresh pineapple rounds, thinly sliced, for grilling"
     },
     {
      "amount": "2",
@@ -76231,7 +76468,12 @@
     {
      "amount": "1/2",
      "unit": "",
-     "item": "white onion, plus 1/2 onion finely chopped, to serve"
+     "item": "white onion"
+    },
+    {
+     "amount": "1/2",
+     "unit": "",
+     "item": "white onion, finely chopped, to serve"
     },
     {
      "amount": "3",
@@ -76361,7 +76603,12 @@
     {
      "amount": "3",
      "unit": "",
-     "item": "star anise and 1 cinnamon stick"
+     "item": "star anise"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "cinnamon stick"
     },
     {
      "amount": "1 1/2",
@@ -77028,7 +77275,12 @@
     {
      "amount": "1",
      "unit": "cup",
-     "item": "all-purpose flour, plus 1/4 cup for dusting"
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "all-purpose flour, for dusting"
     },
     {
      "amount": "1",
@@ -77136,7 +77388,12 @@
      {
       "amount": "1",
       "unit": "cup",
-      "item": "all-purpose flour, plus 1/4 cup for dusting"
+      "item": "all-purpose flour"
+     },
+     {
+      "amount": "1/4",
+      "unit": "cup",
+      "item": "all-purpose flour, for dusting"
      },
      {
       "amount": "1",
@@ -77238,7 +77495,12 @@
      {
       "amount": "1",
       "unit": "cup",
-      "item": "all-purpose flour, plus 1/4 cup for dusting"
+      "item": "all-purpose flour"
+     },
+     {
+      "amount": "1/4",
+      "unit": "cup",
+      "item": "all-purpose flour, for dusting"
      },
      {
       "amount": "1/4",
@@ -78191,7 +78453,12 @@
     {
      "amount": "3",
      "unit": "",
-     "item": "chipotles in adobo, plus 1 tbsp adobo sauce"
+     "item": "chipotles in adobo"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "adobo sauce (from the can of chipotles)"
     },
     {
      "amount": "1",
@@ -78528,7 +78795,12 @@
     {
      "amount": "1",
      "unit": "cup",
-     "item": "all-purpose flour, plus 1 tbsp for the gravy"
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "all-purpose flour, for the gravy"
     },
     {
      "amount": "1/2",
@@ -82669,7 +82941,7 @@
     "glass": "highball glass",
     "garnish": "",
     "alcoholic": true,
-    "non_alcoholic_version": "omit rum and add 1 1/2 oz soda water."
+    "non_alcoholic_version": "Omit rum and add 1 1/2 oz soda water."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -83780,6 +84052,7 @@
     "Serve with a final brush of tare and a sprinkle of shichimi togarashi, if you like."
    ],
    "allergens": [
+    "sesame",
     "soy",
     "wheat"
    ],

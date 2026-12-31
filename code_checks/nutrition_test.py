@@ -49,6 +49,20 @@ class Grams(unittest.TestCase):
         self.assertTrue(lager.pending)
         self.assertEqual(grams("8|oz|lager")[0], "beer")
 
+    def test_alcohol_free_spirits_are_not_counted_as_spirits(self):
+        """An alcohol-free gin and tonic showed the same 172 calories as the regular one (audit of 2026-12-31)."""
+        for item in ("alcohol-free gin", "non-alcoholic whiskey alternative", "alcohol-free tequila alternative",
+                     "alcohol-free red aperitivo", "non-alcoholic sweet vermouth", "zero-proof spirit"):
+            food, _ = match_food(RESOLVED, item)
+            self.assertEqual(food.key, "alcohol-free spirit", item)
+            self.assertTrue(food.pending, item)
+        self.assertEqual(grams("2|oz|gin")[0], "spirit")
+        self.assertEqual(grams("8|oz|non-alcoholic apple cider")[0], "apple juice")
+
+    def test_plain_vermicelli_is_wheat_pasta(self):
+        self.assertEqual(grams("1/4|cup|broken vermicelli")[0], "pasta")
+        self.assertEqual(grams("8|oz|rice vermicelli, soaked")[0], "rice noodles")
+
     def test_raw_produce_uses_usda_household_weights(self):
         self.assertEqual(grams("1||onion, diced"), ("onion", (110.0, 110.0)))
         key, (lo, _) = grams("2||large carrots, diced")
@@ -150,7 +164,7 @@ class Grams(unittest.TestCase):
             "apple brandy": "spirit", "100% agave tequila": "spirit", "vanilla vodka": "spirit",
             "bacon-washed bourbon": "spirit", "orange curaçao or triple sec": "liqueur", "orange liqueur": "liqueur",
             "sour apple schnapps": "liqueur", "pear liqueur": "liqueur", "banana liqueur": "liqueur",
-            "kümmel (caraway liqueur)": "liqueur", "vegan ginger wine": "sweet wine", "dry hard apple cider, chilled": "beer",
+            "kümmel (caraway liqueur)": "liqueur", "vegan ginger wine": "sweet wine", "dry hard apple cider, chilled": "hard cider",
             "orange, sliced": "orange", "apple cider": "apple juice", "bacon": "bacon", "agave syrup": "agave",
         }.items():
             self.assertEqual(match_food(RESOLVED, item)[0].key, food, item)

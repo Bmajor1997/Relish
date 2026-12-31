@@ -24,8 +24,10 @@ V Demi-glace omurice: replace the ketchup on top with a quick brown gravy.
 @ hainanese-chicken-rice | Hainanese Chicken Rice | 6 | 30 | 75 | sesame, soy, wheat | Singapore and Malaysia's beloved hawker dish: silky poached chicken, fragrant rice cooked in chicken fat and broth, a punchy chili-lime sauce, ginger-scallion oil and sweet dark soy.
 - 1 | | whole chicken (about 3 1/2 lb)
 - 1 1/2 | tbsp | kosher salt, divided
-- 3 | inch | ginger, sliced, plus 2 tbsp finely grated ginger, divided
-- 6 | | green onions, 3 whole and 3 finely chopped, divided
+- 3 | inch | ginger, sliced
+- 2 | tbsp | finely grated ginger, divided
+- 3 | | green onions, left whole
+- 3 | | green onions, finely chopped, divided
 - 4 | quarts | water
 - 2 | tbsp | vegetable oil
 - 6 | cloves | garlic, minced, divided
@@ -269,7 +271,8 @@ V Pad kra pao gai: use ground chicken and cook until it reaches 165°F.
 - 1 | tbsp | fish sauce
 - 2 | tsp | sugar
 - 6 | cloves | garlic, minced
-- 1/2 | tsp | ground black pepper, plus 1 tsp for the dip
+- 1/2 | tsp | ground black pepper
+- 1 | tsp | ground black pepper, for the dip
 - 3 | tbsp | vegetable oil, divided
 - 1 | | red onion, cut into wedges
 - 1 | tbsp | unsalted butter
@@ -349,7 +352,8 @@ V Thịt kho: use 1 1/2 lb pork belly and simmer for 1 hour, adding hard-boiled 
 - 1 | tbsp | vegetable oil
 - 2 | tbsp | sugar (rock sugar if you have it)
 - 3 | slices | ginger
-- 3 | | green onions, cut into 2-inch lengths, plus 1 sliced for garnish
+- 3 | | green onions, cut into 2-inch lengths
+- 1 | | green onion, sliced, for garnish
 - 2 | | star anise
 - 1 | | cinnamon stick
 - 1/4 | cup | Shaoxing wine
@@ -416,7 +420,8 @@ S Best fresh. Refrigerate within 2 hours for up to 2 days and reheat until steam
 @ cantonese-steamed-fish | Cantonese Steamed Fish with Ginger and Scallion | 4 | 15 | 15 | fish, soy, wheat | A centerpiece of Cantonese banquets and family dinners: a whole fish steamed until just tender, then showered with ginger, scallions and cilantro, sizzled with hot oil and dressed with seasoned soy.
 - 1 | | whole sea bass or branzino (about 2 lb), cleaned and scaled
 - 3 | inch | ginger, half sliced and half cut into fine matchsticks
-- 4 | | green onions, 2 whole and 2 cut into fine shreds
+- 2 | | green onions, left whole
+- 2 | | green onions, cut into fine shreds
 - 1/2 | tsp | kosher salt
 - 3 | tbsp | light soy sauce
 - 1 | tbsp | water

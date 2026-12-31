@@ -34,6 +34,24 @@ def make_recipe(**parts):
 
 
 class AllergenReviewTests(unittest.TestCase):
+    def test_sauces_and_blends_that_hide_an_allergen(self):
+        for item, allergen in (("lemon wedges and tartar sauce", "eggs"), ("shichimi togarashi, to serve", "sesame"),
+                               ("salt and injera", "wheat")):
+            recipe = {"ingredients": [{"item": item, "unit": ""}], "allergens": []}
+            self.assertTrue(any(allergen in flag for flag in allergens.find_flags({"dish": {"recipe": recipe}})), item)
+        catalog = json.loads((ROOT / "data/recipes/recipes.json").read_text(encoding="utf-8"))
+        self.assertIn("eggs", catalog["fish-and-chips"]["recipe"]["allergens"])
+        self.assertIn("sesame", catalog["yakitori"]["recipe"]["allergens"])
+
+    def test_a_second_amount_hidden_in_an_ingredient_name_fails(self):
+        """"flour, plus 1/4 cup for dusting" kept 1/4 cup at any serving size and off the shopping list."""
+        for item in ("all-purpose flour, plus 1/4 cup for dusting", "onion and 3 garlic cloves", "green onions, 2 whole and 2 sliced"):
+            recipe = make_recipe(ingredients=[{"amount": "1", "unit": "", "item": item}])
+            self.assertEqual(len(quality.find_problems({"dish": {"kind": "meal", "recipe": recipe}})), 1, item)
+        for item in ("salt and pepper", "milk (whole and 2 percent both work)", "7-Up"):
+            recipe = make_recipe(ingredients=[{"amount": "1", "unit": "", "item": item}])
+            self.assertEqual(quality.find_problems({"dish": {"kind": "meal", "recipe": recipe}}), [], item)
+
     def test_explicit_substitutes_do_not_hide_separate_allergens(self):
         recipe = {"ingredients": [{"item": "vegan butter and milk", "unit": ""}, {"item": "coconut milk", "unit": ""}], "allergens": []}
         flags = allergens.find_flags({"soup": {"recipe": recipe}})

@@ -3806,7 +3806,7 @@
  },
  "amok-trey|regular": {
   "title": "Amok Trey (Cambodian Fish Amok)",
-  "fingerprint": "d9560ee611",
+  "fingerprint": "17f4669a12",
   "ingredients": [
    {
     "line": "1 1/2 lb firm white fish (catfish, tilapia or cod), cut into bite-size pieces",
@@ -3943,7 +3943,6 @@
    {
     "line": "1 1/2 cups coconut milk",
     "food": "coconut milk",
-    "part_of": "1 1/2 cups coconut milk, plus 1/4 cup thick coconut cream for topping",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -3957,9 +3956,8 @@
     "how": "1 cup = 226 g (USDA: 1 cup)"
    },
    {
-    "line": "1/4 cup thick coconut cream for topping",
+    "line": "1/4 cup thick coconut cream, for topping",
     "food": "coconut cream",
-    "part_of": "1 1/2 cups coconut milk, plus 1/4 cup thick coconut cream for topping",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -4126,7 +4124,7 @@
  },
  "amok-trey|vegetarian": {
   "title": "Vegetarian Amok",
-  "fingerprint": "6129628b12",
+  "fingerprint": "a2edfa6313",
   "ingredients": [
    {
     "line": "12 oz extra-firm tofu, cut into bite-size pieces",
@@ -4276,7 +4274,6 @@
    {
     "line": "1 1/2 cups coconut milk",
     "food": "coconut milk",
-    "part_of": "1 1/2 cups coconut milk, plus 1/4 cup thick coconut cream for topping",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -4290,9 +4287,8 @@
     "how": "1 cup = 226 g (USDA: 1 cup)"
    },
    {
-    "line": "1/4 cup thick coconut cream for topping",
+    "line": "1/4 cup thick coconut cream, for topping",
     "food": "coconut cream",
-    "part_of": "1 1/2 cups coconut milk, plus 1/4 cup thick coconut cream for topping",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -4457,7 +4453,7 @@
  },
  "amok-trey|vegan": {
   "title": "Vegan Amok",
-  "fingerprint": "e7ed5d7b12",
+  "fingerprint": "f95f73e313",
   "ingredients": [
    {
     "line": "12 oz extra-firm tofu, cut into bite-size pieces",
@@ -4607,7 +4603,6 @@
    {
     "line": "1 1/2 cups coconut milk",
     "food": "coconut milk",
-    "part_of": "1 1/2 cups coconut milk, plus 1/4 cup thick coconut cream for topping",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -4621,9 +4616,8 @@
     "how": "1 cup = 226 g (USDA: 1 cup)"
    },
    {
-    "line": "1/4 cup thick coconut cream for topping",
+    "line": "1/4 cup thick coconut cream, for topping",
     "food": "coconut cream",
-    "part_of": "1 1/2 cups coconut milk, plus 1/4 cup thick coconut cream for topping",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -5180,66 +5174,29 @@
    },
    {
     "line": "2 oz non-alcoholic orange bitter aperitivo",
-    "food": "orange",
-    "group": "fruit",
-    "state": "raw",
-    "sr": {
-     "ndb": "09200",
-     "description": "Oranges, raw, all commercial varieties"
-    },
+    "food": "alcohol-free spirit",
+    "group": "liquid",
+    "state": "as sold",
     "grams": [
      56.7,
      56.7
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: alcohol-free spirits, aperitifs and vermouths"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 26.6,
-    "protein_g": 0.5,
-    "carbs_g": 6.7,
-    "fat_g": 0.1,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 1.4,
-    "sugar_g": 5.3,
-    "sodium_mg": 6.0
-   },
-   "per_serving": {
-    "calories": 26.6,
-    "protein_g": 0.5,
-    "carbs_g": 6.7,
-    "fat_g": 0.1,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 1.4,
-    "sugar_g": 5.3,
-    "sodium_mg": 6.0
-   },
-   "servings": 1,
-   "at_least": [
-    "calories",
-    "carbs_g",
-    "fat_g",
-    "fiber_g",
-    "protein_g",
-    "saturated_fat_g",
-    "sodium_mg",
-    "sugar_g"
-   ],
-   "left_out": [],
-   "notes": [
-    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "non-alcoholic orange bitter aperitivo"
+  ],
   "plant": {
-   "qualifying_g": 57,
-   "dish_g": 57,
-   "share": 1.0,
-   "per_serving_g": 57,
-   "plants": 1,
+   "qualifying_g": 0,
+   "dish_g": 0,
+   "share": 0,
+   "per_serving_g": 0,
+   "plants": 0,
    "veg_per_serving_g": 0,
-   "fruit_per_serving_g": 57
+   "fruit_per_serving_g": 0
   },
   "plant_packed": false
  },
@@ -13469,7 +13426,7 @@
  },
  "beef-bourguignon|regular": {
   "title": "Beef Bourguignon",
-  "fingerprint": "f2ffc00e0c",
+  "fingerprint": "4f32a7890d",
   "ingredients": [
    {
     "line": "3 lb beef chuck, in 2-inch cubes",
@@ -13579,7 +13536,6 @@
    {
     "line": "2 sprigs thyme",
     "food": "thyme",
-    "part_of": "2 sprigs thyme and 1 bay leaf",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -13595,7 +13551,6 @@
    {
     "line": "1  bay leaf",
     "food": "bay leaf",
-    "part_of": "2 sprigs thyme and 1 bay leaf",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -21279,18 +21234,15 @@
   "ingredients": [
    {
     "line": "2 oz alcohol-free whiskey alternative",
-    "food": "spirit",
+    "food": "alcohol-free spirit",
     "group": "liquid",
     "state": "as sold",
-    "sr": {
-     "ndb": "14037",
-     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
-    },
     "grams": [
      56.7,
      56.7
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: alcohol-free spirits, aperitifs and vermouths"
    },
    {
     "line": "3/4 oz lemon juice",
@@ -21361,6 +21313,7 @@
   ],
   "nutrition": null,
   "unknown": [
+   "alcohol-free whiskey alternative",
    "blackberries"
   ],
   "plant": {
@@ -22383,18 +22336,15 @@
   "ingredients": [
    {
     "line": "1 1/2 oz alcohol-free tequila alternative",
-    "food": "spirit",
+    "food": "alcohol-free spirit",
     "group": "liquid",
     "state": "as sold",
-    "sr": {
-     "ndb": "14037",
-     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
-    },
     "grams": [
      42.5,
      42.5
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: alcohol-free spirits, aperitifs and vermouths"
    },
    {
     "line": "2 oz blood orange juice",
@@ -22464,33 +22414,10 @@
     "nutrition": "water: none, and left out of the dish weight"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 149.3,
-    "protein_g": 0.5,
-    "carbs_g": 12.5,
-    "fat_g": 0.2,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.2,
-    "sugar_g": 9.8,
-    "sodium_mg": 13.5
-   },
-   "per_serving": {
-    "calories": 149.3,
-    "protein_g": 0.5,
-    "carbs_g": 12.5,
-    "fat_g": 0.2,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.2,
-    "sugar_g": 9.8,
-    "sodium_mg": 13.5
-   },
-   "servings": 1,
-   "at_least": [],
-   "left_out": [],
-   "notes": []
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "alcohol-free tequila alternative"
+  ],
   "plant": {
    "qualifying_g": 0,
    "dish_g": 78,
@@ -23733,18 +23660,15 @@
   "ingredients": [
    {
     "line": "1 1/2 oz alcohol-free gin alternative",
-    "food": "spirit",
+    "food": "alcohol-free spirit",
     "group": "liquid",
     "state": "as sold",
-    "sr": {
-     "ndb": "14037",
-     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
-    },
     "grams": [
      42.5,
      42.5
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: alcohol-free spirits, aperitifs and vermouths"
    },
    {
     "line": "3/4 oz lemon juice",
@@ -23812,6 +23736,7 @@
   ],
   "nutrition": null,
   "unknown": [
+   "alcohol-free gin alternative",
    "blueberries"
   ],
   "plant": {
@@ -24730,7 +24655,7 @@
  },
  "bo-luc-lac|regular": {
   "title": "Bò Lúc Lắc (Vietnamese Shaking Beef)",
-  "fingerprint": "99d4f0a80f",
+  "fingerprint": "6e79dbb010",
   "ingredients": [
    {
     "line": "1 1/2 lb beef sirloin, cut into 1-inch cubes",
@@ -24825,7 +24750,6 @@
    {
     "line": "1/2 tsp ground black pepper",
     "food": "black pepper",
-    "part_of": "1/2 tsp ground black pepper, plus 1 tsp for the dip",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -24839,9 +24763,8 @@
     "how": "1 tsp = 2.3 g (USDA: 1 tsp, ground)"
    },
    {
-    "line": "1 tsp ground black pepper",
+    "line": "1 tsp ground black pepper, for the dip",
     "food": "black pepper",
-    "part_of": "1/2 tsp ground black pepper, plus 1 tsp for the dip",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -25920,12 +25843,11 @@
  },
  "bouillabaisse|regular": {
   "title": "Bouillabaisse",
-  "fingerprint": "844abd4513",
+  "fingerprint": "bf1b40be15",
   "ingredients": [
    {
     "line": "1/4 cup olive oil",
     "food": "olive oil",
-    "part_of": "1/4 cup olive oil, plus 1/3 cup for the rouille",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -25939,9 +25861,8 @@
     "how": "1 cup = 216 g (USDA: 1 cup)"
    },
    {
-    "line": "1/3 cup olive oil",
+    "line": "1/3 cup olive oil, for the rouille",
     "food": "olive oil",
-    "part_of": "1/4 cup olive oil, plus 1/3 cup for the rouille",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -26002,7 +25923,6 @@
    {
     "line": "6 cloves garlic, minced",
     "food": "garlic",
-    "part_of": "6 cloves garlic, minced, plus 2 cloves for the rouille",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -26016,9 +25936,8 @@
     "how": "1 clove = 3 g (USDA: 1 clove)"
    },
    {
-    "line": "2 cloves garlic, minced",
+    "line": "2 cloves garlic, for the rouille",
     "food": "garlic",
-    "part_of": "6 cloves garlic, minced, plus 2 cloves for the rouille",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -36415,7 +36334,7 @@
  },
  "cantonese-steamed-fish|regular": {
   "title": "Cantonese Steamed Fish with Ginger and Scallion",
-  "fingerprint": "ac68bb6b0a",
+  "fingerprint": "2a387d580b",
   "ingredients": [
    {
     "line": "1  whole sea bass or branzino (about 2 lb), cleaned and scaled",
@@ -36448,9 +36367,8 @@
     "how": "1 inch = 15 g (Relish estimate)"
    },
    {
-    "line": "4  green onions, 2 whole",
+    "line": "2  green onions, left whole",
     "food": "scallions",
-    "part_of": "4  green onions, 2 whole and 2 cut into fine shreds",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -36458,15 +36376,14 @@
      "description": "Onions, spring or scallions (includes tops and bulb), raw"
     },
     "grams": [
-     60.0,
-     60.0
+     30.0,
+     30.0
     ],
     "how": "1 medium = 15 g (USDA: 1 medium (4-1/8\" long))"
    },
    {
-    "line": "2  green onions, 2 whole",
+    "line": "2  green onions, cut into fine shreds",
     "food": "scallions",
-    "part_of": "4  green onions, 2 whole and 2 cut into fine shreds",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -36579,24 +36496,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2360.9,
-    "protein_g": 193.4,
-    "carbs_g": 243.2,
-    "fat_g": 61.6,
+    "calories": 2351.3,
+    "protein_g": 192.9,
+    "carbs_g": 241.0,
+    "fat_g": 61.5,
     "saturated_fat_g": 11.7,
-    "fiber_g": 7.3,
-    "sugar_g": 7.6,
-    "sodium_mg": 4219.7
+    "fiber_g": 6.6,
+    "sugar_g": 6.9,
+    "sodium_mg": 4214.9
    },
    "per_serving": {
-    "calories": 590.2,
-    "protein_g": 48.4,
-    "carbs_g": 60.8,
+    "calories": 587.8,
+    "protein_g": 48.2,
+    "carbs_g": 60.2,
     "fat_g": 15.4,
     "saturated_fat_g": 2.9,
-    "fiber_g": 1.8,
-    "sugar_g": 1.9,
-    "sodium_mg": 1054.9
+    "fiber_g": 1.6,
+    "sugar_g": 1.7,
+    "sodium_mg": 1053.7
    },
    "servings": 4,
    "at_least": [],
@@ -36607,12 +36524,12 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 90,
-   "dish_g": 1974,
-   "share": 0.046,
-   "per_serving_g": 22,
+   "qualifying_g": 60,
+   "dish_g": 1944,
+   "share": 0.031,
+   "per_serving_g": 15,
    "plants": 1,
-   "veg_per_serving_g": 22,
+   "veg_per_serving_g": 15,
    "fruit_per_serving_g": 0
   },
   "plant_packed": false
@@ -38614,79 +38531,37 @@
    },
    {
     "line": "2 oz non-alcoholic gin alternative",
-    "food": "spirit",
+    "food": "alcohol-free spirit",
     "group": "liquid",
     "state": "as sold",
-    "sr": {
-     "ndb": "14037",
-     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
-    },
     "grams": [
      56.7,
      56.7
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: alcohol-free spirits, aperitifs and vermouths"
    },
    {
     "line": "1/2 oz non-alcoholic bitter aperitivo",
-    "food": "liqueur",
-    "group": "other",
+    "food": "alcohol-free spirit",
+    "group": "liquid",
     "state": "as sold",
-    "sr": {
-     "ndb": "14037+19335",
-     "description": null
-    },
     "grams": [
      14.2,
      14.2
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "nutrition": "not in USDA data: listed as not counted"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 166.0,
-    "protein_g": 0.0,
-    "carbs_g": 4.0,
-    "fat_g": 0.0,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.0,
-    "sugar_g": 4.0,
-    "sodium_mg": 0.7
-   },
-   "per_serving": {
-    "calories": 166.0,
-    "protein_g": 0.0,
-    "carbs_g": 4.0,
-    "fat_g": 0.0,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.0,
-    "sugar_g": 4.0,
-    "sodium_mg": 0.7
-   },
-   "servings": 1,
-   "at_least": [
-    "calories",
-    "carbs_g",
-    "fat_g",
-    "fiber_g",
-    "protein_g",
-    "saturated_fat_g",
-    "sodium_mg",
-    "sugar_g"
-   ],
-   "left_out": [
-    "lemon twist, to garnish"
-   ],
-   "notes": [
-    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "non-alcoholic gin alternative"
+  ],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 14,
-   "share": 0.0,
+   "dish_g": 0,
+   "share": 0,
    "per_serving_g": 0,
    "plants": 0,
    "veg_per_serving_g": 0,
@@ -39938,7 +39813,7 @@
  },
  "cassoulet|regular": {
   "title": "Cassoulet",
-  "fingerprint": "52dfea470e",
+  "fingerprint": "ccd3ea130f",
   "ingredients": [
    {
     "line": "1 lb dried white beans (Tarbais or cannellini), soaked overnight and drained",
@@ -40011,7 +39886,6 @@
    {
     "line": "1  head garlic, halved crosswise",
     "food": "garlic",
-    "part_of": "1  head garlic, halved crosswise, plus 4 cloves minced",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -40025,9 +39899,8 @@
     "how": "1 head = 40 g (Relish estimate)"
    },
    {
-    "line": "4 cloves head garlic, halved crosswise",
+    "line": "4 cloves garlic, minced",
     "food": "garlic",
-    "part_of": "1  head garlic, halved crosswise, plus 4 cloves minced",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -44765,7 +44638,7 @@
  },
  "chicken-bastilla|regular": {
   "title": "Chicken Bastilla",
-  "fingerprint": "92fb28510f",
+  "fingerprint": "b713390d10",
   "ingredients": [
    {
     "line": "3 lb bone-in chicken thighs",
@@ -44957,7 +44830,6 @@
    {
     "line": "1/3 cup powdered sugar",
     "food": "powdered sugar",
-    "part_of": "1/3 cup powdered sugar, plus 2 tbsp for dusting",
     "group": "sweetener",
     "state": "raw",
     "sr": {
@@ -44971,9 +44843,8 @@
     "how": "1 cup = 120 g (USDA: 1 cup unsifted)"
    },
    {
-    "line": "2 tbsp powdered sugar",
+    "line": "2 tbsp powdered sugar, for dusting",
     "food": "powdered sugar",
-    "part_of": "1/3 cup powdered sugar, plus 2 tbsp for dusting",
     "group": "sweetener",
     "state": "raw",
     "sr": {
@@ -54983,7 +54854,7 @@
  },
  "chocolate-souffle|regular": {
   "title": "Chocolate Soufflé",
-  "fingerprint": "e575be2b09",
+  "fingerprint": "35324a6f0a",
   "ingredients": [
    {
     "line": "2 tbsp unsalted butter, softened, for the dishes",
@@ -55003,7 +54874,6 @@
    {
     "line": "1/3 cup sugar",
     "food": "sugar",
-    "part_of": "1/3 cup sugar, plus 2 tbsp for the dishes",
     "group": "sweetener",
     "state": "raw",
     "sr": {
@@ -55017,9 +54887,8 @@
     "how": "1 cup = 200 g (USDA: 1 cup)"
    },
    {
-    "line": "2 tbsp sugar",
+    "line": "2 tbsp sugar, for the dishes",
     "food": "sugar",
-    "part_of": "1/3 cup sugar, plus 2 tbsp for the dishes",
     "group": "sweetener",
     "state": "raw",
     "sr": {
@@ -61092,7 +60961,7 @@
  },
  "coq-au-vin|regular": {
   "title": "Coq au Vin",
-  "fingerprint": "f120fdd60b",
+  "fingerprint": "8289d4eb0c",
   "ingredients": [
    {
     "line": "3 1/2 lb bone-in chicken thighs and drumsticks",
@@ -61202,7 +61071,6 @@
    {
     "line": "2 sprigs thyme",
     "food": "thyme",
-    "part_of": "2 sprigs thyme and 1 bay leaf",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -61218,7 +61086,6 @@
    {
     "line": "1  bay leaf",
     "food": "bay leaf",
-    "part_of": "2 sprigs thyme and 1 bay leaf",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -61321,7 +61188,7 @@
  },
  "corn-dogs|regular": {
   "title": "Corn Dogs",
-  "fingerprint": "35a768730c",
+  "fingerprint": "25343ac70d",
   "ingredients": [
    {
     "line": "8  all-beef hot dogs",
@@ -61363,7 +61230,6 @@
    {
     "line": "1 cup all-purpose flour",
     "food": "flour",
-    "part_of": "1 cup all-purpose flour, plus 2 tbsp for dusting",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -61377,9 +61243,8 @@
     "how": "1 cup = 125 g (USDA: 1 cup)"
    },
    {
-    "line": "2 tbsp all-purpose flour",
+    "line": "2 tbsp all-purpose flour, for dusting",
     "food": "flour",
-    "part_of": "1 cup all-purpose flour, plus 2 tbsp for dusting",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -65165,18 +65030,15 @@
   "ingredients": [
    {
     "line": "1 1/2 oz alcohol-free whiskey alternative",
-    "food": "spirit",
+    "food": "alcohol-free spirit",
     "group": "liquid",
     "state": "as sold",
-    "sr": {
-     "ndb": "14037",
-     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
-    },
     "grams": [
      42.5,
      42.5
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: alcohol-free spirits, aperitifs and vermouths"
    },
    {
     "line": "1 oz unsweetened cranberry juice",
@@ -65259,6 +65121,7 @@
   ],
   "nutrition": null,
   "unknown": [
+   "alcohol-free whiskey alternative",
    "orange peel"
   ],
   "plant": {
@@ -72722,18 +72585,15 @@
    },
    {
     "line": "3 oz non-alcoholic gin alternative",
-    "food": "spirit",
+    "food": "alcohol-free spirit",
     "group": "liquid",
     "state": "as sold",
-    "sr": {
-     "ndb": "14037",
-     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
-    },
     "grams": [
      85.0,
      85.0
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: alcohol-free spirits, aperitifs and vermouths"
    },
    {
     "line": "1/2 oz olive brine",
@@ -72748,47 +72608,10 @@
     "nutrition": "not in USDA data: listed as not counted"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 196.5,
-    "protein_g": 0.0,
-    "carbs_g": 0.0,
-    "fat_g": 0.0,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.0,
-    "sugar_g": 0.0,
-    "sodium_mg": 0.9
-   },
-   "per_serving": {
-    "calories": 196.5,
-    "protein_g": 0.0,
-    "carbs_g": 0.0,
-    "fat_g": 0.0,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.0,
-    "sugar_g": 0.0,
-    "sodium_mg": 0.9
-   },
-   "servings": 1,
-   "at_least": [
-    "calories",
-    "carbs_g",
-    "fat_g",
-    "fiber_g",
-    "protein_g",
-    "saturated_fat_g",
-    "sodium_mg",
-    "sugar_g"
-   ],
-   "left_out": [
-    "green olives on a pick, to garnish",
-    "olive brine (no USDA data)"
-   ],
-   "notes": [
-    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "non-alcoholic gin alternative"
+  ],
   "plant": {
    "qualifying_g": 0,
    "dish_g": 14,
@@ -83203,7 +83026,7 @@
  },
  "fish-tacos|regular": {
   "title": "Baja Fish Tacos",
-  "fingerprint": "cd126a0d12",
+  "fingerprint": "75acda9d13",
   "ingredients": [
    {
     "line": "1 1/2 lb firm white fish (cod, halibut or mahi-mahi), cut into 4 x 1 inch strips",
@@ -83242,7 +83065,6 @@
    {
     "line": "1 cup all-purpose flour",
     "food": "flour",
-    "part_of": "1 cup all-purpose flour, plus 1/4 cup for dusting",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -83256,9 +83078,8 @@
     "how": "1 cup = 125 g (USDA: 1 cup)"
    },
    {
-    "line": "1/4 cup all-purpose flour",
+    "line": "1/4 cup all-purpose flour, for dusting",
     "food": "flour",
-    "part_of": "1 cup all-purpose flour, plus 1/4 cup for dusting",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -89413,18 +89234,15 @@
   "ingredients": [
    {
     "line": "2 oz non-alcoholic gin alternative",
-    "food": "spirit",
+    "food": "alcohol-free spirit",
     "group": "liquid",
     "state": "as sold",
-    "sr": {
-     "ndb": "14037",
-     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
-    },
     "grams": [
      56.7,
      56.7
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: alcohol-free spirits, aperitifs and vermouths"
    },
    {
     "line": "4 oz tonic water",
@@ -89457,33 +89275,10 @@
     "how": "1 wedge = 8.375 g (Relish estimate)"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 172.0,
-    "protein_g": 0.1,
-    "carbs_g": 10.9,
-    "fat_g": 0.0,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.2,
-    "sugar_g": 10.1,
-    "sodium_mg": 14.3
-   },
-   "per_serving": {
-    "calories": 172.0,
-    "protein_g": 0.1,
-    "carbs_g": 10.9,
-    "fat_g": 0.0,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.2,
-    "sugar_g": 10.1,
-    "sodium_mg": 14.3
-   },
-   "servings": 1,
-   "at_least": [],
-   "left_out": [],
-   "notes": []
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "non-alcoholic gin alternative"
+  ],
   "plant": {
    "qualifying_g": 0,
    "dish_g": 8,
@@ -94128,18 +93923,15 @@
   "ingredients": [
    {
     "line": "1 1/2 oz alcohol-free gin alternative",
-    "food": "spirit",
+    "food": "alcohol-free spirit",
     "group": "liquid",
     "state": "as sold",
-    "sr": {
-     "ndb": "14037",
-     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
-    },
     "grams": [
      42.5,
      42.5
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: alcohol-free spirits, aperitifs and vermouths"
    },
    {
     "line": "2 oz grapefruit juice",
@@ -94206,39 +93998,10 @@
     "nutrition": "not measured; left out"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 145.6,
-    "protein_g": 0.3,
-    "carbs_g": 11.7,
-    "fat_g": 0.1,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.1,
-    "sugar_g": 11.7,
-    "sodium_mg": 13.0
-   },
-   "per_serving": {
-    "calories": 145.6,
-    "protein_g": 0.3,
-    "carbs_g": 11.7,
-    "fat_g": 0.1,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.1,
-    "sugar_g": 11.7,
-    "sodium_mg": 13.0
-   },
-   "servings": 1,
-   "at_least": [
-    "calories",
-    "carbs_g",
-    "fat_g",
-    "fiber_g",
-    "sodium_mg"
-   ],
-   "left_out": [],
-   "notes": []
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "alcohol-free gin alternative"
+  ],
   "plant": {
    "qualifying_g": 0,
    "dish_g": 75,
@@ -98839,7 +98602,7 @@
  },
  "hainanese-chicken-rice|regular": {
   "title": "Hainanese Chicken Rice",
-  "fingerprint": "892b23dc10",
+  "fingerprint": "64e6db1912",
   "ingredients": [
    {
     "line": "1  whole chicken (about 3 1/2 lb)",
@@ -98874,7 +98637,6 @@
    {
     "line": "3 inch ginger, sliced",
     "food": "ginger",
-    "part_of": "3 inch ginger, sliced, plus 2 tbsp finely grated ginger, divided",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -98890,7 +98652,6 @@
    {
     "line": "2 tbsp finely grated ginger, divided",
     "food": "ginger",
-    "part_of": "3 inch ginger, sliced, plus 2 tbsp finely grated ginger, divided",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -98904,9 +98665,8 @@
     "how": "1 cup = 96 g (USDA: 0.25 cup slices (1\" dia))"
    },
    {
-    "line": "6  green onions, 3 whole",
+    "line": "3  green onions, left whole",
     "food": "scallions",
-    "part_of": "6  green onions, 3 whole and 3 finely chopped, divided",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -98914,15 +98674,14 @@
      "description": "Onions, spring or scallions (includes tops and bulb), raw"
     },
     "grams": [
-     90.0,
-     90.0
+     45.0,
+     45.0
     ],
     "how": "1 medium = 15 g (USDA: 1 medium (4-1/8\" long))"
    },
    {
-    "line": "3  green onions, 3 whole",
+    "line": "3  green onions, finely chopped, divided",
     "food": "scallions",
-    "part_of": "6  green onions, 3 whole and 3 finely chopped, divided",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -99107,24 +98866,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 4518.7,
-    "protein_g": 243.0,
-    "carbs_g": 403.8,
-    "fat_g": 208.0,
+    "calories": 4504.3,
+    "protein_g": 242.2,
+    "carbs_g": 400.5,
+    "fat_g": 207.9,
     "saturated_fat_g": 53.8,
-    "fiber_g": 14.4,
-    "sugar_g": 25.4,
-    "sodium_mg": 12353.0
+    "fiber_g": 13.2,
+    "sugar_g": 24.4,
+    "sodium_mg": 12345.8
    },
    "per_serving": {
-    "calories": 753.1,
-    "protein_g": 40.5,
-    "carbs_g": 67.3,
-    "fat_g": 34.7,
+    "calories": 750.7,
+    "protein_g": 40.4,
+    "carbs_g": 66.8,
+    "fat_g": 34.6,
     "saturated_fat_g": 9.0,
-    "fiber_g": 2.4,
-    "sugar_g": 4.2,
-    "sodium_mg": 2058.8
+    "fiber_g": 2.2,
+    "sugar_g": 4.1,
+    "sodium_mg": 2057.6
    },
    "servings": 6,
    "at_least": [],
@@ -99137,12 +98896,12 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 336,
-   "dish_g": 3065,
-   "share": 0.11,
-   "per_serving_g": 56,
+   "qualifying_g": 291,
+   "dish_g": 3020,
+   "share": 0.096,
+   "per_serving_g": 48,
    "plants": 2,
-   "veg_per_serving_g": 56,
+   "veg_per_serving_g": 48,
    "fruit_per_serving_g": 0
   },
   "plant_packed": false
@@ -102462,7 +102221,7 @@
  },
  "hong-shao-rou|regular": {
   "title": "Hong Shao Rou (Red-Braised Pork Belly)",
-  "fingerprint": "3cf6fb580c",
+  "fingerprint": "8f1c8c0c0d",
   "ingredients": [
    {
     "line": "2 lb skin-on pork belly, cut into 1 1/2-inch cubes",
@@ -102527,7 +102286,6 @@
    {
     "line": "3  green onions, cut into 2-inch lengths",
     "food": "scallions",
-    "part_of": "3  green onions, cut into 2-inch lengths, plus 1 sliced for garnish",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -102538,13 +102296,11 @@
      45.0,
      45.0
     ],
-    "how": "1 medium = 15 g (USDA: 1 medium (4-1/8\" long))",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "how": "1 medium = 15 g (USDA: 1 medium (4-1/8\" long))"
    },
    {
-    "line": "1  green onions, cut into 2-inch lengths",
+    "line": "1  green onion, sliced, for garnish",
     "food": "scallions",
-    "part_of": "3  green onions, cut into 2-inch lengths, plus 1 sliced for garnish",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -102655,30 +102411,29 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 6402.7,
-    "protein_g": 115.3,
-    "carbs_g": 334.1,
-    "fat_g": 497.2,
+    "calories": 6417.1,
+    "protein_g": 116.1,
+    "carbs_g": 337.4,
+    "fat_g": 497.3,
     "saturated_fat_g": 178.2,
-    "fiber_g": 6.6,
-    "sugar_g": 26.7,
-    "sodium_mg": 3119.4
+    "fiber_g": 7.8,
+    "sugar_g": 27.8,
+    "sodium_mg": 3126.6
    },
    "per_serving": {
-    "calories": 1067.1,
-    "protein_g": 19.2,
-    "carbs_g": 55.7,
+    "calories": 1069.5,
+    "protein_g": 19.4,
+    "carbs_g": 56.2,
     "fat_g": 82.9,
     "saturated_fat_g": 29.7,
-    "fiber_g": 1.1,
-    "sugar_g": 4.5,
-    "sodium_mg": 519.9
+    "fiber_g": 1.3,
+    "sugar_g": 4.6,
+    "sodium_mg": 521.1
    },
    "servings": 6,
    "at_least": [],
    "left_out": [
-    "green onions, cut into 2-inch lengths",
-    "green onions, cut into 2-inch lengths",
+    "green onion, sliced, for garnish",
     "star anise (no USDA data)"
    ],
    "notes": [
@@ -102688,12 +102443,12 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 0,
-   "dish_g": 2115,
-   "share": 0.0,
-   "per_serving_g": 0,
-   "plants": 0,
-   "veg_per_serving_g": 0,
+   "qualifying_g": 45,
+   "dish_g": 2160,
+   "share": 0.021,
+   "per_serving_g": 8,
+   "plants": 1,
+   "veg_per_serving_g": 8,
    "fruit_per_serving_g": 0
   },
   "plant_packed": false
@@ -103082,7 +102837,7 @@
  },
  "hot-and-sour-soup|regular": {
   "title": "Hot and Sour Soup",
-  "fingerprint": "061a598b0f",
+  "fingerprint": "e3251c1a11",
   "ingredients": [
    {
     "line": "4 oz boneless pork loin, cut into thin strips",
@@ -103102,7 +102857,6 @@
    {
     "line": "1 tbsp soy sauce",
     "food": "soy sauce",
-    "part_of": "1 tbsp soy sauce, plus 2 tbsp for the soup",
     "group": "sauce",
     "state": "raw",
     "sr": {
@@ -103116,9 +102870,8 @@
     "how": "1 tbsp = 16 g (USDA: 1 tbsp)"
    },
    {
-    "line": "2 tbsp soy sauce",
+    "line": "2 tbsp soy sauce, for the soup",
     "food": "soy sauce",
-    "part_of": "1 tbsp soy sauce, plus 2 tbsp for the soup",
     "group": "sauce",
     "state": "raw",
     "sr": {
@@ -103134,7 +102887,6 @@
    {
     "line": "2 tsp cornstarch",
     "food": "cornstarch",
-    "part_of": "2 tsp cornstarch, plus 3 tbsp for the soup",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -103148,9 +102900,8 @@
     "how": "1 cup = 128 g (USDA: 1 cup)"
    },
    {
-    "line": "3 tbsp cornstarch",
+    "line": "3 tbsp cornstarch, for the soup",
     "food": "cornstarch",
-    "part_of": "2 tsp cornstarch, plus 3 tbsp for the soup",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -107841,7 +107592,7 @@
  },
  "indonesian-beef-rendang|regular": {
   "title": "Indonesian Beef Rendang",
-  "fingerprint": "948d6a7d0c",
+  "fingerprint": "35667dfe0d",
   "ingredients": [
    {
     "line": "2 1/2 lb beef chuck, cubed",
@@ -107891,7 +107642,6 @@
    {
     "line": "2 inch ginger",
     "food": "ginger",
-    "part_of": "2 inch ginger and 2 inch galangal",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -107907,7 +107657,6 @@
    {
     "line": "2 inch galangal",
     "food": "small herbs",
-    "part_of": "2 inch ginger and 2 inch galangal",
     "group": "seasoning",
     "state": "raw",
     "grams": [
@@ -113232,7 +112981,7 @@
  },
  "kadhi-pakora|regular": {
   "title": "Punjabi Kadhi Pakora",
-  "fingerprint": "fc8dc51a10",
+  "fingerprint": "606cce5e11",
   "ingredients": [
    {
     "line": "2 cups plain whole-milk yogurt, slightly sour",
@@ -113252,7 +113001,6 @@
    {
     "line": "1/3 cup chickpea flour (besan)",
     "food": "chickpea flour",
-    "part_of": "1/3 cup chickpea flour (besan), plus 1 cup for the pakoras",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -113266,9 +113014,8 @@
     "how": "1 cup = 92 g (USDA: 1 cup)"
    },
    {
-    "line": "1 cup chickpea flour (besan)",
+    "line": "1 cup chickpea flour (besan), for the pakoras",
     "food": "chickpea flour",
-    "part_of": "1/3 cup chickpea flour (besan), plus 1 cup for the pakoras",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -114297,7 +114044,7 @@
  },
  "kasespatzle|regular": {
   "title": "Käsespätzle",
-  "fingerprint": "017a305909",
+  "fingerprint": "25e4bd2d0a",
   "ingredients": [
    {
     "line": "2 cups all-purpose flour",
@@ -114317,7 +114064,6 @@
    {
     "line": "1 tsp kosher salt",
     "food": "kosher salt",
-    "part_of": "1 tsp kosher salt, plus 1 tbsp for the cooking water",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -114328,13 +114074,11 @@
      4.8,
      4.8
     ],
-    "how": "1 tsp = 4.8 g (Relish estimate)",
-    "nutrition": "left out: most goes down the drain with the cooking water"
+    "how": "1 tsp = 4.8 g (Relish estimate)"
    },
    {
-    "line": "1 tbsp kosher salt",
+    "line": "1 tbsp kosher salt, for the cooking water",
     "food": "kosher salt",
-    "part_of": "1 tsp kosher salt, plus 1 tbsp for the cooking water",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -114463,7 +114207,7 @@
     "saturated_fat_g": 71.5,
     "fiber_g": 10.8,
     "sugar_g": 17.8,
-    "sodium_mg": 1897.5
+    "sodium_mg": 3757.8
    },
    "per_serving": {
     "calories": 640.2,
@@ -114473,15 +114217,14 @@
     "saturated_fat_g": 17.9,
     "fiber_g": 2.7,
     "sugar_g": 4.5,
-    "sodium_mg": 474.4
+    "sodium_mg": 939.5
    },
    "servings": 4,
    "at_least": [
     "sodium_mg"
    ],
    "left_out": [
-    "kosher salt",
-    "kosher salt"
+    "kosher salt, for the cooking water"
    ],
    "notes": [
     "gruyere: sodium varies by brand; USDA's typical value is used",
@@ -121117,7 +120860,7 @@
  },
  "lemon-bars|regular": {
   "title": "Lemon Bars",
-  "fingerprint": "30cd4c8d08",
+  "fingerprint": "f41259e909",
   "ingredients": [
    {
     "line": "1 cup unsalted butter, softened",
@@ -121137,7 +120880,6 @@
    {
     "line": "1/2 cup powdered sugar",
     "food": "powdered sugar",
-    "part_of": "1/2 cup powdered sugar, plus 2 tbsp for dusting",
     "group": "sweetener",
     "state": "raw",
     "sr": {
@@ -121151,9 +120893,8 @@
     "how": "1 cup = 120 g (USDA: 1 cup unsifted)"
    },
    {
-    "line": "2 tbsp powdered sugar",
+    "line": "2 tbsp powdered sugar, for dusting",
     "food": "powdered sugar",
-    "part_of": "1/2 cup powdered sugar, plus 2 tbsp for dusting",
     "group": "sweetener",
     "state": "raw",
     "sr": {
@@ -126508,7 +126249,7 @@
  },
  "malai-kofta|regular": {
   "title": "Malai Kofta",
-  "fingerprint": "711a95fa13",
+  "fingerprint": "731a663f14",
   "ingredients": [
    {
     "line": "8 oz paneer, finely grated",
@@ -126558,7 +126299,6 @@
    {
     "line": "1/2 tsp garam masala",
     "food": "spice blend",
-    "part_of": "1/2 tsp garam masala, plus 1 tsp for the gravy",
     "group": "seasoning",
     "state": "raw",
     "grams": [
@@ -126569,9 +126309,8 @@
     "nutrition": "not in USDA data: listed as not counted"
    },
    {
-    "line": "1 tsp garam masala",
+    "line": "1 tsp garam masala, for the gravy",
     "food": "spice blend",
-    "part_of": "1/2 tsp garam masala, plus 1 tsp for the gravy",
     "group": "seasoning",
     "state": "raw",
     "grams": [
@@ -126829,7 +126568,7 @@
    ],
    "left_out": [
     "garam masala (no USDA data)",
-    "garam masala (no USDA data)"
+    "garam masala, for the gravy (no USDA data)"
    ],
    "notes": [
     "oil soaked up in frying isn't counted",
@@ -127558,6 +127297,135 @@
    "plants": 1,
    "veg_per_serving_g": 0,
    "fruit_per_serving_g": 21
+  },
+  "plant_packed": false
+ },
+ "mango-chile-margarita|non-alcoholic": {
+  "title": "Mango Chile Margarita (non-alcoholic)",
+  "fingerprint": "m04aae27701",
+  "ingredients": [
+   {
+    "line": "1 oz mango pur",
+    "food": "mango",
+    "group": "fruit",
+    "state": "raw",
+    "sr": {
+     "ndb": "09176",
+     "description": "Mangos, raw"
+    },
+    "grams": [
+     28.3,
+     28.3
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "1 oz orange juice",
+    "food": "orange juice",
+    "group": "fruit_juice",
+    "state": "raw",
+    "sr": {
+     "ndb": "09206",
+     "description": "Orange juice, raw"
+    },
+    "grams": [
+     28.3,
+     28.3
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "3/4 oz lime juice",
+    "food": "lime juice",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "09160",
+     "description": "Lime juice, raw"
+    },
+    "grams": [
+     21.3,
+     21.3
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "1/4 oz agave syrup",
+    "food": "agave",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "19912",
+     "description": "Sweetener, syrup, agave"
+    },
+    "grams": [
+     7.1,
+     7.1
+    ],
+    "how": "1 oz = 28.3495 g"
+   },
+   {
+    "line": "2 oz soda water",
+    "food": "soda water",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14121",
+     "description": "Beverages, carbonated, club soda"
+    },
+    "grams": [
+     56.7,
+     56.7
+    ],
+    "how": "1 oz = 28.3495 g"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 57.1,
+    "protein_g": 0.5,
+    "carbs_g": 14.4,
+    "fat_g": 0.2,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.6,
+    "sugar_g": 11.4,
+    "sodium_mg": 13.2
+   },
+   "per_serving": {
+    "calories": 57.1,
+    "protein_g": 0.5,
+    "carbs_g": 14.4,
+    "fat_g": 0.2,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.6,
+    "sugar_g": 11.4,
+    "sodium_mg": 13.2
+   },
+   "servings": 1,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 28,
+   "dish_g": 85,
+   "share": 0.333,
+   "per_serving_g": 28,
+   "plants": 1,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 28
   },
   "plant_packed": false
  },
@@ -132845,7 +132713,7 @@
  },
  "mexican-chiles-en-nogada|regular": {
   "title": "Chiles en Nogada",
-  "fingerprint": "70d0070910",
+  "fingerprint": "a0020a4f11",
   "ingredients": [
    {
     "line": "6  poblano chiles",
@@ -132893,9 +132761,8 @@
     "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
    },
    {
-    "line": "1  apple",
+    "line": "1  apple, diced",
     "food": "apple",
-    "part_of": "1  apple and 1 pear, diced",
     "group": "fruit",
     "state": "raw",
     "sr": {
@@ -132911,7 +132778,6 @@
    {
     "line": "1  pear, diced",
     "food": "pear",
-    "part_of": "1  apple and 1 pear, diced",
     "group": "fruit",
     "state": "raw",
     "sr": {
@@ -133374,7 +133240,7 @@
  },
  "mexican-menudo|regular": {
   "title": "Menudo Rojo",
-  "fingerprint": "221a6e270e",
+  "fingerprint": "01786b930f",
   "ingredients": [
    {
     "line": "3 lb honeycomb tripe, rinsed and cut into 1-inch pieces",
@@ -133416,7 +133282,6 @@
    {
     "line": "1  white onion, halved",
     "food": "onion",
-    "part_of": "1  white onion, halved, plus 1 finely chopped for serving",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -133427,13 +133292,11 @@
      110.0,
      110.0
     ],
-    "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
    },
    {
-    "line": "1  white onion, halved",
+    "line": "1  white onion, finely chopped, for serving",
     "food": "onion",
-    "part_of": "1  white onion, halved, plus 1 finely chopped for serving",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -133601,30 +133464,29 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2077.3,
-    "protein_g": 187.4,
-    "carbs_g": 189.5,
-    "fat_g": 63.8,
+    "calories": 2121.3,
+    "protein_g": 188.6,
+    "carbs_g": 199.7,
+    "fat_g": 63.9,
     "saturated_fat_g": 19.3,
-    "fiber_g": 42.1,
+    "fiber_g": 44.0,
     "sugar_g": null,
-    "sodium_mg": 10116.0
+    "sodium_mg": 10120.4
    },
    "per_serving": {
-    "calories": 259.7,
-    "protein_g": 23.4,
-    "carbs_g": 23.7,
+    "calories": 265.2,
+    "protein_g": 23.6,
+    "carbs_g": 25.0,
     "fat_g": 8.0,
     "saturated_fat_g": 2.4,
-    "fiber_g": 5.3,
+    "fiber_g": 5.5,
     "sugar_g": null,
-    "sodium_mg": 1264.5
+    "sodium_mg": 1265.0
    },
    "servings": 8,
    "at_least": [],
    "left_out": [
-    "white onion, halved",
-    "white onion, halved",
+    "white onion, finely chopped, for serving",
     "red pepper flakes, for serving"
    ],
    "notes": [
@@ -133633,12 +133495,12 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 0,
+   "qualifying_g": 110,
    "dish_g": 2811,
-   "share": 0.0,
-   "per_serving_g": 0,
-   "plants": 0,
-   "veg_per_serving_g": 0,
+   "share": 0.039,
+   "per_serving_g": 14,
+   "plants": 1,
+   "veg_per_serving_g": 14,
    "fruit_per_serving_g": 0
   },
   "plant_packed": false
@@ -139118,7 +138980,7 @@
  },
  "mole-poblano|regular": {
   "title": "Mole Poblano",
-  "fingerprint": "e316bb3f0e",
+  "fingerprint": "6543d38a0f",
   "ingredients": [
    {
     "line": "3 lb bone-in chicken pieces",
@@ -139271,9 +139133,8 @@
     "how": "1 medium = 123 g (USDA: 1 medium whole (2-3/5\" dia))"
    },
    {
-    "line": "1/2  onion",
+    "line": "1/2  onion, roasted",
     "food": "onion",
-    "part_of": "1/2  onion and 3 garlic cloves, roasted",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -139287,9 +139148,8 @@
     "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
    },
    {
-    "line": "3  garlic cloves, roasted",
+    "line": "3 cloves garlic, roasted",
     "food": "garlic",
-    "part_of": "1/2  onion and 3 garlic cloves, roasted",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -141818,18 +141678,18 @@
    },
    {
     "line": "1/4 cup broken vermicelli",
-    "food": "rice noodles",
+    "food": "pasta",
     "group": "grain",
     "state": "dry",
     "sr": {
-     "ndb": "20133",
-     "description": "Rice noodles, dry"
+     "ndb": "20120",
+     "description": "Pasta, dry, enriched"
     },
     "grams": [
-     15.0,
-     15.0
+     22.8,
+     22.8
     ],
-    "how": "1 cup = 60 g (Relish estimate)"
+    "how": "1 cup = 91 g (USDA: 1 cup spaghetti)"
    },
    {
     "line": "1/2 cup chopped cilantro and parsley",
@@ -141885,24 +141745,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 2720.9,
-    "protein_g": 146.1,
-    "carbs_g": 244.7,
-    "fat_g": 134.9,
-    "saturated_fat_g": 47.0,
-    "fiber_g": 50.6,
-    "sugar_g": 54.0,
-    "sodium_mg": 2403.2
+    "calories": 2750.7,
+    "protein_g": 148.2,
+    "carbs_g": 249.7,
+    "fat_g": 135.1,
+    "saturated_fat_g": 47.1,
+    "fiber_g": 51.1,
+    "sugar_g": 54.5,
+    "sodium_mg": 2377.2
    },
    "per_serving": {
-    "calories": 453.5,
-    "protein_g": 24.4,
-    "carbs_g": 40.8,
+    "calories": 458.4,
+    "protein_g": 24.7,
+    "carbs_g": 41.6,
     "fat_g": 22.5,
     "saturated_fat_g": 7.8,
-    "fiber_g": 8.4,
-    "sugar_g": 9.0,
-    "sodium_mg": 400.5
+    "fiber_g": 8.5,
+    "sugar_g": 9.1,
+    "sodium_mg": 396.2
    },
    "servings": 6,
    "at_least": [],
@@ -141914,8 +141774,8 @@
   "unknown": [],
   "plant": {
    "qualifying_g": 1599,
-   "dish_g": 2171,
-   "share": 0.736,
+   "dish_g": 2187,
+   "share": 0.731,
    "per_serving_g": 266,
    "plants": 5,
    "veg_per_serving_g": 164,
@@ -147399,7 +147259,7 @@
  },
  "negroni|regular": {
   "title": "Negroni",
-  "fingerprint": "4ecdfe7805",
+  "fingerprint": "1a1f5b5d06",
   "ingredients": [
    {
     "line": "1 oz London dry gin",
@@ -147452,7 +147312,14 @@
     "nutrition": "left out (citrus peel or twist garnish)"
    },
    {
-    "line": "ice, plus 1 large cube for serving",
+    "line": "ice",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "1  large ice cube, for serving",
     "food": "water",
     "group": "liquid",
     "state": "raw",
@@ -147501,10 +147368,17 @@
  },
  "negroni|non-alcoholic": {
   "title": "Negroni (non-alcoholic)",
-  "fingerprint": "m6f3ed1c602",
+  "fingerprint": "m8a85f5e602",
   "ingredients": [
    {
-    "line": "ice, plus 1 large cube for serving",
+    "line": "ice",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "1  large ice cube, for serving",
     "food": "water",
     "group": "liquid",
     "state": "raw",
@@ -147512,77 +147386,38 @@
    },
    {
     "line": "1 1/2 oz non-alcoholic bitter aperitivo",
-    "food": "liqueur",
-    "group": "other",
+    "food": "alcohol-free spirit",
+    "group": "liquid",
     "state": "as sold",
-    "sr": {
-     "ndb": "14037+19335",
-     "description": null
-    },
     "grams": [
      42.5,
      42.5
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: alcohol-free spirits, aperitifs and vermouths"
    },
    {
     "line": "1 1/2 oz alcohol-free red vermouth",
-    "food": "dry wine",
+    "food": "alcohol-free spirit",
     "group": "liquid",
     "state": "as sold",
-    "sr": {
-     "ndb": "14536",
-     "description": "Alcoholic beverage, wine, dessert, dry"
-    },
     "grams": [
      42.5,
      42.5
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: alcohol-free spirits, aperitifs and vermouths"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 169.7,
-    "protein_g": 0.1,
-    "carbs_g": 16.9,
-    "fat_g": 0.0,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.0,
-    "sugar_g": 12.3,
-    "sodium_mg": 4.2
-   },
-   "per_serving": {
-    "calories": 169.7,
-    "protein_g": 0.1,
-    "carbs_g": 16.9,
-    "fat_g": 0.0,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.0,
-    "sugar_g": 12.3,
-    "sodium_mg": 4.2
-   },
-   "servings": 1,
-   "at_least": [
-    "calories",
-    "carbs_g",
-    "fat_g",
-    "fiber_g",
-    "protein_g",
-    "saturated_fat_g",
-    "sodium_mg",
-    "sugar_g"
-   ],
-   "left_out": [],
-   "notes": [
-    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "non-alcoholic bitter aperitivo",
+   "alcohol-free red vermouth"
+  ],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 43,
-   "share": 0.0,
+   "dish_g": 0,
+   "share": 0,
    "per_serving_g": 0,
    "plants": 0,
    "veg_per_serving_g": 0,
@@ -150049,7 +149884,7 @@
  },
  "old-fashioned|regular": {
   "title": "Old Fashioned",
-  "fingerprint": "2441300107",
+  "fingerprint": "225d843c08",
   "ingredients": [
    {
     "line": "2 oz bourbon or rye (90 to 100 proof works best)",
@@ -150123,7 +149958,14 @@
     "problem": "no food mapping"
    },
    {
-    "line": "ice, plus 1 large cube for serving",
+    "line": "ice",
+    "food": "water",
+    "group": "liquid",
+    "state": "raw",
+    "nutrition": "water: none, and left out of the dish weight"
+   },
+   {
+    "line": "1  large ice cube, for serving",
     "food": "water",
     "group": "liquid",
     "state": "raw",
@@ -153736,7 +153578,7 @@
  },
  "pambazos|regular": {
   "title": "Pambazos",
-  "fingerprint": "0f73cade0d",
+  "fingerprint": "ee7796fc0f",
   "ingredients": [
    {
     "line": "6  guajillo chiles, stemmed and seeded",
@@ -153778,7 +153620,6 @@
    {
     "line": "1/4  white onion",
     "food": "onion",
-    "part_of": "1/4  white onion, plus 1/2 onion finely chopped, divided",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -153792,9 +153633,8 @@
     "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
    },
    {
-    "line": "1/2  onion finely chopped, divided",
+    "line": "1/2  white onion, finely chopped, divided",
     "food": "onion",
-    "part_of": "1/4  white onion, plus 1/2 onion finely chopped, divided",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -153870,7 +153710,6 @@
    {
     "line": "1 tbsp vegetable oil",
     "food": "vegetable oil",
-    "part_of": "1 tbsp vegetable oil, plus 2 tbsp for griddling",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -153884,9 +153723,8 @@
     "how": "1 tbsp = 13.6 g (USDA: 1 tbsp)"
    },
    {
-    "line": "2 tbsp vegetable oil",
+    "line": "2 tbsp vegetable oil, for griddling",
     "food": "vegetable oil",
-    "part_of": "1 tbsp vegetable oil, plus 2 tbsp for griddling",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -155846,7 +155684,7 @@
  },
  "pasta-alla-norma|regular": {
   "title": "Pasta alla Norma",
-  "fingerprint": "537c1ee709",
+  "fingerprint": "02b80a7f0a",
   "ingredients": [
    {
     "line": "2  medium eggplants (about 2 lb), cut into 1-inch cubes",
@@ -155881,7 +155719,6 @@
    {
     "line": "1/2 cup olive oil, for frying",
     "food": "olive oil",
-    "part_of": "1/2 cup olive oil, for frying, plus 2 tbsp",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -155896,9 +155733,8 @@
     "nutrition": "frying oil: left out; the amount soaked up isn't known"
    },
    {
-    "line": "2 tbsp olive oil",
+    "line": "2 tbsp olive oil, for the sauce",
     "food": "olive oil",
-    "part_of": "1/2 cup olive oil, for frying, plus 2 tbsp",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -156046,7 +155882,7 @@
  },
  "pasta-alla-norma|vegan": {
   "title": "Vegan Pasta alla Norma",
-  "fingerprint": "f99b1f6c09",
+  "fingerprint": "fbd2a2440a",
   "ingredients": [
    {
     "line": "2  medium eggplants (about 2 lb), cut into 1-inch cubes",
@@ -156081,7 +155917,6 @@
    {
     "line": "1/2 cup olive oil, for frying",
     "food": "olive oil",
-    "part_of": "1/2 cup olive oil, for frying, plus 2 tbsp",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -156096,9 +155931,8 @@
     "nutrition": "frying oil: left out; the amount soaked up isn't known"
    },
    {
-    "line": "2 tbsp olive oil",
+    "line": "2 tbsp olive oil, for the sauce",
     "food": "olive oil",
-    "part_of": "1/2 cup olive oil, for frying, plus 2 tbsp",
     "group": "fat",
     "state": "raw",
     "sr": {
@@ -157461,7 +157295,7 @@
  },
  "peach-cobbler|regular": {
   "title": "Peach Cobbler",
-  "fingerprint": "ad0e2fc10c",
+  "fingerprint": "5c40a5f70d",
   "ingredients": [
    {
     "line": "3 lb ripe peaches, peeled and sliced",
@@ -157571,7 +157405,6 @@
    {
     "line": "1/4 cup sugar, for the topping",
     "food": "sugar",
-    "part_of": "1/4 cup sugar, for the topping, plus 1 tbsp for sprinkling",
     "group": "sweetener",
     "state": "raw",
     "sr": {
@@ -157585,9 +157418,8 @@
     "how": "1 cup = 200 g (USDA: 1 cup)"
    },
    {
-    "line": "1 tbsp sugar, for the topping",
+    "line": "1 tbsp sugar, for sprinkling",
     "food": "sugar",
-    "part_of": "1/4 cup sugar, for the topping, plus 1 tbsp for sprinkling",
     "group": "sweetener",
     "state": "raw",
     "sr": {
@@ -158482,18 +158314,15 @@
   "ingredients": [
    {
     "line": "1 1/2 oz alcohol-free whiskey alternative",
-    "food": "spirit",
+    "food": "alcohol-free spirit",
     "group": "liquid",
     "state": "as sold",
-    "sr": {
-     "ndb": "14037",
-     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
-    },
     "grams": [
      42.5,
      42.5
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: alcohol-free spirits, aperitifs and vermouths"
    },
    {
     "line": "2 oz pear nectar",
@@ -158575,38 +158404,10 @@
     "nutrition": "water: none, and left out of the dish weight"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 148.0,
-    "protein_g": 0.1,
-    "carbs_g": 13.2,
-    "fat_g": 0.0,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.4,
-    "sugar_g": 12.2,
-    "sodium_mg": 14.8
-   },
-   "per_serving": {
-    "calories": 148.0,
-    "protein_g": 0.1,
-    "carbs_g": 13.2,
-    "fat_g": 0.0,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.4,
-    "sugar_g": 12.2,
-    "sodium_mg": 14.8
-   },
-   "servings": 1,
-   "at_least": [
-    "calories",
-    "carbs_g",
-    "fiber_g",
-    "sodium_mg"
-   ],
-   "left_out": [],
-   "notes": []
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "alcohol-free whiskey alternative"
+  ],
   "plant": {
    "qualifying_g": 0,
    "dish_g": 82,
@@ -161224,12 +161025,11 @@
  },
  "pho|regular": {
   "title": "Beef Pho",
-  "fingerprint": "7d2b286a17",
+  "fingerprint": "4817049d18",
   "ingredients": [
    {
     "line": "4 lb beef bones (knuckle and marrow)",
     "food": "soup bones",
-    "part_of": "4 lb beef bones (knuckle and marrow), plus 1 lb oxtail if you can find it",
     "group": "liquid",
     "state": "raw",
     "grams": [
@@ -161240,9 +161040,8 @@
     "problem": "no exact USDA food yet: bones simmered for stock (what they give the broth isn't known)"
    },
    {
-    "line": "1 lb oxtail if you can find it",
+    "line": "1 lb oxtail (optional)",
     "food": "oxtail",
-    "part_of": "4 lb beef bones (knuckle and marrow), plus 1 lb oxtail if you can find it",
     "group": "protein",
     "state": "raw",
     "grams": [
@@ -161250,7 +161049,7 @@
      204.1
     ],
     "how": "1 lb = 453.592 g, 45% edible (bones)",
-    "problem": "no exact USDA food yet: oxtail"
+    "nutrition": "left out (garnish, optional or for serving)"
    },
    {
     "line": "1 1/2 lb beef brisket or chuck, in one piece",
@@ -161593,13 +161392,12 @@
   ],
   "nutrition": null,
   "unknown": [
-   "beef bones (knuckle and marrow)",
-   "oxtail if you can find it"
+   "beef bones (knuckle and marrow)"
   ],
   "plant": {
    "qualifying_g": 638,
-   "dish_g": 3920,
-   "share": 0.163,
+   "dish_g": 3716,
+   "share": 0.172,
    "per_serving_g": 106,
    "plants": 3,
    "veg_per_serving_g": 106,
@@ -162905,18 +162703,15 @@
   "ingredients": [
    {
     "line": "1 1/2 oz alcohol-free rum alternative",
-    "food": "spirit",
+    "food": "alcohol-free spirit",
     "group": "liquid",
     "state": "as sold",
-    "sr": {
-     "ndb": "14037",
-     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
-    },
     "grams": [
      42.5,
      42.5
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: alcohol-free spirits, aperitifs and vermouths"
    },
    {
     "line": "2 oz pineapple juice",
@@ -162983,39 +162778,10 @@
     "nutrition": "not measured; left out"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 151.1,
-    "protein_g": 0.3,
-    "carbs_g": 13.5,
-    "fat_g": 0.1,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.2,
-    "sugar_g": 10.9,
-    "sodium_mg": 5.8
-   },
-   "per_serving": {
-    "calories": 151.1,
-    "protein_g": 0.3,
-    "carbs_g": 13.5,
-    "fat_g": 0.1,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.2,
-    "sugar_g": 10.9,
-    "sodium_mg": 5.8
-   },
-   "servings": 1,
-   "at_least": [
-    "calories",
-    "carbs_g",
-    "fiber_g",
-    "sodium_mg",
-    "sugar_g"
-   ],
-   "left_out": [],
-   "notes": []
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "alcohol-free rum alternative"
+  ],
   "plant": {
    "qualifying_g": 0,
    "dish_g": 101,
@@ -171073,7 +170839,7 @@
  },
  "quiche-lorraine|regular": {
   "title": "Quiche Lorraine",
-  "fingerprint": "c2212b9b0b",
+  "fingerprint": "312d22a70c",
   "ingredients": [
    {
     "line": "1 1/4 cups all-purpose flour, plus more for rolling",
@@ -171093,7 +170859,6 @@
    {
     "line": "1/2 tsp kosher salt",
     "food": "kosher salt",
-    "part_of": "1/2 tsp kosher salt, plus 1/2 tsp for the custard",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -171107,9 +170872,8 @@
     "how": "1 tsp = 4.8 g (Relish estimate)"
    },
    {
-    "line": "1/2 tsp kosher salt",
+    "line": "1/2 tsp kosher salt, for the custard",
     "food": "kosher salt",
-    "part_of": "1/2 tsp kosher salt, plus 1/2 tsp for the custard",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -171411,62 +171175,25 @@
   "ingredients": [
    {
     "line": "2 oz non-alcoholic red aperitivo",
-    "food": "liqueur",
-    "group": "other",
+    "food": "alcohol-free spirit",
+    "group": "liquid",
     "state": "as sold",
-    "sr": {
-     "ndb": "14037+19335",
-     "description": null
-    },
     "grams": [
      56.7,
      56.7
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: alcohol-free spirits, aperitifs and vermouths"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 140.0,
-    "protein_g": 0.0,
-    "carbs_g": 15.9,
-    "fat_g": 0.0,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.0,
-    "sugar_g": 15.8,
-    "sodium_mg": 0.5
-   },
-   "per_serving": {
-    "calories": 140.0,
-    "protein_g": 0.0,
-    "carbs_g": 15.9,
-    "fat_g": 0.0,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.0,
-    "sugar_g": 15.8,
-    "sodium_mg": 0.5
-   },
-   "servings": 1,
-   "at_least": [
-    "calories",
-    "carbs_g",
-    "fat_g",
-    "fiber_g",
-    "protein_g",
-    "saturated_fat_g",
-    "sodium_mg",
-    "sugar_g"
-   ],
-   "left_out": [],
-   "notes": [
-    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "non-alcoholic red aperitivo"
+  ],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 57,
-   "share": 0.0,
+   "dish_g": 0,
+   "share": 0,
    "per_serving_g": 0,
    "plants": 0,
    "veg_per_serving_g": 0,
@@ -171476,7 +171203,7 @@
  },
  "ramen|regular": {
   "title": "Chicken Ramen",
-  "fingerprint": "2f0722c610",
+  "fingerprint": "7462e5b712",
   "ingredients": [
    {
     "line": "8 cups low-sodium chicken broth",
@@ -171553,7 +171280,6 @@
    {
     "line": "1/4 cup soy sauce",
     "food": "soy sauce",
-    "part_of": "1/4 cup soy sauce, plus 2 tbsp for the eggs",
     "group": "sauce",
     "state": "raw",
     "sr": {
@@ -171567,9 +171293,8 @@
     "how": "1 cup = 255 g (USDA: 1 cup)"
    },
    {
-    "line": "2 tbsp soy sauce",
+    "line": "2 tbsp soy sauce, for the eggs",
     "food": "soy sauce",
-    "part_of": "1/4 cup soy sauce, plus 2 tbsp for the eggs",
     "group": "sauce",
     "state": "raw",
     "sr": {
@@ -171585,7 +171310,6 @@
    {
     "line": "3 tbsp mirin",
     "food": "mirin",
-    "part_of": "3 tbsp mirin, plus 1 tbsp for the eggs",
     "group": "sweetener",
     "state": "as sold",
     "sr": {
@@ -171599,9 +171323,8 @@
     "how": "1 tbsp = 15 g (Relish estimate)"
    },
    {
-    "line": "1 tbsp mirin",
+    "line": "1 tbsp mirin, for the eggs",
     "food": "mirin",
-    "part_of": "3 tbsp mirin, plus 1 tbsp for the eggs",
     "group": "sweetener",
     "state": "as sold",
     "sr": {
@@ -172174,32 +171897,37 @@
  },
  "raspberry-beret|regular": {
   "title": "Raspberry Beret",
-  "fingerprint": "c26013fe06",
+  "fingerprint": "db9dbbfe07",
   "ingredients": [
    {
     "line": "6  fresh raspberries",
     "food": "raspberries",
-    "part_of": "6  fresh raspberries, plus 2 to garnish",
     "group": "fruit",
     "state": "raw",
     "sr": {
      "ndb": "09302",
      "description": "Raspberries, raw"
     },
-    "problem": "no weight for one raspberries",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "grams": [
+     11.4,
+     11.4
+    ],
+    "how": "1 medium = 1.9 g (Relish estimate)"
    },
    {
-    "line": "2  fresh raspberries",
+    "line": "2  fresh raspberries, to garnish",
     "food": "raspberries",
-    "part_of": "6  fresh raspberries, plus 2 to garnish",
     "group": "fruit",
     "state": "raw",
     "sr": {
      "ndb": "09302",
      "description": "Raspberries, raw"
     },
-    "problem": "no weight for one raspberries",
+    "grams": [
+     3.8,
+     3.8
+    ],
+    "how": "1 medium = 1.9 g (Relish estimate)",
     "nutrition": "left out (garnish, optional or for serving)"
    },
    {
@@ -172280,73 +172008,77 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 182.3,
-    "protein_g": 1.7,
-    "carbs_g": 15.0,
-    "fat_g": 0.1,
+    "calories": 188.3,
+    "protein_g": 1.9,
+    "carbs_g": 16.3,
+    "fat_g": 0.2,
     "saturated_fat_g": 0.0,
-    "fiber_g": 0.1,
-    "sugar_g": 13.9,
-    "sodium_mg": 26.1
+    "fiber_g": 0.8,
+    "sugar_g": 14.4,
+    "sodium_mg": 26.2
    },
    "per_serving": {
-    "calories": 182.3,
-    "protein_g": 1.7,
-    "carbs_g": 15.0,
-    "fat_g": 0.1,
+    "calories": 188.3,
+    "protein_g": 1.9,
+    "carbs_g": 16.3,
+    "fat_g": 0.2,
     "saturated_fat_g": 0.0,
-    "fiber_g": 0.1,
-    "sugar_g": 13.9,
-    "sodium_mg": 26.1
+    "fiber_g": 0.8,
+    "sugar_g": 14.4,
+    "sodium_mg": 26.2
    },
    "servings": 1,
    "at_least": [],
    "left_out": [
-    "fresh raspberries",
-    "fresh raspberries"
+    "fresh raspberries, to garnish"
    ],
    "notes": []
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 0,
-   "dish_g": 73,
-   "share": 0.0,
-   "per_serving_g": 0,
-   "plants": 0,
+   "qualifying_g": 11,
+   "dish_g": 84,
+   "share": 0.135,
+   "per_serving_g": 11,
+   "plants": 1,
    "veg_per_serving_g": 0,
-   "fruit_per_serving_g": 0
+   "fruit_per_serving_g": 11
   },
   "plant_packed": false
  },
  "raspberry-beret|vegan": {
   "title": "Vegan Raspberry Beret",
-  "fingerprint": "38f656a206",
+  "fingerprint": "2227fea207",
   "ingredients": [
    {
     "line": "6  fresh raspberries",
     "food": "raspberries",
-    "part_of": "6  fresh raspberries, plus 2 to garnish",
     "group": "fruit",
     "state": "raw",
     "sr": {
      "ndb": "09302",
      "description": "Raspberries, raw"
     },
-    "problem": "no weight for one raspberries",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "grams": [
+     11.4,
+     11.4
+    ],
+    "how": "1 medium = 1.9 g (Relish estimate)"
    },
    {
-    "line": "2  fresh raspberries",
+    "line": "2  fresh raspberries, to garnish",
     "food": "raspberries",
-    "part_of": "6  fresh raspberries, plus 2 to garnish",
     "group": "fruit",
     "state": "raw",
     "sr": {
      "ndb": "09302",
      "description": "Raspberries, raw"
     },
-    "problem": "no weight for one raspberries",
+    "grams": [
+     3.8,
+     3.8
+    ],
+    "how": "1 medium = 1.9 g (Relish estimate)",
     "nutrition": "left out (garnish, optional or for serving)"
    },
    {
@@ -172427,73 +172159,77 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 187.5,
-    "protein_g": 0.7,
-    "carbs_g": 17.0,
-    "fat_g": 0.3,
+    "calories": 193.5,
+    "protein_g": 0.9,
+    "carbs_g": 18.4,
+    "fat_g": 0.4,
     "saturated_fat_g": 0.0,
-    "fiber_g": 0.7,
-    "sugar_g": 14.2,
-    "sodium_mg": 21.0
+    "fiber_g": 1.4,
+    "sugar_g": 14.7,
+    "sodium_mg": 21.1
    },
    "per_serving": {
-    "calories": 187.5,
-    "protein_g": 0.7,
-    "carbs_g": 17.0,
-    "fat_g": 0.3,
+    "calories": 193.5,
+    "protein_g": 0.9,
+    "carbs_g": 18.4,
+    "fat_g": 0.4,
     "saturated_fat_g": 0.0,
-    "fiber_g": 0.7,
-    "sugar_g": 14.2,
-    "sodium_mg": 21.0
+    "fiber_g": 1.4,
+    "sugar_g": 14.7,
+    "sodium_mg": 21.1
    },
    "servings": 1,
    "at_least": [],
    "left_out": [
-    "fresh raspberries",
-    "fresh raspberries"
+    "fresh raspberries, to garnish"
    ],
    "notes": []
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 10,
-   "dish_g": 67,
-   "share": 0.141,
-   "per_serving_g": 10,
-   "plants": 1,
+   "qualifying_g": 21,
+   "dish_g": 79,
+   "share": 0.265,
+   "per_serving_g": 21,
+   "plants": 2,
    "veg_per_serving_g": 0,
-   "fruit_per_serving_g": 0
+   "fruit_per_serving_g": 11
   },
   "plant_packed": false
  },
  "raspberry-beret|non-alcoholic": {
   "title": "Raspberry Beret (non-alcoholic)",
-  "fingerprint": "mc6f201a702",
+  "fingerprint": "m77c7d21c02",
   "ingredients": [
    {
     "line": "6  fresh raspberries",
     "food": "raspberries",
-    "part_of": "6  fresh raspberries, plus 2 to garnish",
     "group": "fruit",
     "state": "raw",
     "sr": {
      "ndb": "09302",
      "description": "Raspberries, raw"
     },
-    "problem": "no weight for one raspberries",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "grams": [
+     11.4,
+     11.4
+    ],
+    "how": "1 medium = 1.9 g (Relish estimate)"
    },
    {
-    "line": "2  fresh raspberries",
+    "line": "2  fresh raspberries, to garnish",
     "food": "raspberries",
-    "part_of": "6  fresh raspberries, plus 2 to garnish",
     "group": "fruit",
     "state": "raw",
     "sr": {
      "ndb": "09302",
      "description": "Raspberries, raw"
     },
-    "problem": "no weight for one raspberries",
+    "grams": [
+     3.8,
+     3.8
+    ],
+    "how": "1 medium = 1.9 g (Relish estimate)",
     "nutrition": "left out (garnish, optional or for serving)"
    },
    {
@@ -172529,24 +172265,24 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 29.9,
-    "protein_g": 0.1,
-    "carbs_g": 8.0,
+    "calories": 35.8,
+    "protein_g": 0.2,
+    "carbs_g": 9.3,
     "fat_g": 0.1,
     "saturated_fat_g": 0.0,
-    "fiber_g": 0.1,
-    "sugar_g": 7.0,
-    "sodium_mg": 0.3
+    "fiber_g": 0.8,
+    "sugar_g": 7.5,
+    "sodium_mg": 0.4
    },
    "per_serving": {
-    "calories": 29.9,
-    "protein_g": 0.1,
-    "carbs_g": 8.0,
+    "calories": 35.8,
+    "protein_g": 0.2,
+    "carbs_g": 9.3,
     "fat_g": 0.1,
     "saturated_fat_g": 0.0,
-    "fiber_g": 0.1,
-    "sugar_g": 7.0,
-    "sodium_mg": 0.3
+    "fiber_g": 0.8,
+    "sugar_g": 7.5,
+    "sodium_mg": 0.4
    },
    "servings": 1,
    "at_least": [
@@ -172560,8 +172296,7 @@
     "sugar_g"
    ],
    "left_out": [
-    "fresh raspberries",
-    "fresh raspberries"
+    "fresh raspberries, to garnish"
    ],
    "notes": [
     "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
@@ -172569,13 +172304,13 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 0,
-   "dish_g": 35,
-   "share": 0.0,
-   "per_serving_g": 0,
-   "plants": 0,
+   "qualifying_g": 11,
+   "dish_g": 47,
+   "share": 0.243,
+   "per_serving_g": 11,
+   "plants": 1,
    "veg_per_serving_g": 0,
-   "fruit_per_serving_g": 0
+   "fruit_per_serving_g": 11
   },
   "plant_packed": false
  },
@@ -172607,7 +172342,11 @@
      "ndb": "09302",
      "description": "Raspberries, raw"
     },
-    "problem": "no weight for one raspberries"
+    "grams": [
+     9.5,
+     9.5
+    ],
+    "how": "1 medium = 1.9 g (Relish estimate)"
    },
    {
     "line": "3/4 oz lemon juice",
@@ -172652,18 +172391,43 @@
     "problem": "no food mapping"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "raspberries"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 140.8,
+    "protein_g": 0.2,
+    "carbs_g": 11.6,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.7,
+    "sugar_g": 9.9,
+    "sodium_mg": 0.8
+   },
+   "per_serving": {
+    "calories": 140.8,
+    "protein_g": 0.2,
+    "carbs_g": 11.6,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.7,
+    "sugar_g": 9.9,
+    "sodium_mg": 0.8
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [
+    "raspberry garnish"
+   ],
+   "notes": []
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 0,
-   "dish_g": 42,
-   "share": 0.0,
-   "per_serving_g": 0,
-   "plants": 0,
+   "qualifying_g": 10,
+   "dish_g": 52,
+   "share": 0.184,
+   "per_serving_g": 10,
+   "plants": 1,
    "veg_per_serving_g": 0,
-   "fruit_per_serving_g": 0
+   "fruit_per_serving_g": 10
   },
   "plant_packed": false
  },
@@ -172680,7 +172444,11 @@
      "ndb": "09302",
      "description": "Raspberries, raw"
     },
-    "problem": "no weight for one raspberries"
+    "grams": [
+     9.5,
+     9.5
+    ],
+    "how": "1 medium = 1.9 g (Relish estimate)"
    },
    {
     "line": "3/4 oz lemon juice",
@@ -172725,18 +172493,54 @@
     "problem": "no food mapping"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "raspberries"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 34.9,
+    "protein_g": 0.2,
+    "carbs_g": 9.1,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.7,
+    "sugar_g": 7.5,
+    "sodium_mg": 0.4
+   },
+   "per_serving": {
+    "calories": 34.9,
+    "protein_g": 0.2,
+    "carbs_g": 9.1,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.7,
+    "sugar_g": 7.5,
+    "sodium_mg": 0.4
+   },
+   "servings": 1,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [
+    "raspberry garnish"
+   ],
+   "notes": [
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 0,
-   "dish_g": 35,
-   "share": 0.0,
-   "per_serving_g": 0,
-   "plants": 0,
+   "qualifying_g": 10,
+   "dish_g": 45,
+   "share": 0.211,
+   "per_serving_g": 10,
+   "plants": 1,
    "veg_per_serving_g": 0,
-   "fruit_per_serving_g": 0
+   "fruit_per_serving_g": 10
   },
   "plant_packed": false
  },
@@ -172768,7 +172572,11 @@
      "ndb": "09302",
      "description": "Raspberries, raw"
     },
-    "problem": "no weight for one raspberries"
+    "grams": [
+     11.4,
+     11.4
+    ],
+    "how": "1 medium = 1.9 g (Relish estimate)"
    },
    {
     "line": "4  mint leaves",
@@ -172837,22 +172645,57 @@
      "ndb": "09302",
      "description": "Raspberries, raw"
     },
-    "problem": "no weight for one raspberries",
+    "grams": [
+     3.8,
+     3.8
+    ],
+    "how": "1 medium = 1.9 g (Relish estimate)",
     "nutrition": "left out (garnish, optional or for serving)"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "raspberries"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 141.8,
+    "protein_g": 0.2,
+    "carbs_g": 11.9,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.8,
+    "sugar_g": 10.0,
+    "sodium_mg": 0.8
+   },
+   "per_serving": {
+    "calories": 141.8,
+    "protein_g": 0.2,
+    "carbs_g": 11.9,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.8,
+    "sugar_g": 10.0,
+    "sodium_mg": 0.8
+   },
+   "servings": 1,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fiber_g",
+    "sodium_mg"
+   ],
+   "left_out": [
+    "small mint sprig, for garnish",
+    "raspberries, for garnish"
+   ],
+   "notes": []
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 0,
-   "dish_g": 52,
-   "share": 0.0,
-   "per_serving_g": 0,
-   "plants": 0,
+   "qualifying_g": 11,
+   "dish_g": 64,
+   "share": 0.179,
+   "per_serving_g": 11,
+   "plants": 1,
    "veg_per_serving_g": 0,
-   "fruit_per_serving_g": 0
+   "fruit_per_serving_g": 11
   },
   "plant_packed": false
  },
@@ -172869,7 +172712,11 @@
      "ndb": "09302",
      "description": "Raspberries, raw"
     },
-    "problem": "no weight for one raspberries"
+    "grams": [
+     11.4,
+     11.4
+    ],
+    "how": "1 medium = 1.9 g (Relish estimate)"
    },
    {
     "line": "4  mint leaves",
@@ -172923,7 +172770,11 @@
      "ndb": "09302",
      "description": "Raspberries, raw"
     },
-    "problem": "no weight for one raspberries",
+    "grams": [
+     3.8,
+     3.8
+    ],
+    "how": "1 medium = 1.9 g (Relish estimate)",
     "nutrition": "left out (garnish, optional or for serving)"
    },
    {
@@ -172957,18 +172808,55 @@
     "how": "1 oz = 28.3495 g"
    }
   ],
-  "nutrition": null,
-  "unknown": [
-   "raspberries"
-  ],
+  "nutrition": {
+   "batch": {
+    "calories": 36.4,
+    "protein_g": 0.2,
+    "carbs_g": 9.5,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.8,
+    "sugar_g": 7.5,
+    "sodium_mg": 2.1
+   },
+   "per_serving": {
+    "calories": 36.4,
+    "protein_g": 0.2,
+    "carbs_g": 9.5,
+    "fat_g": 0.1,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.8,
+    "sugar_g": 7.5,
+    "sodium_mg": 2.1
+   },
+   "servings": 1,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [
+    "small mint sprig, for garnish",
+    "raspberries, for garnish"
+   ],
+   "notes": [
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
   "plant": {
-   "qualifying_g": 0,
-   "dish_g": 45,
-   "share": 0.0,
-   "per_serving_g": 0,
-   "plants": 0,
+   "qualifying_g": 11,
+   "dish_g": 57,
+   "share": 0.201,
+   "per_serving_g": 11,
+   "plants": 1,
    "veg_per_serving_g": 0,
-   "fruit_per_serving_g": 0
+   "fruit_per_serving_g": 11
   },
   "plant_packed": false
  },
@@ -184990,7 +184878,7 @@
  },
  "scottish-shortbread|regular": {
   "title": "Scottish Shortbread",
-  "fingerprint": "6585251204",
+  "fingerprint": "380ef5e205",
   "ingredients": [
    {
     "line": "1 cup salted butter, softened",
@@ -185010,7 +184898,6 @@
    {
     "line": "1/2 cup sugar",
     "food": "sugar",
-    "part_of": "1/2 cup sugar, plus 1 tbsp for sprinkling",
     "group": "sweetener",
     "state": "raw",
     "sr": {
@@ -185024,9 +184911,8 @@
     "how": "1 cup = 200 g (USDA: 1 cup)"
    },
    {
-    "line": "1 tbsp sugar",
+    "line": "1 tbsp sugar, for sprinkling",
     "food": "sugar",
-    "part_of": "1/2 cup sugar, plus 1 tbsp for sprinkling",
     "group": "sweetener",
     "state": "raw",
     "sr": {
@@ -190610,18 +190496,15 @@
   "ingredients": [
    {
     "line": "2 oz chilled non-alcoholic gin alternative",
-    "food": "spirit",
+    "food": "alcohol-free spirit",
     "group": "liquid",
     "state": "as sold",
-    "sr": {
-     "ndb": "14037",
-     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
-    },
     "grams": [
      56.7,
      56.7
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: alcohol-free spirits, aperitifs and vermouths"
    },
    {
     "line": "3/4 oz lemon juice",
@@ -190654,44 +190537,10 @@
     "how": "1 oz = 28.3495 g"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 160.9,
-    "protein_g": 0.1,
-    "carbs_g": 8.0,
-    "fat_g": 0.1,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.1,
-    "sugar_g": 7.0,
-    "sodium_mg": 0.8
-   },
-   "per_serving": {
-    "calories": 160.9,
-    "protein_g": 0.1,
-    "carbs_g": 8.0,
-    "fat_g": 0.1,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.1,
-    "sugar_g": 7.0,
-    "sodium_mg": 0.8
-   },
-   "servings": 1,
-   "at_least": [
-    "calories",
-    "carbs_g",
-    "fat_g",
-    "fiber_g",
-    "protein_g",
-    "saturated_fat_g",
-    "sodium_mg",
-    "sugar_g"
-   ],
-   "left_out": [],
-   "notes": [
-    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "chilled non-alcoholic gin alternative"
+  ],
   "plant": {
    "qualifying_g": 0,
    "dish_g": 35,
@@ -193648,10 +193497,6 @@
      "ndb": "20120",
      "description": "Pasta, dry, enriched"
     },
-    "alternatives": [
-     "pasta",
-     "rice noodles"
-    ],
     "grams": [
      170.1,
      170.1
@@ -193821,15 +193666,14 @@
    ],
    "left_out": [],
    "notes": [
-    "'dry vegan wheat fideo or broken thin vegan wheat vermicelli': worked out with the first option, pasta",
     "vegetable broth: sodium varies by brand; USDA's typical value is used"
    ]
   },
   "unknown": [],
   "plant": {
    "qualifying_g": 667,
-   "dish_g": 1135,
-   "share": 0.588,
+   "dish_g": 1118,
+   "share": 0.597,
    "per_serving_g": 167,
    "plants": 3,
    "veg_per_serving_g": 167,
@@ -194593,7 +194437,7 @@
  },
  "southern-fried-chicken|regular": {
   "title": "Southern Fried Chicken",
-  "fingerprint": "8ecb2ad90c",
+  "fingerprint": "ec44eb2b0d",
   "ingredients": [
    {
     "line": "3 1/2 lb bone-in, skin-on chicken pieces (drumsticks, thighs and halved breasts)",
@@ -194643,7 +194487,6 @@
    {
     "line": "1 tbsp kosher salt",
     "food": "kosher salt",
-    "part_of": "1 tbsp kosher salt, plus 2 tsp for the flour",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -194657,9 +194500,8 @@
     "how": "1 tbsp = 14.4 g (Relish estimate)"
    },
    {
-    "line": "2 tsp kosher salt",
+    "line": "2 tsp kosher salt, for the flour",
     "food": "kosher salt",
-    "part_of": "1 tbsp kosher salt, plus 2 tsp for the flour",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -198678,18 +198520,15 @@
   "ingredients": [
    {
     "line": "1 1/2 oz alcohol-free tequila alternative",
-    "food": "spirit",
+    "food": "alcohol-free spirit",
     "group": "liquid",
     "state": "as sold",
-    "sr": {
-     "ndb": "14037",
-     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
-    },
     "grams": [
      42.5,
      42.5
     ],
-    "how": "1 oz = 28.3495 g"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: alcohol-free spirits, aperitifs and vermouths"
    },
    {
     "line": "3/4 oz lime juice",
@@ -198757,6 +198596,7 @@
   ],
   "nutrition": null,
   "unknown": [
+   "alcohol-free tequila alternative",
    "strawberries"
   ],
   "plant": {
@@ -199136,7 +198976,7 @@
  },
  "strawberry-shortcake|regular": {
   "title": "Strawberry Shortcake",
-  "fingerprint": "bc7d5e520a",
+  "fingerprint": "489db0310c",
   "ingredients": [
    {
     "line": "2 lb strawberries, hulled and sliced",
@@ -199186,7 +199026,6 @@
    {
     "line": "3 tbsp sugar, for the biscuits",
     "food": "sugar",
-    "part_of": "3 tbsp sugar, for the biscuits, plus 1 tbsp for sprinkling",
     "group": "sweetener",
     "state": "raw",
     "sr": {
@@ -199200,9 +199039,8 @@
     "how": "1 cup = 200 g (USDA: 1 cup)"
    },
    {
-    "line": "1 tbsp sugar, for the biscuits",
+    "line": "1 tbsp sugar, for sprinkling",
     "food": "sugar",
-    "part_of": "3 tbsp sugar, for the biscuits, plus 1 tbsp for sprinkling",
     "group": "sweetener",
     "state": "raw",
     "sr": {
@@ -199263,7 +199101,6 @@
    {
     "line": "1 cup heavy cream, for the biscuits",
     "food": "heavy cream",
-    "part_of": "1 cup heavy cream, for the biscuits, plus 2 tbsp for brushing",
     "group": "dairy",
     "state": "raw",
     "sr": {
@@ -199277,9 +199114,8 @@
     "how": "1 cup = 238 g (USDA: 1 cup, fluid (yields 2 cups whipped))"
    },
    {
-    "line": "2 tbsp heavy cream, for the biscuits",
+    "line": "2 tbsp heavy cream, for brushing",
     "food": "heavy cream",
-    "part_of": "1 cup heavy cream, for the biscuits, plus 2 tbsp for brushing",
     "group": "dairy",
     "state": "raw",
     "sr": {
@@ -201923,7 +201759,7 @@
  },
  "tacos-al-pastor|regular": {
   "title": "Tacos al Pastor",
-  "fingerprint": "a72f22950f",
+  "fingerprint": "d197618411",
   "ingredients": [
    {
     "line": "3  dried guajillo chiles, stemmed and seeded",
@@ -201958,7 +201794,6 @@
    {
     "line": "1 cup fresh or canned pineapple chunks",
     "food": "pineapple",
-    "part_of": "1 cup fresh or canned pineapple chunks, plus 6 thin rounds of fresh pineapple for grilling",
     "group": "fruit",
     "state": "raw",
     "sr": {
@@ -201972,9 +201807,8 @@
     "how": "1 cup = 165 g (USDA: 1 cup, chunks)"
    },
    {
-    "line": "6  thin rounds of fresh pineapple for grilling",
+    "line": "6  fresh pineapple rounds, thinly sliced, for grilling",
     "food": "pineapple",
-    "part_of": "1 cup fresh or canned pineapple chunks, plus 6 thin rounds of fresh pineapple for grilling",
     "group": "fruit",
     "state": "raw",
     "sr": {
@@ -202020,7 +201854,6 @@
    {
     "line": "1/2  white onion",
     "food": "onion",
-    "part_of": "1/2  white onion, plus 1/2 onion finely chopped, to serve",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -202031,13 +201864,11 @@
      55.0,
      55.0
     ],
-    "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))",
-    "nutrition": "left out (garnish, optional or for serving)"
+    "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
    },
    {
-    "line": "1/2  onion finely chopped, to serve",
+    "line": "1/2  white onion, finely chopped, to serve",
     "food": "onion",
-    "part_of": "1/2  white onion, plus 1/2 onion finely chopped, to serve",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -202187,30 +202018,29 @@
   ],
   "nutrition": {
    "batch": {
-    "calories": 4301.3,
-    "protein_g": 228.5,
-    "carbs_g": 295.3,
-    "fat_g": 247.3,
-    "saturated_fat_g": 77.3,
-    "fiber_g": 45.3,
+    "calories": 4323.3,
+    "protein_g": 229.1,
+    "carbs_g": 300.5,
+    "fat_g": 247.4,
+    "saturated_fat_g": 77.4,
+    "fiber_g": 46.2,
     "sugar_g": null,
-    "sodium_mg": 4464.3
+    "sodium_mg": 4466.5
    },
    "per_serving": {
-    "calories": 716.9,
-    "protein_g": 38.1,
-    "carbs_g": 49.2,
+    "calories": 720.6,
+    "protein_g": 38.2,
+    "carbs_g": 50.1,
     "fat_g": 41.2,
     "saturated_fat_g": 12.9,
-    "fiber_g": 7.5,
+    "fiber_g": 7.7,
     "sugar_g": null,
-    "sodium_mg": 744.0
+    "sodium_mg": 744.4
    },
    "servings": 6,
    "at_least": [],
    "left_out": [
-    "white onion",
-    "onion finely chopped, to serve",
+    "white onion, finely chopped, to serve",
     "chopped cilantro, to serve",
     "lime wedges and salsa verde, to serve"
    ],
@@ -202221,19 +202051,19 @@
   },
   "unknown": [],
   "plant": {
-   "qualifying_g": 501,
+   "qualifying_g": 556,
    "dish_g": 2343,
-   "share": 0.214,
-   "per_serving_g": 84,
-   "plants": 1,
-   "veg_per_serving_g": 0,
+   "share": 0.237,
+   "per_serving_g": 93,
+   "plants": 2,
+   "veg_per_serving_g": 9,
    "fruit_per_serving_g": 84
   },
   "plant_packed": false
  },
  "taiwanese-beef-noodle-soup|regular": {
   "title": "Taiwanese Beef Noodle Soup",
-  "fingerprint": "bf433c1d0c",
+  "fingerprint": "2e2b92e60d",
   "ingredients": [
    {
     "line": "2 1/2 lb beef shank, in chunks",
@@ -202373,7 +202203,6 @@
    {
     "line": "3  star anise",
     "food": "small herbs",
-    "part_of": "3  star anise and 1 cinnamon stick",
     "group": "seasoning",
     "state": "raw",
     "grams": [
@@ -202386,7 +202215,6 @@
    {
     "line": "1  cinnamon stick",
     "food": "cinnamon",
-    "part_of": "3  star anise and 1 cinnamon stick",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -203934,7 +203762,7 @@
  },
  "tempura|regular": {
   "title": "Shrimp and Vegetable Tempura",
-  "fingerprint": "2e75aeb40e",
+  "fingerprint": "150a37920f",
   "ingredients": [
    {
     "line": "12  large shrimp, peeled with tails on, deveined",
@@ -204014,7 +203842,6 @@
    {
     "line": "1 cup all-purpose flour",
     "food": "flour",
-    "part_of": "1 cup all-purpose flour, plus 1/4 cup for dusting",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -204028,9 +203855,8 @@
     "how": "1 cup = 125 g (USDA: 1 cup)"
    },
    {
-    "line": "1/4 cup all-purpose flour",
+    "line": "1/4 cup all-purpose flour, for dusting",
     "food": "flour",
-    "part_of": "1 cup all-purpose flour, plus 1/4 cup for dusting",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -204177,7 +204003,7 @@
  },
  "tempura|vegetarian": {
   "title": "Vegetable Tempura",
-  "fingerprint": "85389f9f0e",
+  "fingerprint": "0fa291e50f",
   "ingredients": [
    {
     "line": "1  small sweet potato, cut into 1/4-inch rounds",
@@ -204257,7 +204083,6 @@
    {
     "line": "1 cup all-purpose flour",
     "food": "flour",
-    "part_of": "1 cup all-purpose flour, plus 1/4 cup for dusting",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -204271,9 +204096,8 @@
     "how": "1 cup = 125 g (USDA: 1 cup)"
    },
    {
-    "line": "1/4 cup all-purpose flour",
+    "line": "1/4 cup all-purpose flour, for dusting",
     "food": "flour",
-    "part_of": "1 cup all-purpose flour, plus 1/4 cup for dusting",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -204469,7 +204293,7 @@
  },
  "tempura|vegan": {
   "title": "Vegan Vegetable Tempura",
-  "fingerprint": "6bf768c70e",
+  "fingerprint": "f6f759510f",
   "ingredients": [
    {
     "line": "1  small sweet potato, cut into 1/4-inch rounds",
@@ -204549,7 +204373,6 @@
    {
     "line": "1 cup all-purpose flour",
     "food": "flour",
-    "part_of": "1 cup all-purpose flour, plus 1/4 cup for dusting",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -204563,9 +204386,8 @@
     "how": "1 cup = 125 g (USDA: 1 cup)"
    },
    {
-    "line": "1/4 cup all-purpose flour",
+    "line": "1/4 cup all-purpose flour, for dusting",
     "food": "flour",
-    "part_of": "1 cup all-purpose flour, plus 1/4 cup for dusting",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -207069,7 +206891,7 @@
  },
  "tinga-de-pollo|regular": {
   "title": "Tinga de Pollo",
-  "fingerprint": "c83208e70f",
+  "fingerprint": "bf92f98510",
   "ingredients": [
    {
     "line": "2 lb chicken breasts, boneless and skinless",
@@ -207171,7 +206993,6 @@
    {
     "line": "3  chipotles in adobo",
     "food": "chipotles in adobo",
-    "part_of": "3  chipotles in adobo, plus 1 tbsp adobo sauce",
     "group": "sauce",
     "state": "raw",
     "sr": {
@@ -207185,9 +207006,8 @@
     "how": "1 medium = 17 g (Relish estimate)"
    },
    {
-    "line": "1 tbsp adobo sauce",
+    "line": "1 tbsp adobo sauce (from the can of chipotles)",
     "food": "chipotles in adobo",
-    "part_of": "3  chipotles in adobo, plus 1 tbsp adobo sauce",
     "group": "sauce",
     "state": "raw",
     "sr": {
@@ -207965,7 +207785,7 @@
  },
  "toad-in-the-hole|regular": {
   "title": "Toad in the Hole",
-  "fingerprint": "1f13ab580a",
+  "fingerprint": "84f2f9060b",
   "ingredients": [
    {
     "line": "8  British-style pork sausages (bangers)",
@@ -208000,7 +207820,6 @@
    {
     "line": "1 cup all-purpose flour",
     "food": "flour",
-    "part_of": "1 cup all-purpose flour, plus 1 tbsp for the gravy",
     "group": "grain",
     "state": "dry",
     "sr": {
@@ -208014,9 +207833,8 @@
     "how": "1 cup = 125 g (USDA: 1 cup)"
    },
    {
-    "line": "1 tbsp all-purpose flour",
+    "line": "1 tbsp all-purpose flour, for the gravy",
     "food": "flour",
-    "part_of": "1 cup all-purpose flour, plus 1 tbsp for the gravy",
     "group": "grain",
     "state": "dry",
     "sr": {

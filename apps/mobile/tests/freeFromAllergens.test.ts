@@ -19,7 +19,7 @@ const allergens = (item: string) =>
     note: "",
   } satisfies Recipe).allergens;
 
-it.each(["dairy-free cheese", "milk-free chocolate", "egg-free mayonnaise", "nut-free pesto", "peanut-free satay sauce"])(
+it.each(["dairy-free cheese", "milk-free chocolate", "egg-free mayonnaise", "nut-free praline", "peanut-free satay sauce"])(
   "%s names no allergen",
   (item) => expect(allergens(item)).toEqual([]),
 );

@@ -30,6 +30,15 @@
           "recovery"
         ],
         "method": "journey"
+      },
+      {
+        "id": "RELISH-ACCESS-001-A3",
+        "text": "A malformed address gets an answer and the server keeps running for everyone else",
+        "covers": [
+          "server",
+          "recovery"
+        ],
+        "method": "contract"
       }
     ],
     "implementation": [
@@ -67,6 +76,14 @@
         "runner": "iphone",
         "criteria": [
           "RELISH-ACCESS-001-A2"
+        ]
+      },
+      {
+        "path": "code_checks/server.test.js",
+        "case": "an address the server can't read gets an answer and never stops the server (audit of 2026-12-31)",
+        "runner": "node",
+        "criteria": [
+          "RELISH-ACCESS-001-A3"
         ]
       }
     ],
@@ -355,6 +372,14 @@
           "recovery"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-SAVE-001-A5",
+        "text": "A recipe is in Saved once, whatever the capitals of its name",
+        "covers": [
+          "storage"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -427,6 +452,14 @@
           "RELISH-SAVE-001-A3",
           "RELISH-SAVE-001-A1"
         ]
+      },
+      {
+        "path": "apps/mobile/tests/yearEndAudit.test.ts",
+        "case": "saving a recipe again with other capitals keeps one copy, so removing it can't take a second one with it",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-SAVE-001-A5"
+        ]
       }
     ],
     "dimensions": [
@@ -468,6 +501,14 @@
           "storage"
         ],
         "method": "journey"
+      },
+      {
+        "id": "RELISH-OWN-001-A3",
+        "text": "A typed amount is kept as typed, also with its unit written against it or at the start of a step",
+        "covers": [
+          "screen"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -500,6 +541,22 @@
         "criteria": [
           "RELISH-OWN-001-A1",
           "RELISH-OWN-001-A2"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/yearEndAudit.test.ts",
+        "case": "never cuts a decimal amount that starts a step",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-OWN-001-A3"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/yearEndAudit.test.ts",
+        "case": "reads a unit typed straight after its number, so it scales",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-OWN-001-A3"
         ]
       }
     ],
@@ -788,6 +845,14 @@
           "accessibility"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-LOG-001-A10",
+        "text": "The portions offered for an estimate are counted in the food's own unit",
+        "covers": [
+          "screen"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -888,6 +953,14 @@
         "runner": "separate",
         "criteria": [
           "RELISH-LOG-001-A9"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/yearEndAudit.test.ts",
+        "case": "counts a food in its own unit, never by letters inside its name",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-LOG-001-A10"
         ]
       }
     ],
@@ -1187,6 +1260,22 @@
         "criteria": [
           "RELISH-DELETE-001-A2",
           "RELISH-DELETE-001-A1"
+        ]
+      },
+      {
+        "path": "code_checks/server.test.js",
+        "case": "nothing is stored for an account deleted while its request was still arriving",
+        "runner": "node",
+        "criteria": [
+          "RELISH-DELETE-001-A1"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/yearEndAudit.test.ts",
+        "case": "deleting an account also removes its store-review record from the phone",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-DELETE-001-A3"
         ]
       }
     ],

@@ -222,7 +222,7 @@ T Use sauce labeled gluten-free. Some red enchilada sauces are thickened with wh
 # Muddle berries and sage gently with syrup in a shaker.
 # Add bourbon, lemon and ice; shake and double-strain over fresh ice in a rocks glass.
 # Garnish.
-G rocks glass | blackberry and sage | y | use 2 oz alcohol-free whiskey alternative.
+G rocks glass | blackberry and sage | y | Use 2 oz alcohol-free whiskey alternative.
 
 @ cucumber-lime-vodka-cooler | Cucumber Lime Vodka Cooler | 1 | 5 | 0 | - | Vodka, lime and muddled cucumber topped with soda. Crisp and refreshing.
 - 1 1/2 | oz | vodka
@@ -234,7 +234,7 @@ G rocks glass | blackberry and sage | y | use 2 oz alcohol-free whiskey alternat
 # Muddle cucumber and syrup in a shaker.
 # Add vodka, lime and ice; shake and strain into a tall ice-filled glass.
 # Top with soda and stir.
-G highball glass | cucumber | y | replace vodka with cold water or alcohol-free vodka alternative.
+G highball glass | cucumber | y | Replace vodka with cold water or alcohol-free vodka alternative.
 
 @ grapefruit-rosemary-gin-spritz | Grapefruit Rosemary Gin Spritz | 1 | 5 | 0 | - | Gin with fresh grapefruit and rosemary syrup, lengthened with soda in a wine glass.
 - 1 1/2 | oz | gin
@@ -246,7 +246,7 @@ G highball glass | cucumber | y | replace vodka with cold water or alcohol-free 
 T Rosemary syrup: simmer equal parts sugar and water with a rosemary sprig; cool, strain and refrigerate.
 # Shake gin, grapefruit juice and syrup with ice.
 # Strain into an ice-filled wine glass, top with soda and garnish with rosemary.
-G wine glass | rosemary sprig | y | replace gin with alcohol-free gin alternative.
+G wine glass | rosemary sprig | y | Replace gin with alcohol-free gin alternative.
 
 @ pineapple-ginger-rum-highball | Pineapple Ginger Rum Highball | 1 | 5 | 0 | - | White rum with pineapple and lime, topped with spicy ginger beer.
 - 1 1/2 | oz | white rum
@@ -257,7 +257,7 @@ G wine glass | rosemary sprig | y | replace gin with alcohol-free gin alternativ
 - | | lime wedge
 # Add rum, pineapple and lime to a tall glass of ice.
 # Top with ginger beer, stir gently and garnish.
-G highball glass | lime wedge | y | replace rum with alcohol-free rum alternative.
+G highball glass | lime wedge | y | Replace rum with alcohol-free rum alternative.
 
 @ strawberry-basil-tequila-sour | Strawberry Basil Tequila Sour | 1 | 5 | 0 | - | Blanco tequila shaken with muddled strawberries, basil and lime. Fruity, fresh and tart.
 - 1 1/2 | oz | blanco tequila
@@ -268,7 +268,7 @@ G highball glass | lime wedge | y | replace rum with alcohol-free rum alternativ
 - | | ice
 # Muddle strawberries and basil with syrup.
 # Add tequila, lime and ice; shake and fine-strain into a rocks glass over ice.
-G rocks glass | - | y | use an alcohol-free tequila alternative.
+G rocks glass | - | y | Use an alcohol-free tequila alternative.
 
 @ pear-cardamom-bourbon-fizz | Pear Cardamom Bourbon Fizz | 1 | 5 | 0 | - | Bourbon with pear nectar, lemon and a whisper of cardamom, topped with soda.
 - 1 1/2 | oz | bourbon
@@ -280,7 +280,7 @@ G rocks glass | - | y | use an alcohol-free tequila alternative.
 - | | ice
 # Shake bourbon, nectar, lemon, syrup and cardamom with ice.
 # Strain into a tall glass over fresh ice and top with soda.
-G highball glass | - | y | use alcohol-free whiskey alternative.
+G highball glass | - | y | Use alcohol-free whiskey alternative.
 
 @ peach-thyme-vodka-lemonade | Peach Thyme Vodka Lemonade | 1 | 5 | 0 | - | Vodka, peach nectar and lemon with fresh thyme, finished with a splash of soda.
 - 1 1/2 | oz | vodka
@@ -293,7 +293,7 @@ G highball glass | - | y | use alcohol-free whiskey alternative.
 # Gently muddle one thyme sprig with syrup.
 # Shake with vodka, nectar, lemon and ice; strain over fresh ice.
 # Add soda and the second thyme sprig.
-G highball glass | thyme sprig | y | omit vodka and add 1 1/2 oz soda water.
+G highball glass | thyme sprig | y | Omit vodka and add 1 1/2 oz soda water.
 
 @ mango-chile-margarita | Mango Chile Margarita | 1 | 5 | 0 | - | A mango margarita with a gentle chile kick from tequila, lime and orange liqueur.
 - 1 1/2 | oz | blanco tequila
@@ -305,7 +305,7 @@ G highball glass | thyme sprig | y | omit vodka and add 1 1/2 oz soda water.
 - | | ice
 # Shake tequila, mango, lime, orange liqueur and agave with ice.
 # Strain into an ice-filled rocks glass and dust lightly with chile.
-G rocks glass | - | y | substitute alcohol-free tequila and orange alternatives, or use orange juice for the liqueur.
+G rocks glass | - | y | Shake 1 oz mango purée, 1 oz orange juice, 3/4 oz lime juice and 1/4 oz agave syrup with ice. Strain over ice, top with 2 oz soda water and dust lightly with chile powder.
 
 @ hibiscus-citrus-rum-punch | Hibiscus Citrus Rum Punch | 1 | 5 | 0 | - | Aged rum with tart hibiscus tea, orange and lime. Deep ruby and refreshing.
 - 1 1/2 | oz | aged rum
@@ -315,7 +315,7 @@ G rocks glass | - | y | substitute alcohol-free tequila and orange alternatives,
 - 1/2 | oz | simple syrup
 - | | ice
 # Shake all ingredients with ice and strain into a tall glass over fresh ice.
-G highball glass | - | y | omit rum and add 1 1/2 oz chilled hibiscus tea.
+G highball glass | - | y | Omit rum and add 1 1/2 oz chilled hibiscus tea.
 
 @ blueberry-lemon-gin-collins | Blueberry Lemon Gin Collins | 1 | 5 | 0 | - | A Tom Collins with muddled blueberries: gin, lemon and soda in a tall glass.
 - 1 1/2 | oz | gin
@@ -326,7 +326,7 @@ G highball glass | - | y | omit rum and add 1 1/2 oz chilled hibiscus tea.
 - | | ice
 # Muddle blueberries with syrup.
 # Shake with gin, lemon and ice; fine-strain into a tall glass of ice and top with soda.
-G highball glass | - | y | use an alcohol-free gin alternative.
+G highball glass | - | y | Use an alcohol-free gin alternative.
 
 @ apple-cinnamon-whiskey-highball | Apple Cinnamon Whiskey Highball | 1 | 5 | 0 | - | Rye whiskey with apple cider, lemon and a pinch of cinnamon, topped with soda.
 - 1 1/2 | oz | rye whiskey
@@ -338,7 +338,7 @@ G highball glass | - | y | use an alcohol-free gin alternative.
 - | | apple slice
 # Build whiskey, cider, lemon and cinnamon in a tall ice-filled glass.
 # Top with soda, stir gently and garnish with apple.
-G highball glass | apple slice | y | replace whiskey with 1 1/2 oz additional non-alcoholic apple cider.
+G highball glass | apple slice | y | Replace whiskey with 1 1/2 oz additional non-alcoholic apple cider.
 
 @ blood-orange-tequila-sparkler | Blood Orange Tequila Sparkler | 1 | 5 | 0 | - | Blanco tequila with blood orange, lime and a touch of agave, topped with soda.
 - 1 1/2 | oz | blanco tequila
@@ -349,7 +349,7 @@ G highball glass | apple slice | y | replace whiskey with 1 1/2 oz additional no
 - | | ice
 # Shake tequila, citrus and agave with ice.
 # Strain into an ice-filled glass and top with soda.
-G highball glass | - | y | use alcohol-free tequila alternative.
+G highball glass | - | y | Use alcohol-free tequila alternative.
 
 @ watermelon-mint-rum-cooler | Watermelon Mint Rum Cooler | 1 | 5 | 0 | - | White rum with fresh watermelon juice, lime and mint, topped with soda. Pure summer.
 - 1 1/2 | oz | white rum
@@ -361,7 +361,7 @@ G highball glass | - | y | use alcohol-free tequila alternative.
 # Gently press mint in a shaker.
 # Add rum, watermelon, lime and ice; shake and strain into a tall glass over ice.
 # Top with soda.
-G highball glass | - | y | omit rum and add 1 1/2 oz soda water.
+G highball glass | - | y | Omit rum and add 1 1/2 oz soda water.
 
 @ cranberry-orange-bourbon-sour | Cranberry Orange Bourbon Sour | 1 | 5 | 0 | - | A bourbon sour with tart cranberry and orange, served over ice with an orange twist.
 - 1 1/2 | oz | bourbon
@@ -373,7 +373,7 @@ G highball glass | - | y | omit rum and add 1 1/2 oz soda water.
 - | | orange peel
 # Shake all liquid ingredients with ice and strain over fresh ice in a rocks glass.
 # Garnish with orange peel.
-G rocks glass | orange peel | y | use alcohol-free whiskey alternative.
+G rocks glass | orange peel | y | Use alcohol-free whiskey alternative.
 
 @ coconut-pineapple-lime-cooler | Coconut Pineapple Lime Cooler | 1 | 5 | 0 | - | Coconut rum with pineapple, lime and coconut water, topped with soda. Tropical and light.
 - 1 1/2 | oz | coconut rum
@@ -384,4 +384,4 @@ G rocks glass | orange peel | y | use alcohol-free whiskey alternative.
 - | | ice
 # Shake rum, pineapple, lime and coconut water with ice.
 # Strain into a tall glass over fresh ice; top with soda.
-G highball glass | - | y | replace rum with 1 1/2 oz coconut water.
+G highball glass | - | y | Replace rum with 1 1/2 oz coconut water.

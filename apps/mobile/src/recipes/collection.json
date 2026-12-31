@@ -187,7 +187,8 @@
       { "amount": "1", "unit": "oz", "item": "Campari" },
       { "amount": "1", "unit": "oz", "item": "vegan sweet vermouth (such as Dolin Rouge)" },
       { "amount": "1", "unit": "", "item": "wide orange peel" },
-      { "amount": "", "unit": "", "item": "ice, plus 1 large cube for serving" }
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "large ice cube, for serving" }
     ],
     "steps": [
       "Put a large ice cube in a rocks glass to chill it.",
@@ -633,7 +634,8 @@
       { "amount": "1", "unit": "dash", "item": "orange bitters" },
       { "amount": "1", "unit": "", "item": "wide orange peel" },
       { "amount": "1", "unit": "", "item": "cocktail cherry (optional, such as Luxardo)" },
-      { "amount": "", "unit": "", "item": "ice, plus 1 large cube for serving" }
+      { "amount": "", "unit": "", "item": "ice" },
+      { "amount": "1", "unit": "", "item": "large ice cube, for serving" }
     ],
     "steps": [
       "Add the syrup and both bitters to a mixing glass, then the whiskey.",
@@ -694,7 +696,8 @@
     "prep_minutes": 30,
     "cook_minutes": 240,
     "ingredients": [
-      { "amount": "4", "unit": "lb", "item": "beef bones (knuckle and marrow), plus 1 lb oxtail if you can find it" },
+      { "amount": "4", "unit": "lb", "item": "beef bones (knuckle and marrow)" },
+      { "amount": "1", "unit": "lb", "item": "oxtail (optional)" },
       { "amount": "1 1/2", "unit": "lb", "item": "beef brisket or chuck, in one piece" },
       { "amount": "2", "unit": "", "item": "large yellow onions, unpeeled, halved" },
       { "amount": "4", "unit": "inch", "item": "piece ginger, halved lengthwise" },
@@ -768,7 +771,7 @@
       "Fry the potatoes again for 2 to 3 minutes until crisp. Salt well.",
       "Serve with malt vinegar, lemon and tartar sauce."
     ],
-    "allergens": ["fish", "wheat"],
+    "allergens": ["eggs", "fish", "wheat"],
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "tips": [],
@@ -896,8 +899,10 @@
       { "amount": "4", "unit": "cloves", "item": "garlic, smashed" },
       { "amount": "2", "unit": "inch", "item": "piece ginger, sliced" },
       { "amount": "4", "unit": "", "item": "green onions, whites and greens separated" },
-      { "amount": "1/4", "unit": "cup", "item": "soy sauce, plus 2 tbsp for the eggs" },
-      { "amount": "3", "unit": "tbsp", "item": "mirin, plus 1 tbsp for the eggs" },
+      { "amount": "1/4", "unit": "cup", "item": "soy sauce" },
+      { "amount": "2", "unit": "tbsp", "item": "soy sauce, for the eggs" },
+      { "amount": "3", "unit": "tbsp", "item": "mirin" },
+      { "amount": "1", "unit": "tbsp", "item": "mirin, for the eggs" },
       { "amount": "1", "unit": "tbsp", "item": "sake or dry sherry (optional)" },
       { "amount": "1", "unit": "tsp", "item": "sugar" },
       { "amount": "1 1/2", "unit": "lb", "item": "boneless, skinless chicken thighs" },
@@ -1276,7 +1281,8 @@
     "ingredients": [
       { "amount": "1 1/2", "unit": "lb", "item": "firm white fish (cod, halibut or mahi-mahi), cut into 4 x 1 inch strips" },
       { "amount": "1 1/2", "unit": "tsp", "item": "salt, divided" },
-      { "amount": "1", "unit": "cup", "item": "all-purpose flour, plus 1/4 cup for dusting" },
+      { "amount": "1", "unit": "cup", "item": "all-purpose flour" },
+      { "amount": "1/4", "unit": "cup", "item": "all-purpose flour, for dusting" },
       { "amount": "1", "unit": "tsp", "item": "baking powder" },
       { "amount": "1/2", "unit": "tsp", "item": "garlic powder" },
       { "amount": "1/2", "unit": "tsp", "item": "ground cumin" },
@@ -2324,6 +2330,8 @@
       "Stretch half the dough into a 12-inch round, spread with tomato and top with mozzarella.",
       "Bake 6 to 8 minutes until blistered. Drizzle with oil and top with basil. Repeat with the rest."
     ],
+    "wait_minutes": 45,
+    "wait_for": "heating the pizza stone",
     "allergens": ["milk", "wheat"],
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -2357,6 +2365,8 @@
       "Slide the pizza onto the steel and bake 7 to 10 minutes, until the rim is puffed and charred in spots and the cheese is bubbling and browned. If your oven has a broiler, switch it on for the last minute.",
       "Rest 1 minute on a rack so the bottom stays crisp. Finish with olive oil, Parmesan, pepper flakes and basil, then repeat with the second pizza."
     ],
+    "wait_minutes": 45,
+    "wait_for": "heating the pizza stone",
     "allergens": ["milk", "wheat"],
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -2575,6 +2585,8 @@
       "Add the butter, garlic and thyme and baste for 1 to 2 minutes, until 130°F inside for medium-rare.",
       "Rest 8 minutes before slicing."
     ],
+    "wait_minutes": 30,
+    "wait_for": "bringing the steaks to room temperature",
     "allergens": ["milk"],
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
@@ -7097,7 +7109,8 @@
       { "amount": "1", "unit": "", "item": "corn tortilla, torn" },
       { "amount": "1", "unit": "slice", "item": "bread, torn" },
       { "amount": "2", "unit": "", "item": "tomatoes, roasted" },
-      { "amount": "1/2", "unit": "", "item": "onion and 3 garlic cloves, roasted" },
+      { "amount": "1/2", "unit": "", "item": "onion, roasted" },
+      { "amount": "3", "unit": "cloves", "item": "garlic, roasted" },
       { "amount": "1/2", "unit": "tsp", "item": "each cinnamon, cloves and cumin" },
       { "amount": "2", "unit": "oz", "item": "dairy-free Mexican chocolate (such as Ibarra)" },
       { "amount": "3", "unit": "cups", "item": "chicken broth" }
@@ -8222,7 +8235,8 @@
       { "amount": "2", "unit": "cups", "item": "beef broth" },
       { "amount": "2", "unit": "tbsp", "item": "tomato paste" },
       { "amount": "3", "unit": "cloves", "item": "garlic" },
-      { "amount": "2", "unit": "sprigs", "item": "thyme and 1 bay leaf" },
+      { "amount": "2", "unit": "sprigs", "item": "thyme" },
+      { "amount": "1", "unit": "", "item": "bay leaf" },
       { "amount": "2", "unit": "", "item": "carrots, sliced" },
       { "amount": "12", "unit": "oz", "item": "pearl onions, peeled" },
       { "amount": "12", "unit": "oz", "item": "mushrooms, quartered" },
@@ -8355,7 +8369,8 @@
       { "amount": "1", "unit": "cup", "item": "chicken broth" },
       { "amount": "2", "unit": "tbsp", "item": "tomato paste" },
       { "amount": "3", "unit": "cloves", "item": "garlic" },
-      { "amount": "2", "unit": "sprigs", "item": "thyme and 1 bay leaf" },
+      { "amount": "2", "unit": "sprigs", "item": "thyme" },
+      { "amount": "1", "unit": "", "item": "bay leaf" },
       { "amount": "10", "unit": "oz", "item": "mushrooms, quartered" },
       { "amount": "10", "unit": "oz", "item": "pearl onions" },
       { "amount": "2", "unit": "tbsp", "item": "butter" }
@@ -8614,7 +8629,7 @@
     "allergens": ["milk"],
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-    "tips": [],
+    "tips": ["Injera is made from teff but many store-bought kinds also contain wheat or barley; check the label if you avoid gluten."],
     "make_ahead": "",
     "variations": []
   },
@@ -9464,7 +9479,8 @@
       { "amount": "2 1/2", "unit": "lb", "item": "beef chuck, cubed" },
       { "amount": "8", "unit": "", "item": "shallots" },
       { "amount": "6", "unit": "cloves", "item": "garlic" },
-      { "amount": "2", "unit": "inch", "item": "ginger and 2 inch galangal" },
+      { "amount": "2", "unit": "inch", "item": "ginger" },
+      { "amount": "2", "unit": "inch", "item": "galangal" },
       { "amount": "10", "unit": "", "item": "dried red chiles, soaked" },
       { "amount": "3", "unit": "stalks", "item": "lemongrass" },
       { "amount": "1", "unit": "tsp", "item": "turmeric" },
@@ -9887,7 +9903,8 @@
       { "amount": "2", "unit": "", "item": "tomatoes, quartered" },
       { "amount": "1/3", "unit": "cup", "item": "soy sauce" },
       { "amount": "2", "unit": "tbsp", "item": "Shaoxing wine" },
-      { "amount": "3", "unit": "", "item": "star anise and 1 cinnamon stick" },
+      { "amount": "3", "unit": "", "item": "star anise" },
+      { "amount": "1", "unit": "", "item": "cinnamon stick" },
       { "amount": "1 1/2", "unit": "lb", "item": "fresh thick wheat noodles" },
       { "amount": "4", "unit": "", "item": "baby bok choy" }
     ],
@@ -10132,7 +10149,8 @@
       { "amount": "6", "unit": "", "item": "poblano chiles" },
       { "amount": "1", "unit": "lb", "item": "ground pork and beef" },
       { "amount": "1", "unit": "", "item": "onion, chopped" },
-      { "amount": "1", "unit": "", "item": "apple and 1 pear, diced" },
+      { "amount": "1", "unit": "", "item": "apple, diced" },
+      { "amount": "1", "unit": "", "item": "pear, diced" },
       { "amount": "1", "unit": "", "item": "peach or plantain, diced" },
       { "amount": "1/4", "unit": "cup", "item": "raisins" },
       { "amount": "1/4", "unit": "cup", "item": "slivered almonds" },
@@ -11227,7 +11245,7 @@
     "allergens": ["eggs", "milk"],
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-    "tips": [],
+    "tips": ["Injera is made from teff but many store-bought kinds also contain wheat or barley; check the label if you avoid gluten."],
     "make_ahead": "",
     "variations": []
   },
@@ -11354,7 +11372,8 @@
       { "amount": "4", "unit": "cloves", "item": "garlic" },
       { "amount": "2", "unit": "", "item": "dried red chilies, soaked in hot water" },
       { "amount": "1", "unit": "tsp", "item": "shrimp paste" },
-      { "amount": "1 1/2", "unit": "cups", "item": "coconut milk, plus 1/4 cup thick coconut cream for topping" },
+      { "amount": "1 1/2", "unit": "cups", "item": "coconut milk" },
+      { "amount": "1/4", "unit": "cup", "item": "thick coconut cream, for topping" },
       { "amount": "1", "unit": "", "item": "large egg" },
       { "amount": "1 1/2", "unit": "tbsp", "item": "fish sauce" },
       { "amount": "2", "unit": "tsp", "item": "palm or brown sugar" },
@@ -11984,7 +12003,8 @@
     "ingredients": [
       { "amount": "2", "unit": "", "item": "medium eggplants (about 2 lb), cut into 1-inch cubes" },
       { "amount": "1 1/2", "unit": "tsp", "item": "salt, plus more for the pasta water" },
-      { "amount": "1/2", "unit": "cup", "item": "olive oil, for frying, plus 2 tbsp" },
+      { "amount": "1/2", "unit": "cup", "item": "olive oil, for frying" },
+      { "amount": "2", "unit": "tbsp", "item": "olive oil, for the sauce" },
       { "amount": "4", "unit": "cloves", "item": "garlic, sliced" },
       { "amount": "1/2", "unit": "tsp", "item": "chili flakes" },
       { "amount": "1", "unit": "can (28 oz)", "item": "whole peeled tomatoes, crushed by hand" },
@@ -13013,7 +13033,8 @@
     "prep_minutes": 5,
     "cook_minutes": 0,
     "ingredients": [
-      { "amount": "6", "unit": "", "item": "fresh raspberries, plus 2 to garnish" },
+      { "amount": "6", "unit": "", "item": "fresh raspberries" },
+      { "amount": "2", "unit": "", "item": "fresh raspberries, to garnish" },
       { "amount": "1 1/2", "unit": "oz", "item": "gin" },
       { "amount": "1/2", "unit": "oz", "item": "raspberry liqueur (such as Chambord)" },
       { "amount": "3/4", "unit": "oz", "item": "fresh lemon juice" },
@@ -14092,7 +14113,8 @@
       { "amount": "1", "unit": "", "item": "small Japanese eggplant, cut into 1/4-inch slices" },
       { "amount": "8", "unit": "", "item": "shiitake mushrooms, stems removed" },
       { "amount": "1", "unit": "", "item": "small zucchini, cut into 1/4-inch slices" },
-      { "amount": "1", "unit": "cup", "item": "all-purpose flour, plus 1/4 cup for dusting" },
+      { "amount": "1", "unit": "cup", "item": "all-purpose flour" },
+      { "amount": "1/4", "unit": "cup", "item": "all-purpose flour, for dusting" },
       { "amount": "1", "unit": "", "item": "large cold egg" },
       { "amount": "3/4", "unit": "cup", "item": "ice-cold water, plus a few ice cubes" },
       { "amount": "2", "unit": "quarts", "item": "vegetable or canola oil, for frying" },
@@ -14180,7 +14202,8 @@
       { "amount": "3 1/2", "unit": "lb", "item": "bone-in, skin-on chicken pieces (drumsticks, thighs and halved breasts)" },
       { "amount": "2", "unit": "cups", "item": "buttermilk" },
       { "amount": "2", "unit": "tbsp", "item": "hot sauce" },
-      { "amount": "1", "unit": "tbsp", "item": "kosher salt, plus 2 tsp for the flour" },
+      { "amount": "1", "unit": "tbsp", "item": "kosher salt" },
+      { "amount": "2", "unit": "tsp", "item": "kosher salt, for the flour" },
       { "amount": "2", "unit": "cups", "item": "all-purpose flour" },
       { "amount": "1/2", "unit": "cup", "item": "cornstarch" },
       { "amount": "1", "unit": "tbsp", "item": "paprika" },
@@ -14391,7 +14414,8 @@
     "cook_minutes": 75,
     "ingredients": [
       { "amount": "1 1/4", "unit": "cups", "item": "all-purpose flour, plus more for rolling" },
-      { "amount": "1/2", "unit": "tsp", "item": "kosher salt, plus 1/2 tsp for the custard" },
+      { "amount": "1/2", "unit": "tsp", "item": "kosher salt" },
+      { "amount": "1/2", "unit": "tsp", "item": "kosher salt, for the custard" },
       { "amount": "1/2", "unit": "cup", "item": "cold unsalted butter, cubed" },
       { "amount": "3 to 4", "unit": "tbsp", "item": "ice water" },
       { "amount": "6", "unit": "oz", "item": "thick-cut smoked bacon, cut into 1/2-inch strips" },
@@ -15003,7 +15027,7 @@
       "Brush with the tare and grill for 30 seconds per side. Repeat two or three times, until glossy and the chicken is cooked through (165°F).",
       "Serve with a final brush of tare and a sprinkle of shichimi togarashi, if you like."
     ],
-    "allergens": ["soy", "wheat"],
+    "allergens": ["sesame", "soy", "wheat"],
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "tips": [
@@ -16330,10 +16354,12 @@
     "ingredients": [
       { "amount": "3", "unit": "", "item": "dried guajillo chiles, stemmed and seeded" },
       { "amount": "2", "unit": "", "item": "dried ancho chiles, stemmed and seeded" },
-      { "amount": "1", "unit": "cup", "item": "fresh or canned pineapple chunks, plus 6 thin rounds of fresh pineapple for grilling" },
+      { "amount": "1", "unit": "cup", "item": "fresh or canned pineapple chunks" },
+      { "amount": "6", "unit": "", "item": "fresh pineapple rounds, thinly sliced, for grilling" },
       { "amount": "2", "unit": "tbsp", "item": "achiote paste" },
       { "amount": "3", "unit": "tbsp", "item": "white vinegar" },
-      { "amount": "1/2", "unit": "", "item": "white onion, plus 1/2 onion finely chopped, to serve" },
+      { "amount": "1/2", "unit": "", "item": "white onion" },
+      { "amount": "1/2", "unit": "", "item": "white onion, finely chopped, to serve" },
       { "amount": "3", "unit": "cloves", "item": "garlic" },
       { "amount": "1", "unit": "tsp", "item": "dried Mexican oregano" },
       { "amount": "1/2", "unit": "tsp", "item": "ground cumin" },
@@ -16902,7 +16928,7 @@
       "glass": "rocks glass",
       "garnish": "blackberry and sage",
       "alcoholic": true,
-      "non_alcoholic_version": "use 2 oz alcohol-free whiskey alternative."
+      "non_alcoholic_version": "Use 2 oz alcohol-free whiskey alternative."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [],
@@ -16933,7 +16959,7 @@
       "glass": "highball glass",
       "garnish": "cucumber",
       "alcoholic": true,
-      "non_alcoholic_version": "replace vodka with cold water or alcohol-free vodka alternative."
+      "non_alcoholic_version": "Replace vodka with cold water or alcohol-free vodka alternative."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [],
@@ -16963,7 +16989,7 @@
       "glass": "wine glass",
       "garnish": "rosemary sprig",
       "alcoholic": true,
-      "non_alcoholic_version": "replace gin with alcohol-free gin alternative."
+      "non_alcoholic_version": "Replace gin with alcohol-free gin alternative."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": ["Rosemary syrup: simmer equal parts sugar and water with a rosemary sprig; cool, strain and refrigerate."],
@@ -16990,7 +17016,7 @@
       "glass": "highball glass",
       "garnish": "lime wedge",
       "alcoholic": true,
-      "non_alcoholic_version": "replace rum with alcohol-free rum alternative."
+      "non_alcoholic_version": "Replace rum with alcohol-free rum alternative."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [],
@@ -17017,7 +17043,7 @@
       "glass": "rocks glass",
       "garnish": "",
       "alcoholic": true,
-      "non_alcoholic_version": "use an alcohol-free tequila alternative."
+      "non_alcoholic_version": "Use an alcohol-free tequila alternative."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [],
@@ -17045,7 +17071,7 @@
       "glass": "highball glass",
       "garnish": "",
       "alcoholic": true,
-      "non_alcoholic_version": "use alcohol-free whiskey alternative."
+      "non_alcoholic_version": "Use alcohol-free whiskey alternative."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [],
@@ -17077,7 +17103,7 @@
       "glass": "highball glass",
       "garnish": "thyme sprig",
       "alcoholic": true,
-      "non_alcoholic_version": "omit vodka and add 1 1/2 oz soda water."
+      "non_alcoholic_version": "Omit vodka and add 1 1/2 oz soda water."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [],
@@ -17108,7 +17134,7 @@
       "glass": "rocks glass",
       "garnish": "",
       "alcoholic": true,
-      "non_alcoholic_version": "substitute alcohol-free tequila and orange alternatives, or use orange juice for the liqueur."
+      "non_alcoholic_version": "Shake 1 oz mango purée, 1 oz orange juice, 3/4 oz lime juice and 1/4 oz agave syrup with ice. Strain over ice, top with 2 oz soda water and dust lightly with chile powder."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [],
@@ -17135,7 +17161,7 @@
       "glass": "highball glass",
       "garnish": "",
       "alcoholic": true,
-      "non_alcoholic_version": "omit rum and add 1 1/2 oz chilled hibiscus tea."
+      "non_alcoholic_version": "Omit rum and add 1 1/2 oz chilled hibiscus tea."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [],
@@ -17162,7 +17188,7 @@
       "glass": "highball glass",
       "garnish": "",
       "alcoholic": true,
-      "non_alcoholic_version": "use an alcohol-free gin alternative."
+      "non_alcoholic_version": "Use an alcohol-free gin alternative."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [],
@@ -17190,7 +17216,7 @@
       "glass": "highball glass",
       "garnish": "apple slice",
       "alcoholic": true,
-      "non_alcoholic_version": "replace whiskey with 1 1/2 oz additional non-alcoholic apple cider."
+      "non_alcoholic_version": "Replace whiskey with 1 1/2 oz additional non-alcoholic apple cider."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [],
@@ -17217,7 +17243,7 @@
       "glass": "highball glass",
       "garnish": "",
       "alcoholic": true,
-      "non_alcoholic_version": "use alcohol-free tequila alternative."
+      "non_alcoholic_version": "Use alcohol-free tequila alternative."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [],
@@ -17248,7 +17274,7 @@
       "glass": "highball glass",
       "garnish": "",
       "alcoholic": true,
-      "non_alcoholic_version": "omit rum and add 1 1/2 oz soda water."
+      "non_alcoholic_version": "Omit rum and add 1 1/2 oz soda water."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [],
@@ -17276,7 +17302,7 @@
       "glass": "rocks glass",
       "garnish": "orange peel",
       "alcoholic": true,
-      "non_alcoholic_version": "use alcohol-free whiskey alternative."
+      "non_alcoholic_version": "Use alcohol-free whiskey alternative."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [],
@@ -17303,7 +17329,7 @@
       "glass": "highball glass",
       "garnish": "",
       "alcoholic": true,
-      "non_alcoholic_version": "replace rum with 1 1/2 oz coconut water."
+      "non_alcoholic_version": "Replace rum with 1 1/2 oz coconut water."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [],
@@ -21560,7 +21586,10 @@
     "allergens": [],
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-    "tips": ["Use quick-cooking barley for the stated timing; regular pearl barley needs longer cooking."],
+    "tips": [
+      "Use quick-cooking barley for the stated timing; regular pearl barley needs longer cooking.",
+      "Barley contains gluten, so this dish isn't gluten-free even though it has no wheat."
+    ],
     "make_ahead": "Refrigerate leftovers in a covered container for up to 3 days and reheat until steaming hot.",
     "variations": []
   },
@@ -24728,7 +24757,8 @@
       { "amount": "8", "unit": "", "item": "all-beef hot dogs" },
       { "amount": "8", "unit": "", "item": "wooden skewers or chopsticks" },
       { "amount": "1", "unit": "cup", "item": "yellow cornmeal" },
-      { "amount": "1", "unit": "cup", "item": "all-purpose flour, plus 2 tbsp for dusting" },
+      { "amount": "1", "unit": "cup", "item": "all-purpose flour" },
+      { "amount": "2", "unit": "tbsp", "item": "all-purpose flour, for dusting" },
       { "amount": "3", "unit": "tbsp", "item": "sugar" },
       { "amount": "2", "unit": "tsp", "item": "baking powder" },
       { "amount": "1/2", "unit": "tsp", "item": "kosher salt" },
@@ -25823,8 +25853,10 @@
     "ingredients": [
       { "amount": "1", "unit": "", "item": "whole chicken (about 3 1/2 lb)" },
       { "amount": "1 1/2", "unit": "tbsp", "item": "kosher salt, divided" },
-      { "amount": "3", "unit": "inch", "item": "ginger, sliced, plus 2 tbsp finely grated ginger, divided" },
-      { "amount": "6", "unit": "", "item": "green onions, 3 whole and 3 finely chopped, divided" },
+      { "amount": "3", "unit": "inch", "item": "ginger, sliced" },
+      { "amount": "2", "unit": "tbsp", "item": "finely grated ginger, divided" },
+      { "amount": "3", "unit": "", "item": "green onions, left whole" },
+      { "amount": "3", "unit": "", "item": "green onions, finely chopped, divided" },
       { "amount": "4", "unit": "quarts", "item": "water" },
       { "amount": "2", "unit": "tbsp", "item": "vegetable oil" },
       { "amount": "6", "unit": "cloves", "item": "garlic, minced, divided" },
@@ -26197,7 +26229,8 @@
       { "amount": "1", "unit": "tbsp", "item": "fish sauce" },
       { "amount": "2", "unit": "tsp", "item": "sugar" },
       { "amount": "6", "unit": "cloves", "item": "garlic, minced" },
-      { "amount": "1/2", "unit": "tsp", "item": "ground black pepper, plus 1 tsp for the dip" },
+      { "amount": "1/2", "unit": "tsp", "item": "ground black pepper" },
+      { "amount": "1", "unit": "tsp", "item": "ground black pepper, for the dip" },
       { "amount": "3", "unit": "tbsp", "item": "vegetable oil, divided" },
       { "amount": "1", "unit": "", "item": "red onion, cut into wedges" },
       { "amount": "1", "unit": "tbsp", "item": "unsalted butter" },
@@ -26321,7 +26354,8 @@
       { "amount": "1", "unit": "tbsp", "item": "vegetable oil" },
       { "amount": "2", "unit": "tbsp", "item": "sugar (rock sugar if you have it)" },
       { "amount": "3", "unit": "slices", "item": "ginger" },
-      { "amount": "3", "unit": "", "item": "green onions, cut into 2-inch lengths, plus 1 sliced for garnish" },
+      { "amount": "3", "unit": "", "item": "green onions, cut into 2-inch lengths" },
+      { "amount": "1", "unit": "", "item": "green onion, sliced, for garnish" },
       { "amount": "2", "unit": "", "item": "star anise" },
       { "amount": "1", "unit": "", "item": "cinnamon stick" },
       { "amount": "1/4", "unit": "cup", "item": "Shaoxing wine" },
@@ -26425,7 +26459,8 @@
     "ingredients": [
       { "amount": "1", "unit": "", "item": "whole sea bass or branzino (about 2 lb), cleaned and scaled" },
       { "amount": "3", "unit": "inch", "item": "ginger, half sliced and half cut into fine matchsticks" },
-      { "amount": "4", "unit": "", "item": "green onions, 2 whole and 2 cut into fine shreds" },
+      { "amount": "2", "unit": "", "item": "green onions, left whole" },
+      { "amount": "2", "unit": "", "item": "green onions, cut into fine shreds" },
       { "amount": "1/2", "unit": "tsp", "item": "kosher salt" },
       { "amount": "3", "unit": "tbsp", "item": "light soy sauce" },
       { "amount": "1", "unit": "tbsp", "item": "water" },
@@ -26751,8 +26786,10 @@
     "cook_minutes": 20,
     "ingredients": [
       { "amount": "4", "unit": "oz", "item": "boneless pork loin, cut into thin strips" },
-      { "amount": "1", "unit": "tbsp", "item": "soy sauce, plus 2 tbsp for the soup" },
-      { "amount": "2", "unit": "tsp", "item": "cornstarch, plus 3 tbsp for the soup" },
+      { "amount": "1", "unit": "tbsp", "item": "soy sauce" },
+      { "amount": "2", "unit": "tbsp", "item": "soy sauce, for the soup" },
+      { "amount": "2", "unit": "tsp", "item": "cornstarch" },
+      { "amount": "3", "unit": "tbsp", "item": "cornstarch, for the soup" },
       { "amount": "4", "unit": "", "item": "dried shiitake mushrooms" },
       { "amount": "2", "unit": "tbsp", "item": "dried wood ear mushrooms" },
       { "amount": "6", "unit": "cups", "item": "low-sodium chicken broth" },
@@ -27003,7 +27040,8 @@
       { "amount": "8", "unit": "oz", "item": "paneer, finely grated" },
       { "amount": "2", "unit": "", "item": "russet potatoes, boiled, peeled and mashed" },
       { "amount": "2", "unit": "tbsp", "item": "cornstarch" },
-      { "amount": "1/2", "unit": "tsp", "item": "garam masala, plus 1 tsp for the gravy" },
+      { "amount": "1/2", "unit": "tsp", "item": "garam masala" },
+      { "amount": "1", "unit": "tsp", "item": "garam masala, for the gravy" },
       { "amount": "1", "unit": "tsp", "item": "kosher salt, divided" },
       { "amount": "4", "unit": "cups", "item": "vegetable oil, for frying" },
       { "amount": "1/3", "unit": "cup", "item": "raw cashews" },
@@ -27134,7 +27172,8 @@
     "cook_minutes": 45,
     "ingredients": [
       { "amount": "2", "unit": "cups", "item": "plain whole-milk yogurt, slightly sour" },
-      { "amount": "1/3", "unit": "cup", "item": "chickpea flour (besan), plus 1 cup for the pakoras" },
+      { "amount": "1/3", "unit": "cup", "item": "chickpea flour (besan)" },
+      { "amount": "1", "unit": "cup", "item": "chickpea flour (besan), for the pakoras" },
       { "amount": "1", "unit": "tsp", "item": "ground turmeric, divided" },
       { "amount": "1", "unit": "tsp", "item": "Kashmiri chili powder, divided" },
       { "amount": "1 1/2", "unit": "tsp", "item": "kosher salt, divided" },
@@ -27178,12 +27217,14 @@
       { "amount": "6", "unit": "", "item": "guajillo chiles, stemmed and seeded" },
       { "amount": "2", "unit": "cups", "item": "water, for the sauce" },
       { "amount": "2", "unit": "cloves", "item": "garlic, divided" },
-      { "amount": "1/4", "unit": "", "item": "white onion, plus 1/2 onion finely chopped, divided" },
+      { "amount": "1/4", "unit": "", "item": "white onion" },
+      { "amount": "1/2", "unit": "", "item": "white onion, finely chopped, divided" },
       { "amount": "1/2", "unit": "tsp", "item": "dried Mexican oregano" },
       { "amount": "1", "unit": "tsp", "item": "kosher salt, divided" },
       { "amount": "1 1/2", "unit": "lb", "item": "Yukon Gold potatoes, peeled and diced" },
       { "amount": "12", "unit": "oz", "item": "fresh Mexican pork chorizo, casings removed" },
-      { "amount": "1", "unit": "tbsp", "item": "vegetable oil, plus 2 tbsp for griddling" },
+      { "amount": "1", "unit": "tbsp", "item": "vegetable oil" },
+      { "amount": "2", "unit": "tbsp", "item": "vegetable oil, for griddling" },
       { "amount": "6", "unit": "", "item": "bolillo or soft white rolls (pambazo bread if you can find it)" },
       { "amount": "2", "unit": "cups", "item": "shredded romaine lettuce" },
       { "amount": "1/2", "unit": "cup", "item": "Mexican crema" },
@@ -27343,7 +27384,8 @@
       { "amount": "3", "unit": "lb", "item": "honeycomb tripe, rinsed and cut into 1-inch pieces" },
       { "amount": "1", "unit": "tbsp", "item": "white vinegar" },
       { "amount": "4", "unit": "quarts", "item": "water, plus more for rinsing" },
-      { "amount": "1", "unit": "", "item": "white onion, halved, plus 1 finely chopped for serving" },
+      { "amount": "1", "unit": "", "item": "white onion, halved" },
+      { "amount": "1", "unit": "", "item": "white onion, finely chopped, for serving" },
       { "amount": "6", "unit": "cloves", "item": "garlic, divided" },
       { "amount": "2", "unit": "", "item": "bay leaves" },
       { "amount": "1", "unit": "tbsp", "item": "kosher salt" },
@@ -27707,7 +27749,8 @@
       { "amount": "2", "unit": "", "item": "white onions, thinly sliced" },
       { "amount": "3", "unit": "cloves", "item": "garlic, minced" },
       { "amount": "1 1/2", "unit": "lb", "item": "ripe tomatoes, chopped" },
-      { "amount": "3", "unit": "", "item": "chipotles in adobo, plus 1 tbsp adobo sauce" },
+      { "amount": "3", "unit": "", "item": "chipotles in adobo" },
+      { "amount": "1", "unit": "tbsp", "item": "adobo sauce (from the can of chipotles)" },
       { "amount": "1", "unit": "tsp", "item": "dried Mexican oregano" },
       { "amount": "12", "unit": "", "item": "corn tostadas" },
       { "amount": "1 1/2", "unit": "cups", "item": "refried beans, warmed" },
@@ -27886,11 +27929,13 @@
     "prep_minutes": 45,
     "cook_minutes": 60,
     "ingredients": [
-      { "amount": "1/4", "unit": "cup", "item": "olive oil, plus 1/3 cup for the rouille" },
+      { "amount": "1/4", "unit": "cup", "item": "olive oil" },
+      { "amount": "1/3", "unit": "cup", "item": "olive oil, for the rouille" },
       { "amount": "1", "unit": "", "item": "yellow onion, sliced" },
       { "amount": "1", "unit": "", "item": "leek, white and light green parts, sliced" },
       { "amount": "1", "unit": "", "item": "fennel bulb, sliced" },
-      { "amount": "6", "unit": "cloves", "item": "garlic, minced, plus 2 cloves for the rouille" },
+      { "amount": "6", "unit": "cloves", "item": "garlic, minced" },
+      { "amount": "2", "unit": "cloves", "item": "garlic, for the rouille" },
       { "amount": "3", "unit": "", "item": "tomatoes, chopped" },
       { "amount": "1", "unit": "tbsp", "item": "tomato paste" },
       { "amount": "1", "unit": "", "item": "strip orange zest" },
@@ -27936,7 +27981,8 @@
       { "amount": "8", "unit": "oz", "item": "pancetta or slab bacon, in one piece" },
       { "amount": "1", "unit": "", "item": "yellow onion, halved" },
       { "amount": "1", "unit": "", "item": "carrot, halved" },
-      { "amount": "1", "unit": "", "item": "head garlic, halved crosswise, plus 4 cloves minced" },
+      { "amount": "1", "unit": "", "item": "head garlic, halved crosswise" },
+      { "amount": "4", "unit": "cloves", "item": "garlic, minced" },
       { "amount": "2", "unit": "", "item": "bay leaves" },
       { "amount": "4", "unit": "sprigs", "item": "fresh thyme" },
       { "amount": "2", "unit": "tsp", "item": "kosher salt, divided" },
@@ -28174,7 +28220,8 @@
     "cook_minutes": 25,
     "ingredients": [
       { "amount": "2", "unit": "cups", "item": "all-purpose flour" },
-      { "amount": "1", "unit": "tsp", "item": "kosher salt, plus 1 tbsp for the cooking water" },
+      { "amount": "1", "unit": "tsp", "item": "kosher salt" },
+      { "amount": "1", "unit": "tbsp", "item": "kosher salt, for the cooking water" },
       { "amount": "1/4", "unit": "tsp", "item": "ground nutmeg" },
       { "amount": "4", "unit": "", "item": "large eggs" },
       { "amount": "1/2", "unit": "cup", "item": "whole milk" },
@@ -28210,7 +28257,8 @@
     "ingredients": [
       { "amount": "8", "unit": "", "item": "British-style pork sausages (bangers)" },
       { "amount": "2", "unit": "tbsp", "item": "vegetable oil" },
-      { "amount": "1", "unit": "cup", "item": "all-purpose flour, plus 1 tbsp for the gravy" },
+      { "amount": "1", "unit": "cup", "item": "all-purpose flour" },
+      { "amount": "1", "unit": "tbsp", "item": "all-purpose flour, for the gravy" },
       { "amount": "1/2", "unit": "tsp", "item": "kosher salt" },
       { "amount": "3", "unit": "", "item": "large eggs" },
       { "amount": "1", "unit": "cup", "item": "whole milk" },
@@ -28713,7 +28761,8 @@
       { "amount": "1", "unit": "cup", "item": "water" },
       { "amount": "6", "unit": "", "item": "large eggs, beaten" },
       { "amount": "1 1/2", "unit": "cups", "item": "blanched almonds" },
-      { "amount": "1/3", "unit": "cup", "item": "powdered sugar, plus 2 tbsp for dusting" },
+      { "amount": "1/3", "unit": "cup", "item": "powdered sugar" },
+      { "amount": "2", "unit": "tbsp", "item": "powdered sugar, for dusting" },
       { "amount": "8", "unit": "oz", "item": "phyllo dough (about 12 sheets), thawed" }
     ],
     "steps": [
@@ -29466,7 +29515,8 @@
       { "amount": "1", "unit": "tsp", "item": "ground cinnamon" },
       { "amount": "1/4", "unit": "tsp", "item": "ground nutmeg" },
       { "amount": "1 1/2", "unit": "cups", "item": "all-purpose flour" },
-      { "amount": "1/4", "unit": "cup", "item": "sugar, for the topping, plus 1 tbsp for sprinkling" },
+      { "amount": "1/4", "unit": "cup", "item": "sugar, for the topping" },
+      { "amount": "1", "unit": "tbsp", "item": "sugar, for sprinkling" },
       { "amount": "2", "unit": "tsp", "item": "baking powder" },
       { "amount": "1/2", "unit": "tsp", "item": "kosher salt" },
       { "amount": "6", "unit": "tbsp", "item": "cold unsalted butter, cubed" },
@@ -30065,11 +30115,13 @@
       { "amount": "2", "unit": "lb", "item": "strawberries, hulled and sliced" },
       { "amount": "1/4", "unit": "cup", "item": "sugar, for the berries" },
       { "amount": "2", "unit": "cups", "item": "all-purpose flour" },
-      { "amount": "3", "unit": "tbsp", "item": "sugar, for the biscuits, plus 1 tbsp for sprinkling" },
+      { "amount": "3", "unit": "tbsp", "item": "sugar, for the biscuits" },
+      { "amount": "1", "unit": "tbsp", "item": "sugar, for sprinkling" },
       { "amount": "1", "unit": "tbsp", "item": "baking powder" },
       { "amount": "1/2", "unit": "tsp", "item": "kosher salt" },
       { "amount": "6", "unit": "tbsp", "item": "cold unsalted butter, cubed" },
-      { "amount": "1", "unit": "cup", "item": "heavy cream, for the biscuits, plus 2 tbsp for brushing" },
+      { "amount": "1", "unit": "cup", "item": "heavy cream, for the biscuits" },
+      { "amount": "2", "unit": "tbsp", "item": "heavy cream, for brushing" },
       { "amount": "1 1/2", "unit": "cups", "item": "heavy cream, for whipping" },
       { "amount": "1", "unit": "tsp", "item": "vanilla extract" }
     ],
@@ -30270,7 +30322,8 @@
     "cook_minutes": 18,
     "ingredients": [
       { "amount": "2", "unit": "tbsp", "item": "unsalted butter, softened, for the dishes" },
-      { "amount": "1/3", "unit": "cup", "item": "sugar, plus 2 tbsp for the dishes" },
+      { "amount": "1/3", "unit": "cup", "item": "sugar" },
+      { "amount": "2", "unit": "tbsp", "item": "sugar, for the dishes" },
       { "amount": "6", "unit": "oz", "item": "bittersweet chocolate, chopped" },
       { "amount": "3", "unit": "tbsp", "item": "unsalted butter, for the base" },
       { "amount": "4", "unit": "", "item": "large egg yolks" },
@@ -30336,7 +30389,8 @@
     "cook_minutes": 40,
     "ingredients": [
       { "amount": "1", "unit": "cup", "item": "salted butter, softened" },
-      { "amount": "1/2", "unit": "cup", "item": "sugar, plus 1 tbsp for sprinkling" },
+      { "amount": "1/2", "unit": "cup", "item": "sugar" },
+      { "amount": "1", "unit": "tbsp", "item": "sugar, for sprinkling" },
       { "amount": "2", "unit": "cups", "item": "all-purpose flour" },
       { "amount": "1/4", "unit": "cup", "item": "cornstarch" }
     ],
@@ -30363,7 +30417,8 @@
     "cook_minutes": 45,
     "ingredients": [
       { "amount": "1", "unit": "cup", "item": "unsalted butter, softened" },
-      { "amount": "1/2", "unit": "cup", "item": "powdered sugar, plus 2 tbsp for dusting" },
+      { "amount": "1/2", "unit": "cup", "item": "powdered sugar" },
+      { "amount": "2", "unit": "tbsp", "item": "powdered sugar, for dusting" },
       { "amount": "2 1/4", "unit": "cups", "item": "all-purpose flour, divided" },
       { "amount": "1/4", "unit": "tsp", "item": "kosher salt" },
       { "amount": "4", "unit": "", "item": "large eggs" },

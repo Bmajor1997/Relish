@@ -366,7 +366,8 @@ S Keeps 4 days in the fridge; add fresh leaves when reheating.
 @ pasta-alla-norma | Pasta alla Norma | 4 | 20 | 35 | wheat, milk | Catania's famous pasta: silky fried eggplant in a garlicky tomato and basil sauce, finished with a snowfall of salty ricotta salata.
 - 2 | | medium eggplants (about 2 lb), cut into 1-inch cubes
 - 1 1/2 | tsp | salt, plus more for the pasta water
-- 1/2 | cup | olive oil, for frying, plus 2 tbsp
+- 1/2 | cup | olive oil, for frying
+- 2 | tbsp | olive oil, for the sauce
 - 4 | cloves | garlic, sliced
 - 1/2 | tsp | chili flakes
 - 1 | can (28 oz) | whole peeled tomatoes, crushed by hand

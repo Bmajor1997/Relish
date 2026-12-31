@@ -21,7 +21,7 @@ export type OwnRecipeForm = {
   note: string;
   /**
    * Allergens the cook ticked, or that came with the recipe (read from a card, or saved before). The ones the
-   * ingredients name are always added on saving, so this holds only what the words can't show (hake is fish).
+   * ingredients name are always added on saving, so this holds only what the words can't show (zander is fish).
    */
   allergens: string[];
   /** Other allergens the cook wrote in, comma-separated ("sulfites, celery"). */
@@ -108,14 +108,18 @@ const NUMBER = String.raw`(?:\d*\s*[½⅓⅔¼¾⅛⅜⅝⅞]|\d+(?:\.\d+)?(?:\s
 // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
 const AMOUNT = new RegExp(String.raw`^(${NUMBER}(?:\s*(?:-|–|to)\s*${NUMBER})?)\s+(.*)$`, "i");
 
+// A unit typed straight after its number ("200g", "1/2cup"), on its own word: never the "l" of "2large".
+const ATTACHED_UNIT = /^((?:\d+\s+)?\d+(?:[./]\d+)?|\d*[½⅓⅔¼¾⅛⅜⅝⅞])(g|kg|ml|l|oz|lbs?|tbsp|tsp|cups?)\b/i;
+
 const tidy = (text: string) => text.replace(/\s+/g, " ").trim();
 // A list typed with bullets or numbers ("- 2 eggs", "1. Heat the oven") keeps only the words.
 const without_marker = (line: string, numbered: boolean) =>
-  line.replace(numbered ? /^\s*(?:[-*•·]|\d{1,2}[.)]|step\s+\d{1,2}[.:)]?)\s*/i : /^\s*[-*•·]\s*/, "");
+  line.replace(numbered ? /^\s*(?:[-*•·]|\d{1,2}[.)](?!\d)|step\s+\d{1,2}[.:)]?)\s*/i : /^\s*[-*•·]\s*/, "");
 
 /** One typed ingredient line as amount, unit and the rest. A line with no amount is all ingredient ("salt to taste"). */
 export function parse_ingredient_line(line: string): Ingredient {
-  const text = tidy(without_marker(line, false));
+  // "200g flour" is read as "200 g flour".
+  const text = tidy(without_marker(line, false)).replace(ATTACHED_UNIT, "$1 $2");
   const match = AMOUNT.exec(text);
   if (!match) return { amount: "", unit: "", item: text };
   // "1 ½" is written "1½", as the servings counter reads it.

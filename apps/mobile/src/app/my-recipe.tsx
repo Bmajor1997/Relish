@@ -385,7 +385,7 @@ export default function MyRecipeScreen() {
         <Text style={[type.muted, { marginTop: 2 }]}>
           {drink
             ? "Ones your ingredients name are ticked for you. Tick any others, or add one under Other."
-            : "Ones your ingredients name are ticked for you. Tick any others it contains, like fish for hake."}
+            : "Ones your ingredients name are ticked for you. Tick any others it contains, like fish for zander."}
         </Text>
         <View style={styles.chips}>
           {allergen_choices.map((allergen) => {

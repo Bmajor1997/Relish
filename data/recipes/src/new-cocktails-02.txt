@@ -14,7 +14,8 @@ V Add 2 dashes of Angostura bitters for a drier, spicier drink.
 @@ vegan = same
 
 @ raspberry-beret | Raspberry Beret | 1 | 5 | 0 | eggs | A ruby-red raspberry gin sour: fresh raspberries muddled with lemon and gin, shaken with raspberry liqueur and egg white into a silky pink foam.
-- 6 | | fresh raspberries, plus 2 to garnish
+- 6 | | fresh raspberries
+- 2 | | fresh raspberries, to garnish
 - 1 1/2 | oz | gin
 - 1/2 | oz | raspberry liqueur (such as Chambord)
 - 3/4 | oz | fresh lemon juice

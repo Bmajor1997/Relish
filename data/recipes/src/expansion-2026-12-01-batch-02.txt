@@ -42,6 +42,7 @@ S Refrigerate the cooked components and sauce separately for up to 3 days. Rehea
 # Spread 1 cup crushed tomatoes in a baking dish. Place a spoonful of filling near the stem end of each cabbage leaf, fold in the sides and roll up. Arrange seam-side down in the dish.
 # Spoon the remaining tomatoes over the rolls. Cover and bake for 25 minutes until the cabbage is tender and the filling is hot. Sprinkle with parsley.
 T Use quick-cooking barley for the stated timing; regular pearl barley needs longer cooking.
+T Barley contains gluten, so this dish isn't gluten-free even though it has no wheat.
 S Refrigerate leftovers in a covered container for up to 3 days and reheat until steaming hot.
 @@ vegetarian = same
 @@ vegan = same

@@ -101,8 +101,8 @@ describe("the recipe form", () => {
     expect(recipe_from_form(form_from_recipe("cocktail", card_drink)).cocktail).toEqual(card_drink.cocktail);
   });
 
-  it("keeps allergens the words can't show (hake is fish) through the form, and lets the cook untick them", () => {
-    const card: Recipe = { ...soup, title: "Hake stew", ingredients: [{ amount: "1", unit: "lb", item: "hake" }], allergens: ["fish"] };
+  it("keeps allergens the words can't show (zander is fish) through the form, and lets the cook untick them", () => {
+    const card: Recipe = { ...soup, title: "Zander stew", ingredients: [{ amount: "1", unit: "lb", item: "zander" }], allergens: ["fish"] };
     const form = form_from_recipe("meal", card);
     expect(recipe_from_form(form).allergens).toEqual(["fish"]);
     expect(recipe_from_form({ ...form, allergens: [] }).allergens).toEqual([]);

@@ -279,11 +279,15 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
     return { ...card, free_photos_left: is_premium ? null : store.free_photos_left(user.uid) };
   }
 
+  const refuse_deleted = (uid) => {
+    if (store?.account_deleted?.(uid)) throw new HttpError(401, "This account was deleted.", { code: "ACCOUNT_DELETED" });
+  };
   // Saved, kept with the account so it follows a Premium account to another phone. Reading it back is allowed after
   // Premium ends, so nothing saved is ever lost; changing it needs Premium.
   const saved_sync_get = async (user) => store.saved_sync.get(user.uid);
   async function saved_sync_put(user, body) {
     if (!(await premium(user.uid))) throw premium_tools_error();
+    refuse_deleted(user.uid); // it may have been deleted while Premium was being checked
     return store.saved_sync.put(user.uid, body);
   }
 
@@ -379,9 +383,12 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
 
   return async function handle(request, response) {
     response.once("finish", () => observe_status(response.statusCode));
-    const url = new URL(request.url, "http://localhost");
-    const path = url.pathname;
+    let path = "";
     try {
+      // An address such as "//" can't be read: answer it, because an error thrown outside this block stops the server.
+      const url = URL.parse(request.url, "http://localhost");
+      if (!url) throw new HttpError(400, "The address could not be read.");
+      path = url.pathname;
       if (path === "/mobile-builds" && request.method === "GET") {
         response.setHeader("Cache-Control", "no-store");
         return send_json(response, 200, build_policy(env.MOBILE_BUILD_POLICY));
@@ -422,8 +429,7 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
       const user = await authorize(request, path);
       if (!user?.uid) throw new HttpError(401, "Please sign in again.");
       // A deleted account can only finish deleting: if removing its sign-in failed on the phone, the retry must still work.
-      if (path !== "/api/account/delete" && store?.account_deleted?.(user.uid))
-        throw new HttpError(401, "This account was deleted.", { code: "ACCOUNT_DELETED" });
+      if (path !== "/api/account/delete") refuse_deleted(user.uid);
       let body = null;
       if (route.max_body) {
         if (!/^application\/json\b/i.test(String(request.headers["content-type"] || ""))) throw new HttpError(415, "Send JSON.");
@@ -431,6 +437,8 @@ export function create_app({ env = {}, store, authorize, premium, images = null,
           if (error instanceof HttpError) throw error;
           throw new HttpError(400, "The request could not be read.");
         }
+        // The account may have been deleted while this request was still arriving: nothing of it is stored then.
+        if (path !== "/api/account/delete") refuse_deleted(user.uid);
       }
       // Stop paying for an answer nobody is waiting for.
       const controller = new AbortController();
