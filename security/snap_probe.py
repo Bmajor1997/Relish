@@ -37,4 +37,4 @@ for wait in (20, 4):
             time.sleep(t); report(f"wait {wait} press {n} after {t}")
         d.picture(__import__("pathlib").Path(f"{wait}-press{n}.png"))
     pid = d.shell(f"pidof {d.PACKAGE}").strip()
-    print(d.shell(f"logcat -d --pid={pid} | grep -iE 'ReactNative|modal|window|error|exception' | tail -40"))
+    print(d.shell(f"logcat -d --pid={pid} | grep -E 'SNAP|FATAL|Error' | tail -80"))
