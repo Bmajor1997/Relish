@@ -15,3 +15,7 @@ r("  if (!visible) return null;\n","  console.log('SNAP SheetModal render');\n  
 r("        onShow={on_show}","        onShow={() => { console.log('SNAP modal shown'); on_show?.(); }}")
 r("    return () => {\n      release_sheet(id);","    console.log('SNAP sheet claimed', id);\n    return () => {\n      console.log('SNAP sheet released', id);\n      release_sheet(id);")
 open(p,'w').write(s)
+
+p='apps/mobile/src/camera/CameraProvider.tsx'; s=open(p).read()
+r("    recipe_requests.invalidate();\n    set_open(true);","    console.log('SNAP open_camera');\n    recipe_requests.invalidate();\n    set_open(true);")
+open(p,'w').write(s)

@@ -23,6 +23,12 @@ scales(0)
 j.begin()
 j.tab("Settings"); j.wait_for("Appearance & photos")
 x, y = d.center(j.wait_for("Snap"))
+import base64, io
+from pathlib import Path
+from PIL import Image
+def small(path):
+    d.picture(Path(path)); i=Image.open(path).convert('RGB'); i.thumbnail((240,520)); b=io.BytesIO(); i.save(b,'JPEG',quality=45)
+    print('PIC',path,base64.b64encode(b.getvalue()).decode(),flush=True)
 # Relaunch with animations on, as on a real phone: Home's photo wall keeps moving.
 scales(1)
 for wait in (20, 4):
@@ -30,11 +36,11 @@ for wait in (20, 4):
     d.shell(f"am start -W -n {d.PACKAGE}/.MainActivity", timeout=90)
     time.sleep(wait)
     subprocess.run(["adb", "logcat", "-c"])
-    d.picture(__import__("pathlib").Path(f"{wait}-before.png"))
+    small(f"{wait}-before.png")
     for n in range(3):
         d.press(x, y)
         for t in (0.3, 4):
             time.sleep(t); report(f"wait {wait} press {n} after {t}")
-        d.picture(__import__("pathlib").Path(f"{wait}-press{n}.png"))
+        small(f"{wait}-press{n}.png")
     pid = d.shell(f"pidof {d.PACKAGE}").strip()
-    print(d.shell(f"logcat -d --pid={pid} | grep -E 'SNAP|FATAL|Error' | tail -80"))
+    print(d.shell(f"logcat -d --pid={pid} | grep -E 'SNAP|FATAL|Error|ReactNative' | tail -80"))

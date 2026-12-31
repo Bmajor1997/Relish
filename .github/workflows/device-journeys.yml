@@ -31,7 +31,7 @@ jobs:
       - run: gh run download 52862742898 -n probe-apk
         env:
           GH_TOKEN: ${{ github.token }}
-      - run: bash security/snap_swap.sh ${{ matrix.variant }}
+      - run: pip install -q pillow --break-system-packages; bash security/snap_swap.sh ${{ matrix.variant }}
       - run: sudo chmod 666 /dev/kvm
       - uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         with:
