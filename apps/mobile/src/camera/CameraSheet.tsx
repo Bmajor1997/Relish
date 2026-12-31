@@ -138,7 +138,9 @@ export function CameraSheet({ visible, onClose, onPhoto, message, footnote, onVi
   }, []);
 
   // Open: slide up with a gentle spring (or fade in with Reduce Motion). Close: slide back down, then unmount.
+  const open_now = useRef(visible);
   useEffect(() => {
+    open_now.current = visible;
     if (visible) {
       slide.setValue(reduceMotion ? 0 : height);
       Animated.parallel([
@@ -147,6 +149,9 @@ export function CameraSheet({ visible, onClose, onPhoto, message, footnote, onVi
       ]).start();
       return;
     }
+    // Nothing to close before the first opening. An animation here would finish while hidden, and React could apply
+    // its set_mounted(false) after Snap had opened the camera, which hid it for good.
+    if (!mounted) return;
     Animated.parallel([
       Animated.timing(slide, {
         toValue: reduceMotion ? 0 : height,
@@ -156,7 +161,7 @@ export function CameraSheet({ visible, onClose, onPhoto, message, footnote, onVi
       }),
       Animated.timing(backdrop, { toValue: 0, duration: SHEET_CLOSE_MS, useNativeDriver: true }),
     ]).start(({ finished }) => {
-      if (!finished) return;
+      if (!finished || open_now.current) return;
       set_mounted(false);
       set_ready(false);
     });
@@ -224,7 +229,7 @@ export function CameraSheet({ visible, onClose, onPhoto, message, footnote, onVi
     await finish({ uri: asset.uri, width: asset.width, height: asset.height });
   }
 
-  if (!mounted) return null;
+  if (!visible && !mounted) return null;
   const sheetHeight = Math.min(height * 0.82, height - insets.top - 24);
 
   return (
