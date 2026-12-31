@@ -4,7 +4,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { DEFAULT_EXPLORE_FILTERS, explore_entries, explore_results } from "../src/recipes/exploreCatalog";
 import { filter_saved } from "../src/recipes/search";
-import { search_index, search_words, text_matches } from "../src/recipes/textSearch";
+import { query_terms, search_words, terms_match, word_root } from "../src/recipes/textSearch";
 import type { Recipe, SavedRecipe } from "../src/recipes/types";
 // eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset interface
 vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
@@ -104,14 +104,16 @@ describe("what still works", () => {
 });
 
 describe("the shared matcher", () => {
-  const index = search_index(["Ginger beer", "Gin and tonic", "Chickpea curry", "Steak frites", "Green tea"]);
+  const texts = ["Ginger beer", "Gin and tonic", "Chickpea curry", "Steak frites", "Green tea"];
+  const index = { roots: new Set(texts.flatMap((text) => search_words(text).map(word_root))) };
+  const text_matches = (query: string, words: string[]) => terms_match(query_terms(query, index), words);
   it("matches whole words for a complete word, and word starts for a partial one", () => {
-    expect(text_matches("gin", search_words("Ginger beer"), index)).toBe(false);
-    expect(text_matches("gin", search_words("Gin and tonic"), index)).toBe(true);
-    expect(text_matches("tea", search_words("Steak frites"), index)).toBe(false);
-    expect(text_matches("tea", search_words("Green tea"), index)).toBe(true);
-    expect(text_matches("chick", search_words("Chickpea curry"), index)).toBe(true);
-    expect(text_matches("", search_words("anything"), index)).toBe(true);
+    expect(text_matches("gin", search_words("Ginger beer"))).toBe(false);
+    expect(text_matches("gin", search_words("Gin and tonic"))).toBe(true);
+    expect(text_matches("tea", search_words("Steak frites"))).toBe(false);
+    expect(text_matches("tea", search_words("Green tea"))).toBe(true);
+    expect(text_matches("chick", search_words("Chickpea curry"))).toBe(true);
+    expect(text_matches("", search_words("anything"))).toBe(true);
   });
 });
 

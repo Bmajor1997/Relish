@@ -104,8 +104,6 @@ export type ShelfId =
   | "fiber-rich"
   | "low-sugar-drinks"
   | "dry-january";
-/** `note` is a short line under the row's title, when the title needs explaining. */
-export type Shelf = { id: ShelfId; title: string; note?: string; dishes: CollectionDish[] };
 
 const CLASSICS = pick(
   "old-fashioned manhattan martini negroni daiquiri margarita sidecar sazerac whiskey-sour mojito gimlet tom-collins french-75 aviation last-word boulevardier mai-tai moscow-mule mint-julep cosmopolitan".split(

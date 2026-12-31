@@ -345,15 +345,6 @@ function Perk({ lead, title, detail }: { lead: ReactNode; title: string; detail:
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
-    wall: {
-      position: "absolute",
-      top: -20,
-      left: -30,
-      flexDirection: "row",
-      flexWrap: "wrap",
-      gap: 8,
-      transform: [{ rotate: "-6deg" }],
-    },
     reassure: { color: colors.muted, fontSize: 13, textAlign: "center" },
     link: { minHeight: 48, justifyContent: "center", alignItems: "center", alignSelf: "center", paddingHorizontal: 12 },
     linkText: { color: colors.accentInk, fontSize: 16, fontWeight: "600" },

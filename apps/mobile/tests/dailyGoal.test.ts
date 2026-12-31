@@ -2,7 +2,7 @@
 // (weekly ÷ 7, to the nearest 10, within 1,200 to 6,000). Also the ring's wording (D3) and the week's chart (D2).
 import { describe, expect, it } from "vitest";
 import * as facts from "../src/health/logFacts";
-import { daily_from_weekly, goal_remainder_text, on_target, tracked_goal } from "../src/health/logFacts";
+import { daily_from_weekly, on_target, tracked_goal } from "../src/health/logFacts";
 import * as rules from "../src/health/rules";
 import { create_portion_log, weekly_goal_storage_name } from "../src/log/portionLog";
 
@@ -29,7 +29,6 @@ describe("one daily goal", () => {
       expect(facts).not.toHaveProperty(name);
     expect(rules).not.toHaveProperty("WEEKLY_CALORIE_GOAL_MIN");
     expect(rules).not.toHaveProperty("WEEKLY_CALORIE_GOAL_MAX");
-    expect(facts.NO_GOALS).toEqual({ daily: null });
     expect(tracked_goal({ daily: 2000 })).toBe(2000);
     expect(tracked_goal({ daily: null })).toBeNull();
     expect(tracked_goal(undefined)).toBeNull();
@@ -77,14 +76,6 @@ describe("storage", () => {
     const broken = memory_storage();
     broken.data.set(weekly_goal_storage_name("u4"), "not json");
     expect(await create_portion_log(broken, "u4").get_goals()).toEqual({ daily: null });
-  });
-});
-
-describe("ring wording (D3)", () => {
-  it("says what's to go, or how far over", () => {
-    expect(goal_remainder_text(0, 2000)).toBe("2,000 to go");
-    expect(goal_remainder_text(2150, 2000)).toBe("150 over");
-    expect(goal_remainder_text(2000, 2000)).toBe("0 to go");
   });
 });
 

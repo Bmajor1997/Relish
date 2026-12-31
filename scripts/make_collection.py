@@ -102,8 +102,6 @@ rows_ts = ",\n".join(
 )
 (APP / "src" / "ui" / "wallPhotos.ts").write_text(
     "// Made by scripts/make_collection.py from data/curated-photos. Do not edit by hand; run the script.\n\n"
-    "/** How many hand-picked cover photos the app has. */\n"
-    f"export const CURATED_COUNT = {len(photos)};\n\n"
     "/** One photo on the wall: the dish it shows, and the bundled picture. */\n"
     'export type WallPhoto = { name: string; kind: "meal" | "cocktail"; source: number };\n\n'
     "/** The two rows of photos on the Home screen's moving photo wall. */\n"

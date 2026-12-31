@@ -28,12 +28,6 @@ export const is_premium_diet = (diet: Diet | null): boolean => diet !== null && 
  */
 export type Addition = "non-vegetarian" | "non-vegan";
 
-/** What each option adds, for screen readers and the Premium note. */
-export const ADDITION_HINTS: Record<Addition, string> = {
-  "non-vegetarian": "Adds meat or seafood that goes well with this dish",
-  "non-vegan": "Adds dairy or eggs that go well with this dish",
-};
-
 /**
  * The reverse options a recipe gets: a vegetarian meal can be made non-vegetarian, and a vegan meal non-vegetarian or
  * non-vegan. Only for meals whose standard recipe the app is sure about (a label, not a "review"), never for drinks.

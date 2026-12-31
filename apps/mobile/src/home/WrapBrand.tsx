@@ -27,7 +27,6 @@ export const RING_WIDTH = 2.5;
 export const DRAW_DELAY_MS = 400;
 /** The sweep itself: slow enough to be clearly seen, eased in and out. */
 export const DRAW_MS = 1400;
-export const POP_MS = 450;
 export const REST_MS = 4000;
 const POP_SCALE = 1.12;
 
