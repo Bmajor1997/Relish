@@ -6795,7 +6795,12 @@
      {
       "amount": "1",
       "unit": "lb",
-      "item": "smoked tofu, cubed, and 2 tsp smoked paprika"
+      "item": "smoked tofu, cubed"
+     },
+     {
+      "amount": "2",
+      "unit": "tsp",
+      "item": "smoked paprika"
      },
      {
       "amount": "1",
@@ -6915,7 +6920,12 @@
      {
       "amount": "1",
       "unit": "lb",
-      "item": "smoked tofu, cubed, and 2 tsp smoked paprika"
+      "item": "smoked tofu, cubed"
+     },
+     {
+      "amount": "2",
+      "unit": "tsp",
+      "item": "smoked paprika"
      },
      {
       "amount": "1",
@@ -18132,7 +18142,9 @@
    ],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-   "tips": [],
+   "tips": [
+    "Some curry pastes contain shrimp. Check the label and use a shellfish-free paste if cooking for someone with a shellfish allergy."
+   ],
    "make_ahead": "",
    "variations": []
   }
@@ -19213,7 +19225,12 @@
     {
      "amount": "1 1/2",
      "unit": "tsp",
-     "item": "salt and 1 tsp black pepper"
+     "item": "salt"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "black pepper"
     },
     {
      "amount": "",
@@ -19256,7 +19273,12 @@
      {
       "amount": "3",
       "unit": "lb",
-      "item": "extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained"
+      "item": "extra-firm tofu, pressed and cut into thick slabs"
+     },
+     {
+      "amount": "1",
+      "unit": "can (15 oz)",
+      "item": "chickpeas, drained"
      },
      {
       "amount": "4",
@@ -19316,7 +19338,12 @@
      {
       "amount": "1 1/2",
       "unit": "tsp",
-      "item": "salt and 1 tsp black pepper"
+      "item": "salt"
+     },
+     {
+      "amount": "1",
+      "unit": "tsp",
+      "item": "black pepper"
      },
      {
       "amount": "",
@@ -19357,7 +19384,12 @@
      {
       "amount": "3",
       "unit": "lb",
-      "item": "extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained"
+      "item": "extra-firm tofu, pressed and cut into thick slabs"
+     },
+     {
+      "amount": "1",
+      "unit": "can (15 oz)",
+      "item": "chickpeas, drained"
      },
      {
       "amount": "4",
@@ -19417,7 +19449,12 @@
      {
       "amount": "1 1/2",
       "unit": "tsp",
-      "item": "salt and 1 tsp black pepper"
+      "item": "salt"
+     },
+     {
+      "amount": "1",
+      "unit": "tsp",
+      "item": "black pepper"
      },
      {
       "amount": "",
@@ -27940,7 +27977,7 @@
    ],
    "steps": [
     "Rub the duck legs all over with the salt and pepper. Put them in a dish with the garlic, thyme and bay leaves, cover and refrigerate for at least 8 hours or up to 24.",
-    "Heat the oven to 275°F. Rinse the cure off the duck and pat it very dry.",
+    "Heat the oven to 275°F. Wipe the cure off the duck with damp paper towels, then pat the legs dry.",
     "Put the legs snugly in a Dutch oven, skin side up, with the garlic and thyme from the cure. Melt the duck fat and pour it over to cover the legs.",
     "Bring just to a bare simmer on the stove, then cover and transfer to the oven. Cook for 2 1/2 to 3 hours, until the meat is very tender and pulls easily from the bone (well above 165°F).",
     "Lift out the legs. To serve now, heat a cast-iron skillet over medium heat with 1 tbsp of the fat and cook the legs skin side down for 8 to 10 minutes, until deep golden and crisp, then turn to warm through.",
@@ -27952,7 +27989,7 @@
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
    "tips": [
-    "Rinsing off the cure is important; otherwise the confit will be too salty.",
+    "Wipe away the excess cure so the confit does not turn too salty.",
     "Duck fat is sold in tubs at butchers and many supermarkets; lard can stretch it if you're short.",
     "Keep the curing duck refrigerated in a covered dish on the bottom shelf, away from foods eaten raw."
    ],
@@ -28019,7 +28056,12 @@
     {
      "amount": "3",
      "unit": "tbsp",
-     "item": "soy sauce and 1 tbsp rice vinegar, for dipping"
+     "item": "soy sauce, for dipping"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "rice vinegar, for dipping"
     }
    ],
    "steps": [
@@ -38550,7 +38592,7 @@
     "glass": "highball glass",
     "garnish": "long lemon peel spiral",
     "alcoholic": true,
-    "non_alcoholic_version": "Ginger ale with a long lemon-peel spiral and no bitters (the original Horse's Neck)."
+    "non_alcoholic_version": "Pour 4 oz ginger ale over ice in a highball and garnish with a long lemon-peel spiral."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -39609,7 +39651,7 @@
     "glass": "coupe",
     "garnish": "lime wheel",
     "alcoholic": true,
-    "non_alcoholic_version": "Shake 1 oz lime juice, 1/2 oz falernum syrup and 1 oz pineapple juice with ice, strain, and add 2 drops of liquid smoke if you like."
+    "non_alcoholic_version": "Shake 1 oz lime juice, 1/2 oz alcohol-free falernum syrup and 1 oz pineapple juice with ice, strain, and add 2 drops of liquid smoke if you like. Leave out the egg white."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [
@@ -39681,7 +39723,7 @@
      "glass": "coupe",
      "garnish": "lime wheel",
      "alcoholic": true,
-     "non_alcoholic_version": "Shake 1 oz lime juice, 1/2 oz falernum syrup and 1 oz pineapple juice with ice, strain, and add 2 drops of liquid smoke if you like."
+     "non_alcoholic_version": "Shake 1 oz lime juice, 1/2 oz alcohol-free falernum syrup and 1 oz pineapple juice with ice, strain, and add 2 drops of liquid smoke if you like. Leave out the egg white."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [
@@ -41087,7 +41129,7 @@
    "description": "Flaky golden turnovers tinted with turmeric and curry powder, filled with spicy, thyme-scented ground beef. Jamaica's favorite on-the-go lunch.",
    "servings": 10,
    "prep_minutes": 50,
-   "cook_minutes": 30,
+   "cook_minutes": 45,
    "ingredients": [
     {
      "amount": "3",
@@ -41187,8 +41229,8 @@
    ],
    "steps": [
     "Whisk the flour, 1 tsp of the curry powder, the turmeric and 1 tsp of the salt. Cut in the butter and shortening until pea-sized. Stir in the ice water until the dough holds together. Divide in 2, flatten and chill for 1 hour.",
-    "Heat the oil in a skillet over medium heat and cook the onion, green onions, Scotch bonnet chile and garlic for 5 minutes. Add the ground beef and cook, breaking it up, for 6 to 8 minutes, until it reaches 160°F.",
-    "Stir in the thyme, allspice, pepper, remaining 1 tsp curry powder and remaining 1/2 tsp salt. Add the breadcrumbs and broth and simmer for 5 minutes, until moist but not wet. Cool completely.",
+    "While the dough chills, heat the oil in a skillet over medium heat and cook the onion, green onions, Scotch bonnet chile and garlic for 5 minutes. Add the ground beef and cook, breaking it up, for 6 to 8 minutes, until it reaches 160°F.",
+    "Stir in the thyme, allspice, pepper, remaining 1 tsp curry powder and remaining 1/2 tsp salt. Add the breadcrumbs and broth and simmer for 5 minutes, until moist but not wet. Spread the filling on a plate and cool completely while the dough finishes chilling.",
     "Heat the oven to 400°F. Roll the dough 1/8 inch thick and cut 10 rounds of about 6 inches, rerolling scraps once.",
     "Put 1/4 cup filling on one half of each round, brush the edge with egg, fold over and crimp with a fork. Brush the tops with egg.",
     "Bake on parchment-lined sheet pans for 25 to 30 minutes, until golden and flaky."
@@ -45258,7 +45300,7 @@
    "description": "The classic Italian-American bake: a slow-simmered beef and sausage ragù, creamy herbed ricotta and three layers of melty mozzarella with crisp, browned edges.",
    "servings": 10,
    "prep_minutes": 45,
-   "cook_minutes": 75,
+   "cook_minutes": 115,
    "ingredients": [
     {
      "amount": "2",
@@ -45376,6 +45418,8 @@
     "Cover with foil (spray it with oil so the cheese doesn't stick) and bake 25 minutes. Uncover and bake 25 to 30 minutes more, until bubbling at the edges and browned on top. For extra browning, broil 2 minutes at the end.",
     "Let it rest at least 20 minutes before cutting. This lets the layers set so you get clean squares instead of a sloppy pile."
    ],
+   "wait_minutes": 20,
+   "wait_for": "resting the baked lasagna",
    "allergens": [
     "eggs",
     "milk",
@@ -45471,7 +45515,12 @@
     {
      "amount": "1",
      "unit": "tsp",
-     "item": "allspice and 1 tsp cinnamon"
+     "item": "allspice"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "cinnamon"
     },
     {
      "amount": "1/2",
@@ -48849,7 +48898,12 @@
      {
       "amount": "1",
       "unit": "lb",
-      "item": "finely chopped mushrooms and 1 cup cooked brown lentils"
+      "item": "finely chopped mushrooms"
+     },
+     {
+      "amount": "1",
+      "unit": "cup",
+      "item": "cooked brown lentils"
      },
      {
       "amount": "2",
@@ -48964,7 +49018,12 @@
      {
       "amount": "1",
       "unit": "lb",
-      "item": "finely chopped mushrooms and 1 cup cooked brown lentils"
+      "item": "finely chopped mushrooms"
+     },
+     {
+      "amount": "1",
+      "unit": "cup",
+      "item": "cooked brown lentils"
      },
      {
       "amount": "2",
@@ -49689,7 +49748,9 @@
    ],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-   "tips": [],
+   "tips": [
+    "Some curry pastes contain shrimp. Check the label and use a shellfish-free paste if cooking for someone with a shellfish allergy."
+   ],
    "make_ahead": "",
    "variations": []
   }
@@ -51850,7 +51911,12 @@
     {
      "amount": "3",
      "unit": "stalks",
-     "item": "lemongrass, bruised, plus 1 stalk finely chopped"
+     "item": "lemongrass, bruised"
+    },
+    {
+     "amount": "1",
+     "unit": "stalk",
+     "item": "lemongrass, finely chopped"
     },
     {
      "amount": "2",
@@ -51890,7 +51956,12 @@
     {
      "amount": "1",
      "unit": "tsp",
-     "item": "paprika and 1/2 tsp chili flakes"
+     "item": "paprika"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "chili flakes"
     },
     {
      "amount": "1/4",
@@ -51974,7 +52045,12 @@
      {
       "amount": "3",
       "unit": "stalks",
-      "item": "lemongrass, bruised, plus 1 stalk finely chopped"
+      "item": "lemongrass, bruised"
+     },
+     {
+      "amount": "1",
+      "unit": "stalk",
+      "item": "lemongrass, finely chopped"
      },
      {
       "amount": "2",
@@ -52014,7 +52090,12 @@
      {
       "amount": "1",
       "unit": "tsp",
-      "item": "paprika and 1/2 tsp chili flakes"
+      "item": "paprika"
+     },
+     {
+      "amount": "1/2",
+      "unit": "tsp",
+      "item": "chili flakes"
      },
      {
       "amount": "1/4",
@@ -52095,7 +52176,12 @@
      {
       "amount": "3",
       "unit": "stalks",
-      "item": "lemongrass, bruised, plus 1 stalk finely chopped"
+      "item": "lemongrass, bruised"
+     },
+     {
+      "amount": "1",
+      "unit": "stalk",
+      "item": "lemongrass, finely chopped"
      },
      {
       "amount": "2",
@@ -52135,7 +52221,12 @@
      {
       "amount": "1",
       "unit": "tsp",
-      "item": "paprika and 1/2 tsp chili flakes"
+      "item": "paprika"
+     },
+     {
+      "amount": "1/2",
+      "unit": "tsp",
+      "item": "chili flakes"
      },
      {
       "amount": "1/4",
@@ -52654,7 +52745,17 @@
      {
       "amount": "1",
       "unit": "lb",
-      "item": "finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu"
+      "item": "finely chopped cabbage, salted 10 minutes and squeezed dry"
+     },
+     {
+      "amount": "1",
+      "unit": "",
+      "item": "carrot, grated"
+     },
+     {
+      "amount": "7",
+      "unit": "oz",
+      "item": "crumbled firm tofu"
      },
      {
       "amount": "1",
@@ -52775,7 +52876,17 @@
      {
       "amount": "1",
       "unit": "lb",
-      "item": "finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu"
+      "item": "finely chopped cabbage, salted 10 minutes and squeezed dry"
+     },
+     {
+      "amount": "1",
+      "unit": "",
+      "item": "carrot, grated"
+     },
+     {
+      "amount": "7",
+      "unit": "oz",
+      "item": "crumbled firm tofu"
      },
      {
       "amount": "1",
@@ -53669,7 +53780,7 @@
    "description": "Greek baked layers of eggplant, spiced lamb sauce and creamy béchamel.",
    "servings": 8,
    "prep_minutes": 45,
-   "cook_minutes": 60,
+   "cook_minutes": 75,
    "ingredients": [
     {
      "amount": "3",
@@ -53739,11 +53850,13 @@
    ],
    "steps": [
     "Brush the eggplant with oil and roast at 425°F for 20 minutes until golden.",
-    "Brown the meat with the onion and garlic, add the tomatoes and spices and simmer 20 minutes.",
+    "While the eggplant roasts, brown the meat with the onion and garlic, add the tomatoes and spices and simmer 20 minutes.",
     "Melt the butter, whisk in the flour, then the milk and cook until thick. Off the heat, whisk in the yolks and half the cheese.",
     "Layer half the eggplant, the meat, then the rest of the eggplant in a dish. Pour over the béchamel and top with cheese.",
     "Bake at 350°F for 45 minutes until golden. Rest 20 minutes before cutting."
    ],
+   "wait_minutes": 20,
+   "wait_for": "resting the baked moussaka",
    "allergens": [
     "eggs",
     "milk",
@@ -65270,10 +65383,12 @@
     "Heat the oven to 350°F and grease and line two 9-inch cake pans. Whisk the flour, cocoa, baking soda and salt.",
     "Whisk the sugar, oil and eggs until smooth, then the buttermilk, red food coloring, vinegar and 1 tsp of the vanilla.",
     "Stir the dry ingredients into the wet until just combined and divide between the pans.",
-    "Bake for 25 to 30 minutes, until a toothpick comes out clean. Cool for 10 minutes in the pans, then completely on a rack.",
+    "Bake for 25 to 30 minutes, until a toothpick comes out clean. Cool for 10 minutes in the pans, then turn the layers out onto racks and let them cool completely, about 1 hour.",
     "Beat the cream cheese and butter until smooth, then beat in the powdered sugar and remaining vanilla until fluffy.",
     "Spread frosting between the layers and over the top and sides of the cake. Refrigerate for 30 minutes before slicing."
    ],
+   "wait_minutes": 100,
+   "wait_for": "cooling the layers and chilling the frosted cake",
    "allergens": [
     "eggs",
     "milk",
@@ -65283,7 +65398,7 @@
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
    "tips": [
     "Gel food coloring gives a deep red with less liquid; use 2 tsp. Beet powder gives a natural, browner red.",
-    "Keep the cake refrigerated because of the cream cheese frosting; bring it to room temperature for 30 minutes before serving."
+    "Keep the cake refrigerated because of the cream cheese frosting; let slices stand for 30 minutes before serving if you prefer."
    ],
    "make_ahead": "Bake the layers up to 1 day ahead or freeze, well wrapped, for a month. The frosted cake keeps in the fridge for 4 days.",
    "variations": []
@@ -68465,10 +68580,10 @@
     }
    ],
    "steps": [
-    "Rinse the hens inside and out and pat dry. Stuff each with soaked rice, 1 ginseng root, 1 jujube and 4 garlic cloves. Don't pack it too tightly.",
+    "Pat the hens dry with paper towels. Stuff each with soaked rice, 1 ginseng root, 1 jujube and 4 garlic cloves. Don't pack it too tightly.",
     "Cross the legs and tie them, or tuck one leg through a small slit in the other, to keep the stuffing in.",
     "Put the hens in a pot with the water, ginger, the rest of the garlic and jujubes, and any leftover rice.",
-    "Bring to a boil, skim, then simmer, covered, for 50 to 60 minutes, until the meat pulls easily from the bone and the rice is soft.",
+    "Bring to a boil, skim, then simmer, covered, for 50 to 60 minutes, until a food thermometer reads at least 165°F in the thickest part of the breast, the innermost thigh and wing, and the center of the rice stuffing.",
     "Serve each hen in a large bowl of broth, scattered with green onion. Season with salt and pepper at the table and eat with kimchi."
    ],
    "wait_minutes": 60,
@@ -68483,7 +68598,7 @@
    ],
    "make_ahead": "Keeps 3 days in the fridge; reheat gently. Leftover broth makes a lovely rice porridge.",
    "variations": [
-    "Use a 3-lb whole chicken for 4 people and simmer 1 hour 15 minutes."
+    "Use a 3-lb whole chicken for 4 people and simmer about 1 hour 15 minutes, checking the same internal temperatures."
    ]
   },
   "variants": {
@@ -72302,7 +72417,7 @@
     "glass": "pint glass",
     "garnish": "",
     "alcoholic": true,
-    "non_alcoholic_version": "Mix non-alcoholic lager with sparkling apple juice."
+    "non_alcoholic_version": "Mix 8 oz alcohol-free lager and 8 oz sparkling apple juice in a chilled pint glass. Check the label for 0.0% ABV."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [
@@ -77608,7 +77723,7 @@
     }
    ],
    "steps": [
-    "Fry the curry paste in the oil and a few spoonfuls of thick coconut cream until fragrant.",
+    "Fry the curry paste in the oil and 2 tbsp of the thick cream skimmed from the listed can of coconut milk (use 2 tbsp coconut milk if it has not separated) until fragrant.",
     "Add the chicken and cook 3 minutes.",
     "Add the rest of the coconut milk, eggplant and lime leaves and simmer 10 minutes, until the chicken reaches 165°F.",
     "Add the pepper and season with fish sauce and sugar.",
@@ -77619,7 +77734,9 @@
    ],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-   "tips": [],
+   "tips": [
+    "Some curry pastes contain shrimp. Check the label and use a shellfish-free paste if cooking for someone with a shellfish allergy."
+   ],
    "make_ahead": "",
    "variations": []
   }
@@ -77695,7 +77812,7 @@
     }
    ],
    "steps": [
-    "Fry the curry paste and curry powder in some coconut cream until fragrant.",
+    "Fry the curry paste and curry powder in 2 tbsp of the thick cream skimmed from one of the listed cans of coconut milk (use 2 tbsp coconut milk if it has not separated) until fragrant.",
     "Add the chicken, the rest of the coconut milk and the broth, and simmer 30 minutes.",
     "Season with fish sauce and sugar.",
     "Fry a handful of the noodles until crisp. Boil the rest.",
@@ -77709,7 +77826,9 @@
    ],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-   "tips": [],
+   "tips": [
+    "Some curry pastes contain shrimp. Check the label and use a shellfish-free paste if cooking for someone with a shellfish allergy."
+   ],
    "make_ahead": "",
    "variations": []
   }

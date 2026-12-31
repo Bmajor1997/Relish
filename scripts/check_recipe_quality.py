@@ -111,7 +111,8 @@ def safety_problems(name, kind, r):
         problems.append(f"{name}: serves eggs raw or lightly cooked; add a tip or note that pasteurized eggs are an option")
     drink = r.get("cocktail") or {}
     na = drink.get("non_alcoholic_version") or ""
-    if re.search(r"\begg white\b", na, re.I) and not re.search(r"pasteuri[sz]ed|aquafaba", na, re.I):
+    uses_egg_white = re.sub(r"\b(?:without|skip|omit|leave out|no) (?:the )?egg whites?\b", "", na, flags=re.I)
+    if re.search(r"\begg whites?\b", uses_egg_white, re.I) and not re.search(r"pasteuri[sz]ed|aquafaba", na, re.I):
         problems.append(f"{name}: the alcohol-free version uses raw egg white; offer pasteurized egg white or aquafaba")
     if kind == "meal" and re.search(RAW_FISH, " ".join(items + [r["title"], r["description"]]), re.I) \
             and not re.search(r"\bfrozen\b", advice, re.I):

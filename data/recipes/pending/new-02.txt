@@ -77,7 +77,7 @@ G coupe | red chili | y | Shake 1 oz elderflower cordial, 1 oz lime juice and a 
 # Strain into the chilled glass, or over fresh ice in a clay cup.
 T The small splash of egg white is only for texture. Leave it out and the drink is just as good.
 T Overproof rum is very strong. Measure it carefully.
-G coupe | lime wheel | y | Shake 1 oz lime juice, 1/2 oz falernum syrup and 1 oz pineapple juice with ice, strain, and add 2 drops of liquid smoke if you like.
+G coupe | lime wheel | y | Shake 1 oz lime juice, 1/2 oz alcohol-free falernum syrup and 1 oz pineapple juice with ice, strain, and add 2 drops of liquid smoke if you like. Leave out the egg white.
 T This drink uses raw egg white. Use pasteurized egg white if you prefer, and always for anyone pregnant, older or with a weakened immune system.
 @@ vegetarian = same
 @@ vegan | Vegan Illegal | 4 | 0 | - | The same smoky mezcal sour, with aquafaba in place of the egg white.

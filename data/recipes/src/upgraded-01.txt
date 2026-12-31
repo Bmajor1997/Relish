@@ -385,7 +385,8 @@ V Use tequila reposado instead of vodka for a richer, caramel note.
 V Stronger coffee flavor: replace the vodka with 3/4 oz vodka and 3/4 oz coffee liqueur.
 G coupe or martini glass | three coffee beans | y | Shake 2 oz fresh espresso, 1/2 oz simple syrup and 1/2 oz cold brew concentrate very hard with ice; a splash of cream helps the foam.
 
-@ lasagna | Beef Lasagna | 10 | 45 | 75 | wheat, milk, eggs | The classic Italian-American bake: a slow-simmered beef and sausage ragù, creamy herbed ricotta and three layers of melty mozzarella with crisp, browned edges.
+@ lasagna | Beef Lasagna | 10 | 45 | 115 | wheat, milk, eggs | The classic Italian-American bake: a slow-simmered beef and sausage ragù, creamy herbed ricotta and three layers of melty mozzarella with crisp, browned edges.
+W 20 | resting the baked lasagna
 - 2 | tbsp | olive oil
 - 1 | lb | ground beef (80/20)
 - 1 | lb | mild Italian sausage, casings removed

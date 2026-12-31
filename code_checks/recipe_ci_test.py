@@ -86,6 +86,45 @@ class AllergenReviewTests(unittest.TestCase):
         self.assertEqual(allergens.find_flags(recipes), [])
 
 
+class AuditedCatalogTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = json.loads((ROOT / "data/recipes/recipes.json").read_text(encoding="utf-8"))
+
+    def test_samgyetang_checks_poultry_and_rice_stuffing(self):
+        steps = " ".join(self.catalog["samgyetang"]["recipe"]["steps"])
+        self.assertNotRegex(steps.lower(), r"rinse|wash")
+        self.assertRegex(steps, r"165°F.*breast.*thigh.*rice stuffing")
+
+    def test_displayed_time_includes_sequential_cooking_and_required_waits(self):
+        minimums = {"lasagna": (80, 20), "moussaka": (65, 20), "jamaican-beef-patties": (41, 60),
+                    "red-velvet-cake": (30, 100)}
+        for key, (minimum_cook, minimum_wait) in minimums.items():
+            with self.subTest(recipe=key):
+                recipe = self.catalog[key]["recipe"]
+                self.assertGreaterEqual(recipe["cook_minutes"], minimum_cook)
+                self.assertGreaterEqual(recipe["wait_minutes"], minimum_wait)
+
+    def test_variant_ingredients_have_independent_amounts(self):
+        for recipe_id, item, amount, unit in [
+            ("mantu", "cooked brown lentils", "1", "cup"),
+            ("momos", "crumbled firm tofu", "7", "oz"),
+            ("bigos", "smoked paprika", "2", "tsp"),
+            ("chicken-yassa", "chickpeas, drained", "1", "can (15 oz)"),
+        ]:
+            for diet, record in self.catalog[recipe_id]["variants"].items():
+                if isinstance(record, str):
+                    record = self.catalog[recipe_id]["variants"][record]
+                with self.subTest(recipe=recipe_id, diet=diet):
+                    self.assertIn({"item": item, "amount": amount, "unit": unit}, record["ingredients"])
+
+    def test_replaced_covers_restore_both_recipes_to_the_app(self):
+        collection = json.loads((ROOT / "apps/mobile/src/recipes/collection.json").read_text(encoding="utf-8"))
+        for key in ("black-rose", "ghanaian-red-red"):
+            self.assertIn(key, collection)
+            self.assertTrue((ROOT / f"apps/mobile/assets/collection/{key}.jpg").is_file())
+
+
 class RecipeQualityTests(unittest.TestCase):
     def problems(self, recipe, kind="meal"):
         return quality.safety_problems("test", kind, recipe) + quality.time_problems("test", recipe)
@@ -102,6 +141,12 @@ class RecipeQualityTests(unittest.TestCase):
     def test_alcohol_free_version_with_raw_egg_white(self):
         drink = make_recipe(tips=["Use pasteurized egg white if you prefer."], ingredients=[{"item": "egg white", "unit": ""}],
                             cocktail={"non_alcoholic_version": "Shake lemon, syrup and egg white."})
+        self.assertTrue(any("alcohol-free" in p for p in self.problems(drink, "cocktail")))
+
+        drink["cocktail"]["non_alcoholic_version"] = "Shake lemon and syrup. Leave out the egg white."
+        self.assertEqual(self.problems(drink, "cocktail"), [])
+
+        drink["cocktail"]["non_alcoholic_version"] += " Add egg whites to the shaker."
         self.assertTrue(any("alcohol-free" in p for p in self.problems(drink, "cocktail")))
 
     def test_lightly_cooked_eggs_in_a_meal(self):

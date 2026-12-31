@@ -71,7 +71,7 @@ T Soy sauce contains wheat. Discard any leftover marinade that touched raw chick
 S Refrigerate cooked chicken for up to 3 days and reheat to 165°F. The jerk paste keeps refrigerated for 1 week before use.
 V Jerk pork: use 3 lb pork shoulder steaks and grill until they reach 145°F.
 
-@ jamaican-beef-patties | Jamaican Beef Patties | 10 | 50 | 30 | eggs, milk, wheat | Flaky golden turnovers tinted with turmeric and curry powder, filled with spicy, thyme-scented ground beef. Jamaica's favorite on-the-go lunch.
+@ jamaican-beef-patties | Jamaican Beef Patties | 10 | 50 | 45 | eggs, milk, wheat | Flaky golden turnovers tinted with turmeric and curry powder, filled with spicy, thyme-scented ground beef. Jamaica's favorite on-the-go lunch.
 - 3 | cups | all-purpose flour
 - 2 | tsp | curry powder, divided
 - 1 | tsp | ground turmeric
@@ -92,8 +92,8 @@ V Jerk pork: use 3 lb pork shoulder steaks and grill until they reach 145°F.
 - 3/4 | cup | low-sodium beef broth
 - 1 | | large egg, beaten
 # Whisk the flour, 1 tsp of the curry powder, the turmeric and 1 tsp of the salt. Cut in the butter and shortening until pea-sized. Stir in the ice water until the dough holds together. Divide in 2, flatten and chill for 1 hour.
-# Heat the oil in a skillet over medium heat and cook the onion, green onions, Scotch bonnet chile and garlic for 5 minutes. Add the ground beef and cook, breaking it up, for 6 to 8 minutes, until it reaches 160°F.
-# Stir in the thyme, allspice, pepper, remaining 1 tsp curry powder and remaining 1/2 tsp salt. Add the breadcrumbs and broth and simmer for 5 minutes, until moist but not wet. Cool completely.
+# While the dough chills, heat the oil in a skillet over medium heat and cook the onion, green onions, Scotch bonnet chile and garlic for 5 minutes. Add the ground beef and cook, breaking it up, for 6 to 8 minutes, until it reaches 160°F.
+# Stir in the thyme, allspice, pepper, remaining 1 tsp curry powder and remaining 1/2 tsp salt. Add the breadcrumbs and broth and simmer for 5 minutes, until moist but not wet. Spread the filling on a plate and cool completely while the dough finishes chilling.
 # Heat the oven to 400°F. Roll the dough 1/8 inch thick and cut 10 rounds of about 6 inches, rerolling scraps once.
 # Put 1/4 cup filling on one half of each round, brush the edge with egg, fold over and crimp with a fork. Brush the tops with egg.
 # Bake on parchment-lined sheet pans for 25 to 30 minutes, until golden and flaky.

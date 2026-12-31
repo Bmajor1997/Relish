@@ -49,7 +49,7 @@ G highball glass | - | y | -
 - 2 | dashes | Angostura bitters
 # Hang a long lemon spiral in a highball and fill with ice.
 # Add the brandy and bitters and top with ginger ale.
-G highball glass | long lemon peel spiral | y | Ginger ale with a long lemon-peel spiral and no bitters (the original Horse's Neck).
+G highball glass | long lemon peel spiral | y | Pour 4 oz ginger ale over ice in a highball and garnish with a long lemon-peel spiral.
 
 @ death-in-the-afternoon | Death in the Afternoon | 1 | 2 | 0 | - | Absinthe topped with Champagne until it clouds, Hemingway's creation.
 - 1 | oz | absinthe

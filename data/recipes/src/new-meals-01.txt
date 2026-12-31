@@ -141,19 +141,19 @@ V Chicken amok: use thinly sliced chicken thigh and steam 25 minutes.
 - 2 | stalks | lemongrass, tender parts only, thinly sliced
 - 1 | inch | galangal or ginger, peeled and sliced
 - 1 | inch | fresh turmeric, or 1 tsp ground
-- 4 |  | makrut lime leaves, stems removed (2 for garnish)
-- 3 |  | shallots, chopped
+- 4 | | makrut lime leaves, stems removed (2 for garnish)
+- 3 | | shallots, chopped
 - 4 | cloves | garlic
-- 2 |  | dried red chilies, soaked in hot water
+- 2 | | dried red chilies, soaked in hot water
 - 1 | tsp | white miso
 - 1 1/2 | cups | coconut milk, plus 1/4 cup thick coconut cream for topping
-- 1 |  | large egg
+- 1 | | large egg
 - 1 1/2 | tbsp | light soy sauce
 - 2 | tsp | palm or brown sugar
 - 2 | cups | spinach or noni leaves, shredded
-- 4 |  | banana leaves, or 4 ramekins
-- 1 |  | red chili, cut in thin strips, to garnish
--  |  | steamed jasmine rice, to serve
+- 4 | | banana leaves, or 4 ramekins
+- 1 | | red chili, cut in thin strips, to garnish
+- | | steamed jasmine rice, to serve
 ~ firm white fish (catfish, tilapia or cod), cut into bite-size pieces => extra-firm tofu and oyster mushrooms, cut into bite-size pieces
 ~ shrimp paste => white miso
 ~ fish sauce => light soy sauce
@@ -167,19 +167,19 @@ V Chicken amok: use thinly sliced chicken thigh and steam 25 minutes.
 - 2 | stalks | lemongrass, tender parts only, thinly sliced
 - 1 | inch | galangal or ginger, peeled and sliced
 - 1 | inch | fresh turmeric, or 1 tsp ground
-- 4 |  | makrut lime leaves, stems removed (2 for garnish)
-- 3 |  | shallots, chopped
+- 4 | | makrut lime leaves, stems removed (2 for garnish)
+- 3 | | shallots, chopped
 - 4 | cloves | garlic
-- 2 |  | dried red chilies, soaked in hot water
+- 2 | | dried red chilies, soaked in hot water
 - 1 | tsp | white miso
 - 1 1/2 | cups | coconut milk, plus 1/4 cup thick coconut cream for topping
 - 1 | tbsp | cornstarch
 - 1 1/2 | tbsp | light soy sauce
 - 2 | tsp | palm or brown sugar
 - 2 | cups | spinach or noni leaves, shredded
-- 4 |  | banana leaves, or 4 ramekins
-- 1 |  | red chili, cut in thin strips, to garnish
--  |  | steamed jasmine rice, to serve
+- 4 | | banana leaves, or 4 ramekins
+- 1 | | red chili, cut in thin strips, to garnish
+- | | steamed jasmine rice, to serve
 ~ firm white fish (catfish, tilapia or cod), cut into bite-size pieces => extra-firm tofu and oyster mushrooms, cut into bite-size pieces
 ~ shrimp paste => white miso
 ~ fish sauce => light soy sauce
@@ -319,18 +319,18 @@ V Use swordfish or mahi-mahi if fresh tuna is hard to find.
 - 1 | lb | oyster mushrooms, torn
 - 1 1/2 | lb | yuca (cassava), fresh or frozen, peeled and cut in chunks
 - 2 | tbsp | neutral oil
-- 1 |  | white onion, chopped
-- 2 |  | tomatoes, chopped
+- 1 | | white onion, chopped
+- 2 | | tomatoes, chopped
 - 4 | cloves | garlic, minced
 - 2 | tsp | ground cumin
 - 1 | tsp | chili powder or aji paste
 - 1/2 | cup | chopped cilantro, stems and leaves
 - 10 | cups | water
 - 2 | tsp | salt, plus more to taste
-- 2 |  | red onions, very thinly sliced
-- 2 |  | tomatoes, diced, for the curtido
-- 4 |  | limes, juiced, plus wedges to serve
--  |  | plantain chips (chifles), popcorn and hot sauce, to serve
+- 2 | | red onions, very thinly sliced
+- 2 | | tomatoes, diced, for the curtido
+- 4 | | limes, juiced, plus wedges to serve
+- | | plantain chips (chifles), popcorn and hot sauce, to serve
 ~ add the tuna when reheating if you can => add the mushrooms and hearts of palm when reheating
 ~ fresh albacore or yellowfin tuna, in large pieces => hearts of palm (2 cans) and oyster mushrooms, torn
 ~ Add the tuna and simmer gently for 10 to 12 minutes, until just cooked. Lift it out and flake it into large chunks. => Add the mushrooms and simmer 5 minutes, then lift them out.
@@ -416,12 +416,12 @@ V Larb gai: make it with ground chicken instead of pork.
 - 3 | tbsp | fresh lime juice
 - 1 | tsp | sugar
 - 1 to 2 | tsp | Thai chili flakes
-- 3 |  | shallots, thinly sliced
-- 3 |  | green onions, sliced
+- 3 | | shallots, thinly sliced
+- 3 | | green onions, sliced
 - 1/2 | cup | mint leaves
 - 1/2 | cup | cilantro leaves
 - 3 | tbsp | water
--  |  | sticky rice, lettuce cups, cucumber and long beans, to serve
+- | | sticky rice, lettuce cups, cucumber and long beans, to serve
 ~ ground pork => extra-firm tofu and mushrooms, finely chopped (about 1 lb total)
 ~ fish sauce => light soy sauce
 ~ Cook the pork with the water in a pan over medium heat, breaking it up, for 5 to 7 minutes, just until cooked through (160°F). Don't brown it; it should stay moist. => Cook the tofu and mushrooms in a lightly oiled pan over medium-high heat for 6 to 8 minutes, until the mushrooms have released their liquid and the tofu is lightly golden.
@@ -459,12 +459,46 @@ T The cool yogurt, warm sauce and dried mint together are what make mantu, so do
 S Freeze shaped, uncooked dumplings on a tray, then bag them; steam from frozen for 35 minutes. Both sauces keep 3 days.
 V Shortcut: use store-bought round dumpling or wonton wrappers.
 @@ vegetarian | Vegetarian Mantu | 75 | 30 | wheat, milk | The same steamed dumplings with a filling of mushrooms, lentils and onion, under garlic yogurt and tomato split pea sauce.
-~ ground beef or lamb => finely chopped mushrooms and 1 cup cooked brown lentils
+- 2 | cups | all-purpose flour, plus more for rolling
+- 1/2 | tsp | salt, for the dough
+- 3/4 | cup | water, for the dough
+- 1 | lb | finely chopped mushrooms
+- 1 | cup | cooked brown lentils
+- 2 | | onions, finely chopped
+- 1 | tsp | ground coriander
+- 1 | tsp | black pepper
+- 1 | tsp | salt, for the filling
+- 1/2 | cup | yellow split peas (chana dal)
+- 2 | tbsp | oil
+- 2 | cloves | garlic, minced
+- 2 | tbsp | tomato paste
+- 1 | | tomato, grated
+- 1 | tsp | sweet paprika
+- 1 1/2 | cups | plain whole-milk yogurt
+- 1 | clove | garlic, grated, for the yogurt
+- 1 | tbsp | dried mint
 ~ Mix the beef, half the onion, coriander, pepper and salt for the filling. => Cook the mushrooms and half the onion in a little oil until dry and browned, then mix with the lentils, coriander, pepper and salt for the filling.
 ~ until the filling is cooked and the wrappers are translucent => until the wrappers are tender and translucent
 ~ Raw onion in the filling releases juice as it steams, keeping the meat moist. => Cook the mushrooms until all their water is gone, or the filling will make the wrappers soggy.
 @@ vegan | Vegan Mantu | 75 | 30 | wheat | Mushroom and lentil dumplings with garlicky dairy-free yogurt and the tomato split pea sauce.
-~ ground beef or lamb => finely chopped mushrooms and 1 cup cooked brown lentils
+- 2 | cups | all-purpose flour, plus more for rolling
+- 1/2 | tsp | salt, for the dough
+- 3/4 | cup | water, for the dough
+- 1 | lb | finely chopped mushrooms
+- 1 | cup | cooked brown lentils
+- 2 | | onions, finely chopped
+- 1 | tsp | ground coriander
+- 1 | tsp | black pepper
+- 1 | tsp | salt, for the filling
+- 1/2 | cup | yellow split peas (chana dal)
+- 2 | tbsp | oil
+- 2 | cloves | garlic, minced
+- 2 | tbsp | tomato paste
+- 1 | | tomato, grated
+- 1 | tsp | sweet paprika
+- 1 1/2 | cups | plain unsweetened dairy-free yogurt
+- 1 | clove | garlic, grated, for the dairy-free yogurt
+- 1 | tbsp | dried mint
 ~ plain whole-milk yogurt => plain unsweetened dairy-free yogurt
 ~ for the yogurt => for the dairy-free yogurt
 ~ into the yogurt. => into the dairy-free yogurt.

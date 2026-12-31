@@ -281,5 +281,61 @@
     "status": "resolved",
     "issue": null,
     "resolution": "Each account's estimate runs under its own request, and only finished answers are shared. The test disconnects one of two accounts that wait for the same estimate, and fails without the correction."
+  },
+  {
+    "id": "DEFECT-RELISH-ALCOHOL-001",
+    "capability": "RELISH-EXPLORE-001",
+    "classification": "confirmed defect",
+    "severity": "P0",
+    "evidence": "apps/mobile/tests/curatedVersions.test.ts",
+    "journey": "Open the alcohol-free Snakebite, Illegal or Horse’s Neck",
+    "impact": "Snakebite carried over hard cider. Illegal carried over raw egg without pasteurization advice. Horse’s Neck lost its written offline alternative.",
+    "reproduce": "Before the fix, select each alcohol-free version and inspect the displayed method and the ingredients used by nutrition.",
+    "correction": "Recognize hard apple cider, honor the explicit egg-white omission, and give Horse’s Neck a complete alcohol-free method.",
+    "status": "resolved",
+    "issue": null,
+    "resolution": "The audited alcohol-free drink tests exercise the bundled output and measure its ingredients."
+  },
+  {
+    "id": "DEFECT-RELISH-ALLERGEN-001",
+    "capability": "RELISH-EXPLORE-001",
+    "classification": "confirmed defect",
+    "severity": "P1",
+    "evidence": "apps/mobile/tests/allergenRisk.test.ts",
+    "journey": "Check the diet status and allergen warnings on a bundled recipe",
+    "impact": "Muffuletta had a nut-free label despite unspecified mortadella. Four recipes with generic curry paste omitted the conditional shellfish warning.",
+    "reproduce": "Before the fix, inspect the allergen and diet outputs for Muffuletta, Chicken Satay, Thai Green Curry, Massaman Curry and Thai Khao Soi.",
+    "correction": "Treat the mortadella label as unresolved for tree nuts and warn when the curry paste may contain shellfish.",
+    "status": "resolved",
+    "issue": null,
+    "resolution": "The audited ingredient tests cover all five recipes and the verified plant-based curry paste."
+  },
+  {
+    "id": "DEFECT-RELISH-CATALOG-001",
+    "capability": "RELISH-EXPLORE-001",
+    "classification": "confirmed defect",
+    "severity": "P1",
+    "evidence": "code_checks/recipe_ci_test.py",
+    "journey": "Follow a bundled recipe’s instructions and adjust its serving size",
+    "impact": "Samgyetang omitted a thermometer endpoint, several recipes understated cooking and waiting time, and mixed ingredient rows hid quantities from the serving control.",
+    "reproduce": "Before the fix, read Samgyetang and the lasagna's timing, then double the servings on vegetarian Mantu.",
+    "correction": "Specify poultry and stuffing temperatures, account for cooking and required waits, split measured ingredients, and explain how to get the cream from the coconut milk.",
+    "status": "resolved",
+    "issue": null,
+    "resolution": "Catalog tests assert the bundled instructions, timing and measured rows. Device testing remains unverified."
+  },
+  {
+    "id": "DEFECT-RELISH-COVER-001",
+    "capability": "RELISH-EXPLORE-001",
+    "classification": "confirmed defect",
+    "severity": "P1",
+    "evidence": "code_checks/recipe_ci_test.py",
+    "journey": "Find Black Rose and Ghanaian Red Red in the bundled catalog",
+    "impact": "Two recipes were hidden because their covers depicted the wrong garnish or an extra food.",
+    "reproduce": "Before the fix, look for the two recipe IDs in the mobile catalog and inspect their hidden manifest entries.",
+    "correction": "Replace both covers with recipe-matched images and include the recipes in the bundle.",
+    "status": "resolved",
+    "issue": null,
+    "resolution": "Both replacement covers were visually checked and the catalog test requires both recipes and JPEGs."
   }
 ]

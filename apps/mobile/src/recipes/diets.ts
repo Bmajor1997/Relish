@@ -101,7 +101,7 @@ const NUTS_CORE =
   /\b(?:peanuts?|almonds?|walnuts?|pecans?|cashews?|pistachios?|pine nuts|hazelnuts?|macadamia|brazil nuts?|orgeat|frangelico|nocino|praline|marzipan|pesto|coconut|kerisik|malibu)/i;
 // These depend on the brand: falernum is often made with almond, amaretto with almond or apricot kernel, nougat and
 // mole paste often hold nuts. Unless the line itself says nut-free ("nut-free amaretto"), nut-free isn't claimed.
-const NUTS_UNSURE = /\b(?:amaretto|noyaux|falernum|nougat|mole paste|nut liqueur)/i;
+const NUTS_UNSURE = /\b(?:amaretto|noyaux|falernum|nougat|mole paste|nut liqueur|mortadella)/i;
 
 // Low-carb: a starch cooked into the dish is its heart; sugar, a coating or a side can be cut or swapped.
 const STARCH =

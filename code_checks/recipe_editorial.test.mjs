@@ -62,6 +62,14 @@ test("the method-only Death Flip detects a whole egg that has no pasteurization 
     .some(([code]) => code === "alcohol-free-raw-egg"));
 });
 
+test("a written egg omission passes but raw egg carried into another step is flagged", () => {
+  const version = curated_non_alcoholic(parse_recipe(catalog.illegal.recipe));
+  assert.deepEqual(variant_findings(version, "cocktail", "non-alcoholic"), []);
+  version.steps.push("From the original: 1 tsp egg white.");
+  assert.ok(variant_findings(version, "cocktail", "non-alcoholic")
+    .some(([code]) => code === "alcohol-free-raw-egg"));
+});
+
 test("vegan is not sufficient for a nut-free claim and ordinary enchilada sauce is not necessarily gluten-free", () => {
   const elote = parse_recipe(catalog.elote.variants.vegan);
   assert.deepEqual(variant_findings(elote, "meal", "vegan"), []);

@@ -18314,7 +18314,7 @@
  },
  "bigos|vegetarian": {
   "title": "Vegetarian Bigos",
-  "fingerprint": "b349313212",
+  "fingerprint": "18df04b513",
   "ingredients": [
    {
     "line": "1 oz dried porcini mushrooms",
@@ -18371,7 +18371,6 @@
    {
     "line": "1 lb smoked tofu, cubed",
     "food": "smoked tofu",
-    "part_of": "1 lb smoked tofu, cubed, and 2 tsp smoked paprika",
     "group": "legume",
     "state": "as sold",
     "sr": {
@@ -18387,7 +18386,6 @@
    {
     "line": "2 tsp smoked paprika",
     "food": "smoked paprika",
-    "part_of": "1 lb smoked tofu, cubed, and 2 tsp smoked paprika",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -18644,7 +18642,7 @@
  },
  "bigos|vegan": {
   "title": "Vegan Bigos",
-  "fingerprint": "b349313212",
+  "fingerprint": "18df04b513",
   "ingredients": [
    {
     "line": "1 oz dried porcini mushrooms",
@@ -18701,7 +18699,6 @@
    {
     "line": "1 lb smoked tofu, cubed",
     "food": "smoked tofu",
-    "part_of": "1 lb smoked tofu, cubed, and 2 tsp smoked paprika",
     "group": "legume",
     "state": "as sold",
     "sr": {
@@ -18717,7 +18714,6 @@
    {
     "line": "2 tsp smoked paprika",
     "food": "smoked paprika",
-    "part_of": "1 lb smoked tofu, cubed, and 2 tsp smoked paprika",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -20432,6 +20428,93 @@
    "plants": 1,
    "veg_per_serving_g": 0,
    "fruit_per_serving_g": 57
+  },
+  "plant_packed": false
+ },
+ "black-rose|regular": {
+  "title": "Black Rose",
+  "fingerprint": "31b7224603",
+  "ingredients": [
+   {
+    "line": "2 oz bourbon",
+    "food": "spirit",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14037",
+     "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof"
+    },
+    "grams": [
+     55.6,
+     55.6
+    ],
+    "how": "1 cup = 222.4 g (USDA: 1 fl oz x 8)"
+   },
+   {
+    "line": "1/4 oz grenadine",
+    "food": "grenadine",
+    "group": "sweetener",
+    "state": "raw",
+    "sr": {
+     "ndb": "42040",
+     "description": "Syrups, grenadine"
+    },
+    "grams": [
+     10.0,
+     10.0
+    ],
+    "how": "1 cup = 320 g (USDA: 1 tbsp x 16)"
+   },
+   {
+    "line": "2 dashes Peychaud's bitters",
+    "food": "bitters",
+    "group": "seasoning",
+    "state": "raw",
+    "grams": [
+     1.2,
+     1.2
+    ],
+    "how": "1 cup = 240 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 155.2,
+    "protein_g": 0.0,
+    "carbs_g": 6.7,
+    "fat_g": 0.0,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.0,
+    "sugar_g": 4.7,
+    "sodium_mg": 3.3
+   },
+   "per_serving": {
+    "calories": 155.2,
+    "protein_g": 0.0,
+    "carbs_g": 6.7,
+    "fat_g": 0.0,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.0,
+    "sugar_g": 4.7,
+    "sodium_mg": 3.3
+   },
+   "servings": 1,
+   "at_least": [],
+   "left_out": [
+    "Peychaud's bitters (no USDA data)"
+   ],
+   "notes": []
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 11,
+   "share": 0.0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
   },
   "plant_packed": false
  },
@@ -51460,7 +51543,7 @@
  },
  "chicken-yassa|regular": {
   "title": "Chicken Yassa",
-  "fingerprint": "89ca9b5f0e",
+  "fingerprint": "91ac1f940f",
   "ingredients": [
    {
     "line": "3 lb bone-in chicken thighs and legs",
@@ -51632,7 +51715,6 @@
    {
     "line": "1 1/2 tsp salt",
     "food": "salt",
-    "part_of": "1 1/2 tsp salt and 1 tsp black pepper",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -51648,7 +51730,6 @@
    {
     "line": "1 tsp black pepper",
     "food": "black pepper",
-    "part_of": "1 1/2 tsp salt and 1 tsp black pepper",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -51733,12 +51814,11 @@
  },
  "chicken-yassa|vegetarian": {
   "title": "Tofu and Chickpea Yassa",
-  "fingerprint": "f7f49fbd0e",
+  "fingerprint": "15c780f410",
   "ingredients": [
    {
     "line": "3 lb extra-firm tofu, pressed and cut into thick slabs",
     "food": "tofu (extra-firm)",
-    "part_of": "3 lb extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained",
     "group": "legume",
     "state": "raw",
     "sr": {
@@ -51754,7 +51834,6 @@
    {
     "line": "1 can (15 oz) chickpeas, drained",
     "food": "chickpeas (canned)",
-    "part_of": "3 lb extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained",
     "group": "legume",
     "state": "canned",
     "sr": {
@@ -51922,7 +52001,6 @@
    {
     "line": "1 1/2 tsp salt",
     "food": "salt",
-    "part_of": "1 1/2 tsp salt and 1 tsp black pepper",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -51938,7 +52016,6 @@
    {
     "line": "1 tsp black pepper",
     "food": "black pepper",
-    "part_of": "1 1/2 tsp salt and 1 tsp black pepper",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -52023,12 +52100,11 @@
  },
  "chicken-yassa|vegan": {
   "title": "Tofu and Chickpea Yassa",
-  "fingerprint": "f7f49fbd0e",
+  "fingerprint": "15c780f410",
   "ingredients": [
    {
     "line": "3 lb extra-firm tofu, pressed and cut into thick slabs",
     "food": "tofu (extra-firm)",
-    "part_of": "3 lb extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained",
     "group": "legume",
     "state": "raw",
     "sr": {
@@ -52044,7 +52120,6 @@
    {
     "line": "1 can (15 oz) chickpeas, drained",
     "food": "chickpeas (canned)",
-    "part_of": "3 lb extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained",
     "group": "legume",
     "state": "canned",
     "sr": {
@@ -52212,7 +52287,6 @@
    {
     "line": "1 1/2 tsp salt",
     "food": "salt",
-    "part_of": "1 1/2 tsp salt and 1 tsp black pepper",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -52228,7 +52302,6 @@
    {
     "line": "1 tsp black pepper",
     "food": "black pepper",
-    "part_of": "1 1/2 tsp salt and 1 tsp black pepper",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -74661,7 +74734,7 @@
  },
  "dumplings|regular": {
   "title": "Pan-Fried Pork Dumplings",
-  "fingerprint": "a2317df50a",
+  "fingerprint": "e1dcdc800b",
   "ingredients": [
    {
     "line": "1 lb ground pork",
@@ -74799,9 +74872,8 @@
     "how": "1 tbsp = 13.6 g (USDA: 1 tbsp)"
    },
    {
-    "line": "3 tbsp soy sauce",
+    "line": "3 tbsp soy sauce, for dipping",
     "food": "soy sauce",
-    "part_of": "3 tbsp soy sauce and 1 tbsp rice vinegar, for dipping",
     "group": "sauce",
     "state": "raw",
     "sr": {
@@ -74817,7 +74889,6 @@
    {
     "line": "1 tbsp rice vinegar, for dipping",
     "food": "rice vinegar",
-    "part_of": "3 tbsp soy sauce and 1 tbsp rice vinegar, for dipping",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -88643,6 +88714,187 @@
    "fruit_per_serving_g": 0
   },
   "plant_packed": false
+ },
+ "ghanaian-red-red|regular": {
+  "title": "Ghanaian Red Red",
+  "fingerprint": "253460c509",
+  "ingredients": [
+   {
+    "line": "2 cans (15 oz) black-eyed peas, drained",
+    "food": "black-eyed peas",
+    "group": "legume",
+    "state": "dry",
+    "sr": {
+     "ndb": "16062",
+     "description": "Cowpeas, common (blackeyes, crowder, southern), mature seeds, raw"
+    },
+    "grams": [
+     510.3,
+     510.3
+    ],
+    "how": "15 oz container, drained solids 60% of the can"
+   },
+   {
+    "line": "1/3 cup red palm oil",
+    "food": "palm oil",
+    "group": "fat",
+    "state": "raw",
+    "sr": {
+     "ndb": "04055",
+     "description": "Oil, palm"
+    },
+    "grams": [
+     72.0,
+     72.0
+    ],
+    "how": "1 cup = 216 g (USDA: 1 cup)"
+   },
+   {
+    "line": "1  onion, chopped",
+    "food": "onion",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "11282",
+     "description": "Onions, raw"
+    },
+    "grams": [
+     110.0,
+     110.0
+    ],
+    "how": "1 medium = 110 g (USDA: 1 medium (2-1/2\" dia))"
+   },
+   {
+    "line": "2 cloves garlic, minced",
+    "food": "garlic",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11215",
+     "description": "Garlic, raw"
+    },
+    "grams": [
+     6.0,
+     6.0
+    ],
+    "how": "1 clove = 3 g (USDA: 1 clove)"
+   },
+   {
+    "line": "1 tbsp grated ginger",
+    "food": "ginger",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "11216",
+     "description": "Ginger root, raw"
+    },
+    "grams": [
+     6.0,
+     6.0
+    ],
+    "how": "1 cup = 96 g (USDA: 0.25 cup slices (1\" dia))"
+   },
+   {
+    "line": "1  scotch bonnet, minced",
+    "food": "scotch bonnet",
+    "group": "seasoning",
+    "state": "raw",
+    "grams": [
+     9.0,
+     9.0
+    ],
+    "how": "1 medium = 9 g (Relish estimate)",
+    "nutrition": "not in USDA data: listed as not counted"
+   },
+   {
+    "line": "1 can (14 oz) crushed tomatoes",
+    "food": "crushed tomatoes",
+    "group": "vegetable",
+    "state": "canned",
+    "sr": {
+     "ndb": "11693",
+     "description": "Tomatoes, crushed, canned"
+    },
+    "grams": [
+     396.9,
+     396.9
+    ],
+    "how": "14 oz container"
+   },
+   {
+    "line": "2  ripe plantains, sliced",
+    "food": "plantain",
+    "group": "vegetable",
+    "state": "raw",
+    "sr": {
+     "ndb": "09277",
+     "description": "Plantains, raw"
+    },
+    "grams": [
+     358.0,
+     358.0
+    ],
+    "how": "1 medium = 179 g (USDA: 1 medium)"
+   },
+   {
+    "line": "salt and oil for frying",
+    "food": "salt",
+    "group": "seasoning",
+    "state": "raw",
+    "sr": {
+     "ndb": "02047",
+     "description": "Salt, table"
+    },
+    "problem": "no amount",
+    "nutrition": "frying oil: left out; the amount soaked up isn't known"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 1972.4,
+    "protein_g": 62.9,
+    "carbs_g": 284.1,
+    "fat_g": 77.3,
+    "saturated_fat_g": 36.9,
+    "fiber_g": 40.4,
+    "sugar_g": 90.7,
+    "sodium_mg": 792.8
+   },
+   "per_serving": {
+    "calories": 493.1,
+    "protein_g": 15.7,
+    "carbs_g": 71.0,
+    "fat_g": 19.3,
+    "saturated_fat_g": 9.2,
+    "fiber_g": 10.1,
+    "sugar_g": 22.7,
+    "sodium_mg": 198.2
+   },
+   "servings": 4,
+   "at_least": [
+    "calories",
+    "fat_g",
+    "saturated_fat_g"
+   ],
+   "left_out": [
+    "scotch bonnet, minced (no USDA data)"
+   ],
+   "notes": [
+    "black-eyed peas: canned or cooked, worked out from USDA's dry food at its cooked weight",
+    "oil soaked up in frying isn't counted"
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 1375,
+   "dish_g": 1474,
+   "share": 0.933,
+   "per_serving_g": 344,
+   "plants": 4,
+   "veg_per_serving_g": 216,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": true
  },
  "ghormeh-sabzi|regular": {
   "title": "Ghormeh Sabzi",
@@ -102761,6 +103013,75 @@
   },
   "plant_packed": false
  },
+ "horse-s-neck|non-alcoholic": {
+  "title": "Horse's Neck (non-alcoholic)",
+  "fingerprint": "mabb80cb801",
+  "ingredients": [
+   {
+    "line": "4 oz ginger ale",
+    "food": "ginger beer",
+    "group": "liquid",
+    "state": "as sold",
+    "sr": {
+     "ndb": "14136",
+     "description": "Beverages, carbonated, ginger ale"
+    },
+    "grams": [
+     113.4,
+     113.4
+    ],
+    "how": "1 oz = 28.3495 g"
+   }
+  ],
+  "nutrition": {
+   "batch": {
+    "calories": 38.6,
+    "protein_g": 0.0,
+    "carbs_g": 9.9,
+    "fat_g": 0.0,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.0,
+    "sugar_g": 10.1,
+    "sodium_mg": 7.9
+   },
+   "per_serving": {
+    "calories": 38.6,
+    "protein_g": 0.0,
+    "carbs_g": 9.9,
+    "fat_g": 0.0,
+    "saturated_fat_g": 0.0,
+    "fiber_g": 0.0,
+    "sugar_g": 10.1,
+    "sodium_mg": 7.9
+   },
+   "servings": 1,
+   "at_least": [
+    "calories",
+    "carbs_g",
+    "fat_g",
+    "fiber_g",
+    "protein_g",
+    "saturated_fat_g",
+    "sodium_mg",
+    "sugar_g"
+   ],
+   "left_out": [],
+   "notes": [
+    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
+   ]
+  },
+  "unknown": [],
+  "plant": {
+   "qualifying_g": 0,
+   "dish_g": 0,
+   "share": 0,
+   "per_serving_g": 0,
+   "plants": 0,
+   "veg_per_serving_g": 0,
+   "fruit_per_serving_g": 0
+  },
+  "plant_packed": false
+ },
  "hot-and-sour-soup|regular": {
   "title": "Hot and Sour Soup",
   "fingerprint": "061a598b0f",
@@ -105927,24 +106248,8 @@
  },
  "illegal|non-alcoholic": {
   "title": "Illegal (non-alcoholic)",
-  "fingerprint": "m8cf264d102",
+  "fingerprint": "m4e910b9801",
   "ingredients": [
-   {
-    "line": "1 tsp egg white (optional)",
-    "food": "egg whites",
-    "group": "protein",
-    "state": "raw",
-    "sr": {
-     "ndb": "01124",
-     "description": "Egg, white, raw, fresh"
-    },
-    "grams": [
-     5.1,
-     5.1
-    ],
-    "how": "1 cup = 243 g (USDA: 1 cup)",
-    "nutrition": "left out (garnish, optional or for serving)"
-   },
    {
     "line": "1 oz lime juice",
     "food": "lime juice",
@@ -105961,7 +106266,7 @@
     "how": "1 oz = 28.3495 g"
    },
    {
-    "line": "1/2 oz falernum syrup",
+    "line": "1/2 oz alcohol-free falernum syrup",
     "food": "simple syrup",
     "group": "sweetener",
     "state": "raw",
@@ -106023,9 +106328,7 @@
     "sodium_mg",
     "sugar_g"
    ],
-   "left_out": [
-    "egg white (optional)"
-   ],
+   "left_out": [],
    "notes": [
     "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
    ]
@@ -120507,7 +120810,7 @@
  },
  "lebanese-kibbeh|regular": {
   "title": "Lebanese Kibbeh",
-  "fingerprint": "639ddcff09",
+  "fingerprint": "a4f506f80a",
   "ingredients": [
    {
     "line": "1 cup fine bulgur, soaked 15 minutes and squeezed",
@@ -120562,7 +120865,6 @@
    {
     "line": "1 tsp allspice",
     "food": "allspice",
-    "part_of": "1 tsp allspice and 1 tsp cinnamon",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -120578,7 +120880,6 @@
    {
     "line": "1 tsp cinnamon",
     "food": "cinnamon",
-    "part_of": "1 tsp allspice and 1 tsp cinnamon",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -129362,7 +129663,7 @@
  },
  "mantu|vegetarian": {
   "title": "Vegetarian Mantu",
-  "fingerprint": "945b792c11",
+  "fingerprint": "e5fb219312",
   "ingredients": [
    {
     "line": "2 cups all-purpose flour, plus more for rolling",
@@ -129404,7 +129705,6 @@
    {
     "line": "1 lb finely chopped mushrooms",
     "food": "mushrooms",
-    "part_of": "1 lb finely chopped mushrooms and 1 cup cooked brown lentils",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -129420,7 +129720,6 @@
    {
     "line": "1 cup cooked brown lentils",
     "food": "lentils (canned)",
-    "part_of": "1 lb finely chopped mushrooms and 1 cup cooked brown lentils",
     "group": "legume",
     "state": "cooked",
     "sr": {
@@ -129671,7 +129970,7 @@
  },
  "mantu|vegan": {
   "title": "Vegan Mantu",
-  "fingerprint": "7895b00411",
+  "fingerprint": "0320641512",
   "ingredients": [
    {
     "line": "2 cups all-purpose flour, plus more for rolling",
@@ -129713,7 +130012,6 @@
    {
     "line": "1 lb finely chopped mushrooms",
     "food": "mushrooms",
-    "part_of": "1 lb finely chopped mushrooms and 1 cup cooked brown lentils",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -129729,7 +130027,6 @@
    {
     "line": "1 cup cooked brown lentils",
     "food": "lentils (canned)",
-    "part_of": "1 lb finely chopped mushrooms and 1 cup cooked brown lentils",
     "group": "legume",
     "state": "cooked",
     "sr": {
@@ -137432,7 +137729,7 @@
  },
  "mohinga|regular": {
   "title": "Mohinga (Burmese Fish Noodle Soup)",
-  "fingerprint": "9b95a43d12",
+  "fingerprint": "aeff896b14",
   "ingredients": [
    {
     "line": "1 1/2 lb catfish fillets",
@@ -137459,7 +137756,6 @@
    {
     "line": "3 stalks lemongrass, bruised",
     "food": "lemongrass",
-    "part_of": "3 stalks lemongrass, bruised, plus 1 stalk finely chopped",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -137473,9 +137769,8 @@
     "how": "1 stalk = 20 g (Relish estimate)"
    },
    {
-    "line": "1 stalk lemongrass, bruised",
+    "line": "1 stalk lemongrass, finely chopped",
     "food": "lemongrass",
-    "part_of": "3 stalks lemongrass, bruised, plus 1 stalk finely chopped",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -137593,7 +137888,6 @@
    {
     "line": "1 tsp paprika",
     "food": "smoked paprika",
-    "part_of": "1 tsp paprika and 1/2 tsp chili flakes",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -137609,7 +137903,6 @@
    {
     "line": "1/2 tsp chili flakes",
     "food": "cayenne",
-    "part_of": "1 tsp paprika and 1/2 tsp chili flakes",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -137775,7 +138068,7 @@
  },
  "mohinga|vegetarian": {
   "title": "Vegetarian Mohinga",
-  "fingerprint": "9aab7a3412",
+  "fingerprint": "3bf4e33814",
   "ingredients": [
    {
     "line": "1 1/2 lb oyster mushrooms, torn",
@@ -137802,7 +138095,6 @@
    {
     "line": "3 stalks lemongrass, bruised",
     "food": "lemongrass",
-    "part_of": "3 stalks lemongrass, bruised, plus 1 stalk finely chopped",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -137816,9 +138108,8 @@
     "how": "1 stalk = 20 g (Relish estimate)"
    },
    {
-    "line": "1 stalk lemongrass, bruised",
+    "line": "1 stalk lemongrass, finely chopped",
     "food": "lemongrass",
-    "part_of": "3 stalks lemongrass, bruised, plus 1 stalk finely chopped",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -137939,7 +138230,6 @@
    {
     "line": "1 tsp paprika",
     "food": "smoked paprika",
-    "part_of": "1 tsp paprika and 1/2 tsp chili flakes",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -137955,7 +138245,6 @@
    {
     "line": "1/2 tsp chili flakes",
     "food": "cayenne",
-    "part_of": "1 tsp paprika and 1/2 tsp chili flakes",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -138119,7 +138408,7 @@
  },
  "mohinga|vegan": {
   "title": "Vegan Mohinga",
-  "fingerprint": "54d9c93d12",
+  "fingerprint": "2ac0fb0114",
   "ingredients": [
    {
     "line": "1 1/2 lb oyster mushrooms, torn",
@@ -138146,7 +138435,6 @@
    {
     "line": "3 stalks lemongrass, bruised",
     "food": "lemongrass",
-    "part_of": "3 stalks lemongrass, bruised, plus 1 stalk finely chopped",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -138160,9 +138448,8 @@
     "how": "1 stalk = 20 g (Relish estimate)"
    },
    {
-    "line": "1 stalk lemongrass, bruised",
+    "line": "1 stalk lemongrass, finely chopped",
     "food": "lemongrass",
-    "part_of": "3 stalks lemongrass, bruised, plus 1 stalk finely chopped",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -138283,7 +138570,6 @@
    {
     "line": "1 tsp paprika",
     "food": "smoked paprika",
-    "part_of": "1 tsp paprika and 1/2 tsp chili flakes",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -138299,7 +138585,6 @@
    {
     "line": "1/2 tsp chili flakes",
     "food": "cayenne",
-    "part_of": "1 tsp paprika and 1/2 tsp chili flakes",
     "group": "seasoning",
     "state": "raw",
     "sr": {
@@ -139628,7 +139913,7 @@
  },
  "momos|vegetarian": {
   "title": "Vegetable Momos",
-  "fingerprint": "2756ef2812",
+  "fingerprint": "72542ff914",
   "ingredients": [
    {
     "line": "2 cups all-purpose flour",
@@ -139655,7 +139940,6 @@
    {
     "line": "1 lb finely chopped cabbage, salted 10 minutes and squeezed dry",
     "food": "cabbage",
-    "part_of": "1 lb finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -139669,9 +139953,8 @@
     "how": "1 lb = 453.592 g"
    },
    {
-    "line": "1  grated carrot",
+    "line": "1  carrot, grated",
     "food": "carrots",
-    "part_of": "1 lb finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -139687,7 +139970,6 @@
    {
     "line": "7 oz crumbled firm tofu",
     "food": "tofu",
-    "part_of": "1 lb finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu",
     "group": "legume",
     "state": "raw",
     "sr": {
@@ -139967,7 +140249,7 @@
  },
  "momos|vegan": {
   "title": "Vegetable Momos",
-  "fingerprint": "2756ef2812",
+  "fingerprint": "72542ff914",
   "ingredients": [
    {
     "line": "2 cups all-purpose flour",
@@ -139994,7 +140276,6 @@
    {
     "line": "1 lb finely chopped cabbage, salted 10 minutes and squeezed dry",
     "food": "cabbage",
-    "part_of": "1 lb finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -140008,9 +140289,8 @@
     "how": "1 lb = 453.592 g"
    },
    {
-    "line": "1  grated carrot",
+    "line": "1  carrot, grated",
     "food": "carrots",
-    "part_of": "1 lb finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu",
     "group": "vegetable",
     "state": "raw",
     "sr": {
@@ -140026,7 +140306,6 @@
    {
     "line": "7 oz crumbled firm tofu",
     "food": "tofu",
-    "part_of": "1 lb finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu",
     "group": "legume",
     "state": "raw",
     "sr": {
@@ -191997,50 +192276,24 @@
    },
    {
     "line": "8 oz dry hard apple cider, chilled",
-    "food": "apple juice",
-    "group": "fruit_juice",
-    "state": "raw",
-    "sr": {
-     "ndb": "09016",
-     "description": "Apple juice, canned or bottled, unsweetened, without added ascorbic acid"
-    },
+    "food": "hard cider",
+    "group": "other",
+    "state": "as sold",
     "grams": [
-     248.0,
-     248.0
+     226.8,
+     226.8
     ],
-    "how": "1 cup = 248 g (USDA: 1 cup)"
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: alcoholic cider"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 216.2,
-    "protein_g": 1.3,
-    "carbs_g": 36.5,
-    "fat_g": 0.3,
-    "saturated_fat_g": 0.1,
-    "fiber_g": 0.5,
-    "sugar_g": 23.9,
-    "sodium_mg": 19.4
-   },
-   "per_serving": {
-    "calories": 216.2,
-    "protein_g": 1.3,
-    "carbs_g": 36.5,
-    "fat_g": 0.3,
-    "saturated_fat_g": 0.1,
-    "fiber_g": 0.5,
-    "sugar_g": 23.9,
-    "sodium_mg": 19.4
-   },
-   "servings": 1,
-   "at_least": [],
-   "left_out": [],
-   "notes": []
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "dry hard apple cider, chilled"
+  ],
   "plant": {
    "qualifying_g": 0,
-   "dish_g": 248,
+   "dish_g": 227,
    "share": 0.0,
    "per_serving_g": 0,
    "plants": 0,
@@ -192051,10 +192304,22 @@
  },
  "snakebite|non-alcoholic": {
   "title": "Snakebite (non-alcoholic)",
-  "fingerprint": "m7bbb02f602",
+  "fingerprint": "mf33e664a01",
   "ingredients": [
    {
-    "line": "8 oz dry hard apple cider, chilled",
+    "line": "8 oz alcohol-free lager",
+    "food": "alcohol-free beer",
+    "group": "liquid",
+    "state": "as sold",
+    "grams": [
+     226.8,
+     226.8
+    ],
+    "how": "1 oz = 28.3495 g",
+    "problem": "no exact USDA food yet: alcohol-free beer"
+   },
+   {
+    "line": "8 oz sparkling apple juice",
     "food": "apple juice",
     "group": "fruit_juice",
     "state": "raw",
@@ -192069,44 +192334,10 @@
     "how": "1 oz = 28.3495 g"
    }
   ],
-  "nutrition": {
-   "batch": {
-    "calories": 104.3,
-    "protein_g": 0.2,
-    "carbs_g": 25.6,
-    "fat_g": 0.3,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.5,
-    "sugar_g": 21.8,
-    "sodium_mg": 9.1
-   },
-   "per_serving": {
-    "calories": 104.3,
-    "protein_g": 0.2,
-    "carbs_g": 25.6,
-    "fat_g": 0.3,
-    "saturated_fat_g": 0.0,
-    "fiber_g": 0.5,
-    "sugar_g": 21.8,
-    "sodium_mg": 9.1
-   },
-   "servings": 1,
-   "at_least": [
-    "calories",
-    "carbs_g",
-    "fat_g",
-    "fiber_g",
-    "protein_g",
-    "saturated_fat_g",
-    "sodium_mg",
-    "sugar_g"
-   ],
-   "left_out": [],
-   "notes": [
-    "Worked out from the amounts this alcohol-free version gives; anything it adds without an amount isn't counted."
-   ]
-  },
-  "unknown": [],
+  "nutrition": null,
+  "unknown": [
+   "alcohol-free lager"
+  ],
   "plant": {
    "qualifying_g": 0,
    "dish_g": 227,

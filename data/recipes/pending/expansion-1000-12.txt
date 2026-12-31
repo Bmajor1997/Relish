@@ -30,7 +30,7 @@ G pint glass | lemon wedge | y | Mix non-alcoholic lager with sparkling lemonade
 # Stir once gently and serve.
 T A splash of blackcurrant cordial makes a "snakebite and black".
 T It's a full pint of beer and cider; drink it slowly.
-G pint glass | - | y | Mix non-alcoholic lager with sparkling apple juice.
+G pint glass | - | y | Mix 8 oz alcohol-free lager and 8 oz sparkling apple juice in a chilled pint glass. Check the label for 0.0% ABV.
 
 @ corpse-reviver-no-1 | Corpse Reviver No. 1 | 1 | 3 | 0 | - | The rich, brandy-based original "reviver" from The Savoy Cocktail Book: cognac, apple brandy and sweet vermouth, stirred and served up.
 - 1 1/2 | oz | cognac

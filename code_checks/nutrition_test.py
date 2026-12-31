@@ -36,6 +36,18 @@ STEW = ["2|tbsp|olive oil", "1||onion, chopped", "3|cloves|garlic, minced", "1|c
 
 
 class Grams(unittest.TestCase):
+    def test_hard_apple_cider_is_not_estimated_as_apple_juice(self):
+        hard, _ = match_food(RESOLVED, "dry hard apple cider, chilled")
+        self.assertEqual(hard.key, "hard cider")
+        self.assertTrue(hard.pending)
+        self.assertEqual(grams("8|oz|non-alcoholic apple cider")[0], "apple juice")
+
+    def test_alcohol_free_lager_is_not_estimated_as_regular_beer(self):
+        lager, _ = match_food(RESOLVED, "alcohol-free lager")
+        self.assertEqual(lager.key, "alcohol-free beer")
+        self.assertTrue(lager.pending)
+        self.assertEqual(grams("8|oz|lager")[0], "beer")
+
     def test_raw_produce_uses_usda_household_weights(self):
         self.assertEqual(grams("1||onion, diced"), ("onion", (110.0, 110.0)))
         key, (lo, _) = grams("2||large carrots, diced")

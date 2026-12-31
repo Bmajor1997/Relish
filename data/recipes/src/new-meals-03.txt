@@ -29,9 +29,27 @@ T The dried porcini and prunes give bigos its deep, smoky-sweet flavor; don't le
 S Keeps 5 days in the fridge and freezes for 3 months; the flavor improves each time it's reheated.
 V Add leftover roast meats such as beef, venison or duck, as hunters once did.
 @@ vegetarian | Vegetarian Bigos | 30 | 90 | soy, wheat | The same tangy sauerkraut and cabbage stew, made smoky with smoked paprika and rich with plenty of fresh and dried mushrooms.
+- 1 | oz | dried porcini mushrooms
+- 1 | cup | boiling water, for the mushrooms
+- 6 | oz | olive oil
+- 1 | lb | cremini mushrooms, quartered
+- 1 | lb | smoked tofu, cubed
+- 2 | tsp | smoked paprika
+- 1 | | large onion, chopped
+- 2 | lb | sauerkraut, drained (keep the juice)
+- 1/2 | head | green cabbage, shredded
+- 10 | | prunes, halved
+- 1 | cup | dry red wine
+- 2 | tbsp | tomato paste
+- 2 | | bay leaves
+- 6 | | allspice berries
+- 5 | | juniper berries, lightly crushed
+- 1 | tsp | caraway seeds
+- 1 | tsp | dried marjoram
+- 1 | tsp | salt and plenty of black pepper
+- | | rye bread or boiled potatoes, to serve
 ~ thick-cut smoked bacon, diced => olive oil
 ~ pork shoulder, cut into bite-size pieces => cremini mushrooms, quartered
-~ smoked kielbasa, sliced into rounds => smoked tofu, cubed, and 2 tsp smoked paprika
 ~ In a large heavy pot, cook the bacon until crisp. Brown the pork in the fat for 6 to 8 minutes, then the kielbasa for 3 minutes. Lift everything out. => Heat the oil in a large heavy pot. Brown the fresh mushrooms for 6 to 8 minutes, then the smoked tofu for 3 minutes. Lift everything out.
 ~ Add the sauerkraut, meats, mushrooms and their liquid => Add the sauerkraut, browned mushrooms and tofu, the porcini and their liquid
 ~ Cover and simmer very gently for 2 hours => Cover and simmer very gently for 1 hour
@@ -80,11 +98,11 @@ V Add 1/2 tsp hot paprika for a spicier version.
 - 2 1/2 | lb | mixed mushrooms (cremini, oyster, king oyster), thickly sliced
 - 1 1/2 | tsp | salt, divided
 - 2 | tbsp | olive oil
-- 2 |  | large onions, finely chopped
+- 2 | | large onions, finely chopped
 - 2 | cloves | garlic, minced
 - 3 | tbsp | sweet Hungarian paprika
-- 1 |  | Hungarian wax or bell pepper, chopped
-- 1 |  | tomato, chopped
+- 1 | | Hungarian wax or bell pepper, chopped
+- 1 | | tomato, chopped
 - 1 1/2 | cups | vegetable broth
 - 3/4 | cup | cashew cream with 1 tsp lemon juice
 - 1 | tbsp | flour
@@ -117,7 +135,8 @@ W 180 | marinating
 - 1 | | gluten-free stock cube (such as Herb-Ox)
 - 1 | cup | water
 - 1/2 | cup | green olives
-- 1 1/2 | tsp | salt and 1 tsp black pepper
+- 1 1/2 | tsp | salt
+- 1 | tsp | black pepper
 - | | white or broken rice, to serve
 # Whisk the lemon juice, 2 tbsp mustard, garlic, vinegar, half the oil, salt and pepper. Toss the chicken and onions in it and marinate at least 3 hours, or overnight.
 # Lift the chicken out, shaking off the onions, and grill or broil it for 5 to 6 minutes a side, until well browned. It doesn't need to be cooked through.
@@ -130,8 +149,23 @@ T Keep the chili whole for flavor and gentle heat; break it open if you like it 
 S Marinate up to a day ahead. The finished dish keeps 4 days and tastes even better reheated.
 V Yassa poisson: use thick fish steaks and simmer only 10 minutes.
 @@ vegetarian | Tofu and Chickpea Yassa | 20 | 50 | soy, peanuts | Grilled tofu and chickpeas simmered in the same lemony mustard sauce with sweet caramelized onions and olives.
+- 3 | lb | extra-firm tofu, pressed and cut into thick slabs
+- 1 | can (15 oz) | chickpeas, drained
+- 4 | | lemons, juiced
+- 3 | tbsp | Dijon mustard, divided
+- 4 | cloves | garlic, minced
+- 1 | tbsp | white vinegar
+- 1/3 | cup | peanut or neutral oil, divided
+- 5 | | large onions, thinly sliced
+- 1 | | Scotch bonnet chili, left whole and pricked
+- 1 | | bay leaf
+- 1 | | gluten-free vegetable stock cube (such as Herb-Ox)
+- 1 | cup | water
+- 1/2 | cup | green olives
+- 1 1/2 | tsp | salt
+- 1 | tsp | black pepper
+- | | white or broken rice, to serve
 W 60 | marinating
-~ bone-in chicken thighs and legs => extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained
 ~ stock cube => vegetable stock cube
 ~ before the chicken goes back in => before the tofu goes in
 ~ Toss the chicken and onions in it and marinate at least 3 hours, or overnight. => Toss the tofu and onions in it and marinate at least 1 hour, or overnight.
@@ -311,7 +345,8 @@ T Sunny-side-up eggs have runny yolks. For anyone pregnant, older or with a weak
 @ mohinga | Mohinga (Burmese Fish Noodle Soup) | 6 | 30 | 60 | fish, shellfish, eggs | Myanmar's national breakfast: thin rice noodles in a thick, golden catfish broth fragrant with lemongrass, ginger and turmeric, thickened with toasted rice and chickpea flour. Topped with egg, fritters, lime and chili.
 - 1 1/2 | lb | catfish fillets
 - 10 | cups | water
-- 3 | stalks | lemongrass, bruised, plus 1 stalk finely chopped
+- 3 | stalks | lemongrass, bruised
+- 1 | stalk | lemongrass, finely chopped
 - 2 | inch | ginger, half sliced, half grated
 - 1 1/2 | tsp | turmeric, divided
 - 4 | tbsp | fish sauce, divided
@@ -319,7 +354,8 @@ T Sunny-side-up eggs have runny yolks. For anyone pregnant, older or with a weak
 - 2 | | onions, finely chopped
 - 4 | cloves | garlic, grated
 - 1 | tsp | shrimp paste
-- 1 | tsp | paprika and 1/2 tsp chili flakes
+- 1 | tsp | paprika
+- 1/2 | tsp | chili flakes
 - 1/4 | cup | rice flour, toasted in a dry pan until golden
 - 3 | tbsp | chickpea flour, toasted in a dry pan until golden
 - 8 | | small shallots, peeled and left whole
@@ -369,16 +405,16 @@ W 60 | soaking the rice
 - 2 | | green onions, chopped
 - | | salt and black pepper, at the table
 - | | radish kimchi, to serve
-# Rinse the hens inside and out and pat dry. Stuff each with soaked rice, 1 ginseng root, 1 jujube and 4 garlic cloves. Don't pack it too tightly.
+# Pat the hens dry with paper towels. Stuff each with soaked rice, 1 ginseng root, 1 jujube and 4 garlic cloves. Don't pack it too tightly.
 # Cross the legs and tie them, or tuck one leg through a small slit in the other, to keep the stuffing in.
 # Put the hens in a pot with the water, ginger, the rest of the garlic and jujubes, and any leftover rice.
-# Bring to a boil, skim, then simmer, covered, for 50 to 60 minutes, until the meat pulls easily from the bone and the rice is soft.
+# Bring to a boil, skim, then simmer, covered, for 50 to 60 minutes, until a food thermometer reads at least 165°F in the thickest part of the breast, the innermost thigh and wing, and the center of the rice stuffing.
 # Serve each hen in a large bowl of broth, scattered with green onion. Season with salt and pepper at the table and eat with kimchi.
 T Leave room for the rice to swell or it will burst out of the hen.
 T Samgyetang is seasoned by each diner at the table, so the broth is cooked without salt.
 T Look for samgyetang kits at Korean markets; they bundle the rice, jujubes and dried ginseng.
 S Keeps 3 days in the fridge; reheat gently. Leftover broth makes a lovely rice porridge.
-V Use a 3-lb whole chicken for 4 people and simmer 1 hour 15 minutes.
+V Use a 3-lb whole chicken for 4 people and simmer about 1 hour 15 minutes, checking the same internal temperatures.
 @@ vegetarian | Ginseng Mushroom Soup with Sweet Rice | 20 | 45 | soy | A vegetarian take on samgyetang: ginseng, jujubes, garlic and sweet rice simmered with shiitake, king oyster mushrooms and tofu into a soothing broth.
 - 8 | | dried shiitake mushrooms
 - 2 | | king oyster mushrooms, sliced

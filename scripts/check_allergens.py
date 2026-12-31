@@ -27,6 +27,7 @@ SAFE_WORDS = {
 BRAND_DEPENDENT = {
     "wheat": r"\b(enchilada sauce|sambar powder|pav bhaji masala|asafoetida|hing)\b",
     "fish": r"\b(barbecue sauce|bbq sauce)\b",
+    "shellfish": r"\b((?:red|green|massaman) curry paste)\b",
 }
 
 QUALIFIERS = {
@@ -35,6 +36,7 @@ QUALIFIERS = {
     "wheat": r"(?:gluten-free|wheat-free)",
     "tree nuts": r"nut-free",
     "fish": r"(?:vegan|vegetarian|fish-free|plant-based)",
+    "shellfish": r"(?:vegan|plant-based|shellfish-free|shrimp-free)",
 }
 
 def allergen_text(text, allergen):

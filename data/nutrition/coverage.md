@@ -4,10 +4,10 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
-- Meals: 1000; recipes including vegetarian and vegan versions: 1416
-- With nutrition: 1224 (86%)
-- With Plant-packed quantities: 1292 (91%)
-- Meeting the quantity thresholds: 142
+- Meals: 1002; recipes including vegetarian and vegan versions: 1419
+- With nutrition: 1225 (86%)
+- With Plant-packed quantities: 1295 (91%)
+- Meeting the quantity thresholds: 143
 
 ## Lines that need a food mapping or an amount
 
@@ -119,6 +119,7 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no food mapping: 2 oz unsweetened plum juice
 - 1 × no food mapping: 1  thin plum slice
 - 1 × no food mapping: 1  cherry, to garnish
+- 1 × no exact USDA food yet: alcoholic cider: 8 oz dry hard apple cider, chilled
 - 1 × no food mapping: 1/2 oz elderflower cordial
 - 1 × no exact USDA food yet: spring roll and rice paper wrappers: 20  spring roll wrappers
 - 1 × no exact USDA food yet: cooked chicken curry: 8 oz cooked chicken curry, shredded

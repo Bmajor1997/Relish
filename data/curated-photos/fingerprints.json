@@ -1471,6 +1471,22 @@
   "phash": "0c14a37256dbef31",
   "sha256": "ed031f69d1879dd2e3d5f3a28b1e084533e12fa532cda4d660653e44a8e2dfd5"
  },
+ "black-rose.jpg": {
+  "crops": [
+   "b330edb48ca4b559",
+   "5998255656f65b29",
+   "43e4996c6c5ce593",
+   "0f03036bbeacb4d9",
+   "dccd8e960872734b",
+   "637c6ccc562c7389",
+   "59461696767e4995",
+   "1f2cb1f84c10afb3",
+   "361c8f3ba3d494c9",
+   "6343766929e371c9"
+  ],
+  "phash": "b2134b270c6e35db",
+  "sha256": "199fb735b072e8bb785364009e4b0f366b809b5ceafbc3f52daebe19170fdb2e"
+ },
  "black-russian.jpg": {
   "crops": [
    "81f8ee68542bd3a5",
@@ -6318,6 +6334,22 @@
   ],
   "phash": "7a76bc34e8e90515",
   "sha256": "2eee60ba4665e630cc117c075aa7c0fe93c86e17e3122faa14920c80057aebfa"
+ },
+ "ghanaian-red-red.jpg": {
+  "crops": [
+   "be51342174d591dd",
+   "d6a996919449517f",
+   "6c83eccba825659d",
+   "539a513321f591dd",
+   "51aea9c5d897c0cd",
+   "94a6689549db9b4d",
+   "aaca54023da7a1f7",
+   "cc9c3b482b65c575",
+   "b26ad3eb216191cd",
+   "d1b4ab64c8b7606d"
+  ],
+  "phash": "93df51217821b1dd",
+  "sha256": "04bb2c6de0509d6fb286bc1444b72a98b71e43e83fe3cc166c7cb76111d79978"
  },
  "ghormeh-sabzi.jpg": {
   "crops": [

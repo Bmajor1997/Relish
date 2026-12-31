@@ -7,7 +7,8 @@ import type { Recipe } from "./types";
 // Made with or without nuts depending on the brand: falernum is often made with almond, amaretto with almond or
 // apricot kernel, crème de noyaux with apricot or almond kernels, nougat and mole paste often hold nuts.
 const BRAND_DEPENDENT: { allergen: string; words: RegExp }[] = [
-  { allergen: "tree nuts", words: /\b(?:falernum|amaretto|noyaux|nougat|mole paste|nut liqueur)\b/i },
+  { allergen: "tree nuts", words: /\b(?:falernum|amaretto|noyaux|nougat|mole paste|nut liqueur|mortadella)\b/i },
+  { allergen: "shellfish", words: /\b(?:red|green|massaman) curry paste\b/i },
 ];
 // The line names a formulation without them ("nut-free amaretto (such as Disaronno)"). "Almond-free" isn't enough:
 // the drink may still use another nut.
@@ -32,9 +33,13 @@ export function possible_allergens(recipe: Recipe): PossibleAllergen[] {
   // An ingredient list when there is one; a drink written only as a method is read from its method.
   const lines = recipe.ingredients.length ? recipe.ingredients.map((i) => i.item) : recipe.steps;
   for (const line of [...lines, recipe.cocktail?.garnish ?? ""]) {
-    if (SAYS_FREE.test(line)) continue;
     for (const { allergen, words } of BRAND_DEPENDENT) {
-      const hit = line.match(words);
+      if (allergen === "tree nuts" && SAYS_FREE.test(line)) continue;
+      const text =
+        allergen === "shellfish"
+          ? line.replace(/\b(?:vegan|plant-based|shellfish-free|shrimp-free) (?:red|green|massaman) curry paste\b/gi, " ")
+          : line;
+      const hit = text.match(words);
       if (hit) add(allergen, hit[0].toLowerCase());
     }
   }

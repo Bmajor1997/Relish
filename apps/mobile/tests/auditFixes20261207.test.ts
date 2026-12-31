@@ -149,8 +149,9 @@ describe('F3: "to" ranges add up on the shopping list', () => {
 });
 
 describe("F4 and F7: recipe covers and text", () => {
-  it("hides the Ghanaian Red Red and Black Rose covers until correct photos replace them", () => {
-    for (const id of ["ghanaian-red-red", "black-rose"]) expect(COLLECTION.some((d) => d.id === id)).toBe(false);
+  it("opens Ghanaian Red Red and Black Rose with their replacement collection assets", () => {
+    expect(COLLECTION.find((dish) => dish.id === "ghanaian-red-red")).toMatchObject({ kind: "meal", source: expect.anything() });
+    expect(COLLECTION.find((dish) => dish.id === "black-rose")).toMatchObject({ kind: "cocktail", source: expect.anything() });
   });
   it("Shaft's description matches its dairy-free ingredients", () => {
     const shaft = parse_recipe(R["shaft"]);

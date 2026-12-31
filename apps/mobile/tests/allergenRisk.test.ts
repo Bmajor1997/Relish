@@ -159,3 +159,23 @@ describe("AI photo diet notes", () => {
     expect(notes).toBeGreaterThan(50); // the note is still given where it's safe
   });
 });
+
+describe("audited ingredient warnings", () => {
+  it("warns about tree nuts in unspecified mortadella and withholds the nut-free label", () => {
+    const muffuletta = library("muffuletta");
+    expect(bundled_diet_profile("muffuletta", muffuletta, "meal").status["nut-free"]?.status).toBe("review");
+    expect(possible_allergens(muffuletta)).toContainEqual({ allergen: "tree nuts", because: ["mortadella"] });
+  });
+
+  it("warns about shellfish in generic curry paste and accepts verified plant-based paste", () => {
+    for (const id of ["chicken-satay", "thai-green-curry", "massaman-curry", "thai-khao-soi"]) {
+      expect(possible_allergens(library(id)), id).toContainEqual({
+        allergen: "shellfish",
+        because: [expect.stringMatching(/curry paste$/)],
+      });
+    }
+    expect(possible_allergens(library("coconut-curry-tofu-rice-noodles"))).not.toContainEqual(
+      expect.objectContaining({ allergen: "shellfish" }),
+    );
+  });
+});
