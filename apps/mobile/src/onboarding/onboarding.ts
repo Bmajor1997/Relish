@@ -116,11 +116,6 @@ export function automatic_diet(diets: Diet[]): Diet | null {
   return null;
 }
 
-/** The chosen diets that need a tap to load (they come from the server), for a hint on the recipe screen. */
-export function tap_diets(diets: Diet[], kind: Kind): Diet[] {
-  return diets_for_kind(diets, kind).filter((d) => d !== "vegan" && d !== "vegetarian");
-}
-
 /** Readable list: "gluten-free", "gluten-free or dairy-free", "gluten-free, dairy-free or low-carb". */
 export function or_list(items: string[]): string {
   if (items.length <= 1) return items.join("");

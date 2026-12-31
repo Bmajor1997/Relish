@@ -120,11 +120,12 @@ W 30 | marinating
 - 2 | tbsp | fish sauce
 - 1 | tbsp | palm sugar
 - 1 | cup | Thai basil leaves
-# Fry the curry paste in the oil and a few spoonfuls of thick coconut cream until fragrant.
+# Fry the curry paste in the oil and 2 tbsp of the thick cream skimmed from the listed can of coconut milk (use 2 tbsp coconut milk if it has not separated) until fragrant.
 # Add the chicken and cook 3 minutes.
 # Add the rest of the coconut milk, eggplant and lime leaves and simmer 10 minutes, until the chicken reaches 165°F.
 # Add the pepper and season with fish sauce and sugar.
 # Stir in the basil and serve with jasmine rice.
+T Some curry pastes contain shrimp. Check the label and use a shellfish-free paste if cooking for someone with a shellfish allergy.
 
 @ chicken-piccata | Chicken Piccata | 4 | 15 | 20 | wheat, milk | Thin chicken cutlets in a lemony butter and caper sauce.
 - 2 | | large chicken breasts, halved and pounded thin
@@ -169,7 +170,8 @@ T Sunny-side-up eggs have runny yolks. For anyone pregnant, older or with a weak
 - 2 | cups | beef broth
 - 2 | tbsp | tomato paste
 - 3 | cloves | garlic
-- 2 | sprigs | thyme and 1 bay leaf
+- 2 | sprigs | thyme
+- 1 | | bay leaf
 - 2 | | carrots, sliced
 - 12 | oz | pearl onions, peeled
 - 12 | oz | mushrooms, quartered
@@ -207,7 +209,8 @@ T Sunny-side-up eggs have runny yolks. For anyone pregnant, older or with a weak
 - 1 | cup | chicken broth
 - 2 | tbsp | tomato paste
 - 3 | cloves | garlic
-- 2 | sprigs | thyme and 1 bay leaf
+- 2 | sprigs | thyme
+- 1 | | bay leaf
 - 10 | oz | mushrooms, quartered
 - 10 | oz | pearl onions
 - 2 | tbsp | butter
@@ -234,7 +237,8 @@ T Sunny-side-up eggs have runny yolks. For anyone pregnant, older or with a weak
 # Add the wine and reduce, then the tomatoes and herbs.
 # Return the chicken, cover and simmer 35 to 40 minutes. Season and top with basil.
 
-@ moussaka | Moussaka | 8 | 45 | 60 | milk, eggs, wheat | Greek baked layers of eggplant, spiced lamb sauce and creamy béchamel.
+@ moussaka | Moussaka | 8 | 45 | 75 | milk, eggs, wheat | Greek baked layers of eggplant, spiced lamb sauce and creamy béchamel.
+W 20 | resting the baked moussaka
 - 3 | | large eggplants, sliced 1/2 inch thick
 - 1/3 | cup | olive oil
 - 1 1/2 | lb | ground lamb or beef
@@ -249,7 +253,7 @@ T Sunny-side-up eggs have runny yolks. For anyone pregnant, older or with a weak
 - 2 | | large egg yolks
 - 1/2 | cup | grated Parmesan or kefalotyri
 # Brush the eggplant with oil and roast at 425°F for 20 minutes until golden.
-# Brown the meat with the onion and garlic, add the tomatoes and spices and simmer 20 minutes.
+# While the eggplant roasts, brown the meat with the onion and garlic, add the tomatoes and spices and simmer 20 minutes.
 # Melt the butter, whisk in the flour, then the milk and cook until thick. Off the heat, whisk in the yolks and half the cheese.
 # Layer half the eggplant, the meat, then the rest of the eggplant in a dish. Pour over the béchamel and top with cheese.
 # Bake at 350°F for 45 minutes until golden. Rest 20 minutes before cutting.
@@ -318,6 +322,7 @@ W 60 | marinating
 - 1 | tbsp | berbere spice (optional)
 - 2 | sprigs | rosemary
 - | | salt and injera
+T Injera is made from teff but many store-bought kinds also contain wheat or barley; check the label if you avoid gluten.
 # Sear the beef in a very hot skillet with half the butter until browned. Remove.
 # Cook the onion, jalapeños, garlic and ginger in the remaining butter.
 # Return the beef with the berbere and rosemary and toss 2 to 3 minutes.
@@ -501,7 +506,8 @@ W 60 | soaking the rice
 - 1 | cup | fine bulgur, soaked 15 minutes and squeezed
 - 1 | lb | very lean ground lamb or beef, for the shell
 - 1 | | onion, grated
-- 1 | tsp | allspice and 1 tsp cinnamon
+- 1 | tsp | allspice
+- 1 | tsp | cinnamon
 - 1/2 | lb | ground lamb, for the filling
 - 1 | | onion, chopped
 - 1/3 | cup | pine nuts
@@ -770,7 +776,8 @@ T The egg cooks only briefly in the stew. For anyone pregnant, older or with a w
 - 2 1/2 | lb | beef chuck, cubed
 - 8 | | shallots
 - 6 | cloves | garlic
-- 2 | inch | ginger and 2 inch galangal
+- 2 | inch | ginger
+- 2 | inch | galangal
 - 10 | | dried red chiles, soaked
 - 3 | stalks | lemongrass
 - 1 | tsp | turmeric
@@ -988,7 +995,8 @@ W 60 | rising
 - 2 | | tomatoes, quartered
 - 1/3 | cup | soy sauce
 - 2 | tbsp | Shaoxing wine
-- 3 | | star anise and 1 cinnamon stick
+- 3 | | star anise
+- 1 | | cinnamon stick
 - 1 1/2 | lb | fresh thick wheat noodles
 - 4 | | baby bok choy
 # Blanch the beef 5 minutes and rinse.
@@ -1042,11 +1050,12 @@ W 60 | rising
 - 2 | | shallots, thinly sliced
 - 1 | | lime, cut into wedges
 - 2 | tbsp | chili oil
-# Fry the curry paste and curry powder in some coconut cream until fragrant.
+# Fry the curry paste and curry powder in 2 tbsp of the thick cream skimmed from one of the listed cans of coconut milk (use 2 tbsp coconut milk if it has not separated) until fragrant.
 # Add the chicken, the rest of the coconut milk and the broth, and simmer 30 minutes.
 # Season with fish sauce and sugar.
 # Fry a handful of the noodles until crisp. Boil the rest.
 # Serve the boiled noodles in the curry with chicken, topped with crispy noodles and the garnishes.
+T Some curry pastes contain shrimp. Check the label and use a shellfish-free paste if cooking for someone with a shellfish allergy.
 
 @ vietnamese-banh-xeo | Vietnamese Bánh Xèo | 4 | 25 | 20 | shellfish, fish | Crisp turmeric rice-flour crepes filled with pork, shrimp and sprouts, wrapped in lettuce and herbs.
 W 30 | resting the batter
@@ -1072,7 +1081,8 @@ W 30 | resting the batter
 - 6 | | poblano chiles
 - 1 | lb | ground pork and beef
 - 1 | | onion, chopped
-- 1 | | apple and 1 pear, diced
+- 1 | | apple, diced
+- 1 | | pear, diced
 - 1 | | peach or plantain, diced
 - 1/4 | cup | raisins
 - 1/4 | cup | slivered almonds
@@ -1141,6 +1151,7 @@ W 30 | resting the batter
 - 1 | cup | chicken broth
 - 6 | | hard-boiled eggs, peeled and scored
 - | | salt and injera
+T Injera is made from teff but many store-bought kinds also contain wheat or barley; check the label if you avoid gluten.
 # Rub the chicken with lemon juice and salt.
 # Cook the onions in a dry pot over low heat 20 minutes, stirring, until soft and reduced.
 # Add the niter kibbeh, berbere, garlic and ginger and cook 10 minutes.

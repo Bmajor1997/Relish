@@ -202,7 +202,8 @@ S Best within 1 day; keep refrigerated for up to 2 days.
 - 1 | tsp | ground cinnamon
 - 1/4 | tsp | ground nutmeg
 - 1 1/2 | cups | all-purpose flour
-- 1/4 | cup | sugar, for the topping, plus 1 tbsp for sprinkling
+- 1/4 | cup | sugar, for the topping
+- 1 | tbsp | sugar, for sprinkling
 - 2 | tsp | baking powder
 - 1/2 | tsp | kosher salt
 - 6 | tbsp | cold unsalted butter, cubed
@@ -245,6 +246,7 @@ T Keep the finished cake refrigerated because of the custard filling.
 S Make the pastry cream and cakes up to 1 day ahead. The assembled cake keeps in the fridge for 2 days.
 
 @ red-velvet-cake | Red Velvet Cake | 12 | 30 | 30 | eggs, milk, wheat | The Southern showstopper: a tender, faintly chocolatey buttermilk cake in deep red, layered with tangy cream cheese frosting.
+W 100 | cooling the layers and chilling the frosted cake
 - 2 1/2 | cups | all-purpose flour
 - 2 | tbsp | unsweetened cocoa powder
 - 1 | tsp | baking soda
@@ -262,11 +264,11 @@ S Make the pastry cream and cakes up to 1 day ahead. The assembled cake keeps in
 # Heat the oven to 350°F and grease and line two 9-inch cake pans. Whisk the flour, cocoa, baking soda and salt.
 # Whisk the sugar, oil and eggs until smooth, then the buttermilk, red food coloring, vinegar and 1 tsp of the vanilla.
 # Stir the dry ingredients into the wet until just combined and divide between the pans.
-# Bake for 25 to 30 minutes, until a toothpick comes out clean. Cool for 10 minutes in the pans, then completely on a rack.
+# Bake for 25 to 30 minutes, until a toothpick comes out clean. Cool for 10 minutes in the pans, then turn the layers out onto racks and let them cool completely, about 1 hour.
 # Beat the cream cheese and butter until smooth, then beat in the powdered sugar and remaining vanilla until fluffy.
 # Spread frosting between the layers and over the top and sides of the cake. Refrigerate for 30 minutes before slicing.
 T Gel food coloring gives a deep red with less liquid; use 2 tsp. Beet powder gives a natural, browner red.
-T Keep the cake refrigerated because of the cream cheese frosting; bring it to room temperature for 30 minutes before serving.
+T Keep the cake refrigerated because of the cream cheese frosting; let slices stand for 30 minutes before serving if you prefer.
 S Bake the layers up to 1 day ahead or freeze, well wrapped, for a month. The frosted cake keeps in the fridge for 4 days.
 
 @ chocolate-lava-cake | Chocolate Lava Cakes | 4 | 15 | 14 | eggs, milk, wheat | Individual dark chocolate cakes baked just until the outside sets and the center flows like warm fudge when you cut in.

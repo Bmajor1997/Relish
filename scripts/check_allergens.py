@@ -8,14 +8,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RULES = {
     "milk": r"\b(butter|milk|cream(?! of coconut)|cheese|cheddar|mozzarella|parmesan|pecorino|ricotta|feta|paneer|yogurt|ghee|crema|queso|gruy|provolone|swiss|kibbeh|irish cream|sour cream|buttermilk|half-and-half|mascarpone)\b",
-    "eggs": r"\b(eggs?|egg yolks?|yolks?|mayonnaise|mayo|egg noodles|eggnog|brioche|challah|coleslaw)\b",
+    "eggs": r"\b(eggs?|egg yolks?|yolks?|mayonnaise|mayo|tartare? sauce|egg noodles|eggnog|brioche|challah|coleslaw)\b",
     "wheat": r"\b(flour|bread|breadcrumbs|panko|pasta|spaghetti|fettuccine|linguine|macaroni|ziti|lasagna|noodles|tortillas?\b(?!.*corn)|pita|pide|baguette|rolls?|buns?|croutons|crackers|couscous|bulgur|soy sauce|beer|stout|lager|wrappers|pastry|pie crusts?|waffle|naan|roti|paratha|pav|dough|gingersnap|muffins|saltine|udon|ramen|vermicelli(?!.*rice)|kecap manis|kecap asin|shaoxing)\b",
     "soy": r"\b(soy|soya|soybeans?|soymilk|tofu|edamame|miso|kecap|tamari|tempeh|shoyu|hoisin|maggi)\b",
-    "fish": r"\b(fish|anchov|cod|salmon|haddock|tuna|bonito|dashi|worcestershire|eel|unagi|saltfish)\b",
-    "shellfish": r"\b(shrimp|prawn|crab|clam|mussel|lobster|scallop|oyster sauce|squid|octopus|crayfish|bagoong|shrimp paste|clamato)\b",
+    "fish": r"\b(fish|anchov|cod|salmon|haddock|tuna|bonito|dashi|worcestershire|eel|unagi|saltfish|kimchi)\b",
+    "shellfish": r"\b(shrimp|prawn|crab|clam|mussel|lobster|scallop|oyster sauce|squid|octopus|crayfish|bagoong|shrimp paste|clamato|kimchi)\b",
     "peanuts": r"\b(peanut)",
     "tree nuts": r"\b(almonds?|walnuts?|pecans?|cashews?|pistachios?|pine nuts|hazelnuts?|macadamias?|brazil nuts?|orgeat|amaretto|noyaux|frangelico|nutella|praline|marzipan)\b",
-    "sesame": r"\b(sesame|tahini)\b",
+    "sesame": r"\b(sesame|tahini|shichimi|togarashi)\b",
 }
 SAFE_WORDS = {
     "milk": r"\b(?:(?:coconut|oat|soy|almond|cashew|rice) (?:milk|cream|yogurt)|(?:peanut|almond|cashew|cocoa) butter|butter lettuce|cream sherry)\b",
@@ -25,8 +25,9 @@ SAFE_WORDS = {
 # Store-bought items whose allergens depend on the brand: list the allergen, name a checked brand with the diet word in
 # front ("gluten-free ..."), or add a tip or note that tells the cook to check the label.
 BRAND_DEPENDENT = {
-    "wheat": r"\b(enchilada sauce|sambar powder|pav bhaji masala|asafoetida|hing)\b",
+    "wheat": r"\b(enchilada sauce|sambar powder|pav bhaji masala|asafoetida|hing|injera)\b",
     "fish": r"\b(barbecue sauce|bbq sauce)\b",
+    "shellfish": r"\b((?:red|green|massaman) curry paste)\b",
 }
 
 QUALIFIERS = {
@@ -35,6 +36,7 @@ QUALIFIERS = {
     "wheat": r"(?:gluten-free|wheat-free)",
     "tree nuts": r"nut-free",
     "fish": r"(?:vegan|vegetarian|fish-free|plant-based)",
+    "shellfish": r"(?:vegan|plant-based|shellfish-free|shrimp-free)",
 }
 
 def allergen_text(text, allergen):

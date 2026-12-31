@@ -1,7 +1,8 @@
 @ quiche-lorraine | Quiche Lorraine | 6 | 30 | 75 | wheat, eggs, milk | The classic from Lorraine in eastern France: a crisp butter pastry shell filled with smoky bacon and a silky, nutmeg-scented egg and cream custard.
 W 95 | chilling and cooling
 - 1 1/4 | cups | all-purpose flour, plus more for rolling
-- 1/2 | tsp | kosher salt, plus 1/2 tsp for the custard
+- 1/2 | tsp | kosher salt
+- 1/2 | tsp | kosher salt, for the custard
 - 1/2 | cup | cold unsalted butter, cubed
 - 3 to 4 | tbsp | ice water
 - 6 | oz | thick-cut smoked bacon, cut into 1/2-inch strips

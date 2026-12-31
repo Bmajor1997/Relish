@@ -1,6 +1,7 @@
 @ lemon-bars | Lemon Bars | 16 | 20 | 45 | eggs, milk, wheat | Bake-sale royalty: a crisp, buttery shortbread base under a bright, tangy lemon curd layer, dusted with powdered sugar.
 - 1 | cup | unsalted butter, softened
-- 1/2 | cup | powdered sugar, plus 2 tbsp for dusting
+- 1/2 | cup | powdered sugar
+- 2 | tbsp | powdered sugar, for dusting
 - 2 1/4 | cups | all-purpose flour, divided
 - 1/4 | tsp | kosher salt
 - 4 | | large eggs

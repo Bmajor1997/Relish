@@ -11,16 +11,8 @@ import { BADGE_LABELS, card_badges, recipe_badges } from "../src/health/badges";
 import { drink_line, ingredient_ml, round_to_step, standard_drinks, standard_drinks_text, typical_abv } from "../src/health/drinks";
 import type { HealthFacts } from "../src/health/facts";
 import { goal_score, meets_goal, tilt_by_goals, toggle_goal } from "../src/health/goals";
-import { is_meaningfully_lighter, lighter_comparison } from "../src/health/lighter";
-import {
-  check_calorie_goal,
-  extra_part,
-  extra_totals,
-  produce_servings,
-  main_parts,
-  more_parts,
-  LOW_GOAL_MESSAGE,
-} from "../src/health/logFacts";
+import { is_meaningfully_lighter, lighter_detail } from "../src/health/lighter";
+import { check_calorie_goal, extra_part, extra_totals, produce_servings, more_parts, LOW_GOAL_MESSAGE } from "../src/health/logFacts";
 import { alcohol_free_count, alcohol_free_nights, seeded_random, suggest_alcohol_free } from "../src/health/pairing";
 import { produce_kind, use_soon } from "../src/health/produce";
 import * as R from "../src/health/rules";
@@ -61,6 +53,10 @@ const line = (text: string): Ingredient => {
   const [amount, unit, item] = text.split("|");
   return { amount, unit, item };
 };
+
+/** Protein, carbs and fat, as the Log shows them. */
+const main_parts = (totals: Parameters<typeof extra_part>[0]) =>
+  (["protein_g", "carbs_g", "fat_g"] as const).map((key) => extra_part(totals, key));
 
 describe("badges", () => {
   it("High protein: 25 g at the line, above and below, and only for meals", () => {
@@ -217,8 +213,8 @@ describe("the Lighter version", () => {
   });
   it("says what changed", () => {
     const light = { ...regular, calories: 420, fiber_g: 7, saturated_fat_g: 4 };
-    expect(lighter_comparison(regular, light)).toBe("Lighter: 420 calories (was 600) · 3 g more fiber");
-    expect(lighter_comparison(regular, light, false)).toBe("Lighter: 6 g less saturated fat · 3 g more fiber");
+    expect(lighter_detail(regular, light, true, "calories")).toBe("420 calories (was 600) · 3 g more fiber");
+    expect(lighter_detail(regular, light, false)).toBe("6 g less saturated fat · 3 g more fiber");
   });
   it("every written lighter version is meaningfully lighter by the build's own numbers", () => {
     const written = lighter_versions as Record<string, unknown>;

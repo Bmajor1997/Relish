@@ -217,7 +217,8 @@ W 240 | marinating
 - 3 1/2 | lb | bone-in, skin-on chicken pieces (drumsticks, thighs and halved breasts)
 - 2 | cups | buttermilk
 - 2 | tbsp | hot sauce
-- 1 | tbsp | kosher salt, plus 2 tsp for the flour
+- 1 | tbsp | kosher salt
+- 2 | tsp | kosher salt, for the flour
 - 2 | cups | all-purpose flour
 - 1/2 | cup | cornstarch
 - 1 | tbsp | paprika

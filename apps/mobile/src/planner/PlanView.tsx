@@ -492,7 +492,6 @@ const create_styles = (colors: Palette) =>
     pad: { paddingHorizontal: 20 },
     // Text buttons in the plan are neutral, underlined: coral is for the one primary button and selected states.
     link: { color: colors.text, fontWeight: "600", textDecorationLine: "underline" },
-    days: { flexDirection: "row", flexWrap: "wrap", gap: 2, paddingBottom: 8 },
     meal: { marginTop: 16, paddingBottom: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
     mealHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 4 },
     round: { minWidth: 56, minHeight: 44, alignItems: "center", justifyContent: "center" },

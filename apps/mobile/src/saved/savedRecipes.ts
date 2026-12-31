@@ -136,12 +136,14 @@ export function create_saved_recipes(
       return one_at_a_time(async () => {
         const list = await read();
         // Saving the same recipe twice moves it to the top instead of making a copy.
-        const replaced = list.filter((s) => s.recipe.title === recipe.title);
-        const others = list.filter((s) => s.recipe.title !== recipe.title);
+        // Whatever its capitals: sync matches names in lower case, so two copies would count as one there, and removing
+        // either would remove both.
+        const key = recipe.title.trim().toLowerCase();
+        const replaced = list.filter((s) => saved_key(s) === key);
+        const others = list.filter((s) => saved_key(s) !== key);
         // Never replace the person's own recipe with one of the same name from Relish, whatever its capitals (sync
         // tells recipes apart by the name in lower case).
-        const key = recipe.title.trim().toLowerCase();
-        if (list.some((s) => s.mine && saved_key(s) === key)) throw new OwnRecipeNameError(recipe.title);
+        if (replaced.some((s) => s.mine)) throw new OwnRecipeNameError(recipe.title);
         // The free limit counts recipes from Relish only; the person's own recipes are outside it.
         if (limit !== undefined && replaced.length === 0 && others.filter((s) => !s.mine).length >= limit) throw new SavedLimitError(limit);
         if (others.length >= MAX_SAVED) throw new Error(`You can save up to ${MAX_SAVED} recipes. Remove some to save more.`);

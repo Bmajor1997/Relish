@@ -133,8 +133,6 @@ export function water_part(water_glasses: number, water_fl_oz?: number): ExtraPa
   return { key: "water", label: "Water", value, spoken: value.replace("fl oz", "fluid ounces") };
 }
 
-/** The Today card's main numbers: Protein, Carbs and Fat. */
-export const MAIN_EXTRAS = ["protein_g", "carbs_g", "fat_g"] as const satisfies readonly ExtraKey[];
 /** "Show all nutrition": the rest, in this order, then water. */
 export const MORE_EXTRAS = [
   "sugar_g",
@@ -144,9 +142,6 @@ export const MORE_EXTRAS = [
   "fruit_servings",
   "veg_servings",
 ] as const satisfies readonly ExtraKey[];
-
-/** "Protein 34 g", "Carbs 81 g", "Fat 31 g". */
-export const main_parts = (totals: ExtraTotals): ExtraPart[] => MAIN_EXTRAS.map((key) => extra_part(totals, key));
 
 /** Sugar, Fiber, Saturated fat, Sodium, Fruit, Vegetables and Water, for "Show all nutrition". */
 export const more_parts = (totals: ExtraTotals, water_glasses: number, water_fl_oz?: number): ExtraPart[] => [
@@ -166,11 +161,8 @@ export function check_calorie_goal(value: number): { ok: true; goal: number } | 
   return { ok: true, goal };
 }
 
-const n = (value: number) => value.toLocaleString("en-US");
-
 /** The daily calorie goal, kept with the log for each account; null means none set. */
 export type CalorieGoals = { daily: number | null };
-export const NO_GOALS: CalorieGoals = { daily: null };
 
 /**
  * An older weekly goal (Monday to Sunday) as a daily one: weekly ÷ 7, rounded to the nearest 10, kept within the daily
@@ -184,12 +176,6 @@ export function daily_from_weekly(weekly: unknown): number | null {
 /** The daily goal the Log tracks, or null when none is set. */
 export function tracked_goal(goals: CalorieGoals | null | undefined): number | null {
   return goals?.daily ?? null;
-}
-
-/** "2,000 to go", or "150 over" once past the goal. */
-export function goal_remainder_text(total: number, goal: number): string {
-  const left = goal - total;
-  return left >= 0 ? `${n(left)} to go` : `${n(-left)} over`;
 }
 
 /** "On target" means at or under the goal, or within 10% over it: a plain fact, never a grade. */

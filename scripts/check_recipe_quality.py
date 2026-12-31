@@ -8,6 +8,7 @@ Rules (USDA safe minimum temperatures and FDA egg and seafood advice):
 - A dish of raw fish says to buy fish that was frozen for raw eating.
 - Raw poultry reaches 165°F and ground meat 160°F (165°F for ground poultry), unless it simmers, braises, bakes, roasts,
   steams or slow-cooks for at least 30 minutes in one step.
+- Every amount has its own ingredient line, so it scales with the servings and reaches the shopping list.
 - No single step takes longer than the recipe's cook time allows (waiting steps such as marinating don't count).
 """
 import json
@@ -111,7 +112,8 @@ def safety_problems(name, kind, r):
         problems.append(f"{name}: serves eggs raw or lightly cooked; add a tip or note that pasteurized eggs are an option")
     drink = r.get("cocktail") or {}
     na = drink.get("non_alcoholic_version") or ""
-    if re.search(r"\begg white\b", na, re.I) and not re.search(r"pasteuri[sz]ed|aquafaba", na, re.I):
+    uses_egg_white = re.sub(r"\b(?:without|skip|omit|leave out|no) (?:the )?egg whites?\b", "", na, flags=re.I)
+    if re.search(r"\begg whites?\b", uses_egg_white, re.I) and not re.search(r"pasteuri[sz]ed|aquafaba", na, re.I):
         problems.append(f"{name}: the alcohol-free version uses raw egg white; offer pasteurized egg white or aquafaba")
     if kind == "meal" and re.search(RAW_FISH, " ".join(items + [r["title"], r["description"]]), re.I) \
             and not re.search(r"\bfrozen\b", advice, re.I):
@@ -150,10 +152,18 @@ def time_problems(name, r):
     return []
 
 
+def amount_problems(name, r):
+    """A second amount inside an ingredient's name ("flour, plus 2 tbsp for dusting") never scales with the servings and
+    never reaches the shopping list, so each amount needs its own line."""
+    second = r"\b(?:and|plus) (?:\d|[¼½¾⅓⅔⅛])|, \d+ whole and \d"
+    return [f"{name}: \"{i['item']}\" holds a second amount; give it its own line"
+            for i in r["ingredients"] if re.search(second, re.sub(r"\([^)]*\)", " ", i["item"]))]
+
+
 def find_problems(recipes):
     found = []
     for name, kind, r in versions(recipes):
-        found += safety_problems(name, kind, r) + time_problems(name, r)
+        found += safety_problems(name, kind, r) + time_problems(name, r) + amount_problems(name, r)
     return found
 
 

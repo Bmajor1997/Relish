@@ -108,9 +108,12 @@ export function variant_findings(recipe, kind, variant, overrides) {
           findings.push(["alcohol-free-ingredient", clause.trim()]);
         }
       }
-      if (/\b(?:whole egg|egg whites?|egg yolks?)\b/i.test(method) &&
-          !/\b(?:pasteuri[sz]ed|aquafaba|cook|simmer|boil)\b/i.test(method)) {
-        findings.push(["alcohol-free-raw-egg", method]);
+      for (const step of recipe.steps) {
+        const egg_method = step.replace(/\b(?:without|skip|omit|leave out|no) (?:the )?egg whites?\b/gi, "");
+        if (/\b(?:whole egg|egg whites?|egg yolks?)\b/i.test(egg_method) &&
+            !/\b(?:pasteuri[sz]ed|aquafaba|cook|simmer|boil)\b/i.test(egg_method)) {
+          findings.push(["alcohol-free-raw-egg", egg_method.trim()]);
+        }
       }
     }
   }

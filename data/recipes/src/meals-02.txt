@@ -167,6 +167,7 @@ T The eggs are cooked only by the heat of the pasta. Use pasteurized eggs if you
 # Finish with the third slice, secure with toothpicks and cut into quarters.
 
 @ margherita-pizza | Margherita Pizza | 2 | 20 | 10 | wheat, milk | Neapolitan-style pizza with tomato, fresh mozzarella and basil.
+W 45 | heating the pizza stone
 - 1 | lb | pizza dough
 - 1/2 | cup | crushed San Marzano tomatoes
 - 1/2 | tsp | salt
@@ -289,6 +290,7 @@ T Check the label if you need to avoid fish: some barbecue sauces contain Worces
 # Serve with your toppings.
 
 @ ribeye-steak | Pan-Seared Ribeye Steak | 2 | 5 | 15 | milk | A thick ribeye with a deep crust, basted with butter, garlic and thyme.
+W 30 | bringing the steaks to room temperature
 - 2 | | ribeye steaks, 1 1/2 inches thick
 - 2 | tsp | coarse salt
 - 1 | tsp | black pepper

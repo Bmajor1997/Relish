@@ -139,22 +139,24 @@ export function portion_choices(estimate: CalorieEstimate) {
   let unit = "portion",
     base = 1;
   if (item) {
-    const description = `${item.name} ${item.unit}`.toLowerCase();
+    // Whole words only ("steak" isn't tea, "candy" isn't a can), and a food's name never picks a drink's container
+    // ("beer-battered fish", "glass noodles"): only its own unit does.
+    const description = (item.kind === "food" ? item.unit : `${item.name} ${item.unit}`).toLowerCase();
     if (/^(servings?|drinks?|portions?)$/.test(item.unit)) {
       unit = item.unit.replace(/s$/, "");
       base = item.quantity;
-    } else if (/bottle|gatorade/.test(description)) {
+    } else if (/\b(?:bottles?|gatorade)\b/.test(description)) {
       unit = "bottle";
       base = /bottle/.test(item.unit) ? item.quantity : item.grams_or_ml / 591;
-    } else if (/can|soda|coke|pepsi|beer/.test(description)) {
+    } else if (/\b(?:cans?|sodas?|coke|pepsi|beers?)\b/.test(description)) {
       unit = "can";
-      base = /can/.test(item.unit) ? item.quantity : item.grams_or_ml / 355;
-    } else if (/juice|wine|glass/.test(description)) {
+      base = /\bcans?\b/.test(item.unit) ? item.quantity : item.grams_or_ml / 355;
+    } else if (/\b(?:juice|wine|glass(?:es)?)\b(?! noodles)/.test(description)) {
       unit = "glass";
       base = /glass/.test(item.unit) ? item.quantity : item.grams_or_ml / (/wine/.test(description) ? 148 : 240);
-    } else if (/coffee|tea|cup/.test(description)) {
+    } else if (/\b(?:coffee|tea|cups?)\b/.test(description)) {
       unit = "cup";
-      base = /cup/.test(item.unit) ? item.quantity : item.grams_or_ml / 240;
+      base = /\bcups?\b/.test(item.unit) ? item.quantity : item.grams_or_ml / 240;
     } else if (!/^(?:fl oz|oz|ml|g|grams?)$/.test(item.unit)) {
       unit = item.unit.replace(/s$/, "");
       base = item.quantity;

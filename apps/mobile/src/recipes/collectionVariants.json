@@ -146,7 +146,8 @@
         { "amount": "4", "unit": "cloves", "item": "garlic" },
         { "amount": "2", "unit": "", "item": "dried red chilies, soaked in hot water" },
         { "amount": "1", "unit": "tsp", "item": "white miso" },
-        { "amount": "1 1/2", "unit": "cups", "item": "coconut milk, plus 1/4 cup thick coconut cream for topping" },
+        { "amount": "1 1/2", "unit": "cups", "item": "coconut milk" },
+        { "amount": "1/4", "unit": "cup", "item": "thick coconut cream, for topping" },
         { "amount": "1", "unit": "", "item": "large egg" },
         { "amount": "1 1/2", "unit": "tbsp", "item": "light soy sauce" },
         { "amount": "2", "unit": "tsp", "item": "palm or brown sugar" },
@@ -190,7 +191,8 @@
         { "amount": "4", "unit": "cloves", "item": "garlic" },
         { "amount": "2", "unit": "", "item": "dried red chilies, soaked in hot water" },
         { "amount": "1", "unit": "tsp", "item": "white miso" },
-        { "amount": "1 1/2", "unit": "cups", "item": "coconut milk, plus 1/4 cup thick coconut cream for topping" },
+        { "amount": "1 1/2", "unit": "cups", "item": "coconut milk" },
+        { "amount": "1/4", "unit": "cup", "item": "thick coconut cream, for topping" },
         { "amount": "1", "unit": "tbsp", "item": "cornstarch" },
         { "amount": "1 1/2", "unit": "tbsp", "item": "light soy sauce" },
         { "amount": "2", "unit": "tsp", "item": "palm or brown sugar" },
@@ -637,7 +639,8 @@
         { "amount": "2", "unit": "cups", "item": "all-purpose flour, plus more for rolling" },
         { "amount": "1/2", "unit": "tsp", "item": "salt, for the dough" },
         { "amount": "3/4", "unit": "cup", "item": "water, for the dough" },
-        { "amount": "1", "unit": "lb", "item": "finely chopped mushrooms and 1 cup cooked brown lentils" },
+        { "amount": "1", "unit": "lb", "item": "finely chopped mushrooms" },
+        { "amount": "1", "unit": "cup", "item": "cooked brown lentils" },
         { "amount": "2", "unit": "", "item": "onions, finely chopped" },
         { "amount": "1", "unit": "tsp", "item": "ground coriander" },
         { "amount": "1", "unit": "tsp", "item": "black pepper" },
@@ -681,7 +684,8 @@
         { "amount": "2", "unit": "cups", "item": "all-purpose flour, plus more for rolling" },
         { "amount": "1/2", "unit": "tsp", "item": "salt, for the dough" },
         { "amount": "3/4", "unit": "cup", "item": "water, for the dough" },
-        { "amount": "1", "unit": "lb", "item": "finely chopped mushrooms and 1 cup cooked brown lentils" },
+        { "amount": "1", "unit": "lb", "item": "finely chopped mushrooms" },
+        { "amount": "1", "unit": "cup", "item": "cooked brown lentils" },
         { "amount": "2", "unit": "", "item": "onions, finely chopped" },
         { "amount": "1", "unit": "tsp", "item": "ground coriander" },
         { "amount": "1", "unit": "tsp", "item": "black pepper" },
@@ -1134,11 +1138,9 @@
       "ingredients": [
         { "amount": "2", "unit": "cups", "item": "all-purpose flour" },
         { "amount": "3/4", "unit": "cup", "item": "water, for the dough" },
-        {
-          "amount": "1",
-          "unit": "lb",
-          "item": "finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu"
-        },
+        { "amount": "1", "unit": "lb", "item": "finely chopped cabbage, salted 10 minutes and squeezed dry" },
+        { "amount": "1", "unit": "", "item": "carrot, grated" },
+        { "amount": "7", "unit": "oz", "item": "crumbled firm tofu" },
         { "amount": "1", "unit": "", "item": "red onion, finely chopped" },
         { "amount": "3", "unit": "", "item": "green onions, finely chopped" },
         { "amount": "1", "unit": "tbsp", "item": "grated ginger" },
@@ -1183,11 +1185,9 @@
       "ingredients": [
         { "amount": "2", "unit": "cups", "item": "all-purpose flour" },
         { "amount": "3/4", "unit": "cup", "item": "water, for the dough" },
-        {
-          "amount": "1",
-          "unit": "lb",
-          "item": "finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu"
-        },
+        { "amount": "1", "unit": "lb", "item": "finely chopped cabbage, salted 10 minutes and squeezed dry" },
+        { "amount": "1", "unit": "", "item": "carrot, grated" },
+        { "amount": "7", "unit": "oz", "item": "crumbled firm tofu" },
         { "amount": "1", "unit": "", "item": "red onion, finely chopped" },
         { "amount": "3", "unit": "", "item": "green onions, finely chopped" },
         { "amount": "1", "unit": "tbsp", "item": "grated ginger" },
@@ -1391,7 +1391,8 @@
       "ingredients": [
         { "amount": "2", "unit": "", "item": "medium eggplants (about 2 lb), cut into 1-inch cubes" },
         { "amount": "1 1/2", "unit": "tsp", "item": "salt, plus more for the pasta water" },
-        { "amount": "1/2", "unit": "cup", "item": "olive oil, for frying, plus 2 tbsp" },
+        { "amount": "1/2", "unit": "cup", "item": "olive oil, for frying" },
+        { "amount": "2", "unit": "tbsp", "item": "olive oil, for the sauce" },
         { "amount": "4", "unit": "cloves", "item": "garlic, sliced" },
         { "amount": "1/2", "unit": "tsp", "item": "chili flakes" },
         { "amount": "1", "unit": "can (28 oz)", "item": "whole peeled tomatoes, crushed by hand" },
@@ -1589,7 +1590,8 @@
         { "amount": "1", "unit": "cup", "item": "boiling water, for the mushrooms" },
         { "amount": "6", "unit": "oz", "item": "olive oil" },
         { "amount": "1", "unit": "lb", "item": "cremini mushrooms, quartered" },
-        { "amount": "1", "unit": "lb", "item": "smoked tofu, cubed, and 2 tsp smoked paprika" },
+        { "amount": "1", "unit": "lb", "item": "smoked tofu, cubed" },
+        { "amount": "2", "unit": "tsp", "item": "smoked paprika" },
         { "amount": "1", "unit": "", "item": "large onion, chopped" },
         { "amount": "2", "unit": "lb", "item": "sauerkraut, drained (keep the juice)" },
         { "amount": "1/2", "unit": "head", "item": "green cabbage, shredded" },
@@ -1634,7 +1636,8 @@
         { "amount": "1", "unit": "cup", "item": "boiling water, for the mushrooms" },
         { "amount": "6", "unit": "oz", "item": "olive oil" },
         { "amount": "1", "unit": "lb", "item": "cremini mushrooms, quartered" },
-        { "amount": "1", "unit": "lb", "item": "smoked tofu, cubed, and 2 tsp smoked paprika" },
+        { "amount": "1", "unit": "lb", "item": "smoked tofu, cubed" },
+        { "amount": "2", "unit": "tsp", "item": "smoked paprika" },
         { "amount": "1", "unit": "", "item": "large onion, chopped" },
         { "amount": "2", "unit": "lb", "item": "sauerkraut, drained (keep the juice)" },
         { "amount": "1/2", "unit": "head", "item": "green cabbage, shredded" },
@@ -1763,7 +1766,8 @@
       "prep_minutes": 20,
       "cook_minutes": 50,
       "ingredients": [
-        { "amount": "3", "unit": "lb", "item": "extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained" },
+        { "amount": "3", "unit": "lb", "item": "extra-firm tofu, pressed and cut into thick slabs" },
+        { "amount": "1", "unit": "can (15 oz)", "item": "chickpeas, drained" },
         { "amount": "4", "unit": "", "item": "lemons, juiced" },
         { "amount": "3", "unit": "tbsp", "item": "Dijon mustard, divided" },
         { "amount": "4", "unit": "cloves", "item": "garlic, minced" },
@@ -1775,7 +1779,8 @@
         { "amount": "1", "unit": "", "item": "gluten-free vegetable stock cube (such as Herb-Ox)" },
         { "amount": "1", "unit": "cup", "item": "water" },
         { "amount": "1/2", "unit": "cup", "item": "green olives" },
-        { "amount": "1 1/2", "unit": "tsp", "item": "salt and 1 tsp black pepper" },
+        { "amount": "1 1/2", "unit": "tsp", "item": "salt" },
+        { "amount": "1", "unit": "tsp", "item": "black pepper" },
         { "amount": "", "unit": "", "item": "white or broken rice, to serve" }
       ],
       "steps": [
@@ -1805,7 +1810,8 @@
       "prep_minutes": 20,
       "cook_minutes": 50,
       "ingredients": [
-        { "amount": "3", "unit": "lb", "item": "extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained" },
+        { "amount": "3", "unit": "lb", "item": "extra-firm tofu, pressed and cut into thick slabs" },
+        { "amount": "1", "unit": "can (15 oz)", "item": "chickpeas, drained" },
         { "amount": "4", "unit": "", "item": "lemons, juiced" },
         { "amount": "3", "unit": "tbsp", "item": "Dijon mustard, divided" },
         { "amount": "4", "unit": "cloves", "item": "garlic, minced" },
@@ -1817,7 +1823,8 @@
         { "amount": "1", "unit": "", "item": "gluten-free vegetable stock cube (such as Herb-Ox)" },
         { "amount": "1", "unit": "cup", "item": "water" },
         { "amount": "1/2", "unit": "cup", "item": "green olives" },
-        { "amount": "1 1/2", "unit": "tsp", "item": "salt and 1 tsp black pepper" },
+        { "amount": "1 1/2", "unit": "tsp", "item": "salt" },
+        { "amount": "1", "unit": "tsp", "item": "black pepper" },
         { "amount": "", "unit": "", "item": "white or broken rice, to serve" }
       ],
       "steps": [
@@ -2092,7 +2099,8 @@
       "ingredients": [
         { "amount": "1 1/2", "unit": "lb", "item": "oyster mushrooms, torn" },
         { "amount": "10", "unit": "cups", "item": "water" },
-        { "amount": "3", "unit": "stalks", "item": "lemongrass, bruised, plus 1 stalk finely chopped" },
+        { "amount": "3", "unit": "stalks", "item": "lemongrass, bruised" },
+        { "amount": "1", "unit": "stalk", "item": "lemongrass, finely chopped" },
         { "amount": "2", "unit": "inch", "item": "ginger, half sliced, half grated" },
         { "amount": "1 1/2", "unit": "tsp", "item": "turmeric, divided" },
         { "amount": "4", "unit": "tbsp", "item": "light soy sauce, divided" },
@@ -2100,7 +2108,8 @@
         { "amount": "2", "unit": "", "item": "onions, finely chopped" },
         { "amount": "4", "unit": "cloves", "item": "garlic, grated" },
         { "amount": "1", "unit": "tsp", "item": "white miso" },
-        { "amount": "1", "unit": "tsp", "item": "paprika and 1/2 tsp chili flakes" },
+        { "amount": "1", "unit": "tsp", "item": "paprika" },
+        { "amount": "1/2", "unit": "tsp", "item": "chili flakes" },
         { "amount": "1/4", "unit": "cup", "item": "rice flour, toasted in a dry pan until golden" },
         { "amount": "3", "unit": "tbsp", "item": "chickpea flour, toasted in a dry pan until golden" },
         { "amount": "8", "unit": "", "item": "small shallots, peeled and left whole" },
@@ -2137,7 +2146,8 @@
       "ingredients": [
         { "amount": "1 1/2", "unit": "lb", "item": "oyster mushrooms, torn" },
         { "amount": "10", "unit": "cups", "item": "water" },
-        { "amount": "3", "unit": "stalks", "item": "lemongrass, bruised, plus 1 stalk finely chopped" },
+        { "amount": "3", "unit": "stalks", "item": "lemongrass, bruised" },
+        { "amount": "1", "unit": "stalk", "item": "lemongrass, finely chopped" },
         { "amount": "2", "unit": "inch", "item": "ginger, half sliced, half grated" },
         { "amount": "1 1/2", "unit": "tsp", "item": "turmeric, divided" },
         { "amount": "4", "unit": "tbsp", "item": "light soy sauce, divided" },
@@ -2145,7 +2155,8 @@
         { "amount": "2", "unit": "", "item": "onions, finely chopped" },
         { "amount": "4", "unit": "cloves", "item": "garlic, grated" },
         { "amount": "1", "unit": "tsp", "item": "white miso" },
-        { "amount": "1", "unit": "tsp", "item": "paprika and 1/2 tsp chili flakes" },
+        { "amount": "1", "unit": "tsp", "item": "paprika" },
+        { "amount": "1/2", "unit": "tsp", "item": "chili flakes" },
         { "amount": "1/4", "unit": "cup", "item": "rice flour, toasted in a dry pan until golden" },
         { "amount": "3", "unit": "tbsp", "item": "chickpea flour, toasted in a dry pan until golden" },
         { "amount": "8", "unit": "", "item": "small shallots, peeled and left whole" },
@@ -2194,20 +2205,23 @@
         { "amount": "8", "unit": "cups", "item": "water" },
         { "amount": "2", "unit": "", "item": "green onions, chopped" },
         { "amount": "", "unit": "", "item": "salt and black pepper, at the table" },
-        { "amount": "", "unit": "", "item": "radish kimchi, to serve" }
+        { "amount": "", "unit": "", "item": "vegan radish kimchi, to serve" }
       ],
       "steps": [
         "Simmer the water with the shiitake, kombu, ginseng, ginger, garlic and jujubes for 20 minutes. Remove the kombu.",
         "Add the soaked rice and simmer 20 minutes, stirring now and then, until the rice is soft and the broth turns cloudy and silky.",
         "Add the king oyster mushrooms and tofu and simmer 5 minutes more.",
-        "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with kimchi."
+        "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with the vegan kimchi."
       ],
       "wait_minutes": 60,
       "wait_for": "soaking the rice",
       "allergens": ["soy"],
       "cocktail": null,
       "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-      "tips": ["The shiitake and kombu build a deep, savory broth in place of the chicken."],
+      "tips": [
+        "Most kimchi is made with fish sauce or salted shrimp, so check that the jar says vegan.",
+        "The shiitake and kombu build a deep, savory broth in place of the chicken."
+      ],
       "make_ahead": "Keeps 3 days in the fridge; add a splash of water when reheating, as the rice thickens it.",
       "variations": []
     },
@@ -2230,20 +2244,23 @@
         { "amount": "8", "unit": "cups", "item": "water" },
         { "amount": "2", "unit": "", "item": "green onions, chopped" },
         { "amount": "", "unit": "", "item": "salt and black pepper, at the table" },
-        { "amount": "", "unit": "", "item": "radish kimchi, to serve" }
+        { "amount": "", "unit": "", "item": "vegan radish kimchi, to serve" }
       ],
       "steps": [
         "Simmer the water with the shiitake, kombu, ginseng, ginger, garlic and jujubes for 20 minutes. Remove the kombu.",
         "Add the soaked rice and simmer 20 minutes, stirring now and then, until the rice is soft and the broth turns cloudy and silky.",
         "Add the king oyster mushrooms and tofu and simmer 5 minutes more.",
-        "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with kimchi."
+        "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with the vegan kimchi."
       ],
       "wait_minutes": 60,
       "wait_for": "soaking the rice",
       "allergens": ["soy"],
       "cocktail": null,
       "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-      "tips": ["The shiitake and kombu build a deep, savory broth in place of the chicken."],
+      "tips": [
+        "Most kimchi is made with fish sauce or salted shrimp, so check that the jar says vegan.",
+        "The shiitake and kombu build a deep, savory broth in place of the chicken."
+      ],
       "make_ahead": "Keeps 3 days in the fridge; add a splash of water when reheating, as the rice thickens it.",
       "variations": []
     }
@@ -2453,7 +2470,8 @@
       "prep_minutes": 5,
       "cook_minutes": 0,
       "ingredients": [
-        { "amount": "6", "unit": "", "item": "fresh raspberries, plus 2 to garnish" },
+        { "amount": "6", "unit": "", "item": "fresh raspberries" },
+        { "amount": "2", "unit": "", "item": "fresh raspberries, to garnish" },
         { "amount": "1 1/2", "unit": "oz", "item": "gin" },
         { "amount": "1/2", "unit": "oz", "item": "raspberry liqueur (such as Chambord)" },
         { "amount": "3/4", "unit": "oz", "item": "fresh lemon juice" },
@@ -2655,7 +2673,8 @@
         { "amount": "12", "unit": "", "item": "shiitake mushrooms, stems removed" },
         { "amount": "1", "unit": "", "item": "small zucchini, cut into 1/4-inch slices" },
         { "amount": "1", "unit": "", "item": "small onion, cut into 1/2-inch rings" },
-        { "amount": "1", "unit": "cup", "item": "all-purpose flour, plus 1/4 cup for dusting" },
+        { "amount": "1", "unit": "cup", "item": "all-purpose flour" },
+        { "amount": "1/4", "unit": "cup", "item": "all-purpose flour, for dusting" },
         { "amount": "1", "unit": "", "item": "large cold egg" },
         { "amount": "3/4", "unit": "cup", "item": "ice-cold water, plus a few ice cubes" },
         { "amount": "2", "unit": "quarts", "item": "vegetable or canola oil, for frying" },
@@ -2697,7 +2716,8 @@
         { "amount": "12", "unit": "", "item": "shiitake mushrooms, stems removed" },
         { "amount": "1", "unit": "", "item": "small zucchini, cut into 1/4-inch slices" },
         { "amount": "1", "unit": "", "item": "small onion, cut into 1/2-inch rings" },
-        { "amount": "1", "unit": "cup", "item": "all-purpose flour, plus 1/4 cup for dusting" },
+        { "amount": "1", "unit": "cup", "item": "all-purpose flour" },
+        { "amount": "1/4", "unit": "cup", "item": "all-purpose flour, for dusting" },
         { "amount": "1/4", "unit": "cup", "item": "cornstarch" },
         { "amount": "1", "unit": "cup", "item": "ice-cold sparkling water, plus a few ice cubes" },
         { "amount": "2", "unit": "quarts", "item": "vegetable or canola oil, for frying" },
@@ -3025,7 +3045,7 @@
         "glass": "coupe",
         "garnish": "lime wheel",
         "alcoholic": true,
-        "non_alcoholic_version": "Shake 1 oz lime juice, 1/2 oz falernum syrup and 1 oz pineapple juice with ice, strain, and add 2 drops of liquid smoke if you like."
+        "non_alcoholic_version": "Shake 1 oz lime juice, 1/2 oz alcohol-free falernum syrup and 1 oz pineapple juice with ice, strain, and add 2 drops of liquid smoke if you like. Leave out the egg white."
       },
       "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
       "tips": [

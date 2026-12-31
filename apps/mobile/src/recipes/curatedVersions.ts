@@ -317,7 +317,7 @@ export function alcohol_free_measure(recipe: Recipe): { version: Recipe; ingredi
       item: m[2].replace(AFTER_ITEM, "").trim(),
     }))
     .filter((i) => i.item && !has_alcohol(i.item));
-  const carried = recipe.ingredients.filter((i) => !has_alcohol(i.item) && !replaced_by(written, i) && !given_in(written, i));
+  const carried = carried_ingredients(recipe, written);
   return { version, ingredients: [...carried, ...measured], partial: true };
 }
 
@@ -333,6 +333,15 @@ function given_in(written: string, i: Ingredient): boolean {
   const words = naming_words(i.item);
   const specific = words.filter((w) => !GENERIC.has(w));
   return (specific.length ? specific : words).some((w) => measured.has(w));
+}
+
+/** Ingredients from the original that the written method still calls for, including in its nutrition estimate. */
+function carried_ingredients(recipe: Recipe, written: string): Ingredient[] {
+  const omits_egg_white = /\b(?:without|skip|omit|leave out|no) (?:the )?egg whites?\b/i.test(written);
+  return recipe.ingredients.filter(
+    (i) =>
+      !has_alcohol(i.item) && !replaced_by(written, i) && !given_in(written, i) && !(omits_egg_white && /\begg whites?\b/i.test(i.item)),
+  );
 }
 
 /** The recipe's own alcohol-free version, or null when it has none written (the AI is asked instead). */
@@ -372,7 +381,7 @@ export function curated_non_alcoholic(recipe: Recipe): Recipe | null {
   // Shown as written, it must be alcohol-free itself: one that still says "a dash of bitters" is left to the AI. Alcohol
   // named only to be left out ("Blend without the rum and brandy") doesn't count.
   const left_out = written.replace(
-    /\b(without|skip|leave out|omit)\b([^,.;]*)/gi,
+    /\b(without|skip|leave out|omit)\b((?:(?! (?:and |then |but |plus )?(?:add|use|pour|top|mix|stir|shake|serve)\b)[^,.;])*)/gi,
     (_, verb: string, rest: string) => verb + plain(rest).replace(ALCOHOL, " "),
   );
   if (has_alcohol(left_out)) return null;
@@ -384,7 +393,7 @@ export function curated_non_alcoholic(recipe: Recipe): Recipe | null {
   // uses a stand-in for it (aquafaba for the egg white). So "1 oz coconut water" in place of the rum keeps the mango
   // and lime, "the sliced fruit" keeps the fruit, and a fully measured version (Gin Fizz) gets nothing that could
   // contradict it.
-  const carried = recipe.ingredients.filter((i) => !has_alcohol(i.item) && !replaced_by(written, i) && !given_in(written, i));
+  const carried = carried_ingredients(recipe, written);
   const kept = carried.map((i) => [i.amount, i.unit, i.item].filter(Boolean).join(" "));
   const from_original = kept.length ? [`From the original, without the alcohol: ${kept.join("; ")}.`] : [];
   const kept_items = [...carried.map((i) => i.item), ...(garnish ? [garnish] : [])];

@@ -8,17 +8,17 @@ or add a decision for it to `dietReview.json` (`fits`, `option` or `none`, with 
 
 ## Totals
 
-Options shown before the audit: 5206 (every diet on every recipe). Now: 1702.
+Options shown before the audit: 6438 (every diet on every recipe). Now: 2293.
 
 | Diet | Already fits | Option | Can't be adapted | Needs review |
 |---|---|---|---|---|
-| vegetarian | 532 | 268 | 0 | 0 |
-| vegan | 412 | 374 | 0 | 14 |
-| gluten-free | 563 | 227 | 0 | 10 |
-| dairy-free | 606 | 172 | 0 | 22 |
-| nut-free | 720 | 70 | 0 | 10 |
-| low-carb | 46 | 185 | 569 | 0 |
-| non-alcoholic | 0 | 406 | 0 | 0 |
+| vegetarian | 631 | 371 | 0 | 0 |
+| vegan | 429 | 547 | 0 | 26 |
+| gluten-free | 627 | 358 | 0 | 17 |
+| dairy-free | 680 | 287 | 0 | 35 |
+| nut-free | 892 | 95 | 0 | 15 |
+| low-carb | 52 | 209 | 741 | 0 |
+| non-alcoholic | 0 | 426 | 0 | 0 |
 
 ## Rules used
 
@@ -58,69 +58,106 @@ Options shown before the audit: 5206 (every diet on every recipe). Now: 1702.
 | Ibarra Mexican chocolate | dairy-free | ingredients: sugar, cacao, soy lecithin, cinnamon |
 | Kikkoman panko (plain) | dairy-free | Kikkoman ingredients: wheat flour, sugar, yeast, salt |
 
-## Still to check: Vegan (14)
+## Still to check: Vegan (26)
 
+- **Algonquin**: check "dry vermouth"
+- **Black and Tan**: check "pale ale beer, chilled", "Guinness or other dry stout, chilled"
+- **Bronx Cocktail**: check "dry vermouth"
+- **Bruschetta al Pomodoro**: check "crusty Italian bread, 1/2 inch thick"
+- **Buddha's Delight (Lo Han Jai)**: check "Shaoxing wine"
 - **Caponata with White Beans**: check "red wine vinegar"
 - **Cynar Spritz**: check "chilled sparkling wine"
+- **Fattoush**: check "pita breads, split and torn into bite-size pieces"
 - **Fog Cutter**: check "cream sherry, to float"
 - **Fried Spring Rolls**: check "spring roll wrappers"
+- **Gazpacho Andaluz**: check "day-old white bread, crusts removed", "sherry vinegar"
 - **Georgian Lobio with Walnuts**: check "red wine vinegar"
 - **Hummus**: check "warm pita bread, to serve"
+- **Muhammara**: check "dried breadcrumbs"
 - **Panzanella (Tomato and Bread Salad)**: check "day-old crusty wheat bread, cut into 1-inch cubes", "red wine vinegar"
 - **Sake Plum Cooler**: check "sake"
+- **Sgroppino**: check "prosecco, chilled"
+- **Shandy**: check "lager, chilled"
 - **Shawarma-Spiced Chickpea Pitas**: check "wheat pita breads"
+- **Snakebite**: check "lager, chilled"
 - **Terremoto**: check "chilled sweet white wine"
 - **Tinto de Verano**: check "red wine"
 - **Tuscan Ribollita**: check "slices rustic wheat bread"
+- **Vada Pav**: check "soft pav or dinner rolls, split"
 - **White Port and Tonic**: check "white port"
 - **Zaza**: check "Dubonnet Rouge"
 
-## Still to check: Gluten-free (10)
+## Still to check: Gluten-free (17)
 
 - **Brazilian Feijoada**: check "smoked sausage (linguiça), sliced"
+- **Brunswick Stew**: check "barbecue sauce", "Worcestershire sauce"
 - **Cajun Shrimp and Corn Rice Skillet**: check "salt-free Cajun seasoning"
+- **Currywurst**: check "fresh bratwursts (about 1 lb)"
+- **Doenjang Jjigae (Korean Soybean Paste Stew)**: the recipe lists wheat
+- **Efo Riro**: check "chicken bouillon cube"
+- **Fabada Asturiana**: check "morcilla (Spanish blood sausage)"
 - **Idli Sambar**: check "sambar powder"
 - **Jambalaya**: check "Creole seasoning"
+- **Lowcountry Boil**: check "smoked sausage (kielbasa), cut into 2-inch pieces"
 - **Matcha Shochu Oat Latte**: check "unsweetened oat milk"
 - **Miso Cod with Broccoli and Brown Rice**: check "white miso paste"
 - **Miso Soup**: check "miso paste (white or red), plus more to taste"
 - **Miso-Glazed Eggplant Rice Bowls**: check "white miso"
 - **Oven-Baked BBQ Ribs**: check "barbecue sauce"
+- **Red Beans and Rice**: check "andouille sausage, sliced into coins"
 - **Shrimp and Grits**: check "Cajun seasoning"
 
-## Still to check: Dairy-free (22)
+## Still to check: Dairy-free (35)
 
 - **BLT Sandwich**: check "sandwich bread, toasted"
 - **Beef Empanadas**: check "empanada dough rounds"
 - **Bigos (Polish Hunter's Stew)**: check "rye bread or boiled potatoes, to serve"
+- **Bruschetta al Pomodoro**: check "crusty Italian bread, 1/2 inch thick"
 - **Caldo Verde (Portuguese Kale Soup)**: check "black pepper and crusty cornbread (broa), to serve"
+- **Cassoulet**: check "dried breadcrumbs"
 - **Chickpea Spinach Shakshuka**: check "wheat pita breads"
 - **Choripán**: check "crusty rolls"
+- **Cioppino**: check "sourdough bread, toasted"
 - **Crispy Coconut Fish with Mango Salsa**: check "panko breadcrumbs"
+- **Fattoush**: check "pita breads, split and torn into bite-size pieces"
+- **Full English Breakfast**: check "white bread"
+- **Gazpacho Andaluz**: check "day-old white bread, crusts removed"
 - **Greek Beef Stifado**: check "slices rustic wheat bread"
+- **Hawawshi**: check "pita breads with pockets"
 - **Hummus**: check "warm pita bread, to serve"
 - **Lemon Garlic Turkey Meatballs and Bulgur**: check "plain wheat breadcrumbs"
 - **Mole Poblano**: check "bread, torn"
+- **Muhammara**: check "dried breadcrumbs"
+- **Orecchiette con Cime di Rapa**: check "dried breadcrumbs"
+- **Palestinian Musakhan**: check "large pocketless pita breads or taboon flatbreads"
 - **Panzanella (Tomato and Bread Salad)**: check "day-old crusty wheat bread, cut into 1-inch cubes"
 - **Pork Banh Mi**: check "Vietnamese baguettes or soft French rolls"
 - **Pork Meatballs with Ginger Broth**: check "plain wheat breadcrumbs"
 - **Pork Schnitzel**: check "fine dry breadcrumbs"
 - **Pulled Pork Sandwich**: check "soft buns"
 - **Sauerbraten**: check "gingersnap cookies, crushed"
+- **Scotch Eggs**: check "panko breadcrumbs"
 - **Shawarma-Spiced Chickpea Pitas**: check "wheat pita breads"
+- **Sloppy Joes**: check "hamburger buns, split and toasted"
 - **Sri Lankan Kottu Roti**: check "paratha or roti, cut into thin strips"
 - **Turkey Club Sandwich**: check "sandwich bread, toasted"
 - **Turkey Meatballs with Couscous and Roasted Vegetables**: check "plain wheat breadcrumbs"
 - **Tuscan Ribollita**: check "slices rustic wheat bread"
+- **Vada Pav**: check "soft pav or dinner rolls, split"
 
-## Still to check: Nut-free (10)
+## Still to check: Nut-free (15)
 
+- **Brazilian Coxinha**: the description or method mentions walnut
 - **Chartreuse Swizzle**: check "falernum"
+- **Conchas**: the description or method mentions walnut
 - **Corn 'n' Oil**: check "falernum"
 - **Illegal**: check "falernum"
+- **Muffuletta**: check "thinly sliced mortadella"
+- **Pasta alla Genovese (Neapolitan Onion Ragù)**: the description or method mentions pesto
 - **Pearl Diver**: check "falernum"
 - **Pink Squirrel**: check "crème de noyaux"
 - **Royal Bermuda Yacht Club**: check "falernum"
+- **Shrimp Étouffée**: the description or method mentions peanut
 - **Tangerine Pink Pepper Gin Collins**: pink peppercorn can cross-react with cashew or pistachio allergy; this recipe is not verified nut-free
 - **Test Pilot**: check "velvet falernum"
 - **Three Dots and a Dash**: check "velvet falernum"

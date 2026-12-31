@@ -1606,7 +1606,6 @@ const create_styles = (colors: Palette) =>
     },
     cover: { backgroundColor: colors.surface, overflow: "hidden" },
     placeholder: { backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" },
-    placeholderArt: { width: "70%", height: "60%", opacity: 0.85 },
     creating: { position: "absolute", bottom: 14, flexDirection: "row", alignItems: "center", gap: 8 },
     aiLabel: {
       position: "absolute",

@@ -133,7 +133,7 @@ V Use thin calamari steaks or pounded shrimp if you can't find conch.
 @@ vegan | Vegan Cracked King Oyster Mushrooms | 20 | 15 | wheat, soy | King oyster mushroom planks in a crisp seasoned coating made with soy milk instead of egg, with a vegan dipping sauce.
 ~ cleaned conch meat (4 to 6 conchs) => king oyster mushrooms, sliced lengthwise into 1/3-inch planks
 - 1 1/2 | lb | king oyster mushrooms, sliced lengthwise into 1/3-inch planks
-- 2 |  | limes, juiced, plus wedges to serve
+- 2 | | limes, juiced, plus wedges to serve
 - 2 | tbsp | cornstarch
 - 1/2 | cup | unsweetened soy milk
 - 1 1/2 | cups | all-purpose flour
@@ -142,9 +142,9 @@ V Use thin calamari steaks or pounded shrimp if you can't find conch.
 - 1/2 | tsp | cayenne
 - 1/2 | tsp | black pepper
 - 1/2 | tsp | dried thyme
--  |  | neutral oil, for frying
+- | | neutral oil, for frying
 - 1/2 | cup | vegan mayo mixed with 2 tbsp ketchup and hot sauce, for dipping
--  |  | French fries, vinegar slaw or peas and rice, to serve
+- | | French fries, vinegar slaw or peas and rice, to serve
 ~ whole milk => unsweetened soy milk
 ~ mayonnaise mixed with => vegan mayo mixed with
 ~ French fries, coleslaw or peas and rice => French fries, vinegar slaw or peas and rice
@@ -246,7 +246,26 @@ S Freeze shaped momos on a tray, then bag them; steam from frozen for 15 minutes
 V Jhol momo: thin the achar with hot broth and serve the momos in it as a soup.
 V Kothey momo: pan-fry the bottoms in oil after steaming until crisp.
 @@ vegetarian | Vegetable Momos | 75 | 12 | wheat, sesame, soy | Steamed dumplings filled with cabbage, carrot, tofu and ginger, with the same smoky tomato and sesame achar.
-~ ground chicken thigh => finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu
+- 2 | cups | all-purpose flour
+- 3/4 | cup | water, for the dough
+- 1 | lb | finely chopped cabbage, salted 10 minutes and squeezed dry
+- 1 | | carrot, grated
+- 7 | oz | crumbled firm tofu
+- 1 | | red onion, finely chopped
+- 3 | | green onions, finely chopped
+- 1 | tbsp | grated ginger
+- 3 | cloves | garlic, grated
+- 1/2 | cup | chopped cilantro
+- 1 | tsp | ground cumin
+- 1 | tsp | ground coriander
+- 1/2 | tsp | turmeric
+- 1 1/2 | tsp | salt, divided
+- 2 | tbsp | oil, for the filling
+- 3 | | tomatoes
+- 3 | | dried red chilies
+- 3 | tbsp | white sesame seeds, toasted
+- 1 | tbsp | lime juice
+- 1/2 | tsp | Sichuan pepper (timur), optional
 ~ oil or melted butter, for the filling => oil, for the filling
 ~ Mix the chicken, red onion => Mix the cabbage, carrot, tofu, red onion
 ~ until the wrappers are glossy and the filling is cooked through => until the wrappers are glossy and tender
@@ -347,7 +366,8 @@ S Keeps 4 days in the fridge; add fresh leaves when reheating.
 @ pasta-alla-norma | Pasta alla Norma | 4 | 20 | 35 | wheat, milk | Catania's famous pasta: silky fried eggplant in a garlicky tomato and basil sauce, finished with a snowfall of salty ricotta salata.
 - 2 | | medium eggplants (about 2 lb), cut into 1-inch cubes
 - 1 1/2 | tsp | salt, plus more for the pasta water
-- 1/2 | cup | olive oil, for frying, plus 2 tbsp
+- 1/2 | cup | olive oil, for frying
+- 2 | tbsp | olive oil, for the sauce
 - 4 | cloves | garlic, sliced
 - 1/2 | tsp | chili flakes
 - 1 | can (28 oz) | whole peeled tomatoes, crushed by hand

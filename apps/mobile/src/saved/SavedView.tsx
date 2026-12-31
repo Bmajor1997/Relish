@@ -270,16 +270,6 @@ export function SavedView() {
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
-    titleRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 4 },
-    addOwn: { flexDirection: "row", alignItems: "center", gap: 2, minHeight: 44, paddingHorizontal: 8, marginRight: 4 },
-    shareButton: {
-      width: 44,
-      height: 44,
-      borderRadius: 22,
-      backgroundColor: colors.surface,
-      alignItems: "center",
-      justifyContent: "center",
-    },
     search: {
       marginTop: 16,
       minHeight: 50,

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
+import { connect } from "node:net";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { setTimeout as wait } from "node:timers/promises";
@@ -628,7 +629,7 @@ test("explicit wheat is detected even without bread or flour in the ingredient n
 
 test("a free-from word settles only the allergen it names (2026-11-27 E2E test, F2)", () => {
   const found = (item) => with_detected_allergens({ allergens: [], ingredients: [{ item }] }).allergens;
-  for (const item of ["dairy-free cheese", "dairy-free butter", "milk-free chocolate", "egg-free mayonnaise", "nut-free pesto", "tree nut-free pesto", "peanut-free satay sauce"])
+  for (const item of ["dairy-free cheese", "dairy-free butter", "milk-free chocolate", "egg-free mayonnaise", "nut-free praline", "tree nut-free praline", "peanut-free satay sauce"])
     assert.deepEqual(found(item), [], item);
   assert.deepEqual(found("dairy-free egg noodles"), ["eggs", "wheat"], "dairy-free says nothing about eggs or wheat");
   assert.deepEqual(found("dairy-free almond milk"), ["tree nuts"], "still a nut");
@@ -698,4 +699,43 @@ test("the app reads the update policy without signing in", async (t) => {
   assert.equal(policy.status, 200);
   assert.deepEqual(policy.json, {});
   assert.equal(policy.headers.get("cache-control"), "no-store");
+});
+
+test("an address the server can't read gets an answer and never stops the server (audit of 2026-12-31)", async (t) => {
+  const s = await start(); t.after(s.close);
+  const { port } = new URL(s.base);
+  for (const target of ["//", "http://["]) {
+    const reply = await new Promise((resolve, reject) => {
+      const socket = connect(Number(port), "127.0.0.1", () => socket.write(`GET ${target} HTTP/1.1\r\nHost: relish\r\nConnection: close\r\n\r\n`));
+      let text = "";
+      socket.on("data", (chunk) => { text += chunk; });
+      socket.on("close", () => resolve(text));
+      socket.on("error", reject);
+    });
+    assert.match(reply, /^HTTP\/1\.1 400 /, target);
+  }
+  assert.equal((await fetch(`${s.base}/healthz`)).status, 200, "still running");
+});
+
+test("nothing is stored for an account deleted while its request was still arriving", async (t) => {
+  const s = await start({ premium: async () => { s.store.delete_account("bob"); return true; } }); t.after(s.close);
+  // The rating's upload is held back until the account is gone.
+  const { port } = new URL(s.base);
+  const body = JSON.stringify({ kind: "meal", dish: "Pho", stars: 5, made: true });
+  const reply = await new Promise((resolve, reject) => {
+    const socket = connect(Number(port), "127.0.0.1", () => {
+      socket.write(`POST /api/recipe-rating HTTP/1.1\r\nHost: relish\r\nAuthorization: Bearer alice\r\nContent-Type: application/json\r\nContent-Length: ${body.length}\r\nConnection: close\r\n\r\n${body.slice(0, 5)}`);
+      setTimeout(() => { s.store.delete_account("alice"); socket.write(body.slice(5)); }, 100);
+    });
+    let text = "";
+    socket.on("data", (chunk) => { text += chunk; });
+    socket.on("close", () => resolve(text));
+    socket.on("error", reject);
+  });
+  assert.match(reply, /^HTTP\/1\.1 401 [\s\S]*ACCOUNT_DELETED/);
+  assert.deepEqual(s.store.ratings.summary().dishes, []);
+  // Saved sync: deleted while Premium was being checked.
+  const synced = await s.call("/api/saved-sync", { user: "bob", body: { base_version: 0, items: [], removed: [] } });
+  assert.equal(synced.status, 401);
+  assert.equal(s.store.saved_sync.get("bob").version, 0);
 });

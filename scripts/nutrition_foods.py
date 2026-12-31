@@ -95,6 +95,10 @@ FOODS = [
     # Spirits use USDA's 80-proof value (overproof and cask-strength lines use 100 proof). Liqueurs USDA doesn't list are
     # worked out as a Relish estimate from USDA's 80-proof spirit and sugar (about 26% alcohol and 28% sugar by weight),
     # and syrups as sugar (or honey) dissolved in water. Bitters, a few dashes, aren't in USDA data and aren't counted.
+    # An alcohol-free spirit, aperitif or vermouth has few of the calories, and makers vary too much for one figure.
+    F("alcohol-free spirit", r"\b(?:alcohol-free|non-alcoholic|zero-proof)(?: (?!beer|lager|stout|pilsner|cider|apple|wine|sparkling|ginger|bitters|aromatic)[a-zà-ÿ-]+){0,2} "
+      r"(?:gin|vodka|rum|tequila|mezcal|whiske?y|bourbon|brandy|spirit|aperitivo|aperitif|liqueur|vermouth|cura[cç]ao|triple sec|amaro|campari|aperol|alternative)\b",
+      None, "liquid", state="as sold", pending="alcohol-free spirits, aperitifs and vermouths"),
     F("bitters", r"\bbitters\b|\bolive brine\b|\bbrine from the jar\b", None, "seasoning", cup=240, unmeasured=2),
     F("coffee liqueur", r"\bcoffee liqueur\b|\bkahl[uú]a\b|\btia maria\b", "Alcoholic beverage, liqueur, coffee, 53 proof", "liquid", state="as sold", cup="fl oz"),
     F("cream liqueur", r"\birish cream\b|\bcream liqueur\b|\bbaileys\b", "Alcoholic beverage, liqueur, coffee with cream, 34 proof", "liquid", state="as sold",
@@ -142,7 +146,8 @@ FOODS = [
       "Cranberry juice cocktail, bottled", "fruit_juice", cup="cup"),
     F("cranberry juice", r"\bunsweetened cranberry juice\b|\bcranberry juice, unsweetened\b", "Cranberry juice, unsweetened", "fruit_juice", cup="cup"),
     F("tomato juice", r"\btomato juice\b(?!, ?(?:packed|in))|\bclamato\b", "Tomato juice, canned, with salt added", "fruit_juice", cup="cup"),
-    F("apple juice", r"\bapple juice\b|\bapple cider\b(?! vinegar)", "Apple juice, canned or bottled, unsweetened, without added ascorbic acid",
+    F("hard cider", r"\bhard (?:(?:apple|pear) )?ciders?\b", None, "other", state="as sold", pending="alcoholic cider"),
+    F("apple juice", r"\bapple juice\b|(?<!hard )\bapple cider\b(?! vinegar)", "Apple juice, canned or bottled, unsweetened, without added ascorbic acid",
       "fruit_juice", cup="cup"),
     F("pomegranate juice", r"\bpomegranate juice\b", "Pomegranate juice, bottled", "fruit_juice", cup="cup"),
     F("passion fruit juice", r"\bpassion fruit juice\b", "Passion-fruit juice, yellow, raw", "fruit_juice", cup="cup"),
@@ -535,7 +540,7 @@ FOODS = [
     # --- fruit ---------------------------------------------------------------------------------------------------------
     F("blueberries", r"\bblueberries\b", "Blueberries, raw", "fruit", cup="cup", plant_name="berries"),
     F("strawberries", r"\bstrawberries\b", "Strawberries, raw", "fruit", cup="cup, halves", plant_name="berries"),
-    F("raspberries", r"\braspberries\b", "Raspberries, raw", "fruit", cup="cup", plant_name="berries"),
+    F("raspberries", r"\braspberries\b", "Raspberries, raw", "fruit", cup="cup", each=1.9, plant_name="berries"),
     F("mixed berries", r"\b(?:mixed )?berries\b", "Berries, NFS", "fruit", cup="cup", plant_name="berries"),
     F("banana", r"\bbananas?\b", "Bananas, raw", "fruit", cup="cup, sliced", each={"small": "small", "medium": "medium", "large": "large"},
       plant_name="banana"),
@@ -617,7 +622,7 @@ FOODS = [
       "grain", state="dry", cup=70, cooked_yield=3.0),
     F("sweet potato noodles", r"\bsweet potato (?:starch |glass )?noodles\b|\bdangmyeon\b", "Sweet Potato Glass Noodle (Chung Jung One), branded", "grain", state="dry", cooked_yield=3.0),
     F("shirataki", r"\bshirataki\b", "Shirataki Noodles (Skinny), branded", "grain", state="as sold"),
-    F("rice noodles", r"\brice (?:noodles|vermicelli|sticks)\b|\bvermicelli\b",
+    F("rice noodles", r"\brice (?:noodles|vermicelli|sticks)\b",
       "Rice noodles, dry", "grain", state="dry", cup=60, cooked_yield=2.4),
     F("gnocchi", r"\b(?:shelf-stable |vegan )?(?:potato )?gnocchi\b", "Potato Gnocchi (Garofalo), branded", "grain", state="as sold", cup=140),
     F("fresh pasta", r"\bfresh (?:egg )?(?:pasta|fettuccine|tagliatelle|egg noodles)\b", "Pasta, fresh-refrigerated, plain, as purchased", "grain", cooked_yield=1.3),
@@ -630,7 +635,7 @@ FOODS = [
       pending="wheat noodles when fresh or dried isn't said"),
     F("soba", r"\bsoba\b", "Noodles, japanese, soba, dry", "grain", state="dry", cooked_yield=2.3),
     F("egg noodles", r"\begg noodles\b", "Noodles, egg, dry, enriched", "grain", state="dry", cup="cup", cooked_yield=2.3),
-    F("pasta", r"\bpasta\b|\bspaghetti\b|\blinguine\b|\bpenne\b|\brigatoni\b|\bfusilli\b|\bmacaroni\b|\borzo\b|\bfettuccine\b|\blasagna noodles\b|\btagliatelle\b|\bditalini\b|\bfideo|\bziti\b",
+    F("pasta", r"\bpasta\b|\bspaghetti\b|\blinguine\b|\bpenne\b|\brigatoni\b|\bfusilli\b|\bmacaroni\b|\borzo\b|\bfettuccine\b|\blasagna noodles\b|\btagliatelle\b|\bditalini\b|\bfideo|\bziti\b|\bvermicelli\b",
       "Pasta, dry, enriched", "grain", state="dry", cup=None, cup_words={"macaroni": "cup elbows", "elbow": "cup elbows", "penne": "cup penne", "shell": "cup shells", "rotini": "cup rotini", "farfalle": "cup farfalle", "spaghetti": "cup spaghetti"}, cooked_yield=2.3),
     F("chickpea flour", r"\b(?:chickpea|gram|besan) flour\b|\bbesan\b", "Chickpea flour (besan)", "grain", state="dry", cup="cup"),
     F("rice flour", r"\b(?:glutinous )?rice flour\b", "Rice flour, white, unenriched", "grain", state="dry", cup="cup"),
@@ -909,7 +914,9 @@ FOODS = [
     F("yeast", r"\byeast\b(?! extract)", "Leavening agents, yeast, baker's, active dry", "seasoning", tsp="tsp"),
     F("espresso", r"\bespresso\b", "Beverages, coffee, brewed, espresso, restaurant-prepared", "liquid", cup="fl oz"),
     F("coffee", r"\bcoffee\b", "Beverages, coffee, brewed, prepared with tap water", "liquid", cup="cup"),
-    F("beer", r"\bhard (?:apple )?cider\b|\bbeer\b|\bguinness\b|\blager\b|\bstout\b|\bpilsner\b", "Alcoholic beverage, beer, regular, all", "liquid", cup="fl oz", can_oz=12),
+    F("alcohol-free beer", r"\b(?:alcohol-free|non-alcoholic|zero-proof) (?:beer|lager|stout|pilsner)\b",
+      None, "liquid", state="as sold", pending="alcohol-free beer"),
+    F("beer", r"\bbeer\b|\bguinness\b|\blager\b|\bstout\b|\bpilsner\b", "Alcoholic beverage, beer, regular, all", "liquid", cup="fl oz", can_oz=12),
     F("dashi", r"\b(?:kombu )?dashi\b", None, "liquid", cup=240, pending="dashi"),
     F("pomegranate molasses", r"\bpomegranate molasses\b|\bmolasses\b", "Molasses", "sweetener", cup="cup", tbsp="serving 1 tbsp"),
     F("small herbs", r"\bginseng\b|\bvanilla bean\b|\bcurry leaves\b|\bpandan\b|\bgalangal\b|\bguascas\b|\bkaffir lime|\bmakrut\b|\bdried limes?\b|\bloomi\b|\bkaffir\b|\blime leaf|\blime leaves\b|\bherbes de provence\b|\bsichuan pepper|\bsansho\b|\bajwain\b|\bstar anise\b|\bjuniper\b|\bsumac\b|\bza'atar\b|\baleppo\b|\bshichimi\b|\bwasabi\b|\buziza\b|\bepazote\b",

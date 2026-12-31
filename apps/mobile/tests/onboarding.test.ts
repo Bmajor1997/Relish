@@ -6,7 +6,6 @@ import {
   diets_for_kind,
   or_list,
   parse_onboarding,
-  tap_diets,
   toggle_diet,
 } from "../src/onboarding/onboarding";
 import { home_rows } from "../src/health/rows";
@@ -107,8 +106,6 @@ describe("first-launch tour answers", () => {
     expect(automatic_diet(["vegetarian", "vegan"])).toBe("vegan");
     expect(automatic_diet(["vegetarian", "gluten-free"])).toBe("vegetarian");
     expect(automatic_diet(["gluten-free"])).toBeNull();
-    expect(tap_diets(["vegan", "gluten-free", "non-alcoholic"], "meal")).toEqual(["gluten-free"]);
-    expect(tap_diets(["vegan", "gluten-free", "non-alcoholic"], "cocktail")).toEqual(["gluten-free", "non-alcoholic"]);
     expect(diets_for_kind(["non-alcoholic"], "meal")).toEqual([]);
   });
 

@@ -89,8 +89,9 @@ export function ManualLogForm({
   const in_flight = useRef<{ key: string; revision: number; promise: Promise<CalorieEstimate> } | null>(null);
   const answer = estimate?.key === query_key ? estimate.answer : null;
   const single = answer?.items.length === 1 ? answer.items[0] : null;
+  const single_quantity = single ? Math.round(single.quantity * multiplier * 100) / 100 : 0;
   const single_line = single
-    ? `${single.quantity * multiplier} ${single.unit}${single.quantity * multiplier !== 1 && /^(?:serving|drink|portion)$/.test(single.unit) ? "s" : ""} ${single.name}`
+    ? `${single_quantity} ${single.unit}${single_quantity !== 1 && /^(?:serving|drink|portion)$/.test(single.unit) ? "s" : ""} ${single.name}`
     : null;
   useEffect(() => {
     mounted.current = true;

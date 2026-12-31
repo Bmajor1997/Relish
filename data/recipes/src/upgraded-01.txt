@@ -4,8 +4,10 @@
 - 4 | cloves | garlic, smashed
 - 2 | inch | piece ginger, sliced
 - 4 | | green onions, whites and greens separated
-- 1/4 | cup | soy sauce, plus 2 tbsp for the eggs
-- 3 | tbsp | mirin, plus 1 tbsp for the eggs
+- 1/4 | cup | soy sauce
+- 2 | tbsp | soy sauce, for the eggs
+- 3 | tbsp | mirin
+- 1 | tbsp | mirin, for the eggs
 - 1 | tbsp | sake or dry sherry (optional)
 - 1 | tsp | sugar
 - 1 1/2 | lb | boneless, skinless chicken thighs
@@ -137,6 +139,7 @@ V White Cosmo: use white cranberry juice and garnish with frozen cranberries.
 G coupe or martini glass | orange peel | y | Shake 2 oz cranberry juice, 3/4 oz lime juice and 1/2 oz orange juice with ice and top with a splash of lemon-lime soda.
 
 @ pepperoni-pizza | Pepperoni Pizza | 2 | 20 | 10 | wheat, milk | Pizzeria-style at home: a blistered, crisp crust, a bright no-cook sauce, melty mozzarella and pepperoni that curls into crisp little cups.
+W 45 | heating the pizza stone
 - 1 | lb | pizza dough, at room temperature for 1 hour
 - 1 | can (14 oz) | whole peeled tomatoes, drained
 - 1 | clove | garlic, finely grated
@@ -194,7 +197,8 @@ T Muddle lightly. Shredded mint releases bitter, grassy flavors and leaves bits 
 T With less syrup the lime stands out more. Taste and add a few drops more syrup if your limes are very sour.
 
 @ pho | Beef Pho | 6 | 30 | 240 | fish, soy, wheat | Northern-style Vietnamese beef noodle soup: a clear, deeply savory broth scented with charred onion, ginger and toasted spices, poured over rice noodles and paper-thin beef.
-- 4 | lb | beef bones (knuckle and marrow), plus 1 lb oxtail if you can find it
+- 4 | lb | beef bones (knuckle and marrow)
+- 1 | lb | oxtail (optional)
 - 1 1/2 | lb | beef brisket or chuck, in one piece
 - 2 | | large yellow onions, unpeeled, halved
 - 4 | inch | piece ginger, halved lengthwise
@@ -239,7 +243,8 @@ V Pressure cooker: after parboiling and charring, cook everything on high pressu
 - 1 | oz | Campari
 - 1 | oz | vegan sweet vermouth (such as Dolin Rouge)
 - 1 | | wide orange peel
-- | | ice, plus 1 large cube for serving
+- | | ice
+- 1 | | large ice cube, for serving
 # Put a large ice cube in a rocks glass to chill it.
 # Add the gin, Campari and vermouth to a mixing glass and fill it with ice.
 # Stir smoothly for 20 to 30 seconds, until the outside of the glass is frosty. Stirring chills and dilutes it without adding air, so it stays silky.
@@ -261,7 +266,8 @@ G rocks glass | orange peel | y | Stir 1 1/2 oz non-alcoholic bitter aperitivo w
 - 1 | dash | orange bitters
 - 1 | | wide orange peel
 - 1 | | cocktail cherry (optional, such as Luxardo)
-- | | ice, plus 1 large cube for serving
+- | | ice
+- 1 | | large ice cube, for serving
 # Add the syrup and both bitters to a mixing glass, then the whiskey.
 # Fill with ice and stir 25 to 30 seconds, until very cold. Taste with a straw: it should be smooth, not harsh. Stir a little more if it bites.
 # Put the large cube in a rocks glass and strain the drink over it.
@@ -332,7 +338,8 @@ G rocks glass | salted rim and lime wheel | y | Shake 2 oz lime juice, 1 oz oran
 @ fish-tacos | Baja Fish Tacos | 4 | 25 | 20 | fish, wheat, eggs, milk | Ensenada-style: light, crackly beer-battered fish tucked into warm corn tortillas with crunchy cabbage, lime crema and fresh pico de gallo.
 - 1 1/2 | lb | firm white fish (cod, halibut or mahi-mahi), cut into 4 x 1 inch strips
 - 1 1/2 | tsp | salt, divided
-- 1 | cup | all-purpose flour, plus 1/4 cup for dusting
+- 1 | cup | all-purpose flour
+- 1/4 | cup | all-purpose flour, for dusting
 - 1 | tsp | baking powder
 - 1/2 | tsp | garlic powder
 - 1/2 | tsp | ground cumin
@@ -385,7 +392,8 @@ V Use tequila reposado instead of vodka for a richer, caramel note.
 V Stronger coffee flavor: replace the vodka with 3/4 oz vodka and 3/4 oz coffee liqueur.
 G coupe or martini glass | three coffee beans | y | Shake 2 oz fresh espresso, 1/2 oz simple syrup and 1/2 oz cold brew concentrate very hard with ice; a splash of cream helps the foam.
 
-@ lasagna | Beef Lasagna | 10 | 45 | 75 | wheat, milk, eggs | The classic Italian-American bake: a slow-simmered beef and sausage ragù, creamy herbed ricotta and three layers of melty mozzarella with crisp, browned edges.
+@ lasagna | Beef Lasagna | 10 | 45 | 115 | wheat, milk, eggs | The classic Italian-American bake: a slow-simmered beef and sausage ragù, creamy herbed ricotta and three layers of melty mozzarella with crisp, browned edges.
+W 20 | resting the baked lasagna
 - 2 | tbsp | olive oil
 - 1 | lb | ground beef (80/20)
 - 1 | lb | mild Italian sausage, casings removed

@@ -187,8 +187,10 @@ S Refrigerate for up to 3 days and reheat until steaming. Cool and refrigerate r
 
 @ hot-and-sour-soup | Hot and Sour Soup | 6 | 25 | 20 | eggs, sesame, soy, wheat | The Chinese restaurant favorite done right: a peppery, tangy broth thickened to silkiness and filled with pork, tofu, shiitake, wood ear and bamboo shoots, swirled with ribbons of egg.
 - 4 | oz | boneless pork loin, cut into thin strips
-- 1 | tbsp | soy sauce, plus 2 tbsp for the soup
-- 2 | tsp | cornstarch, plus 3 tbsp for the soup
+- 1 | tbsp | soy sauce
+- 2 | tbsp | soy sauce, for the soup
+- 2 | tsp | cornstarch
+- 3 | tbsp | cornstarch, for the soup
 - 4 | | dried shiitake mushrooms
 - 2 | tbsp | dried wood ear mushrooms
 - 6 | cups | low-sodium chicken broth
@@ -350,7 +352,8 @@ S Refrigerate for up to 4 days or freeze for 3 months. Reheat until steaming, 16
 - 8 | oz | paneer, finely grated
 - 2 | | russet potatoes, boiled, peeled and mashed
 - 2 | tbsp | cornstarch
-- 1/2 | tsp | garam masala, plus 1 tsp for the gravy
+- 1/2 | tsp | garam masala
+- 1 | tsp | garam masala, for the gravy
 - 1 | tsp | kosher salt, divided
 - 4 | cups | vegetable oil, for frying
 - 1/3 | cup | raw cashews
@@ -436,7 +439,8 @@ S Vindaloo improves overnight. Refrigerate for up to 4 days or freeze for 3 mont
 
 @ kadhi-pakora | Punjabi Kadhi Pakora | 4 | 25 | 45 | milk | Tangy yogurt and gram-flour curry simmered until silky, filled with soft onion fritters and finished with a sizzling tempering of cumin, mustard seeds, chilies and curry leaves.
 - 2 | cups | plain whole-milk yogurt, slightly sour
-- 1/3 | cup | chickpea flour (besan), plus 1 cup for the pakoras
+- 1/3 | cup | chickpea flour (besan)
+- 1 | cup | chickpea flour (besan), for the pakoras
 - 1 | tsp | ground turmeric, divided
 - 1 | tsp | Kashmiri chili powder, divided
 - 1 1/2 | tsp | kosher salt, divided

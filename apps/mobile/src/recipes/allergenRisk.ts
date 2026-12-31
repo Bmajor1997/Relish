@@ -7,7 +7,8 @@ import type { Recipe } from "./types";
 // Made with or without nuts depending on the brand: falernum is often made with almond, amaretto with almond or
 // apricot kernel, crème de noyaux with apricot or almond kernels, nougat and mole paste often hold nuts.
 const BRAND_DEPENDENT: { allergen: string; words: RegExp }[] = [
-  { allergen: "tree nuts", words: /\b(?:falernum|amaretto|noyaux|nougat|mole paste|nut liqueur)\b/i },
+  { allergen: "tree nuts", words: /\b(?:falernum|amaretto|noyaux|nougat|mole paste|nut liqueur|mortadella)\b/i },
+  { allergen: "shellfish", words: /\b(?:red|green|massaman) curry paste\b/i },
 ];
 // The line names a formulation without them ("nut-free amaretto (such as Disaronno)"). "Almond-free" isn't enough:
 // the drink may still use another nut.
@@ -32,9 +33,13 @@ export function possible_allergens(recipe: Recipe): PossibleAllergen[] {
   // An ingredient list when there is one; a drink written only as a method is read from its method.
   const lines = recipe.ingredients.length ? recipe.ingredients.map((i) => i.item) : recipe.steps;
   for (const line of [...lines, recipe.cocktail?.garnish ?? ""]) {
-    if (SAYS_FREE.test(line)) continue;
     for (const { allergen, words } of BRAND_DEPENDENT) {
-      const hit = line.match(words);
+      if (allergen === "tree nuts" && SAYS_FREE.test(line)) continue;
+      const text =
+        allergen === "shellfish"
+          ? line.replace(/\b(?:vegan|plant-based|shellfish-free|shrimp-free) (?:red|green|massaman) curry paste\b/gi, " ")
+          : line;
+      const hit = text.match(words);
       if (hit) add(allergen, hit[0].toLowerCase());
     }
   }
@@ -63,20 +68,21 @@ const ALLERGEN_ORDER = ["milk", "eggs", "fish", "shellfish", "tree nuts", "peanu
 /** The nine major US allergens, in the order recipes list them. */
 export const MAJOR_ALLERGENS: readonly string[] = ALLERGEN_ORDER;
 const ALLERGEN_WORDS: Record<string, RegExp> = {
-  milk: /\b(?:milk|butter|buttermilk|cream|cheeses?|parmesan|parmigiano|pecorino|mozzarella|cheddar|feta|ricotta|mascarpone|paneer|halloumi|gruy[eè]re|brie|gouda|yogh?urt|ghee|cr[eè]me fra[iî]che|sour cream|half-and-half|whey|condensed milk|evaporated milk|irish cream|queso|cotija|crema)\b/,
-  eggs: /\b(?:eggs?|egg (?:yolks?|whites?)|eggnog|mayonnaise|mayo|aioli|meringue)\b/,
-  fish: /\b(?:fish|salmon|tuna|cod|halibut|tilapia|trout|mackerel|sardines?|anchov(?:y|ies)|bonito|haddock|snapper|sea bass|catfish|worcestershire|dashi|katsuobushi)\b/,
-  shellfish: /\b(?:shrimp|prawns?|crab|lobster|crawfish|crayfish|scallops?|clams?|mussels?|oysters?|langoustines?|belacan|terasi)\b/,
+  milk: /\b(?:milk|butter|buttermilk|cream|cheeses?|parmesan|parmigiano|pecorino|mozzarella|cheddar|feta|ricotta|mascarpone|paneer|halloumi|gruy[eè]re|brie|gouda|yogh?urt|ghee|cr[eè]me fra[iî]che|sour cream|half-and-half|whey|condensed milk|evaporated milk|irish cream|queso|cotija|crema|provolone|manchego|asiago|fontina|burrata|havarti|labneh|kefir|skyr|gelato|dulce de leche|cajeta|custard(?! (?:powder|apples?))|hollandaise|b[ée]arnaise|b[ée]chamel|alfredo|(?:caesar|ranch) dressing|whipped topping|nutella|baileys|croissants?|pesto)\b/,
+  eggs: /\b(?:eggs?|egg (?:yolks?|whites?)|eggnog|mayonnaise|mayo|aioli|meringue|tartare? sauce|r[ée]moulade|hollandaise|b[ée]arnaise|(?:caesar|ranch|thousand island) dressing|custard(?! (?:powder|apples?))|ladyfingers?|savoiardi|advocaat|egg roll wrappers?)\b/,
+  fish: /\b(?:fish|salmon|tuna|cod|halibut|tilapia|trout|mackerel|sardines?|anchov(?:y|ies)|bonito|haddock|snapper|sea bass|catfish|worcestershire|dashi|katsuobushi|sole|flounder|grouper|perch|pollock|hake|herring|branzino|barramundi|arctic char|mahi[- ]mahi|(?:sword|monk|white|rock|blue|cat|sable|salt)fish|eel|unagi|lox|gravlax|caviar|roe|tobiko|masago|ikura|bottarga|surimi|imitation crab|kamaboko|nam pla|nuoc (?:mam|cham)|caesar dressing|kimchi)\b/,
+  shellfish:
+    /\b(?:shrimp|prawns?|crab|lobster|crawfish|crayfish|scallops?|clams?|mussels?|oysters?|langoustines?|belacan|terasi|squid|calamari|octopus|cuttlefish|cockles?|conch|abalone|bagoong|xo sauce|clamato|kimchi)\b/,
   "tree nuts":
-    /\b(?:almonds?|cashews?|walnuts?|pecans?|pistachios?|hazelnuts?|macadamias?|pine nuts?|brazil nuts?|orgeat|amaretto|frangelico|marzipan|praline|pesto|nutella)\b/,
-  peanuts: /\b(?:peanuts?|peanut butter|satay)\b/,
+    /\b(?:almonds?|cashews?|walnuts?|pecans?|pistachios?|hazelnuts?|macadamias?|pine nuts?|brazil nuts?|orgeat|amaretto|frangelico|marzipan|praline|pesto|nutella|gianduja|dukkah|baklava|romesco|pignoli)\b/,
+  peanuts: /\b(?:peanuts?|peanut butter|satay|groundnuts?)\b/,
   wheat:
-    /\b(?:wheat(?!-free\b)|flour|bread|breadcrumbs|panko|brioche|challah|buns?|(?:dinner|hoagie|sub|kaiser|sandwich|bread|hot dog) rolls?|english muffins?|pizza dough|paratha|roti|chapatis?|gingersnaps?|pasta|spaghetti|penne|linguine|fettuccine|macaroni|lasagna|ziti|rigatoni|orzo|fusilli|rotini|farfalle|bucatini|tagliatelle|pappardelle|orecchiette|noodles?|couscous|bulgur|farro|semolina|tortillas?|pitas?|naan|baguette|croutons?|soy sauce|seitan|udon|ramen|dumpling wrappers?|wonton wrappers?|pie crust|puff pastry|phyllo|crackers?|beer|ale|lager|stout|malt|barley)\b/,
-  soy: /\b(?:soy|soya|soybeans?|soymilk|tofu|edamame|miso|tempeh|soy sauce|tamari|shoyu)\b/,
-  sesame: /\b(?:sesame|tahini|furikake|za'?atar)\b/,
+    /\b(?:wheat(?!-free\b)|flour|bread|breadcrumbs|panko|brioche|challah|buns?|(?:dinner|hoagie|sub|kaiser|sandwich|bread|hot dog) rolls?|english muffins?|pizza dough|paratha|roti|chapatis?|gingersnaps?|pasta|spaghetti|penne|linguine|fettuccine|macaroni|lasagna|ziti|rigatoni|orzo|fusilli|rotini|farfalle|bucatini|tagliatelle|pappardelle|orecchiette|noodles?|couscous|bulgur|farro|semolina|tortillas?|pitas?|naan|baguette|croutons?|soy sauce|seitan|udon|ramen|dumpling wrappers?|wonton wrappers?|pie crust|puff pastry|phyllo|crackers?|beer|ale|lager|stout|malt|barley|sourdough|croissants?|bagels?(?! seasoning)|ciabatta|focaccia|flatbreads?|shortbread|matzoh?|freekeh|spelt|farina|ladyfingers?|savoiardi|pretzels?|baklava|kataifi|filo|gyoza wrappers?|(?:egg|spring) roll wrappers?|b[ée]chamel|hoisin|teriyaki|ponzu|gochujang|ssamjang|doubanjiang)\b/,
+  soy: /\b(?:soy|soya|soybeans?|soymilk|tofu|edamame|miso|tempeh|soy sauce|tamari|shoyu|hoisin|teriyaki|ponzu|gochujang|ssamjang|doenjang|doubanjiang|black bean (?:garlic )?(?:sauce|paste)|natto|okara|yuba|kecap manis)\b/,
+  sesame: /\b(?:sesame|tahini|furikake|za'?atar|shichimi|togarashi|everything bagel seasoning|hummus|halvah?|dukkah|gomasio)\b/,
 };
 const NOT_AN_ALLERGEN =
-  /\b(?:coconut|oat|rice|almond|soy|cashew) (?:milk|cream|yogh?urt)\b|\bcream of (?:coconut|tartar)\b|\b(?:peanut|almond|cashew|sunflower|apple|cocoa|shea|nut|seed) butter\b|\bbutternut\b|\bbutter (?:beans|lettuce)\b|\beggplants?\b|\b(?:gluten-free|rice|glass|cellophane|soba|corn|sweet potato) (?:pasta|noodles|tortillas?|bread|flour|crackers?|panko)\b|\b(?:rice|corn|almond|coconut|chickpea|tapioca|potato|cassava) flour\b|\bcornbread\b|\bfish-free\b|\bwater chestnuts?\b|\bnutmeg\b|\bginger (?:beer|ale)\b|\broot beer\b|\bgluten-free (?:beer|ale|lager)\b|\bcream sherry\b|\boyster mushrooms?\b|\btortilla chips\b|\b(?:kombu|kelp|shiitake|mushroom|vegan) dashi\b/g;
+  /\b(?:coconut|oat|rice|almond|soy|cashew) (?:milk|cream|yogh?urt)\b|\bcream of (?:coconut|tartar)\b|\b(?:peanut|almond|cashew|sunflower|apple|cocoa|shea|nut|seed) butter\b|\bbutternut\b|\bbutter (?:beans|lettuce)\b|\beggplants?\b|\b(?:gluten-free|rice|glass|cellophane|soba|corn|sweet potato) (?:pasta|noodles|tortillas?|bread|flour|crackers?|panko)\b|\b(?:rice|corn|almond|coconut|chickpea|tapioca|potato|cassava) flour\b|\bcornbread\b|\bfish-free\b|\bwater chestnuts?\b|\bnutmeg\b|\bginger (?:beer|ale)\b|\broot beer\b|\bgluten-free (?:beer|ale|lager)\b|\bcream sherry\b|\boyster(?:,? (?:or|and) (?:king )?(?:oyster|straw|shiitake|cremini|button))? mushrooms?\b|\btortilla chips\b|\b(?:kombu|kelp|shiitake|mushroom|vegan) dashi\b/g;
 // "Vegan" rules out dairy, eggs, fish and shellfish, not wheat; a free-from word ("dairy-free", "nut-free") only the
 // allergen it names (as on the server).
 const NOT_THIS_ALLERGEN: Record<string, RegExp> = {

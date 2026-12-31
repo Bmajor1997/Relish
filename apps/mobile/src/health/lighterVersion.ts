@@ -31,6 +31,3 @@ export function bundled_lighter(id: string | null | undefined): LighterVersion |
   cache.set(id, found);
   return found;
 }
-
-/** Whether a dish has a lighter version to offer. */
-export const has_lighter = (id: string | null | undefined): boolean => bundled_lighter(id) !== null;

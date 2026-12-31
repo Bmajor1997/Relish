@@ -45,12 +45,6 @@ export function word_root(word: string): string {
 /** What is being searched: the roots of every word in it, to tell a word typed in full from part of one. */
 export type SearchIndex = { roots: Set<string> };
 
-export function search_index(texts: Iterable<string>): SearchIndex {
-  const roots = new Set<string>();
-  for (const text of texts) for (const w of search_words(text)) roots.add(word_root(w));
-  return { roots };
-}
-
 /** One query word, ready to compare. `whole` when it is a word in the index; `prefix` once a whole match failed. */
 export type Term = { word: string; root: string; whole: boolean };
 
@@ -69,11 +63,6 @@ export function term_matches(term: Term, words: readonly string[], prefix = !ter
 /** Whether every query word matches somewhere in the words. An empty query matches everything. */
 export function terms_match(terms: Term[], words: readonly string[], prefix?: boolean): boolean {
   return terms.every((t) => term_matches(t, words, prefix ?? !t.whole));
-}
-
-/** Convenience for one text: `query` against the words of `words`, with `index` deciding whole or partial words. */
-export function text_matches(query: string, words: readonly string[], index: SearchIndex): boolean {
-  return terms_match(query_terms(query, index), words);
 }
 
 /**

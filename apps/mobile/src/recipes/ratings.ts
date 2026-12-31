@@ -74,8 +74,11 @@ export function create_ratings(storage: KeyValueStorage, uid: string, send: Send
     return next;
   }
   async function read_all(): Promise<Record<string, Rating>> {
+    // A failed read is passed on, so a change stops instead of saving over the stored ratings; only data that can't be
+    // parsed (damaged) is read as empty.
+    const stored = await storage.getItem(ratings_storage_name(uid));
     try {
-      const raw = JSON.parse((await storage.getItem(ratings_storage_name(uid))) ?? "{}") as Record<string, unknown>;
+      const raw = JSON.parse(stored ?? "{}") as Record<string, unknown>;
       const out: Record<string, Rating> = {};
       for (const [key, value] of Object.entries(raw)) {
         const r = clean(value);
@@ -90,7 +93,7 @@ export function create_ratings(storage: KeyValueStorage, uid: string, send: Send
 
   const ratings = {
     async get(kind: Kind, dish: string): Promise<Rating | null> {
-      return (await read_all())[rating_key(kind, dish)] ?? null;
+      return (await read_all().catch((): Record<string, Rating> => ({})))[rating_key(kind, dish)] ?? null;
     },
     /** Keeps the rating on the phone. Send it with send_pending; the screen doesn't wait for the server. */
     async save(kind: Kind, dish: string, input: { stars: number; made: boolean; tags: RatingTag[]; note: string }): Promise<void> {
@@ -110,7 +113,8 @@ export function create_ratings(storage: KeyValueStorage, uid: string, send: Send
       state.sending = (async () => {
         while (true) {
           await state.writing;
-          const pending = Object.entries(await read_all()).find(([, rating]) => !rating.sent);
+          const kept = await read_all().catch(() => null);
+          const pending = kept && Object.entries(kept).find(([, rating]) => !rating.sent);
           if (!pending) return;
           const [key, r] = pending;
           const [kind, dish] = key.split("|") as [Kind, string];
@@ -119,14 +123,18 @@ export function create_ratings(storage: KeyValueStorage, uid: string, send: Send
           } catch {
             return;
           }
-          // Mark it sent only if it wasn't changed again while it was being sent.
-          await update(async () => {
+          // Mark it sent only if it wasn't changed again while it was being sent. Not marked: it is sent again next time.
+          const marked = await update(async () => {
             const latest = await read_all();
             if (JSON.stringify(latest[key]) === JSON.stringify(r)) {
               latest[key] = { ...latest[key], sent: true };
               await write_all(latest);
             }
-          });
+          }).then(
+            () => true,
+            () => false,
+          );
+          if (!marked) return;
         }
       })().finally(() => {
         state.sending = null;

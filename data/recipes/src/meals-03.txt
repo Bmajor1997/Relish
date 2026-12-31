@@ -267,6 +267,7 @@ W 60 | marinating
 # Simmer the remaining coconut milk with the peanut butter, curry paste and lime juice until smooth.
 # Grill the skewers 3 to 4 minutes per side until charred and cooked through (165°F).
 # Serve with the peanut sauce.
+T Some curry pastes contain shrimp. Check the label and use a shellfish-free paste if cooking for someone with a shellfish allergy.
 
 @ tom-yum-soup | Tom Yum Soup | 4 | 15 | 15 | shellfish, fish | Hot and sour Thai shrimp soup with lemongrass, galangal and lime leaves.
 - 4 | cups | chicken or shrimp stock
@@ -300,6 +301,7 @@ W 60 | marinating
 # Add the beef, the rest of the coconut milk, 1 cup water and the cinnamon. Simmer 1 hour.
 # Add the potatoes and onion and simmer 25 minutes until tender.
 # Season with the fish sauce, sugar and tamarind, and stir in the peanuts. Serve with rice.
+T Some curry pastes contain shrimp. Check the label and use a shellfish-free paste if cooking for someone with a shellfish allergy.
 
 @ nasi-goreng | Nasi Goreng | 4 | 15 | 15 | eggs, fish, shellfish, soy, wheat | Indonesian fried rice with sweet soy sauce and shrimp paste, topped with a fried egg.
 - 4 | cups | cooked day-old rice
@@ -423,7 +425,8 @@ T Eggs fried with runny yolks aren't fully cooked. For anyone pregnant, older or
 - 1 | | corn tortilla, torn
 - 1 | slice | bread, torn
 - 2 | | tomatoes, roasted
-- 1/2 | | onion and 3 garlic cloves, roasted
+- 1/2 | | onion, roasted
+- 3 | cloves | garlic, roasted
 - 1/2 | tsp | each cinnamon, cloves and cumin
 - 2 | oz | dairy-free Mexican chocolate (such as Ibarra)
 - 3 | cups | chicken broth

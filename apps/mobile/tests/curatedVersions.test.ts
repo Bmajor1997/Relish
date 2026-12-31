@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import recipes from "../src/recipes/collection.json";
 import { COLLECTION } from "../src/recipes/collectionPhotos";
-import { allergens_in, curated_non_alcoholic, curated_version } from "../src/recipes/curatedVersions";
+import { alcohol_free_measure, allergens_in, curated_non_alcoholic, curated_version } from "../src/recipes/curatedVersions";
 import { diet_profile } from "../src/recipes/diets";
 import { parse_recipe } from "../src/recipes/parse";
 import { camera_area } from "../src/camera/cameraOptions";
@@ -329,4 +329,36 @@ it("corrects the audited written alternatives without requiring the network", ()
   expect(coquito.steps.join(" ")).toContain("alcohol-free vanilla flavoring");
   expect(coquito.steps.join(" ")).not.toContain("vanilla extract");
   expect(curated_non_alcoholic(parse_recipe(recipes["test-pilot"]))).not.toBeNull();
+});
+
+describe("audited alcohol-free drinks", () => {
+  it("uses both measured alcohol-free Snakebite ingredients and leaves the hard apple cider out", () => {
+    const result = alcohol_free_measure(parse_recipe(recipes.snakebite));
+    expect(result?.version.cocktail?.alcoholic).toBe(false);
+    expect(result?.version.steps.join(" ")).not.toMatch(/hard (?:apple )?cider/i);
+    expect(result?.ingredients).toEqual([
+      { amount: "8", unit: "oz", item: "alcohol-free lager" },
+      { amount: "8", unit: "oz", item: "sparkling apple juice" },
+    ]);
+  });
+
+  it("rejects a written version that adds hard cider after telling the cook to skip a spirit", () => {
+    const recipe = parse_recipe(recipes.snakebite);
+    recipe.cocktail!.non_alcoholic_version = "Mix sparkling apple juice without the lager and add hard apple cider.";
+    expect(curated_non_alcoholic(recipe)).toBeNull();
+  });
+
+  it("keeps the Illegal's omitted raw egg out of its displayed and measured ingredients", () => {
+    const result = alcohol_free_measure(parse_recipe(recipes.illegal));
+    expect(result?.version.steps.join(" ")).toContain("Leave out the egg white");
+    expect(result?.version.steps.join(" ")).not.toMatch(/1 tsp egg white/i);
+    expect(result?.version.allergens).not.toContain("eggs");
+    expect(result?.ingredients.some((ingredient) => /egg white/i.test(ingredient.item))).toBe(false);
+  });
+
+  it("serves the written Horse's Neck offline with ginger ale and lemon peel", () => {
+    const result = alcohol_free_measure(parse_recipe(recipes["horse-s-neck"]));
+    expect(result?.version.steps).toEqual(["Pour 4 oz ginger ale over ice in a highball and garnish with a long lemon-peel spiral."]);
+    expect(result?.ingredients).toEqual([{ amount: "4", unit: "oz", item: "ginger ale" }]);
+  });
 });

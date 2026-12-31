@@ -679,7 +679,6 @@ const create_styles = (colors: Palette) =>
       fontSize: 16,
     },
     addButton: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" },
-    planLink: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start", marginTop: 4 },
     recipeLink: {
       flexDirection: "row",
       alignItems: "center",

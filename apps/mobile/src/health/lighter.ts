@@ -24,15 +24,6 @@ export function is_meaningfully_lighter(regular: NutrientValues, lighter: Nutrie
   return protein_drop <= LIGHTER_MAX_PROTEIN_DROP;
 }
 
-/**
- * "Lighter: 420 calories (was 610) · 3 g more fiber". With calories hidden it leads with saturated fat or sugar
- * instead: "Lighter: 6 g less saturated fat · 3 g more fiber".
- */
-export function lighter_comparison(regular: NutrientValues, lighter: NutrientValues, show_calories = true): string {
-  const parts = lighter_parts(regular, lighter, show_calories, "calories");
-  return parts.length ? `Lighter: ${parts.join(" · ")}` : "Lighter";
-}
-
 /** The "Want it lighter?" row's detail: "420 cal (was 610) · 3 g more fiber" (or "calories" to be read aloud). */
 export function lighter_detail(
   regular: NutrientValues,

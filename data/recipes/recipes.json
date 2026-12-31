@@ -1497,7 +1497,12 @@
     {
      "amount": "1 1/2",
      "unit": "cups",
-     "item": "coconut milk, plus 1/4 cup thick coconut cream for topping"
+     "item": "coconut milk"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "thick coconut cream, for topping"
     },
     {
      "amount": "1",
@@ -1620,7 +1625,12 @@
      {
       "amount": "1 1/2",
       "unit": "cups",
-      "item": "coconut milk, plus 1/4 cup thick coconut cream for topping"
+      "item": "coconut milk"
+     },
+     {
+      "amount": "1/4",
+      "unit": "cup",
+      "item": "thick coconut cream, for topping"
      },
      {
       "amount": "1",
@@ -1740,7 +1750,12 @@
      {
       "amount": "1 1/2",
       "unit": "cups",
-      "item": "coconut milk, plus 1/4 cup thick coconut cream for topping"
+      "item": "coconut milk"
+     },
+     {
+      "amount": "1/4",
+      "unit": "cup",
+      "item": "thick coconut cream, for topping"
      },
      {
       "amount": "1",
@@ -2137,7 +2152,7 @@
     "glass": "highball glass",
     "garnish": "apple slice",
     "alcoholic": true,
-    "non_alcoholic_version": "replace whiskey with 1 1/2 oz additional non-alcoholic apple cider."
+    "non_alcoholic_version": "Replace whiskey with 1 1/2 oz additional non-alcoholic apple cider."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -4935,7 +4950,12 @@
     {
      "amount": "2",
      "unit": "sprigs",
-     "item": "thyme and 1 bay leaf"
+     "item": "thyme"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "bay leaf"
     },
     {
      "amount": "2",
@@ -6795,7 +6815,12 @@
      {
       "amount": "1",
       "unit": "lb",
-      "item": "smoked tofu, cubed, and 2 tsp smoked paprika"
+      "item": "smoked tofu, cubed"
+     },
+     {
+      "amount": "2",
+      "unit": "tsp",
+      "item": "smoked paprika"
      },
      {
       "amount": "1",
@@ -6915,7 +6940,12 @@
      {
       "amount": "1",
       "unit": "lb",
-      "item": "smoked tofu, cubed, and 2 tsp smoked paprika"
+      "item": "smoked tofu, cubed"
+     },
+     {
+      "amount": "2",
+      "unit": "tsp",
+      "item": "smoked paprika"
      },
      {
       "amount": "1",
@@ -7959,7 +7989,7 @@
     "glass": "rocks glass",
     "garnish": "blackberry and sage",
     "alcoholic": true,
-    "non_alcoholic_version": "use 2 oz alcohol-free whiskey alternative."
+    "non_alcoholic_version": "Use 2 oz alcohol-free whiskey alternative."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -8293,7 +8323,7 @@
     "glass": "highball glass",
     "garnish": "",
     "alcoholic": true,
-    "non_alcoholic_version": "use alcohol-free tequila alternative."
+    "non_alcoholic_version": "Use alcohol-free tequila alternative."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -8742,7 +8772,7 @@
     "glass": "highball glass",
     "garnish": "",
     "alcoholic": true,
-    "non_alcoholic_version": "use an alcohol-free gin alternative."
+    "non_alcoholic_version": "Use an alcohol-free gin alternative."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -9057,7 +9087,12 @@
     {
      "amount": "1/2",
      "unit": "tsp",
-     "item": "ground black pepper, plus 1 tsp for the dip"
+     "item": "ground black pepper"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "ground black pepper, for the dip"
     },
     {
      "amount": "3",
@@ -9507,7 +9542,12 @@
     {
      "amount": "1/4",
      "unit": "cup",
-     "item": "olive oil, plus 1/3 cup for the rouille"
+     "item": "olive oil"
+    },
+    {
+     "amount": "1/3",
+     "unit": "cup",
+     "item": "olive oil, for the rouille"
     },
     {
      "amount": "1",
@@ -9527,7 +9567,12 @@
     {
      "amount": "6",
      "unit": "cloves",
-     "item": "garlic, minced, plus 2 cloves for the rouille"
+     "item": "garlic, minced"
+    },
+    {
+     "amount": "2",
+     "unit": "cloves",
+     "item": "garlic, for the rouille"
     },
     {
      "amount": "3",
@@ -13322,9 +13367,14 @@
      "item": "ginger, half sliced and half cut into fine matchsticks"
     },
     {
-     "amount": "4",
+     "amount": "2",
      "unit": "",
-     "item": "green onions, 2 whole and 2 cut into fine shreds"
+     "item": "green onions, left whole"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "green onions, cut into fine shreds"
     },
     {
      "amount": "1/2",
@@ -14586,7 +14636,12 @@
     {
      "amount": "1",
      "unit": "",
-     "item": "head garlic, halved crosswise, plus 4 cloves minced"
+     "item": "head garlic, halved crosswise"
+    },
+    {
+     "amount": "4",
+     "unit": "cloves",
+     "item": "garlic, minced"
     },
     {
      "amount": "2",
@@ -16525,7 +16580,12 @@
     {
      "amount": "1/3",
      "unit": "cup",
-     "item": "powdered sugar, plus 2 tbsp for dusting"
+     "item": "powdered sugar"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "powdered sugar, for dusting"
     },
     {
      "amount": "8",
@@ -18132,7 +18192,9 @@
    ],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-   "tips": [],
+   "tips": [
+    "Some curry pastes contain shrimp. Check the label and use a shellfish-free paste if cooking for someone with a shellfish allergy."
+   ],
    "make_ahead": "",
    "variations": []
   }
@@ -19213,7 +19275,12 @@
     {
      "amount": "1 1/2",
      "unit": "tsp",
-     "item": "salt and 1 tsp black pepper"
+     "item": "salt"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "black pepper"
     },
     {
      "amount": "",
@@ -19256,7 +19323,12 @@
      {
       "amount": "3",
       "unit": "lb",
-      "item": "extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained"
+      "item": "extra-firm tofu, pressed and cut into thick slabs"
+     },
+     {
+      "amount": "1",
+      "unit": "can (15 oz)",
+      "item": "chickpeas, drained"
      },
      {
       "amount": "4",
@@ -19316,7 +19388,12 @@
      {
       "amount": "1 1/2",
       "unit": "tsp",
-      "item": "salt and 1 tsp black pepper"
+      "item": "salt"
+     },
+     {
+      "amount": "1",
+      "unit": "tsp",
+      "item": "black pepper"
      },
      {
       "amount": "",
@@ -19357,7 +19434,12 @@
      {
       "amount": "3",
       "unit": "lb",
-      "item": "extra-firm tofu, pressed and cut into thick slabs, plus 1 can (15 oz) chickpeas, drained"
+      "item": "extra-firm tofu, pressed and cut into thick slabs"
+     },
+     {
+      "amount": "1",
+      "unit": "can (15 oz)",
+      "item": "chickpeas, drained"
      },
      {
       "amount": "4",
@@ -19417,7 +19499,12 @@
      {
       "amount": "1 1/2",
       "unit": "tsp",
-      "item": "salt and 1 tsp black pepper"
+      "item": "salt"
+     },
+     {
+      "amount": "1",
+      "unit": "tsp",
+      "item": "black pepper"
      },
      {
       "amount": "",
@@ -20553,7 +20640,12 @@
     {
      "amount": "1/3",
      "unit": "cup",
-     "item": "sugar, plus 2 tbsp for the dishes"
+     "item": "sugar"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "sugar, for the dishes"
     },
     {
      "amount": "6",
@@ -22234,7 +22326,7 @@
     "glass": "highball glass",
     "garnish": "",
     "alcoholic": true,
-    "non_alcoholic_version": "replace rum with 1 1/2 oz coconut water."
+    "non_alcoholic_version": "Replace rum with 1 1/2 oz coconut water."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -22921,7 +23013,12 @@
     {
      "amount": "2",
      "unit": "sprigs",
-     "item": "thyme and 1 bay leaf"
+     "item": "thyme"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "bay leaf"
     },
     {
      "amount": "10",
@@ -22984,7 +23081,12 @@
     {
      "amount": "1",
      "unit": "cup",
-     "item": "all-purpose flour, plus 2 tbsp for dusting"
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "all-purpose flour, for dusting"
     },
     {
      "amount": "3",
@@ -24400,7 +24502,7 @@
     "glass": "rocks glass",
     "garnish": "orange peel",
     "alcoholic": true,
-    "non_alcoholic_version": "use alcohol-free whiskey alternative."
+    "non_alcoholic_version": "Use alcohol-free whiskey alternative."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -25683,7 +25785,7 @@
     "glass": "highball glass",
     "garnish": "cucumber",
     "alcoholic": true,
-    "non_alcoholic_version": "replace vodka with cold water or alcohol-free vodka alternative."
+    "non_alcoholic_version": "Replace vodka with cold water or alcohol-free vodka alternative."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -27799,7 +27901,9 @@
    ],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-   "tips": [],
+   "tips": [
+    "Injera is made from teff but many store-bought kinds also contain wheat or barley; check the label if you avoid gluten."
+   ],
    "make_ahead": "",
    "variations": []
   }
@@ -27940,7 +28044,7 @@
    ],
    "steps": [
     "Rub the duck legs all over with the salt and pepper. Put them in a dish with the garlic, thyme and bay leaves, cover and refrigerate for at least 8 hours or up to 24.",
-    "Heat the oven to 275°F. Rinse the cure off the duck and pat it very dry.",
+    "Heat the oven to 275°F. Wipe the cure off the duck with damp paper towels, then pat the legs dry.",
     "Put the legs snugly in a Dutch oven, skin side up, with the garlic and thyme from the cure. Melt the duck fat and pour it over to cover the legs.",
     "Bring just to a bare simmer on the stove, then cover and transfer to the oven. Cook for 2 1/2 to 3 hours, until the meat is very tender and pulls easily from the bone (well above 165°F).",
     "Lift out the legs. To serve now, heat a cast-iron skillet over medium heat with 1 tbsp of the fat and cook the legs skin side down for 8 to 10 minutes, until deep golden and crisp, then turn to warm through.",
@@ -27952,7 +28056,7 @@
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
    "tips": [
-    "Rinsing off the cure is important; otherwise the confit will be too salty.",
+    "Wipe away the excess cure so the confit does not turn too salty.",
     "Duck fat is sold in tubs at butchers and many supermarkets; lard can stretch it if you're short.",
     "Keep the curing duck refrigerated in a covered dish on the bottom shelf, away from foods eaten raw."
    ],
@@ -28019,7 +28123,12 @@
     {
      "amount": "3",
      "unit": "tbsp",
-     "item": "soy sauce and 1 tbsp rice vinegar, for dipping"
+     "item": "soy sauce, for dipping"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "rice vinegar, for dipping"
     }
    ],
    "steps": [
@@ -29604,7 +29713,9 @@
    ],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-   "tips": [],
+   "tips": [
+    "Injera is made from teff but many store-bought kinds also contain wheat or barley; check the label if you avoid gluten."
+   ],
    "make_ahead": "",
    "variations": []
   }
@@ -31092,6 +31203,7 @@
     "Serve with malt vinegar, lemon and tartar sauce."
    ],
    "allergens": [
+    "eggs",
     "fish",
     "wheat"
    ],
@@ -31306,7 +31418,12 @@
     {
      "amount": "1",
      "unit": "cup",
-     "item": "all-purpose flour, plus 1/4 cup for dusting"
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "all-purpose flour, for dusting"
     },
     {
      "amount": "1",
@@ -35289,7 +35406,7 @@
     "glass": "wine glass",
     "garnish": "rosemary sprig",
     "alcoholic": true,
-    "non_alcoholic_version": "replace gin with alcohol-free gin alternative."
+    "non_alcoholic_version": "Replace gin with alcohol-free gin alternative."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [
@@ -36971,12 +37088,22 @@
     {
      "amount": "3",
      "unit": "inch",
-     "item": "ginger, sliced, plus 2 tbsp finely grated ginger, divided"
+     "item": "ginger, sliced"
     },
     {
-     "amount": "6",
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "finely grated ginger, divided"
+    },
+    {
+     "amount": "3",
      "unit": "",
-     "item": "green onions, 3 whole and 3 finely chopped, divided"
+     "item": "green onions, left whole"
+    },
+    {
+     "amount": "3",
+     "unit": "",
+     "item": "green onions, finely chopped, divided"
     },
     {
      "amount": "4",
@@ -37951,7 +38078,7 @@
     "glass": "highball glass",
     "garnish": "",
     "alcoholic": true,
-    "non_alcoholic_version": "omit rum and add 1 1/2 oz chilled hibiscus tea."
+    "non_alcoholic_version": "Omit rum and add 1 1/2 oz chilled hibiscus tea."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -38358,7 +38485,12 @@
     {
      "amount": "3",
      "unit": "",
-     "item": "green onions, cut into 2-inch lengths, plus 1 sliced for garnish"
+     "item": "green onions, cut into 2-inch lengths"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "green onion, sliced, for garnish"
     },
     {
      "amount": "2",
@@ -38550,7 +38682,7 @@
     "glass": "highball glass",
     "garnish": "long lemon peel spiral",
     "alcoholic": true,
-    "non_alcoholic_version": "Ginger ale with a long lemon-peel spiral and no bitters (the original Horse's Neck)."
+    "non_alcoholic_version": "Pour 4 oz ginger ale over ice in a highball and garnish with a long lemon-peel spiral."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -38575,12 +38707,22 @@
     {
      "amount": "1",
      "unit": "tbsp",
-     "item": "soy sauce, plus 2 tbsp for the soup"
+     "item": "soy sauce"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "soy sauce, for the soup"
     },
     {
      "amount": "2",
      "unit": "tsp",
-     "item": "cornstarch, plus 3 tbsp for the soup"
+     "item": "cornstarch"
+    },
+    {
+     "amount": "3",
+     "unit": "tbsp",
+     "item": "cornstarch, for the soup"
     },
     {
      "amount": "4",
@@ -39609,7 +39751,7 @@
     "glass": "coupe",
     "garnish": "lime wheel",
     "alcoholic": true,
-    "non_alcoholic_version": "Shake 1 oz lime juice, 1/2 oz falernum syrup and 1 oz pineapple juice with ice, strain, and add 2 drops of liquid smoke if you like."
+    "non_alcoholic_version": "Shake 1 oz lime juice, 1/2 oz alcohol-free falernum syrup and 1 oz pineapple juice with ice, strain, and add 2 drops of liquid smoke if you like. Leave out the egg white."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [
@@ -39681,7 +39823,7 @@
      "glass": "coupe",
      "garnish": "lime wheel",
      "alcoholic": true,
-     "non_alcoholic_version": "Shake 1 oz lime juice, 1/2 oz falernum syrup and 1 oz pineapple juice with ice, strain, and add 2 drops of liquid smoke if you like."
+     "non_alcoholic_version": "Shake 1 oz lime juice, 1/2 oz alcohol-free falernum syrup and 1 oz pineapple juice with ice, strain, and add 2 drops of liquid smoke if you like. Leave out the egg white."
     },
     "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
     "tips": [
@@ -40339,7 +40481,12 @@
     {
      "amount": "2",
      "unit": "inch",
-     "item": "ginger and 2 inch galangal"
+     "item": "ginger"
+    },
+    {
+     "amount": "2",
+     "unit": "inch",
+     "item": "galangal"
     },
     {
      "amount": "10",
@@ -41087,7 +41234,7 @@
    "description": "Flaky golden turnovers tinted with turmeric and curry powder, filled with spicy, thyme-scented ground beef. Jamaica's favorite on-the-go lunch.",
    "servings": 10,
    "prep_minutes": 50,
-   "cook_minutes": 30,
+   "cook_minutes": 45,
    "ingredients": [
     {
      "amount": "3",
@@ -41187,8 +41334,8 @@
    ],
    "steps": [
     "Whisk the flour, 1 tsp of the curry powder, the turmeric and 1 tsp of the salt. Cut in the butter and shortening until pea-sized. Stir in the ice water until the dough holds together. Divide in 2, flatten and chill for 1 hour.",
-    "Heat the oil in a skillet over medium heat and cook the onion, green onions, Scotch bonnet chile and garlic for 5 minutes. Add the ground beef and cook, breaking it up, for 6 to 8 minutes, until it reaches 160°F.",
-    "Stir in the thyme, allspice, pepper, remaining 1 tsp curry powder and remaining 1/2 tsp salt. Add the breadcrumbs and broth and simmer for 5 minutes, until moist but not wet. Cool completely.",
+    "While the dough chills, heat the oil in a skillet over medium heat and cook the onion, green onions, Scotch bonnet chile and garlic for 5 minutes. Add the ground beef and cook, breaking it up, for 6 to 8 minutes, until it reaches 160°F.",
+    "Stir in the thyme, allspice, pepper, remaining 1 tsp curry powder and remaining 1/2 tsp salt. Add the breadcrumbs and broth and simmer for 5 minutes, until moist but not wet. Spread the filling on a plate and cool completely while the dough finishes chilling.",
     "Heat the oven to 400°F. Roll the dough 1/8 inch thick and cut 10 rounds of about 6 inches, rerolling scraps once.",
     "Put 1/4 cup filling on one half of each round, brush the edge with egg, fold over and crimp with a fork. Brush the tops with egg.",
     "Bake on parchment-lined sheet pans for 25 to 30 minutes, until golden and flaky."
@@ -42439,7 +42586,12 @@
     {
      "amount": "1/3",
      "unit": "cup",
-     "item": "chickpea flour (besan), plus 1 cup for the pakoras"
+     "item": "chickpea flour (besan)"
+    },
+    {
+     "amount": "1",
+     "unit": "cup",
+     "item": "chickpea flour (besan), for the pakoras"
     },
     {
      "amount": "1",
@@ -42793,7 +42945,12 @@
     {
      "amount": "1",
      "unit": "tsp",
-     "item": "kosher salt, plus 1 tbsp for the cooking water"
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "kosher salt, for the cooking water"
     },
     {
      "amount": "1/4",
@@ -45258,7 +45415,7 @@
    "description": "The classic Italian-American bake: a slow-simmered beef and sausage ragù, creamy herbed ricotta and three layers of melty mozzarella with crisp, browned edges.",
    "servings": 10,
    "prep_minutes": 45,
-   "cook_minutes": 75,
+   "cook_minutes": 115,
    "ingredients": [
     {
      "amount": "2",
@@ -45376,6 +45533,8 @@
     "Cover with foil (spray it with oil so the cheese doesn't stick) and bake 25 minutes. Uncover and bake 25 to 30 minutes more, until bubbling at the edges and browned on top. For extra browning, broil 2 minutes at the end.",
     "Let it rest at least 20 minutes before cutting. This lets the layers set so you get clean squares instead of a sloppy pile."
    ],
+   "wait_minutes": 20,
+   "wait_for": "resting the baked lasagna",
    "allergens": [
     "eggs",
     "milk",
@@ -45471,7 +45630,12 @@
     {
      "amount": "1",
      "unit": "tsp",
-     "item": "allspice and 1 tsp cinnamon"
+     "item": "allspice"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "cinnamon"
     },
     {
      "amount": "1/2",
@@ -45581,7 +45745,12 @@
     {
      "amount": "1/2",
      "unit": "cup",
-     "item": "powdered sugar, plus 2 tbsp for dusting"
+     "item": "powdered sugar"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "powdered sugar, for dusting"
     },
     {
      "amount": "2 1/4",
@@ -47698,7 +47867,12 @@
     {
      "amount": "1/2",
      "unit": "tsp",
-     "item": "garam masala, plus 1 tsp for the gravy"
+     "item": "garam masala"
+    },
+    {
+     "amount": "1",
+     "unit": "tsp",
+     "item": "garam masala, for the gravy"
     },
     {
      "amount": "1",
@@ -48043,7 +48217,7 @@
     "glass": "rocks glass",
     "garnish": "",
     "alcoholic": true,
-    "non_alcoholic_version": "substitute alcohol-free tequila and orange alternatives, or use orange juice for the liqueur."
+    "non_alcoholic_version": "Shake 1 oz mango purée, 1 oz orange juice, 3/4 oz lime juice and 1/4 oz agave syrup with ice. Strain over ice, top with 2 oz soda water and dust lightly with chile powder."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -48849,7 +49023,12 @@
      {
       "amount": "1",
       "unit": "lb",
-      "item": "finely chopped mushrooms and 1 cup cooked brown lentils"
+      "item": "finely chopped mushrooms"
+     },
+     {
+      "amount": "1",
+      "unit": "cup",
+      "item": "cooked brown lentils"
      },
      {
       "amount": "2",
@@ -48964,7 +49143,12 @@
      {
       "amount": "1",
       "unit": "lb",
-      "item": "finely chopped mushrooms and 1 cup cooked brown lentils"
+      "item": "finely chopped mushrooms"
+     },
+     {
+      "amount": "1",
+      "unit": "cup",
+      "item": "cooked brown lentils"
      },
      {
       "amount": "2",
@@ -49339,6 +49523,8 @@
     "Stretch half the dough into a 12-inch round, spread with tomato and top with mozzarella.",
     "Bake 6 to 8 minutes until blistered. Drizzle with oil and top with basil. Repeat with the rest."
    ],
+   "wait_minutes": 45,
+   "wait_for": "heating the pizza stone",
    "allergens": [
     "milk",
     "wheat"
@@ -49689,7 +49875,9 @@
    ],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-   "tips": [],
+   "tips": [
+    "Some curry pastes contain shrimp. Check the label and use a shellfish-free paste if cooking for someone with a shellfish allergy."
+   ],
    "make_ahead": "",
    "variations": []
   }
@@ -50081,7 +50269,12 @@
     {
      "amount": "1",
      "unit": "",
-     "item": "apple and 1 pear, diced"
+     "item": "apple, diced"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "pear, diced"
     },
     {
      "amount": "1",
@@ -50241,7 +50434,12 @@
     {
      "amount": "1",
      "unit": "",
-     "item": "white onion, halved, plus 1 finely chopped for serving"
+     "item": "white onion, halved"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "white onion, finely chopped, for serving"
     },
     {
      "amount": "6",
@@ -51850,7 +52048,12 @@
     {
      "amount": "3",
      "unit": "stalks",
-     "item": "lemongrass, bruised, plus 1 stalk finely chopped"
+     "item": "lemongrass, bruised"
+    },
+    {
+     "amount": "1",
+     "unit": "stalk",
+     "item": "lemongrass, finely chopped"
     },
     {
      "amount": "2",
@@ -51890,7 +52093,12 @@
     {
      "amount": "1",
      "unit": "tsp",
-     "item": "paprika and 1/2 tsp chili flakes"
+     "item": "paprika"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "chili flakes"
     },
     {
      "amount": "1/4",
@@ -51974,7 +52182,12 @@
      {
       "amount": "3",
       "unit": "stalks",
-      "item": "lemongrass, bruised, plus 1 stalk finely chopped"
+      "item": "lemongrass, bruised"
+     },
+     {
+      "amount": "1",
+      "unit": "stalk",
+      "item": "lemongrass, finely chopped"
      },
      {
       "amount": "2",
@@ -52014,7 +52227,12 @@
      {
       "amount": "1",
       "unit": "tsp",
-      "item": "paprika and 1/2 tsp chili flakes"
+      "item": "paprika"
+     },
+     {
+      "amount": "1/2",
+      "unit": "tsp",
+      "item": "chili flakes"
      },
      {
       "amount": "1/4",
@@ -52095,7 +52313,12 @@
      {
       "amount": "3",
       "unit": "stalks",
-      "item": "lemongrass, bruised, plus 1 stalk finely chopped"
+      "item": "lemongrass, bruised"
+     },
+     {
+      "amount": "1",
+      "unit": "stalk",
+      "item": "lemongrass, finely chopped"
      },
      {
       "amount": "2",
@@ -52135,7 +52358,12 @@
      {
       "amount": "1",
       "unit": "tsp",
-      "item": "paprika and 1/2 tsp chili flakes"
+      "item": "paprika"
+     },
+     {
+      "amount": "1/2",
+      "unit": "tsp",
+      "item": "chili flakes"
      },
      {
       "amount": "1/4",
@@ -52387,7 +52615,12 @@
     {
      "amount": "1/2",
      "unit": "",
-     "item": "onion and 3 garlic cloves, roasted"
+     "item": "onion, roasted"
+    },
+    {
+     "amount": "3",
+     "unit": "cloves",
+     "item": "garlic, roasted"
     },
     {
      "amount": "1/2",
@@ -52654,7 +52887,17 @@
      {
       "amount": "1",
       "unit": "lb",
-      "item": "finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu"
+      "item": "finely chopped cabbage, salted 10 minutes and squeezed dry"
+     },
+     {
+      "amount": "1",
+      "unit": "",
+      "item": "carrot, grated"
+     },
+     {
+      "amount": "7",
+      "unit": "oz",
+      "item": "crumbled firm tofu"
      },
      {
       "amount": "1",
@@ -52775,7 +53018,17 @@
      {
       "amount": "1",
       "unit": "lb",
-      "item": "finely chopped cabbage, salted 10 minutes and squeezed dry, plus 1 grated carrot and 7 oz crumbled firm tofu"
+      "item": "finely chopped cabbage, salted 10 minutes and squeezed dry"
+     },
+     {
+      "amount": "1",
+      "unit": "",
+      "item": "carrot, grated"
+     },
+     {
+      "amount": "7",
+      "unit": "oz",
+      "item": "crumbled firm tofu"
      },
      {
       "amount": "1",
@@ -53669,7 +53922,7 @@
    "description": "Greek baked layers of eggplant, spiced lamb sauce and creamy béchamel.",
    "servings": 8,
    "prep_minutes": 45,
-   "cook_minutes": 60,
+   "cook_minutes": 75,
    "ingredients": [
     {
      "amount": "3",
@@ -53739,11 +53992,13 @@
    ],
    "steps": [
     "Brush the eggplant with oil and roast at 425°F for 20 minutes until golden.",
-    "Brown the meat with the onion and garlic, add the tomatoes and spices and simmer 20 minutes.",
+    "While the eggplant roasts, brown the meat with the onion and garlic, add the tomatoes and spices and simmer 20 minutes.",
     "Melt the butter, whisk in the flour, then the milk and cook until thick. Off the heat, whisk in the yolks and half the cheese.",
     "Layer half the eggplant, the meat, then the rest of the eggplant in a dish. Pour over the béchamel and top with cheese.",
     "Bake at 350°F for 45 minutes until golden. Rest 20 minutes before cutting."
    ],
+   "wait_minutes": 20,
+   "wait_for": "resting the baked moussaka",
    "allergens": [
     "eggs",
     "milk",
@@ -54529,7 +54784,8 @@
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
    "tips": [
-    "Use quick-cooking barley for the stated timing; regular pearl barley needs longer cooking."
+    "Use quick-cooking barley for the stated timing; regular pearl barley needs longer cooking.",
+    "Barley contains gluten, so this dish isn't gluten-free even though it has no wheat."
    ],
    "make_ahead": "Refrigerate leftovers in a covered container for up to 3 days and reheat until steaming hot.",
    "variations": []
@@ -55571,7 +55827,12 @@
     {
      "amount": "",
      "unit": "",
-     "item": "ice, plus 1 large cube for serving"
+     "item": "ice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "large ice cube, for serving"
     }
    ],
    "steps": [
@@ -56615,7 +56876,12 @@
     {
      "amount": "",
      "unit": "",
-     "item": "ice, plus 1 large cube for serving"
+     "item": "ice"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "large ice cube, for serving"
     }
    ],
    "steps": [
@@ -58010,7 +58276,12 @@
     {
      "amount": "1/4",
      "unit": "",
-     "item": "white onion, plus 1/2 onion finely chopped, divided"
+     "item": "white onion"
+    },
+    {
+     "amount": "1/2",
+     "unit": "",
+     "item": "white onion, finely chopped, divided"
     },
     {
      "amount": "1/2",
@@ -58035,7 +58306,12 @@
     {
      "amount": "1",
      "unit": "tbsp",
-     "item": "vegetable oil, plus 2 tbsp for griddling"
+     "item": "vegetable oil"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "vegetable oil, for griddling"
     },
     {
      "amount": "6",
@@ -58834,7 +59110,12 @@
     {
      "amount": "1/2",
      "unit": "cup",
-     "item": "olive oil, for frying, plus 2 tbsp"
+     "item": "olive oil, for frying"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "olive oil, for the sauce"
     },
     {
      "amount": "4",
@@ -58913,7 +59194,12 @@
      {
       "amount": "1/2",
       "unit": "cup",
-      "item": "olive oil, for frying, plus 2 tbsp"
+      "item": "olive oil, for frying"
+     },
+     {
+      "amount": "2",
+      "unit": "tbsp",
+      "item": "olive oil, for the sauce"
      },
      {
       "amount": "4",
@@ -59472,7 +59758,12 @@
     {
      "amount": "1/4",
      "unit": "cup",
-     "item": "sugar, for the topping, plus 1 tbsp for sprinkling"
+     "item": "sugar, for the topping"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "sugar, for sprinkling"
     },
     {
      "amount": "2",
@@ -59624,7 +59915,7 @@
     "glass": "highball glass",
     "garnish": "thyme sprig",
     "alcoholic": true,
-    "non_alcoholic_version": "omit vodka and add 1 1/2 oz soda water."
+    "non_alcoholic_version": "Omit vodka and add 1 1/2 oz soda water."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -59771,7 +60062,7 @@
     "glass": "highball glass",
     "garnish": "",
     "alcoholic": true,
-    "non_alcoholic_version": "use alcohol-free whiskey alternative."
+    "non_alcoholic_version": "Use alcohol-free whiskey alternative."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -60346,6 +60637,8 @@
     "Slide the pizza onto the steel and bake 7 to 10 minutes, until the rim is puffed and charred in spots and the cheese is bubbling and browned. If your oven has a broiler, switch it on for the last minute.",
     "Rest 1 minute on a rack so the bottom stays crisp. Finish with olive oil, Parmesan, pepper flakes and basil, then repeat with the second pizza."
    ],
+   "wait_minutes": 45,
+   "wait_for": "heating the pizza stone",
    "allergens": [
     "milk",
     "wheat"
@@ -60762,7 +61055,12 @@
     {
      "amount": "4",
      "unit": "lb",
-     "item": "beef bones (knuckle and marrow), plus 1 lb oxtail if you can find it"
+     "item": "beef bones (knuckle and marrow)"
+    },
+    {
+     "amount": "1",
+     "unit": "lb",
+     "item": "oxtail (optional)"
     },
     {
      "amount": "1 1/2",
@@ -61318,7 +61616,7 @@
     "glass": "highball glass",
     "garnish": "lime wedge",
     "alcoholic": true,
-    "non_alcoholic_version": "replace rum with alcohol-free rum alternative."
+    "non_alcoholic_version": "Replace rum with alcohol-free rum alternative."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -64267,7 +64565,12 @@
     {
      "amount": "1/2",
      "unit": "tsp",
-     "item": "kosher salt, plus 1/2 tsp for the custard"
+     "item": "kosher salt"
+    },
+    {
+     "amount": "1/2",
+     "unit": "tsp",
+     "item": "kosher salt, for the custard"
     },
     {
      "amount": "1/2",
@@ -64443,12 +64746,22 @@
     {
      "amount": "1/4",
      "unit": "cup",
-     "item": "soy sauce, plus 2 tbsp for the eggs"
+     "item": "soy sauce"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "soy sauce, for the eggs"
     },
     {
      "amount": "3",
      "unit": "tbsp",
-     "item": "mirin, plus 1 tbsp for the eggs"
+     "item": "mirin"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "mirin, for the eggs"
     },
     {
      "amount": "1",
@@ -64668,7 +64981,12 @@
     {
      "amount": "6",
      "unit": "",
-     "item": "fresh raspberries, plus 2 to garnish"
+     "item": "fresh raspberries"
+    },
+    {
+     "amount": "2",
+     "unit": "",
+     "item": "fresh raspberries, to garnish"
     },
     {
      "amount": "1 1/2",
@@ -64733,7 +65051,12 @@
      {
       "amount": "6",
       "unit": "",
-      "item": "fresh raspberries, plus 2 to garnish"
+      "item": "fresh raspberries"
+     },
+     {
+      "amount": "2",
+      "unit": "",
+      "item": "fresh raspberries, to garnish"
      },
      {
       "amount": "1 1/2",
@@ -65270,10 +65593,12 @@
     "Heat the oven to 350°F and grease and line two 9-inch cake pans. Whisk the flour, cocoa, baking soda and salt.",
     "Whisk the sugar, oil and eggs until smooth, then the buttermilk, red food coloring, vinegar and 1 tsp of the vanilla.",
     "Stir the dry ingredients into the wet until just combined and divide between the pans.",
-    "Bake for 25 to 30 minutes, until a toothpick comes out clean. Cool for 10 minutes in the pans, then completely on a rack.",
+    "Bake for 25 to 30 minutes, until a toothpick comes out clean. Cool for 10 minutes in the pans, then turn the layers out onto racks and let them cool completely, about 1 hour.",
     "Beat the cream cheese and butter until smooth, then beat in the powdered sugar and remaining vanilla until fluffy.",
     "Spread frosting between the layers and over the top and sides of the cake. Refrigerate for 30 minutes before slicing."
    ],
+   "wait_minutes": 100,
+   "wait_for": "cooling the layers and chilling the frosted cake",
    "allergens": [
     "eggs",
     "milk",
@@ -65283,7 +65608,7 @@
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
    "tips": [
     "Gel food coloring gives a deep red with less liquid; use 2 tsp. Beet powder gives a natural, browner red.",
-    "Keep the cake refrigerated because of the cream cheese frosting; bring it to room temperature for 30 minutes before serving."
+    "Keep the cake refrigerated because of the cream cheese frosting; let slices stand for 30 minutes before serving if you prefer."
    ],
    "make_ahead": "Bake the layers up to 1 day ahead or freeze, well wrapped, for a month. The frosted cake keeps in the fridge for 4 days.",
    "variations": []
@@ -65573,6 +65898,8 @@
     "Add the butter, garlic and thyme and baste for 1 to 2 minutes, until 130°F inside for medium-rare.",
     "Rest 8 minutes before slicing."
    ],
+   "wait_minutes": 30,
+   "wait_for": "bringing the steaks to room temperature",
    "allergens": [
     "milk"
    ],
@@ -68465,25 +68792,29 @@
     }
    ],
    "steps": [
-    "Rinse the hens inside and out and pat dry. Stuff each with soaked rice, 1 ginseng root, 1 jujube and 4 garlic cloves. Don't pack it too tightly.",
+    "Pat the hens dry with paper towels. Stuff each with soaked rice, 1 ginseng root, 1 jujube and 4 garlic cloves. Don't pack it too tightly.",
     "Cross the legs and tie them, or tuck one leg through a small slit in the other, to keep the stuffing in.",
     "Put the hens in a pot with the water, ginger, the rest of the garlic and jujubes, and any leftover rice.",
-    "Bring to a boil, skim, then simmer, covered, for 50 to 60 minutes, until the meat pulls easily from the bone and the rice is soft.",
+    "Bring to a boil, skim, then simmer, covered, for 50 to 60 minutes, until a food thermometer reads at least 165°F in the thickest part of the breast, the innermost thigh and wing, and the center of the rice stuffing.",
     "Serve each hen in a large bowl of broth, scattered with green onion. Season with salt and pepper at the table and eat with kimchi."
    ],
    "wait_minutes": 60,
    "wait_for": "soaking the rice",
-   "allergens": [],
+   "allergens": [
+    "fish",
+    "shellfish"
+   ],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
    "tips": [
     "Leave room for the rice to swell or it will burst out of the hen.",
     "Samgyetang is seasoned by each diner at the table, so the broth is cooked without salt.",
+    "Most kimchi is made with fish sauce or salted shrimp. Check the jar if anyone has a fish or shellfish allergy.",
     "Look for samgyetang kits at Korean markets; they bundle the rice, jujubes and dried ginseng."
    ],
    "make_ahead": "Keeps 3 days in the fridge; reheat gently. Leftover broth makes a lovely rice porridge.",
    "variations": [
-    "Use a 3-lb whole chicken for 4 people and simmer 1 hour 15 minutes."
+    "Use a 3-lb whole chicken for 4 people and simmer about 1 hour 15 minutes, checking the same internal temperatures."
    ]
   },
   "variants": {
@@ -68557,14 +68888,14 @@
      {
       "amount": "",
       "unit": "",
-      "item": "radish kimchi, to serve"
+      "item": "vegan radish kimchi, to serve"
      }
     ],
     "steps": [
      "Simmer the water with the shiitake, kombu, ginseng, ginger, garlic and jujubes for 20 minutes. Remove the kombu.",
      "Add the soaked rice and simmer 20 minutes, stirring now and then, until the rice is soft and the broth turns cloudy and silky.",
      "Add the king oyster mushrooms and tofu and simmer 5 minutes more.",
-     "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with kimchi."
+     "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with the vegan kimchi."
     ],
     "wait_minutes": 60,
     "wait_for": "soaking the rice",
@@ -68574,6 +68905,7 @@
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "tips": [
+     "Most kimchi is made with fish sauce or salted shrimp, so check that the jar says vegan.",
      "The shiitake and kombu build a deep, savory broth in place of the chicken."
     ],
     "make_ahead": "Keeps 3 days in the fridge; add a splash of water when reheating, as the rice thickens it.",
@@ -68649,14 +68981,14 @@
      {
       "amount": "",
       "unit": "",
-      "item": "radish kimchi, to serve"
+      "item": "vegan radish kimchi, to serve"
      }
     ],
     "steps": [
      "Simmer the water with the shiitake, kombu, ginseng, ginger, garlic and jujubes for 20 minutes. Remove the kombu.",
      "Add the soaked rice and simmer 20 minutes, stirring now and then, until the rice is soft and the broth turns cloudy and silky.",
      "Add the king oyster mushrooms and tofu and simmer 5 minutes more.",
-     "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with kimchi."
+     "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with the vegan kimchi."
     ],
     "wait_minutes": 60,
     "wait_for": "soaking the rice",
@@ -68666,6 +68998,7 @@
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "tips": [
+     "Most kimchi is made with fish sauce or salted shrimp, so check that the jar says vegan.",
      "The shiitake and kombu build a deep, savory broth in place of the chicken."
     ],
     "make_ahead": "Keeps 3 days in the fridge; add a splash of water when reheating, as the rice thickens it.",
@@ -69518,7 +69851,12 @@
     {
      "amount": "1/2",
      "unit": "cup",
-     "item": "sugar, plus 1 tbsp for sprinkling"
+     "item": "sugar"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "sugar, for sprinkling"
     },
     {
      "amount": "2",
@@ -72302,7 +72640,7 @@
     "glass": "pint glass",
     "garnish": "",
     "alcoholic": true,
-    "non_alcoholic_version": "Mix non-alcoholic lager with sparkling apple juice."
+    "non_alcoholic_version": "Mix 8 oz alcohol-free lager and 8 oz sparkling apple juice in a chilled pint glass. Check the label for 0.0% ABV."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [
@@ -73240,7 +73578,12 @@
     {
      "amount": "1",
      "unit": "tbsp",
-     "item": "kosher salt, plus 2 tsp for the flour"
+     "item": "kosher salt"
+    },
+    {
+     "amount": "2",
+     "unit": "tsp",
+     "item": "kosher salt, for the flour"
     },
     {
      "amount": "2",
@@ -74806,7 +75149,7 @@
     "glass": "rocks glass",
     "garnish": "",
     "alcoholic": true,
-    "non_alcoholic_version": "use an alcohol-free tequila alternative."
+    "non_alcoholic_version": "Use an alcohol-free tequila alternative."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -74968,7 +75311,12 @@
     {
      "amount": "3",
      "unit": "tbsp",
-     "item": "sugar, for the biscuits, plus 1 tbsp for sprinkling"
+     "item": "sugar, for the biscuits"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "sugar, for sprinkling"
     },
     {
      "amount": "1",
@@ -74988,7 +75336,12 @@
     {
      "amount": "1",
      "unit": "cup",
-     "item": "heavy cream, for the biscuits, plus 2 tbsp for brushing"
+     "item": "heavy cream, for the biscuits"
+    },
+    {
+     "amount": "2",
+     "unit": "tbsp",
+     "item": "heavy cream, for brushing"
     },
     {
      "amount": "1 1/2",
@@ -76095,7 +76448,12 @@
     {
      "amount": "1",
      "unit": "cup",
-     "item": "fresh or canned pineapple chunks, plus 6 thin rounds of fresh pineapple for grilling"
+     "item": "fresh or canned pineapple chunks"
+    },
+    {
+     "amount": "6",
+     "unit": "",
+     "item": "fresh pineapple rounds, thinly sliced, for grilling"
     },
     {
      "amount": "2",
@@ -76110,7 +76468,12 @@
     {
      "amount": "1/2",
      "unit": "",
-     "item": "white onion, plus 1/2 onion finely chopped, to serve"
+     "item": "white onion"
+    },
+    {
+     "amount": "1/2",
+     "unit": "",
+     "item": "white onion, finely chopped, to serve"
     },
     {
      "amount": "3",
@@ -76240,7 +76603,12 @@
     {
      "amount": "3",
      "unit": "",
-     "item": "star anise and 1 cinnamon stick"
+     "item": "star anise"
+    },
+    {
+     "amount": "1",
+     "unit": "",
+     "item": "cinnamon stick"
     },
     {
      "amount": "1 1/2",
@@ -76907,7 +77275,12 @@
     {
      "amount": "1",
      "unit": "cup",
-     "item": "all-purpose flour, plus 1/4 cup for dusting"
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1/4",
+     "unit": "cup",
+     "item": "all-purpose flour, for dusting"
     },
     {
      "amount": "1",
@@ -77015,7 +77388,12 @@
      {
       "amount": "1",
       "unit": "cup",
-      "item": "all-purpose flour, plus 1/4 cup for dusting"
+      "item": "all-purpose flour"
+     },
+     {
+      "amount": "1/4",
+      "unit": "cup",
+      "item": "all-purpose flour, for dusting"
      },
      {
       "amount": "1",
@@ -77117,7 +77495,12 @@
      {
       "amount": "1",
       "unit": "cup",
-      "item": "all-purpose flour, plus 1/4 cup for dusting"
+      "item": "all-purpose flour"
+     },
+     {
+      "amount": "1/4",
+      "unit": "cup",
+      "item": "all-purpose flour, for dusting"
      },
      {
       "amount": "1/4",
@@ -77608,7 +77991,7 @@
     }
    ],
    "steps": [
-    "Fry the curry paste in the oil and a few spoonfuls of thick coconut cream until fragrant.",
+    "Fry the curry paste in the oil and 2 tbsp of the thick cream skimmed from the listed can of coconut milk (use 2 tbsp coconut milk if it has not separated) until fragrant.",
     "Add the chicken and cook 3 minutes.",
     "Add the rest of the coconut milk, eggplant and lime leaves and simmer 10 minutes, until the chicken reaches 165°F.",
     "Add the pepper and season with fish sauce and sugar.",
@@ -77619,7 +78002,9 @@
    ],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-   "tips": [],
+   "tips": [
+    "Some curry pastes contain shrimp. Check the label and use a shellfish-free paste if cooking for someone with a shellfish allergy."
+   ],
    "make_ahead": "",
    "variations": []
   }
@@ -77695,7 +78080,7 @@
     }
    ],
    "steps": [
-    "Fry the curry paste and curry powder in some coconut cream until fragrant.",
+    "Fry the curry paste and curry powder in 2 tbsp of the thick cream skimmed from one of the listed cans of coconut milk (use 2 tbsp coconut milk if it has not separated) until fragrant.",
     "Add the chicken, the rest of the coconut milk and the broth, and simmer 30 minutes.",
     "Season with fish sauce and sugar.",
     "Fry a handful of the noodles until crisp. Boil the rest.",
@@ -77709,7 +78094,9 @@
    ],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-   "tips": [],
+   "tips": [
+    "Some curry pastes contain shrimp. Check the label and use a shellfish-free paste if cooking for someone with a shellfish allergy."
+   ],
    "make_ahead": "",
    "variations": []
   }
@@ -78066,7 +78453,12 @@
     {
      "amount": "3",
      "unit": "",
-     "item": "chipotles in adobo, plus 1 tbsp adobo sauce"
+     "item": "chipotles in adobo"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "adobo sauce (from the can of chipotles)"
     },
     {
      "amount": "1",
@@ -78403,7 +78795,12 @@
     {
      "amount": "1",
      "unit": "cup",
-     "item": "all-purpose flour, plus 1 tbsp for the gravy"
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1",
+     "unit": "tbsp",
+     "item": "all-purpose flour, for the gravy"
     },
     {
      "amount": "1/2",
@@ -82544,7 +82941,7 @@
     "glass": "highball glass",
     "garnish": "",
     "alcoholic": true,
-    "non_alcoholic_version": "omit rum and add 1 1/2 oz soda water."
+    "non_alcoholic_version": "Omit rum and add 1 1/2 oz soda water."
    },
    "note": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
    "tips": [],
@@ -83655,6 +84052,7 @@
     "Serve with a final brush of tare and a sprinkle of shichimi togarashi, if you like."
    ],
    "allergens": [
+    "sesame",
     "soy",
     "wheat"
    ],

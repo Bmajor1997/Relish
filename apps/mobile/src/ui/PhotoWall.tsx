@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from "react-native";
 import { usePreferences } from "../settings/PreferencesProvider";
 import { useOpenWallDish } from "../recipes/useOpenWallDish";
-import { useTheme, useThemedStyles, type Palette } from "./theme";
+import { useTheme, useThemedStyles } from "./theme";
 import { row_motion, WALL_GAP, WALL_TILE } from "./wallMotion";
 import { WALL_ROWS, type WallPhoto } from "./wallPhotos";
 import { pressed_style } from "./pressed";
@@ -138,11 +138,10 @@ export function PhotoWall({ scrolling = false }: { scrolling?: boolean }) {
   );
 }
 
-const create_styles = (colors: Palette) =>
+const create_styles = () =>
   StyleSheet.create({
     wrap: { marginTop: 20 },
     wall: { height: 2 * WALL_TILE + WALL_GAP, overflow: "hidden" },
     row: { flexDirection: "row", gap: WALL_GAP, marginBottom: WALL_GAP },
-    tile: { width: WALL_TILE, height: WALL_TILE, borderRadius: 16, backgroundColor: colors.surface },
     caption: { paddingHorizontal: 20, marginTop: 12 },
   });

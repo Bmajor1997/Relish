@@ -4,7 +4,8 @@
 - 1 | | small Japanese eggplant, cut into 1/4-inch slices
 - 8 | | shiitake mushrooms, stems removed
 - 1 | | small zucchini, cut into 1/4-inch slices
-- 1 | cup | all-purpose flour, plus 1/4 cup for dusting
+- 1 | cup | all-purpose flour
+- 1/4 | cup | all-purpose flour, for dusting
 - 1 | | large cold egg
 - 3/4 | cup | ice-cold water, plus a few ice cubes
 - 2 | quarts | vegetable or canola oil, for frying
@@ -32,7 +33,8 @@ V Add onion rings, green beans, kabocha squash or shiso leaves.
 - 12 | | shiitake mushrooms, stems removed
 - 1 | | small zucchini, cut into 1/4-inch slices
 - 1 | | small onion, cut into 1/2-inch rings
-- 1 | cup | all-purpose flour, plus 1/4 cup for dusting
+- 1 | cup | all-purpose flour
+- 1/4 | cup | all-purpose flour, for dusting
 - 1 | | large cold egg
 - 3/4 | cup | ice-cold water, plus a few ice cubes
 - 2 | quarts | vegetable or canola oil, for frying
@@ -54,7 +56,8 @@ V Add onion rings, green beans, kabocha squash or shiso leaves.
 - 12 | | shiitake mushrooms, stems removed
 - 1 | | small zucchini, cut into 1/4-inch slices
 - 1 | | small onion, cut into 1/2-inch rings
-- 1 | cup | all-purpose flour, plus 1/4 cup for dusting
+- 1 | cup | all-purpose flour
+- 1/4 | cup | all-purpose flour, for dusting
 - 1/4 | cup | cornstarch
 - 1 | cup | ice-cold sparkling water, plus a few ice cubes
 - 2 | quarts | vegetable or canola oil, for frying
@@ -143,7 +146,7 @@ T Start with 1 tablespoon of miso per cup of broth and add more to taste. Brands
 S Make the kombu and shiitake broth up to 3 days ahead and keep it in the fridge. Add the miso and tofu just before serving.
 @@ vegan = vegetarian
 
-@ yakitori | Yakitori (Chicken and Scallion Skewers) | 4 | 30 | 15 | soy, wheat | Japanese grilled chicken skewers, called negima: juicy thigh meat threaded with scallion and brushed with a sweet, glossy soy and mirin tare.
+@ yakitori | Yakitori (Chicken and Scallion Skewers) | 4 | 30 | 15 | sesame, soy, wheat | Japanese grilled chicken skewers, called negima: juicy thigh meat threaded with scallion and brushed with a sweet, glossy soy and mirin tare.
 - 1 1/2 | lb | boneless, skinless chicken thighs, cut into 1-inch pieces
 - 8 | | thick scallions, white and light green parts cut into 1-inch lengths, greens kept
 - 1/2 | cup | soy sauce

@@ -7,24 +7,26 @@
 - 2 | | bay leaves, crumbled
 - 4 | cups | duck fat, for frying and confiting
 # Rub the duck legs all over with the salt and pepper. Put them in a dish with the garlic, thyme and bay leaves, cover and refrigerate for at least 8 hours or up to 24.
-# Heat the oven to 275°F. Rinse the cure off the duck and pat it very dry.
+# Heat the oven to 275°F. Wipe the cure off the duck with damp paper towels, then pat the legs dry.
 # Put the legs snugly in a Dutch oven, skin side up, with the garlic and thyme from the cure. Melt the duck fat and pour it over to cover the legs.
 # Bring just to a bare simmer on the stove, then cover and transfer to the oven. Cook for 2 1/2 to 3 hours, until the meat is very tender and pulls easily from the bone (well above 165°F).
 # Lift out the legs. To serve now, heat a cast-iron skillet over medium heat with 1 tbsp of the fat and cook the legs skin side down for 8 to 10 minutes, until deep golden and crisp, then turn to warm through.
 # Strain the fat and keep it in the fridge for roasting potatoes or another batch of confit.
 W 480 | curing the duck
-T Rinsing off the cure is important; otherwise the confit will be too salty.
+T Wipe away the excess cure so the confit does not turn too salty.
 T Duck fat is sold in tubs at butchers and many supermarkets; lard can stretch it if you're short.
 T Keep the curing duck refrigerated in a covered dish on the bottom shelf, away from foods eaten raw.
 S To preserve, cool the legs completely submerged in their strained fat, cover and refrigerate for up to 2 weeks. Crisp and heat until 165°F before serving.
 V Serve with potatoes roasted in the duck fat and a sharp frisée salad.
 
 @ bouillabaisse | Bouillabaisse | 6 | 45 | 60 | fish, shellfish, wheat | Marseille's legendary fish stew: several kinds of fish and mussels poached in a saffron, fennel and orange-scented tomato broth, served with toasted baguette and a garlicky potato rouille.
-- 1/4 | cup | olive oil, plus 1/3 cup for the rouille
+- 1/4 | cup | olive oil
+- 1/3 | cup | olive oil, for the rouille
 - 1 | | yellow onion, sliced
 - 1 | | leek, white and light green parts, sliced
 - 1 | | fennel bulb, sliced
-- 6 | cloves | garlic, minced, plus 2 cloves for the rouille
+- 6 | cloves | garlic, minced
+- 2 | cloves | garlic, for the rouille
 - 3 | | tomatoes, chopped
 - 1 | tbsp | tomato paste
 - 1 | | strip orange zest
@@ -55,7 +57,8 @@ S The broth can be made a day ahead and refrigerated; add the fish only when reh
 - 8 | oz | pancetta or slab bacon, in one piece
 - 1 | | yellow onion, halved
 - 1 | | carrot, halved
-- 1 | | head garlic, halved crosswise, plus 4 cloves minced
+- 1 | | head garlic, halved crosswise
+- 4 | cloves | garlic, minced
 - 2 | | bay leaves
 - 4 | sprigs | fresh thyme
 - 2 | tsp | kosher salt, divided
@@ -200,7 +203,8 @@ S Freeze breaded, uncooked rolls for up to 2 months; fry from frozen and bake fo
 
 @ kasespatzle | Käsespätzle | 4 | 20 | 25 | eggs, milk, wheat | The Swabian and Alpine answer to mac and cheese: tender homemade egg noodles layered with nutty melted cheese and topped with sweet, crispy fried onions.
 - 2 | cups | all-purpose flour
-- 1 | tsp | kosher salt, plus 1 tbsp for the cooking water
+- 1 | tsp | kosher salt
+- 1 | tbsp | kosher salt, for the cooking water
 - 1/4 | tsp | ground nutmeg
 - 4 | | large eggs
 - 1/2 | cup | whole milk
@@ -221,7 +225,8 @@ S Refrigerate for up to 3 days and reheat, covered, at 350°F with a splash of m
 @ toad-in-the-hole | Toad in the Hole | 4 | 15 | 40 | eggs, milk, wheat | A British family favorite: plump pork sausages baked in a puffed, crisp Yorkshire pudding batter and served with rich onion gravy.
 - 8 | | British-style pork sausages (bangers)
 - 2 | tbsp | vegetable oil
-- 1 | cup | all-purpose flour, plus 1 tbsp for the gravy
+- 1 | cup | all-purpose flour
+- 1 | tbsp | all-purpose flour, for the gravy
 - 1/2 | tsp | kosher salt
 - 3 | | large eggs
 - 1 | cup | whole milk
