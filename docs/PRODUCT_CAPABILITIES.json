@@ -145,7 +145,7 @@
       {
         "path": "apps/mobile/tests/cameraOpens.component.test.ts",
         "case": "stays open when an animation from before it opened is only now reported as finished",
-        "runner": "vitest",
+        "runner": "separate",
         "criteria": [
           "RELISH-PHOTO-001-A3"
         ]
@@ -153,7 +153,7 @@
       {
         "path": "apps/mobile/tests/cameraOpens.component.test.ts",
         "case": "slides away when closed, then can be opened again",
-        "runner": "vitest",
+        "runner": "separate",
         "criteria": [
           "RELISH-PHOTO-001-A3"
         ]
