@@ -68,7 +68,8 @@ export function TodaySummary({
   totals: ExtraTotals;
   water: WaterDay;
   glass_fl_oz?: number;
-  on_water: () => void;
+  /** One glass more, or one less. */
+  on_water: (change: 1 | -1) => void;
   /** The Log's privacy note, at the bottom of Details (it used to sit behind the card's ⓘ). */
   about: string;
 }) {
@@ -180,17 +181,29 @@ export function TodaySummary({
         ))}
       </View>
 
-      {/* Water: today's glasses and one round + button. */}
+      {/* Water: today's glasses, a round + button, and a − once there is a glass to take back. */}
       <View style={styles.water} testID="log-water">
         <TintedIcon icon={WaterGlassIcon} color={highlight.water} testID="log-water-icon" />
         <Text style={[type.body, { flex: 1 }]} accessibilityLabel={`Water today: ${water_part?.spoken ?? `${water.glasses} glasses`}`}>
           {`Water ${water_part?.value ?? `${water.glasses} glasses`}`}
         </Text>
+        {water.glasses > 0 && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Remove a glass of water"
+            accessibilityHint="Takes today's last glass back out"
+            onPress={() => on_water(-1)}
+            hitSlop={4}
+            style={({ pressed }) => [styles.plus, pressed_style(pressed)]}
+          >
+            <Ionicons name="remove" size={22} color={colors.text} accessible={false} />
+          </Pressable>
+        )}
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Add a glass of water"
-          accessibilityHint={`Adds ${glass_fl_oz} fl oz to today. You can undo it.`}
-          onPress={on_water}
+          accessibilityHint={`Adds ${glass_fl_oz} fl oz to today`}
+          onPress={() => on_water(1)}
           hitSlop={4}
           style={({ pressed }) => [styles.plus, pressed_style(pressed)]}
         >

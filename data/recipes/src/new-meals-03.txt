@@ -393,7 +393,7 @@ V Use canned mackerel or sardines, a favorite shortcut in Burmese homes abroad.
 ~ Season with the remaining fish sauce. => Season with the remaining soy sauce.
 ~ top with egg, cilantro => top with tofu, cilantro
 
-@ samgyetang | Samgyetang (Korean Ginseng Chicken Soup) | 2 | 20 | 60 | - | Korea's restorative summer soup: a whole small chicken stuffed with sweet rice, ginseng, jujubes and garlic, simmered until falling-off-the-bone tender in a milky broth.
+@ samgyetang | Samgyetang (Korean Ginseng Chicken Soup) | 2 | 20 | 60 | fish, shellfish | Korea's restorative summer soup: a whole small chicken stuffed with sweet rice, ginseng, jujubes and garlic, simmered until falling-off-the-bone tender in a milky broth.
 W 60 | soaking the rice
 - 2 | | Cornish hens (about 1 1/2 lb each)
 - 1/2 | cup | sweet (glutinous) rice, soaked 1 hour
@@ -412,6 +412,7 @@ W 60 | soaking the rice
 # Serve each hen in a large bowl of broth, scattered with green onion. Season with salt and pepper at the table and eat with kimchi.
 T Leave room for the rice to swell or it will burst out of the hen.
 T Samgyetang is seasoned by each diner at the table, so the broth is cooked without salt.
+T Most kimchi is made with fish sauce or salted shrimp. Check the jar if anyone has a fish or shellfish allergy.
 T Look for samgyetang kits at Korean markets; they bundle the rice, jujubes and dried ginseng.
 S Keeps 3 days in the fridge; reheat gently. Leftover broth makes a lovely rice porridge.
 V Use a 3-lb whole chicken for 4 people and simmer about 1 hour 15 minutes, checking the same internal temperatures.
@@ -428,11 +429,12 @@ V Use a 3-lb whole chicken for 4 people and simmer about 1 hour 15 minutes, chec
 - 8 | cups | water
 - 2 | | green onions, chopped
 - | | salt and black pepper, at the table
-- | | radish kimchi, to serve
+- | | vegan radish kimchi, to serve
 # Simmer the water with the shiitake, kombu, ginseng, ginger, garlic and jujubes for 20 minutes. Remove the kombu.
 # Add the soaked rice and simmer 20 minutes, stirring now and then, until the rice is soft and the broth turns cloudy and silky.
 # Add the king oyster mushrooms and tofu and simmer 5 minutes more.
-# Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with kimchi.
+# Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with the vegan kimchi.
+T Most kimchi is made with fish sauce or salted shrimp, so check that the jar says vegan.
 T The shiitake and kombu build a deep, savory broth in place of the chicken.
 S Keeps 3 days in the fridge; add a splash of water when reheating, as the rice thickens it.
 @@ vegan = vegetarian

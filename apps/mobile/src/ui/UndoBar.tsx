@@ -2,6 +2,10 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { AccessibilityInfo, Pressable, Text, View } from "react-native";
 import { useTheme } from "./theme";
 
+/** How long Undo stays. Long enough to read the line, find the button and press it. */
+export const UNDO_MS = 12_000;
+const NOTICE_MS = 5000;
+
 /** Without `on_undo` it is a passing notice ("Added ingredients for 1 recipe."): no Undo button, gone after 5 seconds. */
 type UndoProps = { name: string; on_undo?: () => void; on_expire: () => void; message?: string; undo_label?: string };
 const UndoContext = createContext<((bar: UndoProps | null) => void) | null>(null);
@@ -56,10 +60,24 @@ function UndoNotice({
 }) {
   const { colors, type } = useTheme();
   const text = message ?? `Removed ${name}`;
+  const undoable = Boolean(on_undo);
+  // Someone using a screen reader has to travel to the button, so it waits for them until the next change or screen.
+  const [screen_reader, set_screen_reader] = useState(false);
   useEffect(() => {
-    const timer = setTimeout(on_expire, 5000);
+    let live = true;
+    AccessibilityInfo.isScreenReaderEnabled().then(
+      (on) => live && set_screen_reader(on),
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, []);
+  useEffect(() => {
+    if (undoable && screen_reader) return;
+    const timer = setTimeout(on_expire, undoable ? UNDO_MS : NOTICE_MS);
     return () => clearTimeout(timer);
-  }, [name, on_expire]);
+  }, [name, on_expire, undoable, screen_reader]);
   // A passing notice is read out once as it appears (it has no button to find later).
   useEffect(() => {
     if (!on_undo) AccessibilityInfo.announceForAccessibility(text);

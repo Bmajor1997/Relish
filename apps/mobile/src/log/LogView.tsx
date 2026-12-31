@@ -214,13 +214,15 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
     bar.sections,
     show_calories,
   );
-  async function add_glass() {
+  async function change_glasses(change: 1 | -1) {
     if (!log) return;
     try {
-      await log.change_water(today, 1, water_glass_fl_oz);
-      const added = await log.water_days([today]);
-      set_water((current) => ({ ...current, ...added }));
-      set_history({ action: "water", day: today, token: ++glasses_added.current });
+      await log.change_water(today, change, water_glass_fl_oz);
+      const left = await log.water_days([today]);
+      set_water((current) => ({ ...current, ...left }));
+      // Taking a glass out also ends the chance to undo adding it, so it is never taken out twice.
+      if (change === 1) set_history({ action: "water", day: today, token: ++glasses_added.current });
+      else set_history((current) => (current?.action === "water" ? null : current));
     } catch (error) {
       set_problem(change_problem(error));
     }
@@ -333,7 +335,7 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
             totals={today_totals}
             water={water[today] ?? { glasses: 0, fl_oz: 0 }}
             glass_fl_oz={water_glass_fl_oz}
-            on_water={() => void add_glass()}
+            on_water={(change) => void change_glasses(change)}
             about={`An optional record of what you had. ${LOG_STORAGE_NOTE}`}
           />
         )}

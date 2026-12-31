@@ -110,6 +110,15 @@
           "recovery"
         ],
         "method": "contract"
+      },
+      {
+        "id": "RELISH-PHOTO-001-A3",
+        "text": "Snap opens the camera on a phone with animations on, and opens it again after it was closed",
+        "covers": [
+          "screen",
+          "recovery"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -131,6 +140,22 @@
         "runner": "node",
         "criteria": [
           "RELISH-PHOTO-001-A2"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cameraOpens.component.test.ts",
+        "case": "stays open when an animation from before it opened is only now reported as finished",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PHOTO-001-A3"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cameraOpens.component.test.ts",
+        "case": "slides away when closed, then can be opened again",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PHOTO-001-A3"
         ]
       },
       {
@@ -205,6 +230,14 @@
           "accessibility"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A5",
+        "text": "A step that names an amount says which servings it is for when the servings change",
+        "covers": [
+          "screen"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -252,6 +285,14 @@
         "criteria": [
           "RELISH-EXPLORE-001-A2",
           "RELISH-EXPLORE-001-A3"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookAllergens.component.test.ts",
+        "case": "says which servings a step's amounts are for, only when the servings changed and the step names one",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A5"
         ]
       }
     ],
@@ -738,6 +779,15 @@
           "screen"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-LOG-001-A9",
+        "text": "A glass of water can be taken back at any time, and Undo stays long enough to be reached",
+        "covers": [
+          "screen",
+          "accessibility"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -775,7 +825,8 @@
         "case": "shows today's macros as bars, water as its own row with + and Undo, and the rest under Details",
         "runner": "separate",
         "criteria": [
-          "RELISH-LOG-001-A4"
+          "RELISH-LOG-001-A4",
+          "RELISH-LOG-001-A9"
         ]
       },
       {
@@ -829,6 +880,14 @@
           "RELISH-LOG-001-A1",
           "RELISH-LOG-001-A2",
           "RELISH-LOG-001-A3"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/kitchenShared.component.test.ts",
+        "case": "gives at least ten seconds to undo, and waits for someone using a screen reader",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-LOG-001-A9"
         ]
       }
     ],

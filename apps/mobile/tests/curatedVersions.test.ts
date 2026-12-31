@@ -261,6 +261,8 @@ describe("written versions that lean on the original", () => {
     // Liqueurs the word list once missed are never carried over (Brandy Alexander, Penicillin, B-52).
     for (const id of ["brandy-alexander", "penicillin", "b-52"])
       expect(curated_non_alcoholic(recipe_of(id))!.steps.join(" ")).not.toMatch(/crème de cacao|single malt|grand marnier/i);
+    // "Hard apple cider" is alcohol too.
+    expect(JSON.stringify(curated_non_alcoholic(recipe_of("snakebite")))).not.toMatch(/hard apple cider/i);
     // Never alcohol in what's carried over, for every drink shown as written.
     for (const r of cocktails.filter((c) => c.cocktail?.alcoholic && c.cocktail.non_alcoholic_version && curated_non_alcoholic(c))) {
       const v = curated_non_alcoholic(r)!;

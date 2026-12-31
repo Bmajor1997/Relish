@@ -3,6 +3,7 @@
     python3 -m unittest discover -s code_checks -p 'nutrition_test.py'
 """
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -143,6 +144,33 @@ class Grams(unittest.TestCase):
         self.assertEqual(grams("2||dried red chilies, soaked in hot water")[0], "dried chiles")
         self.assertEqual(grams("4||large flour tortillas")[0], "flour tortillas")
         self.assertEqual(grams("1|cup|chickpea flour")[0], "chickpea flour")
+
+    def test_a_flavored_drink_is_never_its_fruit(self):
+        for item, food in {
+            "apple brandy": "spirit", "100% agave tequila": "spirit", "vanilla vodka": "spirit",
+            "bacon-washed bourbon": "spirit", "orange curaçao or triple sec": "liqueur", "orange liqueur": "liqueur",
+            "sour apple schnapps": "liqueur", "pear liqueur": "liqueur", "banana liqueur": "liqueur",
+            "kümmel (caraway liqueur)": "liqueur", "vegan ginger wine": "sweet wine", "dry hard apple cider, chilled": "beer",
+            "orange, sliced": "orange", "apple cider": "apple juice", "bacon": "bacon", "agave syrup": "agave",
+        }.items():
+            self.assertEqual(match_food(RESOLVED, item)[0].key, food, item)
+
+    def test_no_alcohol_in_the_catalog_is_counted_as_food(self):
+        """The first food named wins, so a new flavor ("fig brandy") would be counted as the fruit until it is listed."""
+        alcohol = re.compile(r"\b(?:rum|vodka|whiske?y|bourbon|tequila|mezcal|brandy|cognac|liqueurs?|schnapps|cura[cç]ao|"
+                             r"ginger wine|triple sec|hard (?:apple )?cider)\b", re.I)
+        groups = {"fruit", "vegetable", "protein", "sweetener", "nut", "grain", "fruit_juice"}
+        catalog = json.loads((ROOT / "data" / "recipes" / "recipes.json").read_text(encoding="utf-8"))
+        wrong = []
+        for key, entry in catalog.items():
+            for ingredient in entry["recipe"]["ingredients"]:
+                item = ingredient["item"]
+                if not alcohol.search(item) or re.search(r"non-alcoholic|alcohol-free|\bor\b.*(?:juice|broth|water)", item, re.I):
+                    continue
+                food, _ = match_food(RESOLVED, item)
+                if food and (food.group in groups or food.key in {"ginger", "vanilla", "caraway"}):
+                    wrong.append(f"{key}: {item} -> {food.key}")
+        self.assertEqual(wrong, [])
 
 
 class Nutrition(unittest.TestCase):

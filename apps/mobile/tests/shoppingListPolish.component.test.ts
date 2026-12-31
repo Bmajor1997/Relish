@@ -49,7 +49,7 @@ vi.mock("react-native", () => ({
   ScrollView: "ScrollView",
   TextInput: "TextInput",
   Modal: "Modal",
-  AccessibilityInfo: { announceForAccessibility: mocks.announce },
+  AccessibilityInfo: { isScreenReaderEnabled: vi.fn(async () => false), announceForAccessibility: mocks.announce },
   Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   Platform: { OS: "ios" },
   ActivityIndicator: "Spinner",

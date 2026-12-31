@@ -25435,7 +25435,7 @@
   "kind": "meal",
   "recipe": {
    "title": "Cuban Picadillo",
-   "description": "Cuba's savory-sweet ground beef hash simmered with sofrito, tomato, cumin, green olives and raisins. Served with white rice, black beans and fried plantains.",
+   "description": "Cuba's savory-sweet ground beef hash simmered with sofrito, tomato, cumin, green olives and raisins. Served with white rice.",
    "servings": 6,
    "prep_minutes": 15,
    "cook_minutes": 30,
@@ -68588,12 +68588,16 @@
    ],
    "wait_minutes": 60,
    "wait_for": "soaking the rice",
-   "allergens": [],
+   "allergens": [
+    "fish",
+    "shellfish"
+   ],
    "cocktail": null,
    "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
    "tips": [
     "Leave room for the rice to swell or it will burst out of the hen.",
     "Samgyetang is seasoned by each diner at the table, so the broth is cooked without salt.",
+    "Most kimchi is made with fish sauce or salted shrimp. Check the jar if anyone has a fish or shellfish allergy.",
     "Look for samgyetang kits at Korean markets; they bundle the rice, jujubes and dried ginseng."
    ],
    "make_ahead": "Keeps 3 days in the fridge; reheat gently. Leftover broth makes a lovely rice porridge.",
@@ -68672,14 +68676,14 @@
      {
       "amount": "",
       "unit": "",
-      "item": "radish kimchi, to serve"
+      "item": "vegan radish kimchi, to serve"
      }
     ],
     "steps": [
      "Simmer the water with the shiitake, kombu, ginseng, ginger, garlic and jujubes for 20 minutes. Remove the kombu.",
      "Add the soaked rice and simmer 20 minutes, stirring now and then, until the rice is soft and the broth turns cloudy and silky.",
      "Add the king oyster mushrooms and tofu and simmer 5 minutes more.",
-     "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with kimchi."
+     "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with the vegan kimchi."
     ],
     "wait_minutes": 60,
     "wait_for": "soaking the rice",
@@ -68689,6 +68693,7 @@
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "tips": [
+     "Most kimchi is made with fish sauce or salted shrimp, so check that the jar says vegan.",
      "The shiitake and kombu build a deep, savory broth in place of the chicken."
     ],
     "make_ahead": "Keeps 3 days in the fridge; add a splash of water when reheating, as the rice thickens it.",
@@ -68764,14 +68769,14 @@
      {
       "amount": "",
       "unit": "",
-      "item": "radish kimchi, to serve"
+      "item": "vegan radish kimchi, to serve"
      }
     ],
     "steps": [
      "Simmer the water with the shiitake, kombu, ginseng, ginger, garlic and jujubes for 20 minutes. Remove the kombu.",
      "Add the soaked rice and simmer 20 minutes, stirring now and then, until the rice is soft and the broth turns cloudy and silky.",
      "Add the king oyster mushrooms and tofu and simmer 5 minutes more.",
-     "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with kimchi."
+     "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with the vegan kimchi."
     ],
     "wait_minutes": 60,
     "wait_for": "soaking the rice",
@@ -68781,6 +68786,7 @@
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "tips": [
+     "Most kimchi is made with fish sauce or salted shrimp, so check that the jar says vegan.",
      "The shiitake and kombu build a deep, savory broth in place of the chicken."
     ],
     "make_ahead": "Keeps 3 days in the fridge; add a splash of water when reheating, as the rice thickens it.",

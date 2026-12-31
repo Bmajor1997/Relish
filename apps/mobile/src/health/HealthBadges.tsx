@@ -45,7 +45,7 @@ export function RecipeBadges({ badges }: { badges: readonly Badge[] }) {
           </View>
         ))}
       </View>
-      <Text style={type.muted}>{"From this recipe's own numbers, per serving."}</Text>
+      <Text style={type.muted}>{"From this recipe's own numbers."}</Text>
     </View>
   );
 }

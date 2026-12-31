@@ -2202,20 +2202,23 @@
         { "amount": "8", "unit": "cups", "item": "water" },
         { "amount": "2", "unit": "", "item": "green onions, chopped" },
         { "amount": "", "unit": "", "item": "salt and black pepper, at the table" },
-        { "amount": "", "unit": "", "item": "radish kimchi, to serve" }
+        { "amount": "", "unit": "", "item": "vegan radish kimchi, to serve" }
       ],
       "steps": [
         "Simmer the water with the shiitake, kombu, ginseng, ginger, garlic and jujubes for 20 minutes. Remove the kombu.",
         "Add the soaked rice and simmer 20 minutes, stirring now and then, until the rice is soft and the broth turns cloudy and silky.",
         "Add the king oyster mushrooms and tofu and simmer 5 minutes more.",
-        "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with kimchi."
+        "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with the vegan kimchi."
       ],
       "wait_minutes": 60,
       "wait_for": "soaking the rice",
       "allergens": ["soy"],
       "cocktail": null,
       "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-      "tips": ["The shiitake and kombu build a deep, savory broth in place of the chicken."],
+      "tips": [
+        "Most kimchi is made with fish sauce or salted shrimp, so check that the jar says vegan.",
+        "The shiitake and kombu build a deep, savory broth in place of the chicken."
+      ],
       "make_ahead": "Keeps 3 days in the fridge; add a splash of water when reheating, as the rice thickens it.",
       "variations": []
     },
@@ -2238,20 +2241,23 @@
         { "amount": "8", "unit": "cups", "item": "water" },
         { "amount": "2", "unit": "", "item": "green onions, chopped" },
         { "amount": "", "unit": "", "item": "salt and black pepper, at the table" },
-        { "amount": "", "unit": "", "item": "radish kimchi, to serve" }
+        { "amount": "", "unit": "", "item": "vegan radish kimchi, to serve" }
       ],
       "steps": [
         "Simmer the water with the shiitake, kombu, ginseng, ginger, garlic and jujubes for 20 minutes. Remove the kombu.",
         "Add the soaked rice and simmer 20 minutes, stirring now and then, until the rice is soft and the broth turns cloudy and silky.",
         "Add the king oyster mushrooms and tofu and simmer 5 minutes more.",
-        "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with kimchi."
+        "Serve in large bowls, scattered with green onion. Season with salt and pepper at the table and eat with the vegan kimchi."
       ],
       "wait_minutes": 60,
       "wait_for": "soaking the rice",
       "allergens": ["soy"],
       "cocktail": null,
       "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
-      "tips": ["The shiitake and kombu build a deep, savory broth in place of the chicken."],
+      "tips": [
+        "Most kimchi is made with fish sauce or salted shrimp, so check that the jar says vegan.",
+        "The shiitake and kombu build a deep, savory broth in place of the chicken."
+      ],
       "make_ahead": "Keeps 3 days in the fridge; add a splash of water when reheating, as the rice thickens it.",
       "variations": []
     }

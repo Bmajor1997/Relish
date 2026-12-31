@@ -12461,12 +12461,13 @@
     ],
     "wait_minutes": 60,
     "wait_for": "soaking the rice",
-    "allergens": [],
+    "allergens": ["fish", "shellfish"],
     "cocktail": null,
     "note": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "tips": [
       "Leave room for the rice to swell or it will burst out of the hen.",
       "Samgyetang is seasoned by each diner at the table, so the broth is cooked without salt.",
+      "Most kimchi is made with fish sauce or salted shrimp. Check the jar if anyone has a fish or shellfish allergy.",
       "Look for samgyetang kits at Korean markets; they bundle the rice, jujubes and dried ginseng."
     ],
     "make_ahead": "Keeps 3 days in the fridge; reheat gently. Leftover broth makes a lovely rice porridge.",
@@ -27584,7 +27585,7 @@
   },
   "cuban-picadillo": {
     "title": "Cuban Picadillo",
-    "description": "Cuba's savory-sweet ground beef hash simmered with sofrito, tomato, cumin, green olives and raisins. Served with white rice, black beans and fried plantains.",
+    "description": "Cuba's savory-sweet ground beef hash simmered with sofrito, tomato, cumin, green olives and raisins. Served with white rice.",
     "servings": 6,
     "prep_minutes": 15,
     "cook_minutes": 30,
