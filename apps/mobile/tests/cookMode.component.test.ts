@@ -119,6 +119,21 @@ it("shows one step with only its own ingredients, scaled, and keeps the phone aw
   expect(text_of(tree!.root)).not.toContain("vegetable oil");
 });
 
+it("never shows the whole recipe's amount as the step's own when several steps share it", async () => {
+  const lemon_bars = gumbo("Lemon Bars");
+  lemon_bars.ingredients = [
+    { amount: "2 1/4", unit: "cups", item: "flour, divided" },
+    { amount: "4", unit: "", item: "eggs" },
+  ];
+  lemon_bars.steps = ["Mix 2 cups flour into the crust.", "Whisk the eggs with the remaining 1/4 cup flour."];
+  mocks.current = { kind: "food", status: "ready", recipe: lemon_bars };
+  await open();
+  await tap("Next");
+  expect(said("flour, divided. 2 1/4 cups in the whole recipe")).toHaveLength(1);
+  expect(said("2 1/4 cups flour, divided")).toHaveLength(0);
+  expect(said("4 eggs")).toHaveLength(1);
+});
+
 it("keeps Back and Next outside the scrolling step, so they never move", async () => {
   await open();
   const scroll = tree!.root.findAll((node) => node.type === "ScrollView")[0];
@@ -194,4 +209,22 @@ it("sets any other number of whole minutes, never 0", async () => {
   await tap("Start timer");
   expect(tree!.root.findAll((node) => node.type === "Sheet")).toHaveLength(0);
   expect(text_of(by_id("cook-timer")[0])).toContain("12:00");
+});
+
+it("keeps a timer that still runs however long ago the recipe was opened, and forgets an old place without one", async () => {
+  const { kept_session, SESSION_HOURS, useCookSession } = await import("../src/cook/cookSession");
+  let hook: ReturnType<typeof useCookSession> | undefined;
+  const Probe = ({ name }: { name: string }) => {
+    hook = useCookSession(name, 3, 2);
+    return null;
+  };
+  const start = Date.now();
+  for (const name of ["long", "short"]) {
+    await act(async () => void create(createElement(Probe, { name })));
+    await act(async () => hook!.change(() => ({ step: 2 })));
+    await act(async () => hook!.add_timer(name === "long" ? 999 : 30));
+  }
+  const later = start + (SESSION_HOURS + 1) * 3600000;
+  expect(kept_session("long", 3, 2, later)).toMatchObject({ step: 2, timers: [{ minutes: 999 }] });
+  expect(kept_session("short", 3, 2, later)).toMatchObject({ step: 0, timers: [] });
 });

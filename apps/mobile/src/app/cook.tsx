@@ -8,7 +8,7 @@ import { AccessibilityInfo, Alert, Pressable, ScrollView, StyleSheet, Text, Text
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../AppContext";
 import { useCookSession, type CookTimer } from "../cook/cookSession";
-import { clock_text, step_ingredients, step_minutes, step_parts, timer_name } from "../cook/steps";
+import { clock_text, shared_ingredients, step_ingredients, step_minutes, step_parts, timer_name } from "../cook/steps";
 import { possible_allergen_line } from "../recipes/allergenRisk";
 import { format_ingredient } from "../recipes/format";
 import { scale_amount } from "../recipes/scale";
@@ -82,6 +82,7 @@ function Cooking({ session_key, recipe, servings }: { session_key: string; recip
   };
   const last = step >= steps.length - 1;
   const here = step_ingredients(steps, ingredients)[step] ?? [];
+  const shared = shared_ingredients(steps, ingredients);
   const times = step_minutes(steps[step] ?? "");
   const steps_note = step_amounts_note(steps.slice(step, step + 1), recipe.servings, servings);
   const may_contain = possible_allergen_line(recipe);
@@ -171,17 +172,26 @@ function Cooking({ session_key, recipe, servings }: { session_key: string; recip
               For this step
             </Text>
             <View style={styles.card}>
-              {here.map((index, i) => (
-                <View
-                  key={index}
-                  accessible
-                  accessibilityLabel={`${amount_of(index)} ${ingredients[index].item}`.trim()}
-                  style={[styles.line, i > 0 && styles.divided]}
-                >
-                  {!!amount_of(index) && <Text style={styles.amount}>{amount_of(index)}</Text>}
-                  <Text style={styles.item}>{ingredients[index].item}</Text>
-                </View>
-              ))}
+              {here.map((index, i) => {
+                const { item } = ingredients[index];
+                const amount = amount_of(index);
+                // "1/4 cup" of the 2 1/4 cups is in the step's own words; the list only knows the recipe's total.
+                const total = amount && shared.has(index) ? `${amount} in the whole recipe` : "";
+                return (
+                  <View
+                    key={index}
+                    accessible
+                    accessibilityLabel={total ? `${item}. ${total}` : `${amount} ${item}`.trim()}
+                    style={[styles.line, i > 0 && styles.divided]}
+                  >
+                    {!!amount && !total && <Text style={styles.amount}>{amount}</Text>}
+                    <View style={styles.itemBox}>
+                      <Text style={styles.item}>{item}</Text>
+                      {!!total && <Text style={type.muted}>{total}</Text>}
+                    </View>
+                  </View>
+                );
+              })}
             </View>
           </View>
         )}
@@ -339,7 +349,8 @@ const create_styles = (colors: Palette) =>
     line: { flexDirection: "row", flexWrap: "wrap", columnGap: 12, paddingVertical: 12 },
     divided: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
     amount: { color: colors.text, fontSize: 18, lineHeight: 26, fontWeight: "700", minWidth: 76 },
-    item: { color: colors.text, fontSize: 18, lineHeight: 26, flexGrow: 1, flexShrink: 1, flexBasis: 140 },
+    item: { color: colors.text, fontSize: 18, lineHeight: 26 },
+    itemBox: { flexGrow: 1, flexShrink: 1, flexBasis: 140 },
     timer: {
       minHeight: 56,
       marginTop: 16,

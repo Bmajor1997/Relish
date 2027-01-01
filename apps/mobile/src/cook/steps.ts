@@ -140,16 +140,48 @@ function in_step(step: string, names: readonly Named[], used: ReadonlySet<number
   return [...found].sort((a, b) => a - b);
 }
 
+// Words, or a number that isn't a time, just before an ingredient's name: "the remaining 1/4 cup flour", "half the oil".
+const PORTION = /^(?:half|third|quarter|remaining|remainder|rest|reserved?|some|little|few|more|extra|\d[\d/⁄.]*|[½¼¾⅓⅔])$/;
+const DIVIDED = /\bdivided\b|\bplus more\b/i;
+/** Whether a step takes only a part of an ingredient. */
+function takes_part(step: string, { main }: Named): boolean {
+  return step
+    .toLowerCase()
+    .replace(TIME, ",")
+    .split(/[,;:()]|\.\s/)
+    .some((phrase) => {
+      const words = phrase.match(/\p{L}+|\d[\d/⁄.]*|[½¼¾⅓⅔]/gu) ?? [];
+      return words.some((word, at) => main.includes(singular(word)) && words.slice(Math.max(0, at - 4), at).some((w) => PORTION.test(w)));
+    });
+}
+
 /**
  * For each step, the ingredients it uses (their places in the recipe's list). Each is shown in the step that first uses
- * it, and again only when the recipe divides it ("butter, divided"), so "shred the chicken" doesn't ask for more.
+ * it, and again only when the recipe divides it ("butter, divided", "the remaining oil"), so "shred the chicken" doesn't
+ * ask for more.
  */
 export function step_ingredients(steps: readonly string[], ingredients: readonly Ingredient[]): number[][] {
   const names = ingredients.map(({ item }) => named(item));
   const used = new Set<number>();
   return steps.map((step) => {
-    const here = in_step(step, names, used).filter((i) => !used.has(i) || /\bdivided\b|\bplus more\b/i.test(ingredients[i].item));
+    const here = in_step(step, names, used).filter((i) => !used.has(i) || DIVIDED.test(ingredients[i].item) || takes_part(step, names[i]));
     for (const i of here) used.add(i);
     return here;
   });
+}
+
+/**
+ * The ingredients whose listed amount may be more than one step needs: "divided" ones, those a step takes a part of, and
+ * spoons or cups of something several steps name. Their amount is shown as the whole recipe's, never as the step's.
+ */
+export function shared_ingredients(steps: readonly string[], ingredients: readonly Ingredient[]): Set<number> {
+  const names = ingredients.map(({ item }) => named(item));
+  const everywhere = steps.map((step) => in_step(step, names, new Set()));
+  return new Set(
+    ingredients.flatMap(({ item, unit }, i) => {
+      const at = steps.filter((_, n) => everywhere[n].includes(i));
+      const poured = /^(?:tsp|tbsp|teaspoons?|tablespoons?|cups?|ml|l|(?:fl )?oz)$/i.test(unit.trim());
+      return DIVIDED.test(item) || (poured && at.length > 1) || at.some((step) => takes_part(step, names[i])) ? [i] : [];
+    }),
+  );
 }

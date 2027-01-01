@@ -317,7 +317,7 @@
       },
       {
         "id": "RELISH-EXPLORE-001-A12",
-        "text": "Cooking shows one step at a time with only the ingredients that step uses, and Back and Next never move",
+        "text": "Cooking shows one step at a time with only the ingredients that step uses, an amount several steps share is named as the whole recipe's, and Back and Next never move",
         "covers": [
           "screen"
         ],
@@ -653,6 +653,30 @@
         "criteria": [
           "RELISH-EXPLORE-001-A15",
           "RELISH-EXPLORE-001-A11"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "never shows the whole recipe's amount as the step's own when several steps share it",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A12"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookSteps.test.ts",
+        "case": "knows which amounts cover more than one step",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A12"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "keeps a timer that still runs however long ago the recipe was opened, and forgets an old place without one",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A14"
         ]
       }
     ],

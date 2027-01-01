@@ -10,7 +10,7 @@ export type CookTimer = {
 };
 export type CookSession = { step: number; checked: number[]; timers: CookTimer[]; touched: number };
 
-/** A place left this long ago is a new meal, so the recipe starts from its first step. */
+/** A place left this long ago is a new meal, so the recipe starts from its first step, unless a timer still runs. */
 export const SESSION_HOURS = 12;
 const sessions = new Map<string, CookSession>();
 const empty = (now: number): CookSession => ({ step: 0, checked: [], timers: [], touched: now });
@@ -18,7 +18,8 @@ const empty = (now: number): CookSession => ({ step: 0, checked: [], timers: [],
 /** What was kept for this recipe, when it still fits it (an edited recipe may have fewer steps). */
 export function kept_session(key: string, steps: number, ingredients: number, now = Date.now()): CookSession {
   const kept = sessions.get(key);
-  if (!kept || now - kept.touched > SESSION_HOURS * 3600000) return empty(now);
+  const running = kept?.timers.some((timer) => timer.ends > now);
+  if (!kept || (!running && now - kept.touched > SESSION_HOURS * 3600000)) return empty(now);
   return {
     ...kept,
     step: Math.min(kept.step, Math.max(0, steps - 1)),

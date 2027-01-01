@@ -1,6 +1,14 @@
 // What cooking mode reads out of a recipe's steps: times for the timer buttons, and the ingredients each step uses.
 import { expect, it } from "vitest";
-import { clock_text, MAX_TIMER_MINUTES, step_ingredients, step_minutes, step_parts, timer_name } from "../src/cook/steps";
+import {
+  clock_text,
+  MAX_TIMER_MINUTES,
+  shared_ingredients,
+  step_ingredients,
+  step_minutes,
+  step_parts,
+  timer_name,
+} from "../src/cook/steps";
 import recipes from "../src/recipes/collection.json";
 import type { Ingredient } from "../src/recipes/types";
 
@@ -92,6 +100,21 @@ it("tells like ingredients apart, and shows none when the step doesn't say which
     ["butter, divided"],
   ]);
   expect(used(["Brown the chicken."], ["boneless, skinless chicken thighs"])).toEqual([["boneless, skinless chicken thighs"]]);
+});
+
+it("knows which amounts cover more than one step", () => {
+  const shared = (steps: string[], items: Ingredient[]) => [...shared_ingredients(steps, items)].map((i) => items[i].item);
+  const cups = (item: string) => ({ amount: "1", unit: "cup", item });
+  expect(shared(LIBRARY.gumbo.steps, LIBRARY.gumbo.ingredients)).toEqual([]);
+  expect(shared(["Add half the cheese.", "Top with the rest."], [cups("cheese")])).toEqual(["cheese"]);
+  expect(shared(["Heat 1 tbsp of the oil.", "Add the onion."], [cups("oil"), cups("onion")])).toEqual(["oil"]);
+  expect(shared(["Brush with butter.", "Stir in the butter."], [cups("butter")])).toEqual(["butter"]);
+  // A time isn't an amount, and chicken put back in the pot is all of it.
+  expect(shared(["Cook 5 minutes, then the garlic."], [cups("garlic")])).toEqual([]);
+  const chicken = { amount: "2", unit: "lb", item: "chicken thighs" };
+  expect(shared(["Brown the chicken and remove.", "Return the chicken to the pot."], [chicken])).toEqual([]);
+  // What is left over is needed again.
+  expect(used(["Add half the oil.", "Cook the onion in the remaining oil."], ["oil", "onion"])).toEqual([["oil"], ["oil", "onion"]]);
 });
 
 it("places most of the library's ingredients in a step", () => {
