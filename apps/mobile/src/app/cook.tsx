@@ -5,7 +5,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useKeepAwake } from "expo-keep-awake";
 import { router, useLocalSearchParams } from "expo-router";
 import * as Speech from "expo-speech";
-import { useEffect, useRef, useState, type ComponentRef } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentRef } from "react";
 import {
   AccessibilityInfo,
   Alert,
@@ -71,7 +71,7 @@ function Cooking({ session_key, recipe, servings }: { session_key: string; recip
   const { steps, ingredients } = recipe;
   const screens = cook_screens(steps);
   const texts = screens.map(({ text }) => text);
-  const { session, change, start_timer, stop_timer, finish } = useCookSession(session_key, recipe.title);
+  const { session, change, start_timer, renew_alerts, stop_timer, finish } = useCookSession(session_key, recipe.title);
   const { screen, checked, timers } = session;
   const here_now = screens[screen];
   const [sheet, set_sheet] = useState<"ingredients" | "timer" | null>(null);
@@ -103,17 +103,23 @@ function Cooking({ session_key, recipe, servings }: { session_key: string; recip
 
   // Alerts can be allowed or taken away in the phone's settings at any time, so this looks again on the way back.
   const any_timer = timers.length > 0;
+  const check_alerts = useCallback(async () => {
+    const state = await alert_state();
+    // Allowed after a timer started, its alert was never set. Setting one again changes nothing.
+    if (state !== "off") await renew_alerts();
+    return state;
+  }, [renew_alerts]);
   useEffect(() => {
     if (!any_timer) return;
     let here = true;
-    const look = () => void alert_state().then((state) => here && set_alerts(state));
+    const look = () => void check_alerts().then((state) => here && set_alerts(state));
     look();
     const back = AppState.addEventListener("change", (state) => state === "active" && look());
     return () => {
       here = false;
       back.remove();
     };
-  }, [any_timer]);
+  }, [any_timer, check_alerts]);
   useEffect(() => () => void Speech.stop(), []);
 
   const factor = servings / (recipe.servings || 1);
@@ -150,7 +156,7 @@ function Cooking({ session_key, recipe, servings }: { session_key: string; recip
   };
   /** Starts a timer, or counts an ended one again, then looks whether the phone may sound its alert. */
   const run_timer = (length: number, name: string, id?: number) => {
-    void start_timer(length, name, id).then(alert_state).then(set_alerts);
+    void start_timer(length, name, id).then(check_alerts).then(set_alerts);
     AccessibilityInfo.announceForAccessibility(`${name}, ${timer_name(length)} timer started`);
   };
   const step_name = `Step ${(here_now?.step ?? 0) + 1}`;
@@ -353,7 +359,7 @@ function Cooking({ session_key, recipe, servings }: { session_key: string; recip
             <Pressable
               accessibilityRole="button"
               accessibilityHint="Opens your phone’s settings"
-              onPress={() => void fix_alerts(alerts).then(alert_state).then(set_alerts)}
+              onPress={() => void fix_alerts(alerts).then(check_alerts).then(set_alerts)}
               style={({ pressed }) => [styles.note, pressed_style(pressed)]}
             >
               <Text style={type.muted}>

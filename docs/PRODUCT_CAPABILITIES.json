@@ -831,6 +831,14 @@
         "criteria": [
           "RELISH-EXPLORE-001-A18"
         ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "sets a running timer's alert, for the same moment, when alerts are allowed only after it started",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A18"
+        ]
       }
     ],
     "dimensions": [

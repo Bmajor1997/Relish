@@ -35,6 +35,8 @@ export function kept_session(key: string, now = Date.now()): CookSession {
   return !kept || (!running && now - kept.touched > SESSION_HOURS * 3600000) ? empty(now) : kept;
 }
 
+const alert_of = ({ id, name, ends }: CookTimer, title: string) => ({ id, ends, title: `${name}: time’s up`, body: title });
+
 /** `title` names the recipe in a timer's alert outside the app. */
 export function useCookSession(key: string, title: string) {
   const [session, set_session] = useState(() => kept_session(key));
@@ -58,10 +60,15 @@ export function useCookSession(key: string, title: string) {
           ? old.timers.map((timer) => (timer.id === id ? { ...timer, ends } : timer))
           : [...old.timers, { id, name, minutes, ends }],
       }));
-      return set_alert({ id, ends, title: `${name}: time’s up`, body: title });
+      return set_alert(alert_of({ id, name, minutes, ends }, title));
     },
     [change, title],
   );
+  /** Sets the running timers' alerts again, for when alerts were allowed after a timer started. Same id, same end. */
+  const renew_alerts = useCallback(async () => {
+    const running = (sessions.get(key)?.timers ?? []).filter((timer) => timer.ends > Date.now());
+    await Promise.all(running.map((timer) => set_alert(alert_of(timer, title))));
+  }, [key, title]);
   const stop_timer = useCallback(
     (id: number) => {
       change((old) => ({ timers: old.timers.filter((timer) => timer.id !== id) }));
@@ -74,5 +81,5 @@ export function useCookSession(key: string, title: string) {
     for (const { id } of sessions.get(key)?.timers ?? []) void clear_alert(id);
     sessions.delete(key);
   }, [key]);
-  return { session, change, start_timer, stop_timer, finish };
+  return { session, change, start_timer, renew_alerts, stop_timer, finish };
 }

@@ -29,6 +29,7 @@ const mocks = vi.hoisted(() => ({
   alert: vi.fn(),
   speak: vi.fn(),
   hush: vi.fn(),
+  back_to_app: new Set<(state: string) => void>(),
   settings: vi.fn(async () => undefined),
 }));
 vi.mock("expo-speech", () => ({ speak: mocks.speak, stop: mocks.hush }));
@@ -50,8 +51,13 @@ vi.mock("react-native", () => ({
   AccessibilityInfo: { announceForAccessibility: mocks.say },
   Alert: { alert: mocks.alert },
   Linking: { openSettings: mocks.settings },
-  // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method name
-  AppState: { addEventListener: () => ({ remove: () => undefined }) },
+  AppState: {
+    // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method name
+    addEventListener: (_: string, tell: (state: string) => void) => {
+      mocks.back_to_app.add(tell);
+      return { remove: () => mocks.back_to_app.delete(tell) };
+    },
+  },
   useWindowDimensions: () => ({ width: 400, height: 800 }),
   Vibration: { vibrate: mocks.vibrate },
 }));
@@ -355,6 +361,24 @@ it("sets the phone's own alert for a timer, moves it for 5 more minutes, and tak
   await tap("Finish");
   await act(async () => (mocks.alert.mock.calls[0][2] as { onPress?: () => void }[])[1].onPress!());
   expect(cancel).toHaveBeenCalledTimes(1);
+});
+
+it("sets a running timer's alert, for the same moment, when alerts are allowed only after it started", async () => {
+  Object.assign(phone, { granted: false, can_ask: false });
+  await open();
+  await tap("Start 30 min timer");
+  const ends = Date.now() + 30 * 60000;
+  expect(schedule).not.toHaveBeenCalled();
+  await wait(60000);
+  // Allowed in the phone's settings; the app comes back to the front.
+  phone.granted = true;
+  await act(async () => mocks.back_to_app.forEach((tell) => tell("active")));
+  expect(schedule.mock.lastCall![0]).toMatchObject({ trigger: { date: ends } });
+  // Or allowed while the cooking screen was closed.
+  await close();
+  schedule.mockClear();
+  await open();
+  expect(schedule.mock.lastCall![0]).toMatchObject({ trigger: { date: ends } });
 });
 
 it("says when alerts outside the app are off or may be late, and opens the phone's setting for it", async () => {
