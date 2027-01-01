@@ -96,7 +96,8 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
     set_shopping_result(null);
     try {
       if (!shopping) return;
-      const have = pantry_keys(premium === true ? ((await pantry?.list()) ?? []) : []);
+      // Only a plan known to be free goes without the Pantry. When the plan can't be checked, what this phone has still counts.
+      const have = pantry_keys(premium !== false ? ((await pantry?.list()) ?? []) : []);
       const shopping_ingredients = recipe.ingredients.filter(({ item }) => !always_on_hand(item));
       const missing = shopping_ingredients.filter(({ item }) => match_ingredient(item, have).strength !== "have");
       const { added, already } = await shopping.add_missing(missing, recipe.title, { servings, recipe_servings: recipe.servings });
@@ -128,7 +129,7 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
   if (!recipe.ingredients.length) return { plan_action: null, shopping_link: null, shopping_note: null, panel: null };
   const result = shopping_result?.recipe === recipe ? shopping_result : null;
   const shop_hint =
-    premium === true
+    premium !== false
       ? "Adds the missing ingredients to your shopping list, leaving out what matches your Pantry"
       : "Adds the ingredients to your shopping list";
   const shopping_link = (

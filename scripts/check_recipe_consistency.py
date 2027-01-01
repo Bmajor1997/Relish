@@ -6,6 +6,9 @@ import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from everyday_drinks import everyday_drinks  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -43,6 +46,7 @@ def main():
             "apps/mobile/src/recipes/collectionLighter.json": {
                 s: generated[s]["lighter"] for s in visible if generated[s].get("lighter")
             },
+            "apps/mobile/src/recipes/everydayDrinks.json": everyday_drinks(generated),
         }
         errors = []
         for path, want in expected.items():

@@ -1,0 +1,243 @@
+@ mint-lemonade | Mint Lemonade | 4 | 10 | 0 | - | Fresh lemon juice, cold water and a handful of bruised mint, lightly sweetened so it stays crisp next to dinner.
+- 3/4 | cup | fresh lemon juice (about 4 lemons)
+- 1/3 | cup | granulated sugar
+- 4 | cups | cold water, divided
+- 1/2 | cup | fresh mint leaves
+- 1 | | lemon, thinly sliced
+- | | ice
+# Stir the sugar with 1 cup of the water in a pitcher until no grains are left on the bottom.
+# Rub the mint leaves between your hands to bruise them, then drop them into the pitcher.
+# Add the lemon juice and the remaining 3 cups water and stir well.
+# Taste, and add a splash more water if it is too tart.
+# Pour over ice and garnish with the lemon slices.
+G tall glass | lemon slices | n | -
+T Bruising the mint releases its oils without leaving green bits in the glass.
+T Roll the lemons on the counter before cutting to get more juice out of them.
+S Keeps 2 days in the fridge; take the mint out after the first few hours so it doesn't turn bitter.
+V Use sparkling water for the last 3 cups and pour it in just before serving.
+
+@ strawberry-lemonade | Strawberry Lemonade | 4 | 15 | 0 | - | Ripe strawberries blended into fresh lemonade. Bright pink, fruity and not too sweet.
+- 2 | cups | fresh strawberries, hulled
+- 1/3 | cup | granulated sugar
+- 3/4 | cup | fresh lemon juice
+- 3 | cups | cold water
+- | | ice
+# Blend the strawberries, sugar and lemon juice until smooth.
+# Strain through a fine sieve into a pitcher, pressing with a spoon, to catch the seeds.
+# Stir in the cold water.
+# Pour over ice and serve.
+G tall glass | - | n | -
+T Skip the straining if you like a thicker drink.
+T Very ripe berries need less sugar; start with half and taste.
+S Keeps 2 days in the fridge. Stir before pouring, because the fruit settles.
+V Frozen strawberries work well; thaw them first.
+
+@ lemon-iced-tea | Lemon Iced Tea | 4 | 10 | 0 | - | Black tea brewed strong, cooled with cold water and finished with fresh lemon. The classic glass beside a burger.
+- 4 | | black tea bags
+- 2 | cups | boiling water
+- 2 | tbsp | granulated sugar, or to taste
+- 2 | cups | cold water
+- 2 | tbsp | fresh lemon juice
+- 1 | | lemon, sliced
+- | | ice
+# Steep the tea bags in the boiling water for 4 minutes, then lift them out without squeezing.
+# Stir in the sugar while the tea is hot, until it dissolves.
+# Add the cold water and lemon juice.
+# Pour over plenty of ice and garnish with the lemon slices.
+G tall glass | lemon slices | n | -
+T Steeping longer than 5 minutes makes the tea bitter; use more tea bags for a stronger drink instead.
+T Black tea has caffeine. Decaffeinated tea bags work the same way for a late dinner.
+S Keeps 3 days in the fridge.
+
+@ peach-iced-tea | Peach Iced Tea | 4 | 15 | 5 | - | Ripe peaches simmered into a quick syrup, then stirred into cold black tea.
+- 2 | | ripe peaches, pitted and sliced
+- 1/4 | cup | granulated sugar
+- 1/2 | cup | water
+- 4 | | black tea bags
+- 2 | cups | boiling water
+- 2 | cups | cold water
+- | | ice
+# Simmer the peaches, sugar and the 1/2 cup water for 5 minutes, until the fruit is soft.
+# Mash the peaches in the pan, then strain the syrup into a pitcher, pressing on the fruit.
+# Meanwhile, steep the tea bags in the boiling water for 4 minutes, then take them out.
+# Stir the tea and the cold water into the peach syrup.
+# Pour over ice and serve.
+G tall glass | - | n | -
+T Frozen sliced peaches work all year.
+T Black tea has caffeine. Use decaffeinated tea bags for a late dinner.
+S Keeps 3 days in the fridge.
+
+@ iced-tea-lemonade | Iced Tea Lemonade | 4 | 10 | 0 | - | Half iced tea, half lemonade: brisk, tart and easy to drink with anything off the grill.
+- 3 | | black tea bags
+- 2 | cups | boiling water
+- 1/4 | cup | granulated sugar
+- 1/2 | cup | fresh lemon juice
+- 2 | cups | cold water
+- | | ice
+# Steep the tea bags in the boiling water for 4 minutes, then take them out.
+# Stir in the sugar until it dissolves.
+# Add the lemon juice and cold water and stir.
+# Pour over ice and serve.
+G tall glass | - | n | -
+T Sweeten while the tea is hot; sugar hardly dissolves in a cold drink.
+T Black tea has caffeine. Use decaffeinated tea bags for a late dinner.
+S Keeps 3 days in the fridge.
+
+@ iced-green-tea | Iced Green Tea | 2 | 10 | 0 | - | Light, grassy and unsweetened, the way cold green tea is often poured with noodles and grilled fish.
+- 2 | | green tea bags
+- 1 | cup | hot water (about 175°F)
+- 1 | cup | cold water
+- | | ice
+# Steep the tea bags in the hot water for 2 minutes, then take them out.
+# Stir in the cold water.
+# Pour over ice and serve.
+G tall glass | - | n | -
+T Boiling water makes green tea bitter. Let a boiled kettle stand for about 5 minutes first.
+T Green tea has caffeine, though less than most black tea.
+S Keeps 2 days in the fridge.
+V Add a thin slice of fresh ginger while the tea steeps.
+
+@ hibiscus-iced-tea | Hibiscus Iced Tea | 4 | 5 | 5 | - | Mexico's agua de jamaica: dried hibiscus flowers steeped until ruby red, tart like cranberry and served ice cold. Naturally free of caffeine.
+- 1/2 | cup | dried hibiscus flowers
+- 4 | cups | water, divided
+- 1/3 | cup | granulated sugar
+- 1 | tbsp | fresh lime juice
+- | | ice
+# Bring 2 cups of the water to a boil with the hibiscus flowers, then simmer for 5 minutes.
+# Turn off the heat, stir in the sugar and let it steep for 15 minutes.
+# Strain into a pitcher, pressing on the flowers.
+# Stir in the remaining 2 cups cold water and the lime juice.
+# Pour over ice and serve.
+W 15 | steeping
+G tall glass | - | n | -
+T Hibiscus stains, so use a glass or steel pitcher.
+T Ask a doctor or pharmacist before drinking hibiscus if you are pregnant or take blood pressure medicine.
+S Keeps 4 days in the fridge.
+V Add a cinnamon stick while it simmers.
+
+@ coconut-thai-iced-tea | Coconut Thai Iced Tea | 2 | 10 | 0 | - | Strong black tea scented with star anise and cardamom, sweetened and topped with coconut milk in place of condensed milk.
+- 3 | | black tea bags
+- 1 | | star anise
+- 2 | | cardamom pods, cracked
+- 2 | cups | boiling water
+- 2 | tbsp | granulated sugar
+- 1/4 | cup | canned coconut milk, shaken
+- | | ice
+# Steep the tea bags, star anise and cardamom in the boiling water for 5 minutes.
+# Strain, then stir in the sugar until it dissolves.
+# Let the tea cool for 10 minutes so it doesn't melt all the ice.
+# Fill two tall glasses with ice and pour in the tea.
+# Spoon the coconut milk over the top and stir as you drink.
+G tall glass | - | n | -
+T Brew it strong; the ice and coconut milk soften it.
+T Black tea has caffeine. Use decaffeinated tea bags for a late dinner.
+S The sweetened tea keeps 3 days in the fridge. Add the coconut milk when you serve it.
+
+@ watermelon-agua-fresca | Watermelon Agua Fresca | 4 | 10 | 0 | - | Blended watermelon, lime and cold water. It's as light and refreshing as a drink gets.
+- 4 | cups | cubed seedless watermelon
+- 1 1/2 | cups | cold water
+- 2 | tbsp | fresh lime juice
+- 1 | tbsp | granulated sugar, or to taste
+- | | ice
+# Blend the watermelon, water, lime juice and sugar until smooth.
+# Strain through a sieve into a pitcher if you want it clear.
+# Taste, and add more lime or sugar if it needs it.
+# Pour over ice and serve.
+G tall glass | - | n | -
+T A sweet, ripe melon often needs no sugar at all.
+S Best the same day. Stir before pouring, because it separates.
+
+@ cucumber-lime-agua-fresca | Cucumber Lime Agua Fresca | 4 | 10 | 0 | - | Cool cucumber and sharp lime blended with water: a calm partner for anything spicy.
+- 2 | | cucumbers, peeled and chopped
+- 3 | cups | cold water
+- 1/4 | cup | fresh lime juice
+- 2 | tbsp | granulated sugar
+- | | ice
+# Blend the cucumbers, water, lime juice and sugar until smooth.
+# Strain through a fine sieve into a pitcher, pressing gently.
+# Pour over ice and serve.
+G tall glass | - | n | -
+T English or Persian cucumbers have thin skins and small seeds, so you can skip the peeling.
+S Keeps 1 day in the fridge. Stir before pouring.
+V Blend in a small handful of fresh mint.
+
+@ pineapple-agua-fresca | Pineapple Agua Fresca | 4 | 10 | 0 | - | Fresh pineapple, lime and cold water, blended and strained. Sunny and tangy with smoky or spicy food.
+- 3 | cups | cubed fresh pineapple
+- 3 | cups | cold water
+- 2 | tbsp | fresh lime juice
+- 1 | tbsp | granulated sugar, or to taste
+- | | ice
+# Blend the pineapple, water, lime juice and sugar until smooth.
+# Strain through a fine sieve into a pitcher, pressing on the pulp.
+# Pour over ice and serve.
+G tall glass | - | n | -
+T Straining takes out the stringy fibers and leaves a clean drink.
+S Keeps 2 days in the fridge. Stir before pouring.
+
+@ mango-lime-cooler | Mango Lime Cooler | 2 | 10 | 0 | - | Ripe mango blended with lime and cold water until silky. It cools down a spicy curry without any dairy.
+- 1 1/2 | cups | cubed ripe mango
+- 1 1/2 | cups | cold water
+- 2 | tbsp | fresh lime juice
+- 1 | pinch | ground cardamom
+- | | ice
+# Blend the mango, water, lime juice and cardamom until completely smooth.
+# Taste, and thin it with a splash more water if you like.
+# Pour over ice and serve.
+G tall glass | - | n | -
+T Frozen mango gives you a colder, thicker drink; use less ice.
+S Best the same day.
+
+@ ginger-lime-soda | Ginger Lime Soda | 2 | 10 | 5 | - | A quick fresh-ginger syrup with lime and club soda: spicy, fizzy and far less sweet than a bottled soda.
+- 1 | oz | fresh ginger, thinly sliced
+- 2 | tbsp | granulated sugar
+- 1/2 | cup | water
+- 2 | tbsp | fresh lime juice
+- 2 | cups | club soda, chilled
+- | | ice
+# Simmer the ginger, sugar and water for 5 minutes, then take it off the heat.
+# Let the syrup cool for 5 minutes and strain out the ginger.
+# Divide the syrup and lime juice between two glasses filled with ice.
+# Top with the club soda and stir once.
+G tall glass | - | n | -
+T Pour the soda in last and stir gently to keep the bubbles.
+S The ginger syrup keeps 1 week in the fridge.
+
+@ sparkling-orange-soda | Sparkling Orange Soda | 2 | 5 | 0 | - | Fresh orange juice and a little lemon, topped with cold bubbles. Homemade orange soda in five minutes.
+- 1 | cup | fresh orange juice, chilled
+- 1 | tbsp | fresh lemon juice
+- 1 1/2 | cups | club soda, chilled
+- | | ice
+# Fill two tall glasses with ice.
+# Divide the orange juice and lemon juice between the glasses.
+# Top slowly with the club soda and stir once.
+G tall glass | - | n | -
+T Pour slowly; orange juice foams when the soda hits it.
+V Blood oranges make a deep red version in winter.
+
+@ cucumber-mint-water | Cucumber Mint Water | 4 | 5 | 0 | - | Cold water infused with cucumber, mint and lemon. No sugar and no fuss, just something nicer than plain water.
+- 1/2 | | cucumber, thinly sliced
+- 8 | | fresh mint leaves
+- 1/2 | | lemon, thinly sliced
+- 6 | cups | cold water
+- | | ice
+# Put the cucumber, mint and lemon in a pitcher.
+# Pour in the cold water.
+# Chill in the fridge for 1 hour so the flavors come through.
+# Pour over ice and serve.
+W 60 | chilling
+G tall glass | - | n | -
+T Short on time? Press the cucumber and mint with a spoon first and serve after 10 minutes.
+S Keeps 1 day in the fridge. Take the lemon out after a few hours so it doesn't turn bitter.
+
+@ warm-spiced-apple-juice | Warm Spiced Apple Juice | 4 | 5 | 15 | - | Apple juice warmed slowly with cinnamon, cloves and orange. A cozy mug for a cold night.
+- 4 | cups | pasteurized apple juice
+- 2 | | cinnamon sticks
+- 4 | | whole cloves
+- 1 | | orange, sliced
+# Put the apple juice, cinnamon sticks, cloves and orange slices in a saucepan.
+# Warm over low heat for 15 minutes, until steaming. Don't let it boil.
+# Strain into mugs and serve warm.
+G mug | - | n | -
+T Low heat keeps the apple flavor fresh; boiling turns it flat.
+S Keeps 3 days in the fridge. Warm it again gently.
+V Use fresh-pressed apple cider for a deeper flavor; choose a pasteurized one for children, older adults or anyone pregnant.

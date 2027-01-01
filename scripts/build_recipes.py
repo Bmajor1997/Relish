@@ -44,6 +44,8 @@ It checks every recipe against the app's rules and the photo manifest, and refus
 
 Recipes still waiting for a cover photo go in data/recipes/pending/ in the same format. They get every check and are
 written to recipes.json, but the app only shows dishes with a photo, so they appear once their photo is in the manifest.
+The exception is an everyday drink (iced tea, lemonade): a drink whose G line says "n". Home's "Tonight's pick" suggests
+those before they have a photo, and make_collection.py writes them to everydayDrinks.json.
 """
 import json
 import sys
@@ -57,6 +59,7 @@ ALLERGENS = {"milk", "eggs", "fish", "shellfish", "tree nuts", "peanuts", "wheat
 NOTES = {
     "meal": "A representative home version. Restaurants and regions make it in many ways, and this isn't any one restaurant's recipe.",
     "cocktail": "A classic home version. Bars vary the proportions, and this isn't any one bar's recipe. Please drink responsibly.",
+    "everyday": "A simple home version. It's easy to make sweeter, lighter or stronger to your taste.",
 }
 
 manifest = json.loads((ROOT / "data" / "curated-photos" / "manifest.json").read_text())
@@ -222,7 +225,7 @@ def check(stem, r, kind):
         fail(stem, "a wait needs 1 to 10080 minutes and up to 60 characters saying what it is for")
     wait = {"wait_minutes": r["wait_minutes"], "wait_for": r["wait_for"]} if r["wait_minutes"] else {}
     return {k: r[k] for k in FIELDS} | wait | {"allergens": sorted(set(r["allergens"])), "cocktail": r["cocktail"],
-                                        "note": r["note"] or NOTES[kind], "tips": r["tips"], "make_ahead": r["make_ahead"],
+                                        "note": r["note"] or NOTES["everyday" if r["cocktail"] and not r["cocktail"]["alcoholic"] else kind], "tips": r["tips"], "make_ahead": r["make_ahead"],
                                         "variations": r["variations"]}
 
 

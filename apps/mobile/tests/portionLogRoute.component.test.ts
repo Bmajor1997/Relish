@@ -46,6 +46,7 @@ vi.mock("react-native", () => ({
   Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   Platform: { OS: "android" },
   AccessibilityInfo: { isScreenReaderEnabled: vi.fn(async () => false), announceForAccessibility: vi.fn() },
+  useWindowDimensions: () => ({ width: 411, height: 914, fontScale: 1 }),
   View: "View",
   Text: "Text",
   TextInput: "TextInput",
@@ -209,6 +210,8 @@ it("adds a manual drink and updates today's total and optional goal", async () =
   await type_into(kitchen, "What did you have?", "Sandwich");
   await press(kitchen, "Edit calories");
   await type_into(kitchen, "Calories for what you had", "300");
+  // With large text "When" keeps its whole word, and the day and time beside it wrap instead.
+  expect(kitchen.root.findAllByProps({ testID: "log-when-label" })[0].props.style).toContainEqual({ flexGrow: 1, flexShrink: 0 });
   await press(kitchen, "When: Now");
   await press(kitchen, "A day earlier");
   const when = kitchen.root
