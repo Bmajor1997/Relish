@@ -350,6 +350,16 @@ export function PantryView() {
                       <Text style={[type.muted, { color: colors.accentInk, fontWeight: "600" }]}>Use soon</Text>
                     </Pressable>
                   )}
+                  {/* Shows that the row opens. A screen reader has the row itself, so it skips this. */}
+                  <Pressable
+                    testID="pantry-open"
+                    accessible={false}
+                    importantForAccessibility="no"
+                    onPress={() => set_editing(item)}
+                    style={styles.open}
+                  >
+                    <Ionicons name="chevron-forward" size={18} color={colors.muted} accessible={false} />
+                  </Pressable>
                 </View>
               </SwipeRow>
             ))}
@@ -509,6 +519,7 @@ const create_styles = (colors: Palette) =>
     matchTitle: { color: colors.text, fontSize: 18, lineHeight: 24, fontWeight: "700" },
     details: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44 },
     iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
+    open: { width: 32, minHeight: 44, alignItems: "flex-end", justifyContent: "center" },
     soon: { minHeight: 44, minWidth: 44, justifyContent: "center", paddingHorizontal: 8 },
     backdrop: { flex: 1, backgroundColor: colors.scrim },
     sheet: { backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 8 },

@@ -14,7 +14,7 @@ import { ShoppingView } from "../../planner/ShoppingView";
 import { SavedView } from "../../saved/SavedView";
 import { LogView } from "../../log/LogView";
 import { SegmentedTabs } from "../../ui/SegmentedTabs";
-import { kitchen_list_tab } from "../../home/kitchenStatus";
+import { shopping_tab_label } from "../../home/kitchenStatus";
 import { useUntickedCount } from "../../planner/useUntickedCount";
 import { useTheme, useThemedStyles, type Palette } from "../../ui/theme";
 
@@ -26,14 +26,14 @@ const LABELS: Record<KitchenSection, string> = {
   log: "Portion log",
 };
 const PREMIUM_SECTIONS: readonly KitchenSection[] = ["plan"];
-const SHORT_LABELS = { saved: "Saved", plan: "Plan", list: "List", pantry: "Pantry", log: "Log" };
+const SHORT_LABELS = { saved: "Saved", plan: "Plan", list: "Shopping", pantry: "Pantry", log: "Log" };
 
 export default function KitchenScreen() {
   const { type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const insets = useSafeAreaInsets();
   const { premium } = usePremium();
-  const list_tab = kitchen_list_tab(useUntickedCount() ?? 0);
+  const shopping_label = shopping_tab_label(useUntickedCount() ?? 0);
   const params = useLocalSearchParams<{ section?: string; at?: string }>();
   const asked = KITCHEN_SECTIONS.find((s) => s === params.section);
   const [section, set_section] = useState<KitchenSection>(asked ?? "saved");
@@ -63,11 +63,11 @@ export default function KitchenScreen() {
           onSelect={(key) => choose(key as KitchenSection)}
           items={KITCHEN_SECTIONS.map((key) => ({
             key,
-            // The List tab carries the shopping list's count (the Kitchen tab itself only shows a dot).
-            label: key === "list" ? list_tab.label : SHORT_LABELS[key],
+            // The Shopping tab says how many items are left to a screen reader (the Kitchen tab itself only shows a dot).
+            label: SHORT_LABELS[key],
             accessibility_label:
               key === "list"
-                ? list_tab.spoken
+                ? shopping_label
                 : premium === false && PREMIUM_SECTIONS.includes(key)
                   ? `${LABELS[key]}, part of Premium`
                   : LABELS[key],

@@ -107,14 +107,14 @@ describe("G1: the Kitchen tab's dot", () => {
   it("keeps the count in the tab's spoken label", () => {
     expect(kitchen_tab_label(12)).toBe("Kitchen, 12 items to buy");
   });
-  it("shows the count inside the Kitchen, on the List tab", async () => {
+  it("calls the list tab Shopping in the Kitchen, with the count said to a screen reader", async () => {
     mocks.unticked = 12;
     const tree = await render(createElement(KitchenScreen));
     const list = tree.root
       .findAllByProps({ accessibilityRole: "tab" })
       .find((t) => String(t.props.accessibilityLabel).startsWith("Shopping list"))!;
     expect(list.props.accessibilityLabel).toContain("Shopping list, 12 items to buy");
-    expect(texts(tree)).toContain("List · 12");
+    expect(texts(tree)).toContain("Shopping");
   });
 });
 

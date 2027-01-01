@@ -105,10 +105,6 @@ function WhenControl({ at, now, on_change, on_now }: { at: string; now: Date; on
   const latest = at >= local_at(now);
   return (
     <View>
-      <Text style={type.label}>When</Text>
-      <Text style={[styles.value, { textAlign: "left", marginTop: 4 }]} accessibilityLiveRegion="polite" testID="log-when">
-        {when_label(at, now)}
-      </Text>
       <View style={styles.row}>
         <Step icon="remove" label="A day earlier" onPress={() => on_change(shift_at(at, -1440, now))} />
         <Text style={type.muted}>Day</Text>
@@ -172,13 +168,17 @@ export function CompactLogTime({ at, on_change }: { at: string | null; on_change
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`When: ${label}`}
+        accessibilityLiveRegion="polite"
         accessibilityState={{ expanded }}
         onPress={() => set_expanded(!expanded)}
         style={styles.timeRow}
       >
         <Ionicons name="time-outline" size={20} color={colors.muted} accessible={false} />
         <Text style={[type.body, { flex: 1 }]}>When</Text>
-        <Text style={[type.muted, { flexShrink: 1 }]}>{label}</Text>
+        {/* The one place the day and time are written. The row says them again as the buttons below change them. */}
+        <Text style={[type.muted, { flexShrink: 1 }]} testID="log-when">
+          {label}
+        </Text>
         <Ionicons name={expanded ? "chevron-up" : "chevron-down"} size={18} color={colors.muted} accessible={false} />
       </Pressable>
       {expanded && <WhenControl at={at ?? local_at(now)} now={now} on_change={on_change} on_now={() => on_change(null)} />}

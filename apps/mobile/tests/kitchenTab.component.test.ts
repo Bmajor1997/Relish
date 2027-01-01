@@ -120,6 +120,7 @@ it("shows every section the same flexible width in a single non-scrolling row", 
   const tabs = tree.root.findAllByProps({ accessibilityRole: "tablist" })[0];
   expect(tabs.props.horizontal).toBeUndefined();
   expect(shown()).toContain("Plan");
-  expect(shown()).toContain("List");
+  expect(shown()).toContain('"Shopping"');
+  expect(shown()).not.toMatch(/"List/);
   expect(shown()).toContain("Log");
 });
