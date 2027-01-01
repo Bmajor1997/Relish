@@ -5,8 +5,8 @@ import { singular } from "../planner/ingredientNames";
 import { parse_quantity } from "../recipes/scale";
 import type { Ingredient } from "../recipes/types";
 
-/** A piece of a step: plain words, or a time in it. */
-export type StepPart = { text: string; time: boolean };
+/** A piece of a step: plain words, or a time or temperature in it, which is shown in bold. */
+export type StepPart = { text: string; strong: boolean };
 
 // "1/2", "1 1/2", "1-1/2", "1 and 1/2", "1.5", "1½", "½". A longer way to write an amount is tried before a shorter one.
 const FRACTION = "(?:\\d+[/⁄]\\d+|[½¼¾⅓⅔])";
@@ -25,33 +25,84 @@ const NOT_A_TIMER = /\b(?:every|within|last|final|up to|keeps? (?:for )?|than)\s
 const NOT_A_LENGTH = /^\s*(?:less|ahead)\b/i;
 export const MAX_TIMER_MINUTES = 240;
 
-/** The step's words, with its times apart so they can stand out. */
+// "165°F", "375 F (190 C)", "350 to 375°F".
+const TEMPERATURE = /\b\d{2,3}(?:\s*(?:to|-|–)\s*\d{2,3})?\s*(?:°\s*[FC]?|[FC])(?![\w°])/g;
+/** The step's words, with its times and temperatures apart so they can stand out. */
 export function step_parts(step: string): StepPart[] {
+  const found = [...step.matchAll(TIME), ...step.matchAll(TEMPERATURE)].sort((a, b) => a.index - b.index);
   const parts: StepPart[] = [];
   let at = 0;
-  for (const found of step.matchAll(TIME)) {
-    if (found.index > at) parts.push({ text: step.slice(at, found.index), time: false });
-    parts.push({ text: found[0], time: true });
-    at = found.index + found[0].length;
+  for (const { 0: text, index } of found) {
+    if (index < at) continue;
+    if (index > at) parts.push({ text: step.slice(at, index), strong: false });
+    parts.push({ text, strong: true });
+    at = index + text.length;
   }
-  if (at < step.length) parts.push({ text: step.slice(at), time: false });
+  if (at < step.length) parts.push({ text: step.slice(at), strong: false });
   return parts;
 }
 
-/** The minutes each timer button of a step counts: the shorter end of "30 to 40 minutes", so the cook checks in time. */
-export function step_minutes(step: string): number[] {
-  const out: number[] = [];
+/** What one screen of cooking mode shows: a step, or a part of a long one. Counted from 0. */
+export type CookScreenText = { step: number; part: number; parts: number; text: string };
+/** Short sentences stay together up to this many words, so "Remove. Rest 5 minutes." isn't two screens. */
+const SCREEN_WORDS = 24;
+// A sentence that only makes sense right after the one before it: "This keeps it crisp.", "Don't overmix."
+const FOLLOWS = /^(?:this|that|it|they|these|those|don.t|do not|otherwise|be careful|you)\b/i;
+/** The screens of a recipe: one action at a time, cut only between sentences, so no word is changed or lost. */
+export function cook_screens(steps: readonly string[]): CookScreenText[] {
+  return steps.flatMap((step, index) => {
+    const sentences = step.trim().split(/(?<=[.!?][)"”]?)\s+(?=["“(]?\p{Lu})/u);
+    const texts: string[] = [];
+    for (const sentence of sentences) {
+      const before = texts[texts.length - 1];
+      const words = `${before ?? ""} ${sentence}`.trim().split(/\s+/).length;
+      if (before !== undefined && (words <= SCREEN_WORDS || FOLLOWS.test(sentence))) texts[texts.length - 1] = `${before} ${sentence}`;
+      else texts.push(sentence);
+    }
+    return texts.map((text, part) => ({ step: index, part, parts: texts.length, text }));
+  });
+}
+
+// What a time can be for. Some of these words are also things ("brown rice", "over high heat", "the rest of the oil"),
+// so those count only where an instruction starts.
+const ANYWHERE =
+  "simmer|bake|roast|cook|boil|fry|stir-fry|deep-fry|shallow-fry|saute|sauté|sear|marinate|braise|poach|grill|broil|knead|blanch|refrigerate|whisk|steep";
+const AT_START = `${ANYWHERE}|rest|stand|sit|cool|chill|freeze|soak|steam|toast|brown|heat|warm|reduce|stir|shake|beat|mix|blend|proof|rise|smoke|press|drain|microwave|soften|char|melt|pulse|muddle|infuse`;
+// Both are built only from the constants above.
+// nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
+const ACTION = new RegExp(`(?:(?:^|[.,;:(]|\\b(?:and|then|or|to|it|them|let)\\b)\\s*(${AT_START})|(?<!-)\\b(${ANYWHERE}))\\b(?!-)`, "gi");
+/** What a time is for, from the words before it: "Simmer" for "Simmer 1 hour". Null when they don't say. */
+function action_before(step: string, from: number, to: number): string | null {
+  for (const text of [step.slice(from, to), step.slice(0, to)]) {
+    const sentence = text.slice(Math.max(text.lastIndexOf(". "), text.lastIndexOf("! ")) + 1).trim();
+    const last = [...sentence.matchAll(ACTION)].at(-1);
+    const word = (last?.[1] ?? last?.[2])?.toLowerCase();
+    if (word) return word[0].toUpperCase() + word.slice(1);
+  }
+  return null;
+}
+
+/** A timer a step offers: its minutes, and what it is for when the step says. */
+export type StepTimer = { minutes: number; name: string | null };
+/** The timer buttons of a step: the shorter end of "30 to 40 minutes", so the cook checks in time. */
+export function step_timers(step: string): StepTimer[] {
+  const out: StepTimer[] = [];
+  let from = 0;
   for (const found of step.matchAll(TIME)) {
     const [, amount, unit, more] = found;
-    if (/^s/i.test(unit) || NOT_A_TIMER.test(step.slice(0, found.index)) || NOT_A_LENGTH.test(step.slice(found.index + found[0].length)))
-      continue;
+    const start = from;
+    from = found.index + found[0].length;
+    if (/^s/i.test(unit) || NOT_A_TIMER.test(step.slice(0, found.index)) || NOT_A_LENGTH.test(step.slice(from))) continue;
     const value = parse_quantity(amount.replace("⁄", "/").replace(/\s+and\s+|[\s-]+/g, " "));
     if (value === null) continue;
     const minutes = /^h/i.test(unit) ? value * 60 + Number(/\d+/.exec(more ?? "")?.[0] ?? 0) : value;
-    if (minutes >= 1 && minutes <= MAX_TIMER_MINUTES && !out.includes(minutes)) out.push(minutes);
+    if (minutes >= 1 && minutes <= MAX_TIMER_MINUTES && !out.some((timer) => timer.minutes === minutes))
+      out.push({ minutes, name: action_before(step, start, found.index) });
   }
   return out.slice(0, 3);
 }
+/** The minutes alone. */
+export const step_minutes = (step: string): number[] => step_timers(step).map(({ minutes }) => minutes);
 
 /** "30 min", "1 hr", "1 hr 10 min", "6 1/2 min". */
 export function timer_name(minutes: number): string {

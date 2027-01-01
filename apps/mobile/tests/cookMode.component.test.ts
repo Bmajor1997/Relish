@@ -27,7 +27,12 @@ const mocks = vi.hoisted(() => ({
   vibrate: vi.fn(),
   say: vi.fn(),
   alert: vi.fn(),
+  speak: vi.fn(),
+  hush: vi.fn(),
+  settings: vi.fn(async () => undefined),
 }));
+vi.mock("expo-speech", () => ({ speak: mocks.speak, stop: mocks.hush }));
+vi.mock("expo-notifications", async () => (await import("./notificationsMock")).module);
 vi.mock("../src/AppContext", () => ({ useApp: () => ({ current: mocks.current, user: { uid: mocks.uid } }) }));
 vi.mock("expo-router", () => ({ router: { back: mocks.back }, useLocalSearchParams: () => mocks.params }));
 vi.mock("expo-keep-awake", () => ({ useKeepAwake: mocks.awake }));
@@ -44,6 +49,9 @@ vi.mock("react-native", () => ({
   StyleSheet: { create: (styles: unknown) => styles, hairlineWidth: 1 },
   AccessibilityInfo: { announceForAccessibility: mocks.say },
   Alert: { alert: mocks.alert },
+  Linking: { openSettings: mocks.settings },
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method name
+  AppState: { addEventListener: () => ({ remove: () => undefined }) },
   useWindowDimensions: () => ({ width: 400, height: 800 }),
   Vibration: { vibrate: mocks.vibrate },
 }));
@@ -55,6 +63,7 @@ vi.mock("../src/ui/theme", () => ({
 vi.mock("../src/ui/KitchenHeader", () => ({
   KitchenSheet: (props: { title: string; children: ReactNode }) => createElement("Sheet", { title: props.title }, props.children),
 }));
+const { cancel, exact_settings, phone, reset_phone, schedule } = await import("./notificationsMock");
 const { default: CookScreen } = await import("../src/app/cook");
 
 const gumbo = (title: string): Recipe => ({
@@ -98,6 +107,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.params = {};
   mocks.uid = "me";
+  reset_phone();
   // A new recipe each time, so one test's place isn't the next one's.
   mocks.current = { status: "ready", kind: "meal", recipe: gumbo(`Gumbo ${(n += 1)}`) };
 });
@@ -113,7 +123,7 @@ it("shows one step with only its own ingredients, scaled, and keeps the phone aw
   expect(text_of(by_id("cook-step")[0])).toBe("Whisk the oil and flour for 30 to 40 minutes.");
   expect(said("1 cup vegetable oil")).toHaveLength(1);
   expect(said("1 cup flour")).toHaveLength(1);
-  expect(text_of(tree!.root)).not.toContain("onion");
+  expect(text_of(by_id("cook-step-ingredients")[0])).not.toContain("onion");
   expect(text_of(tree!.root)).toContain("Step 1 of 3");
   expect(text_of(tree!.root)).toContain("Allergens: wheat");
   await tap("Next");
@@ -157,13 +167,13 @@ it("starts the time a step names, follows to other steps, and says when it is up
   await tap("Next");
   await wait(60000);
   expect(text_of(by_id("cook-timer")[0])).toContain("29:00");
-  expect(text_of(by_id("cook-timer")[0])).toContain("Step 1, 30 min");
+  expect(text_of(by_id("cook-timer")[0])).toContain("Whisk · 30 min");
   expect(mocks.vibrate).not.toHaveBeenCalled();
   await wait(29 * 60000 + 5000);
-  expect(text_of(by_id("cook-timer")[0])).toContain("Time's up!");
+  expect(text_of(by_id("cook-timer")[0])).toContain("Time’s up");
   expect(mocks.vibrate).toHaveBeenCalledTimes(1);
-  expect(mocks.say).toHaveBeenCalledWith("Time's up. Step 1, 30 min.");
-  await tap("Dismiss Step 1, 30 min timer");
+  expect(mocks.say).toHaveBeenCalledWith("Time's up. Whisk · 30 min.");
+  await tap("Dismiss Whisk · 30 min timer");
   expect(by_id("cook-timer")).toHaveLength(0);
 });
 
@@ -257,16 +267,108 @@ it("keeps a timer that still runs however long ago the recipe was opened, and fo
   const { kept_session, SESSION_HOURS, useCookSession } = await import("../src/cook/cookSession");
   let hook: ReturnType<typeof useCookSession> | undefined;
   const Probe = ({ name }: { name: string }) => {
-    hook = useCookSession(name, 3, 2);
+    hook = useCookSession(name, name);
     return null;
   };
   const start = Date.now();
   for (const name of ["long", "short"]) {
     await act(async () => void create(createElement(Probe, { name })));
-    await act(async () => hook!.change(() => ({ step: 2 })));
-    await act(async () => hook!.add_timer(name === "long" ? 999 : 30));
+    await act(async () => hook!.change(() => ({ screen: 2 })));
+    await act(async () => hook!.start_timer(name === "long" ? 999 : 30, "Cook"));
   }
   const later = start + (SESSION_HOURS + 1) * 3600000;
-  expect(kept_session("long", 3, 2, later)).toMatchObject({ step: 2, timers: [{ minutes: 999 }] });
-  expect(kept_session("short", 3, 2, later)).toMatchObject({ step: 0, timers: [] });
+  expect(kept_session("long", later)).toMatchObject({ screen: 2, timers: [{ minutes: 999 }] });
+  expect(kept_session("short", later)).toMatchObject({ screen: 0, timers: [] });
+});
+
+const long_step = () => {
+  const recipe = gumbo(`Rice ${(n += 1)}`);
+  recipe.ingredients = [
+    { amount: "2", unit: "tbsp", item: "vegetable oil" },
+    { amount: "3", unit: "cups", item: "broth" },
+  ];
+  recipe.steps = [
+    "Rinse the rice.",
+    "Heat the vegetable oil in a wide saucepan over medium heat until it shimmers. Add the broth to the pan, cover and cook on low for 18 minutes, until all of it is absorbed.",
+  ];
+  mocks.current = { status: "ready", kind: "meal", recipe };
+};
+it("shows a long step one action at a time, each with its own ingredients and timer, and what comes next", async () => {
+  long_step();
+  await open();
+  expect(text_of(by_id("cook-next")[0])).toMatch(/^Next: Heat the vegetable oil/);
+  await tap("Next");
+  expect(text_of(tree!.root)).toContain("Step 2 of 2 · part 1 of 2");
+  expect(said("2 tbsp vegetable oil")).toHaveLength(1);
+  expect(said("3 cups broth")).toHaveLength(0);
+  expect(said("Start 18 min timer")).toHaveLength(0);
+  await tap("Next");
+  expect(text_of(tree!.root)).toContain("Step 2 of 2 · part 2 of 2");
+  expect(said("3 cups broth")).toHaveLength(1);
+  expect(said("Start 18 min timer")).toHaveLength(1);
+  expect(by_id("cook-next")).toHaveLength(0);
+  expect(said("Finish")).toHaveLength(1);
+});
+
+it("reads the step aloud, and stops when asked, on the next step and on leaving", async () => {
+  await open();
+  await tap("Listen");
+  expect(mocks.speak.mock.calls[0][0]).toBe("Whisk the oil and flour for 30 to 40 minutes.");
+  mocks.hush.mockClear();
+  await tap("Stop reading");
+  expect(mocks.hush).toHaveBeenCalled();
+  await tap("Listen");
+  await tap("Next");
+  expect(said("Listen")).toHaveLength(1);
+  await tap("Listen");
+  expect(mocks.speak.mock.calls[2][0]).toBe("Add the onion.");
+  await act(async () => (mocks.speak.mock.calls[2][1] as { onDone: () => void }).onDone());
+  expect(said("Listen")).toHaveLength(1);
+  await tap("Listen");
+  await act(async () => (mocks.speak.mock.calls[3][1] as { onError: () => void }).onError());
+  expect(text_of(tree!.root)).toContain("Your phone couldn’t read this aloud");
+  mocks.hush.mockClear();
+  await close();
+  expect(mocks.hush).toHaveBeenCalled();
+});
+
+it("sets the phone's own alert for a timer, moves it for 5 more minutes, and takes it away when stopped or finished", async () => {
+  await open();
+  const title = (mocks.current as { recipe: Recipe }).recipe.title;
+  await tap("Start 30 min timer");
+  const first = schedule.mock.calls[0][0];
+  expect(first).toMatchObject({ content: { title: "Whisk: time’s up", body: title }, trigger: { date: Date.now() + 30 * 60000 } });
+  await wait(30 * 60000 + 1000);
+  expect(mocks.vibrate).toHaveBeenCalledTimes(1);
+  await tap("5 more minutes for Whisk · 30 min");
+  expect(text_of(by_id("cook-timer")[0])).toContain("5:00");
+  expect(schedule.mock.lastCall![0]).toMatchObject({ identifier: first.identifier, trigger: { date: Date.now() + 5 * 60000 } });
+  await wait(5 * 60000 + 1000);
+  expect(mocks.vibrate).toHaveBeenCalledTimes(2);
+  await tap("Dismiss Whisk · 30 min timer");
+  expect(cancel).toHaveBeenCalledWith(first.identifier);
+  // Finishing stops what still runs.
+  await tap("Start 30 min timer");
+  await tap("Next");
+  await tap("Next");
+  cancel.mockClear();
+  await tap("Finish");
+  await act(async () => (mocks.alert.mock.calls[0][2] as { onPress?: () => void }[])[1].onPress!());
+  expect(cancel).toHaveBeenCalledTimes(1);
+});
+
+it("says when alerts outside the app are off or may be late, and opens the phone's setting for it", async () => {
+  Object.assign(phone, { granted: false, can_ask: false, exact: false });
+  await open();
+  expect(text_of(tree!.root)).not.toContain("Turn on alerts");
+  await tap("Start 30 min timer");
+  const link = () => tree!.root.findAll((node) => node.type === "Pressable" && /Turn on alerts|Allow exact alarms/.test(text_of(node)));
+  expect(text_of(link()[0])).toContain("Timers only buzz while this screen is open.");
+  mocks.settings.mockImplementationOnce(async () => void (phone.granted = true));
+  await act(async () => (link()[0].props.onPress as () => void)());
+  expect(mocks.settings).toHaveBeenCalledTimes(1);
+  expect(text_of(link()[0])).toContain("may sound a few minutes late");
+  exact_settings.mockImplementationOnce(async () => ({ granted: (phone.exact = true) }));
+  await act(async () => (link()[0].props.onPress as () => void)());
+  expect(link()).toHaveLength(0);
 });

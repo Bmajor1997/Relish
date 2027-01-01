@@ -32,7 +32,8 @@ MENU = ("-EXDevMenuShowFloatingActionButton", "NO", "-EXDevMenuShowsAtLaunch", "
 # Nothing here needs these, and reading them takes time.
 UNUSED = "visible,frame,nativeFrame,traits,customActions,minValue,maxValue,placeholderValue"
 # Questions iOS itself may ask over the app, with the answer that changes nothing.
-QUESTIONS = {"Save Password?": "Not Now", "Would you like to save this password": "Not Now"}
+QUESTIONS = {"Save Password?": "Not Now", "Would you like to save this password": "Not Now",
+             "Would Like to Send You Notifications": "Allow"}
 
 
 def run(*args, timeout=60):
@@ -158,6 +159,11 @@ def screen():
         if not answer_ios(root):
             return root
     raise AssertionError("The simulator could not describe the screen")
+
+
+def alert_outside(title, seconds):
+    """The simulator can't list a phone's alerts, so only the wait is kept: the timer's end is read in Relish."""
+    time.sleep(seconds)
 
 
 def uncover(y):

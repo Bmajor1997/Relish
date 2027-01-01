@@ -348,6 +348,32 @@
           "integration"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A16",
+        "text": "A long step is shown one action at a time, cut only between sentences, with what comes next and its times and temperatures in bold",
+        "covers": [
+          "screen"
+        ],
+        "method": "component"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A17",
+        "text": "Listen reads the step aloud, and stops when asked, on another step or on leaving",
+        "covers": [
+          "screen",
+          "accessibility"
+        ],
+        "method": "component"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A18",
+        "text": "A timer's end is announced by the phone outside Relish once allowed, never for a stopped timer, and the screen says when alerts are off or may be late",
+        "covers": [
+          "integration",
+          "recovery"
+        ],
+        "method": "journey"
       }
     ],
     "implementation": [
@@ -356,7 +382,9 @@
       "apps/mobile/src/app/cook.tsx",
       "apps/mobile/src/cook/steps.ts",
       "apps/mobile/src/cook/cookSession.ts",
-      "apps/mobile/src/health/pantryDrinks.ts"
+      "apps/mobile/src/health/pantryDrinks.ts",
+      "apps/mobile/src/cook/timerAlerts.ts",
+      "apps/mobile/src/cook/spoken.ts"
     ],
     "verification": [
       {
@@ -499,17 +527,18 @@
       },
       {
         "path": "security/android_journeys.py",
-        "case": "cooking shows one step at a time with its own ingredients, keeps the step when left, and a timer says when it is up",
+        "case": "cooking shows one step at a time with its own ingredients, keeps the step when left, and a timer says when it is up, also outside Relish",
         "runner": "device",
         "criteria": [
           "RELISH-EXPLORE-001-A12",
           "RELISH-EXPLORE-001-A13",
-          "RELISH-EXPLORE-001-A14"
+          "RELISH-EXPLORE-001-A14",
+          "RELISH-EXPLORE-001-A18"
         ]
       },
       {
         "path": "security/android_journeys.py",
-        "case": "cooking shows one step at a time with its own ingredients, keeps the step when left, and a timer says when it is up",
+        "case": "cooking shows one step at a time with its own ingredients, keeps the step when left, and a timer says when it is up, also outside Relish",
         "runner": "iphone",
         "criteria": [
           "RELISH-EXPLORE-001-A12",
@@ -584,10 +613,11 @@
       },
       {
         "path": "apps/mobile/tests/cookSteps.test.ts",
-        "case": "marks a step's times without changing a word, in every recipe",
+        "case": "marks a step's times and temperatures without changing a word, in every recipe",
         "runner": "separate",
         "criteria": [
-          "RELISH-EXPLORE-001-A13"
+          "RELISH-EXPLORE-001-A13",
+          "RELISH-EXPLORE-001-A16"
         ]
       },
       {
@@ -702,6 +732,104 @@
         "runner": "separate",
         "criteria": [
           "RELISH-EXPLORE-001-A14"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "shows a long step one action at a time, each with its own ingredients and timer, and what comes next",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A16",
+          "RELISH-EXPLORE-001-A12"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookSteps.test.ts",
+        "case": "splits a long step between its sentences, one action at a time, and never loses a word",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A16"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookSteps.test.ts",
+        "case": "says what a timer is for, from the words before its time",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A13"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "reads the step aloud, and stops when asked, on the next step and on leaving",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A17"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookSteps.test.ts",
+        "case": "writes recipe shorthand out for reading aloud",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A17"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "sets the phone's own alert for a timer, moves it for 5 more minutes, and takes it away when stopped or finished",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A18",
+          "RELISH-EXPLORE-001-A13"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "says when alerts outside the app are off or may be late, and opens the phone's setting for it",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A18"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/timerAlerts.test.ts",
+        "case": "asks the first time only, with its channel ready, and sets the alert for the moment the timer ends",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A18"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/timerAlerts.test.ts",
+        "case": "sets nothing when alerts are refused, and doesn't ask again",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A18"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/timerAlerts.test.ts",
+        "case": "never leaves an alert for a timer stopped while the phone was asking or setting it",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A18"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/timerAlerts.test.ts",
+        "case": "takes a stopped timer's alert away, coming or showing, and a phone that fails never stops the timer",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A18"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/timerAlerts.test.ts",
+        "case": "knows what is missing, and opens the setting that fixes it",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A18"
         ]
       }
     ],

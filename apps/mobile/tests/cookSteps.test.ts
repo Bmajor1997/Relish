@@ -1,12 +1,15 @@
 // What cooking mode reads out of a recipe's steps: times for the timer buttons, and the ingredients each step uses.
 import { expect, it } from "vitest";
+import { spoken_text } from "../src/cook/spoken";
 import {
   clock_text,
+  cook_screens,
   MAX_TIMER_MINUTES,
   shared_ingredients,
   step_ingredients,
   step_minutes,
   step_parts,
+  step_timers,
   timer_name,
 } from "../src/cook/steps";
 import recipes from "../src/recipes/collection.json";
@@ -48,17 +51,75 @@ it("reads the times a step names, the shorter end of a range", () => {
     expect(step_minutes(step), step).toEqual(minutes);
 });
 
+it("says what a timer is for, from the words before its time", () => {
+  for (const [step, names] of [
+    ["Simmer 1 hour, skimming fat.", ["Simmer"]],
+    ["Cover and cook on low for 18 minutes, then rest for 10 minutes off the heat.", ["Cook", "Rest"]],
+    ["Whisk the oil and flour over medium heat, stirring constantly for 30 to 40 minutes.", ["Whisk"]],
+    ["Let the dough rise for 1 hour.", [null]],
+    ["Cover and let it rise for 1 hour.", ["Rise"]],
+    // Words that are things here: brown rice, high heat, the rest.
+    ["Add the brown rice and the rest of the broth for 20 minutes.", [null]],
+    ["Fry the onion over high heat for 5 minutes.", ["Fry"]],
+  ] as [string, (string | null)[]][])
+    expect(
+      step_timers(step).map(({ name }) => name),
+      step,
+    ).toEqual(names);
+});
+
+it("splits a long step between its sentences, one action at a time, and never loses a word", () => {
+  const chicken_rice = Object.values(LIBRARY).find(({ steps }) =>
+    steps.some((step) => step.startsWith("Heat the vegetable oil in a saucepan")),
+  )!;
+  const long = chicken_rice.steps.find((step) => step.startsWith("Heat the vegetable oil in a saucepan"))!;
+  expect(cook_screens([long]).map(({ text, part, parts }) => [part, parts, text.split(" ").slice(0, 3).join(" ")])).toEqual([
+    [0, 4, "Heat the vegetable"],
+    [1, 4, "Fry half the"],
+    [2, 4, "Add 3 cups"],
+    [3, 4, "Cover and cook"],
+  ]);
+  // Short sentences stay together, and so does one that only explains the action before it.
+  expect(cook_screens(["Remove. Rest 5 minutes."])).toHaveLength(1);
+  const folding =
+    "Fold the whipped cream into the melted chocolate in three additions with a large rubber spatula until no white streaks are left.";
+  expect(cook_screens([`${folding} Don't overmix.`])).toHaveLength(1);
+  expect(cook_screens([folding, `${folding} Chill the mousse in the fridge.`]).map(({ step }) => step)).toEqual([0, 1, 1]);
+  for (const [id, { steps }] of Object.entries(LIBRARY))
+    steps.forEach((step, i) => {
+      const parts = cook_screens(steps).filter((screen) => screen.step === i);
+      expect(parts.map(({ text }) => text).join(" "), id).toBe(step.trim().replace(/\s+/g, " "));
+    });
+});
+
+it("writes recipe shorthand out for reading aloud", () => {
+  for (const [written, said] of [
+    ["Add 2 tbsp oil and 1 tsp salt.", "Add 2 tablespoons oil and 1 teaspoon salt."],
+    ["Bake at 350°F for 20–25 minutes.", "Bake at 350 degrees Fahrenheit for 20 to 25 minutes."],
+    ["Heat oven to 375 F (190 C).", "Heat oven to 375 degrees Fahrenheit (190 degrees Celsius)."],
+    ["Stir in 1 1/2 cups milk and 1/4 tsp nutmeg.", "Stir in 1 and a half cups milk and a quarter teaspoon nutmeg."],
+    ["Pour in 1½ oz gin.", "Pour in 1 and a half ounces gin."],
+    ["Add the 1 lb beef.", "Add the 1 pound beef."],
+    ["Simmer 11 minutes.", "Simmer 11 minutes."],
+  ])
+    expect(spoken_text(written)).toBe(said);
+});
+
 it("names timers and shows the time left", () => {
   expect([30, 60, 70, 6.5, 0.5 + 60].map(timer_name)).toEqual(["30 min", "1 hr", "1 hr 10 min", "6 1/2 min", "1 hr 1/2 min"]);
   expect([5, 768, 3900].map(clock_text)).toEqual(["0:05", "12:48", "1:05:00"]);
 });
 
-it("marks a step's times without changing a word, in every recipe", () => {
+it("marks a step's times and temperatures without changing a word, in every recipe", () => {
   expect(step_parts("Cook 5 minutes, then rest.")).toEqual([
-    { text: "Cook ", time: false },
-    { text: "5 minutes", time: true },
-    { text: ", then rest.", time: false },
+    { text: "Cook ", strong: false },
+    { text: "5 minutes", strong: true },
+    { text: ", then rest.", strong: false },
   ]);
+  const bold = (step: string) => step_parts(step).flatMap((part) => (part.strong ? [part.text] : []));
+  expect(bold("Roast 40 minutes, until it reaches 165°F inside.")).toEqual(["40 minutes", "165°F"]);
+  expect(bold("Heat oven to 375 F (190 C).")).toEqual(["375 F", "190 C"]);
+  expect(bold("Grill at 500 to 550°F in a 13 cm pan for 12 cookies.")).toEqual(["500 to 550°F"]);
   for (const [id, { steps }] of Object.entries(LIBRARY))
     for (const step of steps) {
       expect(

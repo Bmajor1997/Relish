@@ -103,6 +103,16 @@ def back():
     shell("input keyevent 4")
 
 
+def alert_outside(title, seconds):
+    """Leaves Relish for the phone's home screen, waits for its alert there, and comes back."""
+    shell("input keyevent 3")
+    end = time.monotonic() + seconds
+    while title not in shell("dumpsys notification --noredact"):
+        assert time.monotonic() < end, f"No alert {title!r} outside Relish"
+        time.sleep(1)
+    shell(f"monkey -p {PACKAGE} -c android.intent.category.LAUNCHER 1")
+
+
 def uncover(y):
     """Android shrinks the page for its keyboard, so it covers nothing on it."""
     return False
@@ -131,6 +141,10 @@ def clear():
     shell(f"echo '<map>{MENU}</map>' | run-as {PACKAGE} sh -c "
           "'mkdir -p shared_prefs && cat > shared_prefs/expo.modules.devmenu.sharedpreferences.xml'")
     shell(f"pm grant {PACKAGE} android.permission.CAMERA")
+    # What someone allows for a cooking timer's alert. Its own question can't be answered here: a running clock changes the
+    # screen every second, and Android describes a screen only when it holds still.
+    shell(f"pm grant {PACKAGE} android.permission.POST_NOTIFICATIONS")
+    shell(f"appops set {PACKAGE} SCHEDULE_EXACT_ALARM allow")
 
 
 def forget_crashes():

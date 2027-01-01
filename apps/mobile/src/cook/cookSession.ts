@@ -1,20 +1,24 @@
 // Where someone is in a recipe they are cooking: the step, the ticked ingredients and the running timers. Kept while the
-// app is open, so looking something up and coming back doesn't lose the place or a timer. Nothing is stored on the phone.
+// app is open, so looking something up and coming back doesn't lose the place or a timer. Nothing is stored on the phone,
+// but each timer's alert is set with the phone (timerAlerts.ts), so it comes even if Relish is closed.
 import { useCallback, useState } from "react";
+import { clear_alert, set_alert } from "./timerAlerts";
 import type { Kind, Recipe } from "../recipes/types";
 
 export type CookTimer = {
   id: number;
-  /** From 0. */ step: number;
   minutes: number;
+  /** What it is for: "Simmer", or "Step 4" when the step doesn't say. */ name: string;
   /** When it ends, as Date.now() counts. */ ends: number;
 };
-export type CookSession = { step: number; checked: number[]; timers: CookTimer[]; touched: number };
+/** `screen` is the place in cook_screens (steps.ts): a step, or a part of a long one. Counted from 0. */
+export type CookSession = { screen: number; checked: number[]; timers: CookTimer[]; touched: number };
 
 /** A place left this long ago is a new meal, so the recipe starts from its first step, unless a timer still runs. */
 export const SESSION_HOURS = 12;
 const sessions = new Map<string, CookSession>();
-const empty = (now: number): CookSession => ({ step: 0, checked: [], timers: [], touched: now });
+let last_id = 0;
+const empty = (now: number): CookSession => ({ screen: 0, checked: [], timers: [], touched: now });
 
 /**
  * Whose place in which recipe. Two recipes can share a title (someone's own French Toast, a vegan version), so the steps
@@ -24,21 +28,16 @@ export function session_key_of(kind: Kind, { title, steps, ingredients }: Recipe
   return JSON.stringify([uid, kind, title, steps, ingredients.map(({ amount, unit, item }) => [amount, unit, item])]);
 }
 
-/** What was kept for this recipe, when it still fits it. */
-export function kept_session(key: string, steps: number, ingredients: number, now = Date.now()): CookSession {
+/** What was kept for this recipe. */
+export function kept_session(key: string, now = Date.now()): CookSession {
   const kept = sessions.get(key);
   const running = kept?.timers.some((timer) => timer.ends > now);
-  if (!kept || (!running && now - kept.touched > SESSION_HOURS * 3600000)) return empty(now);
-  return {
-    ...kept,
-    step: Math.min(kept.step, Math.max(0, steps - 1)),
-    checked: kept.checked.filter((i) => i < ingredients),
-    timers: kept.timers.filter((timer) => timer.step < Math.max(1, steps)),
-  };
+  return !kept || (!running && now - kept.touched > SESSION_HOURS * 3600000) ? empty(now) : kept;
 }
 
-export function useCookSession(key: string, steps: number, ingredients: number) {
-  const [session, set_session] = useState(() => kept_session(key, steps, ingredients));
+/** `title` names the recipe in a timer's alert outside the app. */
+export function useCookSession(key: string, title: string) {
+  const [session, set_session] = useState(() => kept_session(key));
   const change = useCallback(
     (next: (old: CookSession) => Partial<CookSession>) =>
       set_session((old) => {
@@ -48,14 +47,32 @@ export function useCookSession(key: string, steps: number, ingredients: number) 
       }),
     [key],
   );
-  const add_timer = useCallback(
-    (minutes: number) => {
-      const id = Date.now();
-      change((old) => ({ timers: [...old.timers, { id, step: old.step, minutes, ends: id + minutes * 60000 }] }));
+  /** Starts a timer, or counts an ended one again for `minutes`. Resolves once the phone's own alert is set. */
+  const start_timer = useCallback(
+    (minutes: number, name: string, again?: number) => {
+      // Never used twice, also after Relish was closed with an alert still to come.
+      const id = again ?? (last_id = Math.max(Date.now(), last_id + 1));
+      const ends = Date.now() + minutes * 60000;
+      change((old) => ({
+        timers: old.timers.some((timer) => timer.id === id)
+          ? old.timers.map((timer) => (timer.id === id ? { ...timer, ends } : timer))
+          : [...old.timers, { id, name, minutes, ends }],
+      }));
+      return set_alert({ id, ends, title: `${name}: time’s up`, body: title });
+    },
+    [change, title],
+  );
+  const stop_timer = useCallback(
+    (id: number) => {
+      change((old) => ({ timers: old.timers.filter((timer) => timer.id !== id) }));
+      void clear_alert(id);
     },
     [change],
   );
-  /** The meal is done: the next time starts at the first step. */
-  const finish = useCallback(() => void sessions.delete(key), [key]);
-  return { session, change, add_timer, finish };
+  /** The meal is done: its timers stop, and the next time starts at the first step. */
+  const finish = useCallback(() => {
+    for (const { id } of sessions.get(key)?.timers ?? []) void clear_alert(id);
+    sessions.delete(key);
+  }, [key]);
+  return { session, change, start_timer, stop_timer, finish };
 }

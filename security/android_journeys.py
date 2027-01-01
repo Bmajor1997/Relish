@@ -558,13 +558,15 @@ def largest_text():
         device.text_size(large=False)
 
 
-@journey("cooking shows one step at a time with its own ingredients, keeps the step when left, and a timer says when it is up")
+@journey("cooking shows one step at a time with its own ingredients, keeps the step when left, and a timer says when it is up, also outside Relish")
 def cooking():
     begin()
     open_recipe("French Toast")
     scroll_tap("Start cooking")
     wait_for("Step 1 of 4")
     wait_for(re.compile("large eggs$"))
+    wait_for("Listen")
+    wait_for(re.compile("^Next: Soak each slice"))
     tap("All ingredients")
     tap(re.compile("large eggs$"))
     wait_for(re.compile("maple syrup$"))
@@ -582,11 +584,12 @@ def cooking():
     tap("Start cooking")
     wait_for("Step 3 of 4")
     tap("Start 2 min timer")
-    # The running clock changes every second, and Android describes a screen only when it holds still.
-    time.sleep(125)
-    wait_for("Time's up. Step 3, 2 min", 60)
-    tap("Dismiss Step 3, 2 min timer")
-    wait_gone("Time's up. Step 3, 2 min")
+    # The running clock changes every second, and Android describes a screen only when it holds still. Outside Relish the
+    # phone itself has to say that the time is up.
+    device.alert_outside("Cook: time’s up", 150)
+    wait_for("Time's up. Cook · 2 min", 60)
+    tap("Dismiss Cook · 2 min timer")
+    wait_gone("Time's up. Cook · 2 min")
     tap("Back")
     wait_for("Step 2 of 4")
     tap("Next")
