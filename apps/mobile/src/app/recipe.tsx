@@ -73,7 +73,6 @@ import { MakeItRow } from "../recipes/MakeItRow";
 import { header_shown, RecipeHeader } from "../recipes/RecipeHeader";
 import { FadeOnChange } from "../ui/FadeOnChange";
 import { pressed_style } from "../ui/pressed";
-import { is_everyday_drink } from "../recipes/everydayDrinks";
 import { bundled_lighter } from "../health/lighterVersion";
 import { useHealthSettings } from "../health/useHealth";
 
@@ -541,11 +540,9 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   }, [saved, current, kind, recipe.title, set_current, recipe_requests]);
 
   const mine = current.mine === true;
-  const everyday = kind === "cocktail" && is_everyday_drink(recipe.title);
-  // Someone's own recipe has only the photo they added: no library photo is looked up or made for it. An everyday drink
-  // waits for its hand-picked photo, so none is made for it either.
+  // Someone's own recipe has only the photo they added: no library photo is looked up or made for it.
   const cover = useDishImage(api, kind, dishName, current.image, {
-    lookUp: !mine && !everyday && !current.localPhoto && current.image.status === "unavailable",
+    lookUp: !mine && !current.localPhoto && current.image.status === "unavailable",
   });
   const coverUri = current.localPhoto ?? cover.uri;
   // The person's own photo may be gone from this phone: the journal shows then, as it does in Kitchen.

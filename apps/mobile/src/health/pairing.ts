@@ -1,12 +1,9 @@
-// What Tonight's pick suggests to drink, by the day of the week: an everyday drink (iced tea, lemonade) on most nights,
-// a cocktail's alcohol-free version on one and the cocktail itself only at the weekend. Someone who chose "Fewer
-// drinks" gets one cocktail night. It is the same all evening, so the suggestion doesn't change on reopening.
+// Tonight's pairing suggests the drink's alcohol-free version on some nights: about 2 in 7, or most nights for
+// someone who chose "Fewer drinks". The nights are fixed for each week, so the suggestion doesn't change on reopening.
 import type { HealthGoal } from "./goals";
-import { TONIGHT_DRINKS, TONIGHT_DRINKS_FEWER_DRINKS, type TonightDrink } from "./rules";
+import { ALCOHOL_FREE_NIGHTS, ALCOHOL_FREE_NIGHTS_FEWER_DRINKS, PAIRING_WEEK } from "./rules";
 
-export type { TonightDrink };
-
-/** A small seeded random source (mulberry32): the same seed always gives the same numbers. The balanced week uses it. */
+/** A small seeded random source (mulberry32): the same seed always gives the same numbers. */
 export function seeded_random(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
@@ -18,9 +15,23 @@ export function seeded_random(seed: number): () => number {
   };
 }
 
-/** The day of the week of a local day number (shelves.ts `local_day`): 0 is Sunday. Day 0, 1 January 1970, was a Thursday. */
-const weekday = (day: number): number => (((day + 4) % 7) + 7) % 7;
+/** Which nights of a 7-night block (0 to 6) suggest alcohol-free: `count` of them, chosen by `random`. */
+export function alcohol_free_nights(random: () => number, count: number): Set<number> {
+  const nights = Array.from({ length: PAIRING_WEEK }, (_, i) => i);
+  for (let i = nights.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [nights[i], nights[j]] = [nights[j], nights[i]];
+  }
+  return new Set(nights.slice(0, Math.max(0, Math.min(PAIRING_WEEK, count))));
+}
 
-/** What tonight (a local day number) suggests to drink. */
-export const drink_for_night = (day: number, goals: readonly HealthGoal[]): TonightDrink =>
-  (goals.includes("fewer-drinks") ? TONIGHT_DRINKS_FEWER_DRINKS : TONIGHT_DRINKS)[weekday(day)];
+/** How many nights in 7 suggest alcohol-free for these goals. */
+export const alcohol_free_count = (goals: readonly HealthGoal[]): number =>
+  goals.includes("fewer-drinks") ? ALCOHOL_FREE_NIGHTS_FEWER_DRINKS : ALCOHOL_FREE_NIGHTS;
+
+/** Whether tonight (a local day number) suggests the alcohol-free version. */
+export function suggest_alcohol_free(day: number, goals: readonly HealthGoal[], random_for = seeded_random): boolean {
+  const block = Math.floor(day / PAIRING_WEEK);
+  const night = ((day % PAIRING_WEEK) + PAIRING_WEEK) % PAIRING_WEEK;
+  return alcohol_free_nights(random_for(block * 2654435761), alcohol_free_count(goals)).has(night);
+}

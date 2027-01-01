@@ -50,10 +50,12 @@ function RecentPhoto({ item, saved_photo, style }: { item: ViewedItem; saved_pho
 let see_all_taps = 0;
 const fresh_open = () => `${Date.now()}-${(see_all_taps += 1)}`;
 
+const NO_PANTRY: string[] = [];
+
 export default function HomeScreen() {
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
-  const { user, log, saved, set_current, recent: recently_viewed } = useApp();
+  const { user, log, saved, set_current, recent: recently_viewed, pantry } = useApp();
   const open = useOpenWallDish();
   const { claim } = useRecipeOpenGuard(useApp().recipe_requests);
   // Home can stay open overnight, so the greeting and the day's picks follow the clock, not the first render.
@@ -62,7 +64,10 @@ export default function HomeScreen() {
   const day = local_day(clock.now);
   // The day's pairing, or a nearby one that matches more of the person's health goals (none: the day's own).
   const { goals, show_calories } = useHealthSettings();
-  const pick = useMemo(() => tonights_pick_for(day, goals), [day, goals]);
+  // Its drink comes from the pantry when there is something to drink in it, so the card waits for the pantry to be read.
+  const [pantry_snapshot, set_pantry_snapshot] = useState<{ store: typeof pantry; names: string[] } | null>(null);
+  const pantry_names = !pantry ? NO_PANTRY : pantry_snapshot?.store === pantry ? pantry_snapshot.names : null;
+  const pick = useMemo(() => (pantry_names ? tonights_pick_for(day, goals, pantry_names) : null), [day, goals, pantry_names]);
   // More of what the person chose in the first-launch tour: cocktails, meals, or an even mix.
   const mix = useOnboarding().values.interest;
   // Each card's badge is for the recipe it opens (a Premium vegetarian or vegan opens that version, and a drink in
@@ -101,6 +106,14 @@ export default function HomeScreen() {
           if (live) set_viewed_snapshot({ store: recently_viewed, items: [] });
         },
       );
+      pantry?.list().then(
+        (items) => {
+          if (live) set_pantry_snapshot({ store: pantry, names: items.map((item) => item.name) });
+        },
+        () => {
+          if (live) set_pantry_snapshot({ store: pantry, names: [] });
+        },
+      );
       saved.list().then(
         (items) => {
           if (live) set_saved_snapshot({ store: saved, items });
@@ -112,7 +125,7 @@ export default function HomeScreen() {
       return () => {
         live = false;
       };
-    }, [saved, refresh_allowance, recently_viewed, clock_refresh]),
+    }, [saved, pantry, refresh_allowance, recently_viewed, clock_refresh]),
   );
 
   const allowance = photos_left_text(photosLeft);
@@ -191,7 +204,7 @@ export default function HomeScreen() {
 
         <PhotoWall scrolling={scrolling} />
 
-        <TonightCard pairing={pick} now={clock.now} saved_items={all_saved} />
+        {pick && <TonightCard pairing={pick} now={clock.now} saved_items={all_saved} />}
 
         {sections.map((section) => {
           if (section === "for-you" && for_you) return <HomeCards key="for-you" row={for_you} />;

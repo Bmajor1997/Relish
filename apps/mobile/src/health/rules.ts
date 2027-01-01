@@ -51,27 +51,12 @@ export const ETHANOL_G_PER_ML = 0.789;
 export const ML_PER_FL_OZ = 29.5735;
 /** Standard drinks are shown to the nearest half. */
 export const STANDARD_DRINK_STEP = 0.5;
-export type TonightDrink = "everyday" | "alcohol-free" | "cocktail";
-/** What Tonight's pick suggests to drink each night, Sunday first: cocktails only on Friday and Saturday. */
-export const TONIGHT_DRINKS: readonly TonightDrink[] = [
-  "everyday",
-  "everyday",
-  "everyday",
-  "alcohol-free",
-  "everyday",
-  "cocktail",
-  "cocktail",
-];
-/** ...and for someone who chose "Fewer drinks": only on Saturday. */
-export const TONIGHT_DRINKS_FEWER_DRINKS: readonly TonightDrink[] = [
-  "everyday",
-  "everyday",
-  "everyday",
-  "alcohol-free",
-  "everyday",
-  "everyday",
-  "cocktail",
-];
+/** Tonight's pairing suggests the alcohol-free version on about 2 nights in 7 (product rule from the brief). */
+export const ALCOHOL_FREE_NIGHTS = 2;
+/** ...and on most nights, 5 in 7, for someone who chose "Fewer drinks". */
+export const ALCOHOL_FREE_NIGHTS_FEWER_DRINKS = 5;
+/** Out of this many nights. */
+export const PAIRING_WEEK = 7;
 
 // --- Planner (week.ts).
 /** A balanced week has at most this many dinners on the same main protein. */

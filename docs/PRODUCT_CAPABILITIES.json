@@ -299,15 +299,6 @@
         "method": "component"
       },
       {
-        "id": "RELISH-EXPLORE-001-A9",
-        "text": "Tonight's pick suggests an everyday drink without alcohol on most nights, and a cocktail only on Friday and Saturday",
-        "covers": [
-          "screen",
-          "integration"
-        ],
-        "method": "component"
-      },
-      {
         "id": "RELISH-EXPLORE-001-A10",
         "text": "With large text, the recipe page's Ingredients heading stays whole",
         "covers": [
@@ -315,6 +306,14 @@
           "accessibility"
         ],
         "method": "journey"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A11",
+        "text": "Tonight's pick prefers a drink the pantry has every ingredient for, without alcohol on alcohol-free nights, and keeps its usual pairing when there is none",
+        "covers": [
+          "integration"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -413,30 +412,6 @@
         ]
       },
       {
-        "path": "apps/mobile/tests/homeTonight.component.test.ts",
-        "case": "suggests an everyday drink on most evenings, with a plain glass until it has a photo, and plans it with the meal",
-        "runner": "separate",
-        "criteria": [
-          "RELISH-EXPLORE-001-A9"
-        ]
-      },
-      {
-        "path": "apps/mobile/tests/healthTonight.test.ts",
-        "case": "gives a cocktail on no more than 2 nights in any 7 in a row",
-        "runner": "separate",
-        "criteria": [
-          "RELISH-EXPLORE-001-A9"
-        ]
-      },
-      {
-        "path": "apps/mobile/tests/healthTonight.test.ts",
-        "case": "never suggests alcohol on an alcohol-free night, even when the cocktail has no alcohol-free version",
-        "runner": "separate",
-        "criteria": [
-          "RELISH-EXPLORE-001-A9"
-        ]
-      },
-      {
         "path": "apps/mobile/tests/recipeJourney.component.test.ts",
         "case": "keeps the Ingredients heading whole with large text: the link beside it moves below",
         "runner": "separate",
@@ -458,6 +433,30 @@
         "runner": "iphone",
         "criteria": [
           "RELISH-EXPLORE-001-A10"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/healthTonight.test.ts",
+        "case": "uses a makeable alcohol-free recipe on alcohol-free nights",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A11"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/healthTonight.test.ts",
+        "case": "uses a pantry cocktail when its ingredients are on hand on a cocktail night",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A11"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/healthTonight.test.ts",
+        "case": "falls back to the usual pairing when the pantry cannot make a drink",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A11"
         ]
       }
     ],

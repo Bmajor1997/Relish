@@ -6,9 +6,9 @@ vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
 const { ALL_PAIRINGS, tonights_pick } = await import("../src/recipes/shelves");
 const { pairing_score, pick_with_goals, tonights_drink, tonights_pick_for } = await import("../src/health/tonight");
 const { bundled_recipe } = await import("../src/recipes/bundled");
-const { drink_for_night } = await import("../src/health/pairing");
-const { EVERYDAY_DRINK_IDS, everyday_drink, is_everyday_drink } = await import("../src/recipes/everydayDrinks");
-const { diet_profile } = await import("../src/recipes/diets");
+const { curated_non_alcoholic } = await import("../src/recipes/curatedVersions");
+const { always_on_hand } = await import("../src/planner/ingredientNames");
+const { suggest_alcohol_free } = await import("../src/health/pairing");
 
 describe("Tonight's pick", () => {
   it("is unchanged with no goals", () => {
@@ -24,47 +24,41 @@ describe("Tonight's pick", () => {
       expect(pairing_score(pick, ["more-protein"])).toBeGreaterThanOrEqual(pairing_score(tonights_pick(day), ["more-protein"]));
     }
   });
-  it("suggests the everyday drink, the cocktail or its alcohol-free version, as the night says", () => {
+  it("suggests the alcohol-free version of the drink on the alcohol-free nights", () => {
     const pairing = ALL_PAIRINGS.find((p) => bundled_recipe(p.drink)?.cocktail?.non_alcoholic_version)!;
-    const cocktail = bundled_recipe(pairing.drink)!;
-    const free = tonights_drink(pairing, cocktail, "alcohol-free");
-    expect([free.version, free.recipe.cocktail?.alcoholic]).toEqual(["alcohol-free", false]);
-    expect(tonights_drink(pairing, cocktail, "cocktail")).toMatchObject({ version: "cocktail", id: pairing.drink.id, recipe: cocktail });
-    expect(tonights_drink(pairing, cocktail, "everyday")).toMatchObject({ version: "everyday", id: pairing.everyday.id });
-  });
-  it("never suggests alcohol on an alcohol-free night, even when the cocktail has no alcohol-free version", () => {
-    for (const pairing of ALL_PAIRINGS) {
-      const cocktail = bundled_recipe(pairing.drink)!;
-      expect(tonights_drink(pairing, cocktail, "alcohol-free").recipe.cocktail?.alcoholic, pairing.drink.id).toBe(false);
-      const without = { ...cocktail, cocktail: { ...cocktail.cocktail!, non_alcoholic_version: null } };
-      expect(tonights_drink(pairing, without, "alcohol-free").version).toBe("everyday");
-    }
-  });
-  it("gives a cocktail on no more than 2 nights in any 7 in a row", () => {
-    for (let first = 20500; first < 20720; first++) {
-      const nights = Array.from({ length: 7 }, (_, i) => first + i).map((day) => {
-        const pairing = tonights_pick(day);
-        return tonights_drink(pairing, bundled_recipe(pairing.drink), drink_for_night(day, [])).recipe.cocktail?.alcoholic;
-      });
-      expect(nights.filter((alcoholic) => alcoholic !== false)).toHaveLength(2);
-    }
+    const drink = bundled_recipe(pairing.drink)!;
+    const night = Array.from({ length: 7 }, (_, i) => 21000 + i).find((d) => suggest_alcohol_free(d, []))!;
+    const other = Array.from({ length: 7 }, (_, i) => 21000 + i).find((d) => !suggest_alcohol_free(d, []))!;
+    expect(tonights_drink(drink, pairing.drink.id, night, []).lighter).toBe("alcohol-free");
+    expect(tonights_drink(drink, pairing.drink.id, night, []).recipe.cocktail?.alcoholic).toBe(false);
+    expect(tonights_drink(drink, pairing.drink.id, other, [])).toEqual({ recipe: drink, lighter: null });
   });
 });
 
-describe("everyday drinks", () => {
-  it("have no alcohol, no major allergens and nothing from animals, so they suit everyone", () => {
-    expect(EVERYDAY_DRINK_IDS.length).toBeGreaterThanOrEqual(16);
-    for (const id of EVERYDAY_DRINK_IDS) {
-      const { recipe } = everyday_drink(id)!;
-      expect(recipe.cocktail?.alcoholic, id).toBe(false);
-      expect(recipe.allergens, id).toEqual([]);
-      const { status } = diet_profile(recipe, "cocktail");
-      for (const diet of ["vegetarian", "vegan", "non-alcoholic"] as const) expect(status[diet]?.status, `${id} ${diet}`).toBe("fits");
-      expect(recipe.note, id).not.toMatch(/responsibly/i);
-    }
+describe("pantry-first Tonight's pick", () => {
+  it("uses a makeable alcohol-free recipe on alcohol-free nights", () => {
+    const day = Array.from({ length: 7 }, (_, i) => 21000 + i).find((d) => suggest_alcohol_free(d, []))!;
+    const mocktail = ALL_PAIRINGS.map(({ drink }) => {
+      const recipe = bundled_recipe(drink);
+      return recipe ? curated_non_alcoholic(recipe) : null;
+    }).find((recipe) => recipe?.ingredients.some(({ item }) => !always_on_hand(item)))!;
+    expect(mocktail).toBeDefined();
+    const pantry = mocktail.ingredients.map(({ item }) => item).filter((item) => !always_on_hand(item));
+
+    const pick = tonights_pick_for(day, [], pantry);
+    expect(pick.pantry_drink?.recipe.cocktail?.alcoholic).toBe(false);
   });
-  it("are each paired with a meal, and known by name", () => {
-    expect(new Set(ALL_PAIRINGS.map((p) => p.everyday.id))).toEqual(new Set(EVERYDAY_DRINK_IDS));
-    expect([is_everyday_drink("Mint Lemonade"), is_everyday_drink("Negroni")]).toEqual([true, false]);
+
+  it("uses a pantry cocktail when its ingredients are on hand on a cocktail night", () => {
+    const day = Array.from({ length: 7 }, (_, i) => 21000 + i).find((d) => !suggest_alcohol_free(d, []))!;
+    const pairing = ALL_PAIRINGS.find((p) => bundled_recipe(p.drink)?.cocktail?.alcoholic === true)!;
+    const drink = bundled_recipe(pairing.drink)!;
+    const pantry = drink.ingredients.map(({ item }) => item).filter((item) => !always_on_hand(item));
+
+    expect(tonights_pick_for(day, [], pantry).pantry_drink?.recipe).toBeDefined();
+  });
+
+  it("falls back to the usual pairing when the pantry cannot make a drink", () => {
+    expect(tonights_pick_for(21000, [], ["dry pasta"])).toBe(tonights_pick(21000));
   });
 });
