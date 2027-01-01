@@ -1,5 +1,5 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import { Image, View, type ImageSourcePropType } from "react-native";
 import type { Kind } from "../recipes/types";
@@ -15,6 +15,7 @@ export function cover_color(id: string, colors: Palette): string {
 /**
  * A recipe's cover: its photo, or (with none) a plain tile with the meal or drink icon. The cover never prints the
  * title: each card shows it once, under the cover (G2), so a recipe without a photo doesn't show its name twice.
+ * Someone's own recipe passes its journal (OwnRecipeCover) as `fallback`, shown instead of the icon.
  */
 export function RecipeCover({
   id,
@@ -24,6 +25,7 @@ export function RecipeCover({
   width,
   height = 120,
   fade_in = false,
+  fallback,
 }: {
   id: string;
   /** Shown by the card, under the cover, never on it. */
@@ -34,6 +36,8 @@ export function RecipeCover({
   width?: number;
   height?: number;
   fade_in?: boolean;
+  /** Shown instead of the icon when there is no photo, or it can't be loaded. */
+  fallback?: ReactNode;
 }) {
   const { colors } = useTheme();
   const [failed, set_failed] = useState(false);
@@ -76,9 +80,16 @@ export function RecipeCover({
           photo
         )
       ) : (
-        <View testID="recipe-cover-icon" style={{ padding: 12, alignItems: "center" }}>
-          <Ionicons name={kind === "cocktail" ? "wine-outline" : "restaurant-outline"} size={28} color={colors.muted} accessible={false} />
-        </View>
+        (fallback ?? (
+          <View testID="recipe-cover-icon" style={{ padding: 12, alignItems: "center" }}>
+            <Ionicons
+              name={kind === "cocktail" ? "wine-outline" : "restaurant-outline"}
+              size={28}
+              color={colors.muted}
+              accessible={false}
+            />
+          </View>
+        ))
       )}
     </View>
   );

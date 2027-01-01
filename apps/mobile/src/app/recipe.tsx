@@ -546,6 +546,9 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     lookUp: !mine && !current.localPhoto && current.image.status === "unavailable",
   });
   const coverUri = current.localPhoto ?? cover.uri;
+  // The person's own photo may be gone from this phone: the journal shows then, as it does in Kitchen.
+  const [failed_photo, set_failed_photo] = useState<string | null>(null);
+  const shows_journal = mine && (!coverUri || coverUri === failed_photo);
   const cover_dish = dish_by_id(bundled_cover_id);
   const regular_cover_title = cover_dish?.name ?? (standard?.recipe ?? original)?.title;
   // A logged regular recipe is the photo's own recipe, so it doesn't need "Photo shows the regular recipe".
@@ -1060,10 +1063,16 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
       >
         {/* Cover photo from the shared library; the app's art shows while it's being created. */}
         <View style={[styles.cover, { width, height: coverHeight }]}>
-          {mine && !coverUri ? (
+          {shows_journal ? (
             <OwnRecipeCover title={recipe.title} width={width} height={coverHeight} />
           ) : coverUri ? (
-            <FocusedCover uri={coverUri} width={width} height={coverHeight} label={cover_label} />
+            <FocusedCover
+              uri={coverUri}
+              width={width}
+              height={coverHeight}
+              label={cover_label}
+              on_error={mine ? () => set_failed_photo(coverUri) : undefined}
+            />
           ) : (
             <View style={[StyleSheet.absoluteFill, styles.placeholder]}>
               <RecipeCover
@@ -1084,7 +1093,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           <LinearGradient colors={["rgba(0,0,0,0.4)", "rgba(0,0,0,0)"]} locations={[0, 0.3]} style={StyleSheet.absoluteFill} />
           {/* One quiet badge for what the photo is: "AI image", and "· regular recipe" for a version, which has no photo
               of its own (so the cover may show meat or fish the version leaves out). */}
-          {coverUri && !cover_scrolled && (!mine || regular_cover) && (
+          {coverUri && !shows_journal && !cover_scrolled && (!mine || regular_cover) && (
             <View
               style={styles.aiLabel}
               onLayout={(event) => set_caption_height(event.nativeEvent.layout.height)}

@@ -18,6 +18,7 @@ import { tonights_drink } from "../health/tonight";
 import { useHealthSettings } from "../health/useHealth";
 import type { SavedRecipe } from "../recipes/types";
 import { useOpeningDiet } from "../recipes/useOpenWallDish";
+import { OwnRecipeCover } from "../saved/OwnRecipeCover";
 import { saved_cover } from "../saved/savedCover";
 import { CardBadges, spoken_badges } from "../health/HealthBadges";
 import { ROW_CARD_BADGE_LIMIT } from "../health/rules";
@@ -121,6 +122,7 @@ export function TonightCard({
   const kept = candidate.saved_id ? saved_items.find((item) => item.id === candidate.saved_id) : undefined;
   const cover = candidate.mine ? undefined : dish_by_id(candidate.bundled_id);
   const artwork = kept ? saved_cover(kept, (path) => api.image_uri(path)) : { source: cover?.source, uri: null };
+  const artwork_height = Math.max(tile * 0.75, cover_height);
   const badges = planned ? [] : dish_card_badges(pairing.meal, opening_diet("meal"), goals, ROW_CARD_BADGE_LIMIT, { show_calories });
   const title = planned ? `Tonight: ${candidate.recipe.title}` : pairing_title(pairing, drink_version);
   const minutes = recipe_minutes(candidate.recipe);
@@ -200,8 +202,11 @@ export function TonightCard({
                 source={artwork.source}
                 uri={artwork.uri}
                 width={tile}
-                height={Math.max(tile * 0.75, cover_height)}
+                height={artwork_height}
                 fade_in
+                fallback={
+                  candidate.mine ? <OwnRecipeCover title={candidate.recipe.title} width={tile} height={artwork_height} /> : undefined
+                }
               />
             </View>
             <View style={{ padding: 16, backgroundColor: colors.photoShade }}>

@@ -44,7 +44,7 @@ vi.mock("react-native", () => ({
   StyleSheet: { create: (value: unknown) => value },
 }));
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
-vi.mock("../src/ui/theme", () => ({ useTheme: () => ({ colors: {}, type: {} }) }));
+vi.mock("../src/ui/theme", () => ({ fonts: {}, useTheme: () => ({ colors: {}, type: {} }) }));
 vi.mock("../src/AppContext", () => ({
   useApp: () => ({ plan: mocks.plan, set_current: mocks.current, api: { image_uri: (path: string | null) => path } }),
 }));
@@ -135,6 +135,25 @@ it("shows an existing personal dinner with a placeholder and keeps the suggestio
   expect(text_of(tree.root)).toContain(`Or try: ${pairing_title(pairing)}`);
   await tap("Open Grandma's supper recipe");
   expect(mocks.open.mock.calls[0][0]).toMatchObject({ mine: true, saved_id: "own-recipe" });
+});
+it("shows the recipe journal for a planned personal dinner, and never on the app's own suggestion", async () => {
+  const { explore_entries } = await import("../src/recipes/exploreCatalog");
+  const engraved = () =>
+    tree.root
+      .findAll((node) => node.type === "Text" && node.props.testID === "own-recipe-cover-name")
+      .map((node) => text_of(node).replace(/\n/g, " "));
+  await render();
+  expect(engraved()).toEqual([]);
+  await act(async () => tree.unmount());
+  // Named like a dish in the library, which must not lend it its photo.
+  const recipe = { ...explore_entries(null)[0].recipe, title: pairing.meal.name };
+  await mocks.plan!.add({ day: "2026-12-07", meal: "dinner" }, { kind: "meal", recipe, mine: true, saved_id: "own-recipe" });
+  await render();
+  expect(text_of(tree.root)).toContain(`Tonight: ${pairing.meal.name}`);
+  expect(engraved()).toEqual([pairing.meal.name]);
+  expect(tree.root.findAll((node) => node.props.testID === "recipe-cover-icon")).toHaveLength(0);
+  // The journal is the only picture: every bundled photo is the same stand-in here, so they are counted.
+  expect(tree.root.findAll((node) => node.type === "Image")).toHaveLength(1);
 });
 it("does not write a plan when Premium access is denied", async () => {
   mocks.premium = false;
