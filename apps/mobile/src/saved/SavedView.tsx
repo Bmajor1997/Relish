@@ -158,12 +158,16 @@ export function SavedView() {
 
   const shown_folder = folder !== null && folders.includes(folder) ? folder : null;
   const shown = useMemo(() => filter_saved(items ?? [], query, filter, shown_folder), [items, query, filter, shown_folder]);
+  const total = items?.length ?? 0;
+  const total_text = `${total} ${total === 1 ? "recipe" : "recipes"}`;
+  // With a search, filter or folder on, the line says how many of them are shown: "1 of 2 recipes".
+  const narrowed = filter !== "all" || !!query.trim() || shown_folder !== null;
   const cardWidth = (width - 20 * 2 - 12) / 2;
 
   const header = (
     <View>
       <KitchenHeader
-        count={`${items?.length ?? 0} ${(items?.length ?? 0) === 1 ? "recipe" : "recipes"}`}
+        count={narrowed && total > 0 ? `${shown.length} of ${total_text}` : total_text}
         note={sync_note}
         help="Save recipes to find them here. Hold a recipe, or choose Select recipes, to organize your folders. Premium keeps Saved synced with your account."
         actions={[

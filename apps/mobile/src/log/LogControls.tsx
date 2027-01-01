@@ -174,9 +174,12 @@ export function CompactLogTime({ at, on_change }: { at: string | null; on_change
         style={styles.timeRow}
       >
         <Ionicons name="time-outline" size={20} color={colors.muted} accessible={false} />
-        <Text style={[type.body, { flex: 1 }]}>When</Text>
+        {/* Keeps its whole word with large text; the day and time beside it take a second line instead. */}
+        <Text style={[type.body, { flexGrow: 1, flexShrink: 0 }]} testID="log-when-label">
+          When
+        </Text>
         {/* The one place the day and time are written. The row says them again as the buttons below change them. */}
-        <Text style={[type.muted, { flexShrink: 1 }]} testID="log-when">
+        <Text style={[type.muted, { flexShrink: 1, textAlign: "right" }]} testID="log-when">
           {label}
         </Text>
         <Ionicons name={expanded ? "chevron-up" : "chevron-down"} size={18} color={colors.muted} accessible={false} />

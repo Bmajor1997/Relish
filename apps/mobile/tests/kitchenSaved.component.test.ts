@@ -312,3 +312,17 @@ it("uses the personal cover as a fallback after trying the user's own photo", as
   expect(names()).toEqual(["My Stew", "Test Hake Stew"]);
   expect(tree.root.findAllByProps({ testID: "recipe-cover-icon" }).length).toBeGreaterThan(0);
 });
+
+it("says how many recipes are shown while a search or filter narrows them", async () => {
+  mocks.list.mockResolvedValue([recipe("Curry"), { ...recipe("Gimlet"), kind: "cocktail" }, recipe("Soup")]);
+  await render();
+  expect(shown()).toContain('"3 recipes"');
+  await press(control("Filters"));
+  await press(tree.root.findAllByProps({ label: "Drinks" })[0]);
+  expect(shown()).toContain('"1 of 3 recipes"');
+  await press(tree.root.findAll((n) => n.props.label === "Drinks" && n.props.removable === true)[0]);
+  await act(async () => (control("Search saved recipes")!.props.onChangeText as (text: string) => void)("soup"));
+  expect(shown()).toContain('"1 of 3 recipes"');
+  await act(async () => (control("Search saved recipes")!.props.onChangeText as (text: string) => void)(""));
+  expect(shown()).toContain('"3 recipes"');
+});

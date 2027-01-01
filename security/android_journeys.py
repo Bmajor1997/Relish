@@ -507,6 +507,53 @@ def weekly_wrap():
     wait_for("Open your Weekly Wrap")
 
 
+@journey("with the largest text, recipe and log words stay whole, and shopping from the recipe still works")
+def largest_text():
+    def height(label):
+        _, y1, _, y2 = bounds(scroll_to(label, limit=24))
+        return y2 - y1
+
+    def read_words():
+        """The heights of words that were once split over two lines, read along the way from a recipe to its log entry."""
+        open_recipe("French Toast")
+        heights = {"Ingredients": height("Ingredients")}
+        root = screen()
+        heading, link = bounds(find(root, "Ingredients")), bounds(find(root, "Add missing to list"))
+        assert link[2] <= device.SIZE[0], link
+        assert link[1] >= heading[3] or link[0] >= heading[2], (heading, link)
+        if device.PARTS:
+            scroll_to("Log it", up=True, limit=24)
+            scroll_tap("Log it")
+            scroll_tap("Log 1 serving")
+            scroll_tap("View log")
+            # The bars start where their labels end.
+            scroll_to("Carbs", up=True)
+            root = screen()
+            ends = {label: bounds(find(root, label))[2] for label in ("Protein", "Carbs", "Fat")}
+            assert len(set(ends.values())) == 1, ends
+            scroll_tap(ENTRY)
+            wait_for("Calories for this portion")
+            heights["When"] = height("When")
+        return heights
+
+    begin()
+    usual = read_words()
+    try:
+        device.text_size(large=True)
+        restart()
+        large = read_words()
+        # Text twice as big is twice as high on one line, and 4 times as high when it is split over two.
+        for word, size in usual.items():
+            assert large[word] < 3 * size, (word, size, large[word])
+        restart()
+        open_recipe("French Toast")
+        scroll_to("Add missing to list", limit=24)
+        scroll_tap("Add missing to list")
+        wait_for(re.compile("^Added .* to your shopping list"))
+    finally:
+        device.text_size(large=False)
+
+
 @journey("a free account is offered Premium, and a plan that can't be checked is never treated as a refusal")
 def premium_checks():
     begin("free")

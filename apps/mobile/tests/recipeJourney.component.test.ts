@@ -4,6 +4,7 @@ import { createElement, useEffect, useState, type ComponentType, type ReactNode,
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import RecipeScreen from "../src/app/recipe";
 import { AppProvider, type CurrentRecipe } from "../src/AppContext";
+import { everyday_drink } from "../src/recipes/everydayDrinks";
 import { create_shopping_list, shopping_label } from "../src/planner/shoppingList";
 import type { Recipe } from "../src/recipes/types";
 
@@ -24,6 +25,7 @@ const mocks = vi.hoisted(() => ({
   addition: vi.fn(),
   allowance: vi.fn(),
   push: vi.fn(),
+  look_up: vi.fn(),
   screen_reader: vi.fn(),
   focus: vi.fn(),
   announce: vi.fn(),
@@ -82,9 +84,14 @@ vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ t
 vi.mock("../src/camera/CameraProvider", () => ({ useCamera: () => ({ photosLeft: mocks.photos_left }) }));
 vi.mock("../src/onboarding/OnboardingProvider", () => ({ useOnboarding: () => ({ values: { diets: [] } }) }));
 vi.mock("../src/settings/PreferencesProvider", () => ({ usePreferences: () => ({ busy: false, error: null, values: {} }) }));
-vi.mock("../src/recipes/collectionPhotos", () => ({ COLLECTION: [] }));
+vi.mock("../src/recipes/collectionPhotos", () => ({ COLLECTION: [], RETIRED_IDS: {} }));
 vi.mock("../src/recipes/bundled", () => ({ bundled_recipe: () => null, bundled_version: () => null }));
-vi.mock("../src/recipes/useDishImage", () => ({ useDishImage: () => ({ uri: null, pending: false }) }));
+vi.mock("../src/recipes/useDishImage", () => ({
+  useDishImage: (...args: unknown[]) => {
+    mocks.look_up(args[4]);
+    return { uri: null, pending: false };
+  },
+}));
 vi.mock("../src/recipes/RateRecipe", () => ({ RateRecipe: () => null }));
 vi.mock("../src/recipes/ReportRecipe", () => ({ ReportRecipe: () => null }));
 vi.mock("../src/tips/TipsProvider", () => ({ useTips: () => ({ is_due: () => false, mark_seen: vi.fn() }) }));
@@ -108,7 +115,7 @@ const base: Recipe = {
 let tree: Rendered | undefined;
 let shopping: ReturnType<typeof create_shopping_list>;
 const pantry = { list: vi.fn() };
-function Harness() {
+function Harness({ changes = {} }: { changes?: Partial<CurrentRecipe> }) {
   const [current, set_current] = useState<CurrentRecipe>({
     status: "ready",
     recipe: base,
@@ -119,7 +126,8 @@ function Harness() {
     picked: true,
     localPhoto: "file:///regular-chickpea-salad.jpg",
     savedId: null,
-  });
+    ...changes,
+  } as CurrentRecipe);
   const [recipe_requests] = useState(create_recipe_requests);
   const value = {
     recipe_requests,
@@ -283,6 +291,39 @@ it("lets free users add recipe ingredients while leaving pantry-aware shopping f
   expect(mocks.push).not.toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "planner" } });
   expect(pantry.list).not.toHaveBeenCalled();
   expect((await shopping.list()).map(shopping_label)).toEqual(["1 can chickpeas", "50 g feta"]);
+});
+
+it("still leaves out Pantry items when the plan can't be checked", async () => {
+  mocks.photos_left = undefined;
+  mocks.allowance.mockRejectedValue(new Error("offline"));
+  pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
+  await act(async () => {
+    tree = create(createElement(Harness));
+  });
+  await press("Add missing to list");
+  expect((await shopping.list()).map(shopping_label)).toEqual(["50 g feta"]);
+});
+
+it("keeps the Ingredients heading whole with large text: the link beside it moves below", async () => {
+  await act(async () => {
+    tree = create(createElement(Harness));
+  });
+  expect(tree!.root.findByProps({ testID: "ingredients-title" }).props.style).toContainEqual({ flexGrow: 1, flexShrink: 0 });
+});
+
+it("opens an everyday drink without asking the server to make it a photo", async () => {
+  const drink = everyday_drink("mint-lemonade")!;
+  const look_up = async (title: string) => {
+    mocks.look_up.mockClear();
+    const changes = { kind: "cocktail" as const, recipe: { ...drink.recipe, title }, localPhoto: null };
+    await act(async () => {
+      tree = create(createElement(Harness, { changes }));
+    });
+    return mocks.look_up.mock.calls[0][0];
+  };
+  expect(await look_up("Somebody's Punch")).toEqual({ lookUp: true });
+  expect(await look_up(drink.name)).toEqual({ lookUp: false });
+  expect(JSON.stringify(tree!.toJSON())).toContain("Mint Lemonade");
 });
 
 it("leaves the shopping list alone when Pantry covers the recipe", async () => {

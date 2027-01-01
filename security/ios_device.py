@@ -21,6 +21,8 @@ PACKAGE = "com.mealsandmixers.app"
 CAMERA = False
 # What VoiceOver adds after a control's name, such as the diet beside Food preferences, can't be read here.
 HINTS = False
+# An iPhone lists a control as one thing, without the words inside it.
+PARTS = False
 SIZE = (393, 852)
 HOST = "127.0.0.1"
 FIELD = "TextField"
@@ -241,6 +243,11 @@ def quietly(action):
     """Ending or removing an app that isn't there fails, or hangs for a while. Either way it is gone."""
     with contextlib.suppress(subprocess.TimeoutExpired):
         subprocess.run(["xcrun", "simctl", action, DEVICE, PACKAGE], capture_output=True, timeout=30)
+
+
+def text_size(large):
+    """The largest of an iPhone's ordinary text sizes, or its usual size. Takes effect when the app opens again."""
+    simctl("ui", "content_size", "extra-extra-extra-large" if large else "large")
 
 
 def launch(url):

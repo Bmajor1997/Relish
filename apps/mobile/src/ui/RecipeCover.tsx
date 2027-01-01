@@ -2,7 +2,9 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState, type ReactNode } from "react";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import { Image, View, type ImageSourcePropType } from "react-native";
+import { is_everyday_drink } from "../recipes/everydayDrinks";
 import type { Kind } from "../recipes/types";
+import { WaterGlassIcon } from "./icons";
 import { useTheme, type Palette } from "./theme";
 
 /** Stable across sessions; colors are semantic theme tokens, never persisted color values. */
@@ -13,12 +15,14 @@ export function cover_color(id: string, colors: Palette): string {
   return [colors.raised, colors.surface, colors.raised][hash % 3];
 }
 /**
- * A recipe's cover: its photo, or (with none) a plain tile with the meal or drink icon. The cover never prints the
+ * A recipe's cover: its photo, or (with none) a plain tile with the meal or drink icon (a plain glass
+ * for iced tea, lemonade and the other everyday drinks). The cover never prints the
  * title: each card shows it once, under the cover (G2), so a recipe without a photo doesn't show its name twice.
  * Someone's own recipe passes its journal (OwnRecipeCover) as `fallback`, shown instead of the icon.
  */
 export function RecipeCover({
   id,
+  title,
   kind,
   uri,
   source,
@@ -82,12 +86,16 @@ export function RecipeCover({
       ) : (
         (fallback ?? (
           <View testID="recipe-cover-icon" style={{ padding: 12, alignItems: "center" }}>
-            <Ionicons
-              name={kind === "cocktail" ? "wine-outline" : "restaurant-outline"}
-              size={28}
-              color={colors.muted}
-              accessible={false}
-            />
+            {kind === "cocktail" && is_everyday_drink(title) ? (
+              <WaterGlassIcon size={28} color={colors.muted} />
+            ) : (
+              <Ionicons
+                name={kind === "cocktail" ? "wine-outline" : "restaurant-outline"}
+                size={28}
+                color={colors.muted}
+                accessible={false}
+              />
+            )}
           </View>
         ))
       )}

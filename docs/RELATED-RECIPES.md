@@ -10,7 +10,7 @@ The "Related · N recipes" link near the title scrolls to it. Tapping a card ope
 order:
 
 1. **Hand-picked groups** (`RELATED_GROUPS`, unchanged): versions of the same drink or dish, linked both ways.
-2. **Hand-picked meal-and-drink pairings:** the same 30 pairings as Home's "Tonight's pick". This lets a meal show a
+2. **Hand-picked meal-and-drink pairings:** the same 30 pairings as Home's "Tonight's pick" (the cocktail of each, not its everyday drink). This lets a meal show a
    cocktail and a cocktail show a meal.
 3. **Close matches of the same kind,** from shared key ingredients (`MIN_MATCH`: 0.30 for cocktails, 0.34 for meals).
    - Words for how an ingredient is cut or bought, and staples (salt, oil, garlic, onion, sugar, citrus juice), are

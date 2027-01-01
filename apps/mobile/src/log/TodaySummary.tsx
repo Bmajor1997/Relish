@@ -4,7 +4,7 @@
 // and vegetables) in a sheet. No ⓘ button and no separate "Edit goal" or "Show all nutrition" rows.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRef, useState, type ComponentRef } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { NUTRITION_DISCLAIMER } from "../health/copy";
 import { more_parts, NOT_KNOWN_MARK, tracked_goal, type CalorieGoals, type ExtraTotals } from "../health/logFacts";
 import { goal_percent, type BarSection, type LegendItem, type MacroKey } from "../health/macros";
@@ -42,6 +42,9 @@ export function macro_bars(legend: readonly LegendItem[], sections: readonly Bar
     });
 }
 
+/** One width for every bar's label, as wide as "Protein" at this text size, so the bars start at the same place. */
+export const bar_label_width = (font_scale: number | undefined): number => Math.max(64, Math.ceil(54 * (font_scale ?? 1)));
+
 export function TodaySummary({
   entries,
   goals,
@@ -77,6 +80,7 @@ export function TodaySummary({
   const { colors, type } = useTheme();
   const highlight = highlight_colors(colors.surface);
   const styles = useThemedStyles(create_styles);
+  const label_width = bar_label_width(useWindowDimensions().fontScale);
   const [editing, set_editing] = useState(false);
   const [details, set_details] = useState(false);
   const add_water = useRef<ComponentRef<typeof Pressable>>(null);
@@ -166,7 +170,7 @@ export function TodaySummary({
       >
         {bars.map((bar) => (
           <View key={bar.key} style={styles.barRow} testID={`macro-${bar.key}`}>
-            <Text style={[type.muted, styles.barLabel]} numberOfLines={1}>
+            <Text style={[type.muted, { minWidth: label_width }]} numberOfLines={1}>
               {bar.label}
             </Text>
             <View style={styles.track}>
@@ -279,8 +283,6 @@ const create_styles = (colors: Palette) =>
     ringCaption: { textAlign: "center", fontSize: 12, lineHeight: 16 },
     bars: { gap: 12 },
     barRow: { flexDirection: "row", alignItems: "center", gap: 12, flexWrap: "wrap" },
-    // Grows with large text, so "Protein" is never split.
-    barLabel: { minWidth: 64 },
     track: { flex: 1, minWidth: 96, height: 8, borderRadius: 4, backgroundColor: colors.raised, overflow: "hidden" },
     fill: { height: 8, borderRadius: 4 },
     barValue: { fontWeight: "600", fontVariant: ["tabular-nums"], minWidth: 56, textAlign: "right" },

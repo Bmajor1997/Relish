@@ -25,6 +25,8 @@ import { macro_bars, TodaySummary } from "./TodaySummary";
 import { bar_summary, macro_legend, macro_sections, with_shares } from "../health/macros";
 import { tracked_goal, type CalorieGoals } from "../health/logFacts";
 import { useHealthSettings } from "../health/useHealth";
+import { is_everyday_drink } from "../recipes/everydayDrinks";
+import { WaterGlassIcon } from "../ui/icons";
 import { pressed_style } from "../ui/pressed";
 
 /** Entries grouped under their day, in the order given (newest first). */
@@ -292,12 +294,16 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
         testID={`log-entry-${e.id}`}
       >
         <View style={styles.icon}>
-          <Ionicons
-            name={e.kind === "cocktail" ? "wine-outline" : "restaurant-outline"}
-            size={18}
-            color={colors.muted}
-            accessible={false}
-          />
+          {e.kind === "cocktail" && is_everyday_drink(entry_title(e)) ? (
+            <WaterGlassIcon size={18} color={colors.muted} />
+          ) : (
+            <Ionicons
+              name={e.kind === "cocktail" ? "wine-outline" : "restaurant-outline"}
+              size={18}
+              color={colors.muted}
+              accessible={false}
+            />
+          )}
         </View>
         <View style={styles.rowContent}>
           <View style={styles.entryDetails}>

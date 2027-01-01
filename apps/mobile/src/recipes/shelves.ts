@@ -8,6 +8,7 @@ import { ROW_TITLES } from "../health/copy";
 import { is_healthy_choice } from "../health/healthyChoice";
 import { health_facts } from "../health/facts";
 import { curated_non_alcoholic } from "./curatedVersions";
+import { everyday_drink, type EverydayDrink } from "./everydayDrinks";
 import { parse_recipe } from "./parse";
 import type { Recipe } from "./types";
 
@@ -44,46 +45,50 @@ function daily_shuffle<T>(items: T[], day: number): T[] {
 
 const pick = (ids: string[]) => ids.flatMap((id) => (BY_ID.has(id) ? [BY_ID.get(id)!] : []));
 
-/** Meals and drinks that go well together, for "Tonight's pick". */
-const PAIRINGS: [meal: string, drink: string, line: string][] = [
-  ["fish-tacos", "margarita", "Crispy, bright and made for each other"],
-  ["pepperoni-pizza", "negroni", "Italian classics, bitter meets savory"],
-  ["chicken-tikka-masala", "gin-and-tonic", "A crisp, cooling partner for warm spices"],
-  ["paella", "aperol-spritz", "A sunny Spanish feast with a spritz"],
-  ["ribeye-steak", "old-fashioned", "A steakhouse night at home"],
-  ["shrimp-scampi-pasta", "french-75", "Garlic, lemon and bubbles"],
-  ["pad-thai", "mojito", "Sweet, sour and fresh with mint"],
-  ["lasagna", "boulevardier", "Rich layers and a warm, bitter sip"],
-  ["cheeseburger", "whiskey-sour", "Diner comfort with a frothy sour"],
-  ["fish-and-chips", "tom-collins", "Pub classic with a tall, fizzy cooler"],
-  ["chicken-shawarma", "paloma", "Spiced and juicy with grapefruit fizz"],
-  ["beef-tacos", "mexican-firing-squad", "Taco night with a tequila punch"],
-  ["butter-chicken", "moscow-mule", "Creamy curry and spicy ginger"],
-  ["grilled-salmon", "gimlet", "Clean, simple and citrusy"],
-  ["ramen", "japanese-cocktail", "A cozy bowl and a nutty classic"],
-  ["chicken-parmesan", "americano", "Red sauce comfort with a light aperitivo"],
-  ["jambalaya", "hurricane", "A New Orleans night in"],
-  ["pulled-pork-sandwich", "mint-julep", "Southern barbecue and bourbon"],
-  ["beef-bulgogi", "caipiroska", "Sweet-savory beef with a lime crush"],
-  ["peruvian-ceviche", "pisco-sour", "Peru on a plate and in a glass"],
-  ["trinidadian-doubles", "dark-n-stormy", "Caribbean street food with ginger and rum"],
-  ["eggs-benedict", "mimosa", "The brunch power couple"],
-  ["spaghetti-carbonara", "martini", "Rich pasta and a crisp, cold martini"],
-  ["mushroom-risotto", "bamboo", "Earthy, creamy and a dry sherry sip"],
-  ["thai-green-curry", "daiquiri", "Fragrant curry and a sharp, cool daiquiri"],
-  ["coq-au-vin", "sidecar", "A French bistro dinner"],
-  ["philly-cheesesteak", "salty-dog", "A hearty sandwich and a tart grapefruit cooler"],
-  ["chicken-enchiladas", "tommy-s-margarita", "Saucy enchiladas and a clean margarita"],
-  ["clam-chowder", "bloody-mary", "Seaside comfort with a savory sip"],
-  ["gumbo", "sazerac", "Two New Orleans legends"],
+/**
+ * Meals and drinks that go well together, for "Tonight's pick": each meal's cocktail and its everyday drink (iced tea,
+ * lemonade). Which of the two a night suggests is decided in health/pairing.ts.
+ */
+const PAIRINGS: [meal: string, drink: string, everyday: string, line: string][] = [
+  ["fish-tacos", "margarita", "watermelon-agua-fresca", "Crispy, bright and made for each other"],
+  ["pepperoni-pizza", "negroni", "sparkling-orange-soda", "Italian classics, bitter meets savory"],
+  ["chicken-tikka-masala", "gin-and-tonic", "mango-lime-cooler", "A crisp, cooling partner for warm spices"],
+  ["paella", "aperol-spritz", "strawberry-lemonade", "A sunny Spanish feast with a spritz"],
+  ["ribeye-steak", "old-fashioned", "lemon-iced-tea", "A steakhouse night at home"],
+  ["shrimp-scampi-pasta", "french-75", "cucumber-mint-water", "Garlic, lemon and bubbles"],
+  ["pad-thai", "mojito", "coconut-thai-iced-tea", "Sweet, sour and fresh with mint"],
+  ["lasagna", "boulevardier", "sparkling-orange-soda", "Rich layers and a warm, bitter sip"],
+  ["cheeseburger", "whiskey-sour", "iced-tea-lemonade", "Diner comfort with a frothy sour"],
+  ["fish-and-chips", "tom-collins", "mint-lemonade", "Pub classic with a tall, fizzy cooler"],
+  ["chicken-shawarma", "paloma", "mint-lemonade", "Spiced and juicy with grapefruit fizz"],
+  ["beef-tacos", "mexican-firing-squad", "hibiscus-iced-tea", "Taco night with a tequila punch"],
+  ["butter-chicken", "moscow-mule", "cucumber-lime-agua-fresca", "Creamy curry and spicy ginger"],
+  ["grilled-salmon", "gimlet", "iced-green-tea", "Clean, simple and citrusy"],
+  ["ramen", "japanese-cocktail", "iced-green-tea", "A cozy bowl and a nutty classic"],
+  ["chicken-parmesan", "americano", "strawberry-lemonade", "Red sauce comfort with a light aperitivo"],
+  ["jambalaya", "hurricane", "peach-iced-tea", "A New Orleans night in"],
+  ["pulled-pork-sandwich", "mint-julep", "peach-iced-tea", "Southern barbecue and bourbon"],
+  ["beef-bulgogi", "caipiroska", "iced-green-tea", "Sweet-savory beef with a lime crush"],
+  ["peruvian-ceviche", "pisco-sour", "pineapple-agua-fresca", "Peru on a plate and in a glass"],
+  ["trinidadian-doubles", "dark-n-stormy", "ginger-lime-soda", "Caribbean street food with ginger and rum"],
+  ["eggs-benedict", "mimosa", "sparkling-orange-soda", "The brunch power couple"],
+  ["spaghetti-carbonara", "martini", "cucumber-mint-water", "Rich pasta and a crisp, cold martini"],
+  ["mushroom-risotto", "bamboo", "warm-spiced-apple-juice", "Earthy, creamy and a dry sherry sip"],
+  ["thai-green-curry", "daiquiri", "coconut-thai-iced-tea", "Fragrant curry and a sharp, cool daiquiri"],
+  ["coq-au-vin", "sidecar", "warm-spiced-apple-juice", "A French bistro dinner"],
+  ["philly-cheesesteak", "salty-dog", "iced-tea-lemonade", "A hearty sandwich and a tart grapefruit cooler"],
+  ["chicken-enchiladas", "tommy-s-margarita", "pineapple-agua-fresca", "Saucy enchiladas and a clean margarita"],
+  ["clam-chowder", "bloody-mary", "lemon-iced-tea", "Seaside comfort with a savory sip"],
+  ["gumbo", "sazerac", "hibiscus-iced-tea", "Two New Orleans legends"],
 ];
 
-export type Pairing = { meal: CollectionDish; drink: CollectionDish; line: string };
+export type Pairing = { meal: CollectionDish; drink: CollectionDish; everyday: EverydayDrink; line: string };
 
-export const ALL_PAIRINGS: Pairing[] = PAIRINGS.flatMap(([meal, drink, line]) => {
+export const ALL_PAIRINGS: Pairing[] = PAIRINGS.flatMap(([meal, drink, everyday, line]) => {
   const m = BY_ID.get(meal);
   const d = BY_ID.get(drink);
-  return m && d ? [{ meal: m, drink: d, line }] : [];
+  const e = everyday_drink(everyday);
+  return m && d && e ? [{ meal: m, drink: d, everyday: e, line }] : [];
 });
 
 export function tonights_pick(day = local_day()): Pairing {

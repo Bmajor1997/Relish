@@ -297,6 +297,24 @@
           "accessibility"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A9",
+        "text": "Tonight's pick suggests an everyday drink without alcohol on most nights, and a cocktail only on Friday and Saturday",
+        "covers": [
+          "screen",
+          "integration"
+        ],
+        "method": "component"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A10",
+        "text": "With large text, the recipe page's Ingredients heading stays whole",
+        "covers": [
+          "screen",
+          "accessibility"
+        ],
+        "method": "journey"
       }
     ],
     "implementation": [
@@ -393,6 +411,54 @@
         "criteria": [
           "RELISH-EXPLORE-001-A8"
         ]
+      },
+      {
+        "path": "apps/mobile/tests/homeTonight.component.test.ts",
+        "case": "suggests an everyday drink on most evenings, with a plain glass until it has a photo, and plans it with the meal",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A9"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/healthTonight.test.ts",
+        "case": "gives a cocktail on no more than 2 nights in any 7 in a row",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A9"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/healthTonight.test.ts",
+        "case": "never suggests alcohol on an alcohol-free night, even when the cocktail has no alcohol-free version",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A9"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/recipeJourney.component.test.ts",
+        "case": "keeps the Ingredients heading whole with large text: the link beside it moves below",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A10"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "with the largest text, recipe and log words stay whole, and shopping from the recipe still works",
+        "runner": "device",
+        "criteria": [
+          "RELISH-EXPLORE-001-A10"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "with the largest text, recipe and log words stay whole, and shopping from the recipe still works",
+        "runner": "iphone",
+        "criteria": [
+          "RELISH-EXPLORE-001-A10"
+        ]
       }
     ],
     "dimensions": [
@@ -469,6 +535,14 @@
         "covers": [
           "screen",
           "recovery"
+        ],
+        "method": "component"
+      },
+      {
+        "id": "RELISH-SAVE-001-A7",
+        "text": "While a search, filter or folder is on, Saved says how many of the recipes are shown",
+        "covers": [
+          "screen"
         ],
         "method": "component"
       }
@@ -566,6 +640,14 @@
         "runner": "separate",
         "criteria": [
           "RELISH-SAVE-001-A6"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/kitchenSaved.component.test.ts",
+        "case": "says how many recipes are shown while a search or filter narrows them",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-SAVE-001-A7"
         ]
       }
     ],
@@ -818,6 +900,15 @@
           "recovery"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-PANTRY-001-A4",
+        "text": "Adding a recipe's missing ingredients leaves out Pantry items also when the plan can't be checked",
+        "covers": [
+          "screen",
+          "recovery"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -873,6 +964,14 @@
         "runner": "separate",
         "criteria": [
           "RELISH-PANTRY-001-A3"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/recipeJourney.component.test.ts",
+        "case": "still leaves out Pantry items when the plan can't be checked",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PANTRY-001-A4"
         ]
       }
     ],
@@ -1112,6 +1211,15 @@
           "accessibility"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-LOG-001-A12",
+        "text": "With large text, the bars for protein, carbs and fat start at the same place and \"When\" stays whole",
+        "covers": [
+          "screen",
+          "accessibility"
+        ],
+        "method": "journey"
       }
     ],
     "implementation": [
@@ -1236,6 +1344,30 @@
         "runner": "separate",
         "criteria": [
           "RELISH-LOG-001-A11"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/logHealth.component.test.ts",
+        "case": "starts every macro bar at the same place, also with the largest text",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-LOG-001-A12"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/portionLogRoute.component.test.ts",
+        "case": "adds a manual drink and updates today's total and optional goal",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-LOG-001-A12"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "with the largest text, recipe and log words stay whole, and shopping from the recipe still works",
+        "runner": "device",
+        "criteria": [
+          "RELISH-LOG-001-A12"
         ]
       }
     ],

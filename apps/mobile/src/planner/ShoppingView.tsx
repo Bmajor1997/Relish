@@ -162,7 +162,8 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
     set_problem(null);
     set_removed(null);
     try {
-      const have = pantry_keys(premium === true ? ((await pantry?.list()) ?? []) : []);
+      // Only a plan known to be free goes without the Pantry. When the plan can't be checked, what this phone has still counts.
+      const have = pantry_keys(premium !== false ? ((await pantry?.list()) ?? []) : []);
       const result = await shopping?.add_recipes([{ recipe: c.recipe }], {
         skip: (item) => match_ingredient(item, have).strength === "have",
       });
@@ -373,7 +374,7 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
             accessibilityRole="button"
             accessibilityLabel="Add from a saved recipe"
             accessibilityHint={
-              premium === true ? "Adds that recipe’s ingredients, leaving out what your pantry has" : "Adds that recipe’s ingredients"
+              premium !== false ? "Adds that recipe’s ingredients, leaving out what your pantry has" : "Adds that recipe’s ingredients"
             }
             onPress={() => set_picking(true)}
             style={styles.recipeLink}

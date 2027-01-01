@@ -8,6 +8,7 @@ It writes:
   apps/mobile/assets/collection/<file>.jpg     one phone-sized photo per dish (480 px square)
   apps/mobile/src/recipes/collection.json      every hand-written recipe, keyed by file name
   apps/mobile/src/recipes/collectionLighter.json  each recipe's lighter version, when it has one
+  apps/mobile/src/recipes/everydayDrinks.json  the drinks without alcohol for Tonight's pick, with or without a photo
   apps/mobile/src/recipes/collectionPhotos.ts  the dishes, their names and photos (bundled with require)
   apps/mobile/src/ui/wallPhotos.ts             the two rows of the Home photo wall
   data/curated-photos/fingerprints.json        hashes of the app photos, for scripts/check_photo_duplicates.py
@@ -17,6 +18,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from everyday_drinks import everyday_drinks
 from photo_fingerprints import write_fingerprints
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -68,6 +70,10 @@ for p, stem in zip(photos, stems):
 )
 (APP / "src" / "recipes" / "collection.json").write_text(
     json.dumps({s: recipes[s]["recipe"] for s in stems}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
+)
+# Everyday drinks (iced tea, lemonade): Home's Tonight's pick suggests them even before they have a photo.
+(APP / "src" / "recipes" / "everydayDrinks.json").write_text(
+    json.dumps(everyday_drinks(recipes), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
 )
 
 # Dishes removed as duplicates of another, in "retired_ids" (old id -> kept id) in data/curated-photos/manifest.json.

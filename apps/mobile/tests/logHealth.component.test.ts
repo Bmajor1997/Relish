@@ -29,6 +29,7 @@ const mocks = vi.hoisted(() => ({
   app: {} as Record<string, unknown>,
   premium: true,
   scheme: "dark" as "light" | "dark",
+  font_scale: 1,
 }));
 vi.mock("expo-router", () => ({
   router: { push: mocks.push, back: mocks.back, navigate: mocks.navigate },
@@ -47,6 +48,7 @@ vi.mock("react-native", () => ({
   AppState: { addEventListener: () => ({ remove: () => undefined }) },
   Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   Platform: { OS: "android" },
+  useWindowDimensions: () => ({ width: 411, height: 914, fontScale: mocks.font_scale }),
   View: "View",
   // A screen reader lands on the element it is given; here each element's handle is its own spoken label.
   // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own function name
@@ -273,6 +275,20 @@ it("puts today in one card (numbers, macros, water, Details), then Today's meals
   const order = ['"Today"', "Today's meals", "Add food or drink", "Chicken salad"].map((t) => all.indexOf(t));
   expect(order.every((i) => i >= 0)).toBe(true);
   expect([...order].sort((a, b) => a - b)).toEqual(order);
+});
+
+it("starts every macro bar at the same place, also with the largest text", async () => {
+  mocks.font_scale = 2;
+  const tree = await render(with_settings(true));
+  await settle();
+  mocks.font_scale = 1;
+  const widths = ["protein", "carbs", "fat"].map((key) => {
+    const label = tree.root.findAllByProps({ testID: `macro-${key}` })[0].findAll((i) => i.type === "Text")[0];
+    return (label.props.style as { minWidth?: number }[]).find((style) => style?.minWidth !== undefined)?.minWidth;
+  });
+  expect(new Set(widths).size).toBe(1);
+  // At least as wide as "Protein" drawn at twice its size.
+  expect(widths[0]).toBeGreaterThanOrEqual(100);
 });
 
 it("with calories off, the Today card has no ring or calorie numbers, and the bars compare the macros' grams", async () => {
