@@ -51,6 +51,10 @@ updates:
       - dependency-name: "react-native"
       # The test renderer must match React's exact version too.
       - dependency-name: "react-test-renderer"
+      # Expo's native code builds only against the versions it names (bundledNativeModules.json in the expo package),
+      # and these two must match each other, so they move only with Expo.
+      - dependency-name: "react-native-reanimated"
+      - dependency-name: "react-native-worklets"
     groups:
       minor-and-patch:
         update-types: [minor, patch]
