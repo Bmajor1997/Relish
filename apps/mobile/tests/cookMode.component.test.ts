@@ -33,7 +33,7 @@ const mocks = vi.hoisted(() => ({
   settings: vi.fn(async () => undefined),
 }));
 vi.mock("expo-speech", () => ({ speak: mocks.speak, stop: mocks.hush }));
-vi.mock("expo-notifications", async () => (await import("./notificationsMock")).module);
+vi.mock("../src/cook/phoneAlerts", async () => (await import("./notificationsMock")).module);
 vi.mock("../src/AppContext", () => ({ useApp: () => ({ current: mocks.current, user: { uid: mocks.uid } }) }));
 vi.mock("expo-router", () => ({ router: { back: mocks.back }, useLocalSearchParams: () => mocks.params }));
 vi.mock("expo-keep-awake", () => ({ useKeepAwake: mocks.awake }));

@@ -3,7 +3,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 const settings = vi.hoisted(() => vi.fn());
 vi.mock("react-native", () => ({ Platform: { OS: "android" }, Linking: { openSettings: settings } }));
-vi.mock("expo-notifications", async () => (await import("./notificationsMock")).module);
+vi.mock("../src/cook/phoneAlerts", async () => (await import("./notificationsMock")).module);
 const { ask, cancel, channel, dismiss, exact_settings, phone, reset_phone, schedule } = await import("./notificationsMock");
 const { alert_state, clear_alert, fix_alerts, set_alert } = await import("../src/cook/timerAlerts");
 

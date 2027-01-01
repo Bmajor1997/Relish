@@ -17,7 +17,7 @@ const mocks = vi.hoisted(() => ({ current: null as unknown, params: {} as { serv
 vi.mock("../src/AppContext", () => ({ useApp: () => ({ current: mocks.current }) }));
 vi.mock("expo-router", () => ({ router: { back: vi.fn() }, useLocalSearchParams: () => mocks.params }));
 vi.mock("expo-speech", () => ({ speak: vi.fn(), stop: vi.fn() }));
-vi.mock("expo-notifications", async () => (await import("./notificationsMock")).module);
+vi.mock("../src/cook/phoneAlerts", async () => (await import("./notificationsMock")).module);
 vi.mock("expo-keep-awake", () => ({ useKeepAwake: () => {} }));
 vi.mock("react-native", () => ({
   View: "View",

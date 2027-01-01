@@ -107,9 +107,13 @@ def alert_outside(title, seconds):
     """Leaves Relish for the phone's home screen, waits for its alert there, and comes back."""
     shell("input keyevent 3")
     end = time.monotonic() + seconds
-    while title not in shell("dumpsys notification --noredact"):
+    while True:
+        # A busy emulator sometimes drops one of these requests. Only an alert that never shows fails the journey.
+        with contextlib.suppress(subprocess.SubprocessError):
+            if title in shell("dumpsys notification --noredact"):
+                break
         assert time.monotonic() < end, f"No alert {title!r} outside Relish"
-        time.sleep(1)
+        time.sleep(3)
     shell(f"monkey -p {PACKAGE} -c android.intent.category.LAUNCHER 1")
 
 

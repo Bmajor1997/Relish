@@ -847,6 +847,14 @@
         "criteria": [
           "RELISH-EXPLORE-001-A18"
         ]
+      },
+      {
+        "path": "apps/mobile/tests/phoneAlerts.test.ts",
+        "case": "loads only what sets an alert on the phone, never the code for push messages",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A18"
+        ]
       }
     ],
     "dimensions": [

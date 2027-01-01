@@ -105,7 +105,14 @@ def hide_keyboard():
             continue
         x1, y1, x2, y2 = sorted(plain, key=lambda box: -box[1])[attempt]
         touch("wda/tap", x=(x1 + x2) // 2, y=(y1 + y2) // 2)
-        time.sleep(1)
+        # A busy Mac takes seconds to close it, and the page moves with it: a second touch on where these words were could
+        # land on another button, such as Cancel.
+        end = time.monotonic() + 5
+        while time.monotonic() < end:
+            time.sleep(0.5)
+            if keyboard_top(screen()) is None:
+                time.sleep(0.5)
+                return
     raise AssertionError("The keyboard stays open")
 
 

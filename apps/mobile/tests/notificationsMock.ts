@@ -1,5 +1,5 @@
 // The phone's alerts, as expo-notifications offers them, so tests run Relish's own timerAlerts.ts and read what the phone
-// was asked to do. vi.mock("expo-notifications", async () => (await import("./notificationsMock")).module)
+// was asked to do. vi.mock("../src/cook/phoneAlerts", async () => (await import("./notificationsMock")).module)
 import { vi } from "vitest";
 
 export const phone = { granted: true, can_ask: true, exact: true, answer: true, on_ask: undefined as (() => void) | undefined };

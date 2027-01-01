@@ -15,7 +15,7 @@ import {
   scheduleNotificationAsync,
   setNotificationChannelAsync,
   setNotificationHandler,
-} from "expo-notifications";
+} from "./phoneAlerts";
 import { Linking, Platform } from "react-native";
 
 const CHANNEL = "cooking-timers";
