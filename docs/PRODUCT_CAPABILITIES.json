@@ -839,6 +839,14 @@
         "criteria": [
           "RELISH-EXPLORE-001-A18"
         ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "says so when the phone couldn't set a timer's alert, and sets it on Try again",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A18"
+        ]
       }
     ],
     "dimensions": [

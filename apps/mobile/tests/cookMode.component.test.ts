@@ -396,3 +396,17 @@ it("says when alerts outside the app are off or may be late, and opens the phone
   await act(async () => (link()[0].props.onPress as () => void)());
   expect(link()).toHaveLength(0);
 });
+
+it("says so when the phone couldn't set a timer's alert, and sets it on Try again", async () => {
+  schedule.mockRejectedValue(new Error("no service"));
+  await open();
+  await tap("Start 30 min timer");
+  expect(text_of(by_id("cook-timer")[0])).toContain("30:00");
+  const retry = () => tree!.root.findAll((node) => node.type === "Pressable" && text_of(node).includes("Try again"));
+  expect(text_of(retry()[0])).toContain("Your phone couldn’t set an alert, so keep this screen open.");
+  schedule.mockReset();
+  schedule.mockImplementation(async ({ identifier }) => identifier);
+  await act(async () => (retry()[0].props.onPress as () => void)());
+  expect(schedule.mock.lastCall![0]).toMatchObject({ trigger: { date: Date.now() + 30 * 60000 } });
+  expect(retry()).toHaveLength(0);
+});

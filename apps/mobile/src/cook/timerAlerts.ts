@@ -20,8 +20,8 @@ import { Linking, Platform } from "react-native";
 
 const CHANNEL = "cooking-timers";
 const id_of = (timer: number) => `cook-timer-${timer}`;
-/** What someone could still allow: "off" when alerts are, "late" when Android may hold them back. */
-export type AlertState = "ready" | "off" | "late";
+/** "off": not allowed. "late": Android may hold them back. "failed": allowed, but the phone didn't set a running timer's. */
+export type AlertState = "ready" | "off" | "late" | "failed";
 export type TimerAlert = { id: number; ends: number; title: string; body: string };
 
 // Without this, an alert that comes while Relish is open makes no sound.
@@ -32,13 +32,16 @@ setNotificationHandler({
 
 // When each timer's alert should come. A timer can be stopped or extended while the phone is still asking.
 const wanted = new Map<number, number>();
+// The ones the phone wouldn't set, though alerts are allowed.
+const failed = new Set<number>();
 
 const allowed = (status: NotificationPermissionsStatus) => status.granted || status.ios?.status === IosAuthorizationStatus.PROVISIONAL;
 
-/** Whether alerts can come, and on time. Never asks. */
+/** Whether the running timers' alerts will come, and on time. Never asks. */
 export async function alert_state(): Promise<AlertState> {
   try {
     if (!allowed(await getPermissionsAsync())) return "off";
+    if ([...failed].some((id) => (wanted.get(id) ?? 0) > Date.now())) return "failed";
     return (await getExactAlarmPermissionsAsync()).granted ? "ready" : "late";
   } catch {
     return "off";
@@ -69,16 +72,19 @@ export async function set_alert({ id, ends, title, body }: TimerAlert): Promise<
       content: { title, body, sound: true },
       trigger: { type: SchedulableTriggerInputTypes.DATE, date: ends, channelId: CHANNEL, delivery: "alarmClock" },
     });
+    failed.delete(id);
     // Stopped while the phone was setting it. One moved to another time has replaced it, or is about to.
     if (!wanted.has(id)) await cancelScheduledNotificationAsync(id_of(id));
   } catch {
-    // The timer on the screen still runs, and the note under it says alerts are off (alert_state).
+    // The timer on the screen still runs, and the note under it says its alert isn't set (alert_state).
+    failed.add(id);
   }
 }
 
 /** Takes a timer's alert away, whether it is still to come or already showing. */
 export async function clear_alert(id: number): Promise<void> {
   wanted.delete(id);
+  failed.delete(id);
   try {
     await cancelScheduledNotificationAsync(id_of(id));
     await dismissNotificationAsync(id_of(id));

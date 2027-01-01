@@ -56,6 +56,12 @@ export default function CookScreen() {
 
 /** What a timer is called, aloud and on screen: "Simmer · 1 hr". */
 const timer_label = ({ name, minutes }: CookTimer) => `${name} · ${timer_name(minutes)}`;
+/** What stands between a running timer and an alert outside the app, and what to do about it. */
+const ALERT_NOTES: Record<Exclude<AlertState, "ready">, { note: string; action: string }> = {
+  off: { note: "Timers only buzz while this screen is open.", action: "Turn on alerts" },
+  late: { note: "Outside Relish, timers may sound a few minutes late.", action: "Allow exact alarms" },
+  failed: { note: "Your phone couldn’t set an alert, so keep this screen open.", action: "Try again" },
+};
 /** How much longer "5 more min" counts a timer that has ended. */
 const MORE_MINUTES = 5;
 const seconds_left = (timer: CookTimer, now: number) => Math.max(0, Math.ceil((timer.ends - now) / 1000));
@@ -104,10 +110,9 @@ function Cooking({ session_key, recipe, servings }: { session_key: string; recip
   // Alerts can be allowed or taken away in the phone's settings at any time, so this looks again on the way back.
   const any_timer = timers.length > 0;
   const check_alerts = useCallback(async () => {
-    const state = await alert_state();
-    // Allowed after a timer started, its alert was never set. Setting one again changes nothing.
-    if (state !== "off") await renew_alerts();
-    return state;
+    // Allowed after a timer started, or failed then, its alert was never set. Setting one again changes nothing.
+    if ((await alert_state()) !== "off") await renew_alerts();
+    return alert_state();
   }, [renew_alerts]);
   useEffect(() => {
     if (!any_timer) return;
@@ -358,15 +363,12 @@ function Cooking({ session_key, recipe, servings }: { session_key: string; recip
           {alerts !== "ready" && timers.some((timer) => timer.ends > now) && (
             <Pressable
               accessibilityRole="button"
-              accessibilityHint="Opens your phone’s settings"
+              accessibilityHint={alerts === "failed" ? "" : "Opens your phone’s settings"}
               onPress={() => void fix_alerts(alerts).then(check_alerts).then(set_alerts)}
               style={({ pressed }) => [styles.note, pressed_style(pressed)]}
             >
               <Text style={type.muted}>
-                {alerts === "off"
-                  ? "Timers only buzz while this screen is open. "
-                  : "Outside Relish, timers may sound a few minutes late. "}
-                <Text style={styles.linkText}>{alerts === "off" ? "Turn on alerts" : "Allow exact alarms"}</Text>
+                {ALERT_NOTES[alerts].note} <Text style={styles.linkText}>{ALERT_NOTES[alerts].action}</Text>
               </Text>
             </Pressable>
           )}

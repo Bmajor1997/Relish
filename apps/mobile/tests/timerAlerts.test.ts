@@ -61,7 +61,16 @@ it("takes a stopped timer's alert away, coming or showing, and a phone that fail
   expect(cancel).toHaveBeenCalledWith(`cook-timer-${timer.id}`);
   expect(dismiss).toHaveBeenCalledWith(`cook-timer-${timer.id}`);
   schedule.mockRejectedValueOnce(new Error("no service"));
-  await expect(set_alert(simmer())).resolves.toBeUndefined();
+  const unset = simmer();
+  await expect(set_alert(unset)).resolves.toBeUndefined();
+  // Allowed but not set is never called ready, until it is set or its timer is gone.
+  expect(await alert_state()).toBe("failed");
+  await set_alert(unset);
+  expect(await alert_state()).toBe("ready");
+  schedule.mockRejectedValueOnce(new Error("no service"));
+  await set_alert(unset);
+  await clear_alert(unset.id);
+  expect(await alert_state()).toBe("ready");
 });
 
 it("knows what is missing, and opens the setting that fixes it", async () => {
