@@ -101,9 +101,23 @@ describe("a mocktail from the pantry", () => {
       "tonic water": /tonic/,
     };
     for (const [id, needs] of Object.entries(MOCKTAIL_NEEDS)) {
-      const sentence = recipe_of(id).cocktail!.non_alcoholic_version!.toLowerCase();
+      const sentence = curated_non_alcoholic(recipe_of(id))!.steps.join(" ").toLowerCase();
       for (const name of needs.flat()) expect(sentence, `${id}: ${name}`).toMatch(WORD[name] ?? new RegExp(name.replace(/ juice$/, "")));
     }
+  });
+  it("needs everything its recipe carries over from the original", () => {
+    let checked = 0;
+    for (const [id, needs] of Object.entries(MOCKTAIL_NEEDS)) {
+      const version = curated_non_alcoholic(recipe_of(id))!;
+      const carried = /^From the original, without the alcohol: (.+)\.$/.exec(version.steps[1] ?? "")?.[1].split("; ") ?? [];
+      const items = carried.map((text) => ({ amount: "", unit: "", item: text.replace(/^[\d\s/½¼¾]+(?:oz|tbsp|tsp)?\s*/, "") }));
+      const names = needs.flat();
+      for (const [name] of drink_needs({ ...version, ingredients: items })) {
+        checked += 1;
+        expect(names, `${id}: ${name}`).toContain(name === "mint leaves" ? "mint" : name);
+      }
+    }
+    expect(checked).toBeGreaterThan(20);
   });
   it("is suggested on a mocktail night from plain names, and never has alcohol", () => {
     const pick = tonights_pick_for(mocktail_night, [], ["Orange juice", "Club soda"]);

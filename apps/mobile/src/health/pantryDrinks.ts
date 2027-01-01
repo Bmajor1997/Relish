@@ -91,7 +91,8 @@ export function drink_needs(recipe: Recipe): string[][] {
 
 /**
  * What each alcohol-free version that is written as a sentence needs ("Grapefruit soda with lime and a pinch of salt"),
- * by drink. Those recipes have no ingredient list. tests/pantryDrinks.test.ts checks each name against its sentence.
+ * by drink, with what its second step carries over from the original. Those recipes have no ingredient list.
+ * tests/pantryDrinks.test.ts checks each name against the steps the recipe opens with.
  */
 export const MOCKTAIL_NEEDS: Record<string, string[][]> = {
   margarita: [["lime juice"], ["orange juice"], ["agave"], ["lemon-lime soda", "grapefruit soda"]],
@@ -101,10 +102,10 @@ export const MOCKTAIL_NEEDS: Record<string, string[][]> = {
   "whiskey-sour": [["lemon juice"], ["simple syrup"], ["egg white", "aquafaba"], ["black tea"]],
   "tom-collins": [["lemon juice"], ["simple syrup"], ["soda water"]],
   paloma: [["grapefruit soda"], ["lime juice"]],
-  "mexican-firing-squad": [["lime juice"], ["grenadine"], ["lemon-lime soda"]],
+  "mexican-firing-squad": [["lime juice"], ["grenadine"], ["lemon-lime soda"], ["soda water"]],
   gimlet: [["lime juice"], ["simple syrup"], ["cucumber"], ["tonic water"]],
   americano: [["alcohol-free bitter aperitivo"], ["soda water"]],
-  hurricane: [["passion fruit juice"], ["orange juice"], ["lime juice"], ["grenadine"], ["lemon-lime soda"]],
+  hurricane: [["passion fruit juice"], ["orange juice"], ["lime juice"], ["simple syrup"], ["grenadine"], ["lemon-lime soda"]],
   "mint-julep": [["mint"], ["simple syrup"], ["black tea"]],
   caipiroska: [["lime"], ["sugar"], ["lemon-lime soda"]],
   "dark-n-stormy": [["ginger beer"], ["lime juice"]],

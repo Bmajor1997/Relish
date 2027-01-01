@@ -678,6 +678,14 @@
         "criteria": [
           "RELISH-EXPLORE-001-A14"
         ]
+      },
+      {
+        "path": "apps/mobile/tests/pantryDrinks.test.ts",
+        "case": "needs everything its recipe carries over from the original",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A15"
+        ]
       }
     ],
     "dimensions": [
