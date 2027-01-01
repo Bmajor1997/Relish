@@ -73,3 +73,26 @@ describe.each([true, false])("a recipe with unchecked: %s", (unchecked) => {
     expect(warns(set_current.mock.lastCall![0])).toBe(unchecked);
   });
 });
+
+describe("an everyday drink without a photo yet", () => {
+  beforeEach(() => data.clear());
+
+  it("is in Recently viewed after it is opened, and reopens as the app's own recipe, not as one made with AI", async () => {
+    const { viewed_items } = await import("../src/recipes/recentItems");
+    const { everyday_drink } = await import("../src/recipes/everydayDrinks");
+    const drink = everyday_drink("mint-lemonade")!;
+    const candidate = { kind: "cocktail" as const, recipe: drink.recipe, bundled_id: drink.id };
+    const set_current = vi.fn();
+    await open_candidate(candidate, [], set_current);
+    record_viewed(create_recently_viewed(storage, "alice"), set_current.mock.lastCall![0], drink.name);
+    await vi.waitFor(() => expect(data.size).toBe(1));
+    // Kept by its id, so it shows its photo here as soon as it has one.
+    const entries = await create_recently_viewed(storage, "alice").list();
+    expect(entries).toEqual([{ type: "bundled", id: drink.id }]);
+    const [item] = viewed_items(entries);
+    expect([item.name, item.kind]).toEqual([drink.name, "cocktail"]);
+    const opened = generated_as_current(item.entry!);
+    expect(opened.recipe).toEqual(drink.recipe);
+    expect(opened.ai).toBeUndefined();
+  });
+});

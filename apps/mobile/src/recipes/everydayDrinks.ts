@@ -18,7 +18,10 @@ export function everyday_drink(id: string): EverydayDrink | null {
   return { id, name: recipe.title, recipe, source: dish_by_id(id)?.source ?? null };
 }
 
-const names = new Set(Object.values(RECIPES).map((recipe) => normalize_dish_name(recipe.title)));
+const ids = new Map(Object.entries(RECIPES).map(([id, recipe]) => [normalize_dish_name(recipe.title), id]));
+
+/** The id of the everyday drink with this name, or null. */
+export const everyday_drink_id = (title: string): string | null => ids.get(normalize_dish_name(title)) ?? null;
 
 /** Whether a drink is one of these by its name, so a card without a photo shows a plain glass and not a wine glass. */
-export const is_everyday_drink = (title: string): boolean => names.has(normalize_dish_name(title));
+export const is_everyday_drink = (title: string): boolean => everyday_drink_id(title) !== null;
