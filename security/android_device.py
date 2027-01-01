@@ -8,6 +8,8 @@ import xml.etree.ElementTree as ET
 PACKAGE = "com.mealsandmixers.app"
 CAMERA = True
 HINTS = True
+# The words inside one control are listed with their own places.
+PARTS = True
 SIZE = (1080, 2400)
 HOST = "10.0.2.2"
 FIELD = "android.widget.EditText"
@@ -112,6 +114,11 @@ def hide_keyboard():
 
 def set_clock(when):
     shell(f"date {when:%m%d%H%M%Y.%S}")
+
+
+def text_size(large):
+    """The largest text in Android's settings, or its usual size. Takes effect when the app opens again."""
+    shell(f"settings put system font_scale {2.0 if large else 1.0}")
 
 
 def launch(url):

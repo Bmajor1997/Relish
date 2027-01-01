@@ -311,9 +311,10 @@
         "id": "RELISH-EXPLORE-001-A10",
         "text": "With large text, the recipe page's Ingredients heading stays whole",
         "covers": [
-          "screen"
+          "screen",
+          "accessibility"
         ],
-        "method": "component"
+        "method": "journey"
       }
     ],
     "implementation": [
@@ -439,6 +440,22 @@
         "path": "apps/mobile/tests/recipeJourney.component.test.ts",
         "case": "keeps the Ingredients heading whole with large text: the link beside it moves below",
         "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A10"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "with the largest text, recipe and log words stay whole, and shopping from the recipe still works",
+        "runner": "device",
+        "criteria": [
+          "RELISH-EXPLORE-001-A10"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "with the largest text, recipe and log words stay whole, and shopping from the recipe still works",
+        "runner": "iphone",
         "criteria": [
           "RELISH-EXPLORE-001-A10"
         ]
@@ -1199,9 +1216,10 @@
         "id": "RELISH-LOG-001-A12",
         "text": "With large text, the bars for protein, carbs and fat start at the same place and \"When\" stays whole",
         "covers": [
-          "screen"
+          "screen",
+          "accessibility"
         ],
-        "method": "component"
+        "method": "journey"
       }
     ],
     "implementation": [
@@ -1340,6 +1358,14 @@
         "path": "apps/mobile/tests/portionLogRoute.component.test.ts",
         "case": "adds a manual drink and updates today's total and optional goal",
         "runner": "separate",
+        "criteria": [
+          "RELISH-LOG-001-A12"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "with the largest text, recipe and log words stay whole, and shopping from the recipe still works",
+        "runner": "device",
         "criteria": [
           "RELISH-LOG-001-A12"
         ]
