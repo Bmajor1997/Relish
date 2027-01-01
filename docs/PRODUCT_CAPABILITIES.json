@@ -686,6 +686,15 @@
         "criteria": [
           "RELISH-EXPLORE-001-A15"
         ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "keeps room for the step and Back and Next however many timers run, with the soonest first",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A12",
+          "RELISH-EXPLORE-001-A13"
+        ]
       }
     ],
     "dimensions": [

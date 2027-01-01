@@ -24,6 +24,7 @@ vi.mock("react-native", () => ({
   ScrollView: "ScrollView",
   TextInput: "TextInput",
   Platform: { OS: "android" },
+  useWindowDimensions: () => ({ width: 400, height: 800 }),
   Keyboard: { addListener: () => ({ remove: () => undefined }) },
   StyleSheet: { create: (styles: unknown) => styles },
   AccessibilityInfo: { announceForAccessibility: vi.fn() },

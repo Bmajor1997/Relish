@@ -4,7 +4,18 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useKeepAwake } from "expo-keep-awake";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState, type ComponentRef } from "react";
-import { AccessibilityInfo, Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, Vibration, View } from "react-native";
+import {
+  AccessibilityInfo,
+  Alert,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  useWindowDimensions,
+  Vibration,
+  View,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../AppContext";
 import { useCookSession, type CookTimer } from "../cook/cookSession";
@@ -48,6 +59,7 @@ function Cooking({ session_key, recipe, servings }: { session_key: string; recip
   const { colors, type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
   const keyboard_height = useKeyboardHeight();
   const { steps, ingredients } = recipe;
   const { session, change, add_timer, finish } = useCookSession(session_key, steps.length, ingredients.length);
@@ -224,30 +236,37 @@ function Cooking({ session_key, recipe, servings }: { session_key: string; recip
         )}
       </ScrollView>
 
-      {timers.map((timer) => {
-        const left = seconds_left(timer, now);
-        return (
-          <View key={timer.id} style={styles.running} testID="cook-timer">
-            {/* Read when someone moves to it. It isn't announced each second. */}
-            <View
-              style={styles.runningText}
-              accessible
-              accessibilityLabel={left ? `${timer_label(timer)} timer, ${clock_text(left)} left` : `Time's up. ${timer_label(timer)}`}
-            >
-              <Text style={styles.clock}>{left ? clock_text(left) : "Time's up!"}</Text>
-              <Text style={[type.muted, { flexShrink: 1 }]}>{timer_label(timer)}</Text>
-            </View>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={left ? `Stop ${timer_label(timer)} timer` : `Dismiss ${timer_label(timer)} timer`}
-              onPress={() => stop_timer(timer.id)}
-              style={({ pressed }) => [styles.stop, pressed_style(pressed)]}
-            >
-              <Text style={[type.body, styles.linkText]}>{left ? "Stop" : "Dismiss"}</Text>
-            </Pressable>
-          </View>
-        );
-      })}
+      {/* Soonest first. Many timers scroll in their own part, so the step and Back and Next always keep their room. */}
+      {timers.length > 0 && (
+        <ScrollView testID="cook-timers" style={{ flexGrow: 0, flexShrink: 0, maxHeight: Math.round(height * 0.3) }}>
+          {[...timers]
+            .sort((a, b) => a.ends - b.ends)
+            .map((timer) => {
+              const left = seconds_left(timer, now);
+              return (
+                <View key={timer.id} style={styles.running} testID="cook-timer">
+                  {/* Read when someone moves to it. It isn't announced each second. */}
+                  <View
+                    style={styles.runningText}
+                    accessible
+                    accessibilityLabel={left ? `${timer_label(timer)} timer, ${clock_text(left)} left` : `Time's up. ${timer_label(timer)}`}
+                  >
+                    <Text style={styles.clock}>{left ? clock_text(left) : "Time's up!"}</Text>
+                    <Text style={[type.muted, { flexShrink: 1 }]}>{timer_label(timer)}</Text>
+                  </View>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={left ? `Stop ${timer_label(timer)} timer` : `Dismiss ${timer_label(timer)} timer`}
+                    onPress={() => stop_timer(timer.id)}
+                    style={({ pressed }) => [styles.stop, pressed_style(pressed)]}
+                  >
+                    <Text style={[type.body, styles.linkText]}>{left ? "Stop" : "Dismiss"}</Text>
+                  </Pressable>
+                </View>
+              );
+            })}
+        </ScrollView>
+      )}
 
       <View style={[styles.footer, { paddingBottom: insets.bottom + 12 }]} testID="cook-footer">
         <Pressable

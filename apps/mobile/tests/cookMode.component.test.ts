@@ -43,6 +43,7 @@ vi.mock("react-native", () => ({
   StyleSheet: { create: (styles: unknown) => styles, hairlineWidth: 1 },
   AccessibilityInfo: { announceForAccessibility: mocks.say },
   Alert: { alert: mocks.alert },
+  useWindowDimensions: () => ({ width: 400, height: 800 }),
   Vibration: { vibrate: mocks.vibrate },
 }));
 vi.mock("../src/ui/theme", () => ({
@@ -179,6 +180,24 @@ it("keeps the step, the ticks and a running timer when someone leaves and comes 
   await tap("All ingredients");
   expect(ticks()[0].props.accessibilityLabel).toBe("1/2 cup vegetable oil");
   expect(ticks()[0].props.accessibilityState).toEqual({ checked: true });
+});
+
+it("keeps room for the step and Back and Next however many timers run, with the soonest first", async () => {
+  await open();
+  await tap("Start 30 min timer");
+  await tap("Next");
+  await tap("Next");
+  await tap("Start 1 hr timer");
+  await tap("Back");
+  await tap("Back");
+  await wait(60000);
+  await tap("Start 30 min timer");
+  const region = by_id("cook-timers")[0];
+  expect(region.props.style).toMatchObject({ maxHeight: 240, flexGrow: 0 });
+  const rows = region.findAll((node) => node.props.testID === "cook-timer" && typeof node.type === "string");
+  expect(rows).toHaveLength(3);
+  expect(text_of(rows[2])).toContain("1 hr");
+  expect(text_of(by_id("cook-footer")[0])).toContain("Next");
 });
 
 it("asks before finishing stops a running timer, and the next time starts at the first step", async () => {
