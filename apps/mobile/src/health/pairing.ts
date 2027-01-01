@@ -24,3 +24,11 @@ const weekday = (day: number): number => (((day + 4) % 7) + 7) % 7;
 /** What tonight (a local day number) suggests to drink. */
 export const drink_for_night = (day: number, goals: readonly HealthGoal[]): TonightDrink =>
   (goals.includes("fewer-drinks") ? TONIGHT_DRINKS_FEWER_DRINKS : TONIGHT_DRINKS)[weekday(day)];
+
+/** How many everyday-drink nights come before this one since day 0, so turns count those nights and not the calendar. */
+export function everyday_nights_before(day: number, goals: readonly HealthGoal[]): number {
+  const week = Math.floor(day / 7);
+  const nights = (from: number, to: number) =>
+    Array.from({ length: to - from }, (_, i) => from + i).filter((d) => drink_for_night(d, goals) === "everyday").length;
+  return week * nights(0, 7) + nights(week * 7, day);
+}

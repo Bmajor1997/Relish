@@ -6,7 +6,7 @@ import { ALL_PAIRINGS, tonights_pick, type Pairing } from "../recipes/shelves";
 import type { Recipe } from "../recipes/types";
 import { health_facts } from "./facts";
 import { goal_score, type HealthGoal } from "./goals";
-import { drink_for_night, type TonightDrink } from "./pairing";
+import { drink_for_night, everyday_nights_before, type TonightDrink } from "./pairing";
 import { pantry_choices, type PantryPairing } from "./pantryDrinks";
 
 /** How many pairings, from the day's own, the goals may choose between. */
@@ -43,9 +43,10 @@ export function pairing_score(pairing: Pairing, goals: readonly HealthGoal[]): n
 export function tonights_pick_for(day: number, goals: readonly HealthGoal[], pantry: readonly string[] = []): Pairing | PantryPairing {
   const choices = drink_for_night(day, goals) === "everyday" ? pantry_choices(pantry) : [];
   if (choices.length) {
-    const turn = ((day % choices.length) + choices.length) % choices.length;
-    // Counted in full rounds, so each drink also works through its own meals.
-    return pick_with_goals(Math.floor(day / choices.length), (p) => pairing_score(p, goals), choices[turn]);
+    const turn = everyday_nights_before(day, goals);
+    // Each full round of the drinks moves on to their next meals.
+    const meals = choices[turn % choices.length];
+    return pick_with_goals(Math.floor(turn / choices.length), (p) => pairing_score(p, goals), meals);
   }
   return goals.length ? pick_with_goals(day, (p) => pairing_score(p, goals), ALL_PAIRINGS) : tonights_pick(day);
 }

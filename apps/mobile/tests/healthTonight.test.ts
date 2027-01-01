@@ -1,5 +1,6 @@
 // Tonight's pick with health goals: no goals keeps the day's own pairing; goals may choose one of the next two.
 import { describe, expect, it, vi } from "vitest";
+import type { HealthGoal } from "../src/health/goals";
 
 // eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset's own method name
 vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
@@ -96,6 +97,18 @@ describe("Tonight's pick from the pantry", () => {
   it("lets several drinks in the pantry take turns", () => {
     const seen = everyday_nights.map((day) => pantry_of(day, ["Cola", "Apple juice", "Lemons"])?.item);
     expect(new Set(seen)).toEqual(new Set(["Cola", "Apple juice", "Lemons"]));
+  });
+  it("gives every drink a turn, and every meal of it, also with seven drinks in the pantry", () => {
+    const pantry = ["Apple juice", "Cola", "Cranberry juice", "Ginger ale", "Grape juice", "Orange juice", "Pineapple juice"];
+    for (const goals of [[], ["fewer-drinks"]] as HealthGoal[][]) {
+      const nights = Array.from({ length: 140 }, (_, i) => monday + i).filter((day) => drink_for_night(day, goals) === "everyday");
+      const first_round = nights.slice(0, 7).map((day) => tonights_pick_for(day, [], pantry));
+      if (!goals.length) expect(new Set(first_round.map((pick) => ("pantry" in pick ? pick.pantry.item : "")))).toEqual(new Set(pantry));
+      const seen = new Set(nights.map((day) => (tonights_pick_for(day, goals, pantry) as { pantry: { item: string } }).pantry.item));
+      expect(seen).toEqual(new Set(pantry));
+    }
+    const juice_meals = everyday_nights.map((day) => tonights_pick_for(day, [], ["Orange juice"]).meal.id);
+    expect(new Set(juice_meals).size).toBe(6);
   });
   it("leaves the pick alone with nothing to drink in the pantry, and on cocktail nights", () => {
     const nothing = [
