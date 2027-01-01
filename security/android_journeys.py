@@ -428,6 +428,8 @@ def daily_log():
     macros = re.compile("Protein")
     protein = text_of(macros)
     tap(ENTRY)
+    # An iPhone also lists the recipe page underneath, with its own "More servings": wait for the entry itself.
+    wait_for("Calories for this portion")
     for _ in range(4):
         tap("More servings")
     scroll_tap("Save changes")
