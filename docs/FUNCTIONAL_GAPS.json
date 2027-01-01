@@ -435,5 +435,19 @@
     "status": "resolved",
     "issue": null,
     "resolution": "Unit tests cover both."
+  },
+  {
+    "id": "RETIRED-RELISH-EXPLORE-001-A9",
+    "capability": "RELISH-EXPLORE-001",
+    "classification": "verification blocker",
+    "severity": null,
+    "evidence": "apps/mobile/tests/healthTonight.test.ts",
+    "journey": "See Tonight's pick on Home",
+    "impact": "None for a saved recipe or plan, which keep their own copy. A drink from the retired 16 no longer opens from Recently viewed.",
+    "reproduce": "Before the change, open Home on a Monday: Tonight's pick suggests an everyday drink such as iced tea.",
+    "correction": "Retired criterion RELISH-EXPLORE-001-A9: \"Tonight's pick suggests an everyday drink without alcohol on most nights, and a cocktail only on Friday and Saturday\". Added in pull request 261 on 2027-01-01.",
+    "status": "resolved",
+    "issue": null,
+    "resolution": "The owner chose on 2027-01-01 to remove the 16 everyday drinks and their weekly schedule (pull request 262). RELISH-EXPLORE-001-A11 replaces it: Tonight's pick prefers a cocktail or mocktail the pantry can make. The earlier rule of alcohol-free nights, 2 in 7 or 5 with Fewer drinks, is back."
   }
 ]

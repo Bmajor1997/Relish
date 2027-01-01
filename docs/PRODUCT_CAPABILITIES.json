@@ -306,6 +306,14 @@
           "accessibility"
         ],
         "method": "journey"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A11",
+        "text": "Tonight's pick prefers a drink the pantry has every ingredient for, without alcohol on alcohol-free nights, and keeps its usual pairing when there is none",
+        "covers": [
+          "integration"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -425,6 +433,30 @@
         "runner": "iphone",
         "criteria": [
           "RELISH-EXPLORE-001-A10"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/healthTonight.test.ts",
+        "case": "uses a makeable alcohol-free recipe on alcohol-free nights",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A11"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/healthTonight.test.ts",
+        "case": "uses a pantry cocktail when its ingredients are on hand on a cocktail night",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A11"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/healthTonight.test.ts",
+        "case": "falls back to the usual pairing when the pantry cannot make a drink",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A11"
         ]
       }
     ],
