@@ -6,9 +6,9 @@ import { remember_removal } from "../log/removalUndo";
 import { ActionRow } from "../ui/ActionRow";
 import { useApp } from "../AppContext";
 import { open_logged_recipe } from "../log/openLogged";
-import { AmountControl, LogInput, PortionCaloriesInput, WhenControl } from "../log/LogControls";
+import { AmountControl, CompactLogTime, LogInput, PortionCaloriesInput } from "../log/LogControls";
 import { calorie_input, estimate_for_portion } from "../log/calories";
-import { amount_label, type LogEntry } from "../log/portionLog";
+import { amount_label, local_at, type LogEntry } from "../log/portionLog";
 import { entry_source } from "../log/logDisplay";
 import { NutrientGrid } from "../recipes/NutritionPanel";
 import { useHealthSettings } from "../health/useHealth";
@@ -152,7 +152,7 @@ export default function LogEntryScreen() {
           </>
         )}
         <View style={{ height: 16 }} />
-        <WhenControl at={at} now={new Date()} on_change={set_at} />
+        <CompactLogTime at={at} on_change={(next) => set_at(next ?? local_at(new Date()))} />
         {nutrition && rows.length > 0 && (
           <View testID="log-nutrition">
             <Text style={type.heading}>Nutrition</Text>

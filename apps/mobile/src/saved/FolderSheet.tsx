@@ -14,7 +14,8 @@ export function FolderSheet({
 }: {
   /** The recipe being moved. */
   title: string;
-  current: string | null;
+  /** Its folder now (null: none). Undefined when several recipes are in different folders. */
+  current?: string | null;
   folders: string[];
   on_choose: (folder: string | null) => void;
   on_close: () => void;

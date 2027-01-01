@@ -14,6 +14,9 @@ import type { Recipe } from "../src/recipes/types";
 type Instance = {
   type: unknown;
   props: Record<string, unknown>;
+
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- react-test-renderer's own method name
+  findAll: (f: (i: Instance) => boolean) => Instance[];
   findAllByProps: (p: Record<string, unknown>) => Instance[];
   findAllByType: (t: unknown) => Instance[];
 };
@@ -297,7 +300,7 @@ it("A5: the ⋯ menu opens every time: after adding the plan's ingredients, afte
   await open_and_close_menu();
 });
 
-it("A6: puts Share in the header next to ⋯ with its word, and keeps Share list in the ⋯ menu", async () => {
+it("A6: puts Share in the header next to ⋯ with its word, and not again in the ⋯ menu", async () => {
   await shopping.add_item("milk");
   await render();
   const share = by_label("Share list");
@@ -312,8 +315,8 @@ it("A6: puts Share in the header next to ⋯ with its word, and keeps Share list
   await press("Share list");
   expect(mocks.share).toHaveBeenCalledTimes(1);
   await press("Shopping list actions");
-  await press("Share list", 1);
-  expect(mocks.share).toHaveBeenCalledTimes(2);
+  expect(shown()).toContain("Clear the list");
+  expect(tree.root.findAll((i) => i.props.title === "Share list")).toHaveLength(0);
 });
 
 it("A7: shows the message from adding ingredients as a passing notice that is read out and goes away", async () => {

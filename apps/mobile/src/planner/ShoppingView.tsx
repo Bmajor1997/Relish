@@ -444,16 +444,6 @@ export function ShoppingView({ initial_note }: { initial_note?: string | null } 
                 />
               </View>
             )}
-            {!!items.length && (
-              <ActionRow
-                title="Share list"
-                icon="share-outline"
-                onPress={() => {
-                  set_menu(false);
-                  void share();
-                }}
-              />
-            )}
             {!!items.length &&
               (!confirming_clear ? (
                 <ActionRow title="Clear the list" icon="trash-outline" onPress={() => set_confirming_clear(true)} />

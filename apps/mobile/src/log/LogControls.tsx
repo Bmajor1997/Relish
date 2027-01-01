@@ -99,17 +99,7 @@ export function AmountControl({ kind, amount, on_change }: { kind: Kind; amount:
   );
 }
 
-export function WhenControl({
-  at,
-  now,
-  on_change,
-  on_now,
-}: {
-  at: string;
-  now: Date;
-  on_change: (at: string) => void;
-  on_now?: () => void;
-}) {
+function WhenControl({ at, now, on_change, on_now }: { at: string; now: Date; on_change: (at: string) => void; on_now?: () => void }) {
   const { type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const latest = at >= local_at(now);

@@ -46,7 +46,6 @@ import { type Addition, additions_for, plan_from_allowance, version_needs_premiu
 import { useRecipePlanActions } from "../planner/RecipePlanActions";
 import { NutritionPanel } from "../recipes/NutritionPanel";
 import { AddToLog } from "../log/AddToLog";
-import { IconAction } from "../ui/IconAction";
 import { logged_diet } from "../log/portionLog";
 import { recipe_notice } from "../recipes/recipeNotice";
 import { RateRecipe } from "../recipes/RateRecipe";
@@ -1053,7 +1052,11 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   );
 
   return (
-    <Sheet footer={footer} header={{ title: recipe.title, scrolled: cover_offset, cover_height: coverHeight }}>
+    <Sheet
+      footer={footer}
+      header={{ title: recipe.title, scrolled: cover_offset, cover_height: coverHeight }}
+      on_share={() => void share_recipe()}
+    >
       {/* "handled": with the keyboard up (the name box, or the report sheet, whose touches pass through this screen), a
           tap on a button works first time instead of only closing the keyboard. */}
       <ScrollView
@@ -1209,7 +1212,8 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               ))}
             </Pressable>
           )}
-          {/* What to do with the version on screen: Log it · Plan · Shop · Share, as equal icon buttons with their words. */}
+          {/* What to do with the version on screen: Log it · Plan, as equal icon buttons with their words.
+              Share sits at the top of the photo, and "Add missing to list" by the ingredients it adds. */}
           <View style={styles.actionRow} testID="recipe-actions">
             <AddToLog
               trigger="action"
@@ -1222,16 +1226,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
               estimated_calories={calorie_estimate?.key === nutrition_key ? calorie_estimate.calories : undefined}
             />
             {plan_actions.plan_action}
-            {plan_actions.shop_action}
-            <IconAction
-              icon="share-outline"
-              word="Share"
-              hint="Sends this recipe, as shown, to another app"
-              stretch
-              on_press={() => void share_recipe()}
-            />
           </View>
-          {plan_actions.shopping_note("row")}
           {saved_notice && current.savedId === saved_notice && (
             <Text style={type.muted} accessibilityLiveRegion="polite">
               Saved to Kitchen
@@ -1267,7 +1262,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
           <Text style={type.muted} testID="ingredients-for" accessibilityLiveRegion="polite">
             {ingredients_heading(kind, recipe, servings)}
           </Text>
-          {plan_actions.shopping_note("ingredients")}
+          {plan_actions.shopping_note}
           {recipe.ingredients.length === 0 && <Text style={type.body}>{METHOD_HAS_AMOUNTS}</Text>}
           <FadeOnChange change_key={recipe.title}>
             {recipe.ingredients.map((ingredient, i) => {

@@ -24,6 +24,7 @@ import type { Kind, SavedRecipe } from "../recipes/types";
 import { SegmentedTabs } from "../ui/SegmentedTabs";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { ListPlaceholder } from "../ui/ListPlaceholder";
+import { SwipeRow } from "../ui/SwipeRow";
 import { SheetModal } from "../ui/SheetModal";
 import { useSheetBottom } from "../ui/useKeyboardHeight";
 
@@ -240,7 +241,7 @@ export function PantryView() {
       <ScrollView style={styles.screen} contentContainerStyle={{ padding: 20, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
         <KitchenHeader
           count={`${items.length} in your pantry`}
-          help='Add ingredients by typing or from a photo. Amounts are optional. Matches compare names, not quantities. "To check" means a similar name: check it before cooking.'
+          help='Add ingredients by typing or from a photo. Tap one to change it; swipe left to remove it. Amounts are optional. Matches compare names, not quantities. "To check" means a similar name: check it before cooking.'
         />
         {load_failed && (
           <View>
@@ -319,47 +320,38 @@ export function PantryView() {
               {group.aisle}
             </Text>
             {group.items.map((item) => (
-              <View key={item.id} style={styles.item}>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={`Edit ${[item.quantity, item.unit, item.name].filter(Boolean).join(" ")}`}
-                  onPress={() => set_editing(item)}
-                  style={{ flex: 1, minHeight: 44, justifyContent: "center" }}
-                >
-                  <Text style={type.body}>{item.name}</Text>
-                  {!!(item.quantity || item.unit) && <Text style={type.muted}>{[item.quantity, item.unit].filter(Boolean).join(" ")}</Text>}
-                </Pressable>
-                {soon.has(item.name) && (
+              <SwipeRow key={item.id} on_delete={() => void remove(item)}>
+                <View style={styles.item}>
                   <Pressable
                     accessibilityRole="button"
-                    accessibilityLabel={`${item.name}: use soon. Mark as fresh`}
-                    accessibilityHint="Starts its use soon date again from today"
-                    onPress={() => void mark_fresh(item)}
-                    style={styles.soon}
-                    testID={`use-soon-${item.id}`}
-                  >
-                    <Text style={[type.muted, { color: colors.accentInk, fontWeight: "600" }]}>Use soon</Text>
-                  </Pressable>
-                )}
-                {!item.quantity && !item.unit && (
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={`Add amount for ${item.name}`}
+                    accessibilityLabel={`Edit ${[item.quantity, item.unit, item.name].filter(Boolean).join(" ")}`}
+                    accessibilityHint="Changes its name or amount. Swipe left or use Delete to remove."
+                    accessibilityActions={[{ name: "delete", label: "Delete" }]}
+                    onAccessibilityAction={(event) => {
+                      if (event.nativeEvent.actionName === "delete") void remove(item);
+                    }}
                     onPress={() => set_editing(item)}
-                    style={{ minHeight: 44, justifyContent: "center" }}
+                    style={{ flex: 1, minHeight: 44, justifyContent: "center" }}
                   >
-                    <Text style={[type.muted, { color: colors.accentInk }]}>Add amount</Text>
+                    <Text style={type.body}>{item.name}</Text>
+                    {!!(item.quantity || item.unit) && (
+                      <Text style={type.muted}>{[item.quantity, item.unit].filter(Boolean).join(" ")}</Text>
+                    )}
                   </Pressable>
-                )}
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={`Remove ${item.name}`}
-                  onPress={() => void remove(item)}
-                  style={styles.iconButton}
-                >
-                  <Ionicons name="close" size={20} color={colors.muted} />
-                </Pressable>
-              </View>
+                  {soon.has(item.name) && (
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={`${item.name}: use soon. Mark as fresh`}
+                      accessibilityHint="Starts its use soon date again from today"
+                      onPress={() => void mark_fresh(item)}
+                      style={styles.soon}
+                      testID={`use-soon-${item.id}`}
+                    >
+                      <Text style={[type.muted, { color: colors.accentInk, fontWeight: "600" }]}>Use soon</Text>
+                    </Pressable>
+                  )}
+                </View>
+              </SwipeRow>
             ))}
           </View>
         ))}
@@ -412,6 +404,10 @@ export function PantryView() {
                 set_editing(null);
               })
             }
+            on_remove={() => {
+              set_editing(null);
+              void remove(editing);
+            }}
             on_close={() => set_editing(null)}
           />
         )}
@@ -429,9 +425,11 @@ export function PantryView() {
 function EditPantryItem({
   item,
   on_save,
+  on_remove,
   on_close,
 }: {
   item: PantryItem;
+  on_remove: () => void;
   on_save: (input: { name: string; quantity: string; unit: string }) => void;
   on_close: () => void;
 }) {
@@ -477,6 +475,7 @@ function EditPantryItem({
           />
         </View>
         <Button label="Save" disabled={!name.trim()} onPress={() => on_save({ name, quantity, unit })} />
+        <Button label="Remove from pantry" variant="secondary" onPress={on_remove} />
         <Button label="Cancel" variant="secondary" onPress={on_close} />
       </View>
     </SheetModal>

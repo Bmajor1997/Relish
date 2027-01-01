@@ -9,7 +9,13 @@ import type { PantryItem } from "../src/planner/pantryInventory";
 import { create_shopping_list, shopping_label, type ShoppingList } from "../src/planner/shoppingList";
 import type { SavedRecipe } from "../src/recipes/types";
 
-type Instance = { type: unknown; props: Record<string, unknown>; findAllByProps: (p: Record<string, unknown>) => Instance[] };
+type Instance = {
+  type: unknown;
+  props: Record<string, unknown>;
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- react-test-renderer's own method name
+  findAll: (f: (i: Instance) => boolean) => Instance[];
+  findAllByProps: (p: Record<string, unknown>) => Instance[];
+};
 type Rendered = { root: Instance; toJSON: () => unknown; unmount: () => void };
 const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
   act: (fn: () => void | Promise<void>) => Promise<void>;
@@ -36,6 +42,7 @@ vi.mock("expo-router", async () => {
 });
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("react-native", () => ({
+  PanResponder: { create: (handlers: unknown) => ({ panHandlers: handlers }) },
   AppState: {
     // eslint-disable-next-line @typescript-eslint/naming-convention -- native AppState interface
     addEventListener: (_event: string, listener: (state: string) => void) => {
@@ -238,12 +245,25 @@ it("gives an empty pantry its explanation and a first step, without an empty mat
   expect(mocks.navigate).toHaveBeenCalledWith({ pathname: "/explore", params: { pantry: expect.any(String) } });
 });
 
-it("gives Remove a 44-point target", async () => {
+it("keeps each ingredient's row to one 44-point target that opens it, with Delete for a screen reader", async () => {
+  const { create_pantry } = await import("../src/planner/pantryInventory");
+  const pantry = create_pantry(memory(), "alice");
+  await pantry.add({ name: "rice", quantity: "", unit: "" });
+  app.value = { ...(app.value as object), pantry };
   await render();
-  const remove = by({ accessibilityLabel: "Remove rice" })[0];
-  const style = remove.props.style as { width: number; height: number };
-  expect(style.width).toBeGreaterThanOrEqual(44);
-  expect(style.height).toBeGreaterThanOrEqual(44);
+  const row = by({ accessibilityLabel: "Edit rice" })[0];
+  expect((row.props.style as { minHeight: number }).minHeight).toBeGreaterThanOrEqual(44);
+  expect(by({ accessibilityLabel: "Remove rice" })).toHaveLength(0);
+  expect(by({ accessibilityLabel: "Add amount for rice" })).toHaveLength(0);
+  expect(row.props.accessibilityActions).toEqual([{ name: "delete", label: "Delete" }]);
+  await act(async () => (row.props.onAccessibilityAction as (e: unknown) => void)({ nativeEvent: { actionName: "delete" } }));
+  expect(await pantry.list()).toEqual([]);
+  await press({ accessibilityLabel: "Undo removing rice" });
+  expect((await pantry.list()).map((item) => item.name)).toEqual(["rice"]);
+  // A swipe to the left removes it too.
+  const swipe = tree.root.findAll((i) => typeof i.type === "string" && typeof i.props.onPanResponderRelease === "function")[0];
+  await act(async () => (swipe.props.onPanResponderRelease as (e: unknown, g: unknown) => void)({}, { dx: -70 }));
+  expect(await pantry.list()).toEqual([]);
 });
 
 it("adds with one field, then edits an optional amount, with removal and Undo", async () => {
@@ -258,14 +278,15 @@ it("adds with one field, then edits an optional amount, with removal and Undo", 
   });
   await press({ accessibilityLabel: "Add to pantry" });
   expect((await pantry.list())[0].name).toBe("lime");
-  await press({ accessibilityLabel: "Add amount for lime" });
+  await press({ accessibilityLabel: "Edit lime" });
   await act(async () => {
     (by({ accessibilityLabel: "Amount, optional" })[0].props.onChangeText as (s: string) => void)("2");
   });
   await press({ label: "Save" });
   const [item] = await pantry.list();
   expect(item.quantity).toBe("2");
-  await press({ accessibilityLabel: "Remove lime" });
+  await press({ accessibilityLabel: "Edit 2 lime" });
+  await press({ label: "Remove from pantry" });
   expect(await pantry.list()).toEqual([]);
   await press({ accessibilityLabel: "Undo removing lime" });
   expect(await pantry.list()).toEqual([item]);

@@ -1,12 +1,10 @@
 import { useRecipeOpenGuard } from "../recipes/useRecipeOpenGuard";
 // A saved recipe's card, on Saved and on Home's "Recently saved", with its own cover photo (see savedCover.ts).
-// On Saved it also has a small folder button in its top corner, the visible way to "Move to folder" (holding the card
-// does the same). It sits beside the card, not inside it, so tapping it never opens the recipe and screen readers
-// reach it as its own button.
+// On Saved, holding a card moves it to a folder (screen readers have it as a named action), and "Select recipes" in the
+// menu turns every card into a checkbox, to move several at once.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
-import { Pressable, StyleSheet, View } from "react-native";
-import { pressed_style } from "../ui/pressed";
+import { StyleSheet, View } from "react-native";
 import { useApp } from "../AppContext";
 import { total_minutes } from "../recipes/search";
 import type { SavedRecipe } from "../recipes/types";
@@ -24,7 +22,8 @@ export function SavedCard({
   width,
   height,
   on_long_press,
-  folders_locked = false,
+  checked,
+  on_check,
   badge_limit = GRID_CARD_BADGE_LIMIT,
 }: {
   /** At most this many badges: two in Saved's grid, one in Home's row (health/rules.ts). */
@@ -32,16 +31,18 @@ export function SavedCard({
   item: SavedRecipe;
   width: number;
   height: number;
-  /** Saved: opens "Move to folder", from the folder button or by holding the card. */
+  /** Saved: opens "Move to folder", by holding the card. */
   on_long_press?: () => void;
-  /** Folders are part of Premium and this account doesn't have it: the button says so (it opens the paywall). */
-  folders_locked?: boolean;
+  /** While choosing several recipes: whether this one is chosen, and what tapping it does instead of opening it. */
+  checked?: boolean;
+  on_check?: () => void;
 }) {
   const { api, set_current, recipe_requests } = useApp();
   const { claim, release } = useRecipeOpenGuard(recipe_requests);
   const cover = saved_cover(item, (path) => api.image_uri(path));
   const { goals, show_calories } = useHealthSettings();
   const badges = card_badges(recipe_badges(health_facts(item.recipe, item.kind), show_calories), goals, badge_limit);
+  const choosing = on_check !== undefined;
   const open = () => {
     if (!claim()) return;
     const active = recipe_requests?.begin();
@@ -55,7 +56,7 @@ export function SavedCard({
   };
   // One card style everywhere: someone's own recipe without a photo shows the app's art filling the card, with the
   // same words over it (its title once).
-  const card = (
+  return (
     <PhotoCard
       title={item.recipe.title}
       kind={item.kind}
@@ -71,44 +72,38 @@ export function SavedCard({
       cover_id={item.id}
       width={width}
       height={height}
-      onLongPress={on_long_press}
+      onLongPress={choosing ? undefined : on_long_press}
+      longPressLabel="Move to folder"
       longPressHint={
-        on_long_press ? (item.folder ? `In ${item.folder}. Hold to move it to another folder` : "Hold to move it to a folder") : undefined
+        on_long_press && !choosing
+          ? item.folder
+            ? `In ${item.folder}. Hold to move it to another folder`
+            : "Hold to move it to a folder"
+          : undefined
       }
-      onPress={open}
+      onPress={on_check ?? open}
+      checked={choosing ? !!checked : undefined}
       badges={badges}
       details={show_calories ? recipe_calories(item.recipe, item.kind) : []}
-    />
-  );
-  if (!on_long_press) return card;
-  const title = item.recipe.title;
-  return (
-    <View style={{ width, minHeight: height }}>
-      {card}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={item.folder ? `Move ${title} from ${item.folder} to another folder` : `Move ${title} to a folder`}
-        accessibilityHint={folders_locked ? "Folders are part of Premium" : undefined}
-        onPress={on_long_press}
-        hitSlop={6}
-        style={({ pressed }) => [styles.folder, pressed_style(pressed)]}
-      >
-        <Ionicons name={item.folder ? "folder" : "folder-outline"} size={18} color="#FFFFFF" accessible={false} />
-      </Pressable>
-    </View>
+    >
+      {choosing && (
+        <View style={styles.tick} pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants">
+          <Ionicons name={checked ? "checkmark-circle" : "ellipse-outline"} size={30} color="#FFFFFF" accessible={false} />
+        </View>
+      )}
+    </PhotoCard>
   );
 }
 
 const styles = StyleSheet.create({
-  // 38 points plus 6 of hit slop on each side: a 50-point touch target that stays small on the photo.
-  folder: {
+  tick: {
     position: "absolute",
     top: 8,
     right: 8,
     width: 38,
     height: 38,
     borderRadius: 19,
-    backgroundColor: "rgba(0,0,0,0.5)",
+    backgroundColor: "rgba(0,0,0,0.72)",
     alignItems: "center",
     justifyContent: "center",
   },

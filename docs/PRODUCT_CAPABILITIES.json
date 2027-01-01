@@ -281,6 +281,14 @@
           "accessibility"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A7",
+        "text": "A recipe's page has one way to shop for it and one way to share it",
+        "covers": [
+          "screen"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -353,6 +361,14 @@
         "criteria": [
           "RELISH-EXPLORE-001-A6"
         ]
+      },
+      {
+        "path": "apps/mobile/tests/recipeFixes.component.test.ts",
+        "case": "shows only Log it and Plan as equal icon buttons with their words, with one way to shop and one to share",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A7"
+        ]
       }
     ],
     "dimensions": [
@@ -422,6 +438,15 @@
           "storage"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-SAVE-001-A6",
+        "text": "Several saved recipes can be chosen and moved to a folder together, and a failed move keeps the choice",
+        "covers": [
+          "screen",
+          "recovery"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -431,7 +456,7 @@
     "verification": [
       {
         "path": "apps/mobile/tests/kitchenSaved.component.test.ts",
-        "case": "shows a folder button on every card that opens Move to folder, as holding the card does",
+        "case": "moves one recipe by holding its card, with no folder button on the cards",
         "runner": "separate",
         "criteria": [
           "RELISH-SAVE-001-A2"
@@ -501,6 +526,22 @@
         "runner": "separate",
         "criteria": [
           "RELISH-SAVE-001-A5"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/kitchenSaved.component.test.ts",
+        "case": "moves several recipes at once from Select recipes, and the cards open recipes again after",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-SAVE-001-A6"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/kitchenSaved.component.test.ts",
+        "case": "keeps the choice and says so when a move fails, and Cancel ends it",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-SAVE-001-A6"
         ]
       }
     ],
@@ -743,6 +784,16 @@
           "integration"
         ],
         "method": "journey"
+      },
+      {
+        "id": "RELISH-PANTRY-001-A3",
+        "text": "A pantry ingredient can be changed from its row, and removed by a swipe, from its sheet or by a screen reader's Delete, with Undo",
+        "covers": [
+          "screen",
+          "accessibility",
+          "recovery"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -782,6 +833,22 @@
         "criteria": [
           "RELISH-PANTRY-001-A1",
           "RELISH-PANTRY-001-A2"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/kitchenPantry.component.test.ts",
+        "case": "keeps each ingredient's row to one 44-point target that opens it, with Delete for a screen reader",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PANTRY-001-A3"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/kitchenPantry.component.test.ts",
+        "case": "adds with one field, then edits an optional amount, with removal and Undo",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PANTRY-001-A3"
         ]
       }
     ],
