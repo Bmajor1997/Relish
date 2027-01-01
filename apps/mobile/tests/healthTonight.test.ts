@@ -6,6 +6,7 @@ vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
 const { ALL_PAIRINGS, tonights_pick } = await import("../src/recipes/shelves");
 const { pairing_score, pick_with_goals, tonights_drink, tonights_pick_for } = await import("../src/health/tonight");
 const { bundled_recipe } = await import("../src/recipes/bundled");
+const { curated_non_alcoholic } = await import("../src/recipes/curatedVersions");
 const { always_on_hand } = await import("../src/planner/ingredientNames");
 const { suggest_alcohol_free } = await import("../src/health/pairing");
 
@@ -37,9 +38,11 @@ describe("Tonight's pick", () => {
 describe("pantry-first Tonight's pick", () => {
   it("uses a makeable alcohol-free recipe on alcohol-free nights", () => {
     const day = Array.from({ length: 7 }, (_, i) => 21000 + i).find((d) => suggest_alcohol_free(d, []))!;
-    const pairing = ALL_PAIRINGS.find((p) => bundled_recipe(p.drink)?.cocktail?.non_alcoholic_version)!;
-    const drink = bundled_recipe(pairing.drink)!;
-    const mocktail = tonights_drink(drink, pairing.drink.id, day, []).recipe;
+    const mocktail = ALL_PAIRINGS.map(({ drink }) => {
+      const recipe = bundled_recipe(drink);
+      return recipe ? curated_non_alcoholic(recipe) : null;
+    }).find((recipe) => recipe?.ingredients.some(({ item }) => !always_on_hand(item)))!;
+    expect(mocktail).toBeDefined();
     const pantry = mocktail.ingredients.map(({ item }) => item).filter((item) => !always_on_hand(item));
 
     const pick = tonights_pick_for(day, [], pantry);
