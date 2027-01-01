@@ -223,6 +223,16 @@ it("offers Add your own and a My Recipes filter that shows only the person's own
   expect(mocks.push).toHaveBeenLastCalledWith("/my-recipe");
 });
 
+it("shows no time on a personal recipe whose times were left blank, and never calls it no cooking", async () => {
+  const blank = recipe("My Stew");
+  mocks.list.mockResolvedValue([{ ...blank, mine: true, recipe: { ...blank.recipe, prep_minutes: 0, cook_minutes: 0, wait_minutes: 0 } }]);
+  await render();
+  expect(shown()).toContain("My Stew");
+  expect(shown()).not.toContain("No cooking");
+  // Nor an empty pause where the time would be, for a screen reader.
+  expect(shown()).not.toMatch(/\. \.|\.\.|, ,| · "/);
+});
+
 it("uses the personal cover as a fallback after trying the user's own photo", async () => {
   const uri = "file:///kept/personal.jpg";
   mocks.list.mockResolvedValue([

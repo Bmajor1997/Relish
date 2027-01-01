@@ -203,17 +203,14 @@ function AccountLog({ log }: { log: PortionLogStore | null }) {
   );
   const section_calories = (key: "alcohol" | "other") => bar.sections.find((section) => section.key === key)?.calories ?? 0;
   // Each color's share of today's calories sits under its amount, so the legend reads like the ring.
-  const legend = with_shares(
+  const counted = with_shares(
     macro_legend(today_totals, section_calories("other"), true, section_calories("alcohol")),
     bar.sections,
     bar.total,
   );
-  // With nothing logged yet, the bars read "0 g" (nothing yet), not "—" (not known).
-  const bars = macro_bars(
-    today_entries.length ? legend : legend.map((item) => ({ ...item, value: "0 g", spoken: "0 grams" })),
-    bar.sections,
-    show_calories,
-  );
+  // With nothing logged yet, the bars and the ring's sentence read "0 g" (nothing yet), not "—" (not known).
+  const legend = today_entries.length ? counted : counted.map((item) => ({ ...item, value: "0 g", spoken: "0 grams" }));
+  const bars = macro_bars(legend, bar.sections, show_calories);
   async function change_glasses(change: 1 | -1) {
     if (!log) return;
     try {

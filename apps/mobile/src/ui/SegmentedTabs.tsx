@@ -168,7 +168,9 @@ function SegmentLabel({
     <>
       {!!item.icon && <Ionicons name={item.icon} size={16} color={colors.text} accessible={false} />}
       <Animated.Text
-        numberOfLines={2}
+        // One word is never split ("Pantr / y"): it gets one line. Two words may take two.
+        numberOfLines={item.label.includes(" ") ? 2 : 1}
+        maxFontSizeMultiplier={1.3}
         adjustsFontSizeToFit
         minimumFontScale={0.8}
         style={[{ fontSize: 13, lineHeight: 18, fontWeight: selected ? "700" : "600", textAlign: "center" }, color_style]}

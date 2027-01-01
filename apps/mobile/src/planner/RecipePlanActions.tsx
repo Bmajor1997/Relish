@@ -2,8 +2,8 @@
 // (Log it · Plan · Shop · Share); "Add missing to list" also sits beside the Ingredients heading. What happened is said
 // next to whichever was tapped.
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { router } from "expo-router";
-import { type ReactNode, useRef, useState } from "react";
+import { router, useFocusEffect } from "expo-router";
+import { type ReactNode, useCallback, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useApp } from "../AppContext";
 import { usePremium } from "../paywall/usePremium";
@@ -81,6 +81,18 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
   const adding = useRef(false);
   const [shopping_busy, set_shopping_busy] = useState(false);
   const [shopping_result, set_shopping_result] = useState<{ recipe: Recipe; text: string; error?: boolean; where: Where } | null>(null);
+  // What these messages say can change on another screen (the list cleared, the recipe edited), so they go when the
+  // person leaves the recipe.
+  useFocusEffect(
+    useCallback(
+      () => () => {
+        set_note(null);
+        set_problem(null);
+        set_shopping_result(null);
+      },
+      [],
+    ),
+  );
   async function add_to_list(where: Where) {
     if (adding.current) return;
     adding.current = true;

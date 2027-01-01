@@ -60,6 +60,8 @@ export function SavedCard({
       title={item.recipe.title}
       kind={item.kind}
       minutes={total_minutes(item)}
+      // Someone's own recipe may leave its times blank: the card then says nothing, rather than "No cooking".
+      time={item.mine && total_minutes(item) <= 0 ? "" : undefined}
       photoUri={cover.uri}
       photoSource={cover.source}
       fallbackUri={cover.fallback_uri}

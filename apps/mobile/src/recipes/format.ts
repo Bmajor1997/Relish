@@ -28,6 +28,8 @@ export function format_ingredient({ amount, unit, item }: Ingredient): string {
 export type ShareDetails = {
   /** The serving size the person picked; ingredient amounts are scaled to it. */
   servings?: number;
+  /** The person's own recipe: a time they left blank is left out, never called "No cooking". */
+  mine?: boolean;
   /** The diet version being shown, if any. */
   diet?: Diet | null;
   /** The person's own "I made this" note. */
@@ -44,8 +46,10 @@ export function recipe_as_text(recipe: Recipe, details: ShareDetails = {}): stri
   const lines = [recipe.title];
   if (details.diet) lines.push(`${details.diet[0].toUpperCase()}${details.diet.slice(1)} version`);
   lines.push("", recipe.description, "");
-  const wait = recipe.wait_minutes ? ` · Wait ${format_minutes(recipe.wait_minutes)} (${recipe.wait_for})` : "";
-  lines.push(`Serves ${servings} · Prep ${format_minutes(recipe.prep_minutes)} · Cook ${format_minutes(recipe.cook_minutes)}${wait}`, "");
+  const timed = (label: string, minutes: number) => (details.mine && minutes <= 0 ? null : `${label} ${format_minutes(minutes)}`);
+  const wait = recipe.wait_minutes ? `Wait ${format_minutes(recipe.wait_minutes)} (${recipe.wait_for})` : null;
+  const facts = [`Serves ${servings}`, timed("Prep", recipe.prep_minutes), timed("Cook", recipe.cook_minutes), wait];
+  lines.push(facts.filter(Boolean).join(" · "), "");
   if (recipe.cocktail) {
     lines.push(`Glass: ${recipe.cocktail.glass}`);
     if (recipe.cocktail.garnish) lines.push(`Garnish: ${recipe.cocktail.garnish}`);

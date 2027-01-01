@@ -1582,6 +1582,19 @@ describe("the recipe page's actions", () => {
         ? flat((style as (s: { pressed: boolean }) => unknown)({ pressed: false }))
         : ((style as Record<string, unknown>) ?? {});
 
+  it("gives the servings their own line with large text, so Start cooking isn't squeezed beside them", async () => {
+    const direction = () => {
+      const row = tree!.root.findAll((i) => i.type === "View" && i.props.testID === "recipe-bar")[0];
+      return (Object.assign({}, ...[row.props.style].flat(3).filter(Boolean)) as { flexDirection?: string }).flexDirection;
+    };
+    await open(ready(PASTA, "meal", { picked: true }));
+    expect(direction()).toBe("row");
+    await act(async () => tree!.unmount());
+    mocks.font_scale = 2;
+    await open(ready(PASTA, "meal", { picked: true }));
+    expect(direction()).toBe("column");
+  });
+
   it("puts Start cooking in the bottom bar after the stepper and Save, as the page's only accent button", async () => {
     const { palette_for } = await import("../src/ui/palette");
     const accent = palette_for("dark").accent;

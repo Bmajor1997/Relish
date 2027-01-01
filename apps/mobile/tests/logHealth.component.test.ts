@@ -22,6 +22,7 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
 const mocks = vi.hoisted(() => ({
   push: vi.fn(),
+  focus_on: vi.fn(),
   back: vi.fn(),
   navigate: vi.fn(),
   params: {} as Record<string, string>,
@@ -93,6 +94,7 @@ vi.mock("../src/ui/theme", async () => {
     Notice: ({ children }: { children: string }) => h("Text", null, children),
   };
 });
+vi.mock("../src/ui/a11yFocus", () => ({ focus_on: mocks.focus_on }));
 vi.mock("../src/AppContext", () => ({ useApp: () => mocks.app }));
 vi.mock("../src/paywall/usePremium", () => ({ usePremium: () => ({ premium: mocks.premium, require_premium: async () => true }) }));
 
@@ -146,6 +148,7 @@ const settle = () => act(async () => new Promise((r) => setTimeout(r, 0)));
 
 beforeEach(() => {
   mocks.push.mockReset();
+  mocks.focus_on.mockReset();
   mocks.params = {};
 });
 
@@ -204,6 +207,19 @@ it("shows today's macros as bars, water as its own row with + and Undo, and the 
   expect(text(tree)).toContain("Water 0 glasses");
   expect(tree.root.findAllByProps({ accessibilityLabel: "Remove a glass of water" })).toHaveLength(0);
   expect(text(tree)).not.toMatch(/Weekly summary|Monday to Sunday|This week/);
+});
+
+it("moves a screen reader to + when the last glass is taken back and − goes away", async () => {
+  await a_logged_day();
+  const tree = await render(with_settings(true, 8));
+  await settle();
+  await press(tree, "Add a glass of water");
+  await press(tree, "Add a glass of water");
+  await press(tree, "Remove a glass of water");
+  expect(mocks.focus_on).not.toHaveBeenCalled();
+  await press(tree, "Remove a glass of water");
+  expect(text(tree)).toContain("Water 0 glasses");
+  expect(mocks.focus_on).toHaveBeenCalledTimes(1);
 });
 
 it("keeps water logged before a glass-size change at its own size", async () => {
@@ -1154,4 +1170,15 @@ it("keeps historical entries available and editable day by day", async () => {
   await act(async () => (yesterday.props.onPress as () => void)());
   expect(mocks.push).toHaveBeenCalledWith(expect.objectContaining({ pathname: "/log-entry" }));
   expect(text(tree)).not.toContain("Weekly summary");
+});
+
+it("says 0 grams, not unknown, for a day with nothing logged, as the bars show", async () => {
+  const log = create_portion_log(memory_storage(), "u1");
+  await log.set_goals({ daily: 2000 });
+  mocks.app = { log, set_current: vi.fn() };
+  const tree = await render(with_settings(true));
+  await settle();
+  const spoken = (tree.root.findAllByProps({ testID: "calorie-bar" })[0].props.accessibilityValue as { text: string }).text;
+  expect(spoken).toContain("0 of 2,000 calories");
+  expect(spoken).not.toContain("not known");
 });

@@ -1,11 +1,11 @@
 // Engraves a recipe's name on the journal photo (assets/own-recipe-cover.jpg): under the chef's hat, tilted like the
-// book, as large as fits. The lines are broken here rather than by the phone, so a long name never runs over the
-// clasp, off the leather or under a card's title.
+// book and centered on the hat, as large as fits. The lines are broken here rather than by the phone, so a long name never
+// runs off the leather or under a card's title.
 
 /** The photo's own size, in pixels. Everything below is measured on it. */
 export const COVER_PHOTO = { width: 900, height: 1200 };
-/** The bare leather under the hat: the middle of its top edge, and the room the name has. */
-export const ENGRAVING = { x: 392, top: 479, width: 320, height: 200, tilt: -12 };
+/** The middle of the hat's lower edge, the book's tilt, and the room the name has below the hat. */
+export const ENGRAVING = { hat_x: 418, hat_y: 466, gap: 6, width: 410, height: 215, tilt: -12 };
 const LARGEST = 88;
 /** Smaller once it takes two lines, so a short name stays on one. */
 const LARGEST_WRAPPED = 72;
@@ -61,13 +61,20 @@ export function engraving_layout(title: string, width: number, height: number) {
   const line_height = font_size * LINE_HEIGHT * scale;
   // Wider than the measured room, so the phone never breaks a line again or clips a swash.
   const box_width = ENGRAVING.width * 1.3 * scale;
+  // Straight down from the hat on the tilted book. The phone turns the text about its own middle, so that middle goes
+  // on the hat's center line: every line of the name is then centered under the hat.
+  const block = lines.length * font_size * LINE_HEIGHT;
+  const tilt = (ENGRAVING.tilt * Math.PI) / 180;
+  const down = ENGRAVING.gap + block / 2;
+  const middle_x = ENGRAVING.hat_x - Math.sin(tilt) * down;
+  const middle_y = ENGRAVING.hat_y + Math.cos(tilt) * down;
   return {
     text: lines.join("\n"),
     lines: lines.length,
     font_size: font_size * scale,
     line_height,
     width: box_width,
-    left: ENGRAVING.x * scale - (COVER_PHOTO.width * scale - width) / 2 - box_width / 2,
-    top: ENGRAVING.top * scale - (COVER_PHOTO.height * scale - height) / 2,
+    left: middle_x * scale - (COVER_PHOTO.width * scale - width) / 2 - box_width / 2,
+    top: (middle_y - block / 2) * scale - (COVER_PHOTO.height * scale - height) / 2,
   };
 }

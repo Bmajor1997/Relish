@@ -47,6 +47,15 @@ it("exposes all tabs with their positions, selected state and full-item touch ta
   expect(tabs[0].props.accessibilityState).toEqual({ selected: true });
   expect(tabs.every((tab) => (tab.props.style as { minHeight: number }).minHeight >= 44)).toBe(true);
 });
+it("keeps a one-word tab on one line with large text, so it is never split", async () => {
+  await render();
+  const words = tree.root.findAll((node) => typeof node.type === "string" && node.props.numberOfLines !== undefined);
+  expect(words).toHaveLength(5);
+  for (const word of words) {
+    expect(word.props.numberOfLines).toBe(1);
+    expect(word.props.adjustsFontSizeToFit).toBe(true);
+  }
+});
 it("has no selection at rest in button mode", async () => {
   await act(() => {
     tree = create(createElement(SegmentedTabs, { items, selected_key: null, role: "buttons", onSelect: () => {} }));

@@ -3,12 +3,13 @@
 // row with a round + button; and a quiet "Details" link that opens the rest (sugar, fiber, saturated fat, sodium, fruit
 // and vegetables) in a sheet. No ⓘ button and no separate "Edit goal" or "Show all nutrition" rows.
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useState } from "react";
+import { useRef, useState, type ComponentRef } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { NUTRITION_DISCLAIMER } from "../health/copy";
 import { more_parts, NOT_KNOWN_MARK, tracked_goal, type CalorieGoals, type ExtraTotals } from "../health/logFacts";
 import { goal_percent, type BarSection, type LegendItem, type MacroKey } from "../health/macros";
 import { WATER_GLASS_FL_OZ } from "../health/rules";
+import { focus_on } from "../ui/a11yFocus";
 import { highlight_colors, TintedIcon, WaterGlassIcon } from "../ui/icons";
 import { pressed_style } from "../ui/pressed";
 import { useTheme, useThemedStyles, type Palette } from "../ui/theme";
@@ -78,6 +79,7 @@ export function TodaySummary({
   const styles = useThemedStyles(create_styles);
   const [editing, set_editing] = useState(false);
   const [details, set_details] = useState(false);
+  const add_water = useRef<ComponentRef<typeof Pressable>>(null);
   const { total, missing } = calorie_summary(entries);
   const goal = tracked_goal(goals);
   const covered = show_calories && goal != null && entries.length > 0;
@@ -164,7 +166,9 @@ export function TodaySummary({
       >
         {bars.map((bar) => (
           <View key={bar.key} style={styles.barRow} testID={`macro-${bar.key}`}>
-            <Text style={[type.muted, styles.barLabel]}>{bar.label}</Text>
+            <Text style={[type.muted, styles.barLabel]} numberOfLines={1}>
+              {bar.label}
+            </Text>
             <View style={styles.track}>
               <View
                 testID={`macro-fill-${bar.key}`}
@@ -192,7 +196,11 @@ export function TodaySummary({
             accessibilityRole="button"
             accessibilityLabel="Remove a glass of water"
             accessibilityHint="Takes today's last glass back out"
-            onPress={() => on_water(-1)}
+            onPress={() => {
+              // This button goes away with the last glass: a screen reader moves to + instead of the top of the page.
+              if (water.glasses === 1) focus_on(add_water.current);
+              on_water(-1);
+            }}
             hitSlop={4}
             style={({ pressed }) => [styles.plus, pressed_style(pressed)]}
           >
@@ -200,6 +208,7 @@ export function TodaySummary({
           </Pressable>
         )}
         <Pressable
+          ref={add_water}
           accessibilityRole="button"
           accessibilityLabel="Add a glass of water"
           accessibilityHint={`Adds ${glass_fl_oz} fl oz to today`}
@@ -270,7 +279,8 @@ const create_styles = (colors: Palette) =>
     ringCaption: { textAlign: "center", fontSize: 12, lineHeight: 16 },
     bars: { gap: 12 },
     barRow: { flexDirection: "row", alignItems: "center", gap: 12, flexWrap: "wrap" },
-    barLabel: { width: 64 },
+    // Grows with large text, so "Protein" is never split.
+    barLabel: { minWidth: 64 },
     track: { flex: 1, minWidth: 96, height: 8, borderRadius: 4, backgroundColor: colors.raised, overflow: "hidden" },
     fill: { height: 8, borderRadius: 4 },
     barValue: { fontWeight: "600", fontVariant: ["tabular-nums"], minWidth: 56, textAlign: "right" },

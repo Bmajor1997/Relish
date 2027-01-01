@@ -126,7 +126,9 @@ export function TonightCard({
   const badges = planned ? [] : dish_card_badges(pairing.meal, opening_diet("meal"), goals, ROW_CARD_BADGE_LIMIT, { show_calories });
   const title = planned ? `Tonight: ${candidate.recipe.title}` : pairing_title(pairing, drink_version);
   const minutes = recipe_minutes(candidate.recipe);
-  const metadata = `${candidate.kind === "meal" ? "Meal" : "Drink"} · ${time_text(minutes)}${!planned && suggestions[1] ? ` · Drink · ${time_text(recipe_minutes(suggestions[1].recipe))}` : ""}`;
+  // Someone's own recipe may leave its times blank; the card then gives no time.
+  const time = candidate.mine && minutes === 0 ? "" : ` · ${time_text(minutes)}`;
+  const metadata = `${candidate.kind === "meal" ? "Meal" : "Drink"}${time}${!planned && suggestions[1] ? ` · Drink · ${time_text(recipe_minutes(suggestions[1].recipe))}` : ""}`;
   const open = async (entry: Candidate, cooking = false) => {
     if (!claim()) return;
     const request = ++opening.current;

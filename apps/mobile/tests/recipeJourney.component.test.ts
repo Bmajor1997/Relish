@@ -28,6 +28,8 @@ const mocks = vi.hoisted(() => ({
   focus: vi.fn(),
   announce: vi.fn(),
   photos_left: null as number | null | undefined,
+  /** What each screen does when the person opens another screen over it. */
+  leaves: new Set<() => void>(),
 }));
 vi.mock("../src/AppContext", async () => {
   const { createContext: create_context, useContext } = await import("react");
@@ -36,7 +38,19 @@ vi.mock("../src/AppContext", async () => {
 });
 const TestProvider = AppProvider as unknown as ComponentType<{ value: unknown; children?: ReactNode }>;
 vi.mock("expo-router", () => ({
-  useFocusEffect: (fn: () => () => void) => useEffect(fn, [fn]),
+  useFocusEffect: (fn: () => (() => void) | undefined) =>
+    useEffect(() => {
+      let stop = fn();
+      const leave = () => {
+        stop?.();
+        stop = undefined;
+      };
+      mocks.leaves.add(leave);
+      return () => {
+        mocks.leaves.delete(leave);
+        stop?.();
+      };
+    }, [fn]),
   router: { push: mocks.push, back: vi.fn() },
 }));
 vi.mock("expo-sharing", () => ({ shareAsync: vi.fn() }));
@@ -246,6 +260,16 @@ it("adds only ingredients missing from Pantry at the selected servings and never
   expect(JSON.stringify(tree!.toJSON())).toContain(
     "These ingredients are already on your shopping list. Check the amounts for your servings.",
   );
+});
+
+it("drops the shopping message once the person leaves the recipe, when the list may have been cleared since", async () => {
+  await act(async () => {
+    tree = create(createElement(Harness));
+  });
+  await press("Add missing to list");
+  expect(JSON.stringify(tree!.toJSON())).toContain("to your shopping list.");
+  await act(async () => mocks.leaves.forEach((leave) => leave()));
+  expect(JSON.stringify(tree!.toJSON())).not.toContain("to your shopping list.");
 });
 
 it("lets free users add recipe ingredients while leaving pantry-aware shopping for Premium", async () => {

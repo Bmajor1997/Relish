@@ -50,7 +50,7 @@ export function PhotoCard({
   title: string;
   kind: Kind;
   minutes: number;
-  /** The time as written on the card, when not simply `minutes` ("Under 1 min", "Time unavailable"). */
+  /** The time as written on the card, when not simply `minutes` ("Under 1 min", "Time unavailable"). Empty: no time. */
   time?: string;
   photoUri: string | null;
   /** A photo bundled with the app, used instead of photoUri. */
@@ -96,7 +96,12 @@ export function PhotoCard({
         accessibilityRole="button"
         accessibilityLabel={
           spoken ??
-          `${title}. ${kind_word}${spoken_badges(badges)}. ${[shown_time, ...details.map((d) => d.replace(/ cal$/, " calories"))].join(", ")}.`
+          [
+            `${title}. ${kind_word}${spoken_badges(badges)}`,
+            [shown_time, ...details.map((d) => d.replace(/ cal$/, " calories"))].filter(Boolean).join(", "),
+          ]
+            .filter(Boolean)
+            .join(". ") + "."
         }
         accessibilityHint={hint ?? longPressHint}
         accessibilityActions={onLongPress ? [{ name: "longpress", label: longPressHint ?? "More" }] : undefined}

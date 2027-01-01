@@ -42,13 +42,26 @@ describe("the name engraved on the recipe journal", () => {
     ["a Home card", 160, 200],
     ["the recipe screen on a phone", 412, 384],
     ["the recipe screen on a tablet", 800, 400],
-  ])("stays on the same spot of the journal on %s", (_where, width, height) => {
+  ])("is centered under the hat, whatever its length, on %s", (_where, width, height) => {
     const scale = Math.max(width / COVER_PHOTO.width, height / COVER_PHOTO.height);
-    const name = engraving_layout("Test Hake Stew", width, height);
-    const middle = name.left + name.width / 2;
-    expect((middle + (COVER_PHOTO.width * scale - width) / 2) / scale).toBeCloseTo(ENGRAVING.x);
-    expect((name.top + (COVER_PHOTO.height * scale - height) / 2) / scale).toBeCloseTo(ENGRAVING.top);
-    expect(name.top).toBeGreaterThan(0);
-    expect(name.top + name.lines * name.line_height).toBeLessThan(height);
+    const tilt = (ENGRAVING.tilt * Math.PI) / 180;
+    const line_counts = new Set<number>();
+    for (const title of [
+      "",
+      "Chili",
+      "Test Hake Stew",
+      "Grandma's Sunday Chicken and Dumplings",
+      "Slow Roasted Tomato and Garlic Soup with Grilled Cheese Croutons",
+    ]) {
+      const name = engraving_layout(title, width, height);
+      line_counts.add(name.lines);
+      // The middle of the text, back in the photo's pixels, measured from the middle of the hat's lower edge.
+      const x = (name.left + name.width / 2 + (COVER_PHOTO.width * scale - width) / 2) / scale - ENGRAVING.hat_x;
+      const y = (name.top + (name.lines * name.line_height) / 2 + (COVER_PHOTO.height * scale - height) / 2) / scale - ENGRAVING.hat_y;
+      // Along the book's lines it is level with the hat; down the book it is below it.
+      expect(x * Math.cos(tilt) + y * Math.sin(tilt), title).toBeCloseTo(0);
+      expect(y * Math.cos(tilt) - x * Math.sin(tilt), title).toBeGreaterThan(0);
+    }
+    expect(line_counts.size).toBeGreaterThan(2);
   });
 });
