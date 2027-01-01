@@ -14,6 +14,8 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 type Ended = (result: { finished: boolean }) => void;
 /** The animations that are running: a test ends them, as the phone would. */
 const running = vi.hoisted(() => ({ ends: [] as Ended[] }));
+/** What the phone says about the camera permission, and the app's listener for coming back to the foreground. */
+const phone = vi.hoisted(() => ({ granted: true, listeners: [] as ((state: string) => void)[] }));
 vi.mock("react-native", () => {
   const animation = () => ({ start: (ended?: Ended) => void (ended && running.ends.push(ended)) });
   class Value {
@@ -29,7 +31,13 @@ vi.mock("react-native", () => {
       addEventListener: () => ({ remove: () => undefined }),
       announceForAccessibility: () => undefined,
     },
-    AppState: { currentState: "active", addEventListener: () => ({ remove: () => undefined }) },
+    AppState: {
+      currentState: "active",
+      addEventListener: (_event: string, heard: (state: string) => void) => {
+        phone.listeners.push(heard);
+        return { remove: () => undefined };
+      },
+    },
     /* eslint-enable @typescript-eslint/naming-convention */
     ActivityIndicator: "ActivityIndicator",
     Animated: {
@@ -55,7 +63,18 @@ vi.mock("react-native", () => {
 });
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
-vi.mock("expo-camera", () => ({ CameraView: "CameraView", useCameraPermissions: () => [{ granted: true }, vi.fn()] }));
+// Like expo-camera: the permission is read once when the screen mounts, and again only when it is asked to be.
+vi.mock("expo-camera", async () => {
+  const { useState } = await import("react");
+  return {
+    CameraView: "CameraView",
+    useCameraPermissions: () => {
+      const [status, set_status] = useState({ granted: phone.granted, canAskAgain: phone.granted });
+      const read = async () => set_status({ granted: phone.granted, canAskAgain: phone.granted });
+      return [status, read, read];
+    },
+  };
+});
 vi.mock("expo-image-picker", () => ({}));
 vi.mock("../src/ui/SheetModal", () => ({
   SheetModal: ({ children }: { children: ReactNode }) => createElement("SheetModal", null, children),
@@ -70,6 +89,8 @@ const finish_animations = () => {
 let tree: Rendered;
 beforeEach(async () => {
   running.ends = [];
+  phone.granted = true;
+  phone.listeners = [];
   await act(async () => {
     tree = create(camera(false));
   });
@@ -106,4 +127,18 @@ it("stays open when it is opened again before the closing animation is reported 
   await act(async () => tree.update(camera(true)));
   await act(async () => finish_animations());
   expect(tree.toJSON()).not.toBeNull();
+});
+
+it("starts the camera after its permission is turned on in the phone's Settings", async () => {
+  await act(async () => tree.unmount());
+  phone.granted = false;
+  await act(async () => {
+    tree = create(camera(true));
+  });
+  expect(JSON.stringify(tree.toJSON())).toContain("Camera access is turned off");
+  // The person opens Settings, allows the camera and comes back.
+  phone.granted = true;
+  await act(async () => phone.listeners.forEach((heard) => heard("background")));
+  await act(async () => phone.listeners.forEach((heard) => heard("active")));
+  expect(JSON.stringify(tree.toJSON())).not.toContain("Camera access is turned off");
 });

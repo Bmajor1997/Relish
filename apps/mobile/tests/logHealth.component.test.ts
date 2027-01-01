@@ -1155,3 +1155,14 @@ it("keeps historical entries available and editable day by day", async () => {
   expect(mocks.push).toHaveBeenCalledWith(expect.objectContaining({ pathname: "/log-entry" }));
   expect(text(tree)).not.toContain("Weekly summary");
 });
+
+it("says 0 grams, not unknown, for a day with nothing logged, as the bars show", async () => {
+  const log = create_portion_log(memory_storage(), "u1");
+  await log.set_goals({ daily: 2000 });
+  mocks.app = { log, set_current: vi.fn() };
+  const tree = await render(with_settings(true));
+  await settle();
+  const spoken = (tree.root.findAllByProps({ testID: "calorie-bar" })[0].props.accessibilityValue as { text: string }).text;
+  expect(spoken).toContain("0 of 2,000 calories");
+  expect(spoken).not.toContain("not known");
+});

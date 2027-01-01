@@ -9,6 +9,8 @@ type Instance = {
   type: unknown;
   props: Record<string, unknown>;
   findAllByProps: (p: Record<string, unknown>) => Instance[];
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- react-test-renderer's own method name
+  findAll: (match: (node: Instance) => boolean) => Instance[];
 };
 type Rendered = { root: Instance; toJSON: () => unknown; unmount: () => void };
 const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
@@ -411,4 +413,37 @@ it("lists a drink's usual allergens with an Other box, and saves what is written
   await type_in("Other allergens", "Sulfites, peanut");
   await press("Save to My Recipes");
   expect((mocks.save_own.mock.calls[0][1] as Recipe).allergens).toEqual(["peanuts", "sesame", "sulfites"]);
+});
+
+it("puts the journal back when the recipe's own photo is removed, and saves it without the photo", async () => {
+  mocks.params = { id: "own1" };
+  mocks.find.mockResolvedValue({
+    id: "own1",
+    kind: "meal",
+    mine: true,
+    photo_uri: "file:///kept/own1.jpg",
+    recipe: {
+      title: "Nana's Stew",
+      description: "",
+      servings: 6,
+      prep_minutes: 0,
+      cook_minutes: 0,
+      ingredients: [{ amount: "2", unit: "lb", item: "beef chuck" }],
+      steps: ["Simmer."],
+      allergens: [],
+      cocktail: null,
+      note: "",
+    },
+  });
+  await render();
+  const journal = () => tree.root.findAllByProps({ testID: "own-recipe-cover-name" });
+  expect(journal()).toHaveLength(0);
+  const remove = tree.root.findAll(
+    (n) => n.type === "Pressable" && n.findAll((t) => t.type === "Text" && t.props.children === "Remove photo").length > 0,
+  )[0];
+  await act(async () => (remove.props.onPress as () => void)());
+  expect(journal()).toHaveLength(1);
+  expect(String(journal()[0].props.children).replace(/\n/g, " ")).toBe("Nana's Stew");
+  await press("Save changes");
+  expect((mocks.save_own.mock.calls[0] as unknown[])[2]).toEqual({ id: "own1", photo_uri: null });
 });
