@@ -273,6 +273,8 @@ it("recalculates the affected day after an entry is edited and moved", async () 
   expect(editor.root.findAllByProps({ accessibilityLabel: "A day earlier" })).toHaveLength(0);
   await open_when(editor);
   await press(editor, "A day earlier");
+  // Opened, the day and time are still written once, on the line itself.
+  expect(JSON.stringify(editor.toJSON()).match(/"Yesterday, /g)).toHaveLength(1);
   await press(editor, "Save changes");
   expect(mocks.back).toHaveBeenCalledOnce();
   await act(async () => editor.unmount());

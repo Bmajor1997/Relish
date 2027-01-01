@@ -255,6 +255,12 @@ it("keeps each ingredient's row to one 44-point target that opens it, with Delet
   expect((row.props.style as { minHeight: number }).minHeight).toBeGreaterThanOrEqual(44);
   expect(by({ accessibilityLabel: "Remove rice" })).toHaveLength(0);
   expect(by({ accessibilityLabel: "Add amount for rice" })).toHaveLength(0);
+  // The arrow shows that the row opens, opens it too, and is not a second stop for a screen reader.
+  const arrow = by({ testID: "pantry-open" })[0];
+  expect(arrow.props.accessible).toBe(false);
+  await press({ testID: "pantry-open" });
+  expect(by({ label: "Remove from pantry" }).length).toBeGreaterThan(0);
+  await press({ label: "Cancel" });
   expect(row.props.accessibilityActions).toEqual([{ name: "delete", label: "Delete" }]);
   await act(async () => (row.props.onAccessibilityAction as (e: unknown) => void)({ nativeEvent: { actionName: "delete" } }));
   expect(await pantry.list()).toEqual([]);

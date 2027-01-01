@@ -278,7 +278,7 @@ export function SavedView() {
           ) : undefined
         }
         columnWrapperStyle={{ gap: 12 }}
-        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32, gap: 12 }}
+        contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 20, paddingBottom: 32, gap: 12 }}
         keyboardShouldPersistTaps="handled"
         renderItem={({ item }) => (
           <SavedCard

@@ -1,4 +1,4 @@
-// What the Kitchen tab and its List tab say about the shopping list. Plain functions, so every wording is tested
+// What the Kitchen tab and its Shopping tab say about the shopping list. Plain functions, so every wording is tested
 // without a screen.
 import type { ShoppingItem } from "../planner/shoppingList";
 
@@ -8,15 +8,14 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
 export const unticked_count = (items: ShoppingItem[]): number => items.filter((i) => !i.checked).length;
 
 /**
- * The Kitchen tab shows a small dot (no number) while the shopping list has unticked items; the count itself shows
- * inside the Kitchen, on the List tab and in the list's header, and screen readers hear it in the tab's label.
+ * The Kitchen tab shows a small dot (no number) while the shopping list has unticked items; the count itself
+ * shows at the top of the list, and screen readers hear it in both tabs' labels.
  */
 export const kitchen_dot = (unticked: number): boolean => unticked > 0;
 
-/** The Kitchen's List tab: "List · 12" with its spoken label "Shopping list, 12 items to buy". */
-export function kitchen_list_tab(unticked: number): { label: string; spoken: string } {
-  if (unticked <= 0) return { label: "List", spoken: "Shopping list" };
-  return { label: `List · ${unticked}`, spoken: `Shopping list, ${count(unticked, "item", "items")} to buy` };
+/** What a screen reader says for the Kitchen's Shopping tab: "Shopping list, 12 items to buy". */
+export function shopping_tab_label(unticked: number): string {
+  return unticked > 0 ? `Shopping list, ${count(unticked, "item", "items")} to buy` : "Shopping list";
 }
 
 /** The Kitchen tab's accessibility label, with the full count (never "9+"): "Kitchen, 6 items to buy". */

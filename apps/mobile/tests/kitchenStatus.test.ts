@@ -1,6 +1,6 @@
 // The Kitchen tab's dot and labels: every wording, singular and plural, and the shopping list store telling listeners about each change (which keeps the badge current without polling).
 import { describe, expect, it } from "vitest";
-import { kitchen_dot, kitchen_list_tab, kitchen_tab_label, unticked_count } from "../src/home/kitchenStatus";
+import { kitchen_dot, kitchen_tab_label, shopping_tab_label, unticked_count } from "../src/home/kitchenStatus";
 import { create_shopping_list, type ShoppingItem } from "../src/planner/shoppingList";
 
 let n = 0;
@@ -17,10 +17,10 @@ describe("the Kitchen tab's dot (G1)", () => {
     expect(kitchen_dot(1)).toBe(true);
     expect(kitchen_dot(250)).toBe(true);
   });
-  it("shows the count inside the Kitchen, on the List tab, said in full", () => {
-    expect(kitchen_list_tab(0)).toEqual({ label: "List", spoken: "Shopping list" });
-    expect(kitchen_list_tab(1)).toEqual({ label: "List · 1", spoken: "Shopping list, 1 item to buy" });
-    expect(kitchen_list_tab(12)).toEqual({ label: "List · 12", spoken: "Shopping list, 12 items to buy" });
+  it("says the count for the Shopping tab in full", () => {
+    expect(shopping_tab_label(0)).toBe("Shopping list");
+    expect(shopping_tab_label(1)).toBe("Shopping list, 1 item to buy");
+    expect(shopping_tab_label(12)).toBe("Shopping list, 12 items to buy");
   });
   it("puts the full count in the tab's spoken label", () => {
     expect(kitchen_tab_label(0)).toBe("Kitchen");

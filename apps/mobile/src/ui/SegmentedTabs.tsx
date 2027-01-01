@@ -172,7 +172,8 @@ function SegmentLabel({
         numberOfLines={item.label.includes(" ") ? 2 : 1}
         maxFontSizeMultiplier={1.3}
         adjustsFontSizeToFit
-        minimumFontScale={0.8}
+        // Low enough that "Shopping" fits a fifth of a 360-point phone with large text.
+        minimumFontScale={0.7}
         style={[{ fontSize: 13, lineHeight: 18, fontWeight: selected ? "700" : "600", textAlign: "center" }, color_style]}
       >
         {item.label}
