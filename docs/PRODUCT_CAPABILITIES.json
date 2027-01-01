@@ -500,6 +500,78 @@
         "criteria": [
           "RELISH-EXPLORE-001-A11"
         ]
+      },
+      {
+        "path": "apps/mobile/tests/healthTonight.test.ts",
+        "case": "suggests an everyday drink the pantry has the main ingredient for, with a meal paired with it",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A11"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/healthTonight.test.ts",
+        "case": "lets several drinks in the pantry take turns",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A11"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/healthTonight.test.ts",
+        "case": "gives every drink a turn, and every meal of it, also with seven drinks in the pantry",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A11"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/healthTonight.test.ts",
+        "case": "only names meals that Tonight's pick has",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A11"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/healthRules.test.ts",
+        "case": "keeps cocktails to Friday and Saturday, with an everyday drink on most nights",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A9"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/healthRules.test.ts",
+        "case": "suggests one cocktail a week with the Fewer drinks goal",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A9"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/healthTonight.test.ts",
+        "case": "suggests the everyday drink, the cocktail or its alcohol-free version, as the night says",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A9"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/healthTonight.test.ts",
+        "case": "have no alcohol, no major allergens and nothing from animals, so they suit everyone",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A9"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/homeTonight.component.test.ts",
+        "case": "still suggests the cocktail on a cocktail evening",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A9"
+        ]
       }
     ],
     "dimensions": [
