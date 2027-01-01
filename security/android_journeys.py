@@ -367,7 +367,7 @@ def pantry_missing():
     for item in ("eggs", "butter", "salt", "pepper", "chives"):
         fill("Ingredient", item)
         tap("Add to pantry")
-        wait_for(f"Remove {item}")
+        wait_for(f"Edit {item}")
     scroll_to(re.compile(r"^Open Soft Scrambled Eggs\. Meal\. .*1 missing"))
     card = "Show ingredients for Soft Scrambled Eggs"
     scroll_to(card)
