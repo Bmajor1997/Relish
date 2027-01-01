@@ -4,7 +4,6 @@ import { createElement, useEffect, useState, type ComponentType, type ReactNode,
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import RecipeScreen from "../src/app/recipe";
 import { AppProvider, type CurrentRecipe } from "../src/AppContext";
-import { everyday_drink } from "../src/recipes/everydayDrinks";
 import { create_shopping_list, shopping_label } from "../src/planner/shoppingList";
 import type { Recipe } from "../src/recipes/types";
 
@@ -309,21 +308,6 @@ it("keeps the Ingredients heading whole with large text: the link beside it move
     tree = create(createElement(Harness));
   });
   expect(tree!.root.findByProps({ testID: "ingredients-title" }).props.style).toContainEqual({ flexGrow: 1, flexShrink: 0 });
-});
-
-it("opens an everyday drink without asking the server to make it a photo", async () => {
-  const drink = everyday_drink("mint-lemonade")!;
-  const look_up = async (title: string) => {
-    mocks.look_up.mockClear();
-    const changes = { kind: "cocktail" as const, recipe: { ...drink.recipe, title }, localPhoto: null };
-    await act(async () => {
-      tree = create(createElement(Harness, { changes }));
-    });
-    return mocks.look_up.mock.calls[0][0];
-  };
-  expect(await look_up("Somebody's Punch")).toEqual({ lookUp: true });
-  expect(await look_up(drink.name)).toEqual({ lookUp: false });
-  expect(JSON.stringify(tree!.toJSON())).toContain("Mint Lemonade");
 });
 
 it("leaves the shopping list alone when Pantry covers the recipe", async () => {

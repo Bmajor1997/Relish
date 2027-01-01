@@ -4,9 +4,9 @@ Made by `scripts/build_nutrition.py`. Don't edit by hand.
 
 Thresholds (`apps/mobile/src/recipes/plantPackedRule.json`): at least 50% of the dish's edible weight from qualifying plants, at least 150 g of them a serving, and at least 2 different ones. The app also keeps the frying, processed-meat, sweetener and rich-ingredient checks, so a meal can pass here and still not show the label.
 
-- Meals: 1018; recipes including vegetarian and vegan versions: 1436
-- With nutrition: 1234 (86%)
-- With Plant-packed quantities: 1311 (91%)
+- Meals: 1002; recipes including vegetarian and vegan versions: 1420
+- With nutrition: 1219 (86%)
+- With Plant-packed quantities: 1296 (91%)
 - Meeting the quantity thresholds: 143
 
 ## Lines that need a food mapping or an amount
@@ -140,5 +140,4 @@ Each is a reason a recipe has no nutrition or no Plant-packed quantities. Count 
 - 1 × no exact USDA food yet: harissa, sambal and other chili pastes: 1 tbsp Thai chili paste (nam prik pao)
 - 1 × no exact USDA food yet: harissa, sambal and other chili pastes: 1 tbsp harissa
 - 1 × no exact USDA food yet: nuoc cham: 1/2 cup nuoc cham dipping sauce
-- 1 × no food mapping: 4 cups cubed seedless watermelon
 - 1 × no food mapping: 1  brandied cherry, for garnish

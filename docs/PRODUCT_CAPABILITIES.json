@@ -299,15 +299,6 @@
         "method": "component"
       },
       {
-        "id": "RELISH-EXPLORE-001-A9",
-        "text": "Tonight's pick suggests an everyday drink without alcohol on most nights, and a cocktail only on Friday and Saturday",
-        "covers": [
-          "screen",
-          "integration"
-        ],
-        "method": "component"
-      },
-      {
         "id": "RELISH-EXPLORE-001-A10",
         "text": "With large text, the recipe page's Ingredients heading stays whole",
         "covers": [
@@ -315,15 +306,6 @@
           "accessibility"
         ],
         "method": "journey"
-      },
-      {
-        "id": "RELISH-EXPLORE-001-A11",
-        "text": "On a night for an everyday drink, Tonight's pick starts from something to drink in the person's pantry and a meal that goes with it",
-        "covers": [
-          "screen",
-          "integration"
-        ],
-        "method": "component"
       }
     ],
     "implementation": [
@@ -422,30 +404,6 @@
         ]
       },
       {
-        "path": "apps/mobile/tests/homeTonight.component.test.ts",
-        "case": "suggests an everyday drink on most evenings, with a plain glass until it has a photo, and plans it with the meal",
-        "runner": "separate",
-        "criteria": [
-          "RELISH-EXPLORE-001-A9"
-        ]
-      },
-      {
-        "path": "apps/mobile/tests/healthTonight.test.ts",
-        "case": "gives a cocktail on no more than 2 nights in any 7 in a row",
-        "runner": "separate",
-        "criteria": [
-          "RELISH-EXPLORE-001-A9"
-        ]
-      },
-      {
-        "path": "apps/mobile/tests/healthTonight.test.ts",
-        "case": "never suggests alcohol on an alcohol-free night, even when the cocktail has no alcohol-free version",
-        "runner": "separate",
-        "criteria": [
-          "RELISH-EXPLORE-001-A9"
-        ]
-      },
-      {
         "path": "apps/mobile/tests/recipeJourney.component.test.ts",
         "case": "keeps the Ingredients heading whole with large text: the link beside it moves below",
         "runner": "separate",
@@ -467,38 +425,6 @@
         "runner": "iphone",
         "criteria": [
           "RELISH-EXPLORE-001-A10"
-        ]
-      },
-      {
-        "path": "apps/mobile/tests/healthTonight.test.ts",
-        "case": "chooses a meal that goes with the orange juice in the pantry, and not the same one every time",
-        "runner": "separate",
-        "criteria": [
-          "RELISH-EXPLORE-001-A11"
-        ]
-      },
-      {
-        "path": "apps/mobile/tests/healthTonight.test.ts",
-        "case": "leaves the pick alone with nothing to drink in the pantry, and on cocktail nights",
-        "runner": "separate",
-        "criteria": [
-          "RELISH-EXPLORE-001-A11"
-        ]
-      },
-      {
-        "path": "apps/mobile/tests/homeTonight.component.test.ts",
-        "case": "names juice from the pantry beside the meal, with no recipe to open, and plans only the meal",
-        "runner": "separate",
-        "criteria": [
-          "RELISH-EXPLORE-001-A11"
-        ]
-      },
-      {
-        "path": "apps/mobile/tests/homeRows.component.test.ts",
-        "case": "starts Tonight's pick from the pantry, and waits for the pantry instead of changing the card",
-        "runner": "separate",
-        "criteria": [
-          "RELISH-EXPLORE-001-A11"
         ]
       }
     ],

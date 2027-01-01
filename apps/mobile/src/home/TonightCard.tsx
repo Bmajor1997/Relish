@@ -14,9 +14,7 @@ import { recipe_minutes } from "../recipes/exploreCatalog";
 import { format_minutes } from "../recipes/format";
 import { local_day, type Pairing } from "../recipes/shelves";
 import { curated_non_alcoholic } from "../recipes/curatedVersions";
-import type { FromPantry } from "../health/pantryDrinks";
-import { drink_for_night } from "../health/pairing";
-import { tonights_drink, type SuggestedDrink } from "../health/tonight";
+import { tonights_drink, type TonightPairing } from "../health/tonight";
 import { useHealthSettings } from "../health/useHealth";
 import type { SavedRecipe } from "../recipes/types";
 import { useOpeningDiet } from "../recipes/useOpenWallDish";
@@ -30,13 +28,11 @@ import { UndoBar } from "../ui/UndoBar";
 import { useTheme } from "../ui/theme";
 import { planned_home_recipe } from "./homeCopy";
 
-const drink_name = (drink: Pick<SuggestedDrink, "name" | "version">) =>
-  drink.version === "alcohol-free" ? `alcohol-free ${drink.name}` : drink.name;
-/** "Fish Tacos, with Mint Lemonade", "with a Margarita" or "with an alcohol-free Margarita". */
-export function pairing_title(pairing: Pairing, drink: Pick<SuggestedDrink, "name" | "version">): string {
-  const named = drink_name(drink);
-  const article = drink.version === "everyday" ? "" : /^[aeiou]/i.test(named) ? "an " : "a ";
-  return `${pairing.meal.name}, with ${article}${named}`;
+/** "Fish Tacos, with a Margarita", or "with an alcohol-free Margarita" / "with a lighter Mojito". */
+export function pairing_title(pairing: Pairing, drink_version: "alcohol-free" | "lighter" | null = null): string {
+  const named = drink_version ? `${drink_version} ${pairing.drink.name}` : pairing.drink.name;
+  const article = /^[aeiou]/i.test(named) ? "an" : "a";
+  return `${pairing.meal.name}, with ${article} ${named}`;
 }
 const time_text = (minutes: number | null) =>
   minutes === null ? "Time unavailable" : minutes === 0 ? "Under 1 min" : format_minutes(minutes);
@@ -48,8 +44,7 @@ export function TonightCard({
   saved_items,
   on_plan_change,
 }: {
-  /** `pantry`: the pick comes from something in the person's pantry. */
-  pairing: Pairing & { pantry?: FromPantry };
+  pairing: TonightPairing;
   now: Date;
   saved_items: SavedRecipe[];
   on_plan_change?: () => void;
@@ -63,7 +58,7 @@ export function TonightCard({
   const opening_diet = useOpeningDiet();
   const { goals, show_calories } = useHealthSettings();
   const today = day_key(now);
-  // "Make it alcohol-free", with the "Fewer drinks" goal, on a night that suggests a cocktail.
+  // Some nights (more with "Fewer drinks") suggest the drink's alcohol-free version; "Make it alcohol-free" does too.
   const [chose_alcohol_free, set_chose_alcohol_free] = useState<string | null>(null);
   const [snapshot, set_snapshot] = useState<{ store: typeof plan; day: string; entries: PlannedRecipe[] } | null>(null);
   const [undo, set_undo] = useState<{ store: typeof plan; day: string; entries: PlannedRecipe[] } | null>(null);
@@ -104,24 +99,24 @@ export function TonightCard({
     premium !== false && snapshot && snapshot.store === plan && snapshot.day === today ? planned_home_recipe(snapshot.entries, now) : null;
   const night = local_day(now);
   const picked_alcohol_free = chose_alcohol_free === `${today}|${pairing.drink.id}`;
-  const pour = pairing.pantry?.pour ?? null;
-  const { suggestions, drink, alcohol_free_option } = useMemo(() => {
-    const meal = opening_recipe(pairing.meal, opening_diet("meal"));
-    const dinner: Candidate[] = meal ? [{ kind: pairing.meal.kind, recipe: meal.recipe, bundled_id: pairing.meal.id }] : [];
-    // Juice from the pantry has no recipe to open or plan, only a name.
-    if (pour)
-      return {
-        suggestions: dinner,
-        drink: { id: null, name: pour, source: null, version: "everyday" as const },
-        alcohol_free_option: false,
-      };
-    const cocktail = opening_recipe(pairing.drink, opening_diet("cocktail"))?.recipe ?? null;
-    const tonight = tonights_drink(pairing, cocktail, picked_alcohol_free ? "alcohol-free" : drink_for_night(night, goals));
-    const list: Candidate[] = [...dinner, { kind: "cocktail", recipe: tonight.recipe, bundled_id: tonight.id }];
-    const option =
-      goals.includes("fewer-drinks") && tonight.version === "cocktail" && !!cocktail && curated_non_alcoholic(cocktail) !== null;
-    return { suggestions: list, drink: tonight, alcohol_free_option: option };
-  }, [pairing, pour, opening_diet, goals, night, picked_alcohol_free]);
+  const { suggestions, drink_version, alcohol_free_option } = useMemo(() => {
+    let version: "alcohol-free" | "lighter" | null = null;
+    let option = false;
+    const list = [pairing.meal, pairing.drink].flatMap((dish): Candidate[] => {
+      const opened = opening_recipe(dish, opening_diet(dish.kind));
+      if (!opened) return [];
+      if (dish.kind !== "cocktail") return [{ kind: dish.kind, recipe: opened.recipe, bundled_id: dish.id }];
+      const alcohol_free = curated_non_alcoholic(opened.recipe);
+      const tonight =
+        picked_alcohol_free && alcohol_free
+          ? { recipe: alcohol_free, lighter: "alcohol-free" as const }
+          : (pairing.pantry_drink ?? tonights_drink(opened.recipe, dish.id, night, goals));
+      version = tonight.lighter;
+      option = goals.includes("fewer-drinks") && !!alcohol_free && tonight.lighter !== "alcohol-free";
+      return [{ kind: dish.kind, recipe: tonight.recipe, bundled_id: dish.id }];
+    });
+    return { suggestions: list, drink_version: version, alcohol_free_option: option };
+  }, [pairing, opening_diet, goals, night, picked_alcohol_free]);
   const candidate = planned ?? suggestions[0];
   if (!candidate) return null;
   const kept = candidate.saved_id ? saved_items.find((item) => item.id === candidate.saved_id) : undefined;
@@ -129,8 +124,7 @@ export function TonightCard({
   const artwork = kept ? saved_cover(kept, (path) => api.image_uri(path)) : { source: cover?.source, uri: null };
   const artwork_height = Math.max(tile * 0.75, cover_height);
   const badges = planned ? [] : dish_card_badges(pairing.meal, opening_diet("meal"), goals, ROW_CARD_BADGE_LIMIT, { show_calories });
-  const title = planned ? `Tonight: ${candidate.recipe.title}` : pairing_title(pairing, drink);
-  const pantry_line = !planned && pairing.pantry ? `In your pantry: ${pairing.pantry.item}` : null;
+  const title = planned ? `Tonight: ${candidate.recipe.title}` : pairing_title(pairing, drink_version);
   const minutes = recipe_minutes(candidate.recipe);
   // Someone's own recipe may leave its times blank; the card then gives no time.
   const time = candidate.mine && minutes === 0 ? "" : ` · ${time_text(minutes)}`;
@@ -193,7 +187,7 @@ export function TonightCard({
         <View style={{ overflow: "hidden" }} onLayout={(event) => set_cover_height(event.nativeEvent.layout.height)}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`${planned ? title : `Tonight's pick: ${title}`}. ${candidate.kind === "meal" ? "Meal" : "Drink"}, ${minutes === null ? "time unavailable" : `${minutes} minutes`}${pantry_line ? `. ${pantry_line}` : ""}${spoken_badges(badges)}.`}
+            accessibilityLabel={`${planned ? title : `Tonight's pick: ${title}`}. ${candidate.kind === "meal" ? "Meal" : "Drink"}, ${minutes === null ? "time unavailable" : `${minutes} minutes`}${spoken_badges(badges)}.`}
             accessibilityHint="Opens the recipe"
             onPress={() => void open(candidate)}
             style={({ pressed }) => [
@@ -225,13 +219,12 @@ export function TonightCard({
               />
               <Text style={[type.title, { color: colors.photoText }]}>{title}</Text>
               <Text style={[type.muted, { color: colors.photoText, opacity: 0.86, marginTop: 8 }]}>{metadata}</Text>
-              {pantry_line && <Text style={[type.muted, { color: colors.photoText, marginTop: 4 }]}>{pantry_line}</Text>}
             </View>
           </Pressable>
-          {!planned && suggestions[1] && drink.id && (
+          {!planned && suggestions[1] && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={`Open ${drink_name(drink)} recipe, Drink`}
+              accessibilityLabel={`Open ${drink_version ? `${drink_version} ` : ""}${pairing.drink.name} recipe, Drink`}
               onPress={() => void open(suggestions[1])}
               style={({ pressed }) => [
                 {
@@ -249,11 +242,10 @@ export function TonightCard({
               ]}
             >
               <RecipeCover
-                key={drink.id}
-                id={drink.id}
-                title={drink.name}
+                id={pairing.drink.id}
+                title={pairing.drink.name}
                 kind="cocktail"
-                source={drink.source}
+                source={pairing.drink.source}
                 width={56}
                 height={56}
                 fade_in
@@ -289,7 +281,7 @@ export function TonightCard({
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={`Add ${pairing.meal.name} to tonight's plan`}
-                accessibilityHint={pour ? undefined : `Also adds ${drink_name(drink)} to today's dinner`}
+                accessibilityHint={`Also adds ${pairing.drink.name} to today's dinner`}
                 disabled={busy}
                 accessibilityState={{ disabled: busy, busy }}
                 onPress={() => void add()}
@@ -302,11 +294,11 @@ export function TonightCard({
           {planned && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={`Or try: ${pairing_title(pairing, drink)}`}
+              accessibilityLabel={`Or try: ${pairing_title(pairing, drink_version)}`}
               onPress={() => void open(suggestions[0])}
               style={{ minHeight: 44, justifyContent: "center" }}
             >
-              <Text style={type.muted}>{`Or try: ${pairing_title(pairing, drink)}`}</Text>
+              <Text style={type.muted}>{`Or try: ${pairing_title(pairing, drink_version)}`}</Text>
             </Pressable>
           )}
         </View>

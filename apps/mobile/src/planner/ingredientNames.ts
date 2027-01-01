@@ -66,7 +66,6 @@ const SINGULAR: Record<string, string> = {
 const NOT_PLURAL = new Set([
   "asparagus",
   "hummus",
-  "hibiscus",
   "couscous",
   "molasses",
   "swiss",

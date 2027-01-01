@@ -3,17 +3,19 @@
 import { bundled_recipe } from "../recipes/bundled";
 import { curated_non_alcoholic } from "../recipes/curatedVersions";
 import { ALL_PAIRINGS, tonights_pick, type Pairing } from "../recipes/shelves";
+import { ingredient_key } from "../planner/ingredientNames";
+import { match_recipe } from "../planner/pantryMatch";
 import type { Recipe } from "../recipes/types";
+import { bundled_lighter } from "./lighterVersion";
 import { health_facts } from "./facts";
 import { goal_score, type HealthGoal } from "./goals";
-import { drink_for_night, everyday_nights_before, type TonightDrink } from "./pairing";
-import { pantry_choices, type PantryPairing } from "./pantryDrinks";
+import { suggest_alcohol_free } from "./pairing";
 
 /** How many pairings, from the day's own, the goals may choose between. */
 const GOAL_WINDOW = 3;
 
 /** Picks among the day's pairing and the next ones by `score`; the earliest wins a tie, so no goals means no change. */
-export function pick_with_goals<P extends Pairing>(day: number, score: (pairing: P) => number, pairings: readonly P[]): P {
+export function pick_with_goals(day: number, score: (pairing: Pairing) => number, pairings: readonly Pairing[] = ALL_PAIRINGS): Pairing {
   const start = (((day % pairings.length) + pairings.length) % pairings.length) as number;
   let best = pairings[start];
   let best_score = score(best);
@@ -36,33 +38,47 @@ export function pairing_score(pairing: Pairing, goals: readonly HealthGoal[]): n
   }, 0);
 }
 
-/**
- * Tonight's pairing for these goals. On a night for an everyday drink, something to drink in the `pantry` comes first,
- * with a meal that goes with it; with several, they take turns.
- */
-export function tonights_pick_for(day: number, goals: readonly HealthGoal[], pantry: readonly string[] = []): Pairing | PantryPairing {
-  const choices = drink_for_night(day, goals) === "everyday" ? pantry_choices(pantry) : [];
-  if (choices.length) {
-    const turn = everyday_nights_before(day, goals);
-    // Each full round of the drinks moves on to their next meals.
-    const meals = choices[turn % choices.length];
-    return pick_with_goals(Math.floor(turn / choices.length), (p) => pairing_score(p, goals), meals);
+export type TonightPairing = Pairing & {
+  pantry_drink?: { recipe: Recipe; lighter: "alcohol-free" | null };
+};
+
+/** Prefer a curated pairing with a drink the pantry covers, using the usual recommendation as a fallback. */
+export function tonights_pick_for(day: number, goals: readonly HealthGoal[], pantry: readonly string[] = []): TonightPairing {
+  if (pantry.length) {
+    const keys = new Map(pantry.map((name) => [ingredient_key(name), name]));
+    const alcohol_free_night = suggest_alcohol_free(day, goals);
+    const candidates = ALL_PAIRINGS.flatMap((pairing): TonightPairing[] => {
+      const drink = bundled_recipe(pairing.drink);
+      if (!drink) return [];
+      const alcohol_free = curated_non_alcoholic(drink);
+      const options = [
+        ...(!alcohol_free_night || drink.cocktail?.alcoholic === false ? [{ recipe: drink, lighter: null }] : []),
+        ...(alcohol_free ? [{ recipe: alcohol_free, lighter: "alcohol-free" as const }] : []),
+      ];
+      const ready = options.find(({ recipe }) => {
+        const { have, maybe, missing } = match_recipe({ kind: "cocktail", recipe }, keys);
+        return have.length > 0 && !maybe.length && !missing.length;
+      });
+      return ready ? [{ ...pairing, pantry_drink: ready }] : [];
+    });
+    if (candidates.length) return pick_with_goals(day, (pairing) => pairing_score(pairing, goals), candidates);
   }
-  return goals.length ? pick_with_goals(day, (p) => pairing_score(p, goals), ALL_PAIRINGS) : tonights_pick(day);
+  return goals.length ? pick_with_goals(day, (p) => pairing_score(p, goals)) : tonights_pick(day);
 }
 
-/** The drink Tonight's pick suggests: what to call it, its recipe and its photo (null until an everyday drink has one). */
-export type SuggestedDrink = { id: string; name: string; recipe: Recipe; source: number | null; version: TonightDrink };
-
 /**
- * The drink to suggest tonight (pairing.ts): the meal's everyday drink, its cocktail (`cocktail`, as this person opens
- * it) or that cocktail's alcohol-free version. An alcohol-free night whose cocktail has no such version gets the
- * everyday drink, so it never suggests alcohol.
+ * The drink to suggest tonight: its alcohol-free version on the alcohol-free nights (or a lighter version when it has
+ * no alcohol-free one), otherwise the drink itself.
  */
-export function tonights_drink(pairing: Pairing, cocktail: Recipe | null, kind: TonightDrink): SuggestedDrink {
-  const { id, name, source } = pairing.drink;
-  const alcohol_free = kind === "alcohol-free" && cocktail ? curated_non_alcoholic(cocktail) : null;
-  if (alcohol_free) return { id, name, source, recipe: alcohol_free, version: "alcohol-free" };
-  if (kind === "cocktail" && cocktail) return { id, name, source, recipe: cocktail, version: "cocktail" };
-  return { ...pairing.everyday, version: "everyday" };
+export function tonights_drink(
+  drink: Recipe,
+  drink_id: string,
+  day: number,
+  goals: readonly HealthGoal[],
+): { recipe: Recipe; lighter: "alcohol-free" | "lighter" | null } {
+  if (!suggest_alcohol_free(day, goals)) return { recipe: drink, lighter: null };
+  const alcohol_free = curated_non_alcoholic(drink);
+  if (alcohol_free) return { recipe: alcohol_free, lighter: "alcohol-free" };
+  const lighter = bundled_lighter(drink_id);
+  return lighter ? { recipe: lighter.recipe, lighter: "lighter" } : { recipe: drink, lighter: null };
 }

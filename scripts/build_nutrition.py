@@ -31,7 +31,6 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from everyday_drinks import everyday_drinks  # noqa: E402
 from nutrition_foods import FOODS, PROBLEMS  # noqa: E402
 from nutrition_rules import fingerprint, load_subset, measure_recipe, plant_packed, rule  # noqa: E402
 
@@ -72,7 +71,6 @@ def build():
     manifest = json.loads((ROOT / "data" / "curated-photos" / "manifest.json").read_text())
     shown = {p["file"][:-4] for p in manifest["photos"] if not p.get("hidden")}
     recipes = json.loads((ROOT / "data" / "recipes" / "recipes.json").read_text())
-    shown |= set(everyday_drinks(recipes))  # Tonight's pick suggests these before they have a photo
     app, full, lines = {}, {}, collections.Counter()
     alcohol_free = alcohol_free_versions()
     for stem in sorted(shown):

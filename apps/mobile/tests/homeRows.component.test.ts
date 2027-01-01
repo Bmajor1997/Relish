@@ -149,28 +149,3 @@ it("shows at most one badge on a row card, and opens For you's drinks alcohol-fr
   expect(ready.at(-1)).toMatchObject({ diet: "non-alcoholic" });
   tree.unmount();
 });
-
-it("starts Tonight's pick from the pantry, and waits for the pantry instead of changing the card", async () => {
-  // Tuesday 1 December 2026, a night for an everyday drink.
-  let read: (items: { name: string }[]) => void = () => undefined;
-  Object.assign(ctx.app, { pantry: { list: () => new Promise((resolve) => (read = resolve)) } });
-  let tree!: Rendered;
-  await act(async () => {
-    tree = create(createElement(HomeScreen));
-  });
-  expect(headers(tree)).not.toContain("Tonight's pick");
-  await act(async () => read([{ name: "Eggs" }, { name: "Orange juice" }]));
-  expect(headers(tree)).toContain("Tonight's pick");
-  expect(text_of(tree.root)).toContain("with orange juice");
-  expect(text_of(tree.root)).toContain("In your pantry: Orange juice");
-  tree.unmount();
-  // A pantry that can't be read leaves the usual pick.
-  Object.assign(ctx.app, { pantry: { list: () => Promise.reject(new Error("locked")) } });
-  await act(async () => {
-    tree = create(createElement(HomeScreen));
-  });
-  expect(headers(tree)).toContain("Tonight's pick");
-  expect(text_of(tree.root)).not.toContain("In your pantry");
-  tree.unmount();
-  Object.assign(ctx.app, { pantry: undefined });
-});

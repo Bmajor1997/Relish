@@ -10,11 +10,10 @@ import type { Ingredient, Recipe } from "../src/recipes/types";
 import { BADGE_LABELS, card_badges, recipe_badges } from "../src/health/badges";
 import { drink_line, ingredient_ml, round_to_step, standard_drinks, standard_drinks_text, typical_abv } from "../src/health/drinks";
 import type { HealthFacts } from "../src/health/facts";
-import { goal_score, meets_goal, tilt_by_goals, toggle_goal, type HealthGoal } from "../src/health/goals";
+import { goal_score, meets_goal, tilt_by_goals, toggle_goal } from "../src/health/goals";
 import { is_meaningfully_lighter, lighter_detail } from "../src/health/lighter";
 import { check_calorie_goal, extra_part, extra_totals, produce_servings, more_parts, LOW_GOAL_MESSAGE } from "../src/health/logFacts";
-import { local_day } from "../src/recipes/shelves";
-import { drink_for_night, seeded_random } from "../src/health/pairing";
+import { alcohol_free_count, alcohol_free_nights, seeded_random, suggest_alcohol_free } from "../src/health/pairing";
 import { produce_kind, use_soon } from "../src/health/produce";
 import * as R from "../src/health/rules";
 import { is_healthy_choice, is_veggie_packed, meal_badge_count } from "../src/health/healthyChoice";
@@ -269,15 +268,21 @@ describe("standard drinks", () => {
   });
 });
 
-describe("what Tonight's pick suggests to drink", () => {
-  // Sunday 3 January 2027 to Saturday 9 January.
-  const week = (goals: HealthGoal[]) =>
-    Array.from({ length: 7 }, (_, i) => drink_for_night(local_day(new Date(2027, 0, 3 + i, 18)), goals));
-  it("keeps cocktails to Friday and Saturday, with an everyday drink on most nights", () => {
-    expect(week([])).toEqual(["everyday", "everyday", "everyday", "alcohol-free", "everyday", "cocktail", "cocktail"]);
+describe("alcohol-free nights", () => {
+  it("picks exactly the given number of nights from a seeded random source", () => {
+    const a = alcohol_free_nights(seeded_random(42), 2);
+    expect(a.size).toBe(2);
+    expect(alcohol_free_nights(seeded_random(42), 2)).toEqual(a);
+    for (const n of a) expect(n).toBeGreaterThanOrEqual(0);
   });
-  it("suggests one cocktail a week with the Fewer drinks goal", () => {
-    expect(week(["fewer-drinks"])).toEqual(["everyday", "everyday", "everyday", "alcohol-free", "everyday", "everyday", "cocktail"]);
+  it("suggests alcohol-free on 2 nights in 7, or 5 with Fewer drinks, every week", () => {
+    expect(alcohol_free_count([])).toBe(R.ALCOHOL_FREE_NIGHTS);
+    expect(alcohol_free_count(["fewer-drinks"])).toBe(R.ALCOHOL_FREE_NIGHTS_FEWER_DRINKS);
+    for (let week = 0; week < 20; week++) {
+      const days = Array.from({ length: 7 }, (_, i) => (week + 3000) * 7 + i);
+      expect(days.filter((d) => suggest_alcohol_free(d, [])).length).toBe(2);
+      expect(days.filter((d) => suggest_alcohol_free(d, ["fewer-drinks"])).length).toBe(5);
+    }
   });
 });
 
