@@ -1,6 +1,6 @@
-// Premium recipe actions use the version and serving count on screen. "Plan" and "Shop" sit in the recipe's action row
-// (Log it · Plan · Shop · Share); "Add missing to list" also sits beside the Ingredients heading. What happened is said
-// next to whichever was tapped.
+// Premium recipe actions use the version and serving count on screen. "Plan" sits in the recipe's action row (Log it ·
+// Plan) and "Add missing to list" beside the Ingredients heading, the one way to shop for a recipe. What happened is
+// said next to whichever was tapped.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect } from "expo-router";
 import { type ReactNode, useCallback, useRef, useState } from "react";
@@ -30,18 +30,14 @@ type Props = {
   mine?: boolean;
 };
 
-type Where = "row" | "ingredients";
-
 /** Returns the meal-plan and shopping controls for their places on the recipe screen. */
 export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled_id, ai, unchecked, mine }: Props): {
   /** "Plan" for the action row. */
   plan_action: ReactNode;
-  /** "Shop" for the action row: adds the missing ingredients. */
-  shop_action: ReactNode;
-  /** The small "Add missing to list" link beside the Ingredients heading: the same as Shop. */
+  /** The small "Add missing to list" link beside the Ingredients heading. */
   shopping_link: ReactNode;
-  /** What adding to the list did, under the control that was tapped. */
-  shopping_note: (where: Where) => ReactNode;
+  /** What adding to the list did, under that link. */
+  shopping_note: ReactNode;
   /** The inline "Add to plan" chooser and its messages, in the bottom bar. */
   panel: ReactNode;
 } {
@@ -80,7 +76,7 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
   }
   const adding = useRef(false);
   const [shopping_busy, set_shopping_busy] = useState(false);
-  const [shopping_result, set_shopping_result] = useState<{ recipe: Recipe; text: string; error?: boolean; where: Where } | null>(null);
+  const [shopping_result, set_shopping_result] = useState<{ recipe: Recipe; text: string; error?: boolean } | null>(null);
   // What these messages say can change on another screen (the list cleared, the recipe edited), so they go when the
   // person leaves the recipe.
   useFocusEffect(
@@ -93,7 +89,7 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
       [],
     ),
   );
-  async function add_to_list(where: Where) {
+  async function add_to_list() {
     if (adding.current) return;
     adding.current = true;
     set_shopping_busy(true);
@@ -120,25 +116,21 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
             : "There are no shopping items to add.",
         );
       }
-      set_shopping_result({ recipe, text: messages.join(" "), where });
+      set_shopping_result({ recipe, text: messages.join(" ") });
     } catch (error) {
-      set_shopping_result({ recipe, text: (error as Error).message || "Couldn't add ingredients. Please try again.", error: true, where });
+      set_shopping_result({ recipe, text: (error as Error).message || "Couldn't add ingredients. Please try again.", error: true });
     } finally {
       adding.current = false;
       set_shopping_busy(false);
     }
   }
 
-  if (!recipe.ingredients.length)
-    return { plan_action: null, shop_action: null, shopping_link: null, shopping_note: () => null, panel: null };
+  if (!recipe.ingredients.length) return { plan_action: null, shopping_link: null, shopping_note: null, panel: null };
   const result = shopping_result?.recipe === recipe ? shopping_result : null;
   const shop_hint =
     premium === true
       ? "Adds the missing ingredients to your shopping list, leaving out what matches your Pantry"
       : "Adds the ingredients to your shopping list";
-  const shop_action = (
-    <IconAction icon="cart-outline" word="Shop" hint={shop_hint} busy={shopping_busy} stretch on_press={() => void add_to_list("row")} />
-  );
   const shopping_link = (
     <Pressable
       accessibilityRole="button"
@@ -146,28 +138,27 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
       accessibilityHint={shop_hint}
       accessibilityState={{ disabled: shopping_busy, busy: shopping_busy }}
       disabled={shopping_busy}
-      onPress={() => void add_to_list("ingredients")}
+      onPress={() => void add_to_list()}
       hitSlop={4}
       style={({ pressed }) => [styles.linkButton, pressed_style(pressed)]}
     >
       <Text style={styles.linkText}>Add missing to list</Text>
     </Pressable>
   );
-  const shopping_note = (where: Where) =>
-    result && result.where === where ? (
-      <View style={styles.note} accessibilityLiveRegion="polite">
-        {result.error ? (
-          <Notice tone="error">{result.text}</Notice>
-        ) : (
-          <>
-            <Text style={[styles.noteText, { flex: 1 }]}>{result.text}</Text>
-            <Pressable accessibilityRole="button" hitSlop={8} onPress={() => router.push("/shopping")} style={styles.linkButton}>
-              <Text style={styles.linkText}>Open shopping list</Text>
-            </Pressable>
-          </>
-        )}
-      </View>
-    ) : null;
+  const shopping_note = result ? (
+    <View style={styles.note} accessibilityLiveRegion="polite">
+      {result.error ? (
+        <Notice tone="error">{result.text}</Notice>
+      ) : (
+        <>
+          <Text style={[styles.noteText, { flex: 1 }]}>{result.text}</Text>
+          <Pressable accessibilityRole="button" hitSlop={8} onPress={() => router.push("/shopping")} style={styles.linkButton}>
+            <Text style={styles.linkText}>Open shopping list</Text>
+          </Pressable>
+        </>
+      )}
+    </View>
+  ) : null;
   const plan_action = (
     <IconAction
       icon="calendar-outline"
@@ -206,7 +197,7 @@ export function useRecipePlanActions({ kind, recipe, servings, saved_id, bundled
   ) : problem ? (
     <Notice tone="error">{problem}</Notice>
   ) : null;
-  return { plan_action, shop_action, shopping_link, shopping_note, panel };
+  return { plan_action, shopping_link, shopping_note, panel };
 }
 
 const create_styles = (colors: Palette) =>

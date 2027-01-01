@@ -1,8 +1,8 @@
 // The one recipe card, everywhere (Home's rows, Explore's rows and grids, See all, search results, Saved, pantry
 // matches, Related): the photo fills the card, a soft dark shade rises behind the words at the bottom, and the title
 // (two lines at most) and one detail line ("30 min · 294 cal") are written over it in white. Badges ("Healthy
-// choice", "Alcohol-free") are small dark pills on the photo's top-left corner; the bookmark or folder button sits
-// top-right. Without a photo, the app's art (RecipeCover) fills the card instead, with the same words over it.
+// choice", "Alcohol-free") are small dark pills on the photo's top-left corner; the bookmark, or the tick while choosing
+// several, sits top-right. Without a photo, the app's art (RecipeCover) fills the card instead, with the same words over it.
 //
 // Readable on any photo: the words sit on at least PHOTO_SHADE black over the picture (white text then has 4.5:1 or
 // more even over a white photo; tests/recipeCards checks it), and the pills use the same shade.
@@ -40,6 +40,8 @@ export function PhotoCard({
   onPress,
   onLongPress,
   longPressHint,
+  longPressLabel,
+  checked,
   badges = [],
   details = [],
   spoken,
@@ -68,6 +70,10 @@ export function PhotoCard({
   /** A second action (Saved: move to a folder), also offered to screen readers as a named action. */
   onLongPress?: () => void;
   longPressHint?: string;
+  /** That action's short name in a screen reader's menu ("Move to folder"). Defaults to the hint. */
+  longPressLabel?: string;
+  /** While choosing several cards: whether this one is chosen. The card is then a checkbox. */
+  checked?: boolean;
   /** Pills on the photo's top-left corner, said once by screen readers (already limited by card_badges). */
   badges?: readonly Badge[];
   /** More of the detail line after the time: "294 cal", "1.5 drinks", "2 of 4 ✓". */
@@ -76,7 +82,7 @@ export function PhotoCard({
   spoken?: string;
   hint?: string;
   testID?: string;
-  /** Buttons over the photo's top-right corner (the bookmark, Saved's folder). */
+  /** Buttons over the photo's top-right corner (the bookmark, Saved's tick). */
   children?: ReactNode;
 }) {
   const { fontScale } = useWindowDimensions();
@@ -93,7 +99,8 @@ export function PhotoCard({
   return (
     <View style={{ width, minHeight: height }} testID={testID}>
       <Pressable
-        accessibilityRole="button"
+        accessibilityRole={checked === undefined ? "button" : "checkbox"}
+        accessibilityState={checked === undefined ? undefined : { checked }}
         accessibilityLabel={
           spoken ??
           [
@@ -104,7 +111,7 @@ export function PhotoCard({
             .join(". ") + "."
         }
         accessibilityHint={hint ?? longPressHint}
-        accessibilityActions={onLongPress ? [{ name: "longpress", label: longPressHint ?? "More" }] : undefined}
+        accessibilityActions={onLongPress ? [{ name: "longpress", label: longPressLabel ?? longPressHint ?? "More" }] : undefined}
         onAccessibilityAction={onLongPress ? (e) => e.nativeEvent.actionName === "longpress" && onLongPress() : undefined}
         onPress={onPress}
         onLongPress={onLongPress}

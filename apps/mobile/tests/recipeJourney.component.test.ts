@@ -279,8 +279,7 @@ it("lets free users add recipe ingredients while leaving pantry-aware shopping f
   await act(async () => {
     tree = create(createElement(Harness));
   });
-  // "Shop" in the action row does the same as "Add missing to list" by Ingredients.
-  await press("Shop");
+  await press("Add missing to list");
   expect(mocks.push).not.toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "planner" } });
   expect(pantry.list).not.toHaveBeenCalled();
   expect((await shopping.list()).map(shopping_label)).toEqual(["1 can chickpeas", "50 g feta"]);

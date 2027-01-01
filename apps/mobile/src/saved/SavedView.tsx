@@ -1,11 +1,11 @@
 // The Saved section of the Kitchen tab: saved recipes with search, meal/drink filters and folders (Premium), synced
 // with the account for Premium and restored read-only without it.
-import { KitchenHeader } from "../ui/KitchenHeader";
+import { KitchenHeader, KitchenSheet } from "../ui/KitchenHeader";
 import { ActionRow } from "../ui/ActionRow";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect } from "expo-router";
-import { useCallback, useMemo, useRef, useState } from "react";
-import { FlatList, Share, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { useCallback, useMemo, useRef, useState, type ComponentRef } from "react";
+import { FlatList, Pressable, Share, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useApp } from "../AppContext";
 import { useCamera } from "../camera/CameraProvider";
 import { with_ingredient_allergens } from "../recipes/allergenRisk";
@@ -16,7 +16,7 @@ import { usePremium } from "../paywall/usePremium";
 import { FolderSheet } from "./FolderSheet";
 import { SavedCard } from "./SavedCard";
 import { SyncLimitError } from "./savedSync";
-import { SegmentedTabs } from "../ui/SegmentedTabs";
+import { focus_on } from "../ui/a11yFocus";
 import { Button, Chip, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { EmptyState } from "../ui/EmptyState";
 import { ListPlaceholder } from "../ui/ListPlaceholder";
@@ -27,6 +27,8 @@ const FILTERS: { value: SavedFilter; label: string }[] = [
   { value: "cocktail", label: "Drinks" },
   { value: "mine", label: "My Recipes" },
 ];
+
+const MOVE_FAILED = "Couldn't move every recipe. Please try again.";
 
 export function SavedView() {
   const { colors, type } = useTheme();
@@ -39,7 +41,15 @@ export function SavedView() {
   const [query, set_query] = useState("");
   const [filter, set_filter] = useState<SavedFilter>("all");
   const [folder, set_folder] = useState<string | null>(null);
-  const [moving, set_moving] = useState<SavedRecipe | null>(null);
+  // The recipes the folder sheet is open for, and the ones chosen so far while choosing several (null: not choosing).
+  const [moving, set_moving] = useState<SavedRecipe[] | null>(null);
+  const [chosen, set_chosen] = useState<string[] | null>(null);
+  const [filtering, set_filtering] = useState(false);
+  const filter_button = useRef<ComponentRef<typeof Pressable>>(null);
+  const close_filters = () => {
+    set_filtering(false);
+    setTimeout(() => focus_on(filter_button.current), 0);
+  };
   const [sync_note, set_sync_note] = useState<string | null>(null);
   // Saved couldn't be read from this phone. That is never shown as "no recipes": the screen says so and offers Try
   // again, and nothing saved is changed because of it.
@@ -98,20 +108,32 @@ export function SavedView() {
       void reload().then(() => sync());
     }, [reload, sync]),
   );
+  // Leaving Saved ends choosing, so coming back never finds cards that don't open.
+  useFocusEffect(useCallback(() => () => set_chosen(null), []));
 
-  async function start_move(item: SavedRecipe) {
+  async function with_folders(next: () => void) {
     try {
-      if (await require_premium("folders")) set_moving(item);
+      if (await require_premium("folders")) next();
     } catch {
       set_sync_note("Couldn't check your Premium status. Check your connection and try again.");
     }
   }
-  async function move(item: SavedRecipe, to: string | null) {
+  async function move(recipes: SavedRecipe[], to: string | null) {
     set_moving(null);
-    await saved.set_folder(item.id, to).catch(() => {});
+    try {
+      for (const item of recipes) await saved.set_folder(item.id, to);
+      set_chosen(null);
+    } catch {
+      // Choosing stays as it was, so the same recipes can be tried again.
+      await reload();
+      return set_sync_note(MOVE_FAILED);
+    }
     await reload();
     void sync();
   }
+  const chosen_items = (items ?? []).filter((item) => chosen?.includes(item.id));
+  const toggle_chosen = (id: string) =>
+    set_chosen((list) => (list?.includes(id) ? list.filter((other) => other !== id) : [...(list ?? []), id]));
 
   // Shares the text of every saved recipe (no photos), for example to keep a copy in notes or send to a friend.
   const sharing = useRef(false);
@@ -143,9 +165,12 @@ export function SavedView() {
       <KitchenHeader
         count={`${items?.length ?? 0} ${(items?.length ?? 0) === 1 ? "recipe" : "recipes"}`}
         note={sync_note}
-        help="Save recipes to find them here. Tap the folder on a recipe, or hold it, to organize your folders. Premium keeps Saved synced with your account."
+        help="Save recipes to find them here. Hold a recipe, or choose Select recipes, to organize your folders. Premium keeps Saved synced with your account."
         actions={[
           { title: "Add your own recipe", icon: "add", onPress: add_own },
+          ...(items?.length
+            ? [{ title: "Select recipes", icon: "checkmark-circle-outline", onPress: () => void with_folders(() => set_chosen([])) }]
+            : []),
           ...(items?.length ? [{ title: "Share all saved recipes", icon: "share-outline", onPress: () => void share_all() }] : []),
         ]}
       />
@@ -169,15 +194,24 @@ export function SavedView() {
               returnKeyType="search"
               autoCorrect={false}
             />
+            <Pressable
+              ref={filter_button}
+              testID="saved-filters"
+              accessibilityRole="button"
+              accessibilityLabel={filter === "all" ? "Filters" : "Filters, 1 on"}
+              accessibilityHint="Shows only meals, drinks or your own recipes"
+              accessibilityState={{ expanded: filtering }}
+              onPress={() => set_filtering(true)}
+              style={styles.filterButton}
+            >
+              <Ionicons name="options-outline" size={22} color={colors.text} accessible={false} />
+            </Pressable>
           </View>
-          <View style={{ marginTop: 16, marginBottom: 4 }}>
-            <SegmentedTabs
-              accessibility_label="Saved recipe type"
-              selected_key={filter}
-              items={FILTERS.map((item) => ({ key: item.value, label: item.label, accessibility_label: item.label }))}
-              onSelect={(key) => set_filter(key as SavedFilter)}
-            />
-          </View>
+          {filter !== "all" && (
+            <View style={styles.filters}>
+              <Chip label={FILTERS.find((f) => f.value === filter)!.label} selected removable onPress={() => set_filter("all")} />
+            </View>
+          )}
           {folders.length > 0 && (
             <View style={styles.filters} accessibilityLabel="Folders">
               <Chip label="All folders" selected={shown_folder === null} onPress={() => set_folder(null)} />
@@ -251,15 +285,50 @@ export function SavedView() {
             item={item}
             width={cardWidth}
             height={cardWidth * 1.25}
-            on_long_press={() => void start_move(item)}
-            folders_locked={premium === false}
+            on_long_press={() => void with_folders(() => set_moving([item]))}
+            checked={chosen?.includes(item.id)}
+            on_check={chosen ? () => toggle_chosen(item.id) : undefined}
           />
         )}
       />
+      {chosen && (
+        <View style={styles.chooseBar} testID="saved-choose-bar">
+          {/* Said here too: the note at the top may be scrolled away. */}
+          {sync_note === MOVE_FAILED && <Notice tone="error">{MOVE_FAILED}</Notice>}
+          <Text style={[type.body, { fontWeight: "600" }]} accessibilityLiveRegion="polite">
+            {chosen_items.length ? `${chosen_items.length} selected` : "Tap the recipes to move"}
+          </Text>
+          <View style={{ flexDirection: "row", gap: 12 }}>
+            <View style={{ flex: 1 }}>
+              <Button label="Cancel" variant="secondary" onPress={() => set_chosen(null)} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Button label="Move to folder" disabled={!chosen_items.length} onPress={() => set_moving(chosen_items)} />
+            </View>
+          </View>
+        </View>
+      )}
+      {filtering && (
+        <KitchenSheet title="Show" on_close={close_filters}>
+          <View style={styles.filters}>
+            {FILTERS.map((f) => (
+              <Chip
+                key={f.value}
+                label={f.label}
+                selected={filter === f.value}
+                onPress={() => {
+                  set_filter(f.value);
+                  close_filters();
+                }}
+              />
+            ))}
+          </View>
+        </KitchenSheet>
+      )}
       {moving && (
         <FolderSheet
-          title={moving.recipe.title}
-          current={moving.folder ?? null}
+          title={moving.length === 1 ? moving[0].recipe.title : `${moving.length} recipes`}
+          current={moving.every((item) => item.folder === moving[0].folder) ? (moving[0].folder ?? null) : undefined}
           folders={folders}
           on_choose={(to) => void move(moving, to)}
           on_close={() => set_moving(null)}
@@ -283,5 +352,13 @@ const create_styles = (colors: Palette) =>
       gap: 12,
     },
     searchInput: { flex: 1, color: colors.text, fontSize: 16, paddingVertical: 12 },
+    filterButton: { minWidth: 48, minHeight: 48, marginRight: -12, alignItems: "center", justifyContent: "center" },
+    chooseBar: {
+      paddingHorizontal: 20,
+      paddingVertical: 12,
+      backgroundColor: colors.surface,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.border,
+    },
     filters: { flexDirection: "row", flexWrap: "wrap", marginTop: 16, marginBottom: 4 },
   });

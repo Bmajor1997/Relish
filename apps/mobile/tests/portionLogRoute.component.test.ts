@@ -8,6 +8,9 @@ import { beforeEach, expect, it, vi } from "vitest";
 type Instance = {
   type: unknown;
   props: Record<string, unknown>;
+
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- react-test-renderer's own method name
+  findAll: (f: (i: Instance) => boolean) => Instance[];
   findAllByProps: (p: Record<string, unknown>) => Instance[];
 };
 type Rendered = { root: Instance; toJSON: () => unknown; unmount: () => void };
@@ -101,6 +104,12 @@ const press = async (tree: Rendered, label: string) => {
 const type_into = async (tree: Rendered, label: string, value: string) => {
   const input = tree.root.findAllByProps({ accessibilityLabel: label }).find((node) => typeof node.props.onChangeText === "function")!;
   await act(async () => (input.props.onChangeText as (text: string) => void)(value));
+};
+const open_when = async (tree: Rendered) => {
+  const line = tree.root.findAll(
+    (i) => String(i.props.accessibilityLabel).startsWith("When: ") && typeof i.props.onPress === "function",
+  )[0];
+  await act(async () => (line.props.onPress as () => void)());
 };
 const render = async (node: ReactElement) => {
   let tree!: Rendered;
@@ -260,6 +269,9 @@ it("recalculates the affected day after an entry is edited and moved", async () 
   mocks.params = { id: entry.id };
   const editor = await render(createElement(LogEntryScreen));
   await type_into(editor, "Calories eaten or drunk", "350");
+  // The day and time are one line until it is tapped.
+  expect(editor.root.findAllByProps({ accessibilityLabel: "A day earlier" })).toHaveLength(0);
+  await open_when(editor);
   await press(editor, "A day earlier");
   await press(editor, "Save changes");
   expect(mocks.back).toHaveBeenCalledOnce();
@@ -624,6 +636,7 @@ it("editing only an estimated entry's time keeps About in the entry and daily to
   mocks.app = { log };
   mocks.params = { id: entry.id };
   const screen = await render(createElement(LogEntryScreen));
+  await open_when(screen);
   await press(screen, "15 minutes earlier");
   await press(screen, "Save changes");
   expect(await log.get(entry.id)).toMatchObject({ at: "2026-12-09T11:45", estimated: true });

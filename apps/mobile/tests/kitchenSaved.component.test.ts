@@ -5,7 +5,13 @@ import { createElement, type ReactElement, type ReactNode } from "react";
 import { beforeEach, expect, it, vi } from "vitest";
 import type { SavedRecipe } from "../src/recipes/types";
 
-type Instance = { type: unknown; props: Record<string, unknown>; findAllByProps: (p: Record<string, unknown>) => Instance[] };
+type Instance = {
+  type: unknown;
+  props: Record<string, unknown>;
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- react-test-renderer's own method name
+  findAll: (f: (i: Instance) => boolean) => Instance[];
+  findAllByProps: (p: Record<string, unknown>) => Instance[];
+};
 type Rendered = { root: Instance; toJSON: () => unknown; unmount: () => void };
 const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
   act: (fn: () => void | Promise<void>) => Promise<void>;
@@ -129,32 +135,82 @@ beforeEach(() => {
   mocks.premium = true;
 });
 
-it("shows a folder button on every card that opens Move to folder, as holding the card does", async () => {
+const card = (title: string) => {
+  const found = tree.root.findAll(
+    (n) => n.props.testID === "photo-card" && typeof n.type === "string" && String(n.props.accessibilityLabel).startsWith(`${title}. `),
+  );
+  expect(found, title).toHaveLength(1);
+  return found[0];
+};
+const choose_recipes = async () => {
+  await press(control("Kitchen actions and help"));
+  await press(tree.root.findAllByProps({ title: "Select recipes" })[0]);
+};
+const sheet = () => tree.root.findAll((n) => typeof n.props.on_choose === "function")[0];
+
+it("moves one recipe by holding its card, with no folder button on the cards", async () => {
   mocks.list.mockResolvedValue([recipe("Curry"), recipe("Gimlet", "Weekend")]);
   await render();
-  const button = control("Move Curry to a folder");
-  expect(button?.props.accessibilityRole).toBe("button");
-  expect(control("Move Gimlet from Weekend to another folder")).toBeTruthy();
-  await press(button);
-  expect(tree.root.findAllByProps({ title: "Curry" }).some((n) => n.type === "FolderSheet" || typeof n.type === "function")).toBe(true);
-  // Holding the card still works the same way.
-  await act(async () => tree.unmount());
-  await render();
-  const card = tree.root.findAllByProps({ accessibilityHint: "Hold to move it to a folder" }).find((n) => typeof n.type === "string")!;
-  await act(async () => (card.props.onLongPress as () => void)());
-  expect(tree.root.findAllByProps({ title: "Curry" }).length).toBeGreaterThan(0);
+  expect(tree.root.findAll((n) => /^Move (Curry|Gimlet)/.test(String(n.props.accessibilityLabel)))).toHaveLength(0);
+  expect(card("Gimlet").props.accessibilityHint).toBe("In Weekend. Hold to move it to another folder");
+  // A screen reader has the same action by name.
+  expect(card("Curry").props.accessibilityActions).toEqual([{ name: "longpress", label: "Move to folder" }]);
+  await act(async () => (card("Curry").props.onLongPress as () => void)());
+  expect(sheet().props.title).toBe("Curry");
 });
 
-it("keeps folders part of Premium: a free account's folder button opens the paywall, not the sheet", async () => {
+it("moves several recipes at once from Select recipes, and the cards open recipes again after", async () => {
+  mocks.list.mockResolvedValue([recipe("Curry"), recipe("Gimlet", "Weekend"), recipe("Soup")]);
+  await render();
+  await choose_recipes();
+  const move = () => tree.root.findAllByProps({ label: "Move to folder" })[0];
+  expect(move().props.disabled).toBe(true);
+  expect(card("Curry").props.accessibilityRole).toBe("checkbox");
+  await press(card("Curry"));
+  await press(card("Gimlet"));
+  await press(card("Soup"));
+  await press(card("Soup"));
+  expect(card("Curry").props.accessibilityState).toEqual({ checked: true });
+  expect(card("Soup").props.accessibilityState).toEqual({ checked: false });
+  expect(shown()).toContain("2 selected");
+  expect(mocks.push).not.toHaveBeenCalled();
+  await press(move());
+  expect(sheet().props.title).toBe("2 recipes");
+  await act(async () => (sheet().props.on_choose as (f: string) => void)("Brunch"));
+  await act(async () => new Promise((r) => setTimeout(r, 0)));
+  expect(mocks.set_folder.mock.calls).toEqual([
+    ["Curry", "Brunch"],
+    ["Gimlet", "Brunch"],
+  ]);
+  expect(card("Curry").props.accessibilityRole).toBe("button");
+  expect(shown()).not.toContain("2 selected");
+});
+
+it("keeps the choice and says so when a move fails, and Cancel ends it", async () => {
+  mocks.list.mockResolvedValue([recipe("Curry")]);
+  mocks.set_folder.mockRejectedValueOnce(new Error("disk"));
+  await render();
+  await choose_recipes();
+  await press(card("Curry"));
+  await press(tree.root.findAllByProps({ label: "Move to folder" })[0]);
+  await act(async () => (sheet().props.on_choose as (f: string) => void)("Brunch"));
+  await act(async () => new Promise((r) => setTimeout(r, 0)));
+  expect(shown()).toContain("Couldn't move every recipe. Please try again.");
+  expect(shown()).toContain("1 selected");
+  await press(tree.root.findAllByProps({ label: "Cancel" })[0]);
+  expect(card("Curry").props.accessibilityRole).toBe("button");
+});
+
+it("keeps folders part of Premium: a free account gets the paywall, not the sheet or the checkboxes", async () => {
   mocks.premium = false;
   mocks.list.mockResolvedValue([recipe("Curry")]);
   await render();
-  const button = control("Move Curry to a folder");
-  expect(button?.props.accessibilityHint).toBe("Folders are part of Premium");
-  await press(button);
+  await act(async () => (card("Curry").props.onLongPress as () => void)());
   expect(mocks.push).toHaveBeenCalledWith({ pathname: "/upgrade", params: { reason: "folders" } });
-  expect(JSON.stringify(tree.toJSON())).not.toContain("Move to folder");
-  expect(tree.root.findAllByProps({ current: null })).toHaveLength(0);
+  expect(sheet()).toBeUndefined();
+  await choose_recipes();
+  expect(mocks.push).toHaveBeenCalledTimes(2);
+  expect(card("Curry").props.accessibilityRole).toBe("button");
 });
 
 it("tells loading, empty and couldn't-load apart, and Try again loads the recipes", async () => {
@@ -177,7 +233,7 @@ it("tells loading, empty and couldn't-load apart, and Try again loads the recipe
   expect(mocks.set_folder).not.toHaveBeenCalled();
   await press(tree.root.findAllByProps({ label: "Try again" })[0]);
   expect(shown()).not.toContain("Couldn't load");
-  expect(control("Move Curry to a folder")).toBeTruthy();
+  expect(card("Curry")).toBeTruthy();
 });
 
 it("keeps the recipes on screen when a later refresh fails, with Try again", async () => {
@@ -187,16 +243,15 @@ it("keeps the recipes on screen when a later refresh fails, with Try again", asy
     .mockResolvedValue([recipe("Curry")]);
   await render();
   await press(control("Kitchen actions and help"));
-  expect(shown()).toContain("Tap the folder on a recipe, or hold it");
+  expect(shown()).toContain("Hold a recipe, or choose Select recipes");
   await press(control("Close sheet"));
   // Moving reloads Saved; that reload fails.
-  await press(control("Move Curry to a folder"));
-  const sheet = tree.root.findAllByProps({ title: "Curry" }).find((n) => typeof n.props.on_choose === "function")!;
-  await act(async () => (sheet.props.on_choose as (f: string) => void)("Weeknight"));
+  await act(async () => (card("Curry").props.onLongPress as () => void)());
+  await act(async () => (sheet().props.on_choose as (f: string) => void)("Weeknight"));
   await act(async () => new Promise((r) => setTimeout(r, 0)));
   expect(mocks.set_folder).toHaveBeenCalledWith("Curry", "Weeknight");
   expect(shown()).toContain("Couldn't refresh your saved recipes");
-  expect(control("Move Curry to a folder")).toBeTruthy();
+  expect(card("Curry")).toBeTruthy();
   expect(shown()).not.toContain("No saved recipes match");
   await press(tree.root.findAllByProps({ label: "Try again" })[0]);
   expect(shown()).not.toContain("Couldn't refresh");
@@ -208,16 +263,21 @@ it("offers Add your own and a My Recipes filter that shows only the person's own
   await press(control("Kitchen actions and help"));
   await press(control("Add your own recipe"));
   expect(mocks.push).toHaveBeenCalledWith("/my-recipe");
-  const chip = tree.root.findAllByProps({ accessibilityLabel: "My Recipes, tab, 4 of 4" })[0];
-  await press(chip);
+  await press(control("Filters"));
+  await press(tree.root.findAllByProps({ label: "My Recipes" })[0]);
+  expect(control("Filters, 1 on")).toBeTruthy();
   expect(shown()).toContain("Nana's Stew");
   expect(shown()).not.toContain('"Curry"');
+  // The filter that is on stays in sight, and a tap on it shows everything again.
+  await press(tree.root.findAllByProps({ label: "My Recipes", removable: true })[0]);
+  expect(shown()).toContain('"Curry"');
 
   // With none of their own yet, the filter says how to add one.
   mocks.list.mockResolvedValue([recipe("Curry")]);
   await act(async () => tree.unmount());
   await render();
-  await press(tree.root.findAllByProps({ accessibilityLabel: "My Recipes, tab, 4 of 4" })[0]);
+  await press(control("Filters"));
+  await press(tree.root.findAllByProps({ label: "My Recipes" })[0]);
   expect(shown()).toContain("Recipes you add yourself show here");
   await press(tree.root.findAllByProps({ title: "Add your own recipe" })[0]);
   expect(mocks.push).toHaveBeenLastCalledWith("/my-recipe");

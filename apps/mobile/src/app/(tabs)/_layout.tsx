@@ -82,6 +82,14 @@ export function TabLabel({ color, children }: { color: ColorValue; children: str
   );
 }
 
+/**
+ * What a screen reader says for a tab. With a drawn label (TabLabel) the tab bar gives none of its own, and the phone
+ * would read the icon's hidden character instead. Android adds "tab, 2 of 5" itself; the iPhone needs it in words.
+ */
+export function spoken_tab(name: string, position: number): string {
+  return Platform.OS === "ios" ? `${name}, tab, ${position} of 5` : name;
+}
+
 export default function TabsLayout() {
   const { colors } = useTheme();
   // The shopping list's unticked items, on the Kitchen tab: kept current as items are added, ticked or removed.
@@ -101,11 +109,19 @@ export default function TabsLayout() {
       >
         <Tabs.Screen
           name="index"
-          options={{ title: "Home", tabBarIcon: ({ color }) => <Ionicons name="home-outline" size={26} color={color as string} /> }}
+          options={{
+            title: "Home",
+            tabBarAccessibilityLabel: spoken_tab("Home", 1),
+            tabBarIcon: ({ color }) => <Ionicons name="home-outline" size={26} color={color as string} />,
+          }}
         />
         <Tabs.Screen
           name="explore"
-          options={{ title: "Explore", tabBarIcon: ({ color }) => <Ionicons name="compass-outline" size={26} color={color as string} /> }}
+          options={{
+            title: "Explore",
+            tabBarAccessibilityLabel: spoken_tab("Explore", 2),
+            tabBarIcon: ({ color }) => <Ionicons name="compass-outline" size={26} color={color as string} />,
+          }}
         />
         <Tabs.Screen name="camera" options={{ title: "Camera", tabBarButton: () => <SnapTabButton /> }} />
         <Tabs.Screen
@@ -118,7 +134,11 @@ export default function TabsLayout() {
         />
         <Tabs.Screen
           name="settings"
-          options={{ title: "Settings", tabBarIcon: ({ color }) => <Ionicons name="settings-outline" size={26} color={color as string} /> }}
+          options={{
+            title: "Settings",
+            tabBarAccessibilityLabel: spoken_tab("Settings", 5),
+            tabBarIcon: ({ color }) => <Ionicons name="settings-outline" size={26} color={color as string} />,
+          }}
         />
       </Tabs>
       <SnapTip bottom={height} />

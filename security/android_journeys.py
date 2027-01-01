@@ -315,19 +315,24 @@ def saved_folder():
     wait_for("Saved. Tap to remove from Saved")
     back()
     kitchen("Saved")
-    tap("Move French Toast to a folder")
+    tap("Kitchen actions and help")
+    tap(re.compile("^Select recipes"))
+    tap(re.compile(r"^French Toast\. "))
+    wait_for("1 selected")
+    tap("Move to folder")
     fill("New folder name", "Brunch")
     tap(re.compile("^Move to .Brunch.$"))
-    wait_for("Move French Toast from Brunch to another folder")
+    wait_for("Brunch")
     wait_for("Synced with your account.")
     restart()
     kitchen("Saved")
-    wait_for("Move French Toast from Brunch to another folder")
+    wait_for("Brunch")
     # A cleared app is a new phone: only the server still has the recipe.
     clear()
     skip_tour()
     kitchen("Saved")
-    wait_for("Move French Toast from Brunch to another folder")
+    wait_for("Brunch")
+    tap("Brunch")
     tap(re.compile(r"^French Toast\. "))
     wait_for("Saved. Tap to remove from Saved")
 
@@ -362,7 +367,7 @@ def pantry_missing():
     for item in ("eggs", "butter", "salt", "pepper", "chives"):
         fill("Ingredient", item)
         tap("Add to pantry")
-        wait_for(f"Remove {item}")
+        wait_for(f"Edit {item}")
     scroll_to(re.compile(r"^Open Soft Scrambled Eggs\. Meal\. .*1 missing"))
     card = "Show ingredients for Soft Scrambled Eggs"
     scroll_to(card)
@@ -423,6 +428,8 @@ def daily_log():
     macros = re.compile("Protein")
     protein = text_of(macros)
     tap(ENTRY)
+    # An iPhone also lists the recipe page underneath, with its own "More servings": wait for the entry itself.
+    wait_for("Calories for this portion")
     for _ in range(4):
         tap("More servings")
     scroll_tap("Save changes")
