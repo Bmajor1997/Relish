@@ -10,7 +10,7 @@ export type StepPart = { text: string; time: boolean };
 
 const AMOUNT = "\\d+(?:\\s+\\d/\\d|\\s*[½¼¾])?";
 const UNIT = "(?:hours?|hrs?|minutes?|mins?|seconds?|secs?)";
-// "30 to 40 minutes", "1 hour 10 minutes", "1 1/2 to 2 hours", "30-minute".
+// "30 to 40 minutes", "1 hour 10 minutes", "1 1/2 to 2 hours", "30-minute". Built only from the three constants here.
 const AND_MINUTES = "\\s+(?:and\\s+)?\\d+\\s*(?:minutes?|mins?)\\b";
 // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
 const TIME = new RegExp(
