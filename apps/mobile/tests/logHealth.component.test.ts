@@ -49,6 +49,7 @@ vi.mock("react-native", () => ({
   Platform: { OS: "android" },
   View: "View",
   // A screen reader lands on the element it is given; here each element's handle is its own spoken label.
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own function name
   findNodeHandle: (node: { label?: string } | null) => node?.label ?? null,
   AccessibilityInfo: {
     isScreenReaderEnabled: vi.fn(async () => false),
