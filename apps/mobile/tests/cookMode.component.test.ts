@@ -21,13 +21,14 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 const mocks = vi.hoisted(() => ({
   current: null as unknown,
   params: {} as { servings?: string },
+  uid: "me",
   back: vi.fn(),
   awake: vi.fn(),
   vibrate: vi.fn(),
   say: vi.fn(),
   alert: vi.fn(),
 }));
-vi.mock("../src/AppContext", () => ({ useApp: () => ({ current: mocks.current }) }));
+vi.mock("../src/AppContext", () => ({ useApp: () => ({ current: mocks.current, user: { uid: mocks.uid } }) }));
 vi.mock("expo-router", () => ({ router: { back: mocks.back }, useLocalSearchParams: () => mocks.params }));
 vi.mock("expo-keep-awake", () => ({ useKeepAwake: mocks.awake }));
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
@@ -96,6 +97,7 @@ beforeEach(() => {
   vi.useFakeTimers({ now: new Date(2027, 0, 1, 18) });
   vi.clearAllMocks();
   mocks.params = {};
+  mocks.uid = "me";
   // A new recipe each time, so one test's place isn't the next one's.
   mocks.current = { status: "ready", kind: "meal", recipe: gumbo(`Gumbo ${(n += 1)}`) };
 });
@@ -180,6 +182,27 @@ it("keeps the step, the ticks and a running timer when someone leaves and comes 
   await tap("All ingredients");
   expect(ticks()[0].props.accessibilityLabel).toBe("1/2 cup vegetable oil");
   expect(ticks()[0].props.accessibilityState).toEqual({ checked: true });
+});
+
+it("keeps recipes with the same title apart, and one account's place from another's", async () => {
+  const library = gumbo("French Toast");
+  const own = { ...gumbo("French Toast"), steps: ["Soak the bread.", "Fry it.", "Serve."] };
+  const show = async (recipe: Recipe) => {
+    mocks.current = { status: "ready", kind: "meal", recipe };
+    await open();
+  };
+  await show(own);
+  await tap("Next");
+  await close();
+  await show(library);
+  expect(text_of(tree!.root)).toContain("Step 1 of 3");
+  await close();
+  await show(own);
+  expect(text_of(tree!.root)).toContain("Step 2 of 3");
+  await close();
+  mocks.uid = "someone-else";
+  await show(own);
+  expect(text_of(tree!.root)).toContain("Step 1 of 3");
 });
 
 it("keeps room for the step and Back and Next however many timers run, with the soonest first", async () => {

@@ -18,7 +18,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../AppContext";
-import { useCookSession, type CookTimer } from "../cook/cookSession";
+import { session_key_of, useCookSession, type CookTimer } from "../cook/cookSession";
 import { clock_text, shared_ingredients, step_ingredients, step_minutes, step_parts, timer_name } from "../cook/steps";
 import { possible_allergen_line } from "../recipes/allergenRisk";
 import { format_ingredient } from "../recipes/format";
@@ -31,7 +31,7 @@ import { Button, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { useKeyboardHeight } from "../ui/useKeyboardHeight";
 
 export default function CookScreen() {
-  const { current } = useApp();
+  const { current, user } = useApp();
   const { servings } = useLocalSearchParams<{ servings?: string }>();
   const { colors, type } = useTheme();
   const insets = useSafeAreaInsets();
@@ -43,7 +43,7 @@ export default function CookScreen() {
       </View>
     );
   const { recipe } = current;
-  const key = `${current.kind}|${recipe.title}`;
+  const key = session_key_of(current.kind, recipe, user?.uid);
   return (
     <Cooking key={key} session_key={key} recipe={recipe} servings={Math.max(1, Math.min(50, Number(servings) || recipe.servings || 1))} />
   );

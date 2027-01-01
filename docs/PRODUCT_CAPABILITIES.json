@@ -695,6 +695,14 @@
           "RELISH-EXPLORE-001-A12",
           "RELISH-EXPLORE-001-A13"
         ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "keeps recipes with the same title apart, and one account's place from another's",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A14"
+        ]
       }
     ],
     "dimensions": [
