@@ -289,6 +289,14 @@
           "screen"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A8",
+        "text": "A screen reader says each bottom tab's name, never the icon's hidden character",
+        "covers": [
+          "accessibility"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -368,6 +376,22 @@
         "runner": "separate",
         "criteria": [
           "RELISH-EXPLORE-001-A7"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/tabNames.component.test.ts",
+        "case": "gives every bottom tab a spoken name that starts with its word on an iPhone",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A8"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/tabNames.component.test.ts",
+        "case": "gives every bottom tab a spoken name on Android, which adds the position itself",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A8"
         ]
       }
     ],
