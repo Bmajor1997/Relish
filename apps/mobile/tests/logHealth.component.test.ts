@@ -16,7 +16,7 @@ type Instance = {
 type Rendered = { root: Instance; toJSON: () => unknown; unmount: () => void };
 const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
   act: (fn: () => void | Promise<void>) => Promise<void>;
-  create: (node: ReactElement) => Rendered;
+  create: (node: ReactElement, options?: { createNodeMock: (node: ReactElement) => unknown }) => Rendered;
 };
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
@@ -48,7 +48,13 @@ vi.mock("react-native", () => ({
   Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   Platform: { OS: "android" },
   View: "View",
-  AccessibilityInfo: { isScreenReaderEnabled: vi.fn(async () => false), announceForAccessibility: vi.fn() },
+  // A screen reader lands on the element it is given; here each element's handle is its own spoken label.
+  findNodeHandle: (node: { label?: string } | null) => node?.label ?? null,
+  AccessibilityInfo: {
+    isScreenReaderEnabled: vi.fn(async () => false),
+    announceForAccessibility: vi.fn(),
+    setAccessibilityFocus: mocks.focus_on,
+  },
   Text: "Text",
   TextInput: "TextInput",
   Pressable: "Pressable",
@@ -94,7 +100,6 @@ vi.mock("../src/ui/theme", async () => {
     Notice: ({ children }: { children: string }) => h("Text", null, children),
   };
 });
-vi.mock("../src/ui/a11yFocus", () => ({ focus_on: mocks.focus_on }));
 vi.mock("../src/AppContext", () => ({ useApp: () => mocks.app }));
 vi.mock("../src/paywall/usePremium", () => ({ usePremium: () => ({ premium: mocks.premium, require_premium: async () => true }) }));
 
@@ -132,7 +137,9 @@ const type_into = async (tree: Rendered, label: string, value: string) => {
 const render = async (node: ReactElement) => {
   let tree!: Rendered;
   await act(async () => {
-    tree = create(node);
+    tree = create(node, {
+      createNodeMock: (made) => ({ label: (made.props as { accessibilityLabel?: string }).accessibilityLabel }),
+    });
   });
   return tree;
 };
@@ -219,7 +226,7 @@ it("moves a screen reader to + when the last glass is taken back and − goes aw
   expect(mocks.focus_on).not.toHaveBeenCalled();
   await press(tree, "Remove a glass of water");
   expect(text(tree)).toContain("Water 0 glasses");
-  expect(mocks.focus_on).toHaveBeenCalledTimes(1);
+  expect(mocks.focus_on.mock.calls).toEqual([["Add a glass of water"]]);
 });
 
 it("keeps water logged before a glass-size change at its own size", async () => {
