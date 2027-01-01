@@ -6,13 +6,14 @@ import { ALL_PAIRINGS, tonights_pick, type Pairing } from "../recipes/shelves";
 import type { Recipe } from "../recipes/types";
 import { health_facts } from "./facts";
 import { goal_score, type HealthGoal } from "./goals";
-import type { TonightDrink } from "./pairing";
+import { drink_for_night, type TonightDrink } from "./pairing";
+import { pantry_choices, type PantryPairing } from "./pantryDrinks";
 
 /** How many pairings, from the day's own, the goals may choose between. */
 const GOAL_WINDOW = 3;
 
 /** Picks among the day's pairing and the next ones by `score`; the earliest wins a tie, so no goals means no change. */
-export function pick_with_goals(day: number, score: (pairing: Pairing) => number, pairings: readonly Pairing[] = ALL_PAIRINGS): Pairing {
+export function pick_with_goals<P extends Pairing>(day: number, score: (pairing: P) => number, pairings: readonly P[]): P {
   const start = (((day % pairings.length) + pairings.length) % pairings.length) as number;
   let best = pairings[start];
   let best_score = score(best);
@@ -35,9 +36,18 @@ export function pairing_score(pairing: Pairing, goals: readonly HealthGoal[]): n
   }, 0);
 }
 
-/** Tonight's pairing for these goals. */
-export function tonights_pick_for(day: number, goals: readonly HealthGoal[]): Pairing {
-  return goals.length ? pick_with_goals(day, (p) => pairing_score(p, goals)) : tonights_pick(day);
+/**
+ * Tonight's pairing for these goals. On a night for an everyday drink, something to drink in the `pantry` comes first,
+ * with a meal that goes with it; with several, they take turns.
+ */
+export function tonights_pick_for(day: number, goals: readonly HealthGoal[], pantry: readonly string[] = []): Pairing | PantryPairing {
+  const choices = drink_for_night(day, goals) === "everyday" ? pantry_choices(pantry) : [];
+  if (choices.length) {
+    const turn = ((day % choices.length) + choices.length) % choices.length;
+    // Counted in full rounds, so each drink also works through its own meals.
+    return pick_with_goals(Math.floor(day / choices.length), (p) => pairing_score(p, goals), choices[turn]);
+  }
+  return goals.length ? pick_with_goals(day, (p) => pairing_score(p, goals), ALL_PAIRINGS) : tonights_pick(day);
 }
 
 /** The drink Tonight's pick suggests: what to call it, its recipe and its photo (null until an everyday drink has one). */

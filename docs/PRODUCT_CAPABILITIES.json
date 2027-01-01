@@ -315,6 +315,15 @@
           "accessibility"
         ],
         "method": "journey"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A11",
+        "text": "On a night for an everyday drink, Tonight's pick starts from something to drink in the person's pantry and a meal that goes with it",
+        "covers": [
+          "screen",
+          "integration"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -458,6 +467,38 @@
         "runner": "iphone",
         "criteria": [
           "RELISH-EXPLORE-001-A10"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/healthTonight.test.ts",
+        "case": "chooses a meal that goes with the orange juice in the pantry, and not the same one every time",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A11"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/healthTonight.test.ts",
+        "case": "leaves the pick alone with nothing to drink in the pantry, and on cocktail nights",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A11"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/homeTonight.component.test.ts",
+        "case": "names juice from the pantry beside the meal, with no recipe to open, and plans only the meal",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A11"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/homeRows.component.test.ts",
+        "case": "starts Tonight's pick from the pantry, and waits for the pantry instead of changing the card",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A11"
         ]
       }
     ],

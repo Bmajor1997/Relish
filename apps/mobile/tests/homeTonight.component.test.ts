@@ -67,9 +67,9 @@ const drink = drink_on(now);
 const drink_words = `${drink.version === "alcohol-free" ? "alcohol-free " : ""}${drink.name}`;
 let tree: Tree;
 const text_of = (node: Node | string): string => (typeof node === "string" ? node : node.children.map(text_of).join(""));
-const render = (on = now) =>
+const render = (on = now, pairing_shown: typeof pairing = pairing) =>
   act(async () => {
-    tree = create(createElement(TonightCard, { pairing, now: on, saved_items: [], on_plan_change: mocks.changed }));
+    tree = create(createElement(TonightCard, { pairing: pairing_shown, now: on, saved_items: [], on_plan_change: mocks.changed }));
   });
 const tap = (label: string) =>
   act(async () => {
@@ -136,6 +136,17 @@ it("suggests an everyday drink on most evenings, with a plain glass until it has
   expect([opened.bundled_id, opened.kind, opened.recipe.cocktail.alcoholic]).toEqual([everyday.id, "cocktail", false]);
   await tap(`Add ${pairing.meal.name} to tonight's plan`);
   expect((await mocks.plan!.list()).map((entry) => entry.recipe.title)).toContain(everyday.name);
+});
+it("names juice from the pantry beside the meal, with no recipe to open, and plans only the meal", async () => {
+  const { tonights_pick_for } = await import("../src/health/tonight");
+  const evening = evening_with("everyday");
+  const pick = tonights_pick_for(local_day(evening), [], ["Orange juice"]);
+  await render(evening, pick);
+  expect(text_of(tree.root)).toContain(`${pick.meal.name}, with orange juice`);
+  expect(text_of(tree.root)).toContain("In your pantry: Orange juice");
+  expect(tree.root.findAll((node) => /recipe, Drink$/.test(String(node.props.accessibilityLabel)))).toHaveLength(0);
+  await tap(`Add ${pick.meal.name} to tonight's plan`);
+  expect((await mocks.plan!.list()).map((entry) => entry.kind)).toEqual(["meal"]);
 });
 it("still suggests the cocktail on a cocktail evening", async () => {
   await render(cocktail_night);

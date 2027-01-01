@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 // eslint-disable-next-line @typescript-eslint/naming-convention -- expo-asset's own method name
 vi.mock("expo-asset", () => ({ Asset: { fromModule: () => ({}) } }));
-const { ALL_PAIRINGS, tonights_pick } = await import("../src/recipes/shelves");
+const { ALL_PAIRINGS, local_day, tonights_pick } = await import("../src/recipes/shelves");
 const { pairing_score, pick_with_goals, tonights_drink, tonights_pick_for } = await import("../src/health/tonight");
 const { bundled_recipe } = await import("../src/recipes/bundled");
 const { drink_for_night } = await import("../src/health/pairing");
@@ -66,5 +66,75 @@ describe("everyday drinks", () => {
   it("are each paired with a meal, and known by name", () => {
     expect(new Set(ALL_PAIRINGS.map((p) => p.everyday.id))).toEqual(new Set(EVERYDAY_DRINK_IDS));
     expect([is_everyday_drink("Mint Lemonade"), is_everyday_drink("Negroni")]).toEqual([true, false]);
+  });
+});
+
+describe("Tonight's pick from the pantry", () => {
+  // Monday 4 January 2027: a night for an everyday drink. Friday the 8th is a cocktail night.
+  const monday = local_day(new Date(2027, 0, 4, 18));
+  const everyday_nights = Array.from({ length: 70 }, (_, i) => monday + i).filter((day) => drink_for_night(day, []) === "everyday");
+  const pantry_of = (day: number, pantry: string[]) => {
+    const pick = tonights_pick_for(day, [], pantry);
+    return "pantry" in pick ? { ...pick.pantry, meal: pick.meal.id, drink: pick.everyday.id } : null;
+  };
+  it("chooses a meal that goes with the orange juice in the pantry, and not the same one every time", () => {
+    const picks = everyday_nights.map((day) => pantry_of(day, ["Eggs", "Orange juice", "Milk"]));
+    expect(picks.every((pick) => pick?.pour === "orange juice" && pick.item === "Orange juice")).toBe(true);
+    expect(new Set(picks.map((pick) => pick!.meal)).size).toBeGreaterThanOrEqual(5);
+  });
+  it("suggests an everyday drink the pantry has the main ingredient for, with a meal paired with it", () => {
+    for (const [item, drink] of [
+      ["Mangoes", "mango-lime-cooler"],
+      ["Mango", "mango-lime-cooler"],
+      ["Fresh strawberries", "strawberry-lemonade"],
+      ["2 lemons", "mint-lemonade"],
+      ["Green tea bags", "iced-green-tea"],
+      ["Dried hibiscus flowers", "hibiscus-iced-tea"],
+    ])
+      expect(pantry_of(monday, [item]), item).toMatchObject({ item, pour: null, drink });
+  });
+  it("lets several drinks in the pantry take turns", () => {
+    const seen = everyday_nights.map((day) => pantry_of(day, ["Cola", "Apple juice", "Lemons"])?.item);
+    expect(new Set(seen)).toEqual(new Set(["Cola", "Apple juice", "Lemons"]));
+  });
+  it("leaves the pick alone with nothing to drink in the pantry, and on cocktail nights", () => {
+    const nothing = [
+      "Milk",
+      "Chicken breast",
+      "spinach",
+      "Lemon pepper",
+      "Orange juice concentrate",
+      "Hard lemonade",
+      "Dried mango",
+      "Ginger beer mix",
+    ];
+    for (const day of everyday_nights) expect(tonights_pick_for(day, [], nothing)).toBe(tonights_pick(day));
+    expect(tonights_pick_for(monday + 4, [], ["Orange juice"])).toBe(tonights_pick(monday + 4));
+  });
+  it("only names meals that Tonight's pick has", async () => {
+    const { pantry_choices } = await import("../src/health/pantryDrinks");
+    for (const drink of [
+      "orange juice",
+      "apple juice",
+      "cranberry juice",
+      "grape juice",
+      "pineapple juice",
+      "mango nectar",
+      "pomegranate juice",
+      "lemonade",
+      "iced tea",
+      "ginger ale",
+      "ginger beer",
+      "root beer",
+      "Coke",
+      "Sprite",
+      "orange soda",
+      "coconut water",
+      "seltzer",
+    ]) {
+      const choices = pantry_choices([drink]);
+      expect(choices, drink).toHaveLength(1);
+      expect(choices[0].length, drink).toBeGreaterThanOrEqual(4);
+    }
   });
 });
