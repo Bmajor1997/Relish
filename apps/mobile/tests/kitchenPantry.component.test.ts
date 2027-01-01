@@ -70,6 +70,7 @@ vi.mock("react-native", () => ({
 }));
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 vi.mock("../src/ui/theme", () => ({
+  fonts: {},
   useTheme: () => ({ colors: {}, type: {} }),
   useThemedStyles: (f: (c: object) => unknown) => f({}),
   Button: (props: { label: string }) => createElement("Button", props),

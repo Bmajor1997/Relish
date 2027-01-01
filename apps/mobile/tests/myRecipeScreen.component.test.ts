@@ -269,6 +269,38 @@ it("changes an own recipe in place, and deletes it only after asking", async () 
   expect(mocks.navigate).toHaveBeenCalledWith({ pathname: "/saved", params: { section: "saved", at: expect.any(String) } });
 });
 
+it("shows the journal in the form when the recipe's photo is gone from the phone, without dropping the photo on save", async () => {
+  mocks.params = { id: "own1" };
+  mocks.find.mockResolvedValue({
+    id: "own1",
+    kind: "meal",
+    mine: true,
+    photo_uri: "file:///kept/gone.jpg",
+    recipe: {
+      title: "Nana's Stew",
+      description: "",
+      servings: 6,
+      prep_minutes: 0,
+      cook_minutes: 0,
+      ingredients: [{ amount: "2", unit: "lb", item: "beef chuck" }],
+      steps: ["Simmer."],
+      allergens: [],
+      cocktail: null,
+      note: "",
+    },
+  });
+  await render();
+  const engraved = () =>
+    tree.root.findAllByProps({ testID: "own-recipe-cover-name" }).map((node) => String(node.props.children).replace(/\n/g, " "));
+  const photo = () => tree.root.findAllByProps({ accessibilityLabel: "Photo of Nana's Stew" });
+  expect(engraved()).toEqual([]);
+  await act(async () => (photo()[0].props.onError as () => void)());
+  expect(engraved()).toEqual(["Nana's Stew"]);
+  expect(photo()).toHaveLength(0);
+  await press("Save changes");
+  expect(mocks.save_own.mock.calls[0][2]).toEqual({ id: "own1" });
+});
+
 it("lets a free account add 3 of its own recipes: at the limit it says so, and saving opens Premium with the form kept", async () => {
   mocks.premium = false;
   mocks.photos_left = 3;

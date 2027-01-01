@@ -517,6 +517,15 @@
           "screen"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-OWN-001-A5",
+        "text": "A personal recipe without a photo, or whose photo is gone from the phone, shows the same journal cover in Meal plan, on Pantry's matches, on Home's dinner for tonight, when opened and when edited, and the app's own dishes never do",
+        "covers": [
+          "screen",
+          "recovery"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -526,6 +535,46 @@
       "apps/mobile/src/saved/ownRecipeCoverLayout.ts"
     ],
     "verification": [
+      {
+        "path": "apps/mobile/tests/ownRecipePreview.component.test.ts",
+        "case": "shows the journal for a personal recipe in Meal plan and Pantry, its photo once added, and the journal again once removed",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-OWN-001-A5"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/ownRecipePreview.component.test.ts",
+        "case": "never puts the journal on the app's own dishes or on a recipe made with AI",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-OWN-001-A5"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/homeTonight.component.test.ts",
+        "case": "shows the recipe journal for a planned personal dinner, and never on the app's own suggestion",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-OWN-001-A5"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/recipeFixes.component.test.ts",
+        "case": "shows the journal on a personal recipe's page when its own photo is gone from the phone",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-OWN-001-A5"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/myRecipeScreen.component.test.ts",
+        "case": "shows the journal in the form when the recipe's photo is gone from the phone, without dropping the photo on save",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-OWN-001-A5"
+        ]
+      },
       {
         "path": "apps/mobile/tests/kitchenSaved.component.test.ts",
         "case": "uses the personal cover as a fallback after trying the user's own photo",

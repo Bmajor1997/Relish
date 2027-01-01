@@ -961,6 +961,19 @@ it("engraves the recipe name on the default cover when opening a personal recipe
   expect(names.map((item) => String(item.props.children).replace(/\n/g, " "))).toEqual(["Test Hake Stew"]);
 });
 
+it("shows the journal on a personal recipe's page when its own photo is gone from the phone", async () => {
+  const own = { ...PASTA, title: "Test Hake Stew" };
+  const uri = "file:///kept/gone.jpg";
+  await open(ready(own, "meal", { guesses: [], savedId: "own1", mine: true, localPhoto: uri }));
+  const engraved = () => tree!.root.findAllByProps({ testID: "own-recipe-cover-name" }).map((item) => String(item.props.children));
+  const photo = () => tree!.root.findAll((i) => (i.props.source as { uri?: string } | undefined)?.uri === uri)[0];
+  expect(photo()).toBeTruthy();
+  expect(engraved()).toEqual([]);
+  await act(async () => (photo().props.onError as () => void)());
+  expect(engraved().map((name) => name.replace(/\n/g, " "))).toEqual(["Test Hake Stew"]);
+  expect(photo()).toBeUndefined();
+});
+
 describe("the Lighter version", () => {
   const stroganoff = async () => {
     const { parse_recipe } = await import("../src/recipes/parse");

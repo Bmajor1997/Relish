@@ -42,6 +42,8 @@ export default function MyRecipeScreen() {
   const [form, set_form] = useState<OwnRecipeForm>(EMPTY_FORM);
   const [loaded, set_loaded] = useState(editing_id === null);
   // The photo on screen: a new one to keep, the one it was saved with, or none. `changed` says whether to save it.
+  /** A photo that can't be loaded (its file is gone): the journal shows in its place, and the recipe keeps the photo. */
+  const [failed_photo, set_failed_photo] = useState<string | null>(null);
   const [photo, set_photo] = useState<{ uri: string | null; changed: boolean }>({ uri: null, changed: false });
   const [camera, set_camera] = useState<CameraFor>(null);
   const [reading, set_reading] = useState(false);
@@ -424,8 +426,13 @@ export default function MyRecipeScreen() {
 
         <Text style={[type.label, { marginTop: 16 }]}>PHOTO (OPTIONAL)</Text>
         <View style={styles.photoRow}>
-          {photo.uri ? (
-            <Image source={{ uri: photo.uri }} style={styles.photo} accessibilityLabel={`Photo of ${form.title || "your recipe"}`} />
+          {photo.uri && photo.uri !== failed_photo ? (
+            <Image
+              source={{ uri: photo.uri }}
+              style={styles.photo}
+              onError={() => set_failed_photo(photo.uri)}
+              accessibilityLabel={`Photo of ${form.title || "your recipe"}`}
+            />
           ) : (
             <View style={styles.photo}>
               <OwnRecipeCover title={form.title} width={96} height={96} />
