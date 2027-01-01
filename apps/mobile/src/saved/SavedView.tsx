@@ -121,7 +121,9 @@ export function SavedView() {
     try {
       await Share.share({
         title: "My Relish recipes",
-        message: items.map((item) => recipe_as_text(item.ai ? with_ingredient_allergens(item.recipe) : item.recipe)).join("\n\n—\n\n"),
+        message: items
+          .map((item) => recipe_as_text(item.ai ? with_ingredient_allergens(item.recipe) : item.recipe, { mine: item.mine }))
+          .join("\n\n—\n\n"),
       });
     } catch {
       // Closing the share sheet isn't a problem worth a message.

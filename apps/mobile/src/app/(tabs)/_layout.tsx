@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Tabs, usePathname } from "expo-router";
-import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { Platform, Pressable, StyleSheet, Text, View, type ColorValue } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useCamera } from "../../camera/CameraProvider";
 import { kitchen_dot, kitchen_tab_label } from "../../home/kitchenStatus";
@@ -33,7 +33,7 @@ function SnapTabButton() {
         style={({ pressed }) => [styles.pill, pressed_style(pressed)]}
       >
         <Ionicons name="camera" size={22} color={colors.accentText} />
-        <Text style={styles.label} maxFontSizeMultiplier={1.4}>
+        <Text style={styles.label} maxFontSizeMultiplier={1.2} numberOfLines={1}>
           Snap
         </Text>
       </Pressable>
@@ -72,6 +72,16 @@ export function KitchenIcon({ color, dot }: { color: string; dot: boolean }) {
   );
 }
 
+/** A tab's word, on one line. Five share the phone's width, so it grows a little with the phone's text size and then
+ * stops, rather than being cut to "Kitch…". Screen readers use the tab's own label. */
+export function TabLabel({ color, children }: { color: ColorValue; children: string }) {
+  return (
+    <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ color, fontSize: 12, fontWeight: "600" }}>
+      {children}
+    </Text>
+  );
+}
+
 export default function TabsLayout() {
   const { colors } = useTheme();
   // The shopping list's unticked items, on the Kitchen tab: kept current as items are added, ticked or removed.
@@ -85,7 +95,7 @@ export default function TabsLayout() {
           tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border, height, paddingTop: 8 },
           tabBarActiveTintColor: colors.accentInk,
           tabBarInactiveTintColor: colors.muted,
-          tabBarLabelStyle: { fontSize: 12, fontWeight: "600" },
+          tabBarLabel: TabLabel,
           sceneStyle: { backgroundColor: colors.background },
         }}
       >

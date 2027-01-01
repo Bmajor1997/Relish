@@ -136,6 +136,15 @@
           "recovery"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-PHOTO-001-A4",
+        "text": "Turning the camera permission on in the phone's Settings starts the camera on return, without closing the app",
+        "covers": [
+          "screen",
+          "recovery"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -189,6 +198,14 @@
         "runner": "iphone",
         "criteria": [
           "RELISH-PHOTO-001-A1"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cameraOpens.component.test.ts",
+        "case": "starts the camera after its permission is turned on in the phone's Settings",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PHOTO-001-A4"
         ]
       }
     ],
@@ -255,6 +272,15 @@
           "screen"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A6",
+        "text": "With large text, tab words and the recipe page's main button stay whole",
+        "covers": [
+          "screen",
+          "accessibility"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -310,6 +336,22 @@
         "runner": "separate",
         "criteria": [
           "RELISH-EXPLORE-001-A5"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/segmentedTabs.component.test.ts",
+        "case": "keeps a one-word tab on one line with large text, so it is never split",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A6"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/recipeFixes.component.test.ts",
+        "case": "gives the servings their own line with large text, so Start cooking isn't squeezed beside them",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A6"
         ]
       }
     ],
@@ -526,6 +568,14 @@
           "recovery"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-OWN-001-A6",
+        "text": "A personal recipe whose times were left blank is never said to need no cooking",
+        "covers": [
+          "screen"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -633,6 +683,22 @@
         "runner": "separate",
         "criteria": [
           "RELISH-OWN-001-A3"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/kitchenSaved.component.test.ts",
+        "case": "shows no time on a personal recipe whose times were left blank, and never calls it no cooking",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-OWN-001-A6"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/ownRecipeTimes.test.ts",
+        "case": "doesn't tell people a shared recipe needs no cooking when its times were left blank",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-OWN-001-A6"
         ]
       }
     ],
@@ -768,6 +834,15 @@
           "recovery"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-PLAN-001-A4",
+        "text": "A shopping message on a recipe goes once the person leaves the recipe",
+        "covers": [
+          "screen",
+          "integration"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -815,6 +890,14 @@
         "criteria": [
           "RELISH-PLAN-001-A1",
           "RELISH-PLAN-001-A2"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/recipeJourney.component.test.ts",
+        "case": "drops the shopping message once the person leaves the recipe, when the list may have been cleared since",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PLAN-001-A4"
         ]
       }
     ],
@@ -929,6 +1012,15 @@
           "screen"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-LOG-001-A11",
+        "text": "A day with nothing logged reads 0 grams everywhere, and taking back the last glass keeps a screen reader on the water row",
+        "covers": [
+          "screen",
+          "accessibility"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -1037,6 +1129,22 @@
         "runner": "separate",
         "criteria": [
           "RELISH-LOG-001-A10"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/logHealth.component.test.ts",
+        "case": "says 0 grams, not unknown, for a day with nothing logged, as the bars show",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-LOG-001-A11"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/logHealth.component.test.ts",
+        "case": "moves a screen reader to + when the last glass is taken back and − goes away",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-LOG-001-A11"
         ]
       }
     ],

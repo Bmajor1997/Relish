@@ -16,12 +16,13 @@ type Instance = {
 type Rendered = { root: Instance; toJSON: () => unknown; unmount: () => void };
 const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
   act: (fn: () => void | Promise<void>) => Promise<void>;
-  create: (node: ReactElement) => Rendered;
+  create: (node: ReactElement, options?: { createNodeMock: (node: ReactElement) => unknown }) => Rendered;
 };
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
 const mocks = vi.hoisted(() => ({
   push: vi.fn(),
+  focus_on: vi.fn(),
   back: vi.fn(),
   navigate: vi.fn(),
   params: {} as Record<string, string>,
@@ -47,7 +48,14 @@ vi.mock("react-native", () => ({
   Keyboard: { dismiss: () => undefined, addListener: () => ({ remove: () => undefined }) },
   Platform: { OS: "android" },
   View: "View",
-  AccessibilityInfo: { isScreenReaderEnabled: vi.fn(async () => false), announceForAccessibility: vi.fn() },
+  // A screen reader lands on the element it is given; here each element's handle is its own spoken label.
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own function name
+  findNodeHandle: (node: { label?: string } | null) => node?.label ?? null,
+  AccessibilityInfo: {
+    isScreenReaderEnabled: vi.fn(async () => false),
+    announceForAccessibility: vi.fn(),
+    setAccessibilityFocus: mocks.focus_on,
+  },
   Text: "Text",
   TextInput: "TextInput",
   Pressable: "Pressable",
@@ -130,7 +138,9 @@ const type_into = async (tree: Rendered, label: string, value: string) => {
 const render = async (node: ReactElement) => {
   let tree!: Rendered;
   await act(async () => {
-    tree = create(node);
+    tree = create(node, {
+      createNodeMock: (made) => ({ label: (made.props as { accessibilityLabel?: string }).accessibilityLabel }),
+    });
   });
   return tree;
 };
@@ -146,6 +156,7 @@ const settle = () => act(async () => new Promise((r) => setTimeout(r, 0)));
 
 beforeEach(() => {
   mocks.push.mockReset();
+  mocks.focus_on.mockReset();
   mocks.params = {};
 });
 
@@ -204,6 +215,19 @@ it("shows today's macros as bars, water as its own row with + and Undo, and the 
   expect(text(tree)).toContain("Water 0 glasses");
   expect(tree.root.findAllByProps({ accessibilityLabel: "Remove a glass of water" })).toHaveLength(0);
   expect(text(tree)).not.toMatch(/Weekly summary|Monday to Sunday|This week/);
+});
+
+it("moves a screen reader to + when the last glass is taken back and − goes away", async () => {
+  await a_logged_day();
+  const tree = await render(with_settings(true, 8));
+  await settle();
+  await press(tree, "Add a glass of water");
+  await press(tree, "Add a glass of water");
+  await press(tree, "Remove a glass of water");
+  expect(mocks.focus_on).not.toHaveBeenCalled();
+  await press(tree, "Remove a glass of water");
+  expect(text(tree)).toContain("Water 0 glasses");
+  expect(mocks.focus_on.mock.calls).toEqual([["Add a glass of water"]]);
 });
 
 it("keeps water logged before a glass-size change at its own size", async () => {
@@ -1154,4 +1178,15 @@ it("keeps historical entries available and editable day by day", async () => {
   await act(async () => (yesterday.props.onPress as () => void)());
   expect(mocks.push).toHaveBeenCalledWith(expect.objectContaining({ pathname: "/log-entry" }));
   expect(text(tree)).not.toContain("Weekly summary");
+});
+
+it("says 0 grams, not unknown, for a day with nothing logged, as the bars show", async () => {
+  const log = create_portion_log(memory_storage(), "u1");
+  await log.set_goals({ daily: 2000 });
+  mocks.app = { log, set_current: vi.fn() };
+  const tree = await render(with_settings(true));
+  await settle();
+  const spoken = (tree.root.findAllByProps({ testID: "calorie-bar" })[0].props.accessibilityValue as { text: string }).text;
+  expect(spoken).toContain("0 of 2,000 calories");
+  expect(spoken).not.toContain("not known");
 });

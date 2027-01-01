@@ -461,7 +461,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   // (that question was a pop-up some Android phones never drew, so Share looked like it did nothing).
   const share_recipe = async () => {
     const rating = await ratings?.get(kind, dishName).catch(() => null);
-    const message = recipe_as_text(recipe, { servings, diet, note: rating?.note, store_url: STORE_URL });
+    const message = recipe_as_text(recipe, { servings, mine, diet, note: rating?.note, store_url: STORE_URL });
     const photo = bundled_cover_id ? null : current.localPhoto;
     const share_text = () => void Share.share({ message }).catch(() => undefined);
     if (!photo) return share_text();
@@ -977,13 +977,15 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
   // stepper gets compact, so Start cooking keeps its words on one line.
   const compact_save = width < 440;
   const tight = width < 360;
+  // With large text the servings get their own line, so "Start cooking" keeps whole words.
+  const stack_bar = fontScale > 1.3;
   const step_size = tight ? 36 : compact_save ? 40 : undefined;
   const start_label = kind === "cocktail" ? "Start mixing" : "Start cooking";
   const footer = (
     <View style={[styles.bottomBar, { position: "relative", paddingBottom: insets.bottom + 12 }]}>
       {plan_actions.panel}
       {save_problem && <Notice tone="error">{save_problem}</Notice>}
-      <View style={styles.bottomRow}>
+      <View testID="recipe-bar" style={[styles.bottomRow, stack_bar && styles.bottomStack]}>
         <View style={[styles.stepper, compact_save && { gap: 4 }]}>
           {/* A version written as a sentence keeps its amounts in the method, which can't be scaled: its yield is fixed. */}
           {fixed_yield ? null : (
@@ -1006,7 +1008,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             <RoundButton icon="add" label="More servings" small size={step_size} onPress={() => set_servings(Math.min(50, servings + 1))} />
           )}
         </View>
-        <View style={styles.actionsRow}>
+        <View style={[styles.actionsRow, stack_bar && styles.actionsStack]}>
           {mine && current.savedId ? (
             <Pressable
               accessibilityRole="button"
@@ -1041,7 +1043,7 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
             accessibilityLabel={start_label}
             accessibilityHint="Opens the steps one at a time, for your servings"
             onPress={() => router.push({ pathname: "/cook", params: { servings: String(servings) } })}
-            style={({ pressed }) => [styles.start, pressed_style(pressed)]}
+            style={({ pressed }) => [styles.start, stack_bar && { flex: 1 }, pressed_style(pressed)]}
           >
             <Text style={styles.startText}>{start_label}</Text>
           </Pressable>
@@ -1698,6 +1700,8 @@ const create_styles = (colors: Palette) =>
       borderTopColor: colors.border,
     },
     bottomRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+    bottomStack: { flexDirection: "column", gap: 8 },
+    actionsStack: { alignSelf: "stretch" },
     statusBand: { position: "absolute", top: 0, left: 0, right: 0, backgroundColor: colors.background },
     stepper: { flexDirection: "row", alignItems: "center", gap: 12 },
     servings: { color: colors.text, fontSize: 16, fontWeight: "600", minWidth: 74, textAlign: "center" },

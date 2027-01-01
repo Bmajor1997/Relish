@@ -58,7 +58,7 @@ type Props = {
 export function CameraSheet({ visible, onClose, onPhoto, message, footnote, onViewUsage, confirm_label = "Find recipe" }: Props) {
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const [permission, request_permission] = useCameraPermissions();
+  const [permission, request_permission, read_permission] = useCameraPermissions();
   const camera = useRef<CameraView>(null);
   const [mounted, set_mounted] = useState(visible);
   const [reduceMotion, set_reduce_motion] = useState(false);
@@ -115,6 +115,15 @@ export function CameraSheet({ visible, onClose, onPhoto, message, footnote, onVi
     });
     return () => sub.remove();
   }, []);
+  // The permission can change while the app is in the background (turned on in the phone's Settings), so it is read
+  // again each time the app comes back and each time the camera opens, never only once.
+  const read_again = useRef(read_permission);
+  useEffect(() => {
+    read_again.current = read_permission;
+  }, [read_permission]);
+  useEffect(() => {
+    if (active && visible) void read_again.current().catch(() => undefined);
+  }, [active, visible]);
 
   const area = camera_area({ permission, taken: Boolean(taken), active, ready, failed, timed_out });
   // A preview that doesn't start in time is reported instead of staying black.
