@@ -17,6 +17,19 @@ it("reads the times a step names, the shorter end of a range", () => {
     ["Cook 8 to 10 minutes. Add the garlic and cook 1 minute.", [8, 1]],
     ["Cook exactly 6 1/2 minutes.", [6.5]],
     ["Rest 15 minutes before carving.", [15]],
+    // Every way to write part of an hour in someone's own recipe.
+    ["Simmer for 1/2 hour.", [30]],
+    ["Simmer for ½ hour.", [30]],
+    ["Simmer 1/2 to 3/4 hour.", [30]],
+    ["Simmer 1½ hours.", [90]],
+    ["Simmer 1-1/2 hours.", [90]],
+    ["Simmer 1 and 1/2 hours.", [90]],
+    ["Simmer 1.5 hours.", [90]],
+    ["Simmer 2-3 hours.", [120]],
+    ["Simmer 1/2-hour.", [30]],
+    // An amount it can't read offers nothing, never a part of it.
+    ["Simmer 1:30 hours.", []],
+    ["Simmer 1,5 hours.", []],
     // Nothing to count down.
     ["Whisk for 30 seconds.", []],
     ["Bake, basting every 15 minutes.", []],

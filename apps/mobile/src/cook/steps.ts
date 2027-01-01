@@ -8,13 +8,16 @@ import type { Ingredient } from "../recipes/types";
 /** A piece of a step: plain words, or a time in it. */
 export type StepPart = { text: string; time: boolean };
 
-const AMOUNT = "\\d+(?:\\s+\\d/\\d|\\s*[½¼¾])?";
+// "1/2", "1 1/2", "1-1/2", "1 and 1/2", "1.5", "1½", "½". A longer way to write an amount is tried before a shorter one.
+const FRACTION = "(?:\\d+[/⁄]\\d+|[½¼¾⅓⅔])";
+const AMOUNT = `(?:\\d+(?:\\s+and\\s+|[\\s-]+)?${FRACTION}|${FRACTION}|\\d+(?:\\.\\d+)?)`;
 const UNIT = "(?:hours?|hrs?|minutes?|mins?|seconds?|secs?)";
-// "30 to 40 minutes", "1 hour 10 minutes", "1 1/2 to 2 hours", "30-minute". Built only from the three constants here.
+// "30 to 40 minutes", "1 hour 10 minutes", "1 1/2 to 2 hours", "30-minute". Built only from the constants here.
 const AND_MINUTES = "\\s+(?:and\\s+)?\\d+\\s*(?:minutes?|mins?)\\b";
+// A time never starts inside a number, so the "2 hour" of an amount this can't read isn't offered as 2 hours.
 // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
 const TIME = new RegExp(
-  `\\b(${AMOUNT})(?:\\s*(?:to|-|–)\\s*${AMOUNT})?[\\s-]*(${UNIT})\\b(${AND_MINUTES})?(?:\\s+to\\s+${AMOUNT}\\s*${UNIT}\\b(?:${AND_MINUTES})?)?`,
+  `(?<![\\w/⁄.,:½¼¾⅓⅔])(${AMOUNT})(?:\\s*(?:to|-|–)\\s*${AMOUNT})?[\\s-]*(${UNIT})\\b(${AND_MINUTES})?(?:\\s+to\\s+${AMOUNT}\\s*${UNIT}\\b(?:${AND_MINUTES})?)?`,
   "gi",
 );
 /** Times that aren't something to count down: "every 15 minutes", "keeps up to 2 hours", "2 minutes less than". */
@@ -42,7 +45,7 @@ export function step_minutes(step: string): number[] {
     const [, amount, unit, more] = found;
     if (/^s/i.test(unit) || NOT_A_TIMER.test(step.slice(0, found.index)) || NOT_A_LENGTH.test(step.slice(found.index + found[0].length)))
       continue;
-    const value = parse_quantity(amount.replace(/\s+/g, " "));
+    const value = parse_quantity(amount.replace("⁄", "/").replace(/\s+and\s+|[\s-]+/g, " "));
     if (value === null) continue;
     const minutes = /^h/i.test(unit) ? value * 60 + Number(/\d+/.exec(more ?? "")?.[0] ?? 0) : value;
     if (minutes >= 1 && minutes <= MAX_TIMER_MINUTES && !out.includes(minutes)) out.push(minutes);
