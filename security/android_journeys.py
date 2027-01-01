@@ -383,7 +383,11 @@ def pantry_missing():
     wait_for("1 item to buy")
     kitchen("Pantry")
     scroll_tap(re.compile("^(Find recipes in Explore|Explore recipes)$"))
-    wait_for("Use my pantry")
+    line = re.compile(r"^Your pantry, 5 items$")
+    wait_for(line)
+    absent("Use my pantry", "Open Pantry")
+    tap(line)
+    wait_for("5 in your pantry")
 
 
 @journey("a planned dinner fills the shopping list with its amounts, and Undo returns the one item removed")
@@ -552,6 +556,47 @@ def largest_text():
         wait_for(re.compile("^Added .* to your shopping list"))
     finally:
         device.text_size(large=False)
+
+
+@journey("cooking shows one step at a time with its own ingredients, keeps the step when left, and a timer says when it is up")
+def cooking():
+    begin()
+    open_recipe("French Toast")
+    scroll_tap("Start cooking")
+    wait_for("Step 1 of 4")
+    wait_for(re.compile("large eggs$"))
+    tap("All ingredients")
+    tap(re.compile("large eggs$"))
+    wait_for(re.compile("maple syrup$"))
+    tap("Close sheet")
+    wait_gone("Close sheet")
+    first = bounds(wait_for("Next"))
+    tap("Next")
+    wait_for("Step 2 of 4")
+    assert bounds(wait_for("Next")) == first, "Next moved between steps"
+    tap("Next")
+    wait_for("Step 3 of 4")
+    wait_for(re.compile("butter$"))
+    tap("Close cooking")
+    wait_gone("Close cooking")
+    tap("Start cooking")
+    wait_for("Step 3 of 4")
+    tap("Start 2 min timer")
+    # The running clock changes every second, and Android describes a screen only when it holds still.
+    time.sleep(125)
+    wait_for("Time's up. Step 3, 2 min", 60)
+    tap("Dismiss Step 3, 2 min timer")
+    wait_gone("Time's up. Step 3, 2 min")
+    tap("Back")
+    wait_for("Step 2 of 4")
+    tap("Next")
+    wait_for("Step 3 of 4")
+    tap("Next")
+    wait_for("Step 4 of 4")
+    tap("Finish")
+    wait_gone("Close cooking")
+    tap("Start cooking")
+    wait_for("Step 1 of 4")
 
 
 @journey("a free account is offered Premium, and a plan that can't be checked is never treated as a refusal")

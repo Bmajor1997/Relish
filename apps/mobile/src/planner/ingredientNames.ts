@@ -78,7 +78,7 @@ const NOT_PLURAL = new Set([
   "chips",
 ]);
 
-function singular(word: string): string {
+export function singular(word: string): string {
   if (SINGULAR[word]) return SINGULAR[word];
   if (NOT_PLURAL.has(word) || word.length < 4 || !word.endsWith("s") || word.endsWith("ss")) return word;
   if (word.endsWith("ies")) return `${word.slice(0, -3)}y`;
@@ -110,7 +110,9 @@ export type MatchStrength = "have" | "maybe" | "missing";
 export function match_ingredient(needed: string, pantry_keys: Map<string, string>): { strength: MatchStrength; with?: string } {
   const key = ingredient_key(needed);
   if (!key) return { strength: "missing" };
-  const exact = pantry_keys.get(key);
+  // Lime juice is lime juice, whether or not the recipe or the person wrote "fresh".
+  const other = /\bjuice$/.test(key) ? (key.startsWith("fresh ") ? key.slice(6) : `fresh ${key}`) : key;
+  const exact = pantry_keys.get(key) ?? pantry_keys.get(other);
   if (exact) return { strength: "have", with: exact };
   const words = new Set(key.split(" "));
   for (const [have, label] of pantry_keys) {

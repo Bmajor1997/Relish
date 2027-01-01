@@ -94,6 +94,23 @@ it("opens the section a shortcut asks for, also when the tab is already open", a
   expect(shown()).toContain("LIST VIEW");
 });
 
+it("slides the section in only for a link that asks for it", async () => {
+  const entering = () => tree.root.findAllByProps({ testID: "kitchen-screen" })[0].props.entering;
+  mocks.params = { section: "pantry", at: "1", slide: "" };
+  await act(async () => {
+    tree = create(createElement(KitchenScreen));
+  });
+  expect(entering()).toBeUndefined();
+  mocks.params = { section: "pantry", at: "2", slide: "1" };
+  await act(async () => tree.update(createElement(KitchenScreen)));
+  expect(entering()).toBe("slide 280");
+  expect(shown()).toContain("PANTRY VIEW");
+  mocks.navigate.mockClear();
+  open_kitchen("pantry", { slide: true });
+  open_kitchen("pantry");
+  expect(mocks.navigate.mock.calls.map((c) => c[0].params.slide)).toEqual(["1", ""]);
+});
+
 it("open_kitchen goes to the Kitchen tab's section, a new request each time", () => {
   open_kitchen("pantry");
   open_kitchen("pantry");

@@ -1,0 +1,152 @@
+// What cooking mode reads out of a step's own words: the times it names, for its timer buttons, and the ingredients it
+// uses, with their amounts. Worked out on the phone, for every recipe (no AI). When the words don't settle which
+// ingredient is meant, none is shown: the full list is one tap away.
+import { singular } from "../planner/ingredientNames";
+import { parse_quantity } from "../recipes/scale";
+import type { Ingredient } from "../recipes/types";
+
+/** A piece of a step: plain words, or a time in it. */
+export type StepPart = { text: string; time: boolean };
+
+const AMOUNT = "\\d+(?:\\s+\\d/\\d|\\s*[½¼¾])?";
+const UNIT = "(?:hours?|hrs?|minutes?|mins?|seconds?|secs?)";
+// "30 to 40 minutes", "1 hour 10 minutes", "1 1/2 to 2 hours", "30-minute".
+const AND_MINUTES = "\\s+(?:and\\s+)?\\d+\\s*(?:minutes?|mins?)\\b";
+// nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
+const TIME = new RegExp(
+  `\\b(${AMOUNT})(?:\\s*(?:to|-|–)\\s*${AMOUNT})?[\\s-]*(${UNIT})\\b(${AND_MINUTES})?(?:\\s+to\\s+${AMOUNT}\\s*${UNIT}\\b(?:${AND_MINUTES})?)?`,
+  "gi",
+);
+/** Times that aren't something to count down: "every 15 minutes", "keeps up to 2 hours", "2 minutes less than". */
+const NOT_A_TIMER = /\b(?:every|within|last|final|up to|keeps? (?:for )?|than)\s*$/i;
+const NOT_A_LENGTH = /^\s*(?:less|ahead)\b/i;
+export const MAX_TIMER_MINUTES = 240;
+
+/** The step's words, with its times apart so they can stand out. */
+export function step_parts(step: string): StepPart[] {
+  const parts: StepPart[] = [];
+  let at = 0;
+  for (const found of step.matchAll(TIME)) {
+    if (found.index > at) parts.push({ text: step.slice(at, found.index), time: false });
+    parts.push({ text: found[0], time: true });
+    at = found.index + found[0].length;
+  }
+  if (at < step.length) parts.push({ text: step.slice(at), time: false });
+  return parts;
+}
+
+/** The minutes each timer button of a step counts: the shorter end of "30 to 40 minutes", so the cook checks in time. */
+export function step_minutes(step: string): number[] {
+  const out: number[] = [];
+  for (const found of step.matchAll(TIME)) {
+    const [, amount, unit, more] = found;
+    if (/^s/i.test(unit) || NOT_A_TIMER.test(step.slice(0, found.index)) || NOT_A_LENGTH.test(step.slice(found.index + found[0].length)))
+      continue;
+    const value = parse_quantity(amount.replace(/\s+/g, " "));
+    if (value === null) continue;
+    const minutes = /^h/i.test(unit) ? value * 60 + Number(/\d+/.exec(more ?? "")?.[0] ?? 0) : value;
+    if (minutes >= 1 && minutes <= MAX_TIMER_MINUTES && !out.includes(minutes)) out.push(minutes);
+  }
+  return out.slice(0, 3);
+}
+
+/** "30 min", "1 hr", "1 hr 10 min", "6 1/2 min". */
+export function timer_name(minutes: number): string {
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes - hours * 60;
+  const whole = Math.floor(rest);
+  const rest_text = rest - whole === 0.5 ? `${whole ? `${whole} ` : ""}1/2` : String(Math.round(rest));
+  return [hours ? `${hours} hr` : "", rest ? `${rest_text} min` : ""].filter(Boolean).join(" ");
+}
+/** "12:48", or "1:05:00" from an hour up. */
+export function clock_text(seconds: number): string {
+  const two = (n: number) => String(n).padStart(2, "0");
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  return hours ? `${hours}:${two(minutes)}:${two(seconds % 60)}` : `${minutes}:${two(seconds % 60)}`;
+}
+
+const words_of = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .split(/[^a-z]+/)
+    .filter((word) => word.length > 2)
+    .map(singular);
+// Words that only tell two ingredients apart ("green onions" from "onion"). Alone they don't name one: "until golden
+// brown" isn't brown sugar, and "a large pot" isn't the large eggs.
+const DESCRIBES = new Set(
+  (
+    "fresh dried dry ground whole large small medium red green yellow white black brown golden dark light hot cold warm sweet sour " +
+    "salted unsalted boneless skinless extra virgin thin thick baby ripe raw cooked uncooked frozen canned low sodium fat free " +
+    "gluten plain all purpose good quality pure heavy strong soft firm long short such and for the with more plus other optional " +
+    "fine finely coarse coarsely freshly thinly roughly chopped sliced minced diced grated shredded crushed peeled halved clove " +
+    "leaf leave stalk head sprig stick piece cube can package vegan powder powdered cut into skin bone"
+  ).split(" "),
+);
+
+type Named = { all: string[]; main: string[] };
+/** An ingredient's words, and the last one of each choice, which names it: oil in "vegetable oil or butter". */
+function named(item: string): Named {
+  const pieces = item.replace(/\([^)]*\)/g, " ").split(",");
+  // "boneless, skinless chicken thighs" is named after the commas.
+  const name = pieces.find((piece) => words_of(piece).some((word) => !DESCRIBES.has(word))) ?? item;
+  const lists = name
+    .split(/\bor\b/)
+    .map(words_of)
+    .filter((list) => list.length);
+  const last = (list: string[]) => list.findLast((word) => !DESCRIBES.has(word)) ?? list[list.length - 1];
+  return { all: [...new Set(lists.flat())], main: [...new Set(lists.map(last))] };
+}
+
+/** The ingredients one step names, by their place in the list; `used` ones were added in an earlier step. */
+function in_step(step: string, names: readonly Named[], used: ReadonlySet<number>): number[] {
+  const order = words_of(step);
+  const said = new Set(order);
+  const found = new Set<number>();
+  const left: number[][] = [];
+  for (const word of said) {
+    if (DESCRIBES.has(word)) continue;
+    const holding = names.flatMap((name, i) => (name.all.includes(word) ? [i] : []));
+    // "tomato paste" is the paste: there, "tomato" doesn't also name the crushed tomatoes.
+    const alone = (i: number) =>
+      order.some((w, at) => {
+        const next = order[at + 1];
+        return w === word && !(next && !names[i].all.includes(next) && holding.some((other) => names[other].all.includes(next)));
+      });
+    const mains = holding.filter((i) => names[i].main.includes(word) && alone(i));
+    if (mains.length === 1) found.add(mains[0]);
+    else if (mains.length > 1) {
+      // Several onions or oils: the one named most fully ("green onions"). "The sugars" are all of them. Otherwise the
+      // step doesn't say which, and nothing is shown.
+      const overlap = (i: number) => names[i].all.filter((w) => said.has(w)).length;
+      const full = mains.filter((i) => overlap(i) === names[i].all.length);
+      const pool = full.length ? full : mains;
+      const most = Math.max(...pool.map(overlap));
+      const best = pool.filter((i) => overlap(i) === most);
+      if (best.length === 1 && (full.length || most > 1)) found.add(best[0]);
+      else if (!full.length && step.toLowerCase().includes(`${word}s`)) for (const i of mains) found.add(i);
+    } else if (holding.some(alone)) left.push(holding.filter(alone));
+  }
+  // "the chicken" is the chicken thighs, once "stock" has claimed the chicken stock.
+  for (const holding of left) {
+    const open = holding.filter((i) => !found.has(i) && !used.has(i));
+    if (open.length === 1) found.add(open[0]);
+  }
+  return [...found].sort((a, b) => a - b);
+}
+
+/**
+ * For each step, the ingredients it uses (their places in the recipe's list). Each is shown in the step that first uses
+ * it, and again only when the recipe divides it ("butter, divided"), so "shred the chicken" doesn't ask for more.
+ */
+export function step_ingredients(steps: readonly string[], ingredients: readonly Ingredient[]): number[][] {
+  const names = ingredients.map(({ item }) => named(item));
+  const used = new Set<number>();
+  return steps.map((step) => {
+    const here = in_step(step, names, used).filter((i) => !used.has(i) || /\bdivided\b|\bplus more\b/i.test(ingredients[i].item));
+    for (const i of here) used.add(i);
+    return here;
+  });
+}

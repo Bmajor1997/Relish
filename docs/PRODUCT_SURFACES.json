@@ -47,6 +47,7 @@
       "surfaces": [
         "endpoint:/api/explore",
         "endpoint:/api/recipe",
+        "screen:/cook",
         "screen:/explore",
         "screen:/recipe"
       ]
@@ -132,13 +133,6 @@
       "surfaces": [
         "screen:/settings",
         "screen:/settings/[category]"
-      ]
-    },
-    {
-      "class": "existing verification coverage",
-      "reason": "Cooking from a recipe step by step. cookAllergens and plannedVersions tests check allergens and opening. No document states it as an established function of its own.",
-      "surfaces": [
-        "screen:/cook"
       ]
     },
     {

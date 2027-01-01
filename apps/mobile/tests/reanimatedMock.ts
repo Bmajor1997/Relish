@@ -41,6 +41,7 @@ vi.mock("react-native-reanimated", async () => {
     withSequence: (...values: number[]) => values[values.length - 1],
     FadeIn: { delay: () => ({ duration: () => undefined }), duration: () => undefined },
     FadeInUp: { duration: () => undefined },
+    SlideInRight: { duration: (ms: number) => ({ easing: () => `slide ${ms}` }) },
     ReduceMotion: { Never: "never" },
     Easing: {
       linear: (t: number) => t,

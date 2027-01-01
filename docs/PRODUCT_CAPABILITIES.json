@@ -314,11 +314,49 @@
           "integration"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A12",
+        "text": "Cooking shows one step at a time with only the ingredients that step uses, and Back and Next never move",
+        "covers": [
+          "screen"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A13",
+        "text": "A time named in a step starts a timer that follows to other steps and says when it is up",
+        "covers": [
+          "screen",
+          "integration"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A14",
+        "text": "Leaving the cooking screen and coming back keeps the step, ticked ingredients and timers until the meal is finished or the app is closed",
+        "covers": [
+          "screen",
+          "recovery"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A15",
+        "text": "The pantry makes a drink from everyday ingredient names, never from a food or an alcohol-free bottle in place of a spirit",
+        "covers": [
+          "integration"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
       "apps/mobile/src/app/(tabs)/explore.tsx",
-      "apps/mobile/src/app/recipe.tsx"
+      "apps/mobile/src/app/recipe.tsx",
+      "apps/mobile/src/app/cook.tsx",
+      "apps/mobile/src/cook/steps.ts",
+      "apps/mobile/src/cook/cookSession.ts",
+      "apps/mobile/src/health/pantryDrinks.ts"
     ],
     "verification": [
       {
@@ -456,6 +494,164 @@
         "case": "falls back to the usual pairing when the pantry cannot make a drink",
         "runner": "separate",
         "criteria": [
+          "RELISH-EXPLORE-001-A11"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "cooking shows one step at a time with its own ingredients, keeps the step when left, and a timer says when it is up",
+        "runner": "device",
+        "criteria": [
+          "RELISH-EXPLORE-001-A12",
+          "RELISH-EXPLORE-001-A13",
+          "RELISH-EXPLORE-001-A14"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "cooking shows one step at a time with its own ingredients, keeps the step when left, and a timer says when it is up",
+        "runner": "iphone",
+        "criteria": [
+          "RELISH-EXPLORE-001-A12",
+          "RELISH-EXPLORE-001-A13",
+          "RELISH-EXPLORE-001-A14"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "shows one step with only its own ingredients, scaled, and keeps the phone awake",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A12"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "keeps Back and Next outside the scrolling step, so they never move",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A12"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "starts the time a step names, follows to other steps, and says when it is up, once",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A13"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "keeps the step, the ticks and a running timer when someone leaves and comes back",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A14",
+          "RELISH-EXPLORE-001-A13"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "asks before finishing stops a running timer, and the next time starts at the first step",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A14"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "sets any other number of whole minutes, never 0",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A13"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookSteps.test.ts",
+        "case": "reads the times a step names, the shorter end of a range",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A13"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookSteps.test.ts",
+        "case": "names timers and shows the time left",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A13"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookSteps.test.ts",
+        "case": "marks a step's times without changing a word, in every recipe",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A13"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookSteps.test.ts",
+        "case": "gives each gumbo step its own ingredients, once",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A12"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookSteps.test.ts",
+        "case": "tells like ingredients apart, and shows none when the step doesn't say which",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A12"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookSteps.test.ts",
+        "case": "places most of the library's ingredients in a step",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A12"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/pantryDrinks.test.ts",
+        "case": "is found from the plain names of what it needs, for every drink Tonight's pick has",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A15"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/pantryDrinks.test.ts",
+        "case": "doesn't mistake a food or an alcohol-free bottle for a spirit",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A15"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/pantryDrinks.test.ts",
+        "case": "has what it needs written down for every drink with an alcohol-free version",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A15"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/pantryDrinks.test.ts",
+        "case": "needs only things its own recipe names",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A15"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/pantryDrinks.test.ts",
+        "case": "is suggested on a mocktail night from plain names, and never has alcohol",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A15",
           "RELISH-EXPLORE-001-A11"
         ]
       }
@@ -908,6 +1104,23 @@
           "recovery"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-PANTRY-001-A5",
+        "text": "Explore keeps Use my pantry in Filters, and the line naming the pantry slides the Pantry in",
+        "covers": [
+          "screen",
+          "integration"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-PANTRY-001-A6",
+        "text": "Fresh and bottled juice of the same fruit count as one ingredient when the pantry is compared with a recipe",
+        "covers": [
+          "integration"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -937,7 +1150,8 @@
         "runner": "device",
         "criteria": [
           "RELISH-PANTRY-001-A1",
-          "RELISH-PANTRY-001-A2"
+          "RELISH-PANTRY-001-A2",
+          "RELISH-PANTRY-001-A5"
         ]
       },
       {
@@ -946,7 +1160,8 @@
         "runner": "iphone",
         "criteria": [
           "RELISH-PANTRY-001-A1",
-          "RELISH-PANTRY-001-A2"
+          "RELISH-PANTRY-001-A2",
+          "RELISH-PANTRY-001-A5"
         ]
       },
       {
@@ -971,6 +1186,38 @@
         "runner": "separate",
         "criteria": [
           "RELISH-PANTRY-001-A4"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/exploreCardLabel.component.test.ts",
+        "case": "keeps Use my pantry in Filters, with no button for it under the search",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PANTRY-001-A5"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/exploreCardLabel.component.test.ts",
+        "case": "opens the pantry, sliding in, from the line that says where the recipes come from",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PANTRY-001-A5"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/kitchenTab.component.test.ts",
+        "case": "slides the section in only for a link that asks for it",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PANTRY-001-A5"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/pantryPlanning.test.ts",
+        "case": "counts lime juice as on hand whether or not either side says fresh",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PANTRY-001-A6"
         ]
       }
     ],

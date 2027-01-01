@@ -159,3 +159,11 @@ describe("shopping list with the pantry", () => {
     await expect(list.update(twice[1].id, { name: " ", amount: "", unit: "" })).rejects.toThrow();
   });
 });
+
+it("counts lime juice as on hand whether or not either side says fresh", () => {
+  const pantry = pantry_keys([{ name: "Lime juice" }, { name: "Fresh orange juice" }]);
+  expect(match_ingredient("fresh lime juice", pantry).strength).toBe("have");
+  expect(match_ingredient("orange juice", pantry).strength).toBe("have");
+  // Dried basil still isn't fresh basil.
+  expect(match_ingredient("fresh basil", pantry_keys([{ name: "Dried basil" }])).strength).not.toBe("have");
+});

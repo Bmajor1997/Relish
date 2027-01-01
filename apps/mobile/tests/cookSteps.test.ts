@@ -1,0 +1,92 @@
+// What cooking mode reads out of a recipe's steps: times for the timer buttons, and the ingredients each step uses.
+import { expect, it } from "vitest";
+import { clock_text, MAX_TIMER_MINUTES, step_ingredients, step_minutes, step_parts, timer_name } from "../src/cook/steps";
+import recipes from "../src/recipes/collection.json";
+import type { Ingredient } from "../src/recipes/types";
+
+const LIBRARY = recipes as unknown as Record<string, { steps: string[]; ingredients: Ingredient[] }>;
+const list = (items: string[]): Ingredient[] => items.map((item) => ({ amount: "1", unit: "", item }));
+const used = (steps: string[], items: string[]) => step_ingredients(steps, list(items)).map((here) => here.map((i) => items[i]));
+
+it("reads the times a step names, the shorter end of a range", () => {
+  for (const [step, minutes] of [
+    ["Stir for 30 to 40 minutes until dark.", [30]],
+    ["Simmer 1 hour, skimming fat.", [60]],
+    ["Simmer 1 1/2 to 2 hours more.", [90]],
+    ["Roast 1 hour 10 minutes to 1 hour 20 minutes.", [70]],
+    ["Cook 8 to 10 minutes. Add the garlic and cook 1 minute.", [8, 1]],
+    ["Cook exactly 6 1/2 minutes.", [6.5]],
+    ["Rest 15 minutes before carving.", [15]],
+    // Nothing to count down.
+    ["Whisk for 30 seconds.", []],
+    ["Bake, basting every 15 minutes.", []],
+    ["Boil for 2 minutes less than the package says.", []],
+    ["Chill 8 hours.", []],
+    ["Heat the oven to 375°F in a 9 x 13 inch dish.", []],
+  ] as [string, number[]][])
+    expect(step_minutes(step), step).toEqual(minutes);
+});
+
+it("names timers and shows the time left", () => {
+  expect([30, 60, 70, 6.5, 0.5 + 60].map(timer_name)).toEqual(["30 min", "1 hr", "1 hr 10 min", "6 1/2 min", "1 hr 1/2 min"]);
+  expect([5, 768, 3900].map(clock_text)).toEqual(["0:05", "12:48", "1:05:00"]);
+});
+
+it("marks a step's times without changing a word, in every recipe", () => {
+  expect(step_parts("Cook 5 minutes, then rest.")).toEqual([
+    { text: "Cook ", time: false },
+    { text: "5 minutes", time: true },
+    { text: ", then rest.", time: false },
+  ]);
+  for (const [id, { steps }] of Object.entries(LIBRARY))
+    for (const step of steps) {
+      expect(
+        step_parts(step)
+          .map((part) => part.text)
+          .join(""),
+        id,
+      ).toBe(step);
+      for (const minutes of step_minutes(step)) expect(minutes > 0 && minutes <= MAX_TIMER_MINUTES, id).toBe(true);
+    }
+});
+
+it("gives each gumbo step its own ingredients, once", () => {
+  const { steps, ingredients } = LIBRARY.gumbo;
+  const items = step_ingredients(steps, ingredients).map((here) => here.map((i) => ingredients[i].item.split(/[,(]/)[0].trim()));
+  expect(items).toEqual([
+    ["vegetable oil", "all-purpose flour"],
+    ["onion", "green bell pepper", "celery", "garlic"],
+    ["chicken stock", "boneless chicken thighs", "gluten-free andouille sausage", "Cajun seasoning", "bay leaves"],
+    // "Shred the chicken back into the pot" doesn't ask for more chicken.
+    [],
+    ["green onions", "cooked white rice", "filé powder"],
+  ]);
+});
+
+it("tells like ingredients apart, and shows none when the step doesn't say which", () => {
+  const onions = ["onion, chopped", "green onions, sliced"];
+  expect(used(["Cook the onion.", "Top with the green onions."], onions)).toEqual([[onions[0]], [onions[1]]]);
+  const tomatoes = ["tomato paste", "crushed tomatoes"];
+  expect(used(["Stir in the tomato paste.", "Add the crushed tomatoes."], tomatoes)).toEqual([[tomatoes[0]], [tomatoes[1]]]);
+  const oils = ["olive oil", "sesame oil"];
+  expect(used(["Heat the oil.", "Finish with the sesame oil."], oils)).toEqual([[], [oils[1]]]);
+  const sugars = ["granulated sugar", "packed brown sugar"];
+  expect(used(["Beat in the sugars until creamy."], sugars)).toEqual([sugars]);
+  expect(used(["Fry until golden brown in a large pot."], ["brown sugar", "large eggs"])).toEqual([[]]);
+  // A divided ingredient is needed again; its line says it is divided.
+  expect(used(["Melt the butter.", "Stir in the rest of the butter."], ["butter, divided"])).toEqual([
+    ["butter, divided"],
+    ["butter, divided"],
+  ]);
+  expect(used(["Brown the chicken."], ["boneless, skinless chicken thighs"])).toEqual([["boneless, skinless chicken thighs"]]);
+});
+
+it("places most of the library's ingredients in a step", () => {
+  let all = 0;
+  let placed = 0;
+  for (const { steps, ingredients } of Object.values(LIBRARY)) {
+    all += ingredients.length;
+    placed += new Set(step_ingredients(steps, ingredients).flat()).size;
+  }
+  expect(placed / all).toBeGreaterThan(0.8);
+});
