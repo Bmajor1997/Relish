@@ -46,7 +46,7 @@ export function kept_session(key: string, now = Date.now()): CookSession {
 const reads = new Map<string, Promise<void>>();
 let writes: Promise<void> = Promise.resolve();
 
-/** Brings back the recipes with a timer that this account was cooking when Relish was closed. */
+/** Brings back the recipes with a timer that this account was cooking when Relish was closed. Fails if they can't be read. */
 export function load_places(storage: PlaceStorage, uid: string): Promise<void> {
   let read = reads.get(uid);
   if (!read) {
@@ -60,11 +60,13 @@ export function load_places(storage: PlaceStorage, uid: string): Promise<void> {
       }
     });
     reads.set(uid, read);
+    // The next one tries again.
+    read.catch(() => reads.delete(uid));
   }
   return read;
 }
 
-/** Writes this account's recipes that have a timer, and only those. */
+/** Writes this account's recipes that have a timer, and only those. Never before the kept ones were read, or they'd be lost. */
 function save_places(storage: PlaceStorage, uid: string): void {
   writes = writes
     .then(() => load_places(storage, uid))

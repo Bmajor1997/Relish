@@ -24,10 +24,14 @@ export function TimerAlertTaps() {
   useEffect(() => {
     // A tap while signed out isn't kept for whoever signs in next.
     if (!uid) return forget_tap();
-    void load_places(AsyncStorage, uid);
+    const load = () => load_places(AsyncStorage, uid);
+    // Tried again at the first timer, or at a tap.
+    load().catch(() => undefined);
     if (!ready) return;
     const open = async ({ recipe, timer }: TimerTap) => {
-      await load_places(AsyncStorage, uid);
+      await load()
+        .catch(load)
+        .catch(() => undefined);
       const found = place_of_tap(uid, recipe, timer);
       const list = found?.place.current.savedId ? await latest.current.saved.list().catch(() => null) : null;
       if (latest.current.uid !== uid) return;

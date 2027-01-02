@@ -58,6 +58,31 @@ it("reads back what it wrote, for that account only, and nothing that is broken"
   expect(phone.kept.size).toBe(0);
 });
 
+it("never writes over what is kept when the phone couldn't read it, and reads it at the next change", async () => {
+  const phone = memory();
+  const other: KeptPlace = { ...kept, place: { ...kept.place, uid: "busy" } };
+  await write_places(phone, "busy", [other]);
+  const before = phone.kept.get(cooking_storage_name("busy"));
+  const read = phone.getItem;
+  phone.getItem = async () => Promise.reject(new Error("busy"));
+  await expect(read_places(phone, "busy")).rejects.toThrow("busy");
+  const next = { ...current, recipe: LIBRARY[1] };
+  let hook: ReturnType<typeof useCookSession> | undefined;
+  const Probe = () => {
+    hook = useCookSession(session_key_of("meal", next.recipe, "busy"), { uid: "busy", current: next, servings: 4 }, phone);
+    return null;
+  };
+  await act(async () => void create(createElement(Probe)));
+  await act(async () => hook!.start_timer(5, "Whisk"));
+  expect(phone.kept.get(cooking_storage_name("busy"))).toBe(before);
+  phone.getItem = read;
+  await act(async () => hook!.change(() => ({ screen: 1 })));
+  expect((await read_places(phone, "busy")).map(({ place }) => place.current.recipe.title).sort()).toEqual(
+    [LIBRARY[0].title, LIBRARY[1].title].sort(),
+  );
+  forget_places("busy");
+});
+
 it("is on the phone while a timer is there, and gone when the last one is, or the account", async () => {
   const phone = memory();
   const key = session_key_of("meal", current.recipe, "me");

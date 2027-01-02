@@ -65,9 +65,11 @@ function parse_place(raw: unknown, uid: string): KeptPlace | null {
   }
 }
 
+/** What this account has kept. Words that can't be used are left out; a phone that can't be read is an error. */
 export async function read_places(storage: PlaceStorage, uid: string): Promise<KeptPlace[]> {
+  const stored = (await storage.getItem(cooking_storage_name(uid))) ?? "[]";
   try {
-    const raw: unknown = JSON.parse((await storage.getItem(cooking_storage_name(uid))) ?? "[]");
+    const raw: unknown = JSON.parse(stored);
     return Array.isArray(raw) ? raw.flatMap((item) => parse_place(item, uid) ?? []) : [];
   } catch {
     return [];

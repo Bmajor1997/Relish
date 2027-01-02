@@ -1146,6 +1146,14 @@
         "criteria": [
           "RELISH-EXPLORE-001-A20"
         ]
+      },
+      {
+        "path": "apps/mobile/tests/keptPlaces.test.ts",
+        "case": "never writes over what is kept when the phone couldn't read it, and reads it at the next change",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A14"
+        ]
       }
     ],
     "dimensions": [
