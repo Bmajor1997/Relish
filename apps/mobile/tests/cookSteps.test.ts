@@ -181,6 +181,20 @@ it("doesn't take the dish, or a broth or dough named after something, for the in
   expect(first_shown("Cold Soba Noodles", "soba noodles")).toContain("Cook the soba");
 });
 
+it("leaves out what a step says to do without", () => {
+  const { title, steps, ingredients } = Object.values(LIBRARY).find((recipe) => recipe.title === "Sachertorte")!;
+  const texts = cook_screens(steps).map(({ text }) => text);
+  const last = step_ingredients(texts, ingredients, title)[texts.findIndex((text) => text.includes("without sugar"))].map(
+    (i) => ingredients[i].item,
+  );
+  expect(last.join()).toContain("cream");
+  expect(last.join()).not.toContain("sugar");
+  expect(used(["Shake everything except the cola with ice.", "Top with the cola."], ["cola", "gin"])).toEqual([[], ["cola"]]);
+  expect(used(["Blend all except the chicken and chocolate with broth."], ["chicken", "chocolate", "broth"])).toEqual([["broth"]]);
+  expect(used(["Simmer without a lid, then stir in the cream."], ["cream"])).toEqual([["cream"]]);
+  expect(used(["Don't add salt. Add the rice."], ["salt", "rice"])).toEqual([["rice"]]);
+});
+
 it("knows which amounts cover more than one step", () => {
   const shared = (steps: string[], items: Ingredient[]) => [...shared_ingredients(steps, items, "")].map((i) => items[i].item);
   const cups = (item: string) => ({ amount: "1", unit: "cup", item });

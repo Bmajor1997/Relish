@@ -170,9 +170,17 @@ function dish_of(title: string, steps: readonly string[], names: readonly Named[
   };
 }
 
+// "Whip the cream without sugar", "don't add salt": named, but not used.
+const NOT_USED =
+  /\b(?:without|instead of|rather than|leave out|omit|skip|avoid|(?:do not|don['’]t|never) (?:add|use|put|rinse off|wash off))\b[^,.;:()]*?(?=\s(?:and|then|until|to|so|for|while|before|or it)\b|[,.;:()]|$)/gi;
+// "Shake everything except the cola with ice": both things in "except the chicken and chocolate" stay out.
+const EXCEPT = /\bexcept\b[^,.;:()]*?(?=\s(?:with|for|until|then|in|into)\b|[,.;:()]|$)/gi;
+/** A step without the ingredients it says to do without. */
+const used_words = (step: string) => step.replace(EXCEPT, " ").replace(NOT_USED, " ");
+
 /** The ingredients one step names, by their place in the list; `used` ones were added in an earlier step. */
 function in_step(step: string, names: readonly Named[], used: ReadonlySet<number>, dish: Dish): number[] {
-  const order = words_of(step);
+  const order = words_of(used_words(step));
   const said = new Set(order);
   const found = new Set<number>();
   const left: number[][] = [];
@@ -218,7 +226,7 @@ const PORTION = /^(?:half|third|quarter|remaining|remainder|rest|reserved?|some|
 const DIVIDED = /\bdivided\b|\bplus more\b/i;
 /** Whether a step takes only a part of an ingredient. */
 function takes_part(step: string, { main }: Named): boolean {
-  return step
+  return used_words(step)
     .toLowerCase()
     .replace(TIME, ",")
     .split(/[,;:()]|\.\s/)
