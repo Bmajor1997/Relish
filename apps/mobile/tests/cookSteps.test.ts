@@ -181,6 +181,83 @@ it("doesn't take the dish, or a broth or dough named after something, for the in
   expect(first_shown("Cold Soba Noodles", "soba noodles")).toContain("Cook the soba");
 });
 
+/** What each screen of a library recipe lists, with its amounts. */
+const listed = (title: string) => {
+  const { steps, ingredients } = Object.values(LIBRARY).find((recipe) => recipe.title === title)!;
+  const texts = cook_screens(steps).map(({ text }) => text);
+  const here = step_ingredients(texts, ingredients, title);
+  const lines = ingredients.map(({ amount, unit, item }) => `${amount} ${unit} ${item}`.replace(/\s+/g, " ").trim());
+  return (words: string) => here[texts.findIndex((text) => text.includes(words))].map((i) => lines[i]);
+};
+
+it("shows both of two entries of one ingredient, each on its own step with its own amount (Lemon Bars)", () => {
+  const bars = listed("Lemon Bars");
+  expect(bars("Beat the butter")).toContain("1/2 cup powdered sugar");
+  expect(bars("Beat the butter").join()).not.toContain("for dusting");
+  expect(bars("dust with the remaining powdered sugar")).toEqual(["2 tbsp powdered sugar, for dusting"]);
+  expect(bars("Whisk the eggs and sugar").join()).not.toContain("powdered sugar");
+});
+
+it("tells entries that share a name apart by amount, then use, then what is left", () => {
+  const with_amounts = (steps: string[], items: [string, string, string][]) =>
+    step_ingredients(
+      steps,
+      items.map(([amount, unit, item]) => ({ amount, unit, item })),
+      "",
+    );
+  const soy: [string, string, string][] = [
+    ["2", "tbsp", "soy sauce"],
+    ["1", "tbsp", "soy sauce, for the marinade"],
+  ];
+  // By the amount, also written another way, and never by the end of a longer one.
+  expect(with_amounts(["Toss with 1 tablespoon soy sauce.", "Stir in the 2 tbsp soy sauce."], soy)).toEqual([[1], [0]]);
+  const cups: [string, string, string][] = [
+    ["1/2", "cup", "flour, for the gravy"],
+    ["1½", "cups", "flour"],
+  ];
+  expect(with_amounts(["Whisk 1 1/2 cups flour with the milk.", "Stir in ½ cup flour."], cups)).toEqual([[1], [0]]);
+  // By the use, then by what no earlier step has taken.
+  expect(with_amounts(["Marinate the beef in soy sauce.", "Add the soy sauce."], soy)).toEqual([[1], [0]]);
+  expect(used(["Beat in the sugar.", "Add the sugar."], ["sugar, sifted", "sugar, packed"])).toEqual([
+    // Nothing says which, so both are there to choose from: neither goes missing.
+    ["sugar, sifted", "sugar, packed"],
+    [],
+  ]);
+  // What is already in the pot isn't the next use's.
+  expect(used(["Boil the rice in the water.", "Cook until the water is absorbed."], ["rice", "water", "water, for the greens"])[1]).toEqual(
+    [],
+  );
+  // Two like things named in full are both used.
+  const pair = ["light soy sauce", "dark soy sauce"];
+  expect(used(["Pour in the light soy sauce, dark soy sauce and wine."], pair)).toEqual([pair]);
+  expect(used(["Discard the onion.", "Top with the onion."], ["onion, sliced"])).toEqual([[], ["onion, sliced"]]);
+});
+
+it("never leaves out an ingredient the recipe lists twice and a step names, in the whole library", () => {
+  const missing: string[] = [];
+  let twice = 0;
+  for (const { title, steps, ingredients } of Object.values(LIBRARY)) {
+    const texts = cook_screens(steps).map(({ text }) => text);
+    const placed = new Set(step_ingredients(texts, ingredients, title).flat());
+    const names = ingredients.map(({ item }) =>
+      item
+        .replace(/\([^)]*\)/g, "")
+        .split(",")[0]
+        .trim()
+        .toLowerCase(),
+    );
+    const again = names.flatMap((name, i) => (names.filter((other) => other === name).length > 1 ? [i] : []));
+    if (again.length) twice += 1;
+    for (const i of again) {
+      const said = texts.filter((text) => text.toLowerCase().includes(names[i])).length;
+      if (!placed.has(i) && said > names.slice(0, i).filter((name, j) => name === names[i] && placed.has(j)).length)
+        missing.push(`${title}: ${ingredients[i].item}`);
+    }
+  }
+  expect(twice).toBeGreaterThan(60);
+  expect(missing).toEqual([]);
+});
+
 it("leaves out what a step says to do without", () => {
   const { title, steps, ingredients } = Object.values(LIBRARY).find((recipe) => recipe.title === "Sachertorte")!;
   const texts = cook_screens(steps).map(({ text }) => text);
@@ -226,6 +303,16 @@ it("knows which amounts cover more than one step", () => {
   expect(shared(["Brown the chicken and remove.", "Return the chicken to the pot."], [chicken])).toEqual([]);
   // What is left over is needed again.
   expect(used(["Add half the oil.", "Cook the onion in the remaining oil."], ["oil", "onion"])).toEqual([["oil"], ["oil", "onion"]]);
+});
+
+it("shows the step's own amount when a step names all of it, also for two entries of one thing", () => {
+  const { title, steps, ingredients } = Object.values(LIBRARY).find((recipe) => recipe.title === "Lemon Bars")!;
+  const texts = cook_screens(steps).map(({ text }) => text);
+  // The flour is divided between two steps. Each powdered sugar is used whole, in its own step.
+  expect([...shared_ingredients(texts, ingredients, title)].map((i) => ingredients[i].item)).toEqual(["all-purpose flour, divided"]);
+  const oil = { amount: "3", unit: "tbsp", item: "oil" };
+  expect([...shared_ingredients(["Heat 1 tbsp oil."], [oil], "")]).toEqual([0]);
+  expect([...shared_ingredients(["Heat 3 tbsp oil."], [oil], "")]).toEqual([]);
 });
 
 it("places most of the library's ingredients in a step", () => {

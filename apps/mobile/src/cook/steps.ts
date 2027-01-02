@@ -140,9 +140,19 @@ const DESCRIBES = new Set(
   ).split(" "),
 );
 
-type Named = { all: string[]; main: string[]; garnish: boolean };
+/** `said`: its name as written. `name`: the same for two entries of one thing. `note`: the words that tell those apart ("for dusting", "chopped"). */
+type Named = {
+  all: string[];
+  said: string[];
+  main: string[];
+  garnish: boolean;
+  name: string;
+  note: string[];
+  amount: string;
+  purpose: boolean;
+};
 /** An ingredient's words, and the last one of each choice, which names it: oil in "vegetable oil or butter". */
-function named(item: string): Named {
+function named({ item, amount, unit }: Ingredient): Named {
   const pieces = item.replace(/\([^)]*\)/g, " ").split(",");
   // "boneless, skinless chicken thighs" is named after the commas.
   const name = pieces.find((piece) => words_of(piece).some((word) => !DESCRIBES.has(word))) ?? item;
@@ -151,7 +161,80 @@ function named(item: string): Named {
     .map(words_of)
     .filter((list) => list.length);
   const last = (list: string[]) => list.findLast((word) => !DESCRIBES.has(word)) ?? list[list.length - 1];
-  return { all: [...new Set(lists.flat())], main: [...new Set(lists.map(last))], garnish: /\bgarnish\b/i.test(item) };
+  const all = [...new Set(lists.flat())];
+  const note = [...new Set(stems_of(item))].filter((stem) => !stems_of(name).includes(stem) && !NOTE_FILLER.has(stem));
+  return {
+    all,
+    said: words_of(name),
+    main: [...new Set(lists.map(last))],
+    garnish: /\bgarnish\b/i.test(item),
+    name: [...all].sort().join(" "),
+    note,
+    amount: plain_amount(`${amount} ${unit}`),
+    purpose: /\b(?:for|to) (?!taste\b)/i.test(item.slice(item.indexOf(name) + name.length)),
+  };
+}
+
+// "dusting" and "dust", "marinade" and "marinate", "chopped" and "chop": enough of a word to tell two uses apart.
+const stems_of = (text: string) =>
+  words_of(text).map((word) => word.replace(/(?:ing|ade|ate|ed|e)$/, "").replace(/([b-df-hj-np-tv-z])\1$/, "$1"));
+const NOTE_FILLER = new Set(stems_of("for the and with more plus divided optional such about each into needed serving taste extra other"));
+/** "1/2 cup" as written in a step or in the list: "½ cups" and "1/2 cup" are the same. */
+const plain_amount = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/(\d)?\s*([½¼¾⅓⅔])/g, (_, whole: string | undefined, part: string) => `${whole ? `${whole} ` : ""}${PLAIN_FRACTION[part]}`)
+    .replace(/⁄/g, "/")
+    .replace(/\btablespoons?\b/g, "tbsp")
+    .replace(/\bteaspoons?\b/g, "tsp")
+    .replace(/\b(cup|ounce|pound|clove|slice)s\b/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+const PLAIN_FRACTION: Record<string, string> = { "½": "1/2", "¼": "1/4", "¾": "3/4", "⅓": "1/3", "⅔": "2/3" };
+
+/** Whether a step names the whole amount of an ingredient: "1/2 cup powdered sugar". */
+function says_amount(step: string, { amount, main }: Named): boolean {
+  if (!/\d/.test(amount)) return false;
+  const text = plain_amount(step);
+  // The amount itself, not the end of a longer one ("1/2 cup" in "1 1/2 cups").
+  for (let at = text.indexOf(amount); at >= 0; at = text.indexOf(amount, at + 1)) {
+    const after = text.slice(at + amount.length);
+    if (/(?:[\d/.]|\d )$/.test(text.slice(0, at)) || /^[\w/]/.test(after)) continue;
+    if (words_of(after.split(/[,;:()]|\band\b/)[0]).some((word) => main.includes(word))) return true;
+  }
+  return false;
+}
+/** Words that point back at what is already in the pan: "until the water is absorbed", "the seasoned flour". */
+const POINTS_BACK = /\b(?:seasoned|melted|cooked|excess|any|a little|a splash of|more)(?: \w+)? $|\bthe $/;
+/**
+ * Which of several entries of one thing a step means: "powdered sugar" and "powdered sugar, for dusting". Told by the
+ * amount the step names, then by the use it names, then by what no earlier step has used. When those don't settle it,
+ * all of them: each keeps its own amount and use in the list, so the cook can tell, and none goes missing.
+ */
+function same_thing(step: string, entries: number[], names: readonly Named[], used: ReadonlySet<number>): number[] {
+  const by_amount = entries.filter((i) => says_amount(step, names[i]));
+  if (by_amount.length === 1) return by_amount;
+  const stems = new Set(stems_of(step));
+  const noted = (i: number) => names[i].note.filter((stem) => stems.has(stem)).length;
+  const most = Math.max(...entries.map(noted));
+  const by_use = most ? entries.filter((i) => noted(i) === most) : entries;
+  if (by_use.length === 1) return by_use;
+  const open = by_use.filter((i) => !used.has(i));
+  const pool = open.length ? open : by_use;
+  // "For the eggs" is another use than this step's, which would have named the eggs.
+  const plain = pool.filter((i) => !names[i].purpose);
+  if (plain.length === 1) return plain;
+  const measured = plain.filter((i) => /\d/.test(names[i].amount));
+  if (measured.length === 1) return measured;
+  if (!plain.length && open.length < by_use.length) {
+    // Only other uses are left. "Until the water is absorbed" is the water from before.
+    const lower = step.toLowerCase();
+    const mentions = [...lower.matchAll(/[a-z]+/g)].filter((found) => names[by_use[0]].main.includes(singular(found[0])));
+    if (mentions.every((found) => POINTS_BACK.test(lower.slice(0, found.index)))) return [];
+  }
+  // "Butter a square pan" doesn't say which butter, and takes none of either.
+  if (pool.length > 1 && /\bbutter (?:an?|the) /i.test(step)) return [];
+  return pool;
 }
 
 // Made from or for the thing their first word names: "beef broth" isn't the beef, and "the lasagna" isn't its noodles.
@@ -174,15 +257,18 @@ function dish_of(title: string, steps: readonly string[], names: readonly Named[
 
 // "Whip the cream without sugar", "don't add salt": named, but not used.
 const NOT_USED =
-  /\b(?:without|instead of|rather than|leave out|omit|skip|avoid|(?:do not|don['’]t|never) (?:add|use|put|rinse off|wash off))\b[^,.;:()]*?(?=\s(?:and|then|until|to|so|for|while|before|or it)\b|[,.;:()]|$)/gi;
+  /\b(?:without|instead of|rather than|leave out|omit|skip|avoid|discard(?:ing)?|(?:do not|don['’]t|never) (?:add|use|put|rinse off|wash off))\b[^,.;:()]*?(?=\s(?:and|then|until|to|so|for|while|before|or it)\b|[,.;:()]|$)/gi;
 // "Shake everything except the cola with ice": both things in "except the chicken and chocolate" stay out.
 const EXCEPT = /\bexcept\b[^,.;:()]*?(?=\s(?:with|for|until|then|in|into)\b|[,.;:()]|$)/gi;
 /** A step without the ingredients it says to do without. */
 const used_words = (step: string) => step.replace(EXCEPT, " ").replace(NOT_USED, " ");
 
 const BREAK = "|";
-/** The ingredients one step names, by their place in the list; `used` ones were added in an earlier step. */
-function in_step(step: string, names: readonly Named[], used: ReadonlySet<number>, dish: Dish): number[] {
+/**
+ * The ingredients one step names, by their place in the list; `used` ones were added in an earlier step. `taken` are the
+ * ones that tell two entries of one thing apart.
+ */
+function in_step(step: string, names: readonly Named[], used: ReadonlySet<number>, dish: Dish, taken = used): number[] {
   // Commas and little words keep two things apart: "the eggs, yolk and cream" has whole eggs, not an egg yolk.
   const order = used_words(step)
     .split(/[,;:.()]|\b(?:or|in|into|to|on|at|by)\b/i)
@@ -200,7 +286,21 @@ function in_step(step: string, names: readonly Named[], used: ReadonlySet<number
         return w === word && !(next && !names[i].all.includes(next) && holding.some((other) => names[other].all.includes(next)));
       });
     const mains = holding.filter((i) => names[i].main.includes(word) && alone(i));
-    if (mains.length === 1) found.add(mains[0]);
+    // "Light soy sauce, dark soy sauce", "the sugar, water and rose water": each is named in full, so each is used.
+    const called = new Set(
+      order.flatMap((w, at) => {
+        if (w !== word) return [];
+        const written = mains.filter((i) => names[i].said.every((part, n, all) => order[at - all.length + 1 + n] === part));
+        const longest = Math.max(0, ...written.map((i) => names[i].said.length));
+        return written.filter((i) => names[i].said.length === longest).map((i) => names[i].name);
+      }),
+    );
+    if (called.size > 1)
+      for (const name of called) {
+        const same = mains.filter((i) => names[i].name === name);
+        for (const i of same.length > 1 ? same_thing(step, same, names, taken) : same) found.add(i);
+      }
+    else if (mains.length === 1) found.add(mains[0]);
     else if (mains.length > 1) {
       // Several onions or oils: the one named most fully ("green onions"). "The sugars" are all of them. Otherwise the
       // step doesn't say which, and nothing is shown.
@@ -210,6 +310,7 @@ function in_step(step: string, names: readonly Named[], used: ReadonlySet<number
       const most = Math.max(...pool.map(overlap));
       const best = pool.filter((i) => overlap(i) === most);
       if (best.length === 1 && (full.length || most > 1)) found.add(best[0]);
+      else if (new Set(best.map((i) => names[i].name)).size === 1) for (const i of same_thing(step, best, names, taken)) found.add(i);
       else if (!full.length && step.toLowerCase().includes(`${word}s`)) for (const i of mains) found.add(i);
     } else {
       // "Keeps the lasagna from being watery" is the dish, and "sear the beef" is the beef when there is beef broth too.
@@ -221,7 +322,9 @@ function in_step(step: string, names: readonly Named[], used: ReadonlySet<number
   }
   // "the chicken" is the chicken thighs, once "stock" has claimed the chicken stock.
   for (const holding of left) {
-    const unclaimed = holding.filter((i) => !found.has(i) && !used.has(i) && (said.has("garnish") || !dish.kept.has(i)));
+    // Not the other soy sauce, once "soy sauce" has been told apart from it.
+    const claimed = new Set([...found].map((i) => names[i].name));
+    const unclaimed = holding.filter((i) => !claimed.has(names[i].name) && !used.has(i) && (said.has("garnish") || !dish.kept.has(i)));
     // "Shake the gin and lemon" means the juice, not the twist kept for garnish.
     const poured = unclaimed.filter((i) => !names[i].garnish && !dish.called.has(i));
     const open = poured.length && !said.has("garnish") ? poured : unclaimed;
@@ -233,30 +336,39 @@ function in_step(step: string, names: readonly Named[], used: ReadonlySet<number
 // Words, or a number that isn't a time, just before an ingredient's name: "the remaining 1/4 cup flour", "half the oil".
 const PORTION = /^(?:half|third|quarter|remaining|remainder|rest|reserved?|some|little|few|more|extra|\d[\d/⁄.]*|[½¼¾⅓⅔])$/;
 const DIVIDED = /\bdivided\b|\bplus more\b/i;
+/** What is left over: with a second entry of the same thing, that is the second one, whole. */
+const LEFT_OVER = /^(?:remaining|remainder|rest)$/;
 /** Whether a step takes only a part of an ingredient. */
-function takes_part(step: string, { main }: Named): boolean {
+function takes_part(step: string, ingredient: Named, names: readonly Named[]): boolean {
+  const { main, name } = ingredient;
+  if (says_amount(step, ingredient)) return false;
+  const twice = names.filter((other) => other.name === name).length > 1;
   return used_words(step)
     .toLowerCase()
     .replace(TIME, ",")
     .split(/[,;:()]|\.\s/)
     .some((phrase) => {
       const words = phrase.match(/\p{L}+|\d[\d/⁄.]*|[½¼¾⅓⅔]/gu) ?? [];
-      return words.some((word, at) => main.includes(singular(word)) && words.slice(Math.max(0, at - 4), at).some((w) => PORTION.test(w)));
+      return words.some(
+        (word, at) =>
+          main.includes(singular(word)) &&
+          words.slice(Math.max(0, at - 4), at).some((w) => PORTION.test(w) && !(twice && LEFT_OVER.test(w))),
+      );
     });
 }
 
 /**
  * For each step, the ingredients it uses (their places in the recipe's list). Each is shown in the step that first uses
- * it, and again only when the recipe divides it ("butter, divided", "the remaining oil"), so "shred the chicken" doesn't
+ * it, and again only when the recipe divides it ("butter, divided", "the remaining oil") or a step names its amount, so "shred the chicken" doesn't
  * ask for more.
  */
 export function step_ingredients(steps: readonly string[], ingredients: readonly Ingredient[], title: string): number[][] {
-  const names = ingredients.map(({ item }) => named(item));
+  const names = ingredients.map(named);
   const dish = dish_of(title, steps, names);
   const used = new Set<number>();
   return steps.map((step) => {
     const here = in_step(step, names, used, dish).filter(
-      (i) => !used.has(i) || DIVIDED.test(ingredients[i].item) || takes_part(step, names[i]),
+      (i) => !used.has(i) || DIVIDED.test(ingredients[i].item) || takes_part(step, names[i], names) || says_amount(step, names[i]),
     );
     for (const i of here) used.add(i);
     return here;
@@ -268,14 +380,19 @@ export function step_ingredients(steps: readonly string[], ingredients: readonly
  * spoons or cups of something several steps name. Their amount is shown as the whole recipe's, never as the step's.
  */
 export function shared_ingredients(steps: readonly string[], ingredients: readonly Ingredient[], title: string): Set<number> {
-  const names = ingredients.map(({ item }) => named(item));
+  const names = ingredients.map(named);
   const dish = dish_of(title, steps, names);
-  const everywhere = steps.map((step) => in_step(step, names, new Set(), dish));
+  const taken = new Set<number>();
+  const everywhere = steps.map((step) => {
+    const here = in_step(step, names, new Set(), dish, taken);
+    for (const i of here) taken.add(i);
+    return here;
+  });
   return new Set(
     ingredients.flatMap(({ item, unit }, i) => {
       const at = steps.filter((_, n) => everywhere[n].includes(i));
       const poured = /^(?:tsp|tbsp|teaspoons?|tablespoons?|cups?|ml|l|(?:fl )?oz)$/i.test(unit.trim());
-      return DIVIDED.test(item) || (poured && at.length > 1) || at.some((step) => takes_part(step, names[i])) ? [i] : [];
+      return DIVIDED.test(item) || (poured && at.length > 1) || at.some((step) => takes_part(step, names[i], names)) ? [i] : [];
     }),
   );
 }

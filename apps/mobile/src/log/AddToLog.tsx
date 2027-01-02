@@ -112,12 +112,13 @@ export function AddToLog({
   }
 
   return (
-    <View style={trigger === "action" ? { flex: 1, alignItems: "center" } : styles.section}>
+    <View style={trigger === "action" ? { flex: 1 } : styles.section}>
       {trigger === "action" ? (
         <IconAction
           icon="add-circle-outline"
           word="Log it"
           hint="Opens Add to log, to record that you had this. Optional."
+          stretch
           on_press={start}
         />
       ) : (

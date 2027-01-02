@@ -61,6 +61,8 @@ export type CurrentRecipe =
       ownCoverId?: string;
       /** The servings it was planned for (meal planner), so it opens at them rather than the recipe's own yield. */
       servings?: number;
+      /** When a tap on a timer's alert opened it, so the recipe page under Cooking Mode takes over its servings. */
+      alert_at?: number;
     };
 
 type AppState = {

@@ -12,6 +12,7 @@ import { type ReactNode, useEffect, useLayoutEffect, useRef } from "react";
 import { ActivityIndicator, useColorScheme, View } from "react-native";
 import { AppProvider, useApp } from "../AppContext";
 import { CameraProvider } from "../camera/CameraProvider";
+import { TimerAlertTaps } from "../cook/TimerAlertTaps";
 import { OnboardingTour } from "../onboarding/OnboardingTour";
 import { OnboardingProvider, useOnboarding } from "../onboarding/OnboardingProvider";
 import { PreferencesProvider, usePreferences } from "../settings/PreferencesProvider";
@@ -108,6 +109,7 @@ function Screens() {
           <Stack.Screen name="sign-in" options={{ headerShown: false }} />
         </Stack.Protected>
       </Stack>
+      <TimerAlertTaps />
     </CameraProvider>
   );
 }

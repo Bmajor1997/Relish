@@ -81,6 +81,7 @@ vi.mock("react-native", async () => {
 });
 vi.mock("../src/ui/theme", () => ({
   useTheme: () => ({ colors: {}, type: {} }),
+  useThemedStyles: (make: (colors: object) => unknown) => make({}),
   fonts: {},
   Chip: (props: { label: string }) => createElement("Chip", props),
 }));
@@ -400,8 +401,11 @@ it("searches for everything in the box, even letters typed too fast for the scre
 });
 const use_pantry = (on: boolean) =>
   act(async () => {
-    const toggle = nodes((node) => node.type === "Switch" && node.props.accessibilityLabel === "Use my pantry")[0];
-    await (toggle.props.onValueChange as (value: boolean) => void)(on);
+    const toggle = nodes(
+      (node) => node.type === "Pressable" && node.props.accessibilityRole === "switch" && node.props.accessibilityLabel === "Use my pantry",
+    )[0];
+    expect(toggle.props.accessibilityState).toMatchObject({ checked: !on });
+    (toggle.props.onPress as () => void)();
   });
 it("keeps Use my pantry in Filters, with no button for it under the search", async () => {
   mocks.pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
@@ -440,13 +444,7 @@ it("uses Kitchen pantry ingredients to filter Explore and shows coverage for the
   await search("margarita");
   expect(row_ids()).toHaveLength(0);
   await filters();
-  await act(async () => {
-    (
-      nodes((node) => node.type === "Switch" && node.props.accessibilityLabel === "Use my pantry")[0].props.onValueChange as (
-        value: boolean,
-      ) => void
-    )(false);
-  });
+  await use_pantry(false);
   await tap("Close sheet");
   expect(row_ids()).toContain("margarita");
 });
@@ -482,20 +480,23 @@ describe("card heights and the bookmark (F1)", () => {
     for (const view of card.findAll((node) => node.type === "View" && !node.findAll((n) => n.type === "Image").length))
       expect(style_of(view).minHeight ?? 0).toBe(0);
   });
-  it("puts the pantry tag on the detail line (C2), so a card with it is the same height as one without", async () => {
+  it("gives the pantry count its own line, never cut short, on a card as tall as one without it", async () => {
     mocks.params = { pantry: "1" };
     mocks.pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
     await render();
     await search("chana");
     const detail = () => row("chana-masala").findAll((node) => node.props.testID === "photo-card-detail")[0];
-    expect(String(detail().props.children)).toMatch(/ · \d+ of \d+ ✓$/);
+    const match = () => row("chana-masala").findAll((node) => node.props.testID === "photo-card-match");
+    expect(String(match()[0].props.children)).toMatch(/^\d+ of \d+ ✓$/);
+    expect(match()[0].props.numberOfLines).toBeUndefined();
+    expect(String(detail().props.children)).not.toContain("✓");
     const label = row("chana-masala").findAll((node) => node.props.testID === "photo-card")[0].props.accessibilityLabel;
     expect(String(label)).toMatch(/, have \d+ of \d+/i);
     const tagged_height = style_of(row("chana-masala")).minHeight;
     mocks.params = {};
     await render();
     await search("chana");
-    expect(String(detail().props.children)).not.toContain("✓");
+    expect(match()).toHaveLength(0);
     expect(style_of(row("chana-masala")).minHeight).toBe(tagged_height);
   });
   it("draws a 32-point bookmark with a subtle background inside a 44-point touch area", async () => {
@@ -770,8 +771,10 @@ it("keeps card details together, rows equal in height, and pantry progress small
   expect(text_of(details[0])).not.toMatch(/Meal|Drink|standard/);
   expect(details[0].props.numberOfLines).toBe(1);
   await filters();
-  const toggle = nodes((node) => node.type === "Switch" && node.props.accessibilityLabel === "Use my pantry")[0];
-  await act(async () => (toggle.props.onValueChange as (value: boolean) => void)(true));
+  const toggle = nodes(
+    (node) => node.type === "Pressable" && node.props.accessibilityRole === "switch" && node.props.accessibilityLabel === "Use my pantry",
+  )[0];
+  await act(async () => (toggle.props.onPress as () => void)());
   expect(nodes((node) => node.props.testID === "explore-filter-count").length).toBeGreaterThan(0);
   await tap("Close sheet");
   expect(nodes((node) => node.type === "Pressable" && String(node.props.accessibilityLabel).startsWith("Your pantry"))).toHaveLength(1);

@@ -6,6 +6,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../AppContext";
+import { forget_places } from "../cook/cookSession";
 import { clear_account_device_data, delete_account, delete_account_problem } from "../auth/deleteAccount";
 import { confirm_method } from "../auth/confirmMethod";
 import { firebase } from "../auth/firebase";
@@ -271,7 +272,11 @@ function Account() {
         },
         delete_server_data: () => api.delete_account(uid),
         delete_sign_in: () => firebase.delete_sign_in(),
-        clear_device: () => clear_account_device_data(AsyncStorage, uid, remove_photo),
+        clear_device: () => {
+          // Its cooking timers' alerts name its recipes, so they go too.
+          forget_places(uid);
+          return clear_account_device_data(AsyncStorage, uid, remove_photo);
+        },
       });
       set_password("");
       set_current(null);

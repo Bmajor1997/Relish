@@ -179,6 +179,11 @@ def alert_outside(title, seconds):
     time.sleep(seconds)
 
 
+def tap_alert(title, seconds):
+    """The simulator can't tap a phone's alerts, so Relish is closed and opened by itself: the timer must still be there."""
+    return None
+
+
 def uncover(y):
     """What the keyboard covers can't be touched, so the keyboard goes first, as it would for a person. True if it did."""
     top = keyboard_top(screen())

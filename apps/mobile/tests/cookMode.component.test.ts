@@ -1,7 +1,10 @@
 // Cooking mode: one step at a time, with its own ingredients and timers, and a place and timers that outlast the screen.
 import { createRequire } from "node:module";
 import { createElement, type ReactElement, type ReactNode } from "react";
+import "./reanimatedMock";
+import { motion_mock } from "./motionControl";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import type { ReadyRecipe } from "../src/cook/keptPlaces";
 import type { Recipe } from "../src/recipes/types";
 
 type Node = {
@@ -20,22 +23,34 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
 const mocks = vi.hoisted(() => ({
   current: null as unknown,
-  params: {} as { servings?: string },
+  params: {} as { servings?: string; timer?: string; missing?: string },
+  storage: new Map<string, string>(),
+  can_go_back: true,
+  replace: vi.fn(),
   uid: "me",
   back: vi.fn(),
   awake: vi.fn(),
   vibrate: vi.fn(),
   say: vi.fn(),
-  alert: vi.fn(),
   speak: vi.fn(),
   hush: vi.fn(),
   back_to_app: new Set<(state: string) => void>(),
   settings: vi.fn(async () => undefined),
 }));
+vi.mock("@react-native-async-storage/async-storage", () => ({
+  default: {
+    getItem: async (key: string) => mocks.storage.get(key) ?? null,
+    setItem: async (key: string, value: string) => void mocks.storage.set(key, value),
+    removeItem: async (key: string) => void mocks.storage.delete(key),
+  },
+}));
 vi.mock("expo-speech", () => ({ speak: mocks.speak, stop: mocks.hush }));
 vi.mock("../src/cook/phoneAlerts", async () => (await import("./notificationsMock")).module);
 vi.mock("../src/AppContext", () => ({ useApp: () => ({ current: mocks.current, user: { uid: mocks.uid } }) }));
-vi.mock("expo-router", () => ({ router: { back: mocks.back }, useLocalSearchParams: () => mocks.params }));
+vi.mock("expo-router", () => ({
+  router: { back: mocks.back, canGoBack: vi.fn(() => mocks.can_go_back), replace: mocks.replace },
+  useLocalSearchParams: () => mocks.params,
+}));
 vi.mock("expo-keep-awake", () => ({ useKeepAwake: mocks.awake }));
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
@@ -46,10 +61,10 @@ vi.mock("react-native", () => ({
   ScrollView: "ScrollView",
   TextInput: "TextInput",
   Platform: { OS: "android" },
+  PanResponder: { create: (handlers: Record<string, unknown>) => ({ panHandlers: handlers }) },
   Keyboard: { addListener: () => ({ remove: () => undefined }) },
   StyleSheet: { create: (styles: unknown) => styles, hairlineWidth: 1 },
   AccessibilityInfo: { announceForAccessibility: mocks.say },
-  Alert: { alert: mocks.alert },
   Linking: { openSettings: mocks.settings },
   AppState: {
     // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method name
@@ -67,7 +82,8 @@ vi.mock("../src/ui/theme", () => ({
   useThemedStyles: (make: (colors: object) => unknown) => make({}),
 }));
 vi.mock("../src/ui/KitchenHeader", () => ({
-  KitchenSheet: (props: { title: string; children: ReactNode }) => createElement("Sheet", { title: props.title }, props.children),
+  KitchenSheet: (props: { title: string; children: ReactNode; footer?: ReactNode }) =>
+    createElement("Sheet", { title: props.title }, props.children, props.footer),
 }));
 const { cancel, exact_settings, phone, reset_phone, schedule } = await import("./notificationsMock");
 const { default: CookScreen } = await import("../src/app/cook");
@@ -113,6 +129,9 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.params = {};
   mocks.uid = "me";
+  mocks.can_go_back = true;
+  mocks.storage.clear();
+  motion_mock.reduced = false;
   reset_phone();
   // A new recipe each time, so one test's place isn't the next one's.
   mocks.current = { status: "ready", kind: "meal", recipe: gumbo(`Gumbo ${(n += 1)}`) };
@@ -153,14 +172,14 @@ it("never shows the whole recipe's amount as the step's own when several steps s
   expect(said("4 eggs")).toHaveLength(1);
 });
 
-it("keeps Back and Next outside the scrolling step, so they never move", async () => {
+it("keeps Previous and Next outside the scrolling step, so they never move", async () => {
   await open();
-  const scroll = tree!.root.findAll((node) => node.type === "ScrollView")[0];
+  const scroll = by_id("cook-swipe")[0];
   const inside = (label: string) => scroll.findAll((node) => node.props.accessibilityLabel === label);
-  expect([...inside("Back"), ...inside("Next")]).toHaveLength(0);
-  expect(said("Back")[0].props.disabled).toBe(true);
+  expect([...inside("Previous"), ...inside("Next")]).toHaveLength(0);
+  expect(said("Previous")[0].props.disabled).toBe(true);
   await tap("Next");
-  expect(said("Back")[0].props.disabled).toBe(false);
+  expect(said("Previous")[0].props.disabled).toBe(false);
   await tap("Next");
   expect(said("Next")).toHaveLength(0);
   await tap("Finish");
@@ -186,8 +205,9 @@ it("starts the time a step names, follows to other steps, and says when it is up
 it("keeps the step, the ticks and a running timer when someone leaves and comes back", async () => {
   await open();
   await tap("Start 30 min timer");
-  await tap("All ingredients");
+  await tap("Ingredients, tab, 1 of 2");
   await act(async () => (ticks()[0].props.onPress as () => void)());
+  await tap("Directions, tab, 2 of 2");
   await tap("Next");
   await tap("Close cooking");
   await close();
@@ -195,7 +215,7 @@ it("keeps the step, the ticks and a running timer when someone leaves and comes 
   await open();
   expect(text_of(tree!.root)).toContain("Step 2 of 3");
   expect(text_of(by_id("cook-timer")[0])).toContain("20:00");
-  await tap("All ingredients");
+  await tap("Ingredients, tab, 1 of 2");
   expect(ticks()[0].props.accessibilityLabel).toBe("1/2 cup vegetable oil");
   expect(ticks()[0].props.accessibilityState).toEqual({ checked: true });
 });
@@ -221,18 +241,18 @@ it("keeps recipes with the same title apart, and one account's place from anothe
   expect(text_of(tree!.root)).toContain("Step 1 of 3");
 });
 
-it("keeps room for the step and Back and Next however many timers run, with the soonest first", async () => {
+it("keeps room for the step and Previous and Next however many timers run, with the soonest first", async () => {
   await open();
   await tap("Start 30 min timer");
   await tap("Next");
   await tap("Next");
   await tap("Start 1 hr timer");
-  await tap("Back");
-  await tap("Back");
+  await tap("Previous");
+  await tap("Previous");
   await wait(60000);
   await tap("Start 30 min timer");
   const region = by_id("cook-timers")[0];
-  expect(region.props.style).toMatchObject({ maxHeight: 240, flexGrow: 0 });
+  expect(Object.assign({}, ...(region.props.style as object[]))).toMatchObject({ maxHeight: 240, flexGrow: 0 });
   const rows = region.findAll((node) => node.props.testID === "cook-timer" && typeof node.type === "string");
   expect(rows).toHaveLength(3);
   expect(text_of(rows[2])).toContain("1 hr");
@@ -246,9 +266,15 @@ it("asks before finishing stops a running timer, and the next time starts at the
   await tap("Start 1 hr timer");
   await tap("Finish");
   expect(mocks.back).not.toHaveBeenCalled();
-  const choices = mocks.alert.mock.calls[0][2] as { text: string; onPress?: () => void }[];
-  expect(choices.map((choice) => choice.text)).toEqual(["Keep cooking", "Finish"]);
-  await act(async () => choices[1].onPress!());
+  // In Relish's own sheet, never the phone's white box. Keep cooking changes nothing.
+  const question = () => tree!.root.findAll((node) => node.type === "Sheet");
+  expect(question()[0].props.title).toBe("A timer is still running");
+  await tap("Keep cooking");
+  expect(question()).toHaveLength(0);
+  expect(mocks.back).not.toHaveBeenCalled();
+  expect(text_of(by_id("cook-timer")[0])).toContain("1 hr");
+  await tap("Finish");
+  await tap("Finish anyway");
   expect(mocks.back).toHaveBeenCalledTimes(1);
   await close();
   await open();
@@ -272,8 +298,10 @@ it("sets any other number of whole minutes, never 0", async () => {
 it("keeps a timer that still runs however long ago the recipe was opened, and forgets an old place without one", async () => {
   const { kept_session, SESSION_HOURS, useCookSession } = await import("../src/cook/cookSession");
   let hook: ReturnType<typeof useCookSession> | undefined;
+  const place = { uid: "me", current: mocks.current as ReadyRecipe, servings: 4 };
+  const no_storage = { getItem: async () => null, setItem: async () => undefined, removeItem: async () => undefined };
   const Probe = ({ name }: { name: string }) => {
-    hook = useCookSession(name, name);
+    hook = useCookSession(name, place, no_storage);
     return null;
   };
   const start = Date.now();
@@ -359,7 +387,7 @@ it("sets the phone's own alert for a timer, moves it for 5 more minutes, and tak
   await tap("Next");
   cancel.mockClear();
   await tap("Finish");
-  await act(async () => (mocks.alert.mock.calls[0][2] as { onPress?: () => void }[])[1].onPress!());
+  await tap("Finish anyway");
   expect(cancel).toHaveBeenCalledTimes(1);
 });
 
@@ -409,4 +437,115 @@ it("says so when the phone couldn't set a timer's alert, and sets it on Try agai
   await act(async () => (retry()[0].props.onPress as () => void)());
   expect(schedule.mock.lastCall![0]).toMatchObject({ trigger: { date: Date.now() + 30 * 60000 } });
   expect(retry()).toHaveLength(0);
+});
+
+type Touch = { dx: number; dy?: number; vx?: number; x?: number; fingers?: number };
+/** One finger's swipe over the step: whether the step took it, and what it did. */
+const swipe = ({ dx, dy = 0, vx = 0, x = 200, fingers = 1 }: Touch) =>
+  act(async () => {
+    const pan = by_id("cook-swipe")[0].props as Record<string, (event: unknown, gesture: unknown) => boolean>;
+    const gesture = { dx, dy, vx, numberActiveTouches: fingers };
+    if (!pan.onMoveShouldSetPanResponder({ nativeEvent: { pageX: x + dx } }, gesture)) return;
+    pan.onPanResponderMove({}, gesture);
+    pan.onPanResponderRelease({}, gesture);
+  });
+const place = () => text_of(by_id("cook-place")[0]);
+
+it("turns exactly one step with one swipe, left for the next and right for the one before", async () => {
+  await open();
+  await swipe({ dx: -300, vx: -3 });
+  expect(place()).toBe("Step 2 of 3");
+  expect(mocks.say).toHaveBeenCalledWith("Step 2 of 3. Add the onion.");
+  await swipe({ dx: -60 });
+  expect(place()).toBe("Step 3 of 3");
+  await swipe({ dx: 90 });
+  expect(place()).toBe("Step 2 of 3");
+  // A short, quick flick counts. A small nudge, or a swipe taken back, doesn't.
+  await swipe({ dx: 30, vx: 1 });
+  expect(place()).toBe("Step 1 of 3");
+  await swipe({ dx: -30 });
+  await swipe({ dx: -120, vx: 1 });
+  expect(place()).toBe("Step 1 of 3");
+});
+
+it("stays at the first and last step, and never leaves cooking by a swipe", async () => {
+  await open();
+  await swipe({ dx: 200, vx: 2 });
+  expect(place()).toBe("Step 1 of 3");
+  await tap("Next");
+  await tap("Next");
+  await swipe({ dx: -200, vx: -2 });
+  expect(place()).toBe("Step 3 of 3");
+  expect(mocks.back).not.toHaveBeenCalled();
+  expect(tree!.root.findAll((node) => node.type === "Sheet")).toHaveLength(0);
+});
+
+it("leaves scrolling, two fingers and the phone's own back gesture alone", async () => {
+  await open();
+  await swipe({ dx: -80, dy: 200 });
+  await swipe({ dx: -80, dy: -70 });
+  await swipe({ dx: -200, fingers: 2 });
+  await swipe({ dx: -200, x: 395 });
+  await tap("Next");
+  await swipe({ dx: 200, x: 8 });
+  expect(place()).toBe("Step 2 of 3");
+  // The timers, the switch at the top and Previous and Next are outside the part that is swiped.
+  await tap("Previous");
+  await tap("Start 30 min timer");
+  const inside = by_id("cook-swipe")[0].findAll((node) => /cook-timer|segmented-tabs|cook-footer/.test(String(node.props.testID)));
+  expect(inside).toHaveLength(0);
+});
+
+it("keeps timers, ticks and servings through swipes", async () => {
+  mocks.params = { servings: "8" };
+  await open();
+  await tap("Start 30 min timer");
+  await tap("Ingredients, tab, 1 of 2");
+  await act(async () => (ticks()[1].props.onPress as () => void)());
+  await tap("Directions, tab, 2 of 2");
+  await swipe({ dx: -200 });
+  expect(said("2 onion, chopped")).toHaveLength(1);
+  await swipe({ dx: 200 });
+  expect(said("1 cup vegetable oil")).toHaveLength(1);
+  expect(text_of(by_id("cook-timer")[0])).toContain("30:00");
+  await tap("Ingredients, tab, 1 of 2");
+  expect(ticks().map((tick) => (tick.props.accessibilityState as { checked: boolean }).checked)).toEqual([false, true, false]);
+  expect(text_of(tree!.root)).toContain("Serves 8");
+});
+
+it("slides a new step in, and nothing at all with Reduce motion on", async () => {
+  await open();
+  motion_mock.timing.mockClear();
+  await swipe({ dx: -200 });
+  expect(motion_mock.timing).toHaveBeenCalledWith(0, { duration: 180 });
+  await close();
+  motion_mock.reduced = true;
+  await open();
+  motion_mock.timing.mockClear();
+  await swipe({ dx: -200 });
+  expect(place()).toBe("Step 3 of 3");
+  expect(motion_mock.timing).not.toHaveBeenCalled();
+});
+
+it("marks the timer whose alert was tapped, and says so when it was already stopped", async () => {
+  await open();
+  await tap("Start 30 min timer");
+  const timer = String((schedule.mock.calls[0][0] as { identifier: string }).identifier.replace("cook-timer-", ""));
+  await close();
+  mocks.params = { timer };
+  await open();
+  expect(text_of(by_id("cook-timer-tapped")[0])).toContain("Whisk · 30 min");
+  expect(text_of(tree!.root)).not.toContain("already stopped");
+  await tap("Stop Whisk · 30 min timer");
+  expect(text_of(tree!.root)).toContain("That timer was already stopped.");
+});
+
+it("says so when an alert's recipe is gone, never showing the recipe that happens to be open", async () => {
+  mocks.params = { missing: "1" };
+  mocks.can_go_back = false;
+  await open();
+  expect(text_of(tree!.root)).toContain("This timer’s recipe isn’t here anymore");
+  expect(text_of(tree!.root)).not.toContain("Whisk");
+  await tap("Close");
+  expect(mocks.replace).toHaveBeenCalledWith("/");
 });

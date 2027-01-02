@@ -7,7 +7,8 @@ import type { ReactNode } from "react";
 import { Image, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { SignInWall } from "./SignInWall";
-import { fonts, useThemedStyles, type Palette } from "./theme";
+import { serif } from "./serif";
+import { useThemedStyles, type Palette } from "./theme";
 
 const APP_ICON = require("../../assets/icon.png");
 
@@ -43,7 +44,7 @@ const create_styles = (colors: Palette) =>
     screen: { flex: 1, backgroundColor: colors.background },
     content: { flexGrow: 1, paddingHorizontal: 24 },
     icon: { width: 84, height: 84, borderRadius: 42, alignSelf: "center" },
-    headline: { color: colors.text, fontFamily: fonts.display, fontSize: 32, lineHeight: 40, textAlign: "center", marginTop: 20 },
+    headline: { color: colors.text, ...serif, fontSize: 32, textAlign: "center", marginTop: 20 },
     headlineAccent: { color: colors.accentInk },
     subtitle: { color: colors.muted, fontSize: 15, lineHeight: 21, textAlign: "center", marginTop: 8, marginBottom: 16 },
   });
