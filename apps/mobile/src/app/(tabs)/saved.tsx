@@ -2,9 +2,9 @@
 // optional Portion log, basic list and manual pantry are free. The meal plan is Premium. Kitchen links
 // open a section with the `section` parameter. The route keeps its name, so links to /saved still work.
 import { useLocalSearchParams } from "expo-router";
-import { useState } from "react";
-import Animated, { Easing, SlideInRight } from "react-native-reanimated";
-import { StyleSheet, Text, View } from "react-native";
+import { useLayoutEffect, useState } from "react";
+import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PremiumGate } from "../../paywall/PremiumGate";
 import { usePremium } from "../../paywall/usePremium";
@@ -31,6 +31,11 @@ const SHORT_LABELS = { saved: "Saved", plan: "Plan", list: "Shopping", pantry: "
 
 /** How long the section takes to slide in, for a link that asks for it (planner/kitchen.ts). */
 const KITCHEN_SLIDE_MS = 280;
+/**
+ * Where it starts, as a part of the screen's width. Never off the screen: Android can skip an animation on a tab that is
+ * only just opening, and a skipped one must leave a page someone can use.
+ */
+const KITCHEN_SLIDE_FROM = 0.4;
 
 export default function KitchenScreen() {
   const { type } = useTheme();
@@ -45,13 +50,24 @@ export default function KitchenScreen() {
   // A shortcut that names a section opens it, also when the tab is already open (`at` makes each tap a new request).
   const request = `${params.section ?? ""}|${params.at ?? ""}`;
   const [seen, set_seen] = useState(request);
-  // The request that slides in, if it was the last to ask for it. Its key starts the slide (none with Reduce motion on).
-  const [slide, set_slide] = useState(params.slide ? request : "");
   if (seen !== request) {
     set_seen(request);
     if (asked) set_section(asked);
-    if (params.slide) set_slide(request);
   }
+
+  const reduced = useReducedMotion();
+  const { width } = useWindowDimensions();
+  const offset = useSharedValue(0);
+  const slide_request = params.slide && !reduced ? request : "";
+  useLayoutEffect(() => {
+    if (!slide_request) return;
+    offset.set(width * KITCHEN_SLIDE_FROM);
+    offset.set(withTiming(0, { duration: KITCHEN_SLIDE_MS, easing: Easing.out(Easing.cubic) }));
+    return () => offset.set(0);
+    // Each request slides once: turning the phone or a new width doesn't start it again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slide_request]);
+  const slide = useAnimatedStyle(() => ({ transform: [{ translateX: offset.get() }] }));
 
   const choose = (next: KitchenSection) => {
     set_list_note(null);
@@ -59,12 +75,7 @@ export default function KitchenScreen() {
   };
   const back = () => choose("saved");
   return (
-    <Animated.View
-      key={slide}
-      testID="kitchen-screen"
-      entering={slide ? SlideInRight.duration(KITCHEN_SLIDE_MS).easing(Easing.out(Easing.cubic)) : undefined}
-      style={[styles.screen, { paddingTop: insets.top + 16 }]}
-    >
+    <Animated.View testID="kitchen-screen" style={[styles.screen, { paddingTop: insets.top + 16 }, slide]}>
       <Text style={[type.display, styles.pad]} accessibilityRole="header">
         Kitchen
       </Text>

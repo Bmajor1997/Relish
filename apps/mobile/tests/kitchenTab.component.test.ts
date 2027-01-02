@@ -12,6 +12,7 @@ const { act, create } = createRequire(import.meta.url)("react-test-renderer") as
 };
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
+const { motion_mock } = await import("./motionControl");
 const mocks = vi.hoisted(() => ({ params: {} as Record<string, string>, premium: true as boolean | undefined, navigate: vi.fn() }));
 vi.mock("expo-router", () => ({ useLocalSearchParams: () => mocks.params, router: { navigate: mocks.navigate } }));
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
@@ -20,6 +21,7 @@ vi.mock("react-native", () => ({
   Text: "Text",
   Pressable: "Pressable",
   ScrollView: "ScrollView",
+  useWindowDimensions: () => ({ width: 400, height: 800 }),
   StyleSheet: { create: (v: unknown) => v },
   // eslint-disable-next-line @typescript-eslint/naming-convention -- React Native's own method name
   BackHandler: { addEventListener: () => ({ remove: () => undefined }) },
@@ -94,17 +96,30 @@ it("opens the section a shortcut asks for, also when the tab is already open", a
   expect(shown()).toContain("LIST VIEW");
 });
 
-it("slides the section in only for a link that asks for it", async () => {
-  const entering = () => tree.root.findAllByProps({ testID: "kitchen-screen" })[0].props.entering;
+it("slides the section in only for a link that asks for it, and always ends in place", async () => {
+  const screen = () => tree.root.findAllByProps({ testID: "kitchen-screen" })[0];
+  const moved = () =>
+    (Object.assign({}, ...(screen().props.style as object[])) as { transform: { translateX: number }[] }).transform[0].translateX;
+  const timing = vi.spyOn(motion_mock, "timing");
   mocks.params = { section: "pantry", at: "1", slide: "" };
   await act(async () => {
     tree = create(createElement(KitchenScreen));
   });
-  expect(entering()).toBeUndefined();
+  const slides = () => timing.mock.calls.filter(([to, config]) => to === 0 && (config as { duration: number }).duration === 280).length;
+  expect(slides()).toBe(0);
   mocks.params = { section: "pantry", at: "2", slide: "1" };
   await act(async () => tree.update(createElement(KitchenScreen)));
-  expect(entering()).toBe("slide 280");
+  expect(slides()).toBe(1);
+  expect(moved()).toBe(0);
   expect(shown()).toContain("PANTRY VIEW");
+  // Android skipped an entering animation on a tab that was just opening, and left the whole page off the screen.
+  expect(screen().props.entering).toBeUndefined();
+  motion_mock.reduced = true;
+  mocks.params = { section: "pantry", at: "3", slide: "1" };
+  await act(async () => tree.update(createElement(KitchenScreen)));
+  motion_mock.reduced = false;
+  expect(slides()).toBe(1);
+  timing.mockRestore();
   mocks.navigate.mockClear();
   open_kitchen("pantry", { slide: true });
   open_kitchen("pantry");

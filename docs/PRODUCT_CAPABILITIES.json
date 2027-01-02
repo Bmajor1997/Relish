@@ -1423,7 +1423,7 @@
       },
       {
         "path": "apps/mobile/tests/kitchenTab.component.test.ts",
-        "case": "slides the section in only for a link that asks for it",
+        "case": "slides the section in only for a link that asks for it, and always ends in place",
         "runner": "separate",
         "criteria": [
           "RELISH-PANTRY-001-A5"

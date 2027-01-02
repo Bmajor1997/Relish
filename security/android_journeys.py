@@ -386,8 +386,12 @@ def pantry_missing():
     line = re.compile(r"^Your pantry, 5 items$")
     wait_for(line)
     absent("Use my pantry", "Open Pantry")
-    tap(line)
-    wait_for("5 in your pantry")
+    # More than once: a slide that Android skips now and then once left the page empty.
+    for _ in range(3):
+        tap(line)
+        wait_for("5 in your pantry")
+        tab("Explore")
+        wait_for(line)
 
 
 @journey("a planned dinner fills the shopping list with its amounts, and Undo returns the one item removed")
