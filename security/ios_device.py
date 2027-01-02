@@ -98,6 +98,12 @@ def hide_keyboard():
             return
         plain = [box for node in root.iter("node") if node.get("class") == "StaticText" and node.get("alone") == "1" and node.get("bounds")
                  and SIZE[1] * 0.14 < (box := list(map(int, re.findall(r"-?\d+", node.get("bounds")))))[1] and box[3] < top]
+        # The page behind a pop-up is listed as well. Its "Sign out" lies where the pop-up has Cancel, so words on any control,
+        # in front or behind, are left alone while there are others.
+        controls = [list(map(int, re.findall(r"-?\d+", node.get("bounds")))) for node in root.iter("node")
+                    if node.get("class") in ("Button", FIELD) and node.get("bounds")]
+        plain = [box for box in plain if not any(x1 <= (box[0] + box[2]) / 2 <= x2 and y1 <= (box[1] + box[3]) / 2 <= y2
+                                                 for x1, y1, x2, y2 in controls)] or plain
         if attempt >= len(plain):
             # Done closes it as well, but also accepts what was typed.
             touch("wda/keys", value=["\n"])
