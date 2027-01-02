@@ -154,8 +154,24 @@ function named(item: string): Named {
   return { all: [...new Set(lists.flat())], main: [...new Set(lists.map(last))] };
 }
 
+// Made from or for the thing their first word names: "beef broth" isn't the beef, and "the lasagna" isn't its noodles.
+const MADE_OF = new Set("broth stock bouillon noodle dough sauce powder seasoning crust shell bun paste".split(" "));
+/** Words of the dish's own name, and the broths, doughs and such that some step calls by their own name. */
+type Dish = { title: ReadonlySet<string>; called: ReadonlySet<number> };
+function dish_of(title: string, steps: readonly string[], names: readonly Named[]): Dish {
+  const said = new Set(steps.flatMap(words_of));
+  const words = new Set(words_of(title));
+  return {
+    title: words,
+    // "Soba Noodles" is named after its noodles, so there "the soba" does mean them.
+    called: new Set(
+      names.flatMap(({ main }, i) => (main.every((word) => MADE_OF.has(word) && said.has(word) && !words.has(word)) ? [i] : [])),
+    ),
+  };
+}
+
 /** The ingredients one step names, by their place in the list; `used` ones were added in an earlier step. */
-function in_step(step: string, names: readonly Named[], used: ReadonlySet<number>): number[] {
+function in_step(step: string, names: readonly Named[], used: ReadonlySet<number>, dish: Dish): number[] {
   const order = words_of(step);
   const said = new Set(order);
   const found = new Set<number>();
@@ -181,7 +197,13 @@ function in_step(step: string, names: readonly Named[], used: ReadonlySet<number
       const best = pool.filter((i) => overlap(i) === most);
       if (best.length === 1 && (full.length || most > 1)) found.add(best[0]);
       else if (!full.length && step.toLowerCase().includes(`${word}s`)) for (const i of mains) found.add(i);
-    } else if (holding.some(alone)) left.push(holding.filter(alone));
+    } else {
+      // "Keeps the lasagna from being watery" is the dish, and "sear the beef" is the beef when there is beef broth too.
+      const open = holding.filter(alone);
+      const itself = open.filter((i) => !dish.called.has(i));
+      const meant = itself.length || dish.title.has(word) ? itself : open;
+      if (meant.length) left.push(meant);
+    }
   }
   // "the chicken" is the chicken thighs, once "stock" has claimed the chicken stock.
   for (const holding of left) {
@@ -211,11 +233,14 @@ function takes_part(step: string, { main }: Named): boolean {
  * it, and again only when the recipe divides it ("butter, divided", "the remaining oil"), so "shred the chicken" doesn't
  * ask for more.
  */
-export function step_ingredients(steps: readonly string[], ingredients: readonly Ingredient[]): number[][] {
+export function step_ingredients(steps: readonly string[], ingredients: readonly Ingredient[], title: string): number[][] {
   const names = ingredients.map(({ item }) => named(item));
+  const dish = dish_of(title, steps, names);
   const used = new Set<number>();
   return steps.map((step) => {
-    const here = in_step(step, names, used).filter((i) => !used.has(i) || DIVIDED.test(ingredients[i].item) || takes_part(step, names[i]));
+    const here = in_step(step, names, used, dish).filter(
+      (i) => !used.has(i) || DIVIDED.test(ingredients[i].item) || takes_part(step, names[i]),
+    );
     for (const i of here) used.add(i);
     return here;
   });
@@ -225,9 +250,10 @@ export function step_ingredients(steps: readonly string[], ingredients: readonly
  * The ingredients whose listed amount may be more than one step needs: "divided" ones, those a step takes a part of, and
  * spoons or cups of something several steps name. Their amount is shown as the whole recipe's, never as the step's.
  */
-export function shared_ingredients(steps: readonly string[], ingredients: readonly Ingredient[]): Set<number> {
+export function shared_ingredients(steps: readonly string[], ingredients: readonly Ingredient[], title: string): Set<number> {
   const names = ingredients.map(({ item }) => named(item));
-  const everywhere = steps.map((step) => in_step(step, names, new Set()));
+  const dish = dish_of(title, steps, names);
+  const everywhere = steps.map((step) => in_step(step, names, new Set(), dish));
   return new Set(
     ingredients.flatMap(({ item, unit }, i) => {
       const at = steps.filter((_, n) => everywhere[n].includes(i));

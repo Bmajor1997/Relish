@@ -855,6 +855,14 @@
         "criteria": [
           "RELISH-EXPLORE-001-A18"
         ]
+      },
+      {
+        "path": "apps/mobile/tests/cookSteps.test.ts",
+        "case": "doesn't take the dish, or a broth or dough named after something, for the ingredient itself",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A12"
+        ]
       }
     ],
     "dimensions": [

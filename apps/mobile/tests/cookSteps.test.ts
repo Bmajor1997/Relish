@@ -15,9 +15,9 @@ import {
 import recipes from "../src/recipes/collection.json";
 import type { Ingredient } from "../src/recipes/types";
 
-const LIBRARY = recipes as unknown as Record<string, { steps: string[]; ingredients: Ingredient[] }>;
+const LIBRARY = recipes as unknown as Record<string, { title: string; steps: string[]; ingredients: Ingredient[] }>;
 const list = (items: string[]): Ingredient[] => items.map((item) => ({ amount: "1", unit: "", item }));
-const used = (steps: string[], items: string[]) => step_ingredients(steps, list(items)).map((here) => here.map((i) => items[i]));
+const used = (steps: string[], items: string[]) => step_ingredients(steps, list(items), "").map((here) => here.map((i) => items[i]));
 
 it("reads the times a step names, the shorter end of a range", () => {
   for (const [step, minutes] of [
@@ -133,8 +133,8 @@ it("marks a step's times and temperatures without changing a word, in every reci
 });
 
 it("gives each gumbo step its own ingredients, once", () => {
-  const { steps, ingredients } = LIBRARY.gumbo;
-  const items = step_ingredients(steps, ingredients).map((here) => here.map((i) => ingredients[i].item.split(/[,(]/)[0].trim()));
+  const { title, steps, ingredients } = LIBRARY.gumbo;
+  const items = step_ingredients(steps, ingredients, title).map((here) => here.map((i) => ingredients[i].item.split(/[,(]/)[0].trim()));
   expect(items).toEqual([
     ["vegetable oil", "all-purpose flour"],
     ["onion", "green bell pepper", "celery", "garlic"],
@@ -163,8 +163,26 @@ it("tells like ingredients apart, and shows none when the step doesn't say which
   expect(used(["Brown the chicken."], ["boneless, skinless chicken thighs"])).toEqual([["boneless, skinless chicken thighs"]]);
 });
 
+it("doesn't take the dish, or a broth or dough named after something, for the ingredient itself", () => {
+  /** The first words of the screen that first shows an ingredient. */
+  const first_shown = (title: string, item: string) => {
+    const { steps, ingredients } = Object.values(LIBRARY).find((recipe) => recipe.title === title)!;
+    const texts = cook_screens(steps).map(({ text }) => text);
+    const index = ingredients.findIndex((ingredient) => ingredient.item.includes(item));
+    return texts[step_ingredients(texts, ingredients, title).findIndex((here) => here.includes(index))];
+  };
+  // Not at "A thick sauce keeps the lasagna from being watery", or with the pizza stone.
+  expect(first_shown("Beef Lasagna", "lasagna noodles")).toContain("Boil the noodles");
+  expect(first_shown("Pepperoni Pizza", "pizza dough")).toContain("Divide the dough");
+  // The beef goes in when it is browned, not when it is returned, though there is beef broth as well.
+  expect(first_shown("Beef Stew", "beef chuck")).toContain("Toss the beef with salt");
+  expect(first_shown("Beef Stroganoff", "beef broth")).toContain("then the broth");
+  // A dish named after its noodles does mean them.
+  expect(first_shown("Cold Soba Noodles", "soba noodles")).toContain("Cook the soba");
+});
+
 it("knows which amounts cover more than one step", () => {
-  const shared = (steps: string[], items: Ingredient[]) => [...shared_ingredients(steps, items)].map((i) => items[i].item);
+  const shared = (steps: string[], items: Ingredient[]) => [...shared_ingredients(steps, items, "")].map((i) => items[i].item);
   const cups = (item: string) => ({ amount: "1", unit: "cup", item });
   expect(shared(LIBRARY.gumbo.steps, LIBRARY.gumbo.ingredients)).toEqual([]);
   expect(shared(["Add half the cheese.", "Top with the rest."], [cups("cheese")])).toEqual(["cheese"]);
@@ -181,9 +199,9 @@ it("knows which amounts cover more than one step", () => {
 it("places most of the library's ingredients in a step", () => {
   let all = 0;
   let placed = 0;
-  for (const { steps, ingredients } of Object.values(LIBRARY)) {
+  for (const { title, steps, ingredients } of Object.values(LIBRARY)) {
     all += ingredients.length;
-    placed += new Set(step_ingredients(steps, ingredients).flat()).size;
+    placed += new Set(step_ingredients(steps, ingredients, title).flat()).size;
   }
   expect(placed / all).toBeGreaterThan(0.8);
 });

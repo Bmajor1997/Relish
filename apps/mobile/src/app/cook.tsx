@@ -133,8 +133,8 @@ function Cooking({ session_key, recipe, servings }: { session_key: string; recip
     return [scale_amount(amount, factor), unit].filter((part) => part.trim()).join(" ");
   };
   const last = screen >= screens.length - 1;
-  const here = step_ingredients(texts, ingredients)[screen] ?? [];
-  const shared = shared_ingredients(texts, ingredients);
+  const here = step_ingredients(texts, ingredients, recipe.title)[screen] ?? [];
+  const shared = shared_ingredients(texts, ingredients, recipe.title);
   const times = step_timers(texts[screen] ?? "");
   const steps_note = step_amounts_note(texts.slice(screen, screen + 1), recipe.servings, servings);
   const may_contain = possible_allergen_line(recipe);
