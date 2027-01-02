@@ -100,16 +100,21 @@ def absent(*labels):
         assert find(root, label) is None, f"{label!r} should not be on the screen"
 
 
-def tap_node(node):
+def tap_node(node, settled=False):
     x1, y1, x2, y2 = bounds(node)
-    device.press((x1 + x2) // 2, (y1 + y2) // 2)
+    device.press((x1 + x2) // 2, (y1 + y2) // 2, settled)
 
 
 def tap_found(look):
-    """Closing the keyboard can move the page, so what it covered is looked for again."""
+    """What covered or moved the control is waited for, and its place is read again right before the touch: closing the
+    keyboard moves the page, and so does a button that appears late, such as Continue with Apple."""
     node = look()
     _, y1, _, y2 = bounds(node)
-    tap_node(look() if device.uncover((y1 + y2) // 2) else node)
+    if device.uncover((y1 + y2) // 2):
+        node = look()
+    if device.settle():
+        node = look()
+    tap_node(node, settled=True)
 
 
 def tap(label, seconds=30):

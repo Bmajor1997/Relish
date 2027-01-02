@@ -140,7 +140,7 @@ const DESCRIBES = new Set(
   ).split(" "),
 );
 
-type Named = { all: string[]; main: string[] };
+type Named = { all: string[]; main: string[]; garnish: boolean };
 /** An ingredient's words, and the last one of each choice, which names it: oil in "vegetable oil or butter". */
 function named(item: string): Named {
   const pieces = item.replace(/\([^)]*\)/g, " ").split(",");
@@ -151,18 +151,20 @@ function named(item: string): Named {
     .map(words_of)
     .filter((list) => list.length);
   const last = (list: string[]) => list.findLast((word) => !DESCRIBES.has(word)) ?? list[list.length - 1];
-  return { all: [...new Set(lists.flat())], main: [...new Set(lists.map(last))] };
+  return { all: [...new Set(lists.flat())], main: [...new Set(lists.map(last))], garnish: /\bgarnish\b/i.test(item) };
 }
 
 // Made from or for the thing their first word names: "beef broth" isn't the beef, and "the lasagna" isn't its noodles.
-const MADE_OF = new Set("broth stock bouillon noodle dough sauce powder seasoning crust shell bun paste".split(" "));
+const MADE_OF = new Set("broth stock bouillon noodle dough sauce powder seasoning crust shell bun paste liqueur".split(" "));
 /** Words of the dish's own name, and the broths, doughs and such that some step calls by their own name. */
-type Dish = { title: ReadonlySet<string>; called: ReadonlySet<number> };
+type Dish = { title: ReadonlySet<string>; called: ReadonlySet<number>; kept: ReadonlySet<number> };
 function dish_of(title: string, steps: readonly string[], names: readonly Named[]): Dish {
   const said = new Set(steps.flatMap(words_of));
   const words = new Set(words_of(title));
   return {
     title: words,
+    // A garnish some step names itself ("float three coffee beans on top") isn't what "very hot coffee" means.
+    kept: new Set(names.flatMap(({ main, garnish }, i) => (garnish && main.some((word) => said.has(word)) ? [i] : []))),
     // "Soba Noodles" is named after its noodles, so there "the soba" does mean them.
     called: new Set(
       names.flatMap(({ main }, i) => (main.every((word) => MADE_OF.has(word) && said.has(word) && !words.has(word)) ? [i] : [])),
@@ -178,10 +180,14 @@ const EXCEPT = /\bexcept\b[^,.;:()]*?(?=\s(?:with|for|until|then|in|into)\b|[,.;
 /** A step without the ingredients it says to do without. */
 const used_words = (step: string) => step.replace(EXCEPT, " ").replace(NOT_USED, " ");
 
+const BREAK = "|";
 /** The ingredients one step names, by their place in the list; `used` ones were added in an earlier step. */
 function in_step(step: string, names: readonly Named[], used: ReadonlySet<number>, dish: Dish): number[] {
-  const order = words_of(used_words(step));
-  const said = new Set(order);
+  // Commas and little words keep two things apart: "the eggs, yolk and cream" has whole eggs, not an egg yolk.
+  const order = used_words(step)
+    .split(/[,;:.()]|\b(?:or|in|into|to|on|at|by)\b/i)
+    .flatMap((piece) => [...words_of(piece), BREAK]);
+  const said = new Set(order.filter((word) => word !== BREAK));
   const found = new Set<number>();
   const left: number[][] = [];
   for (const word of said) {
@@ -215,7 +221,10 @@ function in_step(step: string, names: readonly Named[], used: ReadonlySet<number
   }
   // "the chicken" is the chicken thighs, once "stock" has claimed the chicken stock.
   for (const holding of left) {
-    const open = holding.filter((i) => !found.has(i) && !used.has(i));
+    const unclaimed = holding.filter((i) => !found.has(i) && !used.has(i) && (said.has("garnish") || !dish.kept.has(i)));
+    // "Shake the gin and lemon" means the juice, not the twist kept for garnish.
+    const poured = unclaimed.filter((i) => !names[i].garnish && !dish.called.has(i));
+    const open = poured.length && !said.has("garnish") ? poured : unclaimed;
     if (open.length === 1) found.add(open[0]);
   }
   return [...found].sort((a, b) => a - b);

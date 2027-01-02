@@ -195,6 +195,24 @@ it("leaves out what a step says to do without", () => {
   expect(used(["Don't add salt. Add the rice."], ["salt", "rice"])).toEqual([["rice"]]);
 });
 
+it("keeps things in a list apart, and a garnish out of the shaker", () => {
+  const shown_with = (title: string, words: string) => {
+    const { steps, ingredients } = Object.values(LIBRARY).find((recipe) => recipe.title === title)!;
+    const texts = cook_screens(steps).map(({ text }) => text);
+    return step_ingredients(texts, ingredients, title)[texts.findIndex((text) => text.includes(words))].map((i) => ingredients[i].item);
+  };
+  // "The eggs, yolk, cream" has whole eggs as well, not one egg yolk.
+  const quiche = shown_with("Quiche Lorraine", "Whisk the eggs, yolk").join("; ");
+  expect(quiche).toContain("large eggs");
+  expect(quiche).toContain("yolk");
+  expect(shown_with("Flan", "eggs, yolks").join("; ")).toContain("large eggs");
+  expect(used(["Beat in the egg yolk."], ["large eggs", "egg yolk"])).toEqual([["egg yolk"]]);
+  expect(shown_with("Espresso Martini", "Very hot coffee")).not.toContain("coffee beans, for garnish");
+  expect(shown_with("Espresso Martini", "three coffee beans")).toContain("coffee beans, for garnish");
+  const sour = ["gin", "fresh lemon juice", "lemon twist, for garnish"];
+  expect(used(["Shake the gin and lemon.", "Garnish with the lemon twist."], sour)).toEqual([sour.slice(0, 2), sour.slice(2)]);
+});
+
 it("knows which amounts cover more than one step", () => {
   const shared = (steps: string[], items: Ingredient[]) => [...shared_ingredients(steps, items, "")].map((i) => items[i].item);
   const cups = (item: string) => ({ amount: "1", unit: "cup", item });

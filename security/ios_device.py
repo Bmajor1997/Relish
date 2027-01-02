@@ -193,9 +193,15 @@ def swipe(x1, y1, x2, y2, milliseconds):
     stroke([(x1, y1), (x2, y2)], milliseconds)
 
 
-def press(x, y):
-    # A page that has only just appeared doesn't take a touch yet, and nobody is quicker than this.
+def settle():
+    """A page that has only just appeared doesn't take a touch yet, and may still move. Nobody is quicker than this."""
     time.sleep(1)
+    return True
+
+
+def press(x, y, settled=False):
+    if not settled:
+        settle()
     uncover(y)
     touch("wda/tap", x=x, y=y)
 

@@ -68,7 +68,12 @@ def swipe(x1, y1, x2, y2, milliseconds):
     shell(f"input swipe {x1} {y1} {x2} {y2} {milliseconds}")
 
 
-def press(x, y):
+def settle():
+    """Android describes a screen only when it holds still, so a place just read is where the control is."""
+    return False
+
+
+def press(x, y, settled=False):
     # A finger rests on the glass for a moment; `input tap` lifts at once.
     swipe(x, y, x, y, 100)
 
