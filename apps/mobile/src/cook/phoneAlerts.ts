@@ -11,7 +11,12 @@ export {
   requestPermissionsAsync,
 } from "expo-notifications/build/NotificationPermissions";
 export { IosAuthorizationStatus, type NotificationPermissionsStatus } from "expo-notifications/build/NotificationPermissions.types";
-export { SchedulableTriggerInputTypes } from "expo-notifications/build/Notifications.types";
+export { type NotificationResponse, SchedulableTriggerInputTypes } from "expo-notifications/build/Notifications.types";
 export { setNotificationHandler } from "expo-notifications/build/NotificationsHandler";
+export {
+  addNotificationResponseReceivedListener,
+  clearLastNotificationResponse,
+  getLastNotificationResponse,
+} from "expo-notifications/build/NotificationsEmitter";
 export { scheduleNotificationAsync } from "expo-notifications/build/scheduleNotificationAsync";
 export { setNotificationChannelAsync } from "expo-notifications/build/setNotificationChannelAsync";

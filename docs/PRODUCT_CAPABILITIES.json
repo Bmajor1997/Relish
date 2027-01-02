@@ -317,7 +317,7 @@
       },
       {
         "id": "RELISH-EXPLORE-001-A12",
-        "text": "Cooking shows one step at a time with only the ingredients that step uses, an amount several steps share is named as the whole recipe's, and Back and Next never move",
+        "text": "Cooking shows one step at a time with only the ingredients that step uses, an amount several steps share is named as the whole recipe's, and Previous and Next never move",
         "covers": [
           "screen"
         ],
@@ -334,7 +334,7 @@
       },
       {
         "id": "RELISH-EXPLORE-001-A14",
-        "text": "Leaving the cooking screen and coming back keeps the step, ticked ingredients and timers until the meal is finished or the app is closed",
+        "text": "Leaving the cooking screen and coming back keeps the step, ticked ingredients and timers until the meal is finished, and a recipe with a timer keeps them when the app is closed too",
         "covers": [
           "screen",
           "recovery"
@@ -374,6 +374,51 @@
           "recovery"
         ],
         "method": "journey"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A19",
+        "text": "One swipe turns one cooking step, left for the next and right for the one before, without leaving at either end or getting in the way of scrolling, and Previous and Next do the same",
+        "covers": [
+          "screen",
+          "accessibility"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A20",
+        "text": "Tapping a cooking timer's alert opens that timer's recipe and marks the timer, with the app open, in the background or closed, and a recipe that is gone is named as such without opening another",
+        "covers": [
+          "integration",
+          "recovery",
+          "storage"
+        ],
+        "method": "journey"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A21",
+        "text": "An ingredient a recipe lists twice is shown in each step that uses it, each time with that entry's own amount and use",
+        "covers": [
+          "screen"
+        ],
+        "method": "component"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A22",
+        "text": "A long one-word recipe name stays whole on a narrow card, and headings in the serif font are never cut off at the largest text",
+        "covers": [
+          "screen",
+          "accessibility"
+        ],
+        "method": "component"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A23",
+        "text": "The cooking screen shows the step someone is on bright and large on the recipe's blurred photo, the other steps in readable grey, and a tap on a grey step goes there",
+        "covers": [
+          "screen",
+          "accessibility"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -384,7 +429,11 @@
       "apps/mobile/src/cook/cookSession.ts",
       "apps/mobile/src/health/pantryDrinks.ts",
       "apps/mobile/src/cook/timerAlerts.ts",
-      "apps/mobile/src/cook/spoken.ts"
+      "apps/mobile/src/cook/spoken.ts",
+      "apps/mobile/src/cook/StepSwipe.tsx",
+      "apps/mobile/src/cook/TimerAlertTaps.tsx",
+      "apps/mobile/src/cook/keptPlaces.ts",
+      "apps/mobile/src/cook/PhotoBackdrop.tsx"
     ],
     "verification": [
       {
@@ -556,7 +605,7 @@
       },
       {
         "path": "apps/mobile/tests/cookMode.component.test.ts",
-        "case": "keeps Back and Next outside the scrolling step, so they never move",
+        "case": "keeps Previous and Next outside the scrolling step, so they never move",
         "runner": "separate",
         "criteria": [
           "RELISH-EXPLORE-001-A12"
@@ -719,7 +768,7 @@
       },
       {
         "path": "apps/mobile/tests/cookMode.component.test.ts",
-        "case": "keeps room for the step and Back and Next however many timers run, with the soonest first",
+        "case": "keeps room for the step and Previous and Next however many timers run, with the soonest first",
         "runner": "separate",
         "criteria": [
           "RELISH-EXPLORE-001-A12",
@@ -878,6 +927,275 @@
         "runner": "separate",
         "criteria": [
           "RELISH-EXPLORE-001-A12"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "one swipe turns one cooking step, scrolling doesn't, and a swipe never leaves the first or last step",
+        "runner": "device",
+        "criteria": [
+          "RELISH-EXPLORE-001-A19"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "one swipe turns one cooking step, scrolling doesn't, and a swipe never leaves the first or last step",
+        "runner": "iphone",
+        "criteria": [
+          "RELISH-EXPLORE-001-A19"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "a cooking timer is kept when Relish is closed, and where alerts can be tapped, a tap opens its own recipe",
+        "runner": "device",
+        "criteria": [
+          "RELISH-EXPLORE-001-A20",
+          "RELISH-EXPLORE-001-A14"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "turns exactly one step with one swipe, left for the next and right for the one before",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A19"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "stays at the first and last step, and never leaves cooking by a swipe",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A19"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "leaves scrolling, two fingers and the phone's own back gesture alone",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A19"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "follows the finger and comes back, and nothing slides with Reduce motion on",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A19"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "keeps timers, ticks and servings through swipes",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A19",
+          "RELISH-EXPLORE-001-A14"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "marks the timer whose alert was tapped, and says so when it was already stopped",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A20"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "says so when an alert's recipe is gone, never showing the recipe that happens to be open",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A20"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/timerAlertTaps.component.test.ts",
+        "case": "opens the gumbo from its alert while another recipe is being cooked, at its servings, with its timer",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A20"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/timerAlertTaps.component.test.ts",
+        "case": "sends each of two recipes' alerts to its own recipe, from any other screen",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A20"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/timerAlertTaps.component.test.ts",
+        "case": "opens the right recipe, step and timer when the tap is what started Relish, and answers it once",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A20"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/timerAlertTaps.component.test.ts",
+        "case": "opens a page that says so, and no other recipe, when the recipe is gone or isn't this account's",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A20"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/timerAlertTaps.component.test.ts",
+        "case": "drops a tap made while signed out, instead of answering whoever signs in next",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A20"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/timerAlertTaps.component.test.ts",
+        "case": "shows a recipe that left Saved since as not saved, and one still there as saved",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A20"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/keptPlaces.test.ts",
+        "case": "finds a library recipe again after a restart, each by its own short name",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A20"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/keptPlaces.test.ts",
+        "case": "reads back what it wrote, for that account only, and nothing that is broken",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A20",
+          "RELISH-EXPLORE-001-A14"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/keptPlaces.test.ts",
+        "case": "is on the phone while a timer is there, and gone when the last one is, or the account",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A14",
+          "RELISH-EXPLORE-001-A20"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookSteps.test.ts",
+        "case": "shows both of two entries of one ingredient, each on its own step with its own amount (Lemon Bars)",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A21"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookSteps.test.ts",
+        "case": "tells entries that share a name apart by amount, then use, then what is left",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A21"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookSteps.test.ts",
+        "case": "never leaves out an ingredient the recipe lists twice and a step names, in the whole library",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A21"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookSteps.test.ts",
+        "case": "shows the step's own amount when a step names all of it, also for two entries of one thing",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A21"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/titles.test.ts",
+        "case": "keeps Kaiserschmarrn, and every other long word, whole on a narrow card",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A22"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/titles.test.ts",
+        "case": "leaves titles whose words fit at the usual size, and still growing with the phone's text",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A22"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/titles.test.ts",
+        "case": "never gives the serif font a fixed line height, which cuts g, p and y at the largest text",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A22"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "a cooking timer is kept when Relish is closed, and where alerts can be tapped, a tap opens its own recipe",
+        "runner": "iphone",
+        "criteria": [
+          "RELISH-EXPLORE-001-A14"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/timerAlertTaps.component.test.ts",
+        "case": "still knows the recipe of a timer that ran longer than a place is kept, when its alert is what starts Relish",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A20"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/keptPlaces.test.ts",
+        "case": "never writes over what is kept when the phone couldn't read it, and reads it at the next change",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A14"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "waits for what the phone kept before it opens a recipe after a restart, so its step and timer come back",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A14"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "shows the step someone is on with what it needs, the others in grey, and goes to a grey one by a tap",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A23",
+          "RELISH-EXPLORE-001-A16"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "brings the step to the top of the page, without a slide at first or with Reduce motion, and leaves someone who reads ahead",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A23"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/photoPalette.test.ts",
+        "case": "keeps words, cards and the grey steps readable over the brightest and the darkest photo, in both themes",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A23"
         ]
       }
     ],
@@ -1346,6 +1664,15 @@
           "integration"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-PANTRY-001-A7",
+        "text": "The Use my pantry switch can be seen and told apart on, off, disabled and focused, a screen reader hears whether it is on, and a card shows its whole pantry count",
+        "covers": [
+          "screen",
+          "accessibility"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -1451,6 +1778,30 @@
         "runner": "separate",
         "criteria": [
           "RELISH-PANTRY-001-A5"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/toggle.component.test.ts",
+        "case": "shows its off track against the page in the dark and in the light, and looks different on, off, disabled and focused",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PANTRY-001-A7"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/toggle.component.test.ts",
+        "case": "is a switch to a screen reader, with its name and whether it is on, and changes by a tap on the whole row",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PANTRY-001-A7"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/exploreCardLabel.component.test.ts",
+        "case": "gives the pantry count its own line, never cut short, on a card as tall as one without it",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PANTRY-001-A7"
         ]
       }
     ],

@@ -73,6 +73,8 @@ import { MakeItRow } from "../recipes/MakeItRow";
 import { header_shown, RecipeHeader } from "../recipes/RecipeHeader";
 import { FadeOnChange } from "../ui/FadeOnChange";
 import { pressed_style } from "../ui/pressed";
+import { serif } from "../ui/serif";
+import { shape } from "../ui/shape";
 import { bundled_lighter } from "../health/lighterVersion";
 import { useHealthSettings } from "../health/useHealth";
 
@@ -513,6 +515,12 @@ function RecipeView({ current, on_open_related }: { current: Ready; on_open_rela
     set_original(null);
     set_lighter_from(null);
     set_diet(current.diet ?? null);
+  }
+  // A timer's alert opened this recipe over the page that was here: at the servings it is being cooked for.
+  const [shown_alert, set_shown_alert] = useState(current.alert_at);
+  if (current.alert_at !== shown_alert) {
+    set_shown_alert(current.alert_at);
+    set_servings(current.servings ?? (recipe.servings || 1));
   }
 
   // Every recipe opened here (bundled or made with AI) goes into this account's Recently viewed, as its standard recipe.
@@ -1629,7 +1637,7 @@ const create_styles = (colors: Palette) =>
     findingRow: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 20, marginBottom: 16 },
     skeleton: { height: 16, borderRadius: 8, backgroundColor: colors.surface, marginBottom: 12 },
     kicker: { color: colors.muted, fontSize: 12, fontWeight: "700", letterSpacing: 1.2, marginTop: 16 },
-    title: { color: colors.text, fontSize: 28, lineHeight: 34, fontFamily: fonts.display, marginTop: 4 },
+    title: { color: colors.text, fontSize: 28, ...serif, marginTop: 4 },
     matches: { flexDirection: "row", gap: 12, marginTop: 12 },
     match: { flex: 1, borderRadius: 14, padding: 8, backgroundColor: colors.surface, borderWidth: 1.5, borderColor: "transparent" },
     matchSelected: { borderColor: colors.accentInk },
@@ -1710,25 +1718,25 @@ const create_styles = (colors: Palette) =>
       backgroundColor: colors.surface,
       borderWidth: 1,
       borderColor: colors.control,
-      borderRadius: 24,
+      borderRadius: shape.control,
       minHeight: 48,
       paddingHorizontal: 20,
     },
     // The word under the icon, so the button keeps its word on phone widths.
-    saveCompact: { flexDirection: "column", gap: 0, paddingHorizontal: 12, paddingVertical: 2, borderRadius: 16 },
+    saveCompact: { flexDirection: "column", gap: 0, paddingHorizontal: 12, paddingVertical: 2 },
     saveWordCompact: { fontSize: 12, lineHeight: 16 },
     actionsRow: { flexDirection: "row", alignItems: "center", gap: 8, flexShrink: 1 },
     start: {
       minHeight: 48,
-      paddingHorizontal: 12,
-      borderRadius: 24,
+      paddingHorizontal: 16,
+      borderRadius: shape.action,
       backgroundColor: colors.accent,
       alignItems: "center",
       justifyContent: "center",
       flexShrink: 1,
     },
     startText: { color: colors.accentText, fontSize: 16, fontWeight: "700", textAlign: "center" },
-    actionRow: { flexDirection: "row", alignItems: "flex-start", marginTop: 16, gap: 4 },
+    actionRow: { flexDirection: "row", alignItems: "stretch", marginTop: 16, gap: 8 },
     ingredientsHead: { flexDirection: "row", alignItems: "center", gap: 12, flexWrap: "wrap" },
     saved: { backgroundColor: colors.raised, borderColor: colors.raised },
     saveText: { color: colors.text, fontSize: 16, fontWeight: "700" },

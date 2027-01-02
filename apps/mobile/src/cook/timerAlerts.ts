@@ -5,10 +5,14 @@ import {
   AndroidImportance,
   IosAuthorizationStatus,
   type NotificationPermissionsStatus,
+  type NotificationResponse,
   SchedulableTriggerInputTypes,
+  addNotificationResponseReceivedListener,
   cancelScheduledNotificationAsync,
+  clearLastNotificationResponse,
   dismissNotificationAsync,
   getExactAlarmPermissionsAsync,
+  getLastNotificationResponse,
   getPermissionsAsync,
   requestExactAlarmPermissionsAsync,
   requestPermissionsAsync,
@@ -19,10 +23,14 @@ import {
 import { Linking, Platform } from "react-native";
 
 const CHANNEL = "cooking-timers";
-const id_of = (timer: number) => `cook-timer-${timer}`;
+const ID_START = "cook-timer-";
+const id_of = (timer: number) => `${ID_START}${timer}`;
 /** "off": not allowed. "late": Android may hold them back. "failed": allowed, but the phone didn't set a running timer's. */
 export type AlertState = "ready" | "off" | "late" | "failed";
-export type TimerAlert = { id: number; ends: number; title: string; body: string };
+/** `recipe` is the place_id of the recipe it belongs to, so a tap on it opens that one (keptPlaces.ts). */
+export type TimerAlert = { id: number; ends: number; title: string; body: string; recipe: string };
+/** A tapped alert. An alert set by an older Relish names no recipe. */
+export type TimerTap = { timer: number; recipe: string | null };
 
 // Without this, an alert that comes while Relish is open makes no sound.
 setNotificationHandler({
@@ -62,14 +70,14 @@ async function prepare(): Promise<boolean> {
 }
 
 /** Sets or moves a timer's alert, asking for permission the first time. The timer runs whatever the answer is. */
-export async function set_alert({ id, ends, title, body }: TimerAlert): Promise<void> {
+export async function set_alert({ id, ends, title, body, recipe }: TimerAlert): Promise<void> {
   wanted.set(id, ends);
   const still_wanted = () => wanted.get(id) === ends && ends > Date.now();
   try {
     if (!(await prepare()) || !still_wanted()) return;
     await scheduleNotificationAsync({
       identifier: id_of(id),
-      content: { title, body, sound: true },
+      content: { title, body, sound: true, data: { recipe } },
       trigger: { type: SchedulableTriggerInputTypes.DATE, date: ends, channelId: CHANNEL, delivery: "alarmClock" },
     });
     failed.delete(id);
@@ -90,6 +98,48 @@ export async function clear_alert(id: number): Promise<void> {
     await dismissNotificationAsync(id_of(id));
   } catch {
     // Nothing was set, or the phone has already taken it away.
+  }
+}
+
+/** The timer a tapped alert is for, or null for anything that isn't one of these alerts. */
+function tap_of({ notification }: NotificationResponse): TimerTap | null {
+  const { identifier, content } = notification.request;
+  const timer = identifier.startsWith(ID_START) ? Number(identifier.slice(ID_START.length)) : NaN;
+  if (!Number.isSafeInteger(timer)) return null;
+  const recipe: unknown = content.data?.recipe;
+  return { timer, recipe: typeof recipe === "string" ? recipe : null };
+}
+
+// A tap that opened Relish can be both kept by the phone and told to the listener. Each is answered once.
+const answered = new Set<string>();
+
+/** Calls back for each tapped timer alert: the one that opened Relish, then any while it runs. Returns how to stop. */
+export function on_timer_tap(tell: (tap: TimerTap) => void): () => void {
+  const answer = (response: NotificationResponse | null) => {
+    const tap = response && tap_of(response);
+    if (!tap) return;
+    const key = `${tap.timer}|${response.notification.date}`;
+    if (answered.has(key)) return;
+    answered.add(key);
+    forget_tap();
+    tell(tap);
+  };
+  try {
+    answer(getLastNotificationResponse());
+    const listener = addNotificationResponseReceivedListener(answer);
+    return () => listener.remove();
+  } catch {
+    // This phone can't say what was tapped. The alert still opens Relish.
+    return () => undefined;
+  }
+}
+
+/** Drops a tap the phone still keeps, so it isn't answered later. */
+export function forget_tap(): void {
+  try {
+    clearLastNotificationResponse();
+  } catch {
+    // Nothing was kept.
   }
 }
 

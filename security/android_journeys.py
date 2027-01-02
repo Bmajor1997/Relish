@@ -575,12 +575,11 @@ def cooking():
     wait_for("Step 1 of 4")
     wait_for(re.compile("large eggs$"))
     wait_for("Listen")
-    wait_for(re.compile("^Next: Soak each slice"))
-    tap("All ingredients")
+    wait_for(re.compile("^Step 2\\. Soak each slice"))
+    tap(re.compile("^Ingredients, tab"))
     tap(re.compile("large eggs$"))
     wait_for(re.compile("maple syrup$"))
-    tap("Close sheet")
-    wait_gone("Close sheet")
+    tap(re.compile("^Directions, tab"))
     first = bounds(wait_for("Next"))
     tap("Next")
     wait_for("Step 2 of 4")
@@ -599,7 +598,7 @@ def cooking():
     wait_for("Time's up. Cook · 2 min", 60)
     tap("Dismiss Cook · 2 min timer")
     wait_gone("Time's up. Cook · 2 min")
-    tap("Back")
+    tap("Previous")
     wait_for("Step 2 of 4")
     tap("Next")
     wait_for("Step 3 of 4")
@@ -609,6 +608,64 @@ def cooking():
     wait_gone("Close cooking")
     tap("Start cooking")
     wait_for("Step 1 of 4")
+
+
+def swipe_step(to_left):
+    """One finger across the middle of the step, clear of the sides, where the phone's own back gesture starts."""
+    width, height = device.SIZE
+    start, end = (0.8, 0.25) if to_left else (0.2, 0.75)
+    device.swipe(int(width * start), int(height * 0.36), int(width * end), int(height * 0.36), 200)
+
+
+@journey("one swipe turns one cooking step, scrolling doesn't, and a swipe never leaves the first or last step")
+def cooking_swipes():
+    begin()
+    open_recipe("French Toast")
+    scroll_tap("Start cooking")
+    wait_for("Step 1 of 4")
+    swipe_step(to_left=False)
+    time.sleep(1)
+    wait_for("Step 1 of 4")
+    for step in (2, 3, 4):
+        swipe_step(to_left=True)
+        wait_for(f"Step {step} of 4")
+    swipe_step(to_left=True)
+    time.sleep(1)
+    wait_for("Step 4 of 4")
+    wait_for("Finish")
+    width, height = device.SIZE
+    device.swipe(width // 2, int(height * 0.6), width // 2 + 20, int(height * 0.35), 300)
+    time.sleep(1)
+    wait_for("Step 4 of 4")
+    swipe_step(to_left=False)
+    wait_for("Step 3 of 4")
+
+
+@journey("a cooking timer is kept when Relish is closed, and where alerts can be tapped, a tap opens its own recipe")
+def cooking_alert():
+    begin()
+    open_recipe("French Toast")
+    scroll_tap("Start cooking")
+    tap("Next")
+    tap("Next")
+    tap("Start 2 min timer")
+    wait_for(re.compile("^Cook · 2 min timer"))
+    tap("Close cooking")
+    wait_gone("Close cooking")
+    tap("Close recipe")
+    open_recipe("Beef Stew")
+    scroll_tap("Start cooking")
+    wait_for("Beef Stew")
+    if device.tap_alert("Cook: time’s up", 150):
+        wait_for("Time's up. Cook · 2 min", 60)
+        wait_for("Step 3 of 4")
+        absent("Beef Stew")
+    # Test mode asks for its user after a restart, so an alert that starts Relish is covered by timerAlertTaps.
+    restart()
+    open_recipe("French Toast")
+    scroll_tap("Start cooking")
+    wait_for("Time's up. Cook · 2 min", 60)
+    wait_for("Step 3 of 4")
 
 
 @journey("a free account is offered Premium, and a plan that can't be checked is never treated as a refusal")

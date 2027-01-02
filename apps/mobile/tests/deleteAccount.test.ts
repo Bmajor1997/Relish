@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { clear_account_device_data, delete_account, delete_account_problem } from "../src/auth/deleteAccount";
 import { water_storage_name } from "../src/log/portionLog";
+import { cooking_storage_name } from "../src/cook/keptPlaces";
 import { saved_storage_name } from "../src/saved/savedRecipes";
 
 function memory_storage(initial: Record<string, string> = {}) {
@@ -68,6 +69,7 @@ describe("delete_account", () => {
       "mealsandmixers.recent.v1.gone": "[]",
       "mealsandmixers.preferences.v1.gone": "{}",
       [water_storage_name("gone")]: "{}",
+      [cooking_storage_name("gone")]: "[]",
       [saved_storage_name("other")]: "[]",
     });
     const removed: string[] = [];

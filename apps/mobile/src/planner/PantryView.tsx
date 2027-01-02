@@ -25,6 +25,7 @@ import { SegmentedTabs } from "../ui/SegmentedTabs";
 import { Button, Notice, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { ListPlaceholder } from "../ui/ListPlaceholder";
 import { SwipeRow } from "../ui/SwipeRow";
+import { shape } from "../ui/shape";
 import { SheetModal } from "../ui/SheetModal";
 import { useSheetBottom } from "../ui/useKeyboardHeight";
 
@@ -271,7 +272,7 @@ export function PantryView() {
             style={{
               width: 48,
               height: 48,
-              borderRadius: 24,
+              borderRadius: shape.control,
               backgroundColor: colors.accent,
               alignItems: "center",
               justifyContent: "center",

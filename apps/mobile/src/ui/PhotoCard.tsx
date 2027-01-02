@@ -16,7 +16,8 @@ import { RecipeCover } from "./RecipeCover";
 import { BADGE_LABELS, type Badge } from "../health/badges";
 import { spoken_badges } from "../health/HealthBadges";
 import { breakable } from "./breakable";
-import { fonts } from "./theme";
+import { title_size } from "./titleSize";
+import { serif } from "./serif";
 import { pressed_style } from "./pressed";
 
 /** The black behind the words and the badge pills, as an opacity over the photo. */
@@ -44,6 +45,7 @@ export function PhotoCard({
   checked,
   badges = [],
   details = [],
+  match,
   spoken,
   hint,
   testID,
@@ -76,8 +78,10 @@ export function PhotoCard({
   checked?: boolean;
   /** Pills on the photo's top-left corner, said once by screen readers (already limited by card_badges). */
   badges?: readonly Badge[];
-  /** More of the detail line after the time: "294 cal", "1.5 drinks", "2 of 4 ✓". */
+  /** More of the detail line after the time: "294 cal", "1.5 drinks". */
   details?: readonly string[];
+  /** How much of it is in the pantry ("2 of 4 ✓"), on its own line so a narrow card never cuts it off. */
+  match?: string;
   /** The whole spoken label, when the card has more to say than its title, kind, time and badges. */
   spoken?: string;
   hint?: string;
@@ -105,7 +109,7 @@ export function PhotoCard({
           spoken ??
           [
             `${title}. ${kind_word}${spoken_badges(badges)}`,
-            [shown_time, ...details.map((d) => d.replace(/ cal$/, " calories"))].filter(Boolean).join(", "),
+            [shown_time, ...details.map((d) => d.replace(/ cal$/, " calories")), match].filter(Boolean).join(", "),
           ]
             .filter(Boolean)
             .join(". ") + "."
@@ -154,12 +158,17 @@ export function PhotoCard({
         {/* A soft fade into the shade, then the words on the shade itself. */}
         <View style={styles.footer} testID="photo-card-footer">
           <LinearGradient colors={["rgba(0,0,0,0)", SHADE]} style={styles.fade} pointerEvents="none" testID="photo-card-fade" />
-          <Text style={styles.title} numberOfLines={roomy ? undefined : 2}>
+          <Text style={[styles.title, { fontSize: title_size(display.name, width - 24, fontScale) }]} numberOfLines={roomy ? undefined : 2}>
             {display.name}
           </Text>
           <Text style={styles.meta} numberOfLines={roomy ? undefined : 1} testID="photo-card-detail">
             {[display.detail, shown_time, ...details].filter(Boolean).join(" · ")}
           </Text>
+          {!!match && (
+            <Text style={[styles.meta, styles.match]} testID="photo-card-match">
+              {match}
+            </Text>
+          )}
         </View>
       </Pressable>
       {children}
@@ -174,6 +183,7 @@ const styles = StyleSheet.create({
   pillText: { color: PHOTO_TEXT, fontSize: 12, lineHeight: 16, fontWeight: "700", flexShrink: 1 },
   footer: { backgroundColor: SHADE, paddingHorizontal: 12, paddingBottom: 12, paddingTop: 4, marginTop: 48 },
   fade: { position: "absolute", left: 0, right: 0, top: -48, height: 48 },
-  title: { color: PHOTO_TEXT, fontSize: 16, lineHeight: 20, fontFamily: fonts.display },
+  title: { color: PHOTO_TEXT, fontSize: 16, ...serif },
+  match: { color: PHOTO_TEXT, fontWeight: "700" },
   meta: { color: PHOTO_DETAIL, fontSize: 12, lineHeight: 16, marginTop: 2 },
 });

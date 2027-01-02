@@ -8,7 +8,7 @@ const { ask, cancel, channel, dismiss, exact_settings, phone, reset_phone, sched
 const { alert_state, clear_alert, fix_alerts, set_alert } = await import("../src/cook/timerAlerts");
 
 let id = 0;
-const simmer = () => ({ id: (id += 1), ends: Date.now() + 60000, title: "Simmer: time’s up", body: "Gumbo" });
+const simmer = () => ({ id: (id += 1), ends: Date.now() + 60000, title: "Simmer: time’s up", body: "Gumbo", recipe: "gumbo-place" });
 beforeEach(() => {
   vi.clearAllMocks();
   reset_phone();
@@ -22,7 +22,7 @@ it("asks the first time only, with its channel ready, and sets the alert for the
   expect(channel.mock.invocationCallOrder[0]).toBeLessThan(ask.mock.invocationCallOrder[0]);
   expect(schedule).toHaveBeenCalledWith({
     identifier: `cook-timer-${timer.id}`,
-    content: { title: "Simmer: time’s up", body: "Gumbo", sound: true },
+    content: { title: "Simmer: time’s up", body: "Gumbo", sound: true, data: { recipe: "gumbo-place" } },
     trigger: { type: "date", date: timer.ends, channelId: "cooking-timers", delivery: "alarmClock" },
   });
   await set_alert(simmer());

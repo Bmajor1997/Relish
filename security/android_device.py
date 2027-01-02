@@ -122,6 +122,25 @@ def alert_outside(title, seconds):
     shell(f"monkey -p {PACKAGE} -c android.intent.category.LAUNCHER 1")
 
 
+def tap_alert(title, seconds):
+    """Leaves Relish for the phone's home screen, waits for its alert there, and taps it. True: it did."""
+    shell("input keyevent 3")
+    end = time.monotonic() + seconds
+    while True:
+        with contextlib.suppress(subprocess.SubprocessError):
+            if title in shell("dumpsys notification --noredact"):
+                break
+        assert time.monotonic() < end, f"No alert {title!r} outside Relish"
+        time.sleep(3)
+    shell("cmd statusbar expand-notifications")
+    time.sleep(2)
+    for node in screen().iter("node"):
+        if title in node.get("text", ""):
+            press(*center(node))
+            return True
+    raise AssertionError(f"The alert {title!r} can't be tapped")
+
+
 def uncover(y):
     """Android shrinks the page for its keyboard, so it covers nothing on it."""
     return False

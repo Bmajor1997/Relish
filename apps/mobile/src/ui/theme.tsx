@@ -3,18 +3,18 @@
 import { createContext, type ReactNode, useContext, useMemo } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, type TextStyle, View } from "react-native";
 import { pressed_style } from "./pressed";
+import { fonts, serif } from "./serif";
 import { type AccentColor, DARK_COLORS, LIGHT_COLORS, palette_for, type Palette, type Scheme } from "./palette";
 
-/** Serif display font for titles (Fraunces, loaded in the root layout). Body text stays in the phone's own font. */
-export const fonts = { display: "Fraunces_600SemiBold", displayMedium: "Fraunces_500Medium", script: "DancingScript_600SemiBold" };
+export { fonts };
 
 export { type AccentColor, DARK_COLORS, LIGHT_COLORS, type Palette, type Scheme };
 
 export function create_type(colors: Palette) {
   return StyleSheet.create({
-    display: { color: colors.text, fontSize: 28, lineHeight: 34, fontFamily: fonts.display },
-    title: { color: colors.text, fontSize: 24, lineHeight: 30, fontFamily: fonts.display },
-    heading: { color: colors.text, fontSize: 20, lineHeight: 26, fontFamily: fonts.display, marginTop: 24, marginBottom: 8 },
+    display: { color: colors.text, fontSize: 28, ...serif },
+    title: { color: colors.text, fontSize: 24, ...serif },
+    heading: { color: colors.text, fontSize: 20, ...serif, marginTop: 24, marginBottom: 8 },
     label: { color: colors.muted, fontSize: 12, fontWeight: "600", letterSpacing: 0.6 },
     body: { color: colors.text, fontSize: 16, lineHeight: 24 },
     muted: { color: colors.muted, fontSize: 14, lineHeight: 20 },
@@ -46,6 +46,13 @@ const ThemeContext = createContext<Theme>(DARK_THEME);
 
 export function ThemeProvider({ scheme, accent = "coral", children }: { scheme: Scheme; accent?: AccentColor; children: ReactNode }) {
   return <ThemeContext.Provider value={theme_for(scheme, accent)}>{children}</ThemeContext.Provider>;
+}
+
+/** The same look with other colours, for a screen that doesn't lie on the plain page (Cooking Mode, on a blurred photo). */
+export function ThemeOverride({ colors, children }: { colors: Palette; children: ReactNode }) {
+  const { scheme } = useTheme();
+  const theme = useMemo(() => ({ scheme, colors, type: create_type(colors) }), [scheme, colors]);
+  return <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme(): Theme {

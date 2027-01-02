@@ -449,5 +449,47 @@
     "status": "resolved",
     "issue": null,
     "resolution": "The owner chose on 2027-01-01 to remove the 16 everyday drinks and their weekly schedule (pull request 262). RELISH-EXPLORE-001-A11 replaces it: Tonight's pick prefers a cocktail or mocktail the pantry can make. The earlier rule of alcohol-free nights, 2 in 7 or 5 with Fewer drinks, is back."
+  },
+  {
+    "id": "DEFECT-RELISH-COOK-001",
+    "capability": "RELISH-EXPLORE-001",
+    "classification": "confirmed defect",
+    "severity": "P1",
+    "evidence": "apps/mobile/tests/cookSteps.test.ts",
+    "journey": "Cook a recipe that lists one ingredient twice",
+    "impact": "\"For this step\" left out the ingredient in both steps, in 69 of 1,002 recipes. The step's words and the full list still had it.",
+    "reproduce": "Before the fix, cook Lemon Bars: step 2 lists no powdered sugar.",
+    "correction": "Tell the entries apart by the amount, then the use a step names, then by what is left, and show both when nothing settles it.",
+    "status": "resolved",
+    "issue": null,
+    "resolution": "Unit tests cover Lemon Bars and every recipe of the library that lists something twice."
+  },
+  {
+    "id": "DEFECT-RELISH-COOK-002",
+    "capability": "RELISH-EXPLORE-001",
+    "classification": "confirmed defect",
+    "severity": "P1",
+    "evidence": "apps/mobile/tests/timerAlertTaps.component.test.ts",
+    "journey": "Tap a cooking timer's alert while another recipe is open",
+    "impact": "Relish opened on the other recipe, with no sign of the timer.",
+    "reproduce": "Before the fix, start a gumbo timer, open chicken rice, and tap the gumbo's alert.",
+    "correction": "The alert names its recipe and timer, a recipe with a timer is kept on the phone, and a tap opens it.",
+    "status": "resolved",
+    "issue": null,
+    "resolution": "Component tests cover the app open, in the background and closed. The Android journey taps the alert with Relish in the background, and both phones' journeys check that the timer is kept when Relish is closed. Tapping an alert on an iPhone, and one that starts Relish on a phone, is not automated."
+  },
+  {
+    "id": "DEFECT-RELISH-PANTRY-001",
+    "capability": "RELISH-PANTRY-001",
+    "classification": "confirmed defect",
+    "severity": "P1",
+    "evidence": "apps/mobile/tests/toggle.component.test.ts",
+    "journey": "Turn Use my pantry on or off in Filters",
+    "impact": "The switch's off track could not be seen on the dark page.",
+    "reproduce": "Before the fix, open Filters in the dark theme with Use my pantry off: only a white dot shows.",
+    "correction": "Relish draws the switch, with an outline of at least 3:1 and a tick when it is on.",
+    "status": "resolved",
+    "issue": null,
+    "resolution": "Component tests measure the contrast in both themes."
   }
 ]

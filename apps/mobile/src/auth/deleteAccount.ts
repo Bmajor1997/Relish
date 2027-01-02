@@ -1,6 +1,7 @@
 // Deleting an account from Settings, as Apple and Google require for apps where people can create one.
 // Order matters: confirm it's really them (password, Google or Apple), delete the server's data, then the sign-in itself, then this phone's copy.
 // If a step fails, everything before it can safely run again on the next try.
+import { cooking_storage_name } from "../cook/keptPlaces";
 import { ratings_storage_name } from "../recipes/ratings";
 import { recent_storage_names } from "../recipes/recentlyViewed";
 import { removed_storage_name, saved_storage_name, type KeyValueStorage } from "../saved/savedRecipes";
@@ -59,6 +60,7 @@ export async function clear_account_device_data(storage: KeyValueStorage, uid: s
     ratings_storage_name(uid),
     review_storage_name(uid),
     ...recent_storage_names(uid),
+    cooking_storage_name(uid),
     preferences_storage_name(uid),
   ])
     await storage.removeItem(name);

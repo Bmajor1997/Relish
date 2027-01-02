@@ -9,7 +9,8 @@ import type { SundayWrap } from "../log/sundayWrap";
 import { open_kitchen } from "../planner/kitchen";
 import { pressed_style } from "../ui/pressed";
 import { SheetModal } from "../ui/SheetModal";
-import { fonts, useTheme } from "../ui/theme";
+import { serif } from "../ui/serif";
+import { useTheme } from "../ui/theme";
 import { CalorieChart, HighlightTiles, PlateDonut, RecipeGallery, WeekDots, weekday, WRAP_INK, WRAP_SOFT, wrap_range } from "./WrapVisuals";
 import { AnimatedWrapMark, WrapGlow, WrapMark, WRAP_BASE, type RingState } from "./WrapBrand";
 import { WrapShareCard } from "./WrapShareCard";
@@ -427,7 +428,7 @@ const styles = StyleSheet.create({
   content: { flexGrow: 1, justifyContent: "center", padding: 20 },
   pageBody: { flexGrow: 1, gap: 16 },
   pageTap: { flexGrow: 1, justifyContent: "center", gap: 16 },
-  headline: { color: WRAP_INK, fontSize: 28, lineHeight: 36, fontFamily: fonts.display },
+  headline: { color: WRAP_INK, fontSize: 28, ...serif },
   eyebrow: { color: "#FFCD8B", fontSize: 14 },
   introTitle: { fontSize: 32, lineHeight: 40 },
   body: { color: WRAP_INK, fontSize: 16, lineHeight: 24 },

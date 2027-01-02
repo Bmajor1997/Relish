@@ -19,6 +19,7 @@ import { format_ingredient } from "../recipes/format";
 import { find_collection_dish } from "../recipes/shelves";
 import { PillButton } from "../ui/PillButton";
 import { StartScreen } from "../ui/StartScreen";
+import { serif } from "../ui/serif";
 import { Button, fonts, useTheme, useThemedStyles, type Palette } from "../ui/theme";
 import { pressed_style } from "../ui/pressed";
 
@@ -353,7 +354,7 @@ const create_styles = (colors: Palette) =>
     bar: { flex: 1, height: 4, borderRadius: 2 },
     skip: { minHeight: 44, minWidth: 44, justifyContent: "center", alignItems: "flex-end" },
     skipText: { color: colors.muted, fontSize: 16, fontWeight: "600" },
-    title: { color: colors.text, fontFamily: fonts.display, fontSize: 32, lineHeight: 38 },
+    title: { color: colors.text, ...serif, fontSize: 32 },
     body: { paddingHorizontal: 24, paddingBottom: 24 },
     footer: { paddingHorizontal: 24 },
     sample: {

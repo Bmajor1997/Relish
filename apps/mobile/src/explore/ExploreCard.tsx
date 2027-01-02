@@ -68,12 +68,8 @@ export function ExploreCard({
       ? standard_drinks_text(drinks).replace("standard drinks", "drinks").replace("standard drink", "drink")
       : null;
   const spoken = `${title}, ${kind}, ${time}${facts.map((f) => `, ${f.replace(/ cal$/, " calories")}`).join("")}${drinks ? `, ${standard_drinks_text(drinks)}` : ""}${spoken_badges(badges)}${free ? ", alcohol-free version" : version ? `, ${version} version` : ""}${ingredient_match ? ", matched by ingredient" : ""}${pantry_coverage ? `, ${pantry_coverage}` : ""}`;
-  // The drinks and pantry tags join the detail line: "3 min · 1.5 drinks", "30 min · 2 of 4 ✓".
-  const details = [
-    ...facts,
-    ...(drink_tag ? [drink_tag] : []),
-    ...(pantry_coverage ? [`${pantry_coverage.replace(/^Have /i, "")} ✓`] : []),
-  ];
+  // The drinks tag joins the detail line: "3 min · 1.5 drinks".
+  const details = [...facts, ...(drink_tag ? [drink_tag] : [])];
 
   return (
     <PhotoCard
@@ -90,6 +86,7 @@ export function ExploreCard({
       onPress={on_open}
       badges={badges}
       details={details}
+      match={pantry_coverage ? `${pantry_coverage.replace(/^Have /i, "")} ✓` : undefined}
       spoken={spoken}
       hint="Opens the recipe"
     >

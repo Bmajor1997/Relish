@@ -1,7 +1,8 @@
 // Cook mode warns about brand-dependent allergens the same way the recipe screen and shared text do
 // (2026-11-27 E2E regression test of main, finding F1).
 import { createRequire } from "node:module";
-import { createElement, type ReactElement } from "react";
+import { createElement, type ReactElement, type ReactNode } from "react";
+import "./reanimatedMock";
 import { afterEach, expect, it, vi } from "vitest";
 import { recipe_as_text } from "../src/recipes/format";
 import type { Recipe } from "../src/recipes/types";
@@ -16,7 +17,11 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 const mocks = vi.hoisted(() => ({ current: null as unknown, params: {} as { servings?: string } }));
 vi.mock("../src/AppContext", () => ({ useApp: () => ({ current: mocks.current }) }));
 vi.mock("expo-router", () => ({ router: { back: vi.fn() }, useLocalSearchParams: () => mocks.params }));
+vi.mock("@react-native-async-storage/async-storage", () => ({
+  default: { getItem: async () => null, setItem: async () => undefined, removeItem: async () => undefined },
+}));
 vi.mock("expo-speech", () => ({ speak: vi.fn(), stop: vi.fn() }));
+vi.mock("../src/cook/PhotoBackdrop", () => ({ PhotoBackdrop: ({ children }: { children: ReactNode }) => children }));
 vi.mock("../src/cook/phoneAlerts", async () => (await import("./notificationsMock")).module);
 vi.mock("expo-keep-awake", () => ({ useKeepAwake: () => {} }));
 vi.mock("react-native", () => ({
@@ -26,6 +31,7 @@ vi.mock("react-native", () => ({
   ScrollView: "ScrollView",
   TextInput: "TextInput",
   Platform: { OS: "android" },
+  PanResponder: { create: (handlers: Record<string, unknown>) => ({ panHandlers: handlers }) },
   useWindowDimensions: () => ({ width: 400, height: 800 }),
   Keyboard: { addListener: () => ({ remove: () => undefined }) },
   StyleSheet: { create: (styles: unknown) => styles },

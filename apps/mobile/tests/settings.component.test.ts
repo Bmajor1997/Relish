@@ -46,6 +46,7 @@ const mocks = vi.hoisted(() => ({
   goals: { daily: null } as { daily: number | null },
   set_goals: vi.fn(),
 }));
+vi.mock("../src/cook/phoneAlerts", async () => (await import("./notificationsMock")).module);
 vi.mock("@react-native-async-storage/async-storage", () => ({
   default: { getItem: mocks.get, setItem: mocks.set, removeItem: mocks.remove_item },
 }));

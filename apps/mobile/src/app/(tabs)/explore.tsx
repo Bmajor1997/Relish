@@ -2,9 +2,11 @@ import { SegmentedTabs } from "../../ui/SegmentedTabs";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { pressed_style } from "../../ui/pressed";
+import { shape } from "../../ui/shape";
+import { Toggle } from "../../ui/Toggle";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FlatList, Pressable, Switch, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { FlatList, Pressable, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ALCOHOL_FREE_ROWS, is_dry_january, is_shelf_id, SHELVES, type ShelfId } from "../../recipes/shelves";
 import { explore_collection_order, explore_sections, MIN_ROW_RECIPES } from "../../health/rows";
@@ -461,7 +463,7 @@ export default function ExploreScreen() {
           backgroundColor: colors.surface,
           borderWidth: 1,
           borderColor: colors.border,
-          borderRadius: 14,
+          borderRadius: shape.action,
           paddingLeft: 16,
           paddingRight: 4,
         }}
@@ -683,7 +685,7 @@ export default function ExploreScreen() {
                     {
                       minHeight: 48,
                       paddingHorizontal: 16,
-                      borderRadius: 14,
+                      borderRadius: shape.action,
                       borderWidth: 1,
                       borderColor: colors.border,
                       justifyContent: "center",
@@ -706,7 +708,7 @@ export default function ExploreScreen() {
                       minHeight: 48,
                       backgroundColor: colors.accent,
                       padding: 12,
-                      borderRadius: 14,
+                      borderRadius: shape.action,
                       alignItems: "center",
                       justifyContent: "center",
                     },
@@ -735,19 +737,15 @@ export default function ExploreScreen() {
               <Chip key={value} label={label} selected={filters.sort === value} onPress={() => patch({ sort: value })} />
             )),
           )}
-          <View style={{ minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12 }}>
-            <Text style={[type.body, { flex: 1 }]}>Use my pantry</Text>
-            <Switch
-              accessibilityLabel="Use my pantry"
-              accessibilityRole="switch"
-              value={pantry_mode}
-              onValueChange={(value) => {
-                set_pantry_mode(value);
-                forget_route();
-              }}
-              style={{ minHeight: 44, minWidth: 44 }}
-            />
-          </View>
+          <Toggle
+            label="Use my pantry"
+            hint="Shows recipes that use what you have"
+            value={pantry_mode}
+            on_change={(value) => {
+              set_pantry_mode(value);
+              forget_route();
+            }}
+          />
           {filter_group(
             "Total time",
             ([null, 15, 30, 60] as const).map((minutes) => (
