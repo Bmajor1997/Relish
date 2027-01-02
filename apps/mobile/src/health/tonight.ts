@@ -3,8 +3,7 @@
 import { bundled_recipe } from "../recipes/bundled";
 import { curated_non_alcoholic } from "../recipes/curatedVersions";
 import { ALL_PAIRINGS, tonights_pick, type Pairing } from "../recipes/shelves";
-import { ingredient_key } from "../planner/ingredientNames";
-import { match_recipe } from "../planner/pantryMatch";
+import { can_make, drink_needs, MOCKTAIL_NEEDS } from "./pantryDrinks";
 import type { Recipe } from "../recipes/types";
 import { bundled_lighter } from "./lighterVersion";
 import { health_facts } from "./facts";
@@ -45,7 +44,6 @@ export type TonightPairing = Pairing & {
 /** Prefer a curated pairing with a drink the pantry covers, using the usual recommendation as a fallback. */
 export function tonights_pick_for(day: number, goals: readonly HealthGoal[], pantry: readonly string[] = []): TonightPairing {
   if (pantry.length) {
-    const keys = new Map(pantry.map((name) => [ingredient_key(name), name]));
     const alcohol_free_night = suggest_alcohol_free(day, goals);
     const candidates = ALL_PAIRINGS.flatMap((pairing): TonightPairing[] => {
       const drink = bundled_recipe(pairing.drink);
@@ -55,10 +53,10 @@ export function tonights_pick_for(day: number, goals: readonly HealthGoal[], pan
         ...(!alcohol_free_night || drink.cocktail?.alcoholic === false ? [{ recipe: drink, lighter: null }] : []),
         ...(alcohol_free ? [{ recipe: alcohol_free, lighter: "alcohol-free" as const }] : []),
       ];
-      const ready = options.find(({ recipe }) => {
-        const { have, maybe, missing } = match_recipe({ kind: "cocktail", recipe }, keys);
-        return have.length > 0 && !maybe.length && !missing.length;
-      });
+      // A version written as a sentence has no ingredient list, so what it needs is kept beside it.
+      const ready = options.find(({ recipe }) =>
+        can_make(recipe.ingredients.length ? drink_needs(recipe) : (MOCKTAIL_NEEDS[pairing.drink.id] ?? []), pantry),
+      );
       return ready ? [{ ...pairing, pantry_drink: ready }] : [];
     });
     if (candidates.length) return pick_with_goals(day, (pairing) => pairing_score(pairing, goals), candidates);

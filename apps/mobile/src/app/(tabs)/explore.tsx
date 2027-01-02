@@ -74,6 +74,8 @@ export function active_filters_text(count: number): string {
   return count ? `${count} active ${count === 1 ? "filter" : plural_name("filter")}` : "No active filters";
 }
 
+const items_text = (count: number) => `${count} ${count === 1 ? "item" : "items"}`;
+
 export default function ExploreScreen() {
   const { colors, type } = useTheme();
   const insets = useSafeAreaInsets();
@@ -353,16 +355,6 @@ export default function ExploreScreen() {
       )}
       {!!filters.collection &&
         heading(collections.find((collection) => collection.id === filters.collection)?.title ?? SHELVES[filters.collection].title)}
-      {(curated || pantry_mode || (focused && !query.trim())) && (
-        <Chip
-          label="Use my pantry"
-          selected={pantry_mode}
-          onPress={() => {
-            set_pantry_mode(!pantry_mode);
-            forget_route();
-          }}
-        />
-      )}
       {focused && !query.trim() && (
         <View>
           {heading("Recent")}
@@ -398,7 +390,24 @@ export default function ExploreScreen() {
           ))}
         </View>
       )}
-      {pantry_mode && <Chip label="Open Pantry" onPress={() => open_kitchen("pantry")} />}
+      {/* What these recipes come from, which is also the way into the pantry. It's turned on and off in Filters. */}
+      {pantry_mode && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={pantry_items?.length ? `Your pantry, ${items_text(pantry_items.length)}` : "Your pantry"}
+          accessibilityHint="Opens your pantry"
+          onPress={() => open_kitchen("pantry", { slide: true })}
+          style={({ pressed }) => [
+            { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" },
+            pressed_style(pressed),
+          ]}
+        >
+          <Ionicons name="basket-outline" size={20} color={colors.muted} accessible={false} />
+          <Text style={[type.body, { fontWeight: "600" }]}>From your pantry</Text>
+          {!!pantry_items?.length && <Text style={type.muted}>{items_text(pantry_items.length)}</Text>}
+          <Ionicons name="chevron-forward" size={18} color={colors.muted} accessible={false} />
+        </Pressable>
+      )}
       {pantry_mode && !!pantry_items?.length && (
         <Text style={type.muted}>
           {filters.sort === "recommended" ? "Best pantry matches first. " : ""}Check ingredient amounts before cooking.

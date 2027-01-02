@@ -32,7 +32,8 @@ MENU = ("-EXDevMenuShowFloatingActionButton", "NO", "-EXDevMenuShowsAtLaunch", "
 # Nothing here needs these, and reading them takes time.
 UNUSED = "visible,frame,nativeFrame,traits,customActions,minValue,maxValue,placeholderValue"
 # Questions iOS itself may ask over the app, with the answer that changes nothing.
-QUESTIONS = {"Save Password?": "Not Now", "Would you like to save this password": "Not Now"}
+QUESTIONS = {"Save Password?": "Not Now", "Would you like to save this password": "Not Now",
+             "Would Like to Send You Notifications": "Allow"}
 
 
 def run(*args, timeout=60):
@@ -97,6 +98,12 @@ def hide_keyboard():
             return
         plain = [box for node in root.iter("node") if node.get("class") == "StaticText" and node.get("alone") == "1" and node.get("bounds")
                  and SIZE[1] * 0.14 < (box := list(map(int, re.findall(r"-?\d+", node.get("bounds")))))[1] and box[3] < top]
+        # The page behind a pop-up is listed as well. Its "Sign out" lies where the pop-up has Cancel, so words on any control,
+        # in front or behind, are left alone while there are others.
+        controls = [list(map(int, re.findall(r"-?\d+", node.get("bounds")))) for node in root.iter("node")
+                    if node.get("class") in ("Button", FIELD) and node.get("bounds")]
+        plain = [box for box in plain if not any(x1 <= (box[0] + box[2]) / 2 <= x2 and y1 <= (box[1] + box[3]) / 2 <= y2
+                                                 for x1, y1, x2, y2 in controls)] or plain
         if attempt >= len(plain):
             # Done closes it as well, but also accepts what was typed.
             touch("wda/keys", value=["\n"])
@@ -104,7 +111,14 @@ def hide_keyboard():
             continue
         x1, y1, x2, y2 = sorted(plain, key=lambda box: -box[1])[attempt]
         touch("wda/tap", x=(x1 + x2) // 2, y=(y1 + y2) // 2)
-        time.sleep(1)
+        # A busy Mac takes seconds to close it, and the page moves with it: a second touch on where these words were could
+        # land on another button, such as Cancel.
+        end = time.monotonic() + 5
+        while time.monotonic() < end:
+            time.sleep(0.5)
+            if keyboard_top(screen()) is None:
+                time.sleep(0.5)
+                return
     raise AssertionError("The keyboard stays open")
 
 
@@ -160,6 +174,11 @@ def screen():
     raise AssertionError("The simulator could not describe the screen")
 
 
+def alert_outside(title, seconds):
+    """The simulator can't list a phone's alerts, so only the wait is kept: the timer's end is read in Relish."""
+    time.sleep(seconds)
+
+
 def uncover(y):
     """What the keyboard covers can't be touched, so the keyboard goes first, as it would for a person. True if it did."""
     top = keyboard_top(screen())
@@ -174,9 +193,15 @@ def swipe(x1, y1, x2, y2, milliseconds):
     stroke([(x1, y1), (x2, y2)], milliseconds)
 
 
-def press(x, y):
-    # A page that has only just appeared doesn't take a touch yet, and nobody is quicker than this.
+def settle():
+    """A page that has only just appeared doesn't take a touch yet, and may still move. Nobody is quicker than this."""
     time.sleep(1)
+    return True
+
+
+def press(x, y, settled=False):
+    if not settled:
+        settle()
     uncover(y)
     touch("wda/tap", x=x, y=y)
 

@@ -2,8 +2,9 @@
 // optional Portion log, basic list and manual pantry are free. The meal plan is Premium. Kitchen links
 // open a section with the `section` parameter. The route keeps its name, so links to /saved still work.
 import { useLocalSearchParams } from "expo-router";
-import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { useLayoutEffect, useState } from "react";
+import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PremiumGate } from "../../paywall/PremiumGate";
 import { usePremium } from "../../paywall/usePremium";
@@ -28,13 +29,21 @@ const LABELS: Record<KitchenSection, string> = {
 const PREMIUM_SECTIONS: readonly KitchenSection[] = ["plan"];
 const SHORT_LABELS = { saved: "Saved", plan: "Plan", list: "Shopping", pantry: "Pantry", log: "Log" };
 
+/** How long the section takes to slide in, for a link that asks for it (planner/kitchen.ts). */
+const KITCHEN_SLIDE_MS = 280;
+/**
+ * Where it starts, as a part of the screen's width. Never off the screen: Android can skip an animation on a tab that is
+ * only just opening, and a skipped one must leave a page someone can use.
+ */
+const KITCHEN_SLIDE_FROM = 0.4;
+
 export default function KitchenScreen() {
   const { type } = useTheme();
   const styles = useThemedStyles(create_styles);
   const insets = useSafeAreaInsets();
   const { premium } = usePremium();
   const shopping_label = shopping_tab_label(useUntickedCount() ?? 0);
-  const params = useLocalSearchParams<{ section?: string; at?: string }>();
+  const params = useLocalSearchParams<{ section?: string; at?: string; slide?: string }>();
   const asked = KITCHEN_SECTIONS.find((s) => s === params.section);
   const [section, set_section] = useState<KitchenSection>(asked ?? "saved");
   const [list_note, set_list_note] = useState<string | null>(null);
@@ -46,13 +55,27 @@ export default function KitchenScreen() {
     if (asked) set_section(asked);
   }
 
+  const reduced = useReducedMotion();
+  const { width } = useWindowDimensions();
+  const offset = useSharedValue(0);
+  const slide_request = params.slide && !reduced ? request : "";
+  useLayoutEffect(() => {
+    if (!slide_request) return;
+    offset.set(width * KITCHEN_SLIDE_FROM);
+    offset.set(withTiming(0, { duration: KITCHEN_SLIDE_MS, easing: Easing.out(Easing.cubic) }));
+    return () => offset.set(0);
+    // Each request slides once: turning the phone or a new width doesn't start it again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slide_request]);
+  const slide = useAnimatedStyle(() => ({ transform: [{ translateX: offset.get() }] }));
+
   const choose = (next: KitchenSection) => {
     set_list_note(null);
     set_section(next);
   };
   const back = () => choose("saved");
   return (
-    <View style={[styles.screen, { paddingTop: insets.top + 16 }]}>
+    <Animated.View testID="kitchen-screen" style={[styles.screen, { paddingTop: insets.top + 16 }, slide]}>
       <Text style={[type.display, styles.pad]} accessibilityRole="header">
         Kitchen
       </Text>
@@ -87,10 +110,11 @@ export default function KitchenScreen() {
           </PremiumGate>
         )}
         {section === "list" && <ShoppingView key={list_note ?? ""} initial_note={list_note} />}
-        {section === "pantry" && <PantryView />}
+        {/* A link opens it at its top, not where someone had scrolled to before. */}
+        {section === "pantry" && <PantryView key={request} />}
         {section === "log" && <LogView />}
       </View>
-    </View>
+    </Animated.View>
   );
 }
 

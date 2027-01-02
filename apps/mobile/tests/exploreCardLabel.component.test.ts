@@ -398,14 +398,34 @@ it("searches for everything in the box, even letters typed too fast for the scre
   );
   expect(nodes((node) => node.props.accessibilityLabel === "Search meals, drinks and ingredients")[0].props.value).toBe("French Toast");
 });
-it("exposes pantry matching from Explore without opening a sheet or focusing search", async () => {
+const use_pantry = (on: boolean) =>
+  act(async () => {
+    const toggle = nodes((node) => node.type === "Switch" && node.props.accessibilityLabel === "Use my pantry")[0];
+    await (toggle.props.onValueChange as (value: boolean) => void)(on);
+  });
+it("keeps Use my pantry in Filters, with no button for it under the search", async () => {
   mocks.pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
   await render();
-  await tap("Use my pantry");
-  expect(mocks.pantry.list).toHaveBeenCalled();
+  const chips = () => nodes((node) => node.type === "Chip").map((node) => node.props.label);
+  expect(chips()).not.toContain("Use my pantry");
+  await focus();
+  expect(chips()).not.toContain("Use my pantry");
+  await filters();
+  await use_pantry(true);
+  await tap("Close sheet");
   expect(row_ids()).toContain("chana-masala");
-  await tap("Use my pantry");
-  expect(nodes((node) => node.type === "Chip" && node.props.label === "Use my pantry")[0].props.selected).toBe(false);
+  expect(chips()).not.toContain("Use my pantry");
+  expect(chips()).not.toContain("Open Pantry");
+});
+it("opens the pantry, sliding in, from the line that says where the recipes come from", async () => {
+  mocks.params = { pantry: "1" };
+  mocks.pantry.list.mockResolvedValue([{ name: "chickpeas" }]);
+  await render();
+  await tap("Your pantry, 1 item");
+  expect(router.navigate).toHaveBeenLastCalledWith({
+    pathname: "/saved",
+    params: expect.objectContaining({ section: "pantry", slide: "1" }),
+  });
 });
 
 it("uses Kitchen pantry ingredients to filter Explore and shows coverage for the matching recipe", async () => {
@@ -754,5 +774,5 @@ it("keeps card details together, rows equal in height, and pantry progress small
   await act(async () => (toggle.props.onValueChange as (value: boolean) => void)(true));
   expect(nodes((node) => node.props.testID === "explore-filter-count").length).toBeGreaterThan(0);
   await tap("Close sheet");
-  expect(nodes((node) => node.type === "Chip" && node.props.label === "Open Pantry")).toHaveLength(1);
+  expect(nodes((node) => node.type === "Pressable" && String(node.props.accessibilityLabel).startsWith("Your pantry"))).toHaveLength(1);
 });

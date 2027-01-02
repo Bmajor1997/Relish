@@ -23,6 +23,7 @@ phone.JOURNEYS.clear()
 def sign_in(name, password):
     """Fills in the form that is open."""
     wait_for("Password")
+    absent("Create your account")
     fields = [node for node in screen().iter("node") if node.get("class") == phone.device.FIELD]
     assert len(fields) == 2, shown(screen())
     for node, text in zip(fields, (f"{name}@example.com", password)):

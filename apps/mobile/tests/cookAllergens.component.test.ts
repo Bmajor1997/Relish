@@ -16,18 +16,28 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 const mocks = vi.hoisted(() => ({ current: null as unknown, params: {} as { servings?: string } }));
 vi.mock("../src/AppContext", () => ({ useApp: () => ({ current: mocks.current }) }));
 vi.mock("expo-router", () => ({ router: { back: vi.fn() }, useLocalSearchParams: () => mocks.params }));
+vi.mock("expo-speech", () => ({ speak: vi.fn(), stop: vi.fn() }));
+vi.mock("../src/cook/phoneAlerts", async () => (await import("./notificationsMock")).module);
 vi.mock("expo-keep-awake", () => ({ useKeepAwake: () => {} }));
 vi.mock("react-native", () => ({
   View: "View",
   Text: "Text",
   Pressable: "Pressable",
   ScrollView: "ScrollView",
-  Switch: "Switch",
   TextInput: "TextInput",
+  Platform: { OS: "android" },
+  useWindowDimensions: () => ({ width: 400, height: 800 }),
+  Keyboard: { addListener: () => ({ remove: () => undefined }) },
+  StyleSheet: { create: (styles: unknown) => styles },
+  AccessibilityInfo: { announceForAccessibility: vi.fn() },
 }));
+vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
+vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
+vi.mock("../src/ui/KitchenHeader", () => ({ KitchenSheet: "Sheet" }));
 vi.mock("../src/ui/theme", () => ({
   Button: "Button",
   useTheme: () => ({ colors: {}, type: { body: {}, muted: {}, heading: {}, title: {} } }),
+  useThemedStyles: (make: (colors: object) => unknown) => make({}),
 }));
 const { default: CookScreen } = await import("../src/app/cook");
 

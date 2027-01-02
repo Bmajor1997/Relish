@@ -89,7 +89,8 @@ function Screens() {
             name="recipe"
             options={{ headerShown: false, presentation: "modal", animation: "slide_from_bottom", gestureEnabled: true }}
           />
-          <Stack.Screen name="cook" options={{ title: "Cooking mode" }} />
+          {/* Cooking mode draws its own close button and title. */}
+          <Stack.Screen name="cook" options={{ headerShown: false }} />
           {/* "Report this recipe" slides up over the recipe as its own screen (a pop-up there didn't show on some phones). */}
           <Stack.Screen name="report" options={{ headerShown: false, presentation: "modal", animation: "slide_from_bottom" }} />
           {/* Standalone routes for the meal plan, shopping list and pantry. */}
