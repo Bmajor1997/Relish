@@ -123,12 +123,8 @@ def alert_outside(title, seconds):
 
 
 def tap_alert(title, seconds):
-    """Waits for an alert outside Relish with Relish closed by the phone, as it does to save memory, and taps it."""
+    """Leaves Relish for the phone's home screen, waits for its alert there, and taps it. True: it did."""
     shell("input keyevent 3")
-    time.sleep(2)
-    # Not force-stop: that would also take away the alerts it has set.
-    shell(f"am kill {PACKAGE}")
-    assert not shell(f"pidof {PACKAGE} || true").strip(), "Relish is still running"
     end = time.monotonic() + seconds
     while True:
         with contextlib.suppress(subprocess.SubprocessError):
@@ -140,7 +136,8 @@ def tap_alert(title, seconds):
     time.sleep(2)
     for node in screen().iter("node"):
         if title in node.get("text", ""):
-            return press(*center(node))
+            press(*center(node))
+            return True
     raise AssertionError(f"The alert {title!r} can't be tapped")
 
 

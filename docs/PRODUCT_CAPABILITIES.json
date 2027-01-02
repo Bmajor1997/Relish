@@ -937,7 +937,7 @@
       },
       {
         "path": "security/android_journeys.py",
-        "case": "a tap on a cooking timer's alert opens its own recipe and timer, also when Relish was closed",
+        "case": "a cooking timer is kept when Relish is closed, and where alerts can be tapped, a tap opens its own recipe",
         "runner": "device",
         "criteria": [
           "RELISH-EXPLORE-001-A20",
@@ -1129,6 +1129,22 @@
         "runner": "separate",
         "criteria": [
           "RELISH-EXPLORE-001-A22"
+        ]
+      },
+      {
+        "path": "security/android_journeys.py",
+        "case": "a cooking timer is kept when Relish is closed, and where alerts can be tapped, a tap opens its own recipe",
+        "runner": "iphone",
+        "criteria": [
+          "RELISH-EXPLORE-001-A14"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/timerAlertTaps.component.test.ts",
+        "case": "still knows the recipe of a timer that ran longer than a place is kept, when its alert is what starts Relish",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A20"
         ]
       }
     ],

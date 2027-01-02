@@ -161,6 +161,30 @@ it("opens the right recipe, step and timer when the tap is what started Relish, 
   expect(relish.taps.last).toBeNull();
 });
 
+it("still knows the recipe of a timer that ran longer than a place is kept, when its alert is what starts Relish", async () => {
+  const before = await start_relish();
+  const alert = await before.cook(ready("Gumbo"), "Ferment");
+  // As the phone kept it: started 999 minutes ago and never touched since, and over a moment ago.
+  const [name, kept] = [...mocks.storage][0];
+  const places = JSON.parse(kept) as { session: { touched: number; timers: { ends: number; minutes: number }[] } }[];
+  const ends = Date.now() - 1000;
+  Object.assign(places[0].session, { touched: ends - 999 * 60000 });
+  Object.assign(places[0].session.timers[0], { ends, minutes: 999 });
+  mocks.storage.set(name, JSON.stringify(places));
+  const relish = await start_relish();
+  relish.taps.last = relish.tapped(alert.identifier, alert.content.data, 1);
+  await relish.watch();
+  expect(opened()).toBe("Gumbo");
+  // Two days later it is a new meal.
+  Object.assign(places[0].session, { touched: 0 });
+  Object.assign(places[0].session.timers[0], { ends: Date.now() - 48 * 3600000 });
+  mocks.storage.set(name, JSON.stringify(places));
+  const later = await start_relish();
+  expect(later.place_of_tap("me", String(alert.content.data.recipe), Number(timer_of(alert)))).toBeNull();
+  await later.watch();
+  expect(later.place_of_tap("me", String(alert.content.data.recipe), Number(timer_of(alert)))).toBeNull();
+});
+
 it("opens a page that says so, and no other recipe, when the recipe is gone or isn't this account's", async () => {
   const relish = await start_relish();
   const alert = await relish.cook(ready("Gumbo"), "Whisk");

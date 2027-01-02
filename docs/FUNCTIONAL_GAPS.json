@@ -476,7 +476,7 @@
     "correction": "The alert names its recipe and timer, a recipe with a timer is kept on the phone, and a tap opens it.",
     "status": "resolved",
     "issue": null,
-    "resolution": "Component tests cover the app open, in the background and closed. The Android journey taps the alert with Relish closed. Tapping an alert on an iPhone is not automated."
+    "resolution": "Component tests cover the app open, in the background and closed. The Android journey taps the alert with Relish in the background, and both phones' journeys check that the timer is kept when Relish is closed. Tapping an alert on an iPhone, and one that starts Relish on a phone, is not automated."
   },
   {
     "id": "DEFECT-RELISH-PANTRY-001",

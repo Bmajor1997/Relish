@@ -180,8 +180,9 @@ def alert_outside(title, seconds):
 
 
 def tap_alert(title, seconds):
-    """The simulator can't tap a phone's alerts, so Relish is closed and opened by itself: the timer must still be there."""
-    return None
+    """The simulator can't show or tap a phone's alerts, so only the wait is kept. False: the journey opens Relish itself."""
+    time.sleep(seconds)
+    return False
 
 
 def uncover(y):

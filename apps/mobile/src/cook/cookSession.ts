@@ -32,11 +32,14 @@ export function session_key_of(kind: Kind, { title, steps, ingredients }: Recipe
   return JSON.stringify([uid, kind, title, steps, ingredients.map(({ amount, unit, item }) => [amount, unit, item])]);
 }
 
+/** Whether a place was left so long ago that it is a new meal. A timer's end counts too: its alert leads back here. */
+const is_old = ({ touched, timers }: CookSession, now: number) =>
+  now - Math.max(touched, ...timers.map(({ ends }) => ends)) > SESSION_HOURS * 3600000;
+
 /** What was kept for this recipe. */
 export function kept_session(key: string, now = Date.now()): CookSession {
   const kept = sessions.get(key);
-  const running = kept?.timers.some((timer) => timer.ends > now);
-  return !kept || (!running && now - kept.touched > SESSION_HOURS * 3600000) ? empty(now) : kept;
+  return !kept || is_old(kept, now) ? empty(now) : kept;
 }
 
 // One read for each account, and one write after another, so a slow one never brings an old list back.
@@ -49,7 +52,7 @@ export function load_places(storage: PlaceStorage, uid: string): Promise<void> {
   if (!read) {
     read = read_places(storage, uid).then((kept) => {
       for (const { place, session } of kept) {
-        if (Date.now() - session.touched > SESSION_HOURS * 3600000 && !session.timers.some(({ ends }) => ends > Date.now())) continue;
+        if (is_old(session, Date.now())) continue;
         const key = session_key_of(place.current.kind, place.current.recipe, uid);
         if (sessions.has(key)) continue;
         sessions.set(key, session);
