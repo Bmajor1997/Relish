@@ -1,5 +1,6 @@
-// Cooking mode: one action at a time in large text, with only what it needs; a long step is split into parts. A swipe turns
-// to the next step or back, and Previous and Next do the same from one place at the bottom. A running timer follows from
+// Cooking mode, on the recipe's own blurred photo: the step someone is on is bright and large, with only what it needs, and
+// the steps before and after it are there in grey. A long step is split into parts. A swipe turns to the next step or back,
+// Previous and Next do the same from one place at the bottom, and a tap on a grey step goes there. A running timer follows from
 // step to step, the phone reads a step aloud, and the whole ingredient list is one tap away.
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -20,10 +21,13 @@ import {
   Vibration,
   View,
 } from "react-native";
+import { useReducedMotion } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../AppContext";
-import { session_key_of, useCookSession, type CookTimer } from "../cook/cookSession";
+import { session_key_of, useCookSession, useKeptPlaces, type CookTimer } from "../cook/cookSession";
 import type { ReadyRecipe } from "../cook/keptPlaces";
+import { PhotoBackdrop } from "../cook/PhotoBackdrop";
+import { OTHER_STEP } from "../cook/photoPalette";
 import { StepSwipe } from "../cook/StepSwipe";
 import { spoken_text } from "../cook/spoken";
 import { clock_text, cook_screens, shared_ingredients, step_ingredients, step_parts, step_timers, timer_name } from "../cook/steps";
@@ -47,6 +51,8 @@ export default function CookScreen() {
   const { current, user } = useApp();
   // `timer`: opened from that timer's alert. `missing`: an alert whose recipe isn't on this phone any more.
   const { servings, timer, missing } = useLocalSearchParams<{ servings?: string; timer?: string; missing?: string }>();
+  const { colors } = useTheme();
+  const kept = useKeptPlaces(AsyncStorage, user?.uid ?? "");
   if (missing)
     return (
       <NothingToCook
@@ -55,18 +61,22 @@ export default function CookScreen() {
       />
     );
   if (!current || current.status !== "ready") return <NothingToCook title="Cooking" text="Open a recipe to start cooking." />;
+  // Only for the moment it takes to read the phone, right after Relish opens.
+  if (!kept) return <View style={{ flex: 1, backgroundColor: colors.background }} testID="cook-waiting" />;
   const { recipe } = current;
   const key = session_key_of(current.kind, recipe, user?.uid);
   return (
-    <Cooking
-      // Another timer's alert for the same recipe marks that timer.
-      key={`${key}|${timer ?? ""}`}
-      session_key={key}
-      uid={user?.uid ?? ""}
-      current={current}
-      servings={Math.max(1, Math.min(50, Number(servings) || recipe.servings || 1))}
-      tapped_timer={timer ? Number(timer) : null}
-    />
+    <PhotoBackdrop current={current}>
+      <Cooking
+        // Another timer's alert for the same recipe marks that timer.
+        key={`${key}|${timer ?? ""}`}
+        session_key={key}
+        uid={user?.uid ?? ""}
+        current={current}
+        servings={Math.max(1, Math.min(50, Number(servings) || recipe.servings || 1))}
+        tapped_timer={timer ? Number(timer) : null}
+      />
+    </PhotoBackdrop>
   );
 }
 
@@ -117,7 +127,8 @@ function Cooking({
   const { recipe } = current;
   // The phone stays awake for as long as this screen is open: hands are busy and often wet.
   useKeepAwake("cooking-mode");
-  const { colors, type } = useTheme();
+  const { colors, type, scheme } = useTheme();
+  const reduced = useReducedMotion();
   const styles = useThemedStyles(create_styles);
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
@@ -139,6 +150,19 @@ function Cooking({
   const [alerts, set_alerts] = useState<AlertState>("ready");
   const [speech, set_speech] = useState<"off" | "on" | "failed">("off");
   const page = useRef<ComponentRef<typeof ScrollView>>(null);
+  // Where each step is on the page, and whether the page still has to move to the one someone is on.
+  const tops = useRef(new Map<number, number>());
+  const moving = useRef<"at once" | "slide" | null>("at once");
+  const show_step = useCallback(() => {
+    const y = tops.current.get(screen);
+    if (!moving.current || y === undefined) return;
+    page.current?.scrollTo({ y, animated: moving.current === "slide" && !reduced });
+  }, [screen, reduced]);
+  // The step before loses its ingredients and this one gets its own, so the places are read again once that is drawn.
+  useEffect(() => {
+    const wait = setTimeout(show_step, 60);
+    return () => clearTimeout(wait);
+  }, [show_step]);
   const rung = useRef(new Set<string>());
   const timer_list = useRef<ComponentRef<typeof ScrollView>>(null);
   const tapped_card = useRef<ComponentRef<typeof View>>(null);
@@ -211,11 +235,13 @@ function Cooking({
     const { step, part, parts } = screens[at];
     return `Step ${step + 1} of ${steps.length}${parts > 1 ? ` · part ${part + 1} of ${parts}` : ""}`;
   };
+  /** "Step 4", or "Step 4, part 2" of a long one. */
+  const step_label = (at: number) => `Step ${screens[at].step + 1}${screens[at].parts > 1 ? `, part ${screens[at].part + 1}` : ""}`;
   const go = (to: number) => {
-    if (!screens[to]) return;
+    if (!screens[to] || to === screen) return;
     change(() => ({ screen: to }));
     AccessibilityInfo.announceForAccessibility(`${place_text(to)}. ${texts[to]}`);
-    page.current?.scrollTo({ y: 0, animated: false });
+    moving.current = "slide";
     set_speech("off");
     void Speech.stop();
   };
@@ -328,74 +354,110 @@ function Cooking({
       {directions && (
         <View style={styles.stage}>
           <StepSwipe first={screen === 0} last={last} on_move={(by) => go(screen + by)}>
-            <ScrollView ref={page} style={{ flex: 1 }} contentContainerStyle={styles.page}>
-              <Text style={styles.step} testID="cook-step">
-                {here_now
-                  ? step_parts(here_now.text).map((part, i) =>
-                      part.strong ? (
-                        <Text key={i} style={{ fontWeight: "800" }}>
-                          {/* "10 minutes" stays on one line. */}
-                          {part.text.length > 12 ? part.text : part.text.replace(/ /g, "\u00a0")}
+            <ScrollView
+              ref={page}
+              style={{ flex: 1 }}
+              // Room under the last step, so it can come to the top as well.
+              contentContainerStyle={[styles.page, { paddingBottom: Math.round(height * 0.4) }]}
+              onScrollBeginDrag={() => {
+                // Someone is reading ahead: the page stays where they put it until the step changes.
+                moving.current = null;
+              }}
+              testID="cook-steps"
+            >
+              {!here_now && <Text style={styles.step}>No steps available.</Text>}
+              {screens.map(({ text }, at) => (
+                <View
+                  key={at}
+                  onLayout={(event) => {
+                    tops.current.set(at, event.nativeEvent.layout.y);
+                    if (at === screen) show_step();
+                  }}
+                >
+                  {at === screen ? (
+                    // "Step 2 of 6" is right above it.
+                    <View style={styles.stepBox} testID="cook-current">
+                      <Text style={styles.step} testID="cook-step">
+                        {step_parts(text).map((part, i) =>
+                          part.strong ? (
+                            <Text key={i} style={{ fontWeight: "800" }}>
+                              {/* "10 minutes" stays on one line. */}
+                              {part.text.length > 12 ? part.text : part.text.replace(/ /g, "\u00a0")}
+                            </Text>
+                          ) : (
+                            part.text
+                          ),
+                        )}
+                      </Text>
+                      {speech === "failed" && (
+                        <Text style={[type.muted, { marginTop: 12 }]} accessibilityLiveRegion="polite">
+                          Your phone couldn’t read this aloud. Check its text-to-speech settings.
                         </Text>
-                      ) : (
-                        part.text
-                      ),
-                    )
-                  : "No steps available."}
-              </Text>
-              {speech === "failed" && (
-                <Text style={[type.muted, { marginTop: 12 }]} accessibilityLiveRegion="polite">
-                  Your phone couldn’t read this aloud. Check its text-to-speech settings.
-                </Text>
-              )}
-              {!!steps_note && <Text style={[type.muted, { marginTop: 12 }]}>{steps_note}</Text>}
-              {here.length > 0 && (
-                <View testID="cook-step-ingredients">
-                  <Text style={[type.muted, styles.label]} accessibilityRole="header">
-                    For this step
-                  </Text>
-                  <View style={styles.card}>
-                    {here.map((index, i) => {
-                      const { item } = ingredients[index];
-                      const amount = amount_of(index);
-                      // "1/4 cup" of the 2 1/4 cups is in the step's own words; the list only knows the recipe's total.
-                      const total = amount && shared.has(index) ? `${amount} in the whole recipe` : "";
-                      return (
-                        <View
-                          key={index}
-                          accessible
-                          accessibilityLabel={total ? `${item}. ${total}` : `${amount} ${item}`.trim()}
-                          style={[styles.line, i > 0 && styles.divided]}
-                        >
-                          {!!amount && !total && <Text style={styles.amount}>{amount}</Text>}
-                          <View style={styles.itemBox}>
-                            <Text style={styles.item}>{item}</Text>
-                            {!!total && <Text style={type.muted}>{total}</Text>}
+                      )}
+                      {!!steps_note && <Text style={[type.muted, { marginTop: 12 }]}>{steps_note}</Text>}
+                      {here.length > 0 && (
+                        <View testID="cook-step-ingredients">
+                          <Text style={[type.muted, styles.label]} accessibilityRole="header">
+                            For this step
+                          </Text>
+                          <View style={styles.card}>
+                            {here.map((index, i) => {
+                              const { item } = ingredients[index];
+                              const amount = amount_of(index);
+                              // "1/4 cup" of the 2 1/4 cups is in the step's own words; the list only knows the recipe's total.
+                              const total = amount && shared.has(index) ? `${amount} in the whole recipe` : "";
+                              return (
+                                <View
+                                  key={index}
+                                  accessible
+                                  accessibilityLabel={total ? `${item}. ${total}` : `${amount} ${item}`.trim()}
+                                  style={[styles.line, i > 0 && styles.divided]}
+                                >
+                                  {!!amount && !total && <Text style={styles.amount}>{amount}</Text>}
+                                  <View style={styles.itemBox}>
+                                    <Text style={styles.item}>{item}</Text>
+                                    {!!total && <Text style={type.muted}>{total}</Text>}
+                                  </View>
+                                </View>
+                              );
+                            })}
                           </View>
                         </View>
-                      );
-                    })}
-                  </View>
+                      )}
+                      {times.map(({ minutes: length, name }) => (
+                        <ActionButton
+                          key={length}
+                          variant="secondary"
+                          icon="timer-outline"
+                          label={`Start ${timer_name(length)} timer`}
+                          on_press={() => run_timer(length, name ?? step_name)}
+                          max_text={2}
+                          style={{ marginTop: 16 }}
+                        />
+                      ))}
+                      {/* The allergens are on the recipe's page too; here they open the recipe, before anything is cooked. */}
+                      {screen === 0 && (
+                        <>
+                          <Text style={[type.muted, { marginTop: 20 }]}>{allergens}</Text>
+                          {!!may_contain && <Text style={type.muted}>{may_contain}</Text>}
+                        </>
+                      )}
+                    </View>
+                  ) : (
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={`${step_label(at)}. ${text}`}
+                      accessibilityHint="Goes to this step"
+                      onPress={() => go(at)}
+                      style={({ pressed }) => [styles.stepBox, { opacity: OTHER_STEP[scheme] }, pressed_style(pressed)]}
+                      testID="cook-other-step"
+                    >
+                      <Text style={styles.stepName}>{step_label(at)}</Text>
+                      <Text style={styles.step}>{text}</Text>
+                    </Pressable>
+                  )}
                 </View>
-              )}
-              {times.map(({ minutes: length, name }) => (
-                <ActionButton
-                  key={length}
-                  variant="secondary"
-                  icon="timer-outline"
-                  label={`Start ${timer_name(length)} timer`}
-                  on_press={() => run_timer(length, name ?? step_name)}
-                  max_text={2}
-                  style={{ marginTop: 16 }}
-                />
               ))}
-              {/* The allergens are on the recipe's page too; here they open the recipe, before anything is cooked. */}
-              {screen === 0 && (
-                <>
-                  <Text style={[type.muted, { marginTop: 20 }]}>{allergens}</Text>
-                  {!!may_contain && <Text style={type.muted}>{may_contain}</Text>}
-                </>
-              )}
             </ScrollView>
           </StepSwipe>
         </View>
@@ -485,11 +547,6 @@ function Cooking({
 
       {directions ? (
         <View style={[styles.footer, { paddingBottom: insets.bottom + 12 }]} testID="cook-footer">
-          {!last && (
-            <Text style={[type.muted, styles.upNext]} numberOfLines={1} maxFontSizeMultiplier={1.5} testID="cook-next">
-              {`Next: ${texts[screen + 1]}`}
-            </Text>
-          )}
           <View style={styles.moves}>
             <ActionButton
               variant="secondary"
@@ -564,7 +621,7 @@ function Cooking({
 
 const create_styles = (colors: Palette) =>
   StyleSheet.create({
-    screen: { flex: 1, backgroundColor: colors.background },
+    screen: { flex: 1 },
     top: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingBottom: 12 },
     round: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" },
     name: { flex: 1, color: colors.text, fontSize: 16, lineHeight: 22, fontWeight: "700", textAlign: "center" },
@@ -583,7 +640,9 @@ const create_styles = (colors: Palette) =>
     count: { flexGrow: 1, flexShrink: 1, flexBasis: 120, fontWeight: "600" },
     // Keeps a step that is sliding in from drawing over the rest.
     stage: { flex: 1, overflow: "hidden" },
-    page: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 24 },
+    page: { paddingHorizontal: 20, paddingTop: 8 },
+    stepBox: { paddingBottom: 36 },
+    stepName: { color: colors.muted, fontSize: 16, lineHeight: 24, fontWeight: "700", marginBottom: 4 },
     step: { color: colors.text, fontSize: 28, lineHeight: 38 },
     label: { fontWeight: "600", marginTop: 24, marginBottom: 8 },
     card: { backgroundColor: colors.surface, borderRadius: 16, paddingHorizontal: 16 },
@@ -599,7 +658,6 @@ const create_styles = (colors: Palette) =>
       flexShrink: 0,
       borderTopWidth: StyleSheet.hairlineWidth,
       borderTopColor: colors.border,
-      backgroundColor: colors.background,
     },
     timerList: { paddingTop: 12, paddingBottom: 4 },
     gone: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 12 },
@@ -629,9 +687,7 @@ const create_styles = (colors: Palette) =>
       paddingTop: 12,
       borderTopWidth: StyleSheet.hairlineWidth,
       borderTopColor: colors.border,
-      backgroundColor: colors.background,
     },
-    upNext: { paddingHorizontal: 4, paddingBottom: 12 },
     moves: { flexDirection: "row", gap: 12 },
     move: { flex: 1 },
     choices: { gap: 12 },

@@ -44,6 +44,7 @@ export function kept_session(key: string, now = Date.now()): CookSession {
 
 // One read for each account, and one write after another, so a slow one never brings an old list back.
 const reads = new Map<string, Promise<void>>();
+const loaded = new Set<string>();
 let writes: Promise<void> = Promise.resolve();
 
 /** Brings back the recipes with a timer that this account was cooking when Relish was closed. Fails if they can't be read. */
@@ -58,12 +59,34 @@ export function load_places(storage: PlaceStorage, uid: string): Promise<void> {
         sessions.set(key, session);
         places.set(key, place);
       }
+      loaded.add(uid);
     });
     reads.set(uid, read);
     // The next one tries again.
     read.catch(() => reads.delete(uid));
   }
   return read;
+}
+
+/**
+ * Whether what this account was cooking is back, so Cooking Mode never starts a recipe over that is still on its way from
+ * the phone. True as well when the phone can't read it, after a second try: cooking has to go on.
+ */
+export function useKeptPlaces(storage: PlaceStorage, uid: string): boolean {
+  const [settled, set_settled] = useState<string | null>(null);
+  useEffect(() => {
+    if (loaded.has(uid)) return;
+    let here = true;
+    const load = () => load_places(storage, uid);
+    void load()
+      .catch(load)
+      .catch(() => undefined)
+      .then(() => here && set_settled(uid));
+    return () => {
+      here = false;
+    };
+  }, [storage, uid]);
+  return loaded.has(uid) || settled === uid;
 }
 
 /** Writes this account's recipes that have a timer, and only those. Never before the kept ones were read, or they'd be lost. */

@@ -3,13 +3,10 @@ import { PanResponder, useWindowDimensions } from "react-native";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import { is_swipe, swipe_step } from "./swipeRules";
 
-/** How far a new step slides in. */
-const ENTER = 48;
-
 /**
  * The cooking step, turned like a page: one swipe to the left is the next step, to the right the one before, and never
  * more than one step for each swipe. It takes only clearly sideways touches, so the step still scrolls and its buttons
- * still work. At the first and last step it gives a little and returns. With Reduce motion on nothing slides.
+ * still work. The page follows the finger a little and comes back, while the list of steps moves on. At the first and last step it gives a little and returns. With Reduce motion on nothing slides.
  */
 export function StepSwipe({
   first,
@@ -44,14 +41,13 @@ export function StepSwipe({
         const now = latest.current;
         if (now.reduced) return;
         const stuck = dx < 0 ? now.last : now.first;
-        x.set(stuck ? dx / 6 : dx / 2);
+        x.set(stuck ? dx / 8 : dx / 3);
       },
       onPanResponderRelease: (_, gesture) => {
         const now = latest.current;
         const by = swipe_step(gesture);
         if (by && !(by > 0 ? now.last : now.first)) {
           now.on_move(by);
-          if (!now.reduced) x.set(by * ENTER);
         }
         settle();
       },

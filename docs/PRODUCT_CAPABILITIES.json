@@ -410,6 +410,15 @@
           "accessibility"
         ],
         "method": "component"
+      },
+      {
+        "id": "RELISH-EXPLORE-001-A23",
+        "text": "The cooking screen shows the step someone is on bright and large on the recipe's blurred photo, the other steps in readable grey, and a tap on a grey step goes there",
+        "covers": [
+          "screen",
+          "accessibility"
+        ],
+        "method": "component"
       }
     ],
     "implementation": [
@@ -423,7 +432,8 @@
       "apps/mobile/src/cook/spoken.ts",
       "apps/mobile/src/cook/StepSwipe.tsx",
       "apps/mobile/src/cook/TimerAlertTaps.tsx",
-      "apps/mobile/src/cook/keptPlaces.ts"
+      "apps/mobile/src/cook/keptPlaces.ts",
+      "apps/mobile/src/cook/PhotoBackdrop.tsx"
     ],
     "verification": [
       {
@@ -970,7 +980,7 @@
       },
       {
         "path": "apps/mobile/tests/cookMode.component.test.ts",
-        "case": "slides a new step in, and nothing at all with Reduce motion on",
+        "case": "follows the finger and comes back, and nothing slides with Reduce motion on",
         "runner": "separate",
         "criteria": [
           "RELISH-EXPLORE-001-A19"
@@ -1153,6 +1163,39 @@
         "runner": "separate",
         "criteria": [
           "RELISH-EXPLORE-001-A14"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "waits for what the phone kept before it opens a recipe after a restart, so its step and timer come back",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A14"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "shows the step someone is on with what it needs, the others in grey, and goes to a grey one by a tap",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A23",
+          "RELISH-EXPLORE-001-A16"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/cookMode.component.test.ts",
+        "case": "brings the step to the top of the page, without a slide at first or with Reduce motion, and leaves someone who reads ahead",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A23"
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/photoPalette.test.ts",
+        "case": "keeps words, cards and the grey steps readable over the brightest and the darkest photo, in both themes",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-EXPLORE-001-A23"
         ]
       }
     ],

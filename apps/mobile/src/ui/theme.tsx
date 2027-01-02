@@ -48,6 +48,13 @@ export function ThemeProvider({ scheme, accent = "coral", children }: { scheme: 
   return <ThemeContext.Provider value={theme_for(scheme, accent)}>{children}</ThemeContext.Provider>;
 }
 
+/** The same look with other colours, for a screen that doesn't lie on the plain page (Cooking Mode, on a blurred photo). */
+export function ThemeOverride({ colors, children }: { colors: Palette; children: ReactNode }) {
+  const { scheme } = useTheme();
+  const theme = useMemo(() => ({ scheme, colors, type: create_type(colors) }), [scheme, colors]);
+  return <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>;
+}
+
 export function useTheme(): Theme {
   return useContext(ThemeContext);
 }

@@ -575,7 +575,7 @@ def cooking():
     wait_for("Step 1 of 4")
     wait_for(re.compile("large eggs$"))
     wait_for("Listen")
-    wait_for(re.compile("^Next: Soak each slice"))
+    wait_for(re.compile("^Step 2\\. Soak each slice"))
     tap(re.compile("^Ingredients, tab"))
     tap(re.compile("large eggs$"))
     wait_for(re.compile("maple syrup$"))

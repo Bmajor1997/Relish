@@ -17,7 +17,7 @@ type Node = {
 type Tree = { root: Node; unmount: () => void };
 const { act, create } = createRequire(import.meta.url)("react-test-renderer") as {
   act: (fn: () => void | Promise<void>) => Promise<void>;
-  create: (node: ReactElement) => Tree;
+  create: (node: ReactElement, options?: { createNodeMock: () => object }) => Tree;
 };
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
@@ -25,6 +25,7 @@ const mocks = vi.hoisted(() => ({
   current: null as unknown,
   params: {} as { servings?: string; timer?: string; missing?: string },
   storage: new Map<string, string>(),
+  slow: null as Promise<void> | null,
   can_go_back: true,
   replace: vi.fn(),
   uid: "me",
@@ -39,12 +40,16 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock("@react-native-async-storage/async-storage", () => ({
   default: {
-    getItem: async (key: string) => mocks.storage.get(key) ?? null,
+    getItem: async (key: string) => {
+      await mocks.slow;
+      return mocks.storage.get(key) ?? null;
+    },
     setItem: async (key: string, value: string) => void mocks.storage.set(key, value),
     removeItem: async (key: string) => void mocks.storage.delete(key),
   },
 }));
 vi.mock("expo-speech", () => ({ speak: mocks.speak, stop: mocks.hush }));
+vi.mock("../src/cook/PhotoBackdrop", () => ({ PhotoBackdrop: ({ children }: { children: ReactNode }) => children }));
 vi.mock("../src/cook/phoneAlerts", async () => (await import("./notificationsMock")).module);
 vi.mock("../src/AppContext", () => ({ useApp: () => ({ current: mocks.current, user: { uid: mocks.uid } }) }));
 vi.mock("expo-router", () => ({
@@ -78,7 +83,7 @@ vi.mock("react-native", () => ({
 }));
 vi.mock("../src/ui/theme", () => ({
   Button: "Button",
-  useTheme: () => ({ colors: {}, type: { body: {}, muted: {}, heading: {}, title: {} } }),
+  useTheme: () => ({ scheme: "dark", colors: {}, type: { body: {}, muted: {}, heading: {}, title: {} } }),
   useThemedStyles: (make: (colors: object) => unknown) => make({}),
 }));
 vi.mock("../src/ui/KitchenHeader", () => ({
@@ -330,7 +335,7 @@ const long_step = () => {
 it("shows a long step one action at a time, each with its own ingredients and timer, and what comes next", async () => {
   long_step();
   await open();
-  expect(text_of(by_id("cook-next")[0])).toMatch(/^Next: Heat the vegetable oil/);
+  expect(text_of(by_id("cook-other-step")[0])).toMatch(/^Step 2, part 1Heat the vegetable oil/);
   await tap("Next");
   expect(text_of(tree!.root)).toContain("Step 2 of 2 · part 1 of 2");
   expect(said("2 tbsp vegetable oil")).toHaveLength(1);
@@ -340,7 +345,8 @@ it("shows a long step one action at a time, each with its own ingredients and ti
   expect(text_of(tree!.root)).toContain("Step 2 of 2 · part 2 of 2");
   expect(said("3 cups broth")).toHaveLength(1);
   expect(said("Start 18 min timer")).toHaveLength(1);
-  expect(by_id("cook-next")).toHaveLength(0);
+  // What came before is still there, in grey.
+  expect(by_id("cook-other-step")).toHaveLength(2);
   expect(said("Finish")).toHaveLength(1);
 });
 
@@ -513,7 +519,7 @@ it("keeps timers, ticks and servings through swipes", async () => {
   expect(text_of(tree!.root)).toContain("Serves 8");
 });
 
-it("slides a new step in, and nothing at all with Reduce motion on", async () => {
+it("follows the finger and comes back, and nothing slides with Reduce motion on", async () => {
   await open();
   motion_mock.timing.mockClear();
   await swipe({ dx: -200 });
@@ -548,4 +554,75 @@ it("says so when an alert's recipe is gone, never showing the recipe that happen
   expect(text_of(tree!.root)).not.toContain("Whisk");
   await tap("Close");
   expect(mocks.replace).toHaveBeenCalledWith("/");
+});
+
+it("waits for what the phone kept before it opens a recipe after a restart, so its step and timer come back", async () => {
+  const { cooking_storage_name } = await import("../src/cook/keptPlaces");
+  const current = mocks.current as { recipe: Recipe };
+  const timer = { id: 77, minutes: 30, name: "Whisk", ends: Date.now() + 20 * 60000 };
+  mocks.uid = "after-a-restart";
+  mocks.storage.set(
+    cooking_storage_name(mocks.uid),
+    JSON.stringify([{ place: { current, servings: 4 }, session: { screen: 1, checked: [], timers: [timer], touched: Date.now() } }]),
+  );
+  let read = () => {};
+  mocks.slow = new Promise((done) => (read = done));
+  await open();
+  expect(by_id("cook-waiting")).toHaveLength(1);
+  await act(async () => read());
+  mocks.slow = null;
+  expect(by_id("cook-waiting")).toHaveLength(0);
+  expect(place()).toBe("Step 2 of 3");
+  expect(text_of(by_id("cook-timer")[0])).toContain("20:00");
+});
+
+it("shows the step someone is on with what it needs, the others in grey, and goes to a grey one by a tap", async () => {
+  await open();
+  const others = () => by_id("cook-other-step");
+  expect(text_of(by_id("cook-step")[0])).toBe("Whisk the oil and flour for 30 to 40 minutes.");
+  expect(others().map(text_of)).toEqual(["Step 2Add the onion.", "Step 3Simmer 1 hour."]);
+  const look = (node: Node) =>
+    Object.assign({}, ...(node.props.style as (state: object) => object[])({ pressed: false }).filter(Boolean)) as { opacity: number };
+  for (const other of others()) expect(look(other).opacity).toBeLessThan(1);
+  // A screen reader can go there too, and hears which step it is.
+  expect(others()[1].props).toMatchObject({
+    accessibilityRole: "button",
+    accessibilityLabel: "Step 3. Simmer 1 hour.",
+    accessibilityHint: "Goes to this step",
+  });
+  expect(said("Start 1 hr timer")).toHaveLength(0);
+  await act(async () => (others()[1].props.onPress as () => void)());
+  expect(place()).toBe("Step 3 of 3");
+  expect(mocks.say).toHaveBeenCalledWith("Step 3 of 3. Simmer 1 hour.");
+  expect(said("Start 1 hr timer")).toHaveLength(1);
+});
+
+it("brings the step to the top of the page, without a slide at first or with Reduce motion, and leaves someone who reads ahead", async () => {
+  const scroll_to = vi.fn();
+  const draw = () =>
+    act(async () => {
+      tree = create(createElement(CookScreen), { createNodeMock: () => ({ scrollTo: scroll_to }) });
+    });
+  const laid_out = () =>
+    act(async () => {
+      const rows = by_id("cook-steps")[0].findAll((node) => node.type === "View" && typeof node.props.onLayout === "function");
+      rows.forEach((row, at) => (row.props.onLayout as (event: object) => void)({ nativeEvent: { layout: { y: at * 300 } } }));
+    });
+  await draw();
+  await laid_out();
+  expect(scroll_to).toHaveBeenLastCalledWith({ y: 0, animated: false });
+  await tap("Next");
+  await wait(100);
+  expect(scroll_to).toHaveBeenLastCalledWith({ y: 300, animated: true });
+  await act(async () => (by_id("cook-steps")[0].props.onScrollBeginDrag as () => void)());
+  scroll_to.mockClear();
+  await laid_out();
+  expect(scroll_to).not.toHaveBeenCalled();
+  await close();
+  motion_mock.reduced = true;
+  await draw();
+  await laid_out();
+  await tap("Next");
+  await wait(100);
+  expect(scroll_to).toHaveBeenLastCalledWith({ y: 600, animated: false });
 });
