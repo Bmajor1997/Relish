@@ -1444,6 +1444,14 @@
         "criteria": [
           "RELISH-PANTRY-001-A6"
         ]
+      },
+      {
+        "path": "apps/mobile/tests/kitchenTab.component.test.ts",
+        "case": "opens the pantry at its top for each link to it, and keeps its place while someone is in it",
+        "runner": "separate",
+        "criteria": [
+          "RELISH-PANTRY-001-A5"
+        ]
       }
     ],
     "dimensions": [

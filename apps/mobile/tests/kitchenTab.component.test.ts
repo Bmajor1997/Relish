@@ -1,7 +1,7 @@
 // The Kitchen tab exposes Saved, List and Pantry freely and gates the meal plan
 // for a free account; and a shortcut (Home's row) opening a section, also when the tab is already open.
 import { createRequire } from "node:module";
-import { createElement, type ReactElement, type ReactNode } from "react";
+import { createElement, useEffect, type ReactElement, type ReactNode } from "react";
 import { beforeEach, expect, it, vi } from "vitest";
 
 type Instance = { props: Record<string, unknown>; findAllByProps: (p: Record<string, unknown>) => Instance[] };
@@ -13,7 +13,12 @@ const { act, create } = createRequire(import.meta.url)("react-test-renderer") as
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
 const { motion_mock } = await import("./motionControl");
-const mocks = vi.hoisted(() => ({ params: {} as Record<string, string>, premium: true as boolean | undefined, navigate: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  params: {} as Record<string, string>,
+  premium: true as boolean | undefined,
+  navigate: vi.fn(),
+  pantry_opened: vi.fn(),
+}));
 vi.mock("expo-router", () => ({ useLocalSearchParams: () => mocks.params, router: { navigate: mocks.navigate } }));
 vi.mock("@expo/vector-icons/Ionicons", () => ({ default: "Icon" }));
 vi.mock("react-native", () => ({
@@ -36,7 +41,12 @@ vi.mock("../src/paywall/PremiumGate", () => ({
 vi.mock("../src/saved/SavedView", () => ({ SavedView: () => createElement("Text", null, "SAVED VIEW") }));
 vi.mock("../src/planner/PlanView", () => ({ PlanView: () => createElement("Text", null, "PLAN VIEW") }));
 vi.mock("../src/planner/ShoppingView", () => ({ ShoppingView: () => createElement("Text", null, "LIST VIEW") }));
-vi.mock("../src/planner/PantryView", () => ({ PantryView: () => createElement("Text", null, "PANTRY VIEW") }));
+vi.mock("../src/planner/PantryView", () => ({
+  PantryView: () => {
+    useEffect(() => mocks.pantry_opened(), []);
+    return createElement("Text", null, "PANTRY VIEW");
+  },
+}));
 vi.mock("../src/log/LogView", () => ({ LogView: () => createElement("Text", null, "LOG VIEW") }));
 const { default: KitchenScreen } = await import("../src/app/(tabs)/saved");
 const { open_kitchen } = await import("../src/planner/kitchen");
@@ -124,6 +134,19 @@ it("slides the section in only for a link that asks for it, and always ends in p
   open_kitchen("pantry", { slide: true });
   open_kitchen("pantry");
   expect(mocks.navigate.mock.calls.map((c) => c[0].params.slide)).toEqual(["1", ""]);
+});
+
+it("opens the pantry at its top for each link to it, and keeps its place while someone is in it", async () => {
+  mocks.pantry_opened.mockClear();
+  mocks.params = { section: "pantry", at: "1" };
+  await act(async () => {
+    tree = create(createElement(KitchenScreen));
+  });
+  await act(async () => tree.update(createElement(KitchenScreen)));
+  expect(mocks.pantry_opened).toHaveBeenCalledTimes(1);
+  mocks.params = { section: "pantry", at: "2" };
+  await act(async () => tree.update(createElement(KitchenScreen)));
+  expect(mocks.pantry_opened).toHaveBeenCalledTimes(2);
 });
 
 it("open_kitchen goes to the Kitchen tab's section, a new request each time", () => {

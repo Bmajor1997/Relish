@@ -110,7 +110,8 @@ export default function KitchenScreen() {
           </PremiumGate>
         )}
         {section === "list" && <ShoppingView key={list_note ?? ""} initial_note={list_note} />}
-        {section === "pantry" && <PantryView />}
+        {/* A link opens it at its top, not where someone had scrolled to before. */}
+        {section === "pantry" && <PantryView key={request} />}
         {section === "log" && <LogView />}
       </View>
     </Animated.View>
